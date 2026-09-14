@@ -1,0 +1,131 @@
+package com.yatharth.contentplatform.content.service;
+
+import com.yatharth.contentplatform.content.entity.CandidateStatus;
+import com.yatharth.contentplatform.content.entity.ContentCandidate;
+import com.yatharth.contentplatform.content.repository.ContentCandidateRepository;
+import com.yatharth.contentplatform.content.scoring.OpportunityScoringService;
+import com.yatharth.contentplatform.source.entity.SourceContent;
+import com.yatharth.contentplatform.source.repository.SourceContentRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class ContentCandidateService {
+
+    private final ContentCandidateRepository candidateRepository;
+    private final SourceContentRepository sourceContentRepository;
+    private final OpportunityScoringService scoringService;
+
+    @Transactional
+    public ContentCandidate analyze(
+            Long sourceContentId,
+            String niche
+    ) {
+
+        SourceContent content =
+                sourceContentRepository.findById(sourceContentId)
+                        .orElseThrow(() ->
+                                new IllegalArgumentException(
+                                        "Source content not found: "
+                                                + sourceContentId
+                                )
+                        );
+
+        if (candidateRepository
+                .existsBySourceContentId(sourceContentId)) {
+
+            throw new IllegalStateException(
+                    "Candidate already exists for source content "
+                            + sourceContentId
+            );
+        }
+
+        ContentCandidate candidate =
+                new ContentCandidate();
+
+        candidate.setSourceContent(content);
+        candidate.setStatus(CandidateStatus.ANALYZING);
+
+        OpportunityScoringService.ScoreResult result =
+                scoringService.calculate(
+                        content,
+                        niche
+                );
+
+        candidate.setViralityScore(result.virality());
+        candidate.setAudienceFitScore(result.audienceFit());
+        candidate.setFreshnessScore(result.freshness());
+        candidate.setTopicRelevanceScore(
+                result.topicRelevance()
+        );
+        candidate.setTransformationPotentialScore(
+                result.transformationPotential()
+        );
+        candidate.setNoveltyScore(result.novelty());
+        candidate.setRiskPenalty(result.riskPenalty());
+        candidate.setOpportunityScore(
+                result.opportunityScore()
+        );
+
+        candidate.setAnalyzedAt(Instant.now());
+
+        candidate.setStatus(
+                result.opportunityScore() >= 70
+                        ? CandidateStatus.SHORTLISTED
+                        : CandidateStatus.ANALYZED
+        );
+
+        return candidateRepository.save(candidate);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ContentCandidate> getAllCandidates() {
+        return candidateRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public List<ContentCandidate> getCandidatesByStatus(
+            CandidateStatus status) {
+
+        return candidateRepository
+                .findByStatusOrderByOpportunityScoreDesc(status);
+    }
+
+    @Transactional
+    public List<ContentCandidate> analyzeBatch(
+            String niche,
+            int limit
+    ) {
+        List<SourceContent> sourceContents =
+                sourceContentRepository.findAllByOrderByDiscoveredAtDesc();
+
+        List<ContentCandidate> analyzedCandidates = new ArrayList<>();
+
+        for (SourceContent content : sourceContents) {
+
+            if (analyzedCandidates.size() >= limit) {
+                break;
+            }
+
+            if (candidateRepository.existsBySourceContentId(content.getId())) {
+                continue;
+            }
+
+            ContentCandidate candidate = analyze(
+                    content.getId(),
+                    niche
+            );
+
+            analyzedCandidates.add(candidate);
+        }
+
+        return analyzedCandidates;
+    }
+
+}
