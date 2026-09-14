@@ -5,8 +5,13 @@ import com.yatharth.contentplatform.content.entity.ContentCandidate;
 import com.yatharth.contentplatform.content.idea.dto.GenerateIdeaRequest;
 import com.yatharth.contentplatform.content.idea.entity.ContentIdea;
 import com.yatharth.contentplatform.content.idea.entity.IdeaStatus;
+import com.yatharth.contentplatform.content.idea.generation.GeneratedIdea;
+import com.yatharth.contentplatform.content.idea.generation.IdeaGenerationEngine;
 import com.yatharth.contentplatform.content.idea.repository.ContentIdeaRepository;
 import com.yatharth.contentplatform.content.repository.ContentCandidateRepository;
+import com.yatharth.contentplatform.exception.DuplicateResourceException;
+import com.yatharth.contentplatform.exception.InvalidOperationException;
+import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +22,7 @@ public class ContentIdeaService {
 
     private final ContentCandidateRepository candidateRepository;
     private final ContentIdeaRepository ideaRepository;
+    private final IdeaGenerationEngine ideaGenerationEngine;
 
     @Transactional
     public ContentIdea generateIdea(GenerateIdeaRequest request) {
@@ -24,59 +30,48 @@ public class ContentIdeaService {
         ContentCandidate candidate =
                 candidateRepository.findById(request.candidateId())
                         .orElseThrow(() ->
-                                new IllegalArgumentException(
-                                        "Candidate not found: "
-                                                + request.candidateId()
-                                )
+         new ResourceNotFoundException(
+                "Candidate not found: " + request.candidateId()
+        )
                         );
 
         if (candidate.getStatus() != CandidateStatus.SHORTLISTED) {
-            throw new IllegalStateException(
+            throw new InvalidOperationException(
                     "Only shortlisted candidates can generate ideas"
             );
         }
 
         if (ideaRepository.existsByCandidateId(candidate.getId())) {
-            throw new IllegalStateException(
-                    "Idea already exists for candidate "
-                            + candidate.getId()
+            throw new DuplicateResourceException(
+                    "Idea already exists for candidate " + candidate.getId()
             );
         }
 
-        var sourceContent = candidate.getSourceContent();
+        GeneratedIdea generated =
+                ideaGenerationEngine.generate(
+                        candidate,
+                        request.niche()
+                );
 
         ContentIdea idea = new ContentIdea();
 
         idea.setCandidate(candidate);
-
-        idea.setTitle(
-                "What " + sourceContent.getTitle() + " Really Means"
-        );
-
-        idea.setHook(
-                "Everyone is talking about "
-                        + sourceContent.getTitle()
-                        + ", but here's what actually matters."
-        );
-
-        idea.setAngle(
-                "Explain the underlying technology and its practical "
-                        + "impact for "
-                        + request.niche()
-        );
-
-        idea.setDescription(
-                "Create an original commentary-driven video that "
-                        + "explains the topic in a new context rather "
-                        + "than reproducing the source content."
-        );
-
+        idea.setTitle(generated.title());
+        idea.setHook(generated.hook());
+        idea.setAngle(generated.angle());
+        idea.setDescription(generated.description());
         idea.setStatus(IdeaStatus.GENERATED);
 
-        idea.setOriginalityScore(75.0);
-        idea.setAudienceFitScore(candidate.getAudienceFitScore());
+        idea.setOriginalityScore(
+                generated.originalityScore()
+        );
+
+        idea.setAudienceFitScore(
+                generated.audienceFitScore()
+        );
+
         idea.setTransformationScore(
-                candidate.getTransformationPotentialScore()
+                generated.transformationScore()
         );
 
         return ideaRepository.save(idea);

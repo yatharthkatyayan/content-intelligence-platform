@@ -4,6 +4,8 @@ import com.yatharth.contentplatform.content.entity.CandidateStatus;
 import com.yatharth.contentplatform.content.entity.ContentCandidate;
 import com.yatharth.contentplatform.content.repository.ContentCandidateRepository;
 import com.yatharth.contentplatform.content.scoring.OpportunityScoringService;
+import com.yatharth.contentplatform.exception.DuplicateResourceException;
+import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import lombok.RequiredArgsConstructor;
@@ -31,18 +33,16 @@ public class ContentCandidateService {
         SourceContent content =
                 sourceContentRepository.findById(sourceContentId)
                         .orElseThrow(() ->
-                                new IllegalArgumentException(
-                                        "Source content not found: "
-                                                + sourceContentId
+                                new ResourceNotFoundException(
+                                        "Source content not found: " + sourceContentId
                                 )
                         );
 
         if (candidateRepository
                 .existsBySourceContentId(sourceContentId)) {
 
-            throw new IllegalStateException(
-                    "Candidate already exists for source content "
-                            + sourceContentId
+            throw new DuplicateResourceException(
+                    "Candidate already exists for source content " + sourceContentId
             );
         }
 
