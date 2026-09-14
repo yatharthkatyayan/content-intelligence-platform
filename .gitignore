@@ -1,0 +1,31 @@
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Maven
+target/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Generated media
+/media/
+/output/
+/tmp/
+
+# Local storage
+/minio-data/
+
+# Docker
+docker-compose.override.yml

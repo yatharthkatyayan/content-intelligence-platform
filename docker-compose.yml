@@ -1,0 +1,26 @@
+services:
+
+  postgres:
+    image: postgres:17
+    container_name: content-platform-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: content_platform
+      POSTGRES_USER: content_user
+      POSTGRES_PASSWORD: content_password
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U content_user -d content_platform"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
