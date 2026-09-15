@@ -22,5 +22,17 @@ services:
       timeout: 5s
       retries: 10
 
+  media-worker:
+    build:
+      context: ./media-worker
+    container_name: content-platform-media-worker
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    environment:
+      MEDIA_ROOT: /app/generated
+    volumes:
+      - ./generated:/app/generated
+
 volumes:
   postgres_data:
