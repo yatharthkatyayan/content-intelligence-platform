@@ -2,15 +2,18 @@ package com.yatharth.contentplatform.ai.client;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.yatharth.contentplatform.ai.AiClient;
-import com.yatharth.contentplatform.ai.AiGenerationException;
+import com.yatharth.contentplatform.ai.*;
 import com.yatharth.contentplatform.ai.config.AiProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Primary;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientResponseException;
+import org.springframework.core.retry.RetryTemplate;
 
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -20,6 +23,7 @@ public class GeminiAiClient implements AiClient {
 
     private final AiProperties properties;
     private final ObjectMapper objectMapper;
+    private final RetryTemplate aiRetryTemplate;
 
     private RestClient restClient() {
         return RestClient.builder()
@@ -28,12 +32,20 @@ public class GeminiAiClient implements AiClient {
     }
 
     @Override
-    public String generate(String systemPrompt, String userPrompt) {
+    public String generate(AiGenerationRequest request) {
 
-        Map<String, Object> request = Map.of(
+        return aiRetryTemplate.invoke(
+                () -> generateOnce(request)
+        );
+    }
+
+    private String generateOnce(AiGenerationRequest request) {
+
+        Map<String, Object> requestBody = Map.of(
                 "model", properties.model(),
-                "system_instruction", systemPrompt,
-                "input", userPrompt,
+                "system_instruction", request.systemPrompt(),
+                "input", request.userPrompt(),
+                "response_format", buildResponseFormat(request.responseSchema()),
                 "store", false
         );
 
@@ -44,7 +56,7 @@ public class GeminiAiClient implements AiClient {
                     .uri("/interactions")
                     .header("x-goog-api-key", properties.apiKey())
                     .contentType(MediaType.APPLICATION_JSON)
-                    .body(request)
+                    .body(requestBody)
                     .retrieve()
                     .body(String.class);
 
@@ -52,13 +64,52 @@ public class GeminiAiClient implements AiClient {
 
             return extractText(response);
 
-        } catch (Exception exception) {
+        } catch (RestClientResponseException exception) {
+
+            HttpStatusCode status = exception.getStatusCode();
+
+            if (status.value() == 429) {
+
+                throw new AiRateLimitException(
+                        "Gemini API rate limit exceeded",
+                        1,
+                        exception
+                );
+            }
+
+            if (status.is5xxServerError()) {
+                throw new AiTransientException(
+                        "Gemini API temporarily unavailable",
+                        exception
+                );
+            }
 
             throw new AiGenerationException(
-                    "Failed to generate content using Gemini",
+                    "Gemini API request failed",
+                    exception
+            );
+
+        } catch (AiGenerationException exception) {
+
+            throw exception;
+
+        } catch (Exception exception) {
+
+            throw new AiTransientException(
+                    "Failed to communicate with Gemini",
                     exception
             );
         }
+    }
+
+    private Map<String, Object> buildResponseFormat(
+            Map<String, Object> responseSchema
+    ) {
+        return Map.of(
+                "type", "text",
+                "mime_type", "application/json",
+                "schema", responseSchema
+        );
     }
 
     private String extractText(JsonNode response) {
@@ -111,4 +162,5 @@ public class GeminiAiClient implements AiClient {
                 "Gemini response did not contain text output"
         );
     }
+
 }

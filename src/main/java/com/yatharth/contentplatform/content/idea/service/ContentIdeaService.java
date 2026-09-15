@@ -3,6 +3,7 @@ package com.yatharth.contentplatform.content.idea.service;
 import com.yatharth.contentplatform.content.entity.CandidateStatus;
 import com.yatharth.contentplatform.content.entity.ContentCandidate;
 import com.yatharth.contentplatform.content.idea.dto.GenerateIdeaRequest;
+import com.yatharth.contentplatform.content.idea.dto.IdeaResponse;
 import com.yatharth.contentplatform.content.idea.entity.ContentIdea;
 import com.yatharth.contentplatform.content.idea.entity.IdeaStatus;
 import com.yatharth.contentplatform.content.idea.generation.IdeaGenerationEngine;
@@ -81,4 +82,34 @@ public class ContentIdeaService {
 
         return ideaRepository.saveAll(ideas);
     }
+
+    @Transactional
+    public IdeaResponse selectIdea(Long ideaId) {
+
+        ContentIdea idea = ideaRepository.findById(ideaId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Content idea not found with id: " + ideaId
+                        )
+                );
+
+        if (idea.getStatus() == IdeaStatus.REJECTED) {
+            throw new InvalidOperationException(
+                    "A rejected content idea cannot be selected"
+            );
+        }
+
+        if (idea.getStatus() == IdeaStatus.SELECTED) {
+            throw new InvalidOperationException(
+                    "Content idea is already selected"
+            );
+        }
+
+        idea.setStatus(IdeaStatus.SELECTED);
+
+        return IdeaResponse.from(
+                ideaRepository.save(idea)
+        );
+    }
+
 }

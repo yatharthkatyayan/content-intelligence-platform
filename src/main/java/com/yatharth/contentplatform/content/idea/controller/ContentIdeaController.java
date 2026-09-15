@@ -31,4 +31,12 @@ public class ContentIdeaController {
                         .toList()
         );
     }
+
+    @PostMapping("/{ideaId}/select")
+    public IdeaResponse selectIdea(
+            @PathVariable Long ideaId
+    ) {
+        return ideaService.selectIdea(ideaId);
+    }
+
 }

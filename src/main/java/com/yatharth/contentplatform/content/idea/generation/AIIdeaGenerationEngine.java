@@ -3,12 +3,14 @@ package com.yatharth.contentplatform.content.idea.generation;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yatharth.contentplatform.ai.AiClient;
+import com.yatharth.contentplatform.ai.AiGenerationRequest;
 import com.yatharth.contentplatform.content.entity.ContentCandidate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Map;
 
 @Component
 @Primary
@@ -120,21 +122,22 @@ public class AIIdeaGenerationEngine implements IdeaGenerationEngine {
                 candidate.getRiskPenalty()
         );
 
-        String response = aiClient.generate(
+        AiGenerationRequest request = new AiGenerationRequest(
                 systemPrompt,
-                userPrompt
+                userPrompt,
+                buildResponseSchema()
         );
+
+        String response = aiClient.generate(request);
 
         try {
 
-            String cleanedResponse = cleanJsonResponse(response);
-
             List<AIIdea> ideas = objectMapper.readValue(
-                    cleanedResponse,
+                    response,
                     new TypeReference<List<AIIdea>>() {}
             );
 
-            List<GeneratedIdea> GeneratedIdeas =
+            return new IdeaGenerationResult(
                     ideas.stream()
                             .map(idea -> new GeneratedIdea(
                                     idea.title(),
@@ -145,9 +148,8 @@ public class AIIdeaGenerationEngine implements IdeaGenerationEngine {
                                     idea.audienceFitScore(),
                                     idea.transformationScore()
                             ))
-                            .toList();
-
-            return new IdeaGenerationResult(GeneratedIdeas);
+                            .toList()
+            );
 
         } catch (Exception exception) {
 
@@ -158,38 +160,39 @@ public class AIIdeaGenerationEngine implements IdeaGenerationEngine {
         }
     }
 
+    private Map<String, Object> buildResponseSchema() {
 
-    private String cleanJsonResponse(String response) {
+        Map<String, Object> ideaSchema = Map.of(
+                "type", "object",
+                "properties", Map.of(
+                        "title", Map.of("type", "string"),
+                        "hook", Map.of("type", "string"),
+                        "angle", Map.of("type", "string"),
+                        "description", Map.of("type", "string"),
+                        "originalityScore", Map.of("type", "number"),
+                        "audienceFitScore", Map.of("type", "number"),
+                        "transformationScore", Map.of("type", "number")
+                ),
+                "required", List.of(
+                        "title",
+                        "hook",
+                        "angle",
+                        "description",
+                        "originalityScore",
+                        "audienceFitScore",
+                        "transformationScore"
+                )
+        );
 
-        if (response == null || response.isBlank()) {
-            throw new IllegalStateException(
-                    "AI returned an empty response"
-            );
-        }
-
-        String cleaned = response.trim();
-
-        if (cleaned.startsWith("```json")) {
-            cleaned = cleaned.substring(7);
-        } else if (cleaned.startsWith("```")) {
-            cleaned = cleaned.substring(3);
-        }
-
-        if (cleaned.endsWith("```")) {
-            cleaned = cleaned.substring(0, cleaned.length() - 3);
-        }
-
-        return cleaned.trim();
+        return Map.of(
+                "type", "array",
+                "items", ideaSchema
+        );
     }
 
 
     private String safe(String value) {
         return value == null ? "" : value;
-    }
-
-    public record AIIdeaResponse(
-            List<AIIdea> ideas
-    ) {
     }
 
     public record AIIdea(

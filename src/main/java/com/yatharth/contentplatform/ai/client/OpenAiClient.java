@@ -2,6 +2,7 @@ package com.yatharth.contentplatform.ai.client;
 
 import com.yatharth.contentplatform.ai.AiClient;
 import com.yatharth.contentplatform.ai.AiGenerationException;
+import com.yatharth.contentplatform.ai.AiGenerationRequest;
 import com.yatharth.contentplatform.ai.client.dto.openai.OpenAiContent;
 import com.yatharth.contentplatform.ai.client.dto.openai.OpenAiOutput;
 import com.yatharth.contentplatform.ai.client.dto.openai.OpenAiRequest;
@@ -29,21 +30,18 @@ public class OpenAiClient implements AiClient {
     }
 
     @Override
-    public String generate(
-            String systemPrompt,
-            String userPrompt
-    ) {
+    public String generate(AiGenerationRequest request) {
 
-        OpenAiRequest request = new OpenAiRequest(
+        OpenAiRequest requestBody = new OpenAiRequest(
                 properties.model(),
                 List.of(
                         new OpenAiRequest.InputMessage(
                                 "system",
-                                systemPrompt
+                                request.systemPrompt()
                         ),
                         new OpenAiRequest.InputMessage(
                                 "user",
-                                userPrompt
+                                request.userPrompt()
                         )
                 ),
                 new OpenAiRequest.TextConfiguration(
@@ -66,7 +64,7 @@ public class OpenAiClient implements AiClient {
                             "Bearer " + properties.apiKey()
                     )
                     .contentType(MediaType.APPLICATION_JSON)
-                    .body(request)
+                    .body(requestBody)
                     .retrieve()
                     .body(OpenAiResponse.class);
 
