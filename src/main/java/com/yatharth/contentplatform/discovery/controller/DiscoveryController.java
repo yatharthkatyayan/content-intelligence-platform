@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/v1/discovery")
@@ -29,7 +30,8 @@ public class DiscoveryController {
                 request.language(),
                 request.targetCountries(),
                 Instant.now().minusSeconds(24 * 60 * 60),
-                request.limit()
+                request.limit(),
+                Set.of()
         );
 
         return ResponseEntity.ok(

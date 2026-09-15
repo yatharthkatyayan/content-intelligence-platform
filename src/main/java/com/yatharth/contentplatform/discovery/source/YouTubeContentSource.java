@@ -14,9 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 import java.time.Instant;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -44,48 +42,103 @@ public class YouTubeContentSource implements ContentSource {
             DiscoveryContext context
     ) {
 
-        YouTubeSearchResponse searchResponse =
-                restClient.get()
-                        .uri(uriBuilder -> uriBuilder
-                                .path("/search")
-                                .queryParam("part", "snippet")
-                                .queryParam("q", context.niche())
-                                .queryParam("type", "video")
-                                .queryParam("order", "viewCount")
-                                .queryParam(
-                                        "publishedAfter",
-                                        context.publishedAfter().toString()
-                                )
-                                .queryParam(
-                                        "relevanceLanguage",
-                                        context.language()
-                                )
-                                .queryParam(
-                                        "regionCode",
-                                        context.targetCountries()
-                                                .iterator()
-                                                .next()
-                                )
-                                .queryParam(
-                                        "maxResults",
-                                        Math.min(context.limit(), 50)
-                                )
-                                .queryParam("key", apiKey)
-                                .build())
-                        .retrieve()
-                        .body(YouTubeSearchResponse.class);
+        List<YouTubeSearchItem> collectedItems = new ArrayList<>();
 
-        if (searchResponse == null ||
-                searchResponse.items() == null ||
-                searchResponse.items().isEmpty()) {
+        String nextPageToken = null;
 
+        while (collectedItems.size() < context.limit()) {
+
+            int remaining = context.limit() - collectedItems.size();
+
+            // Lambda requires this variable to be effectively final.
+            String currentPageToken = nextPageToken;
+
+            YouTubeSearchResponse searchResponse =
+                    restClient.get()
+                            .uri(uriBuilder -> {
+
+                                var builder = uriBuilder
+                                        .path("/search")
+                                        .queryParam("part", "snippet")
+                                        .queryParam("q", context.niche())
+                                        .queryParam("type", "video")
+                                        .queryParam("order", "viewCount")
+                                        .queryParam(
+                                                "publishedAfter",
+                                                context.publishedAfter().toString()
+                                        )
+                                        .queryParam(
+                                                "relevanceLanguage",
+                                                context.language()
+                                        )
+                                        .queryParam(
+                                                "regionCode",
+                                                context.targetCountries()
+                                                        .iterator()
+                                                        .next()
+                                        )
+                                        .queryParam(
+                                                "maxResults",
+                                                Math.min(remaining, 50)
+                                        )
+                                        .queryParam("key", apiKey);
+
+                                if (currentPageToken != null) {
+                                    builder.queryParam(
+                                            "pageToken",
+                                            currentPageToken
+                                    );
+                                }
+
+                                return builder.build();
+                            })
+                            .retrieve()
+                            .body(YouTubeSearchResponse.class);
+
+            if (searchResponse == null ||
+                    searchResponse.items() == null ||
+                    searchResponse.items().isEmpty()) {
+                break;
+            }
+
+            for (YouTubeSearchItem item : searchResponse.items()) {
+
+                String videoId = item.id().videoId();
+
+                if (!context.existingExternalIds().contains(videoId)) {
+                    collectedItems.add(item);
+                }
+
+                if (collectedItems.size() >= context.limit()) {
+                    break;
+                }
+            }
+
+            nextPageToken = searchResponse.nextPageToken();
+
+            if (nextPageToken == null ||
+                    nextPageToken.isBlank()) {
+                break;
+            }
+        }
+
+        if (collectedItems.isEmpty()) {
             return Collections.emptyList();
         }
 
-        List<String> videoIds = searchResponse.items()
-                .stream()
-                .map(item -> item.id().videoId())
-                .toList();
+        /*
+         * Only request video details for the number of items
+         * we actually need.
+         */
+        List<YouTubeSearchItem> itemsToProcess =
+                collectedItems.stream()
+                        .limit(context.limit())
+                        .toList();
+
+        List<String> videoIds =
+                itemsToProcess.stream()
+                        .map(item -> item.id().videoId())
+                        .toList();
 
         YouTubeVideoResponse videoResponse =
                 restClient.get()
@@ -115,7 +168,7 @@ public class YouTubeContentSource implements ContentSource {
                                 Function.identity()
                         ));
 
-        return searchResponse.items()
+        return itemsToProcess
                 .stream()
                 .map(item -> mapToDiscoveredContent(
                         item,
@@ -128,7 +181,6 @@ public class YouTubeContentSource implements ContentSource {
             YouTubeSearchItem item,
             YouTubeVideoItem video
     ) {
-
         YouTubeSearchItem.Snippet snippet = item.snippet();
 
         Long viewCount = null;
@@ -164,7 +216,6 @@ public class YouTubeContentSource implements ContentSource {
     private String getThumbnailUrl(
             YouTubeSearchItem.Snippet snippet
     ) {
-
         if (snippet.thumbnails() == null) {
             return null;
         }

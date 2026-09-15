@@ -17,4 +17,5 @@ public interface SourceContentRepository
     Optional<SourceContent> findById(Long id);
 
     List<SourceContent> findAllByOrderByDiscoveredAtDesc();
+    List<SourceContent> findBySourceId(Long sourceId);
 }

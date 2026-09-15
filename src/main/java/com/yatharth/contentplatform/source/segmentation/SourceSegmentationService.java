@@ -5,6 +5,8 @@ import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.entity.SourceSegment;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import com.yatharth.contentplatform.source.repository.SourceSegmentRepository;
+import com.yatharth.contentplatform.source.transcript.NormalizedTranscriptSegment;
+import com.yatharth.contentplatform.source.transcript.TranscriptNormalizer;
 import com.yatharth.contentplatform.source.transcript.TranscriptProvider;
 import com.yatharth.contentplatform.source.transcript.TranscriptSegment;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +24,7 @@ public class SourceSegmentationService {
     private final SourceSegmentRepository sourceSegmentRepository;
     private final SourceSegmenter textSourceSegmenter;
     private final List<TranscriptProvider> transcriptProviders;
+    private final TranscriptNormalizer transcriptNormalizer;
 
     @Transactional
     public List<SourceSegment> segment(Long sourceContentId) {
@@ -54,9 +57,20 @@ public class SourceSegmentationService {
                         .orElse(null);
 
         if (transcriptProvider != null) {
+
+            List<TranscriptSegment> transcript =
+                    transcriptProvider.getTranscript(
+                            sourceContent
+                    );
+
+            List<NormalizedTranscriptSegment> normalizedTranscript =
+                    transcriptNormalizer.normalize(
+                            transcript
+                    );
+
             return createTranscriptSegments(
                     sourceContent,
-                    transcriptProvider.getTranscript(sourceContent)
+                    normalizedTranscript
             );
         }
 
@@ -83,9 +97,8 @@ public class SourceSegmentationService {
 
     private List<SourceSegment> createTranscriptSegments(
             SourceContent sourceContent,
-            List<TranscriptSegment> transcript
+            List<NormalizedTranscriptSegment> transcript
     ) {
-
         if (transcript.isEmpty()) {
             return List.of();
         }
@@ -94,18 +107,22 @@ public class SourceSegmentationService {
 
         for (int i = 0; i < transcript.size(); i++) {
 
-            TranscriptSegment transcriptSegment = transcript.get(i);
+            NormalizedTranscriptSegment transcriptSegment =
+                    transcript.get(i);
 
             SourceSegment segment = new SourceSegment();
 
             segment.setSourceContent(sourceContent);
             segment.setSegmentIndex(i);
+
             segment.setStartTimeSeconds(
                     transcriptSegment.startTimeSeconds()
             );
+
             segment.setEndTimeSeconds(
                     transcriptSegment.endTimeSeconds()
             );
+
             segment.setText(
                     transcriptSegment.text()
             );
@@ -113,6 +130,8 @@ public class SourceSegmentationService {
             segments.add(segment);
         }
 
-        return sourceSegmentRepository.saveAll(segments);
+        return sourceSegmentRepository.saveAll(
+                segments
+        );
     }
 }

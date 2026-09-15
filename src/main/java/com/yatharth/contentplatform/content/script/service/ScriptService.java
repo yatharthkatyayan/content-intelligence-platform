@@ -1,9 +1,11 @@
 package com.yatharth.contentplatform.content.script.service;
 
 import com.yatharth.contentplatform.content.idea.entity.ContentIdea;
+import com.yatharth.contentplatform.content.idea.entity.IdeaStatus;
 import com.yatharth.contentplatform.content.idea.repository.ContentIdeaRepository;
 import com.yatharth.contentplatform.content.script.dto.ScriptResponse;
 import com.yatharth.contentplatform.content.script.entity.Script;
+import com.yatharth.contentplatform.content.script.entity.ScriptStatus;
 import com.yatharth.contentplatform.content.script.generation.AIScript;
 import com.yatharth.contentplatform.content.script.generation.ScriptGenerationEngine;
 import com.yatharth.contentplatform.content.script.generation.ScriptGenerationResult;
@@ -15,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -27,38 +30,9 @@ public class ScriptService {
     @Transactional
     public ScriptResponse generateScript(Long ideaId) {
 
-        ContentIdea idea = contentIdeaRepository.findById(ideaId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Content idea not found with id: " + ideaId
-                        )
-                );
+        Script script = generateScriptEntity(ideaId);
 
-        if (idea.getStatus() != com.yatharth.contentplatform.content.idea.entity.IdeaStatus.SELECTED) {
-            throw new InvalidOperationException(
-                    "Script can only be generated for a selected content idea"
-            );
-        }
-
-        ScriptGenerationResult result =
-                scriptGenerationEngine.generate(idea);
-
-        AIScript generatedScript = result.script();
-
-        Script script = new Script();
-
-        script.setIdea(idea);
-        script.setTitle(generatedScript.title());
-        script.setHook(generatedScript.hook());
-        script.setBody(generatedScript.body());
-        script.setCallToAction(generatedScript.callToAction());
-        script.setEstimatedDurationSeconds(
-                generatedScript.estimatedDurationSeconds()
-        );
-
-        Script savedScript = scriptRepository.save(script);
-
-        return ScriptResponse.from(savedScript);
+        return ScriptResponse.from(script);
     }
 
     @Transactional(readOnly = true)
@@ -88,4 +62,53 @@ public class ScriptService {
 
         return ScriptResponse.from(script);
     }
+
+    @Transactional
+    public Script generateScriptEntity(Long ideaId) {
+
+        ContentIdea idea =
+                contentIdeaRepository.findById(ideaId)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Content idea not found with id: "
+                                                + ideaId
+                                )
+                        );
+
+        if (idea.getStatus() != IdeaStatus.SELECTED) {
+            throw new InvalidOperationException(
+                    "A script can only be generated for a selected content idea"
+            );
+        }
+
+        Optional<Script> existingScript =
+                scriptRepository
+                        .findFirstByIdeaIdOrderByCreatedAtDesc(
+                                ideaId
+                        );
+
+        if (existingScript.isPresent()) {
+            return existingScript.get();
+        }
+
+        AIScript generatedScript =
+                scriptGenerationEngine
+                        .generate(idea)
+                        .script();
+
+        Script script = new Script();
+
+        script.setIdea(idea);
+        script.setTitle(generatedScript.title());
+        script.setHook(generatedScript.hook());
+        script.setBody(generatedScript.body());
+        script.setCallToAction(generatedScript.callToAction());
+        script.setEstimatedDurationSeconds(
+                generatedScript.estimatedDurationSeconds()
+        );
+        script.setStatus(ScriptStatus.GENERATED);
+
+        return scriptRepository.save(script);
+    }
+
 }

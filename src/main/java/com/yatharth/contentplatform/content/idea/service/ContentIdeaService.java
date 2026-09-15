@@ -9,6 +9,7 @@ import com.yatharth.contentplatform.content.idea.entity.IdeaStatus;
 import com.yatharth.contentplatform.content.idea.generation.IdeaGenerationEngine;
 import com.yatharth.contentplatform.content.idea.generation.IdeaGenerationResult;
 import com.yatharth.contentplatform.content.idea.repository.ContentIdeaRepository;
+import com.yatharth.contentplatform.content.pipeline.ContentProductionPipeline;
 import com.yatharth.contentplatform.content.repository.ContentCandidateRepository;
 import com.yatharth.contentplatform.exception.InvalidOperationException;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
@@ -25,16 +26,30 @@ public class ContentIdeaService {
     private final ContentCandidateRepository candidateRepository;
     private final ContentIdeaRepository ideaRepository;
     private final IdeaGenerationEngine ideaGenerationEngine;
+    private final ContentProductionPipeline contentProductionPipeline;
 
     @Transactional
-    public List<ContentIdea> generateIdeas(GenerateIdeaRequest request) {
+    public List<ContentIdea> generateIdeas(
+            GenerateIdeaRequest request
+    ) {
+        return generateIdeas(
+                request.candidateId(),
+                request.niche()
+        );
+    }
+
+    @Transactional
+    public List<ContentIdea> generateIdeas(
+            Long candidateId,
+            String niche
+    ) {
 
         ContentCandidate candidate =
-                candidateRepository.findById(request.candidateId())
+                candidateRepository.findById(candidateId)
                         .orElseThrow(() ->
                                 new ResourceNotFoundException(
                                         "Candidate not found: "
-                                                + request.candidateId()
+                                                + candidateId
                                 )
                         );
 
@@ -47,7 +62,7 @@ public class ContentIdeaService {
         IdeaGenerationResult result =
                 ideaGenerationEngine.generate(
                         candidate,
-                        request.niche()
+                        niche
                 );
 
         List<ContentIdea> ideas = result.ideas()
@@ -107,9 +122,13 @@ public class ContentIdeaService {
 
         idea.setStatus(IdeaStatus.SELECTED);
 
-        return IdeaResponse.from(
-                ideaRepository.save(idea)
-        );
-    }
+        ContentIdea savedIdea =
+                ideaRepository.save(idea);
 
+        contentProductionPipeline.process(
+                savedIdea.getId()
+        );
+
+        return IdeaResponse.from(savedIdea);
+    }
 }

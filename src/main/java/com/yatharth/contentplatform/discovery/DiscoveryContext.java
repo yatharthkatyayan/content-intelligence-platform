@@ -8,6 +8,7 @@ public record DiscoveryContext(
         String language,
         Set<String> targetCountries,
         Instant publishedAfter,
-        int limit
+        int limit,
+        Set<String> existingExternalIds
 ) {
 }
