@@ -2,6 +2,7 @@ package com.yatharth.contentplatform.content.idea.service;
 
 import com.yatharth.contentplatform.content.entity.CandidateStatus;
 import com.yatharth.contentplatform.content.entity.ContentCandidate;
+import com.yatharth.contentplatform.content.idea.ContentIdeaSelectedEvent;
 import com.yatharth.contentplatform.content.idea.dto.GenerateIdeaRequest;
 import com.yatharth.contentplatform.content.idea.dto.IdeaResponse;
 import com.yatharth.contentplatform.content.idea.entity.ContentIdea;
@@ -9,11 +10,11 @@ import com.yatharth.contentplatform.content.idea.entity.IdeaStatus;
 import com.yatharth.contentplatform.content.idea.generation.IdeaGenerationEngine;
 import com.yatharth.contentplatform.content.idea.generation.IdeaGenerationResult;
 import com.yatharth.contentplatform.content.idea.repository.ContentIdeaRepository;
-import com.yatharth.contentplatform.content.pipeline.ContentProductionPipeline;
 import com.yatharth.contentplatform.content.repository.ContentCandidateRepository;
 import com.yatharth.contentplatform.exception.InvalidOperationException;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,7 +27,8 @@ public class ContentIdeaService {
     private final ContentCandidateRepository candidateRepository;
     private final ContentIdeaRepository ideaRepository;
     private final IdeaGenerationEngine ideaGenerationEngine;
-    private final ContentProductionPipeline contentProductionPipeline;
+
+    private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
     public List<ContentIdea> generateIdeas(
@@ -101,12 +103,14 @@ public class ContentIdeaService {
     @Transactional
     public IdeaResponse selectIdea(Long ideaId) {
 
-        ContentIdea idea = ideaRepository.findById(ideaId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Content idea not found with id: " + ideaId
-                        )
-                );
+        ContentIdea idea =
+                ideaRepository.findById(ideaId)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Content idea not found with id: "
+                                                + ideaId
+                                )
+                        );
 
         if (idea.getStatus() == IdeaStatus.REJECTED) {
             throw new InvalidOperationException(
@@ -125,8 +129,10 @@ public class ContentIdeaService {
         ContentIdea savedIdea =
                 ideaRepository.save(idea);
 
-        contentProductionPipeline.process(
-                savedIdea.getId()
+        eventPublisher.publishEvent(
+                new ContentIdeaSelectedEvent(
+                        savedIdea.getId()
+                )
         );
 
         return IdeaResponse.from(savedIdea);

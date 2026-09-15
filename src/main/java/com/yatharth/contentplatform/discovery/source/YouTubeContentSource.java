@@ -101,13 +101,24 @@ public class YouTubeContentSource implements ContentSource {
                 break;
             }
 
+            Set<String> collectedVideoIds =
+                    collectedItems.stream()
+                            .map(item -> item.id().videoId())
+                            .collect(Collectors.toSet());
+
             for (YouTubeSearchItem item : searchResponse.items()) {
 
                 String videoId = item.id().videoId();
 
-                if (!context.existingExternalIds().contains(videoId)) {
-                    collectedItems.add(item);
+                if (context.existingExternalIds().contains(videoId)) {
+                    continue;
                 }
+
+                if (!collectedVideoIds.add(videoId)) {
+                    continue;
+                }
+
+                collectedItems.add(item);
 
                 if (collectedItems.size() >= context.limit()) {
                     break;

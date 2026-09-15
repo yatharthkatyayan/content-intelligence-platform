@@ -17,10 +17,11 @@ public class AsyncConfig {
         ThreadPoolTaskExecutor executor =
                 new ThreadPoolTaskExecutor();
 
-        executor.setCorePoolSize(3);
-        executor.setMaxPoolSize(6);
+        executor.setCorePoolSize(2);
+        executor.setMaxPoolSize(2);
         executor.setQueueCapacity(50);
         executor.setThreadNamePrefix("content-worker-");
+
         executor.initialize();
 
         return executor;

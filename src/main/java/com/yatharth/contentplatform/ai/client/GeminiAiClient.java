@@ -11,7 +11,6 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
-import org.springframework.core.retry.RetryTemplate;
 
 import java.util.List;
 import java.util.Map;
@@ -23,7 +22,7 @@ public class GeminiAiClient implements AiClient {
 
     private final AiProperties properties;
     private final ObjectMapper objectMapper;
-    private final RetryTemplate aiRetryTemplate;
+    private final AiRequestLimiter aiRequestLimiter;
 
     private RestClient restClient() {
         return RestClient.builder()
@@ -34,8 +33,62 @@ public class GeminiAiClient implements AiClient {
     @Override
     public String generate(AiGenerationRequest request) {
 
-        return aiRetryTemplate.invoke(
-                () -> generateOnce(request)
+        int maxAttempts = 3;
+
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+
+            try {
+                return aiRequestLimiter.execute(
+                        () -> generateOnce(request)
+                );
+
+            } catch (AiRateLimitException exception) {
+
+                if (attempt == maxAttempts) {
+                    throw exception;
+                }
+
+                long retryAfterSeconds =
+                        Math.max(exception.getRetryAfterSeconds(), 15);
+
+                try {
+                    Thread.sleep(retryAfterSeconds * 1000);
+                } catch (InterruptedException interruptedException) {
+                    Thread.currentThread().interrupt();
+
+                    throw new AiTransientException(
+                            "AI retry was interrupted",
+                            interruptedException
+                    );
+                }
+
+            } catch (AiTransientException exception) {
+
+                if (attempt == maxAttempts) {
+                    throw exception;
+                }
+
+                try {
+                    long delaySeconds = Math.min(
+                            1L << (attempt - 1),
+                            5L
+                    );
+
+                    Thread.sleep(delaySeconds * 1000);
+
+                } catch (InterruptedException interruptedException) {
+                    Thread.currentThread().interrupt();
+
+                    throw new AiTransientException(
+                            "AI retry was interrupted",
+                            interruptedException
+                    );
+                }
+            }
+        }
+
+        throw new AiGenerationException(
+                "AI generation failed after retries"
         );
     }
 
@@ -72,7 +125,7 @@ public class GeminiAiClient implements AiClient {
 
                 throw new AiRateLimitException(
                         "Gemini API rate limit exceeded",
-                        1,
+                        15,
                         exception
                 );
             }

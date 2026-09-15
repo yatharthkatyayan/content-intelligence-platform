@@ -5,8 +5,12 @@ import com.yatharth.contentplatform.content.idea.entity.IdeaStatus;
 import com.yatharth.contentplatform.content.idea.repository.ContentIdeaRepository;
 import com.yatharth.contentplatform.content.script.entity.Script;
 import com.yatharth.contentplatform.content.script.entity.ScriptSourceSegment;
-import com.yatharth.contentplatform.content.script.service.ScriptService;
 import com.yatharth.contentplatform.content.script.selection.SegmentSelectionService;
+import com.yatharth.contentplatform.content.script.service.ScriptService;
+import com.yatharth.contentplatform.content.video.entity.Video;
+import com.yatharth.contentplatform.content.video.entity.VideoStatus;
+import com.yatharth.contentplatform.content.video.quality.VideoQualityService;
+import com.yatharth.contentplatform.content.video.service.VideoService;
 import com.yatharth.contentplatform.exception.InvalidOperationException;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.entity.SourceSegment;
@@ -27,6 +31,8 @@ public class ContentProductionPipeline {
     private final SegmentSelectionService segmentSelectionService;
     private final ContentProductionJobRepository productionJobRepository;
     private final ContentIdeaRepository contentIdeaRepository;
+    private final VideoService videoService;
+    private final VideoQualityService videoQualityService;
 
     @Transactional
     public void process(Long ideaId) {
@@ -34,9 +40,7 @@ public class ContentProductionPipeline {
         ContentProductionJob job =
                 productionJobRepository
                         .findByIdeaId(ideaId)
-                        .orElseGet(() ->
-                                createJob(ideaId)
-                        );
+                        .orElseGet(() -> createJob(ideaId));
 
         if (job.getStatus() == ProductionJobStatus.COMPLETED) {
             return;
@@ -45,9 +49,7 @@ public class ContentProductionPipeline {
         job.setStatus(ProductionJobStatus.PROCESSING);
         job.setStartedAt(Instant.now());
         job.setErrorMessage(null);
-        job.setRetryCount(
-                job.getRetryCount() + 1
-        );
+        job.setRetryCount(job.getRetryCount() + 1);
 
         productionJobRepository.save(job);
 
@@ -64,9 +66,7 @@ public class ContentProductionPipeline {
             productionJobRepository.save(job);
 
             Script script =
-                    scriptService.generateScriptEntity(
-                            ideaId
-                    );
+                    scriptService.generateScriptEntity(ideaId);
 
             /*
              * Stage 2:
@@ -131,10 +131,71 @@ public class ContentProductionPipeline {
             }
 
             /*
-             * Pipeline successfully reached the production stage.
+             * Stage 5:
+             * Assemble video.
              */
             job.setCurrentStage(
-                    ProductionStage.READY_FOR_PRODUCTION
+                    ProductionStage.VIDEO_ASSEMBLY
+            );
+
+            productionJobRepository.save(job);
+
+            Video video =
+                    videoService.assemble(
+                            script,
+                            selectedSegments
+                    );
+
+            /*
+             * Stage 6:
+             * Evaluate quality and risk.
+             */
+            job.setCurrentStage(
+                    ProductionStage.QUALITY_CHECK
+            );
+
+            productionJobRepository.save(job);
+
+            Video evaluatedVideo =
+                    videoQualityService.evaluate(
+                            video.getId()
+                    );
+
+            /*
+             * Quality rejection is a valid business outcome.
+             * It is not a production failure.
+             */
+            if (evaluatedVideo.getStatus() != VideoStatus.PUBLISH_READY) {
+
+                job.setStatus(
+                        ProductionJobStatus.REJECTED
+                );
+
+                job.setCompletedAt(
+                        Instant.now()
+                );
+
+                job.setErrorMessage(
+                        "Video rejected by quality checks. "
+                                + "Quality score="
+                                + evaluatedVideo.getQualityScore()
+                                + ", risk score="
+                                + evaluatedVideo.getRiskScore()
+                );
+
+                productionJobRepository.save(job);
+
+                return;
+            }
+
+            /*
+             * Pipeline successfully completed.
+             *
+             * The final pipeline stage remains QUALITY_CHECK.
+             * The resulting video is now PUBLISH_READY.
+             */
+            job.setCurrentStage(
+                    ProductionStage.QUALITY_CHECK
             );
 
             job.setStatus(
@@ -171,7 +232,7 @@ public class ContentProductionPipeline {
                 contentIdeaRepository.findById(ideaId)
                         .orElseThrow(() ->
                                 new ResourceNotFoundException(
-                                        "Content idea not found with id: "
+                                        "Content idea not found for id: "
                                                 + ideaId
                                 )
                         );
