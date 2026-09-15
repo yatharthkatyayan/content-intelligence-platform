@@ -29,7 +29,25 @@ public class ContentCandidateController {
                 request.niche()
         );
 
-        return ResponseEntity.ok(CandidateResponse.from(candidate));
+        return ResponseEntity.ok(
+                CandidateResponse.from(candidate)
+        );
+    }
+
+    @PostMapping("/{candidateId}/reanalyze")
+    public ResponseEntity<CandidateResponse> reanalyze(
+            @PathVariable Long candidateId,
+            @RequestParam String niche) {
+
+        ContentCandidate candidate =
+                candidateService.reanalyze(
+                        candidateId,
+                        niche
+                );
+
+        return ResponseEntity.ok(
+                CandidateResponse.from(candidate)
+        );
     }
 
     @GetMapping
@@ -67,6 +85,4 @@ public class ContentCandidateController {
                         .toList()
         );
     }
-
-
 }

@@ -1,8 +1,10 @@
 package com.yatharth.contentplatform.discovery;
 
+import com.yatharth.contentplatform.discovery.source.YouTubeContentSource;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.entity.Source;
 import com.yatharth.contentplatform.source.entity.SourceContent;
+import com.yatharth.contentplatform.source.entity.SourceType;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import com.yatharth.contentplatform.source.repository.SourceRepository;
 import lombok.RequiredArgsConstructor;
@@ -20,14 +22,18 @@ import java.util.stream.Collectors;
 public class DiscoveryService {
 
     private final List<ContentSource> contentSources;
+    private final YouTubeContentSource youTubeContentSource;
     private final SourceRepository sourceRepository;
     private final SourceContentRepository sourceContentRepository;
     private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
-    public List<SourceContent> discover(DiscoveryContext context) {
+    public List<SourceContent> discover(
+            DiscoveryContext context
+    ) {
 
-        List<SourceContent> savedContent = new ArrayList<>();
+        List<SourceContent> savedContent =
+                new ArrayList<>();
 
         for (ContentSource contentSource : contentSources) {
 
@@ -61,35 +67,34 @@ public class DiscoveryService {
                     );
 
             List<DiscoveredContent> discovered =
-                    contentSource.discover(sourceContext);
+                    contentSource.discover(
+                            sourceContext
+                    );
 
             for (DiscoveredContent item : discovered) {
 
-                if (existingExternalIds.contains(item.externalId())) {
+                if (existingExternalIds.contains(
+                        item.externalId()
+                )) {
                     continue;
                 }
 
-                SourceContent content = new SourceContent();
-
-                content.setSource(source);
-                content.setExternalId(item.externalId());
-                content.setTitle(item.title());
-                content.setDescription(item.description());
-                content.setUrl(item.url());
-                content.setThumbnailUrl(item.thumbnailUrl());
-                content.setAuthorName(item.authorName());
-                content.setPublishedAt(item.publishedAt());
-                content.setDurationSeconds(item.durationSeconds());
-                content.setViewCount(item.viewCount());
-                content.setLikeCount(item.likeCount());
-                content.setCommentCount(item.commentCount());
+                SourceContent content =
+                        createSourceContent(
+                                source,
+                                item
+                        );
 
                 SourceContent saved =
-                        sourceContentRepository.save(content);
+                        sourceContentRepository.save(
+                                content
+                        );
 
                 savedContent.add(saved);
 
-                existingExternalIds.add(item.externalId());
+                existingExternalIds.add(
+                        item.externalId()
+                );
 
                 eventPublisher.publishEvent(
                         new SourceContentDiscoveredEvent(
@@ -98,16 +103,130 @@ public class DiscoveryService {
                         )
                 );
 
-                if (savedContent.size() >= context.limit()) {
+                if (savedContent.size()
+                        >= context.limit()) {
                     break;
                 }
             }
 
-            if (savedContent.size() >= context.limit()) {
+            if (savedContent.size()
+                    >= context.limit()) {
                 break;
             }
         }
 
         return savedContent;
+    }
+
+    /**
+     * Ingest one exact YouTube video.
+     *
+     * The resulting SourceContent is published through the
+     * same discovery event used by normal discovery.
+     */
+    @Transactional
+    public SourceContent discoverYouTubeUrl(
+            String url,
+            String niche
+    ) {
+
+        Source source =
+                sourceRepository
+                        .findByTypeAndEnabledTrue(
+                                SourceType.YOUTUBE
+                        )
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Enabled YouTube source not found"
+                                )
+                        );
+
+        DiscoveredContent discovered =
+                youTubeContentSource.discoverByUrl(
+                        url
+                );
+
+        SourceContent existing =
+                sourceContentRepository
+                        .findBySourceId(source.getId())
+                        .stream()
+                        .filter(content ->
+                                content.getExternalId()
+                                        .equals(
+                                                discovered.externalId()
+                                        )
+                        )
+                        .findFirst()
+                        .orElse(null);
+
+        if (existing != null) {
+            return existing;
+        }
+
+        SourceContent content =
+                createSourceContent(
+                        source,
+                        discovered
+                );
+
+        SourceContent saved =
+                sourceContentRepository.save(
+                        content
+                );
+
+        eventPublisher.publishEvent(
+                new SourceContentDiscoveredEvent(
+                        saved.getId(),
+                        niche
+                )
+        );
+
+        return saved;
+    }
+
+    private SourceContent createSourceContent(
+            Source source,
+            DiscoveredContent item
+    ) {
+
+        SourceContent content =
+                new SourceContent();
+
+        content.setSource(source);
+        content.setExternalId(
+                item.externalId()
+        );
+        content.setTitle(
+                item.title()
+        );
+        content.setDescription(
+                item.description()
+        );
+        content.setUrl(
+                item.url()
+        );
+        content.setThumbnailUrl(
+                item.thumbnailUrl()
+        );
+        content.setAuthorName(
+                item.authorName()
+        );
+        content.setPublishedAt(
+                item.publishedAt()
+        );
+        content.setDurationSeconds(
+                item.durationSeconds()
+        );
+        content.setViewCount(
+                item.viewCount()
+        );
+        content.setLikeCount(
+                item.likeCount()
+        );
+        content.setCommentCount(
+                item.commentCount()
+        );
+
+        return content;
     }
 }

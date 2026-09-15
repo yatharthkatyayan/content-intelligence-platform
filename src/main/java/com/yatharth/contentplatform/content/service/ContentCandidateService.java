@@ -20,6 +20,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ContentCandidateService {
 
+    private static final double SHORTLIST_THRESHOLD = 70.0;
+
     private final ContentCandidateRepository candidateRepository;
     private final SourceContentRepository sourceContentRepository;
     private final OpportunityScoringService scoringService;
@@ -52,6 +54,49 @@ public class ContentCandidateService {
         candidate.setSourceContent(content);
         candidate.setStatus(CandidateStatus.ANALYZING);
 
+        applyScore(
+                candidate,
+                content,
+                niche
+        );
+
+        return candidateRepository.save(candidate);
+    }
+
+    @Transactional
+    public ContentCandidate reanalyze(
+            Long candidateId,
+            String niche
+    ) {
+
+        ContentCandidate candidate =
+                candidateRepository.findById(candidateId)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Candidate not found: " + candidateId
+                                )
+                        );
+
+        SourceContent content =
+                candidate.getSourceContent();
+
+        candidate.setStatus(CandidateStatus.ANALYZING);
+
+        applyScore(
+                candidate,
+                content,
+                niche
+        );
+
+        return candidateRepository.save(candidate);
+    }
+
+    private void applyScore(
+            ContentCandidate candidate,
+            SourceContent content,
+            String niche
+    ) {
+
         OpportunityScoringService.ScoreResult result =
                 scoringService.calculate(
                         content,
@@ -76,12 +121,10 @@ public class ContentCandidateService {
         candidate.setAnalyzedAt(Instant.now());
 
         candidate.setStatus(
-                result.opportunityScore() >= 70
+                result.opportunityScore() >= SHORTLIST_THRESHOLD
                         ? CandidateStatus.SHORTLISTED
                         : CandidateStatus.ANALYZED
         );
-
-        return candidateRepository.save(candidate);
     }
 
     @Transactional(readOnly = true)
@@ -105,7 +148,8 @@ public class ContentCandidateService {
         List<SourceContent> sourceContents =
                 sourceContentRepository.findAllByOrderByDiscoveredAtDesc();
 
-        List<ContentCandidate> analyzedCandidates = new ArrayList<>();
+        List<ContentCandidate> analyzedCandidates =
+                new ArrayList<>();
 
         for (SourceContent content : sourceContents) {
 
@@ -113,19 +157,20 @@ public class ContentCandidateService {
                 break;
             }
 
-            if (candidateRepository.existsBySourceContentId(content.getId())) {
+            if (candidateRepository.existsBySourceContentId(
+                    content.getId())) {
                 continue;
             }
 
-            ContentCandidate candidate = analyze(
-                    content.getId(),
-                    niche
-            );
+            ContentCandidate candidate =
+                    analyze(
+                            content.getId(),
+                            niche
+                    );
 
             analyzedCandidates.add(candidate);
         }
 
         return analyzedCandidates;
     }
-
 }

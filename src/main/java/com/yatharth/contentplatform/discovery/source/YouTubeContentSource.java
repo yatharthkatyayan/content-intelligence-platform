@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
+import java.net.URI;
 import java.time.Instant;
 import java.util.*;
 import java.util.function.Function;
@@ -50,7 +51,6 @@ public class YouTubeContentSource implements ContentSource {
 
             int remaining = context.limit() - collectedItems.size();
 
-            // Lambda requires this variable to be effectively final.
             String currentPageToken = nextPageToken;
 
             YouTubeSearchResponse searchResponse =
@@ -137,10 +137,6 @@ public class YouTubeContentSource implements ContentSource {
             return Collections.emptyList();
         }
 
-        /*
-         * Only request video details for the number of items
-         * we actually need.
-         */
         List<YouTubeSearchItem> itemsToProcess =
                 collectedItems.stream()
                         .limit(context.limit())
@@ -188,6 +184,92 @@ public class YouTubeContentSource implements ContentSource {
                 .toList();
     }
 
+    /**
+     * Fetch metadata for one specific YouTube video.
+     *
+     * This is used when an operator wants to ingest an exact
+     * YouTube video instead of relying on search discovery.
+     */
+    public DiscoveredContent discoverByUrl(String url) {
+
+        String videoId = extractVideoId(url);
+
+        YouTubeVideoResponse videoResponse =
+                restClient.get()
+                        .uri(uriBuilder -> uriBuilder
+                                .path("/videos")
+                                .queryParam(
+                                        "part",
+                                        "snippet,statistics,contentDetails"
+                                )
+                                .queryParam("id", videoId)
+                                .queryParam("key", apiKey)
+                                .build())
+                        .retrieve()
+                        .body(YouTubeVideoResponse.class);
+
+        if (videoResponse == null ||
+                videoResponse.items() == null ||
+                videoResponse.items().isEmpty()) {
+
+            throw new IllegalArgumentException(
+                    "YouTube video was not found or is not publicly accessible: "
+                            + videoId
+            );
+        }
+
+        YouTubeVideoItem video =
+                videoResponse.items().getFirst();
+
+        if (video.snippet() == null) {
+            throw new IllegalArgumentException(
+                    "YouTube video metadata is unavailable: "
+                            + videoId
+            );
+        }
+
+        return mapVideoToDiscoveredContent(video);
+    }
+
+    private DiscoveredContent mapVideoToDiscoveredContent(
+            YouTubeVideoItem video
+    ) {
+        YouTubeVideoItem.Snippet snippet =
+                video.snippet();
+
+        Long viewCount = null;
+        Long likeCount = null;
+        Long commentCount = null;
+
+        if (video.statistics() != null) {
+            viewCount = video.statistics().viewCount();
+            likeCount = video.statistics().likeCount();
+            commentCount = video.statistics().commentCount();
+        }
+
+        String thumbnailUrl =
+                getThumbnailUrl(snippet);
+
+        return new DiscoveredContent(
+                video.id(),
+                snippet.title(),
+                snippet.description(),
+                "https://www.youtube.com/watch?v="
+                        + video.id(),
+                thumbnailUrl,
+                snippet.channelTitle(),
+                Instant.parse(snippet.publishedAt()),
+                video.contentDetails() != null
+                        ? YouTubeDurationParser.parse(
+                        video.contentDetails().duration()
+                )
+                        : null,
+                viewCount,
+                likeCount,
+                commentCount
+        );
+    }
+
     private DiscoveredContent mapToDiscoveredContent(
             YouTubeSearchItem item,
             YouTubeVideoItem video
@@ -225,6 +307,28 @@ public class YouTubeContentSource implements ContentSource {
     }
 
     private String getThumbnailUrl(
+            YouTubeVideoItem.Snippet snippet
+    ) {
+        if (snippet.thumbnails() == null) {
+            return null;
+        }
+
+        if (snippet.thumbnails().high() != null) {
+            return snippet.thumbnails().high().url();
+        }
+
+        if (snippet.thumbnails().medium() != null) {
+            return snippet.thumbnails().medium().url();
+        }
+
+        if (snippet.thumbnails().defaultThumbnail() != null) {
+            return snippet.thumbnails().defaultThumbnail().url();
+        }
+
+        return null;
+    }
+
+    private String getThumbnailUrl(
             YouTubeSearchItem.Snippet snippet
     ) {
         if (snippet.thumbnails() == null) {
@@ -244,5 +348,60 @@ public class YouTubeContentSource implements ContentSource {
         }
 
         return null;
+    }
+
+    private String extractVideoId(String url) {
+
+        try {
+            URI uri = URI.create(url);
+
+            String host =
+                    uri.getHost() == null
+                            ? ""
+                            : uri.getHost().toLowerCase();
+
+            if (host.equals("youtube.com") ||
+                    host.equals("www.youtube.com")) {
+
+                String query = uri.getQuery();
+
+                if (query != null) {
+                    for (String parameter : query.split("&")) {
+
+                        String[] parts =
+                                parameter.split("=", 2);
+
+                        if (parts.length == 2 &&
+                                parts[0].equals("v") &&
+                                !parts[1].isBlank()) {
+
+                            return parts[1];
+                        }
+                    }
+                }
+            }
+
+            if (host.equals("youtu.be") ||
+                    host.equals("www.youtu.be")) {
+
+                String path =
+                        uri.getPath();
+
+                if (path != null &&
+                        path.length() > 1) {
+
+                    return path.substring(1);
+                }
+            }
+
+        } catch (Exception ignored) {
+            // Convert invalid URLs into a consistent validation error below.
+        }
+
+        throw new IllegalArgumentException(
+                "Invalid YouTube URL. Supported formats are "
+                        + "https://www.youtube.com/watch?v=VIDEO_ID "
+                        + "and https://youtu.be/VIDEO_ID"
+        );
     }
 }

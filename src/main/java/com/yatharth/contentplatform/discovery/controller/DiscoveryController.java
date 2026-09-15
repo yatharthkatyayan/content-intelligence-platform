@@ -3,6 +3,7 @@ package com.yatharth.contentplatform.discovery.controller;
 import com.yatharth.contentplatform.discovery.DiscoveredContent;
 import com.yatharth.contentplatform.discovery.DiscoveryContext;
 import com.yatharth.contentplatform.discovery.DiscoveryService;
+import com.yatharth.contentplatform.discovery.dto.DirectYouTubeDiscoveryRequest;
 import com.yatharth.contentplatform.discovery.dto.DiscoveryRequest;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import jakarta.validation.Valid;
@@ -23,19 +24,38 @@ public class DiscoveryController {
 
     @PostMapping
     public ResponseEntity<List<SourceContent>> discover(
-            @Valid @RequestBody DiscoveryRequest request) {
+            @Valid @RequestBody DiscoveryRequest request
+    ) {
 
-        DiscoveryContext context = new DiscoveryContext(
-                request.niche(),
-                request.language(),
-                request.targetCountries(),
-                Instant.now().minusSeconds(24 * 60 * 60),
-                request.limit(),
-                Set.of()
-        );
+        DiscoveryContext context =
+                new DiscoveryContext(
+                        request.niche(),
+                        request.language(),
+                        request.targetCountries(),
+                        Instant.now().minusSeconds(
+                                24 * 60 * 60
+                        ),
+                        request.limit(),
+                        Set.of()
+                );
 
         return ResponseEntity.ok(
-                discoveryService.discover(context)
+                discoveryService.discover(
+                        context
+                )
+        );
+    }
+
+    @PostMapping("/youtube")
+    public ResponseEntity<SourceContent> discoverYouTube(
+            @Valid @RequestBody DirectYouTubeDiscoveryRequest request
+    ) {
+
+        return ResponseEntity.ok(
+                discoveryService.discoverYouTubeUrl(
+                        request.url(),
+                        request.niche()
+                )
         );
     }
 }
