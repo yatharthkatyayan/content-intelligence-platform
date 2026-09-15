@@ -5,16 +5,17 @@ import com.yatharth.contentplatform.content.entity.ContentCandidate;
 import com.yatharth.contentplatform.content.idea.dto.GenerateIdeaRequest;
 import com.yatharth.contentplatform.content.idea.entity.ContentIdea;
 import com.yatharth.contentplatform.content.idea.entity.IdeaStatus;
-import com.yatharth.contentplatform.content.idea.generation.GeneratedIdea;
 import com.yatharth.contentplatform.content.idea.generation.IdeaGenerationEngine;
+import com.yatharth.contentplatform.content.idea.generation.IdeaGenerationResult;
 import com.yatharth.contentplatform.content.idea.repository.ContentIdeaRepository;
 import com.yatharth.contentplatform.content.repository.ContentCandidateRepository;
-import com.yatharth.contentplatform.exception.DuplicateResourceException;
 import com.yatharth.contentplatform.exception.InvalidOperationException;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -25,14 +26,15 @@ public class ContentIdeaService {
     private final IdeaGenerationEngine ideaGenerationEngine;
 
     @Transactional
-    public ContentIdea generateIdea(GenerateIdeaRequest request) {
+    public List<ContentIdea> generateIdeas(GenerateIdeaRequest request) {
 
         ContentCandidate candidate =
                 candidateRepository.findById(request.candidateId())
                         .orElseThrow(() ->
-         new ResourceNotFoundException(
-                "Candidate not found: " + request.candidateId()
-        )
+                                new ResourceNotFoundException(
+                                        "Candidate not found: "
+                                                + request.candidateId()
+                                )
                         );
 
         if (candidate.getStatus() != CandidateStatus.SHORTLISTED) {
@@ -41,39 +43,42 @@ public class ContentIdeaService {
             );
         }
 
-        if (ideaRepository.existsByCandidateId(candidate.getId())) {
-            throw new DuplicateResourceException(
-                    "Idea already exists for candidate " + candidate.getId()
-            );
-        }
-
-        GeneratedIdea generated =
+        IdeaGenerationResult result =
                 ideaGenerationEngine.generate(
                         candidate,
                         request.niche()
                 );
 
-        ContentIdea idea = new ContentIdea();
+        List<ContentIdea> ideas = result.ideas()
+                .stream()
+                .map(generated -> {
 
-        idea.setCandidate(candidate);
-        idea.setTitle(generated.title());
-        idea.setHook(generated.hook());
-        idea.setAngle(generated.angle());
-        idea.setDescription(generated.description());
-        idea.setStatus(IdeaStatus.GENERATED);
+                    ContentIdea idea = new ContentIdea();
 
-        idea.setOriginalityScore(
-                generated.originalityScore()
-        );
+                    idea.setCandidate(candidate);
+                    idea.setTitle(generated.title());
+                    idea.setHook(generated.hook());
+                    idea.setAngle(generated.angle());
+                    idea.setDescription(generated.description());
 
-        idea.setAudienceFitScore(
-                generated.audienceFitScore()
-        );
+                    idea.setStatus(IdeaStatus.GENERATED);
 
-        idea.setTransformationScore(
-                generated.transformationScore()
-        );
+                    idea.setOriginalityScore(
+                            generated.originalityScore()
+                    );
 
-        return ideaRepository.save(idea);
+                    idea.setAudienceFitScore(
+                            generated.audienceFitScore()
+                    );
+
+                    idea.setTransformationScore(
+                            generated.transformationScore()
+                    );
+
+                    return idea;
+                })
+                .toList();
+
+        return ideaRepository.saveAll(ideas);
     }
 }

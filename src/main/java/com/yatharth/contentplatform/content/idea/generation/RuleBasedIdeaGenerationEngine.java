@@ -3,44 +3,62 @@ package com.yatharth.contentplatform.content.idea.generation;
 import com.yatharth.contentplatform.content.entity.ContentCandidate;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class RuleBasedIdeaGenerationEngine
         implements IdeaGenerationEngine {
 
     @Override
-    public GeneratedIdea generate(
+    public IdeaGenerationResult generate(
             ContentCandidate candidate,
             String niche
     ) {
 
         var sourceContent = candidate.getSourceContent();
 
-        String title =
-                "What " + sourceContent.getTitle() + " Really Means";
+        String title = sourceContent.getTitle();
 
-        String hook =
-                "Everyone is talking about "
-                        + sourceContent.getTitle()
-                        + ", but here's what actually matters.";
-
-        String angle =
+        GeneratedIdea idea1 = new GeneratedIdea(
+                "What " + title + " Really Means",
+                "Everyone is talking about " + title
+                        + ", but here's what actually matters.",
                 "Explain the underlying technology and its practical "
-                        + "impact for "
-                        + niche;
-
-        String description =
-                "Create an original commentary-driven video that "
-                        + "explains the topic in a new context rather "
-                        + "than reproducing the source content.";
-
-        return new GeneratedIdea(
-                title,
-                hook,
-                angle,
-                description,
+                        + "impact for " + niche,
+                "Create an original commentary-driven explanation "
+                        + "of the topic.",
                 75.0,
                 candidate.getAudienceFitScore(),
                 candidate.getTransformationPotentialScore()
+        );
+
+        GeneratedIdea idea2 = new GeneratedIdea(
+                "The Problem Behind " + title,
+                "There's a bigger problem hiding behind this AI story.",
+                "Focus on the problem, trade-offs, and limitations "
+                        + "behind the technology.",
+                "Create a critical analysis rather than summarizing "
+                        + "the original source.",
+                80.0,
+                candidate.getAudienceFitScore(),
+                85.0
+        );
+
+        GeneratedIdea idea3 = new GeneratedIdea(
+                "What This Means for Developers",
+                "If you're a developer, this trend could change "
+                        + "how you work.",
+                "Translate the technology into practical consequences "
+                        + "for software developers.",
+                "Create a developer-focused interpretation with "
+                        + "examples and practical context.",
+                85.0,
+                90.0,
+                90.0
+        );
+
+        return new IdeaGenerationResult(
+                List.of(idea1, idea2, idea3)
         );
     }
 }

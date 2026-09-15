@@ -3,12 +3,14 @@ package com.yatharth.contentplatform.content.idea.repository;
 import com.yatharth.contentplatform.content.idea.entity.ContentIdea;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Optional;
+import java.util.List;
 
 public interface ContentIdeaRepository
         extends JpaRepository<ContentIdea, Long> {
 
-    boolean existsByCandidateId(Long candidateId);
+    List<ContentIdea> findByCandidateId(Long candidateId);
 
-    Optional<ContentIdea> findByCandidateId(Long candidateId);
+    List<ContentIdea> findByCandidateIdOrderByOriginalityScoreDesc(
+            Long candidateId
+    );
 }

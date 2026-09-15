@@ -19,11 +19,10 @@ public class ContentIdea {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(
             name = "candidate_id",
-            nullable = false,
-            unique = true
+            nullable = false
     )
     private ContentCandidate candidate;
 

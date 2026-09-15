@@ -4,7 +4,7 @@ import com.yatharth.contentplatform.content.entity.ContentCandidate;
 
 public interface IdeaGenerationEngine {
 
-    GeneratedIdea generate(
+    IdeaGenerationResult generate(
             ContentCandidate candidate,
             String niche
     );

@@ -1,0 +1,2 @@
+ALTER TABLE content_ideas
+DROP CONSTRAINT uk_content_ideas_candidate;

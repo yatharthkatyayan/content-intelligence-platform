@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/ideas")
 @RequiredArgsConstructor
@@ -17,14 +19,16 @@ public class ContentIdeaController {
     private final ContentIdeaService ideaService;
 
     @PostMapping("/generate")
-    public ResponseEntity<IdeaResponse> generateIdea(
+    public ResponseEntity<List<IdeaResponse>> generateIdeas(
             @Valid @RequestBody GenerateIdeaRequest request) {
 
-        ContentIdea idea =
-                ideaService.generateIdea(request);
+        List<ContentIdea> ideas =
+                ideaService.generateIdeas(request);
 
         return ResponseEntity.ok(
-                IdeaResponse.from(idea)
+                ideas.stream()
+                        .map(IdeaResponse::from)
+                        .toList()
         );
     }
 }
