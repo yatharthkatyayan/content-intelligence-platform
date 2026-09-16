@@ -2,9 +2,11 @@ package com.yatharth.contentplatform.source.transcript;
 
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.entity.SourceType;
-import io.github.thoroldvix.api.YoutubeTranscriptApi;
+import io.github.thoroldvix.api.Transcript;
 import io.github.thoroldvix.api.TranscriptContent;
 import io.github.thoroldvix.api.TranscriptApiFactory;
+import io.github.thoroldvix.api.TranscriptList;
+import io.github.thoroldvix.api.YoutubeTranscriptApi;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -22,7 +24,8 @@ public class YouTubeTranscriptProvider implements TranscriptProvider {
     @Override
     public boolean supports(SourceContent sourceContent) {
         return sourceContent.getSource() != null
-                && sourceContent.getSource().getType() == SourceType.YOUTUBE;
+                && sourceContent.getSource().getType()
+                == SourceType.YOUTUBE;
     }
 
     @Override
@@ -32,18 +35,24 @@ public class YouTubeTranscriptProvider implements TranscriptProvider {
         String videoId = sourceContent.getExternalId();
 
         try {
-            TranscriptContent transcript =
-                    youtubeTranscriptApi.getTranscript(
-                            videoId,
-                            "en"
-                    );
+            TranscriptList transcriptList =
+                    youtubeTranscriptApi.listTranscripts(videoId);
 
-            return transcript.getContent()
+            Transcript transcript =
+                    findPreferredTranscript(transcriptList);
+
+            TranscriptContent transcriptContent =
+                    transcript.fetch();
+
+            return transcriptContent.getContent()
                     .stream()
                     .map(item -> new TranscriptSegment(
                             item.getText(),
                             (int) item.getStart(),
-                            (int) (item.getStart() + item.getDur())
+                            (int) (
+                                    item.getStart()
+                                            + item.getDur()
+                            )
                     ))
                     .toList();
 
@@ -54,5 +63,27 @@ public class YouTubeTranscriptProvider implements TranscriptProvider {
                     exception
             );
         }
+    }
+
+    private Transcript findPreferredTranscript(
+            TranscriptList transcriptList
+    ) {
+
+        // Prefer English, whether manually created
+        // or automatically generated.
+        try {
+            return transcriptList.findTranscript("en");
+        } catch (Exception ignored) {
+            // Continue with available transcript fallback.
+        }
+
+        // Fall back to the first available transcript.
+        for (Transcript transcript : transcriptList) {
+            return transcript;
+        }
+
+        throw new IllegalStateException(
+                "No transcripts are available for the YouTube video"
+        );
     }
 }

@@ -46,6 +46,19 @@ public class DiscoveryController {
         );
     }
 
+    @PostMapping("/channels/{channelId}")
+    public ResponseEntity<List<SourceContent>> discoverForChannel(
+            @PathVariable Long channelId,
+            @RequestParam(required = false) Integer limit
+    ) {
+        return ResponseEntity.ok(
+                discoveryService.discoverForChannel(
+                        channelId,
+                        limit
+                )
+        );
+    }
+
     @PostMapping("/youtube")
     public ResponseEntity<SourceContent> discoverYouTube(
             @Valid @RequestBody DirectYouTubeDiscoveryRequest request

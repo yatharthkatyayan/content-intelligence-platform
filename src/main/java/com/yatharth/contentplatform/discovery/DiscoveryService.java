@@ -1,5 +1,7 @@
 package com.yatharth.contentplatform.discovery;
 
+import com.yatharth.contentplatform.channel.entity.Channel;
+import com.yatharth.contentplatform.channel.repository.ChannelRepository;
 import com.yatharth.contentplatform.discovery.source.YouTubeContentSource;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.entity.Source;
@@ -12,6 +14,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -26,6 +29,7 @@ public class DiscoveryService {
     private final SourceRepository sourceRepository;
     private final SourceContentRepository sourceContentRepository;
     private final ApplicationEventPublisher eventPublisher;
+    private final ChannelRepository channelRepository;
 
     @Transactional
     public List<SourceContent> discover(
@@ -117,6 +121,49 @@ public class DiscoveryService {
 
         return savedContent;
     }
+
+    @Transactional
+    public List<SourceContent> discoverForChannel(
+            Long channelId,
+            Integer limit
+    ) {
+        Channel channel =
+                channelRepository.findById(channelId)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Channel not found: " + channelId
+                                )
+                        );
+
+        if (!Boolean.TRUE.equals(channel.getEnabled())) {
+            throw new IllegalStateException(
+                    "Channel is disabled: " + channelId
+            );
+        }
+
+        int discoveryLimit =
+                limit != null
+                        ? limit
+                        : channel.getDailyVideoTarget();
+
+        Set<String> targetCountries =
+                channel.getTargetCountries() == null
+                        ? Set.of()
+                        : Set.copyOf(channel.getTargetCountries());
+
+        DiscoveryContext context =
+                new DiscoveryContext(
+                        channel.getNiche(),
+                        channel.getLanguage(),
+                        targetCountries,
+                        Instant.now().minusSeconds(24 * 60 * 60),
+                        discoveryLimit,
+                        Set.of()
+                );
+
+        return discover(context);
+    }
+
 
     /**
      * Ingest one exact YouTube video.

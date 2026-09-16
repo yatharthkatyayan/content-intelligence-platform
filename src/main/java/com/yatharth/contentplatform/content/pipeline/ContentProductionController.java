@@ -22,4 +22,22 @@ public class ContentProductionController {
                 "Content production completed for idea: " + ideaId
         );
     }
+
+    @PostMapping("/ideas/{ideaId}/retry")
+    public ResponseEntity<Void> retryProduction(
+            @PathVariable Long ideaId
+    ) {
+        contentProductionPipeline.process(ideaId);
+        return ResponseEntity.accepted().build();
+    }
+
+    @PostMapping("/ideas/{ideaId}/process")
+    public ResponseEntity<Void> processIdea(
+            @PathVariable Long ideaId
+    ) {
+        contentProductionPipeline.process(ideaId);
+        return ResponseEntity.accepted().build();
+    }
+
+
 }

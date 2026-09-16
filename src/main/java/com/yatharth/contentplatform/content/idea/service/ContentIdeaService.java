@@ -27,7 +27,7 @@ public class ContentIdeaService {
     private final ContentCandidateRepository candidateRepository;
     private final ContentIdeaRepository ideaRepository;
     private final IdeaGenerationEngine ideaGenerationEngine;
-
+    private final AutomaticIdeaSelectionService automaticIdeaSelectionService;
     private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
@@ -45,7 +45,6 @@ public class ContentIdeaService {
             Long candidateId,
             String niche
     ) {
-
         ContentCandidate candidate =
                 candidateRepository.findById(candidateId)
                         .orElseThrow(() ->
@@ -67,37 +66,44 @@ public class ContentIdeaService {
                         niche
                 );
 
-        List<ContentIdea> ideas = result.ideas()
-                .stream()
-                .map(generated -> {
+        List<ContentIdea> ideas =
+                result.ideas()
+                        .stream()
+                        .map(generated -> {
+                            ContentIdea idea =
+                                    new ContentIdea();
 
-                    ContentIdea idea = new ContentIdea();
+                            idea.setCandidate(candidate);
+                            idea.setTitle(generated.title());
+                            idea.setHook(generated.hook());
+                            idea.setAngle(generated.angle());
+                            idea.setDescription(
+                                    generated.description()
+                            );
+                            idea.setStatus(
+                                    IdeaStatus.GENERATED
+                            );
+                            idea.setOriginalityScore(
+                                    generated.originalityScore()
+                            );
+                            idea.setAudienceFitScore(
+                                    generated.audienceFitScore()
+                            );
+                            idea.setTransformationScore(
+                                    generated.transformationScore()
+                            );
 
-                    idea.setCandidate(candidate);
-                    idea.setTitle(generated.title());
-                    idea.setHook(generated.hook());
-                    idea.setAngle(generated.angle());
-                    idea.setDescription(generated.description());
+                            return idea;
+                        })
+                        .toList();
 
-                    idea.setStatus(IdeaStatus.GENERATED);
+        List<ContentIdea> savedIdeas =
+                ideaRepository.saveAll(ideas);
 
-                    idea.setOriginalityScore(
-                            generated.originalityScore()
-                    );
+        automaticIdeaSelectionService
+                .selectBestIdea(candidateId);
 
-                    idea.setAudienceFitScore(
-                            generated.audienceFitScore()
-                    );
-
-                    idea.setTransformationScore(
-                            generated.transformationScore()
-                    );
-
-                    return idea;
-                })
-                .toList();
-
-        return ideaRepository.saveAll(ideas);
+        return savedIdeas;
     }
 
     @Transactional

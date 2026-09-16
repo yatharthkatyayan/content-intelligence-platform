@@ -1,11 +1,13 @@
 package com.yatharth.contentplatform.content.idea.service;
 
+import com.yatharth.contentplatform.content.idea.ContentIdeaSelectedEvent;
 import com.yatharth.contentplatform.content.idea.entity.ContentIdea;
 import com.yatharth.contentplatform.content.idea.entity.IdeaStatus;
 import com.yatharth.contentplatform.content.idea.repository.ContentIdeaRepository;
 import com.yatharth.contentplatform.exception.InvalidOperationException;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,7 +19,7 @@ import java.util.List;
 public class AutomaticIdeaSelectionService {
 
     private final ContentIdeaRepository ideaRepository;
-    private final ContentIdeaService contentIdeaService;
+    private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
     public ContentIdea selectBestIdea(Long candidateId) {
@@ -38,24 +40,33 @@ public class AutomaticIdeaSelectionService {
         ContentIdea bestIdea =
                 ideas.stream()
                         .filter(idea ->
-                                idea.getStatus() == IdeaStatus.GENERATED)
+                                idea.getStatus() == IdeaStatus.GENERATED
+                        )
                         .max(
-                                Comparator
-                                        .comparingDouble(
-                                                this::calculateIdeaScore
-                                        )
+                                Comparator.comparingDouble(
+                                        this::calculateIdeaScore
+                                )
                         )
                         .orElseThrow(() ->
                                 new InvalidOperationException(
-                                        "No generated idea is available " +
-                                                "for candidate: " +
-                                                candidateId
+                                        "No generated idea is available "
+                                                + "for candidate: "
+                                                + candidateId
                                 )
                         );
 
-        contentIdeaService.selectIdea(bestIdea.getId());
+        bestIdea.setStatus(IdeaStatus.SELECTED);
 
-        return bestIdea;
+        ContentIdea savedIdea =
+                ideaRepository.save(bestIdea);
+
+        eventPublisher.publishEvent(
+                new ContentIdeaSelectedEvent(
+                        savedIdea.getId()
+                )
+        );
+
+        return savedIdea;
     }
 
     private double calculateIdeaScore(ContentIdea idea) {

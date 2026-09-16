@@ -43,15 +43,43 @@ class AssembleResponse(BaseModel):
     durationSeconds: int
 
 
-def run_command(command: list[str]) -> subprocess.CompletedProcess:
+def run_command(
+    command: list[str],
+    label: str
+) -> subprocess.CompletedProcess:
+
+    print(
+        f"[MEDIA] START: {label}",
+        flush=True
+    )
+
+    print(
+        f"[MEDIA] COMMAND: {' '.join(command)}",
+        flush=True
+    )
+
     try:
-        return subprocess.run(
+        result = subprocess.run(
             command,
             check=True,
             capture_output=True,
             text=True
         )
+
+        print(
+            f"[MEDIA] COMPLETE: {label}",
+            flush=True
+        )
+
+        return result
+
     except subprocess.CalledProcessError as exception:
+
+        print(
+            f"[MEDIA] FAILED: {label}",
+            flush=True
+        )
+
         raise HTTPException(
             status_code=500,
             detail={
@@ -96,16 +124,20 @@ def validate_output_name(output_name: str) -> None:
 
 
 def get_duration(file_path: Path) -> int:
-    result = run_command([
-        "ffprobe",
-        "-v",
-        "error",
-        "-show_entries",
-        "format=duration",
-        "-of",
-        "default=noprint_wrappers=1:nokey=1",
-        str(file_path)
-    ])
+
+    result = run_command(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(file_path)
+        ],
+        "READ VIDEO DURATION"
+    )
 
     try:
         return round(float(result.stdout.strip()))
@@ -123,7 +155,10 @@ def health():
     }
 
 
-@app.post("/api/v1/media/assemble", response_model=AssembleResponse)
+@app.post(
+    "/api/v1/media/assemble",
+    response_model=AssembleResponse
+)
 def assemble(request: AssembleRequest):
 
     validate_source_url(request.sourceUrl)
@@ -139,19 +174,23 @@ def assemble(request: AssembleRequest):
     )
 
     try:
+
         source_file = work_dir / "source.mp4"
 
-        run_command([
-            "yt-dlp",
-            "--no-playlist",
-            "-f",
-            "bv*+ba/b",
-            "--merge-output-format",
-            "mp4",
-            "-o",
-            str(source_file),
-            request.sourceUrl
-        ])
+        run_command(
+            [
+                "yt-dlp",
+                "--no-playlist",
+                "-f",
+                "bv*+ba/b",
+                "--merge-output-format",
+                "mp4",
+                "-o",
+                str(source_file),
+                request.sourceUrl
+            ],
+            "DOWNLOAD SOURCE"
+        )
 
         if not source_file.exists():
             raise HTTPException(
@@ -162,6 +201,7 @@ def assemble(request: AssembleRequest):
         clip_paths = []
 
         for index, segment in enumerate(request.segments):
+
             if segment.endTimeSeconds <= segment.startTimeSeconds:
                 raise HTTPException(
                     status_code=400,
@@ -175,33 +215,40 @@ def assemble(request: AssembleRequest):
                 - segment.startTimeSeconds
             )
 
-            run_command([
-                "ffmpeg",
-                "-y",
-                "-ss",
-                str(segment.startTimeSeconds),
-                "-i",
-                str(source_file),
-                "-t",
-                str(duration),
-                "-map",
-                "0:v:0",
-                "-map",
-                "0:a?",
-                "-c:v",
-                "libx264",
-                "-c:a",
-                "aac",
-                "-movflags",
-                "+faststart",
-                str(clip_path)
-            ])
+            run_command(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-ss",
+                    str(segment.startTimeSeconds),
+                    "-i",
+                    str(source_file),
+                    "-t",
+                    str(duration),
+                    "-map",
+                    "0:v:0",
+                    "-map",
+                    "0:a?",
+                    "-c:v",
+                    "libx264",
+                    "-c:a",
+                    "aac",
+                    "-movflags",
+                    "+faststart",
+                    str(clip_path)
+                ],
+                f"CREATE CLIP {index}"
+            )
 
             clip_paths.append(clip_path)
 
         concat_file = work_dir / "concat.txt"
 
-        with concat_file.open("w", encoding="utf-8") as file:
+        with concat_file.open(
+            "w",
+            encoding="utf-8"
+        ) as file:
+
             for clip_path in clip_paths:
                 file.write(
                     f"file '{clip_path.as_posix()}'\n"
@@ -209,25 +256,30 @@ def assemble(request: AssembleRequest):
 
         output_file = VIDEO_DIR / request.outputName
 
-        run_command([
-            "ffmpeg",
-            "-y",
-            "-f",
-            "concat",
-            "-safe",
-            "0",
-            "-i",
-            str(concat_file),
-            "-c:v",
-            "libx264",
-            "-c:a",
-            "aac",
-            "-movflags",
-            "+faststart",
-            str(output_file)
-        ])
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(concat_file),
+                "-c:v",
+                "libx264",
+                "-c:a",
+                "aac",
+                "-movflags",
+                "+faststart",
+                str(output_file)
+            ],
+            "FINAL VIDEO ASSEMBLY"
+        )
 
-        duration_seconds = get_duration(output_file)
+        duration_seconds = get_duration(
+            output_file
+        )
 
         return AssembleResponse(
             filePath=f"generated/videos/{request.outputName}",
@@ -235,6 +287,7 @@ def assemble(request: AssembleRequest):
         )
 
     finally:
+
         shutil.rmtree(
             work_dir,
             ignore_errors=True
