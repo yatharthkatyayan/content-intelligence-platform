@@ -32,3 +32,10 @@ docker-compose.override.yml
 
 /generated/media/
 /generated/videos/
+
+
+# YouTube OAuth credentials
+src/main/resources/youtube/client_secret.json
+
+# YouTube OAuth tokens
+youtube-tokens/
