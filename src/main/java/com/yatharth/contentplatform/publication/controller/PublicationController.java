@@ -39,16 +39,11 @@ public class PublicationController {
 
     @PostMapping("/{publicationId}/upload")
     public PublicationResponse upload(
-            @PathVariable Long publicationId,
-            @RequestParam String title,
-            @RequestParam(defaultValue = "") String description
+            @PathVariable Long publicationId
     ) {
-
         Publication uploaded =
                 youTubePublicationService.uploadPublication(
-                        publicationId,
-                        title,
-                        description
+                        publicationId
                 );
 
         return PublicationResponse.from(uploaded);

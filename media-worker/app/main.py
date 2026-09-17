@@ -181,12 +181,25 @@ def assemble(request: AssembleRequest):
             [
                 "yt-dlp",
                 "--no-playlist",
+
+                # Enable YouTube's JavaScript challenge solver.
+                "--js-runtimes",
+                "deno",
+
+                # Allow yt-dlp to retrieve the EJS challenge scripts
+                # when required.
+                "--remote-components",
+                "ejs:npm",
+
                 "-f",
                 "bv*+ba/b",
+
                 "--merge-output-format",
                 "mp4",
+
                 "-o",
                 str(source_file),
+
                 request.sourceUrl
             ],
             "DOWNLOAD SOURCE"

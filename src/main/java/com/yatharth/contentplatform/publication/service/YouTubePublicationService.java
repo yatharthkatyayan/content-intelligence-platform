@@ -4,6 +4,8 @@ import com.google.api.client.http.InputStreamContent;
 import com.google.api.services.youtube.YouTube;
 import com.google.api.services.youtube.model.Video;
 import com.google.api.services.youtube.model.VideoSnippet;
+import com.yatharth.contentplatform.content.script.entity.Script;
+import com.yatharth.contentplatform.content.script.repository.ScriptRepository;
 import com.yatharth.contentplatform.content.video.entity.VideoStatus;
 import com.yatharth.contentplatform.publication.entity.Publication;
 import com.yatharth.contentplatform.publication.entity.PublicationStatus;
@@ -22,14 +24,11 @@ import java.util.List;
 public class YouTubePublicationService {
 
     private final PublicationRepository publicationRepository;
+    private final ScriptRepository scriptRepository;
     private final YouTubeOAuthService youTubeOAuthService;
 
     @Transactional
-    public Publication upload(
-            Long videoId,
-            String title,
-            String description
-    ) {
+    public Publication upload(Long videoId) {
 
         Publication publication =
                 publicationRepository.findByVideoId(videoId)
@@ -68,6 +67,25 @@ public class YouTubePublicationService {
                     "Video file not found: " + videoPath
             );
         }
+
+        Long ideaId =
+                publication.getVideo()
+                        .getIdea()
+                        .getId();
+
+        Script script =
+                scriptRepository
+                        .findFirstByIdeaIdOrderByCreatedAtDesc(ideaId)
+                        .orElseThrow(() ->
+                                new IllegalStateException(
+                                        "No script found for idea: "
+                                                + ideaId
+                                )
+                        );
+
+        String title = script.getTitle();
+
+        String description = buildDescription(script);
 
         publication.setStatus(PublicationStatus.UPLOADING);
         publication.setErrorMessage(null);
@@ -175,11 +193,7 @@ public class YouTubePublicationService {
     }
 
     @Transactional
-    public Publication uploadPublication(
-            Long publicationId,
-            String title,
-            String description
-    ) {
+    public Publication uploadPublication(Long publicationId) {
 
         Publication publication =
                 publicationRepository.findById(publicationId)
@@ -191,11 +205,38 @@ public class YouTubePublicationService {
                         );
 
         return upload(
-                publication.getVideo().getId(),
-                title,
-                description
+                publication.getVideo().getId()
         );
     }
 
+    private String buildDescription(Script script) {
 
+        StringBuilder description =
+                new StringBuilder();
+
+        if (script.getHook() != null
+                && !script.getHook().isBlank()) {
+
+            description
+                    .append(script.getHook())
+                    .append("\n\n");
+        }
+
+        if (script.getBody() != null
+                && !script.getBody().isBlank()) {
+
+            description
+                    .append(script.getBody())
+                    .append("\n\n");
+        }
+
+        if (script.getCallToAction() != null
+                && !script.getCallToAction().isBlank()) {
+
+            description
+                    .append(script.getCallToAction());
+        }
+
+        return description.toString().trim();
+    }
 }

@@ -4,9 +4,20 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ffmpeg \
         ca-certificates \
+        curl \
+        unzip \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install --no-cache-dir yt-dlp
+# Install Deno for yt-dlp YouTube JavaScript challenges.
+# yt-dlp currently recommends Deno as its JavaScript runtime.
+RUN curl -fsSL https://deno.land/install.sh | sh \
+    && ln -s /root/.deno/bin/deno /usr/local/bin/deno
+
+# Install yt-dlp together with its default dependencies,
+# including the yt-dlp-ejs challenge solver package.
+RUN python -m pip install --no-cache-dir --upgrade \
+    "yt-dlp[default]" \
+    yt-dlp-ejs
 
 WORKDIR /app
 

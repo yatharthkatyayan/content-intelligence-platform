@@ -29,8 +29,15 @@ public class SourceSegmentationService {
     @Transactional
     public List<SourceSegment> segment(Long sourceContentId) {
 
+        /*
+         * Lock the source-content row so that only one transaction
+         * can initialize its segments at a time.
+         *
+         * Different source contents can still be processed concurrently.
+         */
         SourceContent sourceContent =
-                sourceContentRepository.findById(sourceContentId)
+                sourceContentRepository
+                        .findByIdForUpdate(sourceContentId)
                         .orElseThrow(() ->
                                 new ResourceNotFoundException(
                                         "Source content not found with id: "
@@ -38,6 +45,12 @@ public class SourceSegmentationService {
                                 )
                         );
 
+        /*
+         * Re-check after acquiring the lock.
+         *
+         * This is important because another worker may have created
+         * the segments before this transaction obtained the lock.
+         */
         List<SourceSegment> existingSegments =
                 sourceSegmentRepository
                         .findBySourceContentIdOrderBySegmentIndexAsc(
@@ -84,8 +97,7 @@ public class SourceSegmentationService {
 
         if (!sourceContentRepository.existsById(sourceContentId)) {
             throw new ResourceNotFoundException(
-                    "Source content not found with id: "
-                            + sourceContentId
+                    "Source content not found: " + sourceContentId
             );
         }
 
@@ -99,20 +111,24 @@ public class SourceSegmentationService {
             SourceContent sourceContent,
             List<NormalizedTranscriptSegment> transcript
     ) {
+
         if (transcript.isEmpty()) {
             return List.of();
         }
 
-        List<SourceSegment> segments = new ArrayList<>();
+        List<SourceSegment> segments =
+                new ArrayList<>(transcript.size());
 
         for (int i = 0; i < transcript.size(); i++) {
 
             NormalizedTranscriptSegment transcriptSegment =
                     transcript.get(i);
 
-            SourceSegment segment = new SourceSegment();
+            SourceSegment segment =
+                    new SourceSegment();
 
             segment.setSourceContent(sourceContent);
+
             segment.setSegmentIndex(i);
 
             segment.setStartTimeSeconds(
