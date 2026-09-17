@@ -6,6 +6,8 @@ import com.google.api.client.extensions.jetty.auth.oauth2.LocalServerReceiver;
 import com.google.api.client.googleapis.auth.oauth2.GoogleAuthorizationCodeFlow;
 import com.google.api.client.googleapis.auth.oauth2.GoogleClientSecrets;
 import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
+import com.google.api.client.http.HttpRequest;
+import com.google.api.client.http.HttpRequestInitializer;
 import com.google.api.client.http.HttpTransport;
 import com.google.api.client.json.gson.GsonFactory;
 import com.google.api.client.util.store.FileDataStoreFactory;
@@ -38,6 +40,15 @@ public class YouTubeOAuthService {
 
     private static final Path TOKENS_DIRECTORY =
             Path.of("youtube-tokens");
+
+    private static final int CONNECT_TIMEOUT_MILLIS =
+            60_000;
+
+    private static final int READ_TIMEOUT_MILLIS =
+            30 * 60 * 1000;
+
+    private static final int WRITE_TIMEOUT_MILLIS =
+            30 * 60 * 1000;
 
     public YouTube getYouTubeClient() {
 
@@ -94,10 +105,28 @@ public class YouTubeOAuthService {
                             receiver
                     ).authorize("youtube-user");
 
+            HttpRequestInitializer requestInitializer =
+                    request -> {
+
+                        credential.initialize(request);
+
+                        request.setConnectTimeout(
+                                CONNECT_TIMEOUT_MILLIS
+                        );
+
+                        request.setReadTimeout(
+                                READ_TIMEOUT_MILLIS
+                        );
+
+                        request.setWriteTimeout(
+                                WRITE_TIMEOUT_MILLIS
+                        );
+                    };
+
             return new YouTube.Builder(
                     httpTransport,
                     JSON_FACTORY,
-                    credential
+                    requestInitializer
             )
                     .setApplicationName(APPLICATION_NAME)
                     .build();
