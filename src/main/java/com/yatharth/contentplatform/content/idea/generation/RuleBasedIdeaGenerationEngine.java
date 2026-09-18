@@ -1,6 +1,7 @@
 package com.yatharth.contentplatform.content.idea.generation;
 
 import com.yatharth.contentplatform.content.entity.ContentCandidate;
+import com.yatharth.contentplatform.source.entity.SourceSegment;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -12,8 +13,9 @@ public class RuleBasedIdeaGenerationEngine
     @Override
     public IdeaGenerationResult generate(
             ContentCandidate candidate,
+            List<SourceSegment> sourceSegments,
             String niche
-    ) {
+    ){
 
         var sourceContent = candidate.getSourceContent();
 

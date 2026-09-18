@@ -13,6 +13,8 @@ import com.yatharth.contentplatform.content.idea.repository.ContentIdeaRepositor
 import com.yatharth.contentplatform.content.repository.ContentCandidateRepository;
 import com.yatharth.contentplatform.exception.InvalidOperationException;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
+import com.yatharth.contentplatform.source.entity.SourceSegment;
+import com.yatharth.contentplatform.source.segmentation.SourceSegmentationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -29,6 +31,7 @@ public class ContentIdeaService {
     private final IdeaGenerationEngine ideaGenerationEngine;
     private final AutomaticIdeaSelectionService automaticIdeaSelectionService;
     private final ApplicationEventPublisher eventPublisher;
+    private final SourceSegmentationService sourceSegmentationService;
 
     @Transactional
     public List<ContentIdea> generateIdeas(
@@ -60,9 +63,23 @@ public class ContentIdeaService {
             );
         }
 
+        Long sourceContentId =
+                candidate.getSourceContent().getId();
+
+        List<SourceSegment> sourceSegments =
+                sourceSegmentationService.segment(sourceContentId);
+
+        if (sourceSegments.isEmpty()) {
+            throw new InvalidOperationException(
+                    "No source segments available for candidate: "
+                            + candidateId
+            );
+        }
+
         IdeaGenerationResult result =
                 ideaGenerationEngine.generate(
                         candidate,
+                        sourceSegments,
                         niche
                 );
 
@@ -100,9 +117,11 @@ public class ContentIdeaService {
         List<ContentIdea> savedIdeas =
                 ideaRepository.saveAll(ideas);
 
-        automaticIdeaSelectionService
-                .selectBestIdea(candidateId);
-
+        automaticIdeaSelectionService.selectBestIdea(
+                candidateId,
+                niche,
+                savedIdeas
+        );
         return savedIdeas;
     }
 

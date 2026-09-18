@@ -21,7 +21,6 @@ public class DiscoveryAutomationListener {
 
     private final ContentCandidateService contentCandidateService;
     private final ContentIdeaService contentIdeaService;
-    private final AutomaticIdeaSelectionService automaticIdeaSelectionService;
 
     @Async("contentProcessingExecutor")
     @TransactionalEventListener
@@ -89,18 +88,6 @@ public class DiscoveryAutomationListener {
                 return;
             }
 
-            ContentIdea selectedIdea =
-                    automaticIdeaSelectionService.selectBestIdea(
-                            candidate.getId()
-                    );
-
-            log.info(
-                    "Best idea automatically selected. " +
-                            "candidateId={}, ideaId={}, title={}",
-                    candidate.getId(),
-                    selectedIdea.getId(),
-                    selectedIdea.getTitle()
-            );
 
         } catch (Exception exception) {
 
