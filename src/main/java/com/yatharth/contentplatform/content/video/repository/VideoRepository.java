@@ -14,4 +14,10 @@ public interface VideoRepository extends JpaRepository<Video, Long> {
     boolean existsByIdeaId(Long ideaId);
 
     List<Video> findByStatusOrderByCreatedAtDesc(VideoStatus status);
+
+    List<Video> findAllByOrderByIdDesc();
+
+    List<Video> findByStatusOrderByIdDesc(VideoStatus status);
+
+    long countByStatus(VideoStatus status);
 }

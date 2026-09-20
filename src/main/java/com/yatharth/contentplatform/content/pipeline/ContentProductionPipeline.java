@@ -1,28 +1,18 @@
 package com.yatharth.contentplatform.content.pipeline;
 
-import com.yatharth.contentplatform.content.idea.entity.ContentIdea;
-import com.yatharth.contentplatform.content.idea.entity.IdeaStatus;
-import com.yatharth.contentplatform.content.idea.repository.ContentIdeaRepository;
 import com.yatharth.contentplatform.content.script.entity.Script;
 import com.yatharth.contentplatform.content.script.entity.ScriptSourceSegment;
 import com.yatharth.contentplatform.content.script.selection.SegmentSelectionService;
 import com.yatharth.contentplatform.content.script.service.ScriptService;
+import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
+import com.yatharth.contentplatform.content.video.media.MediaProcessingJobService;
+import com.yatharth.contentplatform.exception.InvalidOperationException;
 import com.yatharth.contentplatform.source.entity.SourceSegment;
 import com.yatharth.contentplatform.source.segmentation.SourceSegmentationService;
-import com.yatharth.contentplatform.content.video.entity.Video;
-import com.yatharth.contentplatform.content.video.entity.VideoStatus;
-import com.yatharth.contentplatform.content.video.quality.VideoQualityService;
-import com.yatharth.contentplatform.content.video.service.VideoService;
-import com.yatharth.contentplatform.exception.InvalidOperationException;
-import com.yatharth.contentplatform.exception.ResourceNotFoundException;
-import com.yatharth.contentplatform.publication.entity.Publication;
-import com.yatharth.contentplatform.publication.service.PublicationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -33,13 +23,11 @@ public class ContentProductionPipeline {
     private final ScriptService scriptService;
     private final SourceSegmentationService sourceSegmentationService;
     private final SegmentSelectionService segmentSelectionService;
-    private final ContentProductionJobRepository productionJobRepository;
-    private final ContentIdeaRepository contentIdeaRepository;
-    private final VideoService videoService;
-    private final VideoQualityService videoQualityService;
-    private final PublicationService publicationService;
+    private final MediaProcessingJobService mediaProcessingJobService;
 
-    @Transactional
+    private final ProductionJobTrackingService productionJobTrackingService;
+    private final ProductionJobLogService productionJobLogService;
+
     public void process(Long ideaId) {
 
         log.info("=================================================");
@@ -47,27 +35,31 @@ public class ContentProductionPipeline {
         log.info("=================================================");
 
         ContentProductionJob job =
-                productionJobRepository
-                        .findByIdeaId(ideaId)
-                        .orElseGet(() -> createJob(ideaId));
+                productionJobTrackingService.start(ideaId);
+
+        Long jobId = job.getId();
 
         if (job.getStatus() == ProductionJobStatus.COMPLETED) {
 
             log.info(
                     "[PIPELINE] ALREADY COMPLETED. ideaId={}, jobId={}",
                     ideaId,
-                    job.getId()
+                    jobId
+            );
+
+            productionJobLogService.info(
+                    jobId,
+                    "Production already completed. No processing required."
             );
 
             return;
         }
 
-        job.setStatus(ProductionJobStatus.PROCESSING);
-        job.setStartedAt(Instant.now());
-        job.setErrorMessage(null);
-        job.setRetryCount(job.getRetryCount() + 1);
-
-        productionJobRepository.save(job);
+        productionJobLogService.info(
+                jobId,
+                "Production started. Attempt #"
+                        + job.getRetryCount()
+        );
 
         try {
 
@@ -75,73 +67,101 @@ public class ContentProductionPipeline {
             // 1. SCRIPT GENERATION
             // =========================================================
 
-            log.info(
-                    "[PIPELINE] STAGE 1/6 - SCRIPT_GENERATION. ideaId={}",
-                    ideaId
+            updateStage(
+                    jobId,
+                    ProductionStage.SCRIPT_GENERATION
             );
 
-            job.setCurrentStage(ProductionStage.SCRIPT_GENERATION);
-            productionJobRepository.save(job);
+            productionJobLogService.info(
+                    jobId,
+                    "Stage started: SCRIPT_GENERATION"
+            );
+
+            log.info(
+                    "[PIPELINE] STAGE 1/5 - SCRIPT_GENERATION. ideaId={}",
+                    ideaId
+            );
 
             Script script =
                     scriptService.generateScriptEntity(ideaId);
 
             log.info(
-                    "[PIPELINE] SCRIPT_GENERATION COMPLETED. " +
-                            "ideaId={}, scriptId={}, title={}",
+                    "[PIPELINE] SCRIPT_GENERATION COMPLETED. "
+                            + "ideaId={}, scriptId={}, title={}",
                     ideaId,
                     script.getId(),
                     script.getTitle()
             );
 
-            ContentIdea idea = script.getIdea();
+            productionJobLogService.info(
+                    jobId,
+                    "SCRIPT_GENERATION completed. "
+                            + "scriptId=" + script.getId()
+                            + ", title=" + script.getTitle()
+            );
 
             Long sourceContentId =
-                    idea.getCandidate()
+                    script.getIdea()
+                            .getCandidate()
                             .getSourceContent()
                             .getId();
 
-            log.info(
-                    "[PIPELINE] Source content resolved. " +
-                            "ideaId={}, sourceContentId={}",
-                    ideaId,
-                    sourceContentId
+            productionJobLogService.info(
+                    jobId,
+                    "Source content resolved. sourceContentId="
+                            + sourceContentId
             );
 
             // =========================================================
             // 2. TRANSCRIPT RETRIEVAL
             // =========================================================
 
-            log.info(
-                    "[PIPELINE] STAGE 2/6 - TRANSCRIPT_RETRIEVAL. ideaId={}",
-                    ideaId
-            );
-
-            job.setCurrentStage(
+            updateStage(
+                    jobId,
                     ProductionStage.TRANSCRIPT_RETRIEVAL
             );
-            productionJobRepository.save(job);
+
+            productionJobLogService.info(
+                    jobId,
+                    "Stage started: TRANSCRIPT_RETRIEVAL"
+            );
 
             log.info(
-                    "[PIPELINE] TRANSCRIPT_RETRIEVAL COMPLETED. ideaId={}",
+                    "[PIPELINE] STAGE 2/5 - TRANSCRIPT_RETRIEVAL. ideaId={}",
                     ideaId
+            );
+
+            /*
+             * Transcript retrieval is currently represented as a
+             * pipeline stage but has no actual processing yet.
+             */
+
+            productionJobLogService.info(
+                    jobId,
+                    "TRANSCRIPT_RETRIEVAL completed."
             );
 
             // =========================================================
             // 3. SEGMENTATION
             // =========================================================
 
+            updateStage(
+                    jobId,
+                    ProductionStage.SEGMENTATION
+            );
+
+            productionJobLogService.info(
+                    jobId,
+                    "Stage started: SEGMENTATION. "
+                            + "sourceContentId=" + sourceContentId
+            );
+
             log.info(
-                    "[PIPELINE] STAGE 3/6 - SEGMENTATION. " +
-                            "ideaId={}, sourceContentId={}",
+                    "[PIPELINE] STAGE 3/5 - SEGMENTATION. "
+                            + "ideaId={}, sourceContentId={}",
                     ideaId,
                     sourceContentId
             );
-
-            job.setCurrentStage(
-                    ProductionStage.SEGMENTATION
-            );
-            productionJobRepository.save(job);
 
             List<SourceSegment> sourceSegments =
                     sourceSegmentationService.segment(
@@ -149,15 +169,22 @@ public class ContentProductionPipeline {
                     );
 
             if (sourceSegments.isEmpty()) {
+
                 throw new InvalidOperationException(
                         "No source segments were created for source content: "
                                 + sourceContentId
                 );
             }
 
+            productionJobLogService.info(
+                    jobId,
+                    "SEGMENTATION completed. segmentCount="
+                            + sourceSegments.size()
+            );
+
             log.info(
-                    "[PIPELINE] SEGMENTATION COMPLETED. " +
-                            "ideaId={}, sourceContentId={}, segmentCount={}",
+                    "[PIPELINE] SEGMENTATION COMPLETED. "
+                            + "ideaId={}, sourceContentId={}, segmentCount={}",
                     ideaId,
                     sourceContentId,
                     sourceSegments.size()
@@ -167,17 +194,23 @@ public class ContentProductionPipeline {
             // 4. SOURCE SELECTION
             // =========================================================
 
+            updateStage(
+                    jobId,
+                    ProductionStage.SOURCE_SELECTION
+            );
+
+            productionJobLogService.info(
+                    jobId,
+                    "Stage started: SOURCE_SELECTION. "
+                            + "scriptId=" + script.getId()
+            );
+
             log.info(
-                    "[PIPELINE] STAGE 4/6 - SOURCE_SELECTION. " +
-                            "ideaId={}, scriptId={}",
+                    "[PIPELINE] STAGE 4/5 - SOURCE_SELECTION. "
+                            + "ideaId={}, scriptId={}",
                     ideaId,
                     script.getId()
             );
-
-            job.setCurrentStage(
-                    ProductionStage.SOURCE_SELECTION
-            );
-            productionJobRepository.save(job);
 
             List<ScriptSourceSegment> selectedSegments =
                     segmentSelectionService.selectSegments(
@@ -185,274 +218,129 @@ public class ContentProductionPipeline {
                     );
 
             if (selectedSegments.isEmpty()) {
+
                 throw new InvalidOperationException(
                         "No source segments were selected for script: "
                                 + script.getId()
                 );
             }
 
+            productionJobLogService.info(
+                    jobId,
+                    "SOURCE_SELECTION completed. "
+                            + "selectedSegmentCount="
+                            + selectedSegments.size()
+            );
+
             log.info(
-                    "[PIPELINE] SOURCE_SELECTION COMPLETED. " +
-                            "ideaId={}, scriptId={}, selectedSegmentCount={}",
+                    "[PIPELINE] SOURCE_SELECTION COMPLETED. "
+                            + "ideaId={}, scriptId={}, selectedSegmentCount={}",
                     ideaId,
                     script.getId(),
                     selectedSegments.size()
             );
 
             // =========================================================
-            // 5. VIDEO ASSEMBLY
+            // 5. VIDEO ASSEMBLY - QUEUE
             // =========================================================
 
-            log.info(
-                    "[PIPELINE] STAGE 5/6 - VIDEO_ASSEMBLY. " +
-                            "ideaId={}, scriptId={}",
-                    ideaId,
-                    script.getId()
-            );
-
-            job.setCurrentStage(
+            updateStage(
+                    jobId,
                     ProductionStage.VIDEO_ASSEMBLY
             );
-            productionJobRepository.save(job);
+
+            productionJobLogService.info(
+                    jobId,
+                    "Stage started: VIDEO_ASSEMBLY. "
+                            + "scriptId=" + script.getId()
+            );
 
             log.info(
-                    "[PIPELINE] Calling media worker. " +
-                            "ideaId={}, scriptId={}",
+                    "[PIPELINE] STAGE 5/5 - VIDEO_ASSEMBLY QUEUE. "
+                            + "ideaId={}, scriptId={}",
                     ideaId,
                     script.getId()
             );
 
-            Video video =
-                    videoService.assemble(
-                            script,
-                            selectedSegments
+            MediaProcessingJob mediaJob =
+                    mediaProcessingJobService.enqueue(
+                            jobId,
+                            script.getId()
                     );
 
+            productionJobLogService.info(
+                    jobId,
+                    "Media processing job queued. "
+                            + "mediaJobId=" + mediaJob.getId()
+            );
+
             log.info(
-                    "[PIPELINE] MEDIA WORKER / VIDEO ASSEMBLY COMPLETED. " +
-                            "ideaId={}, videoId={}, filePath={}, durationSeconds={}",
+                    "[PIPELINE] MEDIA JOB QUEUED. "
+                            + "ideaId={}, productionJobId={}, "
+                            + "mediaJobId={}, scriptId={}",
                     ideaId,
-                    video.getId(),
-                    video.getFilePath(),
-                    video.getDurationSeconds()
+                    jobId,
+                    mediaJob.getId(),
+                    script.getId()
             );
 
-            log.info(
-                    "[PIPELINE] VIDEO STATUS AFTER ASSEMBLY = {}. " +
-                            "videoId={}",
-                    video.getStatus(),
-                    video.getId()
+            productionJobLogService.info(
+                    jobId,
+                    "Production pipeline handed off to media queue. "
+                            + "mediaJobId=" + mediaJob.getId()
             );
 
-            // =========================================================
-            // 6. QUALITY CHECK
-            // =========================================================
+            /*
+             * The asynchronous MediaProcessingJobProcessor now owns:
+             *
+             * VIDEO_ASSEMBLY
+             * QUALITY_CHECK
+             * PUBLICATION
+             * production completion/rejection/failure
+             *
+             * Therefore the pipeline must NOT complete the
+             * production job here.
+             */
 
-            log.info(
-                    "[PIPELINE] STAGE 6/6 - QUALITY_CHECK. " +
-                            "ideaId={}, videoId={}",
-                    ideaId,
-                    video.getId()
-            );
-
-            job.setCurrentStage(
-                    ProductionStage.QUALITY_CHECK
-            );
-            productionJobRepository.save(job);
-
-            log.info(
-                    "[PIPELINE] Calling AI video quality evaluation. " +
-                            "ideaId={}, videoId={}",
-                    ideaId,
-                    video.getId()
-            );
-
-            long qualityCheckStart =
-                    System.currentTimeMillis();
-
-            Video evaluatedVideo =
-                    videoQualityService.evaluate(
-                            video.getId()
-                    );
-
-            long qualityCheckDuration =
-                    System.currentTimeMillis()
-                            - qualityCheckStart;
-
-            log.info(
-                    "[PIPELINE] AI QUALITY CHECK COMPLETED. " +
-                            "ideaId={}, videoId={}, durationMs={}, " +
-                            "qualityScore={}, riskScore={}, status={}",
-                    ideaId,
-                    evaluatedVideo.getId(),
-                    qualityCheckDuration,
-                    evaluatedVideo.getQualityScore(),
-                    evaluatedVideo.getRiskScore(),
-                    evaluatedVideo.getStatus()
-            );
-
-            // =========================================================
-            // QUALITY CHECK REJECTION
-            // =========================================================
-
-            if (evaluatedVideo.getStatus()
-                    != VideoStatus.PUBLISH_READY) {
-
-                log.warn(
-                        "[PIPELINE] VIDEO REJECTED BY QUALITY CHECK. " +
-                                "ideaId={}, videoId={}, qualityScore={}, riskScore={}",
-                        ideaId,
-                        evaluatedVideo.getId(),
-                        evaluatedVideo.getQualityScore(),
-                        evaluatedVideo.getRiskScore()
-                );
-
-                job.setStatus(
-                        ProductionJobStatus.REJECTED
-                );
-
-                job.setCompletedAt(
-                        Instant.now()
-                );
-
-                job.setErrorMessage(
-                        "Video rejected by quality checks. "
-                                + "Quality score="
-                                + evaluatedVideo.getQualityScore()
-                                + ", risk score="
-                                + evaluatedVideo.getRiskScore()
-                );
-
-                productionJobRepository.save(job);
-
-                return;
-            }
-
-            // =========================================================
-            // PUBLICATION CREATION
-            // =========================================================
-
-            log.info(
-                    "[PIPELINE] VIDEO APPROVED FOR PUBLICATION. " +
-                            "ideaId={}, videoId={}, qualityScore={}, riskScore={}",
-                    ideaId,
-                    evaluatedVideo.getId(),
-                    evaluatedVideo.getQualityScore(),
-                    evaluatedVideo.getRiskScore()
-            );
-
-            log.info(
-                    "[PIPELINE] CREATING PUBLICATION. " +
-                            "videoId={}",
-                    evaluatedVideo.getId()
-            );
-
-            Publication publication =
-                    publicationService.createForVideo(
-                            evaluatedVideo.getId()
-                    );
-
-            log.info(
-                    "[PIPELINE] PUBLICATION CREATED. " +
-                            "publicationId={}, videoId={}, status={}",
-                    publication.getId(),
-                    evaluatedVideo.getId(),
-                    publication.getStatus()
-            );
-
-            // =========================================================
-            // PIPELINE COMPLETED
-            // =========================================================
-
-            job.setCurrentStage(
-                    ProductionStage.QUALITY_CHECK
-            );
-
-            job.setStatus(
-                    ProductionJobStatus.COMPLETED
-            );
-
-            job.setCompletedAt(
-                    Instant.now()
-            );
-
-            productionJobRepository.save(job);
-
-            log.info("=================================================");
-
-            log.info(
-                    "[PIPELINE] COMPLETED SUCCESSFULLY. " +
-                            "ideaId={}, videoId={}, publicationId={}, " +
-                            "qualityScore={}, riskScore={}",
-                    ideaId,
-                    evaluatedVideo.getId(),
-                    publication.getId(),
-                    evaluatedVideo.getQualityScore(),
-                    evaluatedVideo.getRiskScore()
-            );
-
-            log.info("=================================================");
+            return;
 
         } catch (Exception exception) {
 
+            String errorMessage =
+                    exception.getMessage() != null
+                            ? exception.getMessage()
+                            : exception.getClass().getSimpleName();
+
             log.error(
-                    "[PIPELINE] FAILED. " +
-                            "ideaId={}, stage={}, error={}",
+                    "[PIPELINE] FAILED. ideaId={}, jobId={}, error={}",
                     ideaId,
-                    job.getCurrentStage(),
-                    exception.getMessage(),
+                    jobId,
+                    errorMessage,
                     exception
             );
 
-            job.setStatus(
-                    ProductionJobStatus.FAILED
+            productionJobLogService.error(
+                    jobId,
+                    "Production pipeline failed. Error: "
+                            + errorMessage
             );
 
-            job.setErrorMessage(
-                    exception.getMessage()
+            productionJobTrackingService.fail(
+                    jobId,
+                    errorMessage
             );
-
-            productionJobRepository.save(job);
 
             throw exception;
         }
     }
 
-    private ContentProductionJob createJob(Long ideaId) {
-
-        ContentIdea idea =
-                contentIdeaRepository.findById(ideaId)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Content idea not found for id: "
-                                                + ideaId
-                                )
-                        );
-
-        if (idea.getStatus()
-                != IdeaStatus.SELECTED) {
-
-            throw new InvalidOperationException(
-                    "A production job can only be created "
-                            + "for a selected idea"
-            );
-        }
-
-        ContentProductionJob job =
-                new ContentProductionJob();
-
-        job.setIdea(idea);
-
-        job.setStatus(
-                ProductionJobStatus.PROCESSING
+    private void updateStage(
+            Long jobId,
+            ProductionStage stage
+    ) {
+        productionJobTrackingService.updateStage(
+                jobId,
+                stage
         );
-
-        job.setCurrentStage(
-                ProductionStage.SCRIPT_GENERATION
-        );
-
-        job.setRetryCount(0);
-
-        return productionJobRepository.save(job);
     }
 }

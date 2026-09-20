@@ -7,14 +7,17 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
 
-public interface PublicationRepository
-        extends JpaRepository<Publication, Long> {
+public interface PublicationRepository extends JpaRepository<Publication, Long> {
 
     Optional<Publication> findByVideoId(Long videoId);
 
-    List<Publication> findByStatusOrderByCreatedAtAsc(
-            PublicationStatus status
-    );
+    List<Publication> findByStatusOrderByCreatedAtAsc(PublicationStatus status);
 
     boolean existsByVideoId(Long videoId);
+
+    long countByStatus(PublicationStatus status);
+
+    List<Publication> findAllByOrderByIdDesc();
+
+    List<Publication> findByStatusOrderByIdDesc(PublicationStatus status);
 }
