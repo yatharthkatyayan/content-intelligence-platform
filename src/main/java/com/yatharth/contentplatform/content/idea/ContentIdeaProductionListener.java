@@ -32,7 +32,7 @@ public class ContentIdeaProductionListener {
             );
 
             log.info(
-                    "Automatic content production completed. ideaId={}",
+                    "Automatic content production pipeline handed off to media queue. ideaId={}",
                     event.ideaId()
             );
 

@@ -12,6 +12,8 @@ import com.yatharth.contentplatform.content.pipeline.ContentProductionJobReposit
 import com.yatharth.contentplatform.content.pipeline.ProductionJobStatus;
 import com.yatharth.contentplatform.content.pipeline.dto.ProductionJobResponse;
 import com.yatharth.contentplatform.content.video.entity.Video;
+import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
+import com.yatharth.contentplatform.content.video.media.MediaProcessingJobRepository;
 import com.yatharth.contentplatform.publication.entity.Publication;
 import com.yatharth.contentplatform.publication.repository.PublicationRepository;
 import com.yatharth.contentplatform.publication.entity.PublicationStatus;
@@ -31,18 +33,31 @@ public class AdminDashboardService {
     private final ContentIdeaRepository contentIdeaRepository;
     private final VideoRepository videoRepository;
     private final PublicationRepository publicationRepository;
+    private final MediaProcessingJobRepository mediaProcessingJobRepository;
 
     @Transactional(readOnly = true)
     public List<ProductionJobResponse> getProductionJobs(
             ProductionJobStatus status
     ) {
+
         List<ContentProductionJob> jobs =
                 status == null
                         ? productionJobRepository.findAllByOrderByCreatedAtDesc()
                         : productionJobRepository.findByStatusOrderByCreatedAtDesc(status);
 
         return jobs.stream()
-                .map(ProductionJobResponse::from)
+                .map(job -> {
+
+                    MediaProcessingJob mediaJob =
+                            mediaProcessingJobRepository
+                                    .findByProductionJobId(job.getId())
+                                    .orElse(null);
+
+                    return ProductionJobResponse.from(
+                            job,
+                            mediaJob
+                    );
+                })
                 .toList();
     }
 

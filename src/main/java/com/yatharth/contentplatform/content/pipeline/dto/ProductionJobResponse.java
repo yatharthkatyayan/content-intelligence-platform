@@ -3,6 +3,8 @@ package com.yatharth.contentplatform.content.pipeline.dto;
 import com.yatharth.contentplatform.content.pipeline.ContentProductionJob;
 import com.yatharth.contentplatform.content.pipeline.ProductionJobStatus;
 import com.yatharth.contentplatform.content.pipeline.ProductionStage;
+import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
+import com.yatharth.contentplatform.content.video.media.MediaProcessingJobResponse;
 
 import java.time.Instant;
 
@@ -17,11 +19,13 @@ public record ProductionJobResponse(
         Instant startedAt,
         Instant completedAt,
         Instant createdAt,
-        Instant updatedAt
+        Instant updatedAt,
+        MediaProcessingJobResponse mediaJob
 ) {
 
     public static ProductionJobResponse from(
-            ContentProductionJob job
+            ContentProductionJob job,
+            MediaProcessingJob mediaJob
     ) {
         return new ProductionJobResponse(
                 job.getId(),
@@ -34,7 +38,10 @@ public record ProductionJobResponse(
                 job.getStartedAt(),
                 job.getCompletedAt(),
                 job.getCreatedAt(),
-                job.getUpdatedAt()
+                job.getUpdatedAt(),
+                mediaJob != null
+                        ? MediaProcessingJobResponse.from(mediaJob)
+                        : null
         );
     }
 }
