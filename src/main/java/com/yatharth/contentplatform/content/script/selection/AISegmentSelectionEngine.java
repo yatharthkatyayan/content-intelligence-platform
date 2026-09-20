@@ -23,7 +23,7 @@ public class AISegmentSelectionEngine implements SegmentSelectionEngine {
     public SegmentSelectionResult select(
             Script script,
             List<SourceSegment> sourceSegments
-    ) {
+    ){
         if (sourceSegments.isEmpty()) {
             return new SegmentSelectionResult(List.of());
         }

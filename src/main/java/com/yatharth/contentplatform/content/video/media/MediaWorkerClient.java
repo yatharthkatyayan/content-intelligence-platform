@@ -57,7 +57,7 @@ public class MediaWorkerClient {
                 HttpRequest.newBuilder()
                         .uri(URI.create(url))
                         .version(HttpClient.Version.HTTP_1_1)
-                        .timeout(Duration.ofMinutes(10))
+                        .timeout(Duration.ofMinutes(30))
                         .header(
                                 "Content-Type",
                                 "application/json"

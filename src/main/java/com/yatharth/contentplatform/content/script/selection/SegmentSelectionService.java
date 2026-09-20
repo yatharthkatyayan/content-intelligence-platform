@@ -28,7 +28,9 @@ public class SegmentSelectionService {
     private final SegmentRelevanceScorer segmentRelevanceScorer;
 
     @Transactional
-    public List<ScriptSourceSegment> selectSegments(Long scriptId) {
+    public List<ScriptSourceSegment> selectSegments(
+            Long scriptId
+    ) {
 
         Script script = scriptRepository.findById(scriptId)
                 .orElseThrow(() ->

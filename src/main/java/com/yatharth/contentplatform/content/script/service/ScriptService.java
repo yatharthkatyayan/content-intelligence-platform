@@ -12,6 +12,9 @@ import com.yatharth.contentplatform.content.script.generation.ScriptGenerationRe
 import com.yatharth.contentplatform.content.script.repository.ScriptRepository;
 import com.yatharth.contentplatform.exception.InvalidOperationException;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
+import com.yatharth.contentplatform.source.entity.SourceContent;
+import com.yatharth.contentplatform.source.entity.SourceSegment;
+import com.yatharth.contentplatform.source.segmentation.SourceSegmentationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +29,7 @@ public class ScriptService {
     private final ScriptRepository scriptRepository;
     private final ContentIdeaRepository contentIdeaRepository;
     private final ScriptGenerationEngine scriptGenerationEngine;
+    private final SourceSegmentationService sourceSegmentationService;
 
     @Transactional
     public ScriptResponse generateScript(Long ideaId) {
@@ -44,7 +48,8 @@ public class ScriptService {
             );
         }
 
-        return scriptRepository.findByIdeaIdOrderByCreatedAtDesc(ideaId)
+        return scriptRepository
+                .findByIdeaIdOrderByCreatedAtDesc(ideaId)
                 .stream()
                 .map(ScriptResponse::from)
                 .toList();
@@ -91,10 +96,35 @@ public class ScriptService {
             return existingScript.get();
         }
 
+        SourceContent sourceContent =
+                idea.getCandidate()
+                        .getSourceContent();
+
+        Long sourceContentId =
+                sourceContent.getId();
+
+        List<SourceSegment> sourceSegments =
+                sourceSegmentationService.segment(
+                        sourceContentId
+                );
+
+        if (sourceSegments.isEmpty()) {
+            throw new InvalidOperationException(
+                    "No source segments available for source-grounded " +
+                            "script generation. sourceContentId="
+                            + sourceContentId
+            );
+        }
+
+        ScriptGenerationResult generationResult =
+                scriptGenerationEngine.generate(
+                        idea,
+                        sourceContent,
+                        sourceSegments
+                );
+
         AIScript generatedScript =
-                scriptGenerationEngine
-                        .generate(idea)
-                        .script();
+                generationResult.script();
 
         Script script = new Script();
 
@@ -102,7 +132,9 @@ public class ScriptService {
         script.setTitle(generatedScript.title());
         script.setHook(generatedScript.hook());
         script.setBody(generatedScript.body());
-        script.setCallToAction(generatedScript.callToAction());
+        script.setCallToAction(
+                generatedScript.callToAction()
+        );
         script.setEstimatedDurationSeconds(
                 generatedScript.estimatedDurationSeconds()
         );
@@ -110,5 +142,4 @@ public class ScriptService {
 
         return scriptRepository.save(script);
     }
-
 }
