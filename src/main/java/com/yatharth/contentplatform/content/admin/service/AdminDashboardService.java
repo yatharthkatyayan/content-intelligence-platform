@@ -14,6 +14,7 @@ import com.yatharth.contentplatform.content.pipeline.dto.ProductionJobResponse;
 import com.yatharth.contentplatform.content.video.entity.Video;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobRepository;
+import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.publication.entity.Publication;
 import com.yatharth.contentplatform.publication.repository.PublicationRepository;
 import com.yatharth.contentplatform.publication.entity.PublicationStatus;
@@ -59,6 +60,28 @@ public class AdminDashboardService {
                     );
                 })
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public ProductionJobResponse getProductionJob(Long jobId) {
+
+        ContentProductionJob job =
+                productionJobRepository.findById(jobId)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Production job not found: " + jobId
+                                )
+                        );
+
+        MediaProcessingJob mediaJob =
+                mediaProcessingJobRepository
+                        .findByProductionJobId(job.getId())
+                        .orElse(null);
+
+        return ProductionJobResponse.from(
+                job,
+                mediaJob
+        );
     }
 
     @Transactional(readOnly = true)

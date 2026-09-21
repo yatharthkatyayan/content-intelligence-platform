@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ProductionJobLogService {
@@ -25,6 +27,22 @@ public class ProductionJobLogService {
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void error(Long jobId, String message) {
         save(jobId, "ERROR", message);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProductionJobLogResponse> getLogs(Long jobId) {
+
+        if (!productionJobRepository.existsById(jobId)) {
+            throw new IllegalArgumentException(
+                    "Production job not found: " + jobId
+            );
+        }
+
+        return productionJobLogRepository
+                .findByProductionJobIdOrderByCreatedAtAsc(jobId)
+                .stream()
+                .map(ProductionJobLogResponse::from)
+                .toList();
     }
 
     private void save(

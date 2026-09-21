@@ -19,6 +19,10 @@ import java.time.Instant;
                 @Index(
                         name = "idx_media_processing_jobs_production_job_id",
                         columnList = "production_job_id"
+                ),
+                @Index(
+                        name = "idx_media_processing_jobs_queue",
+                        columnList = "status, next_attempt_at, created_at"
                 )
         }
 )
@@ -55,6 +59,11 @@ public class MediaProcessingJob {
 
     private Instant completedAt;
 
+    private Instant nextAttemptAt;
+
+    @Column(nullable = false)
+    private Integer retryCount;
+
     @Column(columnDefinition = "TEXT")
     private String outputFilePath;
 
@@ -83,6 +92,10 @@ public class MediaProcessingJob {
 
         if (status == null) {
             status = MediaProcessingJobStatus.QUEUED;
+        }
+
+        if (retryCount == null) {
+            retryCount = 0;
         }
     }
 

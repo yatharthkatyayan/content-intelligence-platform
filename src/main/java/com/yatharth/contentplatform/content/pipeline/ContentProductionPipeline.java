@@ -82,16 +82,7 @@ public class ContentProductionPipeline {
                     ideaId
             );
 
-            Script script =
-                    scriptService.generateScriptEntity(ideaId);
-
-            log.info(
-                    "[PIPELINE] SCRIPT_GENERATION COMPLETED. "
-                            + "ideaId={}, scriptId={}, title={}",
-                    ideaId,
-                    script.getId(),
-                    script.getTitle()
-            );
+            Script script = scriptService.generateScriptEntity(ideaId);
 
             productionJobLogService.info(
                     jobId,
@@ -101,15 +92,11 @@ public class ContentProductionPipeline {
             );
 
             Long sourceContentId =
-                    script.getIdea()
-                            .getCandidate()
-                            .getSourceContent()
-                            .getId();
+                    scriptService.getSourceContentId(script.getId());
 
             productionJobLogService.info(
                     jobId,
-                    "Source content resolved. sourceContentId="
-                            + sourceContentId
+                    "Source content resolved. sourceContentId=" + sourceContentId
             );
 
             // =========================================================

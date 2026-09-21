@@ -16,6 +16,7 @@ public class MediaProcessingJobService {
 
     private final MediaProcessingJobRepository mediaProcessingJobRepository;
     private final ContentProductionJobRepository productionJobRepository;
+    private final MediaRetryProperties mediaRetryProperties;
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public MediaProcessingJob enqueue(
@@ -46,6 +47,8 @@ public class MediaProcessingJobService {
         job.setProductionJob(productionJob);
         job.setScriptId(scriptId);
         job.setStatus(MediaProcessingJobStatus.QUEUED);
+        job.setRetryCount(0);
+        job.setNextAttemptAt(null);
         job.setQueuedAt(Instant.now());
 
         return mediaProcessingJobRepository.saveAndFlush(job);
@@ -71,6 +74,7 @@ public class MediaProcessingJobService {
 
         job.setWorkerId(workerId);
         job.setStartedAt(Instant.now());
+        job.setNextAttemptAt(null);
         job.setErrorMessage(null);
 
         return mediaProcessingJobRepository.saveAndFlush(job);
@@ -99,13 +103,14 @@ public class MediaProcessingJobService {
         job.setOutputFilePath(outputFilePath);
         job.setDurationSeconds(durationSeconds);
         job.setCompletedAt(Instant.now());
+        job.setNextAttemptAt(null);
         job.setErrorMessage(null);
 
         mediaProcessingJobRepository.save(job);
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public void fail(
+    public MediaProcessingFailureResult handleFailure(
             Long mediaJobId,
             String errorMessage
     ) {
@@ -119,14 +124,58 @@ public class MediaProcessingJobService {
                                 )
                         );
 
+        int retryCount =
+                job.getRetryCount() == null
+                        ? 0
+                        : job.getRetryCount();
+
+        if (retryCount < mediaRetryProperties.maxRetries()) {
+
+            int nextRetryCount = retryCount + 1;
+
+            long delaySeconds =
+                    mediaRetryProperties.baseDelaySeconds()
+                            * (1L << (nextRetryCount - 1));
+
+            Instant nextAttempt =
+                    Instant.now()
+                            .plusSeconds(delaySeconds);
+
+            job.setStatus(
+                    MediaProcessingJobStatus.QUEUED
+            );
+
+            job.setRetryCount(nextRetryCount);
+            job.setNextAttemptAt(nextAttempt);
+            job.setWorkerId(null);
+            job.setStartedAt(null);
+            job.setCompletedAt(null);
+            job.setErrorMessage(errorMessage);
+
+            mediaProcessingJobRepository.save(job);
+
+            return new MediaProcessingFailureResult(
+                    true,
+                    nextRetryCount,
+                    nextAttempt
+            );
+        }
+
         job.setStatus(
                 MediaProcessingJobStatus.FAILED
         );
 
-        job.setErrorMessage(errorMessage);
+        job.setNextAttemptAt(null);
         job.setCompletedAt(Instant.now());
+        job.setErrorMessage(errorMessage);
 
         mediaProcessingJobRepository.save(job);
+
+        return new MediaProcessingFailureResult(
+                false,
+                retryCount,
+                null
+        );
     }
 
     @Transactional(readOnly = true)

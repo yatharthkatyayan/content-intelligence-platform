@@ -25,7 +25,13 @@ public interface MediaProcessingJobRepository
                     SELECT *
                     FROM media_processing_jobs
                     WHERE status = 'QUEUED'
-                    ORDER BY created_at ASC
+                      AND (
+                          next_attempt_at IS NULL
+                          OR next_attempt_at <= CURRENT_TIMESTAMP
+                      )
+                    ORDER BY
+                        COALESCE(next_attempt_at, created_at) ASC,
+                        created_at ASC
                     LIMIT 1
                     FOR UPDATE SKIP LOCKED
                     """,
@@ -38,6 +44,7 @@ public interface MediaProcessingJobRepository
         FROM MediaProcessingJob job
         WHERE job.id = :jobId
         """)
-    Optional<Long> findProductionJobIdById(@Param("jobId") Long jobId);
-
+    Optional<Long> findProductionJobIdById(
+            @Param("jobId") Long jobId
+    );
 }

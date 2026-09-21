@@ -6,6 +6,8 @@ import com.yatharth.contentplatform.content.admin.dto.AdminVideoResponse;
 import com.yatharth.contentplatform.content.admin.dto.DashboardOverviewResponse;
 import com.yatharth.contentplatform.content.admin.service.AdminDashboardService;
 import com.yatharth.contentplatform.content.idea.entity.IdeaStatus;
+import com.yatharth.contentplatform.content.pipeline.ProductionJobLogResponse;
+import com.yatharth.contentplatform.content.pipeline.ProductionJobLogService;
 import com.yatharth.contentplatform.content.pipeline.ProductionJobStatus;
 import com.yatharth.contentplatform.content.pipeline.dto.ProductionJobResponse;
 import com.yatharth.contentplatform.content.video.entity.VideoStatus;
@@ -22,6 +24,7 @@ import java.util.List;
 public class AdminDashboardController {
 
     private final AdminDashboardService adminDashboardService;
+    private final ProductionJobLogService productionJobLogService;
 
     @GetMapping("/dashboard")
     public ResponseEntity<DashboardOverviewResponse> getDashboardOverview() {
@@ -36,6 +39,15 @@ public class AdminDashboardController {
     ) {
         return ResponseEntity.ok(
                 adminDashboardService.getProductionJobs(status)
+        );
+    }
+
+    @GetMapping("/production/{jobId}")
+    public ResponseEntity<ProductionJobResponse> getProductionJob(
+            @PathVariable Long jobId
+    ) {
+        return ResponseEntity.ok(
+                adminDashboardService.getProductionJob(jobId)
         );
     }
 
@@ -66,6 +78,15 @@ public class AdminDashboardController {
                 adminDashboardService.getPublications(status)
         );
     }
+
+
+    @GetMapping("/{jobId}/logs")
+    public List<ProductionJobLogResponse> getLogs(
+            @PathVariable Long jobId
+    ) {
+        return productionJobLogService.getLogs(jobId);
+    }
+
 
 
 }

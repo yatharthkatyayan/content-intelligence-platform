@@ -1,6 +1,5 @@
 package com.yatharth.contentplatform.content.video.media;
 
-import com.yatharth.contentplatform.content.pipeline.ContentProductionJob;
 import com.yatharth.contentplatform.content.pipeline.ProductionJobLogService;
 import com.yatharth.contentplatform.content.pipeline.ProductionJobTrackingService;
 import com.yatharth.contentplatform.content.pipeline.ProductionStage;
@@ -32,6 +31,7 @@ public class MediaProcessingJobProcessor {
     private final PublicationService publicationService;
     private final ProductionJobTrackingService productionJobTrackingService;
     private final ProductionJobLogService productionJobLogService;
+    private final MediaRetryProperties mediaRetryProperties;
 
     @Scheduled(fixedDelay = 1000)
     public void processNext() {
@@ -55,56 +55,40 @@ public class MediaProcessingJobProcessor {
 
         Long scriptId = mediaJob.getScriptId();
 
+        /*
+         * =========================================================
+         * MEDIA PROCESSING
+         * =========================================================
+         *
+         * Only this section participates in automatic retries.
+         */
+        Video video;
+
         try {
 
-            log.info(
-                    "[MEDIA QUEUE] Processing. "
-                            + "mediaJobId={}, productionJobId={}, scriptId={}",
-                    mediaJobId,
+            productionJobLogService.info(
                     productionJobId,
-                    scriptId
+                    "Media worker started. "
+                            + "mediaJobId=" + mediaJobId
+                            + ", scriptId=" + scriptId
             );
 
             productionJobLogService.info(
                     productionJobId,
-                    "Media processing started. "
-                            + "mediaJobId=" + mediaJobId
-                            + ", workerId=" + WORKER_ID
+                    "Loading media assembly data."
             );
-
-            // =========================================================
-            // 1. LOAD MEDIA INPUT
-            // =========================================================
 
             MediaAssemblyRequest request =
                     mediaAssemblyDataService.load(scriptId);
 
             productionJobLogService.info(
                     productionJobId,
-                    "Media input loaded. "
-                            + "segmentCount=" + request.segments().size()
+                    "Media assembly data loaded."
             );
-
-            log.info(
-                    "[MEDIA QUEUE] Media input loaded. "
-                            + "mediaJobId={}, segmentCount={}",
-                    mediaJobId,
-                    request.segments().size()
-            );
-
-            // =========================================================
-            // 2. MEDIA ASSEMBLY
-            // =========================================================
 
             productionJobLogService.info(
                     productionJobId,
-                    "Calling media worker."
-            );
-
-            log.info(
-                    "[MEDIA QUEUE] Calling media worker. "
-                            + "mediaJobId={}",
-                    mediaJobId
+                    "Starting video assembly."
             );
 
             VideoAssemblyResult result =
@@ -112,24 +96,12 @@ public class MediaProcessingJobProcessor {
 
             productionJobLogService.info(
                     productionJobId,
-                    "Media worker completed. "
-                            + "durationSeconds=" + result.durationSeconds()
-                            + ", filePath=" + result.filePath()
+                    "Video assembly completed. "
+                            + "filePath=" + result.filePath()
+                            + ", durationSeconds=" + result.durationSeconds()
             );
 
-            log.info(
-                    "[MEDIA QUEUE] Media worker completed. "
-                            + "mediaJobId={}, durationSeconds={}, filePath={}",
-                    mediaJobId,
-                    result.durationSeconds(),
-                    result.filePath()
-            );
-
-            // =========================================================
-            // 3. SAVE VIDEO
-            // =========================================================
-
-            Video video =
+            video =
                     videoService.saveAssembledVideo(
                             scriptId,
                             result.filePath(),
@@ -138,23 +110,17 @@ public class MediaProcessingJobProcessor {
 
             productionJobLogService.info(
                     productionJobId,
-                    "Video saved. "
+                    "Assembled video persisted. "
                             + "videoId=" + video.getId()
-                            + ", durationSeconds="
-                            + video.getDurationSeconds()
             );
 
-            log.info(
-                    "[MEDIA QUEUE] Video saved. "
-                            + "mediaJobId={}, videoId={}",
-                    mediaJobId,
-                    video.getId()
-            );
-
-            // =========================================================
-            // 4. COMPLETE MEDIA JOB
-            // =========================================================
-
+            /*
+             * IMPORTANT:
+             *
+             * The media job is now successfully completed.
+             * Nothing after this point may cause the media job
+             * to be retried.
+             */
             mediaProcessingJobService.complete(
                     mediaJobId,
                     result.filePath(),
@@ -163,13 +129,77 @@ public class MediaProcessingJobProcessor {
 
             productionJobLogService.info(
                     productionJobId,
-                    "Media processing job completed. "
+                    "Media processing completed successfully. "
                             + "mediaJobId=" + mediaJobId
             );
 
-            // =========================================================
-            // 5. QUALITY CHECK
-            // =========================================================
+        } catch (Exception exception) {
+
+            String errorMessage =
+                    exception.getMessage() != null
+                            ? exception.getMessage()
+                            : exception.getClass().getSimpleName();
+
+            log.error(
+                    "[MEDIA WORKER] Media processing failed. "
+                            + "mediaJobId={}, productionJobId={}, error={}",
+                    mediaJobId,
+                    productionJobId,
+                    errorMessage,
+                    exception
+            );
+
+            MediaProcessingFailureResult failureResult =
+                    mediaProcessingJobService.handleFailure(
+                            mediaJobId,
+                            errorMessage
+                    );
+
+            if (failureResult.retryScheduled()) {
+
+                productionJobLogService.warn(
+                        productionJobId,
+                        "Media processing failed. "
+                                + "Automatic retry "
+                                + failureResult.retryCount()
+                                + " of "
+                                + mediaRetryProperties.maxRetries()
+                                + " scheduled for "
+                                + failureResult.nextAttemptAt()
+                                + ". Error: "
+                                + errorMessage
+                );
+
+            } else {
+
+                productionJobLogService.error(
+                        productionJobId,
+                        "Media processing permanently failed after "
+                                + mediaRetryProperties.maxRetries()
+                                + " automatic retries. "
+                                + "Error: "
+                                + errorMessage
+                );
+
+                productionJobTrackingService.fail(
+                        productionJobId,
+                        errorMessage
+                );
+            }
+
+            return;
+        }
+
+        /*
+         * =========================================================
+         * DOWNSTREAM PROCESSING
+         * =========================================================
+         *
+         * The media job is already COMPLETED.
+         *
+         * Exceptions here must NEVER call handleFailure().
+         */
+        try {
 
             productionJobTrackingService.updateStage(
                     productionJobId,
@@ -182,46 +212,24 @@ public class MediaProcessingJobProcessor {
                             + "videoId=" + video.getId()
             );
 
-            log.info(
-                    "[MEDIA QUEUE] QUALITY_CHECK started. "
-                            + "mediaJobId={}, videoId={}",
-                    mediaJobId,
-                    video.getId()
-            );
-
             Video evaluatedVideo =
                     videoQualityService.evaluate(video.getId());
 
             productionJobLogService.info(
                     productionJobId,
                     "QUALITY_CHECK completed. "
-                            + "qualityScore="
-                            + evaluatedVideo.getQualityScore()
-                            + ", riskScore="
-                            + evaluatedVideo.getRiskScore()
-                            + ", status="
-                            + evaluatedVideo.getStatus()
+                            + "videoId=" + evaluatedVideo.getId()
+                            + ", status=" + evaluatedVideo.getStatus()
             );
-
-            log.info(
-                    "[MEDIA QUEUE] QUALITY_CHECK completed. "
-                            + "mediaJobId={}, videoId={}, status={}",
-                    mediaJobId,
-                    evaluatedVideo.getId(),
-                    evaluatedVideo.getStatus()
-            );
-
-            // =========================================================
-            // 6. QUALITY REJECTION
-            // =========================================================
 
             if (evaluatedVideo.getStatus() != VideoStatus.PUBLISH_READY) {
 
                 String rejectionMessage =
-                        "Video rejected by quality checks. "
-                                + "Quality score="
+                        "Video rejected during quality check. "
+                                + "videoId=" + evaluatedVideo.getId()
+                                + ", qualityScore="
                                 + evaluatedVideo.getQualityScore()
-                                + ", risk score="
+                                + ", riskScore="
                                 + evaluatedVideo.getRiskScore();
 
                 productionJobLogService.warn(
@@ -234,30 +242,12 @@ public class MediaProcessingJobProcessor {
                         rejectionMessage
                 );
 
-                log.warn(
-                        "[MEDIA QUEUE] Video rejected. "
-                                + "mediaJobId={}, videoId={}",
-                        mediaJobId,
-                        evaluatedVideo.getId()
-                );
-
                 return;
             }
 
-            // =========================================================
-            // 7. PUBLICATION
-            // =========================================================
-
             productionJobLogService.info(
                     productionJobId,
-                    "Video approved for publication."
-            );
-
-            log.info(
-                    "[MEDIA QUEUE] Video approved. "
-                            + "mediaJobId={}, videoId={}",
-                    mediaJobId,
-                    evaluatedVideo.getId()
+                    "Video passed quality check and is ready for publication."
             );
 
             Publication publication =
@@ -267,20 +257,9 @@ public class MediaProcessingJobProcessor {
 
             productionJobLogService.info(
                     productionJobId,
-                    "PUBLICATION created. "
+                    "Publication created/resolved. "
                             + "publicationId=" + publication.getId()
             );
-
-            log.info(
-                    "[MEDIA QUEUE] Publication created. "
-                            + "mediaJobId={}, publicationId={}",
-                    mediaJobId,
-                    publication.getId()
-            );
-
-            // =========================================================
-            // 8. COMPLETE PRODUCTION JOB
-            // =========================================================
 
             productionJobTrackingService.complete(
                     productionJobId
@@ -288,19 +267,7 @@ public class MediaProcessingJobProcessor {
 
             productionJobLogService.info(
                     productionJobId,
-                    "Production completed successfully. "
-                            + "videoId=" + evaluatedVideo.getId()
-                            + ", publicationId=" + publication.getId()
-            );
-
-            log.info(
-                    "[MEDIA QUEUE] Production completed. "
-                            + "mediaJobId={}, productionJobId={}, "
-                            + "videoId={}, publicationId={}",
-                    mediaJobId,
-                    productionJobId,
-                    evaluatedVideo.getId(),
-                    publication.getId()
+                    "Production pipeline completed successfully."
             );
 
         } catch (Exception exception) {
@@ -311,23 +278,19 @@ public class MediaProcessingJobProcessor {
                             : exception.getClass().getSimpleName();
 
             log.error(
-                    "[MEDIA QUEUE] FAILED. "
-                            + "mediaJobId={}, productionJobId={}, "
-                            + "error={}",
+                    "[MEDIA WORKER] Downstream processing failed. "
+                            + "mediaJobId={}, productionJobId={}, videoId={}, error={}",
                     mediaJobId,
                     productionJobId,
+                    video.getId(),
                     errorMessage,
                     exception
             );
 
-            mediaProcessingJobService.fail(
-                    mediaJobId,
-                    errorMessage
-            );
-
             productionJobLogService.error(
                     productionJobId,
-                    "Media processing failed. Error: "
+                    "Downstream processing failed after media completion. "
+                            + "Media job will not be retried. Error: "
                             + errorMessage
             );
 

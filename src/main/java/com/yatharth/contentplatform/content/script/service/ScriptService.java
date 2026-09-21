@@ -142,4 +142,22 @@ public class ScriptService {
 
         return scriptRepository.save(script);
     }
+
+    @Transactional(readOnly = true)
+    public Long getSourceContentId(Long scriptId) {
+
+        Script script =
+                scriptRepository.findById(scriptId)
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "Script not found with id: "
+                                                + scriptId
+                                )
+                        );
+
+        return script.getIdea()
+                .getCandidate()
+                .getSourceContent()
+                .getId();
+    }
 }
