@@ -4,4 +4,5 @@ public record TranscriptSegment(
         String text,
         Integer startTimeSeconds,
         Integer endTimeSeconds
-) {}
+) {
+}

@@ -21,14 +21,16 @@ public class TranscriptNormalizer {
         List<NormalizedTranscriptSegment> normalized =
                 new ArrayList<>();
 
-        StringBuilder currentText = new StringBuilder();
+        StringBuilder currentText =
+                new StringBuilder();
 
         Integer chunkStart = null;
         Integer chunkEnd = null;
 
         for (TranscriptSegment segment : transcript) {
 
-            if (segment.text() == null ||
+            if (segment == null ||
+                    segment.text() == null ||
                     segment.text().isBlank()) {
                 continue;
             }
@@ -45,13 +47,15 @@ public class TranscriptNormalizer {
                     segment.text().trim()
             );
 
-            chunkEnd = segment.endTimeSeconds();
+            chunkEnd =
+                    segment.endTimeSeconds();
 
-            if (currentText.length() >= TARGET_CHUNK_LENGTH) {
+            if (currentText.length() >=
+                    TARGET_CHUNK_LENGTH) {
 
                 normalized.add(
-                        new NormalizedTranscriptSegment(
-                                currentText.toString().trim(),
+                        createNormalizedSegment(
+                                currentText,
                                 chunkStart,
                                 chunkEnd
                         )
@@ -66,8 +70,8 @@ public class TranscriptNormalizer {
         if (!currentText.isEmpty()) {
 
             normalized.add(
-                    new NormalizedTranscriptSegment(
-                            currentText.toString().trim(),
+                    createNormalizedSegment(
+                            currentText,
                             chunkStart,
                             chunkEnd
                     )
@@ -75,5 +79,19 @@ public class TranscriptNormalizer {
         }
 
         return normalized;
+    }
+
+    private NormalizedTranscriptSegment createNormalizedSegment(
+            StringBuilder text,
+            Integer startTimeSeconds,
+            Integer endTimeSeconds
+    ) {
+
+        return new NormalizedTranscriptSegment(
+                text.toString().trim(),
+                startTimeSeconds,
+                endTimeSeconds,
+                List.of()
+        );
     }
 }

@@ -17,6 +17,18 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AIScriptGenerationEngine implements ScriptGenerationEngine {
 
+    /*
+     * Temporary development values.
+     *
+     * The AI should aim for the target duration, but we are intentionally
+     * allowing longer scripts during this experimentation phase so that
+     * we can measure how accurately the model follows duration instructions.
+     *
+     * These values can later become channel-level configuration.
+     */
+    private static final int TARGET_DURATION_SECONDS = 60;
+    private static final int DEVELOPMENT_MAX_DURATION_SECONDS = 180;
+
     private final AiClient aiClient;
     private final ObjectMapper objectMapper;
 
@@ -48,6 +60,32 @@ public class AIScriptGenerationEngine implements ScriptGenerationEngine {
                 The script must develop the selected idea using information
                 grounded in the supplied source material.
 
+                DURATION REQUIREMENT:
+
+                The target duration for the final narrated script is
+                approximately %d seconds.
+
+                Write the script so that it can naturally be spoken within
+                approximately the target duration.
+
+                The development system currently allows a maximum duration of
+                %d seconds. Do not intentionally write a script longer than
+                this limit.
+
+                Duration must be controlled through the actual amount of
+                spoken content. Do not simply claim a target duration in the
+                estimatedDurationSeconds field.
+
+                The estimatedDurationSeconds field must be a realistic
+                estimate based on the amount of spoken content and a natural
+                narration pace.
+
+                Do not pad the script with unnecessary words just to reach
+                the target duration.
+
+                Do not make the script artificially short if the selected
+                idea requires additional explanation to be understandable.
+
                 Requirements:
 
                 - Write for an English-speaking audience.
@@ -69,7 +107,10 @@ public class AIScriptGenerationEngine implements ScriptGenerationEngine {
                 - Do not mention the source transcript, prompt, AI, or these instructions.
                 - Do not use markdown.
                 - Return only the requested JSON structure.
-                """;
+                """.formatted(
+                TARGET_DURATION_SECONDS,
+                DEVELOPMENT_MAX_DURATION_SECONDS
+        );
 
         StringBuilder sourceTranscript = new StringBuilder();
 
@@ -86,6 +127,23 @@ public class AIScriptGenerationEngine implements ScriptGenerationEngine {
 
         String userPrompt = """
                 Create a source-grounded YouTube Shorts script.
+
+                ====================
+                DURATION TARGET
+                ====================
+
+                Target script duration:
+                %d seconds
+
+                Maximum development duration:
+                %d seconds
+
+                The target is approximately %d seconds, not merely a value to
+                place in the JSON response.
+
+                The amount of spoken content should realistically correspond
+                to the requested duration when read aloud at a natural
+                narration pace.
 
                 ====================
                 SELECTED CONTENT IDEA
@@ -175,10 +233,22 @@ public class AIScriptGenerationEngine implements ScriptGenerationEngine {
                 2. A concise body developing the selected idea.
                 3. A natural call to action.
                 4. A suitable title.
-                5. An estimated duration in seconds.
+                5. A realistic estimated duration in seconds.
+
+                Aim for approximately %d seconds of spoken content.
+
+                Do not intentionally exceed %d seconds.
 
                 Do not fabricate information to make the story more compelling.
+
+                Most importantly, make the estimatedDurationSeconds value
+                consistent with the actual amount of text written in the
+                hook, body, and callToAction.
                 """.formatted(
+                TARGET_DURATION_SECONDS,
+                DEVELOPMENT_MAX_DURATION_SECONDS,
+                TARGET_DURATION_SECONDS,
+
                 idea.getTitle(),
                 idea.getHook(),
                 idea.getAngle(),
@@ -197,7 +267,10 @@ public class AIScriptGenerationEngine implements ScriptGenerationEngine {
                 sourceContent.getLikeCount(),
                 sourceContent.getCommentCount(),
 
-                sourceTranscript
+                sourceTranscript,
+
+                TARGET_DURATION_SECONDS,
+                DEVELOPMENT_MAX_DURATION_SECONDS
         );
 
         AiGenerationRequest request = new AiGenerationRequest(
