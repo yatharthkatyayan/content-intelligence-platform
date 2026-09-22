@@ -6,6 +6,9 @@ RUN apt-get update \
         ca-certificates \
         curl \
         unzip \
+        espeak-ng \
+        libespeak1 \
+        fonts-dejavu \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Deno for yt-dlp YouTube JavaScript challenges.
