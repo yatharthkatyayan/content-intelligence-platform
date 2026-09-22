@@ -1304,6 +1304,17 @@ def validate_creative_scene(
 
     elif scene.type == "FREEZE_FRAME":
 
+        if scene.voiceoverText:
+
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "FREEZE_FRAME cannot contain "
+                    "voiceoverText; use NARRATION "
+                    "for a narrated static visual"
+                )
+            )
+
         if scene.freezeTimeSeconds is None:
 
             raise HTTPException(
@@ -1372,6 +1383,152 @@ def validate_creative_scene(
                         "captionText must be identical"
                     )
                 )
+
+
+# ============================================================
+# Existing media assembly endpoint
+# ============================================================
+
+@app.post(
+    "/api/v1/media/assemble",
+    response_model=AssembleResponse
+)
+def assemble(
+    request: AssembleRequest
+):
+
+    validate_source_url(
+        request.sourceUrl
+    )
+
+    validate_output_name(
+        request.outputName
+    )
+
+    job_id = str(uuid.uuid4())
+
+    work_dir = Path(
+        tempfile.mkdtemp(
+            prefix=f"media-{job_id}-",
+            dir=str(SOURCE_DIR)
+        )
+    )
+
+    try:
+
+        source_file = (
+            work_dir /
+            "source.mp4"
+        )
+
+        download_source(
+            request.sourceUrl,
+            source_file,
+            "DOWNLOAD SOURCE"
+        )
+
+        clip_paths = []
+
+        for index, segment in enumerate(
+            request.segments
+        ):
+
+            if (
+                segment.endTimeSeconds
+                <= segment.startTimeSeconds
+            ):
+
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Invalid segment at index "
+                        f"{index}"
+                    )
+                )
+
+            clip_path = (
+                work_dir /
+                f"clip-{index}.mp4"
+            )
+
+            create_source_clip(
+                source_file,
+                clip_path,
+                segment.startTimeSeconds,
+                segment.endTimeSeconds
+            )
+
+            clip_paths.append(
+                clip_path
+            )
+
+        concat_file = (
+            work_dir /
+            "concat.txt"
+        )
+
+        with concat_file.open(
+            "w",
+            encoding="utf-8"
+        ) as file:
+
+            for clip_path in clip_paths:
+
+                file.write(
+                    f"file '{clip_path.as_posix()}'\n"
+                )
+
+        output_file = (
+            VIDEO_DIR /
+            request.outputName
+        )
+
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+
+                "-f",
+                "concat",
+
+                "-safe",
+                "0",
+
+                "-i",
+                str(concat_file),
+
+                "-c:v",
+                "libx264",
+
+                "-c:a",
+                "aac",
+
+                "-movflags",
+                "+faststart",
+
+                str(output_file)
+            ],
+            "FINAL VIDEO ASSEMBLY"
+        )
+
+        duration_seconds = get_duration(
+            output_file
+        )
+
+        return AssembleResponse(
+            filePath=(
+                f"generated/videos/"
+                f"{request.outputName}"
+            ),
+            durationSeconds=duration_seconds
+        )
+
+    finally:
+
+        shutil.rmtree(
+            work_dir,
+            ignore_errors=True
+        )
 
 
 # ============================================================

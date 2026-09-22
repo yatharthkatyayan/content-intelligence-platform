@@ -402,10 +402,11 @@ public class AICreativeDirector implements CreativeDirector {
 
                 Freeze on a visually or narratively meaningful moment.
 
-                The narration during a freeze should be concise and
-                impactful.
+                FREEZE_FRAME never contains generated narration.
 
-                A freeze frame should not become a long explanatory segment.
+                If the platform should explain something while a frozen
+                source visual is shown, use a NARRATION scene. The renderer
+                will use a static source-derived visual for that narration.
 
                 ============================================================
                 SOURCE CONTINUATION
@@ -599,8 +600,8 @@ public class AICreativeDirector implements CreativeDirector {
                 1. Source video has just been playing.
                 2. The video freezes at a meaningful source word.
                 3. The frozen source frame remains visible.
-                4. Existing script narration may play.
-                5. The exact narration becomes the caption.
+                4. No generated narration plays.
+                5. scriptTextRef MUST be NONE.
                 6. The background may optionally be blurred.
 
                 Required AI fields:
@@ -866,8 +867,7 @@ public class AICreativeDirector implements CreativeDirector {
                 1. sourceSegmentId exists.
                 2. freezeWordIndex exists.
                 3. freezeWordIndex belongs to that source segment.
-                4. scriptTextRef references existing script text or NONE
-                   where appropriate.
+                4. scriptTextRef is NONE.
                 5. Do not provide generated narration.
 
                 For every NARRATION:
@@ -1144,6 +1144,20 @@ public class AICreativeDirector implements CreativeDirector {
                     validSegmentIds,
                     timedSegmentMap
             );
+
+            if (!NONE_REF.equals(scene.scriptTextRef())) {
+
+                throw new IllegalStateException(
+                        "FREEZE_FRAME cannot contain generated narration"
+                );
+            }
+
+            if (scene.voiceoverText() != null) {
+
+                throw new IllegalStateException(
+                        "FREEZE_FRAME cannot contain voiceoverText"
+                );
+            }
         }
 
         if ("NARRATION".equals(scene.type()) ||
@@ -1448,9 +1462,11 @@ public class AICreativeDirector implements CreativeDirector {
     ) {
 
         /*
-         * PLAY_SOURCE must remain completely silent.
+         * PLAY_SOURCE uses only source audio. FREEZE_FRAME is a silent
+         * visual hold. Generated narration belongs only to NARRATION/END.
          */
-        if ("PLAY_SOURCE".equals(scene.type())) {
+        if ("PLAY_SOURCE".equals(scene.type()) ||
+                "FREEZE_FRAME".equals(scene.type())) {
 
             return new CreativeScene(
                     scene.order(),
