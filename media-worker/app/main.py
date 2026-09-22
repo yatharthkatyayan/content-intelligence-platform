@@ -15,6 +15,7 @@ from .caption_renderer import (
     escape_ffmpeg_filter_path,
     write_caption_ass,
 )
+from .tts_engine import synthesize_speech
 
 
 app = FastAPI(
@@ -101,6 +102,7 @@ class CreativeRenderRequest(BaseModel):
     )
 
     outputName: str
+    imageFramingPolicy: str = "FIT_BLUR"
 
 
 class CreativeRenderResponse(BaseModel):
@@ -491,7 +493,8 @@ def create_image_visual(
     visual: CreativeVisual,
     duration: float,
     output_path: Path,
-    scene_order: int
+    scene_order: int,
+    framing_policy: str = "FIT_BLUR"
 ) -> None:
 
     if duration <= 0:
@@ -500,7 +503,11 @@ def create_image_visual(
             detail=f"Scene {scene_order} IMAGE duration must be positive"
         )
 
-    framing = visual.framing or "FIT_BLUR"
+    framing = (
+        visual.framing or "FIT_BLUR"
+        if framing_policy == "SCENE"
+        else framing_policy
+    )
     motion = visual.motion or "STATIC"
     motion_filter = _image_motion_filter(motion, duration)
 
@@ -874,32 +881,27 @@ def generate_voiceover(
 ) -> None:
 
     if not text or not text.strip():
-
         raise HTTPException(
             status_code=400,
             detail="Voiceover text cannot be empty"
         )
 
-    run_command(
-        [
-            "espeak-ng",
-
-            "-v",
-            "en",
-
-            "-s",
-            "165",
-
-            "-w",
-            str(output_path),
-
-            text
-        ],
-        "GENERATE LOCAL VOICEOVER"
-    )
+    try:
+        engine_name = synthesize_speech(
+            text,
+            output_path
+        )
+        print(
+            f"[MEDIA] TTS ENGINE: {engine_name}",
+            flush=True
+        )
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Local TTS failed: {error}"
+        ) from error
 
     if not output_path.exists():
-
         raise HTTPException(
             status_code=500,
             detail="Local TTS did not produce audio"
@@ -1173,7 +1175,8 @@ def render_narration_scene(
     scene: CreativeScene,
     output_path: Path,
     background_timestamp: float,
-    work_dir: Path
+    work_dir: Path,
+    image_framing_policy: str = "FIT_BLUR"
 ) -> None:
 
     if not scene.voiceoverText:
@@ -1249,7 +1252,8 @@ def render_narration_scene(
             scene.visual,
             duration,
             narration_visual,
-            scene.order
+            scene.order,
+            image_framing_policy
         )
 
     else:
@@ -1339,7 +1343,8 @@ def render_narration_scene(
 def render_end_scene(
     scene: CreativeScene,
     output_path: Path,
-    work_dir: Path
+    work_dir: Path,
+    image_framing_policy: str = "FIT_BLUR"
 ) -> None:
 
     if scene.voiceoverText:
@@ -1413,7 +1418,8 @@ def render_end_scene(
             scene.visual,
             duration,
             background,
-            scene.order
+            scene.order,
+            image_framing_policy
         )
 
     else:
@@ -1939,6 +1945,19 @@ def render_creative(
         request.outputName
     )
 
+    if request.imageFramingPolicy not in {
+        "FIT_BLUR",
+        "COVER_CROP",
+        "SCENE"
+    }:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "imageFramingPolicy must be FIT_BLUR, "
+                "COVER_CROP, or SCENE"
+            )
+        )
+
     sorted_scenes = sorted(
         request.scenes,
         key=lambda scene: scene.order
@@ -2061,7 +2080,8 @@ def render_creative(
                     scene,
                     scene_output,
                     latest_source_timestamp,
-                    work_dir
+                    work_dir,
+                    request.imageFramingPolicy
                 )
 
             elif scene.type == "END":
@@ -2069,7 +2089,8 @@ def render_creative(
                 render_end_scene(
                     scene,
                     scene_output,
-                    work_dir
+                    work_dir,
+                    request.imageFramingPolicy
                 )
 
             if not scene_output.exists():

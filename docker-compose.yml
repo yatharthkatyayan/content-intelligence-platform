@@ -31,6 +31,11 @@ services:
       - "8090:8090"
     environment:
       MEDIA_ROOT: /app/generated
+      TTS_ENGINE: ${TTS_ENGINE:-kokoro}
+      KOKORO_LANG_CODE: ${KOKORO_LANG_CODE:-a}
+      KOKORO_VOICE: ${KOKORO_VOICE:-af_heart}
+      KOKORO_SPEED: ${KOKORO_SPEED:-1.0}
+      HF_HOME: /app/generated/models/huggingface
     volumes:
       - ./generated:/app/generated
 

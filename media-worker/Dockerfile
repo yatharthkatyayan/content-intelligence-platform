@@ -9,6 +9,7 @@ RUN apt-get update \
         espeak-ng \
         libespeak1 \
         fonts-dejavu \
+        libsndfile1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Deno for yt-dlp YouTube JavaScript challenges.

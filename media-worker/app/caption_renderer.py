@@ -2,17 +2,20 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
-from typing import Iterable
+
+from PIL import ImageFont
 
 
 CANVAS_WIDTH = 1080
 CANVAS_HEIGHT = 1920
 CAPTION_POSITION_X = CANVAS_WIDTH // 2
 CAPTION_POSITION_Y = 800
-
+CAPTION_SAFE_MARGIN_X = 110
+CAPTION_MAX_WIDTH = CANVAS_WIDTH - (CAPTION_SAFE_MARGIN_X * 2)
 MAX_WORDS_PER_PHRASE = 4
-MAX_CHARACTERS_PER_PHRASE = 26
+FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 
 
 @dataclass(frozen=True)
@@ -31,24 +34,9 @@ class CaptionStyle:
 
 
 _CAPTION_STYLES = {
-    "NORMAL": CaptionStyle(
-        font_size=78,
-        primary_colour="&H00FFFFFF",
-        outline_size=5,
-        shadow_size=1,
-    ),
-    "EMPHASIS": CaptionStyle(
-        font_size=88,
-        primary_colour="&H0000FFFF",
-        outline_size=6,
-        shadow_size=1,
-    ),
-    "QUESTION": CaptionStyle(
-        font_size=82,
-        primary_colour="&H0000FFFF",
-        outline_size=6,
-        shadow_size=1,
-    ),
+    "NORMAL": CaptionStyle(74, "&H00FFFFFF", 5, 1),
+    "EMPHASIS": CaptionStyle(82, "&H0000FFFF", 6, 1),
+    "QUESTION": CaptionStyle(78, "&H0000FFFF", 6, 1),
 }
 
 
@@ -56,20 +44,27 @@ def normalize_caption_text(text: str) -> str:
     return re.sub(r"\s+", " ", text or "").strip()
 
 
+@lru_cache(maxsize=16)
+def _font_for_size(font_size: int) -> ImageFont.FreeTypeFont:
+    if not FONT_PATH.exists():
+        raise RuntimeError(f"Caption font not found: {FONT_PATH}")
+    return ImageFont.truetype(str(FONT_PATH), font_size)
+
+
+def measure_text_width(text: str, font_size: int) -> int:
+    font = _font_for_size(font_size)
+    left, _, right, _ = font.getbbox(text)
+    return max(0, right - left)
+
+
 def split_caption_phrases(
     text: str,
     max_words: int = MAX_WORDS_PER_PHRASE,
-    max_characters: int = MAX_CHARACTERS_PER_PHRASE,
+    max_width_pixels: int = CAPTION_MAX_WIDTH,
+    font_size: int = _CAPTION_STYLES["NORMAL"].font_size,
 ) -> list[str]:
-    """
-    Split narration into short display phrases.
-
-    The renderer intentionally keeps this deterministic. AI decides what is
-    said; application code decides how that narration is broken into readable
-    on-screen beats.
-    """
+    """Split narration into deterministic, screen-safe phrase chunks."""
     normalized = normalize_caption_text(text)
-
     if not normalized:
         return []
 
@@ -78,18 +73,18 @@ def split_caption_phrases(
     current: list[str] = []
 
     for word in words:
-        candidate = " ".join([*current, word])
-        exceeds_word_limit = len(current) >= max_words
-        exceeds_character_limit = (
-            bool(current)
-            and len(candidate) > max_characters
-        )
+        candidate_words = [*current, word]
+        candidate = " ".join(candidate_words)
+        exceeds_word_limit = len(candidate_words) > max_words
+        exceeds_width = bool(current) and measure_text_width(
+            candidate.upper(), font_size
+        ) > max_width_pixels
 
-        if exceeds_word_limit or exceeds_character_limit:
+        if exceeds_word_limit or exceeds_width:
             phrases.append(" ".join(current))
             current = [word]
         else:
-            current.append(word)
+            current = candidate_words
 
         if current and _ends_natural_phrase(current[-1]):
             phrases.append(" ".join(current))
@@ -101,57 +96,73 @@ def split_caption_phrases(
     return [phrase for phrase in phrases if phrase]
 
 
+def _wrap_phrase_two_lines(
+    phrase: str,
+    font_size: int,
+    max_width_pixels: int = CAPTION_MAX_WIDTH,
+) -> str:
+    upper = phrase.upper()
+    if measure_text_width(upper, font_size) <= max_width_pixels:
+        return upper
+
+    words = upper.split()
+    if len(words) == 1:
+        return upper
+
+    best: tuple[float, str] | None = None
+    for split_index in range(1, len(words)):
+        first = " ".join(words[:split_index])
+        second = " ".join(words[split_index:])
+        first_width = measure_text_width(first, font_size)
+        second_width = measure_text_width(second, font_size)
+        if first_width > max_width_pixels or second_width > max_width_pixels:
+            continue
+        score = abs(first_width - second_width)
+        candidate = first + r"\N" + second
+        if best is None or score < best[0]:
+            best = (score, candidate)
+
+    return best[1] if best is not None else upper
+
+
 def build_caption_cues(
     text: str,
     duration_seconds: float,
     phrase_timing: bool,
+    caption_style: str = "NORMAL",
 ) -> list[CaptionCue]:
     if duration_seconds <= 0:
         raise ValueError("Caption duration must be positive")
 
     normalized = normalize_caption_text(text)
-
     if not normalized:
         return []
 
     if not phrase_timing:
-        return [
-            CaptionCue(
-                text=normalized,
-                start_seconds=0.0,
-                end_seconds=duration_seconds,
-            )
-        ]
+        return [CaptionCue(normalized, 0.0, duration_seconds)]
 
-    phrases = split_caption_phrases(normalized)
-
+    style = _CAPTION_STYLES.get(
+        (caption_style or "NORMAL").upper(), _CAPTION_STYLES["NORMAL"]
+    )
+    phrases = split_caption_phrases(
+        normalized,
+        font_size=style.font_size,
+    )
     if not phrases:
         return []
 
     weights = [_phrase_weight(phrase) for phrase in phrases]
     total_weight = sum(weights)
-
     cues: list[CaptionCue] = []
     cursor = 0.0
 
-    for index, (phrase, weight) in enumerate(
-        zip(phrases, weights, strict=True)
-    ):
-        if index == len(phrases) - 1:
-            end = duration_seconds
-        else:
-            end = cursor + (
-                duration_seconds * weight / total_weight
-            )
-
-        cues.append(
-            CaptionCue(
-                text=phrase,
-                start_seconds=cursor,
-                end_seconds=end,
-            )
+    for index, (phrase, weight) in enumerate(zip(phrases, weights, strict=True)):
+        end = (
+            duration_seconds
+            if index == len(phrases) - 1
+            else cursor + (duration_seconds * weight / total_weight)
         )
-
+        cues.append(CaptionCue(phrase, cursor, end))
         cursor = end
 
     return cues
@@ -164,25 +175,19 @@ def write_caption_ass(
     phrase_timing: bool,
     output_path: Path,
 ) -> list[CaptionCue]:
+    style = _CAPTION_STYLES.get(
+        (caption_style or "NORMAL").upper(), _CAPTION_STYLES["NORMAL"]
+    )
     cues = build_caption_cues(
         caption_text,
         duration_seconds,
         phrase_timing,
+        caption_style,
     )
-
     if not cues:
         raise ValueError("Caption text produced no caption cues")
 
-    style = _CAPTION_STYLES.get(
-        (caption_style or "NORMAL").upper(),
-        _CAPTION_STYLES["NORMAL"],
-    )
-
-    output_path.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
         "[Script Info]",
         "ScriptType: v4.00+",
@@ -194,41 +199,32 @@ def write_caption_ass(
         "",
         "[V4+ Styles]",
         (
-            "Format: Name, Fontname, Fontsize, PrimaryColour, "
-            "SecondaryColour, OutlineColour, BackColour, Bold, "
-            "Italic, Underline, StrikeOut, ScaleX, ScaleY, "
-            "Spacing, Angle, BorderStyle, Outline, Shadow, "
+            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
+            "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+            "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
             "Alignment, MarginL, MarginR, MarginV, Encoding"
         ),
         (
             "Style: Primary,DejaVu Sans,"
-            f"{style.font_size},"
-            f"{style.primary_colour},"
-            "&H00FFFFFF,&H00000000,&H64000000,"
-            "-1,0,0,0,100,100,0,0,1,"
-            f"{style.outline_size},{style.shadow_size},"
-            "5,90,90,0,1"
+            f"{style.font_size},{style.primary_colour},"
+            "&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,"
+            f"{style.outline_size},{style.shadow_size},5,"
+            f"{CAPTION_SAFE_MARGIN_X},{CAPTION_SAFE_MARGIN_X},0,1"
         ),
         "",
         "[Events]",
-        (
-            "Format: Layer, Start, End, Style, Name, MarginL, "
-            "MarginR, MarginV, Effect, Text"
-        ),
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     ]
 
     for cue in cues:
-        display_text = _escape_ass_text(
-            cue.text.upper()
-        )
-
+        display_text = _wrap_phrase_two_lines(cue.text, style.font_size)
+        display_text = _escape_ass_text(display_text, preserve_line_break=True)
         positioned_text = (
             "{\\an5"
             f"\\pos({CAPTION_POSITION_X},{CAPTION_POSITION_Y})"
             "}"
             f"{display_text}"
         )
-
         lines.append(
             "Dialogue: 0,"
             f"{_format_ass_time(cue.start_seconds)},"
@@ -237,19 +233,11 @@ def write_caption_ass(
             f"{positioned_text}"
         )
 
-    output_path.write_text(
-        "\n".join(lines) + "\n",
-        encoding="utf-8",
-    )
-
+    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return cues
 
 
 def escape_ffmpeg_filter_path(path: Path) -> str:
-    """
-    Escape the small set of characters that FFmpeg's filter parser treats as
-    structural when a file path is supplied as a filter argument.
-    """
     return (
         path.as_posix()
         .replace("\\", "\\\\")
@@ -266,47 +254,30 @@ def _ends_natural_phrase(word: str) -> bool:
 
 
 def _phrase_weight(phrase: str) -> float:
-    words = phrase.split()
-
-    # Character-weighting is a deterministic approximation until the worker
-    # has true word-level TTS alignment. A small per-word floor prevents short
-    # words from flashing too quickly.
     return sum(
         max(2.0, float(len(re.sub(r"\W", "", word))))
-        for word in words
+        for word in phrase.split()
     )
 
 
 def _format_ass_time(seconds: float) -> str:
-    total_centiseconds = max(
-        0,
-        int(round(seconds * 100)),
-    )
-
-    hours, remainder = divmod(
-        total_centiseconds,
-        360_000,
-    )
-    minutes, remainder = divmod(
-        remainder,
-        6_000,
-    )
-    whole_seconds, centiseconds = divmod(
-        remainder,
-        100,
-    )
-
-    return (
-        f"{hours}:{minutes:02d}:"
-        f"{whole_seconds:02d}.{centiseconds:02d}"
-    )
+    total_centiseconds = max(0, int(round(seconds * 100)))
+    hours, remainder = divmod(total_centiseconds, 360_000)
+    minutes, remainder = divmod(remainder, 6_000)
+    whole_seconds, centiseconds = divmod(remainder, 100)
+    return f"{hours}:{minutes:02d}:{whole_seconds:02d}.{centiseconds:02d}"
 
 
-def _escape_ass_text(text: str) -> str:
-    return (
-        text
-        .replace("\\", r"\\")
+def _escape_ass_text(text: str, preserve_line_break: bool = False) -> str:
+    placeholder = "__ASS_LINE_BREAK__"
+    if preserve_line_break:
+        text = text.replace(r"\N", placeholder)
+    escaped = (
+        text.replace("\\", r"\\")
         .replace("{", r"\{")
         .replace("}", r"\}")
         .replace("\n", r"\N")
     )
+    if preserve_line_break:
+        escaped = escaped.replace(placeholder, r"\N")
+    return escaped
