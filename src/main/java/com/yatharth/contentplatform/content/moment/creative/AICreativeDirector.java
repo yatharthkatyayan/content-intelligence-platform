@@ -1488,7 +1488,8 @@ public class AICreativeDirector implements CreativeDirector {
                     scene.sourceText(),
                     scene.freezeWordIndex(),
                     scene.freezeWord(),
-                    scene.freezeTimeSeconds()
+                    scene.freezeTimeSeconds(),
+                    scene.visual()
             );
         }
 
@@ -1520,7 +1521,8 @@ public class AICreativeDirector implements CreativeDirector {
                     scene.sourceText(),
                     scene.freezeWordIndex(),
                     scene.freezeWord(),
-                    scene.freezeTimeSeconds()
+                    scene.freezeTimeSeconds(),
+                    scene.visual()
             );
         }
 
@@ -1544,7 +1546,8 @@ public class AICreativeDirector implements CreativeDirector {
                 scene.sourceText(),
                 scene.freezeWordIndex(),
                 scene.freezeWord(),
-                scene.freezeTimeSeconds()
+                scene.freezeTimeSeconds(),
+                scene.visual()
         );
     }
 
@@ -2047,7 +2050,8 @@ public class AICreativeDirector implements CreativeDirector {
                                         sourceText,
                                         null,
                                         null,
-                                        null
+                                        null,
+                                        scene.visual()
                                 );
                             }
 
@@ -2098,7 +2102,8 @@ public class AICreativeDirector implements CreativeDirector {
                                     sourceText,
                                     scene.freezeWordIndex(),
                                     freezeWord.text(),
-                                    freezeWord.endTimeSeconds()
+                                    freezeWord.endTimeSeconds(),
+                                    scene.visual()
                             );
                         })
                         .toList();

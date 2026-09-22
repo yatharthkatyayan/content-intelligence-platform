@@ -6,9 +6,15 @@ import uuid
 from pathlib import Path
 from typing import List, Optional
 from urllib.parse import urlparse
+from urllib.request import Request, urlopen
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+
+from .caption_renderer import (
+    escape_ffmpeg_filter_path,
+    write_caption_ass,
+)
 
 
 app = FastAPI(
@@ -23,9 +29,11 @@ MEDIA_ROOT = Path(
 
 SOURCE_DIR = MEDIA_ROOT / "media"
 VIDEO_DIR = MEDIA_ROOT / "videos"
+IMAGE_DIR = MEDIA_ROOT / "images"
 
 SOURCE_DIR.mkdir(parents=True, exist_ok=True)
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
+IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 # ============================================================
@@ -55,6 +63,13 @@ class AssembleResponse(BaseModel):
 # Creative rendering models
 # ============================================================
 
+class CreativeVisual(BaseModel):
+    type: str
+    source: Optional[str] = None
+    framing: Optional[str] = "FIT_BLUR"
+    motion: Optional[str] = "STATIC"
+
+
 class CreativeScene(BaseModel):
     order: int
     type: str
@@ -74,9 +89,11 @@ class CreativeScene(BaseModel):
 
     freezeTimeSeconds: Optional[float] = None
 
+    visual: Optional[CreativeVisual] = None
+
 
 class CreativeRenderRequest(BaseModel):
-    sourceUrl: str
+    sourceUrl: Optional[str] = None
 
     scenes: List[CreativeScene] = Field(
         min_length=1,
@@ -318,6 +335,246 @@ def download_source(
 
 
 # ============================================================
+# Image visual resolution
+# ============================================================
+
+def resolve_image_visual(
+    visual: CreativeVisual,
+    work_dir: Path,
+    scene_order: int
+) -> Path:
+
+    if visual.type != "IMAGE":
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Scene {scene_order} expected IMAGE visual, "
+                f"received {visual.type}"
+            )
+        )
+
+    if not visual.source or not visual.source.strip():
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Scene {scene_order} IMAGE visual requires source"
+            )
+        )
+
+    source = visual.source.strip()
+    parsed = urlparse(source)
+
+    if parsed.scheme in {"http", "https"}:
+        suffix = Path(parsed.path).suffix.lower()
+        if suffix not in {".jpg", ".jpeg", ".png", ".webp"}:
+            suffix = ".img"
+
+        output_path = work_dir / f"image-{scene_order}{suffix}"
+
+        try:
+            request = Request(
+                source,
+                headers={"User-Agent": "ContentPlatformMediaWorker/1.0"}
+            )
+            with urlopen(request, timeout=30) as response:
+                output_path.write_bytes(response.read())
+        except Exception as exception:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Unable to download IMAGE visual for scene "
+                    f"{scene_order}: {exception}"
+                )
+            ) from exception
+
+        if not output_path.exists() or output_path.stat().st_size == 0:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Downloaded IMAGE visual for scene "
+                    f"{scene_order} is empty"
+                )
+            )
+
+        return output_path
+
+    candidate = Path(source)
+
+    if candidate.is_absolute():
+        resolved = candidate.resolve()
+    else:
+        normalized_source = source.replace("\\", "/")
+        if normalized_source.startswith("generated/"):
+            normalized_source = normalized_source[len("generated/"):]
+        resolved = (MEDIA_ROOT / normalized_source).resolve()
+
+    media_root_resolved = MEDIA_ROOT.resolve()
+
+    try:
+        resolved.relative_to(media_root_resolved)
+    except ValueError as exception:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Scene {scene_order} IMAGE source must be inside "
+                f"the generated media directory"
+            )
+        ) from exception
+
+    if not resolved.exists() or not resolved.is_file():
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"IMAGE source for scene {scene_order} does not exist: "
+                f"{source}"
+            )
+        )
+
+    return resolved
+
+
+def _image_motion_filter(
+    motion: str,
+    duration: float
+) -> str:
+
+    frames = max(1, int(round(duration * 30)))
+    safe_denominator = max(1, frames - 1)
+
+    if motion == "STATIC":
+        return "fps=30"
+
+    if motion == "ZOOM_IN":
+        return (
+            "zoompan="
+            "z='min(1.0+0.08*on/" + str(safe_denominator) + ",1.08)':"
+            "x='iw/2-(iw/zoom/2)':"
+            "y='ih/2-(ih/zoom/2)':"
+            "d=1:s=1080x1920:fps=30"
+        )
+
+    if motion == "ZOOM_OUT":
+        return (
+            "zoompan="
+            "z='max(1.08-0.08*on/" + str(safe_denominator) + ",1.0)':"
+            "x='iw/2-(iw/zoom/2)':"
+            "y='ih/2-(ih/zoom/2)':"
+            "d=1:s=1080x1920:fps=30"
+        )
+
+    if motion == "PAN_LEFT":
+        return (
+            "zoompan="
+            "z='1.08':"
+            "x='(iw-iw/zoom)*(1-on/" + str(safe_denominator) + ")':"
+            "y='ih/2-(ih/zoom/2)':"
+            "d=1:s=1080x1920:fps=30"
+        )
+
+    if motion == "PAN_RIGHT":
+        return (
+            "zoompan="
+            "z='1.08':"
+            "x='(iw-iw/zoom)*(on/" + str(safe_denominator) + ")':"
+            "y='ih/2-(ih/zoom/2)':"
+            "d=1:s=1080x1920:fps=30"
+        )
+
+    raise HTTPException(
+        status_code=400,
+        detail=f"Unsupported IMAGE motion: {motion}"
+    )
+
+
+def create_image_visual(
+    image_file: Path,
+    visual: CreativeVisual,
+    duration: float,
+    output_path: Path,
+    scene_order: int
+) -> None:
+
+    if duration <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Scene {scene_order} IMAGE duration must be positive"
+        )
+
+    framing = visual.framing or "FIT_BLUR"
+    motion = visual.motion or "STATIC"
+    motion_filter = _image_motion_filter(motion, duration)
+
+    if framing == "COVER_CROP":
+        filter_complex = (
+            "[0:v]"
+            "scale=1080:1920:force_original_aspect_ratio=increase,"
+            "crop=1080:1920,"
+            + motion_filter +
+            ",setsar=1,format=yuv420p[video]"
+        )
+
+    elif framing == "FIT_BLUR":
+        filter_complex = (
+            "[0:v]split=2[bg][fg];"
+            "[bg]"
+            "scale=1080:1920:force_original_aspect_ratio=increase,"
+            "crop=1080:1920,"
+            "boxblur=25:10[background];"
+            "[fg]"
+            "scale=1080:1920:force_original_aspect_ratio=decrease[foreground];"
+            "[background][foreground]"
+            "overlay=(W-w)/2:(H-h)/2[composed];"
+            "[composed]" + motion_filter + ",setsar=1,format=yuv420p[video]"
+        )
+
+    else:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported IMAGE framing: {framing}"
+        )
+
+    run_command(
+        [
+            "ffmpeg",
+            "-y",
+            "-loop",
+            "1",
+            "-i",
+            str(image_file),
+            "-f",
+            "lavfi",
+            "-i",
+            "anullsrc=channel_layout=stereo:sample_rate=48000",
+            "-t",
+            str(duration),
+            "-filter_complex",
+            filter_complex,
+            "-map",
+            "[video]",
+            "-map",
+            "1:a:0",
+            "-r",
+            "30",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            "-ar",
+            "48000",
+            "-ac",
+            "2",
+            "-shortest",
+            str(output_path)
+        ],
+        f"CREATE IMAGE VISUAL SCENE {scene_order}"
+    )
+
+
+# ============================================================
 # Source clip creation
 # ============================================================
 
@@ -501,28 +758,20 @@ def create_freeze_frame(
 
 # ============================================================
 # Caption rendering
+#
+# Captions are rendered through a generated ASS track rather
+# than a single drawtext expression. This gives us reusable
+# phrase timing, safe wrapping, strong outlines and stable
+# placement for both V1 and V1.5.
 # ============================================================
-
-def escape_drawtext(
-    text: str
-) -> str:
-
-    return (
-        text
-        .replace("\\", "\\\\")
-        .replace(":", "\\:")
-        .replace("'", "\\'")
-        .replace("%", "\\%")
-        .replace("[", "\\[")
-        .replace("]", "\\]")
-    )
-
 
 def add_caption(
     input_file: Path,
     output_file: Path,
     caption_text: Optional[str],
-    caption_style: str = "NORMAL"
+    caption_style: str,
+    caption_duration_seconds: float,
+    phrase_timing: bool
 ) -> None:
 
     if (
@@ -537,33 +786,41 @@ def add_caption(
 
         return
 
-    escaped_text = escape_drawtext(
-        caption_text.strip()
+    if caption_duration_seconds <= 0:
+
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Caption duration must be positive"
+            )
+        )
+
+    caption_file = (
+        output_file.parent /
+        f"{output_file.stem}.ass"
     )
 
-    fontsize = 58
+    try:
 
-    if caption_style == "EMPHASIS":
-        fontsize = 70
+        write_caption_ass(
+            caption_text=caption_text,
+            duration_seconds=caption_duration_seconds,
+            caption_style=caption_style or "NORMAL",
+            phrase_timing=phrase_timing,
+            output_path=caption_file
+        )
 
-    elif caption_style == "QUESTION":
-        fontsize = 64
+    except ValueError as exception:
 
-    drawtext_filter = (
-        "drawtext="
-        "fontfile=/usr/share/fonts/truetype/"
-        "dejavu/DejaVuSans-Bold.ttf:"
-        f"text='{escaped_text}':"
-        "fontcolor=white:"
-        f"fontsize={fontsize}:"
-        "line_spacing=12:"
-        "borderw=4:"
-        "bordercolor=black:"
-        "box=1:"
-        "boxcolor=black@0.45:"
-        "boxborderw=20:"
-        "x=(w-text_w)/2:"
-        "y=h-text_h-180"
+        raise HTTPException(
+            status_code=400,
+            detail=str(exception)
+        ) from exception
+
+    escaped_caption_path = (
+        escape_ffmpeg_filter_path(
+            caption_file
+        )
     )
 
     run_command(
@@ -575,13 +832,19 @@ def add_caption(
             str(input_file),
 
             "-vf",
-            drawtext_filter,
+            (
+                "ass="
+                f"filename='{escaped_caption_path}'"
+            ),
 
             "-c:v",
             "libx264",
 
             "-preset",
             "veryfast",
+
+            "-pix_fmt",
+            "yuv420p",
 
             "-c:a",
             "aac",
@@ -597,7 +860,7 @@ def add_caption(
 
             str(output_file)
         ],
-        "ADD CAPTION"
+        "ADD CAPTIONS"
     )
 
 
@@ -882,7 +1145,9 @@ def render_freeze_scene(
         frozen_video,
         captioned_video,
         scene.captionText,
-        scene.captionStyle or "NORMAL"
+        scene.captionStyle or "NORMAL",
+        duration,
+        False
     )
 
     shutil.copy2(
@@ -904,7 +1169,7 @@ def render_freeze_scene(
 # ============================================================
 
 def render_narration_scene(
-    source_file: Path,
+    source_file: Optional[Path],
     scene: CreativeScene,
     output_path: Path,
     background_timestamp: float,
@@ -966,19 +1231,46 @@ def render_narration_scene(
         requested_duration
     )
 
-    frozen_visual = (
+    narration_visual = (
         work_dir /
         f"narration-{scene.order}-visual.mp4"
     )
 
-    create_frozen_visual(
-        source_file,
-        background_timestamp,
-        duration,
-        frozen_visual,
-        work_dir,
-        f"narration-{scene.order}"
-    )
+    if scene.visual is not None and scene.visual.type == "IMAGE":
+
+        image_file = resolve_image_visual(
+            scene.visual,
+            work_dir,
+            scene.order
+        )
+
+        create_image_visual(
+            image_file,
+            scene.visual,
+            duration,
+            narration_visual,
+            scene.order
+        )
+
+    else:
+
+        if source_file is None:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"NARRATION scene {scene.order} requires either "
+                    "an IMAGE visual or a source video"
+                )
+            )
+
+        create_frozen_visual(
+            source_file,
+            background_timestamp,
+            duration,
+            narration_visual,
+            work_dir,
+            f"narration-{scene.order}"
+        )
 
     captioned_visual = (
         work_dir /
@@ -986,10 +1278,12 @@ def render_narration_scene(
     )
 
     add_caption(
-        frozen_visual,
+        narration_visual,
         captioned_visual,
         scene.captionText,
-        scene.captionStyle or "NORMAL"
+        scene.captionStyle or "NORMAL",
+        audio_duration,
+        True
     )
 
     run_command(
@@ -1077,6 +1371,7 @@ def render_end_scene(
     )
 
     voice_path = None
+    voiceover_duration = None
     duration = requested_duration
 
     if scene.voiceoverText:
@@ -1091,13 +1386,13 @@ def render_end_scene(
             voice_path
         )
 
-        audio_duration = get_audio_duration(
+        voiceover_duration = get_audio_duration(
             voice_path
         )
 
         duration = max(
             duration,
-            audio_duration
+            voiceover_duration
         )
 
     background = (
@@ -1105,62 +1400,80 @@ def render_end_scene(
         f"end-{scene.order}-background.mp4"
     )
 
-    run_command(
-        [
-            "ffmpeg",
-            "-y",
+    if scene.visual is not None and scene.visual.type == "IMAGE":
 
-            "-f",
-            "lavfi",
+        image_file = resolve_image_visual(
+            scene.visual,
+            work_dir,
+            scene.order
+        )
 
-            "-i",
-            (
-                "color="
-                "c=black:"
-                "s=1080x1920:"
-                "r=30"
-            ),
+        create_image_visual(
+            image_file,
+            scene.visual,
+            duration,
+            background,
+            scene.order
+        )
 
-            "-f",
-            "lavfi",
+    else:
 
-            "-i",
-            "anullsrc="
-            "channel_layout=stereo:"
-            "sample_rate=48000",
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
 
-            "-t",
-            str(duration),
+                "-f",
+                "lavfi",
 
-            "-map",
-            "0:v:0",
-            "-map",
-            "1:a:0",
+                "-i",
+                (
+                    "color="
+                    "c=black:"
+                    "s=1080x1920:"
+                    "r=30"
+                ),
 
-            "-c:v",
-            "libx264",
+                "-f",
+                "lavfi",
 
-            "-preset",
-            "veryfast",
+                "-i",
+                "anullsrc="
+                "channel_layout=stereo:"
+                "sample_rate=48000",
 
-            "-pix_fmt",
-            "yuv420p",
+                "-t",
+                str(duration),
 
-            "-c:a",
-            "aac",
+                "-map",
+                "0:v:0",
+                "-map",
+                "1:a:0",
 
-            "-ar",
-            "48000",
+                "-c:v",
+                "libx264",
 
-            "-ac",
-            "2",
+                "-preset",
+                "veryfast",
 
-            "-shortest",
+                "-pix_fmt",
+                "yuv420p",
 
-            str(background)
-        ],
-        "CREATE END BACKGROUND"
-    )
+                "-c:a",
+                "aac",
+
+                "-ar",
+                "48000",
+
+                "-ac",
+                "2",
+
+                "-shortest",
+
+                str(background)
+            ],
+            "CREATE END BACKGROUND"
+        )
 
     captioned_background = (
         work_dir /
@@ -1171,7 +1484,13 @@ def render_end_scene(
         background,
         captioned_background,
         scene.captionText,
-        scene.captionStyle or "QUESTION"
+        scene.captionStyle or "QUESTION",
+        (
+            voiceover_duration
+            if voiceover_duration is not None
+            else duration
+        ),
+        voiceover_duration is not None
     )
 
     if voice_path is None:
@@ -1266,6 +1585,63 @@ def validate_creative_scene(
                 "duration must be positive"
             )
         )
+
+    if scene.visual is not None:
+
+        if scene.visual.type not in {"VIDEO", "IMAGE", "NONE"}:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Scene {scene.order} has unsupported visual type: "
+                    f"{scene.visual.type}"
+                )
+            )
+
+        if scene.visual.type == "IMAGE":
+
+            if scene.type not in {"NARRATION", "END"}:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Scene {scene.order} type {scene.type} cannot use "
+                        "an IMAGE visual in V1.5"
+                    )
+                )
+
+            if not scene.visual.source or not scene.visual.source.strip():
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Scene {scene.order} IMAGE visual requires source"
+                    )
+                )
+
+            if (scene.visual.framing or "FIT_BLUR") not in {
+                "COVER_CROP",
+                "FIT_BLUR"
+            }:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Scene {scene.order} has unsupported IMAGE "
+                        f"framing: {scene.visual.framing}"
+                    )
+                )
+
+            if (scene.visual.motion or "STATIC") not in {
+                "STATIC",
+                "ZOOM_IN",
+                "ZOOM_OUT",
+                "PAN_LEFT",
+                "PAN_RIGHT"
+            }:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Scene {scene.order} has unsupported IMAGE "
+                        f"motion: {scene.visual.motion}"
+                    )
+                )
 
     if scene.type == "PLAY_SOURCE":
 
@@ -1383,6 +1759,22 @@ def validate_creative_scene(
                         "captionText must be identical"
                     )
                 )
+
+
+def scene_requires_video_source(
+    scene: CreativeScene
+) -> bool:
+
+    if scene.type in {"PLAY_SOURCE", "FREEZE_FRAME"}:
+        return True
+
+    if scene.type == "NARRATION":
+        return not (
+            scene.visual is not None
+            and scene.visual.type == "IMAGE"
+        )
+
+    return False
 
 
 # ============================================================
@@ -1543,10 +1935,6 @@ def render_creative(
     request: CreativeRenderRequest
 ):
 
-    validate_source_url(
-        request.sourceUrl
-    )
-
     validate_output_name(
         request.outputName
     )
@@ -1562,6 +1950,26 @@ def render_creative(
             scene
         )
 
+    requires_video_source = any(
+        scene_requires_video_source(scene)
+        for scene in sorted_scenes
+    )
+
+    if requires_video_source:
+
+        if not request.sourceUrl or not request.sourceUrl.strip():
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "sourceUrl is required when the CreativePlan "
+                    "contains VIDEO-backed scenes"
+                )
+            )
+
+        validate_source_url(
+            request.sourceUrl
+        )
+
     job_id = str(uuid.uuid4())
 
     work_dir = Path(
@@ -1573,16 +1981,20 @@ def render_creative(
 
     try:
 
-        source_file = (
-            work_dir /
-            "source.mp4"
-        )
+        source_file: Optional[Path] = None
 
-        download_source(
-            request.sourceUrl,
-            source_file,
-            "DOWNLOAD CREATIVE SOURCE"
-        )
+        if requires_video_source:
+
+            source_file = (
+                work_dir /
+                "source.mp4"
+            )
+
+            download_source(
+                request.sourceUrl,
+                source_file,
+                "DOWNLOAD CREATIVE SOURCE"
+            )
 
         rendered_scene_paths = []
 
@@ -1600,6 +2012,12 @@ def render_creative(
 
             if scene.type == "PLAY_SOURCE":
 
+                if source_file is None:
+                    raise HTTPException(
+                        status_code=400,
+                        detail="PLAY_SOURCE requires source video"
+                    )
+
                 render_play_source_scene(
                     source_file,
                     scene,
@@ -1615,6 +2033,12 @@ def render_creative(
                 )
 
             elif scene.type == "FREEZE_FRAME":
+
+                if source_file is None:
+                    raise HTTPException(
+                        status_code=400,
+                        detail="FREEZE_FRAME requires source video"
+                    )
 
                 render_freeze_scene(
                     source_file,

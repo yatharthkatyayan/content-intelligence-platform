@@ -4,6 +4,8 @@ import com.yatharth.contentplatform.content.moment.CandidateMomentFinder;
 import com.yatharth.contentplatform.content.moment.CandidateMomentResult;
 import com.yatharth.contentplatform.content.moment.creative.CreativeDirector;
 import com.yatharth.contentplatform.content.moment.creative.CreativePlan;
+import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
+import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequestFactory;
 import com.yatharth.contentplatform.content.moment.script.StoryScript;
 import com.yatharth.contentplatform.content.moment.script.StoryScriptWriter;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategist;
@@ -33,6 +35,7 @@ public class SourceSegmentController {
     private final MomentStoryStrategist momentStoryStrategist;
     private final StoryScriptWriter storyScriptWriter;
     private final CreativeDirector creativeDirector;
+    private final CreativeRenderRequestFactory creativeRenderRequestFactory;
 
     @PostMapping("/{sourceContentId}/segments")
     public ResponseEntity<List<SourceSegmentResponse>> segmentSource(
@@ -69,14 +72,7 @@ public class SourceSegmentController {
     ) {
 
         SourceContent sourceContent =
-                sourceContentRepository
-                        .findById(sourceContentId)
-                        .orElseThrow(
-                                () -> new ResourceNotFoundException(
-                                        "Source content not found with id: "
-                                                + sourceContentId
-                                )
-                        );
+                getSourceContent(sourceContentId);
 
         List<SourceSegment> sourceSegments =
                 sourceSegmentationService.segment(
@@ -95,14 +91,7 @@ public class SourceSegmentController {
     ) {
 
         SourceContent sourceContent =
-                sourceContentRepository
-                        .findById(sourceContentId)
-                        .orElseThrow(
-                                () -> new ResourceNotFoundException(
-                                        "Source content not found with id: "
-                                                + sourceContentId
-                                )
-                        );
+                getSourceContent(sourceContentId);
 
         List<SourceSegment> sourceSegments =
                 sourceSegmentationService.segment(
@@ -128,14 +117,7 @@ public class SourceSegmentController {
     ) {
 
         SourceContent sourceContent =
-                sourceContentRepository
-                        .findById(sourceContentId)
-                        .orElseThrow(
-                                () -> new ResourceNotFoundException(
-                                        "Source content not found with id: "
-                                                + sourceContentId
-                                )
-                        );
+                getSourceContent(sourceContentId);
 
         List<SourceSegment> sourceSegments =
                 sourceSegmentationService.segment(
@@ -156,17 +138,10 @@ public class SourceSegmentController {
                 );
 
         List<SourceSegment> selectedSegments =
-                sourceSegments.stream()
-                        .filter(segment ->
-                                strategy.selectedSegmentIds()
-                                        .contains(segment.getId())
-                        )
-                        .sorted(
-                                Comparator.comparing(
-                                        SourceSegment::getSegmentIndex
-                                )
-                        )
-                        .toList();
+                selectSegments(
+                        sourceSegments,
+                        strategy
+                );
 
         return storyScriptWriter.write(
                 sourceContent,
@@ -176,19 +151,12 @@ public class SourceSegmentController {
     }
 
     @PostMapping("/{sourceContentId}/creative-plan")
-    public CreativePlan createCreativePlan(
+    public CreativeRenderRequest createCreativeRenderRequest(
             @PathVariable Long sourceContentId
     ) {
 
         SourceContent sourceContent =
-                sourceContentRepository
-                        .findById(sourceContentId)
-                        .orElseThrow(
-                                () -> new ResourceNotFoundException(
-                                        "Source content not found with id: "
-                                                + sourceContentId
-                                )
-                        );
+                getSourceContent(sourceContentId);
 
         List<SourceSegment> sourceSegments =
                 sourceSegmentationService.segment(
@@ -209,17 +177,10 @@ public class SourceSegmentController {
                 );
 
         List<SourceSegment> selectedSegments =
-                sourceSegments.stream()
-                        .filter(segment ->
-                                strategy.selectedSegmentIds()
-                                        .contains(segment.getId())
-                        )
-                        .sorted(
-                                Comparator.comparing(
-                                        SourceSegment::getSegmentIndex
-                                )
-                        )
-                        .toList();
+                selectSegments(
+                        sourceSegments,
+                        strategy
+                );
 
         StoryScript script =
                 storyScriptWriter.write(
@@ -228,11 +189,47 @@ public class SourceSegmentController {
                         strategy
                 );
 
-        return creativeDirector.direct(
+        CreativePlan creativePlan =
+                creativeDirector.direct(
+                        sourceContent,
+                        selectedSegments,
+                        strategy,
+                        script
+                );
+
+        return creativeRenderRequestFactory.create(
                 sourceContent,
-                selectedSegments,
-                strategy,
-                script
+                creativePlan
         );
+    }
+
+    private SourceContent getSourceContent(
+            Long sourceContentId
+    ) {
+        return sourceContentRepository
+                .findById(sourceContentId)
+                .orElseThrow(
+                        () -> new ResourceNotFoundException(
+                                "Source content not found with id: "
+                                        + sourceContentId
+                        )
+                );
+    }
+
+    private List<SourceSegment> selectSegments(
+            List<SourceSegment> sourceSegments,
+            MomentStoryStrategy strategy
+    ) {
+        return sourceSegments.stream()
+                .filter(segment ->
+                        strategy.selectedSegmentIds()
+                                .contains(segment.getId())
+                )
+                .sorted(
+                        Comparator.comparing(
+                                SourceSegment::getSegmentIndex
+                        )
+                )
+                .toList();
     }
 }

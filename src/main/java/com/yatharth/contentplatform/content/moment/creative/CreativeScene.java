@@ -28,7 +28,9 @@ public record CreativeScene(
 
         Integer freezeWordIndex,
         String freezeWord,
-        Double freezeTimeSeconds
+        Double freezeTimeSeconds,
+
+        CreativeVisual visual
 ) {
 
     public CreativeScene(
@@ -54,6 +56,7 @@ public record CreativeScene(
                 captionText,
                 blurBackground,
                 captionStyle,
+                null,
                 null,
                 null,
                 null,
@@ -92,7 +95,36 @@ public record CreativeScene(
                 sourceText,
                 freezeWordIndex,
                 freezeWord,
-                resolvedFreezeTimeSeconds
+                resolvedFreezeTimeSeconds,
+                visual
+        );
+    }
+
+    public CreativeScene withVisual(
+            CreativeVisual resolvedVisual
+    ) {
+        return new CreativeScene(
+                order,
+                type,
+                durationSeconds,
+                segmentIds,
+                sourceSegmentId,
+                scriptTextRef,
+                voiceoverText,
+                captionText,
+                blurBackground,
+                captionStyle,
+                sourceStartWordIndex,
+                sourceEndWordIndex,
+                sourceStartWord,
+                sourceEndWord,
+                sourceStartTimeSeconds,
+                sourceEndTimeSeconds,
+                sourceText,
+                freezeWordIndex,
+                freezeWord,
+                freezeTimeSeconds,
+                resolvedVisual
         );
     }
 }
