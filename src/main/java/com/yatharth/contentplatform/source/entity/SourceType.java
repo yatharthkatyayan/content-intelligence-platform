@@ -5,5 +5,6 @@ public enum SourceType {
     YOUTUBE,
     REDDIT,
     RSS,
-    NEWS
+    NEWS,
+    LOCAL_ANIME
 }

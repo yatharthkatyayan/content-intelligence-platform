@@ -1,14 +1,16 @@
 import os
+import json
+import re
 import shutil
 import subprocess
 import tempfile
 import uuid
 from pathlib import Path
 from typing import List, Optional
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 from urllib.request import Request, urlopen
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Body, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .caption_renderer import (
@@ -31,6 +33,9 @@ MEDIA_ROOT = Path(
 SOURCE_DIR = MEDIA_ROOT / "media"
 VIDEO_DIR = MEDIA_ROOT / "videos"
 IMAGE_DIR = MEDIA_ROOT / "images"
+LOCAL_MEDIA_ROOT = Path(
+    os.getenv("LOCAL_MEDIA_ROOT", "/app/local-media")
+).resolve()
 
 SOURCE_DIR.mkdir(parents=True, exist_ok=True)
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
@@ -103,11 +108,58 @@ class CreativeRenderRequest(BaseModel):
 
     outputName: str
     imageFramingPolicy: str = "FIT_BLUR"
+    videoFramingPolicy: str = "FIT_BLUR"
 
 
 class CreativeRenderResponse(BaseModel):
     filePath: str
     durationSeconds: int
+
+
+# ============================================================
+# Local episode ingestion models
+# ============================================================
+
+class LocalEpisodeRequest(BaseModel):
+    relativePath: str
+
+
+class LocalEpisodeTranscriptRequest(LocalEpisodeRequest):
+    subtitleStreamIndex: Optional[int] = Field(
+        default=None,
+        ge=0
+    )
+
+
+class LocalMediaTrack(BaseModel):
+    index: int
+    type: str
+    codec: Optional[str] = None
+    language: Optional[str] = None
+    title: Optional[str] = None
+
+
+class LocalEpisodeInspectionResponse(BaseModel):
+    relativePath: str
+    durationSeconds: float
+    width: int
+    height: int
+    frameRate: str
+    tracks: List[LocalMediaTrack]
+
+
+class TranscriptCue(BaseModel):
+    startTimeSeconds: float
+    endTimeSeconds: float
+    text: str
+
+
+class LocalEpisodeTranscriptResponse(BaseModel):
+    relativePath: str
+    subtitleStreamIndex: int
+    language: Optional[str] = None
+    title: Optional[str] = None
+    cues: List[TranscriptCue]
 
 
 # ============================================================
@@ -225,6 +277,256 @@ def validate_output_name(
         )
 
 
+def resolve_local_episode(
+    relative_path: str
+) -> Path:
+
+    if not relative_path or not relative_path.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="relativePath is required"
+        )
+
+    candidate_path = Path(relative_path.strip())
+
+    if candidate_path.is_absolute():
+        raise HTTPException(
+            status_code=400,
+            detail="relativePath must be relative to LOCAL_MEDIA_ROOT"
+        )
+
+    resolved = (
+        LOCAL_MEDIA_ROOT / candidate_path
+    ).resolve()
+
+    try:
+        resolved.relative_to(LOCAL_MEDIA_ROOT)
+    except ValueError as exception:
+        raise HTTPException(
+            status_code=400,
+            detail="Episode path escapes LOCAL_MEDIA_ROOT"
+        ) from exception
+
+    if resolved.suffix.lower() not in {
+        ".mkv",
+        ".mp4",
+        ".mov",
+        ".webm"
+    }:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported local episode container"
+        )
+
+    if not resolved.exists() or not resolved.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Local episode was not found"
+        )
+
+    return resolved
+
+
+def probe_local_episode(
+    episode_path: Path
+) -> dict:
+
+    result = run_command(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            (
+                "format=duration:"
+                "stream=index,codec_type,codec_name,width,height,r_frame_rate:"
+                "stream_tags=language,title"
+            ),
+            "-of",
+            "json",
+            str(episode_path)
+        ],
+        "INSPECT LOCAL EPISODE"
+    )
+
+    try:
+        return json.loads(result.stdout)
+    except json.JSONDecodeError as exception:
+        raise HTTPException(
+            status_code=500,
+            detail="ffprobe returned invalid episode metadata"
+        ) from exception
+
+
+def build_episode_inspection(
+    relative_path: str,
+    probe: dict
+) -> LocalEpisodeInspectionResponse:
+
+    streams = probe.get("streams", [])
+    video_stream = next(
+        (
+            stream
+            for stream in streams
+            if stream.get("codec_type") == "video"
+        ),
+        None
+    )
+
+    if video_stream is None:
+        raise HTTPException(
+            status_code=400,
+            detail="Local episode contains no video stream"
+        )
+
+    tracks = []
+
+    for stream in streams:
+        tags = stream.get("tags") or {}
+        tracks.append(
+            LocalMediaTrack(
+                index=stream["index"],
+                type=stream.get("codec_type", "unknown"),
+                codec=stream.get("codec_name"),
+                language=tags.get("language"),
+                title=tags.get("title")
+            )
+        )
+
+    return LocalEpisodeInspectionResponse(
+        relativePath=relative_path,
+        durationSeconds=float(
+            (probe.get("format") or {}).get("duration", 0.0)
+        ),
+        width=int(video_stream.get("width", 0)),
+        height=int(video_stream.get("height", 0)),
+        frameRate=video_stream.get("r_frame_rate", "0/0"),
+        tracks=tracks
+    )
+
+
+def select_english_subtitle_stream(
+    probe: dict,
+    requested_stream_index: Optional[int]
+) -> dict:
+
+    subtitle_streams = [
+        stream
+        for stream in probe.get("streams", [])
+        if stream.get("codec_type") == "subtitle"
+    ]
+
+    if requested_stream_index is not None:
+        selected = next(
+            (
+                stream
+                for stream in subtitle_streams
+                if stream.get("index") == requested_stream_index
+            ),
+            None
+        )
+
+        if selected is None:
+            raise HTTPException(
+                status_code=400,
+                detail="Requested subtitleStreamIndex does not exist"
+            )
+
+        return selected
+
+    english_streams = [
+        stream
+        for stream in subtitle_streams
+        if (stream.get("tags") or {}).get("language", "").lower()
+        in {"en", "eng", "english"}
+    ]
+
+    candidates = english_streams or subtitle_streams
+
+    if not candidates:
+        raise HTTPException(
+            status_code=404,
+            detail="Local episode contains no subtitle stream"
+        )
+
+    return min(
+        candidates,
+        key=lambda stream: (
+            "sdh" in (
+                (stream.get("tags") or {}).get("title", "").lower()
+            ),
+            stream.get("index", 0)
+        )
+    )
+
+
+def _parse_srt_timestamp(value: str) -> float:
+
+    hours, minutes, seconds = value.split(":")
+    whole_seconds, milliseconds = seconds.split(",")
+
+    return (
+        int(hours) * 3600
+        + int(minutes) * 60
+        + int(whole_seconds)
+        + int(milliseconds) / 1000.0
+    )
+
+
+def parse_srt_cues(
+    content: str
+) -> List[TranscriptCue]:
+
+    normalized = content.replace("\r\n", "\n").strip()
+
+    if not normalized:
+        return []
+
+    cues = []
+
+    for block in re.split(r"\n\s*\n", normalized):
+        lines = [
+            line.strip()
+            for line in block.splitlines()
+            if line.strip()
+        ]
+
+        timing_index = next(
+            (
+                index
+                for index, line in enumerate(lines)
+                if " --> " in line
+            ),
+            None
+        )
+
+        if timing_index is None:
+            continue
+
+        start_value, end_value = lines[timing_index].split(
+            " --> ",
+            1
+        )
+
+        text = " ".join(
+            lines[timing_index + 1:]
+        )
+        text = re.sub(r"<[^>]+>", "", text).strip()
+
+        if not text:
+            continue
+
+        cues.append(
+            TranscriptCue(
+                startTimeSeconds=_parse_srt_timestamp(start_value),
+                endTimeSeconds=_parse_srt_timestamp(end_value),
+                text=text
+            )
+        )
+
+    return cues
+
+
 # ============================================================
 # Media utilities
 # ============================================================
@@ -334,6 +636,31 @@ def download_source(
             status_code=500,
             detail="Source video was not downloaded"
         )
+
+
+def resolve_creative_video_source(
+    source_reference: str,
+    work_dir: Path
+) -> Path:
+
+    local_prefix = "local-media:///"
+
+    if source_reference.startswith(local_prefix):
+        relative_path = unquote(
+            source_reference[len(local_prefix):]
+        )
+        return resolve_local_episode(relative_path)
+
+    validate_source_url(source_reference)
+
+    source_file = work_dir / "source.mp4"
+    download_source(
+        source_reference,
+        source_file,
+        "DOWNLOAD CREATIVE SOURCE"
+    )
+
+    return source_file
 
 
 # ============================================================
@@ -654,9 +981,64 @@ def create_source_clip(
 # A blurred copy fills the 9:16 background.
 # ============================================================
 
+def _vertical_video_filter(
+    framing: str
+) -> str:
+
+    if framing == "COVER_CROP":
+        return (
+            "[0:v]"
+            "scale=1080:1920:"
+            "force_original_aspect_ratio=increase,"
+            "crop=1080:1920,"
+            "setsar=1,format=yuv420p[video]"
+        )
+
+    if framing == "FIT_BLUR":
+        return (
+            "[0:v]split=2[bg][fg];"
+            "[bg]"
+            "scale=1080:1920:"
+            "force_original_aspect_ratio=increase,"
+            "crop=1080:1920,"
+            "boxblur=25:10"
+            "[background];"
+            "[fg]"
+            "scale=1080:1920:"
+            "force_original_aspect_ratio=decrease"
+            "[foreground];"
+            "[background][foreground]"
+            "overlay=(W-w)/2:(H-h)/2,"
+            "setsar=1,format=yuv420p[video]"
+        )
+
+    raise HTTPException(
+        status_code=400,
+        detail=f"Unsupported VIDEO framing: {framing}"
+    )
+
+
+def resolve_video_framing(
+    scene: CreativeScene,
+    framing_policy: str
+) -> str:
+
+    if framing_policy != "SCENE":
+        return framing_policy
+
+    if (
+        scene.visual is not None
+        and scene.visual.type == "VIDEO"
+    ):
+        return scene.visual.framing or "FIT_BLUR"
+
+    return "FIT_BLUR"
+
+
 def create_vertical_video(
     input_file: Path,
-    output_file: Path
+    output_file: Path,
+    framing: str = "FIT_BLUR"
 ) -> None:
 
     run_command(
@@ -668,27 +1050,7 @@ def create_vertical_video(
             str(input_file),
 
             "-filter_complex",
-            (
-                "[0:v]split=2[bg][fg];"
-
-                "[bg]"
-                "scale=1080:1920:"
-                "force_original_aspect_ratio=increase,"
-                "crop=1080:1920,"
-                "boxblur=25:10"
-                "[background];"
-
-                "[fg]"
-                "scale=1080:1920:"
-                "force_original_aspect_ratio=decrease"
-                "[foreground];"
-
-                "[background][foreground]"
-                "overlay="
-                "(W-w)/2:"
-                "(H-h)/2"
-                "[video]"
-            ),
+            _vertical_video_filter(framing),
 
             "-map",
             "[video]",
@@ -919,7 +1281,8 @@ def render_play_source_scene(
     source_file: Path,
     scene: CreativeScene,
     output_path: Path,
-    work_dir: Path
+    work_dir: Path,
+    video_framing_policy: str = "FIT_BLUR"
 ) -> None:
 
     if (
@@ -975,7 +1338,11 @@ def render_play_source_scene(
 
     create_vertical_video(
         raw_clip,
-        vertical_clip
+        vertical_clip,
+        resolve_video_framing(
+            scene,
+            video_framing_policy
+        )
     )
 
     shutil.copy2(
@@ -996,7 +1363,8 @@ def create_frozen_visual(
     duration: float,
     output_path: Path,
     work_dir: Path,
-    prefix: str
+    prefix: str,
+    framing: str = "FIT_BLUR"
 ) -> None:
 
     image_path = (
@@ -1033,27 +1401,7 @@ def create_frozen_visual(
             str(duration),
 
             "-filter_complex",
-            (
-                "[0:v]split=2[bg][fg];"
-
-                "[bg]"
-                "scale=1080:1920:"
-                "force_original_aspect_ratio=increase,"
-                "crop=1080:1920,"
-                "boxblur=25:10"
-                "[background];"
-
-                "[fg]"
-                "scale=1080:1920:"
-                "force_original_aspect_ratio=decrease"
-                "[foreground];"
-
-                "[background][foreground]"
-                "overlay="
-                "(W-w)/2:"
-                "(H-h)/2"
-                "[video]"
-            ),
+            _vertical_video_filter(framing),
 
             "-map",
             "[video]",
@@ -1098,7 +1446,8 @@ def render_freeze_scene(
     source_file: Path,
     scene: CreativeScene,
     output_path: Path,
-    work_dir: Path
+    work_dir: Path,
+    video_framing_policy: str = "FIT_BLUR"
 ) -> None:
 
     if scene.freezeTimeSeconds is None:
@@ -1135,7 +1484,11 @@ def render_freeze_scene(
         duration,
         frozen_video,
         work_dir,
-        f"freeze-{scene.order}"
+        f"freeze-{scene.order}",
+        resolve_video_framing(
+            scene,
+            video_framing_policy
+        )
     )
 
     captioned_video = (
@@ -1176,7 +1529,8 @@ def render_narration_scene(
     output_path: Path,
     background_timestamp: float,
     work_dir: Path,
-    image_framing_policy: str = "FIT_BLUR"
+    image_framing_policy: str = "FIT_BLUR",
+    video_framing_policy: str = "FIT_BLUR"
 ) -> None:
 
     if not scene.voiceoverText:
@@ -1273,7 +1627,11 @@ def render_narration_scene(
             duration,
             narration_visual,
             work_dir,
-            f"narration-{scene.order}"
+            f"narration-{scene.order}",
+            resolve_video_framing(
+                scene,
+                video_framing_policy
+            )
         )
 
     captioned_visual = (
@@ -1649,6 +2007,29 @@ def validate_creative_scene(
                     )
                 )
 
+        if scene.visual.type == "VIDEO":
+
+            if (scene.visual.framing or "FIT_BLUR") not in {
+                "COVER_CROP",
+                "FIT_BLUR"
+            }:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Scene {scene.order} has unsupported VIDEO "
+                        f"framing: {scene.visual.framing}"
+                    )
+                )
+
+            if (scene.visual.motion or "STATIC") != "STATIC":
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Scene {scene.order} VIDEO visual only supports "
+                        "STATIC motion"
+                    )
+                )
+
     if scene.type == "PLAY_SOURCE":
 
         if scene.voiceoverText:
@@ -1781,6 +2162,107 @@ def scene_requires_video_source(
         )
 
     return False
+
+
+# ============================================================
+# Local episode ingestion endpoints
+# ============================================================
+
+@app.post(
+    "/api/v1/media/local-episode/inspect",
+    response_model=LocalEpisodeInspectionResponse
+)
+def inspect_local_episode(
+    request: LocalEpisodeRequest = Body(...)
+):
+
+    episode_path = resolve_local_episode(
+        request.relativePath
+    )
+    probe = probe_local_episode(
+        episode_path
+    )
+
+    return build_episode_inspection(
+        request.relativePath,
+        probe
+    )
+
+
+@app.post(
+    "/api/v1/media/local-episode/transcript",
+    response_model=LocalEpisodeTranscriptResponse
+)
+def extract_local_episode_transcript(
+    request: LocalEpisodeTranscriptRequest = Body(...)
+):
+
+    episode_path = resolve_local_episode(
+        request.relativePath
+    )
+    probe = probe_local_episode(
+        episode_path
+    )
+    subtitle_stream = select_english_subtitle_stream(
+        probe,
+        request.subtitleStreamIndex
+    )
+
+    job_id = str(uuid.uuid4())
+    work_dir = Path(
+        tempfile.mkdtemp(
+            prefix=f"transcript-{job_id}-",
+            dir=str(SOURCE_DIR)
+        )
+    )
+
+    try:
+        subtitle_path = work_dir / "episode.srt"
+
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(episode_path),
+                "-map",
+                f"0:{subtitle_stream['index']}",
+                "-c:s",
+                "srt",
+                str(subtitle_path)
+            ],
+            "EXTRACT LOCAL EPISODE TRANSCRIPT"
+        )
+
+        cues = parse_srt_cues(
+            subtitle_path.read_text(
+                encoding="utf-8-sig"
+            )
+        )
+
+        if not cues:
+            raise HTTPException(
+                status_code=422,
+                detail="Selected subtitle track produced no transcript cues"
+            )
+
+        tags = subtitle_stream.get("tags") or {}
+
+        return LocalEpisodeTranscriptResponse(
+            relativePath=request.relativePath,
+            subtitleStreamIndex=subtitle_stream["index"],
+            language=tags.get("language"),
+            title=tags.get("title"),
+            cues=cues
+        )
+
+    finally:
+        shutil.rmtree(
+            work_dir,
+            ignore_errors=True
+        )
 
 
 # ============================================================
@@ -1958,6 +2440,19 @@ def render_creative(
             )
         )
 
+    if request.videoFramingPolicy not in {
+        "FIT_BLUR",
+        "COVER_CROP",
+        "SCENE"
+    }:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "videoFramingPolicy must be FIT_BLUR, "
+                "COVER_CROP, or SCENE"
+            )
+        )
+
     sorted_scenes = sorted(
         request.scenes,
         key=lambda scene: scene.order
@@ -1985,10 +2480,6 @@ def render_creative(
                 )
             )
 
-        validate_source_url(
-            request.sourceUrl
-        )
-
     job_id = str(uuid.uuid4())
 
     work_dir = Path(
@@ -2003,16 +2494,9 @@ def render_creative(
         source_file: Optional[Path] = None
 
         if requires_video_source:
-
-            source_file = (
-                work_dir /
-                "source.mp4"
-            )
-
-            download_source(
+            source_file = resolve_creative_video_source(
                 request.sourceUrl,
-                source_file,
-                "DOWNLOAD CREATIVE SOURCE"
+                work_dir
             )
 
         rendered_scene_paths = []
@@ -2041,7 +2525,8 @@ def render_creative(
                     source_file,
                     scene,
                     scene_output,
-                    work_dir
+                    work_dir,
+                    request.videoFramingPolicy
                 )
 
                 latest_source_timestamp = (
@@ -2063,7 +2548,8 @@ def render_creative(
                     source_file,
                     scene,
                     scene_output,
-                    work_dir
+                    work_dir,
+                    request.videoFramingPolicy
                 )
 
                 latest_source_timestamp = (
@@ -2081,7 +2567,8 @@ def render_creative(
                     scene_output,
                     latest_source_timestamp,
                     work_dir,
-                    request.imageFramingPolicy
+                    request.imageFramingPolicy,
+                    request.videoFramingPolicy
                 )
 
             elif scene.type == "END":

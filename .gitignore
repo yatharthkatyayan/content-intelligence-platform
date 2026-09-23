@@ -32,6 +32,10 @@ docker-compose.override.yml
 
 /generated/media/
 /generated/videos/
+/generated/images/
+/generated/models/
+/docs
+AGENTS.md
 
 
 # YouTube OAuth credentials

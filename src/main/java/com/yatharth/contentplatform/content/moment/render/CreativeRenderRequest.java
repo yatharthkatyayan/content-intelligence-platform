@@ -8,7 +8,8 @@ public record CreativeRenderRequest(
         String sourceUrl,
         List<CreativeScene> scenes,
         String outputName,
-        String imageFramingPolicy
+        String imageFramingPolicy,
+        String videoFramingPolicy
 ) {
 
     public CreativeRenderRequest(
@@ -20,7 +21,23 @@ public record CreativeRenderRequest(
                 sourceUrl,
                 scenes,
                 outputName,
-                null
+                "FIT_BLUR",
+                "FIT_BLUR"
+        );
+    }
+
+    public CreativeRenderRequest(
+            String sourceUrl,
+            List<CreativeScene> scenes,
+            String outputName,
+            String imageFramingPolicy
+    ) {
+        this(
+                sourceUrl,
+                scenes,
+                outputName,
+                imageFramingPolicy,
+                "FIT_BLUR"
         );
     }
 }

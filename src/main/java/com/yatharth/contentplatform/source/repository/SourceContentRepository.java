@@ -18,6 +18,11 @@ public interface SourceContentRepository
             String externalId
     );
 
+    Optional<SourceContent> findBySourceIdAndExternalId(
+            Long sourceId,
+            String externalId
+    );
+
     Optional<SourceContent> findById(Long id);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
