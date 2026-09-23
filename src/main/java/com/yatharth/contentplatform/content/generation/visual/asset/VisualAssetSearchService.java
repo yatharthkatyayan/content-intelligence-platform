@@ -4,21 +4,33 @@ import com.yatharth.contentplatform.content.generation.story.ProvidedImageAsset;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 @Service
 public class VisualAssetSearchService {
 
+    private static final Duration CACHE_TTL =
+            Duration.ofMinutes(30);
+
+    private static final int MAX_CACHE_ENTRIES =
+            1_000;
+
     private final List<VisualAssetProvider> providers;
+
+    private final Map<SearchCacheKey, CachedSearchResult> searchCache =
+            new ConcurrentHashMap<>();
 
     public VisualAssetSearchService(
             List<VisualAssetProvider> providers
     ) {
-
         this.providers =
                 providers.stream()
                         .sorted(
@@ -28,8 +40,7 @@ public class VisualAssetSearchService {
 
         log.info(
                 "[ASSET-SEARCH] Registered providers: {}",
-                this.providers
-                        .stream()
+                this.providers.stream()
                         .map(
                                 provider ->
                                         provider.sourceType()
@@ -43,14 +54,10 @@ public class VisualAssetSearchService {
             String query,
             int limit
     ) {
-
-        List<VisualAssetCandidate> candidates =
-                searchCandidates(
-                        query,
-                        limit
-                );
-
-        return candidates.stream()
+        return searchCandidates(
+                query,
+                limit
+        ).stream()
                 .map(
                         candidate ->
                                 new ProvidedImageAsset(
@@ -66,7 +73,6 @@ public class VisualAssetSearchService {
             String query,
             int limit
     ) {
-
         if (query == null
                 || query.isBlank()) {
 
@@ -79,85 +85,262 @@ public class VisualAssetSearchService {
                         limit
                 );
 
+        int perProviderLimit =
+                Math.max(
+                        5,
+                        safeLimit
+                );
+
         Map<String, VisualAssetCandidate> unique =
                 new LinkedHashMap<>();
 
         for (VisualAssetProvider provider :
                 providers) {
 
-            int remaining =
-                    safeLimit
-                            - unique.size();
-
-            if (remaining <= 0) {
-                break;
-            }
-
-            log.info(
-                    "[ASSET-SEARCH] Searching provider={} query='{}'",
-                    provider.sourceType(),
-                    query
-            );
-
-            List<VisualAssetCandidate> results;
-
-            try {
-
-                results =
-                        provider.search(
-                                query,
-                                remaining
-                        );
-
-            } catch (Exception exception) {
-
-                log.warn(
-                        "[ASSET-SEARCH] Provider {} failed. Continuing with other providers.",
-                        provider.sourceType(),
-                        exception
-                );
-
-                continue;
-            }
+            List<VisualAssetCandidate> results =
+                    searchProviderCached(
+                            provider,
+                            query,
+                            perProviderLimit
+                    );
 
             for (VisualAssetCandidate candidate :
                     results) {
 
-                if (candidate == null
-                        || candidate.assetId() == null) {
-
+                if (!isUsable(
+                        candidate
+                )) {
                     continue;
                 }
 
+                /*
+                 * The same upstream image may be indexed by more
+                 * than one source/provider.
+                 */
                 unique.putIfAbsent(
-                        candidate.assetId(),
+                        candidate.url(),
                         candidate
                 );
-
-                if (unique.size()
-                        >= safeLimit) {
-
-                    break;
-                }
             }
+        }
+
+        List<VisualAssetCandidate> candidates =
+                new ArrayList<>(
+                        unique.values()
+                );
+
+        if (candidates.size()
+                > safeLimit) {
+
+            candidates =
+                    new ArrayList<>(
+                            candidates.subList(
+                                    0,
+                                    safeLimit
+                            )
+                    );
+        }
+
+        log.info(
+                "[ASSET-SEARCH] query='{}', pooledCandidates={}",
+                query,
+                candidates.size()
+        );
+
+        return List.copyOf(
+                candidates
+        );
+    }
+
+    private List<VisualAssetCandidate> searchProviderCached(
+            VisualAssetProvider provider,
+            String query,
+            int limit
+    ) {
+        String normalizedQuery =
+                normalizeQuery(
+                        query
+                );
+
+        SearchCacheKey cacheKey =
+                new SearchCacheKey(
+                        provider.sourceType(),
+                        normalizedQuery,
+                        limit
+                );
+
+        CachedSearchResult cached =
+                searchCache.get(
+                        cacheKey
+                );
+
+        if (cached != null
+                && !cached.isExpired()) {
 
             log.info(
-                    "[ASSET-SEARCH] Provider={} added candidates. total={}",
+                    "[ASSET-SEARCH-CACHE] HIT provider={}, query='{}', results={}",
                     provider.sourceType(),
-                    unique.size()
+                    normalizedQuery,
+                    cached.results()
+                            .size()
+            );
+
+            return cached.results();
+        }
+
+        if (cached != null) {
+            searchCache.remove(
+                    cacheKey
             );
         }
 
-        return new ArrayList<>(
-                unique.values()
+        log.info(
+                "[ASSET-SEARCH-CACHE] MISS provider={}, query='{}'",
+                provider.sourceType(),
+                normalizedQuery
         );
+
+        List<VisualAssetCandidate> results;
+
+        try {
+            results =
+                    provider.search(
+                            normalizedQuery,
+                            limit
+                    );
+
+        } catch (Exception exception) {
+
+            log.warn(
+                    "[ASSET-SEARCH] Provider {} failed for query='{}'. Continuing.",
+                    provider.sourceType(),
+                    normalizedQuery,
+                    exception
+            );
+
+            results =
+                    List.of();
+        }
+
+        List<VisualAssetCandidate> immutable =
+                List.copyOf(
+                        results
+                );
+
+        /*
+         * Do not permanently hammer providers when they return no data,
+         * but briefly cache the empty response too.
+         *
+         * This prevents 9 beats from repeating the same failing lookup.
+         */
+        Duration ttl =
+                immutable.isEmpty()
+                        ? Duration.ofMinutes(2)
+                        : CACHE_TTL;
+
+        putCacheEntry(
+                cacheKey,
+                new CachedSearchResult(
+                        immutable,
+                        Instant.now()
+                                .plus(
+                                        ttl
+                                )
+                )
+        );
+
+        log.info(
+                "[ASSET-SEARCH] provider={} query='{}' returned={}",
+                provider.sourceType(),
+                normalizedQuery,
+                immutable.size()
+        );
+
+        return immutable;
+    }
+
+    private void putCacheEntry(
+            SearchCacheKey key,
+            CachedSearchResult value
+    ) {
+        if (searchCache.size()
+                >= MAX_CACHE_ENTRIES) {
+
+            evictExpiredEntries();
+        }
+
+        /*
+         * Simple bounded fallback for the prototype.
+         * We will persist material search cache later.
+         */
+        if (searchCache.size()
+                >= MAX_CACHE_ENTRIES) {
+
+            SearchCacheKey firstKey =
+                    searchCache.keySet()
+                            .stream()
+                            .findFirst()
+                            .orElse(
+                                    null
+                            );
+
+            if (firstKey != null) {
+                searchCache.remove(
+                        firstKey
+                );
+            }
+        }
+
+        searchCache.put(
+                key,
+                value
+        );
+    }
+
+    private void evictExpiredEntries() {
+        Instant now =
+                Instant.now();
+
+        searchCache.entrySet()
+                .removeIf(
+                        entry ->
+                                !entry.getValue()
+                                        .expiresAt()
+                                        .isAfter(
+                                                now
+                                        )
+                );
+    }
+
+    private String normalizeQuery(
+            String query
+    ) {
+        return query.trim()
+                .toLowerCase(
+                        Locale.ROOT
+                )
+                .replaceAll(
+                        "\\s+",
+                        " "
+                );
+    }
+
+    private boolean isUsable(
+            VisualAssetCandidate candidate
+    ) {
+        return candidate != null
+                && candidate.assetId() != null
+                && !candidate.assetId()
+                .isBlank()
+                && candidate.url() != null
+                && !candidate.url()
+                .isBlank();
     }
 
     private int compareProviders(
             VisualAssetProvider left,
             VisualAssetProvider right
     ) {
-
         return Integer.compare(
                 priority(
                         left.sourceType()
@@ -171,7 +354,6 @@ public class VisualAssetSearchService {
     private int priority(
             VisualAssetSourceType sourceType
     ) {
-
         return switch (sourceType) {
 
             case CURATED_GITHUB ->
@@ -195,5 +377,24 @@ public class VisualAssetSearchService {
             case WEB_DISCOVERY ->
                     100;
         };
+    }
+
+    private record SearchCacheKey(
+            VisualAssetSourceType provider,
+            String query,
+            int limit
+    ) {
+    }
+
+    private record CachedSearchResult(
+            List<VisualAssetCandidate> results,
+            Instant expiresAt
+    ) {
+        boolean isExpired() {
+            return !Instant.now()
+                    .isBefore(
+                            expiresAt
+                    );
+        }
     }
 }

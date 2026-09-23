@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yatharth.contentplatform.ai.AiClient;
 import com.yatharth.contentplatform.ai.AiGenerationException;
 import com.yatharth.contentplatform.ai.AiGenerationRequest;
+import com.yatharth.contentplatform.ai.AiImageInput;
 import com.yatharth.contentplatform.ai.AiRateLimitException;
 import com.yatharth.contentplatform.ai.AiRequestLimiter;
 import com.yatharth.contentplatform.ai.AiTransientException;
@@ -18,6 +19,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -144,7 +146,7 @@ public class GeminiAiClient implements AiClient {
                         request.systemPrompt(),
 
                         "input",
-                        request.userPrompt(),
+                        buildInput(request),
 
                         "response_format",
                         buildResponseFormat(
@@ -244,6 +246,62 @@ public class GeminiAiClient implements AiClient {
                     exception
             );
         }
+    }
+
+    private Object buildInput(
+            AiGenerationRequest request
+    ) {
+
+        if (request.imageInputs() == null
+                || request.imageInputs().isEmpty()) {
+
+            return request.userPrompt();
+        }
+
+        List<Map<String, Object>> input =
+                new ArrayList<>();
+
+        input.add(
+                Map.of(
+                        "type",
+                        "text",
+                        "text",
+                        request.userPrompt()
+                )
+        );
+
+        for (AiImageInput imageInput :
+                request.imageInputs()) {
+
+            if (imageInput.label() != null
+                    && !imageInput.label().isBlank()) {
+
+                input.add(
+                        Map.of(
+                                "type",
+                                "text",
+                                "text",
+                                "IMAGE LABEL: "
+                                        + imageInput.label()
+                        )
+                );
+            }
+
+            input.add(
+                    Map.of(
+                            "type",
+                            "image",
+                            "mime_type",
+                            imageInput.mimeType(),
+                            "data",
+                            imageInput.base64Data(),
+                            "resolution",
+                            "low"
+                    )
+            );
+        }
+
+        return List.copyOf(input);
     }
 
     private Map<String, Object> buildResponseFormat(
