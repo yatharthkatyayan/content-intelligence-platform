@@ -41,6 +41,12 @@ SOURCE_DIR.mkdir(parents=True, exist_ok=True)
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
 IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 
+# Source transcript timings are estimates. A short visual handle avoids cuts
+# exactly on a spoken word; a minimum prevents accidental micro-shot edits.
+SOURCE_BOUNDARY_PADDING_SECONDS = 0.20
+MIN_SOURCE_CLIP_SECONDS = 1.00
+MAX_SILENT_FREEZE_SECONDS = 1.25
+
 
 # ============================================================
 # Existing media assembly models
@@ -109,6 +115,8 @@ class CreativeRenderRequest(BaseModel):
     outputName: str
     imageFramingPolicy: str = "FIT_BLUR"
     videoFramingPolicy: str = "FIT_BLUR"
+    outputFrameRate: str = "30"
+    narrationPlaybackRate: float = Field(default=1.0, ge=0.5, le=2.0)
 
 
 class CreativeRenderResponse(BaseModel):
@@ -1038,7 +1046,8 @@ def resolve_video_framing(
 def create_vertical_video(
     input_file: Path,
     output_file: Path,
-    framing: str = "FIT_BLUR"
+    framing: str = "FIT_BLUR",
+    output_frame_rate: str = "30"
 ) -> None:
 
     run_command(
@@ -1059,7 +1068,7 @@ def create_vertical_video(
             "0:a?",
 
             "-r",
-            "30",
+            output_frame_rate,
 
             "-c:v",
             "libx264",
@@ -1140,7 +1149,8 @@ def add_caption(
     caption_text: Optional[str],
     caption_style: str,
     caption_duration_seconds: float,
-    phrase_timing: bool
+    phrase_timing: bool,
+    timing_audio_path: Optional[Path] = None
 ) -> None:
 
     if (
@@ -1176,7 +1186,8 @@ def add_caption(
             duration_seconds=caption_duration_seconds,
             caption_style=caption_style or "NORMAL",
             phrase_timing=phrase_timing,
-            output_path=caption_file
+            output_path=caption_file,
+            timing_audio_path=timing_audio_path
         )
 
     except ValueError as exception:
@@ -1239,7 +1250,8 @@ def add_caption(
 
 def generate_voiceover(
     text: str,
-    output_path: Path
+    output_path: Path,
+    playback_rate: float = 1.0
 ) -> None:
 
     if not text or not text.strip():
@@ -1248,10 +1260,22 @@ def generate_voiceover(
             detail="Voiceover text cannot be empty"
         )
 
+    if playback_rate < 0.5 or playback_rate > 2.0:
+        raise HTTPException(
+            status_code=400,
+            detail="Narration playback rate must be between 0.5 and 2.0"
+        )
+
+    raw_output_path = output_path
+    if abs(playback_rate - 1.0) > 0.001:
+        raw_output_path = output_path.with_name(
+            f"{output_path.stem}-raw{output_path.suffix}"
+        )
+
     try:
         engine_name = synthesize_speech(
             text,
-            output_path
+            raw_output_path
         )
         print(
             f"[MEDIA] TTS ENGINE: {engine_name}",
@@ -1263,10 +1287,36 @@ def generate_voiceover(
             detail=f"Local TTS failed: {error}"
         ) from error
 
-    if not output_path.exists():
+    if not raw_output_path.exists():
         raise HTTPException(
             status_code=500,
             detail="Local TTS did not produce audio"
+        )
+
+    if abs(playback_rate - 1.0) <= 0.001:
+        return
+
+    try:
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(raw_output_path),
+                "-filter:a",
+                f"atempo={playback_rate:.4f}",
+                "-vn",
+                str(output_path),
+            ],
+            f"ADJUST NARRATION TEMPO {playback_rate:.2f}X",
+        )
+    finally:
+        raw_output_path.unlink(missing_ok=True)
+
+    if not output_path.exists():
+        raise HTTPException(
+            status_code=500,
+            detail="Narration tempo adjustment did not produce audio"
         )
 
 
@@ -1282,7 +1332,8 @@ def render_play_source_scene(
     scene: CreativeScene,
     output_path: Path,
     work_dir: Path,
-    video_framing_policy: str = "FIT_BLUR"
+    video_framing_policy: str = "FIT_BLUR",
+    output_frame_rate: str = "30"
 ) -> None:
 
     if (
@@ -1342,7 +1393,8 @@ def render_play_source_scene(
         resolve_video_framing(
             scene,
             video_framing_policy
-        )
+        ),
+        output_frame_rate
     )
 
     shutil.copy2(
@@ -1364,7 +1416,8 @@ def create_frozen_visual(
     output_path: Path,
     work_dir: Path,
     prefix: str,
-    framing: str = "FIT_BLUR"
+    framing: str = "FIT_BLUR",
+    output_frame_rate: str = "30"
 ) -> None:
 
     image_path = (
@@ -1410,7 +1463,7 @@ def create_frozen_visual(
             "1:a:0",
 
             "-r",
-            "30",
+            output_frame_rate,
 
             "-c:v",
             "libx264",
@@ -1447,7 +1500,8 @@ def render_freeze_scene(
     scene: CreativeScene,
     output_path: Path,
     work_dir: Path,
-    video_framing_policy: str = "FIT_BLUR"
+    video_framing_policy: str = "FIT_BLUR",
+    output_frame_rate: str = "30"
 ) -> None:
 
     if scene.freezeTimeSeconds is None:
@@ -1488,7 +1542,8 @@ def render_freeze_scene(
         resolve_video_framing(
             scene,
             video_framing_policy
-        )
+        ),
+        output_frame_rate
     )
 
     captioned_video = (
@@ -1530,7 +1585,9 @@ def render_narration_scene(
     background_timestamp: float,
     work_dir: Path,
     image_framing_policy: str = "FIT_BLUR",
-    video_framing_policy: str = "FIT_BLUR"
+    video_framing_policy: str = "FIT_BLUR",
+    output_frame_rate: str = "30",
+    narration_playback_rate: float = 1.0
 ) -> None:
 
     if not scene.voiceoverText:
@@ -1570,23 +1627,17 @@ def render_narration_scene(
 
     generate_voiceover(
         scene.voiceoverText,
-        voice_path
+        voice_path,
+        narration_playback_rate
     )
 
     audio_duration = get_audio_duration(
         voice_path
     )
 
-    requested_duration = (
-        scene.durationSeconds
-        if scene.durationSeconds is not None
-        else audio_duration
-    )
-
-    duration = max(
-        audio_duration,
-        requested_duration
-    )
+    # A narration scene ends when its speech ends. Padding it to an AI
+    # estimate leaves a silent, captionless hold after the last phrase.
+    duration = audio_duration
 
     narration_visual = (
         work_dir /
@@ -1631,7 +1682,8 @@ def render_narration_scene(
             resolve_video_framing(
                 scene,
                 video_framing_policy
-            )
+            ),
+            output_frame_rate
         )
 
     captioned_visual = (
@@ -1645,7 +1697,8 @@ def render_narration_scene(
         scene.captionText,
         scene.captionStyle or "NORMAL",
         audio_duration,
-        True
+        True,
+        voice_path
     )
 
     run_command(
@@ -1702,7 +1755,12 @@ def render_end_scene(
     scene: CreativeScene,
     output_path: Path,
     work_dir: Path,
-    image_framing_policy: str = "FIT_BLUR"
+    image_framing_policy: str = "FIT_BLUR",
+    source_file: Optional[Path] = None,
+    background_timestamp: float = 0.0,
+    video_framing_policy: str = "FIT_BLUR",
+    output_frame_rate: str = "30",
+    narration_playback_rate: float = 1.0
 ) -> None:
 
     if scene.voiceoverText:
@@ -1746,17 +1804,17 @@ def render_end_scene(
 
         generate_voiceover(
             scene.voiceoverText,
-            voice_path
+            voice_path,
+            narration_playback_rate
         )
 
         voiceover_duration = get_audio_duration(
             voice_path
         )
 
-        duration = max(
-            duration,
-            voiceover_duration
-        )
+        # Keep the ending question, its caption, and its visual on the same
+        # timeline; do not leave an uncaptained silent tail.
+        duration = voiceover_duration
 
     background = (
         work_dir /
@@ -1780,6 +1838,22 @@ def render_end_scene(
             image_framing_policy
         )
 
+    elif source_file is not None:
+
+        create_frozen_visual(
+            source_file,
+            background_timestamp,
+            duration,
+            background,
+            work_dir,
+            f"end-{scene.order}",
+            resolve_video_framing(
+                scene,
+                video_framing_policy
+            ),
+            output_frame_rate
+        )
+
     else:
 
         run_command(
@@ -1795,7 +1869,7 @@ def render_end_scene(
                     "color="
                     "c=black:"
                     "s=1080x1920:"
-                    "r=30"
+                    "r=" + output_frame_rate
                 ),
 
                 "-f",
@@ -1854,7 +1928,8 @@ def render_end_scene(
             if voiceover_duration is not None
             else duration
         ),
-        voiceover_duration is not None
+        voiceover_duration is not None,
+        voice_path
     )
 
     if voice_path is None:
@@ -2088,6 +2163,18 @@ def validate_creative_scene(
                 )
             )
 
+        if (
+            scene.durationSeconds is not None
+            and scene.durationSeconds > MAX_SILENT_FREEZE_SECONDS
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "FREEZE_FRAME may only be a deliberate short hold; "
+                    "use NARRATION for a longer static visual"
+                )
+            )
+
     elif scene.type == "NARRATION":
 
         if not scene.voiceoverText:
@@ -2162,6 +2249,82 @@ def scene_requires_video_source(
         )
 
     return False
+
+
+def initial_source_timestamp(
+    scenes: List[CreativeScene]
+) -> float:
+    """Use the first planned source moment for opening narration visuals."""
+
+    for scene in scenes:
+        if (
+            scene.type == "PLAY_SOURCE"
+            and scene.sourceStartTimeSeconds is not None
+        ):
+            return scene.sourceStartTimeSeconds
+
+        if (
+            scene.type == "FREEZE_FRAME"
+            and scene.freezeTimeSeconds is not None
+        ):
+            return scene.freezeTimeSeconds
+
+    return 0.0
+
+
+def normalize_source_intervals(
+    scenes: List[CreativeScene]
+) -> List[CreativeScene]:
+    """Pad source ranges and remove accidental forward overlap micro-cuts."""
+
+    normalized: List[CreativeScene] = []
+    latest_forward_end: Optional[float] = None
+
+    for scene in scenes:
+        if scene.type != "PLAY_SOURCE":
+            normalized.append(scene)
+            continue
+
+        start = scene.sourceStartTimeSeconds
+        end = scene.sourceEndTimeSeconds
+        if start is None or end is None:
+            normalized.append(scene)
+            continue
+
+        padded_start = max(0.0, start - SOURCE_BOUNDARY_PADDING_SECONDS)
+        padded_end = end + SOURCE_BOUNDARY_PADDING_SECONDS
+
+        # Preserve an intentional flashback/replay, but trim a forward source
+        # interval that would otherwise repeat the prior clip's tail.
+        if (
+            latest_forward_end is not None
+            and padded_start < latest_forward_end
+            and end >= latest_forward_end
+        ):
+            padded_start = latest_forward_end
+
+        if padded_end - padded_start < MIN_SOURCE_CLIP_SECONDS:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"PLAY_SOURCE scene {scene.order} resolves to a "
+                    f"micro-clip below {MIN_SOURCE_CLIP_SECONDS:.2f}s"
+                )
+            )
+
+        if latest_forward_end is None or padded_end >= latest_forward_end:
+            latest_forward_end = padded_end
+
+        normalized.append(
+            scene.model_copy(
+                update={
+                    "sourceStartTimeSeconds": padded_start,
+                    "sourceEndTimeSeconds": padded_end,
+                }
+            )
+        )
+
+    return normalized
 
 
 # ============================================================
@@ -2453,9 +2616,19 @@ def render_creative(
             )
         )
 
+    if request.outputFrameRate not in {"30", "24000/1001"}:
+        raise HTTPException(
+            status_code=400,
+            detail="outputFrameRate must be 30 or 24000/1001"
+        )
+
     sorted_scenes = sorted(
         request.scenes,
         key=lambda scene: scene.order
+    )
+
+    sorted_scenes = normalize_source_intervals(
+        sorted_scenes
     )
 
     for scene in sorted_scenes:
@@ -2504,7 +2677,9 @@ def render_creative(
         # This tracks the latest meaningful source
         # visual. Narration uses this timestamp to
         # freeze the relevant preceding moment.
-        latest_source_timestamp = 0.0
+        latest_source_timestamp = initial_source_timestamp(
+            sorted_scenes
+        )
 
         for scene in sorted_scenes:
 
@@ -2526,7 +2701,8 @@ def render_creative(
                     scene,
                     scene_output,
                     work_dir,
-                    request.videoFramingPolicy
+                    request.videoFramingPolicy,
+                    request.outputFrameRate
                 )
 
                 latest_source_timestamp = (
@@ -2549,7 +2725,8 @@ def render_creative(
                     scene,
                     scene_output,
                     work_dir,
-                    request.videoFramingPolicy
+                    request.videoFramingPolicy,
+                    request.outputFrameRate
                 )
 
                 latest_source_timestamp = (
@@ -2561,14 +2738,22 @@ def render_creative(
 
             elif scene.type == "NARRATION":
 
+                narration_background_timestamp = (
+                    scene.freezeTimeSeconds
+                    if scene.freezeTimeSeconds is not None
+                    else latest_source_timestamp
+                )
+
                 render_narration_scene(
                     source_file,
                     scene,
                     scene_output,
-                    latest_source_timestamp,
+                    narration_background_timestamp,
                     work_dir,
                     request.imageFramingPolicy,
-                    request.videoFramingPolicy
+                    request.videoFramingPolicy,
+                    request.outputFrameRate,
+                    request.narrationPlaybackRate
                 )
 
             elif scene.type == "END":
@@ -2577,7 +2762,12 @@ def render_creative(
                     scene,
                     scene_output,
                     work_dir,
-                    request.imageFramingPolicy
+                    request.imageFramingPolicy,
+                    source_file,
+                    latest_source_timestamp,
+                    request.videoFramingPolicy,
+                    request.outputFrameRate,
+                    request.narrationPlaybackRate
                 )
 
             if not scene_output.exists():
@@ -2635,6 +2825,9 @@ def render_creative(
 
                 "-i",
                 str(concat_file),
+
+                "-r",
+                request.outputFrameRate,
 
                 "-c:v",
                 "libx264",

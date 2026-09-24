@@ -1,6 +1,9 @@
 import sys
 import tempfile
 import unittest
+
+import numpy as np
+import soundfile as sf
 from pathlib import Path
 
 MEDIA_WORKER_ROOT = Path(__file__).resolve().parents[1]
@@ -9,6 +12,7 @@ sys.path.insert(0, str(MEDIA_WORKER_ROOT))
 from app.caption_renderer import (  # noqa: E402
     CAPTION_MAX_WIDTH,
     build_caption_cues,
+    build_speech_aware_caption_cues,
     measure_text_width,
     split_caption_phrases,
     write_caption_ass,
@@ -21,10 +25,10 @@ class CaptionRendererTest(unittest.TestCase):
             "Over time that iron reacted with oxygen and oxidized basically it rusted"
         )
         self.assertGreater(len(phrases), 1)
-        self.assertTrue(all(len(phrase.split()) <= 4 for phrase in phrases))
+        self.assertTrue(all(len(phrase.split()) <= 3 for phrase in phrases))
         self.assertTrue(
             all(
-                measure_text_width(phrase.upper(), 74) <= CAPTION_MAX_WIDTH
+                measure_text_width(phrase.upper(), 72) <= CAPTION_MAX_WIDTH
                 for phrase in phrases
             )
         )
@@ -66,7 +70,35 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertGreater(len(cues), 1)
             self.assertIn("[Events]", rendered)
             self.assertIn("\\pos(540,800)", rendered)
-            self.assertIn(",110,110,0,1", rendered)
+            self.assertIn(",100,100,0,1", rendered)
+
+    def test_speech_aware_cues_skip_real_audio_pause(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            audio_path = Path(temp_dir) / "voice.wav"
+            sample_rate = 24000
+            t = np.arange(int(0.8 * sample_rate), dtype=np.float32) / sample_rate
+            speech = (0.25 * np.sin(2.0 * np.pi * 220.0 * t)).astype(np.float32)
+            silence = np.zeros(int(0.7 * sample_rate), dtype=np.float32)
+            audio = np.concatenate([speech, silence, speech])
+            sf.write(str(audio_path), audio, sample_rate)
+
+            cues = build_speech_aware_caption_cues(
+                "Zaraki finally calls Nozarashi and everyone realizes the truth.",
+                duration_seconds=len(audio) / sample_rate,
+                caption_style="NORMAL",
+                timing_audio_path=audio_path,
+            )
+
+            self.assertGreater(len(cues), 2)
+            # At least one phrase boundary should jump across the 0.7s silent gap
+            # instead of allocating caption progress uniformly through it.
+            gaps = [
+                current.start_seconds - previous.end_seconds
+                for previous, current in zip(cues, cues[1:])
+            ]
+            self.assertTrue(any(gap > 0.35 for gap in gaps))
+            self.assertGreaterEqual(cues[0].start_seconds, 0.0)
+            self.assertLessEqual(cues[-1].end_seconds, len(audio) / sample_rate)
 
 
 if __name__ == "__main__":

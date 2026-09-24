@@ -71,7 +71,8 @@ public class ShortCreativeRenderRequestBuilder {
                         narrationScript.title()
                 ),
                 IMAGE_FRAMING_POLICY,
-                "FIT_BLUR"
+                "FIT_BLUR",
+                "30"
         );
     }
 

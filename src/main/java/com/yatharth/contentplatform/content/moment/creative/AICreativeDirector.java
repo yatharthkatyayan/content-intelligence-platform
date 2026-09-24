@@ -7,6 +7,9 @@ import com.yatharth.contentplatform.content.moment.script.StoryScript;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategy;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.entity.SourceSegment;
+import com.yatharth.contentplatform.source.anime.AnimeEpisodeContext;
+import com.yatharth.contentplatform.source.anime.AnimeEpisodeContextProvider;
+import com.yatharth.contentplatform.source.anime.AnimeShortMode;
 import com.yatharth.contentplatform.source.transcript.SelectedSegmentTranscriptTimingService;
 import com.yatharth.contentplatform.source.transcript.TimedTranscriptSegment;
 import com.yatharth.contentplatform.source.transcript.TimedTranscriptWord;
@@ -55,6 +58,7 @@ public class AICreativeDirector implements CreativeDirector {
     private final AiClient aiClient;
     private final ObjectMapper objectMapper;
     private final SelectedSegmentTranscriptTimingService transcriptTimingService;
+    private final AnimeEpisodeContextProvider animeEpisodeContextProvider;
 
     @Override
     public CreativePlan direct(
@@ -104,6 +108,22 @@ public class AICreativeDirector implements CreativeDirector {
                 buildScriptReferences(
                         script
                 );
+
+        AnimeEpisodeContext animeContext =
+                animeEpisodeContextProvider.resolve(sourceContent);
+        AnimeShortMode animeShortMode = resolveAnimeShortMode(
+                animeContext,
+                strategy.contentMode()
+        );
+        int targetDurationSeconds = animeShortMode == null
+                ? TARGET_DURATION_SECONDS
+                : animeShortMode.targetDurationSeconds();
+        int maximumDurationSeconds = animeShortMode == null
+                ? DEVELOPMENT_MAX_DURATION_SECONDS
+                : animeShortMode.maximumDurationSeconds();
+        int maximumScenes = animeShortMode == null
+                ? MAX_SCENES
+                : animeShortMode.maximumScenes();
 
         /*
          * V1 Creative Director philosophy:
@@ -282,8 +302,7 @@ public class AICreativeDirector implements CreativeDirector {
                 Prefer a small number of strong narration moments over many
                 weak explanatory moments.
 
-                As a general creative guideline for a roughly 60 second
-                video:
+                As a general creative guideline for this short-form video:
 
                 - source footage should usually occupy a substantial portion
                   of the runtime
@@ -307,18 +326,13 @@ public class AICreativeDirector implements CreativeDirector {
                 DO NOT PAD THE VIDEO
                 ============================================================
 
-                Target approximately 60 seconds.
+                Use the TARGET DURATION and DEVELOPMENT MAXIMUM supplied
+                with the request.
 
-                Do NOT add narration, source footage, or scenes merely to
-                reach 60 seconds.
-
-                A strong 45 second edit is better than a padded 60 second
-                edit.
-
-                A strong 65 second edit is acceptable if the story genuinely
-                benefits from it.
-
-                Development maximum is 180 seconds.
+                Do NOT add narration, source footage, or scenes merely to hit
+                the target. A coherent shorter edit is better than padding,
+                while a longer edit is acceptable when the selected content
+                mode and story genuinely benefit from it.
 
                 ============================================================
                 STORY ARC
@@ -715,7 +729,9 @@ public class AICreativeDirector implements CreativeDirector {
                 - generated sourceText
                 - metadata outside the requested schema
 
-                Return between 3 and 12 scenes.
+                Return enough scenes to preserve the story's visual rhythm.
+                Respect the mode-specific maximum supplied in the anime
+                instructions when this is an anime source.
 
                 The final scene MUST be END.
 
@@ -746,7 +762,10 @@ public class AICreativeDirector implements CreativeDirector {
 
                 The final result should feel like a story being discovered,
                 not an AI explaining a story to the viewer.
-                """;
+                """ + animeCreativeInstructions(
+                animeContext,
+                animeShortMode
+        );
 
         String userPrompt = """
                 Create the executable visual timeline for this short-form
@@ -798,7 +817,16 @@ public class AICreativeDirector implements CreativeDirector {
                 Creative angle:
                 %s
 
-                Open question:
+                Engagement close / legacy open question:
+                %s
+
+                Anime retention style:
+                %s
+
+                Anime ending style:
+                %s
+
+                Episode significance:
                 %s
 
                 ============================================================
@@ -846,7 +874,7 @@ public class AICreativeDirector implements CreativeDirector {
 
                 Do not use narration simply because it is available.
 
-                Do not pad the timeline to reach 60 seconds.
+                Do not pad the timeline merely to reach the target duration.
 
                 ============================================================
                 FINAL CHECK
@@ -882,20 +910,28 @@ public class AICreativeDirector implements CreativeDirector {
 
                 Return ONLY JSON.
                 """.formatted(
-                TARGET_DURATION_SECONDS,
-                DEVELOPMENT_MAX_DURATION_SECONDS,
+                targetDurationSeconds,
+                maximumDurationSeconds,
                 safe(sourceContent.getTitle()),
                 sourceMaterial,
                 safe(strategy.coreFact()),
                 safe(strategy.hook()),
                 safe(strategy.creativeAngle()),
-                safe(strategy.openQuestion()),
+                safe(
+                        strategy.engagementClose() == null
+                                ? strategy.openQuestion()
+                                : strategy.engagementClose()
+                ),
+                safe(strategy.retentionStyle()),
+                safe(strategy.endingStyle()),
+                safe(strategy.episodeSignificance()),
                 scriptMaterial
-        );
+        ) + animeContext.asPromptSection();
 
         Map<String, Object> responseSchema =
                 buildResponseSchema(
-                        script.narrationBlocks().size()
+                        script.narrationBlocks().size(),
+                        animeContext.animeSource()
                 );
 
         AiGenerationRequest request =
@@ -938,7 +974,9 @@ public class AICreativeDirector implements CreativeDirector {
                 plan,
                 selectedSourceSegments,
                 timedSegments,
-                script
+                script,
+                maximumDurationSeconds,
+                maximumScenes
         );
 
         /*
@@ -975,7 +1013,9 @@ public class AICreativeDirector implements CreativeDirector {
             CreativePlan plan,
             List<SourceSegment> selectedSourceSegments,
             List<TimedTranscriptSegment> timedSegments,
-            StoryScript script
+            StoryScript script,
+            int maximumDurationSeconds,
+            int maximumScenes
     ) {
 
         if (plan == null) {
@@ -988,7 +1028,7 @@ public class AICreativeDirector implements CreativeDirector {
         if (plan.estimatedDurationSeconds() == null ||
                 plan.estimatedDurationSeconds() <= 0 ||
                 plan.estimatedDurationSeconds() >
-                        DEVELOPMENT_MAX_DURATION_SECONDS) {
+                        maximumDurationSeconds) {
 
             throw new IllegalStateException(
                     "Invalid creative plan duration: " +
@@ -998,13 +1038,13 @@ public class AICreativeDirector implements CreativeDirector {
 
         if (plan.scenes() == null ||
                 plan.scenes().size() < MIN_SCENES ||
-                plan.scenes().size() > MAX_SCENES) {
+                plan.scenes().size() > maximumScenes) {
 
             throw new IllegalStateException(
                     "Creative plan must contain between " +
                             MIN_SCENES +
                             " and " +
-                            MAX_SCENES +
+                            maximumScenes +
                             " scenes"
             );
         }
@@ -1158,6 +1198,15 @@ public class AICreativeDirector implements CreativeDirector {
                         "FREEZE_FRAME cannot contain voiceoverText"
                 );
             }
+        }
+
+        if ("NARRATION".equals(scene.type()) &&
+                (scene.sourceSegmentId() != null || scene.freezeWordIndex() != null)) {
+            validateNarrationVisualAnchor(
+                    scene,
+                    validSegmentIds,
+                    timedSegmentMap
+            );
         }
 
         if ("NARRATION".equals(scene.type()) ||
@@ -1352,6 +1401,36 @@ public class AICreativeDirector implements CreativeDirector {
          *
          * The backend derives them from freezeWordIndex.
          */
+    }
+
+    private void validateNarrationVisualAnchor(
+            CreativeScene scene,
+            Set<Long> validSegmentIds,
+            Map<Long, TimedTranscriptSegment> timedSegmentMap
+    ) {
+        if (scene.sourceSegmentId() == null || scene.freezeWordIndex() == null) {
+            throw new IllegalStateException(
+                    "NARRATION visual anchor requires sourceSegmentId and freezeWordIndex"
+            );
+        }
+
+        if (!validSegmentIds.contains(scene.sourceSegmentId())) {
+            throw new IllegalStateException(
+                    "NARRATION visual anchor contains invalid sourceSegmentId"
+            );
+        }
+
+        TimedTranscriptSegment timedSegment = timedSegmentMap.get(
+                scene.sourceSegmentId()
+        );
+
+        if (timedSegment == null
+                || scene.freezeWordIndex() < 0
+                || scene.freezeWordIndex() >= timedSegment.words().size()) {
+            throw new IllegalStateException(
+                    "Invalid NARRATION freezeWordIndex for scene " + scene.order()
+            );
+        }
     }
 
     private void validateWordRange(
@@ -1681,7 +1760,8 @@ public class AICreativeDirector implements CreativeDirector {
     }
 
     private Map<String, Object> buildResponseSchema(
-            int narrationBlockCount
+            int narrationBlockCount,
+            boolean requireNarrationVisualAnchor
     ) {
 
         List<String> scriptReferences =
@@ -1840,15 +1920,26 @@ public class AICreativeDirector implements CreativeDirector {
                         )
                 );
 
+        List<String> narrationRequiredFields = requireNarrationVisualAnchor
+                ? List.of(
+                "order",
+                "type",
+                "durationSeconds",
+                "scriptTextRef",
+                "sourceSegmentId",
+                "freezeWordIndex"
+        )
+                : List.of(
+                "order",
+                "type",
+                "durationSeconds",
+                "scriptTextRef"
+        );
+
         Map<String, Object> narrationSchema =
                 createSceneVariant(
                         commonProperties,
-                        List.of(
-                                "order",
-                                "type",
-                                "durationSeconds",
-                                "scriptTextRef"
-                        )
+                        narrationRequiredFields
                 );
 
         Map<String, Object> endSchema =
@@ -1983,7 +2074,12 @@ public class AICreativeDirector implements CreativeDirector {
                         .stream()
                         .map(scene -> {
 
-                            if (!isSourceScene(scene.type())) {
+                            boolean narrationVisualAnchor =
+                                    "NARRATION".equals(scene.type())
+                                            && scene.sourceSegmentId() != null
+                                            && scene.freezeWordIndex() != null;
+
+                            if (!isSourceScene(scene.type()) && !narrationVisualAnchor) {
                                 return scene;
                             }
 
@@ -2051,6 +2147,36 @@ public class AICreativeDirector implements CreativeDirector {
                                         null,
                                         null,
                                         null,
+                                        scene.visual()
+                                );
+                            }
+
+                            if (narrationVisualAnchor) {
+                                TimedTranscriptWord visualAnchorWord =
+                                        timedSegment.words()
+                                                .get(scene.freezeWordIndex());
+
+                                return new CreativeScene(
+                                        scene.order(),
+                                        scene.type(),
+                                        scene.durationSeconds(),
+                                        scene.segmentIds(),
+                                        scene.sourceSegmentId(),
+                                        scene.scriptTextRef(),
+                                        scene.voiceoverText(),
+                                        scene.captionText(),
+                                        scene.blurBackground(),
+                                        scene.captionStyle(),
+                                        null,
+                                        null,
+                                        null,
+                                        null,
+                                        null,
+                                        null,
+                                        scene.sourceText(),
+                                        scene.freezeWordIndex(),
+                                        visualAnchorWord.text(),
+                                        visualAnchorWord.endTimeSeconds(),
                                         scene.visual()
                                 );
                             }
@@ -2126,4 +2252,259 @@ public class AICreativeDirector implements CreativeDirector {
     private boolean isBlank(String value) {
         return value == null || value.isBlank();
     }
+
+    private AnimeShortMode resolveAnimeShortMode(
+            AnimeEpisodeContext context,
+            String contentMode
+    ) {
+        if (!context.animeSource() || contentMode == null || contentMode.isBlank()) {
+            return null;
+        }
+
+        try {
+            return AnimeShortMode.valueOf(contentMode);
+        } catch (IllegalArgumentException exception) {
+            throw new IllegalArgumentException(
+                    "Unsupported anime short mode: " + contentMode,
+                    exception
+            );
+        }
+    }
+
+    private String animeCreativeInstructions(
+            AnimeEpisodeContext context,
+            AnimeShortMode mode
+    ) {
+        if (!context.animeSource()) {
+            return "";
+        }
+
+        return """
+
+                ============================================================
+                ANIME EPISODE EDITING
+                ============================================================
+
+                This is an anime Short, not a generic source-video Short.
+                Preserve the pleasure of WATCHING the episode. Follow the
+                supplied anime retention style when choosing pacing and what
+                to withhold, emphasize, or reveal. Moving source
+                footage should carry confrontations, reactions, action,
+                reveals, comedy timing, and emotional payoffs whenever the
+                selected material supports them.
+
+                Do not turn the timeline into narration -> frozen frame ->
+                narration -> frozen frame. Original narration should be fast
+                connective tissue around strong dubbed source moments.
+
+                Anime narration is rendered at approximately 1.5x playback
+                speed after synthesis. Treat NARRATION/END duration estimates
+                as the final faster on-screen duration, not the script's
+                natural speaking-time estimate. Use the time saved for strong
+                moving source footage rather than additional exposition.
+
+                For every NARRATION scene, sourceSegmentId and
+                freezeWordIndex must point to a frame that directly matches
+                what the narration is talking about. The backend will derive
+                the executable timestamp. Do not simply reuse the previous
+                clip's last frame when a more relevant character/action frame
+                exists in the supplied source material.
+
+                Avoid silent FREEZE_FRAME scenes unless a deliberate hold of
+                roughly a second creates emphasis. If the story needs more
+                context, prefer a short NARRATION scene attached to a relevant
+                frame, then return to moving source footage.
+
+                Favor source clips long enough to preserve natural anime
+                timing. Avoid slicing a dubbed exchange into multiple tiny
+                clips merely to increase scene count. Preserve reactions after
+                an important line when the reaction is part of the payoff.
+
+                The opening should establish a recognizable character and
+                concrete problem immediately, but it does not always need to
+                start with dialogue. A short narration hook over the most
+                relevant episode frame is acceptable when it creates a
+                stronger open loop before the first moving clip.
+                """ + animeModeCreativeInstructions(mode);
+    }
+
+    private String animeModeCreativeInstructions(AnimeShortMode mode) {
+        if (mode == AnimeShortMode.EPISODE_RECAP) {
+            return """
+
+                EPISODE_RECAP TIMELINE
+                Target roughly 145 seconds and never exceed 175 seconds.
+                Use approximately 10-24 scenes only when the episode needs
+                them. Move chronologically through a compressed story spine:
+                central hook -> setup -> complication -> escalation -> major
+                turn/reveal -> consequence/payoff. Use multiple distinct
+                moving source moments across the episode; narration should
+                bridge missing context, not replace the memorable scenes.
+                """;
+        }
+
+        if (mode == AnimeShortMode.MOMENT_HOOK) {
+            return """
+
+                ============================================================
+                MOMENT_HOOK TIMELINE
+                ============================================================
+
+                Anime footage is itself an entertainment surface.
+
+                Do NOT compress an exciting anime sequence merely to satisfy
+                traditional 30-60 second short-form pacing.
+
+                The final Moment Hook may be approximately 60-175 seconds.
+
+                The preferred range for a strong anime mini-story is
+                approximately 90-150 seconds.
+
+                The configured target is approximately 120 seconds, but this
+                is a creative target rather than a duration that must be filled.
+
+                The story determines the duration.
+
+                A smaller self-contained moment may finish around 60-90 seconds.
+
+                A strong fight, reveal, confrontation, transformation,
+                emotional sequence, mystery, or character mini-arc may use
+                90-150 seconds when the source footage remains engaging.
+
+                An exceptional sequence may use up to approximately 175
+                seconds when the additional source footage genuinely improves
+                retention and payoff.
+
+                Never pad the timeline merely to make the Short longer.
+
+                Never cut entertaining source footage merely to make the Short
+                shorter.
+
+                ============================================================
+                SOURCE PLAYBACK
+                ============================================================
+
+                PLAY_SOURCE always remains at the anime's natural 1.0x speed.
+
+                Preserve:
+
+                - dubbed dialogue timing
+                - reaction timing
+                - comedy timing
+                - dramatic pauses
+                - action cadence
+                - transformations
+                - attack sequences
+                - reveals
+                - emotional reactions
+                - consequences after the decisive moment
+
+                Generated NARRATION and END voiceover are rendered separately
+                at approximately 1.5x playback speed.
+
+                Do NOT compensate for faster narration by speeding up
+                PLAY_SOURCE.
+
+                Use the time saved by faster generated narration to show more
+                meaningful moving anime footage.
+
+                ============================================================
+                SOURCE-FIRST PACING
+                ============================================================
+
+                The majority of the timeline should normally be moving anime
+                footage when the selected material is strong enough.
+
+                Build one complete mini-arc around the decisive moment:
+
+                OPEN LOOP
+                ->
+                PRESSURE / CONTEXT
+                ->
+                DECISIVE ANIME MOMENT
+                ->
+                REACTION / CONSEQUENCE
+                ->
+                ANIME-SPECIFIC INTERPRETATION OR PAYOFF
+
+                Use narration only where it increases anticipation,
+                interpretation, theory, character meaning, power implication,
+                or connective clarity.
+
+                Do not narrate what the viewer can already see or hear.
+
+                ============================================================
+                NATURAL SOURCE RUNS
+                ============================================================
+
+                Avoid slicing one continuous dubbed exchange into many tiny
+                source scenes merely to increase scene count.
+
+                Prefer a natural 6-20 second PLAY_SOURCE run over several
+                adjacent 2-3 second clips when the dialogue/action belongs to
+                one continuous dramatic beat.
+
+                Longer continuous source runs are acceptable when action,
+                dialogue, reactions, or payoff remain engaging.
+
+                Preserve the reaction after an important line or attack when
+                that reaction is part of the entertainment value.
+
+                ============================================================
+                SCENE COUNT
+                ============================================================
+
+                A Moment Hook may use up to 26 scenes before deterministic
+                normalization.
+
+                Scene count is not a target.
+
+                Use as few scenes as the story needs and as many as the story
+                genuinely benefits from.
+
+                Prefer coherent source runs over micro-cuts.
+
+                ============================================================
+                RETENTION
+                ============================================================
+
+                Follow the supplied anime retentionStyle strongly.
+
+                The same source moment can be edited differently depending on
+                whether the intended treatment is:
+
+                - HYPE
+                - MYSTERY
+                - THEORY
+                - POWER_SCALE
+                - CHARACTER
+                - EMOTIONAL
+                - COMEDY
+                - REVEAL
+                - FORESHADOW
+
+                Build the visual sequence around that emotional promise.
+
+                Do not flatten an exciting anime moment into a generic
+                explanation.
+
+                ============================================================
+                DURATION ESTIMATE
+                ============================================================
+
+                estimatedDurationSeconds should represent the expected final
+                timeline after the planned source scenes and faster generated
+                narration are assembled.
+
+                It may be substantially longer than the generated narration
+                duration.
+
+                Do not return an artificially short estimate merely because
+                narration itself is short.
+                """;
+        }
+
+        return "";
+    }
+
 }

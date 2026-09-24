@@ -3,6 +3,7 @@ package com.yatharth.contentplatform.content.moment;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yatharth.contentplatform.ai.AiClient;
 import com.yatharth.contentplatform.ai.AiGenerationRequest;
+import com.yatharth.contentplatform.source.anime.AnimeEpisodeContextProvider;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.entity.SourceSegment;
 import lombok.RequiredArgsConstructor;
@@ -21,9 +22,11 @@ public class AICandidateMomentFinder
 
     private static final int MAX_CANDIDATES = 5;
     private static final int MAX_SEGMENTS_PER_CANDIDATE = 4;
+    private static final int MAX_ANIME_SEGMENTS_PER_CANDIDATE = 20;
 
     private final AiClient aiClient;
     private final ObjectMapper objectMapper;
+    private final AnimeEpisodeContextProvider animeEpisodeContextProvider;
 
     @Override
     public CandidateMomentResult find(
@@ -36,6 +39,11 @@ public class AICandidateMomentFinder
                     "Source segments are required for candidate moment discovery"
             );
         }
+
+        boolean animeSource = animeEpisodeContextProvider.isAnimeSource(sourceContent);
+        int maxSegmentsPerCandidate = animeSource
+                ? MAX_ANIME_SEGMENTS_PER_CANDIDATE
+                : MAX_SEGMENTS_PER_CANDIDATE;
 
         String systemPrompt = """
                 You are an expert short-form video content analyst.
@@ -111,7 +119,7 @@ public class AICandidateMomentFinder
                 source material.
 
                 Return only the requested JSON structure.
-                """;
+                """ + animeCandidateInstructions(animeSource);
 
         String userPrompt = """
                 Identify the strongest candidate moments from this source
@@ -217,7 +225,7 @@ public class AICandidateMomentFinder
                 sourceContent.getCommentCount(),
                 buildSegmentTranscript(sourceSegments),
                 MAX_CANDIDATES,
-                MAX_SEGMENTS_PER_CANDIDATE
+                maxSegmentsPerCandidate
         );
 
         AiGenerationRequest request =
@@ -239,7 +247,8 @@ public class AICandidateMomentFinder
 
             validateResult(
                     result,
-                    sourceSegments
+                    sourceSegments,
+                    maxSegmentsPerCandidate
             );
 
             return result;
@@ -255,7 +264,8 @@ public class AICandidateMomentFinder
 
     private void validateResult(
             CandidateMomentResult result,
-            List<SourceSegment> sourceSegments
+            List<SourceSegment> sourceSegments,
+            int maxSegmentsPerCandidate
     ) {
 
         if (result == null || result.candidates() == null) {
@@ -285,14 +295,16 @@ public class AICandidateMomentFinder
 
             validateCandidate(
                     candidate,
-                    validSegmentIds
+                    validSegmentIds,
+                    maxSegmentsPerCandidate
             );
         }
     }
 
     private void validateCandidate(
             CandidateMoment candidate,
-            Set<Long> validSegmentIds
+            Set<Long> validSegmentIds,
+            int maxSegmentsPerCandidate
     ) {
 
         if (candidate == null) {
@@ -310,7 +322,7 @@ public class AICandidateMomentFinder
         }
 
         if (candidate.segmentIds().size()
-                > MAX_SEGMENTS_PER_CANDIDATE) {
+                > maxSegmentsPerCandidate) {
 
             throw new IllegalStateException(
                     "Candidate moment contains too many segments"
@@ -439,6 +451,64 @@ public class AICandidateMomentFinder
                         "candidates"
                 )
         );
+    }
+
+    private String animeCandidateInstructions(boolean animeSource) {
+        if (!animeSource) {
+            return "";
+        }
+
+        return """
+
+                ==========================================
+                ANIME MOMENT DISCOVERY
+                ==========================================
+
+                This source is a dubbed anime episode. Subtitle cues are
+                short transcript fragments, not complete dramatic moments.
+                Do not treat one or two subtitle cues as a whole scene.
+
+                Build each candidate as a compact contiguous mini-arc when
+                the transcript supports it:
+
+                SETUP / PRESSURE -> TURN -> REACTION / PAYOFF.
+
+                Prefer moments with concrete anime entertainment value:
+
+                - a character making a dangerous choice
+                - a sudden reversal or reveal
+                - betrayal, challenge, threat, sacrifice, or power shift
+                - a funny or emotionally sharp character interaction
+                - an escalating confrontation
+                - a mystery getting a partial answer
+                - a visually active sequence with a clear narrative change
+
+                Preserve recognizable character names when present. Avoid
+                generic labels such as "the hero" when the transcript gives
+                a name.
+
+                A strong anime candidate should contain the COMPLETE
+                dramatic mini-arc when the transcript supports it, not merely
+                the quote that looks best in isolation. Preserve enough
+                adjacent subtitle segments for:
+
+                - the situation immediately before the turn,
+                - the decisive line/action/reveal,
+                - the reaction, damage, consequence, joke, or emotional
+                  payoff immediately after it.
+
+                Prefer a coherent 20-50 second source window when the episode
+                offers one. It is acceptable to use many adjacent subtitle
+                cues because anime subtitles are intentionally short. Never
+                stop the candidate immediately before the visual or dramatic
+                payoff described in the reason.
+
+                The candidate reason must explain the actual character stake,
+                the specific turn, AND the payoff that makes the moment worth
+                watching. The storyAngle should describe an open loop or
+                emotional framing a Short can build around without spoiling
+                that payoff in the first sentence.
+                """;
     }
 
     private String formatTime(Integer seconds) {

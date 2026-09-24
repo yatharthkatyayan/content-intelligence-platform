@@ -13,4 +13,13 @@ public interface MomentStoryStrategist {
             List<SourceSegment> sourceSegments,
             List<CandidateMoment> candidates
     );
+
+    default MomentStoryStrategy strategize(
+            SourceContent sourceContent,
+            List<SourceSegment> sourceSegments,
+            List<CandidateMoment> candidates,
+            String contentMode
+    ) {
+        return strategize(sourceContent, sourceSegments, candidates);
+    }
 }

@@ -1,11 +1,22 @@
 package com.yatharth.contentplatform.content.moment.render;
 
 import com.yatharth.contentplatform.content.moment.creative.CreativePlan;
+import com.yatharth.contentplatform.content.moment.creative.CreativeScene;
 import com.yatharth.contentplatform.source.entity.SourceContent;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
+@RequiredArgsConstructor
 public class CreativeRenderRequestFactory {
+
+    private final AnimeCreativePlanNormalizer animeCreativePlanNormalizer;
+
+    @Value("${anime.short.narration-playback-rate:1.5}")
+    private double animeNarrationPlaybackRate;
 
     public CreativeRenderRequest create(
             SourceContent sourceContent,
@@ -44,11 +55,27 @@ public class CreativeRenderRequestFactory {
             );
         }
 
+        boolean localAnimeSource = isLocalMediaSource(sourceContent.getUrl());
+
+        List<CreativeScene> renderScenes = localAnimeSource
+                ? animeCreativePlanNormalizer.normalize(creativePlan.scenes())
+                : creativePlan.scenes();
+
         return new CreativeRenderRequest(
                 sourceContent.getUrl(),
-                creativePlan.scenes(),
-                buildOutputName(sourceContent.getId())
+                renderScenes,
+                buildOutputName(sourceContent.getId()),
+                "FIT_BLUR",
+                "FIT_BLUR",
+                localAnimeSource ? "24000/1001" : "30",
+                localAnimeSource ? animeNarrationPlaybackRate : 1.0
         );
+    }
+
+    private boolean isLocalMediaSource(String sourceUrl) {
+        return sourceUrl != null
+                && sourceUrl.trim().toLowerCase()
+                .startsWith("local-media:");
     }
 
     private String buildOutputName(Long sourceContentId) {

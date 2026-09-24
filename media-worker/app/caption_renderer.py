@@ -7,14 +7,21 @@ from pathlib import Path
 
 from PIL import ImageFont
 
+from app.speech_timing import (
+    active_offset_to_wall_time,
+    detect_speech_intervals,
+    locate_active_offset,
+    total_active_duration,
+)
+
 
 CANVAS_WIDTH = 1080
 CANVAS_HEIGHT = 1920
 CAPTION_POSITION_X = CANVAS_WIDTH // 2
 CAPTION_POSITION_Y = 800
-CAPTION_SAFE_MARGIN_X = 110
+CAPTION_SAFE_MARGIN_X = 100
 CAPTION_MAX_WIDTH = CANVAS_WIDTH - (CAPTION_SAFE_MARGIN_X * 2)
-MAX_WORDS_PER_PHRASE = 4
+MAX_WORDS_PER_PHRASE = 3
 FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 
 
@@ -34,9 +41,9 @@ class CaptionStyle:
 
 
 _CAPTION_STYLES = {
-    "NORMAL": CaptionStyle(74, "&H00FFFFFF", 5, 1),
-    "EMPHASIS": CaptionStyle(82, "&H0000FFFF", 6, 1),
-    "QUESTION": CaptionStyle(78, "&H0000FFFF", 6, 1),
+    "NORMAL": CaptionStyle(72, "&H00FFFFFF", 5, 1),
+    "EMPHASIS": CaptionStyle(78, "&H0000FFFF", 6, 1),
+    "QUESTION": CaptionStyle(76, "&H0000FFFF", 6, 1),
 }
 
 
@@ -168,22 +175,104 @@ def build_caption_cues(
     return cues
 
 
+def build_speech_aware_caption_cues(
+    text: str,
+    duration_seconds: float,
+    caption_style: str,
+    timing_audio_path: Path,
+) -> list[CaptionCue]:
+    """Build phrase cues against actual spoken regions in the final narration WAV.
+
+    The narration text is already known, so we do not need ASR here. We detect
+    real pauses in the final (possibly 1.5x) audio and allocate caption phrase
+    weight only across voiced time. This prevents captions from drifting through
+    Kokoro pauses while keeping timing deterministic and dependency-light.
+    """
+    normalized = normalize_caption_text(text)
+    if not normalized:
+        return []
+
+    style = _CAPTION_STYLES.get(
+        (caption_style or "NORMAL").upper(), _CAPTION_STYLES["NORMAL"]
+    )
+    phrases = split_caption_phrases(
+        normalized,
+        font_size=style.font_size,
+    )
+    if not phrases:
+        return []
+
+    intervals = detect_speech_intervals(timing_audio_path)
+    active_duration = total_active_duration(intervals)
+    if not intervals or active_duration <= 0:
+        return build_caption_cues(
+            normalized,
+            duration_seconds,
+            True,
+            caption_style,
+        )
+
+    weights = [_phrase_weight(phrase) for phrase in phrases]
+    total_weight = sum(weights)
+    cues: list[CaptionCue] = []
+    active_cursor = 0.0
+
+    for index, (phrase, weight) in enumerate(zip(phrases, weights, strict=True)):
+        active_end = (
+            active_duration
+            if index == len(phrases) - 1
+            else active_cursor + (active_duration * weight / total_weight)
+        )
+        start_interval_index, start = locate_active_offset(
+            intervals,
+            active_cursor,
+            prefer_next_interval_at_boundary=True,
+        )
+        end_interval_index, end = locate_active_offset(
+            intervals,
+            active_end,
+            prefer_next_interval_at_boundary=False,
+        )
+
+        # Never keep a caption visible through a real TTS pause. If a weighted
+        # phrase would cross into another voiced interval, end it at the edge
+        # of the current spoken region. The following phrase resumes when
+        # speech resumes.
+        if end_interval_index != start_interval_index:
+            end = intervals[start_interval_index].end_seconds
+
+        end = min(duration_seconds, max(start + 0.04, end))
+        cues.append(CaptionCue(phrase, start, end))
+        active_cursor = active_end
+
+    return cues
+
+
 def write_caption_ass(
     caption_text: str,
     duration_seconds: float,
     caption_style: str,
     phrase_timing: bool,
     output_path: Path,
+    timing_audio_path: Path | None = None,
 ) -> list[CaptionCue]:
     style = _CAPTION_STYLES.get(
         (caption_style or "NORMAL").upper(), _CAPTION_STYLES["NORMAL"]
     )
-    cues = build_caption_cues(
-        caption_text,
-        duration_seconds,
-        phrase_timing,
-        caption_style,
-    )
+    if phrase_timing and timing_audio_path is not None:
+        cues = build_speech_aware_caption_cues(
+            caption_text,
+            duration_seconds,
+            caption_style,
+            timing_audio_path,
+        )
+    else:
+        cues = build_caption_cues(
+            caption_text,
+            duration_seconds,
+            phrase_timing,
+            caption_style,
+        )
     if not cues:
         raise ValueError("Caption text produced no caption cues")
 

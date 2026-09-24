@@ -2,6 +2,7 @@ package com.yatharth.contentplatform.source.controller;
 
 import com.yatharth.contentplatform.content.moment.CandidateMomentFinder;
 import com.yatharth.contentplatform.content.moment.CandidateMomentResult;
+import com.yatharth.contentplatform.content.moment.CandidateMoment;
 import com.yatharth.contentplatform.content.moment.creative.CreativeDirector;
 import com.yatharth.contentplatform.content.moment.creative.CreativePlan;
 import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
@@ -14,6 +15,7 @@ import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.dto.SourceSegmentResponse;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.entity.SourceSegment;
+import com.yatharth.contentplatform.source.anime.AnimeShortMode;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import com.yatharth.contentplatform.source.segmentation.SourceSegmentationService;
 import lombok.RequiredArgsConstructor;
@@ -87,7 +89,8 @@ public class SourceSegmentController {
 
     @PostMapping("/{sourceContentId}/story-strategy")
     public MomentStoryStrategy createStoryStrategy(
-            @PathVariable Long sourceContentId
+            @PathVariable Long sourceContentId,
+            @RequestParam(required = false) String animeMode
     ) {
 
         SourceContent sourceContent =
@@ -102,18 +105,27 @@ public class SourceSegmentController {
                 candidateMomentFinder.find(
                         sourceContent,
                         sourceSegments
+                );
+
+        List<CandidateMoment> strategyCandidates =
+                animeRecapCandidates(
+                        animeMode,
+                        sourceSegments,
+                        candidateResult.candidates()
                 );
 
         return momentStoryStrategist.strategize(
                 sourceContent,
                 sourceSegments,
-                candidateResult.candidates()
+                strategyCandidates,
+                animeMode
         );
     }
 
     @PostMapping("/{sourceContentId}/story-script")
     public StoryScript createStoryScript(
-            @PathVariable Long sourceContentId
+            @PathVariable Long sourceContentId,
+            @RequestParam(required = false) String animeMode
     ) {
 
         SourceContent sourceContent =
@@ -128,13 +140,21 @@ public class SourceSegmentController {
                 candidateMomentFinder.find(
                         sourceContent,
                         sourceSegments
+                );
+
+        List<CandidateMoment> strategyCandidates =
+                animeRecapCandidates(
+                        animeMode,
+                        sourceSegments,
+                        candidateResult.candidates()
                 );
 
         MomentStoryStrategy strategy =
                 momentStoryStrategist.strategize(
                         sourceContent,
                         sourceSegments,
-                        candidateResult.candidates()
+                        strategyCandidates,
+                        animeMode
                 );
 
         List<SourceSegment> selectedSegments =
@@ -152,7 +172,8 @@ public class SourceSegmentController {
 
     @PostMapping("/{sourceContentId}/creative-plan")
     public CreativeRenderRequest createCreativeRenderRequest(
-            @PathVariable Long sourceContentId
+            @PathVariable Long sourceContentId,
+            @RequestParam(required = false) String animeMode
     ) {
 
         SourceContent sourceContent =
@@ -169,11 +190,19 @@ public class SourceSegmentController {
                         sourceSegments
                 );
 
+        List<CandidateMoment> strategyCandidates =
+                animeRecapCandidates(
+                        animeMode,
+                        sourceSegments,
+                        candidateResult.candidates()
+                );
+
         MomentStoryStrategy strategy =
                 momentStoryStrategist.strategize(
                         sourceContent,
                         sourceSegments,
-                        candidateResult.candidates()
+                        strategyCandidates,
+                        animeMode
                 );
 
         List<SourceSegment> selectedSegments =
@@ -214,6 +243,27 @@ public class SourceSegmentController {
                                         + sourceContentId
                         )
                 );
+    }
+
+    private List<CandidateMoment> animeRecapCandidates(
+            String animeMode,
+            List<SourceSegment> sourceSegments,
+            List<CandidateMoment> candidates
+    ) {
+        if (!AnimeShortMode.EPISODE_RECAP.name().equals(animeMode)) {
+            return candidates;
+        }
+
+        return List.of(
+                new CandidateMoment(
+                        sourceSegments.stream()
+                                .map(SourceSegment::getId)
+                                .toList(),
+                        "Full episode transcript, ordered chronologically",
+                        "Select the episode's five-part narrative spine",
+                        100
+                )
+        );
     }
 
     private List<SourceSegment> selectSegments(

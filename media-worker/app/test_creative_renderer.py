@@ -1,5 +1,6 @@
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 MEDIA_WORKER_ROOT = Path(__file__).resolve().parents[1]
@@ -7,11 +8,14 @@ sys.path.insert(0, str(MEDIA_WORKER_ROOT))
 
 from fastapi import HTTPException  # noqa: E402
 
+from app import main  # noqa: E402
 from app.main import (  # noqa: E402
     CreativeRenderRequest,
     CreativeScene,
     CreativeVisual,
     _vertical_video_filter,
+    initial_source_timestamp,
+    normalize_source_intervals,
     resolve_video_framing,
     validate_creative_scene,
 )
@@ -66,6 +70,95 @@ class CreativeRendererTest(unittest.TestCase):
                 framing="FIT_BLUR",
                 motion="PAN_LEFT",
             ),
+        )
+
+        with self.assertRaises(HTTPException):
+            validate_creative_scene(scene)
+
+    def test_opening_narration_uses_first_planned_source_moment(self):
+        scenes = [
+            CreativeScene(
+                order=1,
+                type="NARRATION",
+                voiceoverText="Ichigo is about to learn the truth.",
+                captionText="Ichigo is about to learn the truth.",
+            ),
+            CreativeScene(
+                order=2,
+                type="PLAY_SOURCE",
+                sourceStartTimeSeconds=534.0,
+                sourceEndTimeSeconds=540.0,
+            ),
+        ]
+
+        self.assertEqual(534.0, initial_source_timestamp(scenes))
+
+    def test_source_intervals_receive_padding_and_trim_forward_overlap(self):
+        scenes = normalize_source_intervals([
+            CreativeScene(
+                order=1,
+                type="PLAY_SOURCE",
+                sourceStartTimeSeconds=10.0,
+                sourceEndTimeSeconds=14.0,
+            ),
+            CreativeScene(
+                order=2,
+                type="PLAY_SOURCE",
+                sourceStartTimeSeconds=13.8,
+                sourceEndTimeSeconds=18.0,
+            ),
+        ])
+
+        self.assertEqual(9.8, scenes[0].sourceStartTimeSeconds)
+        self.assertEqual(14.2, scenes[1].sourceStartTimeSeconds)
+
+
+    def test_narration_playback_rate_defaults_to_normal_speed(self):
+        request = CreativeRenderRequest(
+            scenes=[
+                CreativeScene(
+                    order=1,
+                    type="NARRATION",
+                    voiceoverText="Aizen planned this long before anyone noticed.",
+                    captionText="Aizen planned this long before anyone noticed.",
+                )
+            ],
+            outputName="narration.mp4",
+        )
+
+        self.assertEqual(1.0, request.narrationPlaybackRate)
+
+    def test_generate_voiceover_applies_requested_tempo(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "voice.wav"
+
+            def fake_synthesize(_text, raw_path):
+                raw_path.write_bytes(b"raw-audio")
+                return "test"
+
+            def fake_run(command, _label):
+                Path(command[-1]).write_bytes(b"sped-audio")
+
+            with patch.object(main, "synthesize_speech", side_effect=fake_synthesize), \
+                    patch.object(main, "run_command", side_effect=fake_run) as run_mock:
+                main.generate_voiceover(
+                    "This narration should be faster.",
+                    output_path,
+                    1.5,
+                )
+
+            self.assertTrue(output_path.exists())
+            command = run_mock.call_args.args[0]
+            self.assertIn("atempo=1.5000", command)
+
+    def test_long_silent_freeze_is_rejected(self):
+        scene = CreativeScene(
+            order=1,
+            type="FREEZE_FRAME",
+            freezeTimeSeconds=24.0,
+            durationSeconds=2.0,
         )
 
         with self.assertRaises(HTTPException):

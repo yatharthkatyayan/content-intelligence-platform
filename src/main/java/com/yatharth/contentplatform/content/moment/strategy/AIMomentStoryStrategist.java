@@ -6,6 +6,11 @@ import com.yatharth.contentplatform.ai.AiGenerationRequest;
 import com.yatharth.contentplatform.content.moment.CandidateMoment;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.entity.SourceSegment;
+import com.yatharth.contentplatform.source.anime.AnimeEpisodeContext;
+import com.yatharth.contentplatform.source.anime.AnimeEpisodeContextProvider;
+import com.yatharth.contentplatform.source.anime.AnimeEndingStyle;
+import com.yatharth.contentplatform.source.anime.AnimeRetentionStyle;
+import com.yatharth.contentplatform.source.anime.AnimeShortMode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -26,12 +31,29 @@ public class AIMomentStoryStrategist
 
     private final AiClient aiClient;
     private final ObjectMapper objectMapper;
+    private final AnimeEpisodeContextProvider animeEpisodeContextProvider;
 
     @Override
     public MomentStoryStrategy strategize(
             SourceContent sourceContent,
             List<SourceSegment> sourceSegments,
             List<CandidateMoment> candidates
+    ) {
+
+        return strategize(
+                sourceContent,
+                sourceSegments,
+                candidates,
+                null
+        );
+    }
+
+    @Override
+    public MomentStoryStrategy strategize(
+            SourceContent sourceContent,
+            List<SourceSegment> sourceSegments,
+            List<CandidateMoment> candidates,
+            String requestedContentMode
     ) {
 
         validateInput(
@@ -53,6 +75,25 @@ public class AIMomentStoryStrategist
                         candidates,
                         segmentsById
                 );
+
+        AnimeEpisodeContext animeContext =
+                animeEpisodeContextProvider.resolve(sourceContent);
+
+        AnimeShortMode animeShortMode = resolveAnimeShortMode(
+                animeContext,
+                requestedContentMode
+        );
+        String episodeStoryContext = buildEpisodeStoryContext(
+                animeContext,
+                animeShortMode,
+                sourceSegments
+        );
+        int minimumStoryBeats = animeShortMode == null
+                ? MIN_STORY_BEATS
+                : animeShortMode.minimumStoryBeats();
+        int maximumStoryBeats = animeShortMode == null
+                ? MAX_STORY_BEATS
+                : animeShortMode.maximumStoryBeats();
 
         String systemPrompt = """
                 You are an expert short-form video story strategist.
@@ -242,8 +283,27 @@ public class AIMomentStoryStrategist
                     compelling.
 
                 openQuestion
-                    The final question or thought that leaves the viewer
-                    with something to consider.
+                    Legacy compatibility field. For non-anime content this is
+                    the final open question. For anime MOMENT_HOOK, set it to
+                    the same text as engagementClose.
+
+                retentionStyle
+                    For anime only, the selected viewer-retention treatment.
+                    Use one of the allowed anime styles supplied below.
+
+                endingStyle
+                    For anime only, the selected anime-native ending style.
+
+                episodeSignificance
+                    For anime only, one concise explanation of why this
+                    moment matters in the wider episode, using the FULL
+                    EPISODE CONTEXT when it adds useful meaning.
+
+                engagementClose
+                    For anime only, the final engaging line. It may be a
+                    statement, theory tease, implication, prediction,
+                    character take, cliffhanger, or question. Do NOT default
+                    to generic "what do you think?" engagement bait.
 
                 Do not write the final script.
 
@@ -251,10 +311,14 @@ public class AIMomentStoryStrategist
 
                 Return only JSON.
                 """.formatted(
-                MIN_STORY_BEATS,
-                MAX_STORY_BEATS,
-                MIN_STORY_BEATS,
-                MAX_STORY_BEATS
+                minimumStoryBeats,
+                maximumStoryBeats,
+                minimumStoryBeats,
+                maximumStoryBeats
+        ) + animeContext.asPromptSection()
+                + animeStoryStrategyInstructions(
+                animeContext,
+                animeShortMode
         );
 
         String userPrompt = """
@@ -303,6 +367,8 @@ public class AIMomentStoryStrategist
                 %s
 
 
+                %s
+
                 ================================
                 IMPORTANT
                 ================================
@@ -330,14 +396,15 @@ public class AIMomentStoryStrategist
                 nullToEmpty(sourceContent.getUrl()),
                 nullToEmpty(sourceContent.getAuthorName()),
                 sourceContent.getDurationSeconds(),
-                candidateMaterial
+                candidateMaterial,
+                episodeStoryContext
         );
 
         AiGenerationRequest request =
                 new AiGenerationRequest(
                         systemPrompt,
                         userPrompt,
-                        buildResponseSchema()
+                        buildResponseSchema(animeShortMode == AnimeShortMode.MOMENT_HOOK)
                 );
 
         String response =
@@ -351,10 +418,19 @@ public class AIMomentStoryStrategist
                             MomentStoryStrategy.class
                     );
 
+            strategy = normalizeAnimeMomentStrategy(
+                    strategy,
+                    candidates,
+                    animeShortMode
+            );
+
             validateResult(
                     strategy,
                     sourceSegments,
-                    candidates
+                    candidates,
+                    animeShortMode,
+                    minimumStoryBeats,
+                    maximumStoryBeats
             );
 
             return strategy;
@@ -393,12 +469,22 @@ public class AIMomentStoryStrategist
     private void validateResult(
             MomentStoryStrategy strategy,
             List<SourceSegment> sourceSegments,
-            List<CandidateMoment> candidates
+            List<CandidateMoment> candidates,
+            AnimeShortMode requestedMode,
+            int minimumStoryBeats,
+            int maximumStoryBeats
     ) {
 
         if (strategy == null) {
             throw new IllegalStateException(
                     "AI returned an empty story strategy"
+            );
+        }
+
+        if (requestedMode != null
+                && !requestedMode.name().equals(strategy.contentMode())) {
+            throw new IllegalStateException(
+                    "AI returned a content mode different from the requested anime mode"
             );
         }
 
@@ -479,14 +565,14 @@ public class AIMomentStoryStrategist
         }
 
         if (strategy.storyBeats() == null
-                || strategy.storyBeats().size() < MIN_STORY_BEATS
-                || strategy.storyBeats().size() > MAX_STORY_BEATS) {
+                || strategy.storyBeats().size() < minimumStoryBeats
+                || strategy.storyBeats().size() > maximumStoryBeats) {
 
             throw new IllegalStateException(
                     "Story beats must contain between "
-                            + MIN_STORY_BEATS
+                            + minimumStoryBeats
                             + " and "
-                            + MAX_STORY_BEATS
+                            + maximumStoryBeats
                             + " beats"
             );
         }
@@ -507,10 +593,14 @@ public class AIMomentStoryStrategist
             );
         }
 
-        if (isBlank(strategy.openQuestion())) {
+        if (requestedMode == null && isBlank(strategy.openQuestion())) {
             throw new IllegalStateException(
                     "Open question is required"
             );
+        }
+
+        if (requestedMode == AnimeShortMode.MOMENT_HOOK) {
+            validateAnimeMomentFields(strategy);
         }
     }
 
@@ -589,87 +679,224 @@ public class AIMomentStoryStrategist
         return builder.toString();
     }
 
-    private Map<String, Object> buildResponseSchema() {
+    private Map<String, Object> buildResponseSchema(boolean animeMode) {
 
-        Map<String, Object> strategySchema =
-                new HashMap<>();
+        Map<String, Object> strategySchema = new HashMap<>();
+        Map<String, Object> properties = new HashMap<>();
 
-        strategySchema.put(
-                "type",
-                "object"
-        );
-
-        strategySchema.put(
-                "properties",
+        properties.put("contentMode", Map.of("type", "string"));
+        properties.put("selectedCandidateIndex", Map.of("type", "integer"));
+        properties.put(
+                "selectedSegmentIds",
                 Map.of(
-                        "selectedCandidateIndex",
-                        Map.of(
-                                "type",
-                                "integer"
-                        ),
-
-                        "selectedSegmentIds",
-                        Map.of(
-                                "type",
-                                "array",
-                                "items",
-                                Map.of(
-                                        "type",
-                                        "integer"
-                                )
-                        ),
-
-                        "coreFact",
-                        Map.of(
-                                "type",
-                                "string"
-                        ),
-
-                        "hook",
-                        Map.of(
-                                "type",
-                                "string"
-                        ),
-
-                        "storyBeats",
-                        Map.of(
-                                "type",
-                                "array",
-                                "items",
-                                Map.of(
-                                        "type",
-                                        "string"
-                                )
-                        ),
-
-                        "creativeAngle",
-                        Map.of(
-                                "type",
-                                "string"
-                        ),
-
-                        "openQuestion",
-                        Map.of(
-                                "type",
-                                "string"
-                        )
+                        "type", "array",
+                        "items", Map.of("type", "integer")
                 )
         );
-
-        strategySchema.put(
-                "required",
-                List.of(
-                        "selectedCandidateIndex",
-                        "selectedSegmentIds",
-                        "coreFact",
-                        "hook",
-                        "storyBeats",
-                        "creativeAngle",
-                        "openQuestion"
+        properties.put("coreFact", Map.of("type", "string"));
+        properties.put("hook", Map.of("type", "string"));
+        properties.put(
+                "storyBeats",
+                Map.of(
+                        "type", "array",
+                        "items", Map.of("type", "string")
                 )
         );
+        properties.put("creativeAngle", Map.of("type", "string"));
+        properties.put("openQuestion", Map.of("type", "string"));
+        properties.put(
+                "retentionStyle",
+                Map.of(
+                        "type", "string",
+                        "enum", java.util.Arrays.stream(AnimeRetentionStyle.values())
+                                .map(Enum::name)
+                                .toList()
+                )
+        );
+        properties.put(
+                "endingStyle",
+                Map.of(
+                        "type", "string",
+                        "enum", java.util.Arrays.stream(AnimeEndingStyle.values())
+                                .map(Enum::name)
+                                .toList()
+                )
+        );
+        properties.put("episodeSignificance", Map.of("type", "string"));
+        properties.put("engagementClose", Map.of("type", "string"));
+
+        strategySchema.put("type", "object");
+        strategySchema.put("properties", properties);
+        List<String> required = new java.util.ArrayList<>(List.of(
+                "selectedCandidateIndex",
+                "selectedSegmentIds",
+                "coreFact",
+                "hook",
+                "storyBeats",
+                "creativeAngle",
+                "openQuestion"
+        ));
+
+        if (animeMode) {
+            required.add("contentMode");
+            required.add("retentionStyle");
+            required.add("endingStyle");
+            required.add("episodeSignificance");
+            required.add("engagementClose");
+        }
+
+        strategySchema.put("required", required);
 
         return strategySchema;
+    }
+
+    private String buildEpisodeStoryContext(
+            AnimeEpisodeContext context,
+            AnimeShortMode mode,
+            List<SourceSegment> sourceSegments
+    ) {
+        if (!context.animeSource() || mode != AnimeShortMode.MOMENT_HOOK) {
+            return "";
+        }
+
+        StringBuilder builder = new StringBuilder();
+        builder.append("================================\n");
+        builder.append("FULL EPISODE CONTEXT\n");
+        builder.append("================================\n");
+        builder.append("Use this transcript to understand characters, setup, ")
+                .append("consequences, callbacks, and theory opportunities.\n");
+        builder.append("It is CONTEXT, not permission to select footage outside ")
+                .append("the chosen candidate.\n\n");
+
+        for (SourceSegment segment : sourceSegments) {
+            builder.append("SEGMENT_ID=")
+                    .append(segment.getId())
+                    .append(" [")
+                    .append(formatTime(segment.getStartTimeSeconds()))
+                    .append(" - ")
+                    .append(formatTime(segment.getEndTimeSeconds()))
+                    .append("] ")
+                    .append(nullToEmpty(segment.getText()))
+                    .append("\n");
+        }
+
+        return builder.toString();
+    }
+
+    private MomentStoryStrategy normalizeAnimeMomentStrategy(
+            MomentStoryStrategy strategy,
+            List<CandidateMoment> candidates,
+            AnimeShortMode mode
+    ) {
+        if (strategy == null || mode != AnimeShortMode.MOMENT_HOOK) {
+            return strategy;
+        }
+
+        int selectedCandidateIndex = resolveSelectedCandidateIndex(
+                strategy,
+                candidates
+        );
+        if (selectedCandidateIndex < 0) {
+            return strategy;
+        }
+
+        CandidateMoment selectedCandidate = candidates.get(selectedCandidateIndex);
+
+        return new MomentStoryStrategy(
+                strategy.contentMode(),
+                selectedCandidateIndex,
+                List.copyOf(selectedCandidate.segmentIds()),
+                strategy.coreFact(),
+                strategy.hook(),
+                strategy.storyBeats(),
+                strategy.creativeAngle(),
+                firstNonBlank(strategy.openQuestion(), strategy.engagementClose()),
+                strategy.retentionStyle(),
+                strategy.endingStyle(),
+                strategy.episodeSignificance(),
+                firstNonBlank(strategy.engagementClose(), strategy.openQuestion())
+        );
+    }
+
+    private int resolveSelectedCandidateIndex(
+            MomentStoryStrategy strategy,
+            List<CandidateMoment> candidates
+    ) {
+        if (candidates == null || candidates.isEmpty()) {
+            return -1;
+        }
+
+        List<Long> requestedSegmentIds = strategy.selectedSegmentIds();
+        if (requestedSegmentIds != null && !requestedSegmentIds.isEmpty()) {
+            int bestIndex = -1;
+            long bestOverlap = 0;
+
+            for (int index = 0; index < candidates.size(); index++) {
+                CandidateMoment candidate = candidates.get(index);
+                if (candidate.segmentIds() == null) {
+                    continue;
+                }
+
+                long overlap = requestedSegmentIds.stream()
+                        .filter(candidate.segmentIds()::contains)
+                        .count();
+
+                if (overlap > bestOverlap) {
+                    bestOverlap = overlap;
+                    bestIndex = index;
+                }
+            }
+
+            if (bestIndex >= 0) {
+                return bestIndex;
+            }
+        }
+
+        Integer suppliedIndex = strategy.selectedCandidateIndex();
+        if (suppliedIndex == null
+                || suppliedIndex < 0
+                || suppliedIndex >= candidates.size()) {
+            return -1;
+        }
+
+        return suppliedIndex;
+    }
+
+    private void validateAnimeMomentFields(MomentStoryStrategy strategy) {
+        if (isBlank(strategy.retentionStyle())) {
+            throw new IllegalStateException("Anime retentionStyle is required");
+        }
+        try {
+            AnimeRetentionStyle.valueOf(strategy.retentionStyle());
+        } catch (IllegalArgumentException exception) {
+            throw new IllegalStateException(
+                    "Unsupported anime retentionStyle: " + strategy.retentionStyle(),
+                    exception
+            );
+        }
+
+        if (isBlank(strategy.endingStyle())) {
+            throw new IllegalStateException("Anime endingStyle is required");
+        }
+        try {
+            AnimeEndingStyle.valueOf(strategy.endingStyle());
+        } catch (IllegalArgumentException exception) {
+            throw new IllegalStateException(
+                    "Unsupported anime endingStyle: " + strategy.endingStyle(),
+                    exception
+            );
+        }
+
+        if (isBlank(strategy.episodeSignificance())) {
+            throw new IllegalStateException("Anime episodeSignificance is required");
+        }
+        if (isBlank(strategy.engagementClose())) {
+            throw new IllegalStateException("Anime engagementClose is required");
+        }
+    }
+
+    private String firstNonBlank(String first, String second) {
+        return isBlank(first) ? second : first;
     }
 
     private String formatTime(Integer seconds) {
@@ -698,5 +925,170 @@ public class AIMomentStoryStrategist
     private boolean isBlank(String value) {
 
         return value == null || value.isBlank();
+    }
+
+    private String animeStoryStrategyInstructions(
+            AnimeEpisodeContext context,
+            AnimeShortMode mode
+    ) {
+        if (!context.animeSource()) {
+            return "";
+        }
+
+        if (mode != AnimeShortMode.MOMENT_HOOK) {
+            return """
+
+                ANIME RETENTION REQUIREMENTS
+
+                This is an anime-episode Short. The story must preserve the
+                entertainment value of the episode rather than translating it
+                into a generic explainer.
+
+                Build around a concrete character objective, pressure, turn,
+                and consequence. The hook must create an OPEN LOOP around the
+                episode's most compelling contradiction or danger without
+                immediately giving away the payoff.
+
+                Story beats must describe what CHANGES on screen, not abstract
+                topics to explain. Favor beats that can be represented by a
+                distinct source moment: confrontation, reaction, reveal,
+                movement, decision, reversal, or consequence.
+
+                Keep lore to the minimum required to understand the scene.
+                Original narration should add context, interpretation, or the
+                consequence the viewer might miss; it should not drain the
+                scene of its tension by retelling every dubbed line.
+                """ + animeModeInstructions(mode);
+        }
+
+        return """
+
+                ANIME MOMENT_HOOK RETENTION REQUIREMENTS
+
+                This is an anime-episode Moment Hook. Do NOT use the engagement
+                grammar of a generic educational/explainer Short.
+
+                Your primary objective is viewer retention while preserving
+                the fun of watching anime: anticipation, rivalry, danger,
+                surprise, character attitude, emotion, comedy timing, power
+                reveals, consequences, mysteries, and theories.
+
+                The FULL EPISODE CONTEXT is supplied so you understand why
+                the candidate matters. Use it to interpret the moment and to
+                choose a stronger framing. The actual playable source window
+                remains the selected candidate; do not invent source footage.
+
+                Choose exactly ONE retentionStyle:
+
+                - HYPE: amplify anticipation around a reveal/action/payoff.
+                - MYSTERY: withhold the explanation and make the viewer solve
+                  what is happening.
+                - THEORY: frame a plausible fictional interpretation or
+                  possibility. Clearly phrase speculation as a theory,
+                  possibility, or "what if" rather than established canon.
+                - POWER_SCALE: frame the moment around what it demonstrates
+                  or implies about strength, ability, limits, or matchup.
+                - CHARACTER: frame the moment around personality, intent,
+                  relationship, contradiction, or character growth.
+                - EMOTIONAL: foreground grief, loyalty, fear, resolve,
+                  sacrifice, relief, or another emotional change.
+                - COMEDY: preserve setup and timing around the joke/reaction.
+                - REVEAL: build toward a concrete reveal while withholding it
+                  from the hook.
+                - FORESHADOW: connect the moment to something later in this
+                  episode without giving away the payoff too early.
+
+                The SAME source scene can support different retention styles.
+                Pick the style that makes THIS candidate most watchable.
+
+                The hook must open a specific loop around a character,
+                threat, contradiction, choice, mystery, or expected payoff.
+                Avoid generic trailer language.
+
+                Story beats must describe what changes in the story. They
+                should move through a mini-arc such as:
+
+                CONTEXT -> PRESSURE -> TURN -> PAYOFF -> IMPLICATION.
+
+                Do NOT convert an exciting fight/reveal into trivia. If the
+                candidate reason includes a physical reaction, attack,
+                consequence, damage, reveal, or emotional payoff, that payoff
+                must survive into the strategy.
+
+                Anime may use fictional theories and interpretations as
+                retention devices. They do not have to be proven canon, but
+                they must be recognizable as speculation when speculative.
+                Do not invent episode events or fake quotes.
+
+                Choose exactly ONE endingStyle:
+
+                - THEORY_TEASE
+                - POWER_IMPLICATION
+                - CHARACTER_TAKE
+                - CLIFFHANGER
+                - HIDDEN_DETAIL
+                - PREDICTION
+                - PAYOFF_LINE
+
+                engagementClose must follow the chosen endingStyle. It should
+                feel like an anime-native final beat, not a generic creator
+                CTA. It does NOT need to be a question.
+
+                Set legacy openQuestion to the same text as engagementClose
+                for compatibility with the current pipeline.
+
+                Original narration should add context, interpretation,
+                anticipation, or implication. Never spend narration simply
+                restating a dubbed line the viewer can hear.
+                """ + animeModeInstructions(mode);
+    }
+
+    private AnimeShortMode resolveAnimeShortMode(
+            AnimeEpisodeContext context,
+            String requestedContentMode
+    ) {
+        if (!context.animeSource() || requestedContentMode == null) {
+            return null;
+        }
+
+        try {
+            return AnimeShortMode.valueOf(requestedContentMode);
+        } catch (IllegalArgumentException exception) {
+            throw new IllegalArgumentException(
+                    "Unsupported anime short mode: " + requestedContentMode,
+                    exception
+            );
+        }
+    }
+
+    private String animeModeInstructions(AnimeShortMode mode) {
+        if (mode == null) {
+            return "";
+        }
+
+        return mode == AnimeShortMode.EPISODE_RECAP
+                ? """
+
+                REQUESTED MODE: EPISODE_RECAP
+                Set contentMode to EPISODE_RECAP. Treat the episode as a
+                compressed entertainment story, not a factual summary. Select
+                the minimum chronological source beats needed for a clear
+                setup -> complication -> escalation -> turn/reveal -> payoff
+                arc. The opening hook should frame the episode's central
+                problem or reversal, then let the viewer progressively learn
+                how the episode gets there. Preserve character reactions and
+                the strongest dubbed moments as payoffs.
+                """
+                : """
+
+                REQUESTED MODE: MOMENT_HOOK
+                Set contentMode to MOMENT_HOOK. Select one decisive candidate
+                and treat it as a complete mini-story, not a fact to explain.
+                The hook should tease the contradiction, danger, reveal,
+                emotional turn, theory, or power implication without spoiling
+                the decisive dubbed line/action. Preserve the payoff described
+                by the candidate and use the full-episode context to explain
+                why the moment matters.
+                """;
     }
 }

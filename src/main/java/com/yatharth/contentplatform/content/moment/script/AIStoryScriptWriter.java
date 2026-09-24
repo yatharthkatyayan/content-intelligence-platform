@@ -6,6 +6,9 @@ import com.yatharth.contentplatform.ai.AiGenerationRequest;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategy;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.entity.SourceSegment;
+import com.yatharth.contentplatform.source.anime.AnimeEpisodeContext;
+import com.yatharth.contentplatform.source.anime.AnimeEpisodeContextProvider;
+import com.yatharth.contentplatform.source.anime.AnimeShortMode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -26,6 +29,7 @@ public class AIStoryScriptWriter
 
     private final AiClient aiClient;
     private final ObjectMapper objectMapper;
+    private final AnimeEpisodeContextProvider animeEpisodeContextProvider;
 
     @Override
     public StoryScript write(
@@ -49,13 +53,35 @@ public class AIStoryScriptWriter
                         strategy
                 );
 
+        AnimeEpisodeContext animeContext =
+                animeEpisodeContextProvider.resolve(sourceContent);
+        AnimeShortMode animeShortMode = resolveAnimeShortMode(
+                animeContext,
+                strategy.contentMode()
+        );
+        int targetDurationSeconds = animeShortMode == null
+                ? TARGET_DURATION_SECONDS
+                : animeShortMode.narrationTargetDurationSeconds();
+        int maximumDurationSeconds = animeShortMode == null
+                ? DEVELOPMENT_MAX_DURATION_SECONDS
+                : animeShortMode.maximumNarrationDurationSeconds();
+        int minimumNarrationBlocks = animeShortMode == null
+                ? MIN_NARRATION_BLOCKS
+                : animeShortMode.minimumNarrationBlocks();
+        int maximumNarrationBlocks = animeShortMode == null
+                ? MAX_NARRATION_BLOCKS
+                : animeShortMode.maximumNarrationBlocks();
+
         String systemPrompt = """
                 You are an expert short-form video script writer.
 
                 Your job is to turn an approved story strategy into a
                 compelling short-form video narration.
 
-                The target is approximately 60 seconds.
+                The narration duration target is supplied below. It is a
+                narration budget, not the final video length. Anime modes
+                intentionally leave substantial timeline space for moving
+                source footage.
 
                 The final script should feel like a story unfolding, not a
                 lecture.
@@ -184,10 +210,13 @@ public class AIStoryScriptWriter
                 ENDING
                 ==========================================
 
-                End with the open question from the story strategy or a
+                End with the engagement close from the story strategy or a
                 stronger natural version of it.
 
-                The ending should invite genuine thought or disagreement.
+                For ordinary non-anime source videos this may be an open
+                question. Anime modes may instead use a theory tease, power
+                implication, character take, cliffhanger, hidden detail,
+                prediction, or concise payoff line.
 
                 Avoid generic:
 
@@ -197,7 +226,8 @@ public class AIStoryScriptWriter
 
                 "Follow for more."
 
-                The question itself should create the engagement opportunity.
+                The final line itself should create the engagement
+                opportunity.
 
                 ==========================================
                 DURATION
@@ -230,7 +260,9 @@ public class AIStoryScriptWriter
                     %d-%d concise narration blocks.
 
                 endingQuestion
-                    The final open-ended question.
+                    Legacy field name for the final engagement line. For
+                    ordinary content it may be a question. For anime it does
+                    NOT need to be a question.
 
                 estimatedDurationSeconds
                     A realistic estimate based on the actual amount of spoken
@@ -252,11 +284,11 @@ public class AIStoryScriptWriter
 
                 Return only JSON.
                 """.formatted(
-                TARGET_DURATION_SECONDS,
-                DEVELOPMENT_MAX_DURATION_SECONDS,
-                MIN_NARRATION_BLOCKS,
-                MAX_NARRATION_BLOCKS
-        );
+                targetDurationSeconds,
+                maximumDurationSeconds,
+                minimumNarrationBlocks,
+                maximumNarrationBlocks
+        ) + animeScriptInstructions(animeContext, animeShortMode);
 
         String userPrompt = """
                 Write the short-form video script using the approved story
@@ -317,9 +349,9 @@ public class AIStoryScriptWriter
                 nullToEmpty(sourceContent.getDescription()),
                 sourceMaterial,
                 storyStrategy,
-                TARGET_DURATION_SECONDS,
-                DEVELOPMENT_MAX_DURATION_SECONDS
-        );
+                targetDurationSeconds,
+                maximumDurationSeconds
+        ) + animeContext.asPromptSection();
 
         AiGenerationRequest request =
                 new AiGenerationRequest(
@@ -339,7 +371,12 @@ public class AIStoryScriptWriter
                             StoryScript.class
                     );
 
-            validateResult(script);
+            validateResult(
+                    script,
+                    minimumNarrationBlocks,
+                    maximumNarrationBlocks,
+                    maximumDurationSeconds
+            );
 
             return script;
 
@@ -374,7 +411,10 @@ public class AIStoryScriptWriter
     }
 
     private void validateResult(
-            StoryScript script
+            StoryScript script,
+            int minimumNarrationBlocks,
+            int maximumNarrationBlocks,
+            int maximumDurationSeconds
     ) {
 
         if (script == null) {
@@ -400,15 +440,15 @@ public class AIStoryScriptWriter
 
         if (script.narrationBlocks() == null
                 || script.narrationBlocks().size()
-                < MIN_NARRATION_BLOCKS
+                < minimumNarrationBlocks
                 || script.narrationBlocks().size()
-                > MAX_NARRATION_BLOCKS) {
+                > maximumNarrationBlocks) {
 
             throw new IllegalStateException(
                     "Script narration must contain between "
-                            + MIN_NARRATION_BLOCKS
+                            + minimumNarrationBlocks
                             + " and "
-                            + MAX_NARRATION_BLOCKS
+                            + maximumNarrationBlocks
                             + " blocks"
             );
         }
@@ -440,7 +480,7 @@ public class AIStoryScriptWriter
         }
 
         if (script.estimatedDurationSeconds()
-                > DEVELOPMENT_MAX_DURATION_SECONDS) {
+                > maximumDurationSeconds) {
 
             throw new IllegalStateException(
                     "Estimated duration exceeds development maximum"
@@ -516,9 +556,33 @@ public class AIStoryScriptWriter
                 .append("\n\n");
 
         builder
-                .append("Open question:\n")
+                .append("Open question / legacy close:\n")
                 .append(strategy.openQuestion())
-                .append("\n");
+                .append("\n\n");
+
+        if (!isBlank(strategy.retentionStyle())) {
+            builder.append("Anime retention style:\n")
+                    .append(strategy.retentionStyle())
+                    .append("\n\n");
+        }
+
+        if (!isBlank(strategy.endingStyle())) {
+            builder.append("Anime ending style:\n")
+                    .append(strategy.endingStyle())
+                    .append("\n\n");
+        }
+
+        if (!isBlank(strategy.episodeSignificance())) {
+            builder.append("Episode significance:\n")
+                    .append(strategy.episodeSignificance())
+                    .append("\n\n");
+        }
+
+        if (!isBlank(strategy.engagementClose())) {
+            builder.append("Anime engagement close:\n")
+                    .append(strategy.engagementClose())
+                    .append("\n");
+        }
 
         return builder.toString();
     }
@@ -614,4 +678,128 @@ public class AIStoryScriptWriter
 
         return value == null || value.isBlank();
     }
+
+    private AnimeShortMode resolveAnimeShortMode(
+            AnimeEpisodeContext context,
+            String contentMode
+    ) {
+        if (!context.animeSource() || contentMode == null || contentMode.isBlank()) {
+            return null;
+        }
+
+        try {
+            return AnimeShortMode.valueOf(contentMode);
+        } catch (IllegalArgumentException exception) {
+            throw new IllegalArgumentException(
+                    "Unsupported anime short mode: " + contentMode,
+                    exception
+            );
+        }
+    }
+
+    private String animeScriptInstructions(
+            AnimeEpisodeContext context,
+            AnimeShortMode mode
+    ) {
+        if (!context.animeSource()) {
+            return "";
+        }
+
+        return """
+
+                ==========================================
+                ANIME SHORT REQUIREMENTS
+                ==========================================
+
+                Write for an anime fan, not for someone reading a recap.
+                Preserve the scene's entertainment value: character attitude,
+                danger, humor, rivalry, surprise, emotion, power, mystery,
+                and payoff.
+
+                Follow the strategy's retentionStyle. The same source scene
+                should feel different when framed as HYPE, MYSTERY, THEORY,
+                POWER_SCALE, CHARACTER, EMOTIONAL, COMEDY, REVEAL, or
+                FORESHADOW. Do not flatten those treatments into the same
+                neutral narration voice.
+
+                Use episodeSignificance only when it makes the selected moment
+                more compelling. Whole-episode context exists to improve the
+                framing; it is not permission to dump lore into the script.
+
+                The hook must create a specific open loop and make the viewer
+                want to SEE the source moment. Do not spoil the decisive
+                dubbed line/action in the opening narration.
+
+                NARRATION HAS ONLY FOUR JOBS:
+
+                1. minimum context the viewer needs before a source beat,
+                2. anticipation that makes the next anime clip stronger,
+                3. interpretation/theory/power implication the episode does
+                   not directly say,
+                4. a short bridge between source beats.
+
+                HARD RULE: never spend a narration block paraphrasing a line
+                the viewer just heard or is about to hear. If the anime says
+                "Drink... Nozarashi," do not follow it with narration saying
+                "He says Drink, Nozarashi." Let the source own that moment.
+
+                HARD RULE: do not explain an obvious reaction immediately
+                after showing it. Add meaning the source itself does not
+                already provide.
+
+                Keep narration blocks short. Prefer one sentence. Two short
+                sentences are acceptable only when required for a theory or
+                context bridge.
+
+                Anime narration is rendered at approximately 1.5x playback
+                speed after synthesis. estimatedDurationSeconds must estimate
+                the natural pre-speed narration duration. The renderer will
+                shorten the audible narration; use that saved time for anime
+                footage, not extra explanation.
+
+                The final endingQuestion field is a legacy name. For anime,
+                write the engagementClose in the strategy's endingStyle. It
+                may be a statement. Never automatically end with "what do you
+                think?" or another generic creator CTA.
+                """ + animeModeScriptInstructions(mode);
+    }
+
+    private String animeModeScriptInstructions(AnimeShortMode mode) {
+        if (mode == AnimeShortMode.EPISODE_RECAP) {
+            return """
+
+                MODE: EPISODE_RECAP
+                Tell the episode as a compressed entertainment story. Open on
+                the central problem/reversal, then move through chronological
+                setup, complication, escalation, turn/reveal, and payoff.
+                Preserve several memorable dubbed moments and reactions. Do
+                not list events like a wiki summary, and do not spend the
+                ending on a generic engagement question when the episode has
+                a stronger consequence or unresolved tension to land on.
+                """;
+        }
+
+        if (mode == AnimeShortMode.MOMENT_HOOK) {
+            return """
+
+                MODE: MOMENT_HOOK
+                Build one satisfying mini-arc around the selected decisive
+                moment. Use approximately 3-5 narration blocks total. The
+                source footage should do most of the entertaining work.
+
+                Recommended rhythm:
+
+                SHORT HOOK -> SOURCE SETUP -> SOURCE BUILD -> OPTIONAL BRIDGE
+                -> SOURCE PAYOFF -> SHORT ORIGINAL IMPLICATION -> SOURCE
+                REACTION/AFTERMATH -> ANIME-NATIVE CLOSE.
+
+                Do not create five narration blocks merely because five are
+                allowed. Three strong blocks are better than five redundant
+                ones.
+                """;
+        }
+
+        return "";
+    }
+
 }
