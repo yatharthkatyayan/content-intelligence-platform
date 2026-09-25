@@ -16,6 +16,8 @@ from app.caption_renderer import (  # noqa: E402
     measure_text_width,
     split_caption_phrases,
     write_caption_ass,
+    write_source_dialogue_ass,
+    CaptionCue,
 )
 
 
@@ -71,6 +73,26 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertIn("[Events]", rendered)
             self.assertIn("\\pos(540,800)", rendered)
             self.assertIn(",100,100,0,1", rendered)
+
+
+    def test_source_dialogue_captions_use_lower_third_phrase_style(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "source-dialogue.ass"
+            cues = write_source_dialogue_ass(
+                [
+                    CaptionCue(
+                        text="I never said it was a constant release type.",
+                        start_seconds=0.5,
+                        end_seconds=3.5,
+                    )
+                ],
+                output_path,
+            )
+            rendered = output_path.read_text(encoding="utf-8")
+            self.assertGreater(len(cues), 1)
+            self.assertIn("SourceDialogue", rendered)
+            self.assertIn("\\pos(540,1420)", rendered)
+            self.assertTrue(all(len(cue.text.split()) <= 4 for cue in cues))
 
     def test_speech_aware_cues_skip_real_audio_pause(self):
         with tempfile.TemporaryDirectory() as temp_dir:

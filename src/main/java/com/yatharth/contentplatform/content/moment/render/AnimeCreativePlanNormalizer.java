@@ -122,6 +122,10 @@ public class AnimeCreativePlanNormalizer {
             return false;
         }
 
+        if (!sameVideoFraming(previous, current)) {
+            return false;
+        }
+
         if (previous.sourceStartTimeSeconds() == null
                 || previous.sourceEndTimeSeconds() == null
                 || current.sourceStartTimeSeconds() == null
@@ -263,6 +267,22 @@ public class AnimeCreativePlanNormalizer {
                 scene.freezeTimeSeconds(),
                 scene.visual()
         );
+    }
+
+
+    private boolean sameVideoFraming(
+            CreativeScene first,
+            CreativeScene second
+    ) {
+        String firstFraming = first.visual() == null
+                || first.visual().framing() == null
+                ? "FIT_BLUR"
+                : first.visual().framing().name();
+        String secondFraming = second.visual() == null
+                || second.visual().framing() == null
+                ? "FIT_BLUR"
+                : second.visual().framing().name();
+        return firstFraming.equals(secondFraming);
     }
 
     private boolean isPlaySource(CreativeScene scene) {

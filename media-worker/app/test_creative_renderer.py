@@ -59,6 +59,30 @@ class CreativeRendererTest(unittest.TestCase):
         )
         self.assertNotIn("boxblur", _vertical_video_filter("COVER_CROP"))
 
+
+    def test_scene_policy_supports_portrait_center_for_video(self):
+        scene = CreativeScene(
+            order=1,
+            type="PLAY_SOURCE",
+            sourceStartTimeSeconds=2.0,
+            sourceEndTimeSeconds=5.0,
+            visual=CreativeVisual(
+                type="VIDEO",
+                framing="PORTRAIT_CENTER",
+                motion="STATIC",
+            ),
+        )
+
+        validate_creative_scene(scene)
+        self.assertEqual(
+            "PORTRAIT_CENTER",
+            resolve_video_framing(scene, "SCENE"),
+        )
+        portrait_filter = _vertical_video_filter("PORTRAIT_CENTER")
+        self.assertIn("crop='ih*3/4'", portrait_filter)
+        self.assertIn("scale=1080:1440", portrait_filter)
+        self.assertIn("boxblur", portrait_filter)
+
     def test_video_visual_rejects_image_motion(self):
         scene = CreativeScene(
             order=1,

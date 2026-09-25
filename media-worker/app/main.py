@@ -14,8 +14,10 @@ from fastapi import Body, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .caption_renderer import (
+    CaptionCue,
     escape_ffmpeg_filter_path,
     write_caption_ass,
+    write_source_dialogue_ass,
 )
 from .tts_engine import synthesize_speech
 
@@ -535,6 +537,72 @@ def parse_srt_cues(
     return cues
 
 
+def load_source_dialogue_cues(
+    source_file: Path,
+    work_dir: Path
+) -> List[TranscriptCue]:
+    """Extract the best English subtitle track when the source carries one.
+
+    Local dubbed anime episodes already include subtitle timing, so reuse that
+    authoritative timing instead of estimating dialogue words in Java. Sources
+    without subtitles simply render without source-dialogue captions.
+    """
+    try:
+        probe = probe_local_episode(source_file)
+        subtitle_stream = select_english_subtitle_stream(probe, None)
+    except HTTPException as exception:
+        if exception.status_code in {400, 404}:
+            return []
+        raise
+
+    subtitle_path = work_dir / "source-dialogue.srt"
+    try:
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(source_file),
+                "-map",
+                f"0:{subtitle_stream['index']}",
+                "-c:s",
+                "srt",
+                str(subtitle_path),
+            ],
+            "EXTRACT SOURCE DIALOGUE SUBTITLES"
+        )
+    except HTTPException:
+        return []
+
+    if not subtitle_path.exists():
+        return []
+
+    return parse_srt_cues(
+        subtitle_path.read_text(encoding="utf-8", errors="replace")
+    )
+
+
+def source_dialogue_cues_for_scene(
+    cues: List[TranscriptCue],
+    start_time_seconds: float,
+    end_time_seconds: float
+) -> List[CaptionCue]:
+    relative: List[CaptionCue] = []
+    for cue in cues:
+        overlap_start = max(cue.startTimeSeconds, start_time_seconds)
+        overlap_end = min(cue.endTimeSeconds, end_time_seconds)
+        if overlap_end <= overlap_start:
+            continue
+        relative.append(
+            CaptionCue(
+                text=cue.text,
+                start_seconds=max(0.0, overlap_start - start_time_seconds),
+                end_seconds=max(0.0, overlap_end - start_time_seconds),
+            )
+        )
+    return relative
+
+
 # ============================================================
 # Media utilities
 # ============================================================
@@ -1002,6 +1070,23 @@ def _vertical_video_filter(
             "setsar=1,format=yuv420p[video]"
         )
 
+    if framing == "PORTRAIT_CENTER":
+        return (
+            "[0:v]split=2[bg][fg];"
+            "[bg]"
+            "scale=1080:1920:"
+            "force_original_aspect_ratio=increase,"
+            "crop=1080:1920,"
+            "boxblur=25:10[background];"
+            "[fg]"
+            "crop='ih*3/4':'ih':'max(0,min(iw-ih*3/4,(iw-ih*3/4)/2))':0,"
+            "scale=1080:1440,"
+            "setsar=1[portrait];"
+            "[background][portrait]"
+            "overlay=(W-w)/2:(H-h)/2,"
+            "setsar=1,format=yuv420p[video]"
+        )
+
     if framing == "FIT_BLUR":
         return (
             "[0:v]split=2[bg][fg];"
@@ -1333,7 +1418,8 @@ def render_play_source_scene(
     output_path: Path,
     work_dir: Path,
     video_framing_policy: str = "FIT_BLUR",
-    output_frame_rate: str = "30"
+    output_frame_rate: str = "30",
+    source_dialogue_cues: Optional[List[TranscriptCue]] = None
 ) -> None:
 
     if (
@@ -1397,10 +1483,43 @@ def render_play_source_scene(
         output_frame_rate
     )
 
-    shutil.copy2(
-        vertical_clip,
-        output_path
+    scene_dialogue_cues = source_dialogue_cues_for_scene(
+        source_dialogue_cues or [],
+        scene.sourceStartTimeSeconds,
+        scene.sourceEndTimeSeconds
     )
+
+    if not scene_dialogue_cues:
+        shutil.copy2(
+            vertical_clip,
+            output_path
+        )
+    else:
+        caption_file = work_dir / f"play-{scene.order}-dialogue.ass"
+        written_cues = write_source_dialogue_ass(
+            scene_dialogue_cues,
+            caption_file
+        )
+        if not written_cues:
+            shutil.copy2(vertical_clip, output_path)
+        else:
+            escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
+            run_command(
+                [
+                    "ffmpeg", "-y",
+                    "-i", str(vertical_clip),
+                    "-vf", f"ass=filename='{escaped_caption_path}'",
+                    "-c:v", "libx264",
+                    "-preset", "veryfast",
+                    "-pix_fmt", "yuv420p",
+                    "-c:a", "aac",
+                    "-ar", "48000",
+                    "-ac", "2",
+                    "-movflags", "+faststart",
+                    str(output_path)
+                ],
+                "ADD SOURCE DIALOGUE CAPTIONS"
+            )
 
 
 # ============================================================
@@ -2214,6 +2333,7 @@ def validate_creative_scene(
 
             if (scene.visual.framing or "FIT_BLUR") not in {
                 "COVER_CROP",
+                "PORTRAIT_CENTER",
                 "FIT_BLUR"
             }:
                 raise HTTPException(
@@ -2813,6 +2933,13 @@ def render_creative(
                 work_dir
             )
 
+        source_dialogue_cues: List[TranscriptCue] = []
+        if source_file is not None:
+            source_dialogue_cues = load_source_dialogue_cues(
+                source_file,
+                work_dir
+            )
+
         rendered_scene_paths = []
 
         # This tracks the latest meaningful source
@@ -2843,7 +2970,8 @@ def render_creative(
                     scene_output,
                     work_dir,
                     request.videoFramingPolicy,
-                    request.outputFrameRate
+                    request.outputFrameRate,
+                    source_dialogue_cues
                 )
 
                 latest_source_timestamp = (

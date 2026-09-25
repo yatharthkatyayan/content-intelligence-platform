@@ -11,6 +11,32 @@ public record AnimeMomentHookCreativeScene(
         String voiceoverText,
         String captionText,
         Double sourceStartTimeSeconds,
-        Double sourceEndTimeSeconds
+        Double sourceEndTimeSeconds,
+        String framing
 ) {
+
+    public AnimeMomentHookCreativeScene(
+            Integer order,
+            String type,
+            Integer durationSeconds,
+            List<String> sourceWindowIds,
+            String scriptTextRef,
+            String voiceoverText,
+            String captionText,
+            Double sourceStartTimeSeconds,
+            Double sourceEndTimeSeconds
+    ) {
+        this(
+                order,
+                type,
+                durationSeconds,
+                sourceWindowIds,
+                scriptTextRef,
+                voiceoverText,
+                captionText,
+                sourceStartTimeSeconds,
+                sourceEndTimeSeconds,
+                null
+        );
+    }
 }

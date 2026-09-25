@@ -66,7 +66,7 @@ public class CreativeRenderRequestFactory {
                 renderScenes,
                 buildOutputName(sourceContent.getId()),
                 "FIT_BLUR",
-                "FIT_BLUR",
+                localAnimeSource ? "SCENE" : "FIT_BLUR",
                 localAnimeSource ? "24000/1001" : "30",
                 localAnimeSource ? animeNarrationPlaybackRate : 1.0
         );

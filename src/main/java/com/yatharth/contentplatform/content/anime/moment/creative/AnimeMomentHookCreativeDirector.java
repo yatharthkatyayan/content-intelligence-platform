@@ -4,8 +4,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yatharth.contentplatform.ai.AiClient;
 import com.yatharth.contentplatform.ai.AiGenerationRequest;
 import com.yatharth.contentplatform.content.anime.moment.script.AnimeMomentHookScript;
+import com.yatharth.contentplatform.content.moment.creative.CreativeFramingMode;
+import com.yatharth.contentplatform.content.moment.creative.CreativeImageMotion;
 import com.yatharth.contentplatform.content.moment.creative.CreativePlan;
 import com.yatharth.contentplatform.content.moment.creative.CreativeScene;
+import com.yatharth.contentplatform.content.moment.creative.CreativeVisual;
+import com.yatharth.contentplatform.content.moment.creative.CreativeVisualType;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategy;
 import com.yatharth.contentplatform.source.anime.AnimeShortMode;
 import com.yatharth.contentplatform.source.entity.SourceContent;
@@ -28,6 +32,10 @@ public class AnimeMomentHookCreativeDirector {
 
     private static final Set<String> ALLOWED_TYPES = Set.of(
             "PLAY_SOURCE", "NARRATION_OVER_SOURCE", "NARRATION", "END"
+    );
+
+    private static final Set<String> ALLOWED_FRAMINGS = Set.of(
+            "FIT_BLUR", "PORTRAIT_CENTER", "COVER_CROP"
     );
 
     /**
@@ -155,6 +163,22 @@ public class AnimeMomentHookCreativeDirector {
                 Every moving scene must use exact timestamps inside the supplied
                 windows. It may join adjacent windows into one continuous range.
                 PLAY_SOURCE must not contain generated voiceover or captions.
+
+                FRAMING:
+                Every scene must choose one framing value:
+                - FIT_BLUR: preserve the full 16:9 frame over a blurred 9:16 background.
+                  Use for wide battles, two-character compositions, transformations,
+                  attacks crossing the frame, or any shot where cropping may lose
+                  important visual information.
+                - PORTRAIT_CENTER: use a safer centered 3:4 portrait crop inside the
+                  9:16 canvas. Prefer for a clearly centered single character, close-up,
+                  medium reaction, or dialogue-focused shot where the focal subject is
+                  expected near center. This is the default portrait treatment.
+                - COVER_CROP: full 9:16 center crop. Use rarely, only for an obvious
+                  centered close-up where aggressive cropping is safe.
+                Do not guess left/right subject positions. Advanced subject tracking,
+                reaction reframes, and horizontal pans are handled in a later phase.
+
                 Do not pad to a duration target and do not omit strong subtitle-free
                 footage merely to make the edit shorter. Return only JSON.
                 """;
@@ -211,6 +235,11 @@ public class AnimeMomentHookCreativeDirector {
                   or sound-dependent payoff.
                 - If unsure, preserve the original anime audio with PLAY_SOURCE.
                 - sourceWindowIds must name every window covered by a moving range.
+                - Choose framing per scene. Prefer PORTRAIT_CENTER for centered
+                  character/reaction/dialogue moments; choose FIT_BLUR when the source
+                  range is likely wide, action-heavy, multi-character, or composition
+                  sensitive. Use COVER_CROP only when an aggressive centered crop is
+                  clearly safe.
                 """.formatted(
                 value(sourceContent.getTitle()),
                 value(strategy.retentionStyle()),
@@ -409,6 +438,13 @@ public class AnimeMomentHookCreativeDirector {
             String captionText = "PLAY_SOURCE".equals(effectiveType) ? null : expectedText;
 
             List<Long> segmentIds = resolveSegmentIds(scene.sourceWindowIds(), byId);
+            CreativeFramingMode framing = resolveFraming(scene, byId);
+            CreativeVisual visual = new CreativeVisual(
+                    CreativeVisualType.VIDEO,
+                    null,
+                    framing,
+                    CreativeImageMotion.STATIC
+            );
             converted.add(new CreativeScene(
                     scene.order(), effectiveType, effectiveDurationSeconds, segmentIds,
                     segmentIds.isEmpty() ? null : segmentIds.get(0), ref,
@@ -418,7 +454,7 @@ public class AnimeMomentHookCreativeDirector {
                     effectiveSourceStart, effectiveSourceEnd,
                     null, null, null,
                     "NARRATION".equals(effectiveType) ? effectiveSourceStart : null,
-                    null
+                    visual
             ));
         }
 
@@ -428,6 +464,42 @@ public class AnimeMomentHookCreativeDirector {
         }
 
         return new CreativePlan(plan.estimatedDurationSeconds(), List.copyOf(converted));
+    }
+
+    private CreativeFramingMode resolveFraming(
+            AnimeMomentHookCreativeScene scene,
+            Map<String, AnimeSourceWindow> byId
+    ) {
+        String requested = value(scene.framing()).toUpperCase();
+        if (!requested.isBlank()) {
+            if (!ALLOWED_FRAMINGS.contains(requested)) {
+                throw new IllegalStateException(
+                        "Unsupported anime framing: " + requested
+                );
+            }
+            return CreativeFramingMode.valueOf(requested);
+        }
+
+        if ("NARRATION".equals(scene.type()) || "END".equals(scene.type())) {
+            return CreativeFramingMode.PORTRAIT_CENTER;
+        }
+
+        double sourceDuration = scene.sourceStartTimeSeconds() != null
+                && scene.sourceEndTimeSeconds() != null
+                ? scene.sourceEndTimeSeconds() - scene.sourceStartTimeSeconds()
+                : 0.0;
+
+        boolean containsVisualGap = scene.sourceWindowIds() != null
+                && scene.sourceWindowIds().stream()
+                .map(byId::get)
+                .filter(java.util.Objects::nonNull)
+                .anyMatch(window -> "VISUAL_GAP".equals(window.type()));
+
+        if (sourceDuration > 10.0 || containsVisualGap) {
+            return CreativeFramingMode.FIT_BLUR;
+        }
+
+        return CreativeFramingMode.PORTRAIT_CENTER;
     }
 
     private void validateMovingScene(AnimeMomentHookCreativeScene scene,
@@ -556,19 +628,23 @@ public class AnimeMomentHookCreativeDirector {
         properties.put("scriptTextRef", Map.of("type", "string", "enum", references));
         properties.put("sourceStartTimeSeconds", Map.of("type", "number"));
         properties.put("sourceEndTimeSeconds", Map.of("type", "number"));
+        properties.put("framing", Map.of(
+                "type", "string",
+                "enum", List.of("FIT_BLUR", "PORTRAIT_CENTER", "COVER_CROP")
+        ));
 
         Map<String, Object> scene = Map.of("oneOf", List.of(
                 sceneVariant(properties, List.of("order", "type", "durationSeconds",
                         "sourceWindowIds", "scriptTextRef", "sourceStartTimeSeconds",
-                        "sourceEndTimeSeconds")),
+                        "sourceEndTimeSeconds", "framing")),
                 sceneVariant(properties, List.of("order", "type", "durationSeconds",
                         "sourceWindowIds", "scriptTextRef",
-                        "sourceStartTimeSeconds", "sourceEndTimeSeconds")),
+                        "sourceStartTimeSeconds", "sourceEndTimeSeconds", "framing")),
                 sceneVariant(properties, List.of("order", "type", "durationSeconds",
                         "sourceWindowIds", "scriptTextRef",
-                        "sourceStartTimeSeconds")),
+                        "sourceStartTimeSeconds", "framing")),
                 sceneVariant(properties, List.of("order", "type", "durationSeconds",
-                        "sourceWindowIds", "scriptTextRef"))
+                        "sourceWindowIds", "scriptTextRef", "framing"))
         ));
         return Map.of(
                 "type", "object",

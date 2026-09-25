@@ -370,3 +370,111 @@ def _escape_ass_text(text: str, preserve_line_break: bool = False) -> str:
     if preserve_line_break:
         escaped = escaped.replace(placeholder, r"\N")
     return escaped
+
+SOURCE_DIALOGUE_POSITION_X = CANVAS_WIDTH // 2
+SOURCE_DIALOGUE_POSITION_Y = 1420
+SOURCE_DIALOGUE_SAFE_MARGIN_X = 110
+SOURCE_DIALOGUE_MAX_WIDTH = CANVAS_WIDTH - (SOURCE_DIALOGUE_SAFE_MARGIN_X * 2)
+SOURCE_DIALOGUE_FONT_SIZE = 54
+SOURCE_DIALOGUE_MAX_WORDS = 4
+
+
+def write_source_dialogue_ass(
+    cues: list[CaptionCue],
+    output_path: Path,
+) -> list[CaptionCue]:
+    """Write lower-third phrase captions for dubbed source dialogue.
+
+    Input cue times must already be relative to the rendered PLAY_SOURCE clip.
+    Each subtitle cue is split into short phrase chunks so the source dialogue
+    visually matches the Shorts editing language without re-timing the audio.
+    """
+    normalized_cues: list[CaptionCue] = []
+
+    for cue in cues:
+        text = normalize_caption_text(cue.text)
+        if not text or cue.end_seconds <= cue.start_seconds:
+            continue
+
+        # Skip pure SDH/non-dialogue cues such as [music] or (grunts).
+        if re.fullmatch(r"\[[^]]+\]|\([^)]*\)", text.strip()):
+            continue
+
+        phrases = split_caption_phrases(
+            text,
+            max_words=SOURCE_DIALOGUE_MAX_WORDS,
+            max_width_pixels=SOURCE_DIALOGUE_MAX_WIDTH,
+            font_size=SOURCE_DIALOGUE_FONT_SIZE,
+        )
+        if not phrases:
+            continue
+
+        duration = cue.end_seconds - cue.start_seconds
+        weights = [_phrase_weight(phrase) for phrase in phrases]
+        total_weight = sum(weights)
+        cursor = cue.start_seconds
+
+        for index, (phrase, weight) in enumerate(zip(phrases, weights, strict=True)):
+            end = (
+                cue.end_seconds
+                if index == len(phrases) - 1
+                else cursor + (duration * weight / total_weight)
+            )
+            normalized_cues.append(CaptionCue(phrase, cursor, end))
+            cursor = end
+
+    if not normalized_cues:
+        return []
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "[Script Info]",
+        "ScriptType: v4.00+",
+        f"PlayResX: {CANVAS_WIDTH}",
+        f"PlayResY: {CANVAS_HEIGHT}",
+        "WrapStyle: 2",
+        "ScaledBorderAndShadow: yes",
+        "YCbCr Matrix: TV.709",
+        "",
+        "[V4+ Styles]",
+        (
+            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
+            "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+            "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+            "Alignment, MarginL, MarginR, MarginV, Encoding"
+        ),
+        (
+            "Style: SourceDialogue,DejaVu Sans,"
+            f"{SOURCE_DIALOGUE_FONT_SIZE},&H00FFFFFF,"
+            "&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,"
+            "4,1,5,"
+            f"{SOURCE_DIALOGUE_SAFE_MARGIN_X},{SOURCE_DIALOGUE_SAFE_MARGIN_X},0,1"
+        ),
+        "",
+        "[Events]",
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ]
+
+    for cue in normalized_cues:
+        display_text = _wrap_phrase_two_lines(
+            cue.text,
+            SOURCE_DIALOGUE_FONT_SIZE,
+            SOURCE_DIALOGUE_MAX_WIDTH,
+        )
+        display_text = _escape_ass_text(display_text, preserve_line_break=True)
+        positioned_text = (
+            "{\\an5"
+            f"\\pos({SOURCE_DIALOGUE_POSITION_X},{SOURCE_DIALOGUE_POSITION_Y})"
+            "}"
+            f"{display_text}"
+        )
+        lines.append(
+            "Dialogue: 0,"
+            f"{_format_ass_time(cue.start_seconds)},"
+            f"{_format_ass_time(cue.end_seconds)},"
+            "SourceDialogue,,0,0,0,,"
+            f"{positioned_text}"
+        )
+
+    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return normalized_cues
