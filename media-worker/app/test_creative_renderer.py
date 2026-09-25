@@ -112,6 +112,111 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertEqual(9.8, scenes[0].sourceStartTimeSeconds)
         self.assertEqual(14.2, scenes[1].sourceStartTimeSeconds)
 
+    def test_narration_over_source_is_moving_and_receives_overlap_normalization(self):
+        scenes = normalize_source_intervals([
+            CreativeScene(
+                order=1,
+                type="PLAY_SOURCE",
+                sourceStartTimeSeconds=1343.0,
+                sourceEndTimeSeconds=1370.0,
+            ),
+            CreativeScene(
+                order=2,
+                type="NARRATION_OVER_SOURCE",
+                sourceStartTimeSeconds=1369.9,
+                sourceEndTimeSeconds=1375.0,
+                voiceoverText="The attack should have ended the fight.",
+                captionText="The attack should have ended the fight.",
+            ),
+        ])
+
+        self.assertEqual(1370.2, scenes[1].sourceStartTimeSeconds)
+        validate_creative_scene(scenes[1])
+
+    def test_narration_over_source_rejects_mismatched_caption(self):
+        scene = CreativeScene(
+            order=1,
+            type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=1355.0,
+            sourceEndTimeSeconds=1370.0,
+            voiceoverText="The attack should have ended the fight.",
+            captionText="Different caption.",
+        )
+
+        with self.assertRaises(HTTPException):
+            validate_creative_scene(scene)
+
+    def test_narration_over_source_rejects_voiceover_longer_than_visual_window(self):
+        import tempfile
+
+        scene = CreativeScene(
+            order=1,
+            type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=1355.0,
+            sourceEndTimeSeconds=1360.0,
+            voiceoverText="The attack should have ended the fight.",
+            captionText="The attack should have ended the fight.",
+        )
+
+        with tempfile.TemporaryDirectory() as temp_dir, \
+                patch.object(main, "generate_voiceover"), \
+                patch.object(main, "get_audio_duration", return_value=6.0), \
+                patch.object(main, "create_source_clip") as clip_mock:
+            with self.assertRaises(HTTPException) as error:
+                main.render_narration_over_source_scene(
+                    Path(temp_dir) / "episode.mp4",
+                    scene,
+                    Path(temp_dir) / "out.mp4",
+                    Path(temp_dir),
+                    narration_playback_rate=1.5,
+                )
+
+        self.assertIn("never looped", error.exception.detail)
+        clip_mock.assert_not_called()
+
+    def test_narration_over_source_never_uses_stream_loop(self):
+        import tempfile
+
+        scene = CreativeScene(
+            order=1,
+            type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=1355.0,
+            sourceEndTimeSeconds=1362.0,
+            voiceoverText="The attack should have ended the fight.",
+            captionText="The attack should have ended the fight.",
+        )
+
+        with tempfile.TemporaryDirectory() as temp_dir, \
+                patch.object(main, "generate_voiceover"), \
+                patch.object(main, "get_audio_duration", return_value=4.0), \
+                patch.object(main, "create_source_clip"), \
+                patch.object(main, "add_caption"), \
+                patch.object(main, "run_command") as run_mock:
+            main.render_narration_over_source_scene(
+                Path(temp_dir) / "episode.mp4",
+                scene,
+                Path(temp_dir) / "out.mp4",
+                Path(temp_dir),
+                narration_playback_rate=1.5,
+            )
+
+        commands = [call.args[0] for call in run_mock.call_args_list]
+        flattened = [item for command in commands for item in command]
+        self.assertNotIn("-stream_loop", flattened)
+
+    def test_narration_over_source_rejects_non_positive_source_range(self):
+        scene = CreativeScene(
+            order=1,
+            type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=10.0,
+            sourceEndTimeSeconds=10.0,
+            voiceoverText="Theory line.",
+            captionText="Theory line.",
+        )
+
+        with self.assertRaises(HTTPException):
+            validate_creative_scene(scene)
+
 
     def test_narration_playback_rate_defaults_to_normal_speed(self):
         request = CreativeRenderRequest(

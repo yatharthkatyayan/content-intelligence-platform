@@ -1748,6 +1748,133 @@ def render_narration_scene(
 
 
 # ============================================================
+# NARRATION_OVER_SOURCE
+#
+# Moving source video at 1.0x with source audio muted. Only the
+# generated narration is tempo-adjusted; captions use that final audio.
+# ============================================================
+
+def render_narration_over_source_scene(
+    source_file: Path,
+    scene: CreativeScene,
+    output_path: Path,
+    work_dir: Path,
+    video_framing_policy: str = "FIT_BLUR",
+    output_frame_rate: str = "30",
+    narration_playback_rate: float = 1.0
+) -> None:
+    if not scene.voiceoverText or not scene.captionText:
+        raise HTTPException(
+            status_code=400,
+            detail="NARRATION_OVER_SOURCE requires voiceoverText and captionText"
+        )
+    if scene.voiceoverText != scene.captionText:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "NARRATION_OVER_SOURCE voiceoverText and captionText "
+                "must be identical"
+            )
+        )
+    if (
+        scene.sourceStartTimeSeconds is None
+        or scene.sourceEndTimeSeconds is None
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="NARRATION_OVER_SOURCE requires source start and end timestamps"
+        )
+
+    voice_path = work_dir / f"voice-{scene.order}.wav"
+    generate_voiceover(
+        scene.voiceoverText,
+        voice_path,
+        narration_playback_rate
+    )
+    # This is deliberately measured after tempo adjustment. Both the moving
+    # visual and caption timing therefore follow the final audible narration.
+    audio_duration = get_audio_duration(voice_path)
+
+    available_visual_duration = (
+        scene.sourceEndTimeSeconds - scene.sourceStartTimeSeconds
+    )
+    if available_visual_duration <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="NARRATION_OVER_SOURCE requires a positive source window"
+        )
+    if audio_duration > available_visual_duration + 0.05:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "NARRATION_OVER_SOURCE narration is longer than its moving "
+                f"source window ({audio_duration:.2f}s > "
+                f"{available_visual_duration:.2f}s). Choose a longer visual "
+                "window; anime footage is never looped to fill narration."
+            )
+        )
+
+    raw_clip = work_dir / f"narration-source-{scene.order}-raw.mp4"
+    create_source_clip(
+        source_file,
+        raw_clip,
+        scene.sourceStartTimeSeconds,
+        scene.sourceEndTimeSeconds
+    )
+
+    moving_visual = work_dir / f"narration-source-{scene.order}-visual.mp4"
+    run_command(
+        [
+            "ffmpeg", "-y",
+            "-i", str(raw_clip),
+            "-t", str(audio_duration),
+            "-filter_complex", _vertical_video_filter(
+                resolve_video_framing(scene, video_framing_policy)
+            ),
+            "-map", "[video]",
+            "-an",
+            "-r", output_frame_rate,
+            "-c:v", "libx264",
+            "-preset", "veryfast",
+            "-pix_fmt", "yuv420p",
+            str(moving_visual)
+        ],
+        "CREATE NARRATION OVER SOURCE VISUAL"
+    )
+
+    captioned_visual = work_dir / f"narration-source-{scene.order}-captioned.mp4"
+    add_caption(
+        moving_visual,
+        captioned_visual,
+        scene.captionText,
+        scene.captionStyle or "NORMAL",
+        audio_duration,
+        True,
+        voice_path
+    )
+
+    run_command(
+        [
+            "ffmpeg", "-y",
+            "-i", str(captioned_visual),
+            "-i", str(voice_path),
+            "-map", "0:v:0",
+            "-map", "1:a:0",
+            "-t", str(audio_duration),
+            "-c:v", "libx264",
+            "-preset", "veryfast",
+            "-pix_fmt", "yuv420p",
+            "-c:a", "aac",
+            "-ar", "48000",
+            "-ac", "2",
+            "-movflags", "+faststart",
+            str(output_path)
+        ],
+        "CREATE NARRATION OVER SOURCE SCENE"
+    )
+
+
+# ============================================================
 # END
 # ============================================================
 
@@ -1997,6 +2124,7 @@ def validate_creative_scene(
 
     allowed_types = {
         "PLAY_SOURCE",
+        "NARRATION_OVER_SOURCE",
         "FREEZE_FRAME",
         "NARRATION",
         "END"
@@ -2130,13 +2258,13 @@ def validate_creative_scene(
         if (
             scene.sourceStartTimeSeconds is None
             or scene.sourceEndTimeSeconds is None
+            or scene.sourceEndTimeSeconds <= scene.sourceStartTimeSeconds
         ):
 
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    "PLAY_SOURCE requires source "
-                    "start and end timestamps"
+                    "PLAY_SOURCE requires a positive source start/end range"
                 )
             )
 
@@ -2175,14 +2303,27 @@ def validate_creative_scene(
                 )
             )
 
-    elif scene.type == "NARRATION":
+    elif scene.type in {"NARRATION", "NARRATION_OVER_SOURCE"}:
+
+        if scene.type == "NARRATION_OVER_SOURCE" and (
+            scene.sourceStartTimeSeconds is None
+            or scene.sourceEndTimeSeconds is None
+            or scene.sourceEndTimeSeconds <= scene.sourceStartTimeSeconds
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "NARRATION_OVER_SOURCE requires a positive source "
+                    "start/end range"
+                )
+            )
 
         if not scene.voiceoverText:
 
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    "NARRATION requires "
+                    f"{scene.type} requires "
                     "voiceoverText"
                 )
             )
@@ -2192,7 +2333,7 @@ def validate_creative_scene(
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    "NARRATION requires "
+                    f"{scene.type} requires "
                     "captionText"
                 )
             )
@@ -2202,7 +2343,7 @@ def validate_creative_scene(
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    "NARRATION voiceoverText and "
+                    f"{scene.type} voiceoverText and "
                     "captionText must be identical"
                 )
             )
@@ -2239,7 +2380,7 @@ def scene_requires_video_source(
     scene: CreativeScene
 ) -> bool:
 
-    if scene.type in {"PLAY_SOURCE", "FREEZE_FRAME"}:
+    if scene.type in {"PLAY_SOURCE", "NARRATION_OVER_SOURCE", "FREEZE_FRAME"}:
         return True
 
     if scene.type == "NARRATION":
@@ -2281,7 +2422,7 @@ def normalize_source_intervals(
     latest_forward_end: Optional[float] = None
 
     for scene in scenes:
-        if scene.type != "PLAY_SOURCE":
+        if scene.type not in {"PLAY_SOURCE", "NARRATION_OVER_SOURCE"}:
             normalized.append(scene)
             continue
 
@@ -2307,7 +2448,7 @@ def normalize_source_intervals(
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    f"PLAY_SOURCE scene {scene.order} resolves to a "
+                    f"Moving source scene {scene.order} resolves to a "
                     f"micro-clip below {MIN_SOURCE_CLIP_SECONDS:.2f}s"
                 )
             )
@@ -2754,6 +2895,30 @@ def render_creative(
                     request.videoFramingPolicy,
                     request.outputFrameRate,
                     request.narrationPlaybackRate
+                )
+
+            elif scene.type == "NARRATION_OVER_SOURCE":
+
+                if source_file is None:
+                    raise HTTPException(
+                        status_code=400,
+                        detail="NARRATION_OVER_SOURCE requires source video"
+                    )
+
+                render_narration_over_source_scene(
+                    source_file,
+                    scene,
+                    scene_output,
+                    work_dir,
+                    request.videoFramingPolicy,
+                    request.outputFrameRate,
+                    request.narrationPlaybackRate
+                )
+
+                latest_source_timestamp = (
+                    scene.sourceEndTimeSeconds
+                    if scene.sourceEndTimeSeconds is not None
+                    else latest_source_timestamp
                 )
 
             elif scene.type == "END":

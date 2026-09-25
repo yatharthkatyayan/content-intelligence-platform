@@ -2,14 +2,14 @@ package com.yatharth.contentplatform.content.anime.moment;
 
 import com.yatharth.contentplatform.content.anime.moment.script.AnimeMomentHookScript;
 import com.yatharth.contentplatform.content.anime.moment.script.AnimeMomentHookScriptWriter;
+import com.yatharth.contentplatform.content.anime.moment.creative.AnimeMomentHookCreativeDirector;
 import com.yatharth.contentplatform.content.moment.CandidateMoment;
 import com.yatharth.contentplatform.content.moment.CandidateMomentFinder;
 import com.yatharth.contentplatform.content.moment.CandidateMomentResult;
-import com.yatharth.contentplatform.content.moment.creative.CreativeDirector;
 import com.yatharth.contentplatform.content.moment.creative.CreativePlan;
+import com.yatharth.contentplatform.content.moment.creative.CreativeScene;
 import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
 import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequestFactory;
-import com.yatharth.contentplatform.content.moment.script.StoryScript;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategist;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategy;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
@@ -24,7 +24,6 @@ import org.springframework.stereotype.Service;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -47,14 +46,7 @@ public class AnimeMomentHookPipelineService {
 
     private final AnimeMomentHookScriptWriter animeMomentHookScriptWriter;
 
-    /*
-     * Temporarily shared.
-     *
-     * The next architectural extraction will move this behind an
-     * AnimeMomentHookCreativeDirector once the script/retention pipeline has
-     * been validated with a real render.
-     */
-    private final CreativeDirector creativeDirector;
+    private final AnimeMomentHookCreativeDirector animeMomentHookCreativeDirector;
 
     private final CreativeRenderRequestFactory creativeRenderRequestFactory;
 
@@ -115,11 +107,10 @@ public class AnimeMomentHookPipelineService {
                         strategy
                 );
 
+        // The creative stages receive the complete winning candidate. Strategy
+        // IDs express story focus; they must not erase action/reaction footage.
         List<SourceSegment> selectedSegments =
-                selectSegments(
-                        episodeSegments,
-                        strategy
-                );
+                selectCandidateSegments(episodeSegments, selectedCandidate);
 
         if (selectedSegments.isEmpty()) {
             throw new IllegalStateException(
@@ -135,17 +126,12 @@ public class AnimeMomentHookPipelineService {
                         strategy
                 );
 
-        StoryScript sharedScript =
-                toSharedStoryScript(
-                        animeScript
-                );
-
         CreativePlan creativePlan =
-                creativeDirector.direct(
+                animeMomentHookCreativeDirector.direct(
                         sourceContent,
                         selectedSegments,
                         strategy,
-                        sharedScript
+                        animeScript
                 );
 
         CreativeRenderRequest baseRenderRequest =
@@ -160,13 +146,121 @@ public class AnimeMomentHookPipelineService {
                         baseRenderRequest
                 );
 
+        /*
+         * The AI's duration is only a creative estimate. Once the render
+         * request has passed through AnimeCreativePlanNormalizer, Java owns
+         * the executable timeline. Return that normalized timeline and its
+         * deterministic duration so creativePlan and renderRequest cannot
+         * disagree.
+         */
+        CreativePlan executableCreativePlan =
+                buildExecutableCreativePlan(
+                        animeRenderRequest
+                );
+
         return new AnimeMomentHookPlanResponse(
                 candidateResult.candidates(),
                 selectedCandidate,
                 strategy,
                 animeScript,
+                executableCreativePlan,
                 animeRenderRequest
         );
+    }
+
+
+    CreativePlan buildExecutableCreativePlan(
+            CreativeRenderRequest request
+    ) {
+
+        if (request == null
+                || request.scenes() == null
+                || request.scenes().isEmpty()) {
+
+            throw new IllegalStateException(
+                    "Anime render request must contain executable scenes"
+            );
+        }
+
+        double exactDurationSeconds = 0.0;
+
+        for (CreativeScene scene : request.scenes()) {
+            exactDurationSeconds +=
+                    executableSceneDurationSeconds(scene);
+        }
+
+        int executableDurationSeconds =
+                (int) Math.ceil(exactDurationSeconds);
+
+        if (executableDurationSeconds <= 0) {
+            throw new IllegalStateException(
+                    "Anime executable duration must be positive"
+            );
+        }
+
+        if (executableDurationSeconds
+                > AnimeShortMode.MOMENT_HOOK.maximumDurationSeconds()) {
+
+            throw new IllegalStateException(
+                    "Anime executable plan exceeds "
+                            + AnimeShortMode.MOMENT_HOOK.maximumDurationSeconds()
+                            + " seconds after normalization: "
+                            + executableDurationSeconds
+            );
+        }
+
+        return new CreativePlan(
+                executableDurationSeconds,
+                List.copyOf(request.scenes())
+        );
+    }
+
+    double executableSceneDurationSeconds(
+            CreativeScene scene
+    ) {
+
+        if (scene == null) {
+            throw new IllegalStateException(
+                    "Anime executable plan contains a null scene"
+            );
+        }
+
+        /*
+         * PLAY_SOURCE duration is determined by the actual normalized source
+         * range. This is the exact bug that previously allowed an AI scene to
+         * claim 20 seconds while selecting 40 seconds of anime footage.
+         *
+         * NARRATION_OVER_SOURCE is different: the moving source is only the
+         * visual bed and the scene ends with generated narration, so its
+         * planned final duration remains scene.durationSeconds(). The media
+         * worker separately rejects voiceover that outlives the source range.
+         */
+        if ("PLAY_SOURCE".equals(scene.type())
+                && scene.sourceStartTimeSeconds() != null
+                && scene.sourceEndTimeSeconds() != null) {
+
+            double duration =
+                    scene.sourceEndTimeSeconds()
+                            - scene.sourceStartTimeSeconds();
+
+            if (duration <= 0) {
+                throw new IllegalStateException(
+                        "PLAY_SOURCE contains an invalid executable source range"
+                );
+            }
+
+            return duration;
+        }
+
+        if (scene.durationSeconds() == null
+                || scene.durationSeconds() <= 0) {
+
+            throw new IllegalStateException(
+                    "Anime executable scene duration must be positive"
+            );
+        }
+
+        return scene.durationSeconds();
     }
 
     private SourceContent getSourceContent(
@@ -243,14 +337,14 @@ public class AnimeMomentHookPipelineService {
         }
     }
 
-    private List<SourceSegment> selectSegments(
+    List<SourceSegment> selectCandidateSegments(
             List<SourceSegment> episodeSegments,
-            MomentStoryStrategy strategy
+            CandidateMoment selectedCandidate
     ) {
 
         Set<Long> selectedIds =
                 Set.copyOf(
-                        strategy.selectedSegmentIds()
+                        selectedCandidate.segmentIds()
                 );
 
         return episodeSegments.stream()
@@ -312,28 +406,6 @@ public class AnimeMomentHookPipelineService {
                 .count();
     }
 
-    private StoryScript toSharedStoryScript(
-            AnimeMomentHookScript script
-    ) {
-
-        /*
-         * StoryScript still contains the historical field name
-         * `endingQuestion`.
-         *
-         * For the shared CreativeDirector we place the anime
-         * `engagementClose` into that compatibility field.
-         *
-         * It does NOT mean the anime ending has to be a question.
-         */
-        return new StoryScript(
-                script.title(),
-                script.hook(),
-                script.narrationBlocks(),
-                script.engagementClose(),
-                script.estimatedNarrationDurationSeconds()
-        );
-    }
-
     private CreativeRenderRequest withAnimeMomentHookOutputName(
             Long sourceContentId,
             CreativeRenderRequest request
@@ -344,7 +416,7 @@ public class AnimeMomentHookPipelineService {
                 request.scenes(),
                 "content-"
                         + sourceContentId
-                        + "-moment-hook-v2.mp4",
+                        + "-moment-hook-v3.mp4",
                 request.imageFramingPolicy(),
                 request.videoFramingPolicy(),
                 request.outputFrameRate(),

@@ -141,6 +141,106 @@ public class AnimeMomentHookScriptWriter {
                 Use narration to add something new.
 
                 ============================================================
+                SOURCE-REDUNDANCY TEST
+                ============================================================
+
+                The selected moment transcript is not narration material.
+
+                It is primarily material the viewer should WATCH and HEAR.
+
+                Before keeping any narration block, compare its central claim
+                against the selected moment transcript and the visible event.
+
+                If the block mainly tells the viewer:
+
+                - what a character just said,
+                - what attack just happened,
+                - what weapon just broke,
+                - what transformation just occurred,
+                - what reaction is already obvious,
+                - or any other fact the adjacent anime footage can communicate,
+
+                REWRITE OR REMOVE IT.
+
+                The strategy coreFact is planning context.
+
+                DO NOT simply convert the coreFact into narration.
+
+                ============================================================
+                SOURCE-CLAIM FIDELITY
+                ============================================================
+
+                Preserve the strongest wording actually supported by the selected
+                episode context. Do not exaggerate source events for hype.
+
+                In particular, words such as:
+
+                - chip
+                - crack
+                - break
+                - shatter
+                - destroy
+                - kill
+                - defeat
+
+                are NOT interchangeable.
+
+                If the episode/dialogue only supports "chipped", do not upgrade it
+                to "shattered" or "destroyed". If later selected footage clearly
+                establishes a stronger event, that stronger wording is allowed.
+
+                When strategy wording conflicts with the selected transcript, prefer
+                the selected episode evidence.
+
+                Bad after showing Zaraki release Nozarashi and damage Hoffnung:
+
+                "When he finally calls out his sword's name, he does the
+                impossible and shatters Gerard's indestructible weapon."
+
+                The source footage already delivered that payoff.
+
+                Better:
+
+                "That should have ended the fight. Against Gerard, it only
+                made things worse."
+
+                Better:
+
+                "Breaking Hoffnung looked like the victory. It was actually
+                the trigger."
+
+                These examples demonstrate the rule only. Do not copy them
+                automatically.
+
+                ============================================================
+                FORWARD-MOTION RULE
+                ============================================================
+
+                Every narration block must move the viewer FORWARD.
+
+                A strong block should primarily do at least one of these:
+
+                - make the NEXT source beat more anticipated,
+                - explain why the PREVIOUS beat changes the stakes,
+                - reveal a consequence that is not obvious from the footage,
+                - add a theory or interpretation,
+                - add character meaning or power implication,
+                - connect two separated source beats with necessary context.
+
+                Prefer contrast and consequence language such as:
+
+                - "but"
+                - "instead"
+                - "the problem was"
+                - "what makes this worse"
+                - "that should have..."
+                - "which means..."
+
+                only when naturally appropriate.
+
+                Narration must not function as an audio description track.
+
+                ============================================================
                 RETENTION TREATMENT
                 ============================================================
 
@@ -445,6 +545,27 @@ public class AnimeMomentHookScriptWriter {
                 Do not narrate dialogue that the viewer can hear directly.
 
                 Do not explain obvious visual reactions.
+
+                Preserve source-claim precision. Do not strengthen words like
+                chipped/broken/shattered/destroyed beyond what the selected episode
+                context actually supports.
+
+                Do not turn the supplied strategy coreFact into a descriptive
+                narration sentence.
+
+                Each narration block must add anticipation, consequence,
+                interpretation, theory, character meaning, power implication,
+                or necessary connective context that the source itself does not
+                already deliver.
+
+                FINAL SELF-CHECK:
+
+                For every narration block ask:
+                "If the adjacent anime footage were played with its original
+                audio, would this sentence mostly repeat what the viewer just
+                saw or heard?"
+
+                If yes, rewrite or remove that block before returning JSON.
 
                 The generated narration will later be played at 1.5x speed.
 

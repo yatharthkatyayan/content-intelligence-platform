@@ -29,6 +29,7 @@ public class AnimeCreativePlanNormalizer {
                 CreativeScene previous = normalized.get(normalized.size() - 1);
 
                 current = preventNarrationRewind(previous, current);
+                current = preventMovingSourceOverlap(previous, current);
 
                 if (canMergeSourceRuns(previous, current)) {
                     normalized.set(
@@ -51,7 +52,7 @@ public class AnimeCreativePlanNormalizer {
     }
 
     private CreativeScene correctSourceDuration(CreativeScene scene) {
-        if (!isPlaySource(scene)
+        if (!isMovingSource(scene)
                 || scene.sourceStartTimeSeconds() == null
                 || scene.sourceEndTimeSeconds() == null) {
             return scene;
@@ -130,6 +131,35 @@ public class AnimeCreativePlanNormalizer {
 
         double gap = current.sourceStartTimeSeconds() - previous.sourceEndTimeSeconds();
         return gap <= MAX_MERGE_GAP_SECONDS;
+    }
+
+    private CreativeScene preventMovingSourceOverlap(
+            CreativeScene previous,
+            CreativeScene current
+    ) {
+        if (!isMovingSource(previous)
+                || !isMovingSource(current)
+                || previous.sourceEndTimeSeconds() == null
+                || current.sourceStartTimeSeconds() == null
+                || current.sourceEndTimeSeconds() == null) {
+            return current;
+        }
+
+        double previousEnd = previous.sourceEndTimeSeconds();
+        double start = current.sourceStartTimeSeconds();
+        double end = current.sourceEndTimeSeconds();
+        if (start >= previousEnd - TIMELINE_EPSILON_SECONDS
+                || end < previousEnd) {
+            return current;
+        }
+
+        double adjustedStart = Math.min(end - MIN_PLAY_SOURCE_SECONDS, previousEnd);
+        if (adjustedStart <= start || end - adjustedStart < MIN_PLAY_SOURCE_SECONDS) {
+            return current;
+        }
+        return copy(current, current.order(),
+                Math.max(1, (int) Math.ceil(end - adjustedStart)),
+                current.segmentIds(), adjustedStart, end, current.sourceText());
     }
 
     private CreativeScene mergeSourceRuns(
@@ -237,6 +267,11 @@ public class AnimeCreativePlanNormalizer {
 
     private boolean isPlaySource(CreativeScene scene) {
         return scene != null && "PLAY_SOURCE".equals(scene.type());
+    }
+
+    private boolean isMovingSource(CreativeScene scene) {
+        return scene != null && ("PLAY_SOURCE".equals(scene.type())
+                || "NARRATION_OVER_SOURCE".equals(scene.type()));
     }
 
     private String joinSourceText(String first, String second) {

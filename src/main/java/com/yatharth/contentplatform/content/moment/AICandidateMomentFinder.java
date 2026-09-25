@@ -22,7 +22,7 @@ public class AICandidateMomentFinder
 
     private static final int MAX_CANDIDATES = 5;
     private static final int MAX_SEGMENTS_PER_CANDIDATE = 4;
-    private static final int MAX_ANIME_SEGMENTS_PER_CANDIDATE = 20;
+    private static final int MAX_ANIME_SEGMENTS_PER_CANDIDATE = 28;
 
     private final AiClient aiClient;
     private final ObjectMapper objectMapper;
@@ -471,7 +471,25 @@ public class AICandidateMomentFinder
                 Build each candidate as a compact contiguous mini-arc when
                 the transcript supports it:
 
-                SETUP / PRESSURE -> TURN -> REACTION / PAYOFF.
+                SETUP / PRESSURE -> TURN -> REACTION -> REVERSAL / CONSEQUENCE.
+
+                IMPORTANT CAUSAL-PAYOFF RULE:
+
+                If the apparent payoff immediately causes a reversal,
+                counter-ability, transformation, consequence, or reveal, keep that
+                continuation inside the SAME candidate. Do not split the cause and
+                its immediate consequence into separate candidates merely because
+                each part could independently sound interesting.
+
+                Example pattern:
+
+                character reveals power
+                -> attack lands
+                -> enemy reacts
+                -> enemy reveals why the attack backfired
+
+                This is one complete dramatic moment when the final reveal changes
+                the meaning of the attack that came immediately before it.
 
                 Prefer moments with concrete anime entertainment value:
 
@@ -497,10 +515,17 @@ public class AICandidateMomentFinder
                 - the reaction, damage, consequence, joke, or emotional
                   payoff immediately after it.
 
-                Prefer a coherent 20-50 second source window when the episode
-                offers one. It is acceptable to use many adjacent subtitle
-                cues because anime subtitles are intentionally short. Never
-                stop the candidate immediately before the visual or dramatic
+                Prefer a coherent 20-70 second source window when the episode
+                offers one. A strong causal chain may be longer when the immediate
+                reversal or consequence is required to complete the mini-arc.
+                It is acceptable to use many adjacent subtitle cues because anime
+                subtitles are intentionally short.
+
+                Never stop the candidate at an apparent victory if the immediately
+                following source reveals that the victory caused a reversal,
+                counter-power, transformation, or new danger.
+
+                Never stop the candidate immediately before the visual or dramatic
                 payoff described in the reason.
 
                 The candidate reason must explain the actual character stake,
