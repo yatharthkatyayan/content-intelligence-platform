@@ -319,6 +319,44 @@ class CreativeRendererTest(unittest.TestCase):
         with self.assertRaises(HTTPException):
             validate_creative_scene(scene)
 
+    def test_render_creative_releases_tts_resources_when_render_fails(self):
+        import tempfile
+
+        request = CreativeRenderRequest(
+            scenes=[
+                CreativeScene(
+                    order=1,
+                    type="NARRATION",
+                    voiceoverText="This render intentionally fails.",
+                    captionText="This render intentionally fails.",
+                    visual=CreativeVisual(
+                        type="IMAGE",
+                        source="images/test.png",
+                        framing="COVER_CROP",
+                        motion="STATIC",
+                    ),
+                )
+            ],
+            outputName="cleanup-failure.mp4",
+        )
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            work_dir = Path(temp_dir) / "creative-test"
+            work_dir.mkdir()
+
+            with patch.object(main.tempfile, "mkdtemp", return_value=str(work_dir)), \
+                    patch.object(
+                        main,
+                        "render_narration_scene",
+                        side_effect=RuntimeError("intentional render failure"),
+                    ), \
+                    patch.object(main, "release_tts_resources") as release_mock:
+                with self.assertRaisesRegex(RuntimeError, "intentional render failure"):
+                    main.render_creative(request)
+
+            release_mock.assert_called_once_with()
+            self.assertFalse(work_dir.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

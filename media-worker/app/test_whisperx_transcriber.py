@@ -1,3 +1,5 @@
+import json
+import subprocess
 import sys
 import tempfile
 import types
@@ -9,13 +11,17 @@ MEDIA_WORKER_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MEDIA_WORKER_ROOT))
 
 from app.whisperx_transcriber import (  # noqa: E402
+    AlignedWordResult,
     WhisperXRuntimeConfig,
+    WhisperXTranscriptResult,
     _find_faster_whisper_repo_cache,
     _is_corrupt_asr_model_error,
     _load_asr_model,
     _load_asr_model_with_repair,
     _purge_corrupt_asr_model_cache,
+    _subprocess_main,
     extract_aligned_words,
+    transcribe_aligned,
 )
 
 
@@ -121,6 +127,130 @@ class WhisperXTranscriberTest(unittest.TestCase):
 
         self.assertIs(loaded_model, result)
         self.assertEqual(2, load_mock.call_count)
+
+    def test_public_transcribe_runs_in_subprocess_and_rehydrates_result(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            audio = Path(temp_dir) / "selected.wav"
+            audio.write_bytes(b"wav")
+
+            def fake_run(command, **kwargs):
+                self.assertIn("--whisperx-subprocess-worker", command)
+                request_path = Path(command[-2])
+                result_path = Path(command[-1])
+                request = json.loads(request_path.read_text(encoding="utf-8"))
+                self.assertEqual(str(audio.resolve()), request["audioPath"])
+                self.assertEqual("en", request["language"])
+                result_path.write_text(
+                    json.dumps({
+                        "ok": True,
+                        "result": {
+                            "language": "en",
+                            "model": "distil-large-v3",
+                            "text": "hello world",
+                            "words": [
+                                {
+                                    "word_index": 0,
+                                    "text": "hello",
+                                    "start_time_seconds": 1.25,
+                                    "end_time_seconds": 1.75,
+                                    "confidence": 0.99,
+                                }
+                            ],
+                        },
+                    }),
+                    encoding="utf-8",
+                )
+                return subprocess.CompletedProcess(command, 0)
+
+            with patch("app.whisperx_transcriber.subprocess.run", side_effect=fake_run):
+                result = transcribe_aligned(audio, "en")
+
+        self.assertEqual("distil-large-v3", result.model)
+        self.assertEqual("hello world", result.text)
+        self.assertEqual(1, len(result.words))
+        self.assertEqual("hello", result.words[0].text)
+
+    def test_subprocess_failure_preserves_original_message(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            audio = Path(temp_dir) / "selected.wav"
+            audio.write_bytes(b"wav")
+
+            def fake_run(command, **kwargs):
+                result_path = Path(command[-1])
+                result_path.write_text(
+                    json.dumps({
+                        "ok": False,
+                        "error": {
+                            "type": "RuntimeError",
+                            "message": "WhisperX alignment returned no timed words",
+                        },
+                    }),
+                    encoding="utf-8",
+                )
+                return subprocess.CompletedProcess(command, 1)
+
+            with patch("app.whisperx_transcriber.subprocess.run", side_effect=fake_run):
+                with self.assertRaisesRegex(
+                    RuntimeError,
+                    "^WhisperX alignment returned no timed words$",
+                ):
+                    transcribe_aligned(audio, "en")
+
+    def test_subprocess_timeout_is_reported_cleanly(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            audio = Path(temp_dir) / "selected.wav"
+            audio.write_bytes(b"wav")
+
+            with patch(
+                "app.whisperx_transcriber.subprocess.run",
+                side_effect=subprocess.TimeoutExpired(["python"], 1),
+            ), patch.dict(
+                "os.environ",
+                {"WHISPERX_SUBPROCESS_TIMEOUT_SECONDS": "1"},
+            ):
+                with self.assertRaisesRegex(
+                    RuntimeError,
+                    "WhisperX subprocess exceeded 1 seconds",
+                ):
+                    transcribe_aligned(audio, "en")
+
+    def test_child_protocol_writes_success_payload(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            audio = root / "selected.wav"
+            audio.write_bytes(b"wav")
+            request = root / "request.json"
+            result = root / "result.json"
+            request.write_text(
+                json.dumps({"audioPath": str(audio), "language": "en"}),
+                encoding="utf-8",
+            )
+
+            expected = WhisperXTranscriptResult(
+                language="en",
+                model="large-v3",
+                text="Nozarashi",
+                words=[
+                    AlignedWordResult(
+                        word_index=0,
+                        text="Nozarashi",
+                        start_time_seconds=0.5,
+                        end_time_seconds=1.0,
+                        confidence=0.99,
+                    )
+                ],
+            )
+            with patch(
+                "app.whisperx_transcriber._transcribe_aligned_in_process",
+                return_value=expected,
+            ):
+                exit_code = _subprocess_main(request, result)
+
+            payload = json.loads(result.read_text(encoding="utf-8"))
+
+        self.assertEqual(0, exit_code)
+        self.assertTrue(payload["ok"])
+        self.assertEqual("Nozarashi", payload["result"]["words"][0]["text"])
 
 
 if __name__ == "__main__":

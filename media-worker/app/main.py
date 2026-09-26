@@ -19,7 +19,7 @@ from .caption_renderer import (
     write_caption_ass,
     write_source_dialogue_ass,
 )
-from .tts_engine import synthesize_speech
+from .tts_engine import release_tts_resources, synthesize_speech
 from .whisperx_transcriber import (
     WHISPERX_ENGINE,
     source_fingerprint,
@@ -3570,6 +3570,11 @@ def render_creative(
         )
 
     finally:
+
+        # Kokoro is cached during this render so multiple narration scenes do
+        # not reload the model. Once the video job is over, drop those cached
+        # model references before the next request starts WhisperX processing.
+        release_tts_resources()
 
         shutil.rmtree(
             work_dir,

@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace
 from pathlib import Path
+import os
 
 MEDIA_WORKER_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MEDIA_WORKER_ROOT))
@@ -224,7 +225,10 @@ Where am I?
 
         self.assertEqual([], response.words)
         self.assertEqual("", response.text)
-        self.assertEqual("large-v3", response.model)
+        self.assertEqual(
+            os.getenv("WHISPERX_MODEL", "large-v3"),
+            response.model,
+        )
 
     def test_local_media_reference_resolves_inside_configured_root(self):
         with tempfile.TemporaryDirectory() as temp_dir:

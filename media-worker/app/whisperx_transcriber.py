@@ -1,11 +1,16 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import shutil
+import subprocess
+import sys
+import tempfile
 import threading
 import time
-from dataclasses import dataclass
+import traceback
+from dataclasses import asdict, dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -17,6 +22,8 @@ DEFAULT_MODEL = "large-v3"
 DEFAULT_LANGUAGE = "en"
 DEFAULT_VAD_METHOD = "silero"
 DEFAULT_CONFIG_VERSION = "v1"
+DEFAULT_SUBPROCESS_TIMEOUT_SECONDS = 2 * 60 * 60
+_SUBPROCESS_MODE = "--whisperx-subprocess-worker"
 
 
 @dataclass(frozen=True)
@@ -87,6 +94,9 @@ def source_fingerprint(path: Path) -> str:
 
 
 def resolve_runtime_config(language: str | None = None) -> WhisperXRuntimeConfig:
+    # This function is intentionally called only inside the ephemeral child
+    # process. Keeping torch out of the long-lived FastAPI process is part of
+    # the memory-lifecycle boundary.
     import torch
 
     requested_device = os.getenv("WHISPERX_DEVICE", "auto").strip().lower()
@@ -273,13 +283,197 @@ def transcribe_aligned(
     audio_path: Path,
     language: str | None = None,
 ) -> WhisperXTranscriptResult:
+    """Run WhisperX in an ephemeral Python child process.
+
+    The FastAPI/media-worker process intentionally never loads torch, WhisperX,
+    faster-whisper, the ASR model, or the alignment model. The operating system
+    owns reclamation: when the child exits, all model/native allocator memory is
+    released before rendering/TTS continues in the parent worker.
+    """
+    audio_path = Path(audio_path).resolve()
+    if not audio_path.is_file():
+        raise FileNotFoundError(f"WhisperX audio input does not exist: {audio_path}")
+
+    timeout_seconds = _subprocess_timeout_seconds()
+    with tempfile.TemporaryDirectory(prefix="whisperx-job-") as temp_dir:
+        temp_root = Path(temp_dir)
+        request_path = temp_root / "request.json"
+        result_path = temp_root / "result.json"
+
+        request_path.write_text(
+            json.dumps(
+                {
+                    "audioPath": str(audio_path),
+                    "language": language,
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+
+        command = [
+            sys.executable,
+            str(Path(__file__).resolve()),
+            _SUBPROCESS_MODE,
+            str(request_path),
+            str(result_path),
+        ]
+
+        print(
+            f"[WHISPERX] Launching isolated subprocess. timeoutSeconds={timeout_seconds}",
+            flush=True,
+        )
+        started = time.monotonic()
+
+        try:
+            completed = subprocess.run(
+                command,
+                stdin=subprocess.DEVNULL,
+                timeout=timeout_seconds,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(
+                f"WhisperX subprocess exceeded {timeout_seconds} seconds and was terminated"
+            ) from exc
+
+        payload = _read_subprocess_payload(result_path)
+        if completed.returncode != 0 or not payload.get("ok", False):
+            error = payload.get("error") or {}
+            message = str(error.get("message") or "WhisperX subprocess failed")
+            # Preserve the exact original RuntimeError message. In particular,
+            # main.py already treats "WhisperX alignment returned no timed words"
+            # as a valid silent/action-only window and caches an empty transcript.
+            raise RuntimeError(message)
+
+        print(
+            f"[WHISPERX] Isolated subprocess exited cleanly in "
+            f"{time.monotonic() - started:.1f}s; heavy model memory reclaimed by OS",
+            flush=True,
+        )
+        return _transcript_from_payload(payload["result"])
+
+
+def _subprocess_timeout_seconds() -> int:
+    raw = os.getenv(
+        "WHISPERX_SUBPROCESS_TIMEOUT_SECONDS",
+        str(DEFAULT_SUBPROCESS_TIMEOUT_SECONDS),
+    ).strip()
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise ValueError(
+            "WHISPERX_SUBPROCESS_TIMEOUT_SECONDS must be an integer"
+        ) from exc
+    if value <= 0:
+        raise ValueError("WHISPERX_SUBPROCESS_TIMEOUT_SECONDS must be > 0")
+    return value
+
+
+def _read_subprocess_payload(result_path: Path) -> dict[str, Any]:
+    if not result_path.is_file():
+        return {
+            "ok": False,
+            "error": {
+                "message": "WhisperX subprocess exited without writing a result payload"
+            },
+        }
+    try:
+        payload = json.loads(result_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError("WhisperX subprocess wrote an invalid result payload") from exc
+    if not isinstance(payload, dict):
+        raise RuntimeError("WhisperX subprocess result payload must be a JSON object")
+    return payload
+
+
+def _transcript_to_payload(result: WhisperXTranscriptResult) -> dict[str, Any]:
+    return {
+        "language": result.language,
+        "model": result.model,
+        "text": result.text,
+        "words": [asdict(word) for word in result.words],
+    }
+
+
+def _transcript_from_payload(payload: dict[str, Any]) -> WhisperXTranscriptResult:
+    raw_words = payload.get("words") or []
+    words = [
+        AlignedWordResult(
+            word_index=int(raw["word_index"]),
+            text=str(raw["text"]),
+            start_time_seconds=float(raw["start_time_seconds"]),
+            end_time_seconds=float(raw["end_time_seconds"]),
+            confidence=(
+                float(raw["confidence"])
+                if raw.get("confidence") is not None
+                else None
+            ),
+        )
+        for raw in raw_words
+    ]
+    return WhisperXTranscriptResult(
+        language=str(payload["language"]),
+        model=str(payload["model"]),
+        text=str(payload.get("text") or ""),
+        words=words,
+    )
+
+
+def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
+    temp_path = path.with_suffix(path.suffix + ".tmp")
+    temp_path.write_text(
+        json.dumps(payload, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    os.replace(temp_path, path)
+
+
+def _subprocess_main(request_path: Path, result_path: Path) -> int:
+    try:
+        request = json.loads(request_path.read_text(encoding="utf-8"))
+        audio_path = Path(str(request["audioPath"])).resolve()
+        language = request.get("language")
+
+        result = _transcribe_aligned_in_process(audio_path, language)
+        _write_json_atomic(
+            result_path,
+            {
+                "ok": True,
+                "result": _transcript_to_payload(result),
+            },
+        )
+        return 0
+    except BaseException as exc:
+        try:
+            _write_json_atomic(
+                result_path,
+                {
+                    "ok": False,
+                    "error": {
+                        "type": type(exc).__name__,
+                        "message": str(exc),
+                        "traceback": traceback.format_exc(),
+                    },
+                },
+            )
+        except BaseException:
+            traceback.print_exc()
+        return 1
+
+
+def _transcribe_aligned_in_process(
+    audio_path: Path,
+    language: str | None = None,
+) -> WhisperXTranscriptResult:
+    """Heavy WhisperX path. This must run only in the ephemeral child process."""
     import whisperx
 
     config = resolve_runtime_config(language)
 
-    # WhisperX is expensive enough that parallel episode transcription only
-    # increases memory pressure on the single local worker. Serialize inference
-    # while still retaining loaded ASR/alignment models between episodes.
+    # The child currently handles one selected audio window at a time. Keep the
+    # lock/cache semantics so this function remains safe if the subprocess is
+    # extended later to process several missing windows before exiting.
     with _inference_lock:
         started = time.monotonic()
         print(
@@ -317,7 +511,10 @@ def transcribe_aligned(
         detected_language = (result.get("language") or config.language).strip()
 
         align_model_started = time.monotonic()
-        print(f"[WHISPERX] Loading alignment model for language={detected_language}...", flush=True)
+        print(
+            f"[WHISPERX] Loading alignment model for language={detected_language}...",
+            flush=True,
+        )
         with _model_lock:
             align_model, align_metadata = _load_alignment_model(
                 detected_language,
@@ -325,7 +522,8 @@ def transcribe_aligned(
                 config.model_dir,
             )
         print(
-            f"[WHISPERX] Alignment model ready in {time.monotonic() - align_model_started:.1f}s",
+            f"[WHISPERX] Alignment model ready in "
+            f"{time.monotonic() - align_model_started:.1f}s",
             flush=True,
         )
 
@@ -357,7 +555,8 @@ def transcribe_aligned(
     ).strip()
 
     print(
-        f"[WHISPERX] COMPLETE totalSeconds={time.monotonic() - started:.1f} words={len(words)}",
+        f"[WHISPERX] COMPLETE totalSeconds={time.monotonic() - started:.1f} "
+        f"words={len(words)}",
         flush=True,
     )
 
@@ -400,3 +599,9 @@ def extract_aligned_words(aligned_result: dict[str, Any]) -> list[AlignedWordRes
         )
 
     return result
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 4 and sys.argv[1] == _SUBPROCESS_MODE:
+        raise SystemExit(_subprocess_main(Path(sys.argv[2]), Path(sys.argv[3])))
+    raise SystemExit("whisperx_transcriber.py is not a standalone CLI")
