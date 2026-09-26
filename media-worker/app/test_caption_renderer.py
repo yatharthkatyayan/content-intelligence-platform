@@ -94,6 +94,26 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertIn("\\pos(540,1420)", rendered)
             self.assertTrue(all(len(cue.text.split()) <= 4 for cue in cues))
 
+
+    def test_source_dialogue_preserves_whisperx_phrase_timing(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "aligned-source-dialogue.ass"
+            cues = write_source_dialogue_ass(
+                [
+                    CaptionCue(
+                        text="I never said it",
+                        start_seconds=1.125,
+                        end_seconds=2.875,
+                    )
+                ],
+                output_path,
+                preserve_timing=True,
+            )
+            self.assertEqual(1, len(cues))
+            self.assertAlmostEqual(1.125, cues[0].start_seconds, places=6)
+            self.assertAlmostEqual(2.875, cues[0].end_seconds, places=6)
+            self.assertEqual("I never said it", cues[0].text)
+
     def test_speech_aware_cues_skip_real_audio_pause(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             audio_path = Path(temp_dir) / "voice.wav"

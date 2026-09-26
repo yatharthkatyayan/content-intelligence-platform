@@ -20,6 +20,12 @@ from .caption_renderer import (
     write_source_dialogue_ass,
 )
 from .tts_engine import synthesize_speech
+from .whisperx_transcriber import (
+    WHISPERX_ENGINE,
+    source_fingerprint,
+    transcription_config_fingerprint,
+    transcribe_aligned,
+)
 
 
 app = FastAPI(
@@ -106,6 +112,14 @@ class CreativeScene(BaseModel):
     visual: Optional[CreativeVisual] = None
 
 
+class SourceDialogueWord(BaseModel):
+    wordIndex: int = Field(ge=0)
+    text: str
+    startTimeSeconds: float = Field(ge=0)
+    endTimeSeconds: float = Field(gt=0)
+    confidence: Optional[float] = None
+
+
 class CreativeRenderRequest(BaseModel):
     sourceUrl: Optional[str] = None
 
@@ -119,6 +133,10 @@ class CreativeRenderRequest(BaseModel):
     videoFramingPolicy: str = "FIT_BLUR"
     outputFrameRate: str = "30"
     narrationPlaybackRate: float = Field(default=1.0, ge=0.5, le=2.0)
+
+    # None preserves legacy subtitle-track fallback for older callers.
+    # V3.1 Java requests always send cached WhisperX words explicitly.
+    sourceDialogueWords: Optional[List[SourceDialogueWord]] = None
 
 
 class CreativeRenderResponse(BaseModel):
@@ -141,6 +159,19 @@ class LocalEpisodeTranscriptRequest(LocalEpisodeRequest):
     )
 
 
+class LocalEpisodeDubTranscriptRequest(LocalEpisodeRequest):
+    audioStreamIndex: Optional[int] = Field(
+        default=None,
+        ge=0
+    )
+    language: str = "en"
+
+
+class LocalEpisodeDubTranscriptWindowRequest(LocalEpisodeDubTranscriptRequest):
+    startTimeSeconds: float = Field(ge=0)
+    endTimeSeconds: float = Field(gt=0)
+
+
 class LocalMediaTrack(BaseModel):
     index: int
     type: str
@@ -155,6 +186,8 @@ class LocalEpisodeInspectionResponse(BaseModel):
     width: int
     height: int
     frameRate: str
+    sourceFingerprint: str
+    transcriptionConfigFingerprint: str
     tracks: List[LocalMediaTrack]
 
 
@@ -170,6 +203,34 @@ class LocalEpisodeTranscriptResponse(BaseModel):
     language: Optional[str] = None
     title: Optional[str] = None
     cues: List[TranscriptCue]
+
+
+class AlignedDubWord(BaseModel):
+    wordIndex: int
+    text: str
+    startTimeSeconds: float
+    endTimeSeconds: float
+    confidence: Optional[float] = None
+
+
+class LocalEpisodeDubTranscriptResponse(BaseModel):
+    relativePath: str
+    sourceFingerprint: str
+    transcriptionConfigFingerprint: str
+    windowStartTimeSeconds: Optional[float] = None
+    windowEndTimeSeconds: Optional[float] = None
+    audioStreamIndex: int
+    language: str
+    engine: str
+    model: str
+    text: str
+    words: List[AlignedDubWord]
+
+
+class LocalEpisodeDubTranscriptCacheKeyResponse(BaseModel):
+    relativePath: str
+    sourceFingerprint: str
+    transcriptionConfigFingerprint: str
 
 
 # ============================================================
@@ -370,6 +431,7 @@ def probe_local_episode(
 
 def build_episode_inspection(
     relative_path: str,
+    episode_path: Path,
     probe: dict
 ) -> LocalEpisodeInspectionResponse:
 
@@ -411,6 +473,8 @@ def build_episode_inspection(
         width=int(video_stream.get("width", 0)),
         height=int(video_stream.get("height", 0)),
         frameRate=video_stream.get("r_frame_rate", "0/0"),
+        sourceFingerprint=source_fingerprint(episode_path),
+        transcriptionConfigFingerprint=transcription_config_fingerprint(),
         tracks=tracks
     )
 
@@ -468,6 +532,62 @@ def select_english_subtitle_stream(
             stream.get("index", 0)
         )
     )
+
+
+def select_english_audio_stream(
+    probe: dict,
+    requested_stream_index: Optional[int]
+) -> dict:
+    audio_streams = [
+        stream
+        for stream in probe.get("streams", [])
+        if stream.get("codec_type") == "audio"
+    ]
+
+    if requested_stream_index is not None:
+        selected = next(
+            (
+                stream
+                for stream in audio_streams
+                if stream.get("index") == requested_stream_index
+            ),
+            None
+        )
+        if selected is None:
+            raise HTTPException(
+                status_code=400,
+                detail="Requested audioStreamIndex does not exist"
+            )
+        return selected
+
+    english_streams = [
+        stream
+        for stream in audio_streams
+        if (stream.get("tags") or {}).get("language", "").lower()
+        in {"en", "eng", "english"}
+    ]
+
+    candidates = english_streams or audio_streams
+    if not candidates:
+        raise HTTPException(
+            status_code=404,
+            detail="Local episode contains no audio stream"
+        )
+
+    def audio_priority(stream: dict) -> tuple[int, int, int]:
+        title = ((stream.get("tags") or {}).get("title") or "").lower()
+        commentary_or_descriptive = any(
+            token in title
+            for token in {"commentary", "descriptive", "description", "director"}
+        )
+        explicit_dub = "dub" in title or "english" in title
+        return (
+            1 if commentary_or_descriptive else 0,
+            0 if explicit_dub else 1,
+            stream.get("index", 0),
+        )
+
+    return min(candidates, key=audio_priority)
 
 
 def _parse_srt_timestamp(value: str) -> float:
@@ -601,6 +721,57 @@ def source_dialogue_cues_for_scene(
             )
         )
     return relative
+
+
+def aligned_source_dialogue_cues_for_scene(
+    words: List[SourceDialogueWord],
+    start_time_seconds: float,
+    end_time_seconds: float,
+    max_words_per_phrase: int = 4,
+    max_gap_seconds: float = 0.55,
+) -> List[CaptionCue]:
+    selected = [
+        word
+        for word in words
+        if word.endTimeSeconds > start_time_seconds
+        and word.startTimeSeconds < end_time_seconds
+        and word.text.strip()
+    ]
+    selected.sort(key=lambda word: (word.startTimeSeconds, word.wordIndex))
+
+    cues: List[CaptionCue] = []
+    phrase: List[SourceDialogueWord] = []
+
+    def flush() -> None:
+        nonlocal phrase
+        if not phrase:
+            return
+        cue_start = max(start_time_seconds, phrase[0].startTimeSeconds)
+        cue_end = min(end_time_seconds, phrase[-1].endTimeSeconds)
+        if cue_end > cue_start:
+            cues.append(
+                CaptionCue(
+                    text=" ".join(word.text.strip() for word in phrase),
+                    start_seconds=max(0.0, cue_start - start_time_seconds),
+                    end_seconds=max(0.0, cue_end - start_time_seconds),
+                )
+            )
+        phrase = []
+
+    for word in selected:
+        if phrase:
+            gap = word.startTimeSeconds - phrase[-1].endTimeSeconds
+            previous_ends_sentence = bool(re.search(r"[.!?]$", phrase[-1].text.strip()))
+            if (
+                len(phrase) >= max_words_per_phrase
+                or gap > max_gap_seconds
+                or previous_ends_sentence
+            ):
+                flush()
+        phrase.append(word)
+
+    flush()
+    return cues
 
 
 # ============================================================
@@ -1419,7 +1590,8 @@ def render_play_source_scene(
     work_dir: Path,
     video_framing_policy: str = "FIT_BLUR",
     output_frame_rate: str = "30",
-    source_dialogue_cues: Optional[List[TranscriptCue]] = None
+    source_dialogue_cues: Optional[List[TranscriptCue]] = None,
+    aligned_source_dialogue_words: Optional[List[SourceDialogueWord]] = None
 ) -> None:
 
     if (
@@ -1483,11 +1655,20 @@ def render_play_source_scene(
         output_frame_rate
     )
 
-    scene_dialogue_cues = source_dialogue_cues_for_scene(
-        source_dialogue_cues or [],
-        scene.sourceStartTimeSeconds,
-        scene.sourceEndTimeSeconds
-    )
+    if aligned_source_dialogue_words is not None:
+        scene_dialogue_cues = aligned_source_dialogue_cues_for_scene(
+            aligned_source_dialogue_words,
+            scene.sourceStartTimeSeconds,
+            scene.sourceEndTimeSeconds
+        )
+        preserve_aligned_timing = True
+    else:
+        scene_dialogue_cues = source_dialogue_cues_for_scene(
+            source_dialogue_cues or [],
+            scene.sourceStartTimeSeconds,
+            scene.sourceEndTimeSeconds
+        )
+        preserve_aligned_timing = False
 
     if not scene_dialogue_cues:
         shutil.copy2(
@@ -1498,7 +1679,8 @@ def render_play_source_scene(
         caption_file = work_dir / f"play-{scene.order}-dialogue.ass"
         written_cues = write_source_dialogue_ass(
             scene_dialogue_cues,
-            caption_file
+            caption_file,
+            preserve_timing=preserve_aligned_timing
         )
         if not written_cues:
             shutil.copy2(vertical_clip, output_path)
@@ -2609,6 +2791,7 @@ def inspect_local_episode(
 
     return build_episode_inspection(
         request.relativePath,
+        episode_path,
         probe
     )
 
@@ -2687,6 +2870,225 @@ def extract_local_episode_transcript(
             work_dir,
             ignore_errors=True
         )
+
+
+@app.post(
+    "/api/v1/media/local-episode/dub-transcript/cache-key",
+    response_model=LocalEpisodeDubTranscriptCacheKeyResponse
+)
+def local_episode_dub_transcript_cache_key(
+    request: LocalEpisodeRequest = Body(...)
+):
+    episode_path = resolve_local_episode(request.relativePath)
+    return LocalEpisodeDubTranscriptCacheKeyResponse(
+        relativePath=request.relativePath,
+        sourceFingerprint=source_fingerprint(episode_path),
+        transcriptionConfigFingerprint=transcription_config_fingerprint(),
+    )
+
+
+@app.post(
+    "/api/v1/media/local-episode/dub-transcript/window",
+    response_model=LocalEpisodeDubTranscriptResponse
+)
+def extract_local_episode_dub_transcript_window(
+    request: LocalEpisodeDubTranscriptWindowRequest = Body(...)
+):
+    episode_path = resolve_local_episode(request.relativePath)
+    probe = probe_local_episode(episode_path)
+    audio_stream = select_english_audio_stream(
+        probe,
+        request.audioStreamIndex
+    )
+
+    episode_duration = float(probe.get("format", {}).get("duration") or 0.0)
+    start_time = max(0.0, float(request.startTimeSeconds))
+    end_time = min(episode_duration, float(request.endTimeSeconds))
+    if end_time <= start_time:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Dub transcript window must end after it starts and overlap "
+                "the local episode duration"
+            )
+        )
+
+    start_time = round(start_time, 3)
+    end_time = round(end_time, 3)
+    duration = round(end_time - start_time, 3)
+
+    job_id = str(uuid.uuid4())
+    work_dir = Path(
+        tempfile.mkdtemp(
+            prefix=f"whisperx-window-{job_id}-",
+            dir=str(SOURCE_DIR)
+        )
+    )
+
+    try:
+        audio_path = work_dir / "dub-audio.wav"
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-ss",
+                f"{start_time:.3f}",
+                "-i",
+                str(episode_path),
+                "-t",
+                f"{duration:.3f}",
+                "-map",
+                f"0:{audio_stream['index']}",
+                "-vn",
+                "-ac",
+                "1",
+                "-ar",
+                "16000",
+                "-c:a",
+                "pcm_s16le",
+                str(audio_path),
+            ],
+            "EXTRACT SELECTED ENGLISH DUB WINDOW FOR WHISPERX"
+        )
+
+        transcript = None
+        try:
+            transcript = transcribe_aligned(
+                audio_path,
+                request.language or "en"
+            )
+        except RuntimeError as exception:
+            # A PLAY_SOURCE window can intentionally be action-only or silent.
+            # Cache that coverage as an empty transcript instead of making the
+            # whole Moment Hook plan fail and retry the same silent range later.
+            if "alignment returned no timed words" not in str(exception).lower():
+                raise HTTPException(
+                    status_code=500,
+                    detail=f"WhisperX transcription failed: {exception}"
+                ) from exception
+        except Exception as exception:
+            raise HTTPException(
+                status_code=500,
+                detail=f"WhisperX transcription failed: {exception}"
+            ) from exception
+
+        absolute_words = []
+        if transcript is not None:
+            for word in transcript.words:
+                absolute_words.append(
+                    AlignedDubWord(
+                        wordIndex=word.word_index,
+                        text=word.text,
+                        startTimeSeconds=round(
+                            start_time + word.start_time_seconds,
+                            3
+                        ),
+                        endTimeSeconds=round(
+                            start_time + word.end_time_seconds,
+                            3
+                        ),
+                        confidence=word.confidence,
+                    )
+                )
+
+        return LocalEpisodeDubTranscriptResponse(
+            relativePath=request.relativePath,
+            sourceFingerprint=source_fingerprint(episode_path),
+            transcriptionConfigFingerprint=transcription_config_fingerprint(),
+            windowStartTimeSeconds=start_time,
+            windowEndTimeSeconds=end_time,
+            audioStreamIndex=audio_stream["index"],
+            language=(transcript.language if transcript is not None else (request.language or "en")),
+            engine=WHISPERX_ENGINE,
+            model=(transcript.model if transcript is not None else os.getenv("WHISPERX_MODEL", "large-v3")),
+            text=(transcript.text if transcript is not None else ""),
+            words=absolute_words
+        )
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
+
+
+@app.post(
+    "/api/v1/media/local-episode/dub-transcript",
+    response_model=LocalEpisodeDubTranscriptResponse
+)
+def extract_local_episode_dub_transcript(
+    request: LocalEpisodeDubTranscriptRequest = Body(...)
+):
+    episode_path = resolve_local_episode(request.relativePath)
+    probe = probe_local_episode(episode_path)
+    audio_stream = select_english_audio_stream(
+        probe,
+        request.audioStreamIndex
+    )
+
+    job_id = str(uuid.uuid4())
+    work_dir = Path(
+        tempfile.mkdtemp(
+            prefix=f"whisperx-{job_id}-",
+            dir=str(SOURCE_DIR)
+        )
+    )
+
+    try:
+        audio_path = work_dir / "dub-audio.wav"
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(episode_path),
+                "-map",
+                f"0:{audio_stream['index']}",
+                "-vn",
+                "-ac",
+                "1",
+                "-ar",
+                "16000",
+                "-c:a",
+                "pcm_s16le",
+                str(audio_path),
+            ],
+            "EXTRACT ENGLISH DUB AUDIO FOR WHISPERX"
+        )
+
+        try:
+            transcript = transcribe_aligned(
+                audio_path,
+                request.language or "en"
+            )
+        except Exception as exception:
+            raise HTTPException(
+                status_code=500,
+                detail=f"WhisperX transcription failed: {exception}"
+            ) from exception
+
+        return LocalEpisodeDubTranscriptResponse(
+            relativePath=request.relativePath,
+            sourceFingerprint=source_fingerprint(episode_path),
+            transcriptionConfigFingerprint=transcription_config_fingerprint(),
+            audioStreamIndex=audio_stream["index"],
+            language=transcript.language,
+            engine=WHISPERX_ENGINE,
+            model=transcript.model,
+            text=transcript.text,
+            words=[
+                AlignedDubWord(
+                    wordIndex=word.word_index,
+                    text=word.text,
+                    startTimeSeconds=word.start_time_seconds,
+                    endTimeSeconds=word.end_time_seconds,
+                    confidence=word.confidence,
+                )
+                for word in transcript.words
+            ]
+        )
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
 
 
 # ============================================================
@@ -2934,7 +3336,13 @@ def render_creative(
             )
 
         source_dialogue_cues: List[TranscriptCue] = []
-        if source_file is not None:
+        aligned_source_dialogue_words: Optional[List[SourceDialogueWord]] = (
+            request.sourceDialogueWords
+        )
+
+        # V3.1 sends cached WhisperX words explicitly. Older callers that do
+        # not provide sourceDialogueWords keep the subtitle-track fallback.
+        if source_file is not None and aligned_source_dialogue_words is None:
             source_dialogue_cues = load_source_dialogue_cues(
                 source_file,
                 work_dir
@@ -2971,7 +3379,8 @@ def render_creative(
                     work_dir,
                     request.videoFramingPolicy,
                     request.outputFrameRate,
-                    source_dialogue_cues
+                    source_dialogue_cues,
+                    aligned_source_dialogue_words
                 )
 
                 latest_source_timestamp = (

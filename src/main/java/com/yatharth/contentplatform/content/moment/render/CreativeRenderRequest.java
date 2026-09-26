@@ -11,8 +11,30 @@ public record CreativeRenderRequest(
         String imageFramingPolicy,
         String videoFramingPolicy,
         String outputFrameRate,
-        Double narrationPlaybackRate
+        Double narrationPlaybackRate,
+        List<SourceDialogueWord> sourceDialogueWords
 ) {
+
+    public CreativeRenderRequest(
+            String sourceUrl,
+            List<CreativeScene> scenes,
+            String outputName,
+            String imageFramingPolicy,
+            String videoFramingPolicy,
+            String outputFrameRate,
+            Double narrationPlaybackRate
+    ) {
+        this(
+                sourceUrl,
+                scenes,
+                outputName,
+                imageFramingPolicy,
+                videoFramingPolicy,
+                outputFrameRate,
+                narrationPlaybackRate,
+                null
+        );
+    }
 
     public CreativeRenderRequest(
             String sourceUrl,
@@ -29,7 +51,8 @@ public record CreativeRenderRequest(
                 imageFramingPolicy,
                 videoFramingPolicy,
                 outputFrameRate,
-                1.0
+                1.0,
+                null
         );
     }
 
@@ -45,7 +68,8 @@ public record CreativeRenderRequest(
                 "FIT_BLUR",
                 "FIT_BLUR",
                 "30",
-                1.0
+                1.0,
+                null
         );
     }
 
@@ -62,7 +86,8 @@ public record CreativeRenderRequest(
                 imageFramingPolicy,
                 "FIT_BLUR",
                 "30",
-                1.0
+                1.0,
+                null
         );
     }
 }

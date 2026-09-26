@@ -10,6 +10,7 @@ RUN apt-get update \
         libespeak1 \
         fonts-dejavu \
         libsndfile1 \
+        libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Deno for yt-dlp YouTube JavaScript challenges.

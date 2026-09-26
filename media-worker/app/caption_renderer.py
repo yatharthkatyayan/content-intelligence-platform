@@ -382,6 +382,7 @@ SOURCE_DIALOGUE_MAX_WORDS = 4
 def write_source_dialogue_ass(
     cues: list[CaptionCue],
     output_path: Path,
+    preserve_timing: bool = False,
 ) -> list[CaptionCue]:
     """Write lower-third phrase captions for dubbed source dialogue.
 
@@ -398,6 +399,12 @@ def write_source_dialogue_ass(
 
         # Skip pure SDH/non-dialogue cues such as [music] or (grunts).
         if re.fullmatch(r"\[[^]]+\]|\([^)]*\)", text.strip()):
+            continue
+
+        if preserve_timing:
+            normalized_cues.append(
+                CaptionCue(text, cue.start_seconds, cue.end_seconds)
+            )
             continue
 
         phrases = split_caption_phrases(

@@ -18,10 +18,36 @@ from app.main import (  # noqa: E402
     normalize_source_intervals,
     resolve_video_framing,
     validate_creative_scene,
+    aligned_source_dialogue_cues_for_scene,
+    SourceDialogueWord,
 )
 
 
 class CreativeRendererTest(unittest.TestCase):
+
+    def test_whisperx_words_are_grouped_with_exact_scene_relative_timing(self):
+        words = [
+            SourceDialogueWord(
+                wordIndex=0, text="Nozarashi",
+                startTimeSeconds=10.20, endTimeSeconds=10.80, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=1, text="drink",
+                startTimeSeconds=10.90, endTimeSeconds=11.20, confidence=0.98
+            ),
+            SourceDialogueWord(
+                wordIndex=2, text="it",
+                startTimeSeconds=11.25, endTimeSeconds=11.45, confidence=0.97
+            ),
+        ]
+
+        cues = aligned_source_dialogue_cues_for_scene(words, 10.0, 12.0)
+
+        self.assertEqual(1, len(cues))
+        self.assertEqual("Nozarashi drink it", cues[0].text)
+        self.assertAlmostEqual(0.20, cues[0].start_seconds, places=6)
+        self.assertAlmostEqual(1.45, cues[0].end_seconds, places=6)
+
     def test_video_framing_defaults_to_non_destructive_fit_blur(self):
         request = CreativeRenderRequest(
             sourceUrl="https://www.youtube.com/watch?v=episode",

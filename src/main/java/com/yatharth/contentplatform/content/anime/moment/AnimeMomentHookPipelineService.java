@@ -9,11 +9,15 @@ import com.yatharth.contentplatform.content.moment.CandidateMomentResult;
 import com.yatharth.contentplatform.content.moment.creative.CreativePlan;
 import com.yatharth.contentplatform.content.moment.creative.CreativeScene;
 import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
+import com.yatharth.contentplatform.content.moment.render.AnimeCreativePlanNormalizer;
 import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequestFactory;
+import com.yatharth.contentplatform.content.moment.render.SourceDialogueWord;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategist;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategy;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.anime.AnimeShortMode;
+import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptCacheService;
+import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptSnapshot;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.entity.SourceSegment;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
@@ -22,7 +26,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 @Service
@@ -49,6 +56,10 @@ public class AnimeMomentHookPipelineService {
     private final AnimeMomentHookCreativeDirector animeMomentHookCreativeDirector;
 
     private final CreativeRenderRequestFactory creativeRenderRequestFactory;
+
+    private final AnimeCreativePlanNormalizer animeCreativePlanNormalizer;
+
+    private final AnimeDubTranscriptCacheService animeDubTranscriptCacheService;
 
     public AnimeMomentHookPlanResponse createPlan(
             Long sourceContentId
@@ -140,10 +151,42 @@ public class AnimeMomentHookPipelineService {
                         creativePlan
                 );
 
+        List<AnimeDubTranscriptSnapshot> dubTranscriptWindows =
+                animeDubTranscriptCacheService.getOrCreateForScenes(
+                        sourceContent,
+                        baseRenderRequest.scenes()
+                );
+
+        List<SourceDialogueWord> absoluteDubWords =
+                mergeTranscriptWords(dubTranscriptWindows);
+
+        List<CreativeScene> refinedScenes =
+                animeCreativePlanNormalizer.normalize(
+                        refinePlaySourceBoundaries(
+                                baseRenderRequest.scenes(),
+                                absoluteDubWords
+                        )
+                );
+
+        CreativeRenderRequest refinedRenderRequest =
+                withScenes(
+                        baseRenderRequest,
+                        refinedScenes
+                );
+
+        CreativeRenderRequest captionReadyRenderRequest =
+                withSourceDialogueWords(
+                        refinedRenderRequest,
+                        selectSourceDialogueWords(
+                                absoluteDubWords,
+                                refinedScenes
+                        )
+                );
+
         CreativeRenderRequest animeRenderRequest =
                 withAnimeMomentHookOutputName(
                         sourceContentId,
-                        baseRenderRequest
+                        captionReadyRenderRequest
                 );
 
         /*
@@ -416,12 +459,255 @@ public class AnimeMomentHookPipelineService {
                 request.scenes(),
                 "content-"
                         + sourceContentId
-                        + "-moment-hook-v3.mp4",
+                        + "-moment-hook-v3-1.mp4",
                 request.imageFramingPolicy(),
                 request.videoFramingPolicy(),
                 request.outputFrameRate(),
-                request.narrationPlaybackRate()
+                request.narrationPlaybackRate(),
+                request.sourceDialogueWords()
         );
+    }
+
+    private CreativeRenderRequest withScenes(
+            CreativeRenderRequest request,
+            List<CreativeScene> scenes
+    ) {
+        return new CreativeRenderRequest(
+                request.sourceUrl(),
+                scenes,
+                request.outputName(),
+                request.imageFramingPolicy(),
+                request.videoFramingPolicy(),
+                request.outputFrameRate(),
+                request.narrationPlaybackRate(),
+                request.sourceDialogueWords()
+        );
+    }
+
+    private CreativeRenderRequest withSourceDialogueWords(
+            CreativeRenderRequest request,
+            List<SourceDialogueWord> words
+    ) {
+        return new CreativeRenderRequest(
+                request.sourceUrl(),
+                request.scenes(),
+                request.outputName(),
+                request.imageFramingPolicy(),
+                request.videoFramingPolicy(),
+                request.outputFrameRate(),
+                request.narrationPlaybackRate(),
+                words
+        );
+    }
+
+    List<SourceDialogueWord> mergeTranscriptWords(
+            List<AnimeDubTranscriptSnapshot> snapshots
+    ) {
+        if (snapshots == null || snapshots.isEmpty()) {
+            return List.of();
+        }
+
+        List<SourceDialogueWord> sorted = snapshots.stream()
+                .filter(snapshot -> snapshot != null && snapshot.words() != null)
+                .flatMap(snapshot -> snapshot.words().stream())
+                .sorted(Comparator
+                        .comparingDouble(SourceDialogueWord::startTimeSeconds)
+                        .thenComparingDouble(SourceDialogueWord::endTimeSeconds)
+                        .thenComparing(SourceDialogueWord::text))
+                .toList();
+
+        Map<String, SourceDialogueWord> unique = new LinkedHashMap<>();
+        for (SourceDialogueWord word : sorted) {
+            if (word == null || word.text() == null || word.text().isBlank()) {
+                continue;
+            }
+            String key = word.text().trim()
+                    + "|" + Math.round(word.startTimeSeconds() * 1000.0)
+                    + "|" + Math.round(word.endTimeSeconds() * 1000.0);
+            unique.putIfAbsent(key, word);
+        }
+
+        List<SourceDialogueWord> reindexed = new ArrayList<>(unique.size());
+        int index = 0;
+        for (SourceDialogueWord word : unique.values()) {
+            reindexed.add(new SourceDialogueWord(
+                    index++,
+                    word.text(),
+                    word.startTimeSeconds(),
+                    word.endTimeSeconds(),
+                    word.confidence()
+            ));
+        }
+        return List.copyOf(reindexed);
+    }
+
+    List<CreativeScene> refinePlaySourceBoundaries(
+            List<CreativeScene> scenes,
+            List<SourceDialogueWord> absoluteWords
+    ) {
+        if (scenes == null || scenes.isEmpty()
+                || absoluteWords == null || absoluteWords.isEmpty()) {
+            return scenes == null ? List.of() : List.copyOf(scenes);
+        }
+
+        List<SourceDialogueWord> sortedWords = absoluteWords.stream()
+                .sorted(Comparator
+                        .comparingDouble(SourceDialogueWord::startTimeSeconds)
+                        .thenComparingDouble(SourceDialogueWord::endTimeSeconds))
+                .toList();
+
+        List<CreativeScene> refined = new ArrayList<>(scenes.size());
+        for (CreativeScene scene : scenes) {
+            refined.add(refinePlaySourceBoundary(scene, sortedWords));
+        }
+        return List.copyOf(refined);
+    }
+
+    private CreativeScene refinePlaySourceBoundary(
+            CreativeScene scene,
+            List<SourceDialogueWord> sortedWords
+    ) {
+        if (scene == null
+                || !"PLAY_SOURCE".equals(scene.type())
+                || scene.sourceStartTimeSeconds() == null
+                || scene.sourceEndTimeSeconds() == null
+                || scene.sourceEndTimeSeconds() <= scene.sourceStartTimeSeconds()) {
+            return scene;
+        }
+
+        final double maxBoundaryExtensionSeconds = 6.0;
+        final double maxConnectedWordGapSeconds = 1.0;
+        double originalStart = scene.sourceStartTimeSeconds();
+        double originalEnd = scene.sourceEndTimeSeconds();
+
+        int firstOverlap = -1;
+        int lastOverlap = -1;
+        for (int index = 0; index < sortedWords.size(); index++) {
+            SourceDialogueWord word = sortedWords.get(index);
+            if (word.endTimeSeconds() > originalStart
+                    && word.startTimeSeconds() < originalEnd) {
+                if (firstOverlap < 0) {
+                    firstOverlap = index;
+                }
+                lastOverlap = index;
+            }
+        }
+
+        if (firstOverlap < 0) {
+            return scene;
+        }
+
+        double refinedStart = Math.min(
+                originalStart,
+                Math.max(
+                        originalStart - maxBoundaryExtensionSeconds,
+                        sortedWords.get(firstOverlap).startTimeSeconds()
+                )
+        );
+        double refinedEnd = Math.max(
+                originalEnd,
+                Math.min(
+                        originalEnd + maxBoundaryExtensionSeconds,
+                        sortedWords.get(lastOverlap).endTimeSeconds()
+                )
+        );
+
+        int cursor = firstOverlap - 1;
+        int nextIndex = firstOverlap;
+        while (cursor >= 0) {
+            SourceDialogueWord previous = sortedWords.get(cursor);
+            SourceDialogueWord next = sortedWords.get(nextIndex);
+            double gap = Math.max(0.0, next.startTimeSeconds() - previous.endTimeSeconds());
+            if (gap > maxConnectedWordGapSeconds
+                    || previous.endTimeSeconds() < originalStart - maxBoundaryExtensionSeconds) {
+                break;
+            }
+            refinedStart = Math.min(
+                    refinedStart,
+                    Math.max(
+                            originalStart - maxBoundaryExtensionSeconds,
+                            previous.startTimeSeconds()
+                    )
+            );
+            nextIndex = cursor;
+            cursor--;
+        }
+
+        cursor = lastOverlap + 1;
+        int previousIndex = lastOverlap;
+        while (cursor < sortedWords.size()) {
+            SourceDialogueWord previous = sortedWords.get(previousIndex);
+            SourceDialogueWord next = sortedWords.get(cursor);
+            double gap = Math.max(0.0, next.startTimeSeconds() - previous.endTimeSeconds());
+            if (gap > maxConnectedWordGapSeconds
+                    || next.startTimeSeconds() > originalEnd + maxBoundaryExtensionSeconds) {
+                break;
+            }
+            refinedEnd = Math.max(
+                    refinedEnd,
+                    Math.min(
+                            originalEnd + maxBoundaryExtensionSeconds,
+                            next.endTimeSeconds()
+                    )
+            );
+            previousIndex = cursor;
+            cursor++;
+        }
+
+        refinedStart = roundMillis(refinedStart);
+        refinedEnd = roundMillis(refinedEnd);
+
+        if (Math.abs(refinedStart - originalStart) < 0.001
+                && Math.abs(refinedEnd - originalEnd) < 0.001) {
+            return scene;
+        }
+
+        return scene.withResolvedSourceTiming(
+                refinedStart,
+                refinedEnd,
+                scene.freezeTimeSeconds()
+        );
+    }
+
+    List<SourceDialogueWord> selectSourceDialogueWords(
+            List<SourceDialogueWord> episodeWords,
+            List<CreativeScene> scenes
+    ) {
+        if (episodeWords == null || episodeWords.isEmpty()
+                || scenes == null || scenes.isEmpty()) {
+            return List.of();
+        }
+
+        List<SourceDialogueWord> selected = episodeWords.stream()
+                .filter(word -> scenes.stream().anyMatch(scene ->
+                        scene != null
+                                && "PLAY_SOURCE".equals(scene.type())
+                                && scene.sourceStartTimeSeconds() != null
+                                && scene.sourceEndTimeSeconds() != null
+                                && word.endTimeSeconds() > scene.sourceStartTimeSeconds()
+                                && word.startTimeSeconds() < scene.sourceEndTimeSeconds()
+                ))
+                .sorted(Comparator
+                        .comparingDouble(SourceDialogueWord::startTimeSeconds)
+                        .thenComparingDouble(SourceDialogueWord::endTimeSeconds))
+                .toList();
+
+        List<SourceDialogueWord> reindexed = new ArrayList<>(selected.size());
+        for (int index = 0; index < selected.size(); index++) {
+            SourceDialogueWord word = selected.get(index);
+            reindexed.add(new SourceDialogueWord(
+                    index,
+                    word.text(),
+                    word.startTimeSeconds(),
+                    word.endTimeSeconds(),
+                    word.confidence()
+            ));
+        }
+        return List.copyOf(reindexed);
+    }
+
+    private double roundMillis(double value) {
+        return Math.round(value * 1000.0) / 1000.0;
     }
 
     private boolean isBlank(

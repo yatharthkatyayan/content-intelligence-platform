@@ -22,24 +22,51 @@ services:
       timeout: 5s
       retries: 10
 
+
   media-worker:
     build:
       context: ./media-worker
+
     container_name: content-platform-media-worker
     restart: unless-stopped
+
     ports:
       - "8090:8090"
+
     environment:
       MEDIA_ROOT: /app/generated
+
       TTS_ENGINE: ${TTS_ENGINE:-kokoro}
       KOKORO_LANG_CODE: ${KOKORO_LANG_CODE:-a}
       KOKORO_VOICE: ${KOKORO_VOICE:-af_heart}
       KOKORO_SPEED: ${KOKORO_SPEED:-1.0}
-      HF_HOME: /app/generated/models/huggingface
+
+      # Keep large ML models on Docker's Linux filesystem.
+      HF_HOME: /app/model-cache/huggingface
+      TORCH_HOME: /app/model-cache/torch
+      WHISPERX_MODEL_DIR: /app/model-cache/whisperx
+
+      WHISPERX_MODEL: ${WHISPERX_MODEL:-distil-large-v3}
+      WHISPERX_LANGUAGE: ${WHISPERX_LANGUAGE:-en}
+      WHISPERX_DEVICE: ${WHISPERX_DEVICE:-auto}
+      WHISPERX_COMPUTE_TYPE: ${WHISPERX_COMPUTE_TYPE:-auto}
+      WHISPERX_BATCH_SIZE: ${WHISPERX_BATCH_SIZE:-1}
+      WHISPERX_VAD_METHOD: ${WHISPERX_VAD_METHOD:-silero}
+      WHISPERX_CONFIG_VERSION: ${WHISPERX_CONFIG_VERSION:-v1}
+
       LOCAL_MEDIA_ROOT: /app/local-media
+
     volumes:
+      # Generated outputs remain accessible from Windows.
       - ./generated:/app/generated
+
+      # Persistent Linux-native cache for ML models.
+      - ml_model_cache:/app/model-cache
+
+      # Local anime episodes.
       - "${ANIME_MEDIA_HOST_PATH:-./local-media}:/app/local-media:ro"
+
 
 volumes:
   postgres_data:
+  ml_model_cache:

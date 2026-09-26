@@ -22,6 +22,7 @@ import java.util.List;
 public class LocalAnimeMediaClient {
 
     private static final Duration REQUEST_TIMEOUT = Duration.ofMinutes(5);
+    private static final Duration TRANSCRIPTION_TIMEOUT = Duration.ofHours(2);
 
     private final MediaProperties mediaProperties;
     private final ObjectMapper objectMapper;
@@ -34,7 +35,8 @@ public class LocalAnimeMediaClient {
         return post(
                 "/api/v1/media/local-episode/inspect",
                 new EpisodeRequest(relativePath),
-                Inspection.class
+                Inspection.class,
+                REQUEST_TIMEOUT
         );
     }
 
@@ -42,11 +44,47 @@ public class LocalAnimeMediaClient {
         return post(
                 "/api/v1/media/local-episode/transcript",
                 new TranscriptRequest(relativePath, subtitleStreamIndex),
-                Transcript.class
+                Transcript.class,
+                REQUEST_TIMEOUT
         );
     }
 
-    private <T> T post(String path, Object request, Class<T> responseType) {
+    public DubTranscriptCacheKey dubTranscriptCacheKey(String relativePath) {
+        return post(
+                "/api/v1/media/local-episode/dub-transcript/cache-key",
+                new EpisodeRequest(relativePath),
+                DubTranscriptCacheKey.class,
+                REQUEST_TIMEOUT
+        );
+    }
+
+    public DubTranscript dubTranscriptWindow(
+            String relativePath,
+            Integer audioStreamIndex,
+            String language,
+            double startTimeSeconds,
+            double endTimeSeconds
+    ) {
+        return post(
+                "/api/v1/media/local-episode/dub-transcript/window",
+                new DubTranscriptWindowRequest(
+                        relativePath,
+                        audioStreamIndex,
+                        language,
+                        startTimeSeconds,
+                        endTimeSeconds
+                ),
+                DubTranscript.class,
+                TRANSCRIPTION_TIMEOUT
+        );
+    }
+
+    private <T> T post(
+            String path,
+            Object request,
+            Class<T> responseType,
+            Duration timeout
+    ) {
         String baseUrl = mediaProperties.getWorker().getBaseUrl();
         if (baseUrl == null || baseUrl.isBlank()) {
             throw new IllegalStateException("media.worker.base-url is not configured");
@@ -56,28 +94,42 @@ public class LocalAnimeMediaClient {
             String requestJson = objectMapper.writeValueAsString(request);
             byte[] body = requestJson.getBytes(StandardCharsets.UTF_8);
             String url = baseUrl + path;
-            log.info("[ANIME-INGEST] Calling media worker. path={}, bodyBytes={}, request={}",
-                    path, body.length, requestJson);
+            log.info(
+                    "[ANIME-MEDIA] Calling media worker. path={}, bodyBytes={}, timeoutSeconds={}, request={}",
+                    path,
+                    body.length,
+                    timeout.toSeconds(),
+                    requestJson
+            );
+
             HttpRequest httpRequest = HttpRequest.newBuilder()
                     .uri(URI.create(url))
                     .version(HttpClient.Version.HTTP_1_1)
-                    .timeout(REQUEST_TIMEOUT)
+                    .timeout(timeout)
                     .header("Content-Type", "application/json")
                     .header("Accept", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofByteArray(body))
                     .build();
+
             HttpResponse<byte[]> response = httpClient.send(
                     httpRequest,
                     HttpResponse.BodyHandlers.ofByteArray()
             );
-            log.info("[ANIME-INGEST] Media worker responded. path={}, status={}, responseBytes={}",
-                    path, response.statusCode(), response.body().length);
+
+            log.info(
+                    "[ANIME-MEDIA] Media worker responded. path={}, status={}, responseBytes={}",
+                    path,
+                    response.statusCode(),
+                    response.body().length
+            );
+
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
                 throw new IllegalStateException(
                         "Media worker returned HTTP " + response.statusCode() + ": "
                                 + new String(response.body(), StandardCharsets.UTF_8)
                 );
             }
+
             return objectMapper.readValue(response.body(), responseType);
         } catch (JsonProcessingException exception) {
             throw new IllegalStateException("Failed to serialize local anime request", exception);
@@ -95,12 +147,23 @@ public class LocalAnimeMediaClient {
     public record TranscriptRequest(String relativePath, Integer subtitleStreamIndex) {
     }
 
+    public record DubTranscriptWindowRequest(
+            String relativePath,
+            Integer audioStreamIndex,
+            String language,
+            double startTimeSeconds,
+            double endTimeSeconds
+    ) {
+    }
+
     public record Inspection(
             String relativePath,
             double durationSeconds,
             int width,
             int height,
             String frameRate,
+            String sourceFingerprint,
+            String transcriptionConfigFingerprint,
             List<Track> tracks
     ) {
     }
@@ -123,6 +186,41 @@ public class LocalAnimeMediaClient {
     ) {
     }
 
-    public record Cue(double startTimeSeconds, double endTimeSeconds, String text) {
+    public record DubTranscriptCacheKey(
+            String relativePath,
+            String sourceFingerprint,
+            String transcriptionConfigFingerprint
+    ) {
+    }
+
+    public record DubTranscript(
+            String relativePath,
+            String sourceFingerprint,
+            String transcriptionConfigFingerprint,
+            Double windowStartTimeSeconds,
+            Double windowEndTimeSeconds,
+            int audioStreamIndex,
+            String language,
+            String engine,
+            String model,
+            String text,
+            List<AlignedWord> words
+    ) {
+    }
+
+    public record Cue(
+            double startTimeSeconds,
+            double endTimeSeconds,
+            String text
+    ) {
+    }
+
+    public record AlignedWord(
+            int wordIndex,
+            String text,
+            double startTimeSeconds,
+            double endTimeSeconds,
+            Double confidence
+    ) {
     }
 }

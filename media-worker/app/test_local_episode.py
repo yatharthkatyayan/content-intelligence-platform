@@ -1,6 +1,7 @@
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 
 MEDIA_WORKER_ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,167 @@ Where am I?
         )
 
         self.assertEqual(2, selected["index"])
+
+
+    def test_english_dub_audio_is_preferred_over_commentary(self):
+        selected = main.select_english_audio_stream(
+            {
+                "streams": [
+                    {
+                        "index": 1,
+                        "codec_type": "audio",
+                        "tags": {"language": "eng", "title": "English Commentary"},
+                    },
+                    {
+                        "index": 2,
+                        "codec_type": "audio",
+                        "tags": {"language": "eng", "title": "English Dub"},
+                    },
+                    {
+                        "index": 3,
+                        "codec_type": "audio",
+                        "tags": {"language": "jpn", "title": "Japanese"},
+                    },
+                ]
+            },
+            None,
+        )
+
+        self.assertEqual(2, selected["index"])
+
+
+    def test_selective_dub_window_offsets_whisper_words_to_absolute_episode_time(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            episode = root / "episode.mkv"
+            episode.write_bytes(b"episode")
+
+            original_root = main.LOCAL_MEDIA_ROOT
+            original_source_dir = main.SOURCE_DIR
+            original_probe = main.probe_local_episode
+            original_run = main.run_command
+            original_transcribe = main.transcribe_aligned
+            captured = {}
+
+            main.LOCAL_MEDIA_ROOT = root
+            main.SOURCE_DIR = root
+            main.probe_local_episode = lambda _: {
+                "streams": [
+                    {
+                        "index": 1,
+                        "codec_type": "audio",
+                        "tags": {"language": "eng", "title": "English Dub"},
+                    }
+                ],
+                "format": {"duration": "200.0"},
+            }
+
+            def fake_run(command, label):
+                captured["command"] = command
+                captured["label"] = label
+                Path(command[-1]).touch()
+
+            main.run_command = fake_run
+            main.transcribe_aligned = lambda _audio, _language: SimpleNamespace(
+                language="en",
+                model="large-v3",
+                text="hello world",
+                words=[
+                    SimpleNamespace(
+                        word_index=0,
+                        text="hello",
+                        start_time_seconds=1.25,
+                        end_time_seconds=1.75,
+                        confidence=0.99,
+                    ),
+                    SimpleNamespace(
+                        word_index=1,
+                        text="world",
+                        start_time_seconds=2.0,
+                        end_time_seconds=2.5,
+                        confidence=0.98,
+                    ),
+                ],
+            )
+
+            try:
+                response = main.extract_local_episode_dub_transcript_window(
+                    main.LocalEpisodeDubTranscriptWindowRequest(
+                        relativePath="episode.mkv",
+                        language="en",
+                        startTimeSeconds=94.0,
+                        endTimeSeconds=116.0,
+                    )
+                )
+            finally:
+                main.LOCAL_MEDIA_ROOT = original_root
+                main.SOURCE_DIR = original_source_dir
+                main.probe_local_episode = original_probe
+                main.run_command = original_run
+                main.transcribe_aligned = original_transcribe
+
+        self.assertEqual(94.0, response.windowStartTimeSeconds)
+        self.assertEqual(116.0, response.windowEndTimeSeconds)
+        self.assertEqual(95.25, response.words[0].startTimeSeconds)
+        self.assertEqual(96.5, response.words[1].endTimeSeconds)
+        self.assertIn("94.000", captured["command"])
+        self.assertIn("22.000", captured["command"])
+        self.assertEqual(
+            "EXTRACT SELECTED ENGLISH DUB WINDOW FOR WHISPERX",
+            captured["label"],
+        )
+
+
+    def test_selective_dub_window_caches_silent_action_window_as_empty_transcript(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            episode = root / "episode.mkv"
+            episode.write_bytes(b"episode")
+
+            original_root = main.LOCAL_MEDIA_ROOT
+            original_source_dir = main.SOURCE_DIR
+            original_probe = main.probe_local_episode
+            original_run = main.run_command
+            original_transcribe = main.transcribe_aligned
+
+            main.LOCAL_MEDIA_ROOT = root
+            main.SOURCE_DIR = root
+            main.probe_local_episode = lambda _: {
+                "streams": [
+                    {
+                        "index": 1,
+                        "codec_type": "audio",
+                        "tags": {"language": "eng", "title": "English Dub"},
+                    }
+                ],
+                "format": {"duration": "200.0"},
+            }
+            main.run_command = lambda command, label: Path(command[-1]).touch()
+
+            def no_words(_audio, _language):
+                raise RuntimeError("WhisperX alignment returned no timed words")
+
+            main.transcribe_aligned = no_words
+
+            try:
+                response = main.extract_local_episode_dub_transcript_window(
+                    main.LocalEpisodeDubTranscriptWindowRequest(
+                        relativePath="episode.mkv",
+                        language="en",
+                        startTimeSeconds=50.0,
+                        endTimeSeconds=60.0,
+                    )
+                )
+            finally:
+                main.LOCAL_MEDIA_ROOT = original_root
+                main.SOURCE_DIR = original_source_dir
+                main.probe_local_episode = original_probe
+                main.run_command = original_run
+                main.transcribe_aligned = original_transcribe
+
+        self.assertEqual([], response.words)
+        self.assertEqual("", response.text)
+        self.assertEqual("large-v3", response.model)
 
     def test_local_media_reference_resolves_inside_configured_root(self):
         with tempfile.TemporaryDirectory() as temp_dir:
