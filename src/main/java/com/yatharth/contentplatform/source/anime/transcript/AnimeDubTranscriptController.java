@@ -8,6 +8,7 @@ import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,11 +27,7 @@ public class AnimeDubTranscriptController {
             @RequestParam("startTimeSeconds") double startTimeSeconds,
             @RequestParam("endTimeSeconds") double endTimeSeconds
     ) {
-        SourceContent sourceContent = sourceContentRepository
-                .findById(sourceContentId)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "Source content not found with id: " + sourceContentId
-                ));
+        SourceContent sourceContent = findSourceContent(sourceContentId);
 
         AnimeDubTranscriptSnapshot snapshot = cacheService.getOrCreateWindow(
                 sourceContent,
@@ -50,5 +47,49 @@ public class AnimeDubTranscriptController {
                 snapshot.modelName(),
                 snapshot.words().size()
         );
+    }
+
+    @PostMapping("/{sourceContentId}/dub-transcript/preprocess")
+    public AnimeDubTranscriptPreprocessResponse preprocessDubTranscript(
+            @PathVariable Long sourceContentId,
+            @RequestBody(required = false) AnimeDubTranscriptPreprocessRequest request
+    ) {
+        SourceContent sourceContent = findSourceContent(sourceContentId);
+        AnimeDubTranscriptPreprocessRequest resolved = request == null
+                ? new AnimeDubTranscriptPreprocessRequest(null, null)
+                : request;
+
+        AnimeDubTranscriptCacheService.PreprocessResult result = cacheService.preprocessEpisode(
+                sourceContent,
+                resolved.resolvedChunkSeconds(),
+                resolved.resolvedOverlapSeconds()
+        );
+
+        AnimeDubTranscriptSnapshot transcript = result.transcript();
+
+        return new AnimeDubTranscriptPreprocessResponse(
+                transcript.sourceContentId(),
+                "READY",
+                transcript.sourceFingerprint(),
+                transcript.configFingerprint(),
+                result.episodeDurationSeconds(),
+                result.chunkSeconds(),
+                result.overlapSeconds(),
+                result.totalChunks(),
+                transcript.windowStartTimeSeconds(),
+                transcript.windowEndTimeSeconds(),
+                transcript.words().size(),
+                transcript.language(),
+                transcript.engine(),
+                transcript.modelName()
+        );
+    }
+
+    private SourceContent findSourceContent(Long sourceContentId) {
+        return sourceContentRepository
+                .findById(sourceContentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Source content not found with id: " + sourceContentId
+                ));
     }
 }

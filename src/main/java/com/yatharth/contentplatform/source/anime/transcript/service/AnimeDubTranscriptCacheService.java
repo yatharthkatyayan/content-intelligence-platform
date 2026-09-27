@@ -22,6 +22,8 @@ public class AnimeDubTranscriptCacheService {
 
     static final double TRANSCRIPTION_CONTEXT_SECONDS = 6.0;
     private static final double RANGE_EPSILON_SECONDS = 0.001;
+    private static final double MIN_PREPROCESS_CHUNK_SECONDS = 15.0;
+    private static final double MAX_PREPROCESS_CHUNK_SECONDS = 300.0;
     private static final String LOCAL_MEDIA_PREFIX = "local-media:///";
 
     private final LocalAnimeMediaClient mediaClient;
@@ -100,6 +102,88 @@ public class AnimeDubTranscriptCacheService {
         }
     }
 
+    public PreprocessResult preprocessEpisode(
+            SourceContent sourceContent,
+            double chunkSeconds,
+            double overlapSeconds
+    ) {
+        validateSourceContent(sourceContent);
+        validatePreprocessConfig(chunkSeconds, overlapSeconds);
+
+        Long sourceContentId = sourceContent.getId();
+        Object lock = sourceLocks.computeIfAbsent(sourceContentId, ignored -> new Object());
+
+        synchronized (lock) {
+            String relativePath = relativePath(sourceContent.getUrl());
+            LocalAnimeMediaClient.Inspection inspection = mediaClient.inspect(relativePath);
+            List<TimeWindow> windows = preprocessWindows(
+                    inspection.durationSeconds(),
+                    chunkSeconds,
+                    overlapSeconds
+            );
+
+            log.info(
+                    "[ANIME-DUB-TRANSCRIPT] Starting full-episode preprocessing. sourceContentId={}, durationSeconds={}, chunks={}, chunkSeconds={}, overlapSeconds={}, modelConfig={}",
+                    sourceContentId,
+                    inspection.durationSeconds(),
+                    windows.size(),
+                    chunkSeconds,
+                    overlapSeconds,
+                    inspection.transcriptionConfigFingerprint()
+            );
+
+            for (int index = 0; index < windows.size(); index++) {
+                TimeWindow window = windows.get(index);
+                log.info(
+                        "[ANIME-DUB-TRANSCRIPT] Preprocessing chunk {}/{}. sourceContentId={}, window={}..{}",
+                        index + 1,
+                        windows.size(),
+                        sourceContentId,
+                        window.startTimeSeconds(),
+                        window.endTimeSeconds()
+                );
+
+                getOrCreateWindowLocked(
+                        sourceContent,
+                        relativePath,
+                        inspection,
+                        window.startTimeSeconds(),
+                        window.endTimeSeconds()
+                );
+            }
+
+            AnimeDubTranscriptSnapshot complete = persistenceService
+                    .findCovering(
+                            sourceContentId,
+                            inspection.sourceFingerprint(),
+                            inspection.transcriptionConfigFingerprint(),
+                            0.0,
+                            inspection.durationSeconds()
+                    )
+                    .orElseThrow(() -> new IllegalStateException(
+                            "Anime dub preprocessing finished its chunks but full episode coverage could not be reconstructed"
+                    ));
+
+            log.info(
+                    "[ANIME-DUB-TRANSCRIPT] Full-episode preprocessing complete. sourceContentId={}, coverage={}..{}, chunks={}, words={}, model={}",
+                    sourceContentId,
+                    complete.windowStartTimeSeconds(),
+                    complete.windowEndTimeSeconds(),
+                    windows.size(),
+                    complete.words().size(),
+                    complete.modelName()
+            );
+
+            return new PreprocessResult(
+                    inspection.durationSeconds(),
+                    chunkSeconds,
+                    overlapSeconds,
+                    windows.size(),
+                    complete
+            );
+        }
+    }
+
     List<TimeWindow> bufferedPlaySourceWindows(
             List<CreativeScene> scenes,
             double episodeDurationSeconds
@@ -151,6 +235,41 @@ public class AnimeDubTranscriptCacheService {
         return List.copyOf(merged);
     }
 
+    List<TimeWindow> preprocessWindows(
+            double episodeDurationSeconds,
+            double chunkSeconds,
+            double overlapSeconds
+    ) {
+        if (!Double.isFinite(episodeDurationSeconds) || episodeDurationSeconds <= 0.0) {
+            throw new IllegalArgumentException("Episode duration must be positive for preprocessing");
+        }
+
+        validatePreprocessConfig(chunkSeconds, overlapSeconds);
+
+        double duration = roundMillis(episodeDurationSeconds);
+        double stride = chunkSeconds - overlapSeconds;
+        List<TimeWindow> windows = new ArrayList<>();
+
+        double start = 0.0;
+
+        while (start < duration - RANGE_EPSILON_SECONDS) {
+            double end = roundMillis(Math.min(duration, start + chunkSeconds));
+
+            windows.add(new TimeWindow(
+                    roundMillis(start),
+                    end
+            ));
+
+            if (end >= duration - RANGE_EPSILON_SECONDS) {
+                break;
+            }
+
+            start = roundMillis(start + stride);
+        }
+
+        return List.copyOf(windows);
+    }
+
     private AnimeDubTranscriptSnapshot getOrCreateWindowLocked(
             SourceContent sourceContent,
             String relativePath,
@@ -168,6 +287,7 @@ public class AnimeDubTranscriptCacheService {
 
         if (cached.isPresent()) {
             AnimeDubTranscriptSnapshot snapshot = cached.get();
+
             log.info(
                     "[ANIME-DUB-TRANSCRIPT] Window cache hit. sourceContentId={}, requested={}..{}, cached={}..{}, words={}, model={}",
                     sourceContent.getId(),
@@ -178,6 +298,7 @@ public class AnimeDubTranscriptCacheService {
                     snapshot.words().size(),
                     snapshot.modelName()
             );
+
             return snapshot;
         }
 
@@ -263,7 +384,9 @@ public class AnimeDubTranscriptCacheService {
 
     private void validateSourceContent(SourceContent sourceContent) {
         if (sourceContent == null || sourceContent.getId() == null) {
-            throw new IllegalArgumentException("Persisted source content is required");
+            throw new IllegalArgumentException(
+                    "Persisted source content is required"
+            );
         }
 
         if (sourceContent.getUrl() == null
@@ -274,7 +397,10 @@ public class AnimeDubTranscriptCacheService {
         }
     }
 
-    private void validateWindow(double startTimeSeconds, double endTimeSeconds) {
+    private void validateWindow(
+            double startTimeSeconds,
+            double endTimeSeconds
+    ) {
         if (!Double.isFinite(startTimeSeconds)
                 || !Double.isFinite(endTimeSeconds)
                 || startTimeSeconds < 0
@@ -285,12 +411,40 @@ public class AnimeDubTranscriptCacheService {
         }
     }
 
+    private void validatePreprocessConfig(
+            double chunkSeconds,
+            double overlapSeconds
+    ) {
+        if (!Double.isFinite(chunkSeconds)
+                || chunkSeconds < MIN_PREPROCESS_CHUNK_SECONDS
+                || chunkSeconds > MAX_PREPROCESS_CHUNK_SECONDS) {
+            throw new IllegalArgumentException(
+                    "Anime dub preprocessing chunkSeconds must be between 15 and 300 seconds"
+            );
+        }
+
+        if (!Double.isFinite(overlapSeconds)
+                || overlapSeconds < 0.0
+                || overlapSeconds >= chunkSeconds) {
+            throw new IllegalArgumentException(
+                    "Anime dub preprocessing overlapSeconds must be non-negative and smaller than chunkSeconds"
+            );
+        }
+    }
+
     private String relativePath(String sourceUrl) {
         String encoded = sourceUrl.substring(LOCAL_MEDIA_PREFIX.length());
-        String decoded = URLDecoder.decode(encoded, StandardCharsets.UTF_8);
+        String decoded = URLDecoder.decode(
+                encoded,
+                StandardCharsets.UTF_8
+        );
+
         if (decoded.isBlank()) {
-            throw new IllegalArgumentException("Local anime source URL does not contain a relative path");
+            throw new IllegalArgumentException(
+                    "Local anime source URL does not contain a relative path"
+            );
         }
+
         return decoded.replace('\\', '/');
     }
 
@@ -298,7 +452,17 @@ public class AnimeDubTranscriptCacheService {
         if (!Double.isFinite(value)) {
             return value;
         }
+
         return Math.round(value * 1000.0) / 1000.0;
+    }
+
+    public record PreprocessResult(
+            double episodeDurationSeconds,
+            double chunkSeconds,
+            double overlapSeconds,
+            int totalChunks,
+            AnimeDubTranscriptSnapshot transcript
+    ) {
     }
 
     record TimeWindow(

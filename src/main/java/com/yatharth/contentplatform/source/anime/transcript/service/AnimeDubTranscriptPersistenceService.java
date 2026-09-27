@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 @Service
@@ -23,6 +24,8 @@ import java.util.Optional;
 public class AnimeDubTranscriptPersistenceService {
 
     private static final double COVERAGE_EPSILON_SECONDS = 0.001;
+    private static final double DUPLICATE_SCAN_BACK_SECONDS = 1.0;
+    private static final double DUPLICATE_EXACT_TIME_TOLERANCE_SECONDS = 0.15;
 
     private final AnimeDubTranscriptRepository transcriptRepository;
     private final AnimeDubTranscriptWordRepository wordRepository;
@@ -36,13 +39,14 @@ public class AnimeDubTranscriptPersistenceService {
             double requestedStartTimeSeconds,
             double requestedEndTimeSeconds
     ) {
-        return transcriptRepository
+        List<AnimeDubTranscript> transcripts = transcriptRepository
                 .findBySourceContentIdAndSourceFingerprintAndConfigFingerprint(
                         sourceContentId,
                         sourceFingerprint,
                         configFingerprint
-                )
-                .stream()
+                );
+
+        Optional<AnimeDubTranscriptSnapshot> single = transcripts.stream()
                 .filter(transcript -> covers(
                         transcript,
                         requestedStartTimeSeconds,
@@ -52,6 +56,28 @@ public class AnimeDubTranscriptPersistenceService {
                 .map(this::toSnapshotIfComplete)
                 .flatMap(Optional::stream)
                 .findFirst();
+
+        if (single.isPresent()) {
+            return single;
+        }
+
+        List<AnimeDubTranscriptSnapshot> completeWindows = transcripts.stream()
+                .filter(transcript -> transcript.getWindowStartTimeSeconds() != null)
+                .filter(transcript -> transcript.getWindowEndTimeSeconds() != null)
+                .sorted(
+                        Comparator.comparingDouble(
+                                AnimeDubTranscript::getWindowStartTimeSeconds
+                        )
+                )
+                .map(this::toSnapshotIfComplete)
+                .flatMap(Optional::stream)
+                .toList();
+
+        return combineCoveringSnapshots(
+                completeWindows,
+                requestedStartTimeSeconds,
+                requestedEndTimeSeconds
+        );
     }
 
     @Transactional
@@ -61,7 +87,8 @@ public class AnimeDubTranscriptPersistenceService {
     ) {
         if (response.windowStartTimeSeconds() == null
                 || response.windowEndTimeSeconds() == null
-                || response.windowEndTimeSeconds() <= response.windowStartTimeSeconds()) {
+                || response.windowEndTimeSeconds()
+                <= response.windowStartTimeSeconds()) {
             throw new IllegalArgumentException(
                     "Selective anime dub transcript requires a valid persisted window"
             );
@@ -76,9 +103,15 @@ public class AnimeDubTranscriptPersistenceService {
         AnimeDubTranscript transcript = new AnimeDubTranscript();
         transcript.setSourceContent(sourceContent);
         transcript.setSourceFingerprint(response.sourceFingerprint());
-        transcript.setConfigFingerprint(response.transcriptionConfigFingerprint());
-        transcript.setWindowStartTimeSeconds(response.windowStartTimeSeconds());
-        transcript.setWindowEndTimeSeconds(response.windowEndTimeSeconds());
+        transcript.setConfigFingerprint(
+                response.transcriptionConfigFingerprint()
+        );
+        transcript.setWindowStartTimeSeconds(
+                response.windowStartTimeSeconds()
+        );
+        transcript.setWindowEndTimeSeconds(
+                response.windowEndTimeSeconds()
+        );
         transcript.setAudioStreamIndex(response.audioStreamIndex());
         transcript.setLanguage(response.language());
         transcript.setEngine(response.engine());
@@ -88,15 +121,20 @@ public class AnimeDubTranscriptPersistenceService {
 
         transcript = transcriptRepository.save(transcript);
 
-        List<AnimeDubTranscriptWord> entities = new ArrayList<>(response.words().size());
+        List<AnimeDubTranscriptWord> entities =
+                new ArrayList<>(response.words().size());
+
         for (LocalAnimeMediaClient.AlignedWord word : response.words()) {
-            AnimeDubTranscriptWord entity = new AnimeDubTranscriptWord();
+            AnimeDubTranscriptWord entity =
+                    new AnimeDubTranscriptWord();
+
             entity.setTranscript(transcript);
             entity.setWordIndex(word.wordIndex());
             entity.setText(word.text());
             entity.setStartTimeSeconds(word.startTimeSeconds());
             entity.setEndTimeSeconds(word.endTimeSeconds());
             entity.setConfidence(word.confidence());
+
             entities.add(entity);
         }
 
@@ -104,7 +142,321 @@ public class AnimeDubTranscriptPersistenceService {
             wordRepository.saveAll(entities);
         }
 
-        return toSnapshot(transcript, entities);
+        return toSnapshot(
+                transcript,
+                entities
+        );
+    }
+
+    Optional<AnimeDubTranscriptSnapshot> combineCoveringSnapshots(
+            List<AnimeDubTranscriptSnapshot> snapshots,
+            double requestedStartTimeSeconds,
+            double requestedEndTimeSeconds
+    ) {
+        if (snapshots == null || snapshots.isEmpty()) {
+            return Optional.empty();
+        }
+
+        List<AnimeDubTranscriptSnapshot> ordered = snapshots.stream()
+                .filter(
+                        snapshot ->
+                                snapshot.windowStartTimeSeconds() != null
+                )
+                .filter(
+                        snapshot ->
+                                snapshot.windowEndTimeSeconds() != null
+                )
+                .sorted(
+                        Comparator.comparingDouble(
+                                AnimeDubTranscriptSnapshot::windowStartTimeSeconds
+                        )
+                )
+                .toList();
+
+        if (ordered.isEmpty()) {
+            return Optional.empty();
+        }
+
+        List<AnimeDubTranscriptSnapshot> selected =
+                new ArrayList<>();
+
+        AnimeDubTranscriptSnapshot identityReference = null;
+        double coveredUntil = requestedStartTimeSeconds;
+
+        for (AnimeDubTranscriptSnapshot snapshot : ordered) {
+            if (snapshot.windowEndTimeSeconds()
+                    < requestedStartTimeSeconds
+                    - COVERAGE_EPSILON_SECONDS) {
+                continue;
+            }
+
+            if (snapshot.windowStartTimeSeconds()
+                    > coveredUntil
+                    + COVERAGE_EPSILON_SECONDS) {
+                break;
+            }
+
+            if (identityReference == null) {
+                identityReference = snapshot;
+            }
+
+            if (!sameTranscriptIdentity(
+                    identityReference,
+                    snapshot
+            )) {
+                continue;
+            }
+
+            selected.add(snapshot);
+
+            coveredUntil = Math.max(
+                    coveredUntil,
+                    snapshot.windowEndTimeSeconds()
+            );
+
+            if (coveredUntil
+                    >= requestedEndTimeSeconds
+                    - COVERAGE_EPSILON_SECONDS) {
+                break;
+            }
+        }
+
+        if (selected.isEmpty()
+                || selected.get(0).windowStartTimeSeconds()
+                > requestedStartTimeSeconds
+                + COVERAGE_EPSILON_SECONDS
+                || coveredUntil
+                < requestedEndTimeSeconds
+                - COVERAGE_EPSILON_SECONDS) {
+            return Optional.empty();
+        }
+
+        AnimeDubTranscriptSnapshot first = selected.get(0);
+
+        double combinedStart = selected.stream()
+                .map(
+                        AnimeDubTranscriptSnapshot::windowStartTimeSeconds
+                )
+                .min(Double::compareTo)
+                .orElse(requestedStartTimeSeconds);
+
+        double combinedEnd = selected.stream()
+                .map(
+                        AnimeDubTranscriptSnapshot::windowEndTimeSeconds
+                )
+                .max(Double::compareTo)
+                .orElse(requestedEndTimeSeconds);
+
+        List<SourceDialogueWord> mergedWords = mergeWords(
+                selected.stream()
+                        .flatMap(
+                                snapshot ->
+                                        snapshot.words().stream()
+                        )
+                        .sorted(
+                                Comparator
+                                        .comparingDouble(
+                                                SourceDialogueWord::startTimeSeconds
+                                        )
+                                        .thenComparingDouble(
+                                                SourceDialogueWord::endTimeSeconds
+                                        )
+                                        .thenComparing(
+                                                SourceDialogueWord::text
+                                        )
+                        )
+                        .toList()
+        );
+
+        String transcriptText = mergedWords.stream()
+                .map(SourceDialogueWord::text)
+                .reduce(
+                        (left, right) ->
+                                left + " " + right
+                )
+                .orElse("");
+
+        return Optional.of(
+                new AnimeDubTranscriptSnapshot(
+                        first.sourceContentId(),
+                        first.sourceFingerprint(),
+                        first.configFingerprint(),
+                        combinedStart,
+                        combinedEnd,
+                        first.audioStreamIndex(),
+                        first.language(),
+                        first.engine(),
+                        first.modelName(),
+                        transcriptText,
+                        mergedWords
+                )
+        );
+    }
+
+    private List<SourceDialogueWord> mergeWords(
+            List<SourceDialogueWord> words
+    ) {
+        List<SourceDialogueWord> merged =
+                new ArrayList<>();
+
+        for (SourceDialogueWord candidate : words) {
+            int duplicateIndex = findDuplicateIndex(
+                    merged,
+                    candidate
+            );
+
+            if (duplicateIndex >= 0) {
+                SourceDialogueWord existing =
+                        merged.get(duplicateIndex);
+
+                if (confidence(candidate)
+                        > confidence(existing)) {
+                    merged.set(
+                            duplicateIndex,
+                            candidate
+                    );
+                }
+            } else {
+                merged.add(candidate);
+            }
+        }
+
+        merged.sort(
+                Comparator
+                        .comparingDouble(
+                                SourceDialogueWord::startTimeSeconds
+                        )
+                        .thenComparingDouble(
+                                SourceDialogueWord::endTimeSeconds
+                        )
+        );
+
+        List<SourceDialogueWord> reindexed =
+                new ArrayList<>(merged.size());
+
+        for (int index = 0; index < merged.size(); index++) {
+            SourceDialogueWord word = merged.get(index);
+
+            reindexed.add(
+                    new SourceDialogueWord(
+                            index,
+                            word.text(),
+                            word.startTimeSeconds(),
+                            word.endTimeSeconds(),
+                            word.confidence()
+                    )
+            );
+        }
+
+        return List.copyOf(reindexed);
+    }
+
+    private int findDuplicateIndex(
+            List<SourceDialogueWord> merged,
+            SourceDialogueWord candidate
+    ) {
+        String candidateText =
+                normalizeWord(candidate.text());
+
+        for (int index = merged.size() - 1;
+             index >= 0;
+             index--) {
+
+            SourceDialogueWord existing =
+                    merged.get(index);
+
+            if (candidate.startTimeSeconds()
+                    - existing.endTimeSeconds()
+                    > DUPLICATE_SCAN_BACK_SECONDS) {
+                break;
+            }
+
+            if (!normalizeWord(existing.text())
+                    .equals(candidateText)) {
+                continue;
+            }
+
+            double overlap = Math.min(
+                    existing.endTimeSeconds(),
+                    candidate.endTimeSeconds()
+            ) - Math.max(
+                    existing.startTimeSeconds(),
+                    candidate.startTimeSeconds()
+            );
+
+            double shorterDuration = Math.min(
+                    existing.endTimeSeconds()
+                            - existing.startTimeSeconds(),
+                    candidate.endTimeSeconds()
+                            - candidate.startTimeSeconds()
+            );
+
+            boolean substantiallyOverlaps =
+                    shorterDuration > 0.0
+                            && overlap
+                            >= shorterDuration * 0.5;
+
+            boolean nearlyIdenticalTiming =
+                    Math.abs(
+                            existing.startTimeSeconds()
+                                    - candidate.startTimeSeconds()
+                    )
+                            <= DUPLICATE_EXACT_TIME_TOLERANCE_SECONDS
+                            && Math.abs(
+                            existing.endTimeSeconds()
+                                    - candidate.endTimeSeconds()
+                    )
+                            <= DUPLICATE_EXACT_TIME_TOLERANCE_SECONDS;
+
+            if (substantiallyOverlaps
+                    || nearlyIdenticalTiming) {
+                return index;
+            }
+        }
+
+        return -1;
+    }
+
+    private boolean sameTranscriptIdentity(
+            AnimeDubTranscriptSnapshot left,
+            AnimeDubTranscriptSnapshot right
+    ) {
+        return left.sourceContentId()
+                .equals(right.sourceContentId())
+                && left.sourceFingerprint()
+                .equals(right.sourceFingerprint())
+                && left.configFingerprint()
+                .equals(right.configFingerprint())
+                && left.audioStreamIndex()
+                .equals(right.audioStreamIndex())
+                && left.language()
+                .equals(right.language())
+                && left.engine()
+                .equals(right.engine())
+                && left.modelName()
+                .equals(right.modelName());
+    }
+
+    private String normalizeWord(String value) {
+        if (value == null) {
+            return "";
+        }
+
+        return value
+                .trim()
+                .toLowerCase(Locale.ROOT)
+                .replaceAll(
+                        "^[^\\p{L}\\p{N}']+|[^\\p{L}\\p{N}']+$",
+                        ""
+                );
+    }
+
+    private double confidence(
+            SourceDialogueWord word
+    ) {
+        return word.confidence() == null
+                ? -1.0
+                : word.confidence();
     }
 
     private boolean covers(
@@ -112,8 +464,11 @@ public class AnimeDubTranscriptPersistenceService {
             double requestedStartTimeSeconds,
             double requestedEndTimeSeconds
     ) {
-        // V16 full-episode rows have null window bounds. If such a completed
-        // row exists, it remains valid coverage and can be reused.
+        /*
+         * V16 full-episode rows have null window bounds.
+         * If such a completed row exists, it remains valid
+         * coverage and can be reused.
+         */
         if (transcript.getWindowStartTimeSeconds() == null
                 && transcript.getWindowEndTimeSeconds() == null) {
             return true;
@@ -125,46 +480,64 @@ public class AnimeDubTranscriptPersistenceService {
         }
 
         return transcript.getWindowStartTimeSeconds()
-                <= requestedStartTimeSeconds + COVERAGE_EPSILON_SECONDS
+                <= requestedStartTimeSeconds
+                + COVERAGE_EPSILON_SECONDS
                 && transcript.getWindowEndTimeSeconds()
-                >= requestedEndTimeSeconds - COVERAGE_EPSILON_SECONDS;
+                >= requestedEndTimeSeconds
+                - COVERAGE_EPSILON_SECONDS;
     }
 
-    private double coverageSpanSeconds(AnimeDubTranscript transcript) {
+    private double coverageSpanSeconds(
+            AnimeDubTranscript transcript
+    ) {
         if (transcript.getWindowStartTimeSeconds() == null
                 || transcript.getWindowEndTimeSeconds() == null) {
             return Double.MAX_VALUE;
         }
+
         return transcript.getWindowEndTimeSeconds()
                 - transcript.getWindowStartTimeSeconds();
     }
 
-    private Optional<AnimeDubTranscriptSnapshot> toSnapshotIfComplete(
+    private Optional<AnimeDubTranscriptSnapshot>
+    toSnapshotIfComplete(
             AnimeDubTranscript transcript
     ) {
-        List<AnimeDubTranscriptWord> words = wordRepository
-                .findByTranscriptIdOrderByWordIndexAsc(transcript.getId());
+        List<AnimeDubTranscriptWord> words =
+                wordRepository
+                        .findByTranscriptIdOrderByWordIndexAsc(
+                                transcript.getId()
+                        );
 
         if (words.size() != transcript.getWordCount()) {
             return Optional.empty();
         }
 
-        return Optional.of(toSnapshot(transcript, words));
+        return Optional.of(
+                toSnapshot(
+                        transcript,
+                        words
+                )
+        );
     }
 
     private AnimeDubTranscriptSnapshot toSnapshot(
             AnimeDubTranscript transcript,
             List<AnimeDubTranscriptWord> words
     ) {
-        List<SourceDialogueWord> dialogueWords = words.stream()
-                .map(word -> new SourceDialogueWord(
-                        word.getWordIndex(),
-                        word.getText(),
-                        word.getStartTimeSeconds(),
-                        word.getEndTimeSeconds(),
-                        word.getConfidence()
-                ))
-                .toList();
+        List<SourceDialogueWord> dialogueWords =
+                words.stream()
+                        .map(
+                                word ->
+                                        new SourceDialogueWord(
+                                                word.getWordIndex(),
+                                                word.getText(),
+                                                word.getStartTimeSeconds(),
+                                                word.getEndTimeSeconds(),
+                                                word.getConfidence()
+                                        )
+                        )
+                        .toList();
 
         return new AnimeDubTranscriptSnapshot(
                 transcript.getSourceContent().getId(),
