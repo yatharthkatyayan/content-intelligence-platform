@@ -15,6 +15,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -61,6 +62,17 @@ public class AnimeMomentHookBatchProductionService {
             );
         }
 
+        List<CandidateMoment> orderedCandidates = candidates.stream()
+                .sorted(
+                        Comparator
+                                .comparing(
+                                        CandidateMoment::interestScore,
+                                        Comparator.nullsLast(Comparator.reverseOrder())
+                                )
+                                .thenComparing(candidate -> candidateKey(sourceContentId, candidate))
+                )
+                .toList();
+
         List<AnimeMomentHookCandidateQueueResult> results =
                 new ArrayList<>();
 
@@ -68,11 +80,11 @@ public class AnimeMomentHookBatchProductionService {
         int planningFailed = 0;
 
         for (int candidateIndex = 0;
-             candidateIndex < candidates.size();
+             candidateIndex < orderedCandidates.size();
              candidateIndex++) {
 
             CandidateMoment candidate =
-                    candidates.get(candidateIndex);
+                    orderedCandidates.get(candidateIndex);
 
             String candidateKey =
                     candidateKey(
@@ -225,7 +237,7 @@ public class AnimeMomentHookBatchProductionService {
 
         return new AnimeMomentHookBatchQueueResponse(
                 sourceContentId,
-                candidates.size(),
+                orderedCandidates.size(),
                 queuedOrExisting,
                 planningFailed,
                 List.copyOf(results)

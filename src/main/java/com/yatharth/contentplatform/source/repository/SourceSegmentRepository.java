@@ -13,4 +13,6 @@ public interface SourceSegmentRepository
     );
 
     boolean existsBySourceContentId(Long sourceContentId);
+
+    long countBySourceContentId(Long sourceContentId);
 }

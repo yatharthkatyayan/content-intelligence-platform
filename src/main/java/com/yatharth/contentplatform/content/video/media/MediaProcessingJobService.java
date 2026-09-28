@@ -306,6 +306,65 @@ public class MediaProcessingJobService {
                 );
     }
 
+
+    @Transactional(readOnly = true)
+    public List<MediaProcessingJob> findCreativeJobsForSource(
+            Long sourceContentId,
+            MediaProcessingJobStatus status
+    ) {
+        List<MediaProcessingJob> jobs = findCreativeJobsForSource(sourceContentId);
+        if (status == null) {
+            return jobs;
+        }
+        return jobs.stream()
+                .filter(job -> job.getStatus() == status)
+                .toList();
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public MediaProcessingJob retryCreativeJob(
+            Long sourceContentId,
+            Long mediaJobId
+    ) {
+        MediaProcessingJob job = mediaProcessingJobRepository.findById(mediaJobId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Media processing job not found: " + mediaJobId
+                ));
+
+        if (job.getJobType() != MediaProcessingJobType.CREATIVE_RENDER) {
+            throw new IllegalArgumentException(
+                    "Only creative media jobs can be restarted with this operation"
+            );
+        }
+        if (!sourceContentId.equals(job.getSourceContentId())) {
+            throw new IllegalArgumentException(
+                    "Media job does not belong to source content: " + sourceContentId
+            );
+        }
+        if (job.getStatus() == MediaProcessingJobStatus.COMPLETED) {
+            return job;
+        }
+        if (job.getStatus() == MediaProcessingJobStatus.PROCESSING) {
+            throw new IllegalStateException(
+                    "Media processing job is already processing: " + mediaJobId
+            );
+        }
+
+        // Manual media retry intentionally reuses the exact persisted render request.
+        // Use /creative instead when a fresh AI plan is desired.
+        job.setStatus(MediaProcessingJobStatus.QUEUED);
+        job.setRetryCount(0);
+        job.setNextAttemptAt(null);
+        job.setWorkerId(null);
+        job.setStartedAt(null);
+        job.setCompletedAt(null);
+        job.setOutputFilePath(null);
+        job.setDurationSeconds(null);
+        job.setErrorMessage(null);
+
+        return mediaProcessingJobRepository.saveAndFlush(job);
+    }
+
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void pauseCreativeJobsForSource(Long sourceContentId) {
         List<MediaProcessingJob> jobs = findCreativeJobsForSource(sourceContentId);

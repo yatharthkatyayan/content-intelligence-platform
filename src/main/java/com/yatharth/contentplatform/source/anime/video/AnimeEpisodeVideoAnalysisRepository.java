@@ -7,6 +7,10 @@ import java.util.Optional;
 public interface AnimeEpisodeVideoAnalysisRepository
         extends JpaRepository<AnimeEpisodeVideoAnalysis, Long> {
 
+    Optional<AnimeEpisodeVideoAnalysis> findTopBySourceContentIdOrderByCreatedAtDesc(
+            Long sourceContentId
+    );
+
     Optional<AnimeEpisodeVideoAnalysis>
     findBySourceContentIdAndSourceFingerprintAndAnalysisVersion(
             Long sourceContentId,

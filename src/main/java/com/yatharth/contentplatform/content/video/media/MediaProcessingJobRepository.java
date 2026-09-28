@@ -29,6 +29,10 @@ public interface MediaProcessingJobRepository
             MediaProcessingJobStatus status
     );
 
+    List<MediaProcessingJob> findByJobTypeOrderByCreatedAtDesc(
+            MediaProcessingJobType jobType
+    );
+
     long countByStatus(MediaProcessingJobStatus status);
 
     @Query(
