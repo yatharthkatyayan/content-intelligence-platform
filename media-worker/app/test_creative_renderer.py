@@ -26,7 +26,7 @@ from app.main import (  # noqa: E402
 
 class CreativeRendererTest(unittest.TestCase):
 
-    def test_whisperx_words_build_progressive_sentence_with_exact_word_timing(self):
+    def test_whisperx_words_build_stable_phrase_captions(self):
         words = [
             SourceDialogueWord(
                 wordIndex=0, text="Drink",
@@ -44,15 +44,76 @@ class CreativeRendererTest(unittest.TestCase):
 
         cues = aligned_source_dialogue_cues_for_scene(words, 10.0, 13.0)
 
-        self.assertEqual(3, len(cues))
-        self.assertEqual("Drink", cues[0].text)
-        self.assertEqual("Drink Nozarashi!", cues[1].text)
-        self.assertEqual("Move", cues[2].text)
+        self.assertEqual(2, len(cues))
+        self.assertEqual("Drink Nozarashi!", cues[0].text)
+        self.assertEqual("Move", cues[1].text)
         self.assertAlmostEqual(0.20, cues[0].start_seconds, places=6)
-        self.assertAlmostEqual(0.65, cues[0].end_seconds, places=6)
-        self.assertAlmostEqual(0.65, cues[1].start_seconds, places=6)
-        self.assertAlmostEqual(1.42, cues[1].end_seconds, places=6)
-        self.assertAlmostEqual(1.90, cues[2].start_seconds, places=6)
+        self.assertAlmostEqual(1.85, cues[0].end_seconds, places=6)
+        self.assertAlmostEqual(1.90, cues[1].start_seconds, places=6)
+        self.assertAlmostEqual(2.85, cues[1].end_seconds, places=6)
+
+    def test_whisperx_overlapping_alternative_tokens_are_deduplicated(self):
+        words = [
+            SourceDialogueWord(
+                wordIndex=0, text="The",
+                startTimeSeconds=20.00, endTimeSeconds=20.12, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=1, text="people",
+                startTimeSeconds=20.20, endTimeSeconds=20.52, confidence=0.20
+            ),
+            SourceDialogueWord(
+                wordIndex=2, text="people's",
+                startTimeSeconds=20.26, endTimeSeconds=20.68, confidence=0.91
+            ),
+            SourceDialogueWord(
+                wordIndex=3, text="wishes",
+                startTimeSeconds=20.72, endTimeSeconds=21.05, confidence=0.95
+            ),
+        ]
+
+        cues = aligned_source_dialogue_cues_for_scene(words, 20.0, 22.0)
+
+        self.assertEqual(1, len(cues))
+        self.assertEqual("The people's wishes", cues[0].text)
+        self.assertNotIn("people people's", cues[0].text.lower())
+
+    def test_source_phrase_is_held_through_short_pause_without_karaoke_growth(self):
+        words = [
+            SourceDialogueWord(
+                wordIndex=0, text="This",
+                startTimeSeconds=30.00, endTimeSeconds=30.18, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=1, text="sword",
+                startTimeSeconds=30.22, endTimeSeconds=30.48, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=2, text="wasn't",
+                startTimeSeconds=30.53, endTimeSeconds=30.80, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=3, text="constant",
+                startTimeSeconds=30.86, endTimeSeconds=31.20, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=4, text="release",
+                startTimeSeconds=31.42, endTimeSeconds=31.72, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=5, text="type.",
+                startTimeSeconds=31.77, endTimeSeconds=32.05, confidence=0.99
+            ),
+        ]
+
+        cues = aligned_source_dialogue_cues_for_scene(words, 30.0, 33.0)
+
+        self.assertEqual(2, len(cues))
+        self.assertEqual("This sword wasn't constant", cues[0].text)
+        self.assertEqual("release type.", cues[1].text)
+        self.assertAlmostEqual(0.0, cues[0].start_seconds, places=6)
+        self.assertAlmostEqual(1.42, cues[0].end_seconds, places=6)
+        self.assertAlmostEqual(1.42, cues[1].start_seconds, places=6)
 
     def test_video_framing_defaults_to_non_destructive_fit_blur(self):
         request = CreativeRenderRequest(

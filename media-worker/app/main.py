@@ -782,21 +782,113 @@ def source_dialogue_cues_for_scene(
     return relative
 
 
+def _source_dialogue_token_key(text: str) -> str:
+    """Return a conservative lexical key for overlap de-duplication."""
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def _source_dialogue_overlap_ratio(
+    first: SourceDialogueWord,
+    second: SourceDialogueWord,
+) -> float:
+    overlap = min(first.endTimeSeconds, second.endTimeSeconds) - max(
+        first.startTimeSeconds,
+        second.startTimeSeconds,
+    )
+    if overlap <= 0:
+        return 0.0
+
+    first_duration = max(0.001, first.endTimeSeconds - first.startTimeSeconds)
+    second_duration = max(0.001, second.endTimeSeconds - second.startTimeSeconds)
+    return overlap / min(first_duration, second_duration)
+
+
+def _source_dialogue_words_are_duplicate_alternatives(
+    first: SourceDialogueWord,
+    second: SourceDialogueWord,
+) -> bool:
+    """Detect overlapping WhisperX alternatives without collapsing real speech.
+
+    WhisperX can occasionally emit two competing tokens over nearly the same
+    audio (for example ``people`` and ``people's``).  We only de-duplicate
+    strongly overlapping, lexically related tokens so normal adjacent words or
+    overlapping speakers are not discarded accidentally.
+    """
+    first_key = _source_dialogue_token_key(first.text)
+    second_key = _source_dialogue_token_key(second.text)
+    if not first_key or not second_key:
+        return False
+
+    lexical_match = first_key == second_key
+    lexical_variant = (
+        min(len(first_key), len(second_key)) >= 3
+        and (first_key.startswith(second_key) or second_key.startswith(first_key))
+    )
+    if not (lexical_match or lexical_variant):
+        return False
+
+    return _source_dialogue_overlap_ratio(first, second) >= 0.45
+
+
+def _prefer_source_dialogue_word(
+    first: SourceDialogueWord,
+    second: SourceDialogueWord,
+) -> SourceDialogueWord:
+    first_confidence = first.confidence if first.confidence is not None else -1.0
+    second_confidence = second.confidence if second.confidence is not None else -1.0
+    if second_confidence != first_confidence:
+        return second if second_confidence > first_confidence else first
+
+    first_key = _source_dialogue_token_key(first.text)
+    second_key = _source_dialogue_token_key(second.text)
+    if len(second_key) != len(first_key):
+        return second if len(second_key) > len(first_key) else first
+
+    return first if first.wordIndex <= second.wordIndex else second
+
+
+def _deduplicate_aligned_source_words(
+    words: List[SourceDialogueWord],
+) -> List[SourceDialogueWord]:
+    deduplicated: List[SourceDialogueWord] = []
+    for word in words:
+        if deduplicated and _source_dialogue_words_are_duplicate_alternatives(
+            deduplicated[-1], word
+        ):
+            deduplicated[-1] = _prefer_source_dialogue_word(
+                deduplicated[-1], word
+            )
+        else:
+            deduplicated.append(word)
+    return deduplicated
+
+
 def aligned_source_dialogue_cues_for_scene(
     words: List[SourceDialogueWord],
     start_time_seconds: float,
     end_time_seconds: float,
     max_words_per_phrase: int = 4,
     max_gap_seconds: float = 0.55,
+    max_hold_seconds: float = 0.65,
 ) -> List[CaptionCue]:
-    """Build rolling source-dialogue captions from WhisperX word timings.
+    """Build stable phrase captions from WhisperX word timings.
 
-    WhisperX remains the timing/text source for this pass. The display window is
-    intentionally bounded: once a phrase reaches ``max_words_per_phrase``, the
-    next spoken word starts a fresh centered caption instead of growing the old
-    sentence until it leaves the vertical-video safe area. Sentence punctuation
-    and real dialogue gaps also reset the rolling window.
+    Source dialogue used to render as a karaoke-style cumulative sentence where
+    every arriving word changed the visible caption.  That made captions resize,
+    jitter, and disappear through small speech pauses.  Instead we now:
+
+    * conservatively de-duplicate overlapping WhisperX token alternatives;
+    * group aligned words into stable phrases of at most four words;
+    * show each complete phrase once, from its first spoken word;
+    * hold a phrase through short pauses until the next phrase begins, while
+      capping the hold so long silent/action gaps do not retain stale text.
+
+    Exact WhisperX wording remains authoritative.  This function changes only
+    presentation/timing; it does not replace ASR text with subtitle wording.
     """
+    if end_time_seconds <= start_time_seconds:
+        return []
+
     selected = [
         word
         for word in words
@@ -805,42 +897,65 @@ def aligned_source_dialogue_cues_for_scene(
         and word.text.strip()
     ]
     selected.sort(key=lambda word: (word.startTimeSeconds, word.wordIndex))
+    selected = _deduplicate_aligned_source_words(selected)
+    if not selected:
+        return []
+
+    phrases: List[List[SourceDialogueWord]] = []
+    current: List[SourceDialogueWord] = []
+
+    for word in selected:
+        if current:
+            previous = current[-1]
+            gap = word.startTimeSeconds - previous.endTimeSeconds
+            previous_ends_sentence = bool(
+                re.search(r"[.!?;:]$", previous.text.strip())
+            )
+            if (
+                len(current) >= max_words_per_phrase
+                or gap > max_gap_seconds
+                or previous_ends_sentence
+            ):
+                phrases.append(current)
+                current = []
+
+        current.append(word)
+
+        if re.search(r"[.!?;:]$", word.text.strip()):
+            phrases.append(current)
+            current = []
+
+    if current:
+        phrases.append(current)
 
     cues: List[CaptionCue] = []
-    phrase_words: List[SourceDialogueWord] = []
+    for index, phrase_words in enumerate(phrases):
+        first_word = phrase_words[0]
+        last_word = phrase_words[-1]
+        cue_start = max(start_time_seconds, first_word.startTimeSeconds)
+        spoken_end = min(end_time_seconds, last_word.endTimeSeconds)
 
-    for index, word in enumerate(selected):
-        if phrase_words:
-            previous = phrase_words[-1]
-            gap = word.startTimeSeconds - previous.endTimeSeconds
-            if (
-                gap > max_gap_seconds
-                or re.search(r"[.!?]$", previous.text.strip())
-                or len(phrase_words) >= max_words_per_phrase
-            ):
-                phrase_words = []
+        next_phrase_start = None
+        if index + 1 < len(phrases):
+            next_phrase_start = max(
+                start_time_seconds,
+                phrases[index + 1][0].startTimeSeconds,
+            )
 
-        phrase_words.append(word)
-
-        cue_start = max(start_time_seconds, word.startTimeSeconds)
-        sentence_ends_here = bool(re.search(r"[.!?]$", word.text.strip()))
-
-        next_word = selected[index + 1] if index + 1 < len(selected) else None
-        next_continues_phrase = (
-            next_word is not None
-            and not sentence_ends_here
-            and len(phrase_words) < max_words_per_phrase
-            and next_word.startTimeSeconds - word.endTimeSeconds <= max_gap_seconds
-        )
-
-        if next_continues_phrase:
-            cue_end = min(end_time_seconds, next_word.startTimeSeconds)
+        if next_phrase_start is not None:
+            silence_until_next = max(0.0, next_phrase_start - spoken_end)
+            if silence_until_next <= max_hold_seconds:
+                cue_end = min(end_time_seconds, next_phrase_start)
+            else:
+                cue_end = min(end_time_seconds, spoken_end + max_hold_seconds)
         else:
-            cue_end = min(end_time_seconds, word.endTimeSeconds + 0.22)
+            cue_end = min(end_time_seconds, spoken_end + max_hold_seconds)
 
         if cue_end <= cue_start:
-            cue_end = min(end_time_seconds, max(cue_start + 0.04, word.endTimeSeconds))
-
+            cue_end = min(
+                end_time_seconds,
+                max(cue_start + 0.04, spoken_end),
+            )
         if cue_end <= cue_start:
             continue
 
@@ -852,14 +967,8 @@ def aligned_source_dialogue_cues_for_scene(
             )
         )
 
-        if sentence_ends_here or len(phrase_words) >= max_words_per_phrase:
-            phrase_words = []
-
     return cues
 
-# ============================================================
-# Media utilities
-# ============================================================
 
 def get_duration(
     file_path: Path
