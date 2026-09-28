@@ -22,6 +22,7 @@ import java.util.List;
 public class LocalAnimeMediaClient {
 
     private static final Duration REQUEST_TIMEOUT = Duration.ofMinutes(5);
+    private static final Duration SHOT_ANALYSIS_TIMEOUT = Duration.ofMinutes(10);
     private static final Duration TRANSCRIPTION_TIMEOUT = Duration.ofHours(2);
 
     private final MediaProperties mediaProperties;
@@ -66,7 +67,7 @@ public class LocalAnimeMediaClient {
                 "/api/v1/media/local-episode/shot-analysis",
                 new ShotAnalysisRequest(relativePath, scenes),
                 ShotAnalysis.class,
-                REQUEST_TIMEOUT
+                SHOT_ANALYSIS_TIMEOUT
         );
     }
 

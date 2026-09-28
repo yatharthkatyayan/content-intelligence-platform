@@ -12,7 +12,7 @@ public record LocalAnimeEpisodeResponse(
         int width,
         int height,
         String frameRate,
-        int subtitleStreamIndex,
+        Integer subtitleStreamIndex,
         String subtitleLanguage,
         String subtitleTitle,
         int transcriptSegmentCount,

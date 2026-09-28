@@ -14,6 +14,17 @@ public interface MediaProcessingJobRepository
             Long productionJobId
     );
 
+    Optional<MediaProcessingJob> findBySourceContentIdAndCandidateKeyAndJobType(
+            Long sourceContentId,
+            String candidateKey,
+            MediaProcessingJobType jobType
+    );
+
+    List<MediaProcessingJob> findBySourceContentIdAndJobTypeOrderByCandidateIndexAsc(
+            Long sourceContentId,
+            MediaProcessingJobType jobType
+    );
+
     List<MediaProcessingJob> findByStatusOrderByCreatedAtAsc(
             MediaProcessingJobStatus status
     );
@@ -43,6 +54,7 @@ public interface MediaProcessingJobRepository
         SELECT job.productionJob.id
         FROM MediaProcessingJob job
         WHERE job.id = :jobId
+          AND job.productionJob IS NOT NULL
         """)
     Optional<Long> findProductionJobIdById(
             @Param("jobId") Long jobId

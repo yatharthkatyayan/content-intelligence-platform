@@ -20,7 +20,7 @@ class AnimeMomentHookPipelineServiceTests {
     @Test
     void selectedCandidateFullWindowIsPropagatedRegardlessOfStrategyFocus() {
         AnimeMomentHookPipelineService service = new AnimeMomentHookPipelineService(
-                null, null, null, null, null, null, null, null, null, null, null
+                null, null, null, null, null, null, null, null, null, null, null, null
         );
 
         CandidateMoment selectedCandidate = new CandidateMoment(
@@ -304,7 +304,7 @@ class AnimeMomentHookPipelineServiceTests {
 
     private AnimeMomentHookPipelineService service() {
         return new AnimeMomentHookPipelineService(
-                null, null, null, null, null, null, null, null, null, null, null
+                null, null, null, null, null, null, null, null, null, null, null, null
         );
     }
 

@@ -23,6 +23,7 @@ import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.anime.AnimeShortMode;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptCacheService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptSnapshot;
+import com.yatharth.contentplatform.source.anime.video.AnimeEpisodeVideoAnalysisService;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.entity.SourceSegment;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
@@ -78,19 +79,121 @@ public class AnimeMomentHookPipelineService {
 
     private final LocalAnimeMediaClient localAnimeMediaClient;
 
+    private final AnimeEpisodeVideoAnalysisService animeEpisodeVideoAnalysisService;
+
     public AnimeMomentHookPlanResponse createPlan(
             Long sourceContentId
     ) {
 
         SourceContent sourceContent =
-                getSourceContent(
-                        sourceContentId
+                getSourceContent(sourceContentId);
+
+        validateAnimeSource(sourceContent);
+
+        List<SourceSegment> episodeSegments =
+                loadEpisodeSegments(sourceContentId);
+
+        List<CandidateMoment> candidates =
+                findCandidates(
+                        sourceContent,
+                        episodeSegments
                 );
 
-        validateAnimeSource(
-                sourceContent
-        );
+        MomentStoryStrategy strategy =
+                momentStoryStrategist.strategize(
+                        sourceContent,
+                        episodeSegments,
+                        candidates,
+                        AnimeShortMode.MOMENT_HOOK.name()
+                );
 
+        validateStrategy(strategy);
+
+        CandidateMoment selectedCandidate =
+                resolveSelectedCandidate(
+                        candidates,
+                        strategy
+                );
+
+        return buildPlan(
+                sourceContentId,
+                sourceContent,
+                episodeSegments,
+                candidates,
+                selectedCandidate,
+                strategy
+        );
+    }
+
+    public List<CandidateMoment> discoverCandidates(
+            Long sourceContentId
+    ) {
+        SourceContent sourceContent =
+                getSourceContent(sourceContentId);
+
+        validateAnimeSource(sourceContent);
+
+        List<SourceSegment> episodeSegments =
+                loadEpisodeSegments(sourceContentId);
+
+        return findCandidates(
+                sourceContent,
+                episodeSegments
+        );
+    }
+
+    public AnimeMomentHookPlanResponse createPlanForCandidate(
+            Long sourceContentId,
+            CandidateMoment candidate
+    ) {
+        if (candidate == null
+                || candidate.segmentIds() == null
+                || candidate.segmentIds().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Anime Moment Hook candidate with segment IDs is required"
+            );
+        }
+
+        SourceContent sourceContent =
+                getSourceContent(sourceContentId);
+
+        validateAnimeSource(sourceContent);
+
+        List<SourceSegment> episodeSegments =
+                loadEpisodeSegments(sourceContentId);
+
+        List<CandidateMoment> candidateOnly =
+                List.of(candidate);
+
+        MomentStoryStrategy strategy =
+                momentStoryStrategist.strategize(
+                        sourceContent,
+                        episodeSegments,
+                        candidateOnly,
+                        AnimeShortMode.MOMENT_HOOK.name()
+                );
+
+        validateStrategy(strategy);
+
+        CandidateMoment selectedCandidate =
+                resolveSelectedCandidate(
+                        candidateOnly,
+                        strategy
+                );
+
+        return buildPlan(
+                sourceContentId,
+                sourceContent,
+                episodeSegments,
+                candidateOnly,
+                selectedCandidate,
+                strategy
+        );
+    }
+
+    private List<SourceSegment> loadEpisodeSegments(
+            Long sourceContentId
+    ) {
         List<SourceSegment> episodeSegments =
                 sourceSegmentationService.segment(
                         sourceContentId
@@ -102,6 +205,13 @@ public class AnimeMomentHookPipelineService {
             );
         }
 
+        return episodeSegments;
+    }
+
+    private List<CandidateMoment> findCandidates(
+            SourceContent sourceContent,
+            List<SourceSegment> episodeSegments
+    ) {
         CandidateMomentResult candidateResult =
                 candidateMomentFinder.find(
                         sourceContent,
@@ -111,36 +221,26 @@ public class AnimeMomentHookPipelineService {
         if (candidateResult == null
                 || candidateResult.candidates() == null
                 || candidateResult.candidates().isEmpty()) {
-
             throw new IllegalStateException(
                     "No anime candidate moments were generated"
             );
         }
 
-        MomentStoryStrategy strategy =
-                momentStoryStrategist.strategize(
-                        sourceContent,
-                        episodeSegments,
-                        candidateResult.candidates(),
-                        AnimeShortMode.MOMENT_HOOK.name()
-                );
+        return List.copyOf(candidateResult.candidates());
+    }
 
-        validateStrategy(
-                strategy
-        );
-
-        CandidateMoment selectedCandidate =
-                resolveSelectedCandidate(
-                        candidateResult.candidates(),
-                        strategy
-                );
-
+    private AnimeMomentHookPlanResponse buildPlan(
+            Long sourceContentId,
+            SourceContent sourceContent,
+            List<SourceSegment> episodeSegments,
+            List<CandidateMoment> responseCandidates,
+            CandidateMoment selectedCandidate,
+            MomentStoryStrategy strategy
+    ) {
         /*
          * The selected candidate is the nucleus of the Moment Hook, not the
          * final edit boundary. Story compression first discovers the complete
-         * chronological mini-story around that candidate. The creative stages
-         * then receive every transcript segment inside that range so source
-         * audio anchors and the connective gaps between them are both visible.
+         * chronological mini-story around that candidate.
          */
         AnimeMomentHookStoryPlan storyPlan =
                 animeMomentHookStoryPlanner.plan(
@@ -251,20 +351,13 @@ public class AnimeMomentHookPipelineService {
                         MOMENT_HOOK_NARRATION_PLAYBACK_RATE
                 );
 
-        /*
-         * The AI's duration is only a creative estimate. Once the render
-         * request has passed through AnimeCreativePlanNormalizer, Java owns
-         * the executable timeline. Return that normalized timeline and its
-         * deterministic duration so creativePlan and renderRequest cannot
-         * disagree.
-         */
         CreativePlan executableCreativePlan =
                 buildExecutableCreativePlan(
                         animeRenderRequest
                 );
 
         return new AnimeMomentHookPlanResponse(
-                candidateResult.candidates(),
+                responseCandidates,
                 selectedCandidate,
                 strategy,
                 storyPlan,
@@ -761,6 +854,31 @@ public class AnimeMomentHookPipelineService {
         if (sourceContent == null || scenes == null || scenes.isEmpty()) {
             return List.of();
         }
+
+        try {
+            if (animeEpisodeVideoAnalysisService != null) {
+                List<VideoShotEdit> cached =
+                        animeEpisodeVideoAnalysisService.findEditsForScenes(
+                                sourceContent,
+                                scenes
+                        );
+
+                if (!cached.isEmpty()) {
+                    log.info(
+                            "[ANIME-SHOT] Reusing {} cached episode-level shot edits. sourceContentId={}",
+                            cached.size(),
+                            sourceContent.getId()
+                    );
+                    return cached;
+                }
+            }
+        } catch (RuntimeException exception) {
+            log.warn(
+                    "[ANIME-SHOT] Cached episode analysis unavailable; falling back to candidate-range analysis",
+                    exception
+            );
+        }
+
         String relativePath = localMediaRelativePath(sourceContent.getUrl());
         List<LocalAnimeMediaClient.ShotAnalysisSceneRequest> requests = scenes.stream()
                 .filter(scene -> scene != null

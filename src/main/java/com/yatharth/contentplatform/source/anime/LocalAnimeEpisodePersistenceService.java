@@ -48,7 +48,11 @@ public class LocalAnimeEpisodePersistenceService {
             content.setSource(source);
             content.setExternalId(externalId);
             content.setTitle(displayTitle(request));
-            content.setDescription("English-dubbed local anime episode with extracted subtitle transcript");
+            content.setDescription(
+                    transcript == null
+                            ? "English-dubbed local anime episode; transcript generated during WhisperX preprocessing"
+                            : "English-dubbed local anime episode with extracted subtitle transcript"
+            );
             content.setUrl(sourceUrl);
             content.setAuthorName(request.animeName());
             content.setDurationSeconds((int) Math.ceil(inspection.durationSeconds()));
@@ -58,7 +62,8 @@ public class LocalAnimeEpisodePersistenceService {
             log.info("[ANIME-INGEST] Reusing local anime source content. sourceContentId={}", content.getId());
         }
 
-        if (!sourceSegmentRepository.existsBySourceContentId(content.getId())) {
+        if (transcript != null
+                && !sourceSegmentRepository.existsBySourceContentId(content.getId())) {
             log.info("[ANIME-INGEST] Saving {} transcript segments for sourceContentId={}",
                     transcript.cues().size(), content.getId());
             saveTranscriptSegments(content, transcript.cues());

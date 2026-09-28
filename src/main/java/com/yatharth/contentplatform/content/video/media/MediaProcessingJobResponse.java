@@ -12,7 +12,13 @@ public record MediaProcessingJobResponse(
         Instant completedAt,
         Integer durationSeconds,
         String outputFilePath,
-        String errorMessage
+        String errorMessage,
+        MediaProcessingJobType jobType,
+        Long sourceContentId,
+        String candidateKey,
+        Integer candidateIndex,
+        Integer retryCount,
+        Instant nextAttemptAt
 ) {
 
     public static MediaProcessingJobResponse from(
@@ -28,7 +34,13 @@ public record MediaProcessingJobResponse(
                 job.getCompletedAt(),
                 job.getDurationSeconds(),
                 job.getOutputFilePath(),
-                job.getErrorMessage()
+                job.getErrorMessage(),
+                job.getJobType(),
+                job.getSourceContentId(),
+                job.getCandidateKey(),
+                job.getCandidateIndex(),
+                job.getRetryCount(),
+                job.getNextAttemptAt()
         );
     }
 }

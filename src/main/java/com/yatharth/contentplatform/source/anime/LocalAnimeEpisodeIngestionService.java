@@ -25,12 +25,26 @@ public class LocalAnimeEpisodeIngestionService {
         LocalAnimeMediaClient.Inspection inspection = mediaClient.inspect(request.relativePath());
         log.info("[ANIME-INGEST] Inspection complete. durationSeconds={}, resolution={}x{}, tracks={}",
                 inspection.durationSeconds(), inspection.width(), inspection.height(), inspection.tracks().size());
-        LocalAnimeMediaClient.Transcript transcript = mediaClient.transcript(
-                request.relativePath(),
-                request.subtitleStreamIndex()
-        );
-        log.info("[ANIME-INGEST] Transcript extracted. subtitleStream={}, language={}, title={}, cueCount={}",
-                transcript.subtitleStreamIndex(), transcript.language(), transcript.title(), transcript.cues().size());
+        boolean hasSubtitleTrack = inspection.tracks().stream()
+                .anyMatch(track ->
+                        track.type() != null
+                                && "subtitle".equalsIgnoreCase(track.type())
+                );
+
+        LocalAnimeMediaClient.Transcript transcript = null;
+
+        if (request.subtitleStreamIndex() != null || hasSubtitleTrack) {
+            transcript = mediaClient.transcript(
+                    request.relativePath(),
+                    request.subtitleStreamIndex()
+            );
+            log.info("[ANIME-INGEST] Transcript extracted. subtitleStream={}, language={}, title={}, cueCount={}",
+                    transcript.subtitleStreamIndex(), transcript.language(), transcript.title(), transcript.cues().size());
+        } else {
+            log.info(
+                    "[ANIME-INGEST] No subtitle stream found. Ingesting metadata only; workflow AUDIO_PREPROCESSING will create the episode transcript with WhisperX."
+            );
+        }
         String sourceUrl = toLocalMediaUrl(request.relativePath());
         LocalAnimeEpisodePersistenceService.PersistedEpisode persisted = persistenceService.persist(
                 request,
@@ -61,9 +75,9 @@ public class LocalAnimeEpisodeIngestionService {
                 inspection.width(),
                 inspection.height(),
                 inspection.frameRate(),
-                transcript.subtitleStreamIndex(),
-                transcript.language(),
-                transcript.title(),
+                transcript == null ? null : transcript.subtitleStreamIndex(),
+                transcript == null ? null : transcript.language(),
+                transcript == null ? null : transcript.title(),
                 persisted.segmentCount(),
                 tracks
         );

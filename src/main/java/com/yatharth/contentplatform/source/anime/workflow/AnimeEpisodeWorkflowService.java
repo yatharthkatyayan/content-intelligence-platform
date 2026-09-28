@@ -1,0 +1,270 @@
+package com.yatharth.contentplatform.source.anime.workflow;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.yatharth.contentplatform.content.moment.CandidateMoment;
+import com.yatharth.contentplatform.exception.ResourceNotFoundException;
+import com.yatharth.contentplatform.source.entity.SourceContent;
+import com.yatharth.contentplatform.source.repository.SourceContentRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class AnimeEpisodeWorkflowService {
+
+    private final AnimeEpisodeWorkflowRepository workflowRepository;
+    private final SourceContentRepository sourceContentRepository;
+    private final AnimeEpisodeWorkflowProperties properties;
+    private final ObjectMapper objectMapper;
+
+    @Transactional
+    public AnimeEpisodeWorkflowResponse start(Long sourceContentId) {
+        SourceContent sourceContent = sourceContentRepository
+                .findById(sourceContentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Source content not found with id: " + sourceContentId
+                ));
+
+        validateLocalAnimeSource(sourceContent);
+
+        AnimeEpisodeWorkflow existing = workflowRepository
+                .findBySourceContentId(sourceContentId)
+                .orElse(null);
+
+        if (existing != null) {
+            if (existing.getStatus() == AnimeEpisodeWorkflowStatus.FAILED) {
+                existing.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
+                existing.setRetryCount(0);
+                existing.setNextAttemptAt(null);
+                existing.setWorkerId(null);
+                existing.setErrorMessage(null);
+                existing.setCompletedAt(null);
+                existing = workflowRepository.save(existing);
+            }
+            return AnimeEpisodeWorkflowResponse.from(existing);
+        }
+
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setSourceContent(sourceContent);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
+        workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
+        workflow.setRetryCount(0);
+
+        return AnimeEpisodeWorkflowResponse.from(
+                workflowRepository.saveAndFlush(workflow)
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public AnimeEpisodeWorkflowResponse get(Long sourceContentId) {
+        AnimeEpisodeWorkflow workflow = workflowRepository
+                .findBySourceContentId(sourceContentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Anime episode workflow not found for source content: "
+                                + sourceContentId
+                ));
+
+        return AnimeEpisodeWorkflowResponse.from(workflow);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public AnimeEpisodeWorkflow claimNext(String workerId) {
+        AnimeEpisodeWorkflow workflow = workflowRepository
+                .findNextQueuedForUpdate()
+                .orElse(null);
+
+        if (workflow == null) {
+            return null;
+        }
+
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.PROCESSING);
+        workflow.setWorkerId(workerId);
+        workflow.setNextAttemptAt(null);
+        workflow.setErrorMessage(null);
+
+        if (workflow.getStartedAt() == null) {
+            workflow.setStartedAt(Instant.now());
+        }
+
+        return workflowRepository.saveAndFlush(workflow);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void advance(
+            Long workflowId,
+            AnimeEpisodeWorkflowStage completedStage,
+            AnimeEpisodeWorkflowStage nextStage
+    ) {
+        AnimeEpisodeWorkflow workflow = findRequired(workflowId);
+        Instant now = Instant.now();
+
+        if (workflow.getStage() != completedStage) {
+            throw new IllegalStateException(
+                    "Anime episode workflow stage changed while processing. expected="
+                            + completedStage + ", actual=" + workflow.getStage()
+            );
+        }
+
+        switch (completedStage) {
+            case AUDIO_PREPROCESSING -> workflow.setAudioCompletedAt(now);
+            case VIDEO_PREPROCESSING -> workflow.setVideoCompletedAt(now);
+            case MOMENT_HOOK_PLANNING -> workflow.setPlanningCompletedAt(now);
+            default -> {
+            }
+        }
+
+        workflow.setStage(nextStage);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
+        workflow.setRetryCount(0);
+        workflow.setNextAttemptAt(null);
+        workflow.setWorkerId(null);
+        workflow.setErrorMessage(null);
+
+        workflowRepository.save(workflow);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void deferMediaPolling(
+            Long workflowId,
+            long delaySeconds
+    ) {
+        AnimeEpisodeWorkflow workflow = findRequired(workflowId);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
+        workflow.setWorkerId(null);
+        workflow.setErrorMessage(null);
+        workflow.setNextAttemptAt(
+                Instant.now().plusSeconds(Math.max(1L, delaySeconds))
+        );
+        workflowRepository.save(workflow);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void saveDiscoveredCandidates(
+            Long workflowId,
+            List<CandidateMoment> candidates
+    ) {
+        if (candidates == null || candidates.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Discovered anime candidates cannot be empty"
+            );
+        }
+
+        AnimeEpisodeWorkflow workflow = findRequired(workflowId);
+
+        try {
+            workflow.setDiscoveredCandidatesJson(
+                    objectMapper.writeValueAsString(candidates)
+            );
+            workflow.setDiscoveredCandidateCount(candidates.size());
+            workflowRepository.save(workflow);
+        } catch (JsonProcessingException exception) {
+            throw new IllegalStateException(
+                    "Failed to persist discovered anime candidates",
+                    exception
+            );
+        }
+    }
+
+    public List<CandidateMoment> loadDiscoveredCandidates(
+            AnimeEpisodeWorkflow workflow
+    ) {
+        if (workflow == null
+                || workflow.getDiscoveredCandidatesJson() == null
+                || workflow.getDiscoveredCandidatesJson().isBlank()) {
+            return List.of();
+        }
+
+        try {
+            return objectMapper.readValue(
+                    workflow.getDiscoveredCandidatesJson(),
+                    new TypeReference<List<CandidateMoment>>() {
+                    }
+            );
+        } catch (JsonProcessingException exception) {
+            throw new IllegalStateException(
+                    "Failed to deserialize persisted anime candidates",
+                    exception
+            );
+        }
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void complete(
+            Long workflowId,
+            boolean hasMediaFailures
+    ) {
+        AnimeEpisodeWorkflow workflow = findRequired(workflowId);
+        workflow.setStage(AnimeEpisodeWorkflowStage.COMPLETED);
+        workflow.setStatus(
+                hasMediaFailures
+                        ? AnimeEpisodeWorkflowStatus.COMPLETED_WITH_FAILURES
+                        : AnimeEpisodeWorkflowStatus.COMPLETED
+        );
+        workflow.setCompletedAt(Instant.now());
+        workflow.setNextAttemptAt(null);
+        workflow.setWorkerId(null);
+        workflow.setErrorMessage(null);
+        workflowRepository.save(workflow);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void handleFailure(
+            Long workflowId,
+            String errorMessage,
+            boolean indefinitelyRetryable
+    ) {
+        AnimeEpisodeWorkflow workflow = findRequired(workflowId);
+
+        int currentRetry = workflow.getRetryCount() == null
+                ? 0
+                : workflow.getRetryCount();
+        int nextRetry = currentRetry + 1;
+
+        if (!indefinitelyRetryable
+                && nextRetry > properties.maxRetries()) {
+            workflow.setStatus(AnimeEpisodeWorkflowStatus.FAILED);
+            workflow.setRetryCount(currentRetry);
+            workflow.setNextAttemptAt(null);
+            workflow.setWorkerId(null);
+            workflow.setErrorMessage(errorMessage);
+            workflow.setCompletedAt(Instant.now());
+            workflowRepository.save(workflow);
+            return;
+        }
+
+        long exponent = Math.min(Math.max(0, nextRetry - 1), 20);
+        long delay = properties.baseDelaySeconds() * (1L << exponent);
+        delay = Math.min(delay, properties.maxDelaySeconds());
+
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
+        workflow.setRetryCount(nextRetry);
+        workflow.setNextAttemptAt(Instant.now().plusSeconds(Math.max(1L, delay)));
+        workflow.setWorkerId(null);
+        workflow.setErrorMessage(errorMessage);
+        workflow.setCompletedAt(null);
+        workflowRepository.save(workflow);
+    }
+
+    private AnimeEpisodeWorkflow findRequired(Long workflowId) {
+        return workflowRepository.findById(workflowId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Anime episode workflow not found: " + workflowId
+                ));
+    }
+
+    private void validateLocalAnimeSource(SourceContent sourceContent) {
+        if (sourceContent.getUrl() == null
+                || !sourceContent.getUrl().startsWith("local-media:///")) {
+            throw new IllegalArgumentException(
+                    "Anime episode processing currently requires local-media source content"
+            );
+        }
+    }
+}

@@ -1,5 +1,6 @@
 package com.yatharth.contentplatform.content.video.media;
 
+import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
 import com.yatharth.contentplatform.content.pipeline.ProductionJobLogService;
 import com.yatharth.contentplatform.content.pipeline.ProductionJobTrackingService;
 import com.yatharth.contentplatform.content.pipeline.ProductionStage;
@@ -26,6 +27,7 @@ public class MediaProcessingJobProcessor {
     private final MediaProcessingJobService mediaProcessingJobService;
     private final MediaAssemblyDataService mediaAssemblyDataService;
     private final FfmpegVideoAssemblyEngine videoAssemblyEngine;
+    private final MediaWorkerClient mediaWorkerClient;
     private final VideoService videoService;
     private final VideoQualityService videoQualityService;
     private final PublicationService publicationService;
@@ -47,6 +49,111 @@ public class MediaProcessingJobProcessor {
     }
 
     private void process(MediaProcessingJob mediaJob) {
+        MediaProcessingJobType jobType =
+                mediaJob.getJobType() == null
+                        ? MediaProcessingJobType.STANDARD_ASSEMBLY
+                        : mediaJob.getJobType();
+
+        if (jobType == MediaProcessingJobType.CREATIVE_RENDER) {
+            processCreativeRender(mediaJob);
+            return;
+        }
+
+        processStandardAssembly(mediaJob);
+    }
+
+    private void processCreativeRender(
+            MediaProcessingJob mediaJob
+    ) {
+        Long mediaJobId = mediaJob.getId();
+
+        try {
+            CreativeRenderRequest request =
+                    mediaProcessingJobService
+                            .deserializeCreativeRenderRequest(mediaJob);
+
+            log.info(
+                    "[MEDIA WORKER] Creative render started. "
+                            + "mediaJobId={}, sourceContentId={}, candidateIndex={}, "
+                            + "candidateKey={}, outputName={}",
+                    mediaJobId,
+                    mediaJob.getSourceContentId(),
+                    mediaJob.getCandidateIndex(),
+                    mediaJob.getCandidateKey(),
+                    request.outputName()
+            );
+
+            MediaWorkerResponse result =
+                    mediaWorkerClient.renderCreative(request);
+
+            mediaProcessingJobService.complete(
+                    mediaJobId,
+                    result.filePath(),
+                    result.durationSeconds()
+            );
+
+            log.info(
+                    "[MEDIA WORKER] Creative render completed. "
+                            + "mediaJobId={}, sourceContentId={}, candidateIndex={}, "
+                            + "filePath={}, durationSeconds={}",
+                    mediaJobId,
+                    mediaJob.getSourceContentId(),
+                    mediaJob.getCandidateIndex(),
+                    result.filePath(),
+                    result.durationSeconds()
+            );
+
+        } catch (Exception exception) {
+            String errorMessage =
+                    exception.getMessage() != null
+                            ? exception.getMessage()
+                            : exception.getClass().getSimpleName();
+
+            log.error(
+                    "[MEDIA WORKER] Creative render failed. "
+                            + "mediaJobId={}, sourceContentId={}, candidateIndex={}, "
+                            + "candidateKey={}, error={}",
+                    mediaJobId,
+                    mediaJob.getSourceContentId(),
+                    mediaJob.getCandidateIndex(),
+                    mediaJob.getCandidateKey(),
+                    errorMessage,
+                    exception
+            );
+
+            MediaProcessingFailureResult failureResult =
+                    mediaProcessingJobService.handleFailure(
+                            mediaJobId,
+                            errorMessage
+                    );
+
+            if (failureResult.retryScheduled()) {
+                log.warn(
+                        "[MEDIA WORKER] Creative render retry scheduled. "
+                                + "mediaJobId={}, retry={} of {}, nextAttemptAt={}",
+                        mediaJobId,
+                        failureResult.retryCount(),
+                        mediaRetryProperties.maxRetries(),
+                        failureResult.nextAttemptAt()
+                );
+            } else {
+                log.error(
+                        "[MEDIA WORKER] Creative render permanently failed after "
+                                + "{} retries. mediaJobId={}, sourceContentId={}, "
+                                + "candidateIndex={}, error={}",
+                        mediaRetryProperties.maxRetries(),
+                        mediaJobId,
+                        mediaJob.getSourceContentId(),
+                        mediaJob.getCandidateIndex(),
+                        errorMessage
+                );
+            }
+        }
+    }
+
+    private void processStandardAssembly(
+            MediaProcessingJob mediaJob
+    ) {
 
         Long mediaJobId = mediaJob.getId();
 

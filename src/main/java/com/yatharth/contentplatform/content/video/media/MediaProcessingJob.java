@@ -23,6 +23,10 @@ import java.time.Instant;
                 @Index(
                         name = "idx_media_processing_jobs_queue",
                         columnList = "status, next_attempt_at, created_at"
+                ),
+                @Index(
+                        name = "idx_media_processing_jobs_source_content_id",
+                        columnList = "source_content_id"
                 )
         }
 )
@@ -35,16 +39,29 @@ public class MediaProcessingJob {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(
             name = "production_job_id",
-            nullable = false,
             unique = true
     )
     private ContentProductionJob productionJob;
 
-    @Column(nullable = false)
     private Long scriptId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private MediaProcessingJobType jobType;
+
+    @Column(name = "source_content_id")
+    private Long sourceContentId;
+
+    @Column(length = 128)
+    private String candidateKey;
+
+    private Integer candidateIndex;
+
+    @Column(columnDefinition = "TEXT")
+    private String creativeRenderRequestJson;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
@@ -88,6 +105,10 @@ public class MediaProcessingJob {
 
         if (queuedAt == null) {
             queuedAt = now;
+        }
+
+        if (jobType == null) {
+            jobType = MediaProcessingJobType.STANDARD_ASSEMBLY;
         }
 
         if (status == null) {
