@@ -15,6 +15,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class MediaProcessingJobServiceTests {
@@ -91,6 +92,114 @@ class MediaProcessingJobServiceTests {
         assertThat(restored.outputName())
                 .isEqualTo("candidate-0.mp4");
         assertThat(restored.scenes()).hasSize(1);
+    }
+
+
+    @Test
+    void pauseStopsCreativeRetryAndExplicitResumeQueuesImmediately() {
+        MediaProcessingJobRepository repository = mock(MediaProcessingJobRepository.class);
+        ContentProductionJobRepository productionRepository = mock(ContentProductionJobRepository.class);
+        SourceContentRepository sourceContentRepository = mock(SourceContentRepository.class);
+
+        MediaProcessingJob job = new MediaProcessingJob();
+        job.setId(12L);
+        job.setJobType(MediaProcessingJobType.CREATIVE_RENDER);
+        job.setSourceContentId(86L);
+        job.setStatus(MediaProcessingJobStatus.QUEUED);
+        job.setRetryCount(2);
+        job.setNextAttemptAt(java.time.Instant.now().plusSeconds(600));
+
+        when(repository.findBySourceContentIdAndJobTypeOrderByCandidateIndexAsc(
+                86L, MediaProcessingJobType.CREATIVE_RENDER
+        )).thenReturn(List.of(job));
+        when(repository.findById(12L)).thenReturn(Optional.of(job));
+
+        MediaProcessingJobService service = new MediaProcessingJobService(
+                repository,
+                productionRepository,
+                sourceContentRepository,
+                new MediaRetryProperties(3, 10),
+                new ObjectMapper()
+        );
+
+        service.pauseCreativeJobsForSource(86L);
+        assertThat(job.getStatus()).isEqualTo(MediaProcessingJobStatus.PAUSED);
+        assertThat(job.getNextAttemptAt()).isNull();
+
+        MediaProcessingFailureResult failure = service.handleFailure(12L, "worker unavailable");
+        assertThat(failure.retryScheduled()).isFalse();
+        assertThat(job.getStatus()).isEqualTo(MediaProcessingJobStatus.PAUSED);
+        assertThat(job.getNextAttemptAt()).isNull();
+
+        service.resumeCreativeJobsForSource(86L);
+        assertThat(job.getStatus()).isEqualTo(MediaProcessingJobStatus.QUEUED);
+        assertThat(job.getNextAttemptAt()).isNull();
+        assertThat(job.getRetryCount()).isEqualTo(2);
+    }
+
+
+    @Test
+    void deterministicCreativeFailureSkipsAutomaticRetry() {
+        MediaProcessingJobRepository repository = mock(MediaProcessingJobRepository.class);
+        ContentProductionJobRepository productionRepository = mock(ContentProductionJobRepository.class);
+        SourceContentRepository sourceContentRepository = mock(SourceContentRepository.class);
+
+        MediaProcessingJob job = new MediaProcessingJob();
+        job.setId(13L);
+        job.setJobType(MediaProcessingJobType.CREATIVE_RENDER);
+        job.setSourceContentId(86L);
+        job.setStatus(MediaProcessingJobStatus.PROCESSING);
+        job.setRetryCount(0);
+
+        when(repository.findById(13L)).thenReturn(Optional.of(job));
+
+        MediaProcessingJobService service = new MediaProcessingJobService(
+                repository,
+                productionRepository,
+                sourceContentRepository,
+                new MediaRetryProperties(3, 10),
+                new ObjectMapper()
+        );
+
+        MediaProcessingFailureResult failure =
+                service.handleFailure(13L, "HTTP 400 invalid render request", false);
+
+        assertThat(failure.retryScheduled()).isFalse();
+        assertThat(job.getStatus()).isEqualTo(MediaProcessingJobStatus.FAILED);
+        assertThat(job.getNextAttemptAt()).isNull();
+        assertThat(job.getRetryCount()).isZero();
+    }
+
+
+    @Test
+    void resumesOneHealthyPausedCreativeJobWithoutTouchingRetryBudget() {
+        MediaProcessingJobRepository repository = mock(MediaProcessingJobRepository.class);
+        ContentProductionJobRepository productionRepository = mock(ContentProductionJobRepository.class);
+        SourceContentRepository sourceContentRepository = mock(SourceContentRepository.class);
+
+        MediaProcessingJob job = new MediaProcessingJob();
+        job.setId(14L);
+        job.setJobType(MediaProcessingJobType.CREATIVE_RENDER);
+        job.setSourceContentId(86L);
+        job.setStatus(MediaProcessingJobStatus.PAUSED);
+        job.setRetryCount(1);
+
+        when(repository.findById(14L)).thenReturn(Optional.of(job));
+        when(repository.saveAndFlush(job)).thenReturn(job);
+
+        MediaProcessingJobService service = new MediaProcessingJobService(
+                repository,
+                productionRepository,
+                sourceContentRepository,
+                new MediaRetryProperties(3, 10),
+                new ObjectMapper()
+        );
+
+        MediaProcessingJob resumed = service.resumeCreativeJobIfPaused(14L);
+
+        assertThat(resumed.getStatus()).isEqualTo(MediaProcessingJobStatus.QUEUED);
+        assertThat(resumed.getRetryCount()).isEqualTo(1);
+        assertThat(resumed.getNextAttemptAt()).isNull();
     }
 
     private CreativeRenderRequest request(String outputName) {

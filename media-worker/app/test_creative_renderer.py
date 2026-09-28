@@ -290,7 +290,7 @@ class CreativeRendererTest(unittest.TestCase):
         with self.assertRaises(HTTPException):
             validate_creative_scene(scene)
 
-    def test_narration_over_source_rejects_voiceover_longer_than_visual_window(self):
+    def test_narration_over_source_holds_last_frame_when_tts_exceeds_window(self):
         import tempfile
 
         scene = CreativeScene(
@@ -305,18 +305,22 @@ class CreativeRendererTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir, \
                 patch.object(main, "generate_voiceover"), \
                 patch.object(main, "get_audio_duration", return_value=6.0), \
-                patch.object(main, "create_source_clip") as clip_mock:
-            with self.assertRaises(HTTPException) as error:
-                main.render_narration_over_source_scene(
-                    Path(temp_dir) / "episode.mp4",
-                    scene,
-                    Path(temp_dir) / "out.mp4",
-                    Path(temp_dir),
-                    narration_playback_rate=1.5,
-                )
+                patch.object(main, "run_command") as run_mock:
+            main.render_narration_over_source_scene(
+                Path(temp_dir) / "episode.mp4",
+                scene,
+                Path(temp_dir) / "out.mp4",
+                Path(temp_dir),
+                narration_playback_rate=1.5,
+            )
 
-        self.assertIn("never looped", error.exception.detail)
-        clip_mock.assert_not_called()
+        command = run_mock.call_args.args[0]
+        command_text = " ".join(str(part) for part in command)
+        self.assertIn("tpad=stop_mode=clone:stop_duration=1.000000", command_text)
+        self.assertNotIn("-stream_loop", command)
+        self.assertIn("-t", command)
+        self.assertIn("5.0", command)
+        self.assertIn("6.0", command)
 
     def test_narration_over_source_never_uses_stream_loop(self):
         import tempfile

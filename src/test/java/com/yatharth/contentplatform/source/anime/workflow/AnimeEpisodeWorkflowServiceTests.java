@@ -5,11 +5,13 @@ import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class AnimeEpisodeWorkflowServiceTests {
@@ -45,12 +47,130 @@ class AnimeEpisodeWorkflowServiceTests {
                         new ObjectMapper()
                 );
 
-        AnimeEpisodeWorkflowResponse response = service.start(91L);
+        AnimeEpisodeWorkflowResponse response = service.startPreprocessing(91L);
 
         assertThat(response.sourceContentId()).isEqualTo(91L);
         assertThat(response.status()).isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
         assertThat(response.stage()).isEqualTo(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
         assertThat(response.retryCount()).isZero();
+    }
+
+
+    @Test
+    void completedPreprocessingBecomesReadyAndWaitsForCreativeStart() {
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(86L);
+        sourceContent.setUrl("local-media:///jjk-s02e01.mkv");
+
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setId(1L);
+        workflow.setSourceContent(sourceContent);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.FAILED);
+        workflow.setStage(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
+        workflow.setAudioCompletedAt(Instant.now());
+        workflow.setVideoCompletedAt(Instant.now());
+        workflow.setRetryCount(3);
+
+        when(sourceContentRepository.findById(86L)).thenReturn(Optional.of(sourceContent));
+        when(workflowRepository.findBySourceContentId(86L)).thenReturn(Optional.of(workflow));
+        when(workflowRepository.saveAndFlush(any(AnimeEpisodeWorkflow.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        AnimeEpisodeWorkflowService service = new AnimeEpisodeWorkflowService(
+                workflowRepository, sourceContentRepository, properties(), new ObjectMapper()
+        );
+
+        AnimeEpisodeWorkflowResponse response = service.startPreprocessing(86L);
+
+        assertThat(response.status()).isEqualTo(AnimeEpisodeWorkflowStatus.READY);
+        assertThat(response.stage()).isEqualTo(AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED);
+        assertThat(response.retryCount()).isZero();
+        assertThat(response.nextAttemptAt()).isNull();
+    }
+
+    @Test
+    void pauseStopsAutomaticRetryAndCreativeStartQueuesImmediately() {
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(86L);
+        sourceContent.setUrl("local-media:///jjk-s02e01.mkv");
+
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setId(1L);
+        workflow.setSourceContent(sourceContent);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
+        workflow.setStage(AnimeEpisodeWorkflowStage.MOMENT_HOOK_PLANNING);
+        workflow.setRetryCount(2);
+        workflow.setNextAttemptAt(Instant.now().plusSeconds(600));
+        workflow.setAudioCompletedAt(Instant.now());
+        workflow.setVideoCompletedAt(Instant.now());
+
+        when(sourceContentRepository.findById(86L)).thenReturn(Optional.of(sourceContent));
+        when(workflowRepository.findBySourceContentId(86L)).thenReturn(Optional.of(workflow));
+        when(workflowRepository.saveAndFlush(any(AnimeEpisodeWorkflow.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        AnimeEpisodeWorkflowService service = new AnimeEpisodeWorkflowService(
+                workflowRepository, sourceContentRepository, properties(), new ObjectMapper()
+        );
+
+        AnimeEpisodeWorkflowResponse paused = service.pause(86L);
+        assertThat(paused.status()).isEqualTo(AnimeEpisodeWorkflowStatus.PAUSED);
+        assertThat(paused.nextAttemptAt()).isNull();
+
+        AnimeEpisodeWorkflowResponse restarted = service.startCreative(86L);
+        assertThat(restarted.status()).isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
+        assertThat(restarted.stage()).isEqualTo(AnimeEpisodeWorkflowStage.MOMENT_HOOK_PLANNING);
+        assertThat(restarted.retryCount()).isZero();
+        assertThat(restarted.nextAttemptAt()).isNull();
+    }
+
+
+    @Test
+    void explicitCreativeRestartAlwaysReconcilesPlanningBeforeRendering() {
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(86L);
+        sourceContent.setUrl("local-media:///jjk-s02e01.mkv");
+
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setId(1L);
+        workflow.setSourceContent(sourceContent);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.PAUSED);
+        workflow.setStage(AnimeEpisodeWorkflowStage.MEDIA_RENDERING);
+        workflow.setAudioCompletedAt(Instant.now());
+        workflow.setVideoCompletedAt(Instant.now());
+        workflow.setPlanningCompletedAt(Instant.now());
+        workflow.setRetryCount(2);
+
+        when(sourceContentRepository.findById(86L)).thenReturn(Optional.of(sourceContent));
+        when(workflowRepository.findBySourceContentId(86L)).thenReturn(Optional.of(workflow));
+        when(workflowRepository.saveAndFlush(any(AnimeEpisodeWorkflow.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        AnimeEpisodeWorkflowService service = new AnimeEpisodeWorkflowService(
+                workflowRepository, sourceContentRepository, properties(), new ObjectMapper()
+        );
+
+        AnimeEpisodeWorkflowResponse restarted = service.startCreative(86L);
+
+        assertThat(restarted.status()).isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
+        assertThat(restarted.stage()).isEqualTo(AnimeEpisodeWorkflowStage.MOMENT_HOOK_PLANNING);
+        assertThat(restarted.retryCount()).isZero();
+        assertThat(restarted.nextAttemptAt()).isNull();
     }
 
     private AnimeEpisodeWorkflowProperties properties() {

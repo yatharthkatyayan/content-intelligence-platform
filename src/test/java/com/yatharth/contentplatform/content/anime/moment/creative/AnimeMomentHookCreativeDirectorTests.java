@@ -65,7 +65,7 @@ class AnimeMomentHookCreativeDirectorTests {
     }
 
     @Test
-    void rejectsNarrationOverProtectedSourceAnchor() {
+    void allowsNarrationAcrossUnusedPortionOfBroadSourceAnchorRegion() {
         AnimeMomentHookStoryPlan storyPlan = new AnimeMomentHookStoryPlan(
                 1L,
                 2L,
@@ -77,17 +77,8 @@ class AnimeMomentHookCreativeDirectorTests {
                                 "SETUP",
                                 1L,
                                 1L,
-                                "important setup",
-                                "preserve original audio"
-                        ),
-                        new AnimeMomentHookStoryBeat(
-                                1,
-                                "COMPRESSIBLE_GAP",
-                                "CONNECTIVE",
-                                2L,
-                                2L,
-                                "bridge",
-                                "compress if useful"
+                                "important setup region",
+                                "consider original audio where it adds value"
                         )
                 )
         );
@@ -99,31 +90,39 @@ class AnimeMomentHookCreativeDirectorTests {
                                 0,
                                 List.of("W01"),
                                 0.0,
-                                5.0,
+                                2.0,
                                 "HOOK"
                         ),
                         play(
                                 1,
+                                List.of("W01"),
+                                2.0,
+                                5.0
+                        ),
+                        play(
+                                2,
                                 List.of("W03"),
                                 10.0,
                                 15.0
                         ),
-                        end(2, "ENGAGEMENT_CLOSE")
+                        end(3, "ENGAGEMENT_CLOSE")
                 )
         );
 
-        assertThatThrownBy(() -> director.validateAndConvert(
+        CreativePlan converted = director.validateAndConvert(
                 plan,
                 windows(),
                 script,
                 storyPlan
-        )).hasMessageContaining(
-                "cannot overlap protected SOURCE_ANCHOR footage"
         );
+
+        assertThat(converted.scenes().get(0).type())
+                .isIn("NARRATION_OVER_SOURCE", "NARRATION");
+        assertThat(converted.scenes().get(1).type()).isEqualTo("PLAY_SOURCE");
     }
 
     @Test
-    void rejectsPlanThatCutsOffProtectedSourceAnchor() {
+    void allowsPartialPlaySourceSelectionInsideBroadSourceAnchorRegion() {
         AnimeMomentHookStoryPlan storyPlan = new AnimeMomentHookStoryPlan(
                 1L,
                 2L,
@@ -135,17 +134,8 @@ class AnimeMomentHookCreativeDirectorTests {
                                 "SETUP",
                                 1L,
                                 1L,
-                                "important setup",
-                                "preserve original audio"
-                        ),
-                        new AnimeMomentHookStoryBeat(
-                                1,
-                                "COMPRESSIBLE_GAP",
-                                "CONNECTIVE",
-                                2L,
-                                2L,
-                                "bridge",
-                                "compress if useful"
+                                "important setup region",
+                                "select the strongest original-audio portion"
                         )
                 )
         );
@@ -169,14 +159,16 @@ class AnimeMomentHookCreativeDirectorTests {
                 )
         );
 
-        assertThatThrownBy(() -> director.validateAndConvert(
+        CreativePlan converted = director.validateAndConvert(
                 plan,
                 windows(),
                 script,
                 storyPlan
-        )).hasMessageContaining(
-                "fully preserved with PLAY_SOURCE"
         );
+
+        assertThat(converted.scenes()).hasSize(3);
+        assertThat(converted.scenes().get(0).sourceStartTimeSeconds())
+                .isEqualTo(2.0);
     }
 
     @Test

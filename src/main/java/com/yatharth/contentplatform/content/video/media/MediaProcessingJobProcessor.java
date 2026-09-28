@@ -121,10 +121,14 @@ public class MediaProcessingJobProcessor {
                     exception
             );
 
+            boolean retryable = !(exception instanceof MediaWorkerHttpException httpException)
+                    || httpException.isRetryable();
+
             MediaProcessingFailureResult failureResult =
                     mediaProcessingJobService.handleFailure(
                             mediaJobId,
-                            errorMessage
+                            errorMessage,
+                            retryable
                     );
 
             if (failureResult.retryScheduled()) {
@@ -135,6 +139,16 @@ public class MediaProcessingJobProcessor {
                         failureResult.retryCount(),
                         mediaRetryProperties.maxRetries(),
                         failureResult.nextAttemptAt()
+                );
+            } else if (!retryable) {
+                log.error(
+                        "[MEDIA WORKER] Creative render failed with a deterministic "
+                                + "worker request error; automatic retry skipped. "
+                                + "mediaJobId={}, sourceContentId={}, candidateIndex={}, error={}",
+                        mediaJobId,
+                        mediaJob.getSourceContentId(),
+                        mediaJob.getCandidateIndex(),
+                        errorMessage
                 );
             } else {
                 log.error(

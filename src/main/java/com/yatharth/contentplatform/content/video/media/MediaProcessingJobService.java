@@ -175,6 +175,15 @@ public class MediaProcessingJobService {
             Long mediaJobId,
             String errorMessage
     ) {
+        return handleFailure(mediaJobId, errorMessage, true);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public MediaProcessingFailureResult handleFailure(
+            Long mediaJobId,
+            String errorMessage,
+            boolean retryable
+    ) {
 
         MediaProcessingJob job =
                 mediaProcessingJobRepository.findById(mediaJobId)
@@ -184,6 +193,35 @@ public class MediaProcessingJobService {
                                                 + mediaJobId
                                 )
                         );
+
+        if (job.getStatus() == MediaProcessingJobStatus.PAUSED) {
+            job.setNextAttemptAt(null);
+            job.setWorkerId(null);
+            job.setErrorMessage(errorMessage);
+            mediaProcessingJobRepository.save(job);
+
+            return new MediaProcessingFailureResult(
+                    false,
+                    job.getRetryCount() == null ? 0 : job.getRetryCount(),
+                    null
+            );
+        }
+
+        if (!retryable) {
+            int retryCount = job.getRetryCount() == null ? 0 : job.getRetryCount();
+            job.setStatus(MediaProcessingJobStatus.FAILED);
+            job.setNextAttemptAt(null);
+            job.setWorkerId(null);
+            job.setCompletedAt(Instant.now());
+            job.setErrorMessage(errorMessage);
+            mediaProcessingJobRepository.save(job);
+
+            return new MediaProcessingFailureResult(
+                    false,
+                    retryCount,
+                    null
+            );
+        }
 
         int retryCount =
                 job.getRetryCount() == null
@@ -266,6 +304,102 @@ public class MediaProcessingJobService {
                         sourceContentId,
                         MediaProcessingJobType.CREATIVE_RENDER
                 );
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void pauseCreativeJobsForSource(Long sourceContentId) {
+        List<MediaProcessingJob> jobs = findCreativeJobsForSource(sourceContentId);
+
+        for (MediaProcessingJob job : jobs) {
+            if (job.getStatus() == MediaProcessingJobStatus.COMPLETED) {
+                continue;
+            }
+
+            job.setStatus(MediaProcessingJobStatus.PAUSED);
+            job.setNextAttemptAt(null);
+            job.setWorkerId(null);
+        }
+
+        mediaProcessingJobRepository.saveAll(jobs);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void resumeCreativeJobsForSource(Long sourceContentId) {
+        List<MediaProcessingJob> jobs = findCreativeJobsForSource(sourceContentId);
+
+        for (MediaProcessingJob job : jobs) {
+            if (job.getStatus() == MediaProcessingJobStatus.PAUSED) {
+                job.setStatus(MediaProcessingJobStatus.QUEUED);
+                job.setNextAttemptAt(null);
+                job.setWorkerId(null);
+                job.setCompletedAt(null);
+            } else if (job.getStatus() == MediaProcessingJobStatus.FAILED) {
+                // Explicit operator restart gets a fresh bounded retry budget.
+                job.setStatus(MediaProcessingJobStatus.QUEUED);
+                job.setRetryCount(0);
+                job.setNextAttemptAt(null);
+                job.setWorkerId(null);
+                job.setCompletedAt(null);
+            }
+        }
+
+        mediaProcessingJobRepository.saveAll(jobs);
+    }
+
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public MediaProcessingJob resumeCreativeJobIfPaused(Long mediaJobId) {
+        MediaProcessingJob job = mediaProcessingJobRepository.findById(mediaJobId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Media processing job not found: " + mediaJobId
+                ));
+
+        if (job.getJobType() != MediaProcessingJobType.CREATIVE_RENDER) {
+            throw new IllegalArgumentException(
+                    "Only creative media jobs can be resumed with this operation"
+            );
+        }
+
+        if (job.getStatus() == MediaProcessingJobStatus.PAUSED
+                && (job.getErrorMessage() == null || job.getErrorMessage().isBlank())) {
+            job.setStatus(MediaProcessingJobStatus.QUEUED);
+            job.setNextAttemptAt(null);
+            job.setWorkerId(null);
+            job.setCompletedAt(null);
+            return mediaProcessingJobRepository.saveAndFlush(job);
+        }
+
+        return job;
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public MediaProcessingJob replaceCreativeRequestAndRequeue(
+            Long mediaJobId,
+            CreativeRenderRequest renderRequest
+    ) {
+        MediaProcessingJob job = mediaProcessingJobRepository.findById(mediaJobId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Media processing job not found: " + mediaJobId
+                ));
+
+        if (job.getJobType() != MediaProcessingJobType.CREATIVE_RENDER) {
+            throw new IllegalArgumentException(
+                    "Only creative media jobs can replace their render request"
+            );
+        }
+
+        job.setCreativeRenderRequestJson(serializeCreativeRenderRequest(renderRequest));
+        job.setStatus(MediaProcessingJobStatus.QUEUED);
+        job.setRetryCount(0);
+        job.setNextAttemptAt(null);
+        job.setWorkerId(null);
+        job.setStartedAt(null);
+        job.setCompletedAt(null);
+        job.setOutputFilePath(null);
+        job.setDurationSeconds(null);
+        job.setErrorMessage(null);
+
+        return mediaProcessingJobRepository.saveAndFlush(job);
     }
 
     public CreativeRenderRequest deserializeCreativeRenderRequest(

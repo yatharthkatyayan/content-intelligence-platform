@@ -196,11 +196,9 @@ public class MediaWorkerClient {
                         responseJson
                 );
 
-                throw new IllegalStateException(
-                        "Media worker returned HTTP "
-                                + response.statusCode()
-                                + ": "
-                                + responseJson
+                throw new MediaWorkerHttpException(
+                        response.statusCode(),
+                        responseJson
                 );
             }
 

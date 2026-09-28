@@ -173,6 +173,11 @@ public class AnimeMomentHookCreativeDirector {
                     bookkeeping. Do not spend retries trying to micro-fit narration into
                     exact timestamps. Focus on selecting coherent PLAY_SOURCE footage and
                     placing narration references in the right story order.
+
+                    SOURCE_ANCHOR ranges are editorial regions, not mandatory full-length
+                    source clips. If the plan exceeds 180 seconds, shorten or omit the
+                    least essential source portions while keeping a coherent setup,
+                    escalation and payoff.
                     """.formatted(
                     lastFailure.getMessage()
             );
@@ -304,8 +309,8 @@ public class AnimeMomentHookCreativeDirector {
                 - describe only what is visibly happening,
                 - identify visible characters by supplied story names only when the
                   identity is reasonably clear; otherwise use neutral descriptions
-                  such as swordsman, giant opponent, ally, reaction shot, weapon,
-                  battlefield, etc.,
+                  such as main character, other character, opponent, ally, object,
+                  reaction shot, environment, etc.,
                 - identify the main visible action/reaction/change,
                 - assign one broad editorialRole,
                 - state briefly what continuity/story function the shot could serve.
@@ -588,11 +593,11 @@ public class AnimeMomentHookCreativeDirector {
                 The supplied STORY COMPRESSION PLAN identifies semantic beats:
 
                 SOURCE_ANCHOR
-                    A moment whose original anime dialogue/performance/audio MUST
-                    be preserved with PLAY_SOURCE because hearing or
-                    experiencing it carries the story: attack calls, reactions,
-                    confrontations, impacts, reveals, reversals, explanations and
-                    payoffs.
+                    A high-value story region containing source material that may
+                    deserve original anime audio/performance. Treat it as editorial
+                    guidance, not as a requirement to preserve every second. Choose
+                    the exact PLAY_SOURCE subranges whose dialogue, performance,
+                    action, reaction, reveal or impact is strongest.
 
                 COMPRESSIBLE_GAP
                     Connective chronology that can usually be shortened with
@@ -612,7 +617,9 @@ public class AnimeMomentHookCreativeDirector {
                 beats may become one longer coherent PLAY_SOURCE run when that makes
                 the source performance stronger.
 
-                Do not use narration over SOURCE_ANCHOR footage. SOURCE_ANCHOR is a protected original-audio range, not a suggestion.
+                SOURCE_ANCHOR is not an all-or-nothing execution boundary. You may
+                compress weaker portions of a broad anchor region, but any exact
+                range you choose as PLAY_SOURCE must remain original-audio footage.
 
                 Do not split one coherent source-audio exchange into several micro
                 clips solely to create visual cuts. Story clarity and performance
@@ -682,7 +689,10 @@ public class AnimeMomentHookCreativeDirector {
                 Generated narration plays at 1.0x with synchronized
                 generated captions.
 
-                Use this only over COMPRESSIBLE_GAP footage. Never cover SOURCE_ANCHOR footage with generated narration.
+                Prefer this over connective or lower-information footage. It may
+                also use unused portions of a broad SOURCE_ANCHOR region when those
+                portions do not need original audio. Never overlap an exact range
+                already selected as PLAY_SOURCE.
 
                 ------------------------------------------------------------
 
@@ -706,7 +716,7 @@ public class AnimeMomentHookCreativeDirector {
                 EDIT.
 
                 A story-rich Moment Hook can naturally use up to 180 seconds
-                when compressing a multi-minute fight/story sequence, but this is
+                when compressing a multi-minute story/action/emotional sequence, but this is
                 creative guidance, NOT a minimum duration. Use only the time the
                 selected sequence earns and never exceed the technical ceiling.
 
@@ -725,7 +735,7 @@ public class AnimeMomentHookCreativeDirector {
                 shots, impact, escalation or explanation between those beats.
 
                 Reactions are part of the story. Preserve character reactions,
-                opponent reactions, battlefield reactions and immediate consequences
+                other-character reactions, surrounding reactions and immediate consequences
                 when they make the escalation clearer or more entertaining.
 
                 Action is part of the story. If a release, attack, transformation or
@@ -738,8 +748,8 @@ public class AnimeMomentHookCreativeDirector {
                 Prefer NARRATION_OVER_SOURCE over a static NARRATION hold whenever
                 suitable non-anchor moving footage exists. That moving footage may
                 contain source dialogue or other source audio; its audio will be muted
-                under narration. Preserve original audio only for important source
-                moments selected as SOURCE_ANCHOR / PLAY_SOURCE.
+                under narration. Preserve original audio for the exact important
+                source moments you select as PLAY_SOURCE.
 
                 Static NARRATION is still valid when a deliberate freeze genuinely
                 creates more impact, clarity or suspense. Do not reject it merely
@@ -749,13 +759,14 @@ public class AnimeMomentHookCreativeDirector {
                 sounds, reactions, screams, music drops, or reveals with PLAY_SOURCE
                 when they materially improve the moment.
 
-                SOURCE_ANCHOR beats are protected original-audio ranges. Every SOURCE_ANCHOR must be represented by PLAY_SOURCE. NARRATION_OVER_SOURCE must not overlap them.
+                SOURCE_ANCHOR beats identify high-value story regions, not mandatory
+                full-length PLAY_SOURCE blocks. Select the strongest exact subranges
+                for original audio. COMPRESSIBLE_GAP beats are natural places for
+                concise NARRATION_OVER_SOURCE, and unused lower-value portions of a
+                broad anchor may also be compressed when that improves pacing.
 
-                COMPRESSIBLE_GAP beats are the preferred places to use concise
-                NARRATION_OVER_SOURCE that bridges time and explains only what the
-                viewer needs before the next source anchor.
-
-                This anchor/gap separation is mandatory. AI already made the editorial decision when it selected the anchors.
+                The application protects the exact PLAY_SOURCE ranges you select and
+                derives narration footage from the remaining chronological source time.
 
                 Use NARRATION_OVER_SOURCE when narration adds useful anticipation,
                 interpretation, theory, character meaning, power implication or
@@ -807,8 +818,9 @@ public class AnimeMomentHookCreativeDirector {
 
                 For NARRATION_OVER_SOURCE, application code owns the exact source
                 timing and source-window bookkeeping. You choose the narration reference
-                and its story position; Java places it inside a derived COMPRESSIBLE_GAP.
-                Never rely on looping or speeding up anime footage.
+                and its story position; Java places it inside available chronological
+                footage that is not already selected as PLAY_SOURCE. Never rely on
+                looping or speeding up anime footage.
 
                 Never invent or rewrite narration.
 
@@ -913,9 +925,15 @@ public class AnimeMomentHookCreativeDirector {
                 be stronger than a 45-60 second highlight montage when the source earns
                 it. There is no minimum and no requirement to pad.
 
-                Let SOURCE_ANCHOR footage carry the story with original anime audio.
+                Use SOURCE_ANCHOR regions to find the strongest source-audio moments,
+                but select only the exact footage the viewer benefits from experiencing
+                directly. Do not preserve weak or redundant material merely because it
+                belongs to an anchor region.
 
-                Use NARRATION_OVER_SOURCE only across COMPRESSIBLE_GAP material. Before the next SOURCE_ANCHOR, tease or frame what is coming without explaining the reveal, reversal, power mechanic, or payoff that the source anchor itself is about to deliver.
+                Use NARRATION_OVER_SOURCE to compress connective or lower-information
+                footage. Before an important source-audio moment, tease or frame what is
+                coming without unnecessarily spoiling the reveal, reversal, mechanic or
+                payoff that the source itself can deliver better.
 
                 A static narration opening is valid.
                 A moving narration opening is valid.
@@ -944,7 +962,9 @@ public class AnimeMomentHookCreativeDirector {
                 There is no mandatory scene order beyond technical scene ordering,
                 and there are no episode-specific lines that must be preserved.
 
-                The SOURCE_ANCHOR selections already encode the AI editorial decision about what original anime audio matters. Preserve them with PLAY_SOURCE.
+                SOURCE_ANCHOR selections identify where important material exists.
+                You make the final editorial choice about the exact PLAY_SOURCE
+                subranges worth preserving with original audio.
 
                 Keep source footage at natural 1.0x.
 
@@ -954,8 +974,8 @@ public class AnimeMomentHookCreativeDirector {
                 narration reference.
 
                 For NARRATION_OVER_SOURCE, do not solve source timing. Application code
-                places the narration inside chronological COMPRESSIBLE_GAP footage and
-                derives the matching sourceWindowIds.
+                places the narration inside chronological footage not already selected
+                as PLAY_SOURCE and derives the matching sourceWindowIds.
 
                 For PLAY_SOURCE, choose the source timestamps you want preserved.
 
@@ -1005,8 +1025,8 @@ public class AnimeMomentHookCreativeDirector {
                 .append("Story arc: ")
                 .append(value(storyPlan.storyArc()))
                 .append('\n')
-                .append("IMPORTANT: the source-time ranges printed below are the exact execution boundaries for story beats. ")
-                .append("NARRATION_OVER_SOURCE must be fully contained inside a COMPRESSIBLE_GAP range and must never cross into SOURCE_ANCHOR time.")
+                .append("IMPORTANT: the source-time ranges printed below describe story regions, not mandatory execution boundaries. ")
+                .append("For SOURCE_ANCHOR regions, choose the exact subranges worth preserving as PLAY_SOURCE; application code may use unselected chronological footage for narration.")
                 .append('\n');
 
         if (storyPlan.beats() != null) {
@@ -1248,8 +1268,8 @@ public class AnimeMomentHookCreativeDirector {
      * - PLAY_SOURCE keeps the AI-selected timestamps, but sourceWindowIds are derived
      *   from the actual overlapped windows.
      * - NARRATION_OVER_SOURCE ignores AI timing/window metadata completely. Narration
-     *   is placed into chronological COMPRESSIBLE_GAP footage derived from the
-     *   AI-selected SOURCE_ANCHORs.
+     *   is placed into chronological footage that remains after the AI-selected
+     *   PLAY_SOURCE ranges are protected.
      *
      * This prevents prompt/schema bookkeeping mistakes from becoming creative-plan
      * failures while preserving the AI's editorial decisions.
@@ -1279,6 +1299,7 @@ public class AnimeMomentHookCreativeDirector {
 
         List<ProtectedAnchorRange> narrationGaps =
                 applicationNarrationGapRanges(
+                        normalizedScenes,
                         storyPlan,
                         safeWindows,
                         storySegments
@@ -1427,10 +1448,9 @@ public class AnimeMomentHookCreativeDirector {
                 continue;
             }
 
-            // Standalone narration should prefer real moving non-anchor footage
-            // whenever the story provides it. SOURCE_ANCHOR audio remains protected;
-            // NARRATION_OVER_SOURCE intentionally mutes only the non-anchor source
-            // audio and replaces it with generated narration.
+            // Standalone narration should prefer real moving footage whenever the
+            // story provides it. Exact PLAY_SOURCE selections remain protected;
+            // other chronological source footage may be muted under narration.
             if ("NARRATION".equals(scene.type()) || "END".equals(scene.type())) {
                 String ref = value(scene.scriptTextRef()).isBlank()
                         ? "NONE"
@@ -1441,7 +1461,7 @@ public class AnimeMomentHookCreativeDirector {
                         minimumPlannedNarrationSeconds(narrationText)
                 );
 
-                if ("NARRATION".equals(scene.type())) {
+                if ("NARRATION".equals(scene.type()) && storyPlan != null) {
                     Double previousSourceEnd =
                             previousPlaySourceEnd(normalizedScenes, sceneIndex);
                     Double nextSourceStart =
@@ -1769,57 +1789,82 @@ public class AnimeMomentHookCreativeDirector {
     }
 
     private List<ProtectedAnchorRange> applicationNarrationGapRanges(
+            List<AnimeMomentHookCreativeScene> scenes,
             AnimeMomentHookStoryPlan storyPlan,
             List<AnimeSourceWindow> windows,
             List<SourceSegment> storySegments
     ) {
-        if (storyPlan == null || storySegments == null || storySegments.isEmpty()) {
+        Double narrativeStart = null;
+        Double narrativeEnd = null;
+
+        if (storyPlan != null && storySegments != null && !storySegments.isEmpty()) {
+            Map<Long, SourceSegment> bySegmentId = sourceSegmentsById(storySegments);
+            SourceSegment startSegment = bySegmentId.get(storyPlan.narrativeStartSegmentId());
+            SourceSegment endSegment = bySegmentId.get(storyPlan.narrativeEndSegmentId());
+
+            if (hasUsableTiming(startSegment) && hasUsableTiming(endSegment)) {
+                narrativeStart = startSegment.getStartTimeSeconds().doubleValue();
+                narrativeEnd = endSegment.getEndTimeSeconds().doubleValue();
+            }
+        }
+
+        if ((narrativeStart == null || narrativeEnd == null)
+                && windows != null && !windows.isEmpty()) {
+            narrativeStart = windows.stream()
+                    .map(AnimeSourceWindow::startTimeSeconds)
+                    .min(Double::compareTo)
+                    .orElse(null);
+            narrativeEnd = windows.stream()
+                    .map(AnimeSourceWindow::endTimeSeconds)
+                    .max(Double::compareTo)
+                    .orElse(null);
+        }
+
+        if (narrativeStart == null
+                || narrativeEnd == null
+                || narrativeEnd <= narrativeStart) {
             return List.of();
         }
 
-        Map<Long, SourceSegment> bySegmentId =
-                sourceSegmentsById(storySegments);
+        /*
+         * Protect only exact PLAY_SOURCE ranges. Story-plan SOURCE_ANCHOR ranges
+         * are broad editorial hints, not mandatory execution boundaries.
+         */
+        List<ProtectedAnchorRange> protectedSourceRanges = new ArrayList<>();
+        if (scenes != null) {
+            for (AnimeMomentHookCreativeScene scene : scenes) {
+                if (scene == null
+                        || !"PLAY_SOURCE".equals(scene.type())
+                        || scene.sourceStartTimeSeconds() == null
+                        || scene.sourceEndTimeSeconds() == null
+                        || scene.sourceEndTimeSeconds() <= scene.sourceStartTimeSeconds()) {
+                    continue;
+                }
 
-        SourceSegment narrativeStart =
-                bySegmentId.get(storyPlan.narrativeStartSegmentId());
-        SourceSegment narrativeEnd =
-                bySegmentId.get(storyPlan.narrativeEndSegmentId());
-
-        if (!hasUsableTiming(narrativeStart) || !hasUsableTiming(narrativeEnd)) {
-            return List.of();
+                double start = Math.max(narrativeStart, scene.sourceStartTimeSeconds());
+                double end = Math.min(narrativeEnd, scene.sourceEndTimeSeconds());
+                if (end > start + 0.01) {
+                    protectedSourceRanges.add(new ProtectedAnchorRange(start, end));
+                }
+            }
         }
 
-        List<ProtectedAnchorRange> anchors =
-                new ArrayList<>(
-                        sourceAnchorRanges(
-                                storyPlan,
-                                windows,
-                                storySegments
-                        )
-                );
-
-        anchors.sort(
-                java.util.Comparator.comparingDouble(
-                        ProtectedAnchorRange::startTimeSeconds
-                )
+        protectedSourceRanges.sort(
+                java.util.Comparator.comparingDouble(ProtectedAnchorRange::startTimeSeconds)
         );
 
         List<ProtectedAnchorRange> gaps = new ArrayList<>();
-        double cursor = narrativeStart.getStartTimeSeconds();
-        double end = narrativeEnd.getEndTimeSeconds();
+        double cursor = narrativeStart;
 
-        for (ProtectedAnchorRange anchor : anchors) {
-            if (anchor.startTimeSeconds() > cursor + 0.05) {
-                gaps.add(new ProtectedAnchorRange(
-                        cursor,
-                        anchor.startTimeSeconds()
-                ));
+        for (ProtectedAnchorRange protectedRange : protectedSourceRanges) {
+            if (protectedRange.startTimeSeconds() > cursor + 0.05) {
+                gaps.add(new ProtectedAnchorRange(cursor, protectedRange.startTimeSeconds()));
             }
-            cursor = Math.max(cursor, anchor.endTimeSeconds());
+            cursor = Math.max(cursor, protectedRange.endTimeSeconds());
         }
 
-        if (cursor < end - 0.05) {
-            gaps.add(new ProtectedAnchorRange(cursor, end));
+        if (cursor < narrativeEnd - 0.05) {
+            gaps.add(new ProtectedAnchorRange(cursor, narrativeEnd));
         }
 
         return List.copyOf(gaps);
@@ -1895,17 +1940,7 @@ public class AnimeMomentHookCreativeDirector {
         Map<String, String> scriptRefs =
                 scriptReferences(script);
 
-        List<ProtectedAnchorRange> protectedAnchorRanges =
-                sourceAnchorRanges(
-                        storyPlan,
-                        safeWindows,
-                        storySegments
-                );
-
         List<CreativeScene> converted =
-                new ArrayList<>();
-
-        List<ProtectedAnchorRange> playSourceRanges =
                 new ArrayList<>();
 
         Set<Integer> sceneOrders =
@@ -2108,28 +2143,6 @@ public class AnimeMomentHookCreativeDirector {
                             byId
                     );
 
-            if ("NARRATION_OVER_SOURCE".equals(effectiveType)
-                    && overlapsProtectedAnchor(
-                    effectiveSourceStart,
-                    effectiveSourceEnd,
-                    protectedAnchorRanges
-            )) {
-                throw new IllegalStateException(
-                        "NARRATION_OVER_SOURCE cannot overlap protected SOURCE_ANCHOR footage"
-                );
-            }
-
-            if ("PLAY_SOURCE".equals(effectiveType)
-                    && effectiveSourceStart != null
-                    && effectiveSourceEnd != null) {
-                playSourceRanges.add(
-                        new ProtectedAnchorRange(
-                                effectiveSourceStart,
-                                effectiveSourceEnd
-                        )
-                );
-            }
-
             CreativeFramingMode framing =
                     resolveFraming(scene);
 
@@ -2174,17 +2187,6 @@ public class AnimeMomentHookCreativeDirector {
             );
         }
 
-        for (ProtectedAnchorRange anchor : protectedAnchorRanges) {
-            if (!isFullyCoveredByPlaySource(anchor, playSourceRanges)) {
-                throw new IllegalStateException(
-                        "Every SOURCE_ANCHOR must be fully preserved with PLAY_SOURCE. Missing protected source coverage for "
-                                + format(anchor.startTimeSeconds())
-                                + "-"
-                                + format(anchor.endTimeSeconds())
-                );
-            }
-        }
-
         if (endCount != 1) {
             throw new IllegalStateException(
                     "Anime creative plan must contain exactly one END scene"
@@ -2201,128 +2203,6 @@ public class AnimeMomentHookCreativeDirector {
             double startTimeSeconds,
             double endTimeSeconds
     ) {
-    }
-
-    private List<ProtectedAnchorRange> sourceAnchorRanges(
-            AnimeMomentHookStoryPlan storyPlan,
-            List<AnimeSourceWindow> windows,
-            List<SourceSegment> storySegments
-    ) {
-        if (storyPlan == null || storyPlan.beats() == null) {
-            return List.of();
-        }
-
-        Map<Long, SourceSegment> bySegmentId =
-                sourceSegmentsById(storySegments);
-
-        if (!bySegmentId.isEmpty()) {
-            List<ProtectedAnchorRange> precise = new ArrayList<>();
-
-            for (AnimeMomentHookStoryBeat beat : storyPlan.beats()) {
-                if (beat == null
-                        || !"SOURCE_ANCHOR".equals(
-                        value(beat.type()).toUpperCase(Locale.ROOT))) {
-                    continue;
-                }
-
-                SourceSegment startSegment =
-                        bySegmentId.get(beat.startSegmentId());
-                SourceSegment endSegment =
-                        bySegmentId.get(beat.endSegmentId());
-
-                if (!hasUsableTiming(startSegment) || !hasUsableTiming(endSegment)) {
-                    throw new IllegalStateException(
-                            "SOURCE_ANCHOR references segments without usable timestamps"
-                    );
-                }
-
-                precise.add(new ProtectedAnchorRange(
-                        startSegment.getStartTimeSeconds(),
-                        endSegment.getEndTimeSeconds()
-                ));
-            }
-
-            return List.copyOf(precise);
-        }
-
-        // Backward-compatible fallback for unit tests/callers that only provide
-        // source windows. Production Moment Hook planning supplies storySegments
-        // and therefore uses the precise segment timestamps above.
-        if (windows == null) {
-            return List.of();
-        }
-
-        List<ProtectedAnchorRange> result = new ArrayList<>();
-
-        for (AnimeMomentHookStoryBeat beat : storyPlan.beats()) {
-            if (beat == null
-                    || !"SOURCE_ANCHOR".equals(
-                    value(beat.type()).toUpperCase(Locale.ROOT))) {
-                continue;
-            }
-
-            int firstWindow = -1;
-            int lastWindow = -1;
-            for (int index = 0; index < windows.size(); index++) {
-                AnimeSourceWindow window = windows.get(index);
-                if (window.segmentIds().contains(beat.startSegmentId()) && firstWindow < 0) {
-                    firstWindow = index;
-                }
-                if (window.segmentIds().contains(beat.endSegmentId())) {
-                    lastWindow = index;
-                }
-            }
-
-            if (firstWindow < 0 || lastWindow < firstWindow) {
-                throw new IllegalStateException(
-                        "SOURCE_ANCHOR references segments outside the supplied source windows"
-                );
-            }
-
-            result.add(new ProtectedAnchorRange(
-                    windows.get(firstWindow).startTimeSeconds(),
-                    windows.get(lastWindow).endTimeSeconds()
-            ));
-        }
-
-        return List.copyOf(result);
-    }
-
-    private boolean overlapsProtectedAnchor(
-            Double start,
-            Double end,
-            List<ProtectedAnchorRange> anchors
-    ) {
-        if (start == null || end == null) {
-            return false;
-        }
-        return anchors.stream().anyMatch(
-                anchor -> start < anchor.endTimeSeconds() - 0.01
-                        && end > anchor.startTimeSeconds() + 0.01
-        );
-    }
-
-    private boolean isFullyCoveredByPlaySource(
-            ProtectedAnchorRange anchor,
-            List<ProtectedAnchorRange> playSourceRanges
-    ) {
-        List<ProtectedAnchorRange> overlaps = playSourceRanges.stream()
-                .filter(range -> range.endTimeSeconds() > anchor.startTimeSeconds() + 0.01
-                        && range.startTimeSeconds() < anchor.endTimeSeconds() - 0.01)
-                .sorted(java.util.Comparator.comparingDouble(ProtectedAnchorRange::startTimeSeconds))
-                .toList();
-
-        double cursor = anchor.startTimeSeconds();
-        for (ProtectedAnchorRange range : overlaps) {
-            if (range.startTimeSeconds() > cursor + 0.05) {
-                return false;
-            }
-            cursor = Math.max(cursor, range.endTimeSeconds());
-            if (cursor >= anchor.endTimeSeconds() - 0.05) {
-                return true;
-            }
-        }
-        return cursor >= anchor.endTimeSeconds() - 0.05;
     }
 
     private CreativeFramingMode resolveFraming(

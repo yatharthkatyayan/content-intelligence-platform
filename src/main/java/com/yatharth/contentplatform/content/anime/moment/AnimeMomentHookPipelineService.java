@@ -926,9 +926,12 @@ public class AnimeMomentHookPipelineService {
         int durationAwareSamples =
                 (int) Math.ceil(durationSeconds / 12.0);
 
+        // The media-worker visual-context endpoint accepts at most 18 samples.
+        // Keep the application contract within that renderer capability instead
+        // of letting long candidates fail with HTTP 422.
         return Math.max(
-                18,
-                Math.min(36, durationAwareSamples)
+                6,
+                Math.min(18, durationAwareSamples)
         );
     }
 

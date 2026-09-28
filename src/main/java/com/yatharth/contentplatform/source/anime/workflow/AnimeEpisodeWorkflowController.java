@@ -1,5 +1,6 @@
 package com.yatharth.contentplatform.source.anime.workflow;
 
+import com.yatharth.contentplatform.content.video.media.MediaProcessingJobService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,13 +16,57 @@ import org.springframework.web.bind.annotation.RestController;
 public class AnimeEpisodeWorkflowController {
 
     private final AnimeEpisodeWorkflowService workflowService;
+    private final MediaProcessingJobService mediaProcessingJobService;
 
+    /**
+     * Stage 1: audio + video preprocessing only.
+     *
+     * Kept as /process for backward compatibility, but it now intentionally
+     * stops at PREPROCESSING_COMPLETED instead of automatically entering AI
+     * creative planning/rendering.
+     */
     @PostMapping("/{sourceContentId}/process")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public AnimeEpisodeWorkflowResponse start(
+    public AnimeEpisodeWorkflowResponse startLegacyProcess(
             @PathVariable Long sourceContentId
     ) {
-        return workflowService.start(sourceContentId);
+        return workflowService.startPreprocessing(sourceContentId);
+    }
+
+    @PostMapping("/{sourceContentId}/preprocess")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public AnimeEpisodeWorkflowResponse startPreprocessing(
+            @PathVariable Long sourceContentId
+    ) {
+        return workflowService.startPreprocessing(sourceContentId);
+    }
+
+    /**
+     * Stage 2: candidate discovery/planning + persistent creative rendering.
+     * Requires Stage 1 to be fully complete.
+     */
+    @PostMapping("/{sourceContentId}/creative")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public AnimeEpisodeWorkflowResponse startCreative(
+            @PathVariable Long sourceContentId
+    ) {
+        // Explicit creative start always enters a fast reconciliation pass first.
+        // Healthy jobs are reused; errored jobs are freshly replanned before they
+        // are allowed back into the render queue.
+        return workflowService.startCreative(sourceContentId);
+    }
+
+    /**
+     * Stops automatic retries/polling. An in-flight worker call is allowed to
+     * finish, but no new workflow/media retry will be claimed afterwards.
+     */
+    @PostMapping("/{sourceContentId}/pause")
+    public AnimeEpisodeWorkflowResponse pause(
+            @PathVariable Long sourceContentId
+    ) {
+        workflowService.pause(sourceContentId);
+        mediaProcessingJobService.pauseCreativeJobsForSource(sourceContentId);
+        return workflowService.get(sourceContentId);
     }
 
     @GetMapping("/{sourceContentId}/process")

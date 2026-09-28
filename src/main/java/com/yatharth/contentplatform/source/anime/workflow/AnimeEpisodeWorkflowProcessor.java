@@ -62,6 +62,14 @@ public class AnimeEpisodeWorkflowProcessor {
                         workflowId,
                         sourceContentId
                 );
+                case PREPROCESSING_COMPLETED -> {
+                    // This is the explicit Stage 1 / Stage 2 hand-off. READY
+                    // workflows are never claimed, so reaching this branch would
+                    // indicate manually corrupted queue state.
+                    throw new IllegalStateException(
+                            "Preprocessing-completed workflow must wait for an explicit creative start"
+                    );
+                }
                 case MOMENT_HOOK_PLANNING -> processPlanning(
                         workflow,
                         sourceContentId
@@ -149,7 +157,13 @@ public class AnimeEpisodeWorkflowProcessor {
         workflowService.advance(
                 workflowId,
                 AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING,
-                AnimeEpisodeWorkflowStage.MOMENT_HOOK_PLANNING
+                AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED
+        );
+
+        log.info(
+                "[ANIME-WORKFLOW] PREPROCESSING COMPLETED. workflowId={}, sourceContentId={}. Waiting for explicit /creative start.",
+                workflowId,
+                sourceContentId
         );
     }
 
@@ -190,7 +204,19 @@ public class AnimeEpisodeWorkflowProcessor {
                         candidates
                 );
 
+        boolean operatorPaused = workflowService.isPaused(workflow.getId());
+        if (operatorPaused) {
+            // Pause wins even if it arrived while AI planning was already in flight.
+            // The scheduler is serialized, so no creative job can be claimed between
+            // this reconciliation and the pause application.
+            mediaProcessingJobService.pauseCreativeJobsForSource(sourceContentId);
+        }
+
         if (result.planningFailedCount() > 0) {
+            // Candidate production is independent: successfully planned candidates
+            // may render while only the failed candidates are replanned on the next
+            // workflow attempt. A failure in one candidate must not invalidate the
+            // other candidates or the cached episode preprocessing.
             boolean allPlanningFailuresRetryable =
                     result.candidates().stream()
                             .filter(candidate -> !candidate.planningSucceeded())
@@ -215,6 +241,12 @@ public class AnimeEpisodeWorkflowProcessor {
             throw new IllegalStateException(
                     "Anime Moment Hook queue count does not match discovered candidate count"
             );
+        }
+
+        // Fresh/validated plans are now available for every candidate. Respect an
+        // operator pause that may have arrived while AI planning was in flight.
+        if (!operatorPaused) {
+            mediaProcessingJobService.resumeCreativeJobsForSource(sourceContentId);
         }
 
         workflowService.advance(

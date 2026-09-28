@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import uuid
 from pathlib import Path
 from typing import List, Optional
@@ -293,6 +294,90 @@ class LocalEpisodeDubTranscriptCacheKeyResponse(BaseModel):
 
 
 # ============================================================
+# Media task observability
+# ============================================================
+
+def _media_task_log(
+    event: str,
+    task_id: str,
+    task_type: str,
+    **details
+) -> None:
+    payload = {
+        "event": event,
+        "taskId": task_id,
+        "taskType": task_type,
+        **{key: value for key, value in details.items() if value is not None},
+    }
+    print(
+        "[MEDIA-TASK] " + json.dumps(payload, ensure_ascii=False, default=str),
+        flush=True
+    )
+
+
+def start_media_task(
+    task_type: str,
+    **details
+) -> tuple[str, float]:
+    task_id = uuid.uuid4().hex[:12]
+    started_at = time.monotonic()
+    _media_task_log(
+        "START",
+        task_id,
+        task_type,
+        **details
+    )
+    return task_id, started_at
+
+
+def media_task_progress(
+    task_id: str,
+    task_type: str,
+    stage: str,
+    **details
+) -> None:
+    _media_task_log(
+        "PROGRESS",
+        task_id,
+        task_type,
+        stage=stage,
+        **details
+    )
+
+
+def complete_media_task(
+    task_id: str,
+    task_type: str,
+    started_at: float,
+    **details
+) -> None:
+    _media_task_log(
+        "COMPLETE",
+        task_id,
+        task_type,
+        elapsedSeconds=round(time.monotonic() - started_at, 3),
+        **details
+    )
+
+
+def fail_media_task(
+    task_id: str,
+    task_type: str,
+    started_at: float,
+    exception: Exception
+) -> None:
+    detail = getattr(exception, "detail", None)
+    _media_task_log(
+        "FAILED",
+        task_id,
+        task_type,
+        elapsedSeconds=round(time.monotonic() - started_at, 3),
+        errorType=type(exception).__name__,
+        error=(detail if detail is not None else str(exception)),
+    )
+
+
+# ============================================================
 # Generic command execution
 # ============================================================
 
@@ -300,6 +385,8 @@ def run_command(
     command: list[str],
     label: str
 ) -> subprocess.CompletedProcess:
+
+    command_started_at = time.monotonic()
 
     print(
         f"[MEDIA] START: {label}",
@@ -333,7 +420,8 @@ def run_command(
             )
 
         print(
-            f"[MEDIA] COMPLETE: {label}",
+            f"[MEDIA] COMPLETE: {label} "
+            f"elapsedSeconds={time.monotonic() - command_started_at:.3f}",
             flush=True
         )
 
@@ -342,7 +430,8 @@ def run_command(
     except subprocess.CalledProcessError as exception:
 
         print(
-            f"[MEDIA] FAILED: {label}",
+            f"[MEDIA] FAILED: {label} "
+            f"elapsedSeconds={time.monotonic() - command_started_at:.3f}",
             flush=True
         )
 
@@ -2457,15 +2546,19 @@ def render_narration_over_source_scene(
             status_code=400,
             detail="NARRATION_OVER_SOURCE requires a positive source window"
         )
-    if audio_duration > available_visual_duration + 0.05:
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                "NARRATION_OVER_SOURCE narration is longer than its moving "
-                f"source window ({audio_duration:.2f}s > "
-                f"{available_visual_duration:.2f}s). Choose a longer visual "
-                "window; anime footage is never looped to fill narration."
-            )
+    extend_with_last_frame = audio_duration > available_visual_duration + 0.05
+    if extend_with_last_frame:
+        # Actual TTS duration is authoritative and can be longer than Java's
+        # planning estimate because of punctuation, pauses, or voice cadence.
+        # Never loop/rewind anime and never read beyond the selected source
+        # window. Play the selected footage once, then hold its final frame for
+        # the remaining narration duration.
+        print(
+            "[MEDIA] NARRATION_OVER_SOURCE visual window shorter than TTS; "
+            f"scene={scene.order}, audioSeconds={audio_duration:.2f}, "
+            f"movingSeconds={available_visual_duration:.2f}, "
+            "fallback=MOVE_THEN_HOLD_LAST_FRAME",
+            flush=True,
         )
 
     caption_file = _write_caption_track(
@@ -2476,35 +2569,74 @@ def render_narration_over_source_scene(
         work_dir / f"narration-source-{scene.order}.ass",
         voice_path,
     )
-    filter_graph, video_map = _video_filter_with_optional_ass(
-        resolve_video_framing(scene, video_framing_policy),
-        caption_file,
-        motion=(
-            scene.visual.motion
-            if scene.visual is not None and scene.visual.type == "VIDEO"
-            else "STATIC"
-        ),
-        duration_seconds=audio_duration,
+    framing = resolve_video_framing(scene, video_framing_policy)
+    motion = (
+        scene.visual.motion
+        if scene.visual is not None and scene.visual.type == "VIDEO"
+        else "STATIC"
     )
+
+    if extend_with_last_frame:
+        # Limit the source input to the selected window so tpad starts exactly
+        # at its boundary. The last rendered frame is cloned until narration
+        # ends; no later anime footage is consumed.
+        base_filter = _vertical_video_filter(
+            framing,
+            motion=motion,
+            duration_seconds=available_visual_duration,
+        )
+        hold_seconds = max(0.0, audio_duration - available_visual_duration)
+        filter_graph = (
+            base_filter
+            + ";[video]tpad=stop_mode=clone:stop_duration="
+            + f"{hold_seconds:.6f}[held]"
+        )
+        video_map = "[held]"
+
+        if caption_file is not None:
+            escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
+            filter_graph += (
+                ";[held]ass="
+                + f"filename='{escaped_caption_path}'"
+                + "[captioned]"
+            )
+            video_map = "[captioned]"
+    else:
+        filter_graph, video_map = _video_filter_with_optional_ass(
+            framing,
+            caption_file,
+            motion=motion,
+            duration_seconds=audio_duration,
+        )
 
     # Render the source crop, generated narration and burned-in caption in a
     # single video encode. The anime source audio is intentionally not mapped.
+    command = [
+        "ffmpeg", "-y",
+        "-ss", str(scene.sourceStartTimeSeconds),
+    ]
+
+    if extend_with_last_frame:
+        command.extend([
+            "-t", str(available_visual_duration),
+        ])
+
+    command.extend([
+        "-i", str(source_file),
+        "-i", str(voice_path),
+        "-t", str(audio_duration),
+        "-filter_complex", filter_graph,
+        "-map", video_map,
+        "-map", "1:a:0",
+        "-r", output_frame_rate,
+        *_creative_video_encode_args(),
+        *_creative_audio_encode_args(),
+        "-movflags", "+faststart",
+        str(output_path),
+    ])
+
     run_command(
-        [
-            "ffmpeg", "-y",
-            "-ss", str(scene.sourceStartTimeSeconds),
-            "-i", str(source_file),
-            "-i", str(voice_path),
-            "-t", str(audio_duration),
-            "-filter_complex", filter_graph,
-            "-map", video_map,
-            "-map", "1:a:0",
-            "-r", output_frame_rate,
-            *_creative_video_encode_args(),
-            *_creative_audio_encode_args(),
-            "-movflags", "+faststart",
-            str(output_path),
-        ],
+        command,
         "CREATE NARRATION OVER SOURCE SCENE",
     )
 
@@ -3111,19 +3243,41 @@ def normalize_source_intervals(
 def inspect_local_episode(
     request: LocalEpisodeRequest = Body(...)
 ):
-
-    episode_path = resolve_local_episode(
-        request.relativePath
-    )
-    probe = probe_local_episode(
-        episode_path
+    task_type = "LOCAL_EPISODE_INSPECT"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.relativePath,
     )
 
-    return build_episode_inspection(
-        request.relativePath,
-        episode_path,
-        probe
-    )
+    try:
+        episode_path = resolve_local_episode(
+            request.relativePath
+        )
+        probe = probe_local_episode(
+            episode_path
+        )
+        response = build_episode_inspection(
+            request.relativePath,
+            episode_path,
+            probe
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            durationSeconds=response.durationSeconds,
+            resolution=f"{response.width}x{response.height}",
+            trackCount=len(response.tracks),
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
 
 
 @app.post(
@@ -3133,6 +3287,12 @@ def inspect_local_episode(
 def extract_local_episode_transcript(
     request: LocalEpisodeTranscriptRequest = Body(...)
 ):
+    task_type = "SUBTITLE_TRANSCRIPT"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.relativePath,
+        requestedSubtitleStream=request.subtitleStreamIndex,
+    )
 
     episode_path = resolve_local_episode(
         request.relativePath
@@ -3155,6 +3315,12 @@ def extract_local_episode_transcript(
 
     try:
         subtitle_path = work_dir / "episode.srt"
+        media_task_progress(
+            task_id,
+            task_type,
+            "EXTRACT_SUBTITLE_STREAM",
+            subtitleStreamIndex=subtitle_stream["index"],
+        )
 
         run_command(
             [
@@ -3187,14 +3353,30 @@ def extract_local_episode_transcript(
 
         tags = subtitle_stream.get("tags") or {}
 
-        return LocalEpisodeTranscriptResponse(
+        response = LocalEpisodeTranscriptResponse(
             relativePath=request.relativePath,
             subtitleStreamIndex=subtitle_stream["index"],
             language=tags.get("language"),
             title=tags.get("title"),
             cues=cues
         )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            subtitleStreamIndex=subtitle_stream["index"],
+            cueCount=len(cues),
+        )
+        return response
 
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
     finally:
         shutil.rmtree(
             work_dir,
@@ -3224,6 +3406,16 @@ def local_episode_dub_transcript_cache_key(
 def extract_local_episode_dub_transcript_window(
     request: LocalEpisodeDubTranscriptWindowRequest = Body(...)
 ):
+    task_type = "WHISPERX_WINDOW"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.relativePath,
+        requestedStartTimeSeconds=request.startTimeSeconds,
+        requestedEndTimeSeconds=request.endTimeSeconds,
+        requestedAudioStream=request.audioStreamIndex,
+        language=request.language or "en",
+    )
+
     episode_path = resolve_local_episode(request.relativePath)
     probe = probe_local_episode(episode_path)
     audio_stream = select_english_audio_stream(
@@ -3257,6 +3449,15 @@ def extract_local_episode_dub_transcript_window(
 
     try:
         audio_path = work_dir / "dub-audio.wav"
+        media_task_progress(
+            task_id,
+            task_type,
+            "EXTRACT_AUDIO",
+            audioStreamIndex=audio_stream["index"],
+            startTimeSeconds=start_time,
+            endTimeSeconds=end_time,
+            durationSeconds=duration,
+        )
         run_command(
             [
                 "ffmpeg",
@@ -3284,6 +3485,12 @@ def extract_local_episode_dub_transcript_window(
         )
 
         transcript = None
+        media_task_progress(
+            task_id,
+            task_type,
+            "WHISPERX_TRANSCRIBE_ALIGN",
+            durationSeconds=duration,
+        )
         try:
             transcript = transcribe_aligned(
                 audio_path,
@@ -3323,7 +3530,7 @@ def extract_local_episode_dub_transcript_window(
                     )
                 )
 
-        return LocalEpisodeDubTranscriptResponse(
+        response = LocalEpisodeDubTranscriptResponse(
             relativePath=request.relativePath,
             sourceFingerprint=source_fingerprint(episode_path),
             transcriptionConfigFingerprint=transcription_config_fingerprint(),
@@ -3336,6 +3543,24 @@ def extract_local_episode_dub_transcript_window(
             text=(transcript.text if transcript is not None else ""),
             words=absolute_words
         )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            startTimeSeconds=start_time,
+            endTimeSeconds=end_time,
+            wordCount=len(absolute_words),
+            model=response.model,
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
     finally:
         shutil.rmtree(work_dir, ignore_errors=True)
 
@@ -3347,6 +3572,14 @@ def extract_local_episode_dub_transcript_window(
 def extract_local_episode_dub_transcript(
     request: LocalEpisodeDubTranscriptRequest = Body(...)
 ):
+    task_type = "WHISPERX_FULL_EPISODE"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.relativePath,
+        requestedAudioStream=request.audioStreamIndex,
+        language=request.language or "en",
+    )
+
     episode_path = resolve_local_episode(request.relativePath)
     probe = probe_local_episode(episode_path)
     audio_stream = select_english_audio_stream(
@@ -3364,6 +3597,14 @@ def extract_local_episode_dub_transcript(
 
     try:
         audio_path = work_dir / "dub-audio.wav"
+        episode_duration = float(probe.get("format", {}).get("duration") or 0.0)
+        media_task_progress(
+            task_id,
+            task_type,
+            "EXTRACT_AUDIO",
+            audioStreamIndex=audio_stream["index"],
+            episodeDurationSeconds=round(episode_duration, 3),
+        )
         run_command(
             [
                 "ffmpeg",
@@ -3386,6 +3627,12 @@ def extract_local_episode_dub_transcript(
             "EXTRACT ENGLISH DUB AUDIO FOR WHISPERX"
         )
 
+        media_task_progress(
+            task_id,
+            task_type,
+            "WHISPERX_TRANSCRIBE_ALIGN",
+            episodeDurationSeconds=round(episode_duration, 3),
+        )
         try:
             transcript = transcribe_aligned(
                 audio_path,
@@ -3397,7 +3644,7 @@ def extract_local_episode_dub_transcript(
                 detail=f"WhisperX transcription failed: {exception}"
             ) from exception
 
-        return LocalEpisodeDubTranscriptResponse(
+        response = LocalEpisodeDubTranscriptResponse(
             relativePath=request.relativePath,
             sourceFingerprint=source_fingerprint(episode_path),
             transcriptionConfigFingerprint=transcription_config_fingerprint(),
@@ -3417,6 +3664,23 @@ def extract_local_episode_dub_transcript(
                 for word in transcript.words
             ]
         )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            episodeDurationSeconds=round(episode_duration, 3),
+            wordCount=len(response.words),
+            model=response.model,
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
     finally:
         shutil.rmtree(work_dir, ignore_errors=True)
 
@@ -3432,34 +3696,65 @@ def extract_local_episode_dub_transcript(
 def local_episode_visual_context(
     request: LocalEpisodeVisualContextRequest,
 ):
-    if request.endTimeSeconds <= request.startTimeSeconds:
-        raise HTTPException(
-            status_code=400,
-            detail="Visual-context endTimeSeconds must be greater than startTimeSeconds",
+    task_type = "VISUAL_CONTEXT"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.relativePath,
+        startTimeSeconds=request.startTimeSeconds,
+        endTimeSeconds=request.endTimeSeconds,
+        maxSamples=request.maxSamples,
+    )
+
+    try:
+        if request.endTimeSeconds <= request.startTimeSeconds:
+            raise HTTPException(
+                status_code=400,
+                detail="Visual-context endTimeSeconds must be greater than startTimeSeconds",
+            )
+
+        source_file = resolve_local_episode(request.relativePath)
+        media_task_progress(
+            task_id,
+            task_type,
+            "SAMPLE_FRAMES",
+            startTimeSeconds=request.startTimeSeconds,
+            endTimeSeconds=request.endTimeSeconds,
+        )
+        samples = sample_visual_context(
+            source_file,
+            request.startTimeSeconds,
+            request.endTimeSeconds,
+            request.maxSamples,
         )
 
-    source_file = resolve_local_episode(request.relativePath)
-
-    samples = sample_visual_context(
-        source_file,
-        request.startTimeSeconds,
-        request.endTimeSeconds,
-        request.maxSamples,
-    )
-
-    return LocalEpisodeVisualContextResponse(
-        relativePath=request.relativePath,
-        samples=[
-            VisualContextSample(
-                shotStartTimeSeconds=sample.shot_start_time_seconds,
-                shotEndTimeSeconds=sample.shot_end_time_seconds,
-                sampleTimeSeconds=sample.sample_time_seconds,
-                mimeType=sample.mime_type,
-                base64Data=sample.base64_data,
-            )
-            for sample in samples
-        ],
-    )
+        response = LocalEpisodeVisualContextResponse(
+            relativePath=request.relativePath,
+            samples=[
+                VisualContextSample(
+                    shotStartTimeSeconds=sample.shot_start_time_seconds,
+                    shotEndTimeSeconds=sample.shot_end_time_seconds,
+                    sampleTimeSeconds=sample.sample_time_seconds,
+                    mimeType=sample.mime_type,
+                    base64Data=sample.base64_data,
+                )
+                for sample in samples
+            ],
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            sampleCount=len(response.samples),
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
 
 
 @app.post(
@@ -3469,36 +3764,76 @@ def local_episode_visual_context(
 def local_episode_shot_analysis(
     request: LocalEpisodeShotAnalysisRequest,
 ):
-    source_file = resolve_local_episode(request.relativePath)
-    edits: List[VideoShotEdit] = []
-
-    for scene in request.scenes:
-        if scene.endTimeSeconds <= scene.startTimeSeconds:
-            raise HTTPException(
-                status_code=400,
-                detail=f"Scene {scene.sceneOrder} has an invalid shot-analysis range",
-            )
-        decisions = analyze_shots(
-            source_file,
-            scene.startTimeSeconds,
-            scene.endTimeSeconds,
-        )
-        for decision in decisions:
-            edits.append(VideoShotEdit(
-                sceneOrder=scene.sceneOrder,
-                startTimeSeconds=decision.start_time_seconds,
-                endTimeSeconds=decision.end_time_seconds,
-                framing=decision.framing,
-                motion=decision.motion,
-                faceCount=decision.face_count,
-                focusX=decision.focus_x,
-                confidence=decision.confidence,
-            ))
-
-    return LocalEpisodeShotAnalysisResponse(
-        relativePath=request.relativePath,
-        edits=edits,
+    task_type = "SHOT_ANALYSIS"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.relativePath,
+        sceneCount=len(request.scenes),
     )
+
+    try:
+        source_file = resolve_local_episode(request.relativePath)
+        edits: List[VideoShotEdit] = []
+
+        for scene_index, scene in enumerate(request.scenes, start=1):
+            if scene.endTimeSeconds <= scene.startTimeSeconds:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Scene {scene.sceneOrder} has an invalid shot-analysis range",
+                )
+            media_task_progress(
+                task_id,
+                task_type,
+                "ANALYZE_SCENE",
+                sceneIndex=scene_index,
+                sceneCount=len(request.scenes),
+                sceneOrder=scene.sceneOrder,
+                startTimeSeconds=scene.startTimeSeconds,
+                endTimeSeconds=scene.endTimeSeconds,
+            )
+            decisions = analyze_shots(
+                source_file,
+                scene.startTimeSeconds,
+                scene.endTimeSeconds,
+            )
+            media_task_progress(
+                task_id,
+                task_type,
+                "SCENE_ANALYZED",
+                sceneOrder=scene.sceneOrder,
+                decisionCount=len(decisions),
+            )
+            for decision in decisions:
+                edits.append(VideoShotEdit(
+                    sceneOrder=scene.sceneOrder,
+                    startTimeSeconds=decision.start_time_seconds,
+                    endTimeSeconds=decision.end_time_seconds,
+                    framing=decision.framing,
+                    motion=decision.motion,
+                    faceCount=decision.face_count,
+                    focusX=decision.focus_x,
+                    confidence=decision.confidence,
+                ))
+
+        response = LocalEpisodeShotAnalysisResponse(
+            relativePath=request.relativePath,
+            edits=edits,
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            editCount=len(edits),
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
 
 
 @app.post(
@@ -3508,6 +3843,13 @@ def local_episode_shot_analysis(
 def assemble(
     request: AssembleRequest
 ):
+    task_type = "STANDARD_ASSEMBLY"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.sourceUrl,
+        outputName=request.outputName,
+        segmentCount=len(request.segments),
+    )
 
     validate_source_url(
         request.sourceUrl
@@ -3533,6 +3875,12 @@ def assemble(
             "source.mp4"
         )
 
+        media_task_progress(
+            task_id,
+            task_type,
+            "DOWNLOAD_SOURCE",
+            outputName=request.outputName,
+        )
         download_source(
             request.sourceUrl,
             source_file,
@@ -3563,6 +3911,15 @@ def assemble(
                 f"clip-{index}.mp4"
             )
 
+            media_task_progress(
+                task_id,
+                task_type,
+                "CREATE_SOURCE_CLIP",
+                segmentIndex=index + 1,
+                segmentCount=len(request.segments),
+                startTimeSeconds=segment.startTimeSeconds,
+                endTimeSeconds=segment.endTimeSeconds,
+            )
             create_source_clip(
                 source_file,
                 clip_path,
@@ -3595,6 +3952,12 @@ def assemble(
             request.outputName
         )
 
+        media_task_progress(
+            task_id,
+            task_type,
+            "FINAL_ASSEMBLY",
+            outputName=request.outputName,
+        )
         run_command(
             [
                 "ffmpeg",
@@ -3627,14 +3990,30 @@ def assemble(
             output_file
         )
 
-        return AssembleResponse(
+        response = AssembleResponse(
             filePath=(
                 f"generated/videos/"
                 f"{request.outputName}"
             ),
             durationSeconds=duration_seconds
         )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            outputName=request.outputName,
+            durationSeconds=duration_seconds,
+        )
+        return response
 
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
     finally:
 
         shutil.rmtree(
@@ -3722,6 +4101,17 @@ def render_creative(
                 )
             )
 
+    task_type = "CREATIVE_RENDER"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.sourceUrl,
+        outputName=request.outputName,
+        sceneCount=len(sorted_scenes),
+        requiresVideoSource=requires_video_source,
+        outputFrameRate=request.outputFrameRate,
+        narrationPlaybackRate=request.narrationPlaybackRate,
+    )
+
     job_id = str(uuid.uuid4())
 
     work_dir = Path(
@@ -3736,6 +4126,12 @@ def render_creative(
         source_file: Optional[Path] = None
 
         if requires_video_source:
+            media_task_progress(
+                task_id,
+                task_type,
+                "RESOLVE_VIDEO_SOURCE",
+                source=request.sourceUrl,
+            )
             source_file = resolve_creative_video_source(
                 request.sourceUrl,
                 work_dir
@@ -3749,9 +4145,21 @@ def render_creative(
         # V3.1 sends cached WhisperX words explicitly. Older callers that do
         # not provide sourceDialogueWords keep the subtitle-track fallback.
         if source_file is not None and aligned_source_dialogue_words is None:
+            media_task_progress(
+                task_id,
+                task_type,
+                "LOAD_SOURCE_DIALOGUE_FALLBACK",
+            )
             source_dialogue_cues = load_source_dialogue_cues(
                 source_file,
                 work_dir
+            )
+        elif aligned_source_dialogue_words is not None:
+            media_task_progress(
+                task_id,
+                task_type,
+                "USE_ALIGNED_SOURCE_DIALOGUE",
+                wordCount=len(aligned_source_dialogue_words),
             )
 
         rendered_scene_paths = []
@@ -3763,7 +4171,20 @@ def render_creative(
             sorted_scenes
         )
 
-        for scene in sorted_scenes:
+        for scene_index, scene in enumerate(sorted_scenes, start=1):
+
+            media_task_progress(
+                task_id,
+                task_type,
+                "RENDER_SCENE",
+                sceneIndex=scene_index,
+                sceneCount=len(sorted_scenes),
+                sceneOrder=scene.order,
+                sceneType=scene.type,
+                durationSeconds=scene.durationSeconds,
+                sourceStartTimeSeconds=scene.sourceStartTimeSeconds,
+                sourceEndTimeSeconds=scene.sourceEndTimeSeconds,
+            )
 
             scene_output = (
                 work_dir /
@@ -3892,6 +4313,15 @@ def render_creative(
             rendered_scene_paths.append(
                 scene_output
             )
+            media_task_progress(
+                task_id,
+                task_type,
+                "SCENE_RENDERED",
+                sceneOrder=scene.order,
+                sceneType=scene.type,
+                renderedSceneCount=len(rendered_scene_paths),
+                sceneCount=len(sorted_scenes),
+            )
 
         if not rendered_scene_paths:
 
@@ -3920,6 +4350,13 @@ def render_creative(
             VIDEO_DIR /
             request.outputName
         )
+        media_task_progress(
+            task_id,
+            task_type,
+            "FINALIZE_VIDEO",
+            outputName=request.outputName,
+            renderedSceneCount=len(rendered_scene_paths),
+        )
         finalize_creative_video(
             concat_file,
             output_file,
@@ -3929,14 +4366,31 @@ def render_creative(
             output_file
         )
 
-        return CreativeRenderResponse(
+        response = CreativeRenderResponse(
             filePath=(
                 f"generated/videos/"
                 f"{request.outputName}"
             ),
             durationSeconds=duration_seconds
         )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            outputName=request.outputName,
+            durationSeconds=duration_seconds,
+            renderedSceneCount=len(rendered_scene_paths),
+        )
+        return response
 
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
     finally:
 
         # Kokoro is cached during this render so multiple narration scenes do

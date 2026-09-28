@@ -89,7 +89,7 @@ public class AnimeMomentHookStoryPlanner {
                     new AiGenerationRequest(
                             systemPrompt(),
                             basePrompt + correction,
-                            responseSchema()
+                            responseSchema(episodeSegments)
                     )
             );
 
@@ -471,14 +471,16 @@ public class AnimeMomentHookStoryPlanner {
 
                 Retention should come primarily from STORYTELLING.
 
-                The original anime sequence is the narrative spine. Preserve the
-                portions whose original dialogue, acting, sound, reaction, attack,
-                reveal, impact, reversal, explanation or payoff is important enough
-                that the viewer should EXPERIENCE it rather than hear it summarized.
+                The original anime sequence is the narrative spine. Identify the
+                high-value story regions containing the dialogue, acting, sound,
+                reaction, action, reveal, emotion, reversal, explanation, comedy,
+                suspense or payoff that makes this particular moment worth watching.
 
-                A SOURCE_ANCHOR may be short or may be a long continuous source run.
-                Do not break a strong exchange into tiny anchors simply to create
-                more edits.
+                A SOURCE_ANCHOR is an editorially important REGION, not a command to
+                preserve every second of that region with original audio. It may be
+                short or may cover a longer continuous exchange. The later Creative
+                Director chooses the exact PLAY_SOURCE subranges whose original
+                performance/audio materially improves the final edit.
 
                 Everything you do not mark as a SOURCE_ANCHOR will be treated as
                 compressible connective chronology later.
@@ -487,23 +489,22 @@ public class AnimeMomentHookStoryPlanner {
                 SOURCE_ANCHOR
                 ============================================================
 
-                Select SOURCE_ANCHOR for original-audio moments that materially carry
-                the story, including when appropriate:
+                Select SOURCE_ANCHOR for high-value story regions, including when
+                appropriate:
 
-                - a character calling an attack or weapon name,
-                - an important captain/opponent reaction,
-                - a confrontation or threat,
-                - an attack beginning, landing or visibly changing the fight,
-                - an impact or damage reveal,
-                - a reversal,
-                - a transformation,
-                - an explanation whose original performance changes the meaning of
-                  what the viewer just saw,
+                - an important line, decision or reveal,
+                - a meaningful character reaction or relationship beat,
+                - a confrontation, threat, joke, emotional turn or suspense beat,
+                - an action, technique, transformation or visual escalation,
+                - an impact, consequence or reversal,
+                - an explanation whose performance changes the meaning of what the
+                  viewer just saw,
                 - the payoff/aftermath needed to complete the mini-story.
 
-                SOURCE_ANCHOR does NOT mean best quote only. Include enough adjacent
-                source context for the performance to make sense. If a 25-40 second
-                continuous exchange is important, one long SOURCE_ANCHOR is valid.
+                These are examples, not a required beat checklist. Adapt to the actual
+                episode and candidate. SOURCE_ANCHOR does NOT mean best quote only.
+                Include enough adjacent source context for the region to make sense;
+                the Creative Director will choose exact source-audio subranges later.
 
                 ============================================================
                 NARRATIVE RANGE AND 3-MINUTE OUTPUT CEILING
@@ -516,14 +517,14 @@ public class AnimeMomentHookStoryPlanner {
                 compressed into the final Short.
 
                 The COMPLETE RENDERED SHORT must never exceed 180 seconds, including:
-                - preserved SOURCE_ANCHOR footage,
-                - generated narration over connective gaps,
+                - source footage selected from important story regions,
+                - generated narration over connective footage,
                 - hook and ending narration.
 
-                Therefore choose one coherent piece of story whose important anchors
-                can realistically fit inside that 180-second final edit. Do not select
-                so much mandatory source audio that the story becomes impossible to
-                compress under three minutes.
+                Therefore choose one coherent piece of story whose important regions
+                can realistically fit inside that 180-second final edit. Do not expand
+                the narrative so far that a coherent compression becomes impossible
+                under three minutes.
 
                 Do not expand merely to hit a duration target. Story completeness is
                 more important than length, but 180 seconds is a hard ceiling.
@@ -541,9 +542,9 @@ public class AnimeMomentHookStoryPlanner {
 
                 but adapt to the actual scene.
 
-                Never stop at an apparent victory if the immediate continuation changes
-                its meaning. Preserve the opponent/captain reaction, power explanation,
-                or consequence when it is required to understand why the fight changed.
+                Never stop at an apparent resolution if the immediate continuation
+                changes its meaning. Include the relevant reaction, explanation,
+                reversal or consequence when it is required to understand what changed.
 
                 Do not invent events that are not supported by the episode transcript.
 
@@ -594,21 +595,21 @@ public class AnimeMomentHookStoryPlanner {
 
                 3. SOURCE_ANCHOR ranges must be chronological and must not overlap.
                    They do NOT need to touch. They may be short or long depending on
-                   how much original anime audio/performance is worth preserving.
+                   how much story context is useful for the later Creative Director.
 
                 4. Give each SOURCE_ANCHOR one role:
                    SETUP, REVEAL, ACTION, REACTION, REVERSAL, EXPLANATION,
                    PAYOFF, AFTERMATH, or CONNECTIVE.
 
-                5. Select anchors because their ORIGINAL AUDIO/PERFORMANCE should be
-                   protected in the final edit. Do not mark ordinary connective
-                   material as an anchor simply because it lies between important
-                   moments.
+                5. Select anchors because they are high-value STORY REGIONS. Do not
+                   mark ordinary connective material as an anchor simply because it
+                   lies between important moments. The Creative Director decides which
+                   exact parts deserve original source audio versus compression.
 
                 6. Plan with the HARD FINAL OUTPUT CEILING of 180 seconds in mind.
                    The final video also needs room for hook, bridge narration and an
-                   ending, so keep the mandatory source anchors selective enough to
-                   fit under three minutes without cutting off the payoff.
+                   ending, so keep the narrative scope selective enough to fit under
+                   three minutes without cutting off the payoff.
 
                 Keep the selected candidate inside the chosen narrative range.
                 Do not invent segment IDs.
@@ -662,7 +663,16 @@ public class AnimeMomentHookStoryPlanner {
                 .collect(Collectors.joining("\n"));
     }
 
-    private Map<String, Object> responseSchema() {
+    private Map<String, Object> responseSchema(List<SourceSegment> episodeSegments) {
+        List<Long> validSegmentIds = episodeSegments.stream()
+                .filter(segment -> segment != null && segment.getId() != null)
+                .sorted(Comparator.comparingInt(this::segmentIndex))
+                .map(SourceSegment::getId)
+                .toList();
+
+        Map<String, Object> segmentIdSchema = new LinkedHashMap<>();
+        segmentIdSchema.put("type", "integer");
+        segmentIdSchema.put("enum", validSegmentIds);
         Map<String, Object> beatProperties = new LinkedHashMap<>();
         beatProperties.put("order", Map.of("type", "integer"));
         beatProperties.put("type", Map.of(
@@ -673,8 +683,8 @@ public class AnimeMomentHookStoryPlanner {
                 "type", "string",
                 "enum", List.copyOf(ALLOWED_ROLES)
         ));
-        beatProperties.put("startSegmentId", Map.of("type", "integer"));
-        beatProperties.put("endSegmentId", Map.of("type", "integer"));
+        beatProperties.put("startSegmentId", segmentIdSchema);
+        beatProperties.put("endSegmentId", segmentIdSchema);
         beatProperties.put("summary", Map.of("type", "string"));
         beatProperties.put("editorialIntent", Map.of("type", "string"));
 
@@ -692,8 +702,8 @@ public class AnimeMomentHookStoryPlanner {
         ));
 
         Map<String, Object> properties = new LinkedHashMap<>();
-        properties.put("narrativeStartSegmentId", Map.of("type", "integer"));
-        properties.put("narrativeEndSegmentId", Map.of("type", "integer"));
+        properties.put("narrativeStartSegmentId", segmentIdSchema);
+        properties.put("narrativeEndSegmentId", segmentIdSchema);
         properties.put("storyArc", Map.of("type", "string"));
         properties.put("beats", Map.of(
                 "type", "array",

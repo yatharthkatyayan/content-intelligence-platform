@@ -108,19 +108,22 @@ public class AnimeMomentHookScriptWriter {
                 The supplied STORY COMPRESSION PLAN identifies:
 
                 SOURCE_ANCHOR
-                    Original anime moments whose dialogue, acting, reaction, attack,
-                    reveal, impact, reversal, explanation or payoff should normally
-                    be experienced with source audio.
+                    High-value anime story regions containing dialogue, acting,
+                    reaction, action, emotion, comedy, suspense, reveal, reversal,
+                    explanation or payoff. The Creative Director later chooses which
+                    exact subranges deserve original source audio.
 
                 COMPRESSIBLE_GAP
                     Chronological connective material where generated narration can
                     efficiently bridge time while moving anime remains on screen.
 
-                Write narration primarily FOR THE GAPS BETWEEN SOURCE ANCHORS.
+                Write narration primarily for connective material and lower-value
+                chronology around the important story regions.
 
-                Do not write narration that paraphrases, explains, or spoils a SOURCE_ANCHOR before the viewer hears it.
-                The later Creative Director should be able to play that anchor with
-                original audio and use your narration to bridge into or out of it.
+                Do not write narration that paraphrases, explains, or spoils a strong
+                source moment before the viewer experiences it. The later Creative
+                Director decides which exact subranges should play with original audio
+                and which parts are better compressed under narration.
 
                 A strong block can compress several seconds or a longer connective
                 stretch into one sentence when that preserves the causal story.
@@ -166,21 +169,25 @@ public class AnimeMomentHookScriptWriter {
 
                 This is extremely important.
 
-                If Zaraki says:
+                If a character directly announces an attack, weapon, technique,
+                revelation, or decision, do not narrate the same information back
+                to the viewer.
 
-                "Drink... Nozarashi."
+                Example source line:
 
-                DO NOT narrate:
-
-                "He says Drink, Nozarashi."
-
-                If characters say:
-
-                "His sword wasn't a constant-release type."
+                "This is my final technique."
 
                 DO NOT narrate:
 
-                "They realize his sword wasn't a constant-release type."
+                "He says this is his final technique."
+
+                Example source reaction:
+
+                "That attack should have been impossible."
+
+                DO NOT narrate:
+
+                "They realize the attack should have been impossible."
 
                 The viewer already heard it.
 
@@ -238,25 +245,23 @@ public class AnimeMomentHookScriptWriter {
                 When strategy wording conflicts with the selected transcript, prefer
                 the selected episode evidence.
 
-                Bad after showing Zaraki release Nozarashi and damage Hoffnung:
+                Bad after the source footage already shows a major attack landing:
 
-                "When he finally calls out his sword's name, he does the
-                impossible and shatters Gerard's indestructible weapon."
+                "The hero finally uses the attack and destroys the enemy's weapon."
 
-                The source footage already delivered that payoff.
-
-                Better:
-
-                "That should have ended the fight. Against Gerard, it only
-                made things worse."
+                The source footage already delivered that information.
 
                 Better:
 
-                "Breaking Hoffnung looked like the victory. It was actually
-                the trigger."
+                "That should have ended the fight. Instead, it changed the stakes."
 
-                These examples demonstrate the rule only. Do not copy them
-                automatically.
+                Better:
+
+                "What looked like the victory was actually the trigger for what
+                happened next."
+
+                These are structural examples only. Adapt them to the actual
+                episode evidence instead of copying them.
 
                 ============================================================
                 FORWARD-MOTION RULE
@@ -406,18 +411,16 @@ public class AnimeMomentHookScriptWriter {
 
                 Examples of useful anime-hook structures:
 
-                "Gerard had one weapon nobody was supposed to break."
+                "Everyone thought this was the moment the fight was over."
 
-                "Zaraki finally used the one thing everyone thought he
-                already had."
+                "The move they had been waiting for finally happened."
 
-                "This looked like the moment Gerard finally lost."
+                "This looked like a victory until the consequence appeared."
 
-                "Breaking this sword should have ended the fight."
+                "What happened next completely changed the meaning of the attack."
 
-                These are structural examples only.
-
-                Do not copy them automatically.
+                These are structural examples only. Adapt them to the actual
+                episode and never copy them automatically.
 
                 ============================================================
                 NARRATION QUANTITY

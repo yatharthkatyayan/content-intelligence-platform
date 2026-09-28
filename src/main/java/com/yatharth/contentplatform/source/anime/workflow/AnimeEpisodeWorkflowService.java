@@ -24,42 +24,129 @@ public class AnimeEpisodeWorkflowService {
     private final AnimeEpisodeWorkflowProperties properties;
     private final ObjectMapper objectMapper;
 
+    /**
+     * Stage 1 only: audio preprocessing followed by video preprocessing.
+     * When both are complete, the workflow becomes READY and waits for an
+     * explicit creative-stage start from the operator.
+     */
     @Transactional
-    public AnimeEpisodeWorkflowResponse start(Long sourceContentId) {
-        SourceContent sourceContent = sourceContentRepository
-                .findById(sourceContentId)
-                .orElseThrow(() -> new ResourceNotFoundException(
-                        "Source content not found with id: " + sourceContentId
-                ));
-
+    public AnimeEpisodeWorkflowResponse startPreprocessing(Long sourceContentId) {
+        SourceContent sourceContent = requiredSource(sourceContentId);
         validateLocalAnimeSource(sourceContent);
 
-        AnimeEpisodeWorkflow existing = workflowRepository
+        AnimeEpisodeWorkflow workflow = workflowRepository
                 .findBySourceContentId(sourceContentId)
                 .orElse(null);
 
-        if (existing != null) {
-            if (existing.getStatus() == AnimeEpisodeWorkflowStatus.FAILED) {
-                existing.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
-                existing.setRetryCount(0);
-                existing.setNextAttemptAt(null);
-                existing.setWorkerId(null);
-                existing.setErrorMessage(null);
-                existing.setCompletedAt(null);
-                existing = workflowRepository.save(existing);
-            }
-            return AnimeEpisodeWorkflowResponse.from(existing);
+        if (workflow == null) {
+            workflow = new AnimeEpisodeWorkflow();
+            workflow.setSourceContent(sourceContent);
+            workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
+            workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
+            workflow.setRetryCount(0);
+            return AnimeEpisodeWorkflowResponse.from(
+                    workflowRepository.saveAndFlush(workflow)
+            );
         }
 
-        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
-        workflow.setSourceContent(sourceContent);
-        workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
-        workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
-        workflow.setRetryCount(0);
+        // Preprocessing is already complete. Normalize the workflow to the
+        // explicit hand-off point instead of re-running expensive work.
+        if (workflow.getAudioCompletedAt() != null
+                && workflow.getVideoCompletedAt() != null) {
+            workflow.setStage(AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED);
+            workflow.setStatus(AnimeEpisodeWorkflowStatus.READY);
+            workflow.setRetryCount(0);
+            workflow.setNextAttemptAt(null);
+            workflow.setWorkerId(null);
+            workflow.setErrorMessage(null);
+            workflow.setCompletedAt(null);
+            return AnimeEpisodeWorkflowResponse.from(
+                    workflowRepository.saveAndFlush(workflow)
+            );
+        }
+
+        // Resume exactly where Stage 1 stopped. Do not reset successful audio.
+        if (workflow.getAudioCompletedAt() != null) {
+            workflow.setStage(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
+        } else {
+            workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
+        }
+
+        queueNow(workflow, true);
+        return AnimeEpisodeWorkflowResponse.from(
+                workflowRepository.saveAndFlush(workflow)
+        );
+    }
+
+    /**
+     * Stage 2 only: candidate discovery/planning and creative rendering.
+     */
+    @Transactional
+    public AnimeEpisodeWorkflowResponse startCreative(Long sourceContentId) {
+        SourceContent sourceContent = requiredSource(sourceContentId);
+        validateLocalAnimeSource(sourceContent);
+
+        AnimeEpisodeWorkflow workflow = workflowRepository
+                .findBySourceContentId(sourceContentId)
+                .orElseThrow(() -> new IllegalStateException(
+                        "Anime episode must be preprocessed before creative production"
+                ));
+
+        if (workflow.getAudioCompletedAt() == null
+                || workflow.getVideoCompletedAt() == null) {
+            throw new IllegalStateException(
+                    "Creative production requires completed audio and video preprocessing"
+            );
+        }
+
+        if (workflow.getStatus() == AnimeEpisodeWorkflowStatus.COMPLETED
+                || workflow.getStatus() == AnimeEpisodeWorkflowStatus.COMPLETED_WITH_FAILURES) {
+            return AnimeEpisodeWorkflowResponse.from(workflow);
+        }
+
+        // Every explicit creative start first reconciles the persisted candidate
+        // plans/jobs. This is cheap for healthy existing jobs, but it is important
+        // for FAILED/errored render requests because those must be freshly replanned
+        // instead of blindly resubmitting the same invalid payload.
+        workflow.setStage(AnimeEpisodeWorkflowStage.MOMENT_HOOK_PLANNING);
+
+        queueNow(workflow, true);
+        return AnimeEpisodeWorkflowResponse.from(
+                workflowRepository.saveAndFlush(workflow)
+        );
+    }
+
+    /**
+     * Pause automatic retry/polling. An already-running external operation is
+     * not forcibly killed; when it returns, advance/failure handling preserves
+     * PAUSED rather than scheduling another task.
+     */
+    @Transactional
+    public AnimeEpisodeWorkflowResponse pause(Long sourceContentId) {
+        AnimeEpisodeWorkflow workflow = workflowRepository
+                .findBySourceContentId(sourceContentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Anime episode workflow not found for source content: "
+                                + sourceContentId
+                ));
+
+        if (workflow.getStatus() == AnimeEpisodeWorkflowStatus.COMPLETED
+                || workflow.getStatus() == AnimeEpisodeWorkflowStatus.COMPLETED_WITH_FAILURES) {
+            return AnimeEpisodeWorkflowResponse.from(workflow);
+        }
+
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.PAUSED);
+        workflow.setNextAttemptAt(null);
+        workflow.setWorkerId(null);
 
         return AnimeEpisodeWorkflowResponse.from(
                 workflowRepository.saveAndFlush(workflow)
         );
+    }
+
+    @Transactional(readOnly = true)
+    public boolean isPaused(Long workflowId) {
+        return findRequired(workflowId).getStatus() == AnimeEpisodeWorkflowStatus.PAUSED;
     }
 
     @Transactional(readOnly = true)
@@ -121,11 +208,18 @@ public class AnimeEpisodeWorkflowService {
         }
 
         workflow.setStage(nextStage);
-        workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
         workflow.setRetryCount(0);
         workflow.setNextAttemptAt(null);
         workflow.setWorkerId(null);
         workflow.setErrorMessage(null);
+
+        if (nextStage == AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED) {
+            workflow.setStatus(AnimeEpisodeWorkflowStatus.READY);
+        } else if (workflow.getStatus() == AnimeEpisodeWorkflowStatus.PAUSED) {
+            workflow.setStatus(AnimeEpisodeWorkflowStatus.PAUSED);
+        } else {
+            workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
+        }
 
         workflowRepository.save(workflow);
     }
@@ -136,6 +230,14 @@ public class AnimeEpisodeWorkflowService {
             long delaySeconds
     ) {
         AnimeEpisodeWorkflow workflow = findRequired(workflowId);
+
+        if (workflow.getStatus() == AnimeEpisodeWorkflowStatus.PAUSED) {
+            workflow.setNextAttemptAt(null);
+            workflow.setWorkerId(null);
+            workflowRepository.save(workflow);
+            return;
+        }
+
         workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
         workflow.setWorkerId(null);
         workflow.setErrorMessage(null);
@@ -222,6 +324,16 @@ public class AnimeEpisodeWorkflowService {
     ) {
         AnimeEpisodeWorkflow workflow = findRequired(workflowId);
 
+        // The user explicitly paused the pipeline while an operation was in flight.
+        // Persist the error for visibility but do not schedule another attempt.
+        if (workflow.getStatus() == AnimeEpisodeWorkflowStatus.PAUSED) {
+            workflow.setNextAttemptAt(null);
+            workflow.setWorkerId(null);
+            workflow.setErrorMessage(errorMessage);
+            workflowRepository.save(workflow);
+            return;
+        }
+
         int currentRetry = workflow.getRetryCount() == null
                 ? 0
                 : workflow.getRetryCount();
@@ -250,6 +362,28 @@ public class AnimeEpisodeWorkflowService {
         workflow.setErrorMessage(errorMessage);
         workflow.setCompletedAt(null);
         workflowRepository.save(workflow);
+    }
+
+    private void queueNow(
+            AnimeEpisodeWorkflow workflow,
+            boolean clearCompletedAt
+    ) {
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
+        workflow.setRetryCount(0);
+        workflow.setNextAttemptAt(null);
+        workflow.setWorkerId(null);
+        workflow.setErrorMessage(null);
+        if (clearCompletedAt) {
+            workflow.setCompletedAt(null);
+        }
+    }
+
+    private SourceContent requiredSource(Long sourceContentId) {
+        return sourceContentRepository
+                .findById(sourceContentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Source content not found with id: " + sourceContentId
+                ));
     }
 
     private AnimeEpisodeWorkflow findRequired(Long workflowId) {

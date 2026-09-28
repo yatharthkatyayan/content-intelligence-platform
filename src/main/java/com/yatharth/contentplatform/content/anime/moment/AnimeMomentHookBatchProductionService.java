@@ -87,7 +87,19 @@ public class AnimeMomentHookBatchProductionService {
                                 candidateKey
                         );
 
-                if (existingJob != null) {
+                boolean needsFreshPlan = existingJob != null
+                        && existingJob.getStatus() != com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus.COMPLETED
+                        && existingJob.getErrorMessage() != null
+                        && !existingJob.getErrorMessage().isBlank();
+
+                if (existingJob != null && !needsFreshPlan) {
+                    if (existingJob.getStatus()
+                            == com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus.PAUSED) {
+                        existingJob = mediaProcessingJobService.resumeCreativeJobIfPaused(
+                                existingJob.getId()
+                        );
+                    }
+
                     queuedOrExisting++;
 
                     String existingOutputName = null;
@@ -132,13 +144,20 @@ public class AnimeMomentHookBatchProductionService {
                                 plan.renderRequest()
                         );
 
-                MediaProcessingJob mediaJob =
-                        mediaProcessingJobService.enqueueCreative(
-                                sourceContentId,
-                                candidateKey,
-                                candidateIndex,
-                                renderRequest
-                        );
+                MediaProcessingJob mediaJob;
+                if (existingJob != null) {
+                    mediaJob = mediaProcessingJobService.replaceCreativeRequestAndRequeue(
+                            existingJob.getId(),
+                            renderRequest
+                    );
+                } else {
+                    mediaJob = mediaProcessingJobService.enqueueCreative(
+                            sourceContentId,
+                            candidateKey,
+                            candidateIndex,
+                            renderRequest
+                    );
+                }
 
                 queuedOrExisting++;
 
