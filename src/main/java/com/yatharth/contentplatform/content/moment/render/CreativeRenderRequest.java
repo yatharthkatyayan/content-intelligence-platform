@@ -12,9 +12,9 @@ public record CreativeRenderRequest(
         String videoFramingPolicy,
         String outputFrameRate,
         Double narrationPlaybackRate,
-        List<SourceDialogueWord> sourceDialogueWords
+        List<SourceDialogueWord> sourceDialogueWords,
+        List<VideoShotEdit> videoShotEdits
 ) {
-
     public CreativeRenderRequest(
             String sourceUrl,
             List<CreativeScene> scenes,
@@ -22,72 +22,33 @@ public record CreativeRenderRequest(
             String imageFramingPolicy,
             String videoFramingPolicy,
             String outputFrameRate,
-            Double narrationPlaybackRate
+            Double narrationPlaybackRate,
+            List<SourceDialogueWord> sourceDialogueWords
     ) {
-        this(
-                sourceUrl,
-                scenes,
-                outputName,
-                imageFramingPolicy,
-                videoFramingPolicy,
-                outputFrameRate,
-                narrationPlaybackRate,
-                null
-        );
+        this(sourceUrl, scenes, outputName, imageFramingPolicy, videoFramingPolicy,
+                outputFrameRate, narrationPlaybackRate, sourceDialogueWords, null);
     }
 
-    public CreativeRenderRequest(
-            String sourceUrl,
-            List<CreativeScene> scenes,
-            String outputName,
-            String imageFramingPolicy,
-            String videoFramingPolicy,
-            String outputFrameRate
-    ) {
-        this(
-                sourceUrl,
-                scenes,
-                outputName,
-                imageFramingPolicy,
-                videoFramingPolicy,
-                outputFrameRate,
-                1.0,
-                null
-        );
+    public CreativeRenderRequest(String sourceUrl, List<CreativeScene> scenes, String outputName,
+                                 String imageFramingPolicy, String videoFramingPolicy,
+                                 String outputFrameRate, Double narrationPlaybackRate) {
+        this(sourceUrl, scenes, outputName, imageFramingPolicy, videoFramingPolicy,
+                outputFrameRate, narrationPlaybackRate, null, null);
     }
 
-    public CreativeRenderRequest(
-            String sourceUrl,
-            List<CreativeScene> scenes,
-            String outputName
-    ) {
-        this(
-                sourceUrl,
-                scenes,
-                outputName,
-                "FIT_BLUR",
-                "FIT_BLUR",
-                "30",
-                1.0,
-                null
-        );
+    public CreativeRenderRequest(String sourceUrl, List<CreativeScene> scenes, String outputName,
+                                 String imageFramingPolicy, String videoFramingPolicy,
+                                 String outputFrameRate) {
+        this(sourceUrl, scenes, outputName, imageFramingPolicy, videoFramingPolicy,
+                outputFrameRate, 1.0, null, null);
     }
 
-    public CreativeRenderRequest(
-            String sourceUrl,
-            List<CreativeScene> scenes,
-            String outputName,
-            String imageFramingPolicy
-    ) {
-        this(
-                sourceUrl,
-                scenes,
-                outputName,
-                imageFramingPolicy,
-                "FIT_BLUR",
-                "30",
-                1.0,
-                null
-        );
+    public CreativeRenderRequest(String sourceUrl, List<CreativeScene> scenes, String outputName) {
+        this(sourceUrl, scenes, outputName, "FIT_BLUR", "FIT_BLUR", "30", 1.0, null, null);
+    }
+
+    public CreativeRenderRequest(String sourceUrl, List<CreativeScene> scenes, String outputName,
+                                 String imageFramingPolicy) {
+        this(sourceUrl, scenes, outputName, imageFramingPolicy, "FIT_BLUR", "30", 1.0, null, null);
     }
 }

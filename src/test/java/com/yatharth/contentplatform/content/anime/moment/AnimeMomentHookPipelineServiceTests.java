@@ -1,6 +1,8 @@
 package com.yatharth.contentplatform.content.anime.moment;
 
 import com.yatharth.contentplatform.content.moment.CandidateMoment;
+import com.yatharth.contentplatform.content.anime.moment.story.AnimeMomentHookStoryBeat;
+import com.yatharth.contentplatform.content.anime.moment.story.AnimeMomentHookStoryPlan;
 import com.yatharth.contentplatform.content.moment.creative.CreativePlan;
 import com.yatharth.contentplatform.content.moment.creative.CreativeScene;
 import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
@@ -18,7 +20,7 @@ class AnimeMomentHookPipelineServiceTests {
     @Test
     void selectedCandidateFullWindowIsPropagatedRegardlessOfStrategyFocus() {
         AnimeMomentHookPipelineService service = new AnimeMomentHookPipelineService(
-                null, null, null, null, null, null, null, null, null
+                null, null, null, null, null, null, null, null, null, null, null
         );
 
         CandidateMoment selectedCandidate = new CandidateMoment(
@@ -45,6 +47,60 @@ class AnimeMomentHookPipelineServiceTests {
         assertThat(selected)
                 .extracting(SourceSegment::getId)
                 .containsExactly(2209L, 2210L, 2211L, 2212L);
+    }
+
+    @Test
+    void storyCompressionRangeIncludesAllTranscriptSegmentsBetweenPlannedBoundaries() {
+        AnimeMomentHookPipelineService service = service();
+
+        List<SourceSegment> episode = List.of(
+                segment(2207L, 0),
+                segment(2208L, 1),
+                segment(2209L, 2),
+                segment(2210L, 3),
+                segment(2211L, 4),
+                segment(2212L, 5),
+                segment(2213L, 6)
+        );
+
+        AnimeMomentHookStoryPlan storyPlan = new AnimeMomentHookStoryPlan(
+                2208L,
+                2212L,
+                "setup through payoff",
+                List.of(
+                        new AnimeMomentHookStoryBeat(
+                                0,
+                                "SOURCE_ANCHOR",
+                                "SETUP",
+                                2208L,
+                                2209L,
+                                "weapon-name setup",
+                                "preserve original dialogue"
+                        ),
+                        new AnimeMomentHookStoryBeat(
+                                1,
+                                "COMPRESSIBLE_GAP",
+                                "CONNECTIVE",
+                                2210L,
+                                2210L,
+                                "movement into the clash",
+                                "compress with narration"
+                        ),
+                        new AnimeMomentHookStoryBeat(
+                                2,
+                                "SOURCE_ANCHOR",
+                                "PAYOFF",
+                                2211L,
+                                2212L,
+                                "impact and explanation",
+                                "preserve source audio"
+                        )
+                )
+        );
+
+        assertThat(service.selectStoryRangeSegments(episode, storyPlan))
+                .extracting(SourceSegment::getId)
+                .containsExactly(2208L, 2209L, 2210L, 2211L, 2212L);
     }
 
 
@@ -97,6 +153,56 @@ class AnimeMomentHookPipelineServiceTests {
                         org.assertj.core.groups.Tuple.tuple(1, "two"),
                         org.assertj.core.groups.Tuple.tuple(2, "three")
                 );
+    }
+
+    @Test
+    void fuzzyDeduplicatesOverlappingWhisperChunksAndKeepsHigherConfidenceWord() {
+        AnimeMomentHookPipelineService service = service();
+
+        var first = new com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptSnapshot(
+                85L, "source", "config", 1350.0, 1410.0, 1, "en", "WHISPER_X", "distil-large-v3", "",
+                List.of(
+                        new SourceDialogueWord(0, "to", 1398.757, 1398.917, 0.906),
+                        new SourceDialogueWord(1, "feel", 1398.957, 1399.177, 0.660),
+                        new SourceDialogueWord(2, "despair", 1399.206, 1399.807, 0.880)
+                )
+        );
+
+        var second = new com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptSnapshot(
+                85L, "source", "config", 1404.0, 1464.0, 1, "en", "WHISPER_X", "distil-large-v3", "",
+                List.of(
+                        new SourceDialogueWord(0, "to", 1398.798, 1398.918, 0.718),
+                        new SourceDialogueWord(1, "I", 1398.946, 1398.966, 0.001),
+                        new SourceDialogueWord(2, "feel", 1398.978, 1399.178, 0.457),
+                        new SourceDialogueWord(3, "despair", 1399.218, 1399.838, 0.553)
+                )
+        );
+
+        List<SourceDialogueWord> merged =
+                service.mergeTranscriptWords(
+                        List.of(first, second)
+                );
+
+        assertThat(merged)
+                .extracting(SourceDialogueWord::text)
+                .containsExactly(
+                        "to",
+                        "feel",
+                        "despair"
+                );
+
+        assertThat(merged.get(0).confidence())
+                .isEqualTo(0.906);
+
+        assertThat(merged.get(1).confidence())
+                .isEqualTo(0.660);
+
+        assertThat(merged.get(2).confidence())
+                .isEqualTo(0.880);
+
+        assertThat(merged)
+                .extracting(SourceDialogueWord::wordIndex)
+                .containsExactly(0, 1, 2);
     }
 
     @Test
@@ -161,7 +267,7 @@ class AnimeMomentHookPipelineServiceTests {
                 "local-media:///episode.mkv",
                 List.of(
                         scene(0, "PLAY_SOURCE", 100, 0.0, 100.0),
-                        scene(1, "PLAY_SOURCE", 80, 100.0, 180.0)
+                        scene(1, "PLAY_SOURCE", 81, 100.0, 181.0)
                 ),
                 "content-85-moment-hook-v3.mp4",
                 "FIT_BLUR",
@@ -173,7 +279,7 @@ class AnimeMomentHookPipelineServiceTests {
         assertThatThrownBy(
                 () -> service.buildExecutableCreativePlan(request)
         ).hasMessageContaining(
-                "exceeds 175 seconds after normalization"
+                "exceeds 180 seconds after normalization"
         );
     }
 
@@ -198,7 +304,7 @@ class AnimeMomentHookPipelineServiceTests {
 
     private AnimeMomentHookPipelineService service() {
         return new AnimeMomentHookPipelineService(
-                null, null, null, null, null, null, null, null, null
+                null, null, null, null, null, null, null, null, null, null, null
         );
     }
 
@@ -243,4 +349,20 @@ class AnimeMomentHookPipelineServiceTests {
         segment.setText("segment " + id);
         return segment;
     }
+
+    @org.junit.jupiter.api.Test
+    void cleanDialogueWordsRepairsStoryGroundedProperNouns() {
+        var service = org.mockito.Mockito.mock(AnimeMomentHookPipelineService.class, org.mockito.Mockito.CALLS_REAL_METHODS);
+        var word = new com.yatharth.contentplatform.content.moment.render.SourceDialogueWord(0, "Nosorashi!", 1.0, 1.5, 0.78);
+        var segment = new com.yatharth.contentplatform.source.entity.SourceSegment();
+        segment.setText("Drink Nozarashi. Kenpachi faces Hoffnung.");
+        var strategy = new com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategy(
+                "MOMENT_HOOK", 0, java.util.List.of(), "Kenpachi releases Nozarashi", "Hook", java.util.List.of(),
+                "Angle", "Question", "HYPE", "POWER_IMPLICATION", "Significance", "Close");
+        var script = new com.yatharth.contentplatform.content.anime.moment.script.AnimeMomentHookScript(
+                "Nozarashi", "Hook", java.util.List.of("Kenpachi releases Nozarashi"), "Close", 5);
+        var cleaned = service.cleanDialogueWords(java.util.List.of(word), java.util.List.of(segment), strategy, script);
+        org.junit.jupiter.api.Assertions.assertEquals("Nozarashi!", cleaned.get(0).text());
+    }
+
 }

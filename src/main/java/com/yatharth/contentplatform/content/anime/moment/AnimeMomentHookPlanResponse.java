@@ -1,6 +1,7 @@
 package com.yatharth.contentplatform.content.anime.moment;
 
 import com.yatharth.contentplatform.content.anime.moment.script.AnimeMomentHookScript;
+import com.yatharth.contentplatform.content.anime.moment.story.AnimeMomentHookStoryPlan;
 import com.yatharth.contentplatform.content.moment.CandidateMoment;
 import com.yatharth.contentplatform.content.moment.creative.CreativePlan;
 import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
@@ -15,6 +16,8 @@ public record AnimeMomentHookPlanResponse(
         CandidateMoment selectedCandidate,
 
         MomentStoryStrategy strategy,
+
+        AnimeMomentHookStoryPlan storyPlan,
 
         AnimeMomentHookScript script,
 

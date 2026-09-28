@@ -58,6 +58,37 @@ public class LocalAnimeMediaClient {
         );
     }
 
+    public ShotAnalysis shotAnalysis(
+            String relativePath,
+            List<ShotAnalysisSceneRequest> scenes
+    ) {
+        return post(
+                "/api/v1/media/local-episode/shot-analysis",
+                new ShotAnalysisRequest(relativePath, scenes),
+                ShotAnalysis.class,
+                REQUEST_TIMEOUT
+        );
+    }
+
+    public VisualContext visualContext(
+            String relativePath,
+            double startTimeSeconds,
+            double endTimeSeconds,
+            int maxSamples
+    ) {
+        return post(
+                "/api/v1/media/local-episode/visual-context",
+                new VisualContextRequest(
+                        relativePath,
+                        startTimeSeconds,
+                        endTimeSeconds,
+                        maxSamples
+                ),
+                VisualContext.class,
+                REQUEST_TIMEOUT
+        );
+    }
+
     public DubTranscript dubTranscriptWindow(
             String relativePath,
             Integer audioStreamIndex,
@@ -147,6 +178,27 @@ public class LocalAnimeMediaClient {
     public record TranscriptRequest(String relativePath, Integer subtitleStreamIndex) {
     }
 
+    public record ShotAnalysisRequest(
+            String relativePath,
+            List<ShotAnalysisSceneRequest> scenes
+    ) {
+    }
+
+    public record ShotAnalysisSceneRequest(
+            int sceneOrder,
+            double startTimeSeconds,
+            double endTimeSeconds
+    ) {
+    }
+
+    public record VisualContextRequest(
+            String relativePath,
+            double startTimeSeconds,
+            double endTimeSeconds,
+            int maxSamples
+    ) {
+    }
+
     public record DubTranscriptWindowRequest(
             String relativePath,
             Integer audioStreamIndex,
@@ -205,6 +257,39 @@ public class LocalAnimeMediaClient {
             String model,
             String text,
             List<AlignedWord> words
+    ) {
+    }
+
+    public record ShotAnalysis(
+            String relativePath,
+            List<ShotEdit> edits
+    ) {
+    }
+
+    public record VisualContext(
+            String relativePath,
+            List<VisualSample> samples
+    ) {
+    }
+
+    public record VisualSample(
+            double shotStartTimeSeconds,
+            double shotEndTimeSeconds,
+            double sampleTimeSeconds,
+            String mimeType,
+            String base64Data
+    ) {
+    }
+
+    public record ShotEdit(
+            int sceneOrder,
+            double startTimeSeconds,
+            double endTimeSeconds,
+            String framing,
+            String motion,
+            Integer faceCount,
+            Double focusX,
+            Double confidence
     ) {
     }
 

@@ -1,7 +1,10 @@
 package com.yatharth.contentplatform.content.anime.moment;
 
+import com.yatharth.contentplatform.ai.AiImageInput;
 import com.yatharth.contentplatform.content.anime.moment.script.AnimeMomentHookScript;
 import com.yatharth.contentplatform.content.anime.moment.script.AnimeMomentHookScriptWriter;
+import com.yatharth.contentplatform.content.anime.moment.story.AnimeMomentHookStoryPlan;
+import com.yatharth.contentplatform.content.anime.moment.story.AnimeMomentHookStoryPlanner;
 import com.yatharth.contentplatform.content.anime.moment.creative.AnimeMomentHookCreativeDirector;
 import com.yatharth.contentplatform.content.moment.CandidateMoment;
 import com.yatharth.contentplatform.content.moment.CandidateMomentFinder;
@@ -12,6 +15,8 @@ import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
 import com.yatharth.contentplatform.content.moment.render.AnimeCreativePlanNormalizer;
 import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequestFactory;
 import com.yatharth.contentplatform.content.moment.render.SourceDialogueWord;
+import com.yatharth.contentplatform.content.moment.render.VideoShotEdit;
+import com.yatharth.contentplatform.source.anime.LocalAnimeMediaClient;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategist;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategy;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
@@ -24,17 +29,25 @@ import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import com.yatharth.contentplatform.source.segmentation.SourceSegmentationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Comparator;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Locale;
 import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AnimeMomentHookPipelineService {
+
+    private static final double MOMENT_HOOK_NARRATION_PLAYBACK_RATE = 1.0;
+
+    private static final double TRANSCRIPT_DUPLICATE_SCAN_BACK_SECONDS = 0.75;
+    private static final double TRANSCRIPT_DUPLICATE_START_TOLERANCE_SECONDS = 0.20;
+    private static final double TRANSCRIPT_DUPLICATE_END_TOLERANCE_SECONDS = 0.25;
+    private static final double MIN_SOURCE_DIALOGUE_CONFIDENCE = 0.10;
 
     private final SourceContentRepository sourceContentRepository;
 
@@ -47,9 +60,11 @@ public class AnimeMomentHookPipelineService {
      *
      * The current strategy output is already anime-aware and substantially
      * improved. We will extract it into an anime-only strategist after the
-     * Moment Hook V2 render is validated.
+     * story-compression Moment Hook render is validated.
      */
     private final MomentStoryStrategist momentStoryStrategist;
+
+    private final AnimeMomentHookStoryPlanner animeMomentHookStoryPlanner;
 
     private final AnimeMomentHookScriptWriter animeMomentHookScriptWriter;
 
@@ -60,6 +75,8 @@ public class AnimeMomentHookPipelineService {
     private final AnimeCreativePlanNormalizer animeCreativePlanNormalizer;
 
     private final AnimeDubTranscriptCacheService animeDubTranscriptCacheService;
+
+    private final LocalAnimeMediaClient localAnimeMediaClient;
 
     public AnimeMomentHookPlanResponse createPlan(
             Long sourceContentId
@@ -118,14 +135,30 @@ public class AnimeMomentHookPipelineService {
                         strategy
                 );
 
-        // The creative stages receive the complete winning candidate. Strategy
-        // IDs express story focus; they must not erase action/reaction footage.
+        /*
+         * The selected candidate is the nucleus of the Moment Hook, not the
+         * final edit boundary. Story compression first discovers the complete
+         * chronological mini-story around that candidate. The creative stages
+         * then receive every transcript segment inside that range so source
+         * audio anchors and the connective gaps between them are both visible.
+         */
+        AnimeMomentHookStoryPlan storyPlan =
+                animeMomentHookStoryPlanner.plan(
+                        sourceContent,
+                        episodeSegments,
+                        selectedCandidate,
+                        strategy
+                );
+
         List<SourceSegment> selectedSegments =
-                selectCandidateSegments(episodeSegments, selectedCandidate);
+                selectStoryRangeSegments(
+                        episodeSegments,
+                        storyPlan
+                );
 
         if (selectedSegments.isEmpty()) {
             throw new IllegalStateException(
-                    "Anime strategy selected no usable source segments"
+                    "Anime story-compression plan selected no usable source segments"
             );
         }
 
@@ -134,7 +167,14 @@ public class AnimeMomentHookPipelineService {
                         sourceContent,
                         episodeSegments,
                         selectedSegments,
-                        strategy
+                        strategy,
+                        storyPlan
+                );
+
+        List<AiImageInput> visualContextImages =
+                loadVisualContextImages(
+                        sourceContent,
+                        selectedSegments
                 );
 
         CreativePlan creativePlan =
@@ -142,7 +182,9 @@ public class AnimeMomentHookPipelineService {
                         sourceContent,
                         selectedSegments,
                         strategy,
-                        animeScript
+                        animeScript,
+                        storyPlan,
+                        visualContextImages
                 );
 
         CreativeRenderRequest baseRenderRequest =
@@ -158,7 +200,12 @@ public class AnimeMomentHookPipelineService {
                 );
 
         List<SourceDialogueWord> absoluteDubWords =
-                mergeTranscriptWords(dubTranscriptWindows);
+                cleanDialogueWords(
+                        mergeTranscriptWords(dubTranscriptWindows),
+                        selectedSegments,
+                        strategy,
+                        animeScript
+                );
 
         List<CreativeScene> refinedScenes =
                 animeCreativePlanNormalizer.normalize(
@@ -183,10 +230,25 @@ public class AnimeMomentHookPipelineService {
                         )
                 );
 
-        CreativeRenderRequest animeRenderRequest =
+        CreativeRenderRequest shotAwareRenderRequest =
+                withVideoShotEdits(
+                        captionReadyRenderRequest,
+                        analyzeVideoShots(
+                                sourceContent,
+                                refinedScenes
+                        )
+                );
+
+        CreativeRenderRequest namedRenderRequest =
                 withAnimeMomentHookOutputName(
                         sourceContentId,
-                        captionReadyRenderRequest
+                        shotAwareRenderRequest
+                );
+
+        CreativeRenderRequest animeRenderRequest =
+                withNarrationPlaybackRate(
+                        namedRenderRequest,
+                        MOMENT_HOOK_NARRATION_PLAYBACK_RATE
                 );
 
         /*
@@ -205,6 +267,7 @@ public class AnimeMomentHookPipelineService {
                 candidateResult.candidates(),
                 selectedCandidate,
                 strategy,
+                storyPlan,
                 animeScript,
                 executableCreativePlan,
                 animeRenderRequest
@@ -405,6 +468,60 @@ public class AnimeMomentHookPipelineService {
                 .toList();
     }
 
+    List<SourceSegment> selectStoryRangeSegments(
+            List<SourceSegment> episodeSegments,
+            AnimeMomentHookStoryPlan storyPlan
+    ) {
+        if (episodeSegments == null
+                || episodeSegments.isEmpty()) {
+            return List.of();
+        }
+
+        if (storyPlan == null
+                || storyPlan.narrativeStartSegmentId() == null
+                || storyPlan.narrativeEndSegmentId() == null) {
+            throw new IllegalArgumentException(
+                    "Anime story-compression range is required"
+            );
+        }
+
+        SourceSegment start = episodeSegments.stream()
+                .filter(segment ->
+                        storyPlan.narrativeStartSegmentId()
+                                .equals(segment.getId()))
+                .findFirst()
+                .orElseThrow(() ->
+                        new IllegalStateException(
+                                "Anime story start segment was not found"
+                        ));
+
+        SourceSegment end = episodeSegments.stream()
+                .filter(segment ->
+                        storyPlan.narrativeEndSegmentId()
+                                .equals(segment.getId()))
+                .findFirst()
+                .orElseThrow(() ->
+                        new IllegalStateException(
+                                "Anime story end segment was not found"
+                        ));
+
+        int startIndex = start.getSegmentIndex();
+        int endIndex = end.getSegmentIndex();
+
+        if (startIndex > endIndex) {
+            throw new IllegalStateException(
+                    "Anime story-compression range is not chronological"
+            );
+        }
+
+        return episodeSegments.stream()
+                .filter(segment ->
+                        segment.getSegmentIndex() >= startIndex
+                                && segment.getSegmentIndex() <= endIndex)
+                .sorted(Comparator.comparing(SourceSegment::getSegmentIndex))
+                .toList();
+    }
+
     private CandidateMoment resolveSelectedCandidate(
             List<CandidateMoment> candidates,
             MomentStoryStrategy strategy
@@ -459,12 +576,30 @@ public class AnimeMomentHookPipelineService {
                 request.scenes(),
                 "content-"
                         + sourceContentId
-                        + "-moment-hook-v3-1.mp4",
+                        + "-moment-hook-v4-1-story-compression.mp4",
                 request.imageFramingPolicy(),
                 request.videoFramingPolicy(),
                 request.outputFrameRate(),
                 request.narrationPlaybackRate(),
-                request.sourceDialogueWords()
+                request.sourceDialogueWords(),
+                request.videoShotEdits()
+        );
+    }
+
+    private CreativeRenderRequest withNarrationPlaybackRate(
+            CreativeRenderRequest request,
+            double narrationPlaybackRate
+    ) {
+        return new CreativeRenderRequest(
+                request.sourceUrl(),
+                request.scenes(),
+                request.outputName(),
+                request.imageFramingPolicy(),
+                request.videoFramingPolicy(),
+                request.outputFrameRate(),
+                narrationPlaybackRate,
+                request.sourceDialogueWords(),
+                request.videoShotEdits()
         );
     }
 
@@ -480,7 +615,8 @@ public class AnimeMomentHookPipelineService {
                 request.videoFramingPolicy(),
                 request.outputFrameRate(),
                 request.narrationPlaybackRate(),
-                request.sourceDialogueWords()
+                request.sourceDialogueWords(),
+                request.videoShotEdits()
         );
     }
 
@@ -496,8 +632,287 @@ public class AnimeMomentHookPipelineService {
                 request.videoFramingPolicy(),
                 request.outputFrameRate(),
                 request.narrationPlaybackRate(),
-                words
+                words,
+                request.videoShotEdits()
         );
+    }
+
+    private CreativeRenderRequest withVideoShotEdits(
+            CreativeRenderRequest request,
+            List<VideoShotEdit> edits
+    ) {
+        return new CreativeRenderRequest(
+                request.sourceUrl(),
+                request.scenes(),
+                request.outputName(),
+                request.imageFramingPolicy(),
+                request.videoFramingPolicy(),
+                request.outputFrameRate(),
+                request.narrationPlaybackRate(),
+                request.sourceDialogueWords(),
+                edits
+        );
+    }
+
+    private List<AiImageInput> loadVisualContextImages(
+            SourceContent sourceContent,
+            List<SourceSegment> selectedSegments
+    ) {
+        if (sourceContent == null
+                || selectedSegments == null
+                || selectedSegments.isEmpty()) {
+            return List.of();
+        }
+
+        double startTimeSeconds =
+                selectedSegments.stream()
+                        .filter(segment -> segment != null
+                                && segment.getStartTimeSeconds() != null)
+                        .mapToDouble(SourceSegment::getStartTimeSeconds)
+                        .min()
+                        .orElse(Double.NaN);
+
+        double endTimeSeconds =
+                selectedSegments.stream()
+                        .filter(segment -> segment != null
+                                && segment.getEndTimeSeconds() != null)
+                        .mapToDouble(SourceSegment::getEndTimeSeconds)
+                        .max()
+                        .orElse(Double.NaN);
+
+        if (!Double.isFinite(startTimeSeconds)
+                || !Double.isFinite(endTimeSeconds)
+                || endTimeSeconds <= startTimeSeconds) {
+            return List.of();
+        }
+
+        try {
+            LocalAnimeMediaClient.VisualContext visualContext =
+                    localAnimeMediaClient.visualContext(
+                            localMediaRelativePath(sourceContent.getUrl()),
+                            startTimeSeconds,
+                            endTimeSeconds,
+                            visualContextSampleCount(
+                                    startTimeSeconds,
+                                    endTimeSeconds
+                            )
+                    );
+
+            if (visualContext == null
+                    || visualContext.samples() == null
+                    || visualContext.samples().isEmpty()) {
+                return List.of();
+            }
+
+            List<AiImageInput> images =
+                    visualContext.samples().stream()
+                            .filter(sample -> sample != null
+                                    && sample.base64Data() != null
+                                    && !sample.base64Data().isBlank())
+                            .map(sample -> new AiImageInput(
+                                    "ANIME FRAME sample="
+                                            + String.format(
+                                            Locale.ROOT,
+                                            "%.3fs",
+                                            sample.sampleTimeSeconds()
+                                    )
+                                            + " | source shot="
+                                            + String.format(
+                                            Locale.ROOT,
+                                            "%.3f-%.3fs",
+                                            sample.shotStartTimeSeconds(),
+                                            sample.shotEndTimeSeconds()
+                                    ),
+                                    sample.mimeType() == null
+                                            || sample.mimeType().isBlank()
+                                            ? "image/jpeg"
+                                            : sample.mimeType(),
+                                    sample.base64Data()
+                            ))
+                            .toList();
+
+            log.info(
+                    "[ANIME-VISUAL-CONTEXT] Loaded {} representative frames for candidate range {}..{}",
+                    images.size(),
+                    startTimeSeconds,
+                    endTimeSeconds
+            );
+
+            return images;
+
+        } catch (RuntimeException exception) {
+            /*
+             * Visual context improves creative selection but is not required
+             * for a renderable plan. Fall back to transcript/timestamp planning
+             * rather than failing the whole Moment Hook pipeline.
+             */
+            log.warn(
+                    "[ANIME-VISUAL-CONTEXT] Visual sampling unavailable; continuing with transcript-only creative planning",
+                    exception
+            );
+            return List.of();
+        }
+    }
+
+    private List<VideoShotEdit> analyzeVideoShots(
+            SourceContent sourceContent,
+            List<CreativeScene> scenes
+    ) {
+        if (sourceContent == null || scenes == null || scenes.isEmpty()) {
+            return List.of();
+        }
+        String relativePath = localMediaRelativePath(sourceContent.getUrl());
+        List<LocalAnimeMediaClient.ShotAnalysisSceneRequest> requests = scenes.stream()
+                .filter(scene -> scene != null
+                        && ("PLAY_SOURCE".equals(scene.type())
+                        || "NARRATION_OVER_SOURCE".equals(scene.type())))
+                .filter(scene -> scene.sourceStartTimeSeconds() != null
+                        && scene.sourceEndTimeSeconds() != null
+                        && scene.sourceEndTimeSeconds() - scene.sourceStartTimeSeconds() >= 2.0)
+                .map(scene -> new LocalAnimeMediaClient.ShotAnalysisSceneRequest(
+                        scene.order(),
+                        scene.sourceStartTimeSeconds(),
+                        scene.sourceEndTimeSeconds()
+                ))
+                .toList();
+        if (requests.isEmpty()) {
+            return List.of();
+        }
+        try {
+            LocalAnimeMediaClient.ShotAnalysis analysis =
+                    localAnimeMediaClient.shotAnalysis(relativePath, requests);
+            if (analysis == null || analysis.edits() == null) {
+                return List.of();
+            }
+            return analysis.edits().stream()
+                    .map(edit -> new VideoShotEdit(
+                            edit.sceneOrder(), edit.startTimeSeconds(), edit.endTimeSeconds(),
+                            edit.framing(), edit.motion(), edit.faceCount(), edit.focusX(), edit.confidence()
+                    ))
+                    .toList();
+        } catch (RuntimeException exception) {
+            log.warn("[ANIME-SHOT] Visual analysis unavailable; retaining PORTRAIT_CENTER fallback", exception);
+            return List.of();
+        }
+    }
+
+    private int visualContextSampleCount(
+            double startTimeSeconds,
+            double endTimeSeconds
+    ) {
+        double durationSeconds = Math.max(
+                0.0,
+                endTimeSeconds - startTimeSeconds
+        );
+
+        int durationAwareSamples =
+                (int) Math.ceil(durationSeconds / 12.0);
+
+        return Math.max(
+                18,
+                Math.min(36, durationAwareSamples)
+        );
+    }
+
+    private String localMediaRelativePath(String sourceUrl) {
+        if (sourceUrl == null || !sourceUrl.toLowerCase(Locale.ROOT).startsWith("local-media:///")) {
+            throw new IllegalStateException("Anime shot analysis requires local-media:/// source URL");
+        }
+        return java.net.URLDecoder.decode(
+                sourceUrl.substring("local-media:///".length()),
+                java.nio.charset.StandardCharsets.UTF_8
+        );
+    }
+
+    List<SourceDialogueWord> cleanDialogueWords(
+            List<SourceDialogueWord> words,
+            List<SourceSegment> selectedSegments,
+            MomentStoryStrategy strategy,
+            AnimeMomentHookScript script
+    ) {
+        if (words == null || words.isEmpty()) {
+            return List.of();
+        }
+        Set<String> canonical = new java.util.LinkedHashSet<>();
+        java.util.Map<String, String> canonicalByLower = new java.util.LinkedHashMap<>();
+        java.util.function.Consumer<String> collect = text -> {
+            if (text == null) return;
+            java.util.regex.Matcher matcher = java.util.regex.Pattern
+                    .compile("\\b[\\p{L}][\\p{L}'’-]{3,}\\b")
+                    .matcher(text);
+            while (matcher.find()) {
+                String token = matcher.group();
+                if (Character.isUpperCase(token.codePointAt(0))) {
+                    canonical.add(token);
+                    canonicalByLower.putIfAbsent(token.toLowerCase(Locale.ROOT), token);
+                }
+            }
+        };
+        if (selectedSegments != null) selectedSegments.forEach(segment -> collect.accept(segment.getText()));
+        if (strategy != null) {
+            collect.accept(strategy.coreFact()); collect.accept(strategy.hook()); collect.accept(strategy.creativeAngle());
+            if (strategy.storyBeats() != null) strategy.storyBeats().forEach(collect);
+        }
+        if (script != null) {
+            collect.accept(script.title()); collect.accept(script.hook()); collect.accept(script.engagementClose());
+            if (script.narrationBlocks() != null) script.narrationBlocks().forEach(collect);
+        }
+        List<SourceDialogueWord> cleaned = new ArrayList<>(words.size());
+        for (SourceDialogueWord word : words) {
+            String raw = word.text();
+            String core = normalizeDialogueToken(raw);
+            String replacement = canonicalByLower.get(core);
+            if (replacement == null && !core.isBlank()) {
+                replacement = closestCanonicalToken(core, canonical);
+            }
+            String text = replacement == null ? raw : replaceDialogueCore(raw, replacement);
+            cleaned.add(new SourceDialogueWord(
+                    cleaned.size(), text, word.startTimeSeconds(), word.endTimeSeconds(), word.confidence()
+            ));
+        }
+        return List.copyOf(cleaned);
+    }
+
+    private String closestCanonicalToken(String token, Set<String> canonical) {
+        String best = null;
+        double bestScore = 0.0;
+        for (String candidate : canonical) {
+            String normalized = candidate.toLowerCase(Locale.ROOT);
+            if (normalized.equals(token)) return candidate;
+            int distance = levenshtein(token, normalized);
+            double score = 1.0 - (double) distance / Math.max(token.length(), normalized.length());
+            boolean prefixMatch = token.length() >= 4
+                    && (normalized.startsWith(token) || token.startsWith(normalized));
+            if ((score >= 0.72 || prefixMatch) && score > bestScore) {
+                bestScore = score;
+                best = candidate;
+            }
+        }
+        return best;
+    }
+
+    private int levenshtein(String left, String right) {
+        int[] previous = new int[right.length() + 1];
+        for (int j = 0; j <= right.length(); j++) previous[j] = j;
+        for (int i = 1; i <= left.length(); i++) {
+            int[] current = new int[right.length() + 1];
+            current[0] = i;
+            for (int j = 1; j <= right.length(); j++) {
+                int cost = left.charAt(i - 1) == right.charAt(j - 1) ? 0 : 1;
+                current[j] = Math.min(Math.min(current[j - 1] + 1, previous[j] + 1), previous[j - 1] + cost);
+            }
+            previous = current;
+        }
+        return previous[right.length()];
+    }
+
+    private String replaceDialogueCore(String raw, String replacement) {
+        if (raw == null || raw.isBlank()) return raw;
+        int start = 0;
+        while (start < raw.length() && !Character.isLetterOrDigit(raw.charAt(start))) start++;
+        int end = raw.length();
+        while (end > start && !Character.isLetterOrDigit(raw.charAt(end - 1))) end--;
+        return raw.substring(0, start) + replacement + raw.substring(end);
     }
 
     List<SourceDialogueWord> mergeTranscriptWords(
@@ -510,35 +925,148 @@ public class AnimeMomentHookPipelineService {
         List<SourceDialogueWord> sorted = snapshots.stream()
                 .filter(snapshot -> snapshot != null && snapshot.words() != null)
                 .flatMap(snapshot -> snapshot.words().stream())
+                .filter(word -> word != null)
+                .filter(word -> word.text() != null && !word.text().isBlank())
+                .filter(this::hasUsableDialogueConfidence)
                 .sorted(Comparator
                         .comparingDouble(SourceDialogueWord::startTimeSeconds)
                         .thenComparingDouble(SourceDialogueWord::endTimeSeconds)
                         .thenComparing(SourceDialogueWord::text))
                 .toList();
 
-        Map<String, SourceDialogueWord> unique = new LinkedHashMap<>();
-        for (SourceDialogueWord word : sorted) {
-            if (word == null || word.text() == null || word.text().isBlank()) {
+        List<SourceDialogueWord> merged = new ArrayList<>();
+
+        for (SourceDialogueWord candidate : sorted) {
+            int duplicateIndex = findFuzzyTranscriptDuplicate(
+                    merged,
+                    candidate
+            );
+
+            if (duplicateIndex >= 0) {
+                SourceDialogueWord existing =
+                        merged.get(duplicateIndex);
+
+                if (dialogueConfidence(candidate)
+                        > dialogueConfidence(existing)) {
+                    merged.set(
+                            duplicateIndex,
+                            candidate
+                    );
+                }
+
                 continue;
             }
-            String key = word.text().trim()
-                    + "|" + Math.round(word.startTimeSeconds() * 1000.0)
-                    + "|" + Math.round(word.endTimeSeconds() * 1000.0);
-            unique.putIfAbsent(key, word);
+
+            merged.add(candidate);
         }
 
-        List<SourceDialogueWord> reindexed = new ArrayList<>(unique.size());
-        int index = 0;
-        for (SourceDialogueWord word : unique.values()) {
+        merged.sort(Comparator
+                .comparingDouble(SourceDialogueWord::startTimeSeconds)
+                .thenComparingDouble(SourceDialogueWord::endTimeSeconds)
+                .thenComparing(SourceDialogueWord::text));
+
+        List<SourceDialogueWord> reindexed =
+                new ArrayList<>(merged.size());
+
+        for (int index = 0; index < merged.size(); index++) {
+            SourceDialogueWord word = merged.get(index);
+
             reindexed.add(new SourceDialogueWord(
-                    index++,
+                    index,
                     word.text(),
                     word.startTimeSeconds(),
                     word.endTimeSeconds(),
                     word.confidence()
             ));
         }
+
         return List.copyOf(reindexed);
+    }
+
+    private boolean hasUsableDialogueConfidence(
+            SourceDialogueWord word
+    ) {
+        return word.confidence() == null
+                || word.confidence() >= MIN_SOURCE_DIALOGUE_CONFIDENCE;
+    }
+
+    private int findFuzzyTranscriptDuplicate(
+            List<SourceDialogueWord> merged,
+            SourceDialogueWord candidate
+    ) {
+        String candidateText =
+                normalizeDialogueToken(candidate.text());
+
+        for (int index = merged.size() - 1; index >= 0; index--) {
+            SourceDialogueWord existing = merged.get(index);
+
+            if (candidate.startTimeSeconds()
+                    - existing.endTimeSeconds()
+                    > TRANSCRIPT_DUPLICATE_SCAN_BACK_SECONDS) {
+                break;
+            }
+
+            if (!normalizeDialogueToken(existing.text())
+                    .equals(candidateText)) {
+                continue;
+            }
+
+            double overlapSeconds = Math.min(
+                    existing.endTimeSeconds(),
+                    candidate.endTimeSeconds()
+            ) - Math.max(
+                    existing.startTimeSeconds(),
+                    candidate.startTimeSeconds()
+            );
+
+            double shorterDuration = Math.min(
+                    existing.endTimeSeconds()
+                            - existing.startTimeSeconds(),
+                    candidate.endTimeSeconds()
+                            - candidate.startTimeSeconds()
+            );
+
+            boolean substantiallyOverlapping =
+                    shorterDuration > 0.0
+                            && overlapSeconds
+                            >= shorterDuration * 0.50;
+
+            boolean nearlySameTiming =
+                    Math.abs(
+                            existing.startTimeSeconds()
+                                    - candidate.startTimeSeconds()
+                    ) <= TRANSCRIPT_DUPLICATE_START_TOLERANCE_SECONDS
+                            && Math.abs(
+                            existing.endTimeSeconds()
+                                    - candidate.endTimeSeconds()
+                    ) <= TRANSCRIPT_DUPLICATE_END_TOLERANCE_SECONDS;
+
+            if (substantiallyOverlapping || nearlySameTiming) {
+                return index;
+            }
+        }
+
+        return -1;
+    }
+
+    private String normalizeDialogueToken(String text) {
+        return text == null
+                ? ""
+                : text.trim()
+                .toLowerCase(Locale.ROOT)
+                .replace("’", "'")
+                .replaceAll(
+                        "^[^\\p{L}\\p{N}']+|[^\\p{L}\\p{N}']+$",
+                        ""
+                );
+    }
+
+    private double dialogueConfidence(
+            SourceDialogueWord word
+    ) {
+        return word.confidence() == null
+                ? -1.0
+                : word.confidence();
     }
 
     List<CreativeScene> refinePlaySourceBoundaries(

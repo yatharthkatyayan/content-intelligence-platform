@@ -103,6 +103,32 @@ def split_caption_phrases(
     return [phrase for phrase in phrases if phrase]
 
 
+
+def _truncate_to_width(
+    text: str,
+    font_size: int,
+    max_width_pixels: int,
+) -> str:
+    """Keep pathological single-token ASR captions inside the safe area.
+
+    This is display-only truncation. It does not alter WhisperX transcript data.
+    """
+    if measure_text_width(text, font_size) <= max_width_pixels:
+        return text
+
+    ellipsis = "…"
+    low, high = 1, len(text)
+    best = ellipsis
+    while low <= high:
+        middle = (low + high) // 2
+        candidate = text[:middle].rstrip("-") + ellipsis
+        if measure_text_width(candidate, font_size) <= max_width_pixels:
+            best = candidate
+            low = middle + 1
+        else:
+            high = middle - 1
+    return best
+
 def _wrap_phrase_two_lines(
     phrase: str,
     font_size: int,
@@ -114,7 +140,7 @@ def _wrap_phrase_two_lines(
 
     words = upper.split()
     if len(words) == 1:
-        return upper
+        return _truncate_to_width(upper, font_size, max_width_pixels)
 
     best: tuple[float, str] | None = None
     for split_index in range(1, len(words)):

@@ -114,6 +114,27 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertAlmostEqual(2.875, cues[0].end_seconds, places=6)
             self.assertEqual("I never said it", cues[0].text)
 
+    def test_source_dialogue_long_single_token_is_visually_truncated_to_safe_width(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "long-token.ass"
+            write_source_dialogue_ass(
+                [
+                    CaptionCue(
+                        text="Ha-ha-ha-ha-ha-ha-ha-ha-ha-ha-ha-ha-ha-ha-send-be.",
+                        start_seconds=0.0,
+                        end_seconds=3.0,
+                    )
+                ],
+                output_path,
+                preserve_timing=True,
+            )
+            rendered = output_path.read_text(encoding="utf-8")
+            self.assertIn("…", rendered)
+            self.assertNotIn(
+                "HA-HA-HA-HA-HA-HA-HA-HA-HA-HA-HA-HA-HA-HA-SEND-BE.",
+                rendered,
+            )
+
     def test_speech_aware_cues_skip_real_audio_pause(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             audio_path = Path(temp_dir) / "voice.wav"

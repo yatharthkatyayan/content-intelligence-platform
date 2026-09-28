@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 from fastapi import Body, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from .anime_shot_analyzer import analyze_shots, sample_visual_context
 from .caption_renderer import (
     CaptionCue,
     escape_ffmpeg_filter_path,
@@ -54,6 +55,18 @@ IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 SOURCE_BOUNDARY_PADDING_SECONDS = 0.20
 MIN_SOURCE_CLIP_SECONDS = 1.00
 MAX_SILENT_FREEZE_SECONDS = 1.25
+
+# Creative-render quality defaults. Scene renders are encoded once at a high
+# visual quality, then concatenated without another video transcode. Audio is
+# mastered in a final pass using FFmpeg's EBU R128 loudnorm filter.
+CREATIVE_VIDEO_PRESET = os.getenv("CREATIVE_VIDEO_PRESET", "veryfast")
+CREATIVE_VIDEO_CRF = os.getenv("CREATIVE_VIDEO_CRF", "18")
+CREATIVE_AUDIO_BITRATE = os.getenv("CREATIVE_AUDIO_BITRATE", "192k")
+CREATIVE_MASTER_LUFS = float(os.getenv("CREATIVE_MASTER_LUFS", "-14.0"))
+CREATIVE_MASTER_TRUE_PEAK_DBTP = float(
+    os.getenv("CREATIVE_MASTER_TRUE_PEAK_DBTP", "-1.5")
+)
+CREATIVE_MASTER_LRA = float(os.getenv("CREATIVE_MASTER_LRA", "11.0"))
 
 
 # ============================================================
@@ -120,6 +133,17 @@ class SourceDialogueWord(BaseModel):
     confidence: Optional[float] = None
 
 
+class VideoShotEdit(BaseModel):
+    sceneOrder: int
+    startTimeSeconds: float
+    endTimeSeconds: float
+    framing: str
+    motion: str = "STATIC"
+    faceCount: Optional[int] = None
+    focusX: Optional[float] = None
+    confidence: Optional[float] = None
+
+
 class CreativeRenderRequest(BaseModel):
     sourceUrl: Optional[str] = None
 
@@ -137,6 +161,7 @@ class CreativeRenderRequest(BaseModel):
     # None preserves legacy subtitle-track fallback for older callers.
     # V3.1 Java requests always send cached WhisperX words explicitly.
     sourceDialogueWords: Optional[List[SourceDialogueWord]] = None
+    videoShotEdits: Optional[List[VideoShotEdit]] = None
 
 
 class CreativeRenderResponse(BaseModel):
@@ -150,6 +175,40 @@ class CreativeRenderResponse(BaseModel):
 
 class LocalEpisodeRequest(BaseModel):
     relativePath: str
+
+
+class ShotAnalysisSceneRequest(BaseModel):
+    sceneOrder: int
+    startTimeSeconds: float
+    endTimeSeconds: float
+
+
+class LocalEpisodeShotAnalysisRequest(LocalEpisodeRequest):
+    scenes: List[ShotAnalysisSceneRequest] = Field(min_length=1, max_length=30)
+
+
+class LocalEpisodeShotAnalysisResponse(BaseModel):
+    relativePath: str
+    edits: List[VideoShotEdit]
+
+
+class LocalEpisodeVisualContextRequest(LocalEpisodeRequest):
+    startTimeSeconds: float = Field(ge=0)
+    endTimeSeconds: float = Field(gt=0)
+    maxSamples: int = Field(default=18, ge=1, le=18)
+
+
+class VisualContextSample(BaseModel):
+    shotStartTimeSeconds: float
+    shotEndTimeSeconds: float
+    sampleTimeSeconds: float
+    mimeType: str
+    base64Data: str
+
+
+class LocalEpisodeVisualContextResponse(BaseModel):
+    relativePath: str
+    samples: List[VisualContextSample]
 
 
 class LocalEpisodeTranscriptRequest(LocalEpisodeRequest):
@@ -730,6 +789,14 @@ def aligned_source_dialogue_cues_for_scene(
     max_words_per_phrase: int = 4,
     max_gap_seconds: float = 0.55,
 ) -> List[CaptionCue]:
+    """Build rolling source-dialogue captions from WhisperX word timings.
+
+    WhisperX remains the timing/text source for this pass. The display window is
+    intentionally bounded: once a phrase reaches ``max_words_per_phrase``, the
+    next spoken word starts a fresh centered caption instead of growing the old
+    sentence until it leaves the vertical-video safe area. Sentence punctuation
+    and real dialogue gaps also reset the rolling window.
+    """
     selected = [
         word
         for word in words
@@ -740,39 +807,55 @@ def aligned_source_dialogue_cues_for_scene(
     selected.sort(key=lambda word: (word.startTimeSeconds, word.wordIndex))
 
     cues: List[CaptionCue] = []
-    phrase: List[SourceDialogueWord] = []
+    phrase_words: List[SourceDialogueWord] = []
 
-    def flush() -> None:
-        nonlocal phrase
-        if not phrase:
-            return
-        cue_start = max(start_time_seconds, phrase[0].startTimeSeconds)
-        cue_end = min(end_time_seconds, phrase[-1].endTimeSeconds)
-        if cue_end > cue_start:
-            cues.append(
-                CaptionCue(
-                    text=" ".join(word.text.strip() for word in phrase),
-                    start_seconds=max(0.0, cue_start - start_time_seconds),
-                    end_seconds=max(0.0, cue_end - start_time_seconds),
-                )
-            )
-        phrase = []
-
-    for word in selected:
-        if phrase:
-            gap = word.startTimeSeconds - phrase[-1].endTimeSeconds
-            previous_ends_sentence = bool(re.search(r"[.!?]$", phrase[-1].text.strip()))
+    for index, word in enumerate(selected):
+        if phrase_words:
+            previous = phrase_words[-1]
+            gap = word.startTimeSeconds - previous.endTimeSeconds
             if (
-                len(phrase) >= max_words_per_phrase
-                or gap > max_gap_seconds
-                or previous_ends_sentence
+                gap > max_gap_seconds
+                or re.search(r"[.!?]$", previous.text.strip())
+                or len(phrase_words) >= max_words_per_phrase
             ):
-                flush()
-        phrase.append(word)
+                phrase_words = []
 
-    flush()
+        phrase_words.append(word)
+
+        cue_start = max(start_time_seconds, word.startTimeSeconds)
+        sentence_ends_here = bool(re.search(r"[.!?]$", word.text.strip()))
+
+        next_word = selected[index + 1] if index + 1 < len(selected) else None
+        next_continues_phrase = (
+            next_word is not None
+            and not sentence_ends_here
+            and len(phrase_words) < max_words_per_phrase
+            and next_word.startTimeSeconds - word.endTimeSeconds <= max_gap_seconds
+        )
+
+        if next_continues_phrase:
+            cue_end = min(end_time_seconds, next_word.startTimeSeconds)
+        else:
+            cue_end = min(end_time_seconds, word.endTimeSeconds + 0.22)
+
+        if cue_end <= cue_start:
+            cue_end = min(end_time_seconds, max(cue_start + 0.04, word.endTimeSeconds))
+
+        if cue_end <= cue_start:
+            continue
+
+        cues.append(
+            CaptionCue(
+                text=" ".join(item.text.strip() for item in phrase_words),
+                start_seconds=max(0.0, cue_start - start_time_seconds),
+                end_seconds=max(0.0, cue_end - start_time_seconds),
+            )
+        )
+
+        if sentence_ends_here or len(phrase_words) >= max_words_per_phrase:
+            phrase_words = []
+
     return cues
-
 
 # ============================================================
 # Media utilities
@@ -1136,18 +1219,8 @@ def create_image_visual(
             "1:a:0",
             "-r",
             "30",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-pix_fmt",
-            "yuv420p",
-            "-c:a",
-            "aac",
-            "-ar",
-            "48000",
-            "-ac",
-            "2",
+            *_creative_video_encode_args(),
+            *_creative_audio_encode_args(),
             "-shortest",
             str(output_path)
         ],
@@ -1229,7 +1302,9 @@ def create_source_clip(
 # ============================================================
 
 def _vertical_video_filter(
-    framing: str
+    framing: str,
+    motion: str = "STATIC",
+    duration_seconds: Optional[float] = None,
 ) -> str:
 
     if framing == "COVER_CROP":
@@ -1241,7 +1316,44 @@ def _vertical_video_filter(
             "setsar=1,format=yuv420p[video]"
         )
 
-    if framing == "PORTRAIT_CENTER":
+    portrait_framings = {
+        "PORTRAIT_LEFT",
+        "PORTRAIT_CENTER",
+        "PORTRAIT_RIGHT",
+    }
+
+    if framing in portrait_framings:
+        crop_width = "ih*3/4"
+
+        if motion == "PAN_RIGHT":
+            if duration_seconds is None or duration_seconds <= 0:
+                raise HTTPException(
+                    status_code=400,
+                    detail="PAN_RIGHT requires a positive VIDEO duration",
+                )
+            progress = f"min(1,max(0,t/{duration_seconds:.6f}))"
+            crop_x = f"(iw-{crop_width})*{progress}"
+        elif motion == "PAN_LEFT":
+            if duration_seconds is None or duration_seconds <= 0:
+                raise HTTPException(
+                    status_code=400,
+                    detail="PAN_LEFT requires a positive VIDEO duration",
+                )
+            progress = f"min(1,max(0,t/{duration_seconds:.6f}))"
+            crop_x = f"(iw-{crop_width})*(1-{progress})"
+        elif motion == "STATIC":
+            if framing == "PORTRAIT_LEFT":
+                crop_x = "0"
+            elif framing == "PORTRAIT_RIGHT":
+                crop_x = f"iw-{crop_width}"
+            else:
+                crop_x = f"(iw-{crop_width})/2"
+        else:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Unsupported VIDEO motion: {motion}",
+            )
+
         return (
             "[0:v]split=2[bg][fg];"
             "[bg]"
@@ -1250,7 +1362,7 @@ def _vertical_video_filter(
             "crop=1080:1920,"
             "boxblur=25:10[background];"
             "[fg]"
-            "crop='ih*3/4':'ih':'max(0,min(iw-ih*3/4,(iw-ih*3/4)/2))':0,"
+            f"crop='{crop_width}':'ih':'max(0,min(iw-{crop_width},{crop_x}))':0,"
             "scale=1080:1440,"
             "setsar=1[portrait];"
             "[background][portrait]"
@@ -1294,9 +1406,196 @@ def resolve_video_framing(
         scene.visual is not None
         and scene.visual.type == "VIDEO"
     ):
-        return scene.visual.framing or "FIT_BLUR"
+        return scene.visual.framing or "PORTRAIT_CENTER"
 
-    return "FIT_BLUR"
+    return "PORTRAIT_CENTER"
+
+
+def _shot_edit_crop_x_expression(
+    scene_start_time_seconds: float,
+    duration_seconds: float,
+    edits: List[VideoShotEdit],
+) -> str:
+    crop_width = "ih*3/4"
+    default_x = f"(iw-{crop_width})/2"
+    expression = default_x
+
+    usable = [
+        edit for edit in edits
+        if edit.endTimeSeconds > scene_start_time_seconds
+        and edit.startTimeSeconds < scene_start_time_seconds + duration_seconds
+    ]
+    usable.sort(key=lambda edit: edit.startTimeSeconds)
+
+    for edit in reversed(usable):
+        rel_start = max(0.0, edit.startTimeSeconds - scene_start_time_seconds)
+        rel_end = min(duration_seconds, edit.endTimeSeconds - scene_start_time_seconds)
+        if rel_end <= rel_start:
+            continue
+
+        if edit.motion == "PAN_RIGHT":
+            span = max(0.001, rel_end - rel_start)
+            progress = f"min(1,max(0,(t-{rel_start:.6f})/{span:.6f}))"
+            x_value = f"(iw-{crop_width})*{progress}"
+        elif edit.motion == "PAN_LEFT":
+            span = max(0.001, rel_end - rel_start)
+            progress = f"min(1,max(0,(t-{rel_start:.6f})/{span:.6f}))"
+            x_value = f"(iw-{crop_width})*(1-{progress})"
+        elif edit.framing == "PORTRAIT_LEFT":
+            x_value = "0"
+        elif edit.framing == "PORTRAIT_RIGHT":
+            x_value = f"iw-{crop_width}"
+        else:
+            x_value = default_x
+
+        expression = (
+            f"if(between(t,{rel_start:.6f},{rel_end:.6f}),"
+            f"{x_value},{expression})"
+        )
+    return expression
+
+
+def _vertical_video_filter_with_shot_edits(
+    scene_start_time_seconds: float,
+    duration_seconds: float,
+    edits: List[VideoShotEdit],
+) -> str:
+    crop_width = "ih*3/4"
+    crop_x = _shot_edit_crop_x_expression(
+        scene_start_time_seconds,
+        duration_seconds,
+        edits,
+    )
+    return (
+        "[0:v]split=2[bg][fg];"
+        "[bg]scale=1080:1920:force_original_aspect_ratio=increase,"
+        "crop=1080:1920,boxblur=25:10[background];"
+        "[fg]"
+        f"crop='{crop_width}':'ih':'max(0,min(iw-{crop_width},{crop_x}))':0,"
+        "scale=1080:1440,setsar=1[portrait];"
+        "[background][portrait]overlay=(W-w)/2:(H-h)/2,"
+        "setsar=1,format=yuv420p[video]"
+    )
+
+
+def _scene_shot_edits(
+    all_edits: Optional[List[VideoShotEdit]],
+    scene_order: int,
+) -> List[VideoShotEdit]:
+    if not all_edits:
+        return []
+    return [edit for edit in all_edits if edit.sceneOrder == scene_order]
+
+
+def _creative_video_encode_args() -> List[str]:
+    return [
+        "-c:v", "libx264",
+        "-preset", CREATIVE_VIDEO_PRESET,
+        "-crf", CREATIVE_VIDEO_CRF,
+        "-pix_fmt", "yuv420p",
+        "-color_primaries", "bt709",
+        "-color_trc", "bt709",
+        "-colorspace", "bt709",
+        "-color_range", "tv",
+    ]
+
+
+def _creative_audio_encode_args() -> List[str]:
+    return [
+        "-c:a", "aac",
+        "-b:a", CREATIVE_AUDIO_BITRATE,
+        "-ar", "48000",
+        "-ac", "2",
+    ]
+
+
+def _video_filter_with_optional_ass(
+    framing: str,
+    caption_file: Optional[Path] = None,
+    motion: str = "STATIC",
+    duration_seconds: Optional[float] = None,
+) -> tuple[str, str]:
+    filter_graph = _vertical_video_filter(
+        framing,
+        motion=motion,
+        duration_seconds=duration_seconds,
+    )
+    if caption_file is None:
+        return filter_graph, "[video]"
+
+    escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
+    return (
+        filter_graph
+        + ";[video]ass="
+        + f"filename='{escaped_caption_path}'"
+        + "[captioned]",
+        "[captioned]",
+    )
+
+
+def _write_caption_track(
+    caption_text: Optional[str],
+    caption_style: str,
+    caption_duration_seconds: float,
+    phrase_timing: bool,
+    output_path: Path,
+    timing_audio_path: Optional[Path] = None,
+) -> Optional[Path]:
+    if not caption_text or not caption_text.strip():
+        return None
+    if caption_duration_seconds <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Caption duration must be positive",
+        )
+
+    try:
+        write_caption_ass(
+            caption_text=caption_text,
+            duration_seconds=caption_duration_seconds,
+            caption_style=caption_style or "NORMAL",
+            phrase_timing=phrase_timing,
+            output_path=output_path,
+            timing_audio_path=timing_audio_path,
+        )
+    except ValueError as exception:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exception),
+        ) from exception
+
+    return output_path
+
+
+def finalize_creative_video(
+    concat_file: Path,
+    output_path: Path,
+) -> None:
+    # All scenes share one 1080x1920 H.264/AAC contract. The concat demuxer
+    # therefore lets us preserve every encoded video frame. Audio is decoded
+    # only once, normalized after the complete mix is assembled, and encoded
+    # once into the upload-ready MP4.
+    loudnorm = (
+        f"loudnorm=I={CREATIVE_MASTER_LUFS:.1f}:"
+        f"TP={CREATIVE_MASTER_TRUE_PEAK_DBTP:.1f}:"
+        f"LRA={CREATIVE_MASTER_LRA:.1f}"
+    )
+    run_command(
+        [
+            "ffmpeg", "-y",
+            "-f", "concat",
+            "-safe", "0",
+            "-i", str(concat_file),
+            "-map", "0:v:0",
+            "-map", "0:a:0",
+            "-c:v", "copy",
+            "-af", loudnorm,
+            *_creative_audio_encode_args(),
+            "-movflags", "+faststart",
+            str(output_path),
+        ],
+        "FINALIZE CREATIVE VIDEO",
+    )
 
 
 def create_vertical_video(
@@ -1326,23 +1625,9 @@ def create_vertical_video(
             "-r",
             output_frame_rate,
 
-            "-c:v",
-            "libx264",
+            *_creative_video_encode_args(),
 
-            "-preset",
-            "veryfast",
-
-            "-pix_fmt",
-            "yuv420p",
-
-            "-c:a",
-            "aac",
-
-            "-ar",
-            "48000",
-
-            "-ac",
-            "2",
+            *_creative_audio_encode_args(),
 
             "-movflags",
             "+faststart",
@@ -1375,6 +1660,9 @@ def create_freeze_frame(
             str(source_file),
 
             "-frames:v",
+            "1",
+
+            "-update",
             "1",
 
             str(output_path)
@@ -1473,23 +1761,9 @@ def add_caption(
                 f"filename='{escaped_caption_path}'"
             ),
 
-            "-c:v",
-            "libx264",
+            *_creative_video_encode_args(),
 
-            "-preset",
-            "veryfast",
-
-            "-pix_fmt",
-            "yuv420p",
-
-            "-c:a",
-            "aac",
-
-            "-ar",
-            "48000",
-
-            "-ac",
-            "2",
+            *_creative_audio_encode_args(),
 
             "-movflags",
             "+faststart",
@@ -1591,14 +1865,14 @@ def render_play_source_scene(
     video_framing_policy: str = "FIT_BLUR",
     output_frame_rate: str = "30",
     source_dialogue_cues: Optional[List[TranscriptCue]] = None,
-    aligned_source_dialogue_words: Optional[List[SourceDialogueWord]] = None
+    aligned_source_dialogue_words: Optional[List[SourceDialogueWord]] = None,
+    video_shot_edits: Optional[List[VideoShotEdit]] = None,
 ) -> None:
 
     if (
         scene.sourceStartTimeSeconds is None
         or scene.sourceEndTimeSeconds is None
     ):
-
         raise HTTPException(
             status_code=400,
             detail=(
@@ -1609,51 +1883,23 @@ def render_play_source_scene(
         )
 
     if scene.voiceoverText:
-
         raise HTTPException(
             status_code=400,
-            detail=(
-                "PLAY_SOURCE cannot contain "
-                "voiceoverText"
-            )
+            detail="PLAY_SOURCE cannot contain voiceoverText"
         )
 
     if scene.captionText:
-
         raise HTTPException(
             status_code=400,
-            detail=(
-                "PLAY_SOURCE cannot contain "
-                "captionText"
-            )
+            detail="PLAY_SOURCE cannot contain captionText"
         )
 
-    raw_clip = (
-        work_dir /
-        f"play-{scene.order}-raw.mp4"
-    )
-
-    create_source_clip(
-        source_file,
-        raw_clip,
-        scene.sourceStartTimeSeconds,
-        scene.sourceEndTimeSeconds
-    )
-
-    vertical_clip = (
-        work_dir /
-        f"play-{scene.order}-vertical.mp4"
-    )
-
-    create_vertical_video(
-        raw_clip,
-        vertical_clip,
-        resolve_video_framing(
-            scene,
-            video_framing_policy
-        ),
-        output_frame_rate
-    )
+    duration = scene.sourceEndTimeSeconds - scene.sourceStartTimeSeconds
+    if duration <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="PLAY_SOURCE requires a positive source window"
+        )
 
     if aligned_source_dialogue_words is not None:
         scene_dialogue_cues = aligned_source_dialogue_cues_for_scene(
@@ -1670,38 +1916,66 @@ def render_play_source_scene(
         )
         preserve_aligned_timing = False
 
-    if not scene_dialogue_cues:
-        shutil.copy2(
-            vertical_clip,
-            output_path
-        )
-    else:
-        caption_file = work_dir / f"play-{scene.order}-dialogue.ass"
+    caption_file: Optional[Path] = None
+    if scene_dialogue_cues:
+        candidate_caption_file = work_dir / f"play-{scene.order}-dialogue.ass"
         written_cues = write_source_dialogue_ass(
             scene_dialogue_cues,
-            caption_file,
+            candidate_caption_file,
             preserve_timing=preserve_aligned_timing
         )
-        if not written_cues:
-            shutil.copy2(vertical_clip, output_path)
-        else:
+        if written_cues:
+            caption_file = candidate_caption_file
+
+    scene_edits = _scene_shot_edits(video_shot_edits, scene.order)
+    if scene_edits:
+        filter_graph = _vertical_video_filter_with_shot_edits(
+            scene.sourceStartTimeSeconds,
+            duration,
+            scene_edits,
+        )
+        video_map = "[video]"
+        if caption_file is not None:
             escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
-            run_command(
-                [
-                    "ffmpeg", "-y",
-                    "-i", str(vertical_clip),
-                    "-vf", f"ass=filename='{escaped_caption_path}'",
-                    "-c:v", "libx264",
-                    "-preset", "veryfast",
-                    "-pix_fmt", "yuv420p",
-                    "-c:a", "aac",
-                    "-ar", "48000",
-                    "-ac", "2",
-                    "-movflags", "+faststart",
-                    str(output_path)
-                ],
-                "ADD SOURCE DIALOGUE CAPTIONS"
+            filter_graph += (
+                ";[video]ass="
+                f"filename='{escaped_caption_path}'"
+                "[captioned]"
             )
+            video_map = "[captioned]"
+    else:
+        filter_graph, video_map = _video_filter_with_optional_ass(
+            resolve_video_framing(scene, video_framing_policy),
+            caption_file,
+            motion=(
+                scene.visual.motion
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else "STATIC"
+            ),
+            duration_seconds=duration,
+        )
+
+    run_command(
+        [
+            "ffmpeg", "-y",
+            "-ss", str(scene.sourceStartTimeSeconds),
+            "-i", str(source_file),
+            "-t", str(duration),
+            "-filter_complex", filter_graph,
+            "-map", video_map,
+            "-map", "0:a:0?",
+            "-r", output_frame_rate,
+            *_creative_video_encode_args(),
+            *_creative_audio_encode_args(),
+            "-movflags", "+faststart",
+            str(output_path),
+        ],
+        (
+            "CREATE PLAY_SOURCE SCENE WITH DIALOGUE CAPTIONS"
+            if caption_file is not None
+            else "CREATE PLAY_SOURCE SCENE"
+        ),
+    )
 
 
 # ============================================================
@@ -1766,23 +2040,9 @@ def create_frozen_visual(
             "-r",
             output_frame_rate,
 
-            "-c:v",
-            "libx264",
+            *_creative_video_encode_args(),
 
-            "-preset",
-            "veryfast",
-
-            "-pix_fmt",
-            "yuv420p",
-
-            "-c:a",
-            "aac",
-
-            "-ar",
-            "48000",
-
-            "-ac",
-            "2",
+            *_creative_audio_encode_args(),
 
             "-shortest",
 
@@ -2021,23 +2281,9 @@ def render_narration_scene(
             "-t",
             str(duration),
 
-            "-c:v",
-            "libx264",
+            *_creative_video_encode_args(),
 
-            "-preset",
-            "veryfast",
-
-            "-pix_fmt",
-            "yuv420p",
-
-            "-c:a",
-            "aac",
-
-            "-ar",
-            "48000",
-
-            "-ac",
-            "2",
+            *_creative_audio_encode_args(),
 
             "-movflags",
             "+faststart",
@@ -2092,8 +2338,6 @@ def render_narration_over_source_scene(
         voice_path,
         narration_playback_rate
     )
-    # This is deliberately measured after tempo adjustment. Both the moving
-    # visual and caption timing therefore follow the final audible narration.
     audio_duration = get_audio_duration(voice_path)
 
     available_visual_duration = (
@@ -2115,63 +2359,44 @@ def render_narration_over_source_scene(
             )
         )
 
-    raw_clip = work_dir / f"narration-source-{scene.order}-raw.mp4"
-    create_source_clip(
-        source_file,
-        raw_clip,
-        scene.sourceStartTimeSeconds,
-        scene.sourceEndTimeSeconds
-    )
-
-    moving_visual = work_dir / f"narration-source-{scene.order}-visual.mp4"
-    run_command(
-        [
-            "ffmpeg", "-y",
-            "-i", str(raw_clip),
-            "-t", str(audio_duration),
-            "-filter_complex", _vertical_video_filter(
-                resolve_video_framing(scene, video_framing_policy)
-            ),
-            "-map", "[video]",
-            "-an",
-            "-r", output_frame_rate,
-            "-c:v", "libx264",
-            "-preset", "veryfast",
-            "-pix_fmt", "yuv420p",
-            str(moving_visual)
-        ],
-        "CREATE NARRATION OVER SOURCE VISUAL"
-    )
-
-    captioned_visual = work_dir / f"narration-source-{scene.order}-captioned.mp4"
-    add_caption(
-        moving_visual,
-        captioned_visual,
+    caption_file = _write_caption_track(
         scene.captionText,
         scene.captionStyle or "NORMAL",
         audio_duration,
         True,
-        voice_path
+        work_dir / f"narration-source-{scene.order}.ass",
+        voice_path,
+    )
+    filter_graph, video_map = _video_filter_with_optional_ass(
+        resolve_video_framing(scene, video_framing_policy),
+        caption_file,
+        motion=(
+            scene.visual.motion
+            if scene.visual is not None and scene.visual.type == "VIDEO"
+            else "STATIC"
+        ),
+        duration_seconds=audio_duration,
     )
 
+    # Render the source crop, generated narration and burned-in caption in a
+    # single video encode. The anime source audio is intentionally not mapped.
     run_command(
         [
             "ffmpeg", "-y",
-            "-i", str(captioned_visual),
+            "-ss", str(scene.sourceStartTimeSeconds),
+            "-i", str(source_file),
             "-i", str(voice_path),
-            "-map", "0:v:0",
-            "-map", "1:a:0",
             "-t", str(audio_duration),
-            "-c:v", "libx264",
-            "-preset", "veryfast",
-            "-pix_fmt", "yuv420p",
-            "-c:a", "aac",
-            "-ar", "48000",
-            "-ac", "2",
+            "-filter_complex", filter_graph,
+            "-map", video_map,
+            "-map", "1:a:0",
+            "-r", output_frame_rate,
+            *_creative_video_encode_args(),
+            *_creative_audio_encode_args(),
             "-movflags", "+faststart",
-            str(output_path)
+            str(output_path),
         ],
-        "CREATE NARRATION OVER SOURCE SCENE"
+        "CREATE NARRATION OVER SOURCE SCENE",
     )
 
 
@@ -2316,23 +2541,9 @@ def render_end_scene(
                 "-map",
                 "1:a:0",
 
-                "-c:v",
-                "libx264",
+                *_creative_video_encode_args(),
 
-                "-preset",
-                "veryfast",
-
-                "-pix_fmt",
-                "yuv420p",
-
-                "-c:a",
-                "aac",
-
-                "-ar",
-                "48000",
-
-                "-ac",
-                "2",
+                *_creative_audio_encode_args(),
 
                 "-shortest",
 
@@ -2388,23 +2599,9 @@ def render_end_scene(
             "-t",
             str(duration),
 
-            "-c:v",
-            "libx264",
+            *_creative_video_encode_args(),
 
-            "-preset",
-            "veryfast",
-
-            "-pix_fmt",
-            "yuv420p",
-
-            "-c:a",
-            "aac",
-
-            "-ar",
-            "48000",
-
-            "-ac",
-            "2",
+            *_creative_audio_encode_args(),
 
             "-movflags",
             "+faststart",
@@ -2513,9 +2710,11 @@ def validate_creative_scene(
 
         if scene.visual.type == "VIDEO":
 
-            if (scene.visual.framing or "FIT_BLUR") not in {
+            if (scene.visual.framing or "PORTRAIT_CENTER") not in {
                 "COVER_CROP",
+                "PORTRAIT_LEFT",
                 "PORTRAIT_CENTER",
+                "PORTRAIT_RIGHT",
                 "FIT_BLUR"
             }:
                 raise HTTPException(
@@ -2526,12 +2725,34 @@ def validate_creative_scene(
                     )
                 )
 
-            if (scene.visual.motion or "STATIC") != "STATIC":
+            video_motion = scene.visual.motion or "STATIC"
+            if video_motion not in {
+                "STATIC",
+                "PAN_LEFT",
+                "PAN_RIGHT",
+            }:
                 raise HTTPException(
                     status_code=400,
                     detail=(
-                        f"Scene {scene.order} VIDEO visual only supports "
-                        "STATIC motion"
+                        f"Scene {scene.order} has unsupported VIDEO "
+                        f"motion: {scene.visual.motion}"
+                    )
+                )
+
+            if (
+                video_motion != "STATIC"
+                and (scene.visual.framing or "PORTRAIT_CENTER")
+                not in {
+                    "PORTRAIT_LEFT",
+                    "PORTRAIT_CENTER",
+                    "PORTRAIT_RIGHT",
+                }
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Scene {scene.order} VIDEO pan motion requires "
+                        "a PORTRAIT_LEFT, PORTRAIT_CENTER, or PORTRAIT_RIGHT framing"
                     )
                 )
 
@@ -3096,6 +3317,82 @@ def extract_local_episode_dub_transcript(
 # ============================================================
 
 @app.post(
+    "/api/v1/media/local-episode/visual-context",
+    response_model=LocalEpisodeVisualContextResponse,
+)
+def local_episode_visual_context(
+    request: LocalEpisodeVisualContextRequest,
+):
+    if request.endTimeSeconds <= request.startTimeSeconds:
+        raise HTTPException(
+            status_code=400,
+            detail="Visual-context endTimeSeconds must be greater than startTimeSeconds",
+        )
+
+    source_file = resolve_local_episode(request.relativePath)
+
+    samples = sample_visual_context(
+        source_file,
+        request.startTimeSeconds,
+        request.endTimeSeconds,
+        request.maxSamples,
+    )
+
+    return LocalEpisodeVisualContextResponse(
+        relativePath=request.relativePath,
+        samples=[
+            VisualContextSample(
+                shotStartTimeSeconds=sample.shot_start_time_seconds,
+                shotEndTimeSeconds=sample.shot_end_time_seconds,
+                sampleTimeSeconds=sample.sample_time_seconds,
+                mimeType=sample.mime_type,
+                base64Data=sample.base64_data,
+            )
+            for sample in samples
+        ],
+    )
+
+
+@app.post(
+    "/api/v1/media/local-episode/shot-analysis",
+    response_model=LocalEpisodeShotAnalysisResponse,
+)
+def local_episode_shot_analysis(
+    request: LocalEpisodeShotAnalysisRequest,
+):
+    source_file = resolve_local_episode(request.relativePath)
+    edits: List[VideoShotEdit] = []
+
+    for scene in request.scenes:
+        if scene.endTimeSeconds <= scene.startTimeSeconds:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Scene {scene.sceneOrder} has an invalid shot-analysis range",
+            )
+        decisions = analyze_shots(
+            source_file,
+            scene.startTimeSeconds,
+            scene.endTimeSeconds,
+        )
+        for decision in decisions:
+            edits.append(VideoShotEdit(
+                sceneOrder=scene.sceneOrder,
+                startTimeSeconds=decision.start_time_seconds,
+                endTimeSeconds=decision.end_time_seconds,
+                framing=decision.framing,
+                motion=decision.motion,
+                faceCount=decision.face_count,
+                focusX=decision.focus_x,
+                confidence=decision.confidence,
+            ))
+
+    return LocalEpisodeShotAnalysisResponse(
+        relativePath=request.relativePath,
+        edits=edits,
+    )
+
+
+@app.post(
     "/api/v1/media/assemble",
     response_model=AssembleResponse
 )
@@ -3380,7 +3677,8 @@ def render_creative(
                     request.videoFramingPolicy,
                     request.outputFrameRate,
                     source_dialogue_cues,
-                    aligned_source_dialogue_words
+                    aligned_source_dialogue_words,
+                    request.videoShotEdits,
                 )
 
                 latest_source_timestamp = (
@@ -3513,48 +3811,9 @@ def render_creative(
             VIDEO_DIR /
             request.outputName
         )
-
-        run_command(
-            [
-                "ffmpeg",
-                "-y",
-
-                "-f",
-                "concat",
-
-                "-safe",
-                "0",
-
-                "-i",
-                str(concat_file),
-
-                "-r",
-                request.outputFrameRate,
-
-                "-c:v",
-                "libx264",
-
-                "-preset",
-                "veryfast",
-
-                "-pix_fmt",
-                "yuv420p",
-
-                "-c:a",
-                "aac",
-
-                "-ar",
-                "48000",
-
-                "-ac",
-                "2",
-
-                "-movflags",
-                "+faststart",
-
-                str(output_file)
-            ],
-            "FINAL CREATIVE VIDEO ASSEMBLY"
+        finalize_creative_video(
+            concat_file,
+            output_file,
         )
 
         duration_seconds = get_duration(

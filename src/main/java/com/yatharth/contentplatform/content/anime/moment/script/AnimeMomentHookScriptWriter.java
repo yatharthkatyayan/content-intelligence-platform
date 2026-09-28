@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yatharth.contentplatform.ai.AiClient;
 import com.yatharth.contentplatform.ai.AiGenerationRequest;
 import com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategy;
+import com.yatharth.contentplatform.content.anime.moment.story.AnimeMomentHookStoryBeat;
+import com.yatharth.contentplatform.content.anime.moment.story.AnimeMomentHookStoryPlan;
 import com.yatharth.contentplatform.source.anime.AnimeEpisodeContext;
 import com.yatharth.contentplatform.source.anime.AnimeEpisodeContextProvider;
 import com.yatharth.contentplatform.source.anime.AnimeShortMode;
@@ -32,6 +34,22 @@ public class AnimeMomentHookScriptWriter {
             List<SourceSegment> episodeSegments,
             List<SourceSegment> selectedMomentSegments,
             MomentStoryStrategy strategy
+    ) {
+        return write(
+                sourceContent,
+                episodeSegments,
+                selectedMomentSegments,
+                strategy,
+                null
+        );
+    }
+
+    public AnimeMomentHookScript write(
+            SourceContent sourceContent,
+            List<SourceSegment> episodeSegments,
+            List<SourceSegment> selectedMomentSegments,
+            MomentStoryStrategy strategy,
+            AnimeMomentHookStoryPlan storyPlan
     ) {
 
         validateInput(
@@ -78,6 +96,34 @@ public class AnimeMomentHookScriptWriter {
                 It must not replace the anime.
 
                 It must not describe what the viewer can already see or hear.
+
+                ============================================================
+                STORY COMPRESSION MODE
+                ============================================================
+
+                This Moment Hook is built by compressing one coherent multi-minute
+                anime sequence into a shorter story, not by assembling isolated
+                highlight clips.
+
+                The supplied STORY COMPRESSION PLAN identifies:
+
+                SOURCE_ANCHOR
+                    Original anime moments whose dialogue, acting, reaction, attack,
+                    reveal, impact, reversal, explanation or payoff should normally
+                    be experienced with source audio.
+
+                COMPRESSIBLE_GAP
+                    Chronological connective material where generated narration can
+                    efficiently bridge time while moving anime remains on screen.
+
+                Write narration primarily FOR THE GAPS BETWEEN SOURCE ANCHORS.
+
+                Do not write narration that paraphrases, explains, or spoils a SOURCE_ANCHOR before the viewer hears it.
+                The later Creative Director should be able to play that anchor with
+                original audio and use your narration to bridge into or out of it.
+
+                A strong block can compress several seconds or a longer connective
+                stretch into one sentence when that preserves the causal story.
 
                 ============================================================
                 THE SOURCE VIDEO IS THE STAR
@@ -377,21 +423,17 @@ public class AnimeMomentHookScriptWriter {
                 NARRATION QUANTITY
                 ============================================================
 
-                Use between 2 and 5 narration blocks.
+                Use only as many narration blocks as the moment actually needs.
 
-                IMPORTANT:
-
-                This is a maximum creative budget, not a target to fill.
-
-                If two narration blocks are enough, use two.
-
-                If three are stronger, use three.
+                A small number of strong blocks is usually better than constant
+                narration. The narrationBlocks array may contain from 0 up to 6
+                blocks.
 
                 Do not create extra narration simply to satisfy a count.
 
                 Every unnecessary sentence steals time from the anime.
 
-                Narration is later played at approximately 1.5x speed.
+                Narration is played at 1.0x speed for the current validation pass.
 
                 The anime source footage remains at normal 1.0x playback.
 
@@ -402,7 +444,19 @@ public class AnimeMomentHookScriptWriter {
                 Anime content does NOT require a generic end question.
 
                 The final engagementClose should use whichever ending style
-                the strategy selected.
+                the strategy selected, but it must PAY OFF the same central hook
+                and story arc developed in this Short.
+
+                The strategy's preferred engagement close is guidance, not text that
+                must be copied.
+
+                If the preferred close would feel disconnected from the actual source
+                beats used by this moment, write a better anime-native close that
+                matches the same endingStyle and episode evidence.
+
+                The closing line should feel earned by the immediately preceding
+                footage/narration. It should not introduce a new idea that the Short
+                never established.
 
                 Useful forms include:
 
@@ -452,16 +506,21 @@ public class AnimeMomentHookScriptWriter {
                 PACING
                 ============================================================
 
-                The target natural-speed narration budget is approximately
-                35 seconds.
+                The preferred natural-speed narration budget is approximately
+                40 seconds.
 
-                The hard maximum is 50 seconds.
+                The hard maximum is 60 seconds.
 
                 These durations describe NARRATION ONLY.
 
                 They do not describe final video length.
 
-                A strong Moment Hook may contain far more anime footage than
+                Story-rich Moment Hooks may use as much runtime as the mini-story earns, but the COMPLETE rendered video has a hard maximum of 180 seconds. Plan narration economically so preserved source anchors, hook, bridges and ending all fit under three minutes.
+
+                Do not compress a meaningful setup -> action -> reaction ->
+                consequence arc into a 30-40 second video merely for brevity.
+
+                A strong Moment Hook should usually contain more anime footage than
                 generated narration.
 
                 ============================================================
@@ -480,7 +539,7 @@ public class AnimeMomentHookScriptWriter {
 
                 narrationBlocks
 
-                    2-5 short narration blocks.
+                    0-6 short narration blocks.
 
                 engagementClose
 
@@ -489,7 +548,7 @@ public class AnimeMomentHookScriptWriter {
                 estimatedNarrationDurationSeconds
 
                     Estimated natural-speed narration duration BEFORE the
-                    renderer applies the 1.5x narration playback rate.
+                    renderer plays narration at 1.0x for the current validation pass.
 
                 Return only JSON.
                 """;
@@ -520,7 +579,13 @@ public class AnimeMomentHookScriptWriter {
                 %s
 
                 ============================================================
-                SELECTED MOMENT TRANSCRIPT
+                STORY COMPRESSION PLAN
+                ============================================================
+
+                %s
+
+                ============================================================
+                SELECTED STORY RANGE TRANSCRIPT
                 ============================================================
 
                 %s
@@ -535,12 +600,27 @@ public class AnimeMomentHookScriptWriter {
                 FINAL REMINDERS
                 ============================================================
 
-                The selected moment is the center of the Short.
+                The selected candidate remains the center of the Short, but the
+                supplied story range is the complete mini-story the viewer should
+                understand.
 
                 Use the full episode only to understand its meaning and find
                 stronger context, implications and theories.
 
-                Preserve anime dialogue and action as anime footage.
+                Preserve SOURCE_ANCHOR dialogue/action/reactions as anime footage.
+                Use narration only to compress and connect COMPRESSIBLE_GAP material.
+
+                TEASER RULE:
+                When narration comes before a SOURCE_ANCHOR, create anticipation for
+                what the viewer is about to experience without explaining the answer.
+                Do not reveal the power mechanic, reversal, attack result, identity,
+                transformation, or payoff that the next SOURCE_ANCHOR itself delivers.
+                Prefer lines such as "But that was exactly the problem" over lines
+                that explain why before the character/source reveals it.
+
+                After a SOURCE_ANCHOR, narration may briefly interpret its meaning or
+                bridge chronology, but should not repeat what the source dialogue just
+                said.
 
                 Do not narrate dialogue that the viewer can hear directly.
 
@@ -567,7 +647,7 @@ public class AnimeMomentHookScriptWriter {
 
                 If yes, rewrite or remove that block before returning JSON.
 
-                The generated narration will later be played at 1.5x speed.
+                The generated narration will be played at 1.0x for the current validation pass.
 
                 Source anime playback stays at 1.0x.
 
@@ -580,6 +660,7 @@ public class AnimeMomentHookScriptWriter {
                 value(sourceContent.getDescription()),
                 animeContext.asPromptSection(),
                 buildStrategy(strategy),
+                buildStoryCompressionPlan(storyPlan),
                 buildTranscript(selectedMomentSegments),
                 buildTranscript(episodeSegments)
         );
@@ -672,11 +753,12 @@ public class AnimeMomentHookScriptWriter {
         }
 
         if (script.narrationBlocks() == null
-                || script.narrationBlocks().size() < 2
-                || script.narrationBlocks().size() > 5) {
+                || script.narrationBlocks().size() > MODE.maximumNarrationBlocks()) {
 
             throw new IllegalStateException(
-                    "Anime Moment Hook narration must contain between 2 and 5 blocks"
+                    "Anime Moment Hook narration cannot exceed "
+                            + MODE.maximumNarrationBlocks()
+                            + " blocks"
             );
         }
 
@@ -712,6 +794,49 @@ public class AnimeMomentHookScriptWriter {
                             + " second natural-speed narration budget"
             );
         }
+    }
+
+    private String buildStoryCompressionPlan(
+            AnimeMomentHookStoryPlan storyPlan
+    ) {
+        if (storyPlan == null) {
+            return "(story-compression plan unavailable; preserve source audio where it carries the story)";
+        }
+
+        StringBuilder builder = new StringBuilder();
+        builder.append("Narrative range: ")
+                .append(storyPlan.narrativeStartSegmentId())
+                .append(" -> ")
+                .append(storyPlan.narrativeEndSegmentId())
+                .append('\n');
+        builder.append("Story arc: ")
+                .append(value(storyPlan.storyArc()))
+                .append('\n');
+
+        if (storyPlan.beats() != null) {
+            for (AnimeMomentHookStoryBeat beat : storyPlan.beats()) {
+                if (beat == null) {
+                    continue;
+                }
+                builder.append("BEAT ")
+                        .append(beat.order())
+                        .append(" | ")
+                        .append(value(beat.type()))
+                        .append(" | ")
+                        .append(value(beat.role()))
+                        .append(" | segments ")
+                        .append(beat.startSegmentId())
+                        .append("-")
+                        .append(beat.endSegmentId())
+                        .append(" | ")
+                        .append(value(beat.summary()))
+                        .append(" | intent: ")
+                        .append(value(beat.editorialIntent()))
+                        .append('\n');
+            }
+        }
+
+        return builder.toString().trim();
     }
 
     private String buildStrategy(
@@ -842,10 +967,8 @@ public class AnimeMomentHookScriptWriter {
                         Map.of(
                                 "type",
                                 "array",
-                                "minItems",
-                                2,
                                 "maxItems",
-                                5,
+                                MODE.maximumNarrationBlocks(),
                                 "items",
                                 Map.of(
                                         "type",

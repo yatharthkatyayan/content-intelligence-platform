@@ -15,9 +15,9 @@ public enum AnimeShortMode {
      *     90-150 seconds
      *
      * Hard ceiling:
-     *     175 seconds
+     *     180 seconds
      *
-     * We intentionally leave a few seconds below the three-minute ceiling.
+     * The rendered Moment Hook must never exceed the three-minute ceiling.
      *
      * Generated narration is only part of the final duration. Moving source
      * footage should normally occupy the majority of the timeline when the
@@ -25,7 +25,7 @@ public enum AnimeShortMode {
      */
     MOMENT_HOOK(
             120, // preferred target final duration; not mandatory
-            175, // hard maximum final duration
+            180, // hard maximum final duration
 
             40,  // preferred natural-speed generated narration budget
             60,  // hard maximum natural-speed narration budget

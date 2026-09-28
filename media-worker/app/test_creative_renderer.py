@@ -14,6 +14,7 @@ from app.main import (  # noqa: E402
     CreativeScene,
     CreativeVisual,
     _vertical_video_filter,
+    finalize_creative_video,
     initial_source_timestamp,
     normalize_source_intervals,
     resolve_video_framing,
@@ -25,28 +26,33 @@ from app.main import (  # noqa: E402
 
 class CreativeRendererTest(unittest.TestCase):
 
-    def test_whisperx_words_are_grouped_with_exact_scene_relative_timing(self):
+    def test_whisperx_words_build_progressive_sentence_with_exact_word_timing(self):
         words = [
             SourceDialogueWord(
-                wordIndex=0, text="Nozarashi",
-                startTimeSeconds=10.20, endTimeSeconds=10.80, confidence=0.99
+                wordIndex=0, text="Drink",
+                startTimeSeconds=10.20, endTimeSeconds=10.55, confidence=0.99
             ),
             SourceDialogueWord(
-                wordIndex=1, text="drink",
-                startTimeSeconds=10.90, endTimeSeconds=11.20, confidence=0.98
+                wordIndex=1, text="Nozarashi!",
+                startTimeSeconds=10.65, endTimeSeconds=11.20, confidence=0.98
             ),
             SourceDialogueWord(
-                wordIndex=2, text="it",
-                startTimeSeconds=11.25, endTimeSeconds=11.45, confidence=0.97
+                wordIndex=2, text="Move",
+                startTimeSeconds=11.90, endTimeSeconds=12.20, confidence=0.97
             ),
         ]
 
-        cues = aligned_source_dialogue_cues_for_scene(words, 10.0, 12.0)
+        cues = aligned_source_dialogue_cues_for_scene(words, 10.0, 13.0)
 
-        self.assertEqual(1, len(cues))
-        self.assertEqual("Nozarashi drink it", cues[0].text)
+        self.assertEqual(3, len(cues))
+        self.assertEqual("Drink", cues[0].text)
+        self.assertEqual("Drink Nozarashi!", cues[1].text)
+        self.assertEqual("Move", cues[2].text)
         self.assertAlmostEqual(0.20, cues[0].start_seconds, places=6)
-        self.assertAlmostEqual(1.45, cues[0].end_seconds, places=6)
+        self.assertAlmostEqual(0.65, cues[0].end_seconds, places=6)
+        self.assertAlmostEqual(0.65, cues[1].start_seconds, places=6)
+        self.assertAlmostEqual(1.42, cues[1].end_seconds, places=6)
+        self.assertAlmostEqual(1.90, cues[2].start_seconds, places=6)
 
     def test_video_framing_defaults_to_non_destructive_fit_blur(self):
         request = CreativeRenderRequest(
@@ -109,8 +115,8 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("scale=1080:1440", portrait_filter)
         self.assertIn("boxblur", portrait_filter)
 
-    def test_video_visual_rejects_image_motion(self):
-        scene = CreativeScene(
+    def test_video_pan_requires_portrait_framing(self):
+        invalid_scene = CreativeScene(
             order=1,
             type="PLAY_SOURCE",
             sourceStartTimeSeconds=2.0,
@@ -123,7 +129,34 @@ class CreativeRendererTest(unittest.TestCase):
         )
 
         with self.assertRaises(HTTPException):
-            validate_creative_scene(scene)
+            validate_creative_scene(invalid_scene)
+
+        valid_scene = CreativeScene(
+            order=2,
+            type="PLAY_SOURCE",
+            sourceStartTimeSeconds=2.0,
+            sourceEndTimeSeconds=5.0,
+            visual=CreativeVisual(
+                type="VIDEO",
+                framing="PORTRAIT_CENTER",
+                motion="PAN_RIGHT",
+            ),
+        )
+
+        validate_creative_scene(valid_scene)
+        pan_filter = _vertical_video_filter(
+            "PORTRAIT_CENTER",
+            motion="PAN_RIGHT",
+            duration_seconds=3.0,
+        )
+        self.assertIn("t/3.000000", pan_filter)
+
+    def test_portrait_left_and_right_use_distinct_crop_anchors(self):
+        left_filter = _vertical_video_filter("PORTRAIT_LEFT")
+        right_filter = _vertical_video_filter("PORTRAIT_RIGHT")
+
+        self.assertIn("max(0,min(iw-ih*3/4,0))", left_filter)
+        self.assertIn("max(0,min(iw-ih*3/4,iw-ih*3/4))", right_filter)
 
     def test_opening_narration_uses_first_planned_source_moment(self):
         scenes = [
@@ -239,8 +272,7 @@ class CreativeRendererTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir, \
                 patch.object(main, "generate_voiceover"), \
                 patch.object(main, "get_audio_duration", return_value=4.0), \
-                patch.object(main, "create_source_clip"), \
-                patch.object(main, "add_caption"), \
+                patch.object(main, "_write_caption_track", return_value=None), \
                 patch.object(main, "run_command") as run_mock:
             main.render_narration_over_source_scene(
                 Path(temp_dir) / "episode.mp4",
@@ -307,6 +339,114 @@ class CreativeRendererTest(unittest.TestCase):
             self.assertTrue(output_path.exists())
             command = run_mock.call_args.args[0]
             self.assertIn("atempo=1.5000", command)
+
+
+    def test_play_source_renders_in_one_video_encode_with_dialogue_ass(self):
+        import tempfile
+
+        scene = CreativeScene(
+            order=2,
+            type="PLAY_SOURCE",
+            sourceStartTimeSeconds=100.0,
+            sourceEndTimeSeconds=107.0,
+            visual=CreativeVisual(
+                type="VIDEO",
+                framing="FIT_BLUR",
+                motion="STATIC",
+            ),
+        )
+        words = [
+            SourceDialogueWord(
+                wordIndex=0,
+                text="The",
+                startTimeSeconds=101.0,
+                endTimeSeconds=101.2,
+                confidence=0.99,
+            ),
+            SourceDialogueWord(
+                wordIndex=1,
+                text="Miracle",
+                startTimeSeconds=101.25,
+                endTimeSeconds=101.8,
+                confidence=0.99,
+            ),
+        ]
+
+        with tempfile.TemporaryDirectory() as temp_dir, \
+                patch.object(main, "write_source_dialogue_ass", return_value=[object()]), \
+                patch.object(main, "run_command") as run_mock:
+            main.render_play_source_scene(
+                Path(temp_dir) / "episode.mkv",
+                scene,
+                Path(temp_dir) / "scene.mp4",
+                Path(temp_dir),
+                video_framing_policy="SCENE",
+                output_frame_rate="24000/1001",
+                aligned_source_dialogue_words=words,
+            )
+
+        self.assertEqual(1, run_mock.call_count)
+        command = run_mock.call_args.args[0]
+        self.assertIn("-ss", command)
+        self.assertIn("100.0", command)
+        self.assertIn("-crf", command)
+        self.assertIn("18", command)
+        self.assertIn("-filter_complex", command)
+        filter_graph = command[command.index("-filter_complex") + 1]
+        self.assertIn("boxblur", filter_graph)
+        self.assertIn("ass=filename=", filter_graph)
+
+    def test_narration_over_source_is_one_pass_video_encode(self):
+        import tempfile
+
+        scene = CreativeScene(
+            order=3,
+            type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=200.0,
+            sourceEndTimeSeconds=208.0,
+            voiceoverText="This attack was exactly what Gerard wanted.",
+            captionText="This attack was exactly what Gerard wanted.",
+        )
+
+        with tempfile.TemporaryDirectory() as temp_dir, \
+                patch.object(main, "generate_voiceover"), \
+                patch.object(main, "get_audio_duration", return_value=4.5), \
+                patch.object(main, "_write_caption_track", return_value=Path(temp_dir) / "caption.ass"), \
+                patch.object(main, "run_command") as run_mock:
+            main.render_narration_over_source_scene(
+                Path(temp_dir) / "episode.mkv",
+                scene,
+                Path(temp_dir) / "scene.mp4",
+                Path(temp_dir),
+                narration_playback_rate=1.5,
+            )
+
+        self.assertEqual(1, run_mock.call_count)
+        command = run_mock.call_args.args[0]
+        self.assertIn("-ss", command)
+        self.assertIn("200.0", command)
+        self.assertIn("-crf", command)
+        self.assertNotIn("-stream_loop", command)
+        self.assertIn("1:a:0", command)
+        filter_graph = command[command.index("-filter_complex") + 1]
+        self.assertIn("ass=filename=", filter_graph)
+
+    def test_final_creative_video_preserves_video_and_masters_audio(self):
+        with patch.object(main, "run_command") as run_mock:
+            finalize_creative_video(
+                Path("concat.txt"),
+                Path("final.mp4"),
+            )
+
+        command = run_mock.call_args.args[0]
+        self.assertEqual("concat", command[command.index("-f") + 1])
+        self.assertEqual("copy", command[command.index("-c:v") + 1])
+        self.assertNotIn("libx264", command)
+        audio_filter = command[command.index("-af") + 1]
+        self.assertIn("loudnorm=I=-14.0", audio_filter)
+        self.assertIn("TP=-1.5", audio_filter)
+        self.assertIn("LRA=11.0", audio_filter)
+        self.assertIn("192k", command)
 
     def test_long_silent_freeze_is_rejected(self):
         scene = CreativeScene(

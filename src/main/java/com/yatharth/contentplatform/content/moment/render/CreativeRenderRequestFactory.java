@@ -15,7 +15,7 @@ public class CreativeRenderRequestFactory {
 
     private final AnimeCreativePlanNormalizer animeCreativePlanNormalizer;
 
-    @Value("${anime.short.narration-playback-rate:1.5}")
+    @Value("${anime.short.narration-playback-rate:1.25}")
     private double animeNarrationPlaybackRate;
 
     public CreativeRenderRequest create(

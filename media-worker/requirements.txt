@@ -5,3 +5,5 @@ kokoro>=0.9.4,<1.0
 soundfile>=0.12,<1.0
 numpy>=2.1,<3
 whisperx==3.8.6
+scenedetect-headless==0.7.1
+anime-face-detector==0.1.0
