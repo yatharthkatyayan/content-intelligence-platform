@@ -222,9 +222,11 @@ public class AdminAnimeService {
                 workflow == null ? null : workflow.getErrorMessage(),
                 workflow != null && workflow.getAudioCompletedAt() != null,
                 workflow != null && workflow.getVideoCompletedAt() != null,
+                workflow != null && workflow.getIntelligenceCompletedAt() != null,
                 workflow != null
                         && workflow.getAudioCompletedAt() != null
-                        && workflow.getVideoCompletedAt() != null,
+                        && workflow.getVideoCompletedAt() != null
+                        && workflow.getIntelligenceCompletedAt() != null,
                 workflow == null ? null : workflow.getDiscoveredCandidateCount(),
                 mediaJobs.size(),
                 countMediaStatus(mediaJobs, MediaProcessingJobStatus.QUEUED),
@@ -311,7 +313,8 @@ public class AdminAnimeService {
         }
 
         if (workflow.getStage() == AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING
-                || workflow.getStage() == AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING) {
+                || workflow.getStage() == AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING
+                || workflow.getStage() == AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE) {
             return workflow.getStatus() == AnimeEpisodeWorkflowStatus.PROCESSING
                     ? AdminAnimeEpisodeState.PREPROCESSING
                     : AdminAnimeEpisodeState.PREPROCESSING_QUEUED;
@@ -414,3 +417,4 @@ public class AdminAnimeService {
         }
     }
 }
+

@@ -2,6 +2,8 @@ package com.yatharth.contentplatform.source.anime;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.yatharth.contentplatform.ai.AiRateLimitException;
+import com.yatharth.contentplatform.ai.AiTransientException;
 import com.yatharth.contentplatform.content.video.config.MediaProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +26,7 @@ public class LocalAnimeMediaClient {
     private static final Duration REQUEST_TIMEOUT = Duration.ofMinutes(5);
     private static final Duration SHOT_ANALYSIS_TIMEOUT = Duration.ofMinutes(10);
     private static final Duration TRANSCRIPTION_TIMEOUT = Duration.ofHours(2);
+    private static final Duration GEMINI_VIDEO_UPLOAD_TIMEOUT = Duration.ofHours(2);
 
     private final MediaProperties mediaProperties;
     private final ObjectMapper objectMapper;
@@ -111,6 +114,15 @@ public class LocalAnimeMediaClient {
         );
     }
 
+    public GeminiVideoUpload geminiVideoUpload(String relativePath) {
+        return post(
+                "/api/v1/media/local-episode/gemini-video",
+                new EpisodeRequest(relativePath),
+                GeminiVideoUpload.class,
+                GEMINI_VIDEO_UPLOAD_TIMEOUT
+        );
+    }
+
     private <T> T post(
             String path,
             Object request,
@@ -156,9 +168,30 @@ public class LocalAnimeMediaClient {
             );
 
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                String responseText = new String(
+                        response.body(),
+                        StandardCharsets.UTF_8
+                );
+
+                if (path.endsWith("/gemini-video")) {
+                    if (response.statusCode() == 429) {
+                        throw new AiRateLimitException(
+                                "Gemini Files API rate limit exceeded while uploading episode video",
+                                30,
+                                null
+                        );
+                    }
+                    if (response.statusCode() == 503 || response.statusCode() == 504) {
+                        throw new AiTransientException(
+                                "Gemini Files API temporarily unavailable or still processing the episode video"
+                                        + ": " + responseText
+                        );
+                    }
+                }
+
                 throw new IllegalStateException(
                         "Media worker returned HTTP " + response.statusCode() + ": "
-                                + new String(response.body(), StandardCharsets.UTF_8)
+                                + responseText
                 );
             }
 
@@ -261,6 +294,19 @@ public class LocalAnimeMediaClient {
     ) {
     }
 
+    public record GeminiVideoUpload(
+            String relativePath,
+            String sourceFingerprint,
+            double episodeDurationSeconds,
+            String geminiFileName,
+            String geminiVideoUri,
+            String mimeType,
+            String state,
+            String expirationTime,
+            Long sizeBytes
+    ) {
+    }
+
     public record ShotAnalysis(
             String relativePath,
             List<ShotEdit> edits
@@ -310,3 +356,4 @@ public class LocalAnimeMediaClient {
     ) {
     }
 }
+

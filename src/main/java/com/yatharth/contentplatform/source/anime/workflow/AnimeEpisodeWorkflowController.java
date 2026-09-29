@@ -1,11 +1,14 @@
 package com.yatharth.contentplatform.source.anime.workflow;
 
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobService;
+import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceHandoffService;
+import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,13 +20,14 @@ public class AnimeEpisodeWorkflowController {
 
     private final AnimeEpisodeWorkflowService workflowService;
     private final MediaProcessingJobService mediaProcessingJobService;
+    private final AnimeEpisodeIntelligenceHandoffService intelligenceHandoffService;
 
     /**
-     * Stage 1: audio + video preprocessing only.
+     * Stage 1: audio preprocessing + video preprocessing + Episode Intelligence.
      *
      * Kept as /process for backward compatibility, but it now intentionally
-     * stops at PREPROCESSING_COMPLETED instead of automatically entering AI
-     * creative planning/rendering.
+     * stops at PREPROCESSING_COMPLETED after durable Episode Intelligence instead
+     * of automatically entering candidate creative planning/rendering.
      */
     @PostMapping("/{sourceContentId}/process")
     @ResponseStatus(HttpStatus.ACCEPTED)
@@ -39,6 +43,25 @@ public class AnimeEpisodeWorkflowController {
             @PathVariable Long sourceContentId
     ) {
         return workflowService.startPreprocessing(sourceContentId);
+    }
+
+    /**
+     * External editorial hand-off for Episode Intelligence.
+     *
+     * When content.anime.intelligence.provider=EXTERNAL, Stage 1 pauses at
+     * EPISODE_INTELLIGENCE with WAITING_FOR_INTELLIGENCE. The externally
+     * generated result is validated and cached against the local source
+     * fingerprint before the workflow becomes READY.
+     */
+    @PostMapping("/{sourceContentId}/episode-intelligence")
+    public AnimeEpisodeWorkflowResponse submitEpisodeIntelligence(
+            @PathVariable Long sourceContentId,
+            @RequestBody AnimeEpisodeIntelligenceResult result
+    ) {
+        return intelligenceHandoffService.submit(
+                sourceContentId,
+                result
+        );
     }
 
     /**
@@ -76,3 +99,5 @@ public class AnimeEpisodeWorkflowController {
         return workflowService.get(sourceContentId);
     }
 }
+
+

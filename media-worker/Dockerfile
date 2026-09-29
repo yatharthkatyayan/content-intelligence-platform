@@ -83,8 +83,9 @@ COPY app ./app
 
 RUN mkdir -p \
     /app/generated/media \
-    /app/generated/videos
+    /app/generated/videos \
+    /app/analysis-proxy
 
 EXPOSE 8090
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8090"]
+CMD ["uvicorn", "app.application:app", "--host", "0.0.0.0", "--port", "8090"]

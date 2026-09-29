@@ -404,5 +404,97 @@ Where am I?
         )
 
 
+    def test_gemini_video_upload_uses_english_dub_and_returns_active_asset(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            episode = root / "episode.mkv"
+            episode.write_bytes(b"episode")
+
+            original_root = main.LOCAL_MEDIA_ROOT
+            original_source_dir = main.SOURCE_DIR
+            original_api_key = main.GEMINI_API_KEY
+            original_probe = main.probe_local_episode
+            original_prepare = main.prepare_gemini_video_proxy
+            original_upload = main.upload_video_to_gemini
+            original_fingerprint = main.source_fingerprint
+            original_config_fingerprint = main.transcription_config_fingerprint
+
+            captured = {}
+            main.LOCAL_MEDIA_ROOT = root
+            main.SOURCE_DIR = root
+            main.GEMINI_API_KEY = "test-key"
+            main.source_fingerprint = lambda _: "source-fingerprint-1"
+            main.transcription_config_fingerprint = lambda: "whisperx-v1"
+            main.probe_local_episode = lambda _: {
+                "streams": [
+                    {
+                        "index": 0,
+                        "codec_type": "video",
+                        "codec_name": "h264",
+                        "width": 1920,
+                        "height": 1080,
+                        "r_frame_rate": "24000/1001",
+                        "tags": {},
+                    },
+                    {
+                        "index": 1,
+                        "codec_type": "audio",
+                        "codec_name": "aac",
+                        "tags": {
+                            "language": "eng",
+                            "title": "English Commentary",
+                        },
+                    },
+                    {
+                        "index": 2,
+                        "codec_type": "audio",
+                        "codec_name": "aac",
+                        "tags": {
+                            "language": "eng",
+                            "title": "English Dub",
+                        },
+                    },
+                ],
+                "format": {"duration": "1440.0"},
+            }
+
+            def fake_prepare(source, proxy, audio_stream_index):
+                captured["source"] = source
+                captured["audio_stream_index"] = audio_stream_index
+                proxy.write_bytes(b"proxy-video")
+
+            main.prepare_gemini_video_proxy = fake_prepare
+            main.upload_video_to_gemini = lambda proxy, display_name: {
+                "name": "files/abc123",
+                "uri": "https://generativelanguage.googleapis.com/v1beta/files/abc123",
+                "mimeType": "video/mp4",
+                "state": "ACTIVE",
+                "expirationTime": "2026-09-30T12:00:00Z",
+                "sizeBytes": str(proxy.stat().st_size),
+            }
+
+            try:
+                response = main.upload_local_episode_gemini_video(
+                    main.LocalEpisodeRequest(relativePath="episode.mkv")
+                )
+            finally:
+                main.LOCAL_MEDIA_ROOT = original_root
+                main.SOURCE_DIR = original_source_dir
+                main.GEMINI_API_KEY = original_api_key
+                main.probe_local_episode = original_probe
+                main.prepare_gemini_video_proxy = original_prepare
+                main.upload_video_to_gemini = original_upload
+                main.source_fingerprint = original_fingerprint
+                main.transcription_config_fingerprint = original_config_fingerprint
+
+        self.assertEqual(episode, captured["source"])
+        self.assertEqual(2, captured["audio_stream_index"])
+        self.assertEqual("source-fingerprint-1", response.sourceFingerprint)
+        self.assertEqual("files/abc123", response.geminiFileName)
+        self.assertEqual("ACTIVE", response.state)
+        self.assertEqual("video/mp4", response.mimeType)
+
+
 if __name__ == "__main__":
     unittest.main()
+

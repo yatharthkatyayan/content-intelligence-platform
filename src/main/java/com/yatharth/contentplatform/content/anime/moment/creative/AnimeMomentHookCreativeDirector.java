@@ -5,6 +5,9 @@ import com.yatharth.contentplatform.ai.AiClient;
 import com.yatharth.contentplatform.ai.AiGenerationRequest;
 import com.yatharth.contentplatform.ai.AiImageInput;
 import com.yatharth.contentplatform.content.anime.moment.script.AnimeMomentHookScript;
+import com.yatharth.contentplatform.content.anime.moment.creative.editorial.AnimeMomentHookEditorialCreativeSelectionPlan;
+import com.yatharth.contentplatform.content.anime.moment.creative.editorial.AnimeMomentHookEditorialCreativeSelectionResult;
+import com.yatharth.contentplatform.content.anime.moment.creative.editorial.AnimeMomentHookEditorialCreativeTimeline;
 import com.yatharth.contentplatform.content.anime.moment.story.AnimeMomentHookStoryBeat;
 import com.yatharth.contentplatform.content.anime.moment.story.AnimeMomentHookStoryPlan;
 import com.yatharth.contentplatform.content.moment.creative.CreativeFramingMode;
@@ -222,6 +225,739 @@ public class AnimeMomentHookCreativeDirector {
         throw new IllegalStateException(
                 "AI could not produce a technically valid anime Moment Hook creative plan",
                 lastFailure
+        );
+    }
+
+
+    /**
+     * Phase 5B constrained editorial path.
+     *
+     * Phase 5A owns story order, scene semantics and legal source regions.
+     * The Creative Director may only select exact footage/frame timing and framing
+     * inside each authoritative unit. Java validates every choice before it can
+     * become an executable CreativePlan.
+     */
+    public AnimeMomentHookEditorialCreativeSelectionResult directEditorialTimeline(
+            SourceContent sourceContent,
+            List<SourceSegment> selectedCandidateSegments,
+            MomentStoryStrategy strategy,
+            AnimeMomentHookScript script,
+            AnimeMomentHookStoryPlan storyPlan,
+            AnimeMomentHookEditorialCreativeTimeline timeline,
+            List<AiImageInput> visualContextImages
+    ) {
+        if (sourceContent == null
+                || strategy == null
+                || script == null
+                || timeline == null
+                || timeline.units() == null
+                || timeline.units().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Anime editorial creative timeline input is required"
+            );
+        }
+
+        List<SourceSegment> safeSegments =
+                selectedCandidateSegments == null
+                        ? List.of()
+                        : List.copyOf(selectedCandidateSegments);
+
+        List<AiImageInput> safeVisualContextImages =
+                visualContextImages == null
+                        ? List.of()
+                        : List.copyOf(visualContextImages);
+
+        String visualTimeline = analyzeVisualTimeline(
+                sourceContent,
+                strategy,
+                safeVisualContextImages
+        );
+
+        String basePrompt = editorialSelectionUserPrompt(
+                timeline,
+                safeSegments,
+                visualTimeline
+        );
+
+        Exception lastFailure = null;
+
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            String correction = lastFailure == null
+                    ? ""
+                    : """
+
+                    PREVIOUS SELECTION FAILED APPLICATION VALIDATION:
+                    %s
+
+                    Correct only the invalid clip/frame/framing choices.
+                    Do not change unit count, unit order, story order or scene meaning.
+                    Every selection must remain inside its authoritative unit region.
+                    """.formatted(lastFailure.getMessage());
+
+            String response = aiClient.generate(
+                    new AiGenerationRequest(
+                            editorialSelectionSystemPrompt(),
+                            basePrompt + correction,
+                            editorialSelectionResponseSchema()
+                    )
+            );
+
+            try {
+                AnimeMomentHookEditorialCreativeSelectionPlan selection =
+                        objectMapper.readValue(
+                                response,
+                                AnimeMomentHookEditorialCreativeSelectionPlan.class
+                        );
+
+                CreativePlan plan = validateEditorialSelectionAndConvert(
+                        selection,
+                        timeline,
+                        script,
+                        safeSegments
+                );
+
+                return new AnimeMomentHookEditorialCreativeSelectionResult(
+                        selection,
+                        plan
+                );
+            } catch (Exception exception) {
+                lastFailure = exception;
+            }
+        }
+
+        throw new IllegalStateException(
+                "AI could not produce a valid constrained editorial creative selection",
+                lastFailure
+        );
+    }
+
+    AnimeMomentHookEditorialCreativeSelectionResult directEditorialTimeline(
+            SourceContent sourceContent,
+            List<SourceSegment> selectedCandidateSegments,
+            MomentStoryStrategy strategy,
+            AnimeMomentHookScript script,
+            AnimeMomentHookStoryPlan storyPlan,
+            AnimeMomentHookEditorialCreativeTimeline timeline
+    ) {
+        return directEditorialTimeline(
+                sourceContent,
+                selectedCandidateSegments,
+                strategy,
+                script,
+                storyPlan,
+                timeline,
+                List.of()
+        );
+    }
+
+    CreativePlan validateEditorialSelectionAndConvert(
+            AnimeMomentHookEditorialCreativeSelectionPlan selection,
+            AnimeMomentHookEditorialCreativeTimeline timeline,
+            AnimeMomentHookScript script,
+            List<SourceSegment> storySegments
+    ) {
+        if (selection == null
+                || selection.units() == null
+                || timeline == null
+                || timeline.units() == null) {
+            throw new IllegalStateException(
+                    "Editorial creative selection and timeline are required"
+            );
+        }
+
+        if (selection.units().size() != timeline.units().size()) {
+            throw new IllegalStateException(
+                    "Editorial creative selection must contain exactly one choice per timeline unit"
+            );
+        }
+
+        List<SourceSegment> safeSegments =
+                storySegments == null ? List.of() : storySegments;
+
+        List<CreativeScene> scenes = new ArrayList<>();
+        double plannedDurationSeconds = 0.0;
+
+        for (int index = 0; index < timeline.units().size(); index++) {
+            AnimeMomentHookEditorialCreativeTimeline.Unit unit =
+                    timeline.units().get(index);
+            AnimeMomentHookEditorialCreativeSelectionPlan.UnitSelection choice =
+                    selection.units().get(index);
+
+            if (choice == null || choice.order() != unit.order()) {
+                throw new IllegalStateException(
+                        "Editorial creative selection order must exactly match authoritative timeline. expected="
+                                + unit.order()
+                );
+            }
+
+            CreativeFramingMode framing = editorialFraming(choice.framing());
+
+            if ("SOURCE_AUDIO_REGION".equals(unit.type())) {
+                CreativeScene scene = sourceAudioEditorialScene(
+                        unit,
+                        choice,
+                        framing,
+                        safeSegments
+                );
+                scenes.add(scene);
+                plannedDurationSeconds +=
+                        scene.sourceEndTimeSeconds() - scene.sourceStartTimeSeconds();
+                continue;
+            }
+
+            if ("NARRATION_REGION".equals(unit.type())) {
+                CreativeScene scene = narrationEditorialScene(
+                        unit,
+                        choice,
+                        framing,
+                        script,
+                        safeSegments
+                );
+                scenes.add(scene);
+                plannedDurationSeconds += scene.durationSeconds();
+                continue;
+            }
+
+            throw new IllegalStateException(
+                    "Unsupported authoritative timeline unit type=" + unit.type()
+            );
+        }
+
+        int estimatedDurationSeconds =
+                Math.max(1, (int) Math.ceil(plannedDurationSeconds));
+
+        if (estimatedDurationSeconds
+                > AnimeShortMode.MOMENT_HOOK.maximumDurationSeconds()) {
+            throw new IllegalStateException(
+                    "Editorial creative selection exceeds Moment Hook maximum duration: "
+                            + estimatedDurationSeconds
+            );
+        }
+
+        if (timeline.targetShortSeconds() != null
+                && estimatedDurationSeconds > timeline.targetShortSeconds()) {
+            throw new IllegalStateException(
+                    "Editorial creative selection exceeds GPT targetShortSeconds="
+                            + timeline.targetShortSeconds()
+                            + ", selectedDuration="
+                            + estimatedDurationSeconds
+            );
+        }
+
+        return new CreativePlan(
+                estimatedDurationSeconds,
+                List.copyOf(scenes)
+        );
+    }
+
+    private CreativeScene sourceAudioEditorialScene(
+            AnimeMomentHookEditorialCreativeTimeline.Unit unit,
+            AnimeMomentHookEditorialCreativeSelectionPlan.UnitSelection choice,
+            CreativeFramingMode framing,
+            List<SourceSegment> storySegments
+    ) {
+        if (!unit.preserveOriginalAudio()) {
+            throw new IllegalStateException(
+                    "SOURCE_AUDIO_REGION must preserve original audio. anchorKey="
+                            + unit.anchorKey()
+            );
+        }
+
+        Double start = choice.sourceStartTimeSeconds();
+        Double end = choice.sourceEndTimeSeconds();
+
+        requireEditorialRangeInsideUnit(
+                unit,
+                start,
+                end,
+                "SOURCE_AUDIO_REGION"
+        );
+
+        double duration = end - start;
+        if (duration < 0.35) {
+            throw new IllegalStateException(
+                    "SOURCE_AUDIO_REGION exact subclip is too short. anchorKey="
+                            + unit.anchorKey()
+            );
+        }
+
+        List<Long> segmentIds = segmentIdsForExactRange(
+                storySegments,
+                start,
+                end
+        );
+
+        return new CreativeScene(
+                unit.order(),
+                "PLAY_SOURCE",
+                Math.max(1, (int) Math.ceil(duration)),
+                segmentIds,
+                segmentIds.isEmpty() ? null : segmentIds.getFirst(),
+                "NONE",
+                null,
+                null,
+                false,
+                "NORMAL",
+                null,
+                null,
+                null,
+                null,
+                start,
+                end,
+                null,
+                null,
+                null,
+                null,
+                editorialVideoVisual(framing)
+        );
+    }
+
+    private CreativeScene narrationEditorialScene(
+            AnimeMomentHookEditorialCreativeTimeline.Unit unit,
+            AnimeMomentHookEditorialCreativeSelectionPlan.UnitSelection choice,
+            CreativeFramingMode framing,
+            AnimeMomentHookScript script,
+            List<SourceSegment> storySegments
+    ) {
+        String narrationText = value(unit.narrationText());
+        if (narrationText.isBlank()) {
+            throw new IllegalStateException(
+                    "NARRATION_REGION requires narration text. order=" + unit.order()
+            );
+        }
+
+        /*
+         * Phase 5A already resolved the authoritative narration duration used to
+         * decide whether moving footage fits this region. Do not recompute a
+         * stricter duration here with the legacy safety margin, otherwise the
+         * Creative Director can satisfy the Phase 5A contract and still be
+         * rejected downstream (for example 11s selected for an 11s timeline
+         * estimate being reinterpreted as 12s here).
+         */
+        int durationSeconds = unit.estimatedNarrationSeconds() == null
+                ? minimumPlannedNarrationSeconds(narrationText)
+                : Math.max(1, unit.estimatedNarrationSeconds());
+
+        String scriptRef = editorialScriptReference(unit, script);
+
+        if (unit.movingWindowFitsNarration()) {
+            Double start = choice.sourceStartTimeSeconds();
+            Double end = choice.sourceEndTimeSeconds();
+
+            requireEditorialRangeInsideUnit(
+                    unit,
+                    start,
+                    end,
+                    "NARRATION_REGION"
+            );
+
+            double selectedSeconds = end - start;
+            if (selectedSeconds + 0.01 < durationSeconds) {
+                throw new IllegalStateException(
+                        "Moving narration selection is shorter than narration. order="
+                                + unit.order()
+                                + ", selectedSeconds=" + format(selectedSeconds)
+                                + ", narrationSeconds=" + durationSeconds
+                );
+            }
+
+            /*
+             * Avoid accidentally turning a short narration beat into a very long
+             * muted anime scene. The director chooses the exact bed, but it should
+             * remain close to the narration's planned duration.
+             */
+            if (selectedSeconds > durationSeconds + 2.0) {
+                throw new IllegalStateException(
+                        "Moving narration selection is unnecessarily long. order="
+                                + unit.order()
+                                + ", selectedSeconds=" + format(selectedSeconds)
+                                + ", narrationSeconds=" + durationSeconds
+                );
+            }
+
+            double effectiveEnd = start + durationSeconds;
+
+            List<Long> segmentIds = segmentIdsForExactRange(
+                    storySegments,
+                    start,
+                    effectiveEnd
+            );
+
+            return new CreativeScene(
+                    unit.order(),
+                    "NARRATION_OVER_SOURCE",
+                    durationSeconds,
+                    segmentIds,
+                    segmentIds.isEmpty() ? null : segmentIds.getFirst(),
+                    scriptRef,
+                    narrationText,
+                    narrationText,
+                    false,
+                    "ENGAGEMENT_CLOSE".equals(scriptRef) ? "QUESTION" : "NORMAL",
+                    null,
+                    null,
+                    null,
+                    null,
+                    start,
+                    effectiveEnd,
+                    null,
+                    null,
+                    null,
+                    null,
+                    editorialVideoVisual(framing)
+            );
+        }
+
+        Double frameTime = choice.sourceFrameTimeSeconds();
+        if (frameTime == null) {
+            throw new IllegalStateException(
+                    "Static narration fallback requires sourceFrameTimeSeconds. order="
+                            + unit.order()
+            );
+        }
+
+        if (frameTime < unit.sourceStartTimeSeconds() - 0.01
+                || frameTime > unit.sourceEndTimeSeconds() + 0.01) {
+            throw new IllegalStateException(
+                    "Static narration frame must remain inside authoritative region. order="
+                            + unit.order()
+            );
+        }
+
+        List<Long> segmentIds = segmentIdsForFrame(
+                storySegments,
+                frameTime,
+                unit.sourceSegmentIds()
+        );
+
+        return new CreativeScene(
+                unit.order(),
+                "NARRATION",
+                durationSeconds,
+                segmentIds,
+                segmentIds.isEmpty() ? null : segmentIds.getFirst(),
+                scriptRef,
+                narrationText,
+                narrationText,
+                false,
+                "ENGAGEMENT_CLOSE".equals(scriptRef) ? "QUESTION" : "NORMAL",
+                null,
+                null,
+                null,
+                null,
+                frameTime,
+                frameTime,
+                null,
+                null,
+                null,
+                frameTime,
+                editorialVideoVisual(framing)
+        );
+    }
+
+    private void requireEditorialRangeInsideUnit(
+            AnimeMomentHookEditorialCreativeTimeline.Unit unit,
+            Double start,
+            Double end,
+            String type
+    ) {
+        if (start == null || end == null || end <= start) {
+            throw new IllegalStateException(
+                    type + " requires a valid exact source subrange. order=" + unit.order()
+            );
+        }
+
+        if (start < unit.sourceStartTimeSeconds() - 0.01
+                || end > unit.sourceEndTimeSeconds() + 0.01) {
+            throw new IllegalStateException(
+                    type
+                            + " selection escapes authoritative GPT region. order="
+                            + unit.order()
+                            + ", allowed="
+                            + format(unit.sourceStartTimeSeconds())
+                            + ".."
+                            + format(unit.sourceEndTimeSeconds())
+                            + ", selected="
+                            + format(start)
+                            + ".."
+                            + format(end)
+            );
+        }
+    }
+
+    private CreativeFramingMode editorialFraming(String requested) {
+        String normalized = value(requested).toUpperCase(Locale.ROOT);
+        if (normalized.isBlank()) {
+            throw new IllegalStateException(
+                    "Editorial creative selection requires framing"
+            );
+        }
+        if (!ALLOWED_FRAMINGS.contains(normalized)) {
+            throw new IllegalStateException(
+                    "Unsupported editorial framing=" + requested
+            );
+        }
+        return CreativeFramingMode.valueOf(normalized);
+    }
+
+    private CreativeVisual editorialVideoVisual(CreativeFramingMode framing) {
+        return new CreativeVisual(
+                CreativeVisualType.VIDEO,
+                null,
+                framing,
+                CreativeImageMotion.STATIC
+        );
+    }
+
+    private List<Long> segmentIdsForExactRange(
+            List<SourceSegment> segments,
+            double start,
+            double end
+    ) {
+        if (segments == null || segments.isEmpty()) {
+            return List.of();
+        }
+
+        return segments.stream()
+                .filter(this::hasUsableTiming)
+                .filter(segment ->
+                        segment.getStartTimeSeconds() < end - 0.01
+                                && segment.getEndTimeSeconds() > start + 0.01
+                )
+                .map(SourceSegment::getId)
+                .filter(java.util.Objects::nonNull)
+                .distinct()
+                .toList();
+    }
+
+    private List<Long> segmentIdsForFrame(
+            List<SourceSegment> segments,
+            double frameTime,
+            List<Long> authoritativeSegmentIds
+    ) {
+        if (segments != null && !segments.isEmpty()) {
+            List<Long> exact = segments.stream()
+                    .filter(this::hasUsableTiming)
+                    .filter(segment ->
+                            segment.getStartTimeSeconds() - 0.01 <= frameTime
+                                    && segment.getEndTimeSeconds() + 0.01 >= frameTime
+                    )
+                    .map(SourceSegment::getId)
+                    .filter(java.util.Objects::nonNull)
+                    .distinct()
+                    .toList();
+            if (!exact.isEmpty()) {
+                return exact;
+            }
+        }
+
+        return authoritativeSegmentIds == null
+                ? List.of()
+                : List.copyOf(authoritativeSegmentIds);
+    }
+
+    private String editorialScriptReference(
+            AnimeMomentHookEditorialCreativeTimeline.Unit unit,
+            AnimeMomentHookScript script
+    ) {
+        String text = value(unit.narrationText());
+
+        if (unit.afterAnchorKey() == null
+                && !value(script.hook()).isBlank()
+                && text.equals(value(script.hook()))) {
+            return "HOOK";
+        }
+
+        if (unit.beforeAnchorKey() == null
+                && !value(script.engagementClose()).isBlank()
+                && text.equals(value(script.engagementClose()))) {
+            return "ENGAGEMENT_CLOSE";
+        }
+
+        for (int index = 0; index < script.narrationBlocks().size(); index++) {
+            if (text.equals(value(script.narrationBlocks().get(index)))) {
+                return "NARRATION_" + index;
+            }
+        }
+
+        throw new IllegalStateException(
+                "Editorial narration does not map to materialized script. order="
+                        + unit.order()
+        );
+    }
+
+    private String editorialSelectionSystemPrompt() {
+        return """
+                You are the constrained finishing editor for an anime Moment Hook.
+
+                The story structure has already been authored and is immutable.
+                You MUST NOT add, remove, merge, split or reorder timeline units.
+                You MUST NOT decide whether a unit is source audio or narration.
+
+                Your only job is to choose the strongest exact visual/source timing
+                and framing INSIDE each authoritative unit.
+
+                SOURCE_AUDIO_REGION:
+                - choose one coherent exact source subclip inside the allowed range;
+                - keep the essential dialogue/action/reaction described by storyPurpose;
+                - source audio will be preserved at 1.0x;
+                - do not choose a tiny decorative fragment that loses the beat's meaning.
+
+                NARRATION_REGION with movingWindowFitsNarration=true:
+                - choose a continuous moving source range inside the allowed region;
+                - duration must be at least the supplied estimatedNarrationSeconds;
+                - keep it close to that duration; do not consume the whole region;
+                - source audio will be muted under narration.
+
+                NARRATION_REGION with movingWindowFitsNarration=false:
+                - choose one sourceFrameTimeSeconds inside or exactly at the supplied boundary;
+                - Java will render a static/freeze narration scene.
+
+                Framing choices are limited to:
+                PORTRAIT_CENTER, FIT_BLUR, COVER_CROP.
+
+                Use FIT_BLUR when a wide composition, multiple characters, attack path,
+                or spatial context would be damaged by portrait cropping.
+                Use PORTRAIT_CENTER when the important subject is safely centered.
+                Use COVER_CROP only when the crop is clearly safe and compositionally useful.
+
+                Timestamps in the authoritative timeline are hard boundaries.
+                Never select outside them.
+
+                The sum of selected SOURCE_AUDIO durations plus narration scene
+                durations must not exceed targetShortSeconds. Compress broad anchor
+                regions by choosing only the strongest coherent source-audio portion.
+                """;
+    }
+
+    private String editorialSelectionUserPrompt(
+            AnimeMomentHookEditorialCreativeTimeline timeline,
+            List<SourceSegment> storySegments,
+            String visualTimeline
+    ) {
+        StringBuilder units = new StringBuilder();
+        for (AnimeMomentHookEditorialCreativeTimeline.Unit unit : timeline.units()) {
+            units.append("UNIT ").append(unit.order()).append('\n')
+                    .append("type=").append(unit.type()).append('\n')
+                    .append("allowedRange=")
+                    .append(format(unit.sourceStartTimeSeconds()))
+                    .append("..")
+                    .append(format(unit.sourceEndTimeSeconds()))
+                    .append('\n')
+                    .append("estimatedNarrationSeconds=")
+                    .append(unit.estimatedNarrationSeconds())
+                    .append('\n')
+                    .append("movingWindowFitsNarration=")
+                    .append(unit.movingWindowFitsNarration())
+                    .append('\n')
+                    .append("anchorKey=").append(value(unit.anchorKey())).append('\n')
+                    .append("anchorRole=").append(value(unit.anchorRole())).append('\n')
+                    .append("storyPurpose=").append(value(unit.storyPurpose())).append('\n')
+                    .append("narrationText=").append(value(unit.narrationText())).append("\n\n");
+        }
+
+        StringBuilder transcript = new StringBuilder();
+        if (storySegments != null) {
+            storySegments.stream()
+                    .filter(this::hasUsableTiming)
+                    .forEach(segment ->
+                            transcript.append(format(segment.getStartTimeSeconds()))
+                                    .append("..")
+                                    .append(format(segment.getEndTimeSeconds()))
+                                    .append(" | ")
+                                    .append(value(segment.getText()))
+                                    .append('\n')
+                    );
+        }
+
+        return """
+                Candidate key: %s
+                Target Short seconds: %s
+                Story range: %s..%s
+
+                ============================================================
+                AUTHORITATIVE TIMELINE UNITS
+                ============================================================
+                %s
+
+                ============================================================
+                SOURCE TRANSCRIPT CONTEXT
+                ============================================================
+                %s
+
+                ============================================================
+                VISUAL TIMELINE
+                ============================================================
+                %s
+
+                Return exactly one selection object for every unit, in the same order.
+
+                IMPORTANT STRUCTURED-OUTPUT CONTRACT:
+                Every unit object MUST contain ALL of these fields:
+                - order
+                - sourceStartTimeSeconds
+                - sourceEndTimeSeconds
+                - sourceFrameTimeSeconds
+                - framing
+                - rationale
+
+                For SOURCE_AUDIO_REGION and moving narration units:
+                - sourceStartTimeSeconds/sourceEndTimeSeconds MUST be the exact chosen range;
+                - sourceFrameTimeSeconds MUST be a valid time inside that chosen range
+                  (use the midpoint when there is no better frame choice).
+
+                For static narration units:
+                - sourceFrameTimeSeconds MUST be the exact chosen frame;
+                - set sourceStartTimeSeconds and sourceEndTimeSeconds to that same
+                  sourceFrameTimeSeconds value. Java ignores the range for static narration.
+
+                Never omit timing fields. Always set framing and a concise rationale.
+                """.formatted(
+                timeline.candidateKey(),
+                timeline.targetShortSeconds(),
+                format(timeline.storyStartSeconds()),
+                format(timeline.storyEndSeconds()),
+                units.toString().trim(),
+                transcript.toString().trim(),
+                value(visualTimeline)
+        );
+    }
+
+    private Map<String, Object> editorialSelectionResponseSchema() {
+        Map<String, Object> unitProperties = new HashMap<>();
+        unitProperties.put("order", Map.of("type", "integer"));
+        unitProperties.put("sourceStartTimeSeconds", Map.of("type", "number"));
+        unitProperties.put("sourceEndTimeSeconds", Map.of("type", "number"));
+        unitProperties.put("sourceFrameTimeSeconds", Map.of("type", "number"));
+        unitProperties.put(
+                "framing",
+                Map.of(
+                        "type", "string",
+                        "enum", List.of("PORTRAIT_CENTER", "FIT_BLUR", "COVER_CROP")
+                )
+        );
+        unitProperties.put("rationale", Map.of("type", "string"));
+
+        return Map.of(
+                "type", "object",
+                "properties", Map.of(
+                        "units", Map.of(
+                                "type", "array",
+                                "items", Map.of(
+                                        "type", "object",
+                                        "properties", unitProperties,
+                                        "required", List.of(
+                                                "order",
+                                                "sourceStartTimeSeconds",
+                                                "sourceEndTimeSeconds",
+                                                "sourceFrameTimeSeconds",
+                                                "framing",
+                                                "rationale"
+                                        )
+                                )
+                        )
+                ),
+                "required", List.of("units")
         );
     }
 

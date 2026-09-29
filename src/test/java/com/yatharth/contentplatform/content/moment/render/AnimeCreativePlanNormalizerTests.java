@@ -57,6 +57,24 @@ class AnimeCreativePlanNormalizerTests {
                 .isEqualTo(CreativeFramingMode.PORTRAIT_CENTER);
     }
 
+
+    @Test
+    void preservingEditorialBoundariesDoesNotMergeAdjacentPlaySourceScenes() {
+        AnimeCreativePlanNormalizer normalizer = new AnimeCreativePlanNormalizer();
+
+        List<CreativeScene> scenes =
+                normalizer.normalizePreservingEditorialBoundaries(List.of(
+                        scene(0, "PLAY_SOURCE", 10.0, 14.0, CreativeFramingMode.PORTRAIT_CENTER),
+                        scene(1, "PLAY_SOURCE", 14.0, 18.0, CreativeFramingMode.PORTRAIT_CENTER)
+                ));
+
+        assertThat(scenes).hasSize(2);
+        assertThat(scenes.get(0).sourceStartTimeSeconds()).isEqualTo(10.0);
+        assertThat(scenes.get(0).sourceEndTimeSeconds()).isEqualTo(14.0);
+        assertThat(scenes.get(1).sourceStartTimeSeconds()).isEqualTo(14.0);
+        assertThat(scenes.get(1).sourceEndTimeSeconds()).isEqualTo(18.0);
+    }
+
     private CreativeScene scene(
             int order,
             String type,

@@ -22,6 +22,7 @@ public record AdminAnimeEpisodeSummaryResponse(
         String workflowError,
         boolean audioPreprocessed,
         boolean videoPreprocessed,
+        boolean episodeIntelligenceComplete,
         boolean preprocessingComplete,
         Integer discoveredCandidateCount,
         long totalMediaJobs,
@@ -33,3 +34,4 @@ public record AdminAnimeEpisodeSummaryResponse(
         Instant updatedAt
 ) {
 }
+

@@ -16,6 +16,25 @@ public class AnimeCreativePlanNormalizer {
     private static final double TIMELINE_EPSILON_SECONDS = 0.02;
 
     public List<CreativeScene> normalize(List<CreativeScene> scenes) {
+        return normalizeInternal(scenes, true);
+    }
+
+    /**
+     * Phase 5B uses authoritative GPT editorial units. Adjacent PLAY_SOURCE units
+     * must remain distinct even when their source ranges are close enough for the
+     * legacy normalizer to merge them. All other technical normalization remains
+     * enabled.
+     */
+    public List<CreativeScene> normalizePreservingEditorialBoundaries(
+            List<CreativeScene> scenes
+    ) {
+        return normalizeInternal(scenes, false);
+    }
+
+    private List<CreativeScene> normalizeInternal(
+            List<CreativeScene> scenes,
+            boolean mergePlaySourceRuns
+    ) {
         if (scenes == null || scenes.isEmpty()) {
             return List.of();
         }
@@ -31,7 +50,7 @@ public class AnimeCreativePlanNormalizer {
                 current = preventNarrationRewind(previous, current);
                 current = preventMovingSourceOverlap(previous, current);
 
-                if (canMergeSourceRuns(previous, current)) {
+                if (mergePlaySourceRuns && canMergeSourceRuns(previous, current)) {
                     normalized.set(
                             normalized.size() - 1,
                             mergeSourceRuns(previous, current)

@@ -1,4 +1,5 @@
 import os
+import http.client
 import json
 import re
 import shutil
@@ -8,6 +9,7 @@ import time
 import uuid
 from pathlib import Path
 from typing import List, Optional
+from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlparse
 from urllib.request import Request, urlopen
 
@@ -46,6 +48,27 @@ IMAGE_DIR = MEDIA_ROOT / "images"
 LOCAL_MEDIA_ROOT = Path(
     os.getenv("LOCAL_MEDIA_ROOT", "/app/local-media")
 ).resolve()
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_API_BASE_URL = os.getenv(
+    "GEMINI_API_BASE_URL",
+    "https://generativelanguage.googleapis.com",
+).rstrip("/")
+GEMINI_VIDEO_PROXY_HEIGHT = int(
+    os.getenv("GEMINI_VIDEO_PROXY_HEIGHT", "720")
+)
+GEMINI_VIDEO_PROXY_CRF = os.getenv("GEMINI_VIDEO_PROXY_CRF", "26")
+GEMINI_VIDEO_PROXY_PRESET = os.getenv(
+    "GEMINI_VIDEO_PROXY_PRESET",
+    "veryfast",
+)
+GEMINI_FILE_POLL_SECONDS = float(
+    os.getenv("GEMINI_FILE_POLL_SECONDS", "5")
+)
+GEMINI_FILE_PROCESSING_TIMEOUT_SECONDS = int(
+    os.getenv("GEMINI_FILE_PROCESSING_TIMEOUT_SECONDS", "1800")
+)
+GEMINI_FILE_MAX_BYTES = 2 * 1024 * 1024 * 1024
 
 SOURCE_DIR.mkdir(parents=True, exist_ok=True)
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
@@ -249,6 +272,18 @@ class LocalEpisodeInspectionResponse(BaseModel):
     sourceFingerprint: str
     transcriptionConfigFingerprint: str
     tracks: List[LocalMediaTrack]
+
+
+class LocalEpisodeGeminiUploadResponse(BaseModel):
+    relativePath: str
+    sourceFingerprint: str
+    episodeDurationSeconds: float
+    geminiFileName: str
+    geminiVideoUri: str
+    mimeType: str
+    state: str
+    expirationTime: Optional[str] = None
+    sizeBytes: Optional[int] = None
 
 
 class TranscriptCue(BaseModel):
@@ -627,9 +662,310 @@ def build_episode_inspection(
     )
 
 
+def require_gemini_api_key() -> str:
+    if not GEMINI_API_KEY:
+        raise HTTPException(
+            status_code=500,
+            detail="GEMINI_API_KEY is not configured in the media worker",
+        )
+    return GEMINI_API_KEY
+
+
+def prepare_gemini_video_proxy(
+    episode_path: Path,
+    proxy_path: Path,
+    audio_stream_index: int,
+) -> None:
+    if GEMINI_VIDEO_PROXY_HEIGHT <= 0:
+        raise HTTPException(
+            status_code=500,
+            detail="GEMINI_VIDEO_PROXY_HEIGHT must be positive",
+        )
+
+    run_command(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            str(episode_path),
+            "-map",
+            "0:v:0",
+            "-map",
+            f"0:{audio_stream_index}",
+            "-sn",
+            "-vf",
+            f"scale=-2:{GEMINI_VIDEO_PROXY_HEIGHT}:flags=lanczos",
+            "-c:v",
+            "libx264",
+            "-preset",
+            GEMINI_VIDEO_PROXY_PRESET,
+            "-crf",
+            GEMINI_VIDEO_PROXY_CRF,
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "96k",
+            "-ac",
+            "2",
+            "-movflags",
+            "+faststart",
+            str(proxy_path),
+        ],
+        "PREPARE GEMINI EPISODE VIDEO PROXY",
+    )
+
+    if not proxy_path.exists() or proxy_path.stat().st_size <= 0:
+        raise HTTPException(
+            status_code=500,
+            detail="Gemini video proxy was not created",
+        )
+
+    if proxy_path.stat().st_size > GEMINI_FILE_MAX_BYTES:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Gemini video proxy exceeds the 2 GB Files API limit. "
+                f"sizeBytes={proxy_path.stat().st_size}"
+            ),
+        )
+
+
+def _gemini_json_request(
+    url: str,
+    method: str = "GET",
+    body: Optional[bytes] = None,
+    headers: Optional[dict] = None,
+    timeout_seconds: int = 60,
+) -> tuple[dict, dict]:
+    request_headers = {
+        "x-goog-api-key": require_gemini_api_key(),
+        "Accept": "application/json",
+    }
+    if headers:
+        request_headers.update(headers)
+
+    request = Request(
+        url,
+        data=body,
+        headers=request_headers,
+        method=method,
+    )
+
+    try:
+        with urlopen(request, timeout=timeout_seconds) as response:
+            response_body = response.read()
+            payload = json.loads(response_body.decode("utf-8")) if response_body else {}
+            return payload, dict(response.headers.items())
+    except HTTPError as exception:
+        response_text = exception.read().decode("utf-8", errors="replace")
+        status_code = exception.code
+        if status_code == 429:
+            raise HTTPException(
+                status_code=429,
+                detail=f"Gemini Files API rate limited the upload: {response_text}",
+            ) from exception
+        if 500 <= status_code <= 599:
+            raise HTTPException(
+                status_code=503,
+                detail=f"Gemini Files API temporarily unavailable: {response_text}",
+            ) from exception
+        raise HTTPException(
+            status_code=502,
+            detail=f"Gemini Files API request failed with HTTP {status_code}: {response_text}",
+        ) from exception
+    except URLError as exception:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Could not reach Gemini Files API: {exception}",
+        ) from exception
+    except json.JSONDecodeError as exception:
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini Files API returned invalid JSON",
+        ) from exception
+
+
+def start_gemini_resumable_upload(
+    file_path: Path,
+    display_name: str,
+    mime_type: str,
+) -> str:
+    size_bytes = file_path.stat().st_size
+    body = json.dumps(
+        {"file": {"display_name": display_name}},
+        ensure_ascii=False,
+    ).encode("utf-8")
+
+    _, response_headers = _gemini_json_request(
+        f"{GEMINI_API_BASE_URL}/upload/v1beta/files",
+        method="POST",
+        body=body,
+        headers={
+            "Content-Type": "application/json",
+            "X-Goog-Upload-Protocol": "resumable",
+            "X-Goog-Upload-Command": "start",
+            "X-Goog-Upload-Header-Content-Length": str(size_bytes),
+            "X-Goog-Upload-Header-Content-Type": mime_type,
+        },
+        timeout_seconds=60,
+    )
+
+    upload_url = next(
+        (
+            value
+            for key, value in response_headers.items()
+            if key.lower() == "x-goog-upload-url"
+        ),
+        None,
+    )
+    if not upload_url:
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini Files API did not return X-Goog-Upload-URL",
+        )
+    return upload_url
+
+
+def upload_gemini_file_bytes(
+    upload_url: str,
+    file_path: Path,
+) -> dict:
+    parsed = urlparse(upload_url)
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini Files API returned an invalid upload URL",
+        )
+
+    request_path = parsed.path or "/"
+    if parsed.query:
+        request_path += f"?{parsed.query}"
+
+    connection = http.client.HTTPSConnection(
+        parsed.hostname,
+        parsed.port or 443,
+        timeout=600,
+    )
+
+    try:
+        with file_path.open("rb") as file_handle:
+            connection.request(
+                "POST",
+                request_path,
+                body=file_handle,
+                headers={
+                    "Content-Length": str(file_path.stat().st_size),
+                    "Content-Type": "video/mp4",
+                    "X-Goog-Upload-Offset": "0",
+                    "X-Goog-Upload-Command": "upload, finalize",
+                },
+                encode_chunked=False,
+            )
+            response = connection.getresponse()
+            response_body = response.read().decode("utf-8", errors="replace")
+
+        if response.status == 429:
+            raise HTTPException(
+                status_code=429,
+                detail=f"Gemini Files API rate limited the file upload: {response_body}",
+            )
+        if response.status >= 500:
+            raise HTTPException(
+                status_code=503,
+                detail=f"Gemini Files API upload temporarily failed: {response_body}",
+            )
+        if response.status < 200 or response.status >= 300:
+            raise HTTPException(
+                status_code=502,
+                detail=(
+                    "Gemini Files API upload failed with HTTP "
+                    f"{response.status}: {response_body}"
+                ),
+            )
+
+        try:
+            return json.loads(response_body)
+        except json.JSONDecodeError as exception:
+            raise HTTPException(
+                status_code=502,
+                detail="Gemini Files API upload returned invalid JSON",
+            ) from exception
+    except OSError as exception:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Gemini Files API upload connection failed: {exception}",
+        ) from exception
+    finally:
+        connection.close()
+
+
+def wait_for_gemini_file_active(file_name: str) -> dict:
+    if not file_name or not file_name.startswith("files/"):
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini Files API returned an invalid file name",
+        )
+
+    deadline = time.monotonic() + GEMINI_FILE_PROCESSING_TIMEOUT_SECONDS
+
+    while True:
+        payload, _ = _gemini_json_request(
+            f"{GEMINI_API_BASE_URL}/v1beta/{file_name}",
+            timeout_seconds=60,
+        )
+        state = str(payload.get("state") or "").upper()
+
+        if state == "ACTIVE":
+            return payload
+        if state == "FAILED":
+            raise HTTPException(
+                status_code=502,
+                detail=f"Gemini failed to process uploaded video: {payload.get('error')}",
+            )
+        if time.monotonic() >= deadline:
+            raise HTTPException(
+                status_code=504,
+                detail=(
+                    "Timed out waiting for Gemini to process the uploaded episode video"
+                ),
+            )
+
+        time.sleep(max(1.0, GEMINI_FILE_POLL_SECONDS))
+
+
+def upload_video_to_gemini(
+    file_path: Path,
+    display_name: str,
+) -> dict:
+    upload_url = start_gemini_resumable_upload(
+        file_path,
+        display_name,
+        "video/mp4",
+    )
+    finalized = upload_gemini_file_bytes(upload_url, file_path)
+    file_info = finalized.get("file") or {}
+    file_name = file_info.get("name")
+
+    if not file_name:
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini Files API upload response did not include file.name",
+        )
+
+    state = str(file_info.get("state") or "").upper()
+    if state == "ACTIVE":
+        return file_info
+
+    return wait_for_gemini_file_active(file_name)
+
+
 def select_english_subtitle_stream(
     probe: dict,
-    requested_stream_index: Optional[int]
+    requested_stream_index: Optional[int] = None
 ) -> dict:
 
     subtitle_streams = [
@@ -684,7 +1020,7 @@ def select_english_subtitle_stream(
 
 def select_english_audio_stream(
     probe: dict,
-    requested_stream_index: Optional[int]
+    requested_stream_index: Optional[int] = None
 ) -> dict:
     audio_streams = [
         stream
@@ -3566,6 +3902,118 @@ def extract_local_episode_dub_transcript_window(
 
 
 @app.post(
+    "/api/v1/media/local-episode/gemini-video",
+    response_model=LocalEpisodeGeminiUploadResponse,
+)
+def upload_local_episode_gemini_video(
+    request: LocalEpisodeRequest = Body(...),
+):
+    task_type = "GEMINI_VIDEO_UPLOAD"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.relativePath,
+    )
+
+    work_dir: Optional[Path] = None
+
+    try:
+        require_gemini_api_key()
+        episode_path = resolve_local_episode(request.relativePath)
+        probe = probe_local_episode(episode_path)
+        inspection = build_episode_inspection(
+            request.relativePath,
+            episode_path,
+            probe,
+        )
+        audio_stream = select_english_audio_stream(probe, None)
+
+        work_dir = Path(
+            tempfile.mkdtemp(
+                prefix=f"gemini-video-{uuid.uuid4().hex[:12]}-",
+                dir=str(SOURCE_DIR),
+            )
+        )
+        proxy_path = work_dir / "episode-gemini-proxy.mp4"
+
+        media_task_progress(
+            task_id,
+            task_type,
+            "PREPARE_PROXY",
+            audioStreamIndex=audio_stream["index"],
+            episodeDurationSeconds=round(inspection.durationSeconds, 3),
+            proxyHeight=GEMINI_VIDEO_PROXY_HEIGHT,
+        )
+        prepare_gemini_video_proxy(
+            episode_path,
+            proxy_path,
+            audio_stream["index"],
+        )
+
+        proxy_size = proxy_path.stat().st_size
+        media_task_progress(
+            task_id,
+            task_type,
+            "UPLOAD_TO_GEMINI",
+            proxySizeBytes=proxy_size,
+        )
+
+        file_info = upload_video_to_gemini(
+            proxy_path,
+            f"anime-episode-{inspection.sourceFingerprint[:16]}",
+        )
+
+        state = str(file_info.get("state") or "").upper()
+        file_name = file_info.get("name")
+        video_uri = file_info.get("uri")
+        mime_type = file_info.get("mimeType") or "video/mp4"
+
+        if state != "ACTIVE" or not file_name or not video_uri:
+            raise HTTPException(
+                status_code=502,
+                detail="Gemini did not return a usable ACTIVE video file",
+            )
+
+        size_bytes_value = file_info.get("sizeBytes")
+        try:
+            size_bytes = int(size_bytes_value) if size_bytes_value is not None else proxy_size
+        except (TypeError, ValueError):
+            size_bytes = proxy_size
+
+        response = LocalEpisodeGeminiUploadResponse(
+            relativePath=request.relativePath,
+            sourceFingerprint=inspection.sourceFingerprint,
+            episodeDurationSeconds=inspection.durationSeconds,
+            geminiFileName=file_name,
+            geminiVideoUri=video_uri,
+            mimeType=mime_type,
+            state=state,
+            expirationTime=file_info.get("expirationTime"),
+            sizeBytes=size_bytes,
+        )
+
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            geminiFileName=response.geminiFileName,
+            expirationTime=response.expirationTime,
+            proxySizeBytes=proxy_size,
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
+    finally:
+        if work_dir is not None:
+            shutil.rmtree(work_dir, ignore_errors=True)
+
+
+@app.post(
     "/api/v1/media/local-episode/dub-transcript",
     response_model=LocalEpisodeDubTranscriptResponse
 )
@@ -4402,3 +4850,4 @@ def render_creative(
             work_dir,
             ignore_errors=True
         )
+

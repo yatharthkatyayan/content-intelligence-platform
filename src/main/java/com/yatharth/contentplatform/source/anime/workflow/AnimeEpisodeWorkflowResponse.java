@@ -14,6 +14,8 @@ public record AnimeEpisodeWorkflowResponse(
         Instant startedAt,
         Instant audioCompletedAt,
         Instant videoCompletedAt,
+        Instant intelligenceCompletedAt,
+        Instant geminiFileExpiresAt,
         Instant planningCompletedAt,
         Instant completedAt,
         Instant createdAt,
@@ -34,6 +36,8 @@ public record AnimeEpisodeWorkflowResponse(
                 workflow.getStartedAt(),
                 workflow.getAudioCompletedAt(),
                 workflow.getVideoCompletedAt(),
+                workflow.getIntelligenceCompletedAt(),
+                workflow.getGeminiFileExpiresAt(),
                 workflow.getPlanningCompletedAt(),
                 workflow.getCompletedAt(),
                 workflow.getCreatedAt(),
@@ -41,3 +45,4 @@ public record AnimeEpisodeWorkflowResponse(
         );
     }
 }
+

@@ -1,6 +1,9 @@
 package com.yatharth.contentplatform.content.anime.moment;
 
 import lombok.RequiredArgsConstructor;
+import com.yatharth.contentplatform.content.anime.moment.creative.editorial.AnimeMomentHookEditorialCreativeTimeline;
+import com.yatharth.contentplatform.content.anime.moment.creative.editorial.AnimeMomentHookEditorialCreativePlanMaterialization;
+import com.yatharth.contentplatform.content.anime.moment.script.editorial.AnimeMomentHookEditorialScriptMaterialization;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobResponse;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobService;
@@ -32,6 +35,55 @@ public class AnimeMomentHookController {
         );
     }
 
+    @GetMapping("/{sourceContentId}/moment-hook/materialized-candidates")
+    public List<AnimeMomentHookCandidateDefinition> getMaterializedMomentHookCandidates(
+            @PathVariable Long sourceContentId
+    ) {
+        return pipelineService.discoverCandidateDefinitions(
+                sourceContentId
+        );
+    }
+
+    @GetMapping("/{sourceContentId}/moment-hook/materialized-scripts")
+    public List<AnimeMomentHookEditorialScriptMaterialization> getMaterializedMomentHookScripts(
+            @PathVariable Long sourceContentId
+    ) {
+        return pipelineService.materializeEditorialScripts(
+                sourceContentId
+        );
+    }
+
+
+    @GetMapping("/{sourceContentId}/moment-hook/materialized-creative-timelines")
+    public List<AnimeMomentHookEditorialCreativeTimeline> getMaterializedMomentHookCreativeTimelines(
+            @PathVariable Long sourceContentId
+    ) {
+        return pipelineService.materializeEditorialCreativeTimelines(
+                sourceContentId
+        );
+    }
+
+
+    @PostMapping("/{sourceContentId}/moment-hook/editorial-creative-plan-preview")
+    public List<AnimeMomentHookEditorialCreativePlanMaterialization> previewEditorialMomentHookCreativePlans(
+            @PathVariable Long sourceContentId
+    ) {
+        return pipelineService.materializeEditorialCreativePlans(
+                sourceContentId
+        );
+    }
+
+    @PostMapping("/{sourceContentId}/moment-hook/editorial-creative-plan-preview/{candidateKey}")
+    public AnimeMomentHookEditorialCreativePlanMaterialization previewEditorialMomentHookCreativePlan(
+            @PathVariable Long sourceContentId,
+            @PathVariable String candidateKey
+    ) {
+        return pipelineService.materializeEditorialCreativePlan(
+                sourceContentId,
+                candidateKey
+        );
+    }
+
     @GetMapping("/{sourceContentId}/moment-hook/jobs")
     public List<MediaProcessingJobResponse> getMomentHookJobs(
             @PathVariable Long sourceContentId,
@@ -54,6 +106,17 @@ public class AnimeMomentHookController {
                         sourceContentId,
                         mediaJobId
                 )
+        );
+    }
+
+    @PostMapping("/{sourceContentId}/moment-hook/queue/{candidateKey}")
+    public AnimeMomentHookCandidateQueueResult queueMomentHookCandidate(
+            @PathVariable Long sourceContentId,
+            @PathVariable String candidateKey
+    ) {
+        return batchProductionService.queueCandidateByKey(
+                sourceContentId,
+                candidateKey
         );
     }
 

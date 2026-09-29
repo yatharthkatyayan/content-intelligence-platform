@@ -41,37 +41,114 @@ public class AnimeMomentHookBatchProductionService {
     public AnimeMomentHookBatchQueueResponse queueAllCandidates(
             Long sourceContentId
     ) {
-        return queueCandidates(
+        return queueCandidateDefinitions(
                 sourceContentId,
-                pipelineService.discoverCandidates(sourceContentId)
+                pipelineService.discoverCandidateDefinitions(sourceContentId)
         );
+    }
+
+    public AnimeMomentHookCandidateQueueResult queueCandidateByKey(
+            Long sourceContentId,
+            String requestedCandidateKey
+    ) {
+        if (requestedCandidateKey == null || requestedCandidateKey.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Anime Moment Hook candidate key is required"
+            );
+        }
+
+        AnimeMomentHookCandidateDefinition definition =
+                pipelineService.discoverCandidateDefinitions(sourceContentId)
+                        .stream()
+                        .filter(candidate ->
+                                requestedCandidateKey.equals(
+                                        candidateKey(sourceContentId, candidate)
+                                )
+                        )
+                        .findFirst()
+                        .orElseThrow(() -> new IllegalArgumentException(
+                                "Anime Moment Hook candidate not found: "
+                                        + requestedCandidateKey
+                        ));
+
+        AnimeMomentHookBatchQueueResponse response =
+                queueCandidateDefinitions(
+                        sourceContentId,
+                        List.of(definition)
+                );
+
+        return response.candidates().getFirst();
     }
 
     public AnimeMomentHookBatchQueueResponse queueCandidates(
             Long sourceContentId,
             List<CandidateMoment> candidates
     ) {
-        if (sourceContentId == null) {
-            throw new IllegalArgumentException(
-                    "Source content ID is required"
-            );
-        }
-        if (candidates == null || candidates.isEmpty()) {
+        if (candidates == null) {
             throw new IllegalArgumentException(
                     "At least one anime Moment Hook candidate is required"
             );
         }
 
-        List<CandidateMoment> orderedCandidates = candidates.stream()
-                .sorted(
-                        Comparator
-                                .comparing(
-                                        CandidateMoment::interestScore,
-                                        Comparator.nullsLast(Comparator.reverseOrder())
+        List<AnimeMomentHookCandidateDefinition> definitions =
+                new ArrayList<>();
+
+        for (int index = 0; index < candidates.size(); index++) {
+            definitions.add(
+                    AnimeMomentHookCandidateDefinition.legacy(
+                            index,
+                            candidates.get(index)
+                    )
+            );
+        }
+
+        return queueCandidateDefinitions(
+                sourceContentId,
+                definitions
+        );
+    }
+
+    AnimeMomentHookBatchQueueResponse queueCandidateDefinitions(
+            Long sourceContentId,
+            List<AnimeMomentHookCandidateDefinition> definitions
+    ) {
+        if (sourceContentId == null) {
+            throw new IllegalArgumentException(
+                    "Source content ID is required"
+            );
+        }
+        if (definitions == null || definitions.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "At least one anime Moment Hook candidate is required"
+            );
+        }
+
+        boolean externalEditorial =
+                definitions.stream()
+                        .allMatch(AnimeMomentHookCandidateDefinition::externalEditorial);
+
+        List<AnimeMomentHookCandidateDefinition> orderedDefinitions =
+                externalEditorial
+                        ? definitions.stream()
+                                .sorted(Comparator.comparingInt(
+                                        AnimeMomentHookCandidateDefinition::sourceOrder
+                                ))
+                                .toList()
+                        : definitions.stream()
+                                .sorted(
+                                        Comparator
+                                                .<AnimeMomentHookCandidateDefinition, Integer>comparing(
+                                                        definition ->
+                                                                definition.candidate().interestScore(),
+                                                        Comparator.nullsLast(Comparator.reverseOrder())
+                                                )
+                                                .thenComparing(definition ->
+                                                        candidateKey(
+                                                                sourceContentId,
+                                                                definition
+                                                        ))
                                 )
-                                .thenComparing(candidate -> candidateKey(sourceContentId, candidate))
-                )
-                .toList();
+                                .toList();
 
         List<AnimeMomentHookCandidateQueueResult> results =
                 new ArrayList<>();
@@ -79,17 +156,25 @@ public class AnimeMomentHookBatchProductionService {
         int queuedOrExisting = 0;
         int planningFailed = 0;
 
-        for (int candidateIndex = 0;
-             candidateIndex < orderedCandidates.size();
-             candidateIndex++) {
+        for (int orderedIndex = 0;
+             orderedIndex < orderedDefinitions.size();
+             orderedIndex++) {
+
+            AnimeMomentHookCandidateDefinition definition =
+                    orderedDefinitions.get(orderedIndex);
+
+            int candidateIndex =
+                    definition.externalEditorial()
+                            ? definition.sourceOrder()
+                            : orderedIndex;
 
             CandidateMoment candidate =
-                    orderedCandidates.get(candidateIndex);
+                    definition.candidate();
 
             String candidateKey =
                     candidateKey(
                             sourceContentId,
-                            candidate
+                            definition
                     );
 
             try {
@@ -143,9 +228,9 @@ public class AnimeMomentHookBatchProductionService {
                 }
 
                 AnimeMomentHookPlanResponse plan =
-                        pipelineService.createPlanForCandidate(
+                        pipelineService.createPlanForCandidateDefinition(
                                 sourceContentId,
-                                candidate
+                                definition
                         );
 
                 CreativeRenderRequest renderRequest =
@@ -237,7 +322,7 @@ public class AnimeMomentHookBatchProductionService {
 
         return new AnimeMomentHookBatchQueueResponse(
                 sourceContentId,
-                orderedCandidates.size(),
+                orderedDefinitions.size(),
                 queuedOrExisting,
                 planningFailed,
                 List.copyOf(results)
@@ -254,6 +339,27 @@ public class AnimeMomentHookBatchProductionService {
             cursor = cursor.getCause();
         }
         return false;
+    }
+
+    String candidateKey(
+            Long sourceContentId,
+            AnimeMomentHookCandidateDefinition definition
+    ) {
+        if (definition == null || definition.candidate() == null) {
+            throw new IllegalArgumentException(
+                    "Anime Moment Hook candidate definition is required"
+            );
+        }
+
+        if (definition.candidateKey() != null
+                && !definition.candidateKey().isBlank()) {
+            return definition.candidateKey();
+        }
+
+        return candidateKey(
+                sourceContentId,
+                definition.candidate()
+        );
     }
 
     String candidateKey(

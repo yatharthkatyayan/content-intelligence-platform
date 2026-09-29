@@ -25,8 +25,8 @@ public class AnimeEpisodeWorkflowService {
     private final ObjectMapper objectMapper;
 
     /**
-     * Stage 1 only: audio preprocessing followed by video preprocessing.
-     * When both are complete, the workflow becomes READY and waits for an
+     * Stage 1 only: audio preprocessing, video preprocessing, then Episode Intelligence.
+     * When all three are complete, the workflow becomes READY and waits for an
      * explicit creative-stage start from the operator.
      */
     @Transactional
@@ -52,7 +52,8 @@ public class AnimeEpisodeWorkflowService {
         // Preprocessing is already complete. Normalize the workflow to the
         // explicit hand-off point instead of re-running expensive work.
         if (workflow.getAudioCompletedAt() != null
-                && workflow.getVideoCompletedAt() != null) {
+                && workflow.getVideoCompletedAt() != null
+                && workflow.getIntelligenceCompletedAt() != null) {
             workflow.setStage(AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED);
             workflow.setStatus(AnimeEpisodeWorkflowStatus.READY);
             workflow.setRetryCount(0);
@@ -65,11 +66,15 @@ public class AnimeEpisodeWorkflowService {
             );
         }
 
-        // Resume exactly where Stage 1 stopped. Do not reset successful audio.
-        if (workflow.getAudioCompletedAt() != null) {
+        // Resume exactly where Stage 1 stopped. Existing pre-V22 workflows
+        // with completed audio/video preprocessing enter Episode Intelligence
+        // instead of re-running either expensive local preprocessing stage.
+        if (workflow.getAudioCompletedAt() == null) {
+            workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
+        } else if (workflow.getVideoCompletedAt() == null) {
             workflow.setStage(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
         } else {
-            workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
+            workflow.setStage(AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE);
         }
 
         queueNow(workflow, true);
@@ -93,9 +98,10 @@ public class AnimeEpisodeWorkflowService {
                 ));
 
         if (workflow.getAudioCompletedAt() == null
-                || workflow.getVideoCompletedAt() == null) {
+                || workflow.getVideoCompletedAt() == null
+                || workflow.getIntelligenceCompletedAt() == null) {
             throw new IllegalStateException(
-                    "Creative production requires completed audio and video preprocessing"
+                    "Creative production requires completed audio, video, and Episode Intelligence preprocessing"
             );
         }
 
@@ -161,6 +167,93 @@ public class AnimeEpisodeWorkflowService {
         return AnimeEpisodeWorkflowResponse.from(workflow);
     }
 
+    @Transactional(readOnly = true)
+    public void assertWaitingForEpisodeIntelligence(Long sourceContentId) {
+        AnimeEpisodeWorkflow workflow = workflowRepository
+                .findBySourceContentId(sourceContentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Anime episode workflow not found for source content: "
+                                + sourceContentId
+                ));
+
+        if (workflow.getAudioCompletedAt() == null
+                || workflow.getVideoCompletedAt() == null) {
+            throw new IllegalStateException(
+                    "External Episode Intelligence requires completed audio and video preprocessing"
+            );
+        }
+        if (workflow.getIntelligenceCompletedAt() != null) {
+            throw new IllegalStateException(
+                    "Episode Intelligence is already complete for source content: "
+                            + sourceContentId
+            );
+        }
+        if (workflow.getStage() != AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE
+                || workflow.getStatus() != AnimeEpisodeWorkflowStatus.WAITING_FOR_INTELLIGENCE) {
+            throw new IllegalStateException(
+                    "Episode workflow is not waiting for external intelligence. stage="
+                            + workflow.getStage()
+                            + ", status="
+                            + workflow.getStatus()
+            );
+        }
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void markWaitingForEpisodeIntelligence(Long workflowId) {
+        AnimeEpisodeWorkflow workflow = findRequired(workflowId);
+
+        if (workflow.getStage() != AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE) {
+            throw new IllegalStateException(
+                    "Only the Episode Intelligence stage can wait for external intelligence"
+            );
+        }
+
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.WAITING_FOR_INTELLIGENCE);
+        workflow.setNextAttemptAt(null);
+        workflow.setWorkerId(null);
+        workflow.setErrorMessage(null);
+        workflowRepository.save(workflow);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public AnimeEpisodeWorkflowResponse completeExternalEpisodeIntelligence(
+            Long sourceContentId
+    ) {
+        AnimeEpisodeWorkflow workflow = workflowRepository
+                .findBySourceContentId(sourceContentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Anime episode workflow not found for source content: "
+                                + sourceContentId
+                ));
+
+        if (workflow.getStage() != AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE
+                || workflow.getStatus() != AnimeEpisodeWorkflowStatus.WAITING_FOR_INTELLIGENCE) {
+            throw new IllegalStateException(
+                    "Episode workflow is not waiting for external intelligence"
+            );
+        }
+        if (workflow.getAudioCompletedAt() == null
+                || workflow.getVideoCompletedAt() == null) {
+            throw new IllegalStateException(
+                    "External Episode Intelligence requires completed audio and video preprocessing"
+            );
+        }
+
+        workflow.setIntelligenceCompletedAt(Instant.now());
+        workflow.setStage(AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.READY);
+        workflow.setRetryCount(0);
+        workflow.setNextAttemptAt(null);
+        workflow.setWorkerId(null);
+        workflow.setErrorMessage(null);
+        workflow.setCompletedAt(null);
+
+        return AnimeEpisodeWorkflowResponse.from(
+                workflowRepository.saveAndFlush(workflow)
+        );
+    }
+
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public AnimeEpisodeWorkflow claimNext(String workerId) {
         AnimeEpisodeWorkflow workflow = workflowRepository
@@ -202,6 +295,7 @@ public class AnimeEpisodeWorkflowService {
         switch (completedStage) {
             case AUDIO_PREPROCESSING -> workflow.setAudioCompletedAt(now);
             case VIDEO_PREPROCESSING -> workflow.setVideoCompletedAt(now);
+            case EPISODE_INTELLIGENCE -> workflow.setIntelligenceCompletedAt(now);
             case MOMENT_HOOK_PLANNING -> workflow.setPlanningCompletedAt(now);
             default -> {
             }
@@ -221,6 +315,35 @@ public class AnimeEpisodeWorkflowService {
             workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
         }
 
+        workflowRepository.save(workflow);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void saveGeminiAsset(
+            Long workflowId,
+            String sourceFingerprint,
+            String fileName,
+            String videoUri,
+            String mimeType,
+            Instant expiresAt
+    ) {
+        AnimeEpisodeWorkflow workflow = findRequired(workflowId);
+
+        if (sourceFingerprint == null || sourceFingerprint.isBlank()
+                || fileName == null || fileName.isBlank()
+                || videoUri == null || videoUri.isBlank()
+                || mimeType == null || mimeType.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Gemini episode asset metadata is incomplete"
+            );
+        }
+
+        workflow.setGeminiSourceFingerprint(sourceFingerprint);
+        workflow.setGeminiFileName(fileName);
+        workflow.setGeminiVideoUri(videoUri);
+        workflow.setGeminiMimeType(mimeType);
+        workflow.setGeminiAssetUploadedAt(Instant.now());
+        workflow.setGeminiFileExpiresAt(expiresAt);
         workflowRepository.save(workflow);
     }
 
@@ -402,3 +525,5 @@ public class AnimeEpisodeWorkflowService {
         }
     }
 }
+
+

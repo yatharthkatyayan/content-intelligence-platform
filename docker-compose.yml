@@ -36,6 +36,10 @@ services:
     environment:
       MEDIA_ROOT: /app/generated
 
+      # Required for full-episode Gemini Files API upload.
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      GEMINI_API_BASE_URL: ${GEMINI_API_BASE_URL:-https://generativelanguage.googleapis.com}
+
       TTS_ENGINE: ${TTS_ENGINE:-kokoro}
       KOKORO_LANG_CODE: ${KOKORO_LANG_CODE:-a}
       KOKORO_VOICE: ${KOKORO_VOICE:-af_heart}
@@ -55,6 +59,14 @@ services:
       WHISPERX_CONFIG_VERSION: ${WHISPERX_CONFIG_VERSION:-v1}
 
       LOCAL_MEDIA_ROOT: /app/local-media
+      ANALYSIS_PROXY_ROOT: /app/analysis-proxy
+      ANALYSIS_PROXY_HEIGHT: ${ANALYSIS_PROXY_HEIGHT:-480}
+      ANALYSIS_PROXY_VIDEO_BITRATE: ${ANALYSIS_PROXY_VIDEO_BITRATE:-650k}
+      ANALYSIS_PROXY_MAXRATE: ${ANALYSIS_PROXY_MAXRATE:-850k}
+      ANALYSIS_PROXY_BUFSIZE: ${ANALYSIS_PROXY_BUFSIZE:-1700k}
+      ANALYSIS_PROXY_AUDIO_BITRATE: ${ANALYSIS_PROXY_AUDIO_BITRATE:-96k}
+      ANALYSIS_PROXY_PRESET: ${ANALYSIS_PROXY_PRESET:-veryfast}
+      ANALYSIS_PROXY_VERSION: ${ANALYSIS_PROXY_VERSION:-v1}
 
     volumes:
       # Generated outputs remain accessible from Windows.
@@ -66,7 +78,12 @@ services:
       # Local anime episodes.
       - "${ANIME_MEDIA_HOST_PATH:-./local-media}:/app/local-media:ro"
 
+      # Smaller timeline-preserving proxies used for GPT/editorial analysis.
+      - "${ANIME_ANALYSIS_PROXY_HOST_PATH:-./analysis-proxy}:/app/analysis-proxy"
+
 
 volumes:
   postgres_data:
   ml_model_cache:
+
+
