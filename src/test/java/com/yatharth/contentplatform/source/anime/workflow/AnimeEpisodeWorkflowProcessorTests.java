@@ -40,7 +40,7 @@ class AnimeEpisodeWorkflowProcessorTests {
         when(workflowService.claimNext("anime-episode-workflow-1"))
                 .thenReturn(workflow);
 
-        when(mediaJobService.findCreativeJobsForSource(85L))
+        when(mediaJobService.findCurrentCreativeJobsForSource(85L))
                 .thenReturn(List.of(
                         mediaJob(MediaProcessingJobStatus.COMPLETED),
                         mediaJob(MediaProcessingJobStatus.COMPLETED),
@@ -72,7 +72,7 @@ class AnimeEpisodeWorkflowProcessorTests {
         when(workflowService.claimNext("anime-episode-workflow-1"))
                 .thenReturn(workflow);
 
-        when(mediaJobService.findCreativeJobsForSource(85L))
+        when(mediaJobService.findCurrentCreativeJobsForSource(85L))
                 .thenReturn(List.of(
                         mediaJob(MediaProcessingJobStatus.COMPLETED),
                         mediaJob(MediaProcessingJobStatus.FAILED)

@@ -3,6 +3,7 @@ package com.yatharth.contentplatform.content.anime.moment;
 import lombok.RequiredArgsConstructor;
 import com.yatharth.contentplatform.content.anime.moment.creative.editorial.AnimeMomentHookEditorialCreativeTimeline;
 import com.yatharth.contentplatform.content.anime.moment.creative.editorial.AnimeMomentHookEditorialCreativePlanMaterialization;
+import com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanMaterialization;
 import com.yatharth.contentplatform.content.anime.moment.script.editorial.AnimeMomentHookEditorialScriptMaterialization;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobResponse;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
@@ -84,6 +85,17 @@ public class AnimeMomentHookController {
         );
     }
 
+    @GetMapping("/{sourceContentId}/moment-hook/final-editorial-plan-preview/{candidateKey}")
+    public AnimeMomentHookFinalEditorialPlanMaterialization previewFinalEditorialMomentHookPlan(
+            @PathVariable Long sourceContentId,
+            @PathVariable String candidateKey
+    ) {
+        return pipelineService.materializeFinalEditorialPlan(
+                sourceContentId,
+                candidateKey
+        );
+    }
+
     @GetMapping("/{sourceContentId}/moment-hook/jobs")
     public List<MediaProcessingJobResponse> getMomentHookJobs(
             @PathVariable Long sourceContentId,
@@ -112,11 +124,13 @@ public class AnimeMomentHookController {
     @PostMapping("/{sourceContentId}/moment-hook/queue/{candidateKey}")
     public AnimeMomentHookCandidateQueueResult queueMomentHookCandidate(
             @PathVariable Long sourceContentId,
-            @PathVariable String candidateKey
+            @PathVariable String candidateKey,
+            @RequestParam(defaultValue = "false") boolean forceReplan
     ) {
         return batchProductionService.queueCandidateByKey(
                 sourceContentId,
-                candidateKey
+                candidateKey,
+                forceReplan
         );
     }
 

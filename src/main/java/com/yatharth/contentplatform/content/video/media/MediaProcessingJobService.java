@@ -12,8 +12,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
+import java.util.Comparator;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -69,18 +76,36 @@ public class MediaProcessingJobService {
             Integer candidateIndex,
             CreativeRenderRequest renderRequest
     ) {
+        return enqueueCreative(
+                sourceContentId,
+                candidateKey,
+                candidateIndex,
+                creativeRenderRevision(renderRequest),
+                renderRequest
+        );
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public MediaProcessingJob enqueueCreative(
+            Long sourceContentId,
+            String candidateKey,
+            Integer candidateIndex,
+            String renderRevision,
+            CreativeRenderRequest renderRequest
+    ) {
 
         validateCreativeEnqueueInput(
                 sourceContentId,
                 candidateKey,
                 candidateIndex,
+                renderRevision,
                 renderRequest
         );
 
         /*
          * Serialize enqueue decisions per episode/source so concurrent callers
-         * cannot create duplicate candidate jobs. The database unique index is
-         * still retained as a final invariant.
+         * cannot create duplicate jobs for the same candidate revision. The
+         * database unique index remains the final invariant.
          */
         sourceContentRepository.findByIdForUpdate(sourceContentId)
                 .orElseThrow(() ->
@@ -90,9 +115,10 @@ public class MediaProcessingJobService {
                 );
 
         MediaProcessingJob existing =
-                findCreativeJob(
+                findCreativeJobForCandidateRevision(
                         sourceContentId,
-                        candidateKey
+                        candidateKey,
+                        renderRevision
                 );
 
         if (existing != null) {
@@ -103,6 +129,7 @@ public class MediaProcessingJobService {
         job.setJobType(MediaProcessingJobType.CREATIVE_RENDER);
         job.setSourceContentId(sourceContentId);
         job.setCandidateKey(candidateKey);
+        job.setRenderRevision(renderRevision);
         job.setCandidateIndex(candidateIndex);
         job.setCreativeRenderRequestJson(
                 serializeCreativeRenderRequest(renderRequest)
@@ -296,6 +323,26 @@ public class MediaProcessingJobService {
     }
 
     @Transactional(readOnly = true)
+    public MediaProcessingJob findCreativeJobForCandidateRevision(
+            Long sourceContentId,
+            String candidateKey,
+            String renderRevision
+    ) {
+        if (renderRevision == null || renderRevision.isBlank()) {
+            return null;
+        }
+
+        return mediaProcessingJobRepository
+                .findBySourceContentIdAndCandidateKeyAndRenderRevisionAndJobType(
+                        sourceContentId,
+                        candidateKey,
+                        renderRevision,
+                        MediaProcessingJobType.CREATIVE_RENDER
+                )
+                .orElse(null);
+    }
+
+    @Transactional(readOnly = true)
     public List<MediaProcessingJob> findCreativeJobsForSource(
             Long sourceContentId
     ) {
@@ -306,6 +353,34 @@ public class MediaProcessingJobService {
                 );
     }
 
+
+    @Transactional(readOnly = true)
+    public List<MediaProcessingJob> findCurrentCreativeJobsForSource(
+            Long sourceContentId
+    ) {
+        Map<String, MediaProcessingJob> latestByCandidate = new LinkedHashMap<>();
+
+        for (MediaProcessingJob job : findCreativeJobsForSource(sourceContentId)) {
+            if (job.getCandidateKey() == null || job.getCandidateKey().isBlank()) {
+                continue;
+            }
+
+            latestByCandidate.merge(
+                    job.getCandidateKey(),
+                    job,
+                    this::newerCreativeJob
+            );
+        }
+
+        return latestByCandidate.values().stream()
+                .sorted(Comparator
+                        .comparing(
+                                MediaProcessingJob::getCandidateIndex,
+                                Comparator.nullsLast(Comparator.naturalOrder())
+                        )
+                        .thenComparing(MediaProcessingJob::getCreatedAt, Comparator.nullsLast(Comparator.naturalOrder())))
+                .toList();
+    }
 
     @Transactional(readOnly = true)
     public List<MediaProcessingJob> findCreativeJobsForSource(
@@ -367,7 +442,7 @@ public class MediaProcessingJobService {
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void pauseCreativeJobsForSource(Long sourceContentId) {
-        List<MediaProcessingJob> jobs = findCreativeJobsForSource(sourceContentId);
+        List<MediaProcessingJob> jobs = findCurrentCreativeJobsForSource(sourceContentId);
 
         for (MediaProcessingJob job : jobs) {
             if (job.getStatus() == MediaProcessingJobStatus.COMPLETED) {
@@ -384,7 +459,7 @@ public class MediaProcessingJobService {
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void resumeCreativeJobsForSource(Long sourceContentId) {
-        List<MediaProcessingJob> jobs = findCreativeJobsForSource(sourceContentId);
+        List<MediaProcessingJob> jobs = findCurrentCreativeJobsForSource(sourceContentId);
 
         for (MediaProcessingJob job : jobs) {
             if (job.getStatus() == MediaProcessingJobStatus.PAUSED) {
@@ -447,6 +522,7 @@ public class MediaProcessingJobService {
             );
         }
 
+        job.setRenderRevision(creativeRenderRevision(renderRequest));
         job.setCreativeRenderRequestJson(serializeCreativeRenderRequest(renderRequest));
         job.setStatus(MediaProcessingJobStatus.QUEUED);
         job.setRetryCount(0);
@@ -497,7 +573,7 @@ public class MediaProcessingJobService {
             String candidateKey
     ) {
         return mediaProcessingJobRepository
-                .findBySourceContentIdAndCandidateKeyAndJobType(
+                .findFirstBySourceContentIdAndCandidateKeyAndJobTypeOrderByCreatedAtDesc(
                         sourceContentId,
                         candidateKey,
                         MediaProcessingJobType.CREATIVE_RENDER
@@ -505,10 +581,81 @@ public class MediaProcessingJobService {
                 .orElse(null);
     }
 
+    public String creativeRenderRevision(
+            CreativeRenderRequest renderRequest
+    ) {
+        if (renderRequest == null) {
+            throw new IllegalArgumentException(
+                    "Creative render request is required"
+            );
+        }
+
+        CreativeRenderRequest fingerprintRequest = new CreativeRenderRequest(
+                renderRequest.sourceUrl(),
+                renderRequest.scenes(),
+                null,
+                renderRequest.imageFramingPolicy(),
+                renderRequest.videoFramingPolicy(),
+                renderRequest.outputFrameRate(),
+                renderRequest.narrationPlaybackRate(),
+                renderRequest.sourceDialogueWords(),
+                renderRequest.videoShotEdits()
+        );
+
+        String material = serializeCreativeRenderRequest(fingerprintRequest);
+
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            return HexFormat.of().formatHex(
+                    digest.digest(material.getBytes(StandardCharsets.UTF_8))
+            );
+        } catch (NoSuchAlgorithmException exception) {
+            throw new IllegalStateException(
+                    "SHA-256 is unavailable",
+                    exception
+            );
+        }
+    }
+
+    private MediaProcessingJob newerCreativeJob(
+            MediaProcessingJob first,
+            MediaProcessingJob second
+    ) {
+        Instant firstCreated = first.getCreatedAt();
+        Instant secondCreated = second.getCreatedAt();
+
+        if (firstCreated == null && secondCreated != null) {
+            return second;
+        }
+        if (secondCreated == null && firstCreated != null) {
+            return first;
+        }
+        if (firstCreated != null && secondCreated != null) {
+            int createdComparison = secondCreated.compareTo(firstCreated);
+            if (createdComparison > 0) {
+                return second;
+            }
+            if (createdComparison < 0) {
+                return first;
+            }
+        }
+
+        Long firstId = first.getId();
+        Long secondId = second.getId();
+        if (firstId == null) {
+            return second;
+        }
+        if (secondId == null) {
+            return first;
+        }
+        return secondId > firstId ? second : first;
+    }
+
     private void validateCreativeEnqueueInput(
             Long sourceContentId,
             String candidateKey,
             Integer candidateIndex,
+            String renderRevision,
             CreativeRenderRequest renderRequest
     ) {
         if (sourceContentId == null) {
@@ -519,6 +666,11 @@ public class MediaProcessingJobService {
         if (candidateKey == null || candidateKey.isBlank()) {
             throw new IllegalArgumentException(
                     "Creative media job requires candidateKey"
+            );
+        }
+        if (renderRevision == null || renderRevision.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Creative media job requires renderRevision"
             );
         }
         if (candidateIndex == null || candidateIndex < 0) {

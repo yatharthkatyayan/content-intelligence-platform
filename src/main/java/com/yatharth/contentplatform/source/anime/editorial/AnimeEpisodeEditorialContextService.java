@@ -8,6 +8,8 @@ import com.yatharth.contentplatform.source.anime.transcript.correction.AnimeDubT
 import com.yatharth.contentplatform.source.anime.transcript.correction.AnimeDubTranscriptWordCorrection;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptPersistenceService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptSnapshot;
+import com.yatharth.contentplatform.source.anime.transcript.verification.AnimeDubTranscriptVerificationResponse;
+import com.yatharth.contentplatform.source.anime.transcript.verification.AnimeDubTranscriptVerificationService;
 import com.yatharth.contentplatform.source.anime.video.AnimeEpisodeVideoAnalysisService;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
@@ -19,9 +21,13 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -34,6 +40,7 @@ public class AnimeEpisodeEditorialContextService {
     private final LocalAnimeMediaClient mediaClient;
     private final AnimeDubTranscriptPersistenceService transcriptPersistenceService;
     private final AnimeDubTranscriptCorrectionService correctionService;
+    private final AnimeDubTranscriptVerificationService verificationService;
     private final AnimeEpisodeVideoAnalysisService videoAnalysisService;
 
     @Transactional(readOnly = true)
@@ -81,13 +88,33 @@ public class AnimeEpisodeEditorialContextService {
             );
         }
 
+        Optional<AnimeDubTranscriptVerificationResponse> readyVerification =
+                verificationService.findReady(sourceContentId);
+        Map<Integer, VerificationWordOverlay> verificationByWordIndex =
+                readyVerification
+                        .map(this::materializeVerificationOverlay)
+                        .orElseGet(Map::of);
+
+        if (readyVerification.isPresent()
+                && verificationByWordIndex.size() != transcript.words().size()) {
+            throw new IllegalStateException(
+                    "READY transcript verification does not cover every WhisperX word for sourceContentId="
+                            + sourceContentId
+            );
+        }
+
         List<AnimeEpisodeEditorialContextResponse.Word> words = transcript.words()
                 .stream()
-                .map(word -> toEditorialWord(word, correctionsByTiming))
+                .map(word -> toEditorialWord(
+                        word,
+                        correctionsByTiming,
+                        verificationByWordIndex
+                ))
                 .toList();
 
         String effectiveText = words.stream()
                 .map(AnimeEpisodeEditorialContextResponse.Word::effectiveText)
+                .filter(text -> text != null && !text.isBlank())
                 .reduce((left, right) -> left + " " + right)
                 .orElse("");
 
@@ -109,6 +136,9 @@ public class AnimeEpisodeEditorialContextService {
                 inspection.sourceFingerprint(),
                 inspection.transcriptionConfigFingerprint(),
                 inspection.durationSeconds(),
+                readyVerification
+                        .map(AnimeDubTranscriptVerificationResponse::verifiedTranscriptFingerprint)
+                        .orElse(null),
                 words,
                 video
         );
@@ -142,8 +172,40 @@ public class AnimeEpisodeEditorialContextService {
 
     private AnimeEpisodeEditorialContextResponse.Word toEditorialWord(
             SourceDialogueWord word,
-            Map<WordTimingKey, AnimeDubTranscriptWordCorrection> correctionsByTiming
+            Map<WordTimingKey, AnimeDubTranscriptWordCorrection> correctionsByTiming,
+            Map<Integer, VerificationWordOverlay> verificationByWordIndex
     ) {
+        VerificationWordOverlay verification = verificationByWordIndex.get(
+                word.wordIndex()
+        );
+
+        if (verification != null) {
+            if (!Objects.equals(verification.originalText(), word.text())) {
+                throw new IllegalStateException(
+                        "READY transcript verification no longer matches WhisperX wordIndex="
+                                + word.wordIndex()
+                );
+            }
+
+            boolean corrected = !Objects.equals(
+                    word.text(),
+                    verification.effectiveText()
+            );
+
+            return new AnimeEpisodeEditorialContextResponse.Word(
+                    word.wordIndex(),
+                    word.text(),
+                    verification.effectiveText(),
+                    word.startTimeSeconds(),
+                    word.endTimeSeconds(),
+                    word.confidence(),
+                    corrected,
+                    corrected ? verification.confidence() : null,
+                    corrected ? verification.reason() : null,
+                    corrected ? verification.model() : null
+            );
+        }
+
         AnimeDubTranscriptWordCorrection correction = correctionsByTiming.get(
                 WordTimingKey.of(
                         word.startTimeSeconds(),
@@ -168,11 +230,243 @@ public class AnimeEpisodeEditorialContextService {
         );
     }
 
+    private Map<Integer, VerificationWordOverlay> materializeVerificationOverlay(
+            AnimeDubTranscriptVerificationResponse verification
+    ) {
+        if (!verification.readyForProduction()) {
+            throw new IllegalArgumentException(
+                    "Only READY transcript verification can materialize into editorial context"
+            );
+        }
+
+        Map<Integer, VerificationWordOverlay> result = new HashMap<>();
+
+        for (AnimeDubTranscriptVerificationResponse.VerifiedSpan span : verification.spans()) {
+            List<AnimeDubTranscriptVerificationResponse.WhisperWord> whisperWords =
+                    span.whisperWords() == null ? List.of() : span.whisperWords();
+            List<String> verifiedWords =
+                    span.verifiedWords() == null ? List.of() : span.verifiedWords();
+
+            List<String> effectiveBySourceWord = switch (span.status()) {
+                case VERIFIED_UNCHANGED -> {
+                    if (whisperWords.size() != verifiedWords.size()) {
+                        throw new IllegalStateException(
+                                "READY VERIFIED_UNCHANGED span has mismatched word counts. order="
+                                        + span.order()
+                        );
+                    }
+                    yield List.copyOf(verifiedWords);
+                }
+                case VERIFIED_CORRECTED -> alignVerifiedWordsToWhisper(
+                        whisperWords,
+                        verifiedWords
+                );
+                case SUPPRESSED_NON_SPEECH -> whisperWords.stream()
+                        .map(word -> "")
+                        .toList();
+                case AMBIGUOUS -> throw new IllegalStateException(
+                        "READY transcript verification cannot contain AMBIGUOUS span. order="
+                                + span.order()
+                );
+            };
+
+            for (int index = 0; index < whisperWords.size(); index++) {
+                AnimeDubTranscriptVerificationResponse.WhisperWord whisperWord =
+                        whisperWords.get(index);
+                VerificationWordOverlay previous = result.put(
+                        whisperWord.wordIndex(),
+                        new VerificationWordOverlay(
+                                whisperWord.originalText(),
+                                effectiveBySourceWord.get(index),
+                                span.confidence(),
+                                span.reason(),
+                                verification.model()
+                        )
+                );
+                if (previous != null) {
+                    throw new IllegalStateException(
+                            "READY transcript verification contains duplicate wordIndex="
+                                    + whisperWord.wordIndex()
+                    );
+                }
+            }
+        }
+
+        return Map.copyOf(result);
+    }
+
+    /**
+     * Aligns an arbitrary corrected token sequence back onto immutable WhisperX word
+     * indexes. Exact lexical matches are used as anchors. Inserted verified tokens
+     * attach to the next matching source word (or the previous word at the end);
+     * merged/deleted source tokens retain their index with either joined text or an
+     * empty effectiveText. This keeps timing/index identity immutable while allowing
+     * one-to-many, many-to-one, and suppression semantics.
+     */
+    private List<String> alignVerifiedWordsToWhisper(
+            List<AnimeDubTranscriptVerificationResponse.WhisperWord> whisperWords,
+            List<String> verifiedWords
+    ) {
+        int sourceCount = whisperWords.size();
+        int verifiedCount = verifiedWords.size();
+
+        if (sourceCount == 0) {
+            if (!verifiedWords.isEmpty()) {
+                throw new IllegalStateException(
+                        "Verified transcript span has text but no WhisperX words"
+                );
+            }
+            return List.of();
+        }
+
+        List<List<String>> buckets = new ArrayList<>(sourceCount);
+        for (int index = 0; index < sourceCount; index++) {
+            buckets.add(new ArrayList<>());
+        }
+
+        int[][] lcs = new int[sourceCount + 1][verifiedCount + 1];
+        for (int source = sourceCount - 1; source >= 0; source--) {
+            for (int verified = verifiedCount - 1; verified >= 0; verified--) {
+                if (sameLexicalToken(
+                        whisperWords.get(source).originalText(),
+                        verifiedWords.get(verified)
+                )) {
+                    lcs[source][verified] = 1 + lcs[source + 1][verified + 1];
+                } else {
+                    lcs[source][verified] = Math.max(
+                            lcs[source + 1][verified],
+                            lcs[source][verified + 1]
+                    );
+                }
+            }
+        }
+
+        List<IndexPair> anchors = new ArrayList<>();
+        int source = 0;
+        int verified = 0;
+        while (source < sourceCount && verified < verifiedCount) {
+            if (sameLexicalToken(
+                    whisperWords.get(source).originalText(),
+                    verifiedWords.get(verified)
+            )) {
+                anchors.add(new IndexPair(source, verified));
+                source++;
+                verified++;
+            } else if (lcs[source + 1][verified] >= lcs[source][verified + 1]) {
+                source++;
+            } else {
+                verified++;
+            }
+        }
+
+        int previousSource = -1;
+        int previousVerified = -1;
+        for (int anchorIndex = 0; anchorIndex <= anchors.size(); anchorIndex++) {
+            int nextSource = anchorIndex < anchors.size()
+                    ? anchors.get(anchorIndex).sourceIndex()
+                    : sourceCount;
+            int nextVerified = anchorIndex < anchors.size()
+                    ? anchors.get(anchorIndex).verifiedIndex()
+                    : verifiedCount;
+
+            distributeUnmatchedRegion(
+                    buckets,
+                    verifiedWords,
+                    previousSource + 1,
+                    nextSource,
+                    previousVerified + 1,
+                    nextVerified,
+                    previousSource,
+                    nextSource < sourceCount ? nextSource : null
+            );
+
+            if (anchorIndex < anchors.size()) {
+                buckets.get(nextSource).add(verifiedWords.get(nextVerified));
+                previousSource = nextSource;
+                previousVerified = nextVerified;
+            }
+        }
+
+        return buckets.stream()
+                .map(tokens -> String.join(" ", tokens))
+                .toList();
+    }
+
+    private void distributeUnmatchedRegion(
+            List<List<String>> buckets,
+            List<String> verifiedWords,
+            int sourceStartInclusive,
+            int sourceEndExclusive,
+            int verifiedStartInclusive,
+            int verifiedEndExclusive,
+            int previousSourceIndex,
+            Integer nextSourceIndex
+    ) {
+        int sourceCount = sourceEndExclusive - sourceStartInclusive;
+        int verifiedCount = verifiedEndExclusive - verifiedStartInclusive;
+
+        if (verifiedCount == 0) {
+            return;
+        }
+
+        List<String> tokens = verifiedWords.subList(
+                verifiedStartInclusive,
+                verifiedEndExclusive
+        );
+
+        if (sourceCount == 0) {
+            if (nextSourceIndex != null) {
+                buckets.get(nextSourceIndex).addAll(0, tokens);
+                return;
+            }
+            if (previousSourceIndex >= 0) {
+                buckets.get(previousSourceIndex).addAll(tokens);
+                return;
+            }
+            throw new IllegalStateException(
+                    "Unable to attach verified transcript insertion to WhisperX timing"
+            );
+        }
+
+        if (sourceCount == 1) {
+            buckets.get(sourceStartInclusive).addAll(tokens);
+            return;
+        }
+
+        if (verifiedCount <= sourceCount) {
+            for (int index = 0; index < verifiedCount; index++) {
+                buckets.get(sourceStartInclusive + index).add(tokens.get(index));
+            }
+            return;
+        }
+
+        for (int index = 0; index < sourceCount - 1; index++) {
+            buckets.get(sourceStartInclusive + index).add(tokens.get(index));
+        }
+        buckets.get(sourceEndExclusive - 1).addAll(
+                tokens.subList(sourceCount - 1, tokens.size())
+        );
+    }
+
+    private boolean sameLexicalToken(String left, String right) {
+        return normalizeLexicalToken(left).equals(normalizeLexicalToken(right));
+    }
+
+    private String normalizeLexicalToken(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value
+                .toLowerCase(Locale.ROOT)
+                .replaceAll("[^\\p{L}\\p{N}']+", "");
+    }
+
     private String buildContextFingerprint(
             Long sourceContentId,
             String sourceFingerprint,
             String transcriptionConfigFingerprint,
             double episodeDurationSeconds,
+            String verifiedTranscriptFingerprint,
             List<AnimeEpisodeEditorialContextResponse.Word> words,
             AnimeEpisodeVideoAnalysisService.EpisodeAnalysisSnapshot video
     ) {
@@ -184,6 +478,7 @@ public class AnimeEpisodeEditorialContextService {
             updateDigest(digest, sourceFingerprint);
             updateDigest(digest, transcriptionConfigFingerprint);
             updateDigest(digest, Double.toHexString(episodeDurationSeconds));
+            updateDigest(digest, verifiedTranscriptFingerprint);
 
             for (AnimeEpisodeEditorialContextResponse.Word word : words) {
                 updateDigest(digest, word.wordIndex());
@@ -243,6 +538,18 @@ public class AnimeEpisodeEditorialContextService {
                 sourceUrl.substring(LOCAL_MEDIA_PREFIX.length()),
                 StandardCharsets.UTF_8
         ).replace('\\', '/');
+    }
+
+    private record VerificationWordOverlay(
+            String originalText,
+            String effectiveText,
+            Double confidence,
+            String reason,
+            String model
+    ) {
+    }
+
+    private record IndexPair(int sourceIndex, int verifiedIndex) {
     }
 
     private record WordTimingKey(long startBits, long endBits) {

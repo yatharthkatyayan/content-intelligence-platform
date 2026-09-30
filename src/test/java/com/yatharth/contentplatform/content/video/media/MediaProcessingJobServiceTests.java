@@ -13,7 +13,7 @@ import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -35,10 +35,11 @@ class MediaProcessingJobServiceTests {
         AtomicReference<MediaProcessingJob> persisted =
                 new AtomicReference<>();
 
-        when(repository.findBySourceContentIdAndCandidateKeyAndJobType(
-                85L,
-                "candidate-key",
-                MediaProcessingJobType.CREATIVE_RENDER
+        when(repository.findBySourceContentIdAndCandidateKeyAndRenderRevisionAndJobType(
+                eq(85L),
+                eq("candidate-key"),
+                anyString(),
+                eq(MediaProcessingJobType.CREATIVE_RENDER)
         )).thenAnswer(invocation -> Optional.ofNullable(persisted.get()));
 
         when(repository.saveAndFlush(any(MediaProcessingJob.class)))
@@ -81,6 +82,7 @@ class MediaProcessingJobServiceTests {
                 .isEqualTo(MediaProcessingJobType.CREATIVE_RENDER);
         assertThat(first.getSourceContentId()).isEqualTo(85L);
         assertThat(first.getCandidateIndex()).isZero();
+        assertThat(first.getRenderRevision()).hasSize(64);
         assertThat(first.getProductionJob()).isNull();
         assertThat(first.getScriptId()).isNull();
         assertThat(first.getCreativeRenderRequestJson())
@@ -96,6 +98,161 @@ class MediaProcessingJobServiceTests {
 
 
     @Test
+    void creativeEnqueueCreatesNewJobForDifferentRenderRevision() {
+        MediaProcessingJobRepository repository = mock(MediaProcessingJobRepository.class);
+        ContentProductionJobRepository productionRepository =
+                mock(ContentProductionJobRepository.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+
+        when(sourceContentRepository.findByIdForUpdate(85L))
+                .thenReturn(Optional.of(new SourceContent()));
+
+        java.util.Map<String, MediaProcessingJob> persistedByRevision =
+                new java.util.HashMap<>();
+        java.util.concurrent.atomic.AtomicLong ids =
+                new java.util.concurrent.atomic.AtomicLong(600L);
+
+        when(repository.findBySourceContentIdAndCandidateKeyAndRenderRevisionAndJobType(
+                eq(85L),
+                eq("candidate-key"),
+                anyString(),
+                eq(MediaProcessingJobType.CREATIVE_RENDER)
+        )).thenAnswer(invocation ->
+                Optional.ofNullable(
+                        persistedByRevision.get(invocation.getArgument(2))
+                )
+        );
+
+        when(repository.saveAndFlush(any(MediaProcessingJob.class)))
+                .thenAnswer(invocation -> {
+                    MediaProcessingJob job = invocation.getArgument(0);
+                    job.setId(ids.getAndIncrement());
+                    persistedByRevision.put(job.getRenderRevision(), job);
+                    return job;
+                });
+
+        MediaProcessingJobService service = new MediaProcessingJobService(
+                repository,
+                productionRepository,
+                sourceContentRepository,
+                new MediaRetryProperties(3, 10),
+                new ObjectMapper()
+        );
+
+        CreativeRenderRequest firstRequest = request("first.mp4");
+
+        CreativeScene changedScene = new CreativeScene(
+                0,
+                "PLAY_SOURCE",
+                6,
+                List.of(1L),
+                1L,
+                "NONE",
+                null,
+                null,
+                false,
+                "NORMAL"
+        ).withResolvedSourceTiming(10.0, 16.0, null);
+        CreativeRenderRequest changedRequest = new CreativeRenderRequest(
+                "local-media:///episode.mkv",
+                List.of(changedScene),
+                "second.mp4",
+                "FIT_BLUR",
+                "SCENE",
+                "24000/1001",
+                1.0
+        );
+
+        MediaProcessingJob first = service.enqueueCreative(
+                85L, "candidate-key", 0, firstRequest
+        );
+        MediaProcessingJob sameRevision = service.enqueueCreative(
+                85L, "candidate-key", 0, request("renamed.mp4")
+        );
+        MediaProcessingJob changedRevision = service.enqueueCreative(
+                85L, "candidate-key", 0, changedRequest
+        );
+
+        assertThat(sameRevision).isSameAs(first);
+        assertThat(changedRevision.getId()).isNotEqualTo(first.getId());
+        assertThat(changedRevision.getRenderRevision())
+                .isNotEqualTo(first.getRenderRevision());
+    }
+
+    @Test
+    void creativeRenderRevisionIgnoresOutputNameButChangesWithExecutableContent() {
+        MediaProcessingJobService service = new MediaProcessingJobService(
+                mock(MediaProcessingJobRepository.class),
+                mock(ContentProductionJobRepository.class),
+                mock(SourceContentRepository.class),
+                new MediaRetryProperties(3, 10),
+                new ObjectMapper()
+        );
+
+        CreativeRenderRequest first = request("first-name.mp4");
+        CreativeRenderRequest renamed = request("different-name.mp4");
+
+        CreativeScene changedScene = new CreativeScene(
+                0,
+                "PLAY_SOURCE",
+                6,
+                List.of(1L),
+                1L,
+                "NONE",
+                null,
+                null,
+                false,
+                "NORMAL"
+        ).withResolvedSourceTiming(10.0, 16.0, null);
+
+        CreativeRenderRequest changed = new CreativeRenderRequest(
+                "local-media:///episode.mkv",
+                List.of(changedScene),
+                "first-name.mp4",
+                "FIT_BLUR",
+                "SCENE",
+                "24000/1001",
+                1.0
+        );
+
+        assertThat(service.creativeRenderRevision(first))
+                .isEqualTo(service.creativeRenderRevision(renamed));
+        assertThat(service.creativeRenderRevision(first))
+                .isNotEqualTo(service.creativeRenderRevision(changed));
+    }
+
+    @Test
+    void currentCreativeJobsKeepOnlyLatestRevisionPerCandidate() {
+        MediaProcessingJobRepository repository = mock(MediaProcessingJobRepository.class);
+        MediaProcessingJobService service = new MediaProcessingJobService(
+                repository,
+                mock(ContentProductionJobRepository.class),
+                mock(SourceContentRepository.class),
+                new MediaRetryProperties(3, 10),
+                new ObjectMapper()
+        );
+
+        MediaProcessingJob oldJob = creativeJob(19L, "candidate-a", 5,
+                java.time.Instant.parse("2026-09-30T18:00:00Z"),
+                MediaProcessingJobStatus.COMPLETED);
+        MediaProcessingJob newJob = creativeJob(20L, "candidate-a", 5,
+                java.time.Instant.parse("2026-09-30T19:00:00Z"),
+                MediaProcessingJobStatus.QUEUED);
+        MediaProcessingJob otherCandidate = creativeJob(21L, "candidate-b", 1,
+                java.time.Instant.parse("2026-09-30T18:30:00Z"),
+                MediaProcessingJobStatus.COMPLETED);
+
+        when(repository.findBySourceContentIdAndJobTypeOrderByCandidateIndexAsc(
+                86L, MediaProcessingJobType.CREATIVE_RENDER
+        )).thenReturn(List.of(otherCandidate, oldJob, newJob));
+
+        assertThat(service.findCurrentCreativeJobsForSource(86L))
+                .extracting(MediaProcessingJob::getId)
+                .containsExactly(21L, 20L);
+    }
+
+    @Test
     void pauseStopsCreativeRetryAndExplicitResumeQueuesImmediately() {
         MediaProcessingJobRepository repository = mock(MediaProcessingJobRepository.class);
         ContentProductionJobRepository productionRepository = mock(ContentProductionJobRepository.class);
@@ -105,6 +262,9 @@ class MediaProcessingJobServiceTests {
         job.setId(12L);
         job.setJobType(MediaProcessingJobType.CREATIVE_RENDER);
         job.setSourceContentId(86L);
+        job.setCandidateKey("candidate-a");
+        job.setCandidateIndex(0);
+        job.setCreatedAt(java.time.Instant.parse("2026-09-30T18:00:00Z"));
         job.setStatus(MediaProcessingJobStatus.QUEUED);
         job.setRetryCount(2);
         job.setNextAttemptAt(java.time.Instant.now().plusSeconds(600));
@@ -200,6 +360,24 @@ class MediaProcessingJobServiceTests {
         assertThat(resumed.getStatus()).isEqualTo(MediaProcessingJobStatus.QUEUED);
         assertThat(resumed.getRetryCount()).isEqualTo(1);
         assertThat(resumed.getNextAttemptAt()).isNull();
+    }
+
+    private MediaProcessingJob creativeJob(
+            Long id,
+            String candidateKey,
+            int candidateIndex,
+            java.time.Instant createdAt,
+            MediaProcessingJobStatus status
+    ) {
+        MediaProcessingJob job = new MediaProcessingJob();
+        job.setId(id);
+        job.setJobType(MediaProcessingJobType.CREATIVE_RENDER);
+        job.setSourceContentId(86L);
+        job.setCandidateKey(candidateKey);
+        job.setCandidateIndex(candidateIndex);
+        job.setCreatedAt(createdAt);
+        job.setStatus(status);
+        return job;
     }
 
     private CreativeRenderRequest request(String outputName) {

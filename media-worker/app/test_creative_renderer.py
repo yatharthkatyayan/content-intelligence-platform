@@ -78,6 +78,27 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertEqual("The people's wishes", cues[0].text)
         self.assertNotIn("people people's", cues[0].text.lower())
 
+    def test_verified_source_words_are_not_heuristically_deduplicated(self):
+        words = [
+            SourceDialogueWord(
+                wordIndex=0, text="Star",
+                startTimeSeconds=25.00, endTimeSeconds=25.20, confidence=0.99, verified=True
+            ),
+            SourceDialogueWord(
+                wordIndex=1, text="Plasma",
+                startTimeSeconds=25.21, endTimeSeconds=25.45, confidence=0.99, verified=True
+            ),
+            SourceDialogueWord(
+                wordIndex=2, text="Vessel.",
+                startTimeSeconds=25.46, endTimeSeconds=25.80, confidence=0.99, verified=True
+            ),
+        ]
+
+        cues = aligned_source_dialogue_cues_for_scene(words, 25.0, 26.0)
+
+        self.assertEqual(1, len(cues))
+        self.assertEqual("Star Plasma Vessel.", cues[0].text)
+
     def test_source_phrase_is_held_through_short_pause_without_karaoke_growth(self):
         words = [
             SourceDialogueWord(
@@ -114,6 +135,36 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertAlmostEqual(0.0, cues[0].start_seconds, places=6)
         self.assertAlmostEqual(1.42, cues[0].end_seconds, places=6)
         self.assertAlmostEqual(1.42, cues[1].start_seconds, places=6)
+
+    def test_source_dialogue_rebalances_single_word_tail_into_natural_phrase(self):
+        words = [
+            SourceDialogueWord(
+                wordIndex=0, text="The",
+                startTimeSeconds=40.00, endTimeSeconds=40.15, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=1, text="other",
+                startTimeSeconds=40.18, endTimeSeconds=40.34, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=2, text="faction",
+                startTimeSeconds=40.37, endTimeSeconds=40.62, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=3, text="uses",
+                startTimeSeconds=40.65, endTimeSeconds=40.85, confidence=0.99
+            ),
+            SourceDialogueWord(
+                wordIndex=4, text="money.",
+                startTimeSeconds=40.88, endTimeSeconds=41.20, confidence=0.99
+            ),
+        ]
+
+        cues = aligned_source_dialogue_cues_for_scene(words, 40.0, 42.0)
+
+        self.assertEqual(2, len(cues))
+        self.assertEqual("The other faction", cues[0].text)
+        self.assertEqual("uses money.", cues[1].text)
 
     def test_video_framing_defaults_to_non_destructive_fit_blur(self):
         request = CreativeRenderRequest(

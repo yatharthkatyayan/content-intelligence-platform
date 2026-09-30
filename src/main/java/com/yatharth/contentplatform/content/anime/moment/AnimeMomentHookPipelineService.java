@@ -14,6 +14,11 @@ import com.yatharth.contentplatform.content.anime.moment.creative.editorial.Anim
 import com.yatharth.contentplatform.content.anime.moment.creative.editorial.AnimeMomentHookEditorialCreativeTimelineMaterializer;
 import com.yatharth.contentplatform.content.anime.moment.creative.editorial.AnimeMomentHookEditorialCreativePlanMaterialization;
 import com.yatharth.contentplatform.content.anime.moment.creative.editorial.AnimeMomentHookEditorialCreativeSelectionResult;
+import com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanMaterialization;
+import com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanMaterializer;
+import com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanResponse;
+import com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanService;
+import com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanSubmission;
 import com.yatharth.contentplatform.content.moment.CandidateMoment;
 import com.yatharth.contentplatform.content.moment.CandidateMomentFinder;
 import com.yatharth.contentplatform.content.moment.CandidateMomentResult;
@@ -64,6 +69,10 @@ public class AnimeMomentHookPipelineService {
             EDITORIAL_CREATIVE_TIMELINE_MATERIALIZER =
             new AnimeMomentHookEditorialCreativeTimelineMaterializer();
 
+    private static final AnimeMomentHookFinalEditorialPlanMaterializer
+            FINAL_EDITORIAL_PLAN_MATERIALIZER =
+            new AnimeMomentHookFinalEditorialPlanMaterializer();
+
     private final SourceContentRepository sourceContentRepository;
 
     private final SourceSegmentationService sourceSegmentationService;
@@ -98,6 +107,8 @@ public class AnimeMomentHookPipelineService {
     private final AnimeMomentHookEditorialMaterializer editorialMaterializer;
 
     private final AnimeMomentHookEditorialScriptMaterializer editorialScriptMaterializer;
+
+    private final AnimeMomentHookFinalEditorialPlanService finalEditorialPlanService;
 
     public AnimeMomentHookPlanResponse createPlan(
             Long sourceContentId
@@ -472,6 +483,43 @@ public class AnimeMomentHookPipelineService {
         );
     }
 
+    /**
+     * GPT-owned final editorial preview. This path never calls AiClient/Gemini; it
+     * materializes the exact persisted external final plan that production will use.
+     */
+    public AnimeMomentHookFinalEditorialPlanMaterialization materializeFinalEditorialPlan(
+            Long sourceContentId,
+            String candidateKey
+    ) {
+        if (!editorialMaterializer.usesExternalEditorial()) {
+            throw new IllegalStateException(
+                    "Final GPT editorial plans are authoritative only in EXTERNAL intelligence mode"
+            );
+        }
+        if (candidateKey == null || candidateKey.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Anime Moment Hook candidate key is required"
+            );
+        }
+
+        // Resolve the current candidate first so stale/unknown keys fail before plan lookup.
+        discoverCandidateDefinitions(sourceContentId).stream()
+                .filter(candidate -> candidateKey.equals(candidate.candidateKey()))
+                .findFirst()
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Anime Moment Hook candidate not found: " + candidateKey
+                ));
+
+        List<SourceSegment> episodeSegments = loadEpisodeSegments(sourceContentId);
+        AnimeMomentHookFinalEditorialPlanResponse persisted =
+                finalEditorialPlanService.getCurrent(sourceContentId, candidateKey);
+
+        return FINAL_EDITORIAL_PLAN_MATERIALIZER.materialize(
+                persisted,
+                episodeSegments
+        );
+    }
+
     private record EditorialCreativePlanContext(
             SourceContent sourceContent,
             List<SourceSegment> episodeSegments,
@@ -598,7 +646,7 @@ public class AnimeMomentHookPipelineService {
                 editorialBeats,
                 editorial.editorialAngle() + ": " + editorial.whyThisWorks(),
                 null,
-                editorialRetentionStyle(editorial.editorialAngle()),
+                editorialRetentionStyle(editorial),
                 editorialEndingStyle(finalAnchor),
                 editorial.storySummary(),
                 "End on the final protected source anchor: "
@@ -607,25 +655,60 @@ public class AnimeMomentHookPipelineService {
     }
 
     private String editorialRetentionStyle(
-            String editorialAngle
+            AnimeMomentHookEditorialPackageSubmission.Candidate editorial
     ) {
+        String editorialAngle = editorial.editorialAngle();
         if (editorialAngle == null || editorialAngle.isBlank()) {
             throw new IllegalStateException(
                     "External editorial candidate requires editorialAngle"
             );
         }
 
+        // Backwards compatibility: older external packages sometimes used
+        // editorialAngle as the machine-readable AnimeRetentionStyle itself.
         try {
             return AnimeRetentionStyle.valueOf(
                     editorialAngle.trim().toUpperCase(Locale.ROOT)
             ).name();
-        } catch (IllegalArgumentException exception) {
+        } catch (IllegalArgumentException ignored) {
+            // Current GPT packages deliberately use editorialAngle as descriptive
+            // editorial prose. Do not reject that prose or force it into an enum.
+        }
+
+        if (editorial.anchors() == null || editorial.anchors().isEmpty()) {
             throw new IllegalStateException(
-                    "Unsupported external anime editorialAngle: "
-                            + editorialAngle,
-                    exception
+                    "External editorial candidate requires at least one anchor"
             );
         }
+
+        String finalRole = editorial.anchors()
+                .getLast()
+                .role();
+        String normalizedRole = finalRole == null
+                ? ""
+                : finalRole.trim().toUpperCase(Locale.ROOT);
+
+        String retentionStyle = switch (normalizedRole) {
+            case "ACTION", "PAYOFF" -> AnimeRetentionStyle.HYPE.name();
+            case "REVEAL", "REVERSAL" -> AnimeRetentionStyle.REVEAL.name();
+            case "REACTION" -> AnimeRetentionStyle.CHARACTER.name();
+            case "CLIFFHANGER", "SETUP", "EXPLANATION" ->
+                    AnimeRetentionStyle.MYSTERY.name();
+            default -> throw new IllegalStateException(
+                    "Unsupported external anime final anchor role for retention style: "
+                            + finalRole
+            );
+        };
+
+        log.debug(
+                "[ANIME-MOMENT-HOOK] Derived legacy retentionStyle from final anchor role. "
+                        + "candidateKey={}, finalRole={}, retentionStyle={}",
+                editorial.candidateKey(),
+                finalRole,
+                retentionStyle
+        );
+
+        return retentionStyle;
     }
 
     private String editorialEndingStyle(
@@ -747,19 +830,106 @@ public class AnimeMomentHookPipelineService {
             AnimeMomentHookStoryPlan editorialStoryPlan,
             AnimeMomentHookCandidateDefinition candidateDefinition
     ) {
-        /*
-         * The selected candidate is the nucleus of the Moment Hook, not the
-         * final edit boundary. Story compression first discovers the complete
-         * chronological mini-story around that candidate.
-         */
-        AnimeMomentHookStoryPlan storyPlan =
-                resolveStoryPlan(
-                        sourceContent,
-                        episodeSegments,
-                        selectedCandidate,
-                        strategy,
-                        editorialStoryPlan
+        boolean externalEditorial = candidateDefinition != null
+                && candidateDefinition.externalEditorial();
+
+        AnimeMomentHookFinalEditorialPlanMaterialization finalEditorial = null;
+        AnimeMomentHookFinalEditorialPlanResponse persistedFinalPlan = null;
+        AnimeMomentHookStoryPlan storyPlan;
+        AnimeMomentHookScript animeScript;
+        CreativePlan creativePlan;
+        AnimeMomentHookEditorialCreativeTimeline authoritativeTimeline = null;
+
+        if (externalEditorial) {
+            /*
+             * GPT/ChatGPT now owns the final editorial decision for EXTERNAL mode.
+             * A persisted final plan may expand/revise the earlier candidate story
+             * range when the Phase 3/4/5A package was not self-contained. There is
+             * intentionally no Gemini/AiClient fallback here: missing or stale final
+             * editorial input must fail loudly rather than silently render a different
+             * creative decision.
+             */
+            persistedFinalPlan =
+                    finalEditorialPlanService.getCurrent(
+                            sourceContentId,
+                            candidateDefinition.candidateKey()
+                    );
+
+            finalEditorial = FINAL_EDITORIAL_PLAN_MATERIALIZER.materialize(
+                    persistedFinalPlan,
+                    episodeSegments
+            );
+
+            storyPlan = finalEditorial.storyPlan();
+            animeScript = finalEditorial.script();
+            creativePlan = finalEditorial.creativePlan();
+            authoritativeTimeline = finalEditorialBoundaryTimeline(
+                    candidateDefinition,
+                    persistedFinalPlan,
+                    creativePlan
+            );
+
+            log.info(
+                    "[ANIME-MOMENT-HOOK] Using persisted GPT final editorial plan. sourceContentId={}, candidateKey={}, model={}, scenes={}, storyRange={}..{}, plannedDuration={}",
+                    sourceContentId,
+                    candidateDefinition.candidateKey(),
+                    persistedFinalPlan.model(),
+                    creativePlan.scenes().size(),
+                    persistedFinalPlan.storyStartSeconds(),
+                    persistedFinalPlan.storyEndSeconds(),
+                    creativePlan.estimatedDurationSeconds()
+            );
+        } else {
+            /*
+             * Legacy/Gemini mode is intentionally unchanged. The selected candidate
+             * is the nucleus, and the legacy planner/director still owns story and
+             * creative selection for non-EXTERNAL providers.
+             */
+            storyPlan = resolveStoryPlan(
+                    sourceContent,
+                    episodeSegments,
+                    selectedCandidate,
+                    strategy,
+                    editorialStoryPlan
+            );
+
+            List<SourceSegment> legacySelectedSegments =
+                    selectStoryRangeSegments(
+                            episodeSegments,
+                            storyPlan
+                    );
+
+            if (legacySelectedSegments.isEmpty()) {
+                throw new IllegalStateException(
+                        "Anime story-compression plan selected no usable source segments"
                 );
+            }
+
+            animeScript = resolveScript(
+                    sourceContentId,
+                    sourceContent,
+                    episodeSegments,
+                    legacySelectedSegments,
+                    strategy,
+                    storyPlan,
+                    candidateDefinition
+            );
+
+            List<AiImageInput> visualContextImages =
+                    loadVisualContextImages(
+                            sourceContent,
+                            legacySelectedSegments
+                    );
+
+            creativePlan = animeMomentHookCreativeDirector.direct(
+                    sourceContent,
+                    legacySelectedSegments,
+                    strategy,
+                    animeScript,
+                    storyPlan,
+                    visualContextImages
+            );
+        }
 
         List<SourceSegment> selectedSegments =
                 selectStoryRangeSegments(
@@ -769,78 +939,7 @@ public class AnimeMomentHookPipelineService {
 
         if (selectedSegments.isEmpty()) {
             throw new IllegalStateException(
-                    "Anime story-compression plan selected no usable source segments"
-            );
-        }
-
-        AnimeMomentHookEditorialScriptMaterialization editorialScript = null;
-        AnimeMomentHookScript animeScript;
-
-        if (candidateDefinition != null
-                && candidateDefinition.externalEditorial()) {
-            editorialScript = editorialScriptMaterializer.materialize(
-                    sourceContentId,
-                    candidateDefinition
-            );
-            animeScript = editorialScript.script();
-        } else {
-            animeScript = resolveScript(
-                    sourceContentId,
-                    sourceContent,
-                    episodeSegments,
-                    selectedSegments,
-                    strategy,
-                    storyPlan,
-                    candidateDefinition
-            );
-        }
-
-        List<AiImageInput> visualContextImages =
-                loadVisualContextImages(
-                        sourceContent,
-                        selectedSegments
-                );
-
-        CreativePlan creativePlan;
-        AnimeMomentHookEditorialCreativeTimeline authoritativeTimeline = null;
-
-        if (candidateDefinition != null
-                && candidateDefinition.externalEditorial()) {
-            authoritativeTimeline =
-                    EDITORIAL_CREATIVE_TIMELINE_MATERIALIZER.materialize(
-                            candidateDefinition,
-                            editorialScript,
-                            episodeSegments
-                    );
-
-            AnimeMomentHookEditorialCreativeSelectionResult editorialSelection =
-                    animeMomentHookCreativeDirector.directEditorialTimeline(
-                            sourceContent,
-                            selectedSegments,
-                            strategy,
-                            animeScript,
-                            storyPlan,
-                            authoritativeTimeline,
-                            visualContextImages
-                    );
-
-            creativePlan = editorialSelection.creativePlan();
-
-            log.info(
-                    "[ANIME-MOMENT-HOOK] Creative Director consumed authoritative editorial timeline. sourceContentId={}, candidateKey={}, units={}, selectedDuration={}",
-                    sourceContentId,
-                    candidateDefinition.candidateKey(),
-                    authoritativeTimeline.units().size(),
-                    creativePlan.estimatedDurationSeconds()
-            );
-        } else {
-            creativePlan = animeMomentHookCreativeDirector.direct(
-                    sourceContent,
-                    selectedSegments,
-                    strategy,
-                    animeScript,
-                    storyPlan,
-                    visualContextImages
+                    "Anime final story plan selected no usable source segments"
             );
         }
 
@@ -856,19 +955,30 @@ public class AnimeMomentHookPipelineService {
                 creativePlan
         );
 
-        List<AnimeDubTranscriptSnapshot> dubTranscriptWindows =
-                animeDubTranscriptCacheService.getOrCreateForScenes(
-                        sourceContent,
-                        baseRenderRequest.scenes()
+        List<SourceDialogueWord> absoluteDubWords;
+        if (externalEditorialPlan) {
+            if (persistedFinalPlan == null) {
+                throw new IllegalStateException(
+                        "External final editorial plan is required for verified source dialogue captions"
                 );
+            }
+            absoluteDubWords = verifiedFinalEditorialDialogueWords(
+                    persistedFinalPlan.plan()
+            );
+        } else {
+            List<AnimeDubTranscriptSnapshot> dubTranscriptWindows =
+                    animeDubTranscriptCacheService.getOrCreateForScenes(
+                            sourceContent,
+                            baseRenderRequest.scenes()
+                    );
 
-        List<SourceDialogueWord> absoluteDubWords =
-                cleanDialogueWords(
-                        mergeTranscriptWords(dubTranscriptWindows),
-                        selectedSegments,
-                        strategy,
-                        animeScript
-                );
+            absoluteDubWords = cleanDialogueWords(
+                    mergeTranscriptWords(dubTranscriptWindows),
+                    selectedSegments,
+                    strategy,
+                    animeScript
+            );
+        }
 
         List<CreativeScene> boundaryRefinedScenes = externalEditorialPlan
                 ? refinePlaySourceBoundariesWithinEditorialTimeline(
@@ -940,6 +1050,76 @@ public class AnimeMomentHookPipelineService {
                 animeRenderRequest
         );
     }
+
+
+    private AnimeMomentHookEditorialCreativeTimeline finalEditorialBoundaryTimeline(
+            AnimeMomentHookCandidateDefinition definition,
+            AnimeMomentHookFinalEditorialPlanResponse persisted,
+            CreativePlan creativePlan
+    ) {
+        java.util.Map<Integer, String> storyPurposeByOrder =
+                persisted.plan().scenes().stream()
+                        .collect(java.util.stream.Collectors.toMap(
+                                AnimeMomentHookFinalEditorialPlanSubmission.Scene::order,
+                                scene -> scene.storyPurpose() == null
+                                        ? ""
+                                        : scene.storyPurpose()
+                        ));
+
+        List<AnimeMomentHookEditorialCreativeTimeline.Unit> units =
+                creativePlan.scenes().stream()
+                        .map(scene -> {
+                            boolean sourceAudio = "PLAY_SOURCE".equals(scene.type());
+                            double start = scene.sourceStartTimeSeconds() == null
+                                    ? scene.freezeTimeSeconds()
+                                    : scene.sourceStartTimeSeconds();
+                            double end = scene.sourceEndTimeSeconds() == null
+                                    ? start
+                                    : scene.sourceEndTimeSeconds();
+                            double available = Math.max(0.0, end - start);
+
+                            return new AnimeMomentHookEditorialCreativeTimeline.Unit(
+                                    scene.order(),
+                                    sourceAudio ? "SOURCE_AUDIO_REGION" : "NARRATION_REGION",
+                                    scene.type(),
+                                    null,
+                                    sourceAudio ? "final-scene-" + scene.order() : null,
+                                    null,
+                                    null,
+                                    start,
+                                    end,
+                                    available,
+                                    available > 0.0,
+                                    sourceAudio ? null : scene.durationSeconds(),
+                                    "NARRATION_OVER_SOURCE".equals(scene.type()),
+                                    scene.segmentIds() == null ? List.of() : scene.segmentIds(),
+                                    "EXACT_PERSISTED_FINAL_EDITORIAL_RANGE",
+                                    "PERSISTED_EXTERNAL_FINAL_EDITORIAL",
+                                    scene.voiceoverText(),
+                                    storyPurposeByOrder.getOrDefault(scene.order(), ""),
+                                    sourceAudio ? "FINAL_SOURCE_AUDIO" : null,
+                                    sourceAudio ? "REQUIRED" : null,
+                                    sourceAudio,
+                                    sourceAudio
+                            );
+                        })
+                        .toList();
+
+        return new AnimeMomentHookEditorialCreativeTimeline(
+                definition.sourceOrder(),
+                definition.candidateKey(),
+                persisted.sourceFingerprint(),
+                persisted.contextFingerprint(),
+                persisted.editorialPackageVersion(),
+                persisted.scriptVersion(),
+                persisted.model(),
+                persisted.targetShortSeconds(),
+                persisted.storyStartSeconds(),
+                persisted.storyEndSeconds(),
+                units
+        );
+    }
+
 
 
     CreativePlan buildExecutableCreativePlan(
@@ -1519,6 +1699,56 @@ public class AnimeMomentHookPipelineService {
         );
     }
 
+    List<SourceDialogueWord> verifiedFinalEditorialDialogueWords(
+            AnimeMomentHookFinalEditorialPlanSubmission plan
+    ) {
+        if (plan == null || plan.scenes() == null || plan.scenes().isEmpty()) {
+            return List.of();
+        }
+
+        java.util.Map<String, AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord> unique =
+                new java.util.LinkedHashMap<>();
+
+        plan.scenes().stream()
+                .filter(java.util.Objects::nonNull)
+                .filter(scene -> scene.type() != null
+                        && "SOURCE_AUDIO".equalsIgnoreCase(scene.type().trim()))
+                .filter(scene -> scene.sourceDialogueWords() != null)
+                .flatMap(scene -> scene.sourceDialogueWords().stream())
+                .filter(java.util.Objects::nonNull)
+                .filter(word -> !Boolean.FALSE.equals(word.display()))
+                .sorted(java.util.Comparator
+                        .<AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord>comparingDouble(
+                                word -> word.startTimeSeconds() == null
+                                ? Double.POSITIVE_INFINITY
+                                : word.startTimeSeconds())
+                        .thenComparingInt(word -> word.wordIndex() == null
+                                ? Integer.MAX_VALUE
+                                : word.wordIndex()))
+                .forEach(word -> {
+                    String key = word.wordIndex()
+                            + "@"
+                            + word.startTimeSeconds()
+                            + "@"
+                            + word.endTimeSeconds();
+                    unique.putIfAbsent(key, word);
+                });
+
+        List<SourceDialogueWord> verified = new ArrayList<>(unique.size());
+        for (AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord word : unique.values()) {
+            verified.add(new SourceDialogueWord(
+                    verified.size(),
+                    word.verifiedText(),
+                    word.startTimeSeconds(),
+                    word.endTimeSeconds(),
+                    word.confidence(),
+                    true
+            ));
+        }
+
+        return List.copyOf(verified);
+    }
+
     List<SourceDialogueWord> cleanDialogueWords(
             List<SourceDialogueWord> words,
             List<SourceSegment> selectedSegments,
@@ -1671,7 +1901,8 @@ public class AnimeMomentHookPipelineService {
                     word.text(),
                     word.startTimeSeconds(),
                     word.endTimeSeconds(),
-                    word.confidence()
+                    word.confidence(),
+                    word.verified()
             ));
         }
 
@@ -1997,7 +2228,8 @@ public class AnimeMomentHookPipelineService {
                     word.text(),
                     word.startTimeSeconds(),
                     word.endTimeSeconds(),
-                    word.confidence()
+                    word.confidence(),
+                    word.verified()
             ));
         }
         return List.copyOf(reindexed);

@@ -367,7 +367,7 @@ public class AnimeEpisodeWorkflowProcessor {
             Integer expectedCandidateCount
     ) {
         List<MediaProcessingJob> jobs =
-                mediaProcessingJobService.findCreativeJobsForSource(
+                mediaProcessingJobService.findCurrentCreativeJobsForSource(
                         sourceContentId
                 );
 

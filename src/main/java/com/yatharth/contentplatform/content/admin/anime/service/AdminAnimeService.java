@@ -259,7 +259,11 @@ public class AdminAnimeService {
         Map<String, MediaProcessingJob> jobsByCandidateKey = new HashMap<>();
         for (MediaProcessingJob job : jobs) {
             if (job.getCandidateKey() != null) {
-                jobsByCandidateKey.put(job.getCandidateKey(), job);
+                jobsByCandidateKey.merge(
+                        job.getCandidateKey(),
+                        job,
+                        this::newerMediaJob
+                );
             }
         }
 
@@ -290,6 +294,35 @@ public class AdminAnimeService {
         return List.copyOf(responses);
     }
 
+
+    private MediaProcessingJob newerMediaJob(
+            MediaProcessingJob first,
+            MediaProcessingJob second
+    ) {
+        if (first.getCreatedAt() == null && second.getCreatedAt() != null) {
+            return second;
+        }
+        if (second.getCreatedAt() == null && first.getCreatedAt() != null) {
+            return first;
+        }
+        if (first.getCreatedAt() != null && second.getCreatedAt() != null) {
+            int comparison = second.getCreatedAt().compareTo(first.getCreatedAt());
+            if (comparison > 0) {
+                return second;
+            }
+            if (comparison < 0) {
+                return first;
+            }
+        }
+
+        if (first.getId() == null) {
+            return second;
+        }
+        if (second.getId() == null) {
+            return first;
+        }
+        return second.getId() > first.getId() ? second : first;
+    }
 
     private AdminAnimeEpisodeState deriveEpisodeState(
             AnimeEpisodeWorkflow workflow,

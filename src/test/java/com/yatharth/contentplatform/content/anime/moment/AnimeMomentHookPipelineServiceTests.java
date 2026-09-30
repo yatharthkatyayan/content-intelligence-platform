@@ -27,7 +27,7 @@ class AnimeMomentHookPipelineServiceTests {
     @Test
     void selectedCandidateFullWindowIsPropagatedRegardlessOfStrategyFocus() {
         AnimeMomentHookPipelineService service = new AnimeMomentHookPipelineService(
-                null, null, null, null, null, null, null, null, null, null, null, null, null, null
+                null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
         );
 
         CandidateMoment selectedCandidate = new CandidateMoment(
@@ -383,7 +383,7 @@ class AnimeMomentHookPipelineServiceTests {
         AnimeMomentHookPipelineService service =
                 new AnimeMomentHookPipelineService(
                         null, null, null, strategist, null, null, null,
-                        null, null, null, null, null, null, null
+                        null, null, null, null, null, null, null, null
                 );
 
         CandidateMoment candidate =
@@ -460,6 +460,89 @@ class AnimeMomentHookPipelineServiceTests {
     }
 
     @Test
+    void descriptiveExternalEditorialAngleDerivesLegacyRetentionStyleFromFinalAnchor() {
+        var strategist =
+                mock(com.yatharth.contentplatform.content.moment.strategy.MomentStoryStrategist.class);
+
+        AnimeMomentHookPipelineService service =
+                new AnimeMomentHookPipelineService(
+                        null, null, null, strategist, null, null, null,
+                        null, null, null, null, null, null, null, null
+                );
+
+        CandidateMoment candidate =
+                new CandidateMoment(
+                        List.of(10L, 11L),
+                        "why",
+                        "angle",
+                        null
+                );
+
+        var editorial =
+                new com.yatharth.contentplatform.content.anime.moment.editorial.AnimeMomentHookEditorialPackageSubmission.Candidate(
+                        "strongest-to-fushiguro-cliffhanger",
+                        "title",
+                        "GPT hook",
+                        0.0,
+                        20.0,
+                        "GPT story summary",
+                        "Build the Short around escalating threat: mission briefing -> confidence -> attack -> active pursuit -> reveal.",
+                        "GPT why this works",
+                        120,
+                        List.of(
+                                new com.yatharth.contentplatform.content.anime.moment.editorial.AnimeMomentHookEditorialPackageSubmission.Anchor(
+                                        "setup",
+                                        "SETUP",
+                                        0.0,
+                                        5.0,
+                                        "setup description",
+                                        "REQUIRED",
+                                        true,
+                                        true
+                                ),
+                                new com.yatharth.contentplatform.content.anime.moment.editorial.AnimeMomentHookEditorialPackageSubmission.Anchor(
+                                        "payoff",
+                                        "CLIFFHANGER",
+                                        10.0,
+                                        20.0,
+                                        "Fushiguro payoff",
+                                        "REQUIRED",
+                                        true,
+                                        true
+                                )
+                        ),
+                        List.of(),
+                        List.of("setup", "payoff")
+                );
+
+        AnimeMomentHookCandidateDefinition definition =
+                new AnimeMomentHookCandidateDefinition(
+                        0,
+                        "strongest-to-fushiguro-cliffhanger",
+                        candidate,
+                        null,
+                        editorial,
+                        "source",
+                        "context",
+                        "gpt-5.6-sol"
+                );
+
+        var strategy =
+                service.strategyForCandidateDefinition(
+                        null,
+                        List.of(),
+                        definition
+                );
+
+        assertThat(strategy.retentionStyle()).isEqualTo("MYSTERY");
+        assertThat(strategy.endingStyle()).isEqualTo("CLIFFHANGER");
+        assertThat(strategy.creativeAngle())
+                .contains("Build the Short around escalating threat");
+
+        verifyNoInteractions(strategist);
+    }
+
+    @Test
     void externalStoryPlanBypassesLegacyStoryPlanner() {
         var storyPlanner =
                 mock(com.yatharth.contentplatform.content.anime.moment.story.AnimeMomentHookStoryPlanner.class);
@@ -467,7 +550,7 @@ class AnimeMomentHookPipelineServiceTests {
         AnimeMomentHookPipelineService service =
                 new AnimeMomentHookPipelineService(
                         null, null, null, null, storyPlanner, null, null,
-                        null, null, null, null, null, null, null
+                        null, null, null, null, null, null, null, null
                 );
 
         CandidateMoment candidate =
@@ -507,7 +590,7 @@ class AnimeMomentHookPipelineServiceTests {
         AnimeMomentHookPipelineService service =
                 new AnimeMomentHookPipelineService(
                         null, null, null, null, storyPlanner, null, null,
-                        null, null, null, null, null, null, null
+                        null, null, null, null, null, null, null, null
                 );
 
         SourceContent source = animeSource(86L);
@@ -616,7 +699,7 @@ class AnimeMomentHookPipelineServiceTests {
                         null,
                         null,
                         materializer,
-                        null
+                        null, null
                 );
 
         assertThat(service.discoverCandidateDefinitions(86L))
@@ -671,7 +754,7 @@ class AnimeMomentHookPipelineServiceTests {
                         null,
                         null,
                         materializer,
-                        null
+                        null, null
                 );
 
         List<AnimeMomentHookCandidateDefinition> result =
@@ -752,7 +835,7 @@ class AnimeMomentHookPipelineServiceTests {
         AnimeMomentHookPipelineService service =
                 new AnimeMomentHookPipelineService(
                         null, null, null, null, null, legacyWriter, null,
-                        null, null, null, null, null, null, externalScriptMaterializer
+                        null, null, null, null, null, null, externalScriptMaterializer, null
                 );
 
         var resolved =
@@ -815,7 +898,7 @@ class AnimeMomentHookPipelineServiceTests {
         AnimeMomentHookPipelineService service =
                 new AnimeMomentHookPipelineService(
                         null, null, null, null, null, legacyWriter, null,
-                        null, null, null, null, null, null, externalScriptMaterializer
+                        null, null, null, null, null, null, externalScriptMaterializer, null
                 );
 
         assertThat(service.resolveScript(
@@ -960,7 +1043,7 @@ class AnimeMomentHookPipelineServiceTests {
                         null,
                         null,
                         editorialMaterializer,
-                        scriptMaterializer
+                        scriptMaterializer, null
                 );
 
         var timelines = service.materializeEditorialCreativeTimelines(86L);
@@ -1115,7 +1198,7 @@ class AnimeMomentHookPipelineServiceTests {
                         null,
                         null,
                         editorialMaterializer,
-                        scriptMaterializer
+                        scriptMaterializer, null
                 );
 
         var materializedPlans = service.materializeEditorialCreativePlans(86L);
@@ -1144,9 +1227,138 @@ class AnimeMomentHookPipelineServiceTests {
         );
     }
 
+    @Test
+    void finalEditorialPreviewUsesPersistedGptPlanWithoutCallingCreativeDirector() {
+        SourceContentRepository sourceRepository = mock(SourceContentRepository.class);
+        SourceSegmentationService segmentationService = mock(SourceSegmentationService.class);
+        AnimeMomentHookEditorialMaterializer editorialMaterializer =
+                mock(AnimeMomentHookEditorialMaterializer.class);
+        var creativeDirector =
+                mock(com.yatharth.contentplatform.content.anime.moment.creative.AnimeMomentHookCreativeDirector.class);
+        var finalPlanService =
+                mock(com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanService.class);
+
+        SourceContent source = animeSource(86L);
+        List<SourceSegment> segments = List.of(
+                timedSegment(10L, 0, 0, 5),
+                timedSegment(11L, 1, 5, 10),
+                timedSegment(12L, 2, 10, 15)
+        );
+        CandidateMoment candidate = new CandidateMoment(
+                List.of(10L, 11L, 12L),
+                "candidate",
+                "HYPE",
+                98
+        );
+        var editorialCandidate =
+                new com.yatharth.contentplatform.content.anime.moment.editorial.AnimeMomentHookEditorialPackageSubmission.Candidate(
+                        "candidate-1",
+                        "title",
+                        "hook",
+                        0.0,
+                        15.0,
+                        "story",
+                        "HYPE",
+                        "why",
+                        30,
+                        List.of(),
+                        List.of(),
+                        List.of()
+                );
+        AnimeMomentHookCandidateDefinition definition =
+                new AnimeMomentHookCandidateDefinition(
+                        5,
+                        "candidate-1",
+                        candidate,
+                        null,
+                        editorialCandidate,
+                        "source",
+                        "context",
+                        "gpt-5.6-sol"
+                );
+
+        var submission =
+                new com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanSubmission(
+                        "source",
+                        "context",
+                        "candidate-1",
+                        30,
+                        0.0,
+                        15.0,
+                        "self-contained story",
+                        "revision",
+                        List.of(
+                                new com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                                        0, "SOURCE_AUDIO", 0.0, 5.0, null, null, null,
+                                        "NORMAL", "FIT_BLUR", "setup"
+                                ),
+                                new com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                                        1, "NARRATION_OVER_SOURCE", 5.0, 10.0, 7.5, 5, "bridge",
+                                        "NORMAL", "FIT_BLUR", "bridge"
+                                ),
+                                new com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                                        2, "SOURCE_AUDIO", 10.0, 15.0, null, null, null,
+                                        "NORMAL", "FIT_BLUR", "payoff"
+                                )
+                        )
+                );
+        var persisted =
+                new com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanResponse(
+                        86L,
+                        "source",
+                        "context",
+                        "candidate-1",
+                        "anime-moment-hook-editorial-v1",
+                        "anime-moment-hook-editorial-script-v1",
+                        com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanService.FINAL_PLAN_VERSION,
+                        "gpt-5.6-sol",
+                        "candidate-hash",
+                        "script-hash",
+                        30,
+                        0.0,
+                        15.0,
+                        submission,
+                        java.time.Instant.now(),
+                        java.time.Instant.now()
+                );
+
+        when(sourceRepository.findById(86L)).thenReturn(java.util.Optional.of(source));
+        when(segmentationService.segment(86L)).thenReturn(segments);
+        when(editorialMaterializer.usesExternalEditorial()).thenReturn(true);
+        when(editorialMaterializer.materialize(86L, segments)).thenReturn(List.of(definition));
+        when(finalPlanService.getCurrent(86L, "candidate-1")).thenReturn(persisted);
+
+        AnimeMomentHookPipelineService service =
+                new AnimeMomentHookPipelineService(
+                        sourceRepository,
+                        segmentationService,
+                        null,
+                        null,
+                        null,
+                        null,
+                        creativeDirector,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        editorialMaterializer,
+                        null,
+                        finalPlanService
+                );
+
+        var preview = service.materializeFinalEditorialPlan(86L, "candidate-1");
+
+        assertThat(preview.creativePlan().scenes())
+                .extracting(CreativeScene::type)
+                .containsExactly("PLAY_SOURCE", "NARRATION_OVER_SOURCE", "PLAY_SOURCE");
+        verify(finalPlanService).getCurrent(86L, "candidate-1");
+        verifyNoInteractions(creativeDirector);
+    }
+
     private AnimeMomentHookPipelineService service() {
         return new AnimeMomentHookPipelineService(
-                null, null, null, null, null, null, null, null, null, null, null, null, null, null
+                null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
         );
     }
 
@@ -1226,6 +1438,57 @@ class AnimeMomentHookPipelineServiceTests {
                 "Nozarashi", "Hook", java.util.List.of("Kenpachi releases Nozarashi"), "Close", 5);
         var cleaned = service.cleanDialogueWords(java.util.List.of(word), java.util.List.of(segment), strategy, script);
         org.junit.jupiter.api.Assertions.assertEquals("Nozarashi!", cleaned.get(0).text());
+    }
+
+    @org.junit.jupiter.api.Test
+    void verifiedFinalEditorialDialogueWordsUsesGptTextOnWhisperTiming() {
+        var service = org.mockito.Mockito.mock(
+                AnimeMomentHookPipelineService.class,
+                org.mockito.Mockito.CALLS_REAL_METHODS
+        );
+        var verified = new com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                42,
+                "they",
+                "the",
+                10.25,
+                10.50,
+                0.99,
+                "Context resolves the article"
+        );
+        var sourceScene = new com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                0,
+                "SOURCE_AUDIO",
+                10.0,
+                11.0,
+                null,
+                null,
+                null,
+                "NORMAL",
+                "PORTRAIT_CENTER",
+                "source",
+                false,
+                false,
+                java.util.List.of(verified)
+        );
+        var plan = new com.yatharth.contentplatform.content.anime.moment.creative.finalplan.AnimeMomentHookFinalEditorialPlanSubmission(
+                "source",
+                "context",
+                "candidate",
+                30,
+                10.0,
+                20.0,
+                "summary",
+                "reason",
+                java.util.List.of(sourceScene)
+        );
+
+        var words = service.verifiedFinalEditorialDialogueWords(plan);
+
+        org.junit.jupiter.api.Assertions.assertEquals(1, words.size());
+        org.junit.jupiter.api.Assertions.assertEquals("the", words.getFirst().text());
+        org.junit.jupiter.api.Assertions.assertEquals(10.25, words.getFirst().startTimeSeconds());
+        org.junit.jupiter.api.Assertions.assertEquals(10.50, words.getFirst().endTimeSeconds());
+        org.junit.jupiter.api.Assertions.assertTrue(words.getFirst().verified());
     }
 
 }

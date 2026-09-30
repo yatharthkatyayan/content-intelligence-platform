@@ -155,6 +155,7 @@ class SourceDialogueWord(BaseModel):
     startTimeSeconds: float = Field(ge=0)
     endTimeSeconds: float = Field(gt=0)
     confidence: Optional[float] = None
+    verified: bool = False
 
 
 class VideoShotEdit(BaseModel):
@@ -183,7 +184,9 @@ class CreativeRenderRequest(BaseModel):
     narrationPlaybackRate: float = Field(default=1.0, ge=0.5, le=2.0)
 
     # None preserves legacy subtitle-track fallback for older callers.
-    # V3.1 Java requests always send cached WhisperX words explicitly.
+    # Java supplies explicit aligned words when source-dialogue captions are enabled.
+    # GPT-final anime requests send GPT-verified lexical text on authoritative
+    # WhisperX word timings; legacy callers may still send raw cached WhisperX words.
     sourceDialogueWords: Optional[List[SourceDialogueWord]] = None
     videoShotEdits: Optional[List[VideoShotEdit]] = None
 
@@ -1288,6 +1291,71 @@ def _deduplicate_aligned_source_words(
     return deduplicated
 
 
+def _rebalance_source_dialogue_phrases(
+    phrases: List[List[SourceDialogueWord]],
+    max_words_per_phrase: int,
+    max_gap_seconds: float,
+) -> List[List[SourceDialogueWord]]:
+    """Avoid accidental one-word fragments without destroying intentional beats."""
+    balanced = [list(phrase) for phrase in phrases if phrase]
+    index = 0
+    while index < len(balanced):
+        phrase = balanced[index]
+        if len(phrase) != 1:
+            index += 1
+            continue
+
+        only = phrase[0]
+
+        if index > 0:
+            previous = balanced[index - 1]
+            gap = max(0.0, only.startTimeSeconds - previous[-1].endTimeSeconds)
+            previous_terminal = bool(re.search(r"[.!?]$", previous[-1].text.strip()))
+            previous_clause = bool(re.search(r"[,;:]$", previous[-1].text.strip()))
+
+            # If the word limit alone produced a one-word tail, move the last
+            # word from the previous phrase forward. This turns e.g.
+            # "The other faction uses" / "money." into the more natural
+            # "The other faction" / "uses money." while preserving timings.
+            if (
+                len(previous) >= 3
+                and gap <= max_gap_seconds
+                and not previous_terminal
+                and not previous_clause
+                and len(previous) >= max_words_per_phrase
+            ):
+                carried = previous.pop()
+                balanced[index] = [carried, only]
+                index += 1
+                continue
+
+            if (
+                len(previous) + 1 <= max_words_per_phrase
+                and gap <= max_gap_seconds
+                and not previous_terminal
+            ):
+                previous.append(only)
+                balanced.pop(index)
+                continue
+
+        if re.search(r"[.!?]$", only.text.strip()):
+            index += 1
+            continue
+
+        if index + 1 < len(balanced):
+            following = balanced[index + 1]
+            gap = max(0.0, following[0].startTimeSeconds - only.endTimeSeconds)
+            if len(following) + 1 <= max_words_per_phrase and gap <= max_gap_seconds:
+                balanced[index] = [only, *following]
+                balanced.pop(index + 1)
+                index += 1
+                continue
+
+        index += 1
+
+    return balanced
+
+
 def aligned_source_dialogue_cues_for_scene(
     words: List[SourceDialogueWord],
     start_time_seconds: float,
@@ -1308,8 +1376,10 @@ def aligned_source_dialogue_cues_for_scene(
     * hold a phrase through short pauses until the next phrase begins, while
       capping the hold so long silent/action gaps do not retain stale text.
 
-    Exact WhisperX wording remains authoritative.  This function changes only
-    presentation/timing; it does not replace ASR text with subtitle wording.
+    WhisperX timing remains authoritative. For GPT-final editorial requests the
+    incoming word text has already passed the Java-side lexical verification
+    gate, so this function must preserve that verified wording and only change
+    presentation/timing.
     """
     if end_time_seconds <= start_time_seconds:
         return []
@@ -1322,7 +1392,13 @@ def aligned_source_dialogue_cues_for_scene(
         and word.text.strip()
     ]
     selected.sort(key=lambda word: (word.startTimeSeconds, word.wordIndex))
-    selected = _deduplicate_aligned_source_words(selected)
+
+    # GPT-final words have already been explicitly verified against WhisperX
+    # timing in Java. Do not let the legacy ASR alternative-token heuristic
+    # rewrite or drop them after approval. Raw WhisperX callers retain the
+    # conservative deduplication behavior.
+    if not all(word.verified for word in selected):
+        selected = _deduplicate_aligned_source_words(selected)
     if not selected:
         return []
 
@@ -1333,25 +1409,35 @@ def aligned_source_dialogue_cues_for_scene(
         if current:
             previous = current[-1]
             gap = word.startTimeSeconds - previous.endTimeSeconds
-            previous_ends_sentence = bool(
-                re.search(r"[.!?;:]$", previous.text.strip())
-            )
+            previous_text = previous.text.strip()
+            previous_ends_sentence = bool(re.search(r"[.!?]$", previous_text))
+            previous_ends_clause = bool(re.search(r"[,;:]$", previous_text))
             if (
                 len(current) >= max_words_per_phrase
                 or gap > max_gap_seconds
                 or previous_ends_sentence
+                or (previous_ends_clause and len(current) >= 2)
             ):
                 phrases.append(current)
                 current = []
 
         current.append(word)
 
-        if re.search(r"[.!?;:]$", word.text.strip()):
+        text = word.text.strip()
+        if re.search(r"[.!?]$", text) or (
+            re.search(r"[,;:]$", text) and len(current) >= 2
+        ):
             phrases.append(current)
             current = []
 
     if current:
         phrases.append(current)
+
+    phrases = _rebalance_source_dialogue_phrases(
+        phrases,
+        max_words_per_phrase=max_words_per_phrase,
+        max_gap_seconds=max_gap_seconds,
+    )
 
     cues: List[CaptionCue] = []
     for index, phrase_words in enumerate(phrases):

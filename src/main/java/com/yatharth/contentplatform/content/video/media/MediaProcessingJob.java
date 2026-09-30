@@ -58,6 +58,9 @@ public class MediaProcessingJob {
     @Column(length = 128)
     private String candidateKey;
 
+    @Column(name = "render_revision", length = 64)
+    private String renderRevision;
+
     private Integer candidateIndex;
 
     @Column(columnDefinition = "TEXT")

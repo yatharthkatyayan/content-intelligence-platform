@@ -241,18 +241,24 @@ class AnimeMomentHookBatchProductionServiceTests {
                 .thenReturn(List.of(definition));
         when(pipelineService.createPlanForCandidateDefinition(86L, definition))
                 .thenReturn(plan(candidate));
+        when(mediaJobService.creativeRenderRevision(any(CreativeRenderRequest.class)))
+                .thenReturn("revision-1");
 
         MediaProcessingJob queued = new MediaProcessingJob();
         queued.setId(950L);
         queued.setStatus(MediaProcessingJobStatus.QUEUED);
         queued.setCandidateIndex(0);
 
-        when(mediaJobService.findCreativeJobForCandidate(86L, "stable-gpt-key"))
-                .thenReturn(null, queued);
+        when(mediaJobService.findCreativeJobForCandidateRevision(
+                86L,
+                "stable-gpt-key",
+                "revision-1"
+        )).thenReturn(null, queued);
         when(mediaJobService.enqueueCreative(
                 eq(86L),
                 eq("stable-gpt-key"),
                 eq(0),
+                eq("revision-1"),
                 any(CreativeRenderRequest.class)
         )).thenReturn(queued);
 
@@ -278,9 +284,10 @@ class AnimeMomentHookBatchProductionServiceTests {
                 eq(86L),
                 eq("stable-gpt-key"),
                 eq(0),
+                eq("revision-1"),
                 any(CreativeRenderRequest.class)
         );
-        verify(pipelineService, times(1))
+        verify(pipelineService, times(2))
                 .createPlanForCandidateDefinition(86L, definition);
     }
 
@@ -303,6 +310,8 @@ class AnimeMomentHookBatchProductionServiceTests {
                 .thenReturn(List.of(firstDefinition, highestDefinition));
         when(pipelineService.createPlanForCandidateDefinition(86L, highestDefinition))
                 .thenReturn(plan(highest));
+        when(mediaJobService.creativeRenderRevision(any(CreativeRenderRequest.class)))
+                .thenReturn("revision-5");
 
         MediaProcessingJob queued = new MediaProcessingJob();
         queued.setId(980L);
@@ -313,6 +322,7 @@ class AnimeMomentHookBatchProductionServiceTests {
                 eq(86L),
                 eq("strongest-to-fushiguro-cliffhanger"),
                 eq(5),
+                eq("revision-5"),
                 any(CreativeRenderRequest.class)
         )).thenReturn(queued);
 
@@ -347,7 +357,134 @@ class AnimeMomentHookBatchProductionServiceTests {
                 eq(86L),
                 eq("strongest-to-fushiguro-cliffhanger"),
                 eq(5),
+                eq("revision-5"),
                 any(CreativeRenderRequest.class)
+        );
+    }
+
+    @Test
+    void changedExternalRenderRevisionCreatesNewJobInsteadOfReusingCompletedHistory() {
+        AnimeMomentHookPipelineService pipelineService =
+                mock(AnimeMomentHookPipelineService.class);
+        MediaProcessingJobService mediaJobService =
+                mock(MediaProcessingJobService.class);
+
+        CandidateMoment candidate = candidate(30L, 31L, 98);
+        AnimeMomentHookCandidateDefinition definition =
+                externalDefinition(5, "strongest-to-fushiguro-cliffhanger", candidate);
+
+        when(pipelineService.discoverCandidateDefinitions(86L))
+                .thenReturn(List.of(definition));
+        when(pipelineService.createPlanForCandidateDefinition(86L, definition))
+                .thenReturn(plan(candidate));
+        when(mediaJobService.creativeRenderRevision(any(CreativeRenderRequest.class)))
+                .thenReturn("new-revision");
+        when(mediaJobService.findCreativeJobForCandidateRevision(
+                86L,
+                "strongest-to-fushiguro-cliffhanger",
+                "new-revision"
+        )).thenReturn(null);
+
+        MediaProcessingJob queued = new MediaProcessingJob();
+        queued.setId(981L);
+        queued.setStatus(MediaProcessingJobStatus.QUEUED);
+        queued.setCandidateIndex(5);
+        queued.setRenderRevision("new-revision");
+
+        when(mediaJobService.enqueueCreative(
+                eq(86L),
+                eq("strongest-to-fushiguro-cliffhanger"),
+                eq(5),
+                eq("new-revision"),
+                any(CreativeRenderRequest.class)
+        )).thenReturn(queued);
+
+        AnimeMomentHookBatchProductionService service =
+                new AnimeMomentHookBatchProductionService(
+                        pipelineService,
+                        mediaJobService
+                );
+
+        AnimeMomentHookBatchQueueResponse response = service.queueAllCandidates(86L);
+
+        assertThat(response.candidates().getFirst().mediaJobId()).isEqualTo(981L);
+        assertThat(response.candidates().getFirst().mediaStatus())
+                .isEqualTo(MediaProcessingJobStatus.QUEUED);
+        assertThat(response.candidates().getFirst().outputName())
+                .contains("-rnew-revi.mp4");
+
+        verify(mediaJobService, never()).findCreativeJobForCandidate(
+                86L,
+                "strongest-to-fushiguro-cliffhanger"
+        );
+        verify(mediaJobService).enqueueCreative(
+                eq(86L),
+                eq("strongest-to-fushiguro-cliffhanger"),
+                eq(5),
+                eq("new-revision"),
+                any(CreativeRenderRequest.class)
+        );
+    }
+
+    @Test
+    void forceReplanReplacesCompletedSingleCandidateJobWithCurrentFinalPlan() {
+        AnimeMomentHookPipelineService pipelineService =
+                mock(AnimeMomentHookPipelineService.class);
+        MediaProcessingJobService mediaJobService =
+                mock(MediaProcessingJobService.class);
+
+        CandidateMoment candidate = candidate(30L, 31L, 98);
+        AnimeMomentHookCandidateDefinition definition =
+                externalDefinition(5, "strongest-to-fushiguro-cliffhanger", candidate);
+
+        when(pipelineService.discoverCandidateDefinitions(86L))
+                .thenReturn(List.of(definition));
+        when(pipelineService.createPlanForCandidateDefinition(86L, definition))
+                .thenReturn(plan(candidate));
+        when(mediaJobService.creativeRenderRevision(any(CreativeRenderRequest.class)))
+                .thenReturn("revision-force");
+
+        MediaProcessingJob completed = new MediaProcessingJob();
+        completed.setId(980L);
+        completed.setStatus(MediaProcessingJobStatus.COMPLETED);
+        completed.setCandidateIndex(5);
+
+        MediaProcessingJob requeued = new MediaProcessingJob();
+        requeued.setId(980L);
+        requeued.setStatus(MediaProcessingJobStatus.QUEUED);
+        requeued.setCandidateIndex(5);
+
+        when(mediaJobService.findCreativeJobForCandidateRevision(
+                86L,
+                "strongest-to-fushiguro-cliffhanger",
+                "revision-force"
+        )).thenReturn(completed);
+        when(mediaJobService.replaceCreativeRequestAndRequeue(
+                eq(980L),
+                any(CreativeRenderRequest.class)
+        )).thenReturn(requeued);
+
+        AnimeMomentHookBatchProductionService service =
+                new AnimeMomentHookBatchProductionService(
+                        pipelineService,
+                        mediaJobService
+                );
+
+        AnimeMomentHookCandidateQueueResult result = service.queueCandidateByKey(
+                86L,
+                "strongest-to-fushiguro-cliffhanger",
+                true
+        );
+
+        assertThat(result.mediaJobId()).isEqualTo(980L);
+        assertThat(result.mediaStatus()).isEqualTo(MediaProcessingJobStatus.QUEUED);
+        verify(pipelineService).createPlanForCandidateDefinition(86L, definition);
+        verify(mediaJobService).replaceCreativeRequestAndRequeue(
+                eq(980L),
+                any(CreativeRenderRequest.class)
+        );
+        verify(mediaJobService, never()).enqueueCreative(
+                anyLong(), anyString(), anyInt(), any()
         );
     }
 
@@ -368,6 +505,12 @@ class AnimeMomentHookBatchProductionServiceTests {
 
         when(pipelineService.discoverCandidateDefinitions(86L))
                 .thenReturn(List.of(firstDefinition, secondDefinition));
+        when(pipelineService.createPlanForCandidateDefinition(86L, firstDefinition))
+                .thenReturn(plan(first));
+        when(pipelineService.createPlanForCandidateDefinition(86L, secondDefinition))
+                .thenReturn(plan(second));
+        when(mediaJobService.creativeRenderRevision(any(CreativeRenderRequest.class)))
+                .thenReturn("revision-first", "revision-second");
 
         MediaProcessingJob firstExisting = new MediaProcessingJob();
         firstExisting.setId(901L);
@@ -379,10 +522,12 @@ class AnimeMomentHookBatchProductionServiceTests {
         secondExisting.setStatus(MediaProcessingJobStatus.COMPLETED);
         secondExisting.setCandidateIndex(1);
 
-        when(mediaJobService.findCreativeJobForCandidate(86L, "gpt-first"))
-                .thenReturn(firstExisting);
-        when(mediaJobService.findCreativeJobForCandidate(86L, "gpt-second"))
-                .thenReturn(secondExisting);
+        when(mediaJobService.findCreativeJobForCandidateRevision(
+                86L, "gpt-first", "revision-first"
+        )).thenReturn(firstExisting);
+        when(mediaJobService.findCreativeJobForCandidateRevision(
+                86L, "gpt-second", "revision-second"
+        )).thenReturn(secondExisting);
 
         AnimeMomentHookBatchProductionService service =
                 new AnimeMomentHookBatchProductionService(
@@ -397,10 +542,14 @@ class AnimeMomentHookBatchProductionServiceTests {
                 .extracting(AnimeMomentHookCandidateQueueResult::candidateKey)
                 .containsExactly("gpt-first", "gpt-second");
 
-        verify(mediaJobService).findCreativeJobForCandidate(86L, "gpt-first");
-        verify(mediaJobService).findCreativeJobForCandidate(86L, "gpt-second");
-        verify(pipelineService, never())
-                .createPlanForCandidateDefinition(anyLong(), any());
+        verify(mediaJobService).findCreativeJobForCandidateRevision(
+                86L, "gpt-first", "revision-first"
+        );
+        verify(mediaJobService).findCreativeJobForCandidateRevision(
+                86L, "gpt-second", "revision-second"
+        );
+        verify(pipelineService).createPlanForCandidateDefinition(86L, firstDefinition);
+        verify(pipelineService).createPlanForCandidateDefinition(86L, secondDefinition);
     }
 
     private CandidateMoment candidate(
