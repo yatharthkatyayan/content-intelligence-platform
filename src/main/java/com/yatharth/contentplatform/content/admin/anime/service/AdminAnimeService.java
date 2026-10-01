@@ -222,9 +222,11 @@ public class AdminAnimeService {
                 workflow == null ? null : workflow.getErrorMessage(),
                 workflow != null && workflow.getAudioCompletedAt() != null,
                 workflow != null && workflow.getVideoCompletedAt() != null,
+                workflow != null && workflow.getIntelligenceCompletedAt() != null,
                 workflow != null
                         && workflow.getAudioCompletedAt() != null
-                        && workflow.getVideoCompletedAt() != null,
+                        && workflow.getVideoCompletedAt() != null
+                        && workflow.getIntelligenceCompletedAt() != null,
                 workflow == null ? null : workflow.getDiscoveredCandidateCount(),
                 mediaJobs.size(),
                 countMediaStatus(mediaJobs, MediaProcessingJobStatus.QUEUED),
@@ -257,7 +259,11 @@ public class AdminAnimeService {
         Map<String, MediaProcessingJob> jobsByCandidateKey = new HashMap<>();
         for (MediaProcessingJob job : jobs) {
             if (job.getCandidateKey() != null) {
-                jobsByCandidateKey.put(job.getCandidateKey(), job);
+                jobsByCandidateKey.merge(
+                        job.getCandidateKey(),
+                        job,
+                        this::newerMediaJob
+                );
             }
         }
 
@@ -289,6 +295,35 @@ public class AdminAnimeService {
     }
 
 
+    private MediaProcessingJob newerMediaJob(
+            MediaProcessingJob first,
+            MediaProcessingJob second
+    ) {
+        if (first.getCreatedAt() == null && second.getCreatedAt() != null) {
+            return second;
+        }
+        if (second.getCreatedAt() == null && first.getCreatedAt() != null) {
+            return first;
+        }
+        if (first.getCreatedAt() != null && second.getCreatedAt() != null) {
+            int comparison = second.getCreatedAt().compareTo(first.getCreatedAt());
+            if (comparison > 0) {
+                return second;
+            }
+            if (comparison < 0) {
+                return first;
+            }
+        }
+
+        if (first.getId() == null) {
+            return second;
+        }
+        if (second.getId() == null) {
+            return first;
+        }
+        return second.getId() > first.getId() ? second : first;
+    }
+
     private AdminAnimeEpisodeState deriveEpisodeState(
             AnimeEpisodeWorkflow workflow,
             List<MediaProcessingJob> mediaJobs
@@ -311,7 +346,8 @@ public class AdminAnimeService {
         }
 
         if (workflow.getStage() == AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING
-                || workflow.getStage() == AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING) {
+                || workflow.getStage() == AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING
+                || workflow.getStage() == AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE) {
             return workflow.getStatus() == AnimeEpisodeWorkflowStatus.PROCESSING
                     ? AdminAnimeEpisodeState.PREPROCESSING
                     : AdminAnimeEpisodeState.PREPROCESSING_QUEUED;
@@ -414,3 +450,4 @@ public class AdminAnimeService {
         }
     }
 }
+

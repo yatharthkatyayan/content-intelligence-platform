@@ -1,0 +1,108 @@
+package com.yatharth.contentplatform.content.anime.moment.creative.finalplan;
+
+import java.util.List;
+
+/**
+ * Final external editorial decision authored after reviewing the actual candidate footage.
+ *
+ * GPT/ChatGPT owns the final editorial content. WhisperX remains authoritative for source
+ * dialogue word timing. For SOURCE_AUDIO scenes, every visible caption word must be supplied
+ * as an explicitly verified Whisper-timed word so Java can reject uncertain or stale text
+ * before rendering.
+ */
+public record AnimeMomentHookFinalEditorialPlanSubmission(
+        String sourceFingerprint,
+        String contextFingerprint,
+        String candidateKey,
+        Integer targetShortSeconds,
+        Double storyStartSeconds,
+        Double storyEndSeconds,
+        String editorialSummary,
+        String revisionReason,
+        List<Scene> scenes
+) {
+
+    public record Scene(
+            Integer order,
+            String type,
+            Double sourceStartTimeSeconds,
+            Double sourceEndTimeSeconds,
+            Double sourceFrameTimeSeconds,
+            Integer durationSeconds,
+            String narrationText,
+            String captionStyle,
+            String framing,
+            String storyPurpose,
+            Boolean intentionalPartialStart,
+            Boolean intentionalPartialEnd,
+            List<VerifiedSourceWord> sourceDialogueWords
+    ) {
+        /** Backward-compatible constructor for legacy tests/debug code. */
+        public Scene(
+                Integer order,
+                String type,
+                Double sourceStartTimeSeconds,
+                Double sourceEndTimeSeconds,
+                Double sourceFrameTimeSeconds,
+                Integer durationSeconds,
+                String narrationText,
+                String captionStyle,
+                String framing,
+                String storyPurpose
+        ) {
+            this(
+                    order,
+                    type,
+                    sourceStartTimeSeconds,
+                    sourceEndTimeSeconds,
+                    sourceFrameTimeSeconds,
+                    durationSeconds,
+                    narrationText,
+                    captionStyle,
+                    framing,
+                    storyPurpose,
+                    false,
+                    false,
+                    List.of()
+            );
+        }
+    }
+
+    /**
+     * GPT-verified lexical text bound to one immutable WhisperX word timing.
+     *
+     * originalText/start/end must exactly match the current authoritative WhisperX word.
+     * verifiedText is the text that will actually be burned into the source-dialogue caption.
+     */
+    public record VerifiedSourceWord(
+            Integer wordIndex,
+            String originalText,
+            String verifiedText,
+            Double startTimeSeconds,
+            Double endTimeSeconds,
+            Double confidence,
+            Boolean display,
+            String reason
+    ) {
+        public VerifiedSourceWord(
+                Integer wordIndex,
+                String originalText,
+                String verifiedText,
+                Double startTimeSeconds,
+                Double endTimeSeconds,
+                Double confidence,
+                String reason
+        ) {
+            this(
+                    wordIndex,
+                    originalText,
+                    verifiedText,
+                    startTimeSeconds,
+                    endTimeSeconds,
+                    confidence,
+                    true,
+                    reason
+            );
+        }
+    }
+}

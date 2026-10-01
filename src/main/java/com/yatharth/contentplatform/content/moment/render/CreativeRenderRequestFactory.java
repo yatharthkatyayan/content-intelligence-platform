@@ -22,6 +22,21 @@ public class CreativeRenderRequestFactory {
             SourceContent sourceContent,
             CreativePlan creativePlan
     ) {
+        return createInternal(sourceContent, creativePlan, false);
+    }
+
+    public CreativeRenderRequest createPreservingEditorialBoundaries(
+            SourceContent sourceContent,
+            CreativePlan creativePlan
+    ) {
+        return createInternal(sourceContent, creativePlan, true);
+    }
+
+    private CreativeRenderRequest createInternal(
+            SourceContent sourceContent,
+            CreativePlan creativePlan,
+            boolean preserveEditorialBoundaries
+    ) {
 
         if (sourceContent == null) {
             throw new IllegalArgumentException(
@@ -58,7 +73,11 @@ public class CreativeRenderRequestFactory {
         boolean localAnimeSource = isLocalMediaSource(sourceContent.getUrl());
 
         List<CreativeScene> renderScenes = localAnimeSource
-                ? animeCreativePlanNormalizer.normalize(creativePlan.scenes())
+                ? (preserveEditorialBoundaries
+                ? animeCreativePlanNormalizer.normalizePreservingEditorialBoundaries(
+                        creativePlan.scenes()
+                )
+                : animeCreativePlanNormalizer.normalize(creativePlan.scenes()))
                 : creativePlan.scenes();
 
         return new CreativeRenderRequest(

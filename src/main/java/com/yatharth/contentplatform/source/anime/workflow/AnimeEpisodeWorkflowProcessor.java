@@ -11,6 +11,9 @@ import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobService;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
+import com.yatharth.contentplatform.source.anime.LocalAnimeMediaClient;
+import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceResult;
+import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptCacheService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptSegmentMaterializer;
 import com.yatharth.contentplatform.source.anime.video.AnimeEpisodeVideoAnalysisService;
@@ -21,6 +24,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 
 @Component
@@ -36,6 +43,8 @@ public class AnimeEpisodeWorkflowProcessor {
     private final AnimeDubTranscriptCacheService transcriptCacheService;
     private final AnimeDubTranscriptSegmentMaterializer transcriptSegmentMaterializer;
     private final AnimeEpisodeVideoAnalysisService videoAnalysisService;
+    private final LocalAnimeMediaClient localAnimeMediaClient;
+    private final AnimeEpisodeIntelligenceService episodeIntelligenceService;
     private final AnimeMomentHookPipelineService momentHookPipelineService;
     private final AnimeMomentHookBatchProductionService batchProductionService;
     private final MediaProcessingJobService mediaProcessingJobService;
@@ -60,6 +69,10 @@ public class AnimeEpisodeWorkflowProcessor {
                 );
                 case VIDEO_PREPROCESSING -> processVideo(
                         workflowId,
+                        sourceContentId
+                );
+                case EPISODE_INTELLIGENCE -> processEpisodeIntelligence(
+                        workflow,
                         sourceContentId
                 );
                 case PREPROCESSING_COMPLETED -> {
@@ -157,11 +170,103 @@ public class AnimeEpisodeWorkflowProcessor {
         workflowService.advance(
                 workflowId,
                 AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING,
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE
+        );
+    }
+
+    private void processEpisodeIntelligence(
+            AnimeEpisodeWorkflow workflow,
+            Long sourceContentId
+    ) {
+        Long workflowId = workflow.getId();
+        SourceContent sourceContent = sourceContent(sourceContentId);
+        String relativePath = relativePath(sourceContent);
+
+        log.info(
+                "[ANIME-WORKFLOW] EPISODE_INTELLIGENCE started. workflowId={}, sourceContentId={}",
+                workflowId,
+                sourceContentId
+        );
+
+        LocalAnimeMediaClient.Inspection inspection =
+                localAnimeMediaClient.inspect(relativePath);
+
+        AnimeEpisodeIntelligenceResult cached =
+                episodeIntelligenceService.findCached(
+                        sourceContent,
+                        inspection.sourceFingerprint()
+                );
+
+        if (cached == null && episodeIntelligenceService.requiresExternalSubmission()) {
+            log.info(
+                    "[ANIME-WORKFLOW] Waiting for external Episode Intelligence. workflowId={}, sourceContentId={}, fingerprint={}",
+                    workflowId,
+                    sourceContentId,
+                    inspection.sourceFingerprint()
+            );
+            workflowService.markWaitingForEpisodeIntelligence(workflowId);
+            return;
+        }
+
+        if (cached == null) {
+            GeminiAsset asset = reusableGeminiAsset(
+                    workflow,
+                    inspection.sourceFingerprint()
+            );
+
+            if (asset == null) {
+                log.info(
+                        "[ANIME-WORKFLOW] Preparing/uploading Gemini episode video. workflowId={}, sourceContentId={}",
+                        workflowId,
+                        sourceContentId
+                );
+
+                LocalAnimeMediaClient.GeminiVideoUpload upload =
+                        localAnimeMediaClient.geminiVideoUpload(relativePath);
+
+                validateGeminiUpload(upload, inspection);
+
+                Instant expiresAt = parseInstant(upload.expirationTime());
+                workflowService.saveGeminiAsset(
+                        workflowId,
+                        upload.sourceFingerprint(),
+                        upload.geminiFileName(),
+                        upload.geminiVideoUri(),
+                        upload.mimeType(),
+                        expiresAt
+                );
+
+                asset = new GeminiAsset(
+                        upload.geminiVideoUri(),
+                        upload.mimeType(),
+                        expiresAt
+                );
+            } else {
+                log.info(
+                        "[ANIME-WORKFLOW] Reusing cached Gemini file asset. workflowId={}, sourceContentId={}, expiresAt={}",
+                        workflowId,
+                        sourceContentId,
+                        asset.expiresAt()
+                );
+            }
+
+            episodeIntelligenceService.analyze(
+                    sourceContent,
+                    inspection.sourceFingerprint(),
+                    inspection.durationSeconds(),
+                    asset.videoUri(),
+                    asset.mimeType()
+            );
+        }
+
+        workflowService.advance(
+                workflowId,
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE,
                 AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED
         );
 
         log.info(
-                "[ANIME-WORKFLOW] PREPROCESSING COMPLETED. workflowId={}, sourceContentId={}. Waiting for explicit /creative start.",
+                "[ANIME-WORKFLOW] PREPROCESSING COMPLETED including Episode Intelligence. workflowId={}, sourceContentId={}. Waiting for explicit /creative start.",
                 workflowId,
                 sourceContentId
         );
@@ -262,7 +367,7 @@ public class AnimeEpisodeWorkflowProcessor {
             Integer expectedCandidateCount
     ) {
         List<MediaProcessingJob> jobs =
-                mediaProcessingJobService.findCreativeJobsForSource(
+                mediaProcessingJobService.findCurrentCreativeJobsForSource(
                         sourceContentId
                 );
 
@@ -306,6 +411,91 @@ public class AnimeEpisodeWorkflowProcessor {
         );
     }
 
+    private GeminiAsset reusableGeminiAsset(
+            AnimeEpisodeWorkflow workflow,
+            String sourceFingerprint
+    ) {
+        if (workflow.getGeminiVideoUri() == null
+                || workflow.getGeminiVideoUri().isBlank()
+                || workflow.getGeminiMimeType() == null
+                || workflow.getGeminiMimeType().isBlank()
+                || workflow.getGeminiSourceFingerprint() == null
+                || !workflow.getGeminiSourceFingerprint().equals(sourceFingerprint)
+                || workflow.getGeminiFileExpiresAt() == null
+                || !workflow.getGeminiFileExpiresAt().isAfter(
+                        Instant.now().plusSeconds(300)
+                )) {
+            return null;
+        }
+
+        return new GeminiAsset(
+                workflow.getGeminiVideoUri(),
+                workflow.getGeminiMimeType(),
+                workflow.getGeminiFileExpiresAt()
+        );
+    }
+
+    private void validateGeminiUpload(
+            LocalAnimeMediaClient.GeminiVideoUpload upload,
+            LocalAnimeMediaClient.Inspection inspection
+    ) {
+        if (upload == null
+                || upload.geminiVideoUri() == null
+                || upload.geminiVideoUri().isBlank()
+                || upload.geminiFileName() == null
+                || upload.geminiFileName().isBlank()
+                || upload.mimeType() == null
+                || upload.mimeType().isBlank()
+                || !"ACTIVE".equalsIgnoreCase(upload.state())) {
+            throw new IllegalStateException(
+                    "Media worker did not return an ACTIVE Gemini video asset"
+            );
+        }
+
+        if (!inspection.sourceFingerprint().equals(upload.sourceFingerprint())) {
+            throw new IllegalStateException(
+                    "Local anime source changed while Gemini proxy was being prepared"
+            );
+        }
+    }
+
+    private Instant parseInstant(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        try {
+            return Instant.parse(value);
+        } catch (DateTimeParseException exception) {
+            throw new IllegalStateException(
+                    "Media worker returned invalid Gemini file expirationTime: " + value,
+                    exception
+            );
+        }
+    }
+
+    private String relativePath(SourceContent sourceContent) {
+        String sourceUrl = sourceContent.getUrl();
+        String prefix = "local-media:///";
+
+        if (sourceUrl == null || !sourceUrl.startsWith(prefix)) {
+            throw new IllegalArgumentException(
+                    "Episode Intelligence requires local-media source content"
+            );
+        }
+
+        return URLDecoder.decode(
+                sourceUrl.substring(prefix.length()),
+                StandardCharsets.UTF_8
+        ).replace('\\', '/');
+    }
+
+    private record GeminiAsset(
+            String videoUri,
+            String mimeType,
+            Instant expiresAt
+    ) {
+    }
+
     private SourceContent sourceContent(Long sourceContentId) {
         return sourceContentRepository
                 .findById(sourceContentId)
@@ -326,3 +516,5 @@ public class AnimeEpisodeWorkflowProcessor {
         return false;
     }
 }
+
+

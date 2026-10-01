@@ -65,6 +65,24 @@ public class AnimeEpisodeWorkflow {
 
     private Instant videoCompletedAt;
 
+    private Instant intelligenceCompletedAt;
+
+    @Column(length = 128)
+    private String geminiSourceFingerprint;
+
+    @Column(length = 255)
+    private String geminiFileName;
+
+    @Column(columnDefinition = "TEXT")
+    private String geminiVideoUri;
+
+    @Column(length = 100)
+    private String geminiMimeType;
+
+    private Instant geminiAssetUploadedAt;
+
+    private Instant geminiFileExpiresAt;
+
     private Instant planningCompletedAt;
 
     private Instant completedAt;
@@ -97,3 +115,4 @@ public class AnimeEpisodeWorkflow {
         updatedAt = Instant.now();
     }
 }
+

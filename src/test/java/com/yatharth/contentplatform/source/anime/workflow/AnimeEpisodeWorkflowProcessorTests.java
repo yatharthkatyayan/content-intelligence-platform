@@ -3,6 +3,9 @@ package com.yatharth.contentplatform.source.anime.workflow;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobService;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
+import com.yatharth.contentplatform.source.anime.LocalAnimeMediaClient;
+import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceResult;
+import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptCacheService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptSegmentMaterializer;
 import com.yatharth.contentplatform.source.anime.video.AnimeEpisodeVideoAnalysisService;
@@ -10,9 +13,14 @@ import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -32,14 +40,20 @@ class AnimeEpisodeWorkflowProcessorTests {
         when(workflowService.claimNext("anime-episode-workflow-1"))
                 .thenReturn(workflow);
 
-        when(mediaJobService.findCreativeJobsForSource(85L))
+        when(mediaJobService.findCurrentCreativeJobsForSource(85L))
                 .thenReturn(List.of(
                         mediaJob(MediaProcessingJobStatus.COMPLETED),
                         mediaJob(MediaProcessingJobStatus.COMPLETED),
                         mediaJob(MediaProcessingJobStatus.COMPLETED)
                 ));
 
-        processor(workflowService, mediaJobService).processNext();
+        processor(
+                workflowService,
+                mock(SourceContentRepository.class),
+                mock(LocalAnimeMediaClient.class),
+                mock(AnimeEpisodeIntelligenceService.class),
+                mediaJobService
+        ).processNext();
 
         verify(workflowService).complete(7L, false);
     }
@@ -58,19 +72,249 @@ class AnimeEpisodeWorkflowProcessorTests {
         when(workflowService.claimNext("anime-episode-workflow-1"))
                 .thenReturn(workflow);
 
-        when(mediaJobService.findCreativeJobsForSource(85L))
+        when(mediaJobService.findCurrentCreativeJobsForSource(85L))
                 .thenReturn(List.of(
                         mediaJob(MediaProcessingJobStatus.COMPLETED),
                         mediaJob(MediaProcessingJobStatus.FAILED)
                 ));
 
-        processor(workflowService, mediaJobService).processNext();
+        processor(
+                workflowService,
+                mock(SourceContentRepository.class),
+                mock(LocalAnimeMediaClient.class),
+                mock(AnimeEpisodeIntelligenceService.class),
+                mediaJobService
+        ).processNext();
 
         verify(workflowService).complete(7L, true);
     }
 
+    @Test
+    void cachedEpisodeIntelligenceCompletesStageWithoutGeminiReupload() {
+        AnimeEpisodeWorkflowService workflowService =
+                mock(AnimeEpisodeWorkflowService.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+        LocalAnimeMediaClient mediaClient = mock(LocalAnimeMediaClient.class);
+        AnimeEpisodeIntelligenceService intelligenceService =
+                mock(AnimeEpisodeIntelligenceService.class);
+
+        AnimeEpisodeWorkflow workflow = workflow(
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE,
+                0
+        );
+        SourceContent sourceContent = workflow.getSourceContent();
+        sourceContent.setUrl("local-media:///bleach-episode.mkv");
+
+        when(workflowService.claimNext("anime-episode-workflow-1"))
+                .thenReturn(workflow);
+        when(sourceContentRepository.findById(85L))
+                .thenReturn(Optional.of(sourceContent));
+        when(mediaClient.inspect("bleach-episode.mkv"))
+                .thenReturn(inspection("fingerprint-1"));
+        when(intelligenceService.findCached(sourceContent, "fingerprint-1"))
+                .thenReturn(new AnimeEpisodeIntelligenceResult(
+                        "cached",
+                        List.of(),
+                        List.of(),
+                        List.of()
+                ));
+
+        processor(
+                workflowService,
+                sourceContentRepository,
+                mediaClient,
+                intelligenceService,
+                mock(MediaProcessingJobService.class)
+        ).processNext();
+
+        verify(mediaClient, never()).geminiVideoUpload(any());
+        verify(intelligenceService, never()).analyze(
+                any(), any(), anyDouble(), any(), any()
+        );
+        verify(workflowService).advance(
+                7L,
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE,
+                AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED
+        );
+    }
+
+    @Test
+    void externalEpisodeIntelligenceStopsWorkflowWithoutUploadingToGemini() {
+        AnimeEpisodeWorkflowService workflowService =
+                mock(AnimeEpisodeWorkflowService.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+        LocalAnimeMediaClient mediaClient = mock(LocalAnimeMediaClient.class);
+        AnimeEpisodeIntelligenceService intelligenceService =
+                mock(AnimeEpisodeIntelligenceService.class);
+
+        AnimeEpisodeWorkflow workflow = workflow(
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE,
+                0
+        );
+        SourceContent sourceContent = workflow.getSourceContent();
+        sourceContent.setUrl("local-media:///jjk-s02e01.mkv");
+
+        when(workflowService.claimNext("anime-episode-workflow-1"))
+                .thenReturn(workflow);
+        when(sourceContentRepository.findById(85L))
+                .thenReturn(Optional.of(sourceContent));
+        when(mediaClient.inspect("jjk-s02e01.mkv"))
+                .thenReturn(inspection("fingerprint-external"));
+        when(intelligenceService.findCached(sourceContent, "fingerprint-external"))
+                .thenReturn(null);
+        when(intelligenceService.requiresExternalSubmission())
+                .thenReturn(true);
+
+        processor(
+                workflowService,
+                sourceContentRepository,
+                mediaClient,
+                intelligenceService,
+                mock(MediaProcessingJobService.class)
+        ).processNext();
+
+        verify(workflowService).markWaitingForEpisodeIntelligence(7L);
+        verify(mediaClient, never()).geminiVideoUpload(any());
+        verify(intelligenceService, never()).analyze(
+                any(), any(), anyDouble(), any(), any()
+        );
+        verify(workflowService, never()).advance(
+                7L,
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE,
+                AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED
+        );
+    }
+
+    @Test
+    void reusesPersistedGeminiAssetWhenIntelligenceRetryRunsBeforeExpiry() {
+        AnimeEpisodeWorkflowService workflowService =
+                mock(AnimeEpisodeWorkflowService.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+        LocalAnimeMediaClient mediaClient = mock(LocalAnimeMediaClient.class);
+        AnimeEpisodeIntelligenceService intelligenceService =
+                mock(AnimeEpisodeIntelligenceService.class);
+
+        AnimeEpisodeWorkflow workflow = workflow(
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE,
+                0
+        );
+        SourceContent sourceContent = workflow.getSourceContent();
+        sourceContent.setUrl("local-media:///jjk-s02e01.mkv");
+        workflow.setGeminiSourceFingerprint("fingerprint-retry");
+        workflow.setGeminiVideoUri("https://generativelanguage.googleapis.com/v1beta/files/retry123");
+        workflow.setGeminiMimeType("video/mp4");
+        workflow.setGeminiFileExpiresAt(Instant.now().plusSeconds(3600));
+
+        when(workflowService.claimNext("anime-episode-workflow-1"))
+                .thenReturn(workflow);
+        when(sourceContentRepository.findById(85L))
+                .thenReturn(Optional.of(sourceContent));
+        when(mediaClient.inspect("jjk-s02e01.mkv"))
+                .thenReturn(inspection("fingerprint-retry"));
+        when(intelligenceService.findCached(sourceContent, "fingerprint-retry"))
+                .thenReturn(null);
+
+        processor(
+                workflowService,
+                sourceContentRepository,
+                mediaClient,
+                intelligenceService,
+                mock(MediaProcessingJobService.class)
+        ).processNext();
+
+        verify(mediaClient, never()).geminiVideoUpload(any());
+        verify(intelligenceService).analyze(
+                sourceContent,
+                "fingerprint-retry",
+                1440.0,
+                "https://generativelanguage.googleapis.com/v1beta/files/retry123",
+                "video/mp4"
+        );
+        verify(workflowService).advance(
+                7L,
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE,
+                AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED
+        );
+    }
+
+    @Test
+    void uploadsEpisodeOncePersistsGeminiAssetAndRunsEpisodeIntelligence() {
+        AnimeEpisodeWorkflowService workflowService =
+                mock(AnimeEpisodeWorkflowService.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+        LocalAnimeMediaClient mediaClient = mock(LocalAnimeMediaClient.class);
+        AnimeEpisodeIntelligenceService intelligenceService =
+                mock(AnimeEpisodeIntelligenceService.class);
+
+        AnimeEpisodeWorkflow workflow = workflow(
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE,
+                0
+        );
+        SourceContent sourceContent = workflow.getSourceContent();
+        sourceContent.setUrl("local-media:///jjk-s02e01.mkv");
+
+        Instant expiresAt = Instant.now().plusSeconds(3600);
+
+        when(workflowService.claimNext("anime-episode-workflow-1"))
+                .thenReturn(workflow);
+        when(sourceContentRepository.findById(85L))
+                .thenReturn(Optional.of(sourceContent));
+        when(mediaClient.inspect("jjk-s02e01.mkv"))
+                .thenReturn(inspection("fingerprint-2"));
+        when(intelligenceService.findCached(sourceContent, "fingerprint-2"))
+                .thenReturn(null);
+        when(mediaClient.geminiVideoUpload("jjk-s02e01.mkv"))
+                .thenReturn(new LocalAnimeMediaClient.GeminiVideoUpload(
+                        "jjk-s02e01.mkv",
+                        "fingerprint-2",
+                        1440.0,
+                        "files/abc123",
+                        "https://generativelanguage.googleapis.com/v1beta/files/abc123",
+                        "video/mp4",
+                        "ACTIVE",
+                        expiresAt.toString(),
+                        123456L
+                ));
+
+        processor(
+                workflowService,
+                sourceContentRepository,
+                mediaClient,
+                intelligenceService,
+                mock(MediaProcessingJobService.class)
+        ).processNext();
+
+        verify(workflowService).saveGeminiAsset(
+                7L,
+                "fingerprint-2",
+                "files/abc123",
+                "https://generativelanguage.googleapis.com/v1beta/files/abc123",
+                "video/mp4",
+                expiresAt
+        );
+        verify(intelligenceService).analyze(
+                sourceContent,
+                "fingerprint-2",
+                1440.0,
+                "https://generativelanguage.googleapis.com/v1beta/files/abc123",
+                "video/mp4"
+        );
+        verify(workflowService).advance(
+                7L,
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE,
+                AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED
+        );
+    }
+
     private AnimeEpisodeWorkflowProcessor processor(
             AnimeEpisodeWorkflowService workflowService,
+            SourceContentRepository sourceContentRepository,
+            LocalAnimeMediaClient mediaClient,
+            AnimeEpisodeIntelligenceService intelligenceService,
             MediaProcessingJobService mediaJobService
     ) {
         return new AnimeEpisodeWorkflowProcessor(
@@ -84,10 +328,12 @@ class AnimeEpisodeWorkflowProcessorTests {
                         6.0,
                         60
                 ),
-                mock(SourceContentRepository.class),
+                sourceContentRepository,
                 mock(AnimeDubTranscriptCacheService.class),
                 mock(AnimeDubTranscriptSegmentMaterializer.class),
                 mock(AnimeEpisodeVideoAnalysisService.class),
+                mediaClient,
+                intelligenceService,
                 null,
                 null,
                 mediaJobService
@@ -111,9 +357,24 @@ class AnimeEpisodeWorkflowProcessorTests {
         return workflow;
     }
 
+    private LocalAnimeMediaClient.Inspection inspection(String fingerprint) {
+        return new LocalAnimeMediaClient.Inspection(
+                "episode.mkv",
+                1440.0,
+                1920,
+                1080,
+                "24000/1001",
+                fingerprint,
+                "whisperx-v1",
+                List.of()
+        );
+    }
+
     private MediaProcessingJob mediaJob(MediaProcessingJobStatus status) {
         MediaProcessingJob job = new MediaProcessingJob();
         job.setStatus(status);
         return job;
     }
 }
+
+

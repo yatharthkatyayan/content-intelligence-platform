@@ -168,6 +168,45 @@ public class AnimeEpisodeVideoAnalysisService {
         );
     }
 
+    public EpisodeAnalysisSnapshot findCachedEpisodeAnalysis(
+            SourceContent sourceContent,
+            String sourceFingerprint
+    ) {
+        if (sourceContent == null || sourceContent.getId() == null) {
+            throw new IllegalArgumentException(
+                    "Persisted source content is required for video analysis cache lookup"
+            );
+        }
+        if (sourceFingerprint == null || sourceFingerprint.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Source fingerprint is required for video analysis cache lookup"
+            );
+        }
+
+        AnimeEpisodeVideoAnalysis cached = repository
+                .findBySourceContentIdAndSourceFingerprintAndAnalysisVersion(
+                        sourceContent.getId(),
+                        sourceFingerprint,
+                        ANALYSIS_VERSION
+                )
+                .orElse(null);
+
+        if (cached == null) {
+            return null;
+        }
+
+        List<VideoShotEdit> edits = deserialize(cached.getEditsJson());
+
+        return new EpisodeAnalysisSnapshot(
+                cached.getSourceFingerprint(),
+                cached.getAnalysisVersion(),
+                cached.getEpisodeDurationSeconds(),
+                cached.getChunkSeconds(),
+                cached.getEditCount(),
+                edits
+        );
+    }
+
     public List<VideoShotEdit> findEditsForScenes(
             SourceContent sourceContent,
             List<CreativeScene> scenes
@@ -370,6 +409,16 @@ public class AnimeEpisodeVideoAnalysisService {
 
     private double roundMillis(double value) {
         return Math.round(value * 1000.0) / 1000.0;
+    }
+
+    public record EpisodeAnalysisSnapshot(
+            String sourceFingerprint,
+            String analysisVersion,
+            double episodeDurationSeconds,
+            int chunkSeconds,
+            int editCount,
+            List<VideoShotEdit> edits
+    ) {
     }
 
     public record PreprocessResult(

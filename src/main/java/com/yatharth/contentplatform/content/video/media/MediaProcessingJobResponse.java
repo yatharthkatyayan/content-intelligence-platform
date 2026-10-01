@@ -16,6 +16,7 @@ public record MediaProcessingJobResponse(
         MediaProcessingJobType jobType,
         Long sourceContentId,
         String candidateKey,
+        String renderRevision,
         Integer candidateIndex,
         Integer retryCount,
         Instant nextAttemptAt
@@ -38,6 +39,7 @@ public record MediaProcessingJobResponse(
                 job.getJobType(),
                 job.getSourceContentId(),
                 job.getCandidateKey(),
+                job.getRenderRevision(),
                 job.getCandidateIndex(),
                 job.getRetryCount(),
                 job.getNextAttemptAt()

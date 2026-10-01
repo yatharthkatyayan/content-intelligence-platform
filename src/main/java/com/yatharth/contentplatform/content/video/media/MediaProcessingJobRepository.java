@@ -14,9 +14,16 @@ public interface MediaProcessingJobRepository
             Long productionJobId
     );
 
-    Optional<MediaProcessingJob> findBySourceContentIdAndCandidateKeyAndJobType(
+    Optional<MediaProcessingJob> findFirstBySourceContentIdAndCandidateKeyAndJobTypeOrderByCreatedAtDesc(
             Long sourceContentId,
             String candidateKey,
+            MediaProcessingJobType jobType
+    );
+
+    Optional<MediaProcessingJob> findBySourceContentIdAndCandidateKeyAndRenderRevisionAndJobType(
+            Long sourceContentId,
+            String candidateKey,
+            String renderRevision,
             MediaProcessingJobType jobType
     );
 
