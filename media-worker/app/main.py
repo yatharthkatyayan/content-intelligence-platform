@@ -3187,9 +3187,10 @@ def render_end_scene(
             f"end-{scene.order}.wav"
         )
 
-        generate_voiceover(
-            scene.voiceoverText,
+        generate_scene_voiceover(
+            scene,
             voice_path,
+            work_dir,
             narration_playback_rate,
             narration_voice,
         )
