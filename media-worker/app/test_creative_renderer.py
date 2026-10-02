@@ -558,6 +558,61 @@ class CreativeRendererTest(unittest.TestCase):
             validate_creative_scene(scene)
 
 
+    def test_narration_beat_captions_follow_explicit_pause_timeline(self):
+        sample_rate = 24000
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            work_dir = Path(temp_dir)
+            first_path = work_dir / "voice-4-beat-1.wav"
+            second_path = work_dir / "voice-4-beat-2.wav"
+
+            t = np.arange(int(0.40 * sample_rate), dtype=np.float32) / sample_rate
+            tone = (0.2 * np.sin(2.0 * np.pi * 220.0 * t)).astype(np.float32)
+
+            sf.write(str(first_path), tone, sample_rate)
+            sf.write(str(second_path), tone, sample_rate)
+
+            scene = CreativeScene(
+                order=4,
+                type="NARRATION",
+                voiceoverText="Plan said leave. Ego said stay.",
+                captionText="Plan said leave. Ego said stay.",
+                captionStyle="IMPACT",
+                narrationBeats=[
+                    NarrationBeat(
+                        text="Plan said leave.",
+                        pauseAfterSeconds=0.50,
+                    ),
+                    NarrationBeat(
+                        text="Ego said stay.",
+                        pauseAfterSeconds=0.0,
+                    ),
+                ],
+            )
+
+            cues = main.narration_beat_caption_cues(
+                scene,
+                work_dir,
+                "IMPACT",
+            )
+
+        first_beat_end = max(
+            cue.end_seconds
+            for cue in cues
+            if "Plan" in cue.text or "leave" in cue.text
+        )
+        second_beat_start = min(
+            cue.start_seconds
+            for cue in cues
+            if "Ego" in cue.text or "stay" in cue.text
+        )
+
+        self.assertGreaterEqual(
+            second_beat_start - first_beat_end,
+            0.49,
+        )
+
+
     def test_narration_beat_model_accepts_explicit_pause(self):
         scene = CreativeScene(
             order=1,
