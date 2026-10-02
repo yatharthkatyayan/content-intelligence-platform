@@ -11,6 +11,8 @@ sys.path.insert(0, str(MEDIA_WORKER_ROOT))
 
 from app.caption_renderer import (  # noqa: E402
     CAPTION_MAX_WIDTH,
+    _CAPTION_STYLES,
+    _wrap_caption_lines,
     build_caption_cues,
     build_speech_aware_caption_cues,
     measure_text_width,
@@ -73,7 +75,29 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertGreater(len(cues), 1)
             self.assertIn("[Events]", rendered)
             self.assertIn("\\pos(540,800)", rendered)
-            self.assertIn(",100,100,0,1", rendered)
+            self.assertIn(",140,140,0,1", rendered)
+
+
+    def test_long_merged_impact_caption_wraps_inside_safe_width(self):
+        style = _CAPTION_STYLES["IMPACT"]
+        wrapped = _wrap_caption_lines(
+            "NAH BE SERIOUS BRO PRE-INSTALLED",
+            style.font_size,
+            font_path=style.font_path,
+        )
+
+        lines = wrapped.split(r"\N")
+        self.assertGreater(len(lines), 1)
+        self.assertTrue(
+            all(
+                measure_text_width(
+                    line,
+                    style.font_size,
+                    style.font_path,
+                ) <= CAPTION_MAX_WIDTH
+                for line in lines
+            )
+        )
 
 
     def test_impact_caption_uses_condensed_font_and_orange_treatment(self):
