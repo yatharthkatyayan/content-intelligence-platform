@@ -17,6 +17,7 @@ from app.caption_renderer import (  # noqa: E402
     split_caption_phrases,
     write_caption_ass,
     write_source_dialogue_ass,
+    stabilize_caption_cues,
     CaptionCue,
 )
 
@@ -104,6 +105,38 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertIn("DejaVu Sans Condensed", rendered)
             self.assertIn("&H00FFFF00", rendered)
             self.assertIn("80", rendered)
+
+
+    def test_short_caption_cues_are_merged_for_readability(self):
+        cues = stabilize_caption_cues(
+            [
+                CaptionCue("HE", 0.00, 0.18),
+                CaptionCue("BUILT", 0.20, 0.44),
+                CaptionCue("ONE", 0.46, 1.10),
+            ],
+            duration_seconds=1.10,
+            caption_style="IMPACT",
+        )
+
+        self.assertLess(len(cues), 3)
+        self.assertEqual(0.0, cues[0].start_seconds)
+        self.assertGreaterEqual(
+            cues[0].end_seconds - cues[0].start_seconds,
+            0.85,
+        )
+
+    def test_isolated_short_caption_gets_minimum_readable_hold(self):
+        cues = stabilize_caption_cues(
+            [CaptionCue("NOPE", 0.0, 0.20)],
+            duration_seconds=1.2,
+            caption_style="IMPACT",
+        )
+
+        self.assertEqual(1, len(cues))
+        self.assertGreaterEqual(
+            cues[0].end_seconds - cues[0].start_seconds,
+            0.85,
+        )
 
 
     def test_source_dialogue_captions_use_lower_third_phrase_style(self):
