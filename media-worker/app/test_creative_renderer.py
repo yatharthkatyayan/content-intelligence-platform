@@ -328,6 +328,140 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertEqual(1370.2, scenes[1].sourceStartTimeSeconds)
         validate_creative_scene(scenes[1])
 
+    def test_source_interval_normalization_tracks_each_video_source_independently(self):
+        episode_two = "local-media:///episode-2.mkv"
+        episode_three = "local-media:///episode-3.mkv"
+
+        scenes = normalize_source_intervals(
+            [
+                CreativeScene(
+                    order=1,
+                    type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=100.0,
+                    sourceEndTimeSeconds=110.0,
+                    visual=CreativeVisual(
+                        type="VIDEO",
+                        source=episode_two,
+                        framing="FIT_BLUR",
+                        motion="STATIC",
+                    ),
+                ),
+                CreativeScene(
+                    order=2,
+                    type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=5.0,
+                    sourceEndTimeSeconds=10.0,
+                    visual=CreativeVisual(
+                        type="VIDEO",
+                        source=episode_three,
+                        framing="FIT_BLUR",
+                        motion="STATIC",
+                    ),
+                ),
+                CreativeScene(
+                    order=3,
+                    type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=109.9,
+                    sourceEndTimeSeconds=114.0,
+                    visual=CreativeVisual(
+                        type="VIDEO",
+                        source=episode_two,
+                        framing="FIT_BLUR",
+                        motion="STATIC",
+                    ),
+                ),
+            ]
+        )
+
+        self.assertAlmostEqual(99.8, scenes[0].sourceStartTimeSeconds)
+        self.assertAlmostEqual(4.8, scenes[1].sourceStartTimeSeconds)
+        self.assertAlmostEqual(110.2, scenes[2].sourceStartTimeSeconds)
+
+    def test_cross_episode_scene_can_supply_video_source_without_request_source_url(self):
+        scene = CreativeScene(
+            order=1,
+            type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=10.0,
+            sourceEndTimeSeconds=15.0,
+            voiceoverText="Cross episode narration.",
+            captionText="Cross episode narration.",
+            visual=CreativeVisual(
+                type="VIDEO",
+                source="local-media:///episode-3.mkv",
+                framing="PORTRAIT_CENTER",
+                motion="STATIC",
+            ),
+        )
+
+        request = CreativeRenderRequest(
+            scenes=[scene],
+            outputName="cross-episode.mp4",
+        )
+
+        self.assertEqual(
+            "local-media:///episode-3.mkv",
+            main.scene_video_source_reference(
+                request.scenes[0],
+                request.sourceUrl,
+            ),
+        )
+
+    def test_source_dialogue_words_can_be_resolved_per_episode_source(self):
+        episode_two = "local-media:///episode-2.mkv"
+        episode_three = "local-media:///episode-3.mkv"
+        episode_two_words = [
+            SourceDialogueWord(
+                wordIndex=1,
+                text="wear",
+                startTimeSeconds=137.0,
+                endTimeSeconds=137.2,
+                confidence=0.99,
+                verified=True,
+            )
+        ]
+        episode_three_words = [
+            SourceDialogueWord(
+                wordIndex=2,
+                text="sleep",
+                startTimeSeconds=432.0,
+                endTimeSeconds=432.3,
+                confidence=0.99,
+                verified=True,
+            )
+        ]
+
+        request = CreativeRenderRequest(
+            scenes=[
+                CreativeScene(
+                    order=1,
+                    type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=136.0,
+                    sourceEndTimeSeconds=139.0,
+                    visual=CreativeVisual(
+                        type="VIDEO",
+                        source=episode_two,
+                        framing="FIT_BLUR",
+                        motion="STATIC",
+                    ),
+                )
+            ],
+            outputName="cross-episode-captions.mp4",
+            sourceDialogueWordsBySource={
+                episode_two: episode_two_words,
+                episode_three: episode_three_words,
+            },
+        )
+
+        self.assertEqual(
+            episode_two_words,
+            main.source_dialogue_words_for_source(request, episode_two),
+        )
+        self.assertEqual(
+            episode_three_words,
+            main.source_dialogue_words_for_source(request, episode_three),
+        )
+
+
     def test_narration_over_source_rejects_mismatched_caption(self):
         scene = CreativeScene(
             order=1,
