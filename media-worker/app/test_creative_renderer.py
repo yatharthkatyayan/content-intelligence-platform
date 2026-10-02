@@ -3,16 +3,21 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 
+import numpy as np
+import soundfile as sf
+
 MEDIA_WORKER_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MEDIA_WORKER_ROOT))
 
 from fastapi import HTTPException  # noqa: E402
 
 from app import main  # noqa: E402
+from app.speech_timing import concatenate_audio_with_pauses  # noqa: E402
 from app.main import (  # noqa: E402
     CreativeRenderRequest,
     CreativeScene,
     CreativeVisual,
+    NarrationBeat,
     _vertical_video_filter,
     finalize_creative_video,
     initial_source_timestamp,
@@ -546,6 +551,85 @@ class CreativeRendererTest(unittest.TestCase):
             sourceEndTimeSeconds=10.0,
             voiceoverText="Theory line.",
             captionText="Theory line.",
+        )
+
+        with self.assertRaises(HTTPException):
+            validate_creative_scene(scene)
+
+
+    def test_narration_beat_model_accepts_explicit_pause(self):
+        scene = CreativeScene(
+            order=1,
+            type="NARRATION",
+            voiceoverText="Plan said leave. Ego said stay.",
+            captionText="Plan said leave. Ego said stay.",
+            narrationBeats=[
+                NarrationBeat(
+                    text="Plan said leave.",
+                    pauseAfterSeconds=0.50,
+                ),
+                NarrationBeat(
+                    text="Ego said stay.",
+                    pauseAfterSeconds=0.0,
+                ),
+            ],
+        )
+
+        self.assertEqual(2, len(scene.narrationBeats))
+        self.assertEqual(
+            0.50,
+            scene.narrationBeats[0].pauseAfterSeconds,
+        )
+
+    def test_audio_beat_concatenation_inserts_requested_silence(self):
+        sample_rate = 1000
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp_path = Path(temp_dir)
+            first_path = temp_path / "first.wav"
+            second_path = temp_path / "second.wav"
+            output_path = temp_path / "combined.wav"
+
+            sf.write(
+                str(first_path),
+                np.ones((100, 1), dtype=np.float32) * 0.2,
+                sample_rate,
+            )
+            sf.write(
+                str(second_path),
+                np.ones((100, 1), dtype=np.float32) * 0.2,
+                sample_rate,
+            )
+
+            concatenate_audio_with_pauses(
+                [first_path, second_path],
+                [0.50, 0.0],
+                output_path,
+            )
+
+            audio, rendered_rate = sf.read(
+                str(output_path),
+                always_2d=True,
+                dtype="float32",
+            )
+
+        self.assertEqual(sample_rate, rendered_rate)
+        self.assertEqual(700, len(audio))
+        self.assertTrue(
+            np.allclose(audio[100:600], 0.0, atol=1e-6)
+        )
+
+    def test_play_source_rejects_narration_beats(self):
+        scene = CreativeScene(
+            order=1,
+            type="PLAY_SOURCE",
+            sourceStartTimeSeconds=1.0,
+            sourceEndTimeSeconds=2.0,
+            narrationBeats=[
+                NarrationBeat(
+                    text="Not allowed.",
+                    pauseAfterSeconds=0.2,
+                )
+            ],
         )
 
         with self.assertRaises(HTTPException):
