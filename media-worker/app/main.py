@@ -141,6 +141,11 @@ class CreativeScene(BaseModel):
 
     blurBackground: Optional[bool] = False
     captionStyle: Optional[str] = "NORMAL"
+    narrationPlaybackRate: Optional[float] = Field(
+        default=None,
+        ge=0.5,
+        le=2.0,
+    )
 
     sourceStartTimeSeconds: Optional[float] = None
     sourceEndTimeSeconds: Optional[float] = None
@@ -2811,16 +2816,6 @@ def render_narration_scene(
             )
         )
 
-    if scene.voiceoverText != scene.captionText:
-
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                "NARRATION voiceoverText and "
-                "captionText must be identical"
-            )
-        )
-
     voice_path = (
         work_dir /
         f"voice-{scene.order}.wav"
@@ -2956,14 +2951,6 @@ def render_narration_over_source_scene(
         raise HTTPException(
             status_code=400,
             detail="NARRATION_OVER_SOURCE requires voiceoverText and captionText"
-        )
-    if scene.voiceoverText != scene.captionText:
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                "NARRATION_OVER_SOURCE voiceoverText and captionText "
-                "must be identical"
-            )
         )
     if (
         scene.sourceStartTimeSeconds is None
@@ -3112,16 +3099,6 @@ def render_end_scene(
                 detail=(
                     "END with voiceover requires "
                     "captionText"
-                )
-            )
-
-        if scene.voiceoverText != scene.captionText:
-
-            raise HTTPException(
-                status_code=400,
-                detail=(
-                    "END voiceoverText and "
-                    "captionText must be identical"
                 )
             )
 
@@ -3549,16 +3526,6 @@ def validate_creative_scene(
                 )
             )
 
-        if scene.voiceoverText != scene.captionText:
-
-            raise HTTPException(
-                status_code=400,
-                detail=(
-                    f"{scene.type} voiceoverText and "
-                    "captionText must be identical"
-                )
-            )
-
     elif scene.type == "END":
 
         if scene.voiceoverText:
@@ -3573,18 +3540,18 @@ def validate_creative_scene(
                     )
                 )
 
-            if (
-                scene.voiceoverText
-                != scene.captionText
-            ):
 
-                raise HTTPException(
-                    status_code=400,
-                    detail=(
-                        "END voiceoverText and "
-                        "captionText must be identical"
-                    )
-                )
+
+def scene_narration_playback_rate(
+    scene: CreativeScene,
+    request_rate: float,
+) -> float:
+    """Allow punchlines to breathe without slowing the whole Short."""
+    return (
+        scene.narrationPlaybackRate
+        if scene.narrationPlaybackRate is not None
+        else request_rate
+    )
 
 
 def scene_video_source_reference(
@@ -4934,7 +4901,10 @@ def render_creative(
                     request.imageFramingPolicy,
                     request.videoFramingPolicy,
                     request.outputFrameRate,
-                    request.narrationPlaybackRate,
+                    scene_narration_playback_rate(
+                        scene,
+                        request.narrationPlaybackRate,
+                    ),
                     request.narrationVoice,
                 )
 
@@ -4952,7 +4922,10 @@ def render_creative(
                     work_dir,
                     request.videoFramingPolicy,
                     request.outputFrameRate,
-                    request.narrationPlaybackRate,
+                    scene_narration_playback_rate(
+                        scene,
+                        request.narrationPlaybackRate,
+                    ),
                     request.narrationVoice,
                 )
 
@@ -5005,7 +4978,10 @@ def render_creative(
                     end_background_timestamp,
                     request.videoFramingPolicy,
                     request.outputFrameRate,
-                    request.narrationPlaybackRate,
+                    scene_narration_playback_rate(
+                        scene,
+                        request.narrationPlaybackRate,
+                    ),
                     request.narrationVoice,
                 )
 
