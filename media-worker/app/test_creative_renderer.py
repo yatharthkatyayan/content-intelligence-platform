@@ -565,6 +565,55 @@ class CreativeRendererTest(unittest.TestCase):
 
         self.assertEqual(1.0, request.narrationPlaybackRate)
 
+    def test_generate_voiceover_passes_requested_voice(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "voice.wav"
+
+            def fake_synthesize(_text, raw_path, voice=None):
+                raw_path.write_bytes(b"voice-audio")
+                self.assertEqual("am_michael", voice)
+                return "kokoro"
+
+            with patch.object(
+                main,
+                "synthesize_speech",
+                side_effect=fake_synthesize,
+            ) as synthesize_mock:
+                main.generate_voiceover(
+                    "My boy really queued the one-v-one.",
+                    output_path,
+                    1.0,
+                    "am_michael",
+                )
+
+            self.assertTrue(output_path.exists())
+            synthesize_mock.assert_called_once()
+
+    def test_creative_render_request_accepts_narration_voice(self):
+        request = CreativeRenderRequest(
+            scenes=[
+                CreativeScene(
+                    order=1,
+                    type="NARRATION",
+                    voiceoverText="Roast line.",
+                    captionText="Roast line.",
+                    visual=CreativeVisual(
+                        type="IMAGE",
+                        source="images/test.png",
+                        framing="COVER_CROP",
+                        motion="STATIC",
+                    ),
+                )
+            ],
+            outputName="voice-test.mp4",
+            narrationVoice="am_michael",
+        )
+
+        self.assertEqual("am_michael", request.narrationVoice)
+
+
     def test_generate_voiceover_applies_requested_tempo(self):
         import tempfile
 
