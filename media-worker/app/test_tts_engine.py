@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -13,6 +14,39 @@ class TtsEngineCleanupTest(unittest.TestCase):
     def tearDown(self):
         tts_engine.KokoroTtsEngine._pipeline.cache_clear()
         tts_engine.get_tts_engine.cache_clear()
+
+    def test_kokoro_per_call_voice_override_is_used(self):
+        import numpy as np
+
+        captured = {}
+
+        class FakePipeline:
+            def __call__(self, text, voice, speed):
+                captured["text"] = text
+                captured["voice"] = voice
+                captured["speed"] = speed
+                yield None, None, np.zeros(240, dtype=np.float32)
+
+        engine = tts_engine.KokoroTtsEngine()
+
+        with tempfile.TemporaryDirectory() as temp_dir, \
+                patch.object(
+                    tts_engine.KokoroTtsEngine,
+                    "_pipeline",
+                    return_value=FakePipeline(),
+                ):
+            output_path = Path(temp_dir) / "voice.wav"
+            engine.synthesize(
+                "Roast line.",
+                output_path,
+                voice="am_michael",
+            )
+
+            self.assertTrue(output_path.exists())
+
+        self.assertEqual("am_michael", captured["voice"])
+        self.assertEqual("Roast line.", captured["text"])
+
 
     def test_release_tts_resources_clears_pipeline_and_engine_caches(self):
         fake_pipeline = object()
