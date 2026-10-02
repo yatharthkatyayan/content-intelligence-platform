@@ -18,6 +18,7 @@ from fastapi import Body, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .anime_shot_analyzer import analyze_shots, sample_visual_context
+from .audio_design import generate_roast_bed, generate_sfx
 from .caption_renderer import (
     CaptionCue,
     build_speech_aware_caption_cues,
@@ -192,6 +193,28 @@ class VideoShotEdit(BaseModel):
     confidence: Optional[float] = None
 
 
+class BackgroundBedConfig(BaseModel):
+    type: str = "ROAST_BED"
+    volume: float = Field(default=0.10, ge=0.0, le=1.0)
+    startSceneOrder: int = Field(default=1, ge=1)
+    endBeforeSceneOrder: Optional[int] = Field(default=None, ge=1)
+
+
+class SoundEffectCue(BaseModel):
+    sceneOrder: int = Field(ge=1)
+    offsetSeconds: float = Field(default=0.0, ge=0.0, le=30.0)
+    type: str
+    volume: float = Field(default=0.35, ge=0.0, le=2.0)
+
+
+class CreativeAudioDesign(BaseModel):
+    backgroundBed: Optional[BackgroundBedConfig] = None
+    soundEffects: List[SoundEffectCue] = Field(
+        default_factory=list,
+        max_length=24,
+    )
+
+
 class CreativeRenderRequest(BaseModel):
     sourceUrl: Optional[str] = None
 
@@ -206,6 +229,7 @@ class CreativeRenderRequest(BaseModel):
     outputFrameRate: str = "30"
     narrationPlaybackRate: float = Field(default=1.0, ge=0.5, le=2.0)
     narrationVoice: Optional[str] = None
+    audioDesign: Optional[CreativeAudioDesign] = None
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -2220,25 +2244,164 @@ def _write_caption_track(
     return output_path
 
 
+def build_scene_timeline(
+    scenes: List[CreativeScene],
+    rendered_scene_paths: List[Path],
+) -> tuple[dict[int, float], dict[int, float], float]:
+    """Return scene start/duration maps for final-timeline audio placement."""
+    if len(scenes) != len(rendered_scene_paths):
+        raise ValueError("Scene/path count mismatch while building audio timeline")
+
+    starts: dict[int, float] = {}
+    durations: dict[int, float] = {}
+    cursor = 0.0
+
+    for scene, scene_path in zip(
+        scenes,
+        rendered_scene_paths,
+        strict=True,
+    ):
+        duration = get_duration(scene_path)
+        starts[scene.order] = cursor
+        durations[scene.order] = duration
+        cursor += duration
+
+    return starts, durations, cursor
+
+
+def prepare_audio_overlays(
+    audio_design: Optional[CreativeAudioDesign],
+    scenes: List[CreativeScene],
+    rendered_scene_paths: List[Path],
+    work_dir: Path,
+) -> list[tuple[Path, float, float]]:
+    """Generate prototype background/SFX assets and place them on the final timeline."""
+    if audio_design is None:
+        return []
+
+    starts, durations, total_duration = build_scene_timeline(
+        scenes,
+        rendered_scene_paths,
+    )
+    overlays: list[tuple[Path, float, float]] = []
+
+    bed = audio_design.backgroundBed
+    if bed is not None:
+        if bed.type.upper() != "ROAST_BED":
+            raise HTTPException(
+                status_code=400,
+                detail=f"Unsupported background bed type: {bed.type}",
+            )
+        if bed.startSceneOrder not in starts:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Background bed startSceneOrder does not exist: "
+                    f"{bed.startSceneOrder}"
+                ),
+            )
+
+        bed_start = starts[bed.startSceneOrder]
+        if bed.endBeforeSceneOrder is None:
+            bed_end = total_duration
+        else:
+            if bed.endBeforeSceneOrder not in starts:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        "Background bed endBeforeSceneOrder does not exist: "
+                        f"{bed.endBeforeSceneOrder}"
+                    ),
+                )
+            bed_end = starts[bed.endBeforeSceneOrder]
+
+        bed_duration = bed_end - bed_start
+        if bed_duration <= 0:
+            raise HTTPException(
+                status_code=400,
+                detail="Background bed must have positive duration",
+            )
+
+        bed_path = work_dir / "audio-roast-bed.wav"
+        generate_roast_bed(
+            bed_duration,
+            bed_path,
+        )
+        overlays.append(
+            (bed_path, bed_start, bed.volume)
+        )
+
+    for index, cue in enumerate(audio_design.soundEffects, start=1):
+        if cue.sceneOrder not in starts:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "SFX sceneOrder does not exist: "
+                    f"{cue.sceneOrder}"
+                ),
+            )
+        if cue.offsetSeconds > durations[cue.sceneOrder] + 0.05:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"SFX {cue.type} offset {cue.offsetSeconds:.2f}s exceeds "
+                    f"scene {cue.sceneOrder} duration "
+                    f"{durations[cue.sceneOrder]:.2f}s"
+                ),
+            )
+
+        effect_path = work_dir / f"audio-sfx-{index}-{cue.type.lower()}.wav"
+        try:
+            generate_sfx(
+                cue.type,
+                effect_path,
+            )
+        except ValueError as exception:
+            raise HTTPException(
+                status_code=400,
+                detail=str(exception),
+            ) from exception
+
+        overlays.append(
+            (
+                effect_path,
+                starts[cue.sceneOrder] + cue.offsetSeconds,
+                cue.volume,
+            )
+        )
+
+    return overlays
+
+
 def finalize_creative_video(
     concat_file: Path,
     output_path: Path,
+    audio_overlays: Optional[list[tuple[Path, float, float]]] = None,
 ) -> None:
-    # All scenes share one 1080x1920 H.264/AAC contract. The concat demuxer
-    # therefore lets us preserve every encoded video frame. Audio is decoded
-    # only once, normalized after the complete mix is assembled, and encoded
-    # once into the upload-ready MP4.
+    # All scenes share one 1080x1920 H.264/AAC contract. Video is copied;
+    # only the final audio is decoded/mixed/mastered/re-encoded.
     loudnorm = (
         f"loudnorm=I={CREATIVE_MASTER_LUFS:.1f}:"
         f"TP={CREATIVE_MASTER_TRUE_PEAK_DBTP:.1f}:"
         f"LRA={CREATIVE_MASTER_LRA:.1f}"
     )
-    run_command(
-        [
-            "ffmpeg", "-y",
-            "-f", "concat",
-            "-safe", "0",
-            "-i", str(concat_file),
+
+    overlays = audio_overlays or []
+    command = [
+        "ffmpeg", "-y",
+        "-f", "concat",
+        "-safe", "0",
+        "-i", str(concat_file),
+    ]
+
+    for overlay_path, _, _ in overlays:
+        command.extend([
+            "-i",
+            str(overlay_path),
+        ])
+
+    if not overlays:
+        command.extend([
             "-map", "0:v:0",
             "-map", "0:a:0",
             "-c:v", "copy",
@@ -2246,9 +2409,59 @@ def finalize_creative_video(
             *_creative_audio_encode_args(),
             "-movflags", "+faststart",
             str(output_path),
-        ],
-        "FINALIZE CREATIVE VIDEO",
+        ])
+        run_command(
+            command,
+            "FINALIZE CREATIVE VIDEO",
+        )
+        return
+
+    filter_parts = ["[0:a:0]volume=1.0[base]"]
+    mix_labels = ["[base]"]
+
+    for index, (_, delay_seconds, volume) in enumerate(
+        overlays,
+        start=1,
+    ):
+        delay_ms = max(
+            0,
+            int(round(delay_seconds * 1000.0)),
+        )
+        label = f"overlay{index}"
+        filter_parts.append(
+            f"[{index}:a:0]volume={volume:.4f},"
+            f"adelay={delay_ms}:all=1[{label}]"
+        )
+        mix_labels.append(f"[{label}]")
+
+    mixed_label = "mixed"
+    filter_parts.append(
+        "".join(mix_labels)
+        + f"amix=inputs={len(mix_labels)}:"
+        "duration=first:dropout_transition=0:"
+        "normalize=0"
+        + f"[{mixed_label}]"
     )
+    filter_parts.append(
+        f"[{mixed_label}]{loudnorm}[master]"
+    )
+
+    command.extend([
+        "-filter_complex",
+        ";".join(filter_parts),
+        "-map", "0:v:0",
+        "-map", "[master]",
+        "-c:v", "copy",
+        *_creative_audio_encode_args(),
+        "-movflags", "+faststart",
+        str(output_path),
+    ])
+
+    run_command(
+        command,
+        "FINALIZE CREATIVE VIDEO WITH AUDIO DESIGN",
+    )
+
 
 
 def create_vertical_video(
@@ -5229,9 +5442,17 @@ def render_creative(
             outputName=request.outputName,
             renderedSceneCount=len(rendered_scene_paths),
         )
+        audio_overlays = prepare_audio_overlays(
+            request.audioDesign,
+            sorted_scenes,
+            rendered_scene_paths,
+            work_dir,
+        )
+
         finalize_creative_video(
             concat_file,
             output_file,
+            audio_overlays,
         )
 
         duration_seconds = get_duration(
