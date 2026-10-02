@@ -19,6 +19,7 @@ from app.caption_renderer import (  # noqa: E402
     measure_text_width,
     split_caption_phrases,
     write_caption_ass,
+    write_caption_ass_cues,
     write_source_dialogue_ass,
     stabilize_caption_cues,
     CaptionCue,
@@ -201,6 +202,34 @@ class CaptionRendererTest(unittest.TestCase):
             cues[0].end_seconds - cues[0].start_seconds,
             0.85,
         )
+
+
+    def test_precomputed_caption_cues_preserve_exact_gap(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "exact-cues.ass"
+            cues = [
+                CaptionCue(
+                    text="PLAN SAID LEAVE.",
+                    start_seconds=0.0,
+                    end_seconds=0.50,
+                ),
+                CaptionCue(
+                    text="EGO SAID STAY.",
+                    start_seconds=1.0,
+                    end_seconds=1.55,
+                ),
+            ]
+
+            written = write_caption_ass_cues(
+                cues,
+                "IMPACT",
+                output_path,
+            )
+            rendered = output_path.read_text(encoding="utf-8")
+
+        self.assertEqual(cues, written)
+        self.assertIn("0:00:00.00,0:00:00.50", rendered)
+        self.assertIn("0:00:01.00,0:00:01.55", rendered)
 
 
     def test_source_dialogue_captions_use_lower_third_phrase_style(self):
