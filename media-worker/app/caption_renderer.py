@@ -64,19 +64,19 @@ class CaptionStyle:
 
 _CAPTION_STYLES = {
     "NORMAL": CaptionStyle(
-        "DejaVu Sans", FONT_PATH, 72, "&H00FFFFFF", 5, 1
+        "DejaVu Sans", FONT_PATH, 72, "&H0000A5FF", 5, 1
     ),
     "EMPHASIS": CaptionStyle(
-        "DejaVu Sans", FONT_PATH, 78, "&H0000FFFF", 6, 1
+        "DejaVu Sans", FONT_PATH, 78, "&H0000A5FF", 6, 1
     ),
     "IMPACT": CaptionStyle(
         "DejaVu Sans Condensed", CONDENSED_FONT_PATH, 88, "&H0000A5FF", 7, 1
     ),
     "RECEIPT": CaptionStyle(
-        "DejaVu Sans Condensed", CONDENSED_FONT_PATH, 80, "&H00FFFF00", 6, 1
+        "DejaVu Sans Condensed", CONDENSED_FONT_PATH, 80, "&H0000A5FF", 6, 1
     ),
     "QUESTION": CaptionStyle(
-        "DejaVu Sans Condensed", CONDENSED_FONT_PATH, 82, "&H0000FFFF", 6, 1
+        "DejaVu Sans Condensed", CONDENSED_FONT_PATH, 82, "&H0000A5FF", 6, 1
     ),
 }
 
