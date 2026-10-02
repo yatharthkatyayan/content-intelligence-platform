@@ -3099,7 +3099,8 @@ def render_end_scene(
     background_timestamp: float = 0.0,
     video_framing_policy: str = "FIT_BLUR",
     output_frame_rate: str = "30",
-    narration_playback_rate: float = 1.0
+    narration_playback_rate: float = 1.0,
+    narration_voice: Optional[str] = None,
 ) -> None:
 
     if scene.voiceoverText:
@@ -3144,7 +3145,8 @@ def render_end_scene(
         generate_voiceover(
             scene.voiceoverText,
             voice_path,
-            narration_playback_rate
+            narration_playback_rate,
+            narration_voice,
         )
 
         voiceover_duration = get_audio_duration(
