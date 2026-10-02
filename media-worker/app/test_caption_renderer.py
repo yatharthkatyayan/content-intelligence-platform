@@ -75,6 +75,37 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertIn(",100,100,0,1", rendered)
 
 
+    def test_impact_caption_uses_condensed_font_and_orange_treatment(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "impact.ass"
+            write_caption_ass(
+                caption_text="Manufactured the opening",
+                duration_seconds=2.0,
+                caption_style="IMPACT",
+                phrase_timing=False,
+                output_path=output_path,
+            )
+            rendered = output_path.read_text(encoding="utf-8")
+            self.assertIn("DejaVu Sans Condensed", rendered)
+            self.assertIn("&H0000A5FF", rendered)
+            self.assertIn("88", rendered)
+
+    def test_receipt_caption_uses_distinct_cyan_treatment(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "receipt.ass"
+            write_caption_ass(
+                caption_text="Wear him down",
+                duration_seconds=2.0,
+                caption_style="RECEIPT",
+                phrase_timing=False,
+                output_path=output_path,
+            )
+            rendered = output_path.read_text(encoding="utf-8")
+            self.assertIn("DejaVu Sans Condensed", rendered)
+            self.assertIn("&H00FFFF00", rendered)
+            self.assertIn("80", rendered)
+
+
     def test_source_dialogue_captions_use_lower_third_phrase_style(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             output_path = Path(temp_dir) / "source-dialogue.ass"
