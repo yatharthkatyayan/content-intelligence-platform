@@ -12,6 +12,7 @@ sys.path.insert(0, str(MEDIA_WORKER_ROOT))
 from app.caption_renderer import (  # noqa: E402
     CAPTION_MAX_WIDTH,
     _CAPTION_STYLES,
+    _resolved_caption_font_size,
     _wrap_caption_lines,
     build_caption_cues,
     build_speech_aware_caption_cues,
@@ -98,6 +99,31 @@ class CaptionRendererTest(unittest.TestCase):
                 for line in lines
             )
         )
+
+
+    def test_long_narration_captions_resolve_to_two_line_safe_font(self):
+        style = _CAPTION_STYLES["IMPACT"]
+        cues = [
+            CaptionCue(
+                "BRO PRE-INSTALLED THE DEBUFFS",
+                0.0,
+                1.2,
+            )
+        ]
+
+        font_size = _resolved_caption_font_size(
+            cues,
+            "IMPACT",
+        )
+        wrapped = _wrap_caption_lines(
+            cues[0].text,
+            font_size,
+            font_path=style.font_path,
+        )
+
+        self.assertLessEqual(len(wrapped.split(r"\N")), 2)
+        self.assertLessEqual(font_size, style.font_size)
+        self.assertGreaterEqual(font_size, 68)
 
 
     def test_impact_caption_uses_condensed_font_and_orange_treatment(self):
