@@ -75,7 +75,7 @@ class CaptionRendererTest(unittest.TestCase):
             rendered = output_path.read_text(encoding="utf-8")
             self.assertGreater(len(cues), 1)
             self.assertIn("[Events]", rendered)
-            self.assertIn("\\pos(540,800)", rendered)
+            self.assertIn("\\pos(540,1100)", rendered)
             self.assertIn(",140,140,0,1", rendered)
 
 
@@ -124,6 +124,20 @@ class CaptionRendererTest(unittest.TestCase):
         self.assertLessEqual(len(wrapped.split(r"\N")), 2)
         self.assertLessEqual(font_size, style.font_size)
         self.assertGreaterEqual(font_size, 68)
+
+
+    def test_all_generated_caption_styles_use_orange_palette(self):
+        for style_name in (
+            "NORMAL",
+            "EMPHASIS",
+            "IMPACT",
+            "RECEIPT",
+            "QUESTION",
+        ):
+            self.assertEqual(
+                "&H0000A5FF",
+                _CAPTION_STYLES[style_name].primary_colour,
+            )
 
 
     def test_impact_caption_uses_condensed_font_and_orange_treatment(self):
