@@ -141,7 +141,7 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertIn("&H0000A5FF", rendered)
             self.assertIn("88", rendered)
 
-    def test_receipt_caption_uses_distinct_cyan_treatment(self):
+    def test_receipt_caption_uses_standard_orange_treatment(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             output_path = Path(temp_dir) / "receipt.ass"
             write_caption_ass(
@@ -153,7 +153,7 @@ class CaptionRendererTest(unittest.TestCase):
             )
             rendered = output_path.read_text(encoding="utf-8")
             self.assertIn("DejaVu Sans Condensed", rendered)
-            self.assertIn("&H00FFFF00", rendered)
+            self.assertIn("&H0000A5FF", rendered)
             self.assertIn("80", rendered)
 
 
