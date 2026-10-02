@@ -462,18 +462,20 @@ class CreativeRendererTest(unittest.TestCase):
         )
 
 
-    def test_narration_over_source_rejects_mismatched_caption(self):
+    def test_narration_over_source_allows_editorial_caption_text(self):
         scene = CreativeScene(
             order=1,
             type="NARRATION_OVER_SOURCE",
             sourceStartTimeSeconds=1355.0,
             sourceEndTimeSeconds=1370.0,
-            voiceoverText="The attack should have ended the fight.",
-            captionText="Different caption.",
+            voiceoverText=(
+                "Bro did not find an opening. "
+                "He manufactured one."
+            ),
+            captionText="HE BUILT THE OPENING.",
         )
 
-        with self.assertRaises(HTTPException):
-            validate_creative_scene(scene)
+        validate_creative_scene(scene)
 
     def test_narration_over_source_holds_last_frame_when_tts_exceeds_window(self):
         import tempfile
@@ -548,6 +550,34 @@ class CreativeRendererTest(unittest.TestCase):
 
         with self.assertRaises(HTTPException):
             validate_creative_scene(scene)
+
+
+    def test_scene_narration_playback_rate_can_override_request_rate(self):
+        scene = CreativeScene(
+            order=1,
+            type="NARRATION",
+            voiceoverText="He built one.",
+            captionText="HE BUILT ONE.",
+            narrationPlaybackRate=1.05,
+        )
+
+        self.assertEqual(
+            1.05,
+            main.scene_narration_playback_rate(scene, 1.15),
+        )
+
+    def test_scene_narration_playback_rate_falls_back_to_request_rate(self):
+        scene = CreativeScene(
+            order=1,
+            type="NARRATION",
+            voiceoverText="He built one.",
+            captionText="HE BUILT ONE.",
+        )
+
+        self.assertEqual(
+            1.15,
+            main.scene_narration_playback_rate(scene, 1.15),
+        )
 
 
     def test_narration_playback_rate_defaults_to_normal_speed(self):
