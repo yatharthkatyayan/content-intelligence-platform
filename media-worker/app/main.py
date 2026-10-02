@@ -4987,16 +4987,22 @@ def render_creative(
                         _,
                     ) = source_context_for_scene(scene)
 
+                end_background_timestamp = (
+                    scene.freezeTimeSeconds
+                    if scene.freezeTimeSeconds is not None
+                    else latest_source_timestamp_by_source.get(
+                        end_source_reference or "",
+                        0.0,
+                    )
+                )
+
                 render_end_scene(
                     scene,
                     scene_output,
                     work_dir,
                     request.imageFramingPolicy,
                     end_source_file,
-                    latest_source_timestamp_by_source.get(
-                        end_source_reference or "",
-                        0.0,
-                    ),
+                    end_background_timestamp,
                     request.videoFramingPolicy,
                     request.outputFrameRate,
                     request.narrationPlaybackRate,
