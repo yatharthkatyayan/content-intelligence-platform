@@ -255,6 +255,7 @@ def build_speech_aware_caption_cues(
     phrases = split_caption_phrases(
         normalized,
         font_size=style.font_size,
+        font_path=style.font_path,
     )
     if not phrases:
         return []
