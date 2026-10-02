@@ -30,8 +30,15 @@ CAPTION_MIN_DWELL_SECONDS = {
     "QUESTION": 0.90,
 }
 CAPTION_MAX_MERGE_GAP_SECONDS = 0.40
-CAPTION_MAX_MERGED_WORDS = 6
-CAPTION_MAX_LINES = 3
+CAPTION_MAX_MERGED_WORDS = 4
+CAPTION_MAX_LINES = 2
+CAPTION_MIN_FONT_SIZE = {
+    "NORMAL": 60,
+    "EMPHASIS": 64,
+    "IMPACT": 68,
+    "RECEIPT": 64,
+    "QUESTION": 66,
+}
 FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 CONDENSED_FONT_PATH = Path(
     "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"
@@ -319,6 +326,51 @@ def stabilize_caption_cues(
     ]
 
 
+def _wrapped_line_count(
+    phrase: str,
+    font_size: int,
+    max_width_pixels: int,
+    font_path: Path,
+) -> int:
+    wrapped = _wrap_caption_lines(
+        phrase,
+        font_size,
+        max_width_pixels=max_width_pixels,
+        font_path=font_path,
+        max_lines=CAPTION_MAX_LINES,
+    )
+    if not wrapped:
+        return 0
+    return len(wrapped.split(r"\N"))
+
+
+def _resolved_caption_font_size(
+    cues: list[CaptionCue],
+    caption_style: str,
+) -> int:
+    """Choose the largest style-appropriate size that keeps every cue <=2 lines."""
+    style_key = (caption_style or "NORMAL").upper()
+    style = _CAPTION_STYLES.get(style_key, _CAPTION_STYLES["NORMAL"])
+    min_size = CAPTION_MIN_FONT_SIZE.get(
+        style_key,
+        CAPTION_MIN_FONT_SIZE["NORMAL"],
+    )
+
+    for font_size in range(style.font_size, min_size - 1, -2):
+        if all(
+            _wrapped_line_count(
+                cue.text,
+                font_size,
+                CAPTION_MAX_WIDTH,
+                style.font_path,
+            ) <= CAPTION_MAX_LINES
+            for cue in cues
+        ):
+            return font_size
+
+    return min_size
+
+
 def build_caption_cues(
     text: str,
     duration_seconds: float,
@@ -472,6 +524,11 @@ def write_caption_ass(
             caption_style,
         )
 
+    render_font_size = _resolved_caption_font_size(
+        cues,
+        caption_style,
+    )
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
         "[Script Info]",
@@ -491,7 +548,7 @@ def write_caption_ass(
         ),
         (
             f"Style: Primary,{style.font_name},"
-            f"{style.font_size},{style.primary_colour},"
+            f"{render_font_size},{style.primary_colour},"
             "&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,"
             f"{style.outline_size},{style.shadow_size},5,"
             f"{CAPTION_SAFE_MARGIN_X},{CAPTION_SAFE_MARGIN_X},0,1"
@@ -504,8 +561,9 @@ def write_caption_ass(
     for cue in cues:
         display_text = _wrap_caption_lines(
             cue.text,
-            style.font_size,
+            render_font_size,
             font_path=style.font_path,
+            max_lines=CAPTION_MAX_LINES,
         )
         display_text = _escape_ass_text(display_text, preserve_line_break=True)
         positioned_text = (
