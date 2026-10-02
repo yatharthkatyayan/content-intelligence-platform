@@ -183,6 +183,7 @@ class CreativeRenderRequest(BaseModel):
     videoFramingPolicy: str = "FIT_BLUR"
     outputFrameRate: str = "30"
     narrationPlaybackRate: float = Field(default=1.0, ge=0.5, le=2.0)
+    narrationVoice: Optional[str] = None
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -2411,7 +2412,8 @@ def add_caption(
 def generate_voiceover(
     text: str,
     output_path: Path,
-    playback_rate: float = 1.0
+    playback_rate: float = 1.0,
+    narration_voice: Optional[str] = None,
 ) -> None:
 
     if not text or not text.strip():
@@ -2433,10 +2435,17 @@ def generate_voiceover(
         )
 
     try:
-        engine_name = synthesize_speech(
-            text,
-            raw_output_path
-        )
+        if narration_voice and narration_voice.strip():
+            engine_name = synthesize_speech(
+                text,
+                raw_output_path,
+                voice=narration_voice.strip(),
+            )
+        else:
+            engine_name = synthesize_speech(
+                text,
+                raw_output_path
+            )
         print(
             f"[MEDIA] TTS ENGINE: {engine_name}",
             flush=True
@@ -2778,7 +2787,8 @@ def render_narration_scene(
     image_framing_policy: str = "FIT_BLUR",
     video_framing_policy: str = "FIT_BLUR",
     output_frame_rate: str = "30",
-    narration_playback_rate: float = 1.0
+    narration_playback_rate: float = 1.0,
+    narration_voice: Optional[str] = None,
 ) -> None:
 
     if not scene.voiceoverText:
@@ -2819,7 +2829,8 @@ def render_narration_scene(
     generate_voiceover(
         scene.voiceoverText,
         voice_path,
-        narration_playback_rate
+        narration_playback_rate,
+        narration_voice,
     )
 
     audio_duration = get_audio_duration(
@@ -2938,7 +2949,8 @@ def render_narration_over_source_scene(
     work_dir: Path,
     video_framing_policy: str = "FIT_BLUR",
     output_frame_rate: str = "30",
-    narration_playback_rate: float = 1.0
+    narration_playback_rate: float = 1.0,
+    narration_voice: Optional[str] = None,
 ) -> None:
     if not scene.voiceoverText or not scene.captionText:
         raise HTTPException(
@@ -2966,7 +2978,8 @@ def render_narration_over_source_scene(
     generate_voiceover(
         scene.voiceoverText,
         voice_path,
-        narration_playback_rate
+        narration_playback_rate,
+        narration_voice,
     )
     audio_duration = get_audio_duration(voice_path)
 
@@ -4919,7 +4932,8 @@ def render_creative(
                     request.imageFramingPolicy,
                     request.videoFramingPolicy,
                     request.outputFrameRate,
-                    request.narrationPlaybackRate
+                    request.narrationPlaybackRate,
+                    request.narrationVoice,
                 )
 
             elif scene.type == "NARRATION_OVER_SOURCE":
@@ -4936,7 +4950,8 @@ def render_creative(
                     work_dir,
                     request.videoFramingPolicy,
                     request.outputFrameRate,
-                    request.narrationPlaybackRate
+                    request.narrationPlaybackRate,
+                    request.narrationVoice,
                 )
 
                 if (
@@ -4982,7 +4997,8 @@ def render_creative(
                     ),
                     request.videoFramingPolicy,
                     request.outputFrameRate,
-                    request.narrationPlaybackRate
+                    request.narrationPlaybackRate,
+                    request.narrationVoice,
                 )
 
             if not scene_output.exists():
