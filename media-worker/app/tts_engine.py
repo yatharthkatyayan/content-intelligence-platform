@@ -12,18 +12,37 @@ from typing import Protocol
 class TextToSpeechEngine(Protocol):
     name: str
 
-    def synthesize(self, text: str, output_path: Path) -> None:
+    def synthesize(
+        self,
+        text: str,
+        output_path: Path,
+        voice: str | None = None,
+    ) -> None:
         ...
 
 
 class EspeakTtsEngine:
     name = "espeak"
 
-    def synthesize(self, text: str, output_path: Path) -> None:
-        voice = os.getenv("ESPEAK_VOICE", "en")
+    def synthesize(
+        self,
+        text: str,
+        output_path: Path,
+        voice: str | None = None,
+    ) -> None:
+        selected_voice = voice or os.getenv("ESPEAK_VOICE", "en")
         speed = os.getenv("ESPEAK_SPEED", "165")
         completed = subprocess.run(
-            ["espeak-ng", "-v", voice, "-s", speed, "-w", str(output_path), text],
+            [
+                "espeak-ng",
+                "-v",
+                selected_voice,
+                "-s",
+                speed,
+                "-w",
+                str(output_path),
+                text,
+            ],
             check=False,
             capture_output=True,
             text=True,
@@ -46,13 +65,23 @@ class KokoroTtsEngine:
         from kokoro import KPipeline
         return KPipeline(lang_code=lang_code)
 
-    def synthesize(self, text: str, output_path: Path) -> None:
+    def synthesize(
+        self,
+        text: str,
+        output_path: Path,
+        voice: str | None = None,
+    ) -> None:
         import numpy as np
         import soundfile as sf
 
         pipeline = self._pipeline(self.lang_code)
+        selected_voice = (voice or self.voice).strip()
         chunks = []
-        for _, _, audio in pipeline(text, voice=self.voice, speed=self.speed):
+        for _, _, audio in pipeline(
+            text,
+            voice=selected_voice,
+            speed=self.speed,
+        ):
             if hasattr(audio, "detach"):
                 audio = audio.detach().cpu().numpy()
             chunks.append(np.asarray(audio, dtype=np.float32).reshape(-1))
@@ -74,9 +103,13 @@ def get_tts_engine() -> TextToSpeechEngine:
     raise RuntimeError(f"Unsupported TTS_ENGINE: {engine_name}")
 
 
-def synthesize_speech(text: str, output_path: Path) -> str:
+def synthesize_speech(
+    text: str,
+    output_path: Path,
+    voice: str | None = None,
+) -> str:
     engine = get_tts_engine()
-    engine.synthesize(text, output_path)
+    engine.synthesize(text, output_path, voice=voice)
     return engine.name
 
 
