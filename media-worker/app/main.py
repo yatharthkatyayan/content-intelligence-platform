@@ -25,6 +25,10 @@ from .caption_renderer import (
     write_source_dialogue_ass,
 )
 from .tts_engine import release_tts_resources, synthesize_speech
+from .speech_timing import (
+    concatenate_audio_with_pauses,
+    trim_audio_to_speech,
+)
 from .whisperx_transcriber import (
     WHISPERX_ENGINE,
     source_fingerprint,
@@ -128,6 +132,11 @@ class CreativeVisual(BaseModel):
     motion: Optional[str] = "STATIC"
 
 
+class NarrationBeat(BaseModel):
+    text: str = Field(min_length=1)
+    pauseAfterSeconds: float = Field(default=0.0, ge=0.0, le=2.0)
+
+
 class CreativeScene(BaseModel):
     order: int
     type: str
@@ -145,6 +154,11 @@ class CreativeScene(BaseModel):
         default=None,
         ge=0.5,
         le=2.0,
+    )
+    narrationBeats: Optional[List[NarrationBeat]] = Field(
+        default=None,
+        min_length=1,
+        max_length=12,
     )
 
     sourceStartTimeSeconds: Optional[float] = None
@@ -2494,6 +2508,58 @@ def generate_voiceover(
         )
 
 
+def generate_scene_voiceover(
+    scene: CreativeScene,
+    output_path: Path,
+    work_dir: Path,
+    playback_rate: float = 1.0,
+    narration_voice: Optional[str] = None,
+) -> None:
+    """Generate one narration scene, optionally from explicit timed beats."""
+    if not scene.narrationBeats:
+        generate_voiceover(
+            scene.voiceoverText or "",
+            output_path,
+            playback_rate,
+            narration_voice,
+        )
+        return
+
+    beat_paths: list[Path] = []
+    pauses: list[float] = []
+
+    for index, beat in enumerate(scene.narrationBeats, start=1):
+        raw_beat_path = (
+            work_dir /
+            f"voice-{scene.order}-beat-{index}-raw.wav"
+        )
+        trimmed_beat_path = (
+            work_dir /
+            f"voice-{scene.order}-beat-{index}.wav"
+        )
+
+        generate_voiceover(
+            beat.text,
+            raw_beat_path,
+            playback_rate,
+            narration_voice,
+        )
+        trim_audio_to_speech(
+            raw_beat_path,
+            trimmed_beat_path,
+        )
+        raw_beat_path.unlink(missing_ok=True)
+
+        beat_paths.append(trimmed_beat_path)
+        pauses.append(beat.pauseAfterSeconds)
+
+    concatenate_audio_with_pauses(
+        beat_paths,
+        pauses,
+        output_path,
+    )
+
+
 # ============================================================
 # PLAY_SOURCE
 #
@@ -2821,9 +2887,10 @@ def render_narration_scene(
         f"voice-{scene.order}.wav"
     )
 
-    generate_voiceover(
-        scene.voiceoverText,
+    generate_scene_voiceover(
+        scene,
         voice_path,
+        work_dir,
         narration_playback_rate,
         narration_voice,
     )
@@ -2962,9 +3029,10 @@ def render_narration_over_source_scene(
         )
 
     voice_path = work_dir / f"voice-{scene.order}.wav"
-    generate_voiceover(
-        scene.voiceoverText,
+    generate_scene_voiceover(
+        scene,
         voice_path,
+        work_dir,
         narration_playback_rate,
         narration_voice,
     )
@@ -3420,6 +3488,15 @@ def validate_creative_scene(
                         "a PORTRAIT_LEFT, PORTRAIT_CENTER, or PORTRAIT_RIGHT framing"
                     )
                 )
+
+    if (
+        scene.narrationBeats
+        and scene.type not in {"NARRATION", "NARRATION_OVER_SOURCE", "END"}
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Narration beats require generated narration scenes",
+        )
 
     if scene.type == "PLAY_SOURCE":
 
