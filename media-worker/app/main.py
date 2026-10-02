@@ -20,8 +20,11 @@ from pydantic import BaseModel, Field
 from .anime_shot_analyzer import analyze_shots, sample_visual_context
 from .caption_renderer import (
     CaptionCue,
+    build_speech_aware_caption_cues,
     escape_ffmpeg_filter_path,
+    stabilize_caption_cues,
     write_caption_ass,
+    write_caption_ass_cues,
     write_source_dialogue_ass,
 )
 from .tts_engine import release_tts_resources, synthesize_speech
@@ -2344,7 +2347,8 @@ def add_caption(
     caption_style: str,
     caption_duration_seconds: float,
     phrase_timing: bool,
-    timing_audio_path: Optional[Path] = None
+    timing_audio_path: Optional[Path] = None,
+    precomputed_cues: Optional[List[CaptionCue]] = None,
 ) -> None:
 
     if (
@@ -2375,14 +2379,21 @@ def add_caption(
 
     try:
 
-        write_caption_ass(
-            caption_text=caption_text,
-            duration_seconds=caption_duration_seconds,
-            caption_style=caption_style or "NORMAL",
-            phrase_timing=phrase_timing,
-            output_path=caption_file,
-            timing_audio_path=timing_audio_path
-        )
+        if precomputed_cues is not None:
+            write_caption_ass_cues(
+                precomputed_cues,
+                caption_style or "NORMAL",
+                caption_file,
+            )
+        else:
+            write_caption_ass(
+                caption_text=caption_text,
+                duration_seconds=caption_duration_seconds,
+                caption_style=caption_style or "NORMAL",
+                phrase_timing=phrase_timing,
+                output_path=caption_file,
+                timing_audio_path=timing_audio_path
+            )
 
     except ValueError as exception:
 
@@ -2506,6 +2517,89 @@ def generate_voiceover(
             status_code=500,
             detail="Narration tempo adjustment did not produce audio"
         )
+
+
+def narration_beat_caption_cues(
+    scene: CreativeScene,
+    work_dir: Path,
+    caption_style: str,
+) -> list[CaptionCue]:
+    """Build captions from the exact beat audio used to assemble narration.
+
+    Each beat is timed against its own trimmed TTS audio, then offset by the
+    same explicit pauseAfterSeconds value used in the final voice track. This
+    prevents caption drift when deterministic pauses are present.
+    """
+    if not scene.narrationBeats:
+        return []
+
+    cues: list[CaptionCue] = []
+    cursor = 0.0
+
+    for index, beat in enumerate(scene.narrationBeats, start=1):
+        beat_path = (
+            work_dir /
+            f"voice-{scene.order}-beat-{index}.wav"
+        )
+        beat_duration = get_audio_duration(beat_path)
+
+        local_cues = build_speech_aware_caption_cues(
+            beat.text,
+            beat_duration,
+            caption_style or "NORMAL",
+            beat_path,
+        )
+        local_cues = stabilize_caption_cues(
+            local_cues,
+            beat_duration,
+            caption_style or "NORMAL",
+        )
+
+        for cue in local_cues:
+            cues.append(
+                CaptionCue(
+                    text=cue.text,
+                    start_seconds=cursor + cue.start_seconds,
+                    end_seconds=cursor + cue.end_seconds,
+                )
+            )
+
+        cursor += beat_duration + beat.pauseAfterSeconds
+
+    return cues
+
+
+def _write_scene_caption_track(
+    scene: CreativeScene,
+    work_dir: Path,
+    output_path: Path,
+    audio_duration: float,
+    timing_audio_path: Path,
+) -> Optional[Path]:
+    """Write narration captions using exact beat timing when available."""
+    if scene.narrationBeats:
+        cues = narration_beat_caption_cues(
+            scene,
+            work_dir,
+            scene.captionStyle or "NORMAL",
+        )
+        if not cues:
+            return None
+        write_caption_ass_cues(
+            cues,
+            scene.captionStyle or "NORMAL",
+            output_path,
+        )
+        return output_path
+
+    return _write_caption_track(
+        scene.captionText,
+        scene.captionStyle or "NORMAL",
+        audio_duration,
+        True,
+        output_path,
+        timing_audio_path,
+    )
 
 
 def generate_scene_voiceover(
@@ -2955,6 +3049,16 @@ def render_narration_scene(
         f"narration-{scene.order}-captioned.mp4"
     )
 
+    narration_caption_cues = (
+        narration_beat_caption_cues(
+            scene,
+            work_dir,
+            scene.captionStyle or "NORMAL",
+        )
+        if scene.narrationBeats
+        else None
+    )
+
     add_caption(
         narration_visual,
         captioned_visual,
@@ -2962,7 +3066,8 @@ def render_narration_scene(
         scene.captionStyle or "NORMAL",
         audio_duration,
         True,
-        voice_path
+        voice_path,
+        narration_caption_cues,
     )
 
     run_command(
@@ -3061,12 +3166,11 @@ def render_narration_over_source_scene(
             flush=True,
         )
 
-    caption_file = _write_caption_track(
-        scene.captionText,
-        scene.captionStyle or "NORMAL",
-        audio_duration,
-        True,
+    caption_file = _write_scene_caption_track(
+        scene,
+        work_dir,
         work_dir / f"narration-source-{scene.order}.ass",
+        audio_duration,
         voice_path,
     )
     framing = resolve_video_framing(scene, video_framing_policy)
@@ -3291,6 +3395,16 @@ def render_end_scene(
         f"end-{scene.order}-captioned.mp4"
     )
 
+    end_caption_cues = (
+        narration_beat_caption_cues(
+            scene,
+            work_dir,
+            scene.captionStyle or "QUESTION",
+        )
+        if scene.narrationBeats
+        else None
+    )
+
     add_caption(
         background,
         captioned_background,
@@ -3302,7 +3416,8 @@ def render_end_scene(
             else duration
         ),
         voiceover_duration is not None,
-        voice_path
+        voice_path,
+        end_caption_cues,
     )
 
     if voice_path is None:
