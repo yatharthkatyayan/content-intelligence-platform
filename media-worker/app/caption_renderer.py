@@ -22,6 +22,14 @@ CAPTION_POSITION_Y = 800
 CAPTION_SAFE_MARGIN_X = 100
 CAPTION_MAX_WIDTH = CANVAS_WIDTH - (CAPTION_SAFE_MARGIN_X * 2)
 MAX_WORDS_PER_PHRASE = 3
+CAPTION_MIN_DWELL_SECONDS = {
+    "NORMAL": 0.65,
+    "EMPHASIS": 0.75,
+    "IMPACT": 0.85,
+    "RECEIPT": 0.85,
+    "QUESTION": 0.90,
+}
+CAPTION_MAX_MERGE_GAP_SECONDS = 0.40
 FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 CONDENSED_FONT_PATH = Path(
     "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"
@@ -188,6 +196,92 @@ def _wrap_phrase_two_lines(
     return best[1] if best is not None else upper
 
 
+def stabilize_caption_cues(
+    cues: list[CaptionCue],
+    duration_seconds: float,
+    caption_style: str,
+) -> list[CaptionCue]:
+    """Prevent narration captions from flashing too quickly to read.
+
+    Speech-aware timing can create very short cue fragments around Kokoro's
+    micro-pauses. For Shorts, readability is more important than changing text
+    at every tiny prosodic boundary. Merge adjacent short cues across brief
+    pauses, then give any remaining isolated cue a minimum readable hold.
+    """
+    if not cues:
+        return []
+
+    style_key = (caption_style or "NORMAL").upper()
+    min_dwell = CAPTION_MIN_DWELL_SECONDS.get(
+        style_key,
+        CAPTION_MIN_DWELL_SECONDS["NORMAL"],
+    )
+
+    work = list(cues)
+    stabilized: list[CaptionCue] = []
+    index = 0
+
+    while index < len(work):
+        current = work[index]
+        current_duration = current.end_seconds - current.start_seconds
+
+        if current_duration >= min_dwell:
+            stabilized.append(current)
+            index += 1
+            continue
+
+        if index + 1 < len(work):
+            following = work[index + 1]
+            gap = max(
+                0.0,
+                following.start_seconds - current.end_seconds,
+            )
+            if gap <= CAPTION_MAX_MERGE_GAP_SECONDS:
+                work[index + 1] = CaptionCue(
+                    text=f"{current.text} {following.text}",
+                    start_seconds=current.start_seconds,
+                    end_seconds=following.end_seconds,
+                )
+                index += 1
+                continue
+
+            held_end = min(
+                duration_seconds,
+                current.start_seconds + min_dwell,
+                following.start_seconds,
+            )
+            stabilized.append(
+                CaptionCue(
+                    text=current.text,
+                    start_seconds=current.start_seconds,
+                    end_seconds=max(current.end_seconds, held_end),
+                )
+            )
+            index += 1
+            continue
+
+        stabilized.append(
+            CaptionCue(
+                text=current.text,
+                start_seconds=current.start_seconds,
+                end_seconds=min(
+                    duration_seconds,
+                    max(
+                        current.end_seconds,
+                        current.start_seconds + min_dwell,
+                    ),
+                ),
+            )
+        )
+        index += 1
+
+    return [
+        cue
+        for cue in stabilized
+        if cue.end_seconds > cue.start_seconds
+    ]
+
+
 def build_caption_cues(
     text: str,
     duration_seconds: float,
@@ -333,6 +427,13 @@ def write_caption_ass(
         )
     if not cues:
         raise ValueError("Caption text produced no caption cues")
+
+    if phrase_timing:
+        cues = stabilize_caption_cues(
+            cues,
+            duration_seconds,
+            caption_style,
+        )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
