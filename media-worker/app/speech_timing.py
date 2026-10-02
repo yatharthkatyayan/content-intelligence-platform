@@ -196,3 +196,126 @@ def _interval_from_frames(
         start_sample / float(sample_rate),
         end_sample / float(sample_rate),
     )
+
+
+def trim_audio_to_speech(
+    input_path: Path,
+    output_path: Path,
+    preserve_edge_seconds: float = 0.015,
+) -> None:
+    """Trim generated TTS edge silence while preserving internal expression.
+
+    Explicit pause plans need deterministic gaps between beats. Kokoro can add
+    its own leading/trailing silence, so each beat is trimmed to detected speech
+    before the requested pause is inserted. A tiny edge pad protects consonants.
+    """
+    audio, sample_rate = sf.read(
+        str(input_path),
+        always_2d=True,
+        dtype="float32",
+    )
+    if audio.size == 0 or sample_rate <= 0:
+        raise ValueError(f"Cannot trim empty audio: {input_path}")
+
+    intervals = detect_speech_intervals(input_path)
+    if not intervals:
+        sf.write(str(output_path), audio, sample_rate)
+        return
+
+    trim_padding = max(
+        0.0,
+        EDGE_PADDING_SECONDS - max(0.0, preserve_edge_seconds),
+    )
+    start_seconds = min(
+        intervals[-1].end_seconds,
+        intervals[0].start_seconds + trim_padding,
+    )
+    end_seconds = max(
+        start_seconds,
+        intervals[-1].end_seconds - trim_padding,
+    )
+
+    start_sample = max(
+        0,
+        int(round(start_seconds * sample_rate)),
+    )
+    end_sample = min(
+        len(audio),
+        int(round(end_seconds * sample_rate)),
+    )
+
+    if end_sample <= start_sample:
+        sf.write(str(output_path), audio, sample_rate)
+        return
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    sf.write(
+        str(output_path),
+        audio[start_sample:end_sample],
+        sample_rate,
+    )
+
+
+def concatenate_audio_with_pauses(
+    audio_paths: list[Path],
+    pause_after_seconds: list[float],
+    output_path: Path,
+) -> None:
+    """Concatenate narration beats with deterministic silence between them."""
+    if not audio_paths:
+        raise ValueError("At least one narration beat is required")
+    if len(audio_paths) != len(pause_after_seconds):
+        raise ValueError(
+            "pause_after_seconds must match the narration beat count"
+        )
+
+    chunks: list[np.ndarray] = []
+    expected_sample_rate: int | None = None
+    expected_channels: int | None = None
+
+    for index, (audio_path, pause_seconds) in enumerate(
+        zip(audio_paths, pause_after_seconds, strict=True)
+    ):
+        if pause_seconds < 0:
+            raise ValueError("Narration pauses cannot be negative")
+
+        audio, sample_rate = sf.read(
+            str(audio_path),
+            always_2d=True,
+            dtype="float32",
+        )
+        if audio.size == 0:
+            raise ValueError(f"Empty narration beat: {audio_path}")
+
+        channels = audio.shape[1]
+        if expected_sample_rate is None:
+            expected_sample_rate = sample_rate
+            expected_channels = channels
+        elif (
+            sample_rate != expected_sample_rate
+            or channels != expected_channels
+        ):
+            raise ValueError(
+                "Narration beats must share sample rate and channel count"
+            )
+
+        chunks.append(audio)
+
+        if pause_seconds > 0:
+            pause_samples = int(
+                round(pause_seconds * expected_sample_rate)
+            )
+            chunks.append(
+                np.zeros(
+                    (pause_samples, expected_channels),
+                    dtype=np.float32,
+                )
+            )
+
+    combined = np.concatenate(chunks, axis=0)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    sf.write(
+        str(output_path),
+        combined,
+        expected_sample_rate,
+    )
