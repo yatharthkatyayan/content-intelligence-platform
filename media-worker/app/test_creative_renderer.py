@@ -747,6 +747,24 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("LRA=11.0", audio_filter)
         self.assertIn("192k", command)
 
+    def test_end_scene_accepts_explicit_freeze_timestamp(self):
+        scene = CreativeScene(
+            order=1,
+            type="END",
+            durationSeconds=2.0,
+            captionText="Elite planning?",
+            freezeTimeSeconds=1099.5,
+            visual=CreativeVisual(
+                type="VIDEO",
+                source="local-media:///episode.mkv",
+                framing="PORTRAIT_CENTER",
+                motion="STATIC",
+            ),
+        )
+
+        validate_creative_scene(scene)
+        self.assertEqual(1099.5, scene.freezeTimeSeconds)
+
     def test_long_silent_freeze_is_rejected(self):
         scene = CreativeScene(
             order=1,
