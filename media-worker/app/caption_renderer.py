@@ -227,6 +227,98 @@ def _wrap_caption_lines(
 
 
 
+def stabilize_caption_cues(
+    cues: list[CaptionCue],
+    duration_seconds: float,
+    caption_style: str,
+) -> list[CaptionCue]:
+    """Keep narration captions readable instead of flashing between micro-pauses.
+
+    Speech-aware timing can produce tiny caption fragments around short Kokoro
+    pauses. Merge adjacent short cues only when the combined phrase stays small,
+    otherwise hold the short cue up to the style's minimum dwell without
+    overlapping the next caption.
+    """
+    if not cues:
+        return []
+
+    style_key = (caption_style or "NORMAL").upper()
+    min_dwell = CAPTION_MIN_DWELL_SECONDS.get(
+        style_key,
+        CAPTION_MIN_DWELL_SECONDS["NORMAL"],
+    )
+
+    work = list(cues)
+    stabilized: list[CaptionCue] = []
+    index = 0
+
+    while index < len(work):
+        current = work[index]
+        current_duration = current.end_seconds - current.start_seconds
+
+        if current_duration >= min_dwell:
+            stabilized.append(current)
+            index += 1
+            continue
+
+        if index + 1 < len(work):
+            following = work[index + 1]
+            gap = max(
+                0.0,
+                following.start_seconds - current.end_seconds,
+            )
+            merged_text = f"{current.text} {following.text}".strip()
+            merged_word_count = len(merged_text.split())
+
+            if (
+                gap <= CAPTION_MAX_MERGE_GAP_SECONDS
+                and merged_word_count <= CAPTION_MAX_MERGED_WORDS
+            ):
+                work[index + 1] = CaptionCue(
+                    text=merged_text,
+                    start_seconds=current.start_seconds,
+                    end_seconds=following.end_seconds,
+                )
+                index += 1
+                continue
+
+            held_end = min(
+                duration_seconds,
+                current.start_seconds + min_dwell,
+                following.start_seconds,
+            )
+            stabilized.append(
+                CaptionCue(
+                    text=current.text,
+                    start_seconds=current.start_seconds,
+                    end_seconds=max(current.end_seconds, held_end),
+                )
+            )
+            index += 1
+            continue
+
+        stabilized.append(
+            CaptionCue(
+                text=current.text,
+                start_seconds=current.start_seconds,
+                end_seconds=min(
+                    duration_seconds,
+                    max(
+                        current.end_seconds,
+                        current.start_seconds + min_dwell,
+                    ),
+                ),
+            )
+        )
+        index += 1
+
+    return [
+        cue
+        for cue in stabilized
+        if cue.end_seconds > cue.start_seconds
+    ]
+
+
 def build_caption_cues(
     text: str,
     duration_seconds: float,
