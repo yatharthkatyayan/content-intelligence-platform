@@ -13,6 +13,7 @@ sys.path.insert(0, str(MEDIA_WORKER_ROOT))
 from fastapi import HTTPException  # noqa: E402
 
 from app import main  # noqa: E402
+from app.audio_design import generate_roast_bed, generate_sfx  # noqa: E402
 from app.speech_timing import concatenate_audio_with_pauses  # noqa: E402
 from app.main import (  # noqa: E402
     CreativeRenderRequest,
@@ -899,6 +900,62 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("1:a:0", command)
         filter_graph = command[command.index("-filter_complex") + 1]
         self.assertIn("ass=filename=", filter_graph)
+
+    def test_procedural_audio_design_assets_are_generated(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp_path = Path(temp_dir)
+            bed_path = temp_path / "bed.wav"
+            sfx_path = temp_path / "sfx.wav"
+
+            generate_roast_bed(
+                1.5,
+                bed_path,
+            )
+            generate_sfx(
+                "BASS_HIT",
+                sfx_path,
+            )
+
+            bed_audio, bed_rate = sf.read(
+                str(bed_path),
+                always_2d=True,
+                dtype="float32",
+            )
+            sfx_audio, sfx_rate = sf.read(
+                str(sfx_path),
+                always_2d=True,
+                dtype="float32",
+            )
+
+        self.assertEqual(48000, bed_rate)
+        self.assertEqual(48000, sfx_rate)
+        self.assertEqual(2, bed_audio.shape[1])
+        self.assertEqual(2, sfx_audio.shape[1])
+        self.assertGreater(len(bed_audio), 0)
+        self.assertGreater(len(sfx_audio), 0)
+
+    def test_final_creative_video_mixes_delayed_audio_overlays(self):
+        with patch.object(main, "run_command") as run_mock:
+            finalize_creative_video(
+                Path("concat.txt"),
+                Path("final.mp4"),
+                [
+                    (Path("bed.wav"), 0.0, 0.08),
+                    (Path("hit.wav"), 2.5, 0.30),
+                ],
+            )
+
+        command = run_mock.call_args.args[0]
+        command_text = " ".join(str(part) for part in command)
+
+        self.assertIn("-filter_complex", command)
+        self.assertIn("adelay=0:all=1", command_text)
+        self.assertIn("adelay=2500:all=1", command_text)
+        self.assertIn("amix=inputs=3", command_text)
+        self.assertIn("loudnorm=I=-14.0", command_text)
+        self.assertEqual("copy", command[command.index("-c:v") + 1])
+        self.assertNotIn("-af", command)
+
 
     def test_final_creative_video_preserves_video_and_masters_audio(self):
         with patch.object(main, "run_command") as run_mock:
