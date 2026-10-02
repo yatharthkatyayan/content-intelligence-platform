@@ -431,7 +431,8 @@
         "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
         "framing": "PORTRAIT_CENTER",
         "motion": "STATIC"
-      }
+      },
+      "freezeTimeSeconds": 1099.5
     }
   ],
   "sourceDialogueWordsBySource": {
