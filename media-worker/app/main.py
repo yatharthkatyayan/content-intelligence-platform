@@ -1,5 +1,6 @@
 import os
 import http.client
+import hashlib
 import json
 import re
 import shutil
@@ -188,6 +189,9 @@ class CreativeRenderRequest(BaseModel):
     # GPT-final anime requests send GPT-verified lexical text on authoritative
     # WhisperX word timings; legacy callers may still send raw cached WhisperX words.
     sourceDialogueWords: Optional[List[SourceDialogueWord]] = None
+    sourceDialogueWordsBySource: Optional[
+        dict[str, List[SourceDialogueWord]]
+    ] = None
     videoShotEdits: Optional[List[VideoShotEdit]] = None
 
 
@@ -1162,7 +1166,10 @@ def load_source_dialogue_cues(
             return []
         raise
 
-    subtitle_path = work_dir / "source-dialogue.srt"
+    source_digest = hashlib.sha256(
+        str(source_file).encode("utf-8")
+    ).hexdigest()[:12]
+    subtitle_path = work_dir / f"source-dialogue-{source_digest}.srt"
     try:
         run_command(
             [
@@ -1603,7 +1610,10 @@ def resolve_creative_video_source(
 
     validate_source_url(source_reference)
 
-    source_file = work_dir / "source.mp4"
+    source_digest = hashlib.sha256(
+        source_reference.encode("utf-8")
+    ).hexdigest()[:12]
+    source_file = work_dir / f"source-{source_digest}.mp4"
     download_source(
         source_reference,
         source_file,
@@ -3562,6 +3572,50 @@ def validate_creative_scene(
                 )
 
 
+def scene_video_source_reference(
+    scene: CreativeScene,
+    default_source_url: Optional[str],
+) -> Optional[str]:
+    """Resolve the video source for one scene.
+
+    Existing one-episode requests keep using request.sourceUrl. Cross-episode
+    editorial cuts may override that source with scene.visual.source when the
+    visual type is VIDEO.
+    """
+    if (
+        scene.visual is not None
+        and scene.visual.type == "VIDEO"
+        and scene.visual.source
+        and scene.visual.source.strip()
+    ):
+        return scene.visual.source.strip()
+
+    if default_source_url and default_source_url.strip():
+        return default_source_url.strip()
+
+    return None
+
+
+def source_dialogue_words_for_source(
+    request: CreativeRenderRequest,
+    source_reference: str,
+) -> Optional[List[SourceDialogueWord]]:
+    """Return aligned source words for the exact episode backing a scene."""
+    if request.sourceDialogueWordsBySource is not None:
+        words = request.sourceDialogueWordsBySource.get(source_reference)
+        if words is not None:
+            return words
+
+    if (
+        request.sourceDialogueWords is not None
+        and request.sourceUrl
+        and request.sourceUrl.strip() == source_reference
+    ):
+        return request.sourceDialogueWords
+
+    return None
+
+
 def scene_requires_video_source(
     scene: CreativeScene
 ) -> bool:
@@ -3600,12 +3654,18 @@ def initial_source_timestamp(
 
 
 def normalize_source_intervals(
-    scenes: List[CreativeScene]
+    scenes: List[CreativeScene],
+    default_source_url: Optional[str] = None,
 ) -> List[CreativeScene]:
-    """Pad source ranges and remove accidental forward overlap micro-cuts."""
+    """Pad source ranges and remove accidental overlap within each source.
+
+    Cross-episode Shorts can jump from a late timestamp in one episode to an
+    early timestamp in another. Overlap tracking must therefore be scoped to
+    the resolved scene source rather than the whole output timeline.
+    """
 
     normalized: List[CreativeScene] = []
-    latest_forward_end: Optional[float] = None
+    latest_forward_end_by_source: dict[str, float] = {}
 
     for scene in scenes:
         if scene.type not in {"PLAY_SOURCE", "NARRATION_OVER_SOURCE"}:
@@ -3617,6 +3677,14 @@ def normalize_source_intervals(
         if start is None or end is None:
             normalized.append(scene)
             continue
+
+        source_reference = (
+            scene_video_source_reference(scene, default_source_url)
+            or "__default__"
+        )
+        latest_forward_end = latest_forward_end_by_source.get(
+            source_reference
+        )
 
         padded_start = max(0.0, start - SOURCE_BOUNDARY_PADDING_SECONDS)
         padded_end = end + SOURCE_BOUNDARY_PADDING_SECONDS
@@ -3640,7 +3708,7 @@ def normalize_source_intervals(
             )
 
         if latest_forward_end is None or padded_end >= latest_forward_end:
-            latest_forward_end = padded_end
+            latest_forward_end_by_source[source_reference] = padded_end
 
         normalized.append(
             scene.model_copy(
@@ -4610,14 +4678,12 @@ def render_creative(
     )
 
     sorted_scenes = normalize_source_intervals(
-        sorted_scenes
+        sorted_scenes,
+        request.sourceUrl,
     )
 
     for scene in sorted_scenes:
-
-        validate_creative_scene(
-            scene
-        )
+        validate_creative_scene(scene)
 
     requires_video_source = any(
         scene_requires_video_source(scene)
@@ -4625,13 +4691,25 @@ def render_creative(
     )
 
     if requires_video_source:
-
-        if not request.sourceUrl or not request.sourceUrl.strip():
+        missing_source_scene = next(
+            (
+                scene
+                for scene in sorted_scenes
+                if scene_requires_video_source(scene)
+                and scene_video_source_reference(
+                    scene,
+                    request.sourceUrl,
+                ) is None
+            ),
+            None,
+        )
+        if missing_source_scene is not None:
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    "sourceUrl is required when the CreativePlan "
-                    "contains VIDEO-backed scenes"
+                    f"Scene {missing_source_scene.order} requires a video "
+                    "source. Supply request.sourceUrl or "
+                    "scene.visual.source for a VIDEO visual."
                 )
             )
 
@@ -4656,57 +4734,74 @@ def render_creative(
     )
 
     try:
+        source_files: dict[str, Path] = {}
+        source_dialogue_cues_by_source: dict[
+            str, List[TranscriptCue]
+        ] = {}
+        latest_source_timestamp_by_source: dict[str, float] = {}
 
-        source_file: Optional[Path] = None
-
-        if requires_video_source:
-            media_task_progress(
-                task_id,
-                task_type,
-                "RESOLVE_VIDEO_SOURCE",
-                source=request.sourceUrl,
-            )
-            source_file = resolve_creative_video_source(
+        def source_context_for_scene(
+            scene: CreativeScene,
+        ) -> tuple[
+            Optional[str],
+            Optional[Path],
+            List[TranscriptCue],
+            Optional[List[SourceDialogueWord]],
+        ]:
+            source_reference = scene_video_source_reference(
+                scene,
                 request.sourceUrl,
-                work_dir
+            )
+            if source_reference is None:
+                return None, None, [], None
+
+            if source_reference not in source_files:
+                media_task_progress(
+                    task_id,
+                    task_type,
+                    "RESOLVE_VIDEO_SOURCE",
+                    sceneOrder=scene.order,
+                    source=source_reference,
+                )
+                source_files[source_reference] = resolve_creative_video_source(
+                    source_reference,
+                    work_dir,
+                )
+
+            source_file = source_files[source_reference]
+            aligned_words = source_dialogue_words_for_source(
+                request,
+                source_reference,
             )
 
-        source_dialogue_cues: List[TranscriptCue] = []
-        aligned_source_dialogue_words: Optional[List[SourceDialogueWord]] = (
-            request.sourceDialogueWords
-        )
+            if aligned_words is not None:
+                return source_reference, source_file, [], aligned_words
 
-        # V3.1 sends cached WhisperX words explicitly. Older callers that do
-        # not provide sourceDialogueWords keep the subtitle-track fallback.
-        if source_file is not None and aligned_source_dialogue_words is None:
-            media_task_progress(
-                task_id,
-                task_type,
-                "LOAD_SOURCE_DIALOGUE_FALLBACK",
-            )
-            source_dialogue_cues = load_source_dialogue_cues(
+            if source_reference not in source_dialogue_cues_by_source:
+                media_task_progress(
+                    task_id,
+                    task_type,
+                    "LOAD_SOURCE_DIALOGUE_FALLBACK",
+                    sceneOrder=scene.order,
+                    source=source_reference,
+                )
+                source_dialogue_cues_by_source[source_reference] = (
+                    load_source_dialogue_cues(
+                        source_file,
+                        work_dir,
+                    )
+                )
+
+            return (
+                source_reference,
                 source_file,
-                work_dir
-            )
-        elif aligned_source_dialogue_words is not None:
-            media_task_progress(
-                task_id,
-                task_type,
-                "USE_ALIGNED_SOURCE_DIALOGUE",
-                wordCount=len(aligned_source_dialogue_words),
+                source_dialogue_cues_by_source[source_reference],
+                None,
             )
 
         rendered_scene_paths = []
 
-        # This tracks the latest meaningful source
-        # visual. Narration uses this timestamp to
-        # freeze the relevant preceding moment.
-        latest_source_timestamp = initial_source_timestamp(
-            sorted_scenes
-        )
-
         for scene_index, scene in enumerate(sorted_scenes, start=1):
-
             media_task_progress(
                 task_id,
                 task_type,
@@ -4725,43 +4820,57 @@ def render_creative(
                 f"scene-{scene.order}.mp4"
             )
 
-            if scene.type == "PLAY_SOURCE":
+            scene_source_reference: Optional[str] = None
+            scene_source_file: Optional[Path] = None
+            scene_source_dialogue_cues: List[TranscriptCue] = []
+            scene_aligned_source_dialogue_words: Optional[
+                List[SourceDialogueWord]
+            ] = None
 
-                if source_file is None:
+            if scene_requires_video_source(scene):
+                (
+                    scene_source_reference,
+                    scene_source_file,
+                    scene_source_dialogue_cues,
+                    scene_aligned_source_dialogue_words,
+                ) = source_context_for_scene(scene)
+
+            if scene.type == "PLAY_SOURCE":
+                if scene_source_file is None:
                     raise HTTPException(
                         status_code=400,
                         detail="PLAY_SOURCE requires source video"
                     )
 
                 render_play_source_scene(
-                    source_file,
+                    scene_source_file,
                     scene,
                     scene_output,
                     work_dir,
                     request.videoFramingPolicy,
                     request.outputFrameRate,
-                    source_dialogue_cues,
-                    aligned_source_dialogue_words,
+                    scene_source_dialogue_cues,
+                    scene_aligned_source_dialogue_words,
                     request.videoShotEdits,
                 )
 
-                latest_source_timestamp = (
-                    scene.sourceEndTimeSeconds
-                    if scene.sourceEndTimeSeconds
-                    is not None
-                    else latest_source_timestamp
-                )
+                if (
+                    scene_source_reference is not None
+                    and scene.sourceEndTimeSeconds is not None
+                ):
+                    latest_source_timestamp_by_source[
+                        scene_source_reference
+                    ] = scene.sourceEndTimeSeconds
 
             elif scene.type == "FREEZE_FRAME":
-
-                if source_file is None:
+                if scene_source_file is None:
                     raise HTTPException(
                         status_code=400,
                         detail="FREEZE_FRAME requires source video"
                     )
 
                 render_freeze_scene(
-                    source_file,
+                    scene_source_file,
                     scene,
                     scene_output,
                     work_dir,
@@ -4769,23 +4878,40 @@ def render_creative(
                     request.outputFrameRate
                 )
 
-                latest_source_timestamp = (
-                    scene.freezeTimeSeconds
-                    if scene.freezeTimeSeconds
-                    is not None
-                    else latest_source_timestamp
-                )
+                if (
+                    scene_source_reference is not None
+                    and scene.freezeTimeSeconds is not None
+                ):
+                    latest_source_timestamp_by_source[
+                        scene_source_reference
+                    ] = scene.freezeTimeSeconds
 
             elif scene.type == "NARRATION":
+                if (
+                    scene.visual is not None
+                    and scene.visual.type == "IMAGE"
+                ):
+                    narration_source_reference = None
+                    narration_source_file = None
+                else:
+                    (
+                        narration_source_reference,
+                        narration_source_file,
+                        _,
+                        _,
+                    ) = source_context_for_scene(scene)
 
                 narration_background_timestamp = (
                     scene.freezeTimeSeconds
                     if scene.freezeTimeSeconds is not None
-                    else latest_source_timestamp
+                    else latest_source_timestamp_by_source.get(
+                        narration_source_reference or "",
+                        0.0,
+                    )
                 )
 
                 render_narration_scene(
-                    source_file,
+                    narration_source_file,
                     scene,
                     scene_output,
                     narration_background_timestamp,
@@ -4797,15 +4923,14 @@ def render_creative(
                 )
 
             elif scene.type == "NARRATION_OVER_SOURCE":
-
-                if source_file is None:
+                if scene_source_file is None:
                     raise HTTPException(
                         status_code=400,
                         detail="NARRATION_OVER_SOURCE requires source video"
                     )
 
                 render_narration_over_source_scene(
-                    source_file,
+                    scene_source_file,
                     scene,
                     scene_output,
                     work_dir,
@@ -4814,28 +4939,53 @@ def render_creative(
                     request.narrationPlaybackRate
                 )
 
-                latest_source_timestamp = (
-                    scene.sourceEndTimeSeconds
-                    if scene.sourceEndTimeSeconds is not None
-                    else latest_source_timestamp
-                )
+                if (
+                    scene_source_reference is not None
+                    and scene.sourceEndTimeSeconds is not None
+                ):
+                    latest_source_timestamp_by_source[
+                        scene_source_reference
+                    ] = scene.sourceEndTimeSeconds
 
             elif scene.type == "END":
+                end_source_reference = scene_video_source_reference(
+                    scene,
+                    request.sourceUrl,
+                )
+                end_source_file = source_files.get(
+                    end_source_reference or ""
+                )
+                if (
+                    end_source_file is None
+                    and end_source_reference is not None
+                    and not (
+                        scene.visual is not None
+                        and scene.visual.type == "IMAGE"
+                    )
+                ):
+                    (
+                        _,
+                        end_source_file,
+                        _,
+                        _,
+                    ) = source_context_for_scene(scene)
 
                 render_end_scene(
                     scene,
                     scene_output,
                     work_dir,
                     request.imageFramingPolicy,
-                    source_file,
-                    latest_source_timestamp,
+                    end_source_file,
+                    latest_source_timestamp_by_source.get(
+                        end_source_reference or "",
+                        0.0,
+                    ),
                     request.videoFramingPolicy,
                     request.outputFrameRate,
                     request.narrationPlaybackRate
                 )
 
             if not scene_output.exists():
-
                 raise HTTPException(
                     status_code=500,
                     detail=(
@@ -4844,9 +4994,7 @@ def render_creative(
                     )
                 )
 
-            rendered_scene_paths.append(
-                scene_output
-            )
+            rendered_scene_paths.append(scene_output)
             media_task_progress(
                 task_id,
                 task_type,
@@ -4858,7 +5006,6 @@ def render_creative(
             )
 
         if not rendered_scene_paths:
-
             raise HTTPException(
                 status_code=400,
                 detail="No creative scenes were rendered"
@@ -4873,9 +5020,7 @@ def render_creative(
             "w",
             encoding="utf-8"
         ) as file:
-
             for scene_path in rendered_scene_paths:
-
                 file.write(
                     f"file '{scene_path.as_posix()}'\n"
                 )
@@ -4926,7 +5071,6 @@ def render_creative(
         )
         raise
     finally:
-
         # Kokoro is cached during this render so multiple narration scenes do
         # not reload the model. Once the video job is over, drop those cached
         # model references before the next request starts WhisperX processing.
