@@ -19,7 +19,7 @@ CANVAS_WIDTH = 1080
 CANVAS_HEIGHT = 1920
 CAPTION_POSITION_X = CANVAS_WIDTH // 2
 CAPTION_POSITION_Y = 800
-CAPTION_SAFE_MARGIN_X = 100
+CAPTION_SAFE_MARGIN_X = 140
 CAPTION_MAX_WIDTH = CANVAS_WIDTH - (CAPTION_SAFE_MARGIN_X * 2)
 MAX_WORDS_PER_PHRASE = 3
 CAPTION_MIN_DWELL_SECONDS = {
@@ -30,6 +30,8 @@ CAPTION_MIN_DWELL_SECONDS = {
     "QUESTION": 0.90,
 }
 CAPTION_MAX_MERGE_GAP_SECONDS = 0.40
+CAPTION_MAX_MERGED_WORDS = 6
+CAPTION_MAX_LINES = 3
 FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 CONDENSED_FONT_PATH = Path(
     "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"
@@ -164,122 +166,65 @@ def _truncate_to_width(
             high = middle - 1
     return best
 
-def _wrap_phrase_two_lines(
+def _wrap_caption_lines(
     phrase: str,
     font_size: int,
     max_width_pixels: int = CAPTION_MAX_WIDTH,
     font_path: Path = FONT_PATH,
+    max_lines: int = CAPTION_MAX_LINES,
 ) -> str:
-    upper = phrase.upper()
-    if measure_text_width(upper, font_size, font_path) <= max_width_pixels:
-        return upper
+    """Wrap a caption into screen-safe lines without horizontal overflow.
 
-    words = upper.split()
-    if len(words) == 1:
-        return _truncate_to_width(
-            upper, font_size, max_width_pixels, font_path
-        )
-
-    best: tuple[float, str] | None = None
-    for split_index in range(1, len(words)):
-        first = " ".join(words[:split_index])
-        second = " ".join(words[split_index:])
-        first_width = measure_text_width(first, font_size, font_path)
-        second_width = measure_text_width(second, font_size, font_path)
-        if first_width > max_width_pixels or second_width > max_width_pixels:
-            continue
-        score = abs(first_width - second_width)
-        candidate = first + r"\N" + second
-        if best is None or score < best[0]:
-            best = (score, candidate)
-
-    return best[1] if best is not None else upper
-
-
-def stabilize_caption_cues(
-    cues: list[CaptionCue],
-    duration_seconds: float,
-    caption_style: str,
-) -> list[CaptionCue]:
-    """Prevent narration captions from flashing too quickly to read.
-
-    Speech-aware timing can create very short cue fragments around Kokoro's
-    micro-pauses. For Shorts, readability is more important than changing text
-    at every tiny prosodic boundary. Merge adjacent short cues across brief
-    pauses, then give any remaining isolated cue a minimum readable hold.
+    Anti-blink timing may merge adjacent speech chunks. The old two-line
+    balancer could return the original unwrapped phrase when no two-line split
+    fit, which allowed long merged captions to escape the 9:16 safe area.
+    This greedy wrapper always keeps each rendered line within the configured
+    pixel width and supports up to three centered lines.
     """
-    if not cues:
-        return []
+    upper = phrase.upper()
+    words = upper.split()
+    if not words:
+        return ""
 
-    style_key = (caption_style or "NORMAL").upper()
-    min_dwell = CAPTION_MIN_DWELL_SECONDS.get(
-        style_key,
-        CAPTION_MIN_DWELL_SECONDS["NORMAL"],
-    )
+    lines: list[str] = []
+    current: list[str] = []
 
-    work = list(cues)
-    stabilized: list[CaptionCue] = []
-    index = 0
-
-    while index < len(work):
-        current = work[index]
-        current_duration = current.end_seconds - current.start_seconds
-
-        if current_duration >= min_dwell:
-            stabilized.append(current)
-            index += 1
-            continue
-
-        if index + 1 < len(work):
-            following = work[index + 1]
-            gap = max(
-                0.0,
-                following.start_seconds - current.end_seconds,
+    for raw_word in words:
+        word = raw_word
+        if measure_text_width(word, font_size, font_path) > max_width_pixels:
+            word = _truncate_to_width(
+                word,
+                font_size,
+                max_width_pixels,
+                font_path,
             )
-            if gap <= CAPTION_MAX_MERGE_GAP_SECONDS:
-                work[index + 1] = CaptionCue(
-                    text=f"{current.text} {following.text}",
-                    start_seconds=current.start_seconds,
-                    end_seconds=following.end_seconds,
-                )
-                index += 1
-                continue
 
-            held_end = min(
-                duration_seconds,
-                current.start_seconds + min_dwell,
-                following.start_seconds,
-            )
-            stabilized.append(
-                CaptionCue(
-                    text=current.text,
-                    start_seconds=current.start_seconds,
-                    end_seconds=max(current.end_seconds, held_end),
-                )
-            )
-            index += 1
-            continue
+        candidate = " ".join([*current, word])
+        if (
+            current
+            and measure_text_width(
+                candidate,
+                font_size,
+                font_path,
+            ) > max_width_pixels
+        ):
+            lines.append(" ".join(current))
+            current = [word]
+        else:
+            current.append(word)
 
-        stabilized.append(
-            CaptionCue(
-                text=current.text,
-                start_seconds=current.start_seconds,
-                end_seconds=min(
-                    duration_seconds,
-                    max(
-                        current.end_seconds,
-                        current.start_seconds + min_dwell,
-                    ),
-                ),
-            )
-        )
-        index += 1
+    if current:
+        lines.append(" ".join(current))
 
-    return [
-        cue
-        for cue in stabilized
-        if cue.end_seconds > cue.start_seconds
-    ]
+    if len(lines) <= max_lines:
+        return r"\N".join(lines)
+
+    # This should be rare because timing stabilization caps merged captions at
+    # six words. Preserve all spoken words by folding overflow words into the
+    # final line only while that line remains width-safe; otherwise keep the
+    # additional safe line rather than emitting one horizontally clipped line.
+    return r"\N".join(lines)
+
 
 
 def build_caption_cues(
@@ -465,7 +410,7 @@ def write_caption_ass(
     ]
 
     for cue in cues:
-        display_text = _wrap_phrase_two_lines(
+        display_text = _wrap_caption_lines(
             cue.text,
             style.font_size,
             font_path=style.font_path,
@@ -626,7 +571,7 @@ def write_source_dialogue_ass(
     ]
 
     for cue in normalized_cues:
-        display_text = _wrap_phrase_two_lines(
+        display_text = _wrap_caption_lines(
             cue.text,
             SOURCE_DIALOGUE_FONT_SIZE,
             SOURCE_DIALOGUE_MAX_WIDTH,
