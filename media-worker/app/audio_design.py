@@ -130,11 +130,11 @@ def generate_sfx(
         mono = _tone(1050.0, 0.075, sample_rate, 0.30, decay=28.0)
 
     elif effect == "BASS_HIT":
-        mono = (
-            _tone(58.0, 0.48, sample_rate, 0.55, decay=8.0)
-            + _tone(116.0, 0.25, sample_rate, 0.16, decay=11.0).tolist()
-        )
-        mono = np.asarray(mono, dtype=np.float32)
+        low = _tone(58.0, 0.48, sample_rate, 0.55, decay=8.0)
+        harmonic = _tone(116.0, 0.25, sample_rate, 0.16, decay=11.0)
+        mono = np.zeros(max(len(low), len(harmonic)), dtype=np.float32)
+        mono[: len(low)] += low
+        mono[: len(harmonic)] += harmonic
 
     elif effect == "EQUIP_STING":
         a = _tone(520.0, 0.11, sample_rate, 0.20, decay=12.0)
