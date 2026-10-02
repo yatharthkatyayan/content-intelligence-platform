@@ -23,6 +23,9 @@ CAPTION_SAFE_MARGIN_X = 100
 CAPTION_MAX_WIDTH = CANVAS_WIDTH - (CAPTION_SAFE_MARGIN_X * 2)
 MAX_WORDS_PER_PHRASE = 3
 FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+CONDENSED_FONT_PATH = Path(
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"
+)
 
 
 @dataclass(frozen=True)
@@ -34,6 +37,8 @@ class CaptionCue:
 
 @dataclass(frozen=True)
 class CaptionStyle:
+    font_name: str
+    font_path: Path
     font_size: int
     primary_colour: str
     outline_size: int
@@ -41,9 +46,21 @@ class CaptionStyle:
 
 
 _CAPTION_STYLES = {
-    "NORMAL": CaptionStyle(72, "&H00FFFFFF", 5, 1),
-    "EMPHASIS": CaptionStyle(78, "&H0000FFFF", 6, 1),
-    "QUESTION": CaptionStyle(76, "&H0000FFFF", 6, 1),
+    "NORMAL": CaptionStyle(
+        "DejaVu Sans", FONT_PATH, 72, "&H00FFFFFF", 5, 1
+    ),
+    "EMPHASIS": CaptionStyle(
+        "DejaVu Sans", FONT_PATH, 78, "&H0000FFFF", 6, 1
+    ),
+    "IMPACT": CaptionStyle(
+        "DejaVu Sans Condensed", CONDENSED_FONT_PATH, 88, "&H0000A5FF", 7, 1
+    ),
+    "RECEIPT": CaptionStyle(
+        "DejaVu Sans Condensed", CONDENSED_FONT_PATH, 80, "&H00FFFF00", 6, 1
+    ),
+    "QUESTION": CaptionStyle(
+        "DejaVu Sans Condensed", CONDENSED_FONT_PATH, 82, "&H0000FFFF", 6, 1
+    ),
 }
 
 
@@ -51,15 +68,23 @@ def normalize_caption_text(text: str) -> str:
     return re.sub(r"\s+", " ", text or "").strip()
 
 
-@lru_cache(maxsize=16)
-def _font_for_size(font_size: int) -> ImageFont.FreeTypeFont:
-    if not FONT_PATH.exists():
-        raise RuntimeError(f"Caption font not found: {FONT_PATH}")
-    return ImageFont.truetype(str(FONT_PATH), font_size)
+@lru_cache(maxsize=32)
+def _font_for_size(
+    font_size: int,
+    font_path: str = str(FONT_PATH),
+) -> ImageFont.FreeTypeFont:
+    resolved_font_path = Path(font_path)
+    if not resolved_font_path.exists():
+        raise RuntimeError(f"Caption font not found: {resolved_font_path}")
+    return ImageFont.truetype(str(resolved_font_path), font_size)
 
 
-def measure_text_width(text: str, font_size: int) -> int:
-    font = _font_for_size(font_size)
+def measure_text_width(
+    text: str,
+    font_size: int,
+    font_path: Path = FONT_PATH,
+) -> int:
+    font = _font_for_size(font_size, str(font_path))
     left, _, right, _ = font.getbbox(text)
     return max(0, right - left)
 
@@ -69,6 +94,7 @@ def split_caption_phrases(
     max_words: int = MAX_WORDS_PER_PHRASE,
     max_width_pixels: int = CAPTION_MAX_WIDTH,
     font_size: int = _CAPTION_STYLES["NORMAL"].font_size,
+    font_path: Path = FONT_PATH,
 ) -> list[str]:
     """Split narration into deterministic, screen-safe phrase chunks."""
     normalized = normalize_caption_text(text)
@@ -84,7 +110,7 @@ def split_caption_phrases(
         candidate = " ".join(candidate_words)
         exceeds_word_limit = len(candidate_words) > max_words
         exceeds_width = bool(current) and measure_text_width(
-            candidate.upper(), font_size
+            candidate.upper(), font_size, font_path
         ) > max_width_pixels
 
         if exceeds_word_limit or exceeds_width:
@@ -108,12 +134,13 @@ def _truncate_to_width(
     text: str,
     font_size: int,
     max_width_pixels: int,
+    font_path: Path = FONT_PATH,
 ) -> str:
     """Keep pathological single-token ASR captions inside the safe area.
 
     This is display-only truncation. It does not alter WhisperX transcript data.
     """
-    if measure_text_width(text, font_size) <= max_width_pixels:
+    if measure_text_width(text, font_size, font_path) <= max_width_pixels:
         return text
 
     ellipsis = "…"
@@ -122,7 +149,7 @@ def _truncate_to_width(
     while low <= high:
         middle = (low + high) // 2
         candidate = text[:middle].rstrip("-") + ellipsis
-        if measure_text_width(candidate, font_size) <= max_width_pixels:
+        if measure_text_width(candidate, font_size, font_path) <= max_width_pixels:
             best = candidate
             low = middle + 1
         else:
@@ -133,21 +160,24 @@ def _wrap_phrase_two_lines(
     phrase: str,
     font_size: int,
     max_width_pixels: int = CAPTION_MAX_WIDTH,
+    font_path: Path = FONT_PATH,
 ) -> str:
     upper = phrase.upper()
-    if measure_text_width(upper, font_size) <= max_width_pixels:
+    if measure_text_width(upper, font_size, font_path) <= max_width_pixels:
         return upper
 
     words = upper.split()
     if len(words) == 1:
-        return _truncate_to_width(upper, font_size, max_width_pixels)
+        return _truncate_to_width(
+            upper, font_size, max_width_pixels, font_path
+        )
 
     best: tuple[float, str] | None = None
     for split_index in range(1, len(words)):
         first = " ".join(words[:split_index])
         second = " ".join(words[split_index:])
-        first_width = measure_text_width(first, font_size)
-        second_width = measure_text_width(second, font_size)
+        first_width = measure_text_width(first, font_size, font_path)
+        second_width = measure_text_width(second, font_size, font_path)
         if first_width > max_width_pixels or second_width > max_width_pixels:
             continue
         score = abs(first_width - second_width)
@@ -180,6 +210,7 @@ def build_caption_cues(
     phrases = split_caption_phrases(
         normalized,
         font_size=style.font_size,
+        font_path=style.font_path,
     )
     if not phrases:
         return []
@@ -320,7 +351,7 @@ def write_caption_ass(
             "Alignment, MarginL, MarginR, MarginV, Encoding"
         ),
         (
-            "Style: Primary,DejaVu Sans,"
+            f"Style: Primary,{style.font_name},"
             f"{style.font_size},{style.primary_colour},"
             "&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,"
             f"{style.outline_size},{style.shadow_size},5,"
@@ -332,7 +363,11 @@ def write_caption_ass(
     ]
 
     for cue in cues:
-        display_text = _wrap_phrase_two_lines(cue.text, style.font_size)
+        display_text = _wrap_phrase_two_lines(
+            cue.text,
+            style.font_size,
+            font_path=style.font_path,
+        )
         display_text = _escape_ass_text(display_text, preserve_line_break=True)
         positioned_text = (
             "{\\an5"
