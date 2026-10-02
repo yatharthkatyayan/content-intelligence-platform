@@ -489,41 +489,19 @@ def build_speech_aware_caption_cues(
     return cues
 
 
-def write_caption_ass(
-    caption_text: str,
-    duration_seconds: float,
+def write_caption_ass_cues(
+    cues: list[CaptionCue],
     caption_style: str,
-    phrase_timing: bool,
     output_path: Path,
-    timing_audio_path: Path | None = None,
 ) -> list[CaptionCue]:
-    style = _CAPTION_STYLES.get(
-        (caption_style or "NORMAL").upper(), _CAPTION_STYLES["NORMAL"]
-    )
-    if phrase_timing and timing_audio_path is not None:
-        cues = build_speech_aware_caption_cues(
-            caption_text,
-            duration_seconds,
-            caption_style,
-            timing_audio_path,
-        )
-    else:
-        cues = build_caption_cues(
-            caption_text,
-            duration_seconds,
-            phrase_timing,
-            caption_style,
-        )
+    """Write already-timed narration cues without re-inferring timing."""
     if not cues:
-        raise ValueError("Caption text produced no caption cues")
+        raise ValueError("Caption cues cannot be empty")
 
-    if phrase_timing:
-        cues = stabilize_caption_cues(
-            cues,
-            duration_seconds,
-            caption_style,
-        )
-
+    style = _CAPTION_STYLES.get(
+        (caption_style or "NORMAL").upper(),
+        _CAPTION_STYLES["NORMAL"],
+    )
     render_font_size = _resolved_caption_font_size(
         cues,
         caption_style,
@@ -565,7 +543,10 @@ def write_caption_ass(
             font_path=style.font_path,
             max_lines=CAPTION_MAX_LINES,
         )
-        display_text = _escape_ass_text(display_text, preserve_line_break=True)
+        display_text = _escape_ass_text(
+            display_text,
+            preserve_line_break=True,
+        )
         positioned_text = (
             "{\\an5"
             f"\\pos({CAPTION_POSITION_X},{CAPTION_POSITION_Y})"
@@ -580,8 +561,52 @@ def write_caption_ass(
             f"{positioned_text}"
         )
 
-    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    output_path.write_text(
+        "\n".join(lines) + "\n",
+        encoding="utf-8",
+    )
     return cues
+
+
+def write_caption_ass(
+    caption_text: str,
+    duration_seconds: float,
+    caption_style: str,
+    phrase_timing: bool,
+    output_path: Path,
+    timing_audio_path: Path | None = None,
+) -> list[CaptionCue]:
+    if phrase_timing and timing_audio_path is not None:
+        cues = build_speech_aware_caption_cues(
+            caption_text,
+            duration_seconds,
+            caption_style,
+            timing_audio_path,
+        )
+    else:
+        cues = build_caption_cues(
+            caption_text,
+            duration_seconds,
+            phrase_timing,
+            caption_style,
+        )
+
+    if not cues:
+        raise ValueError("Caption text produced no caption cues")
+
+    if phrase_timing:
+        cues = stabilize_caption_cues(
+            cues,
+            duration_seconds,
+            caption_style,
+        )
+
+    return write_caption_ass_cues(
+        cues,
+        caption_style,
+        output_path,
+    )
+
 
 
 def escape_ffmpeg_filter_path(path: Path) -> str:
