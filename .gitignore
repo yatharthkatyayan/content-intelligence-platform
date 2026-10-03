@@ -43,3 +43,5 @@ src/main/resources/youtube/client_secret.json
 
 # YouTube OAuth tokens
 youtube-tokens/
+# Durable local cloud preprocessing artifacts
+/cloud-artifacts/
