@@ -1,0 +1,46 @@
+services:
+  media-worker-gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+
+    container_name: content-platform-media-worker-gpu
+    restart: unless-stopped
+
+    ports:
+      - "8090:8090"
+
+    gpus: all
+
+    environment:
+      MEDIA_ROOT: /app/generated
+      LOCAL_MEDIA_ROOT: /app/local-media
+      ANALYSIS_PROXY_ROOT: /app/analysis-proxy
+
+      HF_HOME: /workspace/model-cache/huggingface
+      TORCH_HOME: /workspace/model-cache/torch
+      WHISPERX_MODEL_DIR: /workspace/model-cache/whisperx
+
+      WHISPERX_MODEL: ${WHISPERX_MODEL:-large-v3}
+      WHISPERX_LANGUAGE: ${WHISPERX_LANGUAGE:-en}
+      WHISPERX_DEVICE: cuda
+      WHISPERX_COMPUTE_TYPE: ${WHISPERX_COMPUTE_TYPE:-float16}
+      WHISPERX_BATCH_SIZE: ${WHISPERX_BATCH_SIZE:-8}
+      WHISPERX_VAD_METHOD: ${WHISPERX_VAD_METHOD:-silero}
+      WHISPERX_CONFIG_VERSION: ${WHISPERX_CONFIG_VERSION:-gpu-large-v3-v1}
+      WHISPERX_SUBPROCESS_TIMEOUT_SECONDS: ${WHISPERX_SUBPROCESS_TIMEOUT_SECONDS:-10800}
+
+      ANALYSIS_PROXY_HEIGHT: ${ANALYSIS_PROXY_HEIGHT:-480}
+      ANALYSIS_PROXY_VIDEO_BITRATE: ${ANALYSIS_PROXY_VIDEO_BITRATE:-650k}
+      ANALYSIS_PROXY_MAXRATE: ${ANALYSIS_PROXY_MAXRATE:-850k}
+      ANALYSIS_PROXY_BUFSIZE: ${ANALYSIS_PROXY_BUFSIZE:-1700k}
+      ANALYSIS_PROXY_AUDIO_BITRATE: ${ANALYSIS_PROXY_AUDIO_BITRATE:-96k}
+      ANALYSIS_PROXY_PRESET: ${ANALYSIS_PROXY_PRESET:-veryfast}
+      ANALYSIS_PROXY_VERSION: ${ANALYSIS_PROXY_VERSION:-v1}
+
+    volumes:
+      - /workspace/model-cache:/workspace/model-cache
+      - /workspace/benchmarks:/workspace/benchmarks
+      - /workspace/local-media:/app/local-media:ro
+      - /workspace/analysis-proxy:/app/analysis-proxy
+      - /workspace/generated:/app/generated
