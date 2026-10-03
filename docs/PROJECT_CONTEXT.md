@@ -9,6 +9,7 @@ For detailed operating rules also read:
 
 - `AGENTS.md`
 - `docs/PROJECT_CONTINUITY.md`
+- `docs/FUTURE_SCOPE.md`
 - `docs/CURRENT_ANIME_SHORTS_STATE.md`
 - `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
 - `docs/ENGAGEMENT_BAIT_BASELINE.md`
@@ -153,6 +154,20 @@ If the listener is stopped, ask the user to start it.
 When the work session is finished, ChatGPT should request
 `control-agent.listener-stop` so the PowerShell listener exits.
 
+## Current media-review access
+
+For now:
+
+- analysis proxies should be inspected through local Content Platform
+  review/control tooling;
+- the user will upload the finished rendered Short into the active ChatGPT chat
+  for full final visual/audio review;
+- no external object-storage provider is configured;
+- do not block current creative work on a remote full-video bridge.
+
+Future review-access improvements are tracked in
+`docs/FUTURE_SCOPE.md`.
+
 ## Continuity requirement
 
 Every meaningful project decision, code change, validation result, learned
@@ -167,14 +182,9 @@ See `docs/PROJECT_CONTINUITY.md`.
 
 ## Current immediate discussion
 
-The next design topic is how ChatGPT should directly and reliably access:
+The next design topic is the local analysis-proxy review path. Finished Shorts
+will be uploaded by the user into ChatGPT for full review for now.
 
-- full analysis-proxy videos;
-- rendered Shorts;
-- representative frames / exact time ranges;
-- enough local media context to perform creative direction and final visual
-  review without requiring manual file uploads for every iteration.
-
-No implementation choice for that access path is locked yet. The next step is
-to evaluate the existing control-agent/media-worker capabilities and choose the
-cleanest secure mechanism.
+Accepted future work also includes task-completion notifications, a unified
+persistent renderer queue, richer review bundles, and the quality-gated GPU
+render experiment. See `docs/FUTURE_SCOPE.md`.
