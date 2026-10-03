@@ -229,7 +229,7 @@ public class MediaProcessingJobService {
             job.setNextAttemptAt(null);
             job.setWorkerId(null);
             job.setErrorMessage(errorMessage);
-            saveAndNotify(job, previousStatus, false);
+            mediaProcessingJobRepository.save(job);
 
             return new MediaProcessingFailureResult(
                     false,
@@ -246,7 +246,7 @@ public class MediaProcessingJobService {
             job.setWorkerId(null);
             job.setCompletedAt(Instant.now());
             job.setErrorMessage(errorMessage);
-            mediaProcessingJobRepository.save(job);
+            saveAndNotify(job, previousStatus, false);
 
             return new MediaProcessingFailureResult(
                     false,
