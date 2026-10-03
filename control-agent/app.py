@@ -606,27 +606,56 @@ def close_issue(issue_number: int) -> None:
     )
 
 
-def format_result_comment(
+def format_result_comments(
     heading: str,
     payload: Any,
-) -> str:
+) -> list[str]:
     rendered = json.dumps(
         payload,
         ensure_ascii=False,
         indent=2,
     )
-    if len(rendered) > 60000:
-        rendered = (
-            rendered[:59000]
-            + "\n... result truncated by control agent ..."
+    max_chunk_chars = 50000
+    chunks = [
+        rendered[index : index + max_chunk_chars]
+        for index in range(
+            0,
+            len(rendered),
+            max_chunk_chars,
         )
+    ] or [""]
+
     fence = chr(96) * 3
-    return (
-        f"### {heading}\n\n"
-        f"{fence}json\n"
-        f"{rendered}\n"
-        f"{fence}"
-    )
+    total = len(chunks)
+    comments = []
+    for index, chunk in enumerate(chunks, start=1):
+        part = (
+            f" part {index}/{total}"
+            if total > 1
+            else ""
+        )
+        comments.append(
+            f"### {heading}{part}\n\n"
+            f"{fence}json\n"
+            f"{chunk}\n"
+            f"{fence}"
+        )
+    return comments
+
+
+def post_result_comments(
+    issue_number: int,
+    heading: str,
+    payload: Any,
+) -> None:
+    for comment in format_result_comments(
+        heading,
+        payload,
+    ):
+        post_issue_comment(
+            issue_number,
+            comment,
+        )
 
 
 def execute_issue(
@@ -691,12 +720,10 @@ def execute_issue(
                             "replay this mutating command automatically."
                         ),
                     }
-                    post_issue_comment(
+                    post_result_comments(
                         issue_number,
-                        format_result_comment(
-                            "CONTENT CONTROL NOT REPLAYED",
-                            uncertain,
-                        ),
+                        "CONTENT CONTROL NOT REPLAYED",
+                        uncertain,
                     )
                     close_issue(issue_number)
                     return
@@ -744,12 +771,10 @@ def execute_issue(
                 result,
             )
 
-        post_issue_comment(
+        post_result_comments(
             issue_number,
-            format_result_comment(
-                "CONTENT CONTROL RESULT",
-                result,
-            ),
+            "CONTENT CONTROL RESULT",
+            result,
         )
         close_issue(issue_number)
         log(
@@ -763,12 +788,10 @@ def execute_issue(
             "error": str(exception),
         }
         try:
-            post_issue_comment(
+            post_result_comments(
                 issue_number,
-                format_result_comment(
-                    "CONTENT CONTROL FAILED",
-                    error_payload,
-                ),
+                "CONTENT CONTROL FAILED",
+                error_payload,
             )
             close_issue(issue_number)
         except Exception:
