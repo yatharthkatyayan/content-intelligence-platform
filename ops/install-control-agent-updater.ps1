@@ -51,7 +51,7 @@ $config | ConvertTo-Json | Set-Content -LiteralPath $configPath -Encoding UTF8
 
 $identity = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 $actionArguments = (
-    "-NoProfile -ExecutionPolicy Bypass -File " +
+    "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File " +
     "`"" + $bootstrapTarget + "`" " +
     "-ConfigPath " +
     "`"" + $configPath + "`""
@@ -83,7 +83,7 @@ Register-ScheduledTask `
     -Trigger @($logonTrigger, $repeatTrigger) `
     -Principal $principal `
     -Settings $settings `
-    -Description "Keeps the Content Platform control agent synced to the configured GitHub branch." `
+    -Description "Checks for an explicit Content Platform update request; Git fetch/build runs only when requested." `
     -Force | Out-Null
 
 Start-ScheduledTask -TaskName $TaskName
@@ -91,4 +91,5 @@ Start-ScheduledTask -TaskName $TaskName
 Write-Host "Installed scheduled task: $TaskName"
 Write-Host "Branch: $branch"
 Write-Host "Deployment clone/logs: $installRoot"
-Write-Host "Updater will run at logon and every $IntervalMinutes minute(s)."
+Write-Host "Hidden request watcher will run at logon and every $IntervalMinutes minute(s)."
+Write-Host "It performs no Git fetch/build unless an explicit update request exists."
