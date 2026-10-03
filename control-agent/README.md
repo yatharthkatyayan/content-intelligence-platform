@@ -34,6 +34,7 @@ the agent will not replay it automatically.
 
 - gridshare.account
 - gridshare.instances
+- gridshare.gpus
 - gridshare.instance.status
 - gridshare.instance.launch
 - gridshare.instance.stop
@@ -174,3 +175,7 @@ Example constrained launch:
     }
 
 Do not put GRIDSHARE_API_KEY or any other secret in a GitHub control issue.
+
+
+Live GPU inventory uses GridShare's SDK-backed marketplace endpoint:
+GET /nodes/marketplace with available_only=true and optional min_vram_gb/city.
