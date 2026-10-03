@@ -213,6 +213,7 @@ def gridshare_request(
     method: str,
     path: str,
     body: Any | None = None,
+    query: dict[str, Any] | None = None,
 ) -> Any:
     if not GRIDSHARE_API_KEY:
         raise RuntimeError(
@@ -231,8 +232,18 @@ def gridshare_request(
         ).encode("utf-8")
         headers["Content-Type"] = "application/json"
 
+    url = f"{GRIDSHARE_API_BASE}{path}"
+    if query:
+        url += "?" + urlencode(
+            {
+                key: value
+                for key, value in query.items()
+                if value is not None
+            }
+        )
+
     request = Request(
-        f"{GRIDSHARE_API_BASE}{path}",
+        url,
         data=data,
         headers=headers,
         method=method,
@@ -355,6 +366,40 @@ def execute_gridshare_action(
         return gridshare_request(
             "GET",
             "/v1/instances/",
+        )
+
+    if action == "gridshare.gpus":
+        min_vram_gb = args.get("minVramGb")
+        city = args.get("city")
+        available_only = bool(
+            args.get("availableOnly", True)
+        )
+
+        query: dict[str, Any] = {
+            "available_only": (
+                "true"
+                if available_only
+                else None
+            ),
+        }
+        if min_vram_gb is not None:
+            parsed_vram = float(min_vram_gb)
+            if parsed_vram < 0:
+                raise ValueError(
+                    "minVramGb must be non-negative"
+                )
+            if parsed_vram > 0:
+                query["min_vram_gb"] = parsed_vram
+
+        if city is not None:
+            city_text = str(city).strip()
+            if city_text:
+                query["city"] = city_text
+
+        return gridshare_request(
+            "GET",
+            "/nodes/marketplace",
+            query=query,
         )
 
     if action == "gridshare.instance.status":
