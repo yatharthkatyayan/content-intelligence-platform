@@ -1088,12 +1088,10 @@ def execute_issue(
                     prior_status == "COMPLETED"
                     and prior_result is not None
                 ):
-                    post_issue_comment(
+                    post_result_comments(
                         issue_number,
-                        format_result_comment(
-                            "CONTENT CONTROL CACHED RESULT",
-                            prior_result,
-                        ),
+                        "CONTENT CONTROL CACHED RESULT",
+                        prior_result,
                     )
                     close_issue(issue_number)
                     return
