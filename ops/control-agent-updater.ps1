@@ -16,13 +16,14 @@ $deployRepo = [System.IO.Path]::GetFullPath($DeployRepoPath)
 $stateRoot = Join-Path $env:LOCALAPPDATA "ContentPlatform\Updater"
 $logRoot = Join-Path $stateRoot "logs"
 $logFile = Join-Path $logRoot "updater.log"
-$deployedShaFile = Join-Path $stateRoot "deployed-control-agent.sha"
+$deployedShaFile = Join-Path $stateRoot "deployed-platform-stack.sha"
 $envFile = Join-Path $mainRepo ".env"
 
 New-Item -ItemType Directory -Force -Path $stateRoot, $logRoot | Out-Null
 
 function Write-UpdaterLog {
     param([string]$Message)
+
     $line = "{0:u} {1}" -f (Get-Date), $Message
     Add-Content -LiteralPath $logFile -Value $line -Encoding UTF8
 }
@@ -54,12 +55,16 @@ function Get-DotEnvValue {
 
     foreach ($line in Get-Content -LiteralPath $Path) {
         $trimmed = $line.Trim()
-        if (-not $trimmed -or $trimmed.StartsWith("#")) { continue }
+        if (-not $trimmed -or $trimmed.StartsWith("#")) {
+            continue
+        }
+
         $prefix = "$Key="
         if ($trimmed.StartsWith($prefix, [System.StringComparison]::Ordinal)) {
             return $trimmed.Substring($prefix.Length).Trim().Trim([char]34).Trim([char]39)
         }
     }
+
     return $null
 }
 
@@ -75,33 +80,140 @@ function Resolve-HostPath {
     }
 
     $expanded = [Environment]::ExpandEnvironmentVariables($candidate)
+
     if ([System.IO.Path]::IsPathRooted($expanded)) {
         return [System.IO.Path]::GetFullPath($expanded)
     }
+
     return [System.IO.Path]::GetFullPath((Join-Path $mainRepo $expanded))
 }
 
-function Test-ControlAgentRunning {
+function Test-ContainerRunning {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$ContainerName
+    )
+
+    $names = @(
+        & docker ps --filter "status=running" --format "{{.Names}}"
+    )
+
+    if ($LASTEXITCODE -ne 0) {
+        return $false
+    }
+
+    return $names -contains $ContainerName
+}
+
+function Test-ImageExists {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Image
+    )
+
+    $ids = @(& docker image ls --quiet $Image)
+    if ($LASTEXITCODE -ne 0) {
+        throw "docker image ls failed for $Image"
+    }
+
+    return $ids.Count -gt 0
+}
+
+function Save-RollbackImage {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$StableImage,
+
+        [Parameter(Mandatory = $true)]
+        [string]$RollbackImage,
+
+        [Parameter(Mandatory = $true)]
+        [string]$ContainerName
+    )
+
+    if (Test-ImageExists $StableImage) {
+        Invoke-Checked "docker" @("tag", $StableImage, $RollbackImage)
+        return $true
+    }
+
+    if (Test-ContainerRunning $ContainerName) {
+        $runningImageId = (& docker inspect --format "{{.Image}}" $ContainerName).Trim()
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "Unable to inspect $ContainerName"
+        }
+
+        if ($runningImageId) {
+            Invoke-Checked "docker" @("tag", $runningImageId, $RollbackImage)
+            return $true
+        }
+    }
+
+    return $false
+}
+
+function Test-SpringHealthy {
     try {
-        $state = (& docker inspect --format "{{.State.Running}}" content-platform-control-agent 2>$null).Trim()
-        return $state -eq "true"
+        $response = Invoke-RestMethod -Method Get -Uri "http://127.0.0.1:8080/actuator/health" -TimeoutSec 5
+        return ([string]$response.status).Trim().ToUpperInvariant() -eq "UP"
     }
     catch {
         return $false
     }
 }
 
-function Start-ControlAgentFromStableImage {
+function Test-PlatformStackHealthy {
+    return (
+        (Test-ContainerRunning "content-platform-postgres") -and
+        (Test-ContainerRunning "content-platform-media-worker") -and
+        (Test-ContainerRunning "content-platform-api") -and
+        (Test-ContainerRunning "content-platform-control-agent") -and
+        (Test-SpringHealthy)
+    )
+}
+
+function Wait-ForPlatformStack {
+    param(
+        [int]$TimeoutSeconds = 180
+    )
+
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+
+    do {
+        if (Test-PlatformStackHealthy) {
+            return
+        }
+
+        Start-Sleep -Seconds 3
+    }
+    while ((Get-Date) -lt $deadline)
+
+    throw "Platform stack did not become healthy within $TimeoutSeconds seconds."
+}
+
+function Start-PlatformStackFromStableImages {
+    param(
+        [switch]$ForceRecreate
+    )
+
     $animeMedia = Resolve-HostPath (Get-DotEnvValue $envFile "ANIME_MEDIA_HOST_PATH") "local-media"
+    $analysisProxy = Resolve-HostPath (Get-DotEnvValue $envFile "ANIME_ANALYSIS_PROXY_HOST_PATH") "analysis-proxy"
+    $generated = Resolve-HostPath (Get-DotEnvValue $envFile "CONTENT_PLATFORM_GENERATED_HOST_PATH") "generated"
     $artifactPath = Resolve-HostPath (Get-DotEnvValue $envFile "CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH") "cloud-artifacts"
     $workerPath = Join-Path $deployRepo "media-worker"
 
+    New-Item -ItemType Directory -Force -Path $animeMedia, $analysisProxy, $generated, $artifactPath | Out-Null
+
     $oldAnime = $env:ANIME_MEDIA_HOST_PATH
+    $oldAnalysis = $env:ANIME_ANALYSIS_PROXY_HOST_PATH
+    $oldGenerated = $env:CONTENT_PLATFORM_GENERATED_HOST_PATH
     $oldArtifacts = $env:CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH
     $oldWorker = $env:CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH
 
     try {
         $env:ANIME_MEDIA_HOST_PATH = $animeMedia
+        $env:ANIME_ANALYSIS_PROXY_HOST_PATH = $analysisProxy
+        $env:CONTENT_PLATFORM_GENERATED_HOST_PATH = $generated
         $env:CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH = $artifactPath
         $env:CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH = $workerPath
 
@@ -109,27 +221,44 @@ function Start-ControlAgentFromStableImage {
             "-p", "contentplatform",
             "-f", (Join-Path $deployRepo "docker-compose.yml")
         )
+
         if (Test-Path -LiteralPath $envFile) {
             $composeArgs += @("--env-file", $envFile)
         }
-        $composeArgs += @(
+
+        Invoke-Checked "docker" (@("compose") + $composeArgs + @(
             "up", "-d",
-            "--no-deps",
             "--no-build",
-            "--force-recreate",
+            "postgres"
+        ))
+
+        $applicationArgs = @(
+            "up", "-d",
+            "--no-build"
+        )
+
+        if ($ForceRecreate) {
+            $applicationArgs += "--force-recreate"
+        }
+
+        $applicationArgs += @(
+            "media-worker",
+            "content-api",
             "content-control-agent"
         )
 
-        Invoke-Checked "docker" (@("compose") + $composeArgs)
+        Invoke-Checked "docker" (@("compose") + $composeArgs + $applicationArgs)
     }
     finally {
         $env:ANIME_MEDIA_HOST_PATH = $oldAnime
+        $env:ANIME_ANALYSIS_PROXY_HOST_PATH = $oldAnalysis
+        $env:CONTENT_PLATFORM_GENERATED_HOST_PATH = $oldGenerated
         $env:CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH = $oldArtifacts
         $env:CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH = $oldWorker
     }
 }
 
-Write-UpdaterLog "checking control-agent updates on origin/$Branch"
+Write-UpdaterLog "checking platform updates on origin/$Branch"
 Invoke-Checked "docker" @("info")
 
 $targetSha = (& git -C $deployRepo rev-parse HEAD).Trim()
@@ -143,70 +272,119 @@ if (Test-Path -LiteralPath $deployedShaFile) {
 }
 
 if ($currentSha -eq $targetSha) {
-    if (-not (Test-ControlAgentRunning)) {
-        Write-UpdaterLog "agent image is current but container is down; restarting"
-        Start-ControlAgentFromStableImage
-    }
-    else {
+    if (Test-PlatformStackHealthy) {
         Write-UpdaterLog "already deployed $targetSha"
+        exit 0
     }
+
+    Write-UpdaterLog "deployment is current but the local stack is unhealthy; restarting stable services"
+
+    Start-PlatformStackFromStableImages
+    Wait-ForPlatformStack
+
+    Write-UpdaterLog "recovered deployed stack $targetSha"
     exit 0
 }
 
 $shortSha = $targetSha.Substring(0, 12)
-$candidateImage = "content-platform-control-agent:candidate-$shortSha"
-$stableImage = "content-platform-control-agent:local"
-$rollbackImage = "content-platform-control-agent:rollback"
 
-Write-UpdaterLog "building candidate $shortSha"
+$controlCandidate = "content-platform-control-agent:candidate-$shortSha"
+$controlStable = "content-platform-control-agent:local"
+$controlRollback = "content-platform-control-agent:rollback"
+
+$apiCandidate = "content-platform-api:candidate-$shortSha"
+$apiStable = "content-platform-api:local"
+$apiRollback = "content-platform-api:rollback"
+
+$mediaCandidate = "content-platform-media-worker:candidate-$shortSha"
+$mediaStable = "content-platform-media-worker:local"
+$mediaRollback = "content-platform-media-worker:rollback"
+
+Write-UpdaterLog "building control-agent candidate $shortSha"
 Invoke-Checked "docker" @(
     "build",
-    "-t", $candidateImage,
+    "-t", $controlCandidate,
     (Join-Path $deployRepo "control-agent")
 )
 
-Write-UpdaterLog "running candidate unit tests"
+Write-UpdaterLog "running control-agent candidate unit tests"
 Invoke-Checked "docker" @(
     "run", "--rm",
     "--entrypoint", "python",
-    $candidateImage,
+    $controlCandidate,
     "-m", "unittest", "test_app"
 )
 
-$stableExists = $false
-$stableImageIds = @(& docker image ls --quiet $stableImage)
-if ($LASTEXITCODE -ne 0) {
-    throw "docker image ls failed with exit code $LASTEXITCODE"
-}
-if ($stableImageIds.Count -gt 0) {
-    $stableExists = $true
-    Invoke-Checked "docker" @("tag", $stableImage, $rollbackImage)
-}
+Write-UpdaterLog "building Spring API candidate $shortSha"
+Invoke-Checked "docker" @(
+    "build",
+    "-f", (Join-Path $deployRepo "Dockerfile"),
+    "-t", $apiCandidate,
+    $deployRepo
+)
 
-Invoke-Checked "docker" @("tag", $candidateImage, $stableImage)
+Write-UpdaterLog "building media-worker candidate $shortSha"
+Invoke-Checked "docker" @(
+    "build",
+    "-t", $mediaCandidate,
+    (Join-Path $deployRepo "media-worker")
+)
+
+$controlRollbackAvailable = Save-RollbackImage $controlStable $controlRollback "content-platform-control-agent"
+$apiRollbackAvailable = Save-RollbackImage $apiStable $apiRollback "content-platform-api"
+$mediaRollbackAvailable = Save-RollbackImage $mediaStable $mediaRollback "content-platform-media-worker"
+
+Invoke-Checked "docker" @("tag", $controlCandidate, $controlStable)
+Invoke-Checked "docker" @("tag", $apiCandidate, $apiStable)
+Invoke-Checked "docker" @("tag", $mediaCandidate, $mediaStable)
 
 try {
-    Write-UpdaterLog "replacing content-control-agent with $shortSha"
-    Start-ControlAgentFromStableImage
-    Start-Sleep -Seconds 8
+    Write-UpdaterLog "deploying local platform stack $shortSha"
 
-    if (-not (Test-ControlAgentRunning)) {
-        throw "Replacement control agent did not remain running."
-    }
+    Start-PlatformStackFromStableImages -ForceRecreate
+    Wait-ForPlatformStack
 
     Set-Content -LiteralPath $deployedShaFile -Value $targetSha -Encoding ASCII
-    Write-UpdaterLog "deployed $targetSha successfully"
+
+    Write-UpdaterLog "deployed platform stack $targetSha successfully"
 }
 catch {
-    Write-UpdaterLog ("replacement failed: " + $_.Exception.Message)
+    Write-UpdaterLog ("platform replacement failed: " + $_.Exception.Message)
 
-    if ($stableExists) {
-        Write-UpdaterLog "rolling back to previous stable image"
-        Invoke-Checked "docker" @("tag", $rollbackImage, $stableImage)
-        Start-ControlAgentFromStableImage
+    if ($controlRollbackAvailable) {
+        Invoke-Checked "docker" @("tag", $controlRollback, $controlStable)
     }
+
+    if ($apiRollbackAvailable) {
+        Invoke-Checked "docker" @("tag", $apiRollback, $apiStable)
+    }
+
+    if ($mediaRollbackAvailable) {
+        Invoke-Checked "docker" @("tag", $mediaRollback, $mediaStable)
+    }
+
+    if (
+        $controlRollbackAvailable -and
+        $apiRollbackAvailable -and
+        $mediaRollbackAvailable
+    ) {
+        Write-UpdaterLog "rolling back the previous local platform stack"
+
+        Start-PlatformStackFromStableImages -ForceRecreate
+        Wait-ForPlatformStack
+    }
+    else {
+        Write-UpdaterLog "no complete previous containerized stack exists yet; leaving deployment state unchanged for automatic retry"
+    }
+
     throw
 }
 finally {
-    & docker image rm $candidateImage *> $null
+    foreach ($image in @(
+        $controlCandidate,
+        $apiCandidate,
+        $mediaCandidate
+    )) {
+        & docker image rm $image 2>$null | Out-Null
+    }
 }
