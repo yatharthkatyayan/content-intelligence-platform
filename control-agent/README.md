@@ -37,6 +37,7 @@ the agent will not replay it automatically.
 - gridshare.gpus
 - gridshare.instance.status
 - gridshare.instance.launch
+- gridshare.launch-best-gpu
 - gridshare.instance.stop
 - local-media.search
 - local-media.inspect
@@ -179,3 +180,55 @@ Do not put GRIDSHARE_API_KEY or any other secret in a GitHub control issue.
 
 Live GPU inventory uses GridShare's SDK-backed marketplace endpoint:
 GET /nodes/marketplace with available_only=true and optional min_vram_gb/city.
+
+
+### Atomic best-GPU launch
+
+Use `gridshare.launch-best-gpu` for normal cloud preprocessing work rather
+than manually fetching inventory and launching a node in separate commands.
+
+The action runs entirely inside one control-agent execution:
+
+1. fetches the live GridShare marketplace;
+2. keeps only available CUDA nodes satisfying the requested VRAM, system RAM,
+   reliability, and hourly-rate constraints;
+3. ranks candidates by measured GPU throughput, then reliability, VRAM, and
+   price;
+4. launches the strongest qualifying candidate immediately;
+5. verifies the actual provisioned node against that candidate;
+6. automatically terminates any substituted or non-compliant instance;
+7. tries the next ranked candidate when the prior attempt is rejected.
+
+The action defaults to the CUDA-only image:
+
+    pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+
+Example:
+
+    {
+      "version": 1,
+      "action": "gridshare.launch-best-gpu",
+      "idempotencyKey": "anime-preprocess-worker-v1",
+      "args": {
+        "minVramGb": 11.5,
+        "minSystemRamGb": 12,
+        "maxHourlyRateInr": 40,
+        "minReliabilityScore": 2.5,
+        "maxAttempts": 4,
+        "diskGb": 50,
+        "exposedPorts": [8090],
+        "env": {
+          "WHISPERX_MODEL": "large-v3",
+          "WHISPERX_LANGUAGE": "en",
+          "WHISPERX_DEVICE": "cuda",
+          "WHISPERX_COMPUTE_TYPE": "float16",
+          "WHISPERX_BATCH_SIZE": "8"
+        }
+      }
+    }
+
+For the current anime preprocessing benchmark, the recommended constraints are
+approximately 11.5 GB minimum VRAM, 12 GB minimum host RAM, and a ₹40/hour
+ceiling. This lets the selector prefer a 5070 Ti when one is free, then fall
+back to a 5070 or another compliant CUDA GPU instead of waiting on a particular
+node.
