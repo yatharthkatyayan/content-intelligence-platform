@@ -124,6 +124,267 @@ class ContentControlAgentTest(unittest.TestCase):
         )
 
     @patch("app.gridshare_request")
+    def test_gridshare_launch_best_gpu_selects_strongest_candidate(
+        self,
+        gridshare_request,
+    ):
+        inventory = [
+            {
+                "id": "node-5070",
+                "is_available": True,
+                "cuda_available": True,
+                "gpu_name": "RTX 5070",
+                "gpu_vram_gb": 11.9,
+                "ram_total_gb": 15.5,
+                "price_per_hour_inr": 30.0,
+                "reliability_score": 2.5,
+                "benchmark_tflops": 72.9,
+            },
+            {
+                "id": "node-5070ti",
+                "is_available": True,
+                "cuda_available": True,
+                "gpu_name": "RTX 5070 Ti",
+                "gpu_vram_gb": 15.9,
+                "ram_total_gb": 13.8,
+                "price_per_hour_inr": 37.0,
+                "reliability_score": 5.0,
+                "benchmark_tflops": 91.9,
+            },
+        ]
+        gridshare_request.side_effect = [
+            {
+                "httpStatus": 200,
+                "body": inventory,
+            },
+            {
+                "httpStatus": 200,
+                "body": inventory,
+            },
+            {
+                "httpStatus": 201,
+                "body": {
+                    "id": "inst-5070ti",
+                    "node_id": "node-5070ti",
+                    "rate_per_hr_inr": 37.0,
+                },
+            },
+            {
+                "httpStatus": 200,
+                "body": {
+                    "id": "inst-5070ti",
+                    "node_id": "node-5070ti",
+                    "rate_per_hr_inr": 37.0,
+                },
+            },
+        ]
+
+        result = app.execute_gridshare_action(
+            "gridshare.launch-best-gpu",
+            {
+                "minVramGb": 11.5,
+                "minSystemRamGb": 12,
+                "maxHourlyRateInr": 40,
+                "minReliabilityScore": 2.5,
+                "maxAttempts": 3,
+                "diskGb": 50,
+                "exposedPorts": [8090],
+            },
+        )
+
+        self.assertEqual(201, result["httpStatus"])
+        selection = result["body"]["bestGpuSelection"]
+        self.assertEqual(
+            "node-5070ti",
+            selection["selectedNodeId"],
+        )
+        self.assertEqual(
+            "RTX 5070 Ti",
+            selection["selectedGpu"],
+        )
+        self.assertEqual(
+            1,
+            selection["attemptCount"],
+        )
+
+        _, _, payload = (
+            gridshare_request.call_args_list[2].args
+        )
+        self.assertEqual(
+            (
+                "pytorch/pytorch:"
+                "2.8.0-cuda12.8-cudnn9-runtime"
+            ),
+            payload["image"],
+        )
+        self.assertEqual(
+            15.9,
+            payload["min_vram_gb"],
+        )
+
+    @patch("app.gridshare_request")
+    def test_gridshare_launch_best_gpu_falls_back_after_substitution(
+        self,
+        gridshare_request,
+    ):
+        inventory = [
+            {
+                "id": "node-5070ti",
+                "is_available": True,
+                "cuda_available": True,
+                "gpu_name": "RTX 5070 Ti",
+                "gpu_vram_gb": 15.9,
+                "ram_total_gb": 13.8,
+                "price_per_hour_inr": 37.0,
+                "reliability_score": 5.0,
+                "benchmark_tflops": 91.9,
+            },
+            {
+                "id": "node-5070",
+                "is_available": True,
+                "cuda_available": True,
+                "gpu_name": "RTX 5070",
+                "gpu_vram_gb": 11.9,
+                "ram_total_gb": 15.5,
+                "price_per_hour_inr": 30.0,
+                "reliability_score": 2.5,
+                "benchmark_tflops": 72.9,
+            },
+            {
+                "id": "node-3060",
+                "is_available": True,
+                "cuda_available": True,
+                "gpu_name": "RTX 3060",
+                "gpu_vram_gb": 12.0,
+                "ram_total_gb": 13.8,
+                "price_per_hour_inr": 15.0,
+                "reliability_score": 5.0,
+                "benchmark_tflops": 24.6,
+            },
+        ]
+        gridshare_request.side_effect = [
+            # Outer atomic inventory lookup.
+            {
+                "httpStatus": 200,
+                "body": inventory,
+            },
+            # Attempt 1: preferred 5070 Ti.
+            {
+                "httpStatus": 200,
+                "body": inventory,
+            },
+            {
+                "httpStatus": 201,
+                "body": {
+                    "id": "inst-wrong",
+                    "node_id": "node-3060",
+                    "rate_per_hr_inr": 15.0,
+                },
+            },
+            {
+                "httpStatus": 200,
+                "body": {
+                    "id": "inst-wrong",
+                    "node_id": "node-3060",
+                    "rate_per_hr_inr": 15.0,
+                },
+            },
+            {
+                "httpStatus": 204,
+                "body": {},
+            },
+            # Attempt 2: preferred 5070.
+            {
+                "httpStatus": 200,
+                "body": inventory,
+            },
+            {
+                "httpStatus": 201,
+                "body": {
+                    "id": "inst-5070",
+                    "node_id": "node-5070",
+                    "rate_per_hr_inr": 30.0,
+                },
+            },
+            {
+                "httpStatus": 200,
+                "body": {
+                    "id": "inst-5070",
+                    "node_id": "node-5070",
+                    "rate_per_hr_inr": 30.0,
+                },
+            },
+        ]
+
+        result = app.execute_gridshare_action(
+            "gridshare.launch-best-gpu",
+            {
+                "minVramGb": 11.5,
+                "minSystemRamGb": 12,
+                "maxHourlyRateInr": 40,
+                "minReliabilityScore": 2.5,
+                "maxAttempts": 2,
+                "diskGb": 50,
+            },
+        )
+
+        self.assertEqual(201, result["httpStatus"])
+        selection = result["body"]["bestGpuSelection"]
+        self.assertEqual(
+            "RTX 5070",
+            selection["selectedGpu"],
+        )
+        self.assertEqual(
+            2,
+            selection["attemptCount"],
+        )
+        gridshare_request.assert_any_call(
+            "DELETE",
+            "/v1/instances/inst-wrong",
+        )
+
+    @patch("app.gridshare_request")
+    def test_gridshare_launch_best_gpu_returns_no_candidate(
+        self,
+        gridshare_request,
+    ):
+        gridshare_request.return_value = {
+            "httpStatus": 200,
+            "body": [
+                {
+                    "id": "node-small",
+                    "is_available": True,
+                    "cuda_available": True,
+                    "gpu_name": "RTX 4060",
+                    "gpu_vram_gb": 8.0,
+                    "ram_total_gb": 8.0,
+                    "price_per_hour_inr": 12.0,
+                    "reliability_score": 5.0,
+                    "benchmark_tflops": 25.0,
+                }
+            ],
+        }
+
+        result = app.execute_gridshare_action(
+            "gridshare.launch-best-gpu",
+            {
+                "minVramGb": 12,
+                "minSystemRamGb": 12,
+                "maxHourlyRateInr": 40,
+            },
+        )
+
+        self.assertEqual(409, result["httpStatus"])
+        self.assertEqual(
+            "NO_QUALIFYING_GPU_AVAILABLE",
+            result["body"]["status"],
+        )
+        self.assertEqual(
+            1,
+            gridshare_request.call_count,
+        )
+
+    @patch("app.gridshare_request")
     def test_gridshare_launch_is_constrained(
         self,
         gridshare_request,
