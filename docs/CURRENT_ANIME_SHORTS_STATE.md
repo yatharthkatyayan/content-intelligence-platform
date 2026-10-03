@@ -196,3 +196,19 @@ A one-shot alternative is available at:
 
     powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\run-control-agent-update-once.ps1"
 
+
+
+## Project continuity rule
+
+All meaningful anime Short work must be written back into repository context in
+the same work session.
+
+Do not leave architecture decisions, creative lessons, render observations,
+new capabilities, failed experiments, blockers or changed next steps only in a
+chat transcript.
+
+`docs/PROJECT_CONTEXT.md` is the new-chat handoff entry point and
+`docs/PROJECT_CONTINUITY.md` defines the required update behavior.
+
+A future chat should be able to continue the project from the repository
+without requiring the user to explain prior work again.
