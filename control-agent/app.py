@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import shlex
 import sqlite3
+import subprocess
 import sys
 import time
 import traceback
@@ -60,6 +63,24 @@ LOCAL_MEDIA_ROOT = Path(
         "/app/local-media",
     )
 ).resolve()
+REPO_MEDIA_WORKER_ROOT = Path(
+    os.getenv(
+        "CONTENT_CONTROL_REPO_MEDIA_WORKER_ROOT",
+        "/app/repo-media-worker",
+    )
+).resolve()
+CLOUD_ARTIFACT_ROOT = Path(
+    os.getenv(
+        "CONTENT_CONTROL_CLOUD_ARTIFACT_ROOT",
+        "/app/cloud-artifacts",
+    )
+).resolve()
+SSH_KEY_PATH = Path(
+    os.getenv(
+        "CONTENT_CONTROL_SSH_KEY_PATH",
+        "/app/ssh/id_ed25519",
+    )
+).resolve()
 TITLE_PREFIX = "[CONTROL]"
 
 MUTATING_ACTIONS = {
@@ -77,6 +98,10 @@ MUTATING_ACTIONS = {
     "gridshare.instance.launch",
     "gridshare.launch-best-gpu",
     "gridshare.instance.stop",
+    "gridshare.worker.fetch-artifacts",
+    "gridshare.worker.benchmark",
+    "gridshare.worker.upload-episode",
+    "gridshare.worker.bootstrap",
 }
 
 
@@ -294,6 +319,229 @@ def required_instance_id(
     if "/" in value or "\\" in value or ".." in value:
         raise ValueError("Invalid GridShare instanceId")
     return value
+
+
+def run_local_command(
+    command: list[str],
+    timeout_seconds: int | None = None,
+) -> dict[str, Any]:
+    timeout = timeout_seconds or REQUEST_TIMEOUT_SECONDS
+    result = subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+    )
+    payload = {
+        "returnCode": result.returncode,
+        "stdout": result.stdout[-20000:],
+        "stderr": result.stderr[-20000:],
+    }
+    if result.returncode != 0:
+        raise RuntimeError(
+            json.dumps(
+                {
+                    "command": command[0],
+                    **payload,
+                },
+                ensure_ascii=False,
+            )
+        )
+    return payload
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(
+            lambda: handle.read(1024 * 1024),
+            b"",
+        ):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def validated_local_episode_path(
+    relative_path: str,
+) -> Path:
+    candidate = (
+        LOCAL_MEDIA_ROOT
+        / relative_path
+    ).resolve()
+    try:
+        candidate.relative_to(
+            LOCAL_MEDIA_ROOT
+        )
+    except ValueError as exception:
+        raise ValueError(
+            "Episode path escapes local media root"
+        ) from exception
+
+    if not candidate.is_file():
+        raise FileNotFoundError(
+            f"Episode file does not exist: {relative_path}"
+        )
+
+    if candidate.suffix.lower() not in {
+        ".mkv",
+        ".mp4",
+        ".mov",
+        ".webm",
+    }:
+        raise ValueError(
+            "Unsupported episode media type"
+        )
+    return candidate
+
+
+def gridshare_instance_body(
+    instance_id: str,
+) -> dict[str, Any]:
+    result = gridshare_request(
+        "GET",
+        f"/v1/instances/{instance_id}",
+    )
+    body = result.get("body")
+    if not isinstance(body, dict):
+        raise RuntimeError(
+            "GridShare instance response was not an object"
+        )
+    return body
+
+
+def wait_for_gridshare_running(
+    instance_id: str,
+    max_wait_seconds: int = 900,
+) -> dict[str, Any]:
+    deadline = time.monotonic() + max_wait_seconds
+    last_body: dict[str, Any] | None = None
+
+    while time.monotonic() < deadline:
+        body = gridshare_instance_body(
+            instance_id
+        )
+        last_body = body
+        status = str(
+            body.get("status") or ""
+        ).lower()
+        if status == "running":
+            return body
+        if status in {
+            "stopped",
+            "failed",
+            "error",
+            "terminated",
+        }:
+            raise RuntimeError(
+                "GridShare instance became unavailable "
+                f"while waiting: {status}"
+            )
+        time.sleep(5)
+
+    raise RuntimeError(
+        "Timed out waiting for GridShare instance "
+        f"to run. Last state: {last_body}"
+    )
+
+
+def gridshare_ssh_target(
+    instance_body: dict[str, Any],
+) -> tuple[str, int, str]:
+    ssh = instance_body.get("ssh")
+    if not isinstance(ssh, dict):
+        raise RuntimeError(
+            "GridShare instance has no SSH metadata"
+        )
+
+    host = str(
+        ssh.get("host") or ""
+    ).strip()
+    user = str(
+        ssh.get("user") or "root"
+    ).strip()
+    try:
+        port = int(ssh.get("port"))
+    except (TypeError, ValueError) as exception:
+        raise RuntimeError(
+            "GridShare SSH port is missing"
+        ) from exception
+
+    if host != "relay.gridshare.in":
+        raise RuntimeError(
+            "Unexpected GridShare SSH host"
+        )
+    if user != "root":
+        raise RuntimeError(
+            "Unexpected GridShare SSH user"
+        )
+    if port < 1 or port > 65535:
+        raise RuntimeError(
+            "Invalid GridShare SSH port"
+        )
+
+    if not SSH_KEY_PATH.is_file():
+        raise RuntimeError(
+            f"SSH private key is not mounted: {SSH_KEY_PATH}"
+        )
+    return host, port, user
+
+
+def ssh_base_args(
+    instance_body: dict[str, Any],
+) -> tuple[list[str], str]:
+    host, port, user = gridshare_ssh_target(
+        instance_body
+    )
+    common = [
+        "-i",
+        str(SSH_KEY_PATH),
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "IdentitiesOnly=yes",
+        "-o",
+        "StrictHostKeyChecking=accept-new",
+        "-o",
+        "UserKnownHostsFile=/app/state/gridshare_known_hosts",
+        "-o",
+        "ConnectTimeout=20",
+    ]
+    ssh_args = [
+        "ssh",
+        "-p",
+        str(port),
+        *common,
+    ]
+    return ssh_args, f"{user}@{host}"
+
+
+def scp_base_args(
+    instance_body: dict[str, Any],
+) -> tuple[list[str], str]:
+    host, port, user = gridshare_ssh_target(
+        instance_body
+    )
+    common = [
+        "-i",
+        str(SSH_KEY_PATH),
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "IdentitiesOnly=yes",
+        "-o",
+        "StrictHostKeyChecking=accept-new",
+        "-o",
+        "UserKnownHostsFile=/app/state/gridshare_known_hosts",
+        "-o",
+        "ConnectTimeout=20",
+    ]
+    scp_args = [
+        "scp",
+        "-P",
+        str(port),
+        *common,
+    ]
+    return scp_args, f"{user}@{host}"
 
 
 def repo_file_json(path: str, ref: str | None) -> Any:
