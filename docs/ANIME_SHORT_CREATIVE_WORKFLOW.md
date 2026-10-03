@@ -98,7 +98,16 @@ Ideas may use:
 - other original formats discovered later.
 
 The above are idea families, not a fixed template catalog. New formats are
-encouraged.
+encouraged. Creative breadth is a first-class requirement: do not fall back to
+the easiest familiar template when a more original format could create greater
+impact.
+
+Creativity must still be grounded. A provocative claim, theory, comparison or
+interpretation needs a real factual/scene basis. It may stretch into a theory,
+but the underlying receipts must make the theory plausible enough that viewers
+can argue with the interpretation rather than conclude that the creator simply
+does not understand the anime. Clearly frame speculation as theory,
+interpretation, prediction or opinion when it is not established canon.
 
 Cross-episode or cross-anime sourcing should be used whenever it makes the
 Short materially more engaging, visually varied, clearer, funnier or more
@@ -270,9 +279,25 @@ Its job is not merely to fill an existing template. It should actively:
 - use available platform functionality rather than ignoring it;
 - distinguish creative problems from renderer/technical problems.
 
+The Creative Director owns the complete editorial render specification. That
+includes exactly what footage should appear, the intended source ranges,
+story/scene order, where original audio versus narration is used, framing and
+subject focus, crop intent, caption content/style/timing intent, narration
+voice/pacing, reaction inserts, audio design intent, and any other precision
+needed to reproduce the planned edit.
+
+The media worker is an execution engine, not a creative decision-maker. It
+should render the plan as specified and enforce deterministic technical
+invariants. It must not silently substitute a different scene, framing choice,
+story order, narration choice or creative treatment because it is easier to
+render.
+
 Application code remains authoritative for deterministic state, validation,
-queueing, exact timing materialization, captions, rendering invariants and
-artifact persistence.
+queueing, exact timing materialization, caption rendering, encoding, technical
+invariants and artifact persistence. If the renderer cannot faithfully execute
+a required creative instruction, that limitation should be surfaced so the
+Creative Director can revise the plan or request/implement the missing
+capability.
 
 ## Current content identity
 
