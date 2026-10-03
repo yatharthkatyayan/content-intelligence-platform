@@ -26,6 +26,82 @@ public class PublicationQueueProcessor {
 
     @Scheduled(
             fixedDelayString =
+                    "${content.publication.processing-poll-ms:30000}"
+    )
+    public void reconcileProcessingUploads() {
+        for (ProcessingPublicationWork work :
+                publicationService.getProcessingUploads()) {
+
+            try {
+                YouTubePublicationService.YouTubeVideoState state =
+                        youTubePublicationService
+                                .getVideoState(
+                                        work.youtubeVideoId()
+                                );
+
+                String uploadStatus =
+                        state.uploadStatus() == null
+                                ? ""
+                                : state.uploadStatus().trim();
+
+                if ("processed".equalsIgnoreCase(uploadStatus)) {
+                    publicationService.markProcessingReady(
+                            work.publicationId(),
+                            state.privacyStatus()
+                    );
+
+                    log.info(
+                            "[PUBLICATION] YouTube processing completed. "
+                                    + "publicationId={}, youtubeVideoId={}",
+                            work.publicationId(),
+                            work.youtubeVideoId()
+                    );
+
+                } else if (
+                        "failed".equalsIgnoreCase(uploadStatus)
+                                || "rejected".equalsIgnoreCase(uploadStatus)
+                ) {
+                    String reason =
+                            state.failureReason() != null
+                                    ? state.failureReason()
+                                    : state.rejectionReason();
+
+                    publicationService.markProcessingFailed(
+                            work.publicationId(),
+                            "YouTube processing "
+                                    + uploadStatus
+                                    + (
+                                    reason == null
+                                            ? ""
+                                            : ": " + reason
+                            )
+                    );
+
+                    log.error(
+                            "[PUBLICATION] YouTube processing failed. "
+                                    + "publicationId={}, youtubeVideoId={}, "
+                                    + "uploadStatus={}, reason={}",
+                            work.publicationId(),
+                            work.youtubeVideoId(),
+                            uploadStatus,
+                            reason
+                    );
+                }
+
+            } catch (Exception exception) {
+                log.warn(
+                        "[PUBLICATION] Unable to read YouTube processing state. "
+                                + "publicationId={}, youtubeVideoId={}, error={}",
+                        work.publicationId(),
+                        work.youtubeVideoId(),
+                        exception.getMessage()
+                );
+            }
+        }
+    }
+
+    @Scheduled(
+            fixedDelayString =
                     "${content.publication.schedule-poll-ms:60000}"
     )
     public void reconcileScheduledPublications() {
