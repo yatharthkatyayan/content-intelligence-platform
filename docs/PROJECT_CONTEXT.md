@@ -14,6 +14,7 @@ For detailed operating rules also read:
 - `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
 - `docs/ENGAGEMENT_BAIT_BASELINE.md`
 - `docs/GPU_CREATIVE_RENDER_BENCHMARK.md`
+- `docs/MEDIA_JOB_NOTIFICATIONS.md`
 
 ## What the platform is
 
@@ -259,3 +260,33 @@ generate/reuse it, but must ask the user before enqueueing that work.
 
 After approval, prefer platform-generated cached preprocessing/proxies over
 asking the user to upload a full-resolution episode into chat.
+
+
+## Media job phone notifications
+
+Media-job phone notification support is implemented in the repository and is
+pending deployment plus real-device validation.
+
+Architecture:
+- MediaProcessingJob status remains authoritative in PostgreSQL;
+- status transitions write a persistent notification outbox event in the same
+  transaction;
+- notification delivery has independent retry/state and cannot roll back the
+  media job;
+- Telegram Bot API is the first delivery provider;
+- real bot token/chat ID stay only in local .env;
+- control actions media.job and media.jobs allow ChatGPT to inspect the job ID
+  shown in a notification and decide the next step.
+
+Notifications cover QUEUED, PROCESSING, PAUSED, COMPLETED and FAILED
+transitions when enabled.
+
+See `docs/MEDIA_JOB_NOTIFICATIONS.md`.
+
+Next validation:
+1. deploy current branch with notification unit-test gate;
+2. configure Telegram bot token/chat ID locally;
+3. enable MEDIA_JOB_NOTIFICATIONS_ENABLED;
+4. trigger a controlled media-job transition;
+5. confirm phone receipt;
+6. confirm ChatGPT can query that job and continue the workflow.
