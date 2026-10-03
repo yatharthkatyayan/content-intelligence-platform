@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - automation/youtube-publication-queue-v1
+      - feature/engagement-bait-cross-episode-render
   workflow_dispatch:
 
 permissions:
