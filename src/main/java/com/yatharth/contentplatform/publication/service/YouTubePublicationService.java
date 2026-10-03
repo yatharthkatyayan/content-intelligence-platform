@@ -1,115 +1,60 @@
 package com.yatharth.contentplatform.publication.service;
 
 import com.google.api.client.http.InputStreamContent;
+import com.google.api.client.util.DateTime;
 import com.google.api.services.youtube.YouTube;
 import com.google.api.services.youtube.model.Video;
 import com.google.api.services.youtube.model.VideoSnippet;
-import com.yatharth.contentplatform.content.script.entity.Script;
-import com.yatharth.contentplatform.content.script.repository.ScriptRepository;
-import com.yatharth.contentplatform.content.video.entity.VideoStatus;
-import com.yatharth.contentplatform.publication.entity.Publication;
-import com.yatharth.contentplatform.publication.entity.PublicationStatus;
-import com.yatharth.contentplatform.publication.repository.PublicationRepository;
 import com.yatharth.contentplatform.youtube.auth.YouTubeOAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class YouTubePublicationService {
 
-    private final PublicationRepository publicationRepository;
-    private final ScriptRepository scriptRepository;
+    private static final String CATEGORY_ENTERTAINMENT = "24";
+
     private final YouTubeOAuthService youTubeOAuthService;
 
-    @Transactional
-    public Publication upload(Long videoId) {
-
-        Publication publication =
-                publicationRepository.findByVideoId(videoId)
-                        .orElseThrow(() ->
-                                new IllegalArgumentException(
-                                        "Publication not found for video: "
-                                                + videoId
-                                )
-                        );
-
-        if (publication.getStatus() != PublicationStatus.APPROVED) {
-            throw new IllegalStateException(
-                    "Video must be approved before upload"
-            );
-        }
-
-        if (publication.getVideo().getStatus()
-                != VideoStatus.PUBLISH_READY) {
-
-            throw new IllegalStateException(
-                    "Video is not ready for publication"
-            );
-        }
-
-        if (publication.getYoutubeVideoId() != null) {
-            throw new IllegalStateException(
-                    "Video has already been uploaded to YouTube"
-            );
-        }
-
+    public UnlistedUploadResult uploadUnlisted(
+            PublicationUploadWork work
+    ) {
         Path videoPath =
-                Path.of(publication.getVideo().getFilePath());
+                Path.of(work.filePath())
+                        .toAbsolutePath()
+                        .normalize();
 
-        if (!Files.exists(videoPath)) {
+        if (!Files.exists(videoPath)
+                || !Files.isRegularFile(videoPath)) {
             throw new IllegalStateException(
                     "Video file not found: " + videoPath
             );
         }
 
-        Long ideaId =
-                publication.getVideo()
-                        .getIdea()
-                        .getId();
-
-        Script script =
-                scriptRepository
-                        .findFirstByIdeaIdOrderByCreatedAtDesc(ideaId)
-                        .orElseThrow(() ->
-                                new IllegalStateException(
-                                        "No script found for idea: "
-                                                + ideaId
-                                )
-                        );
-
-        String title = script.getTitle();
-
-        String description = buildDescription(script);
-
-        publication.setStatus(PublicationStatus.UPLOADING);
-        publication.setErrorMessage(null);
-
-        publicationRepository.save(publication);
-
         try {
-
             YouTube youtube =
                     youTubeOAuthService.getYouTubeClient();
 
             Video youtubeVideo = new Video();
 
             VideoSnippet snippet = new VideoSnippet();
-
-            snippet.setTitle(title);
-            snippet.setDescription(description);
-            snippet.setCategoryId("28");
-
+            snippet.setTitle(work.placeholderTitle());
+            snippet.setDescription(
+                    "Unlisted review copy for Anime Moment Lab. "
+                            + "Final title, description, tags, and publish time "
+                            + "are applied only after approval."
+            );
+            snippet.setCategoryId(CATEGORY_ENTERTAINMENT);
             snippet.setTags(
                     List.of(
-                            "technology",
-                            "AI",
-                            "artificial intelligence",
+                            "anime",
                             "shorts"
                     )
             );
@@ -120,123 +65,204 @@ public class YouTubePublicationService {
                     youtubeStatus =
                     new com.google.api.services.youtube.model.VideoStatus();
 
-            youtubeStatus.setPrivacyStatus("private");
-
+            youtubeStatus.setPrivacyStatus("unlisted");
             youtubeVideo.setStatus(youtubeStatus);
 
-            InputStreamContent mediaContent =
-                    new InputStreamContent(
-                            "video/mp4",
-                            Files.newInputStream(videoPath)
-                    );
+            Video uploadedVideo;
 
-            mediaContent.setLength(Files.size(videoPath));
+            try (InputStream inputStream =
+                         Files.newInputStream(videoPath)) {
 
-            YouTube.Videos.Insert request =
-                    youtube.videos()
-                            .insert(
-                                    List.of("snippet", "status"),
-                                    youtubeVideo,
-                                    mediaContent
-                            );
+                InputStreamContent mediaContent =
+                        new InputStreamContent(
+                                "video/mp4",
+                                inputStream
+                        );
 
-            Video uploadedVideo =
-                    request.execute();
+                mediaContent.setLength(
+                        Files.size(videoPath)
+                );
+
+                YouTube.Videos.Insert request =
+                        youtube.videos()
+                                .insert(
+                                        List.of("snippet", "status"),
+                                        youtubeVideo,
+                                        mediaContent
+                                );
+
+                uploadedVideo = request.execute();
+            }
 
             if (uploadedVideo == null
-                    || uploadedVideo.getId() == null) {
-
+                    || uploadedVideo.getId() == null
+                    || uploadedVideo.getId().isBlank()) {
                 throw new IllegalStateException(
                         "YouTube upload completed without a video ID"
                 );
             }
 
-            String youtubeVideoId =
-                    uploadedVideo.getId();
+            String youtubeVideoId = uploadedVideo.getId();
 
-            publication.setYoutubeVideoId(
-                    youtubeVideoId
-            );
-
-            publication.setYoutubeUrl(
+            return new UnlistedUploadResult(
+                    youtubeVideoId,
                     "https://www.youtube.com/watch?v="
                             + youtubeVideoId
             );
 
-            publication.setPrivacyStatus("private");
-
-            publication.setStatus(
-                    PublicationStatus.PUBLISHED
-            );
-
-            return publicationRepository.save(
-                    publication
-            );
-
         } catch (Exception exception) {
-
-            publication.setStatus(
-                    PublicationStatus.FAILED
-            );
-
-            publication.setErrorMessage(
-                    exception.getMessage()
-            );
-
-            publicationRepository.save(publication);
-
             throw new IllegalStateException(
-                    "YouTube upload failed",
+                    "YouTube unlisted upload failed: "
+                            + rootMessage(exception),
                     exception
             );
         }
     }
 
-    @Transactional
-    public Publication uploadPublication(Long publicationId) {
+    public FinalizeResult finalizePublication(
+            PublicationFinalizeWork work
+    ) {
+        if (work.youtubeVideoId() == null
+                || work.youtubeVideoId().isBlank()) {
+            throw new IllegalArgumentException(
+                    "YouTube video ID is required"
+            );
+        }
 
-        Publication publication =
-                publicationRepository.findById(publicationId)
-                        .orElseThrow(() ->
-                                new IllegalArgumentException(
-                                        "Publication not found: "
-                                                + publicationId
-                                )
-                        );
+        try {
+            YouTube youtube =
+                    youTubeOAuthService.getYouTubeClient();
 
-        return upload(
-                publication.getVideo().getId()
-        );
+            Video video = new Video();
+            video.setId(work.youtubeVideoId());
+
+            VideoSnippet snippet = new VideoSnippet();
+            snippet.setTitle(work.title());
+            snippet.setDescription(
+                    work.description() == null
+                            ? ""
+                            : work.description()
+            );
+            snippet.setCategoryId(CATEGORY_ENTERTAINMENT);
+            snippet.setTags(
+                    work.tags() == null
+                            ? List.of()
+                            : work.tags()
+            );
+
+            video.setSnippet(snippet);
+
+            com.google.api.services.youtube.model.VideoStatus
+                    status =
+                    new com.google.api.services.youtube.model.VideoStatus();
+
+            Instant publishAt = work.publishAt();
+
+            boolean scheduled =
+                    publishAt != null
+                            && publishAt.isAfter(
+                                    Instant.now().plusSeconds(30)
+                            );
+
+            if (scheduled) {
+                status.setPrivacyStatus("private");
+                status.setPublishAt(
+                        new DateTime(
+                                publishAt.toEpochMilli()
+                        )
+                );
+            } else {
+                status.setPrivacyStatus("public");
+                status.setPublishAt(null);
+            }
+
+            video.setStatus(status);
+
+            Video updated =
+                    youtube.videos()
+                            .update(
+                                    List.of("snippet", "status"),
+                                    video
+                            )
+                            .execute();
+
+            if (updated == null) {
+                throw new IllegalStateException(
+                        "YouTube metadata update returned no video"
+                );
+            }
+
+            return new FinalizeResult(
+                    scheduled,
+                    scheduled ? "private" : "public"
+            );
+
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "YouTube final publication update failed: "
+                            + rootMessage(exception),
+                    exception
+            );
+        }
     }
 
-    private String buildDescription(Script script) {
+    public String getPrivacyStatus(String youtubeVideoId) {
+        try {
+            YouTube youtube =
+                    youTubeOAuthService.getYouTubeClient();
 
-        StringBuilder description =
-                new StringBuilder();
+            var response =
+                    youtube.videos()
+                            .list(List.of("status"))
+                            .setId(List.of(youtubeVideoId))
+                            .execute();
 
-        if (script.getHook() != null
-                && !script.getHook().isBlank()) {
+            if (response.getItems() == null
+                    || response.getItems().isEmpty()) {
+                throw new IllegalStateException(
+                        "YouTube video not found: "
+                                + youtubeVideoId
+                );
+            }
 
-            description
-                    .append(script.getHook())
-                    .append("\n\n");
+            return response.getItems()
+                    .getFirst()
+                    .getStatus()
+                    .getPrivacyStatus();
+
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Failed to read YouTube video status: "
+                            + rootMessage(exception),
+                    exception
+            );
+        }
+    }
+
+    private String rootMessage(Throwable throwable) {
+        Throwable current = throwable;
+
+        while (current.getCause() != null
+                && current.getCause() != current) {
+            current = current.getCause();
         }
 
-        if (script.getBody() != null
-                && !script.getBody().isBlank()) {
+        String message = current.getMessage();
 
-            description
-                    .append(script.getBody())
-                    .append("\n\n");
-        }
+        return message == null || message.isBlank()
+                ? current.getClass().getSimpleName()
+                : message;
+    }
 
-        if (script.getCallToAction() != null
-                && !script.getCallToAction().isBlank()) {
+    public record UnlistedUploadResult(
+            String youtubeVideoId,
+            String youtubeUrl
+    ) {
+    }
 
-            description
-                    .append(script.getCallToAction());
-        }
-
-        return description.toString().trim();
+    public record FinalizeResult(
+            boolean scheduled,
+            String privacyStatus
+    ) {
     }
 }
