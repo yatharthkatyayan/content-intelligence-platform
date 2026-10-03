@@ -103,6 +103,9 @@ services:
       CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS: ${CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS:-1800}
       CONTENT_CONTROL_STATE_DB: /app/state/control-agent.db
       CONTENT_CONTROL_LOCAL_MEDIA_ROOT: /app/local-media
+      CONTENT_CONTROL_REPO_MEDIA_WORKER_ROOT: /app/repo-media-worker
+      CONTENT_CONTROL_CLOUD_ARTIFACT_ROOT: /app/cloud-artifacts
+      CONTENT_CONTROL_SSH_KEY_PATH: /app/ssh/id_ed25519
       GRIDSHARE_API_KEY: ${GRIDSHARE_API_KEY:-}
       GRIDSHARE_API_BASE: ${GRIDSHARE_API_BASE:-https://gridshare.in}
 
@@ -112,6 +115,9 @@ services:
     volumes:
       - control_agent_state:/app/state
       - "${ANIME_MEDIA_HOST_PATH:-./local-media}:/app/local-media:ro"
+      - ./media-worker:/app/repo-media-worker:ro
+      - "${CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH:-./cloud-artifacts}:/app/cloud-artifacts"
+      - "${USERPROFILE}/.ssh:/app/ssh:ro"
 
 
 volumes:
