@@ -365,7 +365,7 @@ def execute_gridshare_action(
     if action == "gridshare.instances":
         return gridshare_request(
             "GET",
-            "/instances/",
+            "/v1/instances/",
         )
 
     if action == "gridshare.gpus":
@@ -406,25 +406,25 @@ def execute_gridshare_action(
         instance_id = required_instance_id(args)
         return gridshare_request(
             "GET",
-            f"/instances/{instance_id}",
+            f"/v1/instances/{instance_id}",
         )
 
     if action == "gridshare.instance.stop":
         instance_id = required_instance_id(args)
         return gridshare_request(
-            "POST",
-            f"/instances/{instance_id}/stop",
+            "DELETE",
+            f"/v1/instances/{instance_id}",
         )
 
     if action == "gridshare.instance.launch":
-        node_id = required_text(
+        preferred_node_id = required_text(
             args,
             "nodeId",
         )
         if (
-            "/" in node_id
-            or "\\" in node_id
-            or ".." in node_id
+            "/" in preferred_node_id
+            or "\\" in preferred_node_id
+            or ".." in preferred_node_id
         ):
             raise ValueError("Invalid GridShare nodeId")
 
@@ -437,10 +437,7 @@ def execute_gridshare_action(
         image = str(
             args.get(
                 "image",
-                (
-                    "pytorch/pytorch:"
-                    "2.8.0-cuda12.8-cudnn9-runtime"
-                ),
+                "gridshare/pytorch:latest",
             )
         ).strip()
         if not (
@@ -476,9 +473,6 @@ def execute_gridshare_action(
                 )
             normalized_ports.append(port)
 
-        # Preflight the exact requested node. GridShare's marketplace endpoint
-        # may still return unavailable nodes even when available_only=true, so
-        # trust the node's explicit is_available field as well.
         marketplace = gridshare_request(
             "GET",
             "/nodes/marketplace",
@@ -490,41 +484,66 @@ def execute_gridshare_action(
                 "GridShare marketplace response was not an array"
             )
 
-        requested_node = next(
+        preferred_node = next(
             (
                 node
                 for node in marketplace_body
                 if (
                     isinstance(node, dict)
-                    and str(node.get("id") or "") == node_id
+                    and str(node.get("id") or "")
+                    == preferred_node_id
                 )
             ),
             None,
         )
-        if requested_node is None:
+        if preferred_node is None:
             raise RuntimeError(
-                "Requested GridShare node is no longer present "
-                f"in live inventory: {node_id}"
+                "Preferred GridShare node is no longer present "
+                f"in live inventory: {preferred_node_id}"
             )
-        if not bool(requested_node.get("is_available")):
+        if not bool(preferred_node.get("is_available")):
             raise RuntimeError(
-                "Requested GridShare node is not currently available: "
-                f"{node_id}"
+                "Preferred GridShare node is not currently available: "
+                f"{preferred_node_id}"
             )
-        if not bool(requested_node.get("cuda_available")):
+        if not bool(preferred_node.get("cuda_available")):
             raise RuntimeError(
-                "Requested GridShare node is not CUDA-capable: "
-                f"{node_id}"
+                "Preferred GridShare node is not CUDA-capable: "
+                f"{preferred_node_id}"
             )
 
-        requested_price = requested_node.get(
-            "price_per_hour_inr"
+        preferred_gpu = str(
+            preferred_node.get("gpu_name") or ""
+        ).strip()
+        preferred_vram = float(
+            preferred_node.get("gpu_vram_gb") or 0
+        )
+        preferred_ram = float(
+            preferred_node.get("ram_total_gb") or 0
+        )
+        preferred_price = float(
+            preferred_node.get("price_per_hour_inr") or 0
         )
 
+        if preferred_vram <= 0:
+            raise RuntimeError(
+                "Preferred GridShare node did not report VRAM"
+            )
+
+        max_rate = args.get("maxHourlyRateInr")
+        if max_rate is None:
+            max_rate = preferred_price
+        try:
+            parsed_max_rate = float(max_rate)
+        except (TypeError, ValueError) as exception:
+            raise ValueError(
+                "maxHourlyRateInr must be numeric"
+            ) from exception
+
         payload: dict[str, Any] = {
-            "node_id": node_id,
             "image": image,
             "gpu_count": 1,
+            "min_vram_gb": preferred_vram,
             "disk_gb": disk_gb,
             "label": str(
                 args.get(
@@ -532,10 +551,8 @@ def execute_gridshare_action(
                     "content-platform-gpu-worker",
                 )
             )[:80],
-            "job_type": "ondemand",
             "exposed_ports": normalized_ports,
             "env": {},
-            "reliability_tier": "bronze",
         }
 
         environment = args.get("env")
@@ -582,10 +599,9 @@ def execute_gridshare_action(
 
         launch_result = gridshare_request(
             "POST",
-            "/instances/",
+            "/v1/instances/",
             payload,
         )
-
         launch_body = launch_result.get("body")
         if not isinstance(launch_body, dict):
             raise RuntimeError(
@@ -595,21 +611,93 @@ def execute_gridshare_action(
         instance_id = str(
             launch_body.get("id") or ""
         ).strip()
-        returned_node_id = str(
-            launch_body.get("node_id") or ""
-        ).strip()
-
         if not instance_id:
             raise RuntimeError(
                 "GridShare launch response did not include instance id"
             )
 
-        if returned_node_id != node_id:
-            stop_result: Any
+        # Fetch authoritative instance details because the create response may
+        # not include every scheduling field.
+        instance_result = gridshare_request(
+            "GET",
+            f"/v1/instances/{instance_id}",
+        )
+        instance_body = instance_result.get("body")
+        if not isinstance(instance_body, dict):
+            instance_body = launch_body
+
+        returned_node_id = str(
+            instance_body.get("node_id")
+            or launch_body.get("node_id")
+            or ""
+        ).strip()
+        returned_rate_raw = (
+            instance_body.get("rate_per_hr_inr")
+            if instance_body.get("rate_per_hr_inr") is not None
+            else launch_body.get("rate_per_hr_inr")
+        )
+        try:
+            returned_rate = float(returned_rate_raw)
+        except (TypeError, ValueError):
+            returned_rate = 0.0
+
+        actual_node = next(
+            (
+                node
+                for node in marketplace_body
+                if (
+                    isinstance(node, dict)
+                    and str(node.get("id") or "")
+                    == returned_node_id
+                )
+            ),
+            None,
+        )
+
+        rejection_reasons: list[str] = []
+        if actual_node is None:
+            rejection_reasons.append(
+                "RETURNED_NODE_NOT_IN_LIVE_INVENTORY"
+            )
+        else:
+            actual_gpu = str(
+                actual_node.get("gpu_name") or ""
+            ).strip()
+            actual_vram = float(
+                actual_node.get("gpu_vram_gb") or 0
+            )
+            actual_ram = float(
+                actual_node.get("ram_total_gb") or 0
+            )
+            if not bool(actual_node.get("cuda_available")):
+                rejection_reasons.append(
+                    "RETURNED_NODE_NOT_CUDA"
+                )
+            if actual_gpu != preferred_gpu:
+                rejection_reasons.append(
+                    "GPU_MODEL_MISMATCH"
+                )
+            if actual_vram + 0.01 < preferred_vram:
+                rejection_reasons.append(
+                    "VRAM_BELOW_SELECTED_NODE"
+                )
+            # Host RAM is a post-launch guard because the public launch API
+            # does not expose a minimum-RAM scheduler constraint.
+            if actual_ram + 0.01 < preferred_ram:
+                rejection_reasons.append(
+                    "SYSTEM_RAM_BELOW_SELECTED_NODE"
+                )
+
+        if returned_rate > parsed_max_rate:
+            rejection_reasons.append(
+                "RATE_EXCEEDED"
+            )
+
+        if rejection_reasons:
             try:
                 stop_result = gridshare_request(
-                    "POST",
-                    f"/instances/{instance_id}/stop",
+                    "DELETE",
+                    f"/v1/instances/{instance_id}",
                 )
             except Exception as stop_exception:
                 stop_result = {
@@ -621,59 +709,40 @@ def execute_gridshare_action(
             return {
                 "httpStatus": 409,
                 "body": {
-                    "status": "REJECTED_NODE_MISMATCH",
-                    "requestedNodeId": node_id,
+                    "status": "REJECTED_INSTANCE_MISMATCH",
+                    "reasons": rejection_reasons,
+                    "preferredNodeId": preferred_node_id,
+                    "preferredGpu": preferred_gpu,
+                    "preferredVramGb": preferred_vram,
+                    "preferredSystemRamGb": preferred_ram,
+                    "preferredPricePerHourInr": preferred_price,
+                    "instanceId": instance_id,
                     "returnedNodeId": (
                         returned_node_id or None
                     ),
-                    "instanceId": instance_id,
-                    "requestedGpu": requested_node.get(
-                        "gpu_name"
-                    ),
-                    "requestedVramGb": requested_node.get(
-                        "gpu_vram_gb"
-                    ),
-                    "requestedPricePerHourInr": requested_price,
-                    "returnedRatePerHourInr": launch_body.get(
-                        "rate_per_hr_inr"
-                    ),
+                    "returnedRatePerHourInr": returned_rate,
+                    "actualNode": actual_node,
                     "stopResult": stop_result,
                 },
             }
 
-        # Optional caller-side ceiling. This guards against a node/rate change
-        # between inventory inspection and provisioning.
-        max_rate = args.get("maxHourlyRateInr")
-        if max_rate is not None:
-            try:
-                parsed_max_rate = float(max_rate)
-                returned_rate = float(
-                    launch_body.get("rate_per_hr_inr")
-                )
-            except (TypeError, ValueError) as exception:
-                raise ValueError(
-                    "maxHourlyRateInr and returned rate "
-                    "must be numeric"
-                ) from exception
-
-            if returned_rate > parsed_max_rate:
-                stop_result = gridshare_request(
-                    "POST",
-                    f"/instances/{instance_id}/stop",
-                )
-                return {
-                    "httpStatus": 409,
-                    "body": {
-                        "status": "REJECTED_RATE_EXCEEDED",
-                        "requestedNodeId": node_id,
-                        "instanceId": instance_id,
-                        "maxHourlyRateInr": parsed_max_rate,
-                        "returnedRatePerHourInr": returned_rate,
-                        "stopResult": stop_result,
-                    },
-                }
-
-        return launch_result
+        return {
+            "httpStatus": launch_result.get(
+                "httpStatus",
+                201,
+            ),
+            "body": {
+                **launch_body,
+                "selection": {
+                    "preferredNodeId": preferred_node_id,
+                    "preferredGpu": preferred_gpu,
+                    "preferredVramGb": preferred_vram,
+                    "preferredSystemRamGb": preferred_ram,
+                    "maxHourlyRateInr": parsed_max_rate,
+                    "actualNode": actual_node,
+                },
+            },
+        }
 
     raise ValueError(
         f"Unsupported GridShare action: {action}"
