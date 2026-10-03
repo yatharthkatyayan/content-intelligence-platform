@@ -395,6 +395,10 @@ def execute_gridshare_action(
         ).strip()
         if not (
             image == "gridshare/pytorch:latest"
+            or image == (
+                "pytorch/pytorch:"
+                "2.8.0-cuda12.8-cudnn9-runtime"
+            )
             or image.startswith(
                 "ghcr.io/yatharthkatyayan/"
             )
