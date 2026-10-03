@@ -18,7 +18,11 @@ from fastapi import Body, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .anime_shot_analyzer import analyze_shots, sample_visual_context
-from .audio_design import generate_roast_bed, generate_sfx
+from .audio_design import (
+    generate_roast_bed,
+    generate_roast_bed_v2,
+    generate_sfx,
+)
 from .caption_renderer import (
     CaptionCue,
     build_speech_aware_caption_cues,
@@ -195,6 +199,7 @@ class VideoShotEdit(BaseModel):
 
 class BackgroundBedConfig(BaseModel):
     type: str = "ROAST_BED"
+    source: Optional[str] = None
     volume: float = Field(default=0.10, ge=0.0, le=1.0)
     startSceneOrder: int = Field(default=1, ge=1)
     endBeforeSceneOrder: Optional[int] = Field(default=None, ge=1)
@@ -204,6 +209,7 @@ class SoundEffectCue(BaseModel):
     sceneOrder: int = Field(ge=1)
     offsetSeconds: float = Field(default=0.0, ge=0.0, le=30.0)
     type: str
+    source: Optional[str] = None
     volume: float = Field(default=0.35, ge=0.0, le=2.0)
 
 
@@ -2269,6 +2275,82 @@ def build_scene_timeline(
     return starts, durations, cursor
 
 
+def resolve_audio_design_asset(source: str) -> Path:
+    """Resolve an approved local audio asset beneath MEDIA_ROOT."""
+    normalized = (source or "").strip()
+    if not normalized:
+        raise HTTPException(
+            status_code=400,
+            detail="Audio asset source cannot be empty",
+        )
+
+    if normalized.startswith("generated/"):
+        normalized = normalized[len("generated/"):]
+
+    candidate = (MEDIA_ROOT / normalized).resolve()
+    media_root = MEDIA_ROOT.resolve()
+    if not candidate.is_relative_to(media_root):
+        raise HTTPException(
+            status_code=400,
+            detail="Audio asset source must remain inside generated media root",
+        )
+    if not candidate.exists() or not candidate.is_file():
+        raise HTTPException(
+            status_code=400,
+            detail=f"Audio asset not found: {source}",
+        )
+    return candidate
+
+
+def _prepare_background_bed_asset(
+    bed: BackgroundBedConfig,
+    duration_seconds: float,
+    work_dir: Path,
+) -> Path:
+    if bed.source:
+        source_path = resolve_audio_design_asset(bed.source)
+        output_path = work_dir / "audio-background-bed-custom.wav"
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-stream_loop",
+                "-1",
+                "-i",
+                str(source_path),
+                "-t",
+                f"{duration_seconds:.6f}",
+                "-vn",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                str(output_path),
+            ],
+            "PREPARE CUSTOM BACKGROUND BED",
+        )
+        return output_path
+
+    bed_type = bed.type.upper()
+    output_path = work_dir / f"audio-{bed_type.lower()}.wav"
+    if bed_type == "ROAST_BED":
+        generate_roast_bed(
+            duration_seconds,
+            output_path,
+        )
+    elif bed_type == "ROAST_BED_V2":
+        generate_roast_bed_v2(
+            duration_seconds,
+            output_path,
+        )
+    else:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported background bed type: {bed.type}",
+        )
+    return output_path
+
+
 def prepare_audio_overlays(
     audio_design: Optional[CreativeAudioDesign],
     scenes: List[CreativeScene],
@@ -2287,11 +2369,6 @@ def prepare_audio_overlays(
 
     bed = audio_design.backgroundBed
     if bed is not None:
-        if bed.type.upper() != "ROAST_BED":
-            raise HTTPException(
-                status_code=400,
-                detail=f"Unsupported background bed type: {bed.type}",
-            )
         if bed.startSceneOrder not in starts:
             raise HTTPException(
                 status_code=400,
@@ -2322,10 +2399,10 @@ def prepare_audio_overlays(
                 detail="Background bed must have positive duration",
             )
 
-        bed_path = work_dir / "audio-roast-bed.wav"
-        generate_roast_bed(
+        bed_path = _prepare_background_bed_asset(
+            bed,
             bed_duration,
-            bed_path,
+            work_dir,
         )
         overlays.append(
             (bed_path, bed_start, bed.volume)
@@ -2350,17 +2427,23 @@ def prepare_audio_overlays(
                 ),
             )
 
-        effect_path = work_dir / f"audio-sfx-{index}-{cue.type.lower()}.wav"
-        try:
-            generate_sfx(
-                cue.type,
-                effect_path,
+        if cue.source:
+            effect_path = resolve_audio_design_asset(cue.source)
+        else:
+            effect_path = (
+                work_dir /
+                f"audio-sfx-{index}-{cue.type.lower()}.wav"
             )
-        except ValueError as exception:
-            raise HTTPException(
-                status_code=400,
-                detail=str(exception),
-            ) from exception
+            try:
+                generate_sfx(
+                    cue.type,
+                    effect_path,
+                )
+            except ValueError as exception:
+                raise HTTPException(
+                    status_code=400,
+                    detail=str(exception),
+                ) from exception
 
         overlays.append(
             (
