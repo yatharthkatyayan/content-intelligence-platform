@@ -1,0 +1,61 @@
+name: Validate control agent updater
+
+on:
+  push:
+    branches:
+      - feature/engagement-bait-cross-episode-render
+    paths:
+      - ".github/workflows/validate-control-agent-updater.yml"
+      - "ops/control-agent-updater-bootstrap.ps1"
+      - "ops/control-agent-updater.ps1"
+      - "ops/install-control-agent-updater.ps1"
+      - "ops/uninstall-control-agent-updater.ps1"
+      - "docker-compose.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Parse PowerShell scripts
+        shell: pwsh
+        run: |
+          $files = @(
+            "ops/control-agent-updater-bootstrap.ps1",
+            "ops/control-agent-updater.ps1",
+            "ops/install-control-agent-updater.ps1",
+            "ops/uninstall-control-agent-updater.ps1"
+          )
+
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path $file),
+              [ref]$tokens,
+              [ref]$errors
+            ) | Out-Null
+
+            if ($errors.Count -gt 0) {
+              $errors | Format-List | Out-String | Write-Error
+              throw "PowerShell syntax validation failed for $file"
+            }
+          }
+
+      - name: Validate updater compose service
+        shell: pwsh
+        env:
+          USERPROFILE: C:\Users\runneradmin
+          ANIME_MEDIA_HOST_PATH: C:\temp\anime
+          CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH: C:\temp\artifacts
+          CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH: C:\temp\media-worker
+        run: |
+          docker compose config --services
