@@ -19,7 +19,11 @@ $logFile = Join-Path $logRoot "updater.log"
 $deployedShaFile = Join-Path $stateRoot "deployed-platform-stack.sha"
 $envFile = Join-Path $mainRepo ".env"
 $installedBootstrap = Join-Path $stateRoot "control-agent-updater-bootstrap.ps1"
+$installedListener = Join-Path $stateRoot "start-control-agent-update-listener.ps1"
+$installedOneShot = Join-Path $stateRoot "run-control-agent-update-once.ps1"
 $latestBootstrap = Join-Path $deployRepo "ops\control-agent-updater-bootstrap.ps1"
+$latestListener = Join-Path $deployRepo "ops\start-control-agent-update-listener.ps1"
+$latestOneShot = Join-Path $deployRepo "ops\run-control-agent-update-once.ps1"
 $updaterConfig = Join-Path $stateRoot "config.json"
 $updaterTaskName = "ContentPlatformControlAgentUpdater"
 
@@ -156,42 +160,36 @@ function Save-RollbackImage {
     return $false
 }
 
-function Install-RequestGatedUpdaterWatcher {
-    if (-not (Test-Path -LiteralPath $latestBootstrap)) {
-        throw "Latest request-gated updater bootstrap is missing: $latestBootstrap"
+function Install-ManualUpdaterTools {
+    foreach ($path in @(
+        $latestBootstrap,
+        $latestListener,
+        $latestOneShot
+    )) {
+        if (-not (Test-Path -LiteralPath $path)) {
+            throw "Latest manual updater file is missing: $path"
+        }
     }
 
     Copy-Item -LiteralPath $latestBootstrap -Destination $installedBootstrap -Force
+    Copy-Item -LiteralPath $latestListener -Destination $installedListener -Force
+    Copy-Item -LiteralPath $latestOneShot -Destination $installedOneShot -Force
 
     $config = @{
         mainRepoPath = $mainRepo
         branch = $Branch
     }
-    $config | ConvertTo-Json | Set-Content -LiteralPath $updaterConfig -Encoding UTF8
-
-    $actionArguments = (
-        "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File " +
-        "`"" + $installedBootstrap + "`" " +
-        "-ConfigPath " +
-        "`"" + $updaterConfig + "`""
-    )
-    $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $actionArguments
-    $repeatTrigger = New-ScheduledTaskTrigger `
-        -Once `
-        -At ((Get-Date).AddMinutes(1)) `
-        -RepetitionInterval (New-TimeSpan -Minutes 30) `
-        -RepetitionDuration (New-TimeSpan -Days 3650)
+    $config |
+        ConvertTo-Json |
+        Set-Content -LiteralPath $updaterConfig -Encoding UTF8
 
     $task = Get-ScheduledTask -TaskName $updaterTaskName -ErrorAction SilentlyContinue
     if ($task) {
-        Set-ScheduledTask `
-            -TaskName $updaterTaskName `
-            -Action $action `
-            -Trigger $repeatTrigger | Out-Null
-        Write-UpdaterLog "switched updater task to explicit-request mode with 30-minute watcher cadence and no logon trigger"
+        Unregister-ScheduledTask -TaskName $updaterTaskName -Confirm:$false
+        Write-UpdaterLog "removed legacy scheduled updater task; manual work-session listener is now authoritative"
     }
     else {
-        Write-UpdaterLog "updater scheduled task not found; request-gated bootstrap was installed but task was not registered"
+        Write-UpdaterLog "manual updater tools installed; no scheduled updater task exists"
     }
 }
 
@@ -342,6 +340,8 @@ if (Test-Path -LiteralPath $deployedShaFile) {
 }
 
 if ($currentSha -eq $targetSha) {
+    Install-ManualUpdaterTools
+
     if (Test-PlatformStackHealthy) {
         Write-UpdaterLog "already deployed $targetSha"
         exit 0
@@ -416,7 +416,7 @@ try {
 
     Set-Content -LiteralPath $deployedShaFile -Value $targetSha -Encoding ASCII
 
-    Install-RequestGatedUpdaterWatcher
+    Install-ManualUpdaterTools
 
     Write-UpdaterLog "deployed platform stack $targetSha successfully"
 }
