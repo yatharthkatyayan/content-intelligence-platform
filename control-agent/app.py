@@ -546,6 +546,13 @@ def execute_gridshare_action(
             }
 
         common_args = dict(args)
+        common_args.setdefault(
+            "image",
+            (
+                "pytorch/pytorch:"
+                "2.8.0-cuda12.8-cudnn9-runtime"
+            ),
+        )
         for key in (
             "minVramGb",
             "minSystemRamGb",
