@@ -82,8 +82,37 @@ services:
       - "${ANIME_ANALYSIS_PROXY_HOST_PATH:-./analysis-proxy}:/app/analysis-proxy"
 
 
+  content-control-agent:
+    build:
+      context: ./control-agent
+
+    container_name: content-platform-control-agent
+    restart: unless-stopped
+
+    depends_on:
+      - media-worker
+
+    environment:
+      CONTENT_CONTROL_GITHUB_TOKEN: ${CONTENT_CONTROL_GITHUB_TOKEN:-}
+      CONTENT_CONTROL_GITHUB_REPOSITORY: ${CONTENT_CONTROL_GITHUB_REPOSITORY:-yatharthkatyayan/content-intelligence-platform}
+      CONTENT_CONTROL_GITHUB_REF: ${CONTENT_CONTROL_GITHUB_REF:-feature/engagement-bait-cross-episode-render}
+      CONTENT_CONTROL_GITHUB_API_BASE: ${CONTENT_CONTROL_GITHUB_API_BASE:-https://api.github.com}
+      CONTENT_CONTROL_SPRING_BASE_URL: ${CONTENT_CONTROL_SPRING_BASE_URL:-http://host.docker.internal:8080}
+      CONTENT_CONTROL_MEDIA_WORKER_BASE_URL: ${CONTENT_CONTROL_MEDIA_WORKER_BASE_URL:-http://media-worker:8090}
+      CONTENT_CONTROL_POLL_SECONDS: ${CONTENT_CONTROL_POLL_SECONDS:-5}
+      CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS: ${CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS:-1800}
+      CONTENT_CONTROL_STATE_DB: /app/state/control-agent.db
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    volumes:
+      - control_agent_state:/app/state
+
+
 volumes:
   postgres_data:
   ml_model_cache:
+  control_agent_state:
 
 
