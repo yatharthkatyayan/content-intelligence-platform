@@ -45,6 +45,8 @@ the agent will not replay it automatically.
 - gridshare.worker.bootstrap
 - local-media.search
 - local-media.inspect
+- local-media.visual-context
+- local-media.shot-analysis
 - episode.ingest
 - episode.preprocess
 - episode.status
