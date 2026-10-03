@@ -11,9 +11,13 @@ public interface PublicationRepository extends JpaRepository<Publication, Long> 
 
     Optional<Publication> findByVideoId(Long videoId);
 
+    Optional<Publication> findByMediaJobId(Long mediaJobId);
+
     List<Publication> findByStatusOrderByCreatedAtAsc(PublicationStatus status);
 
     boolean existsByVideoId(Long videoId);
+
+    boolean existsByMediaJobId(Long mediaJobId);
 
     long countByStatus(PublicationStatus status);
 
