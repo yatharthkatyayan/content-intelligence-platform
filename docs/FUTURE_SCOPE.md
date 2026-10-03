@@ -21,7 +21,7 @@ silently reinvent future plans.
 
 ## Task-completion notifications
 
-Status: PLANNED
+Status: IN_PROGRESS
 
 Goal: the user should not have to sit in chat or manually poll long-running
 Content Platform tasks.
@@ -57,9 +57,25 @@ Important constraints:
   user repeatedly;
 - notification delivery state should be persisted.
 
-Potential delivery mechanisms should be evaluated when this becomes active.
-The architecture should keep the internal task-completion event separate from
-the delivery channel so notification destinations can evolve later.
+Current media-job implementation:
+- persisted transactional notification outbox;
+- all MediaProcessingJob status transitions are captured when notifications are
+  enabled;
+- independent PENDING / RETRY / DELIVERED / FAILED delivery lifecycle;
+- bounded exponential delivery retry;
+- Telegram Bot API is the first phone push provider;
+- provider abstraction is independent from media-job state;
+- control actions media.job and media.jobs let ChatGPT inspect the job named in
+  a phone notification;
+- detailed design/setup is in docs/MEDIA_JOB_NOTIFICATIONS.md.
+
+This remains IN_PROGRESS until the code is deployed, Telegram credentials are
+configured locally, and a real media-job transition is confirmed on the user's
+phone.
+
+After media-job notification validation, extend the same outbox/provider model
+to other long-running workflow types as priorities require. Do not create a
+second notification architecture.
 
 ## Unified renderer queue
 
@@ -141,6 +157,21 @@ Current workflow:
 
 A future private full-artifact bridge can be reconsidered only if local review
 plus user-uploaded final Shorts becomes insufficient.
+
+## Private artifact/object storage bridge
+
+Status: PLANNED
+
+Current work does not require object storage because analysis proxies are
+reviewable locally and the user uploads final rendered Shorts into ChatGPT.
+
+If full private artifact transfer becomes necessary, Cloudflare R2 is the
+preferred first provider to evaluate because it supports private buckets,
+S3-compatible access and time-limited presigned URLs, with a useful free tier
+and no Internet egress charge on R2 Standard.
+
+Do not configure/upload copyrighted episode media to an external object store
+without explicit user approval. Prefer local proxy review first.
 
 ## Automatic review bundle
 
