@@ -5,9 +5,11 @@ import com.yatharth.contentplatform.youtube.auth.YouTubeOAuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/youtube")
@@ -15,6 +17,24 @@ import java.util.List;
 public class YouTubeOAuthController {
 
     private final YouTubeOAuthService youTubeOAuthService;
+
+    @GetMapping("/oauth/start")
+    public Map<String, String> startAuthorization() {
+        return Map.of(
+                "authorizationUrl",
+                youTubeOAuthService.createAuthorizationUrl()
+        );
+    }
+
+    @GetMapping("/oauth/callback")
+    public String completeAuthorization(
+            @RequestParam String code
+    ) {
+        youTubeOAuthService.authorize(code);
+
+        return "YouTube authorization completed. "
+                + "You can close this tab and return to Content Platform.";
+    }
 
     @GetMapping("/auth/test")
     public String testAuthentication() {
