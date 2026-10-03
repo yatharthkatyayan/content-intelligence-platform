@@ -2003,6 +2003,12 @@ def command_to_call(
             payload,
         )
 
+    if action == "youtube.auth-test":
+        return HttpCall(
+            "GET",
+            f"{SPRING_BASE_URL}/api/v1/youtube/auth/test",
+        )
+
     publication_base = f"{SPRING_BASE_URL}/api/v1/publications"
 
     if action == "publication.queue":
