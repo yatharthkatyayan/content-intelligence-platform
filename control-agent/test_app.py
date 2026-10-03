@@ -45,6 +45,56 @@ class ContentControlAgentTest(unittest.TestCase):
             parsed["args"]["sourceContentId"],
         )
 
+    def test_local_media_search_is_scoped_to_media_root(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            nested = root / "JJK"
+            nested.mkdir(parents=True)
+            target = nested / "Jujutsu Kaisen - S02E05.mkv"
+            target.write_bytes(b"test")
+            (root / "notes.txt").write_text(
+                "ignore",
+                encoding="utf-8",
+            )
+
+            with patch.object(
+                app,
+                "LOCAL_MEDIA_ROOT",
+                root.resolve(),
+            ):
+                result = app.search_local_media(
+                    {
+                        "query": "S02E05",
+                    }
+                )
+
+        self.assertEqual(1, result["count"])
+        self.assertEqual(
+            "JJK/Jujutsu Kaisen - S02E05.mkv",
+            result["matches"][0]["relativePath"],
+        )
+
+    def test_local_media_inspect_maps_to_media_worker(self):
+        call = app.command_to_call(
+            "local-media.inspect",
+            {
+                "relativePath": "JJK/episode.mkv",
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/local-episode/inspect"
+            )
+        )
+        self.assertEqual(
+            {
+                "relativePath": "JJK/episode.mkv",
+            },
+            call.body,
+        )
+
     def test_episode_preprocess_maps_to_whitelisted_endpoint(self):
         call = app.command_to_call(
             "episode.preprocess",
