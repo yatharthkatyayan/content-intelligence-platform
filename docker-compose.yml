@@ -106,7 +106,7 @@ services:
 
       YOUTUBE_OAUTH_CLIENT_SECRET_PATH: /app/youtube-oauth/client_secret.json
       YOUTUBE_OAUTH_TOKENS_DIRECTORY: /app/youtube-tokens
-      YOUTUBE_OAUTH_ALLOW_INTERACTIVE: ${YOUTUBE_OAUTH_ALLOW_INTERACTIVE:-false}
+      YOUTUBE_OAUTH_REDIRECT_URI: ${YOUTUBE_OAUTH_REDIRECT_URI:-http://localhost:8080/api/v1/youtube/oauth/callback}
 
     volumes:
       - "${CONTENT_PLATFORM_GENERATED_HOST_PATH:-./generated}:/app/generated:ro"
