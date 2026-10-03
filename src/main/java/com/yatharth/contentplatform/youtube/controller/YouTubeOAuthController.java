@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.view.RedirectView;
 
 import java.util.List;
 import java.util.Map;
@@ -22,6 +23,13 @@ public class YouTubeOAuthController {
     public Map<String, String> startAuthorization() {
         return Map.of(
                 "authorizationUrl",
+                youTubeOAuthService.createAuthorizationUrl()
+        );
+    }
+
+    @GetMapping("/oauth/authorize")
+    public RedirectView authorizeInBrowser() {
+        return new RedirectView(
                 youTubeOAuthService.createAuthorizationUrl()
         );
     }
