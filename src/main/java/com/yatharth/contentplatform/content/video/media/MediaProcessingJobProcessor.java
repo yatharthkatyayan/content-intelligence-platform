@@ -67,6 +67,11 @@ public class MediaProcessingJobProcessor {
     ) {
         Long mediaJobId = mediaJob.getId();
 
+        /*
+         * Rendering participates in the media retry lifecycle.
+         * Once complete() succeeds, downstream publication work must
+         * never requeue the expensive render.
+         */
         try {
             CreativeRenderRequest request =
                     mediaProcessingJobService
@@ -162,6 +167,45 @@ public class MediaProcessingJobProcessor {
                         errorMessage
                 );
             }
+
+            return;
+        }
+
+        /*
+         * The media job is already COMPLETED. Publication queue creation
+         * is downstream bookkeeping and must not re-render on failure.
+         */
+        try {
+            Publication publication =
+                    publicationService.createForMediaJob(
+                            mediaJobId
+                    );
+
+            log.info(
+                    "[PUBLICATION] Creative render entered publication queue. "
+                            + "mediaJobId={}, publicationId={}, status={}",
+                    mediaJobId,
+                    publication.getId(),
+                    publication.getStatus()
+            );
+
+        } catch (Exception exception) {
+            String errorMessage =
+                    exception.getMessage() != null
+                            ? exception.getMessage()
+                            : exception.getClass().getSimpleName();
+
+            log.error(
+                    "[PUBLICATION] Failed to create publication after "
+                            + "creative render completion. "
+                            + "mediaJobId={}, sourceContentId={}, candidateKey={}, error={}. "
+                            + "Render remains COMPLETED and will not be retried.",
+                    mediaJobId,
+                    mediaJob.getSourceContentId(),
+                    mediaJob.getCandidateKey(),
+                    errorMessage,
+                    exception
+            );
         }
     }
 
