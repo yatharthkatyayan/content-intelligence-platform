@@ -24,6 +24,8 @@ from app.main import (  # noqa: E402
     CreativeScene,
     CreativeVisual,
     NarrationBeat,
+    VideoShotEdit,
+    _shot_edit_crop_x_expression,
     _vertical_video_filter,
     finalize_creative_video,
     initial_source_timestamp,
@@ -280,6 +282,87 @@ class CreativeRendererTest(unittest.TestCase):
 
         self.assertIn("max(0,min(iw-ih*3/4,0))", left_filter)
         self.assertIn("max(0,min(iw-ih*3/4,iw-ih*3/4))", right_filter)
+
+    def test_shot_edit_focus_x_centers_crop_on_detected_subject(self):
+        edit = VideoShotEdit(
+            sceneOrder=2,
+            startTimeSeconds=10.0,
+            endTimeSeconds=12.0,
+            framing="PORTRAIT_RIGHT",
+            motion="STATIC",
+            focusX=0.72,
+        )
+
+        expression = _shot_edit_crop_x_expression(
+            10.0,
+            2.0,
+            [edit],
+        )
+
+        self.assertIn("iw*0.720000", expression)
+        self.assertIn("ih*3/4/2", expression)
+
+    def test_shot_edit_pan_stays_anchored_near_detected_subject(self):
+        edit = VideoShotEdit(
+            sceneOrder=2,
+            startTimeSeconds=10.0,
+            endTimeSeconds=12.0,
+            framing="PORTRAIT_CENTER",
+            motion="PAN_RIGHT",
+            focusX=0.33,
+        )
+
+        expression = _shot_edit_crop_x_expression(
+            10.0,
+            2.0,
+            [edit],
+        )
+
+        self.assertIn("iw*0.330000", expression)
+        self.assertIn("*0.18", expression)
+
+    def test_narration_over_source_applies_shot_edit_focus(self):
+        scene = CreativeScene(
+            order=4,
+            type="NARRATION_OVER_SOURCE",
+            voiceoverText="This is the roast.",
+            captionText="This is the roast.",
+            sourceStartTimeSeconds=20.0,
+            sourceEndTimeSeconds=25.0,
+            visual=CreativeVisual(
+                type="VIDEO",
+                framing="PORTRAIT_CENTER",
+                motion="STATIC",
+            ),
+        )
+        edit = VideoShotEdit(
+            sceneOrder=4,
+            startTimeSeconds=20.0,
+            endTimeSeconds=25.0,
+            framing="PORTRAIT_RIGHT",
+            motion="STATIC",
+            focusX=0.81,
+        )
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            work_dir = Path(temp_dir)
+            with (
+                patch.object(main, "generate_scene_voiceover"),
+                patch.object(main, "get_audio_duration", return_value=2.0),
+                patch.object(main, "_write_scene_caption_track", return_value=None),
+                patch.object(main, "run_command") as run_mock,
+            ):
+                main.render_narration_over_source_scene(
+                    Path("episode.mkv"),
+                    scene,
+                    work_dir / "scene.mp4",
+                    work_dir,
+                    video_shot_edits=[edit],
+                )
+
+        command = run_mock.call_args.args[0]
+        filter_graph = command[command.index("-filter_complex") + 1]
+        self.assertIn("iw*0.810000", filter_graph)
 
     def test_opening_narration_uses_first_planned_source_moment(self):
         scenes = [
