@@ -34,6 +34,8 @@ the agent will not replay it automatically.
 
 - control-agent.update
 - control-agent.update-status
+- control-agent.listener-status
+- control-agent.listener-stop
 - gridshare.account
 - gridshare.instances
 - gridshare.gpus
