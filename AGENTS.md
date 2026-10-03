@@ -31,3 +31,17 @@ available, ask the user for it instead of silently omitting the option.
 
 Do not redo already validated foundations. Reuse cached/preprocessed artifacts
 and existing platform functionality.
+
+
+## Local deployment access
+
+Do not assume a scheduled host updater exists.
+
+Before requesting a local Git/build/deploy update, check whether the manual
+Content Platform update listener is running. If it is not running, ask the user
+to start:
+
+    powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\start-control-agent-update-listener.ps1"
+
+At the end of the active work session, request the listener to stop so no
+PowerShell listener remains running while idle.
