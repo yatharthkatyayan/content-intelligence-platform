@@ -6,6 +6,8 @@ public enum PublicationStatus {
 
     UPLOADING,
 
+    YOUTUBE_PROCESSING,
+
     YOUTUBE_UNLISTED,
 
     READY_FOR_PUBLISHING,
