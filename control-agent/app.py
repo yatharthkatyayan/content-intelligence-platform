@@ -365,7 +365,7 @@ def execute_gridshare_action(
     if action == "gridshare.instances":
         return gridshare_request(
             "GET",
-            "/v1/instances/",
+            "/instances/",
         )
 
     if action == "gridshare.gpus":
@@ -406,25 +406,27 @@ def execute_gridshare_action(
         instance_id = required_instance_id(args)
         return gridshare_request(
             "GET",
-            f"/v1/instances/{instance_id}",
+            f"/instances/{instance_id}",
         )
 
     if action == "gridshare.instance.stop":
         instance_id = required_instance_id(args)
         return gridshare_request(
-            "DELETE",
-            f"/v1/instances/{instance_id}",
+            "POST",
+            f"/instances/{instance_id}/stop",
         )
 
     if action == "gridshare.instance.launch":
-        min_vram_gb = required_int(
+        node_id = required_text(
             args,
-            "minVramGb",
+            "nodeId",
         )
-        if min_vram_gb < 12:
-            raise ValueError(
-                "Cloud preprocessing requires at least 12 GB VRAM"
-            )
+        if (
+            "/" in node_id
+            or "\\" in node_id
+            or ".." in node_id
+        ):
+            raise ValueError("Invalid GridShare nodeId")
 
         disk_gb = int(args.get("diskGb", 50))
         if disk_gb < 20 or disk_gb > 200:
@@ -435,7 +437,10 @@ def execute_gridshare_action(
         image = str(
             args.get(
                 "image",
-                "gridshare/pytorch:latest",
+                (
+                    "pytorch/pytorch:"
+                    "2.8.0-cuda12.8-cudnn9-runtime"
+                ),
             )
         ).strip()
         if not (
@@ -472,17 +477,20 @@ def execute_gridshare_action(
             normalized_ports.append(port)
 
         payload: dict[str, Any] = {
+            "node_id": node_id,
             "image": image,
+            "gpu_count": 1,
+            "disk_gb": disk_gb,
             "label": str(
                 args.get(
                     "label",
                     "content-platform-gpu-worker",
                 )
             )[:80],
-            "gpu_count": 1,
-            "min_vram_gb": min_vram_gb,
-            "disk_gb": disk_gb,
+            "job_type": "ondemand",
             "exposed_ports": normalized_ports,
+            "env": {},
+            "reliability_tier": "bronze",
         }
 
         environment = args.get("env")
@@ -514,9 +522,22 @@ def execute_gridshare_action(
                 for key, value in environment.items()
             }
 
+        ssh_public_key = args.get("sshPublicKey")
+        if ssh_public_key is not None:
+            ssh_public_key = str(
+                ssh_public_key
+            ).strip()
+            if not ssh_public_key.startswith(
+                ("ssh-ed25519 ", "ssh-rsa ")
+            ):
+                raise ValueError(
+                    "sshPublicKey must be an SSH public key"
+                )
+            payload["ssh_pubkey"] = ssh_public_key
+
         return gridshare_request(
             "POST",
-            "/v1/instances/",
+            "/instances/",
             payload,
         )
 
