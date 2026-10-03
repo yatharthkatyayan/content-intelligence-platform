@@ -57,7 +57,7 @@ function Get-DotEnvValue {
         if (-not $trimmed -or $trimmed.StartsWith("#")) { continue }
         $prefix = "$Key="
         if ($trimmed.StartsWith($prefix, [System.StringComparison]::Ordinal)) {
-            return $trimmed.Substring($prefix.Length).Trim().Trim(""").Trim("'")
+            return $trimmed.Substring($prefix.Length).Trim().Trim([char]34).Trim([char]39)
         }
     }
     return $null
