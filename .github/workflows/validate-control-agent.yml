@@ -1,0 +1,26 @@
+name: Validate control agent
+
+on:
+  push:
+    branches:
+      - feature/engagement-bait-cross-episode-render
+    paths:
+      - ".github/workflows/validate-control-agent.yml"
+      - "control-agent/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run control-agent tests
+        working-directory: control-agent
+        run: |
+          python -m unittest test_app
