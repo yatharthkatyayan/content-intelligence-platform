@@ -128,6 +128,9 @@ public class AdminDashboardService {
                         PublicationStatus.UPLOADING
                 )
                         + publicationRepository.countByStatus(
+                        PublicationStatus.YOUTUBE_PROCESSING
+                )
+                        + publicationRepository.countByStatus(
                         PublicationStatus.YOUTUBE_UNLISTED
                 )
                         + publicationRepository.countByStatus(
