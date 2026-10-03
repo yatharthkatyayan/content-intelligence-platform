@@ -83,14 +83,13 @@ services:
 
 
   content-control-agent:
+    image: content-platform-control-agent:local
+
     build:
       context: ./control-agent
 
     container_name: content-platform-control-agent
     restart: unless-stopped
-
-    depends_on:
-      - media-worker
 
     environment:
       CONTENT_CONTROL_GITHUB_TOKEN: ${CONTENT_CONTROL_GITHUB_TOKEN:-}
@@ -115,7 +114,7 @@ services:
     volumes:
       - control_agent_state:/app/state
       - "${ANIME_MEDIA_HOST_PATH:-./local-media}:/app/local-media:ro"
-      - ./media-worker:/app/repo-media-worker:ro
+      - "${CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH:-./media-worker}:/app/repo-media-worker:ro"
       - "${CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH:-./cloud-artifacts}:/app/cloud-artifacts"
       - "${USERPROFILE}/.ssh:/app/ssh:ro"
 
