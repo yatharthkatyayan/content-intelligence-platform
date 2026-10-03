@@ -32,6 +32,11 @@ the agent will not replay it automatically.
 
 ## Supported actions
 
+- gridshare.account
+- gridshare.instances
+- gridshare.instance.status
+- gridshare.instance.launch
+- gridshare.instance.stop
 - local-media.search
 - local-media.inspect
 - episode.ingest
@@ -106,3 +111,66 @@ The local anime library is mounted read-only into the control-agent container.
 `local-media.search` only returns supported video files under that mount, and
 `local-media.inspect` delegates to the media worker's existing inspection
 endpoint. Neither action provides arbitrary filesystem access.
+
+
+## GridShare cloud GPU control
+
+The control agent can manage a deliberately constrained subset of GridShare
+instance lifecycle operations. The GridShare API key is read only from the
+local environment and is never included in GitHub command issues.
+
+Local .env:
+
+    GRIDSHARE_API_KEY=gs_live_...
+    GRIDSHARE_API_BASE=https://gridshare.in
+
+Read-only actions:
+
+- gridshare.account
+- gridshare.instances
+- gridshare.instance.status
+
+Mutating actions:
+
+- gridshare.instance.launch
+- gridshare.instance.stop
+
+Launches require an idempotencyKey and are restricted by code to:
+
+- exactly one GPU
+- minimum VRAM of at least 12 GB
+- disk size between 20 and 200 GB
+- exposed ports 8090 and/or 8888 only
+- GridShare's approved PyTorch image or an approved
+  ghcr.io/yatharthkatyayan/* image
+- an allowlisted set of WhisperX environment variables
+
+Example status command:
+
+    {
+      "version": 1,
+      "action": "gridshare.instances",
+      "args": {}
+    }
+
+Example constrained launch:
+
+    {
+      "version": 1,
+      "action": "gridshare.instance.launch",
+      "idempotencyKey": "gpu-benchmark-5070ti-v1",
+      "args": {
+        "minVramGb": 16,
+        "diskGb": 50,
+        "image": "gridshare/pytorch:latest",
+        "exposedPorts": [8090],
+        "env": {
+          "WHISPERX_MODEL": "large-v3",
+          "WHISPERX_DEVICE": "cuda",
+          "WHISPERX_COMPUTE_TYPE": "float16",
+          "WHISPERX_BATCH_SIZE": "8"
+        }
+      }
+    }
+
+Do not put GRIDSHARE_API_KEY or any other secret in a GitHub control issue.
