@@ -1,0 +1,766 @@
+from __future__ import annotations
+
+import json
+import os
+import sqlite3
+import sys
+import time
+import traceback
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote, urlencode
+from urllib.request import Request, urlopen
+
+
+GITHUB_API_BASE = os.getenv("CONTENT_CONTROL_GITHUB_API_BASE", "https://api.github.com").rstrip("/")
+GITHUB_REPOSITORY = os.getenv(
+    "CONTENT_CONTROL_GITHUB_REPOSITORY",
+    "yatharthkatyayan/content-intelligence-platform",
+).strip()
+GITHUB_TOKEN = os.getenv("CONTENT_CONTROL_GITHUB_TOKEN", "").strip()
+GITHUB_REF = os.getenv(
+    "CONTENT_CONTROL_GITHUB_REF",
+    "feature/engagement-bait-cross-episode-render",
+).strip()
+
+SPRING_BASE_URL = os.getenv(
+    "CONTENT_CONTROL_SPRING_BASE_URL",
+    "http://host.docker.internal:8080",
+).rstrip("/")
+MEDIA_WORKER_BASE_URL = os.getenv(
+    "CONTENT_CONTROL_MEDIA_WORKER_BASE_URL",
+    "http://media-worker:8090",
+).rstrip("/")
+
+POLL_SECONDS = max(2.0, float(os.getenv("CONTENT_CONTROL_POLL_SECONDS", "5")))
+REQUEST_TIMEOUT_SECONDS = max(
+    5,
+    int(os.getenv("CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS", "1800")),
+)
+STATE_DB = Path(
+    os.getenv(
+        "CONTENT_CONTROL_STATE_DB",
+        "/app/state/control-agent.db",
+    )
+)
+TITLE_PREFIX = "[CONTROL]"
+
+MUTATING_ACTIONS = {
+    "episode.ingest",
+    "episode.preprocess",
+    "episode.analysis-proxy",
+    "episode.intelligence.submit",
+    "episode.creative",
+    "moment.plan",
+    "moment.queue",
+    "moment.queue-all",
+    "moment.final-plan.submit",
+    "media.render",
+    "media.render-repo-file",
+}
+
+
+@dataclass(frozen=True)
+class HttpCall:
+    method: str
+    url: str
+    body: Any | None = None
+
+
+def log(message: str) -> None:
+    print(f"[CONTENT-CONTROL] {message}", flush=True)
+
+
+def require_configuration() -> None:
+    if not GITHUB_TOKEN:
+        raise RuntimeError("CONTENT_CONTROL_GITHUB_TOKEN is required")
+    if "/" not in GITHUB_REPOSITORY:
+        raise RuntimeError(
+            "CONTENT_CONTROL_GITHUB_REPOSITORY must be owner/repo"
+        )
+
+
+def github_request(
+    method: str,
+    path: str,
+    body: Any | None = None,
+    query: dict[str, Any] | None = None,
+) -> Any:
+    url = f"{GITHUB_API_BASE}{path}"
+    if query:
+        url += "?" + urlencode(
+            {
+                key: value
+                for key, value in query.items()
+                if value is not None
+            }
+        )
+
+    data = None
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {GITHUB_TOKEN}",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "content-platform-control-agent/1.0",
+    }
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+
+    request = Request(url, data=data, headers=headers, method=method)
+    try:
+        with urlopen(
+            request,
+            timeout=REQUEST_TIMEOUT_SECONDS,
+        ) as response:
+            raw = response.read()
+            if not raw:
+                return None
+            return json.loads(raw.decode("utf-8"))
+    except HTTPError as exception:
+        response_text = exception.read().decode(
+            "utf-8",
+            errors="replace",
+        )
+        raise RuntimeError(
+            f"GitHub HTTP {exception.code}: {response_text}"
+        ) from exception
+    except URLError as exception:
+        raise RuntimeError(
+            f"GitHub request failed: {exception}"
+        ) from exception
+
+
+def endpoint_request(call: HttpCall) -> Any:
+    data = None
+    headers = {"Accept": "application/json"}
+    if call.body is not None:
+        data = json.dumps(
+            call.body,
+            ensure_ascii=False,
+        ).encode("utf-8")
+        headers["Content-Type"] = "application/json; charset=utf-8"
+
+    request = Request(
+        call.url,
+        data=data,
+        headers=headers,
+        method=call.method,
+    )
+
+    try:
+        with urlopen(
+            request,
+            timeout=REQUEST_TIMEOUT_SECONDS,
+        ) as response:
+            raw = response.read()
+            if not raw:
+                return {"httpStatus": response.status}
+            text = raw.decode("utf-8", errors="replace")
+            try:
+                payload = json.loads(text)
+            except json.JSONDecodeError:
+                payload = {"rawResponse": text}
+            return {
+                "httpStatus": response.status,
+                "body": payload,
+            }
+    except HTTPError as exception:
+        response_text = exception.read().decode(
+            "utf-8",
+            errors="replace",
+        )
+        try:
+            error_body = json.loads(response_text)
+        except json.JSONDecodeError:
+            error_body = {"rawResponse": response_text}
+        raise RuntimeError(
+            json.dumps(
+                {
+                    "endpoint": call.url,
+                    "httpStatus": exception.code,
+                    "body": error_body,
+                },
+                ensure_ascii=False,
+            )
+        ) from exception
+    except URLError as exception:
+        raise RuntimeError(
+            f"Endpoint request failed for {call.url}: {exception}"
+        ) from exception
+
+
+def repo_file_json(path: str, ref: str | None) -> Any:
+    normalized_path = path.strip().lstrip("/")
+    if not normalized_path or ".." in Path(normalized_path).parts:
+        raise ValueError("Invalid repository file path")
+
+    encoded_path = quote(normalized_path, safe="/")
+    payload = github_request(
+        "GET",
+        f"/repos/{GITHUB_REPOSITORY}/contents/{encoded_path}",
+        query={"ref": ref or GITHUB_REF},
+    )
+
+    download_url = payload.get("download_url")
+    if not download_url:
+        raise RuntimeError(
+            f"GitHub file has no download_url: {path}"
+        )
+
+    request = Request(
+        download_url,
+        headers={
+            "Authorization": f"Bearer {GITHUB_TOKEN}",
+            "User-Agent": "content-platform-control-agent/1.0",
+        },
+        method="GET",
+    )
+    with urlopen(
+        request,
+        timeout=REQUEST_TIMEOUT_SECONDS,
+    ) as response:
+        raw = response.read()
+
+    return json.loads(raw.decode("utf-8"))
+
+
+def required_int(args: dict[str, Any], key: str) -> int:
+    value = args.get(key)
+    if isinstance(value, bool):
+        raise ValueError(f"{key} must be an integer")
+    try:
+        parsed = int(value)
+    except (TypeError, ValueError) as exception:
+        raise ValueError(
+            f"{key} must be an integer"
+        ) from exception
+    if parsed <= 0:
+        raise ValueError(f"{key} must be positive")
+    return parsed
+
+
+def required_text(args: dict[str, Any], key: str) -> str:
+    value = args.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{key} is required")
+    return value.strip()
+
+
+def command_to_call(
+    action: str,
+    args: dict[str, Any],
+) -> HttpCall:
+    if action == "episode.ingest":
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "episode.ingest requires args.payload"
+            )
+        return HttpCall(
+            "POST",
+            f"{SPRING_BASE_URL}/api/v1/anime-episodes/ingest",
+            payload,
+        )
+
+    source_base = None
+    if action.startswith(("episode.", "moment.")):
+        source_content_id = required_int(
+            args,
+            "sourceContentId",
+        )
+        source_base = (
+            f"{SPRING_BASE_URL}"
+            f"/api/v1/anime-source-content"
+            f"/{source_content_id}"
+        )
+
+    if action == "episode.preprocess":
+        return HttpCall("POST", f"{source_base}/preprocess")
+    if action == "episode.status":
+        return HttpCall("GET", f"{source_base}/process")
+    if action == "episode.editorial-context":
+        return HttpCall(
+            "GET",
+            f"{source_base}/editorial-context",
+        )
+    if action == "episode.analysis-proxy":
+        return HttpCall(
+            "POST",
+            f"{source_base}/analysis-proxy",
+        )
+    if action == "episode.intelligence.submit":
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "episode.intelligence.submit requires args.payload"
+            )
+        return HttpCall(
+            "POST",
+            f"{source_base}/episode-intelligence",
+            payload,
+        )
+    if action == "episode.creative":
+        return HttpCall("POST", f"{source_base}/creative")
+
+    if action == "moment.plan":
+        return HttpCall(
+            "POST",
+            f"{source_base}/moment-hook/plan",
+        )
+    if action == "moment.materialized-candidates":
+        return HttpCall(
+            "GET",
+            f"{source_base}/moment-hook/materialized-candidates",
+        )
+    if action == "moment.jobs":
+        status = args.get("status")
+        query = ""
+        if status is not None:
+            status_text = str(status).strip()
+            if status_text:
+                query = "?" + urlencode(
+                    {"status": status_text}
+                )
+        return HttpCall(
+            "GET",
+            f"{source_base}/moment-hook/jobs{query}",
+        )
+    if action == "moment.queue":
+        candidate_key = quote(
+            required_text(args, "candidateKey"),
+            safe="",
+        )
+        force_replan = bool(args.get("forceReplan", False))
+        query = urlencode(
+            {
+                "forceReplan": str(force_replan).lower(),
+            }
+        )
+        return HttpCall(
+            "POST",
+            (
+                f"{source_base}/moment-hook/queue/"
+                f"{candidate_key}?{query}"
+            ),
+        )
+    if action == "moment.queue-all":
+        return HttpCall(
+            "POST",
+            f"{source_base}/moment-hook/queue-all",
+        )
+    if action == "moment.final-plan.get":
+        candidate_key = quote(
+            required_text(args, "candidateKey"),
+            safe="",
+        )
+        return HttpCall(
+            "GET",
+            (
+                f"{source_base}"
+                "/moment-hook-final-editorial-plans/"
+                f"{candidate_key}"
+            ),
+        )
+    if action == "moment.final-plan.submit":
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            repo_path = args.get("repoFile")
+            if repo_path:
+                payload = repo_file_json(
+                    str(repo_path),
+                    args.get("ref"),
+                )
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "moment.final-plan.submit requires "
+                "args.payload or args.repoFile"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{source_base}"
+                "/moment-hook-final-editorial-plans"
+            ),
+            payload,
+        )
+
+    if action == "media.render":
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "media.render requires args.payload"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/render-creative"
+            ),
+            payload,
+        )
+
+    if action == "media.render-repo-file":
+        repo_path = required_text(args, "repoFile")
+        payload = repo_file_json(
+            repo_path,
+            args.get("ref"),
+        )
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "Repository render file must contain "
+                "one JSON object"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/render-creative"
+            ),
+            payload,
+        )
+
+    raise ValueError(f"Unsupported action: {action}")
+
+
+def init_state() -> sqlite3.Connection:
+    STATE_DB.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+    connection = sqlite3.connect(STATE_DB)
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS command_state (
+            idempotency_key TEXT PRIMARY KEY,
+            issue_number INTEGER NOT NULL,
+            action TEXT NOT NULL,
+            status TEXT NOT NULL,
+            result_json TEXT,
+            updated_at_epoch REAL NOT NULL
+        )
+        """
+    )
+    connection.commit()
+    return connection
+
+
+def cached_result(
+    connection: sqlite3.Connection,
+    idempotency_key: str,
+) -> dict[str, Any] | None:
+    row = connection.execute(
+        """
+        SELECT status, result_json
+        FROM command_state
+        WHERE idempotency_key = ?
+        """,
+        (idempotency_key,),
+    ).fetchone()
+    if not row:
+        return None
+    status, result_json = row
+    if status != "COMPLETED" or not result_json:
+        return None
+    return json.loads(result_json)
+
+
+def save_state(
+    connection: sqlite3.Connection,
+    idempotency_key: str,
+    issue_number: int,
+    action: str,
+    status: str,
+    result: Any | None,
+) -> None:
+    connection.execute(
+        """
+        INSERT INTO command_state (
+            idempotency_key,
+            issue_number,
+            action,
+            status,
+            result_json,
+            updated_at_epoch
+        ) VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT(idempotency_key) DO UPDATE SET
+            issue_number = excluded.issue_number,
+            action = excluded.action,
+            status = excluded.status,
+            result_json = excluded.result_json,
+            updated_at_epoch = excluded.updated_at_epoch
+        """,
+        (
+            idempotency_key,
+            issue_number,
+            action,
+            status,
+            (
+                json.dumps(result, ensure_ascii=False)
+                if result is not None
+                else None
+            ),
+            time.time(),
+        ),
+    )
+    connection.commit()
+
+
+def parse_command(body: str | None) -> dict[str, Any]:
+    text = (body or "").strip()
+    if not text:
+        raise ValueError("Control issue body is empty")
+
+    fence = chr(96) * 3
+    if fence in text:
+        blocks = text.split(fence)
+        candidates = []
+        for index in range(1, len(blocks), 2):
+            block = blocks[index].strip()
+            if block.startswith("json"):
+                block = block[4:].lstrip()
+            candidates.append(block)
+        for candidate in candidates:
+            try:
+                parsed = json.loads(candidate)
+                if isinstance(parsed, dict):
+                    return parsed
+            except json.JSONDecodeError:
+                continue
+
+    parsed = json.loads(text)
+    if not isinstance(parsed, dict):
+        raise ValueError(
+            "Control command must be a JSON object"
+        )
+    return parsed
+
+
+def list_control_issues() -> list[dict[str, Any]]:
+    issues = github_request(
+        "GET",
+        f"/repos/{GITHUB_REPOSITORY}/issues",
+        query={
+            "state": "open",
+            "sort": "created",
+            "direction": "asc",
+            "per_page": 100,
+        },
+    )
+    return [
+        issue
+        for issue in issues
+        if (
+            "pull_request" not in issue
+            and str(issue.get("title") or "").startswith(
+                TITLE_PREFIX
+            )
+        )
+    ]
+
+
+def post_issue_comment(
+    issue_number: int,
+    message: str,
+) -> None:
+    github_request(
+        "POST",
+        (
+            f"/repos/{GITHUB_REPOSITORY}"
+            f"/issues/{issue_number}/comments"
+        ),
+        {"body": message},
+    )
+
+
+def close_issue(issue_number: int) -> None:
+    github_request(
+        "PATCH",
+        (
+            f"/repos/{GITHUB_REPOSITORY}"
+            f"/issues/{issue_number}"
+        ),
+        {"state": "closed"},
+    )
+
+
+def format_result_comment(
+    heading: str,
+    payload: Any,
+) -> str:
+    rendered = json.dumps(
+        payload,
+        ensure_ascii=False,
+        indent=2,
+    )
+    if len(rendered) > 60000:
+        rendered = (
+            rendered[:59000]
+            + "\n... result truncated by control agent ..."
+        )
+    fence = chr(96) * 3
+    return (
+        f"### {heading}\n\n"
+        f"{fence}json\n"
+        f"{rendered}\n"
+        f"{fence}"
+    )
+
+
+def execute_issue(
+    connection: sqlite3.Connection,
+    issue: dict[str, Any],
+) -> None:
+    issue_number = int(issue["number"])
+    try:
+        command = parse_command(issue.get("body"))
+        version = command.get("version", 1)
+        if version != 1:
+            raise ValueError(
+                f"Unsupported command version: {version}"
+            )
+
+        action = required_text(command, "action")
+        args = command.get("args") or {}
+        if not isinstance(args, dict):
+            raise ValueError(
+                "args must be a JSON object"
+            )
+
+        idempotency_key = str(
+            command.get("idempotencyKey") or ""
+        ).strip()
+        if (
+            action in MUTATING_ACTIONS
+            and not idempotency_key
+        ):
+            raise ValueError(
+                f"{action} requires idempotencyKey"
+            )
+
+        if idempotency_key:
+            existing = cached_result(
+                connection,
+                idempotency_key,
+            )
+            if existing is not None:
+                post_issue_comment(
+                    issue_number,
+                    format_result_comment(
+                        "CONTENT CONTROL CACHED RESULT",
+                        existing,
+                    ),
+                )
+                close_issue(issue_number)
+                return
+
+        post_issue_comment(
+            issue_number,
+            (
+                "### CONTENT CONTROL PROCESSING\n\n"
+                f"Action: {action}"
+            ),
+        )
+
+        if idempotency_key:
+            save_state(
+                connection,
+                idempotency_key,
+                issue_number,
+                action,
+                "PROCESSING",
+                None,
+            )
+
+        call = command_to_call(action, args)
+        log(
+            f"issue={issue_number} action={action} "
+            f"method={call.method} url={call.url}"
+        )
+        endpoint_result = endpoint_request(call)
+        result = {
+            "version": 1,
+            "action": action,
+            "idempotencyKey": (
+                idempotency_key or None
+            ),
+            "result": endpoint_result,
+        }
+
+        if idempotency_key:
+            save_state(
+                connection,
+                idempotency_key,
+                issue_number,
+                action,
+                "COMPLETED",
+                result,
+            )
+
+        post_issue_comment(
+            issue_number,
+            format_result_comment(
+                "CONTENT CONTROL RESULT",
+                result,
+            ),
+        )
+        close_issue(issue_number)
+        log(
+            f"issue={issue_number} action={action} completed"
+        )
+    except Exception as exception:
+        error_payload = {
+            "version": 1,
+            "status": "FAILED",
+            "errorType": type(exception).__name__,
+            "error": str(exception),
+        }
+        try:
+            post_issue_comment(
+                issue_number,
+                format_result_comment(
+                    "CONTENT CONTROL FAILED",
+                    error_payload,
+                ),
+            )
+            close_issue(issue_number)
+        except Exception:
+            traceback.print_exc()
+        log(
+            f"issue={issue_number} failed: {exception}"
+        )
+        traceback.print_exc()
+
+
+def main() -> None:
+    require_configuration()
+    connection = init_state()
+    log(
+        f"started repo={GITHUB_REPOSITORY} "
+        f"ref={GITHUB_REF} pollSeconds={POLL_SECONDS} "
+        f"spring={SPRING_BASE_URL} "
+        f"mediaWorker={MEDIA_WORKER_BASE_URL}"
+    )
+
+    while True:
+        try:
+            issues = list_control_issues()
+            for issue in issues:
+                execute_issue(connection, issue)
+        except KeyboardInterrupt:
+            raise
+        except Exception as exception:
+            log(f"poll failed: {exception}")
+            traceback.print_exc()
+
+        time.sleep(POLL_SECONDS)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        log("stopped")
+        sys.exit(0)
