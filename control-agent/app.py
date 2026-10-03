@@ -1560,6 +1560,17 @@ def execute_gridshare_action(
             }
 
         ssh_public_key = args.get("sshPublicKey")
+        if ssh_public_key is None:
+            public_key_path = Path(
+                str(SSH_KEY_PATH) + ".pub"
+            )
+            if public_key_path.is_file():
+                ssh_public_key = (
+                    public_key_path.read_text(
+                        encoding="utf-8"
+                    ).strip()
+                )
+
         if ssh_public_key is not None:
             ssh_public_key = str(
                 ssh_public_key
