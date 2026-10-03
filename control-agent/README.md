@@ -292,76 +292,84 @@ Raw extracted audio, temporary FFmpeg intermediates, virtual environments,
 model downloads, and CUDA scratch files remain disposable.
 
 
-## Automatic host updater
+## Manual work-session host updater
 
-The control agent no longer depends on the local media-worker service. GitHub
-and GridShare control remains available while Spring Boot and the local
-media-worker are stopped.
+The Content Platform does not use a scheduled Windows updater while the machine
+is idle.
 
-A Windows scheduled task acts only as a hidden request watcher for explicit platform updates
-without granting the container access to the Docker socket or unrestricted
-host execution.
+GitHub/control-agent commands remain available through the running control-agent
+container, but host Git fetch/build/deploy requires a manually started
+PowerShell listener. This is intentional so no PowerShell window appears when
+ChatGPT is not actively working.
 
-Install it once from the repository root:
+The updater state and isolated deployment clone live under:
+
+    %LOCALAPPDATA%\ContentPlatform\Updater
+
+### Install/update the manual tools
+
+From the repository root:
 
     powershell -ExecutionPolicy Bypass -File .\ops\install-control-agent-updater.ps1
 
-The installer:
+Despite the legacy filename, this command no longer installs a Scheduled Task.
+It:
 
-- registers a current-user Scheduled Task;
-- runs once at logon and every two minutes by default;
-- stores updater state under
+- removes the old `ContentPlatformControlAgentUpdater` task if it exists;
+- installs the bootstrap/listener/one-shot updater tools under
   `%LOCALAPPDATA%\ContentPlatform\Updater`;
-- creates a separate deployment clone instead of modifying the developer
-  checkout.
+- writes the configured repository path and branch to `config.json`;
+- leaves nothing running in the background.
 
-Each update cycle:
+### Start a work session
 
-1. fetches the configured `CONTENT_CONTROL_GITHUB_REF` branch into the
-   isolated deployment clone;
-2. builds a candidate control-agent image;
-3. runs the complete control-agent unit suite against that image;
-4. preserves the currently running agent while build/tests execute;
-5. tags the tested candidate as `content-platform-control-agent:local`;
-6. recreates only `content-control-agent` using `--no-deps --no-build`;
-7. verifies the replacement container remains running;
-8. automatically restores the previous stable image if replacement fails.
+When ChatGPT says repository changes need to be deployed, start:
 
-The updater deliberately does not rebuild or start Spring Boot, Postgres, or
-the local media worker.
+    powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\start-control-agent-update-listener.ps1"
 
-The deployment clone also supplies the latest approved `media-worker`
-preprocessing files mounted read-only into the control agent. Durable episode
-media and cloud artifacts continue to come from the main machine paths defined
-in the main checkout's `.env`.
+Keep that PowerShell window open during the active coding/deployment session.
 
-Logs:
+The listener:
 
-    %LOCALAPPDATA%\ContentPlatform\Updater\logs\updater.log
+- checks only the local update-request file;
+- performs no Git fetch/build until ChatGPT explicitly sends
+  `control-agent.update`;
+- then uses the isolated deployment clone, tests, image builds, deployment and
+  rollback flow;
+- remains running for later explicit updates during the same work session.
 
-To change the poll cadence:
+### Listener status
 
-    powershell -ExecutionPolicy Bypass -File .\ops\install-control-agent-updater.ps1 -IntervalMinutes 5
+ChatGPT can query:
 
-To uninstall the task:
+    {
+      "version": 1,
+      "action": "control-agent.listener-status",
+      "args": {}
+    }
 
-    powershell -ExecutionPolicy Bypass -File .\ops\uninstall-control-agent-updater.ps1
+The listener publishes a heartbeat under the shared updater directory so the
+control agent can report `LISTENING` or `STOPPED`.
 
-To also remove the isolated deployment clone/state:
+### Stop the work session
 
-    powershell -ExecutionPolicy Bypass -File .\ops\uninstall-control-agent-updater.ps1 -RemoveDeploymentClone
+At the end of active work, ChatGPT should send:
 
+    {
+      "version": 1,
+      "action": "control-agent.listener-stop",
+      "idempotencyKey": "listener-stop-<unique-id>",
+      "args": {}
+    }
 
-## Explicit platform updates
+The listener sees the local stop request and exits cleanly. The user may also
+press Ctrl+C in the listener PowerShell window.
 
-The local deployment no longer fetches GitHub commits on an idle timer.
+After it exits there is no scheduled task and no automatic PowerShell process.
 
-The Windows task `ContentPlatformControlAgentUpdater` remains installed only as
-a hidden request watcher. When no request file exists, it exits immediately
-without running `git fetch`, checking commits, building images, or recreating
-containers.
+### Explicit platform update
 
-Use the control action:
+While the listener is running, ChatGPT sends:
 
     {
       "version": 1,
@@ -372,11 +380,7 @@ Use the control action:
       }
     }
 
-The control agent writes the request into the shared updater state. The hidden
-Windows watcher consumes that request on its next trigger and performs the
-existing isolated-clone/test/build/deploy/rollback flow.
-
-Check progress with:
+Check deployment progress/state with:
 
     {
       "version": 1,
@@ -384,21 +388,38 @@ Check progress with:
       "args": {}
     }
 
-This keeps Git/network/build activity explicitly initiated while preserving the
-ability for ChatGPT to update the local stack without requiring the user to run
-PowerShell manually.
+### One-shot alternative
 
+If only one deployment is needed and a persistent work-session listener is
+unnecessary, first create the explicit update request and then run:
 
-### Watcher cadence
+    powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\run-control-agent-update-once.ps1"
 
-Because launching Windows PowerShell from Task Scheduler can briefly flash a
-console even when `-WindowStyle Hidden` is used, the request watcher is not run
-at logon and now checks only every 30 minutes.
+That command processes the pending request and exits.
 
-Idle watcher runs still perform no Git fetch, commit comparison, Docker build,
-or deployment. Those operations remain gated by an explicit
-`control-agent.update` request.
+### Deployment behavior
 
-The tradeoff is that an explicit deployment request can wait up to about
-30 minutes before the host watcher consumes it. Batch repository changes before
-requesting deployment.
+Each explicit update:
+
+1. fetches the configured `CONTENT_CONTROL_GITHUB_REF` into the isolated
+   deployment clone;
+2. checks out the fetched commit without modifying the developer checkout;
+3. builds the control-agent, Spring API and media-worker candidates;
+4. runs the control-agent unit suite;
+5. keeps rollback images for the currently stable stack;
+6. deploys the tested images;
+7. checks platform health;
+8. automatically restores the previous stable stack if replacement fails.
+
+Logs:
+
+    %LOCALAPPDATA%\ContentPlatform\Updater\logs\updater.log
+
+To stop any listener and remove legacy scheduled state:
+
+    powershell -ExecutionPolicy Bypass -File .\ops\uninstall-control-agent-updater.ps1
+
+To also delete the isolated deployment clone/state:
+
+    powershell -ExecutionPolicy Bypass -File .\ops\uninstall-control-agent-updater.ps1 -RemoveDeploymentClone
+
