@@ -26,7 +26,9 @@ jobs:
           cache: maven
 
       - name: Compile Spring application
-        run: ./mvnw -B -DskipTests compile
+        run: |
+          chmod +x mvnw
+          ./mvnw -B -DskipTests compile
 
       - name: Build and test control agent
         run: |
