@@ -45,6 +45,12 @@ STATE_DB = Path(
         "/app/state/control-agent.db",
     )
 )
+LOCAL_MEDIA_ROOT = Path(
+    os.getenv(
+        "CONTENT_CONTROL_LOCAL_MEDIA_ROOT",
+        "/app/local-media",
+    )
+).resolve()
 TITLE_PREFIX = "[CONTROL]"
 
 MUTATING_ACTIONS = {
@@ -249,10 +255,95 @@ def required_text(args: dict[str, Any], key: str) -> str:
     return value.strip()
 
 
+def search_local_media(
+    args: dict[str, Any],
+) -> dict[str, Any]:
+    """Search only the mounted anime media root for supported video files."""
+    query = required_text(args, "query").lower()
+    limit = args.get("limit", 25)
+    try:
+        limit = int(limit)
+    except (TypeError, ValueError) as exception:
+        raise ValueError("limit must be an integer") from exception
+    limit = max(1, min(limit, 100))
+
+    if not LOCAL_MEDIA_ROOT.exists():
+        raise RuntimeError(
+            f"Local media root does not exist: {LOCAL_MEDIA_ROOT}"
+        )
+
+    supported = {".mkv", ".mp4", ".mov", ".webm"}
+    matches: list[dict[str, Any]] = []
+
+    for path in LOCAL_MEDIA_ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        if path.suffix.lower() not in supported:
+            continue
+
+        relative = path.relative_to(
+            LOCAL_MEDIA_ROOT
+        ).as_posix()
+        if query not in relative.lower():
+            continue
+
+        matches.append(
+            {
+                "relativePath": relative,
+                "sizeBytes": path.stat().st_size,
+            }
+        )
+        if len(matches) >= limit:
+            break
+
+    return {
+        "query": args["query"],
+        "count": len(matches),
+        "matches": matches,
+    }
+
+
+def execute_action(
+    action: str,
+    args: dict[str, Any],
+) -> Any:
+    if action == "local-media.search":
+        return {
+            "httpStatus": 200,
+            "body": search_local_media(args),
+        }
+
+    call = command_to_call(
+        action,
+        args,
+    )
+    log(
+        f"action={action} "
+        f"method={call.method} url={call.url}"
+    )
+    return endpoint_request(call)
+
+
 def command_to_call(
     action: str,
     args: dict[str, Any],
 ) -> HttpCall:
+    if action == "local-media.inspect":
+        relative_path = required_text(
+            args,
+            "relativePath",
+        )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/local-episode/inspect"
+            ),
+            {
+                "relativePath": relative_path,
+            },
+        )
+
     if action == "episode.ingest":
         payload = args.get("payload")
         if not isinstance(payload, dict):
@@ -746,12 +837,14 @@ def execute_issue(
                 None,
             )
 
-        call = command_to_call(action, args)
-        log(
-            f"issue={issue_number} action={action} "
-            f"method={call.method} url={call.url}"
+        endpoint_result = execute_action(
+            action,
+            args,
         )
-        endpoint_result = endpoint_request(call)
+        log(
+            f"issue={issue_number} action={action} executed"
+        )
+
         result = {
             "version": 1,
             "action": action,
