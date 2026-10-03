@@ -321,7 +321,7 @@
       "type": "ROAST_BED_V2",
       "volume": 0.035,
       "startSceneOrder": 1,
-      "endBeforeSceneOrder": 15
+      "endBeforeSceneOrder": 14
     },
     "soundEffects": []
   },
