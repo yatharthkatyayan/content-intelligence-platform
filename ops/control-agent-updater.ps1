@@ -385,6 +385,12 @@ Invoke-Checked "docker" @(
     "-m", "unittest", "test_app"
 )
 
+Write-UpdaterLog "running media job notification unit tests"
+Invoke-Checked (Join-Path $deployRepo "mvnw.cmd") @(
+    "-Dtest=MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,TelegramMediaJobNotificationSenderTests,MediaProcessingJobServiceTests",
+    "test"
+)
+
 Write-UpdaterLog "building Spring API candidate $shortSha"
 Invoke-Checked "docker" @(
     "build",
