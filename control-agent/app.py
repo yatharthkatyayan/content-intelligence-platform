@@ -1834,6 +1834,72 @@ def command_to_call(
             },
         )
 
+    if action == "local-media.visual-context":
+        relative_path = required_text(
+            args,
+            "relativePath",
+        )
+        try:
+            start_time = float(args.get("startTimeSeconds"))
+            end_time = float(args.get("endTimeSeconds"))
+        except (TypeError, ValueError) as exception:
+            raise ValueError(
+                "local-media.visual-context requires numeric "
+                "startTimeSeconds and endTimeSeconds"
+            ) from exception
+        max_samples = args.get("maxSamples", 8)
+        try:
+            max_samples = int(max_samples)
+        except (TypeError, ValueError) as exception:
+            raise ValueError(
+                "maxSamples must be an integer"
+            ) from exception
+        if start_time < 0 or end_time <= start_time:
+            raise ValueError(
+                "visual-context requires endTimeSeconds > startTimeSeconds >= 0"
+            )
+        if max_samples < 1 or max_samples > 18:
+            raise ValueError("maxSamples must be between 1 and 18")
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/local-episode/visual-context"
+            ),
+            {
+                "relativePath": relative_path,
+                "startTimeSeconds": start_time,
+                "endTimeSeconds": end_time,
+                "maxSamples": max_samples,
+            },
+        )
+
+    if action == "local-media.shot-analysis":
+        relative_path = required_text(
+            args,
+            "relativePath",
+        )
+        scenes = args.get("scenes")
+        if not isinstance(scenes, list) or not scenes:
+            raise ValueError(
+                "local-media.shot-analysis requires args.scenes"
+            )
+        if len(scenes) > 30:
+            raise ValueError(
+                "local-media.shot-analysis supports at most 30 scenes"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/local-episode/shot-analysis"
+            ),
+            {
+                "relativePath": relative_path,
+                "scenes": scenes,
+            },
+        )
+
     if action == "episode.ingest":
         payload = args.get("payload")
         if not isinstance(payload, dict):
