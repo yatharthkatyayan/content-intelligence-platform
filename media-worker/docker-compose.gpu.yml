@@ -38,6 +38,18 @@ services:
       ANALYSIS_PROXY_PRESET: ${ANALYSIS_PROXY_PRESET:-veryfast}
       ANALYSIS_PROXY_VERSION: ${ANALYSIS_PROXY_VERSION:-v1}
 
+      TTS_ENGINE: ${TTS_ENGINE:-kokoro}
+      KOKORO_LANG_CODE: ${KOKORO_LANG_CODE:-a}
+      KOKORO_VOICE: ${KOKORO_VOICE:-am_michael}
+      KOKORO_SPEED: ${KOKORO_SPEED:-1.0}
+
+      CREATIVE_VIDEO_ENCODER: ${CREATIVE_VIDEO_ENCODER:-libx264}
+      CREATIVE_VIDEO_PRESET: ${CREATIVE_VIDEO_PRESET:-veryfast}
+      CREATIVE_VIDEO_CRF: ${CREATIVE_VIDEO_CRF:-18}
+      CREATIVE_NVENC_PRESET: ${CREATIVE_NVENC_PRESET:-p6}
+      CREATIVE_NVENC_TUNE: ${CREATIVE_NVENC_TUNE:-hq}
+      CREATIVE_NVENC_CQ: ${CREATIVE_NVENC_CQ:-18}
+
     volumes:
       - /workspace/model-cache:/workspace/model-cache
       - /workspace/benchmarks:/workspace/benchmarks
