@@ -1,0 +1,1319 @@
+{
+  "sourceUrl": null,
+  "scenes": [
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "voiceoverText": "Geto stans are gonna hate this: bro was literally Gojo's morality patch. Then his own morals got uninstalled.",
+      "captionText": "Geto stans are gonna hate this: bro was literally Gojo's morality patch. Then his own morals got uninstalled.",
+      "captionStyle": "IMPACT",
+      "sourceStartTimeSeconds": 1343.467,
+      "sourceEndTimeSeconds": 1349.974,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      },
+      "narrationBeats": [
+        {
+          "text": "Geto stans are gonna hate this:",
+          "pauseAfterSeconds": 0.12
+        },
+        {
+          "text": "bro was literally Gojo's morality patch.",
+          "pauseAfterSeconds": 0.12
+        },
+        {
+          "text": "Then his own morals got uninstalled.",
+          "pauseAfterSeconds": 0
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1362.686,
+      "sourceEndTimeSeconds": 1369.449,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1372.61,
+      "sourceEndTimeSeconds": 1374.431,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+        "framing": "PORTRAIT_LEFT",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "voiceoverText": "Gojo is one bad minute from crashing out, and Geto is literally parental controls. Gojo had the nuke. Geto had the terms and conditions.",
+      "captionText": "Gojo is one bad minute from crashing out, and Geto is literally parental controls. Gojo had the nuke. Geto had the terms and conditions.",
+      "captionStyle": "RECEIPT",
+      "sourceStartTimeSeconds": 1383.507,
+      "sourceEndTimeSeconds": 1391.015,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      },
+      "narrationBeats": [
+        {
+          "text": "Gojo is one bad minute from crashing out,",
+          "pauseAfterSeconds": 0.08
+        },
+        {
+          "text": "and Geto is literally parental controls.",
+          "pauseAfterSeconds": 0.12
+        },
+        {
+          "text": "Gojo had the nuke.",
+          "pauseAfterSeconds": 0.12
+        },
+        {
+          "text": "Geto had the terms and conditions.",
+          "pauseAfterSeconds": 0
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1411.414,
+      "sourceEndTimeSeconds": 1417.018,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "voiceoverText": "And here's the wild part: after Riko dies, Geto still follows the exact rule he just taught Gojo.",
+      "captionText": "And here's the wild part: after Riko dies, Geto still follows the exact rule he just taught Gojo.",
+      "captionStyle": "EMPHASIS",
+      "sourceStartTimeSeconds": 220.721,
+      "sourceEndTimeSeconds": 232.983,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E05%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B568D98AC%5D.mkv",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      },
+      "narrationBeats": [
+        {
+          "text": "And here's the wild part:",
+          "pauseAfterSeconds": 0.12
+        },
+        {
+          "text": "after Riko dies,",
+          "pauseAfterSeconds": 0.08
+        },
+        {
+          "text": "Geto still follows the exact rule",
+          "pauseAfterSeconds": 0.06
+        },
+        {
+          "text": "he just taught Gojo.",
+          "pauseAfterSeconds": 0
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 233.174,
+      "sourceEndTimeSeconds": 243.522,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E05%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B568D98AC%5D.mkv",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "voiceoverText": "Bro is saving people he already low-key hates. That philosophy is held together with duct tape.",
+      "captionText": "Bro is saving people he already low-key hates. That philosophy is held together with duct tape.",
+      "captionStyle": "RECEIPT",
+      "sourceStartTimeSeconds": 248.457,
+      "sourceEndTimeSeconds": 253.087,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E05%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B568D98AC%5D.mkv",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      },
+      "narrationBeats": [
+        {
+          "text": "Bro is saving people",
+          "pauseAfterSeconds": 0.04
+        },
+        {
+          "text": "he already low-key hates.",
+          "pauseAfterSeconds": 0.12
+        },
+        {
+          "text": "That philosophy is held together",
+          "pauseAfterSeconds": 0.04
+        },
+        {
+          "text": "with duct tape.",
+          "pauseAfterSeconds": 0
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "voiceoverText": "Then the morality patch starts corrupting. You can literally watch the protect-civilians update uninstall itself.",
+      "captionText": "Then the morality patch starts corrupting. You can literally watch the protect-civilians update uninstall itself.",
+      "captionStyle": "IMPACT",
+      "sourceStartTimeSeconds": 262.012,
+      "sourceEndTimeSeconds": 276.6,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E05%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B568D98AC%5D.mkv",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      },
+      "narrationBeats": [
+        {
+          "text": "Then the morality patch starts corrupting.",
+          "pauseAfterSeconds": 0.12
+        },
+        {
+          "text": "You can literally watch",
+          "pauseAfterSeconds": 0.04
+        },
+        {
+          "text": "the protect-civilians update",
+          "pauseAfterSeconds": 0.04
+        },
+        {
+          "text": "uninstall itself.",
+          "pauseAfterSeconds": 0
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 276.8,
+      "sourceEndTimeSeconds": 278.4,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E05%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B568D98AC%5D.mkv",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 11,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 599.932,
+      "sourceEndTimeSeconds": 609.574,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E05%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B568D98AC%5D.mkv",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 12,
+      "type": "NARRATION_OVER_SOURCE",
+      "voiceoverText": "The dude who stopped Gojo from crashing out is now speedrunning the exact crashout he prevented.",
+      "captionText": "The dude who stopped Gojo from crashing out is now speedrunning the exact crashout he prevented.",
+      "captionStyle": "RECEIPT",
+      "sourceStartTimeSeconds": 622.997,
+      "sourceEndTimeSeconds": 630,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E05%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B568D98AC%5D.mkv",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      },
+      "narrationBeats": [
+        {
+          "text": "The dude who stopped Gojo",
+          "pauseAfterSeconds": 0.04
+        },
+        {
+          "text": "from crashing out",
+          "pauseAfterSeconds": 0.1
+        },
+        {
+          "text": "is now speedrunning",
+          "pauseAfterSeconds": 0.04
+        },
+        {
+          "text": "the exact crashout he prevented.",
+          "pauseAfterSeconds": 0
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1016.549,
+      "sourceEndTimeSeconds": 1022.174,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E05%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B568D98AC%5D.mkv",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 14,
+      "type": "END",
+      "durationSeconds": 5.5,
+      "voiceoverText": "Geto stans, defend your GOAT: was he actually Gojo's moral compass, or just the first one to fold?",
+      "captionText": "Geto stans, defend your GOAT: was he actually Gojo's moral compass, or just the first one to fold?",
+      "captionStyle": "QUESTION",
+      "narrationPlaybackRate": 1.1,
+      "freezeTimeSeconds": 1021.9,
+      "visual": {
+        "type": "VIDEO",
+        "source": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E05%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B568D98AC%5D.mkv",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      },
+      "narrationBeats": [
+        {
+          "text": "Geto stans, defend your GOAT:",
+          "pauseAfterSeconds": 0.14
+        },
+        {
+          "text": "was he actually Gojo's moral compass,",
+          "pauseAfterSeconds": 0.08
+        },
+        {
+          "text": "or just the first one to fold?",
+          "pauseAfterSeconds": 0
+        }
+      ]
+    }
+  ],
+  "outputName": "geto-gojo-morality-patch-engagement-bait-v2.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.15,
+  "narrationVoice": "am_michael",
+  "audioDesign": {
+    "backgroundBed": {
+      "type": "ROAST_BED_V2",
+      "volume": 0.035,
+      "startSceneOrder": 1,
+      "endBeforeSceneOrder": 15
+    },
+    "soundEffects": []
+  },
+  "sourceDialogueWordsBySource": {
+    "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B60110507%5D.mkv": [
+      {
+        "wordIndex": 1865,
+        "text": "Suguru,",
+        "startTimeSeconds": 1362.686,
+        "endTimeSeconds": 1363.246,
+        "confidence": 0.763,
+        "verified": true
+      },
+      {
+        "wordIndex": 1866,
+        "text": "should",
+        "startTimeSeconds": 1364.267,
+        "endTimeSeconds": 1364.507,
+        "confidence": 0.817,
+        "verified": true
+      },
+      {
+        "wordIndex": 1867,
+        "text": "we",
+        "startTimeSeconds": 1364.547,
+        "endTimeSeconds": 1364.767,
+        "confidence": 0.874,
+        "verified": true
+      },
+      {
+        "wordIndex": 1868,
+        "text": "kill",
+        "startTimeSeconds": 1365.187,
+        "endTimeSeconds": 1365.407,
+        "confidence": 0.822,
+        "verified": true
+      },
+      {
+        "wordIndex": 1869,
+        "text": "these",
+        "startTimeSeconds": 1365.427,
+        "endTimeSeconds": 1365.567,
+        "confidence": 0.89,
+        "verified": true
+      },
+      {
+        "wordIndex": 1870,
+        "text": "guys?",
+        "startTimeSeconds": 1365.607,
+        "endTimeSeconds": 1365.907,
+        "confidence": 0.678,
+        "verified": true
+      },
+      {
+        "wordIndex": 1871,
+        "text": "The",
+        "startTimeSeconds": 1367.088,
+        "endTimeSeconds": 1367.228,
+        "confidence": 0.64,
+        "verified": true
+      },
+      {
+        "wordIndex": 1872,
+        "text": "way",
+        "startTimeSeconds": 1367.248,
+        "endTimeSeconds": 1367.448,
+        "confidence": 0.812,
+        "verified": true
+      },
+      {
+        "wordIndex": 1873,
+        "text": "I",
+        "startTimeSeconds": 1367.508,
+        "endTimeSeconds": 1367.588,
+        "confidence": 0.867,
+        "verified": true
+      },
+      {
+        "wordIndex": 1874,
+        "text": "am",
+        "startTimeSeconds": 1367.688,
+        "endTimeSeconds": 1367.808,
+        "confidence": 0.676,
+        "verified": true
+      },
+      {
+        "wordIndex": 1875,
+        "text": "right",
+        "startTimeSeconds": 1367.848,
+        "endTimeSeconds": 1368.008,
+        "confidence": 0.314,
+        "verified": true
+      },
+      {
+        "wordIndex": 1876,
+        "text": "now,",
+        "startTimeSeconds": 1368.068,
+        "endTimeSeconds": 1368.288,
+        "confidence": 0.878,
+        "verified": true
+      },
+      {
+        "wordIndex": 1877,
+        "text": "I",
+        "startTimeSeconds": 1368.348,
+        "endTimeSeconds": 1368.428,
+        "confidence": 0.918,
+        "verified": true
+      },
+      {
+        "wordIndex": 1878,
+        "text": "doubt",
+        "startTimeSeconds": 1368.468,
+        "endTimeSeconds": 1368.688,
+        "confidence": 0.298,
+        "verified": true
+      },
+      {
+        "wordIndex": 1879,
+        "text": "I'd",
+        "startTimeSeconds": 1368.728,
+        "endTimeSeconds": 1368.808,
+        "confidence": 0.534,
+        "verified": true
+      },
+      {
+        "wordIndex": 1880,
+        "text": "feel",
+        "startTimeSeconds": 1368.848,
+        "endTimeSeconds": 1369.049,
+        "confidence": 0.893,
+        "verified": true
+      },
+      {
+        "wordIndex": 1881,
+        "text": "anything.",
+        "startTimeSeconds": 1369.109,
+        "endTimeSeconds": 1369.449,
+        "confidence": 0.927,
+        "verified": true
+      },
+      {
+        "wordIndex": 1882,
+        "text": "No,",
+        "startTimeSeconds": 1372.61,
+        "endTimeSeconds": 1372.81,
+        "confidence": 0.918,
+        "verified": true
+      },
+      {
+        "wordIndex": 1883,
+        "text": "there's",
+        "startTimeSeconds": 1373.71,
+        "endTimeSeconds": 1373.911,
+        "confidence": 0.843,
+        "verified": true
+      },
+      {
+        "wordIndex": 1884,
+        "text": "no",
+        "startTimeSeconds": 1373.931,
+        "endTimeSeconds": 1374.051,
+        "confidence": 0.775,
+        "verified": true
+      },
+      {
+        "wordIndex": 1885,
+        "text": "point.",
+        "startTimeSeconds": 1374.111,
+        "endTimeSeconds": 1374.431,
+        "confidence": 0.822,
+        "verified": true
+      },
+      {
+        "wordIndex": 1886,
+        "text": "It",
+        "startTimeSeconds": 1375.931,
+        "endTimeSeconds": 1375.991,
+        "confidence": 0.798,
+        "verified": true
+      },
+      {
+        "wordIndex": 1887,
+        "text": "looks",
+        "startTimeSeconds": 1376.031,
+        "endTimeSeconds": 1376.211,
+        "confidence": 0.924,
+        "verified": true
+      },
+      {
+        "wordIndex": 1888,
+        "text": "like",
+        "startTimeSeconds": 1376.251,
+        "endTimeSeconds": 1376.392,
+        "confidence": 0.902,
+        "verified": true
+      },
+      {
+        "wordIndex": 1889,
+        "text": "they",
+        "startTimeSeconds": 1376.412,
+        "endTimeSeconds": 1376.532,
+        "confidence": 0.885,
+        "verified": true
+      },
+      {
+        "wordIndex": 1890,
+        "text": "are",
+        "startTimeSeconds": 1376.572,
+        "endTimeSeconds": 1376.692,
+        "confidence": 0.648,
+        "verified": true
+      },
+      {
+        "wordIndex": 1891,
+        "text": "only",
+        "startTimeSeconds": 1376.712,
+        "endTimeSeconds": 1376.892,
+        "confidence": 0.841,
+        "verified": true
+      },
+      {
+        "wordIndex": 1892,
+        "text": "common",
+        "startTimeSeconds": 1376.972,
+        "endTimeSeconds": 1377.312,
+        "confidence": 0.896,
+        "verified": true
+      },
+      {
+        "wordIndex": 1893,
+        "text": "believers",
+        "startTimeSeconds": 1377.352,
+        "endTimeSeconds": 1377.772,
+        "confidence": 0.872,
+        "verified": true
+      },
+      {
+        "wordIndex": 1894,
+        "text": "here.",
+        "startTimeSeconds": 1377.832,
+        "endTimeSeconds": 1378.092,
+        "confidence": 0.655,
+        "verified": true
+      },
+      {
+        "wordIndex": 1934,
+        "text": "No",
+        "startTimeSeconds": 1395.3,
+        "endTimeSeconds": 1395.501,
+        "confidence": 0.921,
+        "verified": true
+      },
+      {
+        "wordIndex": 1935,
+        "text": "point,",
+        "startTimeSeconds": 1395.601,
+        "endTimeSeconds": 1395.961,
+        "confidence": 0.848,
+        "verified": true
+      },
+      {
+        "wordIndex": 1936,
+        "text": "huh?",
+        "startTimeSeconds": 1395.981,
+        "endTimeSeconds": 1396.061,
+        "confidence": 0.196,
+        "verified": true
+      },
+      {
+        "wordIndex": 1937,
+        "text": "Does",
+        "startTimeSeconds": 1397.063,
+        "endTimeSeconds": 1397.243,
+        "confidence": 0.733,
+        "verified": true
+      },
+      {
+        "wordIndex": 1938,
+        "text": "there",
+        "startTimeSeconds": 1397.263,
+        "endTimeSeconds": 1397.423,
+        "confidence": 0.783,
+        "verified": true
+      },
+      {
+        "wordIndex": 1939,
+        "text": "really",
+        "startTimeSeconds": 1397.483,
+        "endTimeSeconds": 1397.744,
+        "confidence": 0.642,
+        "verified": true
+      },
+      {
+        "wordIndex": 1940,
+        "text": "need",
+        "startTimeSeconds": 1397.824,
+        "endTimeSeconds": 1398.084,
+        "confidence": 0.85,
+        "verified": true
+      },
+      {
+        "wordIndex": 1941,
+        "text": "to",
+        "startTimeSeconds": 1398.104,
+        "endTimeSeconds": 1398.144,
+        "confidence": 0.87,
+        "verified": true
+      },
+      {
+        "wordIndex": 1942,
+        "text": "be",
+        "startTimeSeconds": 1398.224,
+        "endTimeSeconds": 1398.384,
+        "confidence": 0.98,
+        "verified": true
+      },
+      {
+        "wordIndex": 1943,
+        "text": "any",
+        "startTimeSeconds": 1398.404,
+        "endTimeSeconds": 1398.645,
+        "confidence": 0.517,
+        "verified": true
+      },
+      {
+        "wordIndex": 1944,
+        "text": "point",
+        "startTimeSeconds": 1398.725,
+        "endTimeSeconds": 1399.005,
+        "confidence": 0.916,
+        "verified": true
+      },
+      {
+        "wordIndex": 1945,
+        "text": "to",
+        "startTimeSeconds": 1399.105,
+        "endTimeSeconds": 1399.306,
+        "confidence": 0.798,
+        "verified": true
+      },
+      {
+        "wordIndex": 1946,
+        "text": "it?",
+        "startTimeSeconds": 1399.386,
+        "endTimeSeconds": 1399.466,
+        "confidence": 0.982,
+        "verified": true
+      },
+      {
+        "wordIndex": 1947,
+        "text": "It's",
+        "startTimeSeconds": 1411.414,
+        "endTimeSeconds": 1411.514,
+        "confidence": 0.126,
+        "verified": true
+      },
+      {
+        "wordIndex": 1948,
+        "text": "very",
+        "startTimeSeconds": 1411.554,
+        "endTimeSeconds": 1411.834,
+        "confidence": 0.776,
+        "verified": true
+      },
+      {
+        "wordIndex": 1949,
+        "text": "important",
+        "startTimeSeconds": 1411.914,
+        "endTimeSeconds": 1412.455,
+        "confidence": 0.855,
+        "verified": true
+      },
+      {
+        "wordIndex": 1950,
+        "text": "that",
+        "startTimeSeconds": 1412.515,
+        "endTimeSeconds": 1412.635,
+        "confidence": 0.512,
+        "verified": true
+      },
+      {
+        "wordIndex": 1951,
+        "text": "there",
+        "startTimeSeconds": 1412.675,
+        "endTimeSeconds": 1412.875,
+        "confidence": 0.581,
+        "verified": true
+      },
+      {
+        "wordIndex": 1952,
+        "text": "is,",
+        "startTimeSeconds": 1412.935,
+        "endTimeSeconds": 1413.155,
+        "confidence": 0.789,
+        "verified": true
+      },
+      {
+        "wordIndex": 1953,
+        "text": "especially",
+        "startTimeSeconds": 1414.116,
+        "endTimeSeconds": 1414.736,
+        "confidence": 0.788,
+        "verified": true
+      },
+      {
+        "wordIndex": 1954,
+        "text": "for",
+        "startTimeSeconds": 1415.597,
+        "endTimeSeconds": 1415.797,
+        "confidence": 0.803,
+        "verified": true
+      },
+      {
+        "wordIndex": 1955,
+        "text": "a",
+        "startTimeSeconds": 1415.817,
+        "endTimeSeconds": 1415.837,
+        "confidence": 0.172,
+        "verified": true
+      },
+      {
+        "wordIndex": 1956,
+        "text": "jujutsu",
+        "startTimeSeconds": 1415.897,
+        "endTimeSeconds": 1416.458,
+        "confidence": 0.709,
+        "verified": true
+      },
+      {
+        "wordIndex": 1957,
+        "text": "sorcerer.",
+        "startTimeSeconds": 1416.538,
+        "endTimeSeconds": 1417.018,
+        "confidence": 0.793,
+        "verified": true
+      }
+    ],
+    "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S02E05%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%5D%20%5B568D98AC%5D.mkv": [
+      {
+        "wordIndex": 342,
+        "text": "what",
+        "startTimeSeconds": 233.174,
+        "endTimeSeconds": 233.415,
+        "confidence": 0.786,
+        "verified": true
+      },
+      {
+        "wordIndex": 343,
+        "text": "I",
+        "startTimeSeconds": 233.435,
+        "endTimeSeconds": 233.455,
+        "confidence": 0,
+        "verified": true
+      },
+      {
+        "wordIndex": 344,
+        "text": "witnessed",
+        "startTimeSeconds": 233.515,
+        "endTimeSeconds": 233.975,
+        "confidence": 0.833,
+        "verified": true
+      },
+      {
+        "wordIndex": 345,
+        "text": "isn't",
+        "startTimeSeconds": 234.155,
+        "endTimeSeconds": 234.395,
+        "confidence": 0.775,
+        "verified": true
+      },
+      {
+        "wordIndex": 346,
+        "text": "uncommon.",
+        "startTimeSeconds": 234.495,
+        "endTimeSeconds": 235.056,
+        "confidence": 0.963,
+        "verified": true
+      },
+      {
+        "wordIndex": 347,
+        "text": "I",
+        "startTimeSeconds": 235.976,
+        "endTimeSeconds": 236.036,
+        "confidence": 0.941,
+        "verified": true
+      },
+      {
+        "wordIndex": 348,
+        "text": "understood",
+        "startTimeSeconds": 236.076,
+        "endTimeSeconds": 236.597,
+        "confidence": 0.822,
+        "verified": true
+      },
+      {
+        "wordIndex": 349,
+        "text": "the",
+        "startTimeSeconds": 236.657,
+        "endTimeSeconds": 236.757,
+        "confidence": 0.685,
+        "verified": true
+      },
+      {
+        "wordIndex": 350,
+        "text": "ugliness",
+        "startTimeSeconds": 236.837,
+        "endTimeSeconds": 237.357,
+        "confidence": 0.794,
+        "verified": true
+      },
+      {
+        "wordIndex": 351,
+        "text": "of",
+        "startTimeSeconds": 237.397,
+        "endTimeSeconds": 237.457,
+        "confidence": 0.752,
+        "verified": true
+      },
+      {
+        "wordIndex": 352,
+        "text": "the",
+        "startTimeSeconds": 237.497,
+        "endTimeSeconds": 237.558,
+        "confidence": 0.992,
+        "verified": true
+      },
+      {
+        "wordIndex": 353,
+        "text": "masses.",
+        "startTimeSeconds": 237.618,
+        "endTimeSeconds": 238.078,
+        "confidence": 0.868,
+        "verified": true
+      },
+      {
+        "wordIndex": 354,
+        "text": "And",
+        "startTimeSeconds": 239.359,
+        "endTimeSeconds": 239.439,
+        "confidence": 0.919,
+        "verified": true
+      },
+      {
+        "wordIndex": 355,
+        "text": "still,",
+        "startTimeSeconds": 239.539,
+        "endTimeSeconds": 239.879,
+        "confidence": 0.878,
+        "verified": true
+      },
+      {
+        "wordIndex": 356,
+        "text": "I",
+        "startTimeSeconds": 240.68,
+        "endTimeSeconds": 240.76,
+        "confidence": 0.78,
+        "verified": true
+      },
+      {
+        "wordIndex": 357,
+        "text": "chose",
+        "startTimeSeconds": 240.82,
+        "endTimeSeconds": 241.18,
+        "confidence": 0.806,
+        "verified": true
+      },
+      {
+        "wordIndex": 358,
+        "text": "to",
+        "startTimeSeconds": 241.22,
+        "endTimeSeconds": 241.3,
+        "confidence": 0.75,
+        "verified": true
+      },
+      {
+        "wordIndex": 359,
+        "text": "be",
+        "startTimeSeconds": 241.34,
+        "endTimeSeconds": 241.44,
+        "confidence": 0.755,
+        "verified": true
+      },
+      {
+        "wordIndex": 360,
+        "text": "a",
+        "startTimeSeconds": 241.48,
+        "endTimeSeconds": 241.5,
+        "confidence": 0.97,
+        "verified": true
+      },
+      {
+        "wordIndex": 361,
+        "text": "jujutsu",
+        "startTimeSeconds": 241.54,
+        "endTimeSeconds": 242.041,
+        "confidence": 0.665,
+        "verified": true
+      },
+      {
+        "wordIndex": 362,
+        "text": "sorcerer",
+        "startTimeSeconds": 242.121,
+        "endTimeSeconds": 242.621,
+        "confidence": 0.868,
+        "verified": true
+      },
+      {
+        "wordIndex": 363,
+        "text": "who",
+        "startTimeSeconds": 242.701,
+        "endTimeSeconds": 242.821,
+        "confidence": 0.894,
+        "verified": true
+      },
+      {
+        "wordIndex": 364,
+        "text": "saves",
+        "startTimeSeconds": 242.881,
+        "endTimeSeconds": 243.182,
+        "confidence": 0.82,
+        "verified": true
+      },
+      {
+        "wordIndex": 365,
+        "text": "others.",
+        "startTimeSeconds": 243.262,
+        "endTimeSeconds": 243.522,
+        "confidence": 0.943,
+        "verified": true
+      },
+      {
+        "wordIndex": 376,
+        "text": "Damn",
+        "startTimeSeconds": 277.074,
+        "endTimeSeconds": 277.314,
+        "confidence": 0.386,
+        "verified": true
+      },
+      {
+        "wordIndex": 377,
+        "text": "monkeys.",
+        "startTimeSeconds": 277.414,
+        "endTimeSeconds": 277.914,
+        "confidence": 0.838,
+        "verified": true
+      },
+      {
+        "wordIndex": 1144,
+        "text": "I",
+        "startTimeSeconds": 599.932,
+        "endTimeSeconds": 599.992,
+        "confidence": 0.743,
+        "verified": true
+      },
+      {
+        "wordIndex": 1145,
+        "text": "don't",
+        "startTimeSeconds": 600.032,
+        "endTimeSeconds": 600.172,
+        "confidence": 0.884,
+        "verified": true
+      },
+      {
+        "wordIndex": 1146,
+        "text": "know.",
+        "startTimeSeconds": 600.212,
+        "endTimeSeconds": 600.412,
+        "confidence": 0.941,
+        "verified": true
+      },
+      {
+        "wordIndex": 1147,
+        "text": "I",
+        "startTimeSeconds": 601.232,
+        "endTimeSeconds": 601.312,
+        "confidence": 0.4,
+        "verified": true
+      },
+      {
+        "wordIndex": 1148,
+        "text": "always",
+        "startTimeSeconds": 601.352,
+        "endTimeSeconds": 601.572,
+        "confidence": 0.914,
+        "verified": true
+      },
+      {
+        "wordIndex": 1149,
+        "text": "thought",
+        "startTimeSeconds": 601.592,
+        "endTimeSeconds": 601.772,
+        "confidence": 0.857,
+        "verified": true
+      },
+      {
+        "wordIndex": 1150,
+        "text": "jujutsu",
+        "startTimeSeconds": 601.792,
+        "endTimeSeconds": 602.232,
+        "confidence": 0.321,
+        "verified": true
+      },
+      {
+        "wordIndex": 1151,
+        "text": "sorcery",
+        "startTimeSeconds": 602.292,
+        "endTimeSeconds": 602.772,
+        "confidence": 0.868,
+        "verified": true
+      },
+      {
+        "wordIndex": 1152,
+        "text": "existed",
+        "startTimeSeconds": 602.812,
+        "endTimeSeconds": 603.233,
+        "confidence": 0.817,
+        "verified": true
+      },
+      {
+        "wordIndex": 1153,
+        "text": "to",
+        "startTimeSeconds": 603.253,
+        "endTimeSeconds": 603.293,
+        "confidence": 0.988,
+        "verified": true
+      },
+      {
+        "wordIndex": 1154,
+        "text": "protect",
+        "startTimeSeconds": 603.373,
+        "endTimeSeconds": 603.793,
+        "confidence": 0.868,
+        "verified": true
+      },
+      {
+        "wordIndex": 1155,
+        "text": "non-sorcerers.",
+        "startTimeSeconds": 603.853,
+        "endTimeSeconds": 604.693,
+        "confidence": 0.848,
+        "verified": true
+      },
+      {
+        "wordIndex": 1156,
+        "text": "But",
+        "startTimeSeconds": 605.413,
+        "endTimeSeconds": 605.553,
+        "confidence": 0.877,
+        "verified": true
+      },
+      {
+        "wordIndex": 1157,
+        "text": "lately,",
+        "startTimeSeconds": 605.593,
+        "endTimeSeconds": 605.953,
+        "confidence": 0.789,
+        "verified": true
+      },
+      {
+        "wordIndex": 1158,
+        "text": "the",
+        "startTimeSeconds": 606.233,
+        "endTimeSeconds": 606.333,
+        "confidence": 0.979,
+        "verified": true
+      },
+      {
+        "wordIndex": 1159,
+        "text": "value",
+        "startTimeSeconds": 606.373,
+        "endTimeSeconds": 606.713,
+        "confidence": 0.814,
+        "verified": true
+      },
+      {
+        "wordIndex": 1160,
+        "text": "of",
+        "startTimeSeconds": 606.753,
+        "endTimeSeconds": 606.814,
+        "confidence": 0.75,
+        "verified": true
+      },
+      {
+        "wordIndex": 1161,
+        "text": "non-sorcerers",
+        "startTimeSeconds": 606.874,
+        "endTimeSeconds": 607.794,
+        "confidence": 0.855,
+        "verified": true
+      },
+      {
+        "wordIndex": 1162,
+        "text": "has",
+        "startTimeSeconds": 608.074,
+        "endTimeSeconds": 608.194,
+        "confidence": 0.893,
+        "verified": true
+      },
+      {
+        "wordIndex": 1163,
+        "text": "been",
+        "startTimeSeconds": 608.234,
+        "endTimeSeconds": 608.394,
+        "confidence": 0.843,
+        "verified": true
+      },
+      {
+        "wordIndex": 1164,
+        "text": "wavering",
+        "startTimeSeconds": 608.454,
+        "endTimeSeconds": 608.914,
+        "confidence": 0.845,
+        "verified": true
+      },
+      {
+        "wordIndex": 1165,
+        "text": "in",
+        "startTimeSeconds": 608.954,
+        "endTimeSeconds": 609.014,
+        "confidence": 0.998,
+        "verified": true
+      },
+      {
+        "wordIndex": 1166,
+        "text": "my",
+        "startTimeSeconds": 609.054,
+        "endTimeSeconds": 609.174,
+        "confidence": 0.97,
+        "verified": true
+      },
+      {
+        "wordIndex": 1167,
+        "text": "mind.",
+        "startTimeSeconds": 609.234,
+        "endTimeSeconds": 609.574,
+        "confidence": 0.881,
+        "verified": true
+      },
+      {
+        "wordIndex": 1885,
+        "text": "Do",
+        "startTimeSeconds": 1016.549,
+        "endTimeSeconds": 1016.629,
+        "confidence": 0.99,
+        "verified": true
+      },
+      {
+        "wordIndex": 1886,
+        "text": "you",
+        "startTimeSeconds": 1016.669,
+        "endTimeSeconds": 1016.789,
+        "confidence": 0.623,
+        "verified": true
+      },
+      {
+        "wordIndex": 1887,
+        "text": "think",
+        "startTimeSeconds": 1016.809,
+        "endTimeSeconds": 1016.949,
+        "confidence": 0.897,
+        "verified": true
+      },
+      {
+        "wordIndex": 1888,
+        "text": "you're",
+        "startTimeSeconds": 1016.989,
+        "endTimeSeconds": 1017.129,
+        "confidence": 0.887,
+        "verified": true
+      },
+      {
+        "wordIndex": 1889,
+        "text": "the",
+        "startTimeSeconds": 1017.149,
+        "endTimeSeconds": 1017.229,
+        "confidence": 0.821,
+        "verified": true
+      },
+      {
+        "wordIndex": 1890,
+        "text": "strongest",
+        "startTimeSeconds": 1017.269,
+        "endTimeSeconds": 1017.75,
+        "confidence": 0.824,
+        "verified": true
+      },
+      {
+        "wordIndex": 1891,
+        "text": "because",
+        "startTimeSeconds": 1017.79,
+        "endTimeSeconds": 1018.05,
+        "confidence": 0.913,
+        "verified": true
+      },
+      {
+        "wordIndex": 1892,
+        "text": "you're",
+        "startTimeSeconds": 1018.07,
+        "endTimeSeconds": 1018.23,
+        "confidence": 0.57,
+        "verified": true
+      },
+      {
+        "wordIndex": 1893,
+        "text": "Satoru",
+        "startTimeSeconds": 1018.25,
+        "endTimeSeconds": 1018.751,
+        "confidence": 0.469,
+        "verified": true
+      },
+      {
+        "wordIndex": 1894,
+        "text": "Gojo?",
+        "startTimeSeconds": 1018.771,
+        "endTimeSeconds": 1019.211,
+        "confidence": 0.864,
+        "verified": true
+      },
+      {
+        "wordIndex": 1895,
+        "text": "Or",
+        "startTimeSeconds": 1020.012,
+        "endTimeSeconds": 1020.072,
+        "confidence": 0.305,
+        "verified": true
+      },
+      {
+        "wordIndex": 1896,
+        "text": "are",
+        "startTimeSeconds": 1020.112,
+        "endTimeSeconds": 1020.192,
+        "confidence": 0.411,
+        "verified": true
+      },
+      {
+        "wordIndex": 1897,
+        "text": "you",
+        "startTimeSeconds": 1020.232,
+        "endTimeSeconds": 1020.352,
+        "confidence": 0.588,
+        "verified": true
+      },
+      {
+        "wordIndex": 1898,
+        "text": "Satoru",
+        "startTimeSeconds": 1020.372,
+        "endTimeSeconds": 1020.792,
+        "confidence": 0.346,
+        "verified": true
+      },
+      {
+        "wordIndex": 1899,
+        "text": "Gojo",
+        "startTimeSeconds": 1020.832,
+        "endTimeSeconds": 1021.133,
+        "confidence": 0.647,
+        "verified": true
+      },
+      {
+        "wordIndex": 1900,
+        "text": "because",
+        "startTimeSeconds": 1021.193,
+        "endTimeSeconds": 1021.393,
+        "confidence": 0.938,
+        "verified": true
+      },
+      {
+        "wordIndex": 1901,
+        "text": "you're",
+        "startTimeSeconds": 1021.413,
+        "endTimeSeconds": 1021.533,
+        "confidence": 0.013,
+        "verified": true
+      },
+      {
+        "wordIndex": 1902,
+        "text": "the",
+        "startTimeSeconds": 1021.553,
+        "endTimeSeconds": 1021.613,
+        "confidence": 0.869,
+        "verified": true
+      },
+      {
+        "wordIndex": 1903,
+        "text": "strongest?",
+        "startTimeSeconds": 1021.653,
+        "endTimeSeconds": 1022.174,
+        "confidence": 0.834,
+        "verified": true
+      }
+    ]
+  },
+  "videoShotEdits": []
+}
