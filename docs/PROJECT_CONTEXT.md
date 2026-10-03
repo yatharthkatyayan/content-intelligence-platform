@@ -180,10 +180,30 @@ user to re-explain the project.
 
 See `docs/PROJECT_CONTINUITY.md`.
 
-## Current immediate discussion
+## Current immediate work
 
-The next design topic is the local analysis-proxy review path. Finished Shorts
-will be uploaded by the user into ChatGPT for full review for now.
+Safe local analysis-proxy review access has been implemented in the repository
+and is pending deployment/real-artifact validation.
+
+Implemented review capabilities:
+- discover approved analysis proxies/generated videos;
+- inspect metadata/fingerprint;
+- request timestamped representative frames from an exact range;
+- request shot analysis/framing decisions for exact ranges;
+- access only allowlisted artifact roots, never arbitrary filesystem paths;
+- use control actions `review.artifacts`, `review.metadata`,
+  `review.frames`, and `review.shots`.
+
+The proxy is the default editorial source for story/scene discovery. The
+original 1080p episode remains the precision source for targeted final
+verification and rendering.
+
+Finished Shorts will be uploaded by the user into ChatGPT for complete final
+visual/audio review for now.
+
+Next validation step: deploy the current branch through the manual work-session
+listener, run the focused unit gate, discover an actual cached analysis proxy,
+retrieve real frames, and verify that ChatGPT can inspect them.
 
 Accepted future work also includes task-completion notifications, a unified
 persistent renderer queue, richer review bundles, and the quality-gated GPU
