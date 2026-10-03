@@ -209,6 +209,81 @@ def endpoint_request(call: HttpCall) -> Any:
         ) from exception
 
 
+def gridshare_request(
+    method: str,
+    path: str,
+    body: Any | None = None,
+) -> Any:
+    if not GRIDSHARE_API_KEY:
+        raise RuntimeError(
+            "GRIDSHARE_API_KEY is not configured"
+        )
+
+    data = None
+    headers = {
+        "Accept": "application/json",
+        "Authorization": f"Bearer {GRIDSHARE_API_KEY}",
+    }
+    if body is not None:
+        data = json.dumps(
+            body,
+            ensure_ascii=False,
+        ).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+
+    request = Request(
+        f"{GRIDSHARE_API_BASE}{path}",
+        data=data,
+        headers=headers,
+        method=method,
+    )
+    try:
+        with urlopen(request, timeout=120) as response:
+            raw = response.read()
+            payload = (
+                json.loads(raw.decode("utf-8"))
+                if raw
+                else {}
+            )
+            return {
+                "httpStatus": response.status,
+                "body": payload,
+            }
+    except HTTPError as exception:
+        response_text = exception.read().decode(
+            "utf-8",
+            errors="replace",
+        )
+        try:
+            error_body = json.loads(response_text)
+        except json.JSONDecodeError:
+            error_body = {"rawResponse": response_text}
+        raise RuntimeError(
+            json.dumps(
+                {
+                    "provider": "gridshare",
+                    "path": path,
+                    "httpStatus": exception.code,
+                    "body": error_body,
+                },
+                ensure_ascii=False,
+            )
+        ) from exception
+    except URLError as exception:
+        raise RuntimeError(
+            f"GridShare request failed: {exception}"
+        ) from exception
+
+
+def required_instance_id(
+    args: dict[str, Any],
+) -> str:
+    value = required_text(args, "instanceId")
+    if "/" in value or "\\" in value or ".." in value:
+        raise ValueError("Invalid GridShare instanceId")
+    return value
+
+
 def repo_file_json(path: str, ref: str | None) -> Any:
     normalized_path = path.strip().lstrip("/")
     if not normalized_path or ".." in Path(normalized_path).parts:
