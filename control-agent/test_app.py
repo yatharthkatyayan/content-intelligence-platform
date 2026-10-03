@@ -188,6 +188,69 @@ class ContentControlAgentTest(unittest.TestCase):
             payload["reason"],
         )
 
+    def test_control_agent_listener_status_reports_running(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            heartbeat = root / "listener-heartbeat.json"
+            heartbeat.write_text(
+                json.dumps(
+                    {
+                        "updatedAtEpoch": time.time(),
+                        "pollSeconds": 2,
+                        "status": "LISTENING",
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            with patch.object(
+                app,
+                "UPDATER_LISTENER_HEARTBEAT_PATH",
+                heartbeat,
+            ):
+                result = app.execute_action(
+                    "control-agent.listener-status",
+                    {},
+                )
+
+        self.assertEqual(200, result["httpStatus"])
+        self.assertEqual(
+            "LISTENING",
+            result["body"]["status"],
+        )
+
+    def test_control_agent_listener_stop_writes_stop_request(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            stop_path = root / "listener-stop.request"
+
+            with (
+                patch.object(app, "UPDATER_ROOT", root),
+                patch.object(
+                    app,
+                    "UPDATER_LISTENER_STOP_PATH",
+                    stop_path,
+                ),
+                patch.object(
+                    app,
+                    "UPDATER_LISTENER_HEARTBEAT_PATH",
+                    root / "listener-heartbeat.json",
+                ),
+            ):
+                result = app.execute_action(
+                    "control-agent.listener-stop",
+                    {},
+                )
+
+            stop_exists = stop_path.exists()
+
+        self.assertEqual(202, result["httpStatus"])
+        self.assertTrue(stop_exists)
+        self.assertEqual(
+            "STOP_REQUESTED",
+            result["body"]["status"],
+        )
+
     def test_control_agent_update_status_reports_idle(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
