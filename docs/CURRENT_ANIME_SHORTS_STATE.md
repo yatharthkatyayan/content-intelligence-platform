@@ -168,3 +168,31 @@ provocative original commentary + quality-first rendering.
 The Creative Director specifies the edit in full precision; the media worker
 executes that specification deterministically. Rendering limitations should be
 surfaced rather than silently changing creative intent.
+
+
+## Work-session deployment control
+
+Local Git fetch/build/deploy is manual-session only.
+
+There is no scheduled PowerShell updater while the machine is idle. Before
+ChatGPT needs to deploy repository changes, the user starts the manual update
+listener:
+
+    powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\start-control-agent-update-listener.ps1"
+
+While that listener is running, ChatGPT may explicitly request platform updates
+through the control agent. The listener performs no Git fetch/build until such
+a request exists.
+
+ChatGPT should check `control-agent.listener-status` before requesting a deploy.
+If the listener is stopped, ask the user to start it rather than assuming host
+update access.
+
+When the work session is finished, ChatGPT should send
+`control-agent.listener-stop` so the PowerShell listener exits cleanly. The
+user may also stop it with Ctrl+C.
+
+A one-shot alternative is available at:
+
+    powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\run-control-agent-update-once.ps1"
+
