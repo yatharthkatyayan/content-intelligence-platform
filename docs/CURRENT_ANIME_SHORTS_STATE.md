@@ -212,3 +212,36 @@ chat transcript.
 
 A future chat should be able to continue the project from the repository
 without requiring the user to explain prior work again.
+
+
+## Validated proxy-review workflow
+
+Analysis proxies are now directly reviewable by the Creative Director through
+safe control-agent/media-worker actions.
+
+Use:
+- `review.artifacts` to discover available proxies;
+- `review.metadata` to verify duration/resolution/fingerprint;
+- `review.frames` to inspect real timestamped frames from exact ranges;
+- `review.shots` to inspect shot boundaries, face counts, framing, motion and
+  focusX.
+
+The proxy is the default editorial source. Use it for episode exploration,
+story generation, reaction/receipt hunting and exact range narrowing.
+
+Use the original 1080p episode only for targeted final verification where
+resolution/crop/motion detail matters, then render from the original source.
+
+Validated JJK S02E01 mapping:
+- sourceContentId: 86;
+- proxy: `anime-analysis-beff7bc3ad083e6b-7bb8b25860.mp4`;
+- proxy duration: 1435.085s;
+- resolution: 854x480;
+- frame rate: 24000/1001;
+- dubbed audio present.
+
+The 1095-1130s range was successfully retrieved and visually inspected, and the
+same range passed real shot analysis.
+
+This capability should be used before locking serious anime Short ideas; do not
+fall back to transcript-only creative planning when a proxy is available.
