@@ -1,0 +1,49 @@
+name: Validate GPU media worker
+
+on:
+  push:
+    branches:
+      - feature/engagement-bait-cross-episode-render
+    paths:
+      - ".github/workflows/validate-gpu-media-worker.yml"
+      - "media-worker/Dockerfile.gpu"
+      - "media-worker/requirements.txt"
+      - "media-worker/gpu-smoke.py"
+      - "media-worker/gpu-benchmark.py"
+      - "media-worker/docker-compose.gpu.yml"
+      - "media-worker/app/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python syntax check
+        run: |
+          python -m py_compile \
+            media-worker/gpu-smoke.py \
+            media-worker/gpu-benchmark.py
+
+      - name: Validate GPU Compose
+        run: |
+          docker compose \
+            -f media-worker/docker-compose.gpu.yml \
+            config
+
+      - name: Build GPU media worker
+        uses: docker/build-push-action@v6
+        with:
+          context: media-worker
+          file: media-worker/Dockerfile.gpu
+          push: false
+          tags: content-platform-media-worker-gpu:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
