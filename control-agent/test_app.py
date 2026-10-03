@@ -306,6 +306,37 @@ class ContentControlAgentTest(unittest.TestCase):
             payload["reason"],
         )
 
+    def test_control_agent_listener_status_accepts_windows_utf8_bom(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            heartbeat = root / "listener-heartbeat.json"
+            payload = json.dumps(
+                {
+                    "updatedAtEpoch": time.time(),
+                    "pollSeconds": 2,
+                    "status": "LISTENING",
+                }
+            )
+            heartbeat.write_bytes(
+                b"\xef\xbb\xbf" + payload.encode("utf-8")
+            )
+
+            with patch.object(
+                app,
+                "UPDATER_LISTENER_HEARTBEAT_PATH",
+                heartbeat,
+            ):
+                result = app.execute_action(
+                    "control-agent.listener-status",
+                    {},
+                )
+
+        self.assertEqual(200, result["httpStatus"])
+        self.assertEqual(
+            "LISTENING",
+            result["body"]["status"],
+        )
+
     def test_control_agent_listener_status_reports_running(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
