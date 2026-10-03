@@ -447,10 +447,10 @@ def init_state() -> sqlite3.Connection:
     return connection
 
 
-def cached_result(
+def state_for_key(
     connection: sqlite3.Connection,
     idempotency_key: str,
-) -> dict[str, Any] | None:
+) -> tuple[str, dict[str, Any] | None] | None:
     row = connection.execute(
         """
         SELECT status, result_json
@@ -461,10 +461,30 @@ def cached_result(
     ).fetchone()
     if not row:
         return None
+
     status, result_json = row
-    if status != "COMPLETED" or not result_json:
+    payload = (
+        json.loads(result_json)
+        if result_json
+        else None
+    )
+    return status, payload
+
+
+def cached_result(
+    connection: sqlite3.Connection,
+    idempotency_key: str,
+) -> dict[str, Any] | None:
+    state = state_for_key(
+        connection,
+        idempotency_key,
+    )
+    if not state:
         return None
-    return json.loads(result_json)
+    status, payload = state
+    if status != "COMPLETED":
+        return None
+    return payload
 
 
 def save_state(
@@ -641,20 +661,45 @@ def execute_issue(
             )
 
         if idempotency_key:
-            existing = cached_result(
+            prior_state = state_for_key(
                 connection,
                 idempotency_key,
             )
-            if existing is not None:
-                post_issue_comment(
-                    issue_number,
-                    format_result_comment(
-                        "CONTENT CONTROL CACHED RESULT",
-                        existing,
-                    ),
-                )
-                close_issue(issue_number)
-                return
+            if prior_state is not None:
+                prior_status, prior_result = prior_state
+                if (
+                    prior_status == "COMPLETED"
+                    and prior_result is not None
+                ):
+                    post_issue_comment(
+                        issue_number,
+                        format_result_comment(
+                            "CONTENT CONTROL CACHED RESULT",
+                            prior_result,
+                        ),
+                    )
+                    close_issue(issue_number)
+                    return
+                if prior_status == "PROCESSING":
+                    uncertain = {
+                        "version": 1,
+                        "status": "UNCERTAIN_PREVIOUS_ATTEMPT",
+                        "idempotencyKey": idempotency_key,
+                        "message": (
+                            "A previous attempt started but did not record a "
+                            "completion result. The control agent will not "
+                            "replay this mutating command automatically."
+                        ),
+                    }
+                    post_issue_comment(
+                        issue_number,
+                        format_result_comment(
+                            "CONTENT CONTROL NOT REPLAYED",
+                            uncertain,
+                        ),
+                    )
+                    close_issue(issue_number)
+                    return
 
         post_issue_comment(
             issue_number,
