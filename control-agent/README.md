@@ -39,6 +39,10 @@ the agent will not replay it automatically.
 - gridshare.instance.launch
 - gridshare.launch-best-gpu
 - gridshare.instance.stop
+- gridshare.worker.fetch-artifacts
+- gridshare.worker.benchmark
+- gridshare.worker.upload-episode
+- gridshare.worker.bootstrap
 - local-media.search
 - local-media.inspect
 - episode.ingest
@@ -232,3 +236,53 @@ approximately 11.5 GB minimum VRAM, 12 GB minimum host RAM, and a ₹40/hour
 ceiling. This lets the selector prefer a 5070 Ti when one is free, then fall
 back to a 5070 or another compliant CUDA GPU instead of waiting on a particular
 node.
+
+
+### Disposable GPU worker lifecycle
+
+Cloud GPU disks are scratch space only. The control agent supports a complete
+preprocessing lifecycle without manual SSH:
+
+1. `gridshare.launch-best-gpu` selects and launches the strongest qualifying
+   CUDA worker.
+2. `gridshare.worker.bootstrap` uploads only the approved media-worker
+   preprocessing code, installs GPU dependencies, and runs `gpu-smoke.py`.
+3. `gridshare.worker.upload-episode` copies one episode from the read-only
+   local anime mount to the GPU scratch disk and verifies SHA-256 on both ends.
+4. `gridshare.worker.benchmark` starts the remote media worker and executes
+   the large-v3 WhisperX + analysis-proxy benchmark for that uploaded episode.
+5. `gridshare.worker.fetch-artifacts` copies benchmark/transcript/proxy
+   artifacts back to durable local storage, builds a SHA-256 manifest, verifies
+   required artifact classes exist, and by default stops the GPU only after
+   that verification succeeds.
+
+The control agent container mounts:
+
+- the local anime library read-only at `/app/local-media`;
+- the repository's `media-worker` directory read-only at
+  `/app/repo-media-worker`;
+- the user's SSH directory read-only at `/app/ssh`;
+- durable cloud artifacts read/write at `/app/cloud-artifacts`.
+
+The default host artifact folder is:
+
+    ./cloud-artifacts
+
+Override it with:
+
+    CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH=D:/content-platform-data/cloud-artifacts
+
+GPU scratch artifacts are not authoritative. A preprocessing run is only safe
+to release after `gridshare.worker.fetch-artifacts` returns
+`ARTIFACTS_VERIFIED_LOCALLY`.
+
+The durable bundle contains at least:
+
+- WhisperX large-v3 transcript JSON;
+- aligned word timings embedded in the transcript artifact;
+- benchmark summary with model/config/runtime metadata;
+- analysis proxy media;
+- SHA-256 manifest covering all copied files.
+
+Raw extracted audio, temporary FFmpeg intermediates, virtual environments,
+model downloads, and CUDA scratch files remain disposable.
