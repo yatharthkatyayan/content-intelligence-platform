@@ -34,6 +34,15 @@ MEDIA_WORKER_BASE_URL = os.getenv(
     "http://media-worker:8090",
 ).rstrip("/")
 
+GRIDSHARE_API_BASE = os.getenv(
+    "GRIDSHARE_API_BASE",
+    "https://gridshare.in",
+).rstrip("/")
+GRIDSHARE_API_KEY = os.getenv(
+    "GRIDSHARE_API_KEY",
+    "",
+).strip()
+
 POLL_SECONDS = max(2.0, float(os.getenv("CONTENT_CONTROL_POLL_SECONDS", "5")))
 REQUEST_TIMEOUT_SECONDS = max(
     5,
@@ -65,6 +74,8 @@ MUTATING_ACTIONS = {
     "moment.final-plan.submit",
     "media.render",
     "media.render-repo-file",
+    "gridshare.instance.launch",
+    "gridshare.instance.stop",
 }
 
 
