@@ -1,0 +1,305 @@
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from fastapi import HTTPException
+
+from app import review_artifacts
+
+
+class ReviewArtifactTests(unittest.TestCase):
+
+    def test_analysis_proxy_resolution_is_confined_to_proxy_root(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            proxy = root / "anime-analysis-test-v1.mp4"
+            proxy.write_bytes(b"proxy")
+
+            with patch.object(
+                review_artifacts,
+                "ANALYSIS_PROXY_ROOT",
+                root,
+            ):
+                resolved = review_artifacts.resolve_review_artifact(
+                    "ANALYSIS_PROXY",
+                    proxy.name,
+                )
+
+                self.assertEqual(proxy, resolved)
+
+                with self.assertRaises(HTTPException):
+                    review_artifacts.resolve_review_artifact(
+                        "ANALYSIS_PROXY",
+                        "../escape.mp4",
+                    )
+
+    def test_analysis_proxy_rejects_non_proxy_file_name(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            file_path = root / "random.mp4"
+            file_path.write_bytes(b"video")
+
+            with patch.object(
+                review_artifacts,
+                "ANALYSIS_PROXY_ROOT",
+                root,
+            ):
+                with self.assertRaises(HTTPException) as context:
+                    review_artifacts.resolve_review_artifact(
+                        "ANALYSIS_PROXY",
+                        file_path.name,
+                    )
+
+        self.assertEqual(400, context.exception.status_code)
+
+    def test_list_review_artifacts_returns_proxy_metadata(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            proxy = root / "anime-analysis-source-config.mp4"
+            proxy.write_bytes(b"proxy")
+
+            probe = {
+                "format": {"duration": "123.456"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 854,
+                        "height": 480,
+                        "r_frame_rate": "24000/1001",
+                    },
+                    {
+                        "codec_type": "audio",
+                    },
+                ],
+            }
+
+            with (
+                patch.object(
+                    review_artifacts,
+                    "ANALYSIS_PROXY_ROOT",
+                    root,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "probe_local_episode",
+                    return_value=probe,
+                ),
+            ):
+                response = review_artifacts.list_review_artifacts(
+                    review_artifacts.ReviewArtifactListRequest(
+                        artifactType="ANALYSIS_PROXY",
+                    )
+                )
+
+        self.assertEqual(1, len(response.artifacts))
+        artifact = response.artifacts[0]
+        self.assertEqual(proxy.name, artifact.artifactId)
+        self.assertEqual(123.456, artifact.durationSeconds)
+        self.assertEqual(854, artifact.width)
+        self.assertEqual(480, artifact.height)
+        self.assertEqual("24000/1001", artifact.frameRate)
+        self.assertTrue(artifact.audioPresent)
+        self.assertTrue(artifact.artifactFingerprint)
+
+    def test_review_frames_include_artifact_identity_and_exact_timestamps(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            proxy = root / "anime-analysis-source-config.mp4"
+            proxy.write_bytes(b"proxy")
+
+            probe = {
+                "format": {"duration": "100.0"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 854,
+                        "height": 480,
+                        "r_frame_rate": "24/1",
+                    }
+                ],
+            }
+            sample = SimpleNamespace(
+                shot_start_time_seconds=10.0,
+                shot_end_time_seconds=12.0,
+                sample_time_seconds=11.0,
+                mime_type="image/jpeg",
+                base64_data="aW1hZ2U=",
+            )
+
+            with (
+                patch.object(
+                    review_artifacts,
+                    "ANALYSIS_PROXY_ROOT",
+                    root,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "probe_local_episode",
+                    return_value=probe,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "sample_visual_context",
+                    return_value=[sample],
+                ),
+                patch.object(
+                    review_artifacts,
+                    "start_media_task",
+                    return_value=("task-1", 1.0),
+                ),
+                patch.object(
+                    review_artifacts,
+                    "complete_media_task",
+                ),
+            ):
+                response = review_artifacts.review_artifact_frames(
+                    review_artifacts.ReviewFramesRequest(
+                        artifactType="ANALYSIS_PROXY",
+                        artifactId=proxy.name,
+                        startTimeSeconds=10.0,
+                        endTimeSeconds=12.0,
+                        maxSamples=4,
+                    )
+                )
+
+        self.assertEqual(proxy.name, response.artifactId)
+        self.assertTrue(response.artifactFingerprint)
+        self.assertEqual(1, len(response.samples))
+        self.assertEqual(
+            response.artifactFingerprint,
+            response.samples[0].artifactFingerprint,
+        )
+        self.assertEqual(
+            11.0,
+            response.samples[0].sampleTimeSeconds,
+        )
+
+    def test_review_frames_reject_range_beyond_duration(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            proxy = root / "anime-analysis-source-config.mp4"
+            proxy.write_bytes(b"proxy")
+
+            probe = {
+                "format": {"duration": "20.0"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 854,
+                        "height": 480,
+                        "r_frame_rate": "24/1",
+                    }
+                ],
+            }
+
+            with (
+                patch.object(
+                    review_artifacts,
+                    "ANALYSIS_PROXY_ROOT",
+                    root,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "probe_local_episode",
+                    return_value=probe,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "start_media_task",
+                    return_value=("task-1", 1.0),
+                ),
+                patch.object(
+                    review_artifacts,
+                    "fail_media_task",
+                ),
+            ):
+                with self.assertRaises(HTTPException) as context:
+                    review_artifacts.review_artifact_frames(
+                        review_artifacts.ReviewFramesRequest(
+                            artifactType="ANALYSIS_PROXY",
+                            artifactId=proxy.name,
+                            startTimeSeconds=19.0,
+                            endTimeSeconds=21.0,
+                        )
+                    )
+
+        self.assertEqual(400, context.exception.status_code)
+
+    def test_review_shots_preserve_scene_order_and_source_times(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            proxy = root / "anime-analysis-source-config.mp4"
+            proxy.write_bytes(b"proxy")
+
+            probe = {
+                "format": {"duration": "100.0"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 854,
+                        "height": 480,
+                        "r_frame_rate": "24/1",
+                    }
+                ],
+            }
+            decision = SimpleNamespace(
+                start_time_seconds=30.25,
+                end_time_seconds=33.75,
+                framing="PORTRAIT_LEFT",
+                motion="STATIC",
+                face_count=1,
+                focus_x=0.32,
+                confidence=0.91,
+            )
+
+            with (
+                patch.object(
+                    review_artifacts,
+                    "ANALYSIS_PROXY_ROOT",
+                    root,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "probe_local_episode",
+                    return_value=probe,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "analyze_shots",
+                    return_value=[decision],
+                ),
+                patch.object(
+                    review_artifacts,
+                    "start_media_task",
+                    return_value=("task-1", 1.0),
+                ),
+                patch.object(
+                    review_artifacts,
+                    "complete_media_task",
+                ),
+            ):
+                response = review_artifacts.review_artifact_shots(
+                    review_artifacts.ReviewShotsRequest(
+                        artifactType="ANALYSIS_PROXY",
+                        artifactId=proxy.name,
+                        scenes=[
+                            review_artifacts.ReviewShotRange(
+                                sceneOrder=7,
+                                startTimeSeconds=30.0,
+                                endTimeSeconds=34.0,
+                            )
+                        ],
+                    )
+                )
+
+        self.assertEqual(1, len(response.edits))
+        self.assertEqual(7, response.edits[0].sceneOrder)
+        self.assertEqual(30.25, response.edits[0].startTimeSeconds)
+        self.assertEqual(33.75, response.edits[0].endTimeSeconds)
+        self.assertEqual(0.32, response.edits[0].focusX)
+
+
+if __name__ == "__main__":
+    unittest.main()
