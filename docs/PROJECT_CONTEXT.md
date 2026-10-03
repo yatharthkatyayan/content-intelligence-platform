@@ -151,8 +151,9 @@ ChatGPT should check `control-agent.listener-status` first.
 
 If the listener is stopped, ask the user to start it.
 
-When the work session is finished, ChatGPT should request
-`control-agent.listener-stop` so the PowerShell listener exits.
+The listener is user-managed and may remain running across work sessions.
+ChatGPT must not stop it automatically. Only request
+`control-agent.listener-stop` if the user explicitly asks for it.
 
 ## Current media-review access
 
@@ -248,3 +249,13 @@ For the next serious Short cycle:
 Future task-completion notifications, a unified persistent renderer queue,
 automatic review bundles and the quality-gated GPU render experiment remain
 tracked in `docs/FUTURE_SCOPE.md`.
+
+
+## Missing proxy/preprocessing behavior
+
+If a proxy or prerequisite preprocessing artifact needed for editorial work is
+not present, ChatGPT may propose using the existing episode workflow to
+generate/reuse it, but must ask the user before enqueueing that work.
+
+After approval, prefer platform-generated cached preprocessing/proxies over
+asking the user to upload a full-resolution episode into chat.
