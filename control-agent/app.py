@@ -95,6 +95,10 @@ MUTATING_ACTIONS = {
     "moment.final-plan.submit",
     "media.render",
     "media.render-repo-file",
+    "publication.prepare",
+    "publication.approve",
+    "publication.retry",
+    "publication.create-media-job",
     "gridshare.instance.launch",
     "gridshare.launch-best-gpu",
     "gridshare.instance.stop",
@@ -1997,6 +2001,82 @@ def command_to_call(
                 "/api/v1/media/render-creative"
             ),
             payload,
+        )
+
+    publication_base = f"{SPRING_BASE_URL}/api/v1/publications"
+
+    if action == "publication.queue":
+        return HttpCall(
+            "GET",
+            f"{publication_base}/queue/unlisted",
+        )
+
+    if action == "publication.get":
+        publication_id = required_int(
+            args,
+            "publicationId",
+        )
+        return HttpCall(
+            "GET",
+            f"{publication_base}/{publication_id}",
+        )
+
+    if action == "publication.prepare":
+        publication_id = required_int(
+            args,
+            "publicationId",
+        )
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "publication.prepare requires args.payload"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{publication_base}/{publication_id}"
+                "/prepare"
+            ),
+            payload,
+        )
+
+    if action == "publication.approve":
+        publication_id = required_int(
+            args,
+            "publicationId",
+        )
+        return HttpCall(
+            "POST",
+            (
+                f"{publication_base}/{publication_id}"
+                "/approve"
+            ),
+        )
+
+    if action == "publication.retry":
+        publication_id = required_int(
+            args,
+            "publicationId",
+        )
+        return HttpCall(
+            "POST",
+            (
+                f"{publication_base}/{publication_id}"
+                "/retry"
+            ),
+        )
+
+    if action == "publication.create-media-job":
+        media_job_id = required_int(
+            args,
+            "mediaJobId",
+        )
+        return HttpCall(
+            "POST",
+            (
+                f"{publication_base}/media-jobs/"
+                f"{media_job_id}"
+            ),
         )
 
     raise ValueError(f"Unsupported action: {action}")
