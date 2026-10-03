@@ -174,8 +174,8 @@ Invoke-Checked "docker" @(
 )
 
 $stableExists = $false
-& docker image inspect $stableImage *> $null
-if ($LASTEXITCODE -eq 0) {
+$stableImageId = (& docker image ls --quiet $stableImage).Trim()
+if ($stableImageId) {
     $stableExists = $true
     Invoke-Checked "docker" @("tag", $stableImage, $rollbackImage)
 }
