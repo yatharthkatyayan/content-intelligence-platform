@@ -387,7 +387,7 @@ Invoke-Checked "docker" @(
 
 Write-UpdaterLog "running media job notification unit tests"
 Invoke-Checked (Join-Path $deployRepo "mvnw.cmd") @(
-    "-Dtest=MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,TelegramMediaJobNotificationSenderTests,MediaProcessingJobServiceTests",
+    "-Dtest=MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,TelegramMediaJobNotificationSenderTests,MediaProcessingJobNotificationWiringTests,MediaProcessingJobServiceTests",
     "test"
 )
 
