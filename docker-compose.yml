@@ -103,6 +103,8 @@ services:
       CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS: ${CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS:-1800}
       CONTENT_CONTROL_STATE_DB: /app/state/control-agent.db
       CONTENT_CONTROL_LOCAL_MEDIA_ROOT: /app/local-media
+      GRIDSHARE_API_KEY: ${GRIDSHARE_API_KEY:-}
+      GRIDSHARE_API_BASE: ${GRIDSHARE_API_BASE:-https://gridshare.in}
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
