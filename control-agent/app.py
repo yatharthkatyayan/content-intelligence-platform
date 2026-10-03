@@ -341,6 +341,141 @@ def required_text(args: dict[str, Any], key: str) -> str:
     return value.strip()
 
 
+def execute_gridshare_action(
+    action: str,
+    args: dict[str, Any],
+) -> Any:
+    if action == "gridshare.account":
+        return gridshare_request(
+            "GET",
+            "/buyers/me",
+        )
+
+    if action == "gridshare.instances":
+        return gridshare_request(
+            "GET",
+            "/v1/instances/",
+        )
+
+    if action == "gridshare.instance.status":
+        instance_id = required_instance_id(args)
+        return gridshare_request(
+            "GET",
+            f"/v1/instances/{instance_id}",
+        )
+
+    if action == "gridshare.instance.stop":
+        instance_id = required_instance_id(args)
+        return gridshare_request(
+            "DELETE",
+            f"/v1/instances/{instance_id}",
+        )
+
+    if action == "gridshare.instance.launch":
+        min_vram_gb = required_int(
+            args,
+            "minVramGb",
+        )
+        if min_vram_gb < 12:
+            raise ValueError(
+                "Cloud preprocessing requires at least 12 GB VRAM"
+            )
+
+        disk_gb = int(args.get("diskGb", 50))
+        if disk_gb < 20 or disk_gb > 200:
+            raise ValueError(
+                "diskGb must be between 20 and 200"
+            )
+
+        image = str(
+            args.get(
+                "image",
+                "gridshare/pytorch:latest",
+            )
+        ).strip()
+        if not (
+            image == "gridshare/pytorch:latest"
+            or image.startswith(
+                "ghcr.io/yatharthkatyayan/"
+            )
+        ):
+            raise ValueError(
+                "GridShare image is not in the allowlist"
+            )
+
+        exposed_ports = args.get(
+            "exposedPorts",
+            [8090],
+        )
+        if not isinstance(exposed_ports, list):
+            raise ValueError(
+                "exposedPorts must be an array"
+            )
+
+        allowed_ports = {8090, 8888}
+        normalized_ports: list[int] = []
+        for raw_port in exposed_ports:
+            port = int(raw_port)
+            if port not in allowed_ports:
+                raise ValueError(
+                    f"Port {port} is not allowed"
+                )
+            normalized_ports.append(port)
+
+        payload: dict[str, Any] = {
+            "image": image,
+            "label": str(
+                args.get(
+                    "label",
+                    "content-platform-gpu-worker",
+                )
+            )[:80],
+            "gpu_count": 1,
+            "min_vram_gb": min_vram_gb,
+            "disk_gb": disk_gb,
+            "exposed_ports": normalized_ports,
+        }
+
+        environment = args.get("env")
+        if environment is not None:
+            if not isinstance(environment, dict):
+                raise ValueError(
+                    "env must be an object"
+                )
+            allowed_env = {
+                "WHISPERX_MODEL",
+                "WHISPERX_LANGUAGE",
+                "WHISPERX_DEVICE",
+                "WHISPERX_COMPUTE_TYPE",
+                "WHISPERX_BATCH_SIZE",
+                "WHISPERX_VAD_METHOD",
+                "WHISPERX_CONFIG_VERSION",
+                "WHISPERX_SUBPROCESS_TIMEOUT_SECONDS",
+            }
+            unexpected = (
+                set(environment.keys()) - allowed_env
+            )
+            if unexpected:
+                raise ValueError(
+                    "Unsupported GridShare env keys: "
+                    + ", ".join(sorted(unexpected))
+                )
+            payload["env"] = {
+                str(key): str(value)
+                for key, value in environment.items()
+            }
+
+        return gridshare_request(
+            "POST",
+            "/v1/instances/",
+            payload,
+        )
+
+    raise ValueError(
+        f"Unsupported GridShare action: {action}"
+    )
+
+
 def search_local_media(
     args: dict[str, Any],
 ) -> dict[str, Any]:
@@ -393,6 +528,12 @@ def execute_action(
     action: str,
     args: dict[str, Any],
 ) -> Any:
+    if action.startswith("gridshare."):
+        return execute_gridshare_action(
+            action,
+            args,
+        )
+
     if action == "local-media.search":
         return {
             "httpStatus": 200,
