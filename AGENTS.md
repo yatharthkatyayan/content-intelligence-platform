@@ -97,5 +97,21 @@ to start:
 
     powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\start-control-agent-update-listener.ps1"
 
-At the end of the active work session, request the listener to stop so no
-PowerShell listener remains running while idle.
+The PowerShell update listener is user-managed. Do not stop it automatically at
+the end of a work session. The user may keep it running across active work
+periods and will usually close it manually. Only send
+`control-agent.listener-stop` when the user explicitly asks you to stop it.
+
+
+## Missing proxy/preprocessing permission rule
+
+If an analysis proxy or prerequisite episode preprocessing artifact needed for
+creative/editorial work is missing, surface that fact and ask the user for
+permission before queueing/generating the missing proxy or preprocessing work.
+
+After the user approves, use the existing persisted episode/preprocessing/proxy
+workflow and reuse cached artifacts. Do not ask the user to manually upload the
+whole episode merely because the proxy is absent when the platform can generate
+what is needed.
+
+Never enqueue preprocessing/proxy generation without the user's approval.
