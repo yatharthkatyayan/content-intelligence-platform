@@ -32,6 +32,8 @@ the agent will not replay it automatically.
 
 ## Supported actions
 
+- local-media.search
+- local-media.inspect
 - episode.ingest
 - episode.preprocess
 - episode.status
@@ -96,3 +98,11 @@ Tests:
 The agent does not accept arbitrary URLs, HTTP methods, shell commands, or
 filesystem commands. Adding another remote action requires changing the
 whitelist in app.py.
+
+
+## Local media discovery
+
+The local anime library is mounted read-only into the control-agent container.
+`local-media.search` only returns supported video files under that mount, and
+`local-media.inspect` delegates to the media worker's existing inspection
+endpoint. Neither action provides arbitrary filesystem access.
