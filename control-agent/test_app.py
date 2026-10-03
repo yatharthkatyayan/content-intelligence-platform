@@ -153,6 +153,123 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_review_artifacts_maps_to_media_worker(self):
+        call = app.command_to_call(
+            "review.artifacts",
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "limit": 25,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/review/artifacts"
+            )
+        )
+        self.assertEqual(
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "limit": 25,
+            },
+            call.body,
+        )
+
+    def test_review_metadata_maps_to_media_worker(self):
+        call = app.command_to_call(
+            "review.metadata",
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-test-v1.mp4",
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/review/metadata"
+            )
+        )
+        self.assertEqual(
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-test-v1.mp4",
+            },
+            call.body,
+        )
+
+    def test_review_frames_maps_to_media_worker(self):
+        call = app.command_to_call(
+            "review.frames",
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-test-v1.mp4",
+                "startTimeSeconds": 100.0,
+                "endTimeSeconds": 110.0,
+                "maxSamples": 6,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/review/frames"
+            )
+        )
+        self.assertEqual(
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-test-v1.mp4",
+                "startTimeSeconds": 100.0,
+                "endTimeSeconds": 110.0,
+                "maxSamples": 6,
+            },
+            call.body,
+        )
+
+    def test_review_shots_maps_to_media_worker(self):
+        scenes = [
+            {
+                "sceneOrder": 2,
+                "startTimeSeconds": 100.0,
+                "endTimeSeconds": 106.0,
+            }
+        ]
+        call = app.command_to_call(
+            "review.shots",
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-test-v1.mp4",
+                "scenes": scenes,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/review/shots"
+            )
+        )
+        self.assertEqual(
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-test-v1.mp4",
+                "scenes": scenes,
+            },
+            call.body,
+        )
+
+    def test_review_actions_reject_unknown_artifact_type(self):
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "review.metadata",
+                {
+                    "artifactType": "ARBITRARY_FILE",
+                    "artifactId": "secret.mp4",
+                },
+            )
+
     def test_control_agent_update_writes_explicit_request(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
