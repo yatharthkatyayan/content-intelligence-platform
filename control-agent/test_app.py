@@ -136,9 +136,10 @@ class ContentControlAgentTest(unittest.TestCase):
                         "id": "node-test",
                         "is_available": True,
                         "cuda_available": True,
-                        "gpu_name": "NVIDIA Test GPU",
-                        "gpu_vram_gb": 16,
-                        "price_per_hour_inr": 30.0,
+                        "gpu_name": "RTX 5070 Ti",
+                        "gpu_vram_gb": 15.9,
+                        "ram_total_gb": 13.8,
+                        "price_per_hour_inr": 37.0,
                     }
                 ],
             },
@@ -147,7 +148,15 @@ class ContentControlAgentTest(unittest.TestCase):
                 "body": {
                     "id": "inst-test",
                     "node_id": "node-test",
-                    "rate_per_hr_inr": 30.0,
+                    "rate_per_hr_inr": 37.0,
+                },
+            },
+            {
+                "httpStatus": 200,
+                "body": {
+                    "id": "inst-test",
+                    "node_id": "node-test",
+                    "rate_per_hr_inr": 37.0,
                 },
             },
         ]
@@ -159,39 +168,20 @@ class ContentControlAgentTest(unittest.TestCase):
                 "diskGb": 50,
                 "image": "gridshare/pytorch:latest",
                 "exposedPorts": [8090],
-                "env": {
-                    "WHISPERX_MODEL": "large-v3",
-                    "WHISPERX_BATCH_SIZE": "8",
-                },
+                "maxHourlyRateInr": 37,
             },
         )
 
         self.assertEqual(201, result["httpStatus"])
-        self.assertEqual(2, gridshare_request.call_count)
-
-        preflight = gridshare_request.call_args_list[0]
-        self.assertEqual(
-            (
-                "GET",
-                "/nodes/marketplace",
-            ),
-            preflight.args,
-        )
-        self.assertEqual(
-            {
-                "available_only": "true",
-            },
-            preflight.kwargs["query"],
-        )
+        self.assertEqual(3, gridshare_request.call_count)
 
         launch = gridshare_request.call_args_list[1]
         method, path, payload = launch.args
         self.assertEqual("POST", method)
-        self.assertEqual("/instances/", path)
+        self.assertEqual("/v1/instances/", path)
         self.assertEqual(1, payload["gpu_count"])
-        self.assertEqual("node-test", payload["node_id"])
+        self.assertEqual(15.9, payload["min_vram_gb"])
         self.assertEqual(50, payload["disk_gb"])
-        self.assertEqual("ondemand", payload["job_type"])
 
     @patch("app.gridshare_request")
     def test_gridshare_launch_allows_official_pytorch_image(
@@ -206,9 +196,10 @@ class ContentControlAgentTest(unittest.TestCase):
                         "id": "node-pytorch",
                         "is_available": True,
                         "cuda_available": True,
-                        "gpu_name": "NVIDIA Test GPU",
-                        "gpu_vram_gb": 16,
-                        "price_per_hour_inr": 30.0,
+                        "gpu_name": "RTX 5070 Ti",
+                        "gpu_vram_gb": 15.9,
+                        "ram_total_gb": 13.8,
+                        "price_per_hour_inr": 37.0,
                     }
                 ],
             },
@@ -217,7 +208,15 @@ class ContentControlAgentTest(unittest.TestCase):
                 "body": {
                     "id": "inst-pytorch",
                     "node_id": "node-pytorch",
-                    "rate_per_hr_inr": 30.0,
+                    "rate_per_hr_inr": 37.0,
+                },
+            },
+            {
+                "httpStatus": 200,
+                "body": {
+                    "id": "inst-pytorch",
+                    "node_id": "node-pytorch",
+                    "rate_per_hr_inr": 37.0,
                 },
             },
         ]
@@ -232,6 +231,7 @@ class ContentControlAgentTest(unittest.TestCase):
                     "2.8.0-cuda12.8-cudnn9-runtime"
                 ),
                 "exposedPorts": [8090],
+                "maxHourlyRateInr": 37,
             },
         )
 
@@ -258,10 +258,20 @@ class ContentControlAgentTest(unittest.TestCase):
                         "id": "node-requested",
                         "is_available": True,
                         "cuda_available": True,
-                        "gpu_name": "RTX 5070",
-                        "gpu_vram_gb": 12,
-                        "price_per_hour_inr": 30.0,
-                    }
+                        "gpu_name": "RTX 5070 Ti",
+                        "gpu_vram_gb": 15.9,
+                        "ram_total_gb": 13.8,
+                        "price_per_hour_inr": 37.0,
+                    },
+                    {
+                        "id": "node-other",
+                        "is_available": True,
+                        "cuda_available": True,
+                        "gpu_name": "RTX 4060 Laptop GPU",
+                        "gpu_vram_gb": 8.0,
+                        "ram_total_gb": 7.4,
+                        "price_per_hour_inr": 12.0,
+                    },
                 ],
             },
             {
@@ -275,8 +285,14 @@ class ContentControlAgentTest(unittest.TestCase):
             {
                 "httpStatus": 200,
                 "body": {
-                    "success": True,
+                    "id": "inst-mismatch",
+                    "node_id": "node-other",
+                    "rate_per_hr_inr": 12.0,
                 },
+            },
+            {
+                "httpStatus": 200,
+                "body": {},
             },
         ]
 
@@ -285,25 +301,22 @@ class ContentControlAgentTest(unittest.TestCase):
             {
                 "nodeId": "node-requested",
                 "diskGb": 20,
+                "maxHourlyRateInr": 37,
             },
         )
 
         self.assertEqual(409, result["httpStatus"])
         self.assertEqual(
-            "REJECTED_NODE_MISMATCH",
+            "REJECTED_INSTANCE_MISMATCH",
             result["body"]["status"],
         )
-        self.assertEqual(
-            "node-requested",
-            result["body"]["requestedNodeId"],
-        )
-        self.assertEqual(
-            "node-other",
-            result["body"]["returnedNodeId"],
+        self.assertIn(
+            "GPU_MODEL_MISMATCH",
+            result["body"]["reasons"],
         )
         gridshare_request.assert_any_call(
-            "POST",
-            "/instances/inst-mismatch/stop",
+            "DELETE",
+            "/v1/instances/inst-mismatch",
         )
 
     @patch("app.gridshare_request")
@@ -351,9 +364,10 @@ class ContentControlAgentTest(unittest.TestCase):
                         "id": "node-requested",
                         "is_available": True,
                         "cuda_available": True,
-                        "gpu_name": "RTX Test",
-                        "gpu_vram_gb": 16,
-                        "price_per_hour_inr": 30.0,
+                        "gpu_name": "RTX 5070 Ti",
+                        "gpu_vram_gb": 15.9,
+                        "ram_total_gb": 13.8,
+                        "price_per_hour_inr": 37.0,
                     }
                 ],
             },
@@ -368,8 +382,14 @@ class ContentControlAgentTest(unittest.TestCase):
             {
                 "httpStatus": 200,
                 "body": {
-                    "success": True,
+                    "id": "inst-expensive",
+                    "node_id": "node-requested",
+                    "rate_per_hr_inr": 45.0,
                 },
+            },
+            {
+                "httpStatus": 200,
+                "body": {},
             },
         ]
 
@@ -377,18 +397,18 @@ class ContentControlAgentTest(unittest.TestCase):
             "gridshare.instance.launch",
             {
                 "nodeId": "node-requested",
-                "maxHourlyRateInr": 30,
+                "maxHourlyRateInr": 37,
             },
         )
 
         self.assertEqual(409, result["httpStatus"])
-        self.assertEqual(
-            "REJECTED_RATE_EXCEEDED",
-            result["body"]["status"],
+        self.assertIn(
+            "RATE_EXCEEDED",
+            result["body"]["reasons"],
         )
         gridshare_request.assert_any_call(
-            "POST",
-            "/instances/inst-expensive/stop",
+            "DELETE",
+            "/v1/instances/inst-expensive",
         )
 
     @patch("app.gridshare_request")
@@ -426,7 +446,7 @@ class ContentControlAgentTest(unittest.TestCase):
 
         gridshare_request.assert_called_once_with(
             "GET",
-            "/instances/inst_123",
+            "/v1/instances/inst_123",
         )
 
     @patch("app.gridshare_request")
@@ -447,8 +467,8 @@ class ContentControlAgentTest(unittest.TestCase):
         )
 
         gridshare_request.assert_called_once_with(
-            "POST",
-            "/instances/inst_123/stop",
+            "DELETE",
+            "/v1/instances/inst_123",
         )
 
 
