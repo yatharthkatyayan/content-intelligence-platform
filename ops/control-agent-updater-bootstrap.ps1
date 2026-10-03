@@ -13,6 +13,8 @@ $stateRoot = Join-Path $env:LOCALAPPDATA "ContentPlatform\Updater"
 $deployRepo = Join-Path $stateRoot "deploy-repo"
 $logRoot = Join-Path $stateRoot "logs"
 $logFile = Join-Path $logRoot "updater.log"
+$requestPath = Join-Path $stateRoot "update-request.json"
+$processingPath = Join-Path $stateRoot "update-request.processing.json"
 
 New-Item -ItemType Directory -Force -Path $stateRoot, $logRoot | Out-Null
 
@@ -24,9 +26,16 @@ function Write-UpdaterLog {
 
 $mutex = New-Object System.Threading.Mutex($false, "ContentPlatformControlAgentUpdater")
 if (-not $mutex.WaitOne(0)) {
-    Write-UpdaterLog "another updater run is already active; exiting"
     exit 0
 }
+
+if (-not (Test-Path -LiteralPath $requestPath)) {
+    $mutex.ReleaseMutex()
+    $mutex.Dispose()
+    exit 0
+}
+
+Move-Item -LiteralPath $requestPath -Destination $processingPath -Force
 
 try {
     if (-not (Test-Path -LiteralPath (Join-Path $mainRepo ".git"))) {
@@ -70,9 +79,18 @@ try {
 }
 catch {
     Write-UpdaterLog ("FAILED: " + $_.Exception.Message)
+
+    if (Test-Path -LiteralPath $processingPath) {
+        Move-Item -LiteralPath $processingPath -Destination $requestPath -Force
+    }
+
     throw
 }
 finally {
+    if (Test-Path -LiteralPath $processingPath) {
+        Remove-Item -LiteralPath $processingPath -Force
+    }
+
     $mutex.ReleaseMutex()
     $mutex.Dispose()
 }
