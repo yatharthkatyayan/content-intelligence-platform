@@ -1,0 +1,22 @@
+.git
+.github
+.idea
+.vscode
+target
+.env
+*.zip
+*.mp4
+*.mkv
+*.mov
+*.avi
+
+# Large/runtime data must never be sent in the Spring build context.
+generated
+local-media
+analysis-proxy
+cloud-artifacts
+
+# Separate services have their own build contexts.
+media-worker
+control-agent
+ops
