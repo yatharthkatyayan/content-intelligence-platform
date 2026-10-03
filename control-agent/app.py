@@ -665,6 +665,480 @@ def execute_gridshare_action(
             f"/v1/instances/{instance_id}",
         )
 
+    if action == "gridshare.worker.bootstrap":
+        instance_id = required_instance_id(args)
+        max_wait_seconds = int(
+            args.get("maxWaitSeconds", 900)
+        )
+        instance_body = wait_for_gridshare_running(
+            instance_id,
+            max_wait_seconds=max_wait_seconds,
+        )
+
+        required_paths = [
+            REPO_MEDIA_WORKER_ROOT / "app",
+            REPO_MEDIA_WORKER_ROOT / "requirements.gpu.txt",
+            REPO_MEDIA_WORKER_ROOT / "gpu-smoke.py",
+            REPO_MEDIA_WORKER_ROOT / "gpu-benchmark.py",
+            REPO_MEDIA_WORKER_ROOT / "gridshare-bootstrap.sh",
+            REPO_MEDIA_WORKER_ROOT / "gridshare-run-benchmark.sh",
+        ]
+        missing = [
+            str(path)
+            for path in required_paths
+            if not path.exists()
+        ]
+        if missing:
+            raise RuntimeError(
+                "Required GPU worker files are missing: "
+                + ", ".join(missing)
+            )
+
+        ssh_args, ssh_target = ssh_base_args(
+            instance_body
+        )
+        scp_args, scp_target = scp_base_args(
+            instance_body
+        )
+        remote_root = (
+            "/workspace/content-platform-media-worker"
+        )
+
+        mkdir_result = run_local_command(
+            [
+                *ssh_args,
+                ssh_target,
+                (
+                    "mkdir -p "
+                    + shlex.quote(remote_root)
+                ),
+            ]
+        )
+
+        upload_result = run_local_command(
+            [
+                *scp_args,
+                "-r",
+                *[
+                    str(path)
+                    for path in required_paths
+                ],
+                (
+                    f"{scp_target}:"
+                    f"{remote_root}/"
+                ),
+            ],
+            timeout_seconds=max(
+                REQUEST_TIMEOUT_SECONDS,
+                1800,
+            ),
+        )
+
+        bootstrap_command = (
+            "chmod +x "
+            + shlex.quote(
+                f"{remote_root}/gridshare-bootstrap.sh"
+            )
+            + " "
+            + shlex.quote(
+                f"{remote_root}/gridshare-run-benchmark.sh"
+            )
+            + " && "
+            + shlex.quote(
+                f"{remote_root}/gridshare-bootstrap.sh"
+            )
+            + " && source "
+            + shlex.quote(
+                f"{remote_root}/gridshare-runtime.env"
+            )
+            + " && python "
+            + shlex.quote(
+                f"{remote_root}/gpu-smoke.py"
+            )
+        )
+        bootstrap_result = run_local_command(
+            [
+                *ssh_args,
+                ssh_target,
+                bootstrap_command,
+            ],
+            timeout_seconds=max(
+                REQUEST_TIMEOUT_SECONDS,
+                3600,
+            ),
+        )
+
+        return {
+            "httpStatus": 200,
+            "body": {
+                "status": "BOOTSTRAPPED",
+                "instanceId": instance_id,
+                "nodeId": instance_body.get("node_id"),
+                "mkdir": mkdir_result,
+                "upload": upload_result,
+                "smoke": bootstrap_result,
+            },
+        }
+
+    if action == "gridshare.worker.upload-episode":
+        instance_id = required_instance_id(args)
+        relative_path = required_text(
+            args,
+            "relativePath",
+        )
+        local_path = validated_local_episode_path(
+            relative_path
+        )
+        instance_body = wait_for_gridshare_running(
+            instance_id,
+            max_wait_seconds=int(
+                args.get("maxWaitSeconds", 900)
+            ),
+        )
+
+        local_hash = sha256_file(local_path)
+        remote_name = (
+            local_hash[:16]
+            + local_path.suffix.lower()
+        )
+        remote_relative_path = remote_name
+        remote_path = (
+            f"/workspace/local-media/{remote_name}"
+        )
+
+        ssh_args, ssh_target = ssh_base_args(
+            instance_body
+        )
+        scp_args, scp_target = scp_base_args(
+            instance_body
+        )
+
+        run_local_command(
+            [
+                *ssh_args,
+                ssh_target,
+                "mkdir -p /workspace/local-media",
+            ]
+        )
+        upload_result = run_local_command(
+            [
+                *scp_args,
+                str(local_path),
+                (
+                    f"{scp_target}:"
+                    f"{remote_path}"
+                ),
+            ],
+            timeout_seconds=max(
+                REQUEST_TIMEOUT_SECONDS,
+                7200,
+            ),
+        )
+
+        remote_hash_result = run_local_command(
+            [
+                *ssh_args,
+                ssh_target,
+                (
+                    "sha256sum "
+                    + shlex.quote(remote_path)
+                ),
+            ]
+        )
+        remote_hash = (
+            remote_hash_result["stdout"]
+            .strip()
+            .split()[0]
+        )
+        if remote_hash != local_hash:
+            raise RuntimeError(
+                "Uploaded episode SHA-256 mismatch"
+            )
+
+        return {
+            "httpStatus": 200,
+            "body": {
+                "status": "UPLOADED",
+                "instanceId": instance_id,
+                "sourceRelativePath": relative_path,
+                "remoteRelativePath": (
+                    remote_relative_path
+                ),
+                "remotePath": remote_path,
+                "sizeBytes": local_path.stat().st_size,
+                "sha256": local_hash,
+                "upload": upload_result,
+            },
+        }
+
+    if action == "gridshare.worker.benchmark":
+        instance_id = required_instance_id(args)
+        remote_relative_path = required_text(
+            args,
+            "remoteRelativePath",
+        )
+        if (
+            "/" in remote_relative_path
+            or "\\" in remote_relative_path
+            or ".." in remote_relative_path
+        ):
+            raise ValueError(
+                "remoteRelativePath must be a single safe filename"
+            )
+        if Path(
+            remote_relative_path
+        ).suffix.lower() not in {
+            ".mkv",
+            ".mp4",
+            ".mov",
+            ".webm",
+        }:
+            raise ValueError(
+                "Unsupported remote episode media type"
+            )
+
+        instance_body = wait_for_gridshare_running(
+            instance_id,
+            max_wait_seconds=int(
+                args.get("maxWaitSeconds", 900)
+            ),
+        )
+        ssh_args, ssh_target = ssh_base_args(
+            instance_body
+        )
+        command = (
+            "/workspace/content-platform-media-worker/"
+            "gridshare-run-benchmark.sh "
+            + shlex.quote(remote_relative_path)
+        )
+        benchmark_result = run_local_command(
+            [
+                *ssh_args,
+                ssh_target,
+                command,
+            ],
+            timeout_seconds=max(
+                REQUEST_TIMEOUT_SECONDS,
+                14400,
+            ),
+        )
+        return {
+            "httpStatus": 200,
+            "body": {
+                "status": "BENCHMARK_COMPLETED",
+                "instanceId": instance_id,
+                "remoteRelativePath": (
+                    remote_relative_path
+                ),
+                "result": benchmark_result,
+            },
+        }
+
+    if action == "gridshare.worker.fetch-artifacts":
+        instance_id = required_instance_id(args)
+        artifact_key = str(
+            args.get(
+                "artifactKey",
+                instance_id,
+            )
+        ).strip()
+        if (
+            not artifact_key
+            or any(
+                char not in (
+                    "abcdefghijklmnopqrstuvwxyz"
+                    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                    "0123456789-_."
+                )
+                for char in artifact_key
+            )
+            or ".." in artifact_key
+        ):
+            raise ValueError(
+                "artifactKey contains unsupported characters"
+            )
+
+        instance_body = wait_for_gridshare_running(
+            instance_id,
+            max_wait_seconds=int(
+                args.get("maxWaitSeconds", 900)
+            ),
+        )
+        scp_args, scp_target = scp_base_args(
+            instance_body
+        )
+        artifact_root = (
+            CLOUD_ARTIFACT_ROOT
+            / artifact_key
+        ).resolve()
+        try:
+            artifact_root.relative_to(
+                CLOUD_ARTIFACT_ROOT
+            )
+        except ValueError as exception:
+            raise ValueError(
+                "Artifact path escapes cloud artifact root"
+            ) from exception
+
+        artifact_root.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        benchmark_dir = (
+            artifact_root / "benchmarks"
+        )
+        proxy_dir = (
+            artifact_root / "analysis-proxy"
+        )
+        benchmark_dir.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+        proxy_dir.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        benchmark_copy = run_local_command(
+            [
+                *scp_args,
+                "-r",
+                (
+                    f"{scp_target}:"
+                    "/workspace/benchmarks/."
+                ),
+                str(benchmark_dir),
+            ],
+            timeout_seconds=max(
+                REQUEST_TIMEOUT_SECONDS,
+                3600,
+            ),
+        )
+        proxy_copy = run_local_command(
+            [
+                *scp_args,
+                "-r",
+                (
+                    f"{scp_target}:"
+                    "/workspace/analysis-proxy/."
+                ),
+                str(proxy_dir),
+            ],
+            timeout_seconds=max(
+                REQUEST_TIMEOUT_SECONDS,
+                3600,
+            ),
+        )
+
+        transcript_files = sorted(
+            benchmark_dir.glob(
+                "*-transcript.json"
+            )
+        )
+        summary_files = sorted(
+            benchmark_dir.glob(
+                "*-summary.json"
+            )
+        )
+        proxy_files = sorted(
+            path
+            for path in proxy_dir.rglob("*")
+            if path.is_file()
+        )
+
+        if not transcript_files:
+            raise RuntimeError(
+                "No transcript artifact was copied locally"
+            )
+        if not summary_files:
+            raise RuntimeError(
+                "No benchmark summary was copied locally"
+            )
+        if not proxy_files:
+            raise RuntimeError(
+                "No analysis proxy artifact was copied locally"
+            )
+
+        files = []
+        for file_path in sorted(
+            path
+            for path in artifact_root.rglob("*")
+            if path.is_file()
+        ):
+            relative = file_path.relative_to(
+                artifact_root
+            ).as_posix()
+            files.append(
+                {
+                    "path": relative,
+                    "sizeBytes": (
+                        file_path.stat().st_size
+                    ),
+                    "sha256": sha256_file(
+                        file_path
+                    ),
+                }
+            )
+
+        manifest = {
+            "version": 1,
+            "instanceId": instance_id,
+            "nodeId": instance_body.get("node_id"),
+            "createdAtEpoch": time.time(),
+            "files": files,
+        }
+        manifest_path = (
+            artifact_root / "manifest.json"
+        )
+        manifest_path.write_text(
+            json.dumps(
+                manifest,
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+        stop_after_fetch = bool(
+            args.get("stopAfterFetch", True)
+        )
+        stop_result = None
+        if stop_after_fetch:
+            stop_result = gridshare_request(
+                "DELETE",
+                f"/v1/instances/{instance_id}",
+            )
+
+        return {
+            "httpStatus": 200,
+            "body": {
+                "status": "ARTIFACTS_VERIFIED_LOCALLY",
+                "instanceId": instance_id,
+                "artifactKey": artifact_key,
+                "localArtifactRoot": str(
+                    artifact_root
+                ),
+                "manifestPath": str(
+                    manifest_path
+                ),
+                "fileCount": len(files),
+                "transcriptCount": len(
+                    transcript_files
+                ),
+                "summaryCount": len(
+                    summary_files
+                ),
+                "proxyCount": len(
+                    proxy_files
+                ),
+                "benchmarkCopy": benchmark_copy,
+                "proxyCopy": proxy_copy,
+                "stopAfterFetch": stop_after_fetch,
+                "stopResult": stop_result,
+            },
+        }
+
     if action == "gridshare.launch-best-gpu":
         min_vram_gb = float(
             args.get("minVramGb", 12)
