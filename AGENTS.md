@@ -1,14 +1,17 @@
 # Content Platform Agent Instructions
 
-For all anime Short work, read these files before planning, changing or
+For all Content Platform work, read these files before planning, changing or
 rendering content:
 
-1. `docs/CURRENT_ANIME_SHORTS_STATE.md`
-2. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
-3. `docs/ENGAGEMENT_BAIT_BASELINE.md`
+1. `docs/PROJECT_CONTEXT.md`
+2. `docs/PROJECT_CONTINUITY.md`
+3. `docs/CURRENT_ANIME_SHORTS_STATE.md`
+4. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
+5. `docs/ENGAGEMENT_BAIT_BASELINE.md`
 
-Treat `docs/CURRENT_ANIME_SHORTS_STATE.md` as the current source of truth when
-older notes conflict with it.
+Treat `docs/PROJECT_CONTEXT.md` as the new-chat handoff entry point and
+`docs/CURRENT_ANIME_SHORTS_STATE.md` as the current anime creative source of
+truth when older notes conflict with them.
 
 ## Anime Short workflow
 
@@ -32,6 +35,28 @@ available, ask the user for it instead of silently omitting the option.
 Do not redo already validated foundations. Reuse cached/preprocessed artifacts
 and existing platform functionality.
 
+
+
+## Mandatory project continuity
+
+Repository context is part of the deliverable.
+
+Every meaningful project change or discovery must be persisted in the
+repository before the work is considered complete. This includes decisions,
+architecture, implemented capabilities, removed capabilities, validation
+results, failed approaches and lessons, render-quality findings, operational
+changes, blockers, experiments and changed next steps.
+
+Update the relevant canonical documents during the same work session. At
+minimum keep `docs/PROJECT_CONTEXT.md` current enough that a new chat can
+understand the current project state without asking the user to repeat history.
+
+Follow `docs/PROJECT_CONTINUITY.md` for the full continuity contract.
+
+Do not rely on chat memory as the only record of important project information.
+Before declaring substantial work done, verify that a fresh chat could discover
+what changed, why it changed, what is validated, and what should happen next
+from the repository alone.
 
 ## Local deployment access
 
