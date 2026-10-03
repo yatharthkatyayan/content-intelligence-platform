@@ -624,6 +624,23 @@ def required_text(args: dict[str, Any], key: str) -> str:
     return value.strip()
 
 
+def required_review_artifact_type(
+    args: dict[str, Any],
+) -> str:
+    artifact_type = required_text(
+        args,
+        "artifactType",
+    ).upper()
+    if artifact_type not in {
+        "ANALYSIS_PROXY",
+        "GENERATED_VIDEO",
+    }:
+        raise ValueError(
+            "artifactType must be ANALYSIS_PROXY or GENERATED_VIDEO"
+        )
+    return artifact_type
+
+
 def execute_gridshare_action(
     action: str,
     args: dict[str, Any],
@@ -2088,6 +2105,105 @@ def command_to_call(
             ),
             {
                 "relativePath": relative_path,
+                "scenes": scenes,
+            },
+        )
+
+    if action == "review.artifacts":
+        artifact_type = required_review_artifact_type(args)
+        limit = args.get("limit", 100)
+        try:
+            limit = int(limit)
+        except (TypeError, ValueError) as exception:
+            raise ValueError(
+                "review.artifacts limit must be an integer"
+            ) from exception
+        if limit < 1 or limit > 500:
+            raise ValueError(
+                "review.artifacts limit must be between 1 and 500"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/review/artifacts"
+            ),
+            {
+                "artifactType": artifact_type,
+                "limit": limit,
+            },
+        )
+
+    if action == "review.metadata":
+        artifact_type = required_review_artifact_type(args)
+        artifact_id = required_text(args, "artifactId")
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/review/metadata"
+            ),
+            {
+                "artifactType": artifact_type,
+                "artifactId": artifact_id,
+            },
+        )
+
+    if action == "review.frames":
+        artifact_type = required_review_artifact_type(args)
+        artifact_id = required_text(args, "artifactId")
+        try:
+            start_time = float(args.get("startTimeSeconds"))
+            end_time = float(args.get("endTimeSeconds"))
+            max_samples = int(args.get("maxSamples", 8))
+        except (TypeError, ValueError) as exception:
+            raise ValueError(
+                "review.frames requires numeric start/end and integer maxSamples"
+            ) from exception
+        if start_time < 0 or end_time <= start_time:
+            raise ValueError(
+                "review.frames requires endTimeSeconds > startTimeSeconds >= 0"
+            )
+        if max_samples < 1 or max_samples > 18:
+            raise ValueError(
+                "review.frames maxSamples must be between 1 and 18"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/review/frames"
+            ),
+            {
+                "artifactType": artifact_type,
+                "artifactId": artifact_id,
+                "startTimeSeconds": start_time,
+                "endTimeSeconds": end_time,
+                "maxSamples": max_samples,
+            },
+        )
+
+    if action == "review.shots":
+        artifact_type = required_review_artifact_type(args)
+        artifact_id = required_text(args, "artifactId")
+        scenes = args.get("scenes")
+        if not isinstance(scenes, list) or not scenes:
+            raise ValueError(
+                "review.shots requires args.scenes"
+            )
+        if len(scenes) > 30:
+            raise ValueError(
+                "review.shots supports at most 30 scenes"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/review/shots"
+            ),
+            {
+                "artifactType": artifact_type,
+                "artifactId": artifact_id,
                 "scenes": scenes,
             },
         )
