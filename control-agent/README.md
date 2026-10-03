@@ -32,6 +32,8 @@ the agent will not replay it automatically.
 
 ## Supported actions
 
+- control-agent.update
+- control-agent.update-status
 - gridshare.account
 - gridshare.instances
 - gridshare.gpus
@@ -296,7 +298,7 @@ The control agent no longer depends on the local media-worker service. GitHub
 and GridShare control remains available while Spring Boot and the local
 media-worker are stopped.
 
-A Windows scheduled task can keep the control agent current automatically
+A Windows scheduled task acts only as a hidden request watcher for explicit platform updates
 without granting the container access to the Docker socket or unrestricted
 host execution.
 
@@ -348,3 +350,40 @@ To uninstall the task:
 To also remove the isolated deployment clone/state:
 
     powershell -ExecutionPolicy Bypass -File .\ops\uninstall-control-agent-updater.ps1 -RemoveDeploymentClone
+
+
+## Explicit platform updates
+
+The local deployment no longer fetches GitHub commits on an idle timer.
+
+The Windows task `ContentPlatformControlAgentUpdater` remains installed only as
+a hidden request watcher. When no request file exists, it exits immediately
+without running `git fetch`, checking commits, building images, or recreating
+containers.
+
+Use the control action:
+
+    {
+      "version": 1,
+      "action": "control-agent.update",
+      "idempotencyKey": "platform-update-<unique-id>",
+      "args": {
+        "reason": "Apply the current Content Platform changes"
+      }
+    }
+
+The control agent writes the request into the shared updater state. The hidden
+Windows watcher consumes that request on its next trigger and performs the
+existing isolated-clone/test/build/deploy/rollback flow.
+
+Check progress with:
+
+    {
+      "version": 1,
+      "action": "control-agent.update-status",
+      "args": {}
+    }
+
+This keeps Git/network/build activity explicitly initiated while preserving the
+ability for ChatGPT to update the local stack without requiring the user to run
+PowerShell manually.
