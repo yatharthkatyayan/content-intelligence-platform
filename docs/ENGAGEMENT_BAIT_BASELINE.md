@@ -41,14 +41,22 @@ premise.
 
 ## Framing rule
 
-Do not force every 16:9 anime shot into the same portrait crop.
+Do not force every 16:9 anime shot into the same portrait crop, but also do not
+let FIT_BLUR become the visual default for anime Shorts. Subject-aware portrait
+framing is preferred whenever it can keep the important character/action
+comfortably inside frame. FIT_BLUR is a fallback for compositions that would
+otherwise lose information.
 
 Before rendering, inspect representative proxy frames for every selected visual
 range. First choose a source sub-range that actually contains the intended main
 subject/action. Only then choose framing.
 
 Use:
-- subject-focused portrait framing for one clear dominant subject;
+- subject-focused portrait framing for one clear dominant subject, with the
+  crop centered on the actual subject rather than a coarse left/center/right
+  bucket;
+- portrait or fullscreen portrait for reaction shots and close-ups when the
+  subject can remain fully readable;
 - FIT_BLUR/full-source preservation for two-character compositions, wide
   reaction shots, crowds, action crossing the frame, or shots where portrait
   would remove important information;
@@ -57,12 +65,39 @@ Use:
   framing.
 
 A crop cannot repair a semantically bad source range. Replace the range when
-the selected footage shows the wrong character/action.
+the selected footage shows the wrong character/action. If one selected source
+range contains multiple compositions, split it at natural shot boundaries and
+give each shot its own framing instead of applying one visual treatment across
+the whole range.
 
 The media-worker shot analyzer's precise focusX should be used when available
 instead of reducing subject position to coarse LEFT/CENTER/RIGHT buckets.
 NARRATION_OVER_SOURCE should receive the same shot-aware framing capability as
 PLAY_SOURCE.
+
+## Source selection and cross-episode direction
+
+The Creative Director is not constrained to the candidate's original episode
+when a better Short exists elsewhere. Cross-episode material is encouraged when
+it improves the argument, emotional contrast, receipts, pacing, or visual
+variety. Cross-anime comparison Shorts are also allowed when the comparison is
+genuinely interesting and transformative.
+
+Do not diversify sources merely to hit a quota. The rule is "best evidence and
+best visual for this beat", not "different episode every N seconds".
+
+Before the final script/CreativePlan is locked:
+1. inspect the full available analysis proxies, not only transcript windows;
+2. build a shortlist of visually strong story/receipt moments;
+3. search adjacent episodes when the current episode lacks the best setup,
+   contrast, reaction, or payoff;
+4. write/adjust narration around those strongest receipts;
+5. only then resolve exact ranges and framing.
+
+For character-arc Shorts, prefer a visually obvious progression across time
+when the story supports it: "before" -> trigger -> contradiction -> "after".
+This is usually more engaging than repeatedly pulling visually similar footage
+from one late episode.
 
 ## Geto / Gojo v2 lessons
 
@@ -96,12 +131,17 @@ The v2 script direction includes lines such as:
 - orange creator/narration captions
 - white source-dialogue captions
 - no chibi/meme SFX by default
-- approximately 70-85 seconds when the story supports it
-- cross-episode receipts are encouraged when they materially strengthen the
-  argument
+- approximately 70-90 seconds when the story supports it; longer is acceptable
+  only when each additional beat earns its retention
+- optimize for average view duration and rewatchability, not maximum cut count
+- cross-episode and cross-anime receipts are encouraged when they materially
+  strengthen the argument, emotional contrast, or visual variety
 - preserve emotionally important source footage long enough for the receipt to
   land; do not add cuts just to increase cut count
 - no more than roughly three intentional render iterations before testing real
   viewer response
 - cache/reuse heavy episode preprocessing and reserve GPU work for expensive
   processing stages
+- video/audio quality outrank render speed and cloud cost; hardware acceleration
+  is adopted only after a controlled benchmark shows meaningful speedup without
+  a visible/audible quality regression
