@@ -1,11 +1,14 @@
 package com.yatharth.contentplatform.publication.controller;
 
+import com.yatharth.contentplatform.publication.dto.PublicationPrepareRequest;
 import com.yatharth.contentplatform.publication.dto.PublicationResponse;
 import com.yatharth.contentplatform.publication.entity.Publication;
 import com.yatharth.contentplatform.publication.service.PublicationService;
-import com.yatharth.contentplatform.publication.service.YouTubePublicationService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/publications")
@@ -13,47 +16,61 @@ import org.springframework.web.bind.annotation.*;
 public class PublicationController {
 
     private final PublicationService publicationService;
-    private final YouTubePublicationService youTubePublicationService;
 
     @PostMapping("/videos/{videoId}")
-    public PublicationResponse createPublication(
+    public PublicationResponse createVideoPublication(
             @PathVariable Long videoId
     ) {
-
         Publication publication =
                 publicationService.createForVideo(videoId);
 
         return PublicationResponse.from(publication);
     }
 
-    @PostMapping("/{publicationId}/approve")
-    public PublicationResponse approve(
-            @PathVariable Long publicationId
+    @PostMapping("/media-jobs/{mediaJobId}")
+    public PublicationResponse createMediaJobPublication(
+            @PathVariable Long mediaJobId
     ) {
-
         Publication publication =
-                publicationService.approve(publicationId);
+                publicationService.createForMediaJob(mediaJobId);
 
         return PublicationResponse.from(publication);
     }
 
-    @PostMapping("/{publicationId}/upload")
-    public PublicationResponse upload(
+    @GetMapping("/queue/unlisted")
+    public List<PublicationResponse> unlistedQueue() {
+        return publicationService.getUnlistedQueue();
+    }
+
+    @PostMapping("/{publicationId}/prepare")
+    public PublicationResponse prepare(
+            @PathVariable Long publicationId,
+            @Valid @RequestBody PublicationPrepareRequest request
+    ) {
+        return publicationService.prepareForPublishing(
+                publicationId,
+                request
+        );
+    }
+
+    @PostMapping("/{publicationId}/approve")
+    public PublicationResponse approve(
             @PathVariable Long publicationId
     ) {
-        Publication uploaded =
-                youTubePublicationService.uploadPublication(
-                        publicationId
-                );
+        return publicationService.approve(publicationId);
+    }
 
-        return PublicationResponse.from(uploaded);
+    @PostMapping("/{publicationId}/retry")
+    public PublicationResponse retry(
+            @PathVariable Long publicationId
+    ) {
+        return publicationService.retryFailed(publicationId);
     }
 
     @GetMapping("/{publicationId}")
     public PublicationResponse get(
             @PathVariable Long publicationId
     ) {
-
         return publicationService.getResponse(publicationId);
     }
 }
