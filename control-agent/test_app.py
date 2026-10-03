@@ -95,6 +95,19 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_youtube_auth_test_maps_to_spring(self):
+        call = app.command_to_call(
+            "youtube.auth-test",
+            {},
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/youtube/auth/test"
+            )
+        )
+
     def test_publication_queue_maps_to_spring(self):
         call = app.command_to_call(
             "publication.queue",
