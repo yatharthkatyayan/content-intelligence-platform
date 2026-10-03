@@ -98,6 +98,13 @@ MAX_SILENT_FREEZE_SECONDS = 1.25
 # mastered in a final pass using FFmpeg's EBU R128 loudnorm filter.
 CREATIVE_VIDEO_PRESET = os.getenv("CREATIVE_VIDEO_PRESET", "veryfast")
 CREATIVE_VIDEO_CRF = os.getenv("CREATIVE_VIDEO_CRF", "18")
+CREATIVE_VIDEO_ENCODER = os.getenv(
+    "CREATIVE_VIDEO_ENCODER",
+    "libx264",
+).strip().lower()
+CREATIVE_NVENC_PRESET = os.getenv("CREATIVE_NVENC_PRESET", "p6").strip()
+CREATIVE_NVENC_TUNE = os.getenv("CREATIVE_NVENC_TUNE", "hq").strip()
+CREATIVE_NVENC_CQ = os.getenv("CREATIVE_NVENC_CQ", "18").strip()
 CREATIVE_AUDIO_BITRATE = os.getenv("CREATIVE_AUDIO_BITRATE", "192k")
 CREATIVE_MASTER_LUFS = float(os.getenv("CREATIVE_MASTER_LUFS", "-14.0"))
 CREATIVE_MASTER_TRUE_PEAK_DBTP = float(
@@ -2196,16 +2203,37 @@ def _scene_shot_edits(
 
 
 def _creative_video_encode_args() -> List[str]:
-    return [
-        "-c:v", "libx264",
-        "-preset", CREATIVE_VIDEO_PRESET,
-        "-crf", CREATIVE_VIDEO_CRF,
+    common = [
         "-pix_fmt", "yuv420p",
         "-color_primaries", "bt709",
         "-color_trc", "bt709",
         "-colorspace", "bt709",
         "-color_range", "tv",
     ]
+
+    if CREATIVE_VIDEO_ENCODER == "libx264":
+        return [
+            "-c:v", "libx264",
+            "-preset", CREATIVE_VIDEO_PRESET,
+            "-crf", CREATIVE_VIDEO_CRF,
+            *common,
+        ]
+
+    if CREATIVE_VIDEO_ENCODER == "h264_nvenc":
+        return [
+            "-c:v", "h264_nvenc",
+            "-preset", CREATIVE_NVENC_PRESET,
+            "-tune", CREATIVE_NVENC_TUNE,
+            "-rc", "vbr",
+            "-cq", CREATIVE_NVENC_CQ,
+            "-b:v", "0",
+            *common,
+        ]
+
+    raise RuntimeError(
+        "Unsupported CREATIVE_VIDEO_ENCODER: "
+        + CREATIVE_VIDEO_ENCODER
+    )
 
 
 def _creative_audio_encode_args() -> List[str]:
