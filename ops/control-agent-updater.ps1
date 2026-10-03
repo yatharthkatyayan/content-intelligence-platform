@@ -176,11 +176,19 @@ function Install-RequestGatedUpdaterWatcher {
         "`"" + $updaterConfig + "`""
     )
     $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $actionArguments
+    $repeatTrigger = New-ScheduledTaskTrigger `
+        -Once `
+        -At ((Get-Date).AddMinutes(1)) `
+        -RepetitionInterval (New-TimeSpan -Minutes 30) `
+        -RepetitionDuration (New-TimeSpan -Days 3650)
 
     $task = Get-ScheduledTask -TaskName $updaterTaskName -ErrorAction SilentlyContinue
     if ($task) {
-        Set-ScheduledTask -TaskName $updaterTaskName -Action $action | Out-Null
-        Write-UpdaterLog "switched updater task to hidden explicit-request mode"
+        Set-ScheduledTask `
+            -TaskName $updaterTaskName `
+            -Action $action `
+            -Trigger $repeatTrigger | Out-Null
+        Write-UpdaterLog "switched updater task to explicit-request mode with 30-minute watcher cadence and no logon trigger"
     }
     else {
         Write-UpdaterLog "updater scheduled task not found; request-gated bootstrap was installed but task was not registered"
