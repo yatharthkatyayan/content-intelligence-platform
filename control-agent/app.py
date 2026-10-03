@@ -2342,6 +2342,45 @@ def command_to_call(
             payload,
         )
 
+    if action == "media.jobs":
+        query_values: dict[str, Any] = {}
+        status = args.get("status")
+        if status is not None and str(status).strip():
+            query_values["status"] = str(status).strip().upper()
+        source_content_id = args.get("sourceContentId")
+        if source_content_id is not None:
+            query_values["sourceContentId"] = required_int(
+                args,
+                "sourceContentId",
+            )
+        query = (
+            "?" + urlencode(query_values)
+            if query_values
+            else ""
+        )
+        return HttpCall(
+            "GET",
+            (
+                f"{SPRING_BASE_URL}"
+                "/api/v1/admin/anime/media-jobs"
+                f"{query}"
+            ),
+        )
+
+    if action == "media.job":
+        media_job_id = required_int(
+            args,
+            "mediaJobId",
+        )
+        return HttpCall(
+            "GET",
+            (
+                f"{SPRING_BASE_URL}"
+                "/api/v1/admin/anime/media-jobs/"
+                f"{media_job_id}"
+            ),
+        )
+
     if action == "media.render":
         payload = args.get("payload")
         if not isinstance(payload, dict):
