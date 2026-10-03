@@ -104,6 +104,15 @@ services:
       OPENVERSE_CLIENT_ID: ${OPENVERSE_CLIENT_ID:-}
       OPENVERSE_CLIENT_SECRET: ${OPENVERSE_CLIENT_SECRET:-}
 
+      YOUTUBE_OAUTH_CLIENT_SECRET_PATH: /app/youtube-oauth/client_secret.json
+      YOUTUBE_OAUTH_TOKENS_DIRECTORY: /app/youtube-tokens
+      YOUTUBE_OAUTH_ALLOW_INTERACTIVE: ${YOUTUBE_OAUTH_ALLOW_INTERACTIVE:-false}
+
+    volumes:
+      - "${CONTENT_PLATFORM_GENERATED_HOST_PATH:-./generated}:/app/generated:ro"
+      - "${YOUTUBE_OAUTH_CONFIG_HOST_PATH:-./youtube-oauth}:/app/youtube-oauth:ro"
+      - "${YOUTUBE_OAUTH_TOKENS_HOST_PATH:-./youtube-tokens}:/app/youtube-tokens"
+
     depends_on:
       postgres:
         condition: service_healthy
