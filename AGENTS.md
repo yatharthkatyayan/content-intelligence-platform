@@ -5,13 +5,31 @@ rendering content:
 
 1. `docs/PROJECT_CONTEXT.md`
 2. `docs/PROJECT_CONTINUITY.md`
-3. `docs/CURRENT_ANIME_SHORTS_STATE.md`
-4. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
-5. `docs/ENGAGEMENT_BAIT_BASELINE.md`
+3. `docs/FUTURE_SCOPE.md`
+4. `docs/CURRENT_ANIME_SHORTS_STATE.md`
+5. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
+6. `docs/ENGAGEMENT_BAIT_BASELINE.md`
 
 Treat `docs/PROJECT_CONTEXT.md` as the new-chat handoff entry point and
 `docs/CURRENT_ANIME_SHORTS_STATE.md` as the current anime creative source of
 truth when older notes conflict with them.
+
+
+## New-chat execution rule
+
+After reading the canonical project context and relevant code, but before
+starting substantive work, tell the user the concrete steps you plan to take.
+
+The plan should be brief but explicit enough that the user can see:
+- what you are going to inspect/use;
+- what you are going to change or produce;
+- what will be validated;
+- whether any user input/access is required.
+
+Then proceed unless the user changes the plan.
+
+Do not begin a major implementation or creative cycle in a new chat without
+first stating those steps.
 
 ## Anime Short workflow
 
@@ -36,6 +54,17 @@ Do not redo already validated foundations. Reuse cached/preprocessed artifacts
 and existing platform functionality.
 
 
+
+
+## Future-scope rule
+
+All accepted future ideas must be written to `docs/FUTURE_SCOPE.md` during the
+same work session.
+
+New chats/agents must read that file before planning substantial work so future
+intent is preserved alongside current-state context.
+
+Do not leave accepted future scope only in chat history.
 
 ## Mandatory project continuity
 
