@@ -1,0 +1,111 @@
+# syntax=docker/dockerfile:1.7
+
+# GPU/cloud variant of the local CPU media worker.
+#
+# WhisperX 3.8.6 pins the Torch 2.8 family and its upstream Linux CUDA index
+# currently points at cu128. Keep that dependency contract for the first cloud
+# benchmark instead of silently forcing a newer Torch major into WhisperX.
+FROM nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        python3 \
+        python3-pip \
+        python3-venv \
+        ffmpeg \
+        ca-certificates \
+        curl \
+        unzip \
+        espeak-ng \
+        libespeak1 \
+        fonts-dejavu \
+        libsndfile1 \
+        libgomp1 \
+    && ln -sf /usr/bin/python3 /usr/local/bin/python \
+    && ln -sf /usr/bin/pip3 /usr/local/bin/pip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Deno for yt-dlp YouTube JavaScript challenges.
+RUN curl -fsSL https://deno.land/install.sh | sh \
+    && ln -s /root/.deno/bin/deno /usr/local/bin/deno
+
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m pip install \
+        --break-system-packages \
+        --timeout 1000 \
+        --retries 10 \
+        --upgrade \
+        pip \
+        "yt-dlp[default]" \
+        yt-dlp-ejs
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+# WhisperX 3.8.6 expects Torch 2.8.x / torchvision 0.23.x. Install the CUDA
+# builds first so the later requirements install reuses them instead of
+# resolving CPU wheels.
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m pip install \
+        --break-system-packages \
+        --timeout 1000 \
+        --retries 10 \
+        --index-url https://download.pytorch.org/whl/cu128 \
+        "torch==2.8.0" \
+        "torchvision==0.23.0" \
+        "torchaudio==2.8.0"
+
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m pip install \
+        --break-system-packages \
+        --timeout 1000 \
+        --retries 10 \
+        -r requirements.txt
+
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m spacy download en_core_web_sm \
+        --break-system-packages
+
+# The detector is still used by shot/framing analysis. Prefetch it on CPU at
+# image-build time so no GPU is required while building the image.
+RUN python -c "from anime_face_detector import create_detector; create_detector('yolov3', device='cpu', flip_test=False)"
+
+COPY app ./app
+COPY gpu-smoke.py ./gpu-smoke.py
+COPY gpu-benchmark.py ./gpu-benchmark.py
+
+RUN mkdir -p \
+    /app/generated/media \
+    /app/generated/videos \
+    /app/analysis-proxy \
+    /app/local-media \
+    /workspace/model-cache/huggingface \
+    /workspace/model-cache/torch \
+    /workspace/model-cache/whisperx \
+    /workspace/benchmarks
+
+# Cloud defaults. They can all be overridden per pod/container.
+ENV MEDIA_ROOT=/app/generated \
+    LOCAL_MEDIA_ROOT=/app/local-media \
+    ANALYSIS_PROXY_ROOT=/app/analysis-proxy \
+    HF_HOME=/workspace/model-cache/huggingface \
+    TORCH_HOME=/workspace/model-cache/torch \
+    WHISPERX_MODEL_DIR=/workspace/model-cache/whisperx \
+    WHISPERX_MODEL=large-v3 \
+    WHISPERX_LANGUAGE=en \
+    WHISPERX_DEVICE=cuda \
+    WHISPERX_COMPUTE_TYPE=float16 \
+    WHISPERX_BATCH_SIZE=8 \
+    WHISPERX_VAD_METHOD=silero \
+    WHISPERX_CONFIG_VERSION=gpu-large-v3-v1 \
+    WHISPERX_SUBPROCESS_TIMEOUT_SECONDS=10800
+
+EXPOSE 8090
+
+CMD ["uvicorn", "app.application:app", "--host", "0.0.0.0", "--port", "8090"]
