@@ -476,6 +476,51 @@ def execute_gridshare_action(
                 )
             normalized_ports.append(port)
 
+        # Preflight the exact requested node. GridShare's marketplace endpoint
+        # may still return unavailable nodes even when available_only=true, so
+        # trust the node's explicit is_available field as well.
+        marketplace = gridshare_request(
+            "GET",
+            "/nodes/marketplace",
+            query={"available_only": "true"},
+        )
+        marketplace_body = marketplace.get("body")
+        if not isinstance(marketplace_body, list):
+            raise RuntimeError(
+                "GridShare marketplace response was not an array"
+            )
+
+        requested_node = next(
+            (
+                node
+                for node in marketplace_body
+                if (
+                    isinstance(node, dict)
+                    and str(node.get("id") or "") == node_id
+                )
+            ),
+            None,
+        )
+        if requested_node is None:
+            raise RuntimeError(
+                "Requested GridShare node is no longer present "
+                f"in live inventory: {node_id}"
+            )
+        if not bool(requested_node.get("is_available")):
+            raise RuntimeError(
+                "Requested GridShare node is not currently available: "
+                f"{node_id}"
+            )
+        if not bool(requested_node.get("cuda_available")):
+            raise RuntimeError(
+                "Requested GridShare node is not CUDA-capable: "
+                f"{node_id}"
+            )
+
+        requested_price = requested_node.get(
+            "price_per_hour_inr"
+        )
+
         payload: dict[str, Any] = {
             "node_id": node_id,
             "image": image,
@@ -535,11 +580,100 @@ def execute_gridshare_action(
                 )
             payload["ssh_pubkey"] = ssh_public_key
 
-        return gridshare_request(
+        launch_result = gridshare_request(
             "POST",
             "/instances/",
             payload,
         )
+
+        launch_body = launch_result.get("body")
+        if not isinstance(launch_body, dict):
+            raise RuntimeError(
+                "GridShare launch response was not an object"
+            )
+
+        instance_id = str(
+            launch_body.get("id") or ""
+        ).strip()
+        returned_node_id = str(
+            launch_body.get("node_id") or ""
+        ).strip()
+
+        if not instance_id:
+            raise RuntimeError(
+                "GridShare launch response did not include instance id"
+            )
+
+        if returned_node_id != node_id:
+            stop_result: Any
+            try:
+                stop_result = gridshare_request(
+                    "POST",
+                    f"/instances/{instance_id}/stop",
+                )
+            except Exception as stop_exception:
+                stop_result = {
+                    "status": "STOP_FAILED",
+                    "errorType": type(stop_exception).__name__,
+                    "error": str(stop_exception),
+                }
+
+            return {
+                "httpStatus": 409,
+                "body": {
+                    "status": "REJECTED_NODE_MISMATCH",
+                    "requestedNodeId": node_id,
+                    "returnedNodeId": (
+                        returned_node_id or None
+                    ),
+                    "instanceId": instance_id,
+                    "requestedGpu": requested_node.get(
+                        "gpu_name"
+                    ),
+                    "requestedVramGb": requested_node.get(
+                        "gpu_vram_gb"
+                    ),
+                    "requestedPricePerHourInr": requested_price,
+                    "returnedRatePerHourInr": launch_body.get(
+                        "rate_per_hr_inr"
+                    ),
+                    "stopResult": stop_result,
+                },
+            }
+
+        # Optional caller-side ceiling. This guards against a node/rate change
+        # between inventory inspection and provisioning.
+        max_rate = args.get("maxHourlyRateInr")
+        if max_rate is not None:
+            try:
+                parsed_max_rate = float(max_rate)
+                returned_rate = float(
+                    launch_body.get("rate_per_hr_inr")
+                )
+            except (TypeError, ValueError) as exception:
+                raise ValueError(
+                    "maxHourlyRateInr and returned rate "
+                    "must be numeric"
+                ) from exception
+
+            if returned_rate > parsed_max_rate:
+                stop_result = gridshare_request(
+                    "POST",
+                    f"/instances/{instance_id}/stop",
+                )
+                return {
+                    "httpStatus": 409,
+                    "body": {
+                        "status": "REJECTED_RATE_EXCEEDED",
+                        "requestedNodeId": node_id,
+                        "instanceId": instance_id,
+                        "maxHourlyRateInr": parsed_max_rate,
+                        "returnedRatePerHourInr": returned_rate,
+                        "stopResult": stop_result,
+                    },
+                }
+
+        return launch_result
 
     raise ValueError(
         f"Unsupported GridShare action: {action}"
