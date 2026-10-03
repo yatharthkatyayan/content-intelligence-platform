@@ -10,7 +10,9 @@ FROM nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    VIRTUAL_ENV=/opt/venv \
+    PATH="/opt/venv/bin:$PATH"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -26,8 +28,7 @@ RUN apt-get update \
         fonts-dejavu \
         libsndfile1 \
         libgomp1 \
-    && ln -sf /usr/bin/python3 /usr/local/bin/python \
-    && ln -sf /usr/bin/pip3 /usr/local/bin/pip \
+    && python3 -m venv /opt/venv \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Deno for yt-dlp YouTube JavaScript challenges.
@@ -36,7 +37,6 @@ RUN curl -fsSL https://deno.land/install.sh | sh \
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -m pip install \
-        --break-system-packages \
         --timeout 1000 \
         --retries 10 \
         --upgrade \
@@ -53,7 +53,6 @@ COPY requirements.txt .
 # resolving CPU wheels.
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -m pip install \
-        --break-system-packages \
         --timeout 1000 \
         --retries 10 \
         --index-url https://download.pytorch.org/whl/cu128 \
@@ -63,14 +62,12 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -m pip install \
-        --break-system-packages \
         --timeout 1000 \
         --retries 10 \
         -r requirements.txt
 
 RUN --mount=type=cache,target=/root/.cache/pip \
-    python -m spacy download en_core_web_sm \
-        --break-system-packages
+    python -m spacy download en_core_web_sm
 
 # The detector is still used by shot/framing analysis. Prefetch it on CPU at
 # image-build time so no GPU is required while building the image.
