@@ -13,7 +13,11 @@ sys.path.insert(0, str(MEDIA_WORKER_ROOT))
 from fastapi import HTTPException  # noqa: E402
 
 from app import main  # noqa: E402
-from app.audio_design import generate_roast_bed, generate_sfx  # noqa: E402
+from app.audio_design import (  # noqa: E402
+    generate_roast_bed,
+    generate_roast_bed_v2,
+    generate_sfx,
+)
 from app.speech_timing import concatenate_audio_with_pauses  # noqa: E402
 from app.main import (  # noqa: E402
     CreativeRenderRequest,
@@ -933,6 +937,69 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertEqual(2, sfx_audio.shape[1])
         self.assertGreater(len(bed_audio), 0)
         self.assertGreater(len(sfx_audio), 0)
+
+    def test_polished_audio_design_assets_are_generated(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp_path = Path(temp_dir)
+            bed_path = temp_path / "bed-v2.wav"
+
+            generate_roast_bed_v2(
+                1.5,
+                bed_path,
+            )
+
+            bed_audio, bed_rate = sf.read(
+                str(bed_path),
+                always_2d=True,
+                dtype="float32",
+            )
+
+            generated = []
+            for effect_type in (
+                "CASH_STING",
+                "CLOCK_DOUBLE",
+                "IMPACT_DROP",
+                "EQUIP_GLINT",
+                "VICTORY_TAG",
+            ):
+                effect_path = temp_path / f"{effect_type}.wav"
+                generate_sfx(
+                    effect_type,
+                    effect_path,
+                )
+                audio, rate = sf.read(
+                    str(effect_path),
+                    always_2d=True,
+                    dtype="float32",
+                )
+                generated.append((audio, rate))
+
+        self.assertEqual(48000, bed_rate)
+        self.assertEqual(2, bed_audio.shape[1])
+        self.assertTrue(all(rate == 48000 for _, rate in generated))
+        self.assertTrue(all(audio.shape[1] == 2 for audio, _ in generated))
+        self.assertTrue(all(len(audio) > 0 for audio, _ in generated))
+
+    def test_audio_design_asset_resolves_only_inside_media_root(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            media_root = Path(temp_dir)
+            asset = media_root / "audio" / "sting.wav"
+            asset.parent.mkdir(parents=True, exist_ok=True)
+            sf.write(
+                str(asset),
+                np.zeros((100, 2), dtype=np.float32),
+                48000,
+            )
+
+            with patch.object(main, "MEDIA_ROOT", media_root):
+                resolved = main.resolve_audio_design_asset(
+                    "audio/sting.wav"
+                )
+                self.assertEqual(asset.resolve(), resolved)
+
+                with self.assertRaises(HTTPException):
+                    main.resolve_audio_design_asset("../outside.wav")
+
 
     def test_final_creative_video_mixes_delayed_audio_overlays(self):
         with patch.object(main, "run_command") as run_mock:
