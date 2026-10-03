@@ -33,6 +33,10 @@ jobs:
               "rent",
               "run",
               "launch",
+              "stop",
+              "get_instance",
+              "list_instances",
+              "restart",
           ]:
               fn = getattr(gridshare, name, None)
               if fn is not None:
