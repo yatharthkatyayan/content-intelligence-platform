@@ -25,6 +25,7 @@ from app.main import (  # noqa: E402
     CreativeVisual,
     NarrationBeat,
     VideoShotEdit,
+    _creative_video_encode_args,
     _shot_edit_crop_x_expression,
     _vertical_video_filter,
     finalize_creative_video,
@@ -363,6 +364,30 @@ class CreativeRendererTest(unittest.TestCase):
         command = run_mock.call_args.args[0]
         filter_graph = command[command.index("-filter_complex") + 1]
         self.assertIn("iw*0.810000", filter_graph)
+
+    def test_creative_video_encoder_defaults_to_libx264_contract(self):
+        with patch.object(main, "CREATIVE_VIDEO_ENCODER", "libx264"):
+            args = _creative_video_encode_args()
+
+        self.assertEqual("libx264", args[args.index("-c:v") + 1])
+        self.assertIn("-crf", args)
+        self.assertEqual("18", args[args.index("-crf") + 1])
+
+    def test_creative_video_encoder_supports_quality_nvenc_contract(self):
+        with (
+            patch.object(main, "CREATIVE_VIDEO_ENCODER", "h264_nvenc"),
+            patch.object(main, "CREATIVE_NVENC_PRESET", "p6"),
+            patch.object(main, "CREATIVE_NVENC_TUNE", "hq"),
+            patch.object(main, "CREATIVE_NVENC_CQ", "18"),
+        ):
+            args = _creative_video_encode_args()
+
+        self.assertEqual("h264_nvenc", args[args.index("-c:v") + 1])
+        self.assertEqual("p6", args[args.index("-preset") + 1])
+        self.assertEqual("hq", args[args.index("-tune") + 1])
+        self.assertEqual("18", args[args.index("-cq") + 1])
+        self.assertEqual("0", args[args.index("-b:v") + 1])
+        self.assertNotIn("-crf", args)
 
     def test_opening_narration_uses_first_planned_source_moment(self):
         scenes = [
