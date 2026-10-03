@@ -18,6 +18,10 @@ $logRoot = Join-Path $stateRoot "logs"
 $logFile = Join-Path $logRoot "updater.log"
 $deployedShaFile = Join-Path $stateRoot "deployed-platform-stack.sha"
 $envFile = Join-Path $mainRepo ".env"
+$installedBootstrap = Join-Path $stateRoot "control-agent-updater-bootstrap.ps1"
+$latestBootstrap = Join-Path $deployRepo "ops\control-agent-updater-bootstrap.ps1"
+$updaterConfig = Join-Path $stateRoot "config.json"
+$updaterTaskName = "ContentPlatformControlAgentUpdater"
 
 New-Item -ItemType Directory -Force -Path $stateRoot, $logRoot | Out-Null
 
@@ -151,6 +155,38 @@ function Save-RollbackImage {
 
     return $false
 }
+
+function Install-RequestGatedUpdaterWatcher {
+    if (-not (Test-Path -LiteralPath $latestBootstrap)) {
+        throw "Latest request-gated updater bootstrap is missing: $latestBootstrap"
+    }
+
+    Copy-Item -LiteralPath $latestBootstrap -Destination $installedBootstrap -Force
+
+    $config = @{
+        mainRepoPath = $mainRepo
+        branch = $Branch
+    }
+    $config | ConvertTo-Json | Set-Content -LiteralPath $updaterConfig -Encoding UTF8
+
+    $actionArguments = (
+        "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File " +
+        "`"" + $installedBootstrap + "`" " +
+        "-ConfigPath " +
+        "`"" + $updaterConfig + "`""
+    )
+    $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $actionArguments
+
+    $task = Get-ScheduledTask -TaskName $updaterTaskName -ErrorAction SilentlyContinue
+    if ($task) {
+        Set-ScheduledTask -TaskName $updaterTaskName -Action $action | Out-Null
+        Write-UpdaterLog "switched updater task to hidden explicit-request mode"
+    }
+    else {
+        Write-UpdaterLog "updater scheduled task not found; request-gated bootstrap was installed but task was not registered"
+    }
+}
+
 
 function Test-SpringHealthy {
     try {
@@ -371,6 +407,8 @@ try {
     Wait-ForPlatformStack
 
     Set-Content -LiteralPath $deployedShaFile -Value $targetSha -Encoding ASCII
+
+    Install-RequestGatedUpdaterWatcher
 
     Write-UpdaterLog "deployed platform stack $targetSha successfully"
 }
