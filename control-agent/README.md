@@ -51,6 +51,10 @@ the agent will not replay it automatically.
 - local-media.inspect
 - local-media.visual-context
 - local-media.shot-analysis
+- review.artifacts
+- review.metadata
+- review.frames
+- review.shots
 - episode.ingest
 - episode.preprocess
 - episode.status
@@ -425,3 +429,32 @@ To also delete the isolated deployment clone/state:
 
     powershell -ExecutionPolicy Bypass -File .\ops\uninstall-control-agent-updater.ps1 -RemoveDeploymentClone
 
+
+
+## Review artifact access
+
+The review actions provide read-only editorial access to approved media roots
+through the media worker. They do not provide arbitrary filesystem access.
+
+Supported artifact types:
+
+- `ANALYSIS_PROXY` — files under `ANALYSIS_PROXY_ROOT` whose file names use
+  the `anime-analysis-*` convention;
+- `GENERATED_VIDEO` — rendered videos under `MEDIA_ROOT/videos`.
+
+Available actions:
+
+- `review.artifacts` — discover reviewable artifacts and metadata;
+- `review.metadata` — inspect one artifact's duration/resolution/frame rate,
+  audio presence and fingerprint;
+- `review.frames` — sample representative timestamped JPEG frames from an
+  exact time range;
+- `review.shots` — run shot/face/framing analysis over exact ranges.
+
+Each frame/shot response includes the artifact identity/fingerprint and exact
+source timestamp so editorial decisions can be carried into the final
+CreativePlan without timestamp ambiguity.
+
+The analysis proxy is the default editorial copy. The original full-resolution
+episode remains authoritative for targeted final crop/detail validation and
+final rendering.
