@@ -152,6 +152,84 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_control_agent_update_writes_explicit_request(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            request_path = root / "update-request.json"
+
+            with (
+                patch.object(app, "UPDATER_ROOT", root),
+                patch.object(
+                    app,
+                    "UPDATER_REQUEST_PATH",
+                    request_path,
+                ),
+            ):
+                result = app.execute_action(
+                    "control-agent.update",
+                    {
+                        "reason": "test update",
+                    },
+                )
+
+            payload = json.loads(
+                request_path.read_text(
+                    encoding="utf-8",
+                )
+            )
+
+        self.assertEqual(202, result["httpStatus"])
+        self.assertEqual(
+            "UPDATE_REQUESTED",
+            result["body"]["status"],
+        )
+        self.assertEqual(
+            "test update",
+            payload["reason"],
+        )
+
+    def test_control_agent_update_status_reports_idle(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            deployed = root / "deployed-platform-stack.sha"
+            deployed.write_text(
+                "abc123\n",
+                encoding="utf-8",
+            )
+
+            with (
+                patch.object(app, "UPDATER_ROOT", root),
+                patch.object(
+                    app,
+                    "UPDATER_REQUEST_PATH",
+                    root / "update-request.json",
+                ),
+                patch.object(
+                    app,
+                    "UPDATER_DEPLOYED_SHA_PATH",
+                    deployed,
+                ),
+                patch.object(
+                    app,
+                    "UPDATER_LOG_PATH",
+                    root / "logs" / "updater.log",
+                ),
+            ):
+                result = app.execute_action(
+                    "control-agent.update-status",
+                    {},
+                )
+
+        self.assertEqual(200, result["httpStatus"])
+        self.assertEqual(
+            "IDLE",
+            result["body"]["status"],
+        )
+        self.assertEqual(
+            "abc123",
+            result["body"]["deployedSha"],
+        )
+
     def test_youtube_auth_test_maps_to_spring(self):
         call = app.command_to_call(
             "youtube.auth-test",
