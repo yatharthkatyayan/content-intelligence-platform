@@ -2,13 +2,27 @@ package com.yatharth.contentplatform.publication.entity;
 
 public enum PublicationStatus {
 
-    PENDING_APPROVAL,
-
-    APPROVED,
+    PENDING_UPLOAD,
 
     UPLOADING,
 
+    YOUTUBE_UNLISTED,
+
+    READY_FOR_PUBLISHING,
+
+    APPROVED,
+
+    FINALIZING,
+
+    SCHEDULED,
+
     PUBLISHED,
 
-    FAILED
+    FAILED,
+
+    /*
+     * Legacy value retained so historical rows and older API clients
+     * remain readable during the publication-queue migration.
+     */
+    PENDING_APPROVAL
 }
