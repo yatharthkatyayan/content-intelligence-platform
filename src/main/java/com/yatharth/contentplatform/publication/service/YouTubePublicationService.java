@@ -133,10 +133,30 @@ public class YouTubePublicationService {
             YouTube youtube =
                     youTubeOAuthService.getYouTubeClient();
 
-            Video video = new Video();
-            video.setId(work.youtubeVideoId());
+            var existingResponse =
+                    youtube.videos()
+                            .list(List.of("snippet", "status"))
+                            .setId(List.of(work.youtubeVideoId()))
+                            .execute();
 
-            VideoSnippet snippet = new VideoSnippet();
+            if (existingResponse.getItems() == null
+                    || existingResponse.getItems().isEmpty()) {
+                throw new IllegalStateException(
+                        "YouTube video not found: "
+                                + work.youtubeVideoId()
+                );
+            }
+
+            Video video =
+                    existingResponse.getItems().getFirst();
+
+            VideoSnippet snippet = video.getSnippet();
+
+            if (snippet == null) {
+                snippet = new VideoSnippet();
+                video.setSnippet(snippet);
+            }
+
             snippet.setTitle(work.title());
             snippet.setDescription(
                     work.description() == null
@@ -150,11 +170,14 @@ public class YouTubePublicationService {
                             : work.tags()
             );
 
-            video.setSnippet(snippet);
-
             com.google.api.services.youtube.model.VideoStatus
-                    status =
-                    new com.google.api.services.youtube.model.VideoStatus();
+                    status = video.getStatus();
+
+            if (status == null) {
+                status =
+                        new com.google.api.services.youtube.model.VideoStatus();
+                video.setStatus(status);
+            }
 
             Instant publishAt = work.publishAt();
 
