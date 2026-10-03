@@ -39,6 +39,8 @@ in the same work session.
 
 At minimum:
 
+- accepted future scope:
+  `docs/FUTURE_SCOPE.md`
 - anime creative direction / quality baseline:
   `docs/CURRENT_ANIME_SHORTS_STATE.md`
 - anime creative process:
@@ -81,10 +83,16 @@ At the beginning of a new Content Platform chat/session, read:
 
 1. `AGENTS.md`
 2. `docs/PROJECT_CONTEXT.md`
-3. `docs/CURRENT_ANIME_SHORTS_STATE.md`
-4. any linked focused document relevant to the requested task.
+3. `docs/PROJECT_CONTINUITY.md`
+4. `docs/FUTURE_SCOPE.md`
+5. `docs/CURRENT_ANIME_SHORTS_STATE.md`
+6. any linked focused document relevant to the requested task.
 
 Then inspect the current code before making implementation assumptions.
+
+Before substantive work begins, tell the user the concrete steps you plan to
+take. Include what you will inspect, change/produce, validate, and any user
+input/access you may need.
 
 Do not ask the user to restate project history that is already available in the
 repository context.
@@ -123,3 +131,19 @@ capability, or local process — say so explicitly and ask the user for that
 specific input/action.
 
 Do not silently narrow the project plan just because an input is unavailable.
+
+
+## Future-scope continuity
+
+Accepted future ideas are project context, not disposable brainstorming.
+
+Every future-scope item that the user accepts must be recorded in
+`docs/FUTURE_SCOPE.md` in the same work session, including its current status
+and intent.
+
+When a future item becomes active, reflect that in `docs/PROJECT_CONTEXT.md`.
+When it is completed, move the validated behavior into the appropriate
+current-state document and update its future-scope status.
+
+New chats must read `docs/FUTURE_SCOPE.md` so they understand both what exists
+now and what is intentionally planned later.
