@@ -153,6 +153,40 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_media_job_maps_to_admin_api(self):
+        call = app.command_to_call(
+            "media.job",
+            {
+                "mediaJobId": 501,
+            },
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/admin/anime/media-jobs/501"
+            )
+        )
+        self.assertIsNone(call.body)
+
+    def test_media_jobs_maps_filters_to_admin_api(self):
+        call = app.command_to_call(
+            "media.jobs",
+            {
+                "status": "failed",
+                "sourceContentId": 86,
+            },
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertIn(
+            "/api/v1/admin/anime/media-jobs?",
+            call.url,
+        )
+        self.assertIn("status=FAILED", call.url)
+        self.assertIn("sourceContentId=86", call.url)
+        self.assertIsNone(call.body)
+
     def test_review_artifacts_maps_to_media_worker(self):
         call = app.command_to_call(
             "review.artifacts",
