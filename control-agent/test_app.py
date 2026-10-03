@@ -96,6 +96,34 @@ class ContentControlAgentTest(unittest.TestCase):
         )
 
     @patch("app.gridshare_request")
+    def test_gridshare_gpus_uses_live_marketplace_endpoint(
+        self,
+        gridshare_request,
+    ):
+        gridshare_request.return_value = {
+            "httpStatus": 200,
+            "body": [],
+        }
+
+        result = app.execute_gridshare_action(
+            "gridshare.gpus",
+            {
+                "minVramGb": 16,
+                "availableOnly": True,
+            },
+        )
+
+        self.assertEqual(200, result["httpStatus"])
+        gridshare_request.assert_called_once_with(
+            "GET",
+            "/nodes/marketplace",
+            query={
+                "available_only": "true",
+                "min_vram_gb": 16.0,
+            },
+        )
+
+    @patch("app.gridshare_request")
     def test_gridshare_launch_is_constrained(
         self,
         gridshare_request,
