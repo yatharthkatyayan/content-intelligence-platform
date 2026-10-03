@@ -8,6 +8,7 @@ on:
       - ".github/workflows/validate-gpu-media-worker.yml"
       - "media-worker/Dockerfile.gpu"
       - "media-worker/requirements.txt"
+      - "media-worker/requirements.gpu.txt"
       - "media-worker/gpu-smoke.py"
       - "media-worker/gpu-benchmark.py"
       - "media-worker/docker-compose.gpu.yml"
