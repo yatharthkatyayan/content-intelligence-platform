@@ -32,6 +32,7 @@ public class YouTubeOAuthService {
     private static final List<String> SCOPES =
             List.of(
                     "https://www.googleapis.com/auth/youtube.upload",
+                    "https://www.googleapis.com/auth/youtube.force-ssl",
                     "https://www.googleapis.com/auth/youtube.readonly"
             );
 
