@@ -143,6 +143,7 @@ services:
       CONTENT_CONTROL_REPO_MEDIA_WORKER_ROOT: /app/repo-media-worker
       CONTENT_CONTROL_CLOUD_ARTIFACT_ROOT: /app/cloud-artifacts
       CONTENT_CONTROL_SSH_KEY_PATH: /app/ssh/id_ed25519
+      CONTENT_CONTROL_UPDATER_ROOT: /app/updater
       GRIDSHARE_API_KEY: ${GRIDSHARE_API_KEY:-}
       GRIDSHARE_API_BASE: ${GRIDSHARE_API_BASE:-https://gridshare.in}
 
@@ -155,6 +156,9 @@ services:
       - "${CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH:-./media-worker}:/app/repo-media-worker:ro"
       - "${CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH:-./cloud-artifacts}:/app/cloud-artifacts"
       - "${USERPROFILE}/.ssh:/app/ssh:ro"
+      - type: bind
+        source: "${LOCALAPPDATA}/ContentPlatform/Updater"
+        target: /app/updater
 
     depends_on:
       media-worker:
