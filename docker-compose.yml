@@ -102,12 +102,14 @@ services:
       CONTENT_CONTROL_POLL_SECONDS: ${CONTENT_CONTROL_POLL_SECONDS:-5}
       CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS: ${CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS:-1800}
       CONTENT_CONTROL_STATE_DB: /app/state/control-agent.db
+      CONTENT_CONTROL_LOCAL_MEDIA_ROOT: /app/local-media
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
     volumes:
       - control_agent_state:/app/state
+      - "${ANIME_MEDIA_HOST_PATH:-./local-media}:/app/local-media:ro"
 
 
 volumes:
