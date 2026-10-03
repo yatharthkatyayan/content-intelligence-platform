@@ -122,12 +122,27 @@ public class AdminDashboardService {
 
         long pendingApproval =
                 publicationRepository.countByStatus(
-                        PublicationStatus.PENDING_APPROVAL
+                        PublicationStatus.PENDING_UPLOAD
+                )
+                        + publicationRepository.countByStatus(
+                        PublicationStatus.UPLOADING
+                )
+                        + publicationRepository.countByStatus(
+                        PublicationStatus.YOUTUBE_UNLISTED
+                )
+                        + publicationRepository.countByStatus(
+                        PublicationStatus.READY_FOR_PUBLISHING
                 );
 
         long approved =
                 publicationRepository.countByStatus(
                         PublicationStatus.APPROVED
+                )
+                        + publicationRepository.countByStatus(
+                        PublicationStatus.FINALIZING
+                )
+                        + publicationRepository.countByStatus(
+                        PublicationStatus.SCHEDULED
                 );
 
         long published =
