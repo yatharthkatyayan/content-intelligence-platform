@@ -95,6 +95,63 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_local_media_visual_context_maps_to_media_worker(self):
+        call = app.command_to_call(
+            "local-media.visual-context",
+            {
+                "relativePath": "JJK/episode.mkv",
+                "startTimeSeconds": 10.5,
+                "endTimeSeconds": 16.0,
+                "maxSamples": 6,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/local-episode/visual-context"
+            )
+        )
+        self.assertEqual(
+            {
+                "relativePath": "JJK/episode.mkv",
+                "startTimeSeconds": 10.5,
+                "endTimeSeconds": 16.0,
+                "maxSamples": 6,
+            },
+            call.body,
+        )
+
+    def test_local_media_shot_analysis_maps_to_media_worker(self):
+        scenes = [
+            {
+                "sceneOrder": 4,
+                "startTimeSeconds": 20.0,
+                "endTimeSeconds": 25.0,
+            }
+        ]
+        call = app.command_to_call(
+            "local-media.shot-analysis",
+            {
+                "relativePath": "JJK/episode.mkv",
+                "scenes": scenes,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/local-episode/shot-analysis"
+            )
+        )
+        self.assertEqual(
+            {
+                "relativePath": "JJK/episode.mkv",
+                "scenes": scenes,
+            },
+            call.body,
+        )
+
     def test_youtube_auth_test_maps_to_spring(self):
         call = app.command_to_call(
             "youtube.auth-test",
