@@ -1,0 +1,289 @@
+# Anime Short Creative Production Workflow
+
+Updated: 2026-10-04
+
+This is the required workflow for creating production-quality anime Shorts in
+the Content Platform. Do not skip directly from an existing candidate or episode
+to scene timestamps and rendering.
+
+The current goal is to maximize viewer interest, engagement, average view
+duration, rewatchability and channel identity while preserving strong technical
+quality.
+
+## Non-negotiable operating rule
+
+If a potentially useful input, episode, proxy, subtitle/transcript artifact,
+tool, model, source file, capability or experiment is not currently available,
+ask the user for access or permission instead of silently narrowing the idea,
+dropping the option, or pretending the capability does not matter.
+
+Likewise, if a new technique or component could materially improve the Short,
+surface it and discuss/test it when appropriate. Do not avoid suggesting a
+better creative or technical option merely because the current pipeline does
+not already support it.
+
+## Step 1 — Read the current codebase and build a capability map
+
+Before starting a significant new creative cycle, inspect the current source of
+truth for the repository and understand the functionality that is actually
+available.
+
+This includes the full codebase, with particular attention to:
+
+- Spring Boot anime/source-content workflow;
+- episode ingest and preprocessing;
+- cached WhisperX/aligned transcript artifacts;
+- analysis-proxy generation and retrieval;
+- episode intelligence / external editorial intelligence;
+- candidate and story planning;
+- final editorial plan persistence;
+- source-dialogue caption verification;
+- media-worker CreativePlan schema;
+- supported scene types;
+- shot analysis and subject-aware framing;
+- portrait/FIT_BLUR/full-source rendering behavior;
+- TTS, Kokoro voice and narration timing;
+- caption generation and styling;
+- audio bed, SFX and final mastering;
+- render queue / control-agent actions;
+- local/cloud GPU capabilities;
+- durable artifact caching/storage;
+- publication functionality even when publishing is not part of the current
+  creative experiment;
+- admin/observability capabilities that can help inspect the workflow.
+
+The Creative Director should know what can be executed automatically, what
+requires the user, what data already exists, and what would require a new
+capability.
+
+At the beginning of a new repository snapshot/major branch, do a complete
+codebase capability pass. During continued work on the same snapshot, maintain
+that capability map and re-read changed areas instead of relying on stale
+assumptions.
+
+Do not propose reimplementing functionality that already exists and is
+validated.
+
+## Step 2 — Find the strongest idea first
+
+Do not start from "what can we make from this one candidate?" Start from "what
+would be the most interesting Short we can make with the material we can
+reasonably access?"
+
+The Creative Director owns idea generation.
+
+Ideas may use:
+
+- one episode;
+- several episodes from the same anime;
+- different seasons/arcs;
+- multiple anime;
+- a single character over time;
+- two-character dynamics;
+- mirrored/parallel scenes;
+- fights or ability logic;
+- character decisions and hypocrisy;
+- morality/ideology changes;
+- hidden details and foreshadowing;
+- fandom disagreements and hot takes;
+- theories/predictions clearly framed as theory;
+- power-scaling arguments when they have real receipts;
+- expectation-versus-reality contrasts;
+- "who was actually right?" arguments;
+- "this aged terribly/well" callbacks;
+- narrative reversals;
+- reaction-driven comedy;
+- playful Gen-Z roasts;
+- unusual comparisons across anime when the comparison itself is the hook;
+- other original formats discovered later.
+
+The above are idea families, not a fixed template catalog. New formats are
+encouraged.
+
+Cross-episode or cross-anime sourcing should be used whenever it makes the
+Short materially more engaging, visually varied, clearer, funnier or more
+emotionally satisfying. It is not a quota.
+
+Before choosing an idea, inspect available analysis proxies/transcript/story
+context. If another episode/anime appears likely to contain a better receipt,
+setup, reaction, payoff or contrast, ask for/generate that data before locking
+the idea.
+
+Rank ideas by expected viewer value, not implementation convenience. Favor
+ideas with a strong hook, understandable premise, enough visual evidence,
+emotional or comedic progression, a payoff, and a natural reason to comment.
+
+## Step 3 — Lock script and storyline before exact scene engineering
+
+Once an idea is selected, build the Short as a story/argument first.
+
+Decide:
+
+- opening hook/thesis;
+- what the viewer needs to understand;
+- the order of claims/receipts;
+- where creator narration is needed;
+- where original anime dialogue should breathe;
+- where reactions matter;
+- escalation;
+- reversal/contradiction;
+- payoff;
+- final engagement question or ending beat.
+
+Write/refine the narration and source-receipt storyline before spending time on
+precise timestamps, crop coordinates or every scene boundary.
+
+For engagement-bait content, favor provocative but defensible commentary.
+Current preferred voice can include Gen-Z conversational language, playful
+roasting and slang such as "bro", "stans", "crashing out", "low-key",
+"speedrunning" and "defend your GOAT" when natural.
+
+Slang must serve the idea. Do not turn the script into random meme words.
+Receipts and coherent storytelling remain the foundation.
+
+The script/storyline is not locked until the thesis and ending actually match
+the evidence.
+
+## Step 4 — Convert the locked story into production-level scene detail
+
+Only after the story/script works, design the exact scene plan.
+
+For every beat:
+
+- choose the strongest source episode/anime;
+- inspect the relevant analysis-proxy frames;
+- choose the exact source sub-range;
+- preserve complete dialogue/utterance boundaries where source audio matters;
+- decide PLAY_SOURCE vs NARRATION_OVER_SOURCE vs NARRATION_STATIC/other
+  supported scene types;
+- decide exact framing;
+- choose reaction inserts where useful;
+- verify captions and names/terms;
+- decide narration beat pauses/playback;
+- decide audio bed/SFX only if they improve the result.
+
+Framing should be editorial, not mechanical:
+
+- prefer subject-aware portrait when it can preserve the important
+  character/action;
+- use precise focus/tracking rather than coarse left/center/right when
+  available;
+- split scenes when the source composition changes;
+- use FIT_BLUR/full-source only when portrait would damage the composition;
+- do not keep a semantically wrong source shot and try to "fix" it with crop.
+
+Do not overuse FIT_BLUR simply because it is safe.
+
+## Step 5 — Pre-render production-quality double check
+
+Before the FIRST render, review the complete plan as if the render were
+expensive and final.
+
+The plan should pass all of these checks:
+
+### Story / engagement
+
+- the first seconds clearly communicate a reason to keep watching;
+- the premise is interesting without requiring excessive fandom context;
+- every major line has a purpose;
+- receipts genuinely support or complicate the claim;
+- there is progression rather than repetition;
+- reactions/emotion are preserved where they help;
+- the ending/payoff feels earned;
+- the engagement question is arguable without relying on a false premise;
+- there is no obvious stronger cross-episode/cross-anime receipt that was
+  ignored merely for convenience.
+
+### Visual
+
+- the intended subject/action remains readable in every shot;
+- portrait crops do not cut out faces, attacks, reactions or the second person
+  needed for the scene;
+- FIT_BLUR use is intentional and not excessive;
+- shot-boundary framing changes are handled explicitly;
+- no irrelevant visual plays under important narration;
+- there is enough visual variety for the runtime without cutting just to
+  increase cut count.
+
+### Captions / dialogue
+
+- source dialogue captions cover important speech;
+- names, terminology and wording are verified;
+- creator captions are within safe areas;
+- phrase timing is readable rather than blink-fast;
+- narration/source-dialogue visual styles remain clearly distinct.
+
+### Audio
+
+- Kokoro/selected narration voice is correct;
+- source audio is preserved where intended;
+- narration never competes incorrectly with source dialogue;
+- background bed/SFX do not overpower dialogue;
+- final mastering target remains appropriate.
+
+### Technical
+
+- CreativePlan validates;
+- every referenced episode/source is accessible;
+- scene order and source ranges are valid;
+- cached preprocessing is reused;
+- output resolution/frame rate/codec/color/audio settings are production
+  quality;
+- render path is the intended CPU/GPU quality profile.
+
+If anything material is uncertain, fix it or request the missing input before
+rendering.
+
+## Step 6 — Render, review and improve only where evidence justifies it
+
+After the production-quality first render:
+
+1. inspect the whole output;
+2. check hook, pacing, story clarity, engagement, framing, captions, audio and
+   visual quality;
+3. compare the render against the intended plan;
+4. identify concrete defects rather than making arbitrary changes;
+5. make an improvement iteration only when it materially improves the Short.
+
+Try to keep the number of deliberate creative render iterations small. The
+working guideline remains roughly three intentional render iterations before
+real-world testing, but technical failures that produce no usable video do not
+count as creative iterations.
+
+Once quality is good enough, prefer real viewer data over endless internal
+polish.
+
+## Creative Director responsibility
+
+ChatGPT/GPT is the editorial intelligence layer for this workflow.
+
+Its job is not merely to fill an existing template. It should actively:
+
+- discover compelling ideas;
+- challenge weak ideas;
+- request additional episode/anime data when useful;
+- build scripts/storylines;
+- choose evidence and reaction moments;
+- identify better cross-episode/cross-anime opportunities;
+- propose new content formats;
+- improve framing/story decisions;
+- use available platform functionality rather than ignoring it;
+- distinguish creative problems from renderer/technical problems.
+
+Application code remains authoritative for deterministic state, validation,
+queueing, exact timing materialization, captions, rendering invariants and
+artifact persistence.
+
+## Current content identity
+
+The channel/content direction currently favors original, transformative anime
+commentary rather than recap/repost behavior.
+
+A strong Short should feel like a creator making an entertaining argument using
+anime scenes as evidence.
+
+The preferred mix is:
+
+**interesting idea + strong hook + original commentary/roast + source receipts +
+character reactions + story progression + payoff + comment-worthy ending +
+production-quality visual/audio execution.**
