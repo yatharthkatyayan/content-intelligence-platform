@@ -206,7 +206,9 @@ public class YouTubePublicationService {
         }
     }
 
-    public String getPrivacyStatus(String youtubeVideoId) {
+    public YouTubeVideoState getVideoState(
+            String youtubeVideoId
+    ) {
         try {
             YouTube youtube =
                     youTubeOAuthService.getYouTubeClient();
@@ -225,10 +227,17 @@ public class YouTubePublicationService {
                 );
             }
 
-            return response.getItems()
-                    .getFirst()
-                    .getStatus()
-                    .getPrivacyStatus();
+            var status =
+                    response.getItems()
+                            .getFirst()
+                            .getStatus();
+
+            return new YouTubeVideoState(
+                    status.getUploadStatus(),
+                    status.getPrivacyStatus(),
+                    status.getFailureReason(),
+                    status.getRejectionReason()
+            );
 
         } catch (Exception exception) {
             throw new IllegalStateException(
@@ -237,6 +246,12 @@ public class YouTubePublicationService {
                     exception
             );
         }
+    }
+
+    public String getPrivacyStatus(String youtubeVideoId) {
+        return getVideoState(
+                youtubeVideoId
+        ).privacyStatus();
     }
 
     private String rootMessage(Throwable throwable) {
@@ -263,6 +278,14 @@ public class YouTubePublicationService {
     public record FinalizeResult(
             boolean scheduled,
             String privacyStatus
+    ) {
+    }
+
+    public record YouTubeVideoState(
+            String uploadStatus,
+            String privacyStatus,
+            String failureReason,
+            String rejectionReason
     ) {
     }
 }
