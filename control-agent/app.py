@@ -75,6 +75,7 @@ MUTATING_ACTIONS = {
     "media.render",
     "media.render-repo-file",
     "gridshare.instance.launch",
+    "gridshare.launch-best-gpu",
     "gridshare.instance.stop",
 }
 
@@ -415,6 +416,251 @@ def execute_gridshare_action(
             "DELETE",
             f"/v1/instances/{instance_id}",
         )
+
+    if action == "gridshare.launch-best-gpu":
+        min_vram_gb = float(
+            args.get("minVramGb", 12)
+        )
+        min_system_ram_gb = float(
+            args.get("minSystemRamGb", 12)
+        )
+        max_hourly_rate_inr = float(
+            args.get("maxHourlyRateInr", 40)
+        )
+        min_reliability_score = float(
+            args.get("minReliabilityScore", 2.5)
+        )
+        max_attempts = int(
+            args.get("maxAttempts", 4)
+        )
+
+        if min_vram_gb <= 0:
+            raise ValueError(
+                "minVramGb must be positive"
+            )
+        if min_system_ram_gb <= 0:
+            raise ValueError(
+                "minSystemRamGb must be positive"
+            )
+        if max_hourly_rate_inr <= 0:
+            raise ValueError(
+                "maxHourlyRateInr must be positive"
+            )
+        if (
+            min_reliability_score < 0
+            or min_reliability_score > 5
+        ):
+            raise ValueError(
+                "minReliabilityScore must be between 0 and 5"
+            )
+        if max_attempts < 1 or max_attempts > 10:
+            raise ValueError(
+                "maxAttempts must be between 1 and 10"
+            )
+
+        inventory = gridshare_request(
+            "GET",
+            "/nodes/marketplace",
+            query={"available_only": "true"},
+        )
+        inventory_body = inventory.get("body")
+        if not isinstance(inventory_body, list):
+            raise RuntimeError(
+                "GridShare marketplace response was not an array"
+            )
+
+        candidates: list[dict[str, Any]] = []
+        for node in inventory_body:
+            if not isinstance(node, dict):
+                continue
+            if not bool(node.get("is_available")):
+                continue
+            if not bool(node.get("cuda_available")):
+                continue
+
+            try:
+                vram_gb = float(
+                    node.get("gpu_vram_gb") or 0
+                )
+                ram_gb = float(
+                    node.get("ram_total_gb") or 0
+                )
+                hourly_rate = float(
+                    node.get("price_per_hour_inr") or 0
+                )
+                reliability = float(
+                    node.get("reliability_score") or 0
+                )
+                benchmark_tflops = float(
+                    node.get("benchmark_tflops") or 0
+                )
+            except (TypeError, ValueError):
+                continue
+
+            if vram_gb + 0.01 < min_vram_gb:
+                continue
+            if ram_gb + 0.01 < min_system_ram_gb:
+                continue
+            if hourly_rate <= 0:
+                continue
+            if hourly_rate > max_hourly_rate_inr:
+                continue
+            if reliability < min_reliability_score:
+                continue
+
+            candidate = dict(node)
+            candidate["_rank_vram"] = vram_gb
+            candidate["_rank_ram"] = ram_gb
+            candidate["_rank_rate"] = hourly_rate
+            candidate["_rank_reliability"] = reliability
+            candidate["_rank_tflops"] = benchmark_tflops
+            candidates.append(candidate)
+
+        # Strongest qualifying GPU first. Reliability breaks near-ties, then
+        # VRAM, with lower price as the final tie-breaker.
+        candidates.sort(
+            key=lambda node: (
+                -float(node["_rank_tflops"]),
+                -float(node["_rank_reliability"]),
+                -float(node["_rank_vram"]),
+                float(node["_rank_rate"]),
+            )
+        )
+
+        if not candidates:
+            return {
+                "httpStatus": 409,
+                "body": {
+                    "status": "NO_QUALIFYING_GPU_AVAILABLE",
+                    "constraints": {
+                        "minVramGb": min_vram_gb,
+                        "minSystemRamGb": min_system_ram_gb,
+                        "maxHourlyRateInr": (
+                            max_hourly_rate_inr
+                        ),
+                        "minReliabilityScore": (
+                            min_reliability_score
+                        ),
+                    },
+                },
+            }
+
+        common_args = dict(args)
+        for key in (
+            "minVramGb",
+            "minSystemRamGb",
+            "minReliabilityScore",
+            "maxAttempts",
+        ):
+            common_args.pop(key, None)
+
+        attempts: list[dict[str, Any]] = []
+        for candidate in candidates[:max_attempts]:
+            node_id = str(
+                candidate.get("id") or ""
+            ).strip()
+            if not node_id:
+                continue
+
+            attempt_args = dict(common_args)
+            attempt_args["nodeId"] = node_id
+            attempt_args["maxHourlyRateInr"] = (
+                max_hourly_rate_inr
+            )
+
+            try:
+                result = execute_gridshare_action(
+                    "gridshare.instance.launch",
+                    attempt_args,
+                )
+            except RuntimeError as exception:
+                attempts.append(
+                    {
+                        "nodeId": node_id,
+                        "gpu": candidate.get("gpu_name"),
+                        "status": "PRELAUNCH_REJECTED",
+                        "error": str(exception),
+                    }
+                )
+                continue
+
+            status = (
+                result.get("body", {}).get("status")
+                if isinstance(result, dict)
+                else None
+            )
+            if (
+                isinstance(result, dict)
+                and int(result.get("httpStatus", 0)) < 400
+            ):
+                result_body = result.get("body")
+                if isinstance(result_body, dict):
+                    result_body[
+                        "bestGpuSelection"
+                    ] = {
+                        "selectedNodeId": node_id,
+                        "selectedGpu": candidate.get(
+                            "gpu_name"
+                        ),
+                        "selectedVramGb": candidate.get(
+                            "gpu_vram_gb"
+                        ),
+                        "selectedSystemRamGb": candidate.get(
+                            "ram_total_gb"
+                        ),
+                        "selectedRatePerHourInr": (
+                            candidate.get(
+                                "price_per_hour_inr"
+                            )
+                        ),
+                        "selectedBenchmarkTflops": (
+                            candidate.get(
+                                "benchmark_tflops"
+                            )
+                        ),
+                        "selectedReliabilityScore": (
+                            candidate.get(
+                                "reliability_score"
+                            )
+                        ),
+                        "attemptCount": (
+                            len(attempts) + 1
+                        ),
+                    }
+                return result
+
+            attempts.append(
+                {
+                    "nodeId": node_id,
+                    "gpu": candidate.get("gpu_name"),
+                    "status": (
+                        status
+                        or "REJECTED_AFTER_LAUNCH"
+                    ),
+                    "result": result.get("body")
+                    if isinstance(result, dict)
+                    else result,
+                }
+            )
+
+        return {
+            "httpStatus": 409,
+            "body": {
+                "status": "NO_ACCEPTABLE_GPU_PROVISIONED",
+                "attemptCount": len(attempts),
+                "attempts": attempts,
+                "constraints": {
+                    "minVramGb": min_vram_gb,
+                    "minSystemRamGb": min_system_ram_gb,
+                    "maxHourlyRateInr": (
+                        max_hourly_rate_inr
+                    ),
+                    "minReliabilityScore": (
+                        min_reliability_score
+                    ),
+                },
+            },
+        }
 
     if action == "gridshare.instance.launch":
         preferred_node_id = required_text(
