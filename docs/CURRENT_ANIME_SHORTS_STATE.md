@@ -1,0 +1,142 @@
+# Current Anime Shorts State
+
+Updated: 2026-10-04
+
+This document is the current source of truth for anime Short creative direction.
+When older notes conflict with this document, follow this document.
+
+## Primary objective
+
+The current priority is not generic anime recap generation. It is producing
+high-engagement, high-average-view-duration anime Shorts with strong editorial
+identity.
+
+The Creative Director may use:
+- one episode;
+- multiple episodes from the same anime;
+- multiple anime when a cross-anime comparison is genuinely stronger.
+
+Source diversity is a tool, not a quota. Use whichever sources create the most
+interesting, clear and defensible Short.
+
+## Current creative style
+
+The accepted style is:
+- provocative thesis / fandom argument;
+- Gen-Z conversational commentary and playful roasting;
+- actual source receipts that prove or complicate the claim;
+- creator interpretation between receipts;
+- character reactions and emotionally useful anime footage;
+- a reversal/contradiction/payoff;
+- a final question that gives viewers something real to argue about.
+
+Useful language can include "stans", "bro", "crashing out", "low-key",
+"speedrunning", "defend your GOAT", and meme/tech metaphors, but slang must be
+earned by the scene and should not replace coherent analysis.
+
+## Source inspection workflow
+
+Do not finalize a Short from transcript windows alone.
+
+For each serious Short:
+1. inspect the available full analysis proxies;
+2. identify visually strong setup, reaction, conflict, reveal and payoff shots;
+3. search adjacent episodes when they contain a better receipt or visual;
+4. search other anime only when the concept is inherently comparative;
+5. build the story around the strongest material;
+6. then resolve exact source timings, framing and captions.
+
+If more episode data is needed, request/generate the relevant analysis proxy
+before locking the final CreativePlan.
+
+## Framing
+
+For anime Shorts, subject-aware portrait is preferred when it preserves the
+important character/action. FIT_BLUR is a composition-preserving fallback, not
+the default look.
+
+Use FIT_BLUR for:
+- wide two-character compositions;
+- crowds;
+- attacks/action crossing the full 16:9 frame;
+- shots where portrait would remove the narrative subject.
+
+Split source ranges at natural shot boundaries when framing needs to change.
+
+The renderer should use precise subject focus (focusX / future subject tracking)
+rather than only LEFT/CENTER/RIGHT buckets.
+
+## Current Geto / Gojo benchmark
+
+The current accepted direction is the Geto/Gojo "morality patch" engagement-bait
+Short.
+
+Latest inspected v2 output:
+- duration: approximately 83.11 seconds;
+- 1080x1920;
+- 24000/1001 fps;
+- H.264 video around 1.99 Mb/s;
+- AAC audio around 194 kb/s;
+- integrated loudness measured at -14.0 LUFS;
+- loudness range measured at about 4.3 LU.
+
+The output is a good creative baseline, but it still uses too much FIT_BLUR and
+leans too heavily on one late episode. Future revisions should pull earlier
+setup/contrast material when it improves the story.
+
+The uploaded analysis proxies currently include the material corresponding to
+JJK S02E03 / overall Episode 27 and JJK S02E04. A full S02E05 proxy is the next
+important input for a complete Geto deterioration arc; S02E01 and S02E02 are
+also useful if we want stronger "before everything broke" friendship/banter
+material.
+
+## Duration
+
+There is no fixed target that should force padding or over-compression.
+
+For current engagement-bait Shorts, approximately 70-90 seconds is a useful
+working range. Go longer only when every additional receipt/reaction/story beat
+earns retention. Average view duration and rewatchability matter more than
+hitting a predetermined runtime.
+
+## Audio/video quality
+
+Quality outranks render speed and cloud cost.
+
+Current production baseline:
+- libx264;
+- CRF 18;
+- veryfast;
+- BT.709 / yuv420p;
+- AAC 192 kb/s;
+- final EBU R128 master around -14 LUFS / -1.5 dBTP;
+- Kokoro narration using the selected production voice.
+
+Do not change the audio voice/engine or video quality profile merely to make a
+GPU benchmark look faster.
+
+## GPU creative rendering
+
+The GPU worker was originally preprocessing-first. Creative GPU rendering is
+now being prepared as an optional benchmark path:
+- production Kokoro must also exist on the GPU worker;
+- FFmpeg h264_nvenc must pass a real smoke encode;
+- the creative renderer keeps libx264 as the default/fallback;
+- NVENC is optional and quality-gated.
+
+A GPU render is adopted only if the same CreativePlan renders materially faster
+without a practically visible/audible regression after comparison.
+
+## Superseded older assumptions
+
+The following older assumptions should no longer guide anime engagement Shorts:
+- staying inside one candidate/episode when a stronger cross-episode story
+  exists;
+- treating FIT_BLUR as the safe visual default for most anime footage;
+- optimizing for cut count over story completeness and reactions;
+- neutral analysis language with only a weak engagement question at the end;
+- choosing a fixed long duration before determining whether the story earns it;
+- adopting GPU rendering solely because a GPU is available.
+
+Current rule: strongest story + strongest receipts + strong subject framing +
+provocative original commentary + quality-first rendering.
