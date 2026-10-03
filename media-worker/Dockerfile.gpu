@@ -58,6 +58,8 @@ RUN --mount=type=cache,target=/root/.cache/pip \
         --retries 10 \
         -r requirements.txt
 
+RUN python -c "import torch, torchvision, torchaudio, whisperx, ctranslate2; assert torch.__version__.startswith('2.8.0'); assert torch.version.cuda is not None; print('VERIFY GPU PYTHON STACK', torch.__version__, torch.version.cuda, torchvision.__version__, torchaudio.__version__, ctranslate2.__version__)"
+
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -m spacy download en_core_web_sm
 
