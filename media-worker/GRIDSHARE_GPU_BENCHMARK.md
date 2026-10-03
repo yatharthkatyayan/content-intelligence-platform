@@ -101,3 +101,44 @@ storage strategy. Large episode files and model caches should eventually move
 to object storage so compute instances can be disposable.
 
 For the first benchmark, instance-local disk is sufficient.
+
+
+## First GridShare launch strategy
+
+For the first paid benchmark, do not publish the private Content Platform source
+inside a public container registry.
+
+Launch this public base image on the selected NVIDIA node:
+
+    pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+
+Then copy only the media-worker preprocessing files from the local laptop into:
+
+    /workspace/content-platform-media-worker
+
+Required files/directories:
+
+- app/
+- requirements.gpu.txt
+- gpu-smoke.py
+- gpu-benchmark.py
+- gridshare-bootstrap.sh
+
+Run:
+
+    chmod +x /workspace/content-platform-media-worker/gridshare-bootstrap.sh
+    /workspace/content-platform-media-worker/gridshare-bootstrap.sh
+
+Then:
+
+    source /workspace/content-platform-media-worker/gridshare-runtime.env
+    python /workspace/content-platform-media-worker/gpu-smoke.py
+
+Only after the smoke test reports OK should an episode be uploaded and large-v3
+downloaded.
+
+This first worker intentionally excludes anime-face-detector. Version 0.1.0
+requires Python 3.12, while the official PyTorch 2.8 CUDA runtime uses Python
+3.11. The cloud benchmark is therefore scoped to WhisperX and analysis-proxy.
+Shot/framing analysis remains a separate stage until we decide whether to keep
+it local/CPU or give it a dedicated Python 3.12 worker.
