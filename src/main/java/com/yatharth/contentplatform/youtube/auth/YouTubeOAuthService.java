@@ -6,12 +6,12 @@ import com.google.api.client.extensions.jetty.auth.oauth2.LocalServerReceiver;
 import com.google.api.client.googleapis.auth.oauth2.GoogleAuthorizationCodeFlow;
 import com.google.api.client.googleapis.auth.oauth2.GoogleClientSecrets;
 import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
-import com.google.api.client.http.HttpRequest;
 import com.google.api.client.http.HttpRequestInitializer;
 import com.google.api.client.http.HttpTransport;
 import com.google.api.client.json.gson.GsonFactory;
 import com.google.api.client.util.store.FileDataStoreFactory;
 import com.google.api.services.youtube.YouTube;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
@@ -35,11 +35,8 @@ public class YouTubeOAuthService {
                     "https://www.googleapis.com/auth/youtube.readonly"
             );
 
-    private static final String CREDENTIALS_RESOURCE =
+    private static final String LEGACY_CREDENTIALS_RESOURCE =
             "/youtube/client_secret.json";
-
-    private static final Path TOKENS_DIRECTORY =
-            Path.of("youtube-tokens");
 
     private static final int CONNECT_TIMEOUT_MILLIS =
             60_000;
@@ -50,32 +47,29 @@ public class YouTubeOAuthService {
     private static final int WRITE_TIMEOUT_MILLIS =
             30 * 60 * 1000;
 
+    @Value("${youtube.oauth.client-secret-path:}")
+    private String clientSecretPath;
+
+    @Value("${youtube.oauth.tokens-directory:youtube-tokens}")
+    private String tokensDirectory;
+
+    @Value("${youtube.oauth.allow-interactive:false}")
+    private boolean allowInteractive;
+
     public YouTube getYouTubeClient() {
-
         try {
-
             HttpTransport httpTransport =
                     GoogleNetHttpTransport.newTrustedTransport();
 
-            GoogleClientSecrets clientSecrets;
+            GoogleClientSecrets clientSecrets =
+                    loadClientSecrets();
 
-            try (InputStream inputStream =
-                         getClass()
-                                 .getResourceAsStream(CREDENTIALS_RESOURCE)) {
-
-                if (inputStream == null) {
-                    throw new IllegalStateException(
-                            "YouTube OAuth client_secret.json not found at "
-                                    + CREDENTIALS_RESOURCE
+            Path tokenPath =
+                    Files.createDirectories(
+                            Path.of(tokensDirectory)
+                                    .toAbsolutePath()
+                                    .normalize()
                     );
-                }
-
-                clientSecrets =
-                        GoogleClientSecrets.load(
-                                JSON_FACTORY,
-                                new InputStreamReader(inputStream)
-                        );
-            }
 
             GoogleAuthorizationCodeFlow flow =
                     new GoogleAuthorizationCodeFlow.Builder(
@@ -86,38 +80,52 @@ public class YouTubeOAuthService {
                     )
                             .setDataStoreFactory(
                                     new FileDataStoreFactory(
-                                            Files.createDirectories(
-                                                    TOKENS_DIRECTORY
-                                            ).toFile()
+                                            tokenPath.toFile()
                                     )
                             )
                             .setAccessType("offline")
                             .build();
 
-            LocalServerReceiver receiver =
-                    new LocalServerReceiver.Builder()
-                            .setPort(8888)
-                            .build();
-
             Credential credential =
-                    new AuthorizationCodeInstalledApp(
-                            flow,
-                            receiver
-                    ).authorize("youtube-user");
+                    flow.loadCredential("youtube-user");
+
+            if (credential == null
+                    || (
+                    credential.getAccessToken() == null
+                            && credential.getRefreshToken() == null
+            )) {
+                if (!allowInteractive) {
+                    throw new IllegalStateException(
+                            "No stored YouTube OAuth credential was found in "
+                                    + tokenPath
+                                    + ". Reuse the existing youtube-tokens "
+                                    + "directory or temporarily enable interactive OAuth."
+                    );
+                }
+
+                LocalServerReceiver receiver =
+                        new LocalServerReceiver.Builder()
+                                .setPort(8888)
+                                .build();
+
+                credential =
+                        new AuthorizationCodeInstalledApp(
+                                flow,
+                                receiver
+                        ).authorize("youtube-user");
+            }
+
+            Credential finalCredential = credential;
 
             HttpRequestInitializer requestInitializer =
                     request -> {
-
-                        credential.initialize(request);
-
+                        finalCredential.initialize(request);
                         request.setConnectTimeout(
                                 CONNECT_TIMEOUT_MILLIS
                         );
-
                         request.setReadTimeout(
                                 READ_TIMEOUT_MILLIS
                         );
-
                         request.setWriteTimeout(
                                 WRITE_TIMEOUT_MILLIS
                         );
@@ -132,10 +140,61 @@ public class YouTubeOAuthService {
                     .build();
 
         } catch (Exception exception) {
-
             throw new IllegalStateException(
                     "Failed to initialize YouTube OAuth client",
                     exception
+            );
+        }
+    }
+
+    private GoogleClientSecrets loadClientSecrets()
+            throws Exception {
+
+        String configuredPath =
+                clientSecretPath == null
+                        ? ""
+                        : clientSecretPath.trim();
+
+        if (!configuredPath.isBlank()) {
+            Path path =
+                    Path.of(configuredPath)
+                            .toAbsolutePath()
+                            .normalize();
+
+            if (!Files.isRegularFile(path)) {
+                throw new IllegalStateException(
+                        "YouTube OAuth client secret file was not found: "
+                                + path
+                );
+            }
+
+            try (InputStream inputStream =
+                         Files.newInputStream(path)) {
+                return GoogleClientSecrets.load(
+                        JSON_FACTORY,
+                        new InputStreamReader(inputStream)
+                );
+            }
+        }
+
+        try (InputStream inputStream =
+                     getClass()
+                             .getResourceAsStream(
+                                     LEGACY_CREDENTIALS_RESOURCE
+                             )) {
+
+            if (inputStream == null) {
+                throw new IllegalStateException(
+                        "YouTube OAuth client secret is not configured. "
+                                + "Set YOUTUBE_OAUTH_CLIENT_SECRET_PATH "
+                                + "or provide "
+                                + LEGACY_CREDENTIALS_RESOURCE
+                );
+            }
+
+            return GoogleClientSecrets.load(
+                    JSON_FACTORY,
+                    new InputStreamReader(inputStream)
             );
         }
     }
