@@ -200,15 +200,37 @@ function Start-PlatformStackFromStableImages {
     $analysisProxy = Resolve-HostPath (Get-DotEnvValue $envFile "ANIME_ANALYSIS_PROXY_HOST_PATH") "analysis-proxy"
     $generated = Resolve-HostPath (Get-DotEnvValue $envFile "CONTENT_PLATFORM_GENERATED_HOST_PATH") "generated"
     $artifactPath = Resolve-HostPath (Get-DotEnvValue $envFile "CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH") "cloud-artifacts"
+    $youtubeOAuthConfig = Resolve-HostPath (Get-DotEnvValue $envFile "YOUTUBE_OAUTH_CONFIG_HOST_PATH") "youtube-oauth"
+    $youtubeOAuthTokens = Resolve-HostPath (Get-DotEnvValue $envFile "YOUTUBE_OAUTH_TOKENS_HOST_PATH") "youtube-tokens"
     $workerPath = Join-Path $deployRepo "media-worker"
 
-    New-Item -ItemType Directory -Force -Path $animeMedia, $analysisProxy, $generated, $artifactPath | Out-Null
+    New-Item -ItemType Directory -Force -Path @(
+        $animeMedia,
+        $analysisProxy,
+        $generated,
+        $artifactPath,
+        $youtubeOAuthConfig,
+        $youtubeOAuthTokens
+    ) | Out-Null
+
+    $legacyClientSecret = Join-Path $mainRepo "src\main\resources\youtube\client_secret.json"
+    $durableClientSecret = Join-Path $youtubeOAuthConfig "client_secret.json"
+
+    if (
+        -not (Test-Path -LiteralPath $durableClientSecret) -and
+        (Test-Path -LiteralPath $legacyClientSecret)
+    ) {
+        Copy-Item -LiteralPath $legacyClientSecret -Destination $durableClientSecret
+        Write-UpdaterLog "migrated YouTube OAuth client secret into durable local config"
+    }
 
     $oldAnime = $env:ANIME_MEDIA_HOST_PATH
     $oldAnalysis = $env:ANIME_ANALYSIS_PROXY_HOST_PATH
     $oldGenerated = $env:CONTENT_PLATFORM_GENERATED_HOST_PATH
     $oldArtifacts = $env:CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH
     $oldWorker = $env:CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH
+    $oldYoutubeConfig = $env:YOUTUBE_OAUTH_CONFIG_HOST_PATH
+    $oldYoutubeTokens = $env:YOUTUBE_OAUTH_TOKENS_HOST_PATH
 
     try {
         $env:ANIME_MEDIA_HOST_PATH = $animeMedia
@@ -216,6 +238,8 @@ function Start-PlatformStackFromStableImages {
         $env:CONTENT_PLATFORM_GENERATED_HOST_PATH = $generated
         $env:CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH = $artifactPath
         $env:CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH = $workerPath
+        $env:YOUTUBE_OAUTH_CONFIG_HOST_PATH = $youtubeOAuthConfig
+        $env:YOUTUBE_OAUTH_TOKENS_HOST_PATH = $youtubeOAuthTokens
 
         $composeArgs = @(
             "-p", "contentplatform",
@@ -255,6 +279,8 @@ function Start-PlatformStackFromStableImages {
         $env:CONTENT_PLATFORM_GENERATED_HOST_PATH = $oldGenerated
         $env:CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH = $oldArtifacts
         $env:CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH = $oldWorker
+        $env:YOUTUBE_OAUTH_CONFIG_HOST_PATH = $oldYoutubeConfig
+        $env:YOUTUBE_OAUTH_TOKENS_HOST_PATH = $oldYoutubeTokens
     }
 }
 
