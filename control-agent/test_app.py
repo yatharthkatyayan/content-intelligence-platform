@@ -95,6 +95,82 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    @patch("app.gridshare_request")
+    def test_gridshare_launch_is_constrained(
+        self,
+        gridshare_request,
+    ):
+        gridshare_request.return_value = {
+            "httpStatus": 200,
+            "body": {
+                "id": "inst-test",
+            },
+        }
+
+        result = app.execute_gridshare_action(
+            "gridshare.instance.launch",
+            {
+                "minVramGb": 16,
+                "diskGb": 50,
+                "image": "gridshare/pytorch:latest",
+                "exposedPorts": [8090],
+                "env": {
+                    "WHISPERX_MODEL": "large-v3",
+                    "WHISPERX_BATCH_SIZE": "8",
+                },
+            },
+        )
+
+        self.assertEqual(200, result["httpStatus"])
+        gridshare_request.assert_called_once()
+        method, path, payload = (
+            gridshare_request.call_args.args
+        )
+        self.assertEqual("POST", method)
+        self.assertEqual("/v1/instances/", path)
+        self.assertEqual(1, payload["gpu_count"])
+        self.assertEqual(16, payload["min_vram_gb"])
+        self.assertEqual(50, payload["disk_gb"])
+
+    @patch("app.gridshare_request")
+    def test_gridshare_launch_rejects_unapproved_image(
+        self,
+        gridshare_request,
+    ):
+        with self.assertRaises(ValueError):
+            app.execute_gridshare_action(
+                "gridshare.instance.launch",
+                {
+                    "minVramGb": 16,
+                    "image": "unknown.registry/bad:latest",
+                },
+            )
+
+        gridshare_request.assert_not_called()
+
+    @patch("app.gridshare_request")
+    def test_gridshare_stop_maps_to_single_instance(
+        self,
+        gridshare_request,
+    ):
+        gridshare_request.return_value = {
+            "httpStatus": 200,
+            "body": {},
+        }
+
+        app.execute_gridshare_action(
+            "gridshare.instance.stop",
+            {
+                "instanceId": "inst_123",
+            },
+        )
+
+        gridshare_request.assert_called_once_with(
+            "DELETE",
+            "/v1/instances/inst_123",
+        )
+
+
     def test_episode_preprocess_maps_to_whitelisted_endpoint(self):
         call = app.command_to_call(
             "episode.preprocess",
