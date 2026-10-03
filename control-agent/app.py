@@ -1874,7 +1874,7 @@ def platform_listener_status() -> dict[str, Any]:
         try:
             heartbeat = json.loads(
                 UPDATER_LISTENER_HEARTBEAT_PATH.read_text(
-                    encoding="utf-8"
+                    encoding="utf-8-sig"
                 )
             )
             updated_at = float(
