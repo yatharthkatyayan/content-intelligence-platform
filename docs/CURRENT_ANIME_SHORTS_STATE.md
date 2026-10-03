@@ -52,6 +52,12 @@ Useful language can include "stans", "bro", "crashing out", "low-key",
 "speedrunning", "defend your GOAT", and meme/tech metaphors, but slang must be
 earned by the scene and should not replace coherent analysis.
 
+Creative freedom is intentionally broad and important for maximum impact, but
+claims must retain a truthful evidence base. Theories and provocative
+interpretations are welcome when the scenes/canon make them plausible; label
+speculation appropriately rather than presenting unsupported invention as
+fact.
+
 ## Source inspection workflow
 
 Do not finalize a Short from transcript windows alone.
@@ -158,3 +164,7 @@ The following older assumptions should no longer guide anime engagement Shorts:
 
 Current rule: strongest story + strongest receipts + strong subject framing +
 provocative original commentary + quality-first rendering.
+
+The Creative Director specifies the edit in full precision; the media worker
+executes that specification deterministically. Rendering limitations should be
+surfaced rather than silently changing creative intent.
