@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import subprocess
 import sys
 import time
 
@@ -117,6 +118,46 @@ def main() -> int:
         )
         print(json.dumps(payload, indent=2))
         return 4
+
+    try:
+        nvenc = subprocess.run(
+            [
+                "ffmpeg",
+                "-hide_banner",
+                "-loglevel", "error",
+                "-f", "lavfi",
+                "-i", "color=c=black:s=320x180:r=24",
+                "-frames:v", "8",
+                "-c:v", "h264_nvenc",
+                "-preset", "p6",
+                "-tune", "hq",
+                "-f", "null",
+                "-",
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        payload["h264Nvenc"] = {
+            "status": "OK" if nvenc.returncode == 0 else "FAILED",
+            "returnCode": nvenc.returncode,
+            "stderr": nvenc.stderr[-2000:],
+        }
+        if nvenc.returncode != 0:
+            payload["status"] = "FAILED"
+            payload["error"] = "FFmpeg h264_nvenc smoke encode failed"
+            print(json.dumps(payload, indent=2))
+            return 5
+    except Exception as exception:
+        payload["status"] = "FAILED"
+        payload["errorType"] = type(exception).__name__
+        payload["error"] = (
+            "FFmpeg h264_nvenc smoke encode failed: "
+            + str(exception)
+        )
+        print(json.dumps(payload, indent=2))
+        return 5
 
     payload["status"] = "OK"
     payload["elapsedSeconds"] = round(
