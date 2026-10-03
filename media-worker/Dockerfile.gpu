@@ -3,22 +3,17 @@
 # GPU/cloud variant of the local CPU media worker.
 #
 # WhisperX 3.8.6 pins the Torch 2.8 family and its upstream Linux CUDA index
-# currently points at cu128. Keep that dependency contract for the first cloud
-# benchmark instead of silently forcing a newer Torch major into WhisperX.
-FROM nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04
+# points at cu128. Use the official PyTorch runtime image so Torch, CUDA and
+# cuDNN are already matched without reinstalling several GB of duplicate libs.
+FROM pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    VIRTUAL_ENV=/opt/venv \
-    PATH="/opt/venv/bin:$PATH"
+    PIP_DISABLE_PIP_VERSION_CHECK=1
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        python3 \
-        python3-pip \
-        python3-venv \
         ffmpeg \
         ca-certificates \
         curl \
@@ -28,7 +23,6 @@ RUN apt-get update \
         fonts-dejavu \
         libsndfile1 \
         libgomp1 \
-    && python3 -m venv /opt/venv \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Deno for yt-dlp YouTube JavaScript challenges.
@@ -48,15 +42,13 @@ WORKDIR /app
 
 COPY requirements.txt .
 
-# WhisperX 3.8.6 expects Torch 2.8.x / torchvision 0.23.x. Install the CUDA
-# builds first so the later requirements install reuses them instead of
-# resolving CPU wheels.
+# Match WhisperX's Torch 2.8 dependency family. The base image already
+# contains torch==2.8.0+cu128.
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -m pip install \
         --timeout 1000 \
         --retries 10 \
         --index-url https://download.pytorch.org/whl/cu128 \
-        "torch==2.8.0" \
         "torchvision==0.23.0" \
         "torchaudio==2.8.0"
 
