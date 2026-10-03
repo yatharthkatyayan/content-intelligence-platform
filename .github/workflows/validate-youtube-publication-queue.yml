@@ -1,0 +1,64 @@
+name: Validate YouTube publication queue
+
+on:
+  push:
+    branches:
+      - automation/youtube-publication-queue-v1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Compile Spring application
+        run: ./mvnw -B -DskipTests compile
+
+      - name: Build and test control agent
+        run: |
+          docker build -t content-platform-control-agent:publication-ci ./control-agent
+          docker run --rm --entrypoint python content-platform-control-agent:publication-ci -m unittest test_app
+
+      - name: Parse updater PowerShell
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path "ops/control-agent-updater.ps1"),
+            [ref]$tokens,
+            [ref]$errors
+          ) | Out-Null
+
+          if ($errors.Count -gt 0) {
+            $errors | Format-List | Out-String | Write-Error
+            throw "PowerShell syntax validation failed"
+          }
+
+      - name: Validate compose configuration
+        env:
+          USERPROFILE: /tmp/content-platform-user
+          ANIME_MEDIA_HOST_PATH: /tmp/anime
+          ANIME_ANALYSIS_PROXY_HOST_PATH: /tmp/analysis-proxy
+          CONTENT_PLATFORM_GENERATED_HOST_PATH: /tmp/generated
+          CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH: /tmp/artifacts
+          CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH: /tmp/media-worker
+          YOUTUBE_OAUTH_CONFIG_HOST_PATH: /tmp/youtube-oauth
+          YOUTUBE_OAUTH_TOKENS_HOST_PATH: /tmp/youtube-tokens
+          GEMINI_API_KEY: test-gemini-key
+          YOUTUBE_API_KEY: test-youtube-key
+        run: docker compose config --services
