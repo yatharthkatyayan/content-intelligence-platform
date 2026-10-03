@@ -94,46 +94,53 @@ system.
 This is especially useful when ChatGPT wants to enqueue one or more renders,
 continue doing other work, and let the renderer process them independently.
 
-## Analysis-proxy and rendered-Short access
+## Analysis-proxy review access
 
-Status: IN_PROGRESS
+Status: DONE
 
-Current decisions:
+Validated on 2026-10-04 against a real cached Jujutsu Kaisen S02E01 proxy.
 
-- no object-storage provider is configured;
-- the user will upload finished rendered Shorts into the active ChatGPT chat
-  for full final visual/audio review for now;
-- analysis proxies should become inspectable through local Content Platform
-  tooling without requiring manual uploads for every episode.
-
-Preferred direction:
-- extend the existing media-worker/control-agent review capabilities rather
-  than create a parallel service;
-- support safe read-only review of approved artifact roots;
-- analysis-proxy discovery/metadata;
-- representative shot/frame extraction;
-- targeted high-density frame inspection by timestamp/range;
-- shot boundaries and source timing;
-- contact sheets/review bundles where useful;
-- generated-video metadata and frame inspection.
-
-Current implementation in progress:
-- `media-worker/app/review_artifacts.py` adds safe allowlisted review roots;
-- `ANALYSIS_PROXY` and `GENERATED_VIDEO` are supported artifact types;
-- discovery/metadata, timestamped representative frames, and shot analysis are
-  exposed through review endpoints;
+Implemented capabilities:
+- safe allowlisted review roots;
+- `ANALYSIS_PROXY` artifact discovery;
+- metadata/fingerprint lookup;
+- representative timestamped frame extraction from exact ranges;
+- shot/face/framing analysis from exact ranges;
 - control-agent actions `review.artifacts`, `review.metadata`,
-  `review.frames`, and `review.shots` are implemented;
-- arbitrary filesystem paths are not accepted;
-- every frame/shot response carries artifact identity/fingerprint and exact
-  source timestamps;
-- deployment now gates on the focused review-artifact unit test module.
+  `review.frames`, and `review.shots`;
+- no arbitrary filesystem paths;
+- every frame/shot response includes artifact identity/fingerprint and exact
+  source timestamps.
 
-This remains IN_PROGRESS until it is deployed and validated against a real
-cached analysis proxy.
+Real validation:
+- sourceContentId 86 source fingerprint begins `beff7bc3ad083e6b`;
+- mapped proxy:
+  `anime-analysis-beff7bc3ad083e6b-7bb8b25860.mp4`;
+- proxy metadata: 1435.085s, 854x480, 24000/1001 fps, audio present;
+- frame review of 1095-1130s returned real images that were inspected by the
+  Creative Director;
+- shot analysis over the same range returned exact shot windows, face counts,
+  framing, motion, focusX and confidence.
+
+The analysis proxy is now the default editorial copy for episode exploration,
+story discovery, reaction/receipt hunting and scene planning.
+
+The original 1080p episode remains the targeted precision source for final
+crop/detail/motion validation and final rendering.
+
+## Rendered-Short review access
+
+Status: PLANNED
+
+Current workflow:
+- `GENERATED_VIDEO` support exists in the local review-artifact API for
+  metadata/frames/shots;
+- full final rendered Shorts are still uploaded by the user into the active
+  ChatGPT chat for complete pacing/motion/audio/visual review;
+- no object-storage provider is configured.
 
 A future private full-artifact bridge can be reconsidered only if local review
-plus user-uploaded final Shorts is insufficient.
+plus user-uploaded final Shorts becomes insufficient.
 
 ## Automatic review bundle
 
