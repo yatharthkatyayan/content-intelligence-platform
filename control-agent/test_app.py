@@ -507,6 +507,90 @@ class ContentControlAgentTest(unittest.TestCase):
         )
 
     @patch("app.gridshare_request")
+    def test_gridshare_launch_uses_mounted_public_key(
+        self,
+        gridshare_request,
+    ):
+        gridshare_request.side_effect = [
+            {
+                "httpStatus": 200,
+                "body": [
+                    {
+                        "id": "node-pytorch",
+                        "is_available": True,
+                        "cuda_available": True,
+                        "gpu_name": "RTX 5070 Ti",
+                        "gpu_vram_gb": 15.9,
+                        "ram_total_gb": 13.8,
+                        "price_per_hour_inr": 37.0,
+                    }
+                ],
+            },
+            {
+                "httpStatus": 201,
+                "body": {
+                    "id": "inst-pytorch",
+                    "node_id": "node-pytorch",
+                    "rate_per_hr_inr": 37.0,
+                },
+            },
+            {
+                "httpStatus": 200,
+                "body": {
+                    "id": "inst-pytorch",
+                    "node_id": "node-pytorch",
+                    "rate_per_hr_inr": 37.0,
+                },
+            },
+        ]
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            private_key = Path(temp_dir) / "id_ed25519"
+            public_key = Path(
+                str(private_key) + ".pub"
+            )
+            public_key.write_text(
+                (
+                    "ssh-ed25519 "
+                    "AAAAC3NzaC1lZDI1NTE5AAAAITest "
+                    "content-platform-gridshare"
+                ),
+                encoding="utf-8",
+            )
+
+            with patch.object(
+                app,
+                "SSH_KEY_PATH",
+                private_key,
+            ):
+                result = app.execute_gridshare_action(
+                    "gridshare.instance.launch",
+                    {
+                        "nodeId": "node-pytorch",
+                        "diskGb": 50,
+                        "image": (
+                            "pytorch/pytorch:"
+                            "2.8.0-cuda12.8-cudnn9-runtime"
+                        ),
+                        "exposedPorts": [8090],
+                        "maxHourlyRateInr": 37,
+                    },
+                )
+
+        self.assertEqual(201, result["httpStatus"])
+        _, _, payload = (
+            gridshare_request.call_args_list[1].args
+        )
+        self.assertEqual(
+            (
+                "ssh-ed25519 "
+                "AAAAC3NzaC1lZDI1NTE5AAAAITest "
+                "content-platform-gridshare"
+            ),
+            payload["ssh_pubkey"],
+        )
+
+    @patch("app.gridshare_request")
     def test_gridshare_launch_auto_stops_node_mismatch(
         self,
         gridshare_request,
