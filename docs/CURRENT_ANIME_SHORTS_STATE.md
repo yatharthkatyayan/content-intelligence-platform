@@ -5,6 +5,24 @@ Updated: 2026-10-04
 This document is the current source of truth for anime Short creative direction.
 When older notes conflict with this document, follow this document.
 
+## Required production workflow
+
+All future anime Short work must follow
+`docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`.
+
+The required sequence is:
+
+1. inspect the current codebase and know the capabilities/tools/data available;
+2. generate and select the strongest engagement idea without being constrained
+   to one episode/anime/format;
+3. lock the script and storyline before exact scene engineering;
+4. resolve exact source ranges, shot selection, framing, captions and audio;
+5. double-check the complete plan to production quality before the first render;
+6. render, inspect and iterate only when a concrete improvement is justified.
+
+If a useful input/capability is missing, request it from the user rather than
+silently dropping the idea or narrowing the creative options.
+
 ## Primary objective
 
 The current priority is not generic anime recap generation. It is producing
