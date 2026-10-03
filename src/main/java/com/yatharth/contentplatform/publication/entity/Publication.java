@@ -1,6 +1,7 @@
 package com.yatharth.contentplatform.publication.entity;
 
 import com.yatharth.contentplatform.content.video.entity.Video;
+import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,9 +20,13 @@ public class Publication {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "video_id", nullable = false, unique = true)
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "video_id", unique = true)
     private Video video;
+
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "media_job_id", unique = true)
+    private MediaProcessingJob mediaJob;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
@@ -35,6 +40,42 @@ public class Publication {
 
     @Column(name = "privacy_status", length = 20)
     private String privacyStatus;
+
+    @Column(name = "final_title", length = 100)
+    private String finalTitle;
+
+    @Column(name = "final_description", columnDefinition = "TEXT")
+    private String finalDescription;
+
+    @Column(name = "final_tags", columnDefinition = "TEXT")
+    private String finalTags;
+
+    @Column(name = "proposed_publish_at")
+    private Instant proposedPublishAt;
+
+    @Column(name = "queued_at")
+    private Instant queuedAt;
+
+    @Column(name = "uploaded_at")
+    private Instant uploadedAt;
+
+    @Column(name = "approved_at")
+    private Instant approvedAt;
+
+    @Column(name = "scheduled_at")
+    private Instant scheduledAt;
+
+    @Column(name = "published_at")
+    private Instant publishedAt;
+
+    @Column(name = "next_attempt_at")
+    private Instant nextAttemptAt;
+
+    @Column(name = "last_attempt_at")
+    private Instant lastAttemptAt;
+
+    @Column(name = "retry_count", nullable = false)
+    private Integer retryCount;
 
     @Column(name = "error_message", columnDefinition = "TEXT")
     private String errorMessage;
@@ -53,12 +94,65 @@ public class Publication {
         updatedAt = now;
 
         if (status == null) {
-            status = PublicationStatus.PENDING_APPROVAL;
+            status = PublicationStatus.PENDING_UPLOAD;
         }
+
+        if (queuedAt == null) {
+            queuedAt = now;
+        }
+
+        if (nextAttemptAt == null
+                && status == PublicationStatus.PENDING_UPLOAD) {
+            nextAttemptAt = now;
+        }
+
+        if (retryCount == null) {
+            retryCount = 0;
+        }
+
+        validateTarget();
     }
 
     @PreUpdate
     protected void onUpdate() {
         updatedAt = Instant.now();
+        validateTarget();
+    }
+
+    public String resolveFilePath() {
+        if (video != null) {
+            return video.getFilePath();
+        }
+
+        if (mediaJob != null) {
+            return mediaJob.getOutputFilePath();
+        }
+
+        return null;
+    }
+
+    public String resolveTargetLabel() {
+        if (video != null) {
+            return video.getTitle();
+        }
+
+        if (mediaJob != null
+                && mediaJob.getCandidateKey() != null
+                && !mediaJob.getCandidateKey().isBlank()) {
+            return mediaJob.getCandidateKey();
+        }
+
+        return "publication-" + (id == null ? "pending" : id);
+    }
+
+    private void validateTarget() {
+        boolean hasVideo = video != null;
+        boolean hasMediaJob = mediaJob != null;
+
+        if (hasVideo == hasMediaJob) {
+            throw new IllegalStateException(
+                    "Publication must reference exactly one output target"
+            );
+        }
     }
 }
