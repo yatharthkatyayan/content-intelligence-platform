@@ -95,6 +95,74 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_publication_queue_maps_to_spring(self):
+        call = app.command_to_call(
+            "publication.queue",
+            {},
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/publications/queue/unlisted"
+            )
+        )
+
+    def test_publication_prepare_maps_payload(self):
+        payload = {
+            "title": "Gojo's Past Changed Everything",
+            "description": "Anime Moment Lab review.",
+            "tags": ["jujutsu kaisen", "gojo", "shorts"],
+            "publishAt": "2026-10-04T15:30:00Z",
+        }
+
+        call = app.command_to_call(
+            "publication.prepare",
+            {
+                "publicationId": 41,
+                "payload": payload,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/publications/41/prepare"
+            )
+        )
+        self.assertEqual(payload, call.body)
+
+    def test_publication_approve_maps_to_spring(self):
+        call = app.command_to_call(
+            "publication.approve",
+            {
+                "publicationId": 41,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/publications/41/approve"
+            )
+        )
+        self.assertIsNone(call.body)
+
+    def test_publication_create_media_job_maps_to_spring(self):
+        call = app.command_to_call(
+            "publication.create-media-job",
+            {
+                "mediaJobId": 88,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/publications/media-jobs/88"
+            )
+        )
+
     @patch("app.gridshare_request")
     def test_gridshare_gpus_uses_live_marketplace_endpoint(
         self,
