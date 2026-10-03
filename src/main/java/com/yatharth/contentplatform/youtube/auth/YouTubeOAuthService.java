@@ -1,10 +1,9 @@
 package com.yatharth.contentplatform.youtube.auth;
 
 import com.google.api.client.auth.oauth2.Credential;
-import com.google.api.client.extensions.java6.auth.oauth2.AuthorizationCodeInstalledApp;
-import com.google.api.client.extensions.jetty.auth.oauth2.LocalServerReceiver;
 import com.google.api.client.googleapis.auth.oauth2.GoogleAuthorizationCodeFlow;
 import com.google.api.client.googleapis.auth.oauth2.GoogleClientSecrets;
+import com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse;
 import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
 import com.google.api.client.http.HttpRequestInitializer;
 import com.google.api.client.http.HttpTransport;
@@ -25,6 +24,9 @@ public class YouTubeOAuthService {
 
     private static final String APPLICATION_NAME =
             "Content Intelligence Platform";
+
+    private static final String USER_KEY =
+            "youtube-user";
 
     private static final GsonFactory JSON_FACTORY =
             GsonFactory.getDefaultInstance();
@@ -54,73 +56,38 @@ public class YouTubeOAuthService {
     @Value("${youtube.oauth.tokens-directory:youtube-tokens}")
     private String tokensDirectory;
 
-    @Value("${youtube.oauth.allow-interactive:false}")
-    private boolean allowInteractive;
+    @Value(
+            "${youtube.oauth.redirect-uri:"
+                    + "http://localhost:8080/api/v1/youtube/oauth/callback}"
+    )
+    private String redirectUri;
 
     public YouTube getYouTubeClient() {
         try {
             HttpTransport httpTransport =
                     GoogleNetHttpTransport.newTrustedTransport();
 
-            GoogleClientSecrets clientSecrets =
-                    loadClientSecrets();
-
-            Path tokenPath =
-                    Files.createDirectories(
-                            Path.of(tokensDirectory)
-                                    .toAbsolutePath()
-                                    .normalize()
-                    );
-
             GoogleAuthorizationCodeFlow flow =
-                    new GoogleAuthorizationCodeFlow.Builder(
-                            httpTransport,
-                            JSON_FACTORY,
-                            clientSecrets,
-                            SCOPES
-                    )
-                            .setDataStoreFactory(
-                                    new FileDataStoreFactory(
-                                            tokenPath.toFile()
-                                    )
-                            )
-                            .setAccessType("offline")
-                            .build();
+                    buildFlow(httpTransport);
 
             Credential credential =
-                    flow.loadCredential("youtube-user");
+                    flow.loadCredential(USER_KEY);
 
             if (credential == null
                     || (
                     credential.getAccessToken() == null
                             && credential.getRefreshToken() == null
             )) {
-                if (!allowInteractive) {
-                    throw new IllegalStateException(
-                            "No stored YouTube OAuth credential was found in "
-                                    + tokenPath
-                                    + ". Reuse the existing youtube-tokens "
-                                    + "directory or temporarily enable interactive OAuth."
-                    );
-                }
-
-                LocalServerReceiver receiver =
-                        new LocalServerReceiver.Builder()
-                                .setPort(8888)
-                                .build();
-
-                credential =
-                        new AuthorizationCodeInstalledApp(
-                                flow,
-                                receiver
-                        ).authorize("youtube-user");
+                throw new IllegalStateException(
+                        "No stored YouTube OAuth credential was found. "
+                                + "Open /api/v1/youtube/oauth/start "
+                                + "once to authorize the channel."
+                );
             }
-
-            Credential finalCredential = credential;
 
             HttpRequestInitializer requestInitializer =
                     request -> {
-                        finalCredential.initialize(request);
+                        credential.initialize(request);
                         request.setConnectTimeout(
                                 CONNECT_TIMEOUT_MILLIS
                         );
@@ -146,6 +113,88 @@ public class YouTubeOAuthService {
                     exception
             );
         }
+    }
+
+    public String createAuthorizationUrl() {
+        try {
+            HttpTransport httpTransport =
+                    GoogleNetHttpTransport.newTrustedTransport();
+
+            GoogleAuthorizationCodeFlow flow =
+                    buildFlow(httpTransport);
+
+            return flow.newAuthorizationUrl()
+                    .setRedirectUri(redirectUri)
+                    .set("prompt", "consent")
+                    .build();
+
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Failed to create YouTube OAuth authorization URL",
+                    exception
+            );
+        }
+    }
+
+    public void authorize(String code) {
+        if (code == null || code.isBlank()) {
+            throw new IllegalArgumentException(
+                    "YouTube OAuth authorization code is required"
+            );
+        }
+
+        try {
+            HttpTransport httpTransport =
+                    GoogleNetHttpTransport.newTrustedTransport();
+
+            GoogleAuthorizationCodeFlow flow =
+                    buildFlow(httpTransport);
+
+            GoogleTokenResponse tokenResponse =
+                    flow.newTokenRequest(code.trim())
+                            .setRedirectUri(redirectUri)
+                            .execute();
+
+            flow.createAndStoreCredential(
+                    tokenResponse,
+                    USER_KEY
+            );
+
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Failed to store YouTube OAuth authorization",
+                    exception
+            );
+        }
+    }
+
+    private GoogleAuthorizationCodeFlow buildFlow(
+            HttpTransport httpTransport
+    ) throws Exception {
+
+        GoogleClientSecrets clientSecrets =
+                loadClientSecrets();
+
+        Path tokenPath =
+                Files.createDirectories(
+                        Path.of(tokensDirectory)
+                                .toAbsolutePath()
+                                .normalize()
+                );
+
+        return new GoogleAuthorizationCodeFlow.Builder(
+                httpTransport,
+                JSON_FACTORY,
+                clientSecrets,
+                SCOPES
+        )
+                .setDataStoreFactory(
+                        new FileDataStoreFactory(
+                                tokenPath.toFile()
+                        )
+                )
+                .setAccessType("offline")
+                .build();
     }
 
     private GoogleClientSecrets loadClientSecrets()
