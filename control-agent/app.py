@@ -92,10 +92,17 @@ UPDATER_DEPLOYED_SHA_PATH = (
     UPDATER_ROOT / "deployed-platform-stack.sha"
 )
 UPDATER_LOG_PATH = UPDATER_ROOT / "logs" / "updater.log"
+UPDATER_LISTENER_HEARTBEAT_PATH = (
+    UPDATER_ROOT / "listener-heartbeat.json"
+)
+UPDATER_LISTENER_STOP_PATH = (
+    UPDATER_ROOT / "listener-stop.request"
+)
 TITLE_PREFIX = "[CONTROL]"
 
 MUTATING_ACTIONS = {
     "control-agent.update",
+    "control-agent.listener-stop",
     "episode.ingest",
     "episode.preprocess",
     "episode.analysis-proxy",
@@ -1842,6 +1849,60 @@ def request_platform_update(
     }
 
 
+def platform_listener_status() -> dict[str, Any]:
+    heartbeat = None
+    running = False
+
+    if UPDATER_LISTENER_HEARTBEAT_PATH.exists():
+        try:
+            heartbeat = json.loads(
+                UPDATER_LISTENER_HEARTBEAT_PATH.read_text(
+                    encoding="utf-8"
+                )
+            )
+            updated_at = float(
+                heartbeat.get("updatedAtEpoch") or 0
+            )
+            poll_seconds = max(
+                1.0,
+                float(
+                    heartbeat.get("pollSeconds") or 2
+                ),
+            )
+            running = (
+                time.time() - updated_at
+                <= max(10.0, poll_seconds * 4.0)
+            )
+        except Exception:
+            heartbeat = {
+                "status": "UNREADABLE_HEARTBEAT",
+            }
+
+    return {
+        "status": (
+            "LISTENING"
+            if running
+            else "STOPPED"
+        ),
+        "heartbeat": heartbeat,
+    }
+
+
+def request_listener_stop() -> dict[str, Any]:
+    UPDATER_ROOT.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+    UPDATER_LISTENER_STOP_PATH.write_text(
+        "stop\n",
+        encoding="utf-8",
+    )
+    return {
+        "status": "STOP_REQUESTED",
+        "listenerStatus": platform_listener_status(),
+    }
+
+
 def platform_update_status() -> dict[str, Any]:
     deployed_sha = None
     if UPDATER_DEPLOYED_SHA_PATH.exists():
@@ -1902,6 +1963,18 @@ def execute_action(
         return {
             "httpStatus": 202,
             "body": request_platform_update(args),
+        }
+
+    if action == "control-agent.listener-status":
+        return {
+            "httpStatus": 200,
+            "body": platform_listener_status(),
+        }
+
+    if action == "control-agent.listener-stop":
+        return {
+            "httpStatus": 202,
+            "body": request_listener_stop(),
         }
 
     if action == "control-agent.update-status":
