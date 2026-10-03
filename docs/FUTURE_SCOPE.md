@@ -14,6 +14,7 @@ silently reinvent future plans.
 
 - PLANNED — accepted future scope, not yet active
 - READY_FOR_DESIGN — next-level design can begin when prioritized
+- IN_PROGRESS — implementation/validation is actively underway
 - EXPERIMENT — should be benchmarked/validated before adoption
 - DEFERRED — intentionally postponed
 - DONE — implemented and validated; move durable details to current-state docs
@@ -95,7 +96,7 @@ continue doing other work, and let the renderer process them independently.
 
 ## Analysis-proxy and rendered-Short access
 
-Status: READY_FOR_DESIGN
+Status: IN_PROGRESS
 
 Current decisions:
 
@@ -115,6 +116,21 @@ Preferred direction:
 - shot boundaries and source timing;
 - contact sheets/review bundles where useful;
 - generated-video metadata and frame inspection.
+
+Current implementation in progress:
+- `media-worker/app/review_artifacts.py` adds safe allowlisted review roots;
+- `ANALYSIS_PROXY` and `GENERATED_VIDEO` are supported artifact types;
+- discovery/metadata, timestamped representative frames, and shot analysis are
+  exposed through review endpoints;
+- control-agent actions `review.artifacts`, `review.metadata`,
+  `review.frames`, and `review.shots` are implemented;
+- arbitrary filesystem paths are not accepted;
+- every frame/shot response carries artifact identity/fingerprint and exact
+  source timestamps;
+- deployment now gates on the focused review-artifact unit test module.
+
+This remains IN_PROGRESS until it is deployed and validated against a real
+cached analysis proxy.
 
 A future private full-artifact bridge can be reconsidered only if local review
 plus user-uploaded final Shorts is insufficient.
