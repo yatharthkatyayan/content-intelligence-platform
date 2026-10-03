@@ -286,3 +286,63 @@ The durable bundle contains at least:
 
 Raw extracted audio, temporary FFmpeg intermediates, virtual environments,
 model downloads, and CUDA scratch files remain disposable.
+
+
+## Automatic host updater
+
+The control agent no longer depends on the local media-worker service. GitHub
+and GridShare control remains available while Spring Boot and the local
+media-worker are stopped.
+
+A Windows scheduled task can keep the control agent current automatically
+without granting the container access to the Docker socket or unrestricted
+host execution.
+
+Install it once from the repository root:
+
+    powershell -ExecutionPolicy Bypass -File .\ops\install-control-agent-updater.ps1
+
+The installer:
+
+- registers a current-user Scheduled Task;
+- runs once at logon and every two minutes by default;
+- stores updater state under
+  `%LOCALAPPDATA%\ContentPlatform\Updater`;
+- creates a separate deployment clone instead of modifying the developer
+  checkout.
+
+Each update cycle:
+
+1. fetches the configured `CONTENT_CONTROL_GITHUB_REF` branch into the
+   isolated deployment clone;
+2. builds a candidate control-agent image;
+3. runs the complete control-agent unit suite against that image;
+4. preserves the currently running agent while build/tests execute;
+5. tags the tested candidate as `content-platform-control-agent:local`;
+6. recreates only `content-control-agent` using `--no-deps --no-build`;
+7. verifies the replacement container remains running;
+8. automatically restores the previous stable image if replacement fails.
+
+The updater deliberately does not rebuild or start Spring Boot, Postgres, or
+the local media worker.
+
+The deployment clone also supplies the latest approved `media-worker`
+preprocessing files mounted read-only into the control agent. Durable episode
+media and cloud artifacts continue to come from the main machine paths defined
+in the main checkout's `.env`.
+
+Logs:
+
+    %LOCALAPPDATA%\ContentPlatform\Updater\logs\updater.log
+
+To change the poll cadence:
+
+    powershell -ExecutionPolicy Bypass -File .\ops\install-control-agent-updater.ps1 -IntervalMinutes 5
+
+To uninstall the task:
+
+    powershell -ExecutionPolicy Bypass -File .\ops\uninstall-control-agent-updater.ps1
+
+To also remove the isolated deployment clone/state:
+
+    powershell -ExecutionPolicy Bypass -File .\ops\uninstall-control-agent-updater.ps1 -RemoveDeploymentClone
