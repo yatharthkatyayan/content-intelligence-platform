@@ -40,7 +40,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 
 WORKDIR /app
 
-COPY requirements.txt .
+COPY requirements.gpu.txt .
 
 # Match WhisperX's Torch 2.8 dependency family. The base image already
 # contains torch==2.8.0+cu128.
@@ -56,16 +56,9 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     python -m pip install \
         --timeout 1000 \
         --retries 10 \
-        -r requirements.txt
+        -r requirements.gpu.txt
 
 RUN python -c "import torch, torchvision, torchaudio, whisperx, ctranslate2; assert torch.__version__.startswith('2.8.0'); assert torch.version.cuda is not None; print('VERIFY GPU PYTHON STACK', torch.__version__, torch.version.cuda, torchvision.__version__, torchaudio.__version__, ctranslate2.__version__)"
-
-RUN --mount=type=cache,target=/root/.cache/pip \
-    python -m spacy download en_core_web_sm
-
-# The detector is still used by shot/framing analysis. Prefetch it on CPU at
-# image-build time so no GPU is required while building the image.
-RUN python -c "from anime_face_detector import create_detector; create_detector('yolov3', device='cpu', flip_test=False)"
 
 COPY app ./app
 COPY gpu-smoke.py ./gpu-smoke.py
