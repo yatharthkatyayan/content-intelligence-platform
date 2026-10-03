@@ -320,6 +320,26 @@ public class PublicationService {
     }
 
     @Transactional(readOnly = true)
+    public List<ProcessingPublicationWork> getProcessingUploads() {
+        return publicationRepository
+                .findByStatusOrderByCreatedAtAsc(
+                        PublicationStatus.YOUTUBE_PROCESSING
+                )
+                .stream()
+                .filter(publication ->
+                        publication.getYoutubeVideoId() != null
+                                && !publication.getYoutubeVideoId().isBlank()
+                )
+                .map(publication ->
+                        new ProcessingPublicationWork(
+                                publication.getId(),
+                                publication.getYoutubeVideoId()
+                        )
+                )
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
     public List<ScheduledPublicationWork> getScheduledDue(
             Instant now
     ) {
@@ -359,13 +379,61 @@ public class PublicationService {
         publication.setYoutubeVideoId(youtubeVideoId);
         publication.setYoutubeUrl(youtubeUrl);
         publication.setPrivacyStatus("unlisted");
-        publication.setStatus(PublicationStatus.YOUTUBE_UNLISTED);
+        publication.setStatus(PublicationStatus.YOUTUBE_PROCESSING);
         publication.setUploadedAt(Instant.now());
         publication.setRetryCount(0);
         publication.setNextAttemptAt(null);
         publication.setErrorMessage(null);
 
         publicationRepository.save(publication);
+    }
+
+    @Transactional
+    public void markProcessingReady(
+            Long publicationId,
+            String privacyStatus
+    ) {
+        Publication publication = getRequired(publicationId);
+
+        if (publication.getStatus()
+                != PublicationStatus.YOUTUBE_PROCESSING) {
+            return;
+        }
+
+        publication.setStatus(PublicationStatus.YOUTUBE_UNLISTED);
+        publication.setPrivacyStatus(
+                privacyStatus == null || privacyStatus.isBlank()
+                        ? "unlisted"
+                        : privacyStatus
+        );
+        publication.setNextAttemptAt(null);
+        publication.setErrorMessage(null);
+
+        publicationRepository.save(publication);
+    }
+
+    @Transactional
+    public void markProcessingFailed(
+            Long publicationId,
+            String errorMessage
+    ) {
+        Publication publication = getRequired(publicationId);
+
+        if (publication.getStatus()
+                != PublicationStatus.YOUTUBE_PROCESSING) {
+            return;
+        }
+
+        publication.setYoutubeVideoId(null);
+        publication.setYoutubeUrl(null);
+        publication.setPrivacyStatus(null);
+        publication.setUploadedAt(null);
+
+        scheduleFailure(
+                publication,
+                PublicationStatus.PENDING_UPLOAD,
+                errorMessage
+        );
     }
 
     @Transactional
