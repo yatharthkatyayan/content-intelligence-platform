@@ -133,6 +133,39 @@ class ContentControlAgentTest(unittest.TestCase):
         self.assertEqual(50, payload["disk_gb"])
 
     @patch("app.gridshare_request")
+    def test_gridshare_launch_allows_official_pytorch_image(
+        self,
+        gridshare_request,
+    ):
+        gridshare_request.return_value = {
+            "httpStatus": 200,
+            "body": {"id": "inst-pytorch"},
+        }
+
+        result = app.execute_gridshare_action(
+            "gridshare.instance.launch",
+            {
+                "minVramGb": 16,
+                "diskGb": 50,
+                "image": (
+                    "pytorch/pytorch:"
+                    "2.8.0-cuda12.8-cudnn9-runtime"
+                ),
+                "exposedPorts": [8090],
+            },
+        )
+
+        self.assertEqual(200, result["httpStatus"])
+        _, _, payload = gridshare_request.call_args.args
+        self.assertEqual(
+            (
+                "pytorch/pytorch:"
+                "2.8.0-cuda12.8-cudnn9-runtime"
+            ),
+            payload["image"],
+        )
+
+    @patch("app.gridshare_request")
     def test_gridshare_launch_rejects_unapproved_image(
         self,
         gridshare_request,
