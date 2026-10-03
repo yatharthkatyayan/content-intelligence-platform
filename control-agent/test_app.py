@@ -138,7 +138,7 @@ class ContentControlAgentTest(unittest.TestCase):
         result = app.execute_gridshare_action(
             "gridshare.instance.launch",
             {
-                "minVramGb": 16,
+                "nodeId": "node-test",
                 "diskGb": 50,
                 "image": "gridshare/pytorch:latest",
                 "exposedPorts": [8090],
@@ -157,8 +157,9 @@ class ContentControlAgentTest(unittest.TestCase):
         self.assertEqual("POST", method)
         self.assertEqual("/v1/instances/", path)
         self.assertEqual(1, payload["gpu_count"])
-        self.assertEqual(16, payload["min_vram_gb"])
+        self.assertEqual("node-test", payload["node_id"])
         self.assertEqual(50, payload["disk_gb"])
+        self.assertEqual("ondemand", payload["job_type"])
 
     @patch("app.gridshare_request")
     def test_gridshare_launch_allows_official_pytorch_image(
@@ -173,7 +174,7 @@ class ContentControlAgentTest(unittest.TestCase):
         result = app.execute_gridshare_action(
             "gridshare.instance.launch",
             {
-                "minVramGb": 16,
+                "nodeId": "node-pytorch",
                 "diskGb": 50,
                 "image": (
                     "pytorch/pytorch:"
@@ -202,12 +203,34 @@ class ContentControlAgentTest(unittest.TestCase):
             app.execute_gridshare_action(
                 "gridshare.instance.launch",
                 {
-                    "minVramGb": 16,
+                    "nodeId": "node-bad",
                     "image": "unknown.registry/bad:latest",
                 },
             )
 
         gridshare_request.assert_not_called()
+
+    @patch("app.gridshare_request")
+    def test_gridshare_status_uses_sdk_endpoint(
+        self,
+        gridshare_request,
+    ):
+        gridshare_request.return_value = {
+            "httpStatus": 200,
+            "body": {"id": "inst_123"},
+        }
+
+        app.execute_gridshare_action(
+            "gridshare.instance.status",
+            {
+                "instanceId": "inst_123",
+            },
+        )
+
+        gridshare_request.assert_called_once_with(
+            "GET",
+            "/instances/inst_123",
+        )
 
     @patch("app.gridshare_request")
     def test_gridshare_stop_maps_to_single_instance(
@@ -227,8 +250,8 @@ class ContentControlAgentTest(unittest.TestCase):
         )
 
         gridshare_request.assert_called_once_with(
-            "DELETE",
-            "/v1/instances/inst_123",
+            "POST",
+            "/instances/inst_123/stop",
         )
 
 
