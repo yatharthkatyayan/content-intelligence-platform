@@ -1,0 +1,51 @@
+name: Inspect GridShare instance launch API
+
+on:
+  push:
+    branches:
+      - feature/engagement-bait-cross-episode-render
+    paths:
+      - ".github/workflows/inspect-gridshare-launch.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install GridShare SDK
+        run: |
+          python -m pip install --no-cache-dir https://gridshare.in/dl/gridshare-0.2.3-py3-none-any.whl
+
+      - name: Show launch implementation
+        run: |
+          python - <<'PY'
+          import inspect
+          import gridshare
+
+          client = getattr(gridshare, "GridShareClient", None)
+          for name in [
+              "launch_instance",
+              "create_instance",
+              "rent",
+              "run",
+              "launch",
+          ]:
+              fn = getattr(gridshare, name, None)
+              if fn is not None:
+                  print("TOPLEVEL", name)
+                  print(inspect.getsource(fn))
+
+              if client is not None:
+                  method = getattr(client, name, None)
+                  if method is not None:
+                      print("CLIENT", name)
+                      print(inspect.getsource(method))
+
+          print("CLIENT METHODS")
+          if client is not None:
+              print([name for name in dir(client) if not name.startswith("_")])
+          PY
