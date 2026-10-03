@@ -1,5 +1,5 @@
 param(
-    [int]$IntervalMinutes = 2,
+    [int]$IntervalMinutes = 30,
     [string]$TaskName = "ContentPlatformControlAgentUpdater"
 )
 
@@ -58,7 +58,6 @@ $actionArguments = (
 )
 
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $actionArguments
-$logonTrigger = New-ScheduledTaskTrigger -AtLogOn -User $identity
 $repeatTrigger = New-ScheduledTaskTrigger `
     -Once `
     -At ((Get-Date).AddMinutes(1)) `
@@ -80,7 +79,7 @@ $settings = New-ScheduledTaskSettingsSet `
 Register-ScheduledTask `
     -TaskName $TaskName `
     -Action $action `
-    -Trigger @($logonTrigger, $repeatTrigger) `
+    -Trigger $repeatTrigger `
     -Principal $principal `
     -Settings $settings `
     -Description "Checks for an explicit Content Platform update request; Git fetch/build runs only when requested." `
@@ -91,5 +90,5 @@ Start-ScheduledTask -TaskName $TaskName
 Write-Host "Installed scheduled task: $TaskName"
 Write-Host "Branch: $branch"
 Write-Host "Deployment clone/logs: $installRoot"
-Write-Host "Hidden request watcher will run at logon and every $IntervalMinutes minute(s)."
+Write-Host "Request watcher will run every $IntervalMinutes minute(s); there is no logon trigger."
 Write-Host "It performs no Git fetch/build unless an explicit update request exists."
