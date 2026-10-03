@@ -155,7 +155,7 @@ class ContentControlAgentTest(unittest.TestCase):
             gridshare_request.call_args.args
         )
         self.assertEqual("POST", method)
-        self.assertEqual("/v1/instances/", path)
+        self.assertEqual("/instances/", path)
         self.assertEqual(1, payload["gpu_count"])
         self.assertEqual("node-test", payload["node_id"])
         self.assertEqual(50, payload["disk_gb"])
