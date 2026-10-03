@@ -2116,14 +2116,39 @@ def _shot_edit_crop_x_expression(
         if rel_end <= rel_start:
             continue
 
+        focused_x = None
+        if edit.focusX is not None:
+            normalized_focus = max(
+                0.0,
+                min(1.0, float(edit.focusX)),
+            )
+            focused_x = (
+                f"(iw*{normalized_focus:.6f})"
+                f"-({crop_width}/2)"
+            )
+
         if edit.motion == "PAN_RIGHT":
             span = max(0.001, rel_end - rel_start)
             progress = f"min(1,max(0,(t-{rel_start:.6f})/{span:.6f}))"
-            x_value = f"(iw-{crop_width})*{progress}"
+            if focused_x is not None:
+                # Automated anime pans should stay anchored on the detected
+                # subject instead of sweeping across the entire 16:9 frame.
+                travel = f"(iw-{crop_width})*0.18"
+                x_value = f"({focused_x})+({travel})*{progress}"
+            else:
+                x_value = f"(iw-{crop_width})*{progress}"
         elif edit.motion == "PAN_LEFT":
             span = max(0.001, rel_end - rel_start)
             progress = f"min(1,max(0,(t-{rel_start:.6f})/{span:.6f}))"
-            x_value = f"(iw-{crop_width})*(1-{progress})"
+            if focused_x is not None:
+                travel = f"(iw-{crop_width})*0.18"
+                x_value = f"({focused_x})-({travel})*{progress}"
+            else:
+                x_value = f"(iw-{crop_width})*(1-{progress})"
+        elif focused_x is not None:
+            # focusX is more precise than the coarse LEFT/CENTER/RIGHT bucket.
+            # Center the 3:4 portrait crop on the detected dominant subject.
+            x_value = focused_x
         elif edit.framing == "PORTRAIT_LEFT":
             x_value = "0"
         elif edit.framing == "PORTRAIT_RIGHT":
@@ -3414,6 +3439,7 @@ def render_narration_over_source_scene(
     output_frame_rate: str = "30",
     narration_playback_rate: float = 1.0,
     narration_voice: Optional[str] = None,
+    video_shot_edits: Optional[List[VideoShotEdit]] = None,
 ) -> None:
     if not scene.voiceoverText or not scene.captionText:
         raise HTTPException(
@@ -3475,16 +3501,24 @@ def render_narration_over_source_scene(
         if scene.visual is not None and scene.visual.type == "VIDEO"
         else "STATIC"
     )
+    scene_edits = _scene_shot_edits(video_shot_edits, scene.order)
 
     if extend_with_last_frame:
         # Limit the source input to the selected window so tpad starts exactly
         # at its boundary. The last rendered frame is cloned until narration
         # ends; no later anime footage is consumed.
-        base_filter = _vertical_video_filter(
-            framing,
-            motion=motion,
-            duration_seconds=available_visual_duration,
-        )
+        if scene_edits:
+            base_filter = _vertical_video_filter_with_shot_edits(
+                scene.sourceStartTimeSeconds,
+                available_visual_duration,
+                scene_edits,
+            )
+        else:
+            base_filter = _vertical_video_filter(
+                framing,
+                motion=motion,
+                duration_seconds=available_visual_duration,
+            )
         hold_seconds = max(0.0, audio_duration - available_visual_duration)
         filter_graph = (
             base_filter
@@ -3497,6 +3531,21 @@ def render_narration_over_source_scene(
             escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
             filter_graph += (
                 ";[held]ass="
+                + f"filename='{escaped_caption_path}'"
+                + "[captioned]"
+            )
+            video_map = "[captioned]"
+    elif scene_edits:
+        filter_graph = _vertical_video_filter_with_shot_edits(
+            scene.sourceStartTimeSeconds,
+            audio_duration,
+            scene_edits,
+        )
+        video_map = "[video]"
+        if caption_file is not None:
+            escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
+            filter_graph += (
+                ";[video]ass="
                 + f"filename='{escaped_caption_path}'"
                 + "[captioned]"
             )
@@ -5416,6 +5465,7 @@ def render_creative(
                         request.narrationPlaybackRate,
                     ),
                     request.narrationVoice,
+                    request.videoShotEdits,
                 )
 
                 if (
