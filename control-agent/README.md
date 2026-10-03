@@ -387,3 +387,18 @@ Check progress with:
 This keeps Git/network/build activity explicitly initiated while preserving the
 ability for ChatGPT to update the local stack without requiring the user to run
 PowerShell manually.
+
+
+### Watcher cadence
+
+Because launching Windows PowerShell from Task Scheduler can briefly flash a
+console even when `-WindowStyle Hidden` is used, the request watcher is not run
+at logon and now checks only every 30 minutes.
+
+Idle watcher runs still perform no Git fetch, commit comparison, Docker build,
+or deployment. Those operations remain gated by an explicit
+`control-agent.update` request.
+
+The tradeoff is that an explicit deployment request can wait up to about
+30 minutes before the host watcher consumes it. Batch repository changes before
+requesting deployment.
