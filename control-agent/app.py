@@ -81,9 +81,21 @@ SSH_KEY_PATH = Path(
         "/app/ssh/id_ed25519",
     )
 ).resolve()
+UPDATER_ROOT = Path(
+    os.getenv(
+        "CONTENT_CONTROL_UPDATER_ROOT",
+        "/app/updater",
+    )
+).resolve()
+UPDATER_REQUEST_PATH = UPDATER_ROOT / "update-request.json"
+UPDATER_DEPLOYED_SHA_PATH = (
+    UPDATER_ROOT / "deployed-platform-stack.sha"
+)
+UPDATER_LOG_PATH = UPDATER_ROOT / "logs" / "updater.log"
 TITLE_PREFIX = "[CONTROL]"
 
 MUTATING_ACTIONS = {
+    "control-agent.update",
     "episode.ingest",
     "episode.preprocess",
     "episode.analysis-proxy",
@@ -1787,10 +1799,117 @@ def search_local_media(
     }
 
 
+def request_platform_update(
+    args: dict[str, Any],
+) -> dict[str, Any]:
+    UPDATER_ROOT.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    reason = str(
+        args.get("reason")
+        or "explicit ChatGPT control request"
+    ).strip()
+    if len(reason) > 500:
+        raise ValueError(
+            "control-agent.update reason must be <= 500 characters"
+        )
+
+    payload = {
+        "requestedAtEpoch": time.time(),
+        "requestedRef": GITHUB_REF,
+        "reason": reason,
+    }
+
+    temporary = UPDATER_REQUEST_PATH.with_suffix(
+        ".json.tmp"
+    )
+    temporary.write_text(
+        json.dumps(
+            payload,
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    temporary.replace(UPDATER_REQUEST_PATH)
+
+    return {
+        "status": "UPDATE_REQUESTED",
+        "requestedRef": GITHUB_REF,
+        "requestPath": str(UPDATER_REQUEST_PATH),
+    }
+
+
+def platform_update_status() -> dict[str, Any]:
+    deployed_sha = None
+    if UPDATER_DEPLOYED_SHA_PATH.exists():
+        deployed_sha = (
+            UPDATER_DEPLOYED_SHA_PATH
+            .read_text(encoding="utf-8")
+            .strip()
+            or None
+        )
+
+    pending_request = None
+    if UPDATER_REQUEST_PATH.exists():
+        try:
+            pending_request = json.loads(
+                UPDATER_REQUEST_PATH.read_text(
+                    encoding="utf-8"
+                )
+            )
+        except Exception:
+            pending_request = {
+                "status": "UNREADABLE_REQUEST_FILE",
+            }
+
+    log_tail: list[str] = []
+    if UPDATER_LOG_PATH.exists():
+        try:
+            log_tail = (
+                UPDATER_LOG_PATH
+                .read_text(
+                    encoding="utf-8",
+                    errors="replace",
+                )
+                .splitlines()[-40:]
+            )
+        except Exception:
+            log_tail = [
+                "Unable to read updater log."
+            ]
+
+    return {
+        "status": (
+            "UPDATE_PENDING"
+            if pending_request is not None
+            else "IDLE"
+        ),
+        "requestedRef": GITHUB_REF,
+        "deployedSha": deployed_sha,
+        "pendingRequest": pending_request,
+        "logTail": log_tail,
+    }
+
+
 def execute_action(
     action: str,
     args: dict[str, Any],
 ) -> Any:
+    if action == "control-agent.update":
+        return {
+            "httpStatus": 202,
+            "body": request_platform_update(args),
+        }
+
+    if action == "control-agent.update-status":
+        return {
+            "httpStatus": 200,
+            "body": platform_update_status(),
+        }
+
     if action.startswith("gridshare."):
         return execute_gridshare_action(
             action,
