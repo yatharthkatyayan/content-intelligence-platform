@@ -180,31 +180,71 @@ user to re-explain the project.
 
 See `docs/PROJECT_CONTINUITY.md`.
 
-## Current immediate work
+## Validated analysis-proxy review access
 
-Safe local analysis-proxy review access has been implemented in the repository
-and is pending deployment/real-artifact validation.
+Safe local analysis-proxy review access is implemented and validated.
 
-Implemented review capabilities:
-- discover approved analysis proxies/generated videos;
-- inspect metadata/fingerprint;
-- request timestamped representative frames from an exact range;
-- request shot analysis/framing decisions for exact ranges;
-- access only allowlisted artifact roots, never arbitrary filesystem paths;
-- use control actions `review.artifacts`, `review.metadata`,
-  `review.frames`, and `review.shots`.
+Use the proxy as the default editorial copy for:
+- whole-episode exploration;
+- story/idea discovery;
+- finding reactions, receipts, reveals and payoff material;
+- narrowing exact source ranges;
+- shot-level framing analysis.
 
-The proxy is the default editorial source for story/scene discovery. The
-original 1080p episode remains the precision source for targeted final
-verification and rendering.
+Available control actions:
+- `review.artifacts`
+- `review.metadata`
+- `review.frames`
+- `review.shots`
 
-Finished Shorts will be uploaded by the user into ChatGPT for complete final
-visual/audio review for now.
+Approved review artifact types currently include `ANALYSIS_PROXY` and
+`GENERATED_VIDEO`. Arbitrary filesystem paths are not accepted.
 
-Next validation step: deploy the current branch through the manual work-session
-listener, run the focused unit gate, discover an actual cached analysis proxy,
-retrieve real frames, and verify that ChatGPT can inspect them.
+Every returned frame/shot carries:
+- artifact type;
+- artifact ID;
+- artifact fingerprint;
+- exact source timestamp/range.
 
-Accepted future work also includes task-completion notifications, a unified
-persistent renderer queue, richer review bundles, and the quality-gated GPU
-render experiment. See `docs/FUTURE_SCOPE.md`.
+Real validation on 2026-10-04:
+- JJK S02E01 is sourceContentId 86;
+- source fingerprint prefix: `beff7bc3ad083e6b`;
+- mapped proxy:
+  `anime-analysis-beff7bc3ad083e6b-7bb8b25860.mp4`;
+- metadata: 1435.085s, 854x480, 24000/1001 fps, audio present;
+- real frames from 1095-1130s were retrieved and visually inspected;
+- real shot analysis over 1095-1130s returned four shot windows with face,
+  framing, motion and focus metadata.
+
+The 1095-1130s proxy frames visibly showed the Gojo/Geto classroom briefing,
+Yaga, the laptop insert/gag and Yaga's reaction, proving that the Creative
+Director can inspect actual episode visuals through the review path.
+
+The original 1080p episode remains authoritative for targeted final
+high-resolution crop/detail/motion checks and final rendering. Existing
+`local-media.visual-context` and `local-media.shot-analysis` remain the
+targeted source-episode inspection path.
+
+Finished rendered Shorts will still be uploaded by the user into ChatGPT for
+complete final review for now.
+
+A Windows PowerShell 5 UTF-8 BOM issue was found during validation: listener
+heartbeat JSON must be read with `utf-8-sig`. This is fixed and validated;
+`control-agent.listener-status` now correctly reports `LISTENING`.
+
+## Current next step
+
+Use the new proxy-review capability as part of the required anime creative
+workflow rather than relying on transcripts alone.
+
+For the next serious Short cycle:
+1. inspect available proxies;
+2. explore visually promising ranges;
+3. generate/select the strongest story idea;
+4. lock the script/storyline;
+5. perform targeted original-1080p validation on shortlisted ranges;
+6. build the precise CreativePlan and render.
+
+Future task-completion notifications, a unified persistent renderer queue,
+automatic review bundles and the quality-gated GPU render experiment remain
+tracked in `docs/FUTURE_SCOPE.md`.
