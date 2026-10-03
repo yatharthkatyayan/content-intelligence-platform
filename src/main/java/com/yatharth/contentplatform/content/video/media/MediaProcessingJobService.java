@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
 import com.yatharth.contentplatform.content.pipeline.ContentProductionJob;
 import com.yatharth.contentplatform.content.pipeline.ContentProductionJobRepository;
+import com.yatharth.contentplatform.content.video.media.notification.MediaJobNotificationOutboxService;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +32,7 @@ public class MediaProcessingJobService {
     private final SourceContentRepository sourceContentRepository;
     private final MediaRetryProperties mediaRetryProperties;
     private final ObjectMapper objectMapper;
+    private final MediaJobNotificationOutboxService notificationOutboxService;
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public MediaProcessingJob enqueue(
@@ -66,7 +68,7 @@ public class MediaProcessingJobService {
         job.setNextAttemptAt(null);
         job.setQueuedAt(Instant.now());
 
-        return mediaProcessingJobRepository.saveAndFlush(job);
+        return saveAndNotify(job, null, true);
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -139,7 +141,7 @@ public class MediaProcessingJobService {
         job.setNextAttemptAt(null);
         job.setQueuedAt(Instant.now());
 
-        return mediaProcessingJobRepository.saveAndFlush(job);
+        return saveAndNotify(job, null, true);
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -156,6 +158,7 @@ public class MediaProcessingJobService {
             return null;
         }
 
+        MediaProcessingJobStatus previousStatus = job.getStatus();
         job.setStatus(
                 MediaProcessingJobStatus.PROCESSING
         );
@@ -165,7 +168,7 @@ public class MediaProcessingJobService {
         job.setNextAttemptAt(null);
         job.setErrorMessage(null);
 
-        return mediaProcessingJobRepository.saveAndFlush(job);
+        return saveAndNotify(job, previousStatus, true);
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -184,6 +187,7 @@ public class MediaProcessingJobService {
                                 )
                         );
 
+        MediaProcessingJobStatus previousStatus = job.getStatus();
         job.setStatus(
                 MediaProcessingJobStatus.COMPLETED
         );
@@ -194,7 +198,7 @@ public class MediaProcessingJobService {
         job.setNextAttemptAt(null);
         job.setErrorMessage(null);
 
-        mediaProcessingJobRepository.save(job);
+        saveAndNotify(job, previousStatus, false);
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -225,7 +229,7 @@ public class MediaProcessingJobService {
             job.setNextAttemptAt(null);
             job.setWorkerId(null);
             job.setErrorMessage(errorMessage);
-            mediaProcessingJobRepository.save(job);
+            saveAndNotify(job, previousStatus, false);
 
             return new MediaProcessingFailureResult(
                     false,
@@ -236,6 +240,7 @@ public class MediaProcessingJobService {
 
         if (!retryable) {
             int retryCount = job.getRetryCount() == null ? 0 : job.getRetryCount();
+            MediaProcessingJobStatus previousStatus = job.getStatus();
             job.setStatus(MediaProcessingJobStatus.FAILED);
             job.setNextAttemptAt(null);
             job.setWorkerId(null);
@@ -267,6 +272,7 @@ public class MediaProcessingJobService {
                     Instant.now()
                             .plusSeconds(delaySeconds);
 
+            MediaProcessingJobStatus previousStatus = job.getStatus();
             job.setStatus(
                     MediaProcessingJobStatus.QUEUED
             );
@@ -278,7 +284,7 @@ public class MediaProcessingJobService {
             job.setCompletedAt(null);
             job.setErrorMessage(errorMessage);
 
-            mediaProcessingJobRepository.save(job);
+            saveAndNotify(job, previousStatus, false);
 
             return new MediaProcessingFailureResult(
                     true,
@@ -287,6 +293,7 @@ public class MediaProcessingJobService {
             );
         }
 
+        MediaProcessingJobStatus previousStatus = job.getStatus();
         job.setStatus(
                 MediaProcessingJobStatus.FAILED
         );
@@ -295,7 +302,7 @@ public class MediaProcessingJobService {
         job.setCompletedAt(Instant.now());
         job.setErrorMessage(errorMessage);
 
-        mediaProcessingJobRepository.save(job);
+        saveAndNotify(job, previousStatus, false);
 
         return new MediaProcessingFailureResult(
                 false,
@@ -427,6 +434,7 @@ public class MediaProcessingJobService {
 
         // Manual media retry intentionally reuses the exact persisted render request.
         // Use /creative instead when a fresh AI plan is desired.
+        MediaProcessingJobStatus previousStatus = job.getStatus();
         job.setStatus(MediaProcessingJobStatus.QUEUED);
         job.setRetryCount(0);
         job.setNextAttemptAt(null);
@@ -437,7 +445,7 @@ public class MediaProcessingJobService {
         job.setDurationSeconds(null);
         job.setErrorMessage(null);
 
-        return mediaProcessingJobRepository.saveAndFlush(job);
+        return saveAndNotify(job, previousStatus, true);
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -449,12 +457,12 @@ public class MediaProcessingJobService {
                 continue;
             }
 
+            MediaProcessingJobStatus previousStatus = job.getStatus();
             job.setStatus(MediaProcessingJobStatus.PAUSED);
             job.setNextAttemptAt(null);
             job.setWorkerId(null);
+            saveAndNotify(job, previousStatus, false);
         }
-
-        mediaProcessingJobRepository.saveAll(jobs);
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -462,22 +470,24 @@ public class MediaProcessingJobService {
         List<MediaProcessingJob> jobs = findCurrentCreativeJobsForSource(sourceContentId);
 
         for (MediaProcessingJob job : jobs) {
-            if (job.getStatus() == MediaProcessingJobStatus.PAUSED) {
+            MediaProcessingJobStatus previousStatus = job.getStatus();
+
+            if (previousStatus == MediaProcessingJobStatus.PAUSED) {
                 job.setStatus(MediaProcessingJobStatus.QUEUED);
                 job.setNextAttemptAt(null);
                 job.setWorkerId(null);
                 job.setCompletedAt(null);
-            } else if (job.getStatus() == MediaProcessingJobStatus.FAILED) {
+                saveAndNotify(job, previousStatus, false);
+            } else if (previousStatus == MediaProcessingJobStatus.FAILED) {
                 // Explicit operator restart gets a fresh bounded retry budget.
                 job.setStatus(MediaProcessingJobStatus.QUEUED);
                 job.setRetryCount(0);
                 job.setNextAttemptAt(null);
                 job.setWorkerId(null);
                 job.setCompletedAt(null);
+                saveAndNotify(job, previousStatus, false);
             }
         }
-
-        mediaProcessingJobRepository.saveAll(jobs);
     }
 
 
@@ -496,11 +506,12 @@ public class MediaProcessingJobService {
 
         if (job.getStatus() == MediaProcessingJobStatus.PAUSED
                 && (job.getErrorMessage() == null || job.getErrorMessage().isBlank())) {
+            MediaProcessingJobStatus previousStatus = job.getStatus();
             job.setStatus(MediaProcessingJobStatus.QUEUED);
             job.setNextAttemptAt(null);
             job.setWorkerId(null);
             job.setCompletedAt(null);
-            return mediaProcessingJobRepository.saveAndFlush(job);
+            return saveAndNotify(job, previousStatus, true);
         }
 
         return job;
@@ -522,6 +533,7 @@ public class MediaProcessingJobService {
             );
         }
 
+        MediaProcessingJobStatus previousStatus = job.getStatus();
         job.setRenderRevision(creativeRenderRevision(renderRequest));
         job.setCreativeRenderRequestJson(serializeCreativeRenderRequest(renderRequest));
         job.setStatus(MediaProcessingJobStatus.QUEUED);
@@ -534,7 +546,7 @@ public class MediaProcessingJobService {
         job.setDurationSeconds(null);
         job.setErrorMessage(null);
 
-        return mediaProcessingJobRepository.saveAndFlush(job);
+        return saveAndNotify(job, previousStatus, true);
     }
 
     public CreativeRenderRequest deserializeCreativeRenderRequest(
@@ -691,6 +703,23 @@ public class MediaProcessingJobService {
                     "Creative media job requires render outputName"
             );
         }
+    }
+
+    private MediaProcessingJob saveAndNotify(
+            MediaProcessingJob job,
+            MediaProcessingJobStatus previousStatus,
+            boolean flush
+    ) {
+        MediaProcessingJob saved = flush
+                ? mediaProcessingJobRepository.saveAndFlush(job)
+                : mediaProcessingJobRepository.save(job);
+
+        notificationOutboxService.recordStatusTransition(
+                saved,
+                previousStatus
+        );
+
+        return saved;
     }
 
     private String serializeCreativeRenderRequest(
