@@ -57,7 +57,8 @@ class MediaProcessingJobServiceTests {
                         productionRepository,
                         sourceContentRepository,
                         new MediaRetryProperties(3, 10),
-                        new ObjectMapper()
+                        new ObjectMapper(),
+                        mock(MediaJobNotificationOutboxService.class)
                 );
 
         CreativeRenderRequest request = request("candidate-0.mp4");
@@ -138,7 +139,8 @@ class MediaProcessingJobServiceTests {
                 productionRepository,
                 sourceContentRepository,
                 new MediaRetryProperties(3, 10),
-                new ObjectMapper()
+                new ObjectMapper(),
+                mock(MediaJobNotificationOutboxService.class)
         );
 
         CreativeRenderRequest firstRequest = request("first.mp4");
@@ -188,7 +190,8 @@ class MediaProcessingJobServiceTests {
                 mock(ContentProductionJobRepository.class),
                 mock(SourceContentRepository.class),
                 new MediaRetryProperties(3, 10),
-                new ObjectMapper()
+                new ObjectMapper(),
+                mock(MediaJobNotificationOutboxService.class)
         );
 
         CreativeRenderRequest first = request("first-name.mp4");
@@ -231,7 +234,8 @@ class MediaProcessingJobServiceTests {
                 mock(ContentProductionJobRepository.class),
                 mock(SourceContentRepository.class),
                 new MediaRetryProperties(3, 10),
-                new ObjectMapper()
+                new ObjectMapper(),
+                mock(MediaJobNotificationOutboxService.class)
         );
 
         MediaProcessingJob oldJob = creativeJob(19L, "candidate-a", 5,
@@ -280,7 +284,8 @@ class MediaProcessingJobServiceTests {
                 productionRepository,
                 sourceContentRepository,
                 new MediaRetryProperties(3, 10),
-                new ObjectMapper()
+                new ObjectMapper(),
+                mock(MediaJobNotificationOutboxService.class)
         );
 
         service.pauseCreativeJobsForSource(86L);
@@ -319,7 +324,8 @@ class MediaProcessingJobServiceTests {
                 productionRepository,
                 sourceContentRepository,
                 new MediaRetryProperties(3, 10),
-                new ObjectMapper()
+                new ObjectMapper(),
+                mock(MediaJobNotificationOutboxService.class)
         );
 
         MediaProcessingFailureResult failure =
@@ -353,7 +359,8 @@ class MediaProcessingJobServiceTests {
                 productionRepository,
                 sourceContentRepository,
                 new MediaRetryProperties(3, 10),
-                new ObjectMapper()
+                new ObjectMapper(),
+                mock(MediaJobNotificationOutboxService.class)
         );
 
         MediaProcessingJob resumed = service.resumeCreativeJobIfPaused(14L);
