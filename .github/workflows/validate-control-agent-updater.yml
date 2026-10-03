@@ -11,6 +11,9 @@ on:
       - "ops/install-control-agent-updater.ps1"
       - "ops/uninstall-control-agent-updater.ps1"
       - "docker-compose.yml"
+      - "Dockerfile"
+      - ".dockerignore"
+      - ".env.example"
   workflow_dispatch:
 
 permissions:
@@ -57,5 +60,9 @@ jobs:
           ANIME_MEDIA_HOST_PATH: C:\temp\anime
           CONTENT_CONTROL_CLOUD_ARTIFACT_HOST_PATH: C:\temp\artifacts
           CONTENT_CONTROL_REPO_MEDIA_WORKER_HOST_PATH: C:\temp\media-worker
+          CONTENT_PLATFORM_GENERATED_HOST_PATH: C:\temp\generated
+          ANIME_ANALYSIS_PROXY_HOST_PATH: C:\temp\analysis-proxy
+          GEMINI_API_KEY: test-gemini-key
+          YOUTUBE_API_KEY: test-youtube-key
         run: |
           docker compose config --services
