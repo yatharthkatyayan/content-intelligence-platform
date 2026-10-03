@@ -38,6 +38,9 @@ jobs:
             -f media-worker/docker-compose.gpu.yml \
             config
 
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Build GPU media worker
         uses: docker/build-push-action@v6
         with:
