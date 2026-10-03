@@ -55,6 +55,8 @@ the agent will not replay it automatically.
 - review.metadata
 - review.frames
 - review.shots
+- media.job
+- media.jobs
 - episode.ingest
 - episode.preprocess
 - episode.status
