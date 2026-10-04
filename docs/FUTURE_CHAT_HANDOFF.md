@@ -163,6 +163,22 @@ If any answer is yes, update the appropriate repository documentation before
 considering the session complete.
 
 
+## Platform-wide notification-isolation handoff
+
+Future chats must not narrow the notification rule back to GPU-only behavior.
+
+All notification producers must enqueue/post independently of their main work,
+and Spring outbox delivery must remain on its dedicated scheduler.
+
+Current isolated paths:
+- media worker -> dedicated media notification threads;
+- control agent -> dedicated notification threads;
+- explicit notification control issues -> independent side-channel loop;
+- Spring durable outbox -> dedicated multi-thread Telegram dispatcher.
+
+If a notification is delayed, investigate the notification lane/outbox/provider;
+do not accept "the media worker was busy" as expected behavior.
+
 ## Mandatory GPU cleanup/notification handoff
 
 Future chats must assume the paid-GPU preprocessing contract is:
