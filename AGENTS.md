@@ -4,15 +4,20 @@ For all Content Platform work, read these files before planning, changing or
 rendering content:
 
 1. `docs/PROJECT_CONTEXT.md`
-2. `docs/PROJECT_CONTINUITY.md`
-3. `docs/FUTURE_SCOPE.md`
-4. `docs/CURRENT_ANIME_SHORTS_STATE.md`
-5. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
-6. `docs/ENGAGEMENT_BAIT_BASELINE.md`
+2. `docs/PLATFORM_CAPABILITIES.md`
+3. `docs/PROJECT_CONTINUITY.md`
+4. `docs/FUTURE_SCOPE.md`
+5. `docs/CURRENT_ANIME_SHORTS_STATE.md`
+6. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
+7. `docs/ENGAGEMENT_BAIT_BASELINE.md`
 
-Treat `docs/PROJECT_CONTEXT.md` as the new-chat handoff entry point and
+Treat `docs/PROJECT_CONTEXT.md` as the new-chat handoff entry point,
+`docs/PLATFORM_CAPABILITIES.md` as the canonical operational/tool index, and
 `docs/CURRENT_ANIME_SHORTS_STATE.md` as the current anime creative source of
 truth when older notes conflict with them.
+
+Before asking the user to perform a manual operational step, check
+`docs/PLATFORM_CAPABILITIES.md` for an existing platform/control capability.
 
 
 ## GitHub source-of-truth rule
@@ -40,6 +45,23 @@ Then proceed unless the user changes the plan.
 
 Do not begin a major implementation or creative cycle in a new chat without
 first stating those steps.
+
+
+## Capability-index maintenance rule
+
+`docs/PLATFORM_CAPABILITIES.md` must stay synchronized with the real platform.
+
+Whenever a control action, important endpoint, deployment/rebuild mechanism,
+review tool, GPU control, artifact-access path, notification tool, publication
+tool or other reusable operational capability is added, removed, renamed,
+discovered or materially changed, update the capability index in the same work
+session.
+
+Do not consider an operational feature complete until future chats can discover
+how to use it from that file.
+
+Repository validation checks that all allowlisted control-agent actions and
+media-worker HTTP routes are represented in the capability index.
 
 ## Anime Short workflow
 
@@ -157,6 +179,12 @@ artifact-ready notification with the `Watch Short` button.
 Read `docs/R2_COST_GUARD.md` before changing rendered-Short object storage.
 
 This is a strict user requirement:
+- local storage is authoritative for every file copied to R2;
+- R2 is temporary access/cache storage only, never the only durable copy;
+- current R2 copies must be cleaned up within a maximum of 72 hours;
+- cleanup must verify the authoritative local file exists before deleting R2;
+- expired remote artifacts become LOCAL_ONLY and may be explicitly re-uploaded
+  when remote access is needed again;
 - warn at 8,000,000,000 bytes;
 - never permit Content Platform uploads to push the dedicated R2 bucket above
   9,000,000,000 bytes;
