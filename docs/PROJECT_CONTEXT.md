@@ -549,3 +549,34 @@ code around `channel_reach_basic_a1`, but still awaits real Google API
 enablement/read-only OAuth validation and the first generated report. Eventual
 restoration of publication writes remains deferred in
 `docs/FUTURE_SCOPE.md`.
+
+
+## YouTube performance feedback milestone
+
+The read-only YouTube performance feedback stack is implemented and deployed.
+
+Validated deployment on 2026-10-04:
+- analytics/reporting persistence is present through Flyway V35;
+- ChatGPT-facing actions include `youtube.analytics.sync`,
+  `youtube.analytics.channel`, `youtube.analytics.videos`,
+  `youtube.analytics.video`, `youtube.analytics.retention`,
+  `youtube.analytics.traffic-sources`, and `youtube.analytics.reach`;
+- OAuth code requests only `youtube.readonly` and
+  `yt-analytics.readonly`;
+- `youtube.upload` and `youtube.force-ssl` are intentionally absent;
+- publication writes are disabled behind
+  `YOUTUBE_PUBLICATION_WRITE_ENABLED=false`;
+- the local deployment gate passed 48 tests with 0 failures/errors;
+- runtime deployment SHA is
+  `84317452d8b2e3d2ded8413d85d19229c86cf1ef`;
+- the old broader Google OAuth grant was successfully revoked after deployment.
+
+Remaining user-side setup:
+1. enable YouTube Analytics API and YouTube Reporting API in the existing
+   Google Cloud project if needed;
+2. complete the fresh read-only OAuth authorization;
+3. then run `youtube.analytics.sync` with `backfill=true` and inspect the
+   real historical channel/video data before choosing the next Short strategy.
+
+Do not restore YouTube write/upload scopes until the user explicitly accepts
+the production-quality gate.
