@@ -1,0 +1,122 @@
+# Rendered Short Private Review Access
+
+Updated: 2026-10-04
+
+## Goal
+
+Allow the Creative Director in ChatGPT to retrieve a finished rendered Short
+without requiring the user to be at the laptop and manually upload the MP4.
+
+This bridge is only for finished rendered Shorts.
+
+Do not upload raw anime episodes or analysis proxies through this feature.
+
+## Architecture
+
+The local rendered file remains the production source of truth.
+
+When a CREATIVE_RENDER media job reaches COMPLETED:
+
+1. MediaProcessingJobService persists the completed media job.
+2. A rendered_short_artifacts record is created in PENDING state.
+3. Render completion notification is delivered independently through the
+   existing Telegram notification outbox.
+4. RenderedShortArtifactSyncDispatcher uploads pending finished Shorts to the
+   configured private object store when remote access is enabled.
+5. The artifact becomes AVAILABLE with:
+   - provider;
+   - private object key;
+   - size;
+   - SHA-256 artifact fingerprint;
+   - upload timestamp.
+6. ChatGPT requests media.rendered-access for the media job.
+7. Spring creates a short-lived signed GET URL.
+8. ChatGPT can retrieve the MP4 for review.
+9. The signed URL expires automatically.
+
+Object storage failure must never change a COMPLETED render back to FAILED.
+
+## Current provider
+
+Cloudflare R2 via its S3-compatible API.
+
+The bucket must remain private.
+
+The API credential should have Object Read & Write access scoped to only the
+rendered-Short bucket.
+
+The current signed review URL lifetime defaults to 15 minutes and is capped by
+application code at 60 minutes.
+
+Current R2 configuration:
+
+    RENDERED_SHORT_ACCESS_ENABLED=false
+    RENDERED_SHORT_ACCESS_PROVIDER=r2
+    RENDERED_SHORT_SIGNED_URL_MINUTES=15
+    R2_ACCOUNT_ID=
+    R2_BUCKET=
+    R2_ACCESS_KEY_ID=
+    R2_SECRET_ACCESS_KEY=
+
+Secrets stay only in the local .env file and must never be committed.
+
+## Control-agent actions
+
+media.rendered-access-ensure
+- mutating;
+- requires mediaJobId;
+- queues a rendered-access record for an existing COMPLETED creative render;
+- useful for older completed jobs rendered before automatic queueing existed.
+
+media.rendered-access
+- read-only;
+- requires mediaJobId;
+- returns PENDING / RETRY / AVAILABLE / FAILED;
+- when AVAILABLE, returns a short-lived reviewUrl plus expiry and artifact
+  fingerprint.
+
+## Validation status
+
+Repository implementation is deployed.
+
+Deployment validation:
+- notification/rendered-artifact gate: 21 tests passed, 0 failures/errors;
+- V31 migration deployed successfully;
+- media.rendered-access-ensure was executed for completed media job #28;
+- result was PENDING with provider r2 while remote access was intentionally
+  disabled;
+- no remote upload has occurred yet.
+
+Remaining validation:
+1. create private Cloudflare R2 bucket;
+2. create bucket-scoped Object Read & Write S3 credentials;
+3. add four R2 values to local .env;
+4. set RENDERED_SHORT_ACCESS_ENABLED=true;
+5. redeploy/restart content-api;
+6. allow job #28 to upload;
+7. request media.rendered-access until AVAILABLE;
+8. retrieve the signed MP4 from ChatGPT;
+9. inspect the real rendered Short;
+10. mark rendered-Short review access DONE.
+
+## Phone workflow
+
+The normal user workflow should become:
+
+    ✅ Short generated
+    #<mediaJobId> • <duration>s
+
+The user can open ChatGPT from the phone and say:
+
+    check short <mediaJobId>
+
+ChatGPT should:
+1. query media.job;
+2. query media.rendered-access;
+3. if AVAILABLE, retrieve the signed MP4 and inspect it;
+4. if PENDING/RETRY, inspect status and decide whether to wait/check later;
+5. if FAILED, inspect the artifact-upload error without changing the completed
+   render state.
+
+The PowerShell update listener is not required for normal R2 upload or review
+URL creation. It is only required when Git/build/deployment changes are needed.
