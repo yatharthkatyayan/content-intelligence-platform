@@ -862,3 +862,20 @@ For paid GridShare/GPU preprocessing:
 GPU availability or preprocessing latency is never a reason to stop idea
 discovery. Continue the creative/research lane independently and treat source
 readiness only as a production dependency.
+
+
+### Episode notification preference and deferred work
+
+Accepted on 2026-10-05.
+
+The user does not want a phone notification merely because an episode
+preprocessing workflow was QUEUED. Queue state remains visible in the admin UI
+and persisted workflow state.
+
+After the currently running JJK S02E17 / sourceContentId 93 preprocessing
+finishes, future notification work may add compact episode-level notifications
+for actual processing start, important stage completion, external-intelligence
+handoff, READY/completion, retry and failure. Do not redeploy or disturb an
+active episode preprocessing job solely to add this notification feature.
+
+Per-chunk WhisperX progress must stay in logs rather than producing phone spam.
