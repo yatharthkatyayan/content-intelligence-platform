@@ -23,6 +23,8 @@ class YouTubeAnalyticsSyncServiceTests {
                 mock(YouTubeAnalyticsReportClient.class);
         YouTubeAnalyticsRepository repository =
                 mock(YouTubeAnalyticsRepository.class);
+        YouTubeReachReportingService reachService =
+                mock(YouTubeReachReportingService.class);
 
         LocalDate today = LocalDate.now(ZoneOffset.UTC);
         YouTubeChannelVideo video =
@@ -140,11 +142,27 @@ class YouTubeAnalyticsSyncServiceTests {
                 )
         );
 
+        when(reachService.syncReach())
+                .thenReturn(
+                        new YouTubeReachReportingService.ReachSyncResult(
+                                "reach-job-1",
+                                "channel_reach_basic_a1",
+                                "IMPORTED",
+                                1,
+                                1,
+                                1,
+                                0,
+                                Instant.now(),
+                                Instant.now()
+                        )
+                );
+
         YouTubeAnalyticsSyncService service =
                 new YouTubeAnalyticsSyncService(
                         catalogService,
                         client,
-                        repository
+                        repository,
+                        reachService
                 );
         ReflectionTestUtils.setField(
                 service,
@@ -163,6 +181,9 @@ class YouTubeAnalyticsSyncServiceTests {
                 .isEqualTo(1);
         assertThat(result.retentionPointsStored()).isEqualTo(1);
         assertThat(result.trafficSourcesStored()).isEqualTo(1);
+        assertThat(result.reach()).isNotNull();
+        assertThat(result.reach().rowsUpserted()).isEqualTo(1);
+        assertThat(result.reachError()).isNull();
         assertThat(result.failures()).isEmpty();
 
         verify(repository).upsertVideo(video);
@@ -195,5 +216,6 @@ class YouTubeAnalyticsSyncServiceTests {
                 eq("video-1"),
                 any(Instant.class)
         );
+        verify(reachService).syncReach();
     }
 }
