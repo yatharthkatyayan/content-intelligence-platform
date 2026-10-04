@@ -105,6 +105,7 @@ MUTATING_ACTIONS = {
     "media.notification-test",
     "notification.send",
     "media.rendered-access-ensure",
+    "youtube.analytics.sync",
     "control-agent.listener-stop",
     "episode.ingest",
     "episode.preprocess",
@@ -2554,6 +2555,100 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{SPRING_BASE_URL}/api/v1/youtube/auth/test",
+        )
+
+    youtube_analytics_base = (
+        f"{SPRING_BASE_URL}/api/v1/youtube/analytics"
+    )
+
+    if action == "youtube.analytics.sync":
+        backfill = args.get("backfill", False)
+        if not isinstance(backfill, bool):
+            raise ValueError(
+                "youtube.analytics.sync backfill must be boolean"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{youtube_analytics_base}/sync"
+                f"?backfill={'true' if backfill else 'false'}"
+            ),
+            {},
+        )
+
+    if action in {
+        "youtube.analytics.channel",
+        "youtube.analytics.videos",
+    }:
+        days_value = args.get("days", 30)
+        if isinstance(days_value, bool):
+            raise ValueError("days must be an integer")
+        try:
+            days = int(days_value)
+        except (TypeError, ValueError) as exception:
+            raise ValueError(
+                "days must be an integer"
+            ) from exception
+        if days <= 0 or days > 3650:
+            raise ValueError(
+                "days must be between 1 and 3650"
+            )
+
+        suffix = (
+            "/channel"
+            if action == "youtube.analytics.channel"
+            else "/videos"
+        )
+
+        return HttpCall(
+            "GET",
+            f"{youtube_analytics_base}{suffix}?days={days}",
+        )
+
+    if action in {
+        "youtube.analytics.video",
+        "youtube.analytics.retention",
+        "youtube.analytics.traffic-sources",
+    }:
+        video_id = required_text(args, "videoId")
+        encoded_video_id = quote(video_id, safe="")
+
+        if action == "youtube.analytics.retention":
+            suffix = f"/videos/{encoded_video_id}/retention"
+            return HttpCall(
+                "GET",
+                f"{youtube_analytics_base}{suffix}",
+            )
+
+        if action == "youtube.analytics.traffic-sources":
+            suffix = (
+                f"/videos/{encoded_video_id}/traffic-sources"
+            )
+            return HttpCall(
+                "GET",
+                f"{youtube_analytics_base}{suffix}",
+            )
+
+        days_value = args.get("days", 30)
+        if isinstance(days_value, bool):
+            raise ValueError("days must be an integer")
+        try:
+            days = int(days_value)
+        except (TypeError, ValueError) as exception:
+            raise ValueError(
+                "days must be an integer"
+            ) from exception
+        if days <= 0 or days > 3650:
+            raise ValueError(
+                "days must be between 1 and 3650"
+            )
+
+        return HttpCall(
+            "GET",
+            (
+                f"{youtube_analytics_base}/videos/"
+                f"{encoded_video_id}?days={days}"
+            ),
         )
 
     publication_base = f"{SPRING_BASE_URL}/api/v1/publications"
