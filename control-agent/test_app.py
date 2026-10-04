@@ -153,6 +153,38 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_media_rendered_access_maps_to_admin_api(self):
+        call = app.command_to_call(
+            "media.rendered-access",
+            {
+                "mediaJobId": 28,
+            },
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/admin/anime/media-jobs/28/rendered-access"
+            )
+        )
+        self.assertIsNone(call.body)
+
+    def test_media_rendered_access_ensure_maps_to_admin_api(self):
+        call = app.command_to_call(
+            "media.rendered-access-ensure",
+            {
+                "mediaJobId": 28,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/admin/anime/media-jobs/28/rendered-access"
+            )
+        )
+        self.assertEqual({}, call.body)
+
     def test_media_notification_test_maps_to_admin_api(self):
         call = app.command_to_call(
             "media.notification-test",
