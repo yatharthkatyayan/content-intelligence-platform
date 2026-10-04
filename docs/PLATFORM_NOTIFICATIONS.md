@@ -279,3 +279,36 @@ messages rather than notification spam.
 Also preserve the previously identified follow-up for asynchronous GridShare
 jobs: bootstrap-start / benchmark-start must eventually notify on the true
 background job terminal state, not merely when the start command returns.
+
+
+## GPU control-agent notification reliability — 2026-10-05
+
+A missing GridShare/GPU START phone notification was observed while local media
+preprocessing was also active.
+
+The local media worker being busy is **not** the intended dependency: GridShare
+control notifications are posted directly by the Content Control Agent to the
+Spring `/api/v1/notifications/events` outbox.
+
+The control agent already emits TASK STARTED and terminal COMPLETED/FAILED for
+mutating `gridshare.*` actions. The weakness was that the direct callback was
+best-effort and a transient Spring/container/API failure was logged and then
+dropped.
+
+Repository fix:
+- retry the control-agent -> Spring notification callback up to four times with
+  short exponential backoff;
+- notification failure still must not fail or roll back the GPU/media operation;
+- keep the generalized Spring notification outbox/Telegram provider as the only
+  phone-delivery architecture.
+
+Operational caveat: GitHub control issues are processed serially by the control
+agent. A separate `notification.send` issue queued *after* a blocking action
+such as a large `gridshare.worker.upload-episode` may wait until that action
+returns. Built-in GridShare START notifications are emitted inside the running
+action before the long operation and are therefore the preferred lifecycle
+notification.
+
+Do not redeploy the control agent while an observable paid-GPU bootstrap/upload/
+benchmark job is actively tied to its process. Deploy this reliability patch
+after the current GPU artifact run is safely completed/stopped.
