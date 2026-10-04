@@ -1,5 +1,6 @@
 package com.yatharth.contentplatform.source.anime.transcript.verification;
 
+import com.yatharth.contentplatform.source.anime.workflow.AnimeEpisodeWorkflowService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +16,7 @@ public class AnimeDubTranscriptVerificationController {
 
     private final AnimeDubTranscriptVerificationContextService contextService;
     private final AnimeDubTranscriptVerificationService verificationService;
+    private final AnimeEpisodeWorkflowService workflowService;
 
     @GetMapping("/{sourceContentId}/dub-transcript/verification-context")
     public AnimeDubTranscriptVerificationContext getVerificationContext(
@@ -28,7 +30,12 @@ public class AnimeDubTranscriptVerificationController {
             @PathVariable Long sourceContentId,
             @RequestBody AnimeDubTranscriptVerificationSubmission submission
     ) {
-        return verificationService.submit(sourceContentId, submission);
+        AnimeDubTranscriptVerificationResponse response =
+                verificationService.submit(sourceContentId, submission);
+        if (response.ready()) {
+            workflowService.recordTranscriptVerificationReady(sourceContentId);
+        }
+        return response;
     }
 
     @GetMapping("/{sourceContentId}/dub-transcript/verification")
