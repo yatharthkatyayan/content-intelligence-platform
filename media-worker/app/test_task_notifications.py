@@ -1,0 +1,79 @@
+import json
+import unittest
+from unittest.mock import MagicMock, patch
+
+from app import main
+
+
+class MediaTaskNotificationTests(unittest.TestCase):
+
+    def test_complete_media_task_posts_elapsed_task_event(self):
+        response = MagicMock()
+        response.read.return_value = b"{}"
+        response.__enter__.return_value = response
+        response.__exit__.return_value = False
+
+        with (
+            patch.object(
+                main,
+                "PLATFORM_NOTIFICATION_URL",
+                "http://content-api:8080/api/v1/notifications/events",
+            ),
+            patch.object(main, "urlopen", return_value=response) as urlopen_mock,
+            patch.object(main.time, "monotonic", side_effect=[10.0, 14.25]),
+        ):
+            task_id, started_at = main.start_media_task(
+                "ANIME_ANALYSIS_PROXY",
+                source="JJK/episode.mkv",
+            )
+            main.complete_media_task(
+                task_id,
+                "ANIME_ANALYSIS_PROXY",
+                started_at,
+                artifactId="anime-analysis-test.mp4",
+            )
+
+        self.assertEqual(2, urlopen_mock.call_count)
+
+        complete_request = urlopen_mock.call_args_list[1].args[0]
+        payload = json.loads(
+            complete_request.data.decode("utf-8")
+        )
+
+        self.assertEqual("TASK", payload["notificationKind"])
+        self.assertEqual("media-worker", payload["sourceSystem"])
+        self.assertEqual(
+            "ANIME_ANALYSIS_PROXY",
+            payload["taskType"],
+        )
+        self.assertEqual("COMPLETED", payload["taskStatus"])
+        self.assertEqual(4.25, payload["elapsedSeconds"])
+        self.assertEqual(
+            "anime-analysis-test.mp4",
+            payload["message"],
+        )
+
+    def test_notification_callback_failure_never_fails_media_task(self):
+        with (
+            patch.object(
+                main,
+                "PLATFORM_NOTIFICATION_URL",
+                "http://content-api:8080/api/v1/notifications/events",
+            ),
+            patch.object(
+                main,
+                "urlopen",
+                side_effect=OSError("platform unavailable"),
+            ),
+        ):
+            main._notify_platform_task(
+                "task-1",
+                "WHISPERX_FULL_EPISODE",
+                "COMPLETED",
+                42.0,
+                source="JJK/episode.mkv",
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
