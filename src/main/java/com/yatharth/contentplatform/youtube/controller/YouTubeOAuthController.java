@@ -44,6 +44,21 @@ public class YouTubeOAuthController {
                 + "You can close this tab and return to Content Platform.";
     }
 
+    @PostMapping("/oauth/revoke")
+    public Map<String, Object> revokeAuthorization() {
+        boolean revoked =
+                youTubeOAuthService.revokeStoredCredential();
+
+        return Map.of(
+                "revoked",
+                revoked,
+                "message",
+                revoked
+                        ? "Stored YouTube OAuth grant revoked. Re-authorize with the read-only scopes."
+                        : "No stored YouTube OAuth credential was present."
+        );
+    }
+
     @GetMapping("/auth/test")
     public String testAuthentication() {
 
