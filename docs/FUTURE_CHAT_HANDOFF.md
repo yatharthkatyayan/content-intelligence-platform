@@ -1,0 +1,139 @@
+# Future Chat Handoff
+
+Updated: 2026-10-05
+
+## Purpose
+
+This file defines the mandatory durability rule for every significant Content
+Platform chat/session.
+
+A useful discovery must not live only in the conversation. If the information
+would save a future chat from rediscovering, re-asking, re-inspecting, repeating
+expensive work, or making a stale assumption, persist it in the repository
+before ending the relevant work session.
+
+The repository is the durable cross-chat source of truth.
+
+## Mandatory rule for every chat
+
+At the start of substantial Content Platform work, read the relevant durable
+context before asking the user to repeat information or re-running discovery:
+
+- `docs/PROJECT_CONTEXT.md`;
+- `docs/PLATFORM_CAPABILITIES.md`;
+- `docs/SHORT_IDEA_BACKLOG.md` for creative work;
+- `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` for anime production;
+- this file.
+
+During the session, whenever materially reusable information is discovered,
+update the appropriate canonical repository document in the same session.
+
+Before ending or switching away from a substantial workstream, perform a
+durability check: if a new chat would otherwise have to rediscover an important
+fact, write it down.
+
+## Information that must be persisted when discovered
+
+Persist information such as:
+
+- where source media, proxies, generated outputs, GPU artifacts and other
+  important files are found or how future chats can reliably locate them;
+- exact sourceContentId/workflowId/mediaJobId mappings that remain useful;
+- which episodes/anime/source files are currently available;
+- which sources are ingested, queued, processing, processed or blocked;
+- expensive preprocessing/artifacts already completed and where they are cached;
+- known-good control-agent actions/endpoints and operational workflows;
+- runtime/deployment facts that change how future work should be performed;
+- accepted creative/process rules and user preferences;
+- validated quality baselines and known defects;
+- failed approaches and why they failed when repeating them would waste time;
+- external source requirements that should be requested later;
+- the next meaningful action when a workflow is intentionally left incomplete.
+
+Do not persist secrets, tokens, passwords, private credentials, temporary
+one-off log noise, or guesses that have not been verified.
+
+## Where to store information
+
+Prefer updating an existing canonical document instead of duplicating the same
+fact in several places:
+
+- project-wide durable state -> `docs/PROJECT_CONTEXT.md`;
+- available capabilities / paths / control actions -> `docs/PLATFORM_CAPABILITIES.md`;
+- creative ideas / ranking / source needs -> `docs/SHORT_IDEA_BACKLOG.md`;
+- anime creative process -> `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`;
+- notification behavior -> `docs/PLATFORM_NOTIFICATIONS.md`;
+- GPU benchmark/worker details -> the relevant GPU documentation.
+
+Use this file as the policy/index, not as a dumping ground for every transient
+status update.
+
+## Current local anime source discovery
+
+The local anime library is provided to Docker through:
+
+    ANIME_MEDIA_HOST_PATH
+
+The repository default is:
+
+    ./local-media
+
+The configured host directory is mounted read-only inside both the media worker
+and the Content Control Agent at:
+
+    /app/local-media
+
+Future chats should normally discover anime files with:
+
+    local-media.search
+
+rather than asking the user where the episode files are located.
+
+The exact host-side value of `ANIME_MEDIA_HOST_PATH` is runtime configuration
+and must not be guessed from the repository when it has not been explicitly
+verified. The stable interface for ChatGPT is the mounted local-media library
+and the control-agent actions.
+
+## Jujutsu Kaisen local library discovery — 2026-10-05
+
+A `local-media.search` for `Jujutsu Kaisen - S03` confirmed all twelve
+English-dub JJK Season 3 Part 1 episodes are currently available in the mounted
+local media library:
+
+- S03E01 through S03E12;
+- Yameii releases;
+- 1080p;
+- English dub.
+
+Example confirmed file:
+
+    [Yameii] Jujutsu Kaisen - S03E04 [English Dub] [CR WEB-DL 1080p H264 AAC] [81FCD58D].mkv
+
+Do not ask the user to provide JJK S03E01-S03E12 again unless a file later
+becomes unavailable or invalid.
+
+Current useful persisted mappings:
+
+- JJK S02E17 -> sourceContentId 93 -> workflowId 8;
+  last checked 2026-10-05: PROCESSING / AUDIO_PREPROCESSING.
+- JJK S03E04 "Perfect Preparation" -> sourceContentId 94 -> workflowId 9;
+  preprocessing queued behind the current work.
+- S03E04 is approximately 1685.077 seconds, 1920x1080, 24000/1001 fps,
+  English AAC dub.
+- Its embedded English subtitle stream is "English Signs [CR]" and must not be
+  treated as authoritative dubbed dialogue; WhisperX remains required for
+  dialogue timing/text.
+
+## Session-close durability checklist
+
+Before ending substantial work, ask:
+
+1. Did we discover a source/file/location that a future chat would need?
+2. Did we create or learn a durable ID/status/artifact mapping?
+3. Did we validate or reject an implementation/creative approach?
+4. Did the user make a preference/process decision future chats must obey?
+5. Did we identify a next action or dependency?
+6. Would a new chat waste meaningful time if this session disappeared?
+
+If any answer is yes, update the appropriate repository documentation before
+considering the session complete.
