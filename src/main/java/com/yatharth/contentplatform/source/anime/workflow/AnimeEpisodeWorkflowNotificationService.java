@@ -31,6 +31,38 @@ public class AnimeEpisodeWorkflowNotificationService {
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void batchQueued(
+            java.util.List<Long> sourceContentIds,
+            long queuedCount
+    ) {
+        java.util.List<Long> ids = sourceContentIds == null
+                ? java.util.List.of()
+                : java.util.List.copyOf(sourceContentIds);
+        String batchKey = Integer.toHexString(ids.hashCode());
+
+        outboxService.recordPlatformEvent(
+                new PlatformNotificationRequest(
+                        PlatformNotificationKind.TASK,
+                        SOURCE_SYSTEM,
+                        "anime-preprocess-batch-" + batchKey,
+                        "ANIME_EPISODE_PREPROCESSING_BATCH",
+                        "QUEUED",
+                        null,
+                        queuedCount + " episode"
+                                + (queuedCount == 1 ? "" : "s")
+                                + " queued for background preprocessing.",
+                        null,
+                        null,
+                        null,
+                        Map.of(
+                                "requestedEpisodeCount", ids.size(),
+                                "queuedEpisodeCount", queuedCount
+                        )
+                )
+        );
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void processingStarted(Long workflowId, Long sourceContentId) {
         record(
                 workflowId,
