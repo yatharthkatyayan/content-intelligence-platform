@@ -13,12 +13,13 @@ All future anime Short work must follow
 The required sequence is:
 
 1. inspect the current codebase and know the capabilities/tools/data available;
-2. generate and select the strongest engagement idea without being constrained
+2. review current YouTube performance/retention when published data exists;
+3. generate and select the strongest engagement idea without being constrained
    to one episode/anime/format;
-3. lock the script and storyline before exact scene engineering;
-4. resolve exact source ranges, shot selection, framing, captions and audio;
-5. double-check the complete plan to production quality before the first render;
-6. render, inspect and iterate only when a concrete improvement is justified.
+4. lock the script and storyline before exact scene engineering;
+5. resolve exact source ranges, shot selection, framing, captions and audio;
+6. double-check the complete plan to production quality before the first render;
+7. render, inspect and iterate only when a concrete improvement is justified.
 
 If a useful input/capability is missing, request it from the user rather than
 silently dropping the idea or narrowing the creative options.
@@ -245,3 +246,58 @@ same range passed real shot analysis.
 
 This capability should be used before locking serious anime Short ideas; do not
 fall back to transcript-only creative planning when a proxy is available.
+
+
+## Initial real YouTube performance baseline
+
+First historical backfill completed successfully for Anime Moment Lab on
+2026-10-04.
+
+Channel-level measured Analytics across the two Shorts with mature deep data:
+- 1,586 engaged views;
+- 2,607 Analytics views;
+- 844 estimated watch minutes;
+- weighted average view duration about 30.6 seconds;
+- weighted average percentage viewed about 36.3%;
+- 94 likes, 3 comments, 2 shares;
+- 5 subscribers gained, 0 lost.
+
+Per-video findings:
+
+**Why This Hallway Never Ends in Jujutsu Kaisen**
+- 874 engaged views / 1,317 Analytics views;
+- engaged-view share about 66.4%;
+- average view duration about 33.0s;
+- average percentage viewed about 37.6%;
+- 51 likes, 2 comments, 2 shares;
+- 4 subscribers gained;
+- strongest measured Short so far on retention and subscriber conversion.
+
+**Gojo's Mission Had a Second Threat**
+- 712 engaged views / 1,290 Analytics views;
+- engaged-view share about 55.2%;
+- average view duration about 28.2s;
+- average percentage viewed about 35.0%;
+- 43 likes, 1 comment, 0 shares;
+- 1 subscriber gained.
+
+**Toji Spent 47 Hours Nerfing Gojo Before the 1v1**
+- deep Analytics had not populated yet at first backfill;
+- near-real-time Data API snapshot already showed 1,269 views, 45 likes and
+  1 comment;
+- do not interpret the temporary deep-Analytics zero as zero performance.
+
+Retention lesson from the two mature Shorts:
+- both lose a large amount of audience in roughly the first 15-20 seconds;
+- Second Threat has a particularly severe post-hook drop between roughly 10%
+  and 20% of runtime;
+- Hallway retains materially better through the middle and converts more
+  viewers into subscribers;
+- the current priority is not simply "make everything shorter"; it is to make
+  the first receipt/payoff arrive faster and remove weak connective setup
+  immediately after the hook while preserving the coherent story that helps
+  Hallway hold viewers later.
+
+Do not overfit these conclusions: the channel sample is only three published
+Shorts and one still has delayed deep Analytics. Treat this as the first real
+feedback baseline and keep updating the hypothesis as more Shorts publish.
