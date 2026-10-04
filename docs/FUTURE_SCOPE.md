@@ -406,3 +406,23 @@ Future improvement:
 
 Do not interrupt the currently active paid GPU run merely to deploy this
 improvement.
+
+
+## Prebuilt GPU preprocessing worker image
+
+Status: PLANNED
+
+The 2026-10-05 JJK S03E09 RTX 3060 run validated CUDA/WhisperX successfully but
+spent 1507.785 seconds (~25 minutes) bootstrapping/installing dependencies before
+useful episode work.
+
+Create and benchmark a prebuilt Content Platform GPU image containing the
+validated FFmpeg + Python + torch/CUDA + CTranslate2 + WhisperX preprocessing
+stack. Keep a runtime CUDA/WhisperX smoke test, but avoid reinstalling the full
+stack on each disposable GPU.
+
+Goal:
+- materially reduce paid idle/bootstrap time;
+- improve batch economics;
+- make GPU launch-to-WhisperX-start much faster and more predictable;
+- preserve the existing fail-fast CUDA validation and artifact durability rules.
