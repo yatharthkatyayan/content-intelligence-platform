@@ -1803,6 +1803,34 @@ class ContentControlAgentTest(unittest.TestCase):
         )
         self.assertEqual(payload, call.body)
 
+    @patch("app.repo_file_json")
+    def test_episode_transcript_verification_submit_supports_repo_file(
+        self,
+        repo_file_json,
+    ):
+        payload = {
+            "sourceFingerprint": "source",
+            "configFingerprint": "config",
+            "rawTranscriptFingerprint": "raw",
+            "spans": [],
+        }
+        repo_file_json.return_value = payload
+
+        call = app.command_to_call(
+            "episode.transcript-verification.submit",
+            {
+                "sourceContentId": 95,
+                "repoFile": "editorial/s03e09-verification.json",
+                "ref": "feature/test",
+            },
+        )
+
+        repo_file_json.assert_called_once_with(
+            "editorial/s03e09-verification.json",
+            "feature/test",
+        )
+        self.assertEqual(payload, call.body)
+
     def test_episode_preprocess_maps_to_whitelisted_endpoint(self):
         call = app.command_to_call(
             "episode.preprocess",
