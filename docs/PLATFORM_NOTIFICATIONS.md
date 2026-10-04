@@ -263,6 +263,12 @@ Do not notify each internal stage transition, retry, transcript window, cache
 lookup, subtitle extraction, visual-analysis call, or Episode Intelligence
 handoff. Those remain persisted/logged but should not spam the phone.
 
+Bulk queue exception: when many episodes are submitted through
+`episode.preprocess-batch`, individual QUEUED events are coalesced into one
+batch QUEUED notification. Later per-episode STARTED / CAPTION_CORRECTION /
+COMPLETED / FAILED milestones remain individual because they occur over time
+and are actionable.
+
 The persisted preprocessing order is:
 
 `AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
