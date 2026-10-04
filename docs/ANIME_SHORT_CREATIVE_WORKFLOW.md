@@ -64,6 +64,23 @@ assumptions.
 Do not propose reimplementing functionality that already exists and is
 validated.
 
+## Mandatory future-chat durability gate
+
+Every substantial anime creative/production chat must follow
+`docs/FUTURE_CHAT_HANDOFF.md`.
+
+Materially reusable information discovered during the session must be persisted
+to the appropriate canonical repository document before the workstream is
+considered complete. This includes source locations/discovery methods,
+source/workflow/media-job IDs, available episodes, preprocessing/cache state,
+validated capabilities, accepted creative rules, known defects, failed
+approaches worth avoiding, external source requirements and the next meaningful
+action.
+
+Do not leave useful operational or creative context only in chat history. A
+future chat should be able to recover the important state from the repository
+without asking the user to repeat it or repeating expensive discovery.
+
 ## Mandatory durable idea-capture gate
 
 Before generating serious new ideas, read `docs/SHORT_IDEA_BACKLOG.md`.
