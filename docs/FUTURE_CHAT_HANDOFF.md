@@ -121,6 +121,11 @@ The user approved queueing the remaining Season 2 episodes for local
 preprocessing. Reuse idempotent ingest by relative path and existing
 source/workflow records rather than creating duplicates.
 
+S02E22 is the one current exception: its local MKV exists but FFmpeg inspection
+fails immediately with an invalid EBML header at byte 0. Treat it as
+SOURCE_BLOCKED/CORRUPT and ask for a clean redownload when that episode is
+needed; do not repeatedly retry preprocessing against the broken file.
+
 Future scheduler requirement: background episode preprocessing should consume
 idle capacity, but an explicit Short render must preempt/yield background
 preprocessing at a safe checkpoint. After the render finishes, preprocessing
