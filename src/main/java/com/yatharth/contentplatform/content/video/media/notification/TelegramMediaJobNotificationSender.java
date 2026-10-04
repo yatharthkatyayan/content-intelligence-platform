@@ -20,6 +20,7 @@ public class TelegramMediaJobNotificationSender
         implements MediaJobNotificationSender {
 
     private static final int MAX_ERROR_LENGTH = 700;
+    private static final String SECTION_BREAK = "\\n\\n";
 
     private final MediaJobNotificationProperties properties;
     private final ObjectMapper objectMapper;
