@@ -1204,3 +1204,34 @@ analytics, or Telegram notification delivery.
 
 The currently deployed pre-change process may still be blocked; this scheduler
 separation takes effect after the pending platform deployment.
+
+
+### Current legacy GPU upload recovery decision — 2026-10-05
+
+The current RTX 3060 is not running WhisperX/audio preprocessing. The workflow
+never reached `gridshare.worker.benchmark-start`; control issue #468 is still
+inside the legacy synchronous full-episode SCP upload.
+
+Therefore the GPU should be stopped rather than allowed to remain billable.
+Issue #473 is already queued to stop instance
+`b39e441f-b68a-4aef-b8f3-7bcaf9485847`.
+
+Because the deployed control agent predates the new priority side channel, #473
+cannot execute until #468 exits (the legacy SCP subprocess has a 7200-second
+timeout).
+
+Recovery queue after #468:
+- #470 -> read source 93 status;
+- #471 -> read source 94 status;
+- #472 -> read GPU status;
+- #473 -> stop GPU;
+- #474 -> request deployment of the latest branch.
+
+The updated application now auto-requeues any anime workflow left PROCESSING by
+an application restart, so S02E17 does not require a manual database reset after
+deployment. S03E04 is already queued.
+
+For immediate manual recovery of this one legacy incident only, restarting the
+`content-platform-control-agent` container kills the stuck local SCP while
+leaving Spring/media-worker data intact; persisted command state then prevents
+blind replay and allows the queued stop/deploy sequence to continue.
