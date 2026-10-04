@@ -55,6 +55,7 @@ allowlisted action or important operational capability changes.
 - gridshare.worker.benchmark-start
 - gridshare.worker.benchmark-status
 - gridshare.worker.upload-episode
+- gridshare.worker.upload-analysis-proxy
 - gridshare.worker.bootstrap
 - gridshare.worker.bootstrap-start
 - gridshare.worker.bootstrap-status
@@ -274,12 +275,16 @@ preprocessing lifecycle without manual SSH:
 2. `gridshare.worker.bootstrap-start` uploads only the approved media-worker
    preprocessing code and starts dependency/CUDA bootstrap asynchronously.
    Poll `gridshare.worker.bootstrap-status` while it runs.
-3. `gridshare.worker.upload-episode` copies one episode from the read-only
-   local anime mount to the GPU scratch disk and verifies SHA-256 on both ends.
-4. `gridshare.worker.benchmark-start` starts the remote media worker and
+3. Create/reuse the analysis proxy locally. The proxy compresses video but
+   preserves the selected English-dub audio with bitstream copy.
+4. `gridshare.worker.upload-analysis-proxy` copies that smaller approved proxy
+   from the analysis-proxy mount to GPU scratch and verifies SHA-256 on both ends.
+   `gridshare.worker.upload-episode` remains legacy/diagnostic and should not be
+   the normal WhisperX transfer path.
+5. `gridshare.worker.benchmark-start` starts the remote media worker and
    large-v3 WhisperX + analysis-proxy benchmark asynchronously. Poll
    `gridshare.worker.benchmark-status` while it runs.
-5. `gridshare.worker.fetch-artifacts` copies benchmark/transcript/proxy
+6. `gridshare.worker.fetch-artifacts` copies benchmark/transcript/proxy
    artifacts back to durable local storage, builds a SHA-256 manifest, verifies
    required artifact classes exist, and by default stops the GPU only after
    that verification succeeds.
