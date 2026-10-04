@@ -121,3 +121,22 @@ Never enqueue preprocessing/proxy generation without the user's approval.
 
 Read `docs/RENDERED_SHORT_ACCESS.md` before changing the finished-Short
 review bridge or remote artifact workflow.
+
+
+## Platform notification rule
+
+Read `docs/PLATFORM_NOTIFICATIONS.md` before adding or changing long-running
+task execution.
+
+Use the existing generalized notification outbox and Telegram provider.
+Do not add a second per-feature notification mechanism.
+
+Meaningful media/GPU work should surface STARTED and terminal
+COMPLETED/FAILED state. Terminal notifications should include elapsed time.
+
+If ChatGPT needs the user's attention or approval, use the existing
+`notification.send` control action with INFO, APPROVAL_REQUIRED, or
+ACTION_REQUIRED rather than relying on the user to keep the chat open.
+
+When a private rendered Short becomes available in R2, use the existing
+artifact-ready notification with the `Watch Short` button.
