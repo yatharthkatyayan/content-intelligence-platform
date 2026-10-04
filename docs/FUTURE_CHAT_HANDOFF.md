@@ -195,3 +195,15 @@ whole-episode review unnecessarily.
 
 Current new mapping:
 - JJK S03E09 -> sourceContentId 95.
+
+
+## Proxy-first rollout state — 2026-10-05
+
+The proxy-first implementation is committed but was not deployed immediately
+because an existing paid-GPU full-episode upload was active. Future chats must
+check deployment state before assuming the running control agent supports
+`gridshare.worker.upload-analysis-proxy` or that the media worker generates
+`v2-audio-copy` proxies.
+
+Deploy only after the active GPU/control-agent operation is safely complete or
+stopped.
