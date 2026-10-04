@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import List, Optional
 from urllib.error import HTTPError, URLError
@@ -118,6 +119,17 @@ PLATFORM_NOTIFICATION_URL = os.getenv(
 ).strip()
 PLATFORM_NOTIFICATION_TIMEOUT_SECONDS = float(
     os.getenv("PLATFORM_NOTIFICATION_TIMEOUT_SECONDS", "5")
+)
+PLATFORM_NOTIFICATION_MAX_ATTEMPTS = max(
+    1,
+    int(os.getenv("PLATFORM_NOTIFICATION_MAX_ATTEMPTS", "4")),
+)
+PLATFORM_NOTIFICATION_EXECUTOR = ThreadPoolExecutor(
+    max_workers=max(
+        2,
+        int(os.getenv("PLATFORM_NOTIFICATION_WORKERS", "2")),
+    ),
+    thread_name_prefix="media-notify",
 )
 
 # Routine read-only discovery/inspection tasks stay in logs but do not generate
@@ -447,6 +459,48 @@ def _task_notification_message(
     return None
 
 
+def _send_platform_task_notification(
+    payload: dict,
+    task_id: str,
+    task_type: str,
+    task_status: str,
+) -> None:
+    request = Request(
+        PLATFORM_NOTIFICATION_URL,
+        data=json.dumps(
+            payload,
+            ensure_ascii=False,
+            default=str,
+        ).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+        method="POST",
+    )
+
+    last_error: Optional[Exception] = None
+    for attempt in range(1, PLATFORM_NOTIFICATION_MAX_ATTEMPTS + 1):
+        try:
+            with urlopen(
+                request,
+                timeout=PLATFORM_NOTIFICATION_TIMEOUT_SECONDS,
+            ) as response:
+                response.read()
+            return
+        except Exception as exception:
+            last_error = exception
+            if attempt < PLATFORM_NOTIFICATION_MAX_ATTEMPTS:
+                time.sleep(min(2 ** (attempt - 1), 4))
+
+    print(
+        "[MEDIA-NOTIFY] callback failed after retries "
+        f"taskId={task_id} taskType={task_type} "
+        f"status={task_status} error={last_error}",
+        flush=True,
+    )
+
+
 def _notify_platform_task(
     task_id: str,
     task_type: str,
@@ -474,29 +528,19 @@ def _notify_platform_task(
         "metadata": _notification_metadata(details),
     }
 
-    request = Request(
-        PLATFORM_NOTIFICATION_URL,
-        data=json.dumps(
-            payload,
-            ensure_ascii=False,
-            default=str,
-        ).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-        },
-        method="POST",
-    )
-
     try:
-        with urlopen(
-            request,
-            timeout=PLATFORM_NOTIFICATION_TIMEOUT_SECONDS,
-        ) as response:
-            response.read()
+        PLATFORM_NOTIFICATION_EXECUTOR.submit(
+            _send_platform_task_notification,
+            payload,
+            task_id,
+            task_type,
+            task_status,
+        )
     except Exception as exception:
+        # Notification enqueue failure is observable but must never block/fail
+        # the actual media task.
         print(
-            "[MEDIA-NOTIFY] callback failed "
+            "[MEDIA-NOTIFY] enqueue failed "
             f"taskId={task_id} taskType={task_type} "
             f"status={task_status} error={exception}",
             flush=True,
