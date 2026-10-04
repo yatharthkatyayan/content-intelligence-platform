@@ -370,6 +370,23 @@ User confirmation of the two new phone-message styles is pending.
 See `docs/PLATFORM_NOTIFICATIONS.md`.
 
 
+## Latest notification/R2 repository validation
+
+Focused GitHub Actions validation for the Telegram spacing/R2 path passed on
+2026-10-04.
+
+- workflow: `.github/workflows/validate-notifications-r2.yml`;
+- Java 25;
+- 22 tests;
+- 0 failures;
+- 0 errors;
+- 0 skipped;
+- Maven BUILD SUCCESS.
+
+The spacing change is code-level validated. Local deployment and one live
+Telegram phone check remain before the presentation change is considered
+runtime-validated.
+
 ## Strict R2 cost guard
 
 R2 remote access must stay inside the free Standard-storage allowance.
