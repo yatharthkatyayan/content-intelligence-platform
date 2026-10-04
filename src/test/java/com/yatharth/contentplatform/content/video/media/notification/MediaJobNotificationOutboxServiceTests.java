@@ -1,5 +1,6 @@
 package com.yatharth.contentplatform.content.video.media.notification;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobType;
@@ -24,7 +25,8 @@ class MediaJobNotificationOutboxServiceTests {
         MediaJobNotificationOutboxService service =
                 new MediaJobNotificationOutboxService(
                         repository,
-                        properties
+                        properties,
+                        new ObjectMapper()
                 );
 
         MediaProcessingJob job = job();
@@ -74,7 +76,8 @@ class MediaJobNotificationOutboxServiceTests {
         MediaJobNotificationOutboxService service =
                 new MediaJobNotificationOutboxService(
                         repository,
-                        properties(true)
+                        properties(true),
+                        new ObjectMapper()
                 );
 
         MediaProcessingJob job = job();
@@ -95,6 +98,54 @@ class MediaJobNotificationOutboxServiceTests {
     }
 
     @Test
+    void recordsIdempotentGenericTaskEvent() {
+        MediaJobNotificationEventRepository repository =
+                mock(MediaJobNotificationEventRepository.class);
+
+        when(repository.findFirstBySourceSystemAndTaskIdAndTaskStatus(
+                "media-worker",
+                "task-123",
+                "COMPLETED"
+        )).thenReturn(java.util.Optional.empty());
+
+        when(repository.save(any(MediaJobNotificationEvent.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        MediaJobNotificationOutboxService service =
+                new MediaJobNotificationOutboxService(
+                        repository,
+                        properties(true),
+                        new ObjectMapper()
+                );
+
+        MediaJobNotificationEvent event =
+                service.recordPlatformEvent(
+                        new PlatformNotificationRequest(
+                                PlatformNotificationKind.TASK,
+                                "media-worker",
+                                "task-123",
+                                "ANIME_ANALYSIS_PROXY",
+                                "completed",
+                                null,
+                                "episode.mkv",
+                                12.5,
+                                null,
+                                null,
+                                java.util.Map.of("sizeBytes", 1234)
+                        )
+                );
+
+        assertThat(event.getNotificationKind())
+                .isEqualTo(PlatformNotificationKind.TASK);
+        assertThat(event.getTaskStatus()).isEqualTo("COMPLETED");
+        assertThat(event.getElapsedSeconds()).isEqualTo(12.5);
+        assertThat(event.getMetadataJson())
+                .contains("\"sizeBytes\":1234");
+        assertThat(event.getDeliveryStatus())
+                .isEqualTo(MediaJobNotificationDeliveryStatus.PENDING);
+    }
+
+    @Test
     void skipsEventWhenNotificationsAreDisabled() {
         MediaJobNotificationEventRepository repository =
                 mock(MediaJobNotificationEventRepository.class);
@@ -102,7 +153,8 @@ class MediaJobNotificationOutboxServiceTests {
         MediaJobNotificationOutboxService service =
                 new MediaJobNotificationOutboxService(
                         repository,
-                        properties(false)
+                        properties(false),
+                        new ObjectMapper()
                 );
 
         MediaProcessingJob job = job();
@@ -121,7 +173,8 @@ class MediaJobNotificationOutboxServiceTests {
         MediaJobNotificationOutboxService service =
                 new MediaJobNotificationOutboxService(
                         repository,
-                        properties(true)
+                        properties(true),
+                        new ObjectMapper()
                 );
 
         MediaProcessingJob job = job();
