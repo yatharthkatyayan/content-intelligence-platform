@@ -125,3 +125,29 @@ for final rendering and use the GPU for preprocessing/WhisperX.
 If NVENC substantially cuts end-to-end render time while passing the quality
 gate, make the encoder configurable and keep libx264 CRF 18 as the deterministic
 fallback.
+
+
+## 2026-10-05 preprocessing bootstrap observation
+
+JJK S03E09 GPU preprocessing used GridShare instance
+`b39e441f-b68a-4aef-b8f3-7bcaf9485847`, an RTX 3060 12 GB at ₹15/hour.
+
+Validated bootstrap result:
+- status: COMPLETED;
+- stage: CUDA_SMOKE_COMPLETE;
+- elapsed: 1507.785 seconds (~25 minutes);
+- torch: 2.8.0+cu128;
+- CUDA available: true;
+- CTranslate2: 4.8.2;
+- WhisperX import: OK;
+- large-v3 / cuda / float16 / batch 8;
+- NVENC unavailable, but non-blocking for transcript/proxy preprocessing.
+
+The bootstrap duration is now a material cost/performance issue. At the observed
+₹15/hour worker rate, ~25 minutes of bootstrap alone costs roughly ₹6.28 and
+delays useful episode work.
+
+Optimization direction: prefer a prebuilt/cache-warm Content Platform GPU worker
+image that already contains the validated FFmpeg/Python/WhisperX/CUDA stack.
+The runtime smoke test should remain, but dependency installation should not be
+repeated for every disposable GPU when a validated image can avoid it.
