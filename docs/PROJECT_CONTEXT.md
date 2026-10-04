@@ -509,3 +509,39 @@ Validated behavior:
   and every media-worker HTTP route is represented in that index.
 
 Future chats must read and maintain `docs/PLATFORM_CAPABILITIES.md`.
+
+
+## YouTube performance feedback and read-only OAuth
+
+Current YouTube policy changed on 2026-10-04.
+
+Until generated Shorts consistently meet the production-quality gate:
+- OAuth requests only `youtube.readonly` and `yt-analytics.readonly`;
+- `youtube.upload` and `youtube.force-ssl` are intentionally removed;
+- `YOUTUBE_PUBLICATION_WRITE_ENABLED` defaults to false;
+- publication queue creation/approval/retry and upload/finalization fail closed;
+- existing publication/read code remains preserved for later reactivation.
+
+A persistent YouTube Analytics feedback layer is being added so creative
+strategy can use real performance instead of only intuition. It stores:
+- discovered owned-channel videos;
+- daily engaged views/views/watch time/average duration/average percentage;
+- likes/comments/shares/subscriber gains/losses;
+- periodic total snapshots;
+- audience-retention curves;
+- traffic-source breakdowns.
+
+ChatGPT-facing controls:
+- `youtube.analytics.sync`
+- `youtube.analytics.channel`
+- `youtube.analytics.videos`
+- `youtube.analytics.video`
+- `youtube.analytics.retention`
+- `youtube.analytics.traffic-sources`
+
+The next user-side prerequisite is a one-time Google re-authorization after
+the YouTube Analytics API is enabled. Scheduled sync remains disabled until the
+first real backfill is validated.
+
+YouTube Reporting API reach/impression/CTR ingestion and eventual restoration
+of publication writes are tracked in `docs/FUTURE_SCOPE.md`.
