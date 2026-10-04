@@ -564,57 +564,70 @@ def gridshare_ssh_target(
     return host, port, user
 
 
-def prepared_ssh_key_path() -> Path:
-    if not SSH_KEY_PATH.is_file():
-        raise RuntimeError(
-            f"GridShare SSH private key was not found: {SSH_KEY_PATH}"
-        )
-
+def ensure_gridshare_ssh_keypair() -> tuple[Path, Path]:
     state_root = STATE_DB.parent.resolve()
     state_root.mkdir(parents=True, exist_ok=True)
-    runtime_key = (state_root / "gridshare_id_ed25519").resolve()
 
-    try:
-        runtime_key.relative_to(state_root)
-    except ValueError as exception:
+    private_key = (
+        state_root / "gridshare_automation_id_ed25519"
+    ).resolve()
+    public_key = Path(str(private_key) + ".pub").resolve()
+
+    for candidate in (private_key, public_key):
+        try:
+            candidate.relative_to(state_root)
+        except ValueError as exception:
+            raise RuntimeError(
+                "GridShare automation SSH key escapes the control-agent state root"
+            ) from exception
+
+    if not private_key.is_file() or not public_key.is_file():
+        private_key.unlink(missing_ok=True)
+        public_key.unlink(missing_ok=True)
+        run_local_command(
+            [
+                "ssh-keygen",
+                "-q",
+                "-t",
+                "ed25519",
+                "-N",
+                "",
+                "-C",
+                "content-platform-gridshare",
+                "-f",
+                str(private_key),
+            ]
+        )
+
+    if not private_key.is_file() or not public_key.is_file():
         raise RuntimeError(
-            "Prepared GridShare SSH key escapes the control-agent state root"
-        ) from exception
+            "GridShare automation SSH keypair was not created"
+        )
 
-    source_bytes = SSH_KEY_PATH.read_bytes()
-    if (
-        not runtime_key.exists()
-        or runtime_key.read_bytes() != source_bytes
-    ):
-        temporary = runtime_key.with_suffix(".tmp")
-        temporary.write_bytes(source_bytes)
-        os.chmod(temporary, 0o600)
-        temporary.replace(runtime_key)
+    os.chmod(private_key, 0o600)
+    os.chmod(public_key, 0o644)
 
-    os.chmod(runtime_key, 0o600)
-    return runtime_key
+    public_text = public_key.read_text(
+        encoding="utf-8",
+    ).strip()
+    if not public_text.startswith("ssh-ed25519 "):
+        raise RuntimeError(
+            "GridShare automation public key is not ED25519"
+        )
+
+    return private_key, public_key
+
+
+def prepared_ssh_key_path() -> Path:
+    private_key, _ = ensure_gridshare_ssh_keypair()
+    return private_key
 
 
 def derived_ssh_public_key() -> str:
-    key_path = prepared_ssh_key_path()
-    result = run_local_command(
-        [
-            "ssh-keygen",
-            "-y",
-            "-f",
-            str(key_path),
-        ]
-    )
-    public_key = str(
-        result.get("stdout") or ""
+    _, public_key = ensure_gridshare_ssh_keypair()
+    return public_key.read_text(
+        encoding="utf-8",
     ).strip()
-    if not public_key.startswith(
-        ("ssh-ed25519 ", "ssh-rsa ")
-    ):
-        raise RuntimeError(
-            "Unable to derive a supported SSH public key from the configured private key"
-        )
-    return public_key
 
 
 def ssh_base_args(
