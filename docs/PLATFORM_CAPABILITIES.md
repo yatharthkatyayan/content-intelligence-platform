@@ -171,9 +171,56 @@ Mutating / lifecycle:
 Cloud GPU scratch storage is disposable. Important preprocessing outputs must be
 copied back to durable local storage before a GPU is released.
 
-### YouTube/publication
+### YouTube analytics / feedback loop
+
+Current OAuth mode is intentionally read-only:
+
+- `youtube.readonly`
+- `yt-analytics.readonly`
+
+The platform does **not** currently request `youtube.upload` or
+`youtube.force-ssl`.
+
+Available control actions:
 
 - `youtube.auth-test`
+- `youtube.analytics.sync`
+  - mutating local state only; never writes to YouTube;
+  - `backfill=true` discovers the owned channel/uploads and refreshes all
+    available historical Analytics data;
+  - `backfill=false` refreshes the recent lookback window plus current
+    lifetime snapshots/retention/traffic sources.
+- `youtube.analytics.channel`
+  - persisted channel summary; optional `days`, default 30.
+- `youtube.analytics.videos`
+  - persisted per-video comparison; optional `days`, default 30.
+- `youtube.analytics.video`
+  - one video's summary, daily series, snapshots, traffic sources and
+    retention; requires `videoId`.
+- `youtube.analytics.retention`
+  - 100-point YouTube retention curve when available.
+- `youtube.analytics.traffic-sources`
+  - persisted traffic-source breakdown.
+
+Analytics persistence currently includes:
+- channel video catalog;
+- daily engaged views/views/watch time/average duration/average percentage;
+- likes/comments/shares/subscriber gains/losses;
+- periodic total snapshots for future early-life comparisons;
+- retention curve points;
+- traffic-source aggregates.
+
+Automatic refresh is disabled until the channel is re-authorized with the new
+read-only scopes and YouTube Analytics API access is confirmed.
+
+### YouTube publication
+
+Publication code remains in the repository for later use, but writes are
+currently disabled by default with
+`YOUTUBE_PUBLICATION_WRITE_ENABLED=false`.
+
+Existing publication control actions remain discoverable:
+
 - `publication.prepare`
 - `publication.get`
 - `publication.queue`
@@ -181,7 +228,13 @@ copied back to durable local storage before a GPU is released.
 - `publication.retry`
 - `publication.create-media-job`
 
-Human approval remains authoritative for publication.
+While quality-validation mode is active, publication queue creation/approval/
+retry and the upload/finalization worker fail closed. Do not re-enable YouTube
+write scopes or publication writes until the user explicitly accepts the
+production-quality gate.
+
+Human approval remains authoritative for publication even after writes are
+eventually restored.
 
 ## Media-worker HTTP endpoints
 
@@ -293,7 +346,10 @@ Examples:
 - R2 copy expired -> `media.rendered-access-ensure`;
 - need cloud preprocessing -> GridShare actions;
 - need user approval/attention -> `notification.send`;
-- need publication state/action -> publication actions.
+- need current channel/video performance -> YouTube analytics actions;
+- need retention/traffic-source diagnosis -> per-video analytics actions;
+- need publication state/action -> publication actions (writes currently
+  disabled during quality validation).
 
 Only ask the user for an operation when the required capability genuinely is
 not available or requires explicit user permission.
