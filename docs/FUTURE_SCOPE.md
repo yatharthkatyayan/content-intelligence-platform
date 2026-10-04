@@ -182,6 +182,23 @@ When the quality gate is accepted:
 4. validate unlisted upload -> approval -> publish flow on one controlled
    Short before normal publication automation resumes.
 
+## Durable Short idea memory
+
+Status: DONE
+
+`docs/SHORT_IDEA_BACKLOG.md` is the canonical record of meaningful discovered
+Short ideas.
+
+Future sessions must:
+- read it before serious ideation;
+- log materially considered ideas in the same work session;
+- preserve selected/deferred/rejected/source-blocked/experimental status;
+- preserve the reason, source requirements and engagement hypothesis;
+- reconcile it before ending a serious creative discovery session.
+
+This prevents good ideas, failed hypotheses and missing-source requests from
+being lost between chats.
+
 ## Creative discovery, source expansion and fandom research
 
 Status: DONE
