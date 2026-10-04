@@ -40,11 +40,27 @@ public class YouTubeAnalyticsSyncService {
         int retentionPoints = 0;
         int trafficSources = 0;
         int snapshots = 0;
+        int realtimeSnapshots = 0;
+
+        Map<String, YouTubeRealtimeStatistics> realtime =
+                channelCatalogService.loadRealtimeStatistics(
+                        catalog.videos()
+                );
 
         Map<String, String> failures = new LinkedHashMap<>();
 
         for (YouTubeChannelVideo video : catalog.videos()) {
             analyticsRepository.upsertVideo(video);
+
+            YouTubeRealtimeStatistics realtimeStatistics =
+                    realtime.get(video.videoId());
+            if (realtimeStatistics != null) {
+                analyticsRepository.insertRealtimeSnapshot(
+                        realtimeStatistics,
+                        Instant.now()
+                );
+                realtimeSnapshots++;
+            }
 
             try {
                 LocalDate publishedDate =
@@ -188,6 +204,7 @@ public class YouTubeAnalyticsSyncService {
                 catalog.videos().size(),
                 dailyRows,
                 snapshots,
+                realtimeSnapshots,
                 retentionPoints,
                 trafficSources,
                 Map.copyOf(failures),
@@ -294,6 +311,7 @@ public class YouTubeAnalyticsSyncService {
             int videosDiscovered,
             int dailyRowsUpserted,
             int snapshotsInserted,
+            int realtimeSnapshotsInserted,
             int retentionPointsStored,
             int trafficSourcesStored,
             Map<String, String> failures,
