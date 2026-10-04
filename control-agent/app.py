@@ -1764,15 +1764,20 @@ def execute_gridshare_action(
 
             # A rented CUDA node may report cuda_available=false after
             # allocation because it is no longer available to the marketplace.
-            # Hardware class plus the bootstrap CUDA smoke test are the stable
-            # post-launch checks.
-            if actual_hw_class != "cuda":
+            # Prefer the hardware class when present; older/test inventory
+            # payloads may omit it, so fall back to cuda_available there.
+            actual_is_cuda = (
+                actual_hw_class == "cuda"
+                if actual_hw_class
+                else bool(actual_node.get("cuda_available"))
+            )
+            if not actual_is_cuda:
                 rejection_reasons.append(
                     "RETURNED_NODE_NOT_CUDA"
                 )
-            if (
-                actual_gpu != preferred_gpu
-                and actual_tflops + 0.01 < preferred_tflops
+            if actual_gpu != preferred_gpu and (
+                preferred_tflops <= 0
+                or actual_tflops + 0.01 < preferred_tflops
             ):
                 rejection_reasons.append(
                     "GPU_MODEL_MISMATCH"
