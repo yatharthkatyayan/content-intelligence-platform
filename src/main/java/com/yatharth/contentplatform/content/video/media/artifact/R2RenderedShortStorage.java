@@ -7,6 +7,7 @@ import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
 import software.amazon.awssdk.services.s3.model.ListObjectsV2Request;
 import software.amazon.awssdk.services.s3.model.ListObjectsV2Response;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
@@ -222,6 +223,29 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
             throw new IllegalStateException(
                     "Failed to create rendered Short review URL",
                     exception
+            );
+        }
+    }
+
+    @Override
+    public void delete(
+            String bucket,
+            String objectKey
+    ) {
+        requireConfigured();
+
+        operationBudgetService.reserve(
+                R2OperationClass.CLASS_A,
+                1L,
+                "DeleteObject temporary rendered Short"
+        );
+
+        try (S3Client client = s3Client()) {
+            client.deleteObject(
+                    DeleteObjectRequest.builder()
+                            .bucket(required(bucket, "R2 bucket"))
+                            .key(required(objectKey, "R2 object key"))
+                            .build()
             );
         }
     }
