@@ -12,6 +12,7 @@ rendering content:
 7. `docs/CURRENT_ANIME_SHORTS_STATE.md`
 8. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
 9. `docs/ENGAGEMENT_BAIT_BASELINE.md`
+10. `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`
 
 Treat `docs/PROJECT_CONTEXT.md` as the new-chat handoff entry point,
 `docs/PLATFORM_CAPABILITIES.md` as the canonical operational/tool index, and
