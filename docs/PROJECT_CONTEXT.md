@@ -703,9 +703,11 @@ Durable idea memory:
   workflow reference the backlog.
 
 Local source inventory:
-- JJK Season 2 episodes 1-21 are downloaded locally;
+- JJK Season 2 episodes S02E01-S02E23 are downloaded locally and were
+  re-confirmed through `local-media.search` on 2026-10-05;
 - current analysis proxies map to S02E01-S02E04;
-- S02E05-S02E21 are available locally for targeted preprocessing when justified;
+- the remaining Season 2 episodes are available for persistent local background
+  preprocessing;
 - one Bleach TYBW source episode is also present.
 
 Current highest-value discovered ideas are recorded in the backlog. The leading
@@ -878,6 +880,21 @@ For preprocessing, NVENC is optional. CUDA/PyTorch/CTranslate2/WhisperX are the
 required GPU checks; analysis-proxy generation uses `libx264`. Missing NVENC
 must be reported but must not block transcript/proxy preprocessing.
 
+
+### Background preprocessing must yield to render work
+
+Accepted on 2026-10-05 and tracked for implementation in
+`docs/FUTURE_SCOPE.md`.
+
+Downloaded episodes should be kept queued for background preprocessing during
+otherwise idle local capacity. Explicit Short render requests must have higher
+priority. Background preprocessing must yield at a safe checkpoint, the render
+must run, and preprocessing must then resume from persisted stage/artifact state
+without restarting expensive work.
+
+Do not model render interruption as preprocessing failure or destructive
+cancellation. Preserve the current DB-backed queues and serialized media-worker
+foundation and add priority-aware claiming/resume semantics on top.
 
 ### Non-blocking episode preprocessing and notification rule
 
