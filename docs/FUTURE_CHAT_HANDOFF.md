@@ -253,101 +253,50 @@ Current new mapping:
 - JJK S03E09 -> sourceContentId 95.
 
 
-## Proxy-first rollout state — 2026-10-05
+## Current deployment/preprocessing handoff — 2026-10-05
 
-The proxy-first implementation is committed but was not deployed immediately
-because an existing paid-GPU full-episode upload was active. Future chats must
-check deployment state before assuming the running control agent supports
-`gridshare.worker.upload-analysis-proxy` or that the media worker generates
-`v2-audio-copy` proxies.
+The historical full-resolution S03E09 GPU upload incident is no longer active.
 
-Deploy only after the active GPU/control-agent operation is safely complete or
-stopped.
-
-
-## Current live-control/deployment state — 2026-10-05
-
-The legacy synchronous GPU upload blockage has ended.
-
-Verified results:
-- issue #468 closed as `UNCERTAIN_PREVIOUS_ATTEMPT`; do not replay that old
-  full-resolution upload automatically;
-- issue #472 confirmed GridShare instance
+Verified state:
+- issue #468 ended as `UNCERTAIN_PREVIOUS_ATTEMPT`; never replay it blindly;
+- issue #472 confirmed GPU
   `b39e441f-b68a-4aef-b8f3-7bcaf9485847` is STOPPED;
-- issue #473 returned HTTP 204 for the stop request;
-- issue #474 successfully requested deployment of the active feature branch,
-  but request acceptance is not deployment completion;
-- issue #475 showed `UPDATE_PENDING`; deployed SHA was still
-  `b3ec03382a28dea4fb82dd8d58667da9c33e1562`;
-- issue #476 still showed source 93 / workflow 8 as stale PROCESSING /
-  AUDIO_PREPROCESSING;
-- issue #477 still showed source 94 / workflow 9 as stale PROCESSING /
-  AUDIO_PREPROCESSING.
+- issue #473's stop request returned HTTP 204;
+- issue #475 showed the newer branch deployment was still pending;
+- issue #476 left source 93/workflow 8 in stale pre-recovery
+  `PROCESSING / AUDIO_PREPROCESSING`;
+- issue #477 left source 94/workflow 9 in stale pre-recovery
+  `PROCESSING / AUDIO_PREPROCESSING`;
+- issue #479 checked the manual updater heartbeat and returned `STOPPED` with
+  no heartbeat.
 
-The old paid GPU is therefore not a current billing risk. The remaining blocker
-is deploying the current branch through the intentionally manual work-session
-listener.
+`STOPPED` is expected outside an active work session. Do not recreate a
+scheduled updater and do not diagnose the missing scheduled task as failure.
 
-Do not manually requeue sources 93/94 before the new stack starts. The current
-repository contains application-start recovery that should convert interrupted
-PROCESSING workflows back to QUEUED at their persisted stage. After deployment,
-query both workflows and only intervene if recovery did not occur.
+The current branch is repository-validated for:
+- proxy-first GPU preprocessing;
+- explicit whole-episode transcript-verification stage;
+- automatic paid-GPU finalization/stop;
+- application-start recovery of interrupted anime workflows;
+- priority control side channel;
+- separate processing schedulers;
+- concurrent notification delivery and media-worker-independent API/control
+  startup;
+- persisted episode-level preprocessing notifications.
 
+Next operational sequence:
+1. ask the user to start the manual listener;
+2. verify a live heartbeat before sending `control-agent.update`;
+3. deploy and confirm the deployed SHA;
+4. query sources 93 and 94 after startup recovery;
+5. only manually requeue if recovery did not produce a valid persisted state;
+6. do not launch a new paid GPU merely to validate deployment;
+7. any new paid/cloud GPU launch still requires explicit user approval.
 
-## Verified action-item state — 2026-10-05
-
-Full-episode transcript verification is now implemented as a real preprocessing
-stage and passed CI in workflow run 37235450604.
-
-The current running environment has not yet been redeployed with the newest
-notification/proxy-first/transcript-stage changes because legacy GPU upload
-issue #468 is still blocking the single control-agent loop.
-
-Queued behind #468:
-- #470: fresh S02E17/source 93 status;
-- #471: fresh S03E04/source 94 status;
-- #472: fresh GPU status;
-- #473: stop the legacy full-episode GPU instance before any benchmark starts.
-
-Once #468 releases the agent, read those results, stop the old GPU path, deploy
-the branch, then restart preprocessing using local audio-copy proxy -> GPU
-WhisperX -> full-episode verification.
-
-
-## GPU auto-finalization validated — 2026-10-05
-
-CI validation succeeded in workflow run 37236098202, with the separate
-control-agent test run 37236098180 also successful.
-
-Future chats should treat automatic paid-GPU cleanup as implemented in the repo:
-remote benchmark success -> local verified artifact fetch -> automatic GPU stop
--> local import -> terminal notification.
-
-Do not assume the currently running containers have this behavior until the
-legacy blocking GPU upload (#468) releases the control agent and the updated
-branch is deployed.
-
-
-## Scheduled-lane isolation and current recovery — 2026-10-05
-
-Long Spring scheduled jobs are now separated by responsibility. Anime episode
-preprocessing, media rendering queue processing, YouTube analytics, and
-notification delivery no longer share one scheduled execution lane.
-
-Current live recovery is still blocked by legacy control issue #468, which is
-running the old synchronous full-episode SCP implementation with a 7200-second
-subprocess timeout. The queued sequence remains:
-- #470: fresh S02E17/source 93 status;
-- #471: fresh S03E04/source 94 status;
-- #472: GPU status;
-- #473: stop the legacy GPU;
-- #474: request deployment of the latest branch.
-
-After deployment completes, first let application-start recovery reconcile
-interrupted PROCESSING workflows. Query sources 93 and 94 before issuing any
-manual `episode.preprocess` reset. Only requeue explicitly if recovery fails
-or the persisted state is otherwise invalid.
-
+S03E09/source 95 remains locally available but is not considered fully
+preprocessed from the abandoned legacy GPU attempt. Future preprocessing must
+use local audio-copy proxy -> GPU WhisperX -> durable artifact import ->
+full-episode transcript verification.
 
 ## Current recovery sequence — 2026-10-05
 
@@ -385,7 +334,7 @@ Validated in GitHub Actions run `37239838557`:
 - Telegram WAITING/RETRY presentation;
 - existing media/R2 notification behavior.
 
-Control issue #478 reports the manual work-session listener as `STOPPED`.
+Control issue #479 most recently reports the manual work-session listener as `STOPPED` with no heartbeat.
 That is expected when no work-session listener window is open.
 
 Do not create a scheduled updater. To deploy this branch, ask the user to start:
