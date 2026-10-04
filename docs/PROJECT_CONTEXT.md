@@ -264,8 +264,8 @@ asking the user to upload a full-resolution episode into chat.
 
 ## Media job phone notifications
 
-Media-job phone notification support is implemented in the repository and is
-pending deployment plus real-device validation.
+Media-job phone notification support is implemented, deployed and validated
+on a real phone.
 
 Architecture:
 - MediaProcessingJob status remains authoritative in PostgreSQL;
@@ -283,10 +283,13 @@ transitions when enabled.
 
 See `docs/MEDIA_JOB_NOTIFICATIONS.md`.
 
-Next validation:
-1. deploy current branch with notification unit-test gate;
-2. configure Telegram bot token/chat ID locally;
-3. enable MEDIA_JOB_NOTIFICATIONS_ENABLED;
-4. trigger a controlled media-job transition;
-5. confirm phone receipt;
-6. confirm ChatGPT can query that job and continue the workflow.
+Real-device validation completed on 2026-10-04 using media job #28 and
+notification event #1. The user confirmed Telegram delivery.
+
+Phone messages should remain compact. COMPLETED should look like:
+
+    ✅ Short generated
+    #<jobId> • <duration>s
+
+The job ID is the handoff key for ChatGPT to inspect details when the user
+returns from a phone notification.
