@@ -42,6 +42,8 @@ At minimum:
 
 - accepted future scope:
   `docs/FUTURE_SCOPE.md`
+- discovered/selected/deferred/rejected Short ideas:
+  `docs/SHORT_IDEA_BACKLOG.md`
 - anime creative direction / quality baseline:
   `docs/CURRENT_ANIME_SHORTS_STATE.md`
 - anime creative process:
@@ -89,8 +91,9 @@ At the beginning of a new Content Platform chat/session, read:
 3. `docs/PLATFORM_CAPABILITIES.md`
 4. `docs/PROJECT_CONTINUITY.md`
 5. `docs/FUTURE_SCOPE.md`
-6. `docs/CURRENT_ANIME_SHORTS_STATE.md`
-7. any linked focused document relevant to the requested task.
+6. `docs/SHORT_IDEA_BACKLOG.md`
+7. `docs/CURRENT_ANIME_SHORTS_STATE.md`
+8. any linked focused document relevant to the requested task.
 
 Then inspect the current code before making implementation assumptions.
 
@@ -106,6 +109,11 @@ repository context.
 Before declaring a substantial project task complete, the future-scope review
 is mandatory. Read `docs/FUTURE_SCOPE.md` again and update it if the session
 added, completed, deferred, superseded or reprioritized future work.
+
+For creative discovery/ideation work, the idea-backlog review is also mandatory.
+Read `docs/SHORT_IDEA_BACKLOG.md` again and make sure every materially
+considered idea and its current status is preserved before declaring the
+session complete.
 
 Then ask:
 
