@@ -164,11 +164,17 @@ Storage guard validation completed on 2026-10-04 with real media job #22:
 - artifact became AVAILABLE;
 - 24-hour private review URL was generated.
 
-Operation-guard implementation added on 2026-10-04:
+Operation-guard implementation and deployment completed on 2026-10-04:
 
 - Flyway V33 persists monthly operation reservations;
 - Class A requests reserve before ListObjectsV2/PutObject;
 - SDK retries are disabled for the R2 client;
 - signed review URLs reserve 100 Class B reads before issuance;
 - operation hard limits are compiled below Cloudflare's current free limits;
-- focused CI validation is required before deployment.
+- GitHub focused validation passed 26 tests with 0 failures/errors;
+- local deployment gate passed 29 tests with 0 failures/errors;
+- deployed platform SHA:
+  `6dbc249c7d0d60fd8b18219ac9f69b424bb431ff`;
+- post-deploy `media.rendered-access` for media job #22 returned AVAILABLE and
+  generated a fresh 24-hour review URL through the guarded Class B reservation
+  path, proving the V33 ledger is live.
