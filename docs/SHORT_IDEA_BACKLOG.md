@@ -493,3 +493,131 @@ Zero-GPU lane:
 GPU/source availability must not block discovery. Continue researching and
 ranking ideas while preprocessing capacity is unavailable; launch paid GPU work
 only when a target source materially unlocks a top-ranked concept.
+
+
+## JJK Season 3 discovery lane — 2026-10-05
+
+Season 3 Part 1 has 12 aired episodes. Source acquisition is in progress.
+Discovery should continue before every episode is locally available; request the
+highest-value episode first when one episode materially unlocks a strong idea.
+
+### Was Maki defending herself, or did revenge take over?
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK S03E04, "Perfect Preparation".
+- Hook / thesis: do not reduce the Zenin massacre to either "Maki did nothing
+  wrong" or "Maki murdered an entire innocent clan." Put the source receipts on
+  screen and ask where legitimate self-defense ends and revenge begins.
+- Why viewers may care: extremely visual episode, beloved character, huge
+  existing moral disagreement, and a clean verdict prompt that naturally
+  produces comments rather than passive likes.
+- Evidence / receipts to verify from source: Ogi's attempt to kill Maki/Mai;
+  Mai's death/final request; Kukuru/Hei combat units being mobilized against
+  Maki; Maki pursuing remaining combatants; Maki confronting her mother.
+- Current fandom signal: the S03E04 r/anime episode thread exceeded 6k votes;
+  a separate clarification thread about who Maki actually killed exceeded 3.4k
+  votes; a morality thread asking whether she was justified exceeded 3.9k
+  votes. The disagreement remains active after airing.
+- YouTube-performance hypothesis: first 1-2 seconds should show the strongest
+  "massacre" visual with a direct split: "Self-defense... or revenge?" Then use
+  receipts for both sides before asking for a verdict.
+- Experimental element: fictional moral-trial format with prosecution and
+  defense receipts instead of a one-sided hot take.
+- Risks / factual checks: online discussion disagrees about off-screen victims.
+  The Short must use only what the anime/source actually establishes and avoid
+  claiming women/children/noncombatants were killed unless the source proves it.
+- Source material required: S03E04.
+- Next action: PRIORITY SOURCE REQUEST. If Season 3 episodes arrive gradually,
+  provide S03E04 first.
+- Research signals:
+  https://www.reddit.com/r/anime/comments/1qjyiwr/jujutsu_kaisen_shimetsu_kaiyu_zenpen_jujutsu/
+  https://www.reddit.com/r/JuJutsuKaisen/comments/1qkw1m5/important_clarification_about_ep_4_maki_did_not/
+  https://www.reddit.com/r/MoralityScaling/comments/1qk7y2n/is_maki_justified_in_killing_the_zenin_clan/
+
+### Yuji confessed to Sukuna's massacre because he wanted to be guilty
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK S03E09, Tokyo No. 1 Colony / Yuji vs Higuruma.
+- Hook / thesis: Higuruma's court gives Yuji a chance to defend himself, but
+  Yuji accepts responsibility for the Shibuya massacre committed while Sukuna
+  controlled his body. The interesting story is why Yuji chooses guilt even
+  when the legal/moral answer is more complicated.
+- Why viewers may care: directly pays off the Shibuya trauma we already have
+  source material for, turns a fight into a character argument, and can connect
+  to the separate Megumi/Mahoraga responsibility idea.
+- Evidence / receipts: Higuruma/Judgeman accusation, Yuji's confession, his
+  Shibuya memories/guilt, Higuruma's reaction and change of heart.
+- Current fandom signal: S03E09's r/anime discussion exceeded 3.5k votes, with
+  Yuji/Higuruma repeatedly singled out as one of the season's strongest
+  narrative fights.
+- YouTube-performance hypothesis: cold-open the confession, then hard cut to
+  Sukuna's destruction in Shibuya: "Yuji just pleaded guilty to something
+  Sukuna did." The explanation becomes an emotional mystery rather than recap.
+- Experimental element: cross-season legal/moral argument.
+- Risks / factual checks: distinguish legal responsibility, Yuji's personal
+  guilt, and Sukuna's agency. Do not present Yuji as canonically responsible for
+  Sukuna's actions.
+- Source material required: S03E09 plus cached/available Shibuya receipts.
+- Next action: second Season 3 source priority after S03E04.
+- Research signal:
+  https://www.reddit.com/r/anime/comments/1rllfh6/jujutsu_kaisen_shimetsu_kaiyu_zenpen_jujutsu/
+
+### Yuta technically executed Yuji and saved him at the same time
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK S03E01-S03E02, Execution.
+- Hook / thesis: Yuta appears to fulfill the order/binding vow to execute Yuji,
+  but immediately uses reverse cursed technique to bring him back. Frame it as
+  a loophole/execution mystery, not simply "Yuta was secretly good."
+- Why viewers may care: Yuta is a high-interest character, the visual receipt is
+  immediate, and the mechanism is confusing enough to reward an explanation.
+- Evidence / receipts: Yuta's execution order/oath, fight with Yuji, lethal
+  strike, immediate RCT revival, Yuta explaining his intent.
+- YouTube-performance hypothesis: show the lethal strike first, then "Yuta
+  actually killed Yuji. The trick is that he never planned to leave him dead."
+  This gives an instant contradiction and a satisfying mechanical explanation.
+- Experimental element: anime "loophole" explainer with a very fast receipt.
+- Risks / factual checks: verify exact anime wording around the vow/order and
+  whether the anime explicitly describes the technical fulfillment.
+- Source material required: S03E01-S03E02.
+- Next action: acquire together when convenient; lower priority than S03E04 and
+  S03E09 because the central answer is less debatable.
+- Research signal:
+  https://www.reddit.com/r/Jujutsufolk/comments/1q7e0xg/jujutsu_kaisen_season_3_episode_1_2_discussion/
+
+### Takaba's strongest ability is limited by his own insecurity
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK S03E10 onward, first meaningful Comedian demonstration.
+- Hook / thesis: Takaba can alter reality when he genuinely finds something
+  funny, making the technique absurdly powerful—but his confidence and sense of
+  humor are also the built-in limiter.
+- Why viewers may care: funny visual footage, bizarre power mechanics, easy
+  "broken ability with a stupid weakness" framing, and strong future callback
+  potential when Takaba becomes more important.
+- Evidence / receipts: first on-screen Comedian effects, explanation of the
+  technique, moments showing his confidence/personality.
+- YouTube-performance hypothesis: start with the impossible effect, then:
+  "This might be one of JJK's most broken techniques, and it belongs to the guy
+  least qualified to abuse it."
+- Experimental element: playful power-system roast rather than battle recap.
+- Risks / factual checks: do not claim Takaba can consciously choose any reality
+  outcome; the technique depends on what he genuinely finds funny.
+- Source material required: S03E10 and any adjacent episode needed for the full
+  first demonstration.
+- Next action: third/fourth Season 3 source wave.
+- Research signals:
+  https://www.reddit.com/r/Jujutsufolk/comments/1s20j7m/hot_take_takaba_isnt_the_best_possible_user_of/
+  https://www.reddit.com/r/Jujutsufolk/comments/1m91c1d/takabas_ct_is_seriously_broken/
+
+### Season 3 source priority
+
+If Season 3 download/source availability is staggered:
+1. S03E04 — strongest immediate comment-war opportunity; process first.
+2. S03E09 — strongest Yuji character/guilt bridge and pairs with current
+   Shibuya/Megumi research.
+3. S03E01-S03E02 — Yuta/Yuji execution loophole.
+4. S03E10 — Takaba broken-technique roast/explainer.
+5. S03E12 — high-action Sendai/Yuta source for a later dedicated discovery pass.
+
+Do not wait for the whole season before processing a high-value episode.
