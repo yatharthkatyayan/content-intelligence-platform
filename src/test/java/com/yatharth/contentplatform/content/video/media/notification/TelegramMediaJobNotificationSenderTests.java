@@ -93,6 +93,39 @@ class TelegramMediaJobNotificationSenderTests {
     }
 
     @Test
+    void episodeWorkflowWaitingAndRetryUseCompactStatusTitles() {
+        TelegramMediaJobNotificationSender sender =
+                new TelegramMediaJobNotificationSender(
+                        properties(),
+                        new ObjectMapper()
+                );
+
+        MediaJobNotificationEvent waiting = new MediaJobNotificationEvent();
+        waiting.setNotificationKind(PlatformNotificationKind.TASK);
+        waiting.setTaskType("ANIME_TRANSCRIPT_VERIFICATION");
+        waiting.setTaskStatus("WAITING");
+        waiting.setMessage("Full-episode review required");
+
+        assertThat(sender.formatMessage(waiting))
+                .isEqualTo(
+                        "🟠 Transcript verification waiting\n\n"
+                                + "Full-episode review required"
+                );
+
+        MediaJobNotificationEvent retry = new MediaJobNotificationEvent();
+        retry.setNotificationKind(PlatformNotificationKind.TASK);
+        retry.setTaskType("ANIME_AUDIO_PREPROCESSING");
+        retry.setTaskStatus("RETRY");
+        retry.setMessage("temporary worker outage");
+
+        assertThat(sender.formatMessage(retry))
+                .isEqualTo(
+                        "🔁 Episode audio preprocessing retry\n\n"
+                                + "temporary worker outage"
+                );
+    }
+
+    @Test
     void approvalRequestUsesCompactAttentionFormat() {
         TelegramMediaJobNotificationSender sender =
                 new TelegramMediaJobNotificationSender(
