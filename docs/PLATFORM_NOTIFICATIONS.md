@@ -250,3 +250,32 @@ creative exploration and should stay quiet.
 
 Meaningful preprocessing, analysis-proxy generation, GPU work, rendering,
 failures and approval/action requests continue to notify normally.
+
+
+## Deferred episode-workflow notification improvements
+
+Deferred on 2026-10-05 until the currently running JJK S02E17
+(sourceContentId 93) preprocessing has finished. Do not interrupt or redeploy the
+active local preprocessing job merely to add notification coverage.
+
+When this work resumes, add episode-level notification events around the
+persisted AnimeEpisodeWorkflow lifecycle. The desired phone behavior is:
+
+- DO NOT notify when an episode is merely QUEUED;
+- notify when AUDIO_PREPROCESSING actually starts;
+- notify when audio preprocessing completes;
+- notify when VIDEO_PREPROCESSING actually starts;
+- notify when video preprocessing completes;
+- notify when preprocessing reaches WAITING_FOR_INTELLIGENCE / requires an
+  external intelligence handoff;
+- notify when episode preprocessing is fully READY / completed;
+- notify meaningful retry and permanent failure states.
+
+Do not emit one Telegram message per WhisperX chunk/window. Chunk-level
+WHISPERX_WINDOW progress remains in logs. Phone notifications should describe
+the episode-level lifecycle so one episode produces a small number of meaningful
+messages rather than notification spam.
+
+Also preserve the previously identified follow-up for asynchronous GridShare
+jobs: bootstrap-start / benchmark-start must eventually notify on the true
+background job terminal state, not merely when the start command returns.
