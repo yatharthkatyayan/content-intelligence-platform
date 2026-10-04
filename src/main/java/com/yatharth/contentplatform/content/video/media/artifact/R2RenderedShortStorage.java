@@ -56,6 +56,9 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
                             .bucket(properties.r2Bucket())
                             .key(objectKey)
                             .contentType("video/mp4")
+                            .contentDisposition(
+                                    "inline; filename=\"" + fileName + "\""
+                            )
                             .build(),
                     RequestBody.fromFile(localFile)
             );
