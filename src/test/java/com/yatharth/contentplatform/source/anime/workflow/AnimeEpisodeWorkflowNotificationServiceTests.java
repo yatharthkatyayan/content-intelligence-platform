@@ -13,73 +13,62 @@ import static org.mockito.Mockito.verify;
 class AnimeEpisodeWorkflowNotificationServiceTests {
 
     @Test
-    void preprocessingStageStartUsesDurablePlatformOutbox() {
+    void queuedUsesOneEpisodeLevelTaskIdentity() {
         MediaJobNotificationOutboxService outbox =
                 mock(MediaJobNotificationOutboxService.class);
         AnimeEpisodeWorkflowNotificationService service =
                 new AnimeEpisodeWorkflowNotificationService(outbox);
 
-        service.stageStarted(
-                8L,
-                93L,
-                AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING
-        );
+        service.queued(8L, 93L);
 
         PlatformNotificationRequest request = captured(outbox);
 
         assertThat(request.notificationKind())
                 .isEqualTo(PlatformNotificationKind.TASK);
         assertThat(request.sourceSystem()).isEqualTo("anime-workflow");
-        assertThat(request.taskId())
-                .isEqualTo("anime-workflow-8-audio_preprocessing");
+        assertThat(request.taskId()).isEqualTo("anime-workflow-8");
         assertThat(request.taskType())
-                .isEqualTo("ANIME_AUDIO_PREPROCESSING");
-        assertThat(request.taskStatus()).isEqualTo("STARTED");
+                .isEqualTo("ANIME_EPISODE_PREPROCESSING");
+        assertThat(request.taskStatus()).isEqualTo("QUEUED");
         assertThat(request.metadata())
-                .containsEntry("sourceContentId", 93L)
-                .containsEntry("stage", "AUDIO_PREPROCESSING");
+                .containsEntry("sourceContentId", 93L);
     }
 
     @Test
-    void waitingForTranscriptVerificationIsMeaningfulAndNotQueuedNoise() {
+    void captionCorrectionWaitingIsMeaningfulEpisodeHandoff() {
         MediaJobNotificationOutboxService outbox =
                 mock(MediaJobNotificationOutboxService.class);
         AnimeEpisodeWorkflowNotificationService service =
                 new AnimeEpisodeWorkflowNotificationService(outbox);
 
-        service.waitingForTranscriptVerification(12L, 95L);
+        service.captionCorrectionRequired(12L, 95L);
 
         PlatformNotificationRequest request = captured(outbox);
 
+        assertThat(request.taskId()).isEqualTo("anime-workflow-12");
+        assertThat(request.taskType()).isEqualTo("ANIME_CAPTION_CORRECTION");
         assertThat(request.taskStatus()).isEqualTo("WAITING");
-        assertThat(request.taskType())
-                .isEqualTo("ANIME_TRANSCRIPT_VERIFICATION");
         assertThat(request.message())
-                .contains("Full-episode transcript verification");
+                .contains("Audio and video preprocessing are complete")
+                .contains("Caption correction");
     }
 
     @Test
-    void retryHasUniqueAttemptIdentityAndFailureContext() {
+    void completedUsesEpisodeLevelCompletionInsteadOfStageSpam() {
         MediaJobNotificationOutboxService outbox =
                 mock(MediaJobNotificationOutboxService.class);
         AnimeEpisodeWorkflowNotificationService service =
                 new AnimeEpisodeWorkflowNotificationService(outbox);
 
-        service.retryScheduled(
-                9L,
-                94L,
-                AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING,
-                2,
-                "temporary media-worker outage"
-        );
+        service.preprocessingReady(9L, 94L);
 
         PlatformNotificationRequest request = captured(outbox);
 
-        assertThat(request.taskId())
-                .isEqualTo("anime-workflow-9-video_preprocessing-retry-2");
-        assertThat(request.taskStatus()).isEqualTo("RETRY");
-        assertThat(request.message())
-                .isEqualTo("temporary media-worker outage");
+        assertThat(request.taskId()).isEqualTo("anime-workflow-9");
+        assertThat(request.taskType())
+                .isEqualTo("ANIME_EPISODE_PREPROCESSING");
+        assertThat(request.taskStatus()).isEqualTo("COMPLETED");
+        assertThat(request.message()).contains("preprocessing is complete");
     }
 
     private PlatformNotificationRequest captured(
