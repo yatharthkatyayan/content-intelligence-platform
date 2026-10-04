@@ -65,18 +65,18 @@ class YouTubeAnalyticsSyncServiceTests {
                 eq("day")
         )).thenReturn(
                 List.of(
-                        Map.of(
-                                "day", today.minusDays(1).toString(),
-                                "engagedViews", 80,
-                                "views", 100,
-                                "estimatedMinutesWatched", 50.0,
-                                "averageViewDuration", 30.0,
-                                "averageViewPercentage", 60.0,
-                                "likes", 10,
-                                "comments", 2,
-                                "shares", 1,
-                                "subscribersGained", 2,
-                                "subscribersLost", 0
+                        Map.ofEntries(
+                                Map.entry("day", today.minusDays(1).toString()),
+                                Map.entry("engagedViews", 80),
+                                Map.entry("views", 100),
+                                Map.entry("estimatedMinutesWatched", 50.0),
+                                Map.entry("averageViewDuration", 30.0),
+                                Map.entry("averageViewPercentage", 60.0),
+                                Map.entry("likes", 10),
+                                Map.entry("comments", 2),
+                                Map.entry("shares", 1),
+                                Map.entry("subscribersGained", 2),
+                                Map.entry("subscribersLost", 0)
                         )
                 )
         );
@@ -90,17 +90,17 @@ class YouTubeAnalyticsSyncServiceTests {
                 isNull()
         )).thenReturn(
                 List.of(
-                        Map.of(
-                                "engagedViews", 80,
-                                "views", 100,
-                                "estimatedMinutesWatched", 50.0,
-                                "averageViewDuration", 30.0,
-                                "averageViewPercentage", 60.0,
-                                "likes", 10,
-                                "comments", 2,
-                                "shares", 1,
-                                "subscribersGained", 2,
-                                "subscribersLost", 0
+                        Map.ofEntries(
+                                Map.entry("engagedViews", 80),
+                                Map.entry("views", 100),
+                                Map.entry("estimatedMinutesWatched", 50.0),
+                                Map.entry("averageViewDuration", 30.0),
+                                Map.entry("averageViewPercentage", 60.0),
+                                Map.entry("likes", 10),
+                                Map.entry("comments", 2),
+                                Map.entry("shares", 1),
+                                Map.entry("subscribersGained", 2),
+                                Map.entry("subscribersLost", 0)
                         )
                 )
         );
