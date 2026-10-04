@@ -35,7 +35,7 @@ public class MediaProcessingJobProcessor {
     private final ProductionJobLogService productionJobLogService;
     private final MediaRetryProperties mediaRetryProperties;
 
-    @Scheduled(fixedDelay = 1000)
+    @Scheduled(fixedDelay = 1000, scheduler = "mediaProcessingTaskScheduler")
     public void processNext() {
 
         MediaProcessingJob mediaJob =
