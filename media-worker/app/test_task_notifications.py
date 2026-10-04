@@ -117,7 +117,7 @@ class MediaTaskNotificationTests(unittest.TestCase):
             )
             main._notify_platform_task(
                 "full-transcript-1",
-                "CREATIVE_RENDER",
+                "WHISPERX_FULL_EPISODE",
                 "COMPLETED",
                 42.0,
                 source="JJK/episode.mkv",
@@ -154,10 +154,10 @@ class MediaTaskNotificationTests(unittest.TestCase):
         ):
             main._notify_platform_task(
                 "task-1",
-                "WHISPERX_FULL_EPISODE",
+                "CREATIVE_RENDER",
                 "COMPLETED",
                 42.0,
-                source="JJK/episode.mkv",
+                outputName="short.mp4",
             )
 
 
