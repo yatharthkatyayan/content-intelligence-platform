@@ -4,6 +4,9 @@ import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobRepository;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobType;
+import com.yatharth.contentplatform.content.video.media.notification.MediaJobNotificationOutboxService;
+import com.yatharth.contentplatform.content.video.media.notification.PlatformNotificationKind;
+import com.yatharth.contentplatform.content.video.media.notification.PlatformNotificationRequest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -38,7 +41,8 @@ class RenderedShortArtifactServiceTests {
                         artifactRepository,
                         mediaJobRepository,
                         properties(false),
-                        List.of(mockStorage())
+                        List.of(mockStorage()),
+                        mock(MediaJobNotificationOutboxService.class)
                 );
 
         service.queueForCompletedJob(completedJob());
@@ -68,6 +72,8 @@ class RenderedShortArtifactServiceTests {
         MediaProcessingJobRepository mediaJobRepository =
                 mock(MediaProcessingJobRepository.class);
         RenderedShortStorage storage = mockStorage();
+        MediaJobNotificationOutboxService notificationOutbox =
+                mock(MediaJobNotificationOutboxService.class);
 
         MediaProcessingJob job = completedJob();
         job.setOutputFilePath("generated/videos/short.mp4");
@@ -92,13 +98,21 @@ class RenderedShortArtifactServiceTests {
                                 "abc123"
                         )
                 );
+        when(storage.presignGet(
+                eq("content-platform-shorts"),
+                eq("rendered-shorts/media-job-28/short.mp4"),
+                any(Duration.class)
+        )).thenReturn(
+                URI.create("https://example.test/watch-short")
+        );
 
         RenderedShortArtifactService service =
                 new RenderedShortArtifactService(
                         artifactRepository,
                         mediaJobRepository,
                         properties(true),
-                        List.of(storage)
+                        List.of(storage),
+                        notificationOutbox
                 );
 
         service.syncNext();
@@ -114,6 +128,22 @@ class RenderedShortArtifactServiceTests {
                 .isEqualTo("abc123");
         assertThat(artifact.getUploadedAt()).isNotNull();
         assertThat(artifact.getLastError()).isNull();
+
+        var notificationCaptor =
+                org.mockito.ArgumentCaptor.forClass(
+                        PlatformNotificationRequest.class
+                );
+        verify(notificationOutbox).recordPlatformEvent(
+                notificationCaptor.capture()
+        );
+        PlatformNotificationRequest notification =
+                notificationCaptor.getValue();
+        assertThat(notification.notificationKind())
+                .isEqualTo(PlatformNotificationKind.ARTIFACT_READY);
+        assertThat(notification.actionLabel())
+                .isEqualTo("▶️ Watch Short");
+        assertThat(notification.actionUrl())
+                .isEqualTo("https://example.test/watch-short");
     }
 
     @Test
@@ -153,7 +183,8 @@ class RenderedShortArtifactServiceTests {
                         artifactRepository,
                         mediaJobRepository,
                         properties(true),
-                        List.of(storage)
+                        List.of(storage),
+                        mock(MediaJobNotificationOutboxService.class)
                 );
 
         RenderedShortAccessResponse response =
