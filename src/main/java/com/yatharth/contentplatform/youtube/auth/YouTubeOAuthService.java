@@ -70,23 +70,8 @@ public class YouTubeOAuthService {
             HttpTransport httpTransport =
                     GoogleNetHttpTransport.newTrustedTransport();
 
-            GoogleAuthorizationCodeFlow flow =
-                    buildFlow(httpTransport);
-
             Credential credential =
-                    flow.loadCredential(USER_KEY);
-
-            if (credential == null
-                    || (
-                    credential.getAccessToken() == null
-                            && credential.getRefreshToken() == null
-            )) {
-                throw new IllegalStateException(
-                        "No stored YouTube OAuth credential was found. "
-                                + "Open /api/v1/youtube/oauth/start "
-                                + "once to authorize the channel."
-                );
-            }
+                    loadCredential(httpTransport);
 
             HttpRequestInitializer requestInitializer =
                     request -> {
@@ -116,6 +101,69 @@ public class YouTubeOAuthService {
                     exception
             );
         }
+    }
+
+    public synchronized String getAuthorizedAccessToken() {
+        try {
+            HttpTransport httpTransport =
+                    GoogleNetHttpTransport.newTrustedTransport();
+
+            Credential credential =
+                    loadCredential(httpTransport);
+
+            Long expiresInSeconds = credential.getExpiresInSeconds();
+            boolean refreshNeeded =
+                    credential.getAccessToken() == null
+                            || (
+                            expiresInSeconds != null
+                                    && expiresInSeconds <= 60L
+                    );
+
+            if (refreshNeeded && !credential.refreshToken()) {
+                throw new IllegalStateException(
+                        "Stored YouTube OAuth credential could not be refreshed. "
+                                + "Re-authorize the channel."
+                );
+            }
+
+            if (credential.getAccessToken() == null
+                    || credential.getAccessToken().isBlank()) {
+                throw new IllegalStateException(
+                        "YouTube OAuth credential has no access token"
+                );
+            }
+
+            return credential.getAccessToken();
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Failed to initialize YouTube OAuth access token",
+                    exception
+            );
+        }
+    }
+
+    private Credential loadCredential(
+            HttpTransport httpTransport
+    ) throws Exception {
+        GoogleAuthorizationCodeFlow flow =
+                buildFlow(httpTransport);
+
+        Credential credential =
+                flow.loadCredential(USER_KEY);
+
+        if (credential == null
+                || (
+                credential.getAccessToken() == null
+                        && credential.getRefreshToken() == null
+        )) {
+            throw new IllegalStateException(
+                    "No stored YouTube OAuth credential was found. "
+                            + "Open /api/v1/youtube/oauth/start "
+                            + "once to authorize the channel."
+            );
+        }
+
+        return credential;
     }
 
     public String createAuthorizationUrl() {
