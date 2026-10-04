@@ -120,9 +120,11 @@ changing its render state. The event was persisted in PostgreSQL and delivered
 through the normal dispatcher to Telegram. The user confirmed receipt on the
 phone.
 
-Current phone copy is deliberately compact:
+Current phone copy is deliberately compact, with one blank line between
+meaningful sections:
 
     ✅ Short generated
+
     #501 • 82s
 
 Other status messages follow the same compact pattern. Failure notifications
