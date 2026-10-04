@@ -635,3 +635,19 @@ Initial strategy signal:
 
 Real performance review is now mandatory before selecting the next serious
 Short idea.
+
+
+### Automatic YouTube performance refresh
+
+Deployed and runtime-validated on 2026-10-04 at:
+
+    adb4f0eb8b31dd73a1a2a1afcff968dde1c534bd
+
+`youtube.analytics.status` confirms:
+- enabled: true;
+- sync cadence: 30 minutes;
+- rolling refresh lookback: 14 days.
+
+The Content Platform will now keep read-only YouTube performance data refreshed
+without manual backfill calls. The reach/CTR Reporting job remains pending its
+first Google-generated report and will be picked up by subsequent syncs.
