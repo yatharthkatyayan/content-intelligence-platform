@@ -959,6 +959,29 @@ or optimizing only for views. Important performance-driven learnings and changed
 hypotheses must be persisted in the repository in the same turn.
 
 
+### Proxy-first GPU preprocessing architecture
+
+Accepted on 2026-10-05.
+
+Paid GPU audio preprocessing must no longer upload the full-resolution anime
+episode. Create/reuse the analysis proxy locally first, with compressed video
+and an audio bitstream copy of the selected English dub. Upload that proxy to
+the GPU and run WhisperX on it.
+
+The original source remains authoritative for source fingerprinting, visual
+review, precise timestamps and final rendering. GPU transcript import rebinds
+the audio-identical proxy transcript to the original episode's authoritative
+source/transcription fingerprints.
+
+This reduces upload time/cost and reserves paid GPU compute for WhisperX rather
+than unnecessary 1080p transfer.
+
+Current S03E09 exception: the already-running 2026-10-05 GPU test began before
+this decision and is still transferring the original ~1.45 GB episode through
+the old synchronous `gridshare.worker.upload-episode` action. Do not interrupt
+or redeploy the control agent solely to apply the new path; subsequent runs
+must use the proxy-first flow.
+
 ### Whole-episode transcript verification requirement
 
 Accepted on 2026-10-05.
