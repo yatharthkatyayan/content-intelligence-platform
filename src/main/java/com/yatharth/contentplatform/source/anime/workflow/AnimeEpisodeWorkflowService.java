@@ -35,6 +35,59 @@ public class AnimeEpisodeWorkflowService {
      */
     @Transactional
     public AnimeEpisodeWorkflowResponse startPreprocessing(Long sourceContentId) {
+        return startPreprocessingInternal(sourceContentId, true);
+    }
+
+    @Transactional
+    public List<AnimeEpisodeWorkflowResponse> startPreprocessingBatch(
+            List<Long> sourceContentIds
+    ) {
+        if (sourceContentIds == null || sourceContentIds.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "sourceContentIds are required for batch preprocessing"
+            );
+        }
+
+        List<Long> ids = sourceContentIds.stream()
+                .peek(id -> {
+                    if (id == null || id <= 0) {
+                        throw new IllegalArgumentException(
+                                "sourceContentIds must contain only positive IDs"
+                        );
+                    }
+                })
+                .distinct()
+                .toList();
+
+        if (ids.size() > 100) {
+            throw new IllegalArgumentException(
+                    "Batch preprocessing supports at most 100 episodes"
+            );
+        }
+
+        List<AnimeEpisodeWorkflowResponse> responses = ids.stream()
+                .map(id -> startPreprocessingInternal(id, false))
+                .toList();
+
+        long queuedCount = responses.stream()
+                .filter(response ->
+                        response.status() == AnimeEpisodeWorkflowStatus.QUEUED
+                                || response.status() == AnimeEpisodeWorkflowStatus.PROCESSING
+                )
+                .count();
+
+        notifySafely(() -> notificationService.batchQueued(
+                ids,
+                queuedCount
+        ));
+
+        return responses;
+    }
+
+    private AnimeEpisodeWorkflowResponse startPreprocessingInternal(
+            Long sourceContentId,
+            boolean notifyQueued
+    ) {
         SourceContent sourceContent = requiredSource(sourceContentId);
         validateLocalAnimeSource(sourceContent);
 
@@ -49,10 +102,12 @@ public class AnimeEpisodeWorkflowService {
             workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
             workflow.setRetryCount(0);
             AnimeEpisodeWorkflow saved = workflowRepository.saveAndFlush(workflow);
-            notifySafely(() -> notificationService.queued(
-                    saved.getId(),
-                    saved.getSourceContent().getId()
-            ));
+            if (notifyQueued) {
+                notifySafely(() -> notificationService.queued(
+                        saved.getId(),
+                        saved.getSourceContent().getId()
+                ));
+            }
             return AnimeEpisodeWorkflowResponse.from(saved);
         }
 
@@ -89,10 +144,12 @@ public class AnimeEpisodeWorkflowService {
 
         queueNow(workflow, true);
         AnimeEpisodeWorkflow saved = workflowRepository.saveAndFlush(workflow);
-        notifySafely(() -> notificationService.queued(
-                saved.getId(),
-                saved.getSourceContent().getId()
-        ));
+        if (notifyQueued) {
+            notifySafely(() -> notificationService.queued(
+                    saved.getId(),
+                    saved.getSourceContent().getId()
+            ));
+        }
         return AnimeEpisodeWorkflowResponse.from(saved);
     }
 
