@@ -164,6 +164,8 @@ class R2OperationBudgetServiceTests {
                 5,
                 30,
                 1440,
+                900000,
+                72,
                 "account",
                 "bucket",
                 "access",
