@@ -6,7 +6,9 @@ import com.google.api.client.googleapis.auth.oauth2.GoogleClientSecrets;
 import com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse;
 import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
 import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpTransport;
+import com.google.api.client.http.UrlEncodedContent;
 import com.google.api.client.json.gson.GsonFactory;
 import com.google.api.client.util.store.FileDataStoreFactory;
 import com.google.api.services.youtube.YouTube;
@@ -18,6 +20,7 @@ import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class YouTubeOAuthService {
@@ -164,6 +167,59 @@ public class YouTubeOAuthService {
         }
 
         return credential;
+    }
+
+    public synchronized boolean revokeStoredCredential() {
+        try {
+            HttpTransport httpTransport =
+                    GoogleNetHttpTransport.newTrustedTransport();
+
+            GoogleAuthorizationCodeFlow flow =
+                    buildFlow(httpTransport);
+
+            Credential credential =
+                    flow.loadCredential(USER_KEY);
+
+            if (credential == null) {
+                return false;
+            }
+
+            String token =
+                    credential.getRefreshToken() != null
+                            && !credential.getRefreshToken().isBlank()
+                            ? credential.getRefreshToken()
+                            : credential.getAccessToken();
+
+            if (token != null && !token.isBlank()) {
+                var request =
+                        httpTransport.createRequestFactory()
+                                .buildPostRequest(
+                                        new GenericUrl(
+                                                "https://oauth2.googleapis.com/revoke"
+                                        ),
+                                        new UrlEncodedContent(
+                                                Map.of("token", token)
+                                        )
+                                );
+
+                try (var response = request.execute()) {
+                    if (!response.isSuccessStatusCode()) {
+                        throw new IllegalStateException(
+                                "Google OAuth revocation returned HTTP "
+                                        + response.getStatusCode()
+                        );
+                    }
+                }
+            }
+
+            flow.getCredentialDataStore().delete(USER_KEY);
+            return true;
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Failed to revoke stored YouTube OAuth credential",
+                    exception
+            );
+        }
     }
 
     public String createAuthorizationUrl() {
