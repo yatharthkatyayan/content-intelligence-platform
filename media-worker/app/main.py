@@ -4557,12 +4557,34 @@ def extract_local_episode_transcript(
 def local_episode_dub_transcript_cache_key(
     request: LocalEpisodeRequest = Body(...)
 ):
-    episode_path = resolve_local_episode(request.relativePath)
-    return LocalEpisodeDubTranscriptCacheKeyResponse(
-        relativePath=request.relativePath,
-        sourceFingerprint=source_fingerprint(episode_path),
-        transcriptionConfigFingerprint=transcription_config_fingerprint(),
+    task_type = "WHISPERX_CACHE_KEY"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.relativePath,
     )
+
+    try:
+        episode_path = resolve_local_episode(request.relativePath)
+        response = LocalEpisodeDubTranscriptCacheKeyResponse(
+            relativePath=request.relativePath,
+            sourceFingerprint=source_fingerprint(episode_path),
+            transcriptionConfigFingerprint=transcription_config_fingerprint(),
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            sourceFingerprint=response.sourceFingerprint,
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
 
 
 @app.post(
