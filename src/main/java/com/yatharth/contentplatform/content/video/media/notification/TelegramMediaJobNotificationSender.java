@@ -88,68 +88,47 @@ public class TelegramMediaJobNotificationSender
     }
 
     String formatMessage(MediaJobNotificationEvent event) {
-        StringBuilder message = new StringBuilder();
-
         boolean testNotification = event.getFromStatus() != null
                 && event.getFromStatus() == event.getToStatus();
 
         if (testNotification) {
-            message.append("🧪 Media notification test — job #")
-                    .append(event.getMediaJobId())
-                    .append(" (")
-                    .append(event.getToStatus())
-                    .append(")");
-        } else {
-            message.append(statusEmoji(event))
-                    .append(" Media job #")
-                    .append(event.getMediaJobId())
-                    .append(": ")
-                    .append(event.getToStatus());
+            return "🧪 Notification test\n#"
+                    + event.getMediaJobId()
+                    + " • "
+                    + event.getToStatus().name().toLowerCase();
         }
 
-        if (event.getJobType() != null) {
-            message.append("\nType: ").append(event.getJobType());
-        }
-        if (event.getSourceContentId() != null) {
-            message.append("\nSource: ").append(event.getSourceContentId());
-        }
-        if (event.getCandidateKey() != null
-                && !event.getCandidateKey().isBlank()) {
-            message.append("\nCandidate: ").append(event.getCandidateKey());
+        StringBuilder message = new StringBuilder();
+
+        switch (event.getToStatus()) {
+            case QUEUED -> {
+                if (event.getJobRetryCount() != null
+                        && event.getJobRetryCount() > 0) {
+                    message.append("🔁 Render retry queued");
+                } else {
+                    message.append("🕒 Short queued");
+                }
+            }
+            case PROCESSING -> message.append("🎬 Rendering short");
+            case PAUSED -> message.append("⏸️ Render paused");
+            case COMPLETED -> message.append("✅ Short generated");
+            case FAILED -> message.append("❌ Render failed");
         }
 
-        message.append("\nTransition: ")
-                .append(
-                        event.getFromStatus() == null
-                                ? "NEW"
-                                : event.getFromStatus()
-                )
-                .append(" -> ")
-                .append(event.getToStatus());
+        message.append("\n#").append(event.getMediaJobId());
 
-        if (event.getJobRetryCount() != null
-                && event.getJobRetryCount() > 0) {
-            message.append("\nJob retry: ")
-                    .append(event.getJobRetryCount());
-        }
-        if (event.getOutputFilePath() != null
-                && !event.getOutputFilePath().isBlank()) {
-            message.append("\nOutput: ")
-                    .append(event.getOutputFilePath());
-        }
-        if (event.getDurationSeconds() != null) {
-            message.append("\nDuration: ")
+        if (event.getToStatus() == MediaProcessingJobStatus.COMPLETED
+                && event.getDurationSeconds() != null) {
+            message.append(" • ")
                     .append(event.getDurationSeconds())
                     .append("s");
         }
-        if (event.getErrorMessage() != null
-                && !event.getErrorMessage().isBlank()) {
-            message.append("\nError: ")
-                    .append(shorten(event.getErrorMessage()));
-        }
 
-        if (event.getId() != null) {
-            message.append("\nEvent: ").append(event.getId());
+        if (event.getToStatus() == MediaProcessingJobStatus.FAILED
+                && event.getErrorMessage() != null
+                && !event.getErrorMessage().isBlank()) {
+            message.append("\n")
+                    .append(shorten(event.getErrorMessage(), 140));
         }
 
         return message.toString();
@@ -169,11 +148,15 @@ public class TelegramMediaJobNotificationSender
     }
 
     private String shorten(String value) {
+        return shorten(value, MAX_ERROR_LENGTH);
+    }
+
+    private String shorten(String value, int maxLength) {
         String normalized = value.replaceAll("\\s+", " ").trim();
-        if (normalized.length() <= MAX_ERROR_LENGTH) {
+        if (normalized.length() <= maxLength) {
             return normalized;
         }
-        return normalized.substring(0, MAX_ERROR_LENGTH - 3) + "...";
+        return normalized.substring(0, maxLength - 3) + "...";
     }
 
     private String toJson(Map<String, Object> payload) {
