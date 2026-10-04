@@ -802,6 +802,28 @@ first connection uses `accept-new`, while later connections to that same
 instance must match the recorded key. Global host-key checking remains enabled.
 
 
+### Mandatory GPU audio auto-stop and notification isolation
+
+Accepted on 2026-10-05.
+
+For paid GPU audio preprocessing, no user/chat action should be required to
+release the worker after success.
+
+The observable benchmark lifecycle must automatically:
+remote completion -> durable local artifact fetch/verification -> GPU stop ->
+local import -> terminal notification.
+
+The GPU is stopped immediately after durable artifact fetch, before local import,
+so a busy/unavailable media worker cannot extend paid GPU lifetime.
+
+After bounded artifact-fetch failures, stop the GPU anyway and surface the
+failure rather than risking idle charges.
+
+GPU phone notifications are independent of media-worker workload. The control
+agent posts them directly to the Spring notification outbox. START notifications
+must occur at real launch, and terminal notifications must reflect the actual
+background lifecycle rather than the `*-start` request returning.
+
 ### Mandatory paid-GPU observability and idle-prevention
 
 Accepted on 2026-10-04 after the JJK S02E09 GridShare benchmark attempts.
