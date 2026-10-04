@@ -4,6 +4,8 @@ public record RenderedShortUploadResult(
         String objectKey,
         String bucket,
         long sizeBytes,
-        String artifactFingerprint
+        String artifactFingerprint,
+        long bucketUsageBytesAfterUpload,
+        boolean storageWarning
 ) {
 }
