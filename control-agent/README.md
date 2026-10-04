@@ -30,6 +30,13 @@ Mutating actions require idempotencyKey. Completed results are cached in SQLite.
 If a previous mutating attempt is still marked PROCESSING after an interruption,
 the agent will not replay it automatically.
 
+## Canonical capability index
+
+Future ChatGPT sessions should read `docs/PLATFORM_CAPABILITIES.md` before
+asking the user to perform manual operational work. That file is the canonical
+cross-platform action/endpoint/tool index and must be updated whenever an
+allowlisted action or important operational capability changes.
+
 ## Supported actions
 
 - control-agent.update
