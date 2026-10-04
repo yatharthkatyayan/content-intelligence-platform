@@ -1024,3 +1024,16 @@ Updated on 2026-10-05.
 - Current next operation: upload S03E09, start observable benchmark/preprocessing,
   verify WhisperX/GPU progress, fetch/import durable artifacts, then stop GPU.
 - Do not redeploy the control agent while this paid GPU run is active.
+
+
+### Proxy-first deployment state — 2026-10-05
+
+The proxy-first GPU preprocessing implementation is committed on
+`feature/engagement-bait-cross-episode-render` but is intentionally **not yet
+deployed** while the current S03E09 paid-GPU `gridshare.worker.upload-episode`
+operation is active.
+
+Do not assume the currently running control-agent/media-worker containers
+already expose `gridshare.worker.upload-analysis-proxy` or analysis-proxy
+`v2-audio-copy`. After the active upload/run is safely completed or stopped,
+deploy the branch before using the new path.
