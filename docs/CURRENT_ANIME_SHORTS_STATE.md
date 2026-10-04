@@ -14,12 +14,16 @@ The required sequence is:
 
 1. inspect the current codebase and know the capabilities/tools/data available;
 2. review current YouTube performance/retention when published data exists;
-3. generate and select the strongest engagement idea without being constrained
-   to one episode/anime/format;
-4. lock the script and storyline before exact scene engineering;
-5. resolve exact source ranges, shot selection, framing, captions and audio;
-6. double-check the complete plan to production quality before the first render;
-7. render, inspect and iterate only when a concrete improvement is justified.
+3. inspect the local episode library, including downloaded-but-unprocessed
+   material, and research relevant current fandom discussion online;
+4. generate and select the strongest engagement idea without being constrained
+   to one episode/anime/season/format;
+5. request GPU preprocessing approval or additional source episodes/anime when
+   a stronger idea needs them;
+6. lock the script and storyline before exact scene engineering;
+7. resolve exact source ranges, shot selection, framing, captions and audio;
+8. double-check the complete plan to production quality before the first render;
+9. render, inspect and iterate only when a concrete improvement is justified.
 
 If a useful input/capability is missing, request it from the user rather than
 silently dropping the idea or narrowing the creative options.
@@ -58,6 +62,34 @@ claims must retain a truthful evidence base. Theories and provocative
 interpretations are welcome when the scenes/canon make them plausible; label
 speculation appropriately rather than presenting unsupported invention as
 fact.
+
+## Source-library / online-research policy
+
+The Creative Director should actively search beyond currently preprocessed
+episodes when that can improve growth.
+
+Local source policy:
+- downloaded-but-unprocessed episodes are valid future inputs;
+- discover them with the existing local-media tooling;
+- GPU preprocessing may be proposed proactively;
+- **ask the user for approval before starting paid/cloud GPU preprocessing**;
+- cache and return all expensive preprocessing artifacts to durable local
+  storage;
+- if the best idea needs a missing JJK episode, another JJK season, or another
+  anime, ask the user for that specific source.
+
+External research policy:
+- public web research is allowed and encouraged for idea discovery;
+- Reddit/community discussion, fan theories, memes, debates, rankings and
+  recurring misconceptions are useful engagement signals;
+- online discussion should inspire hypotheses and hooks, not replace factual
+  verification;
+- theories/speculation must be framed as such;
+- future cycles should intentionally consider new experimental formats rather
+  than only repeating whichever format worked last.
+
+The objective is growth through stronger ideas, not simply processing more
+media.
 
 ## Source inspection workflow
 
