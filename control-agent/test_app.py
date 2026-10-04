@@ -103,6 +103,25 @@ class ContentControlAgentTest(unittest.TestCase):
             resolved,
         )
 
+    def test_gridshare_known_hosts_is_scoped_per_instance(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            state_db = root / "state" / "control-agent.db"
+
+            with patch.object(app, "STATE_DB", state_db):
+                first = app.gridshare_known_hosts_path(
+                    {"id": "instance-one"}
+                )
+                second = app.gridshare_known_hosts_path(
+                    {"id": "instance-two"}
+                )
+
+            self.assertNotEqual(first, second)
+            self.assertEqual(root / "state", first.parent)
+            self.assertEqual(root / "state", second.parent)
+            self.assertIn("instance-one", first.name)
+            self.assertIn("instance-two", second.name)
+
     def test_parse_raw_json_command(self):
         parsed = app.parse_command(
             json.dumps(
