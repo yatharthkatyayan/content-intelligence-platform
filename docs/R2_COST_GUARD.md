@@ -4,115 +4,171 @@ Updated: 2026-10-04
 
 ## Non-negotiable rule
 
-The Content Platform must not intentionally exceed Cloudflare R2's included
-Standard-storage allowance.
+The Content Platform must not intentionally cross Cloudflare R2's included
+Standard-storage or operation allowances.
 
-The platform therefore uses a stricter internal safety envelope:
+The application therefore fails closed below the provider free-tier limits.
+Configuration may LOWER these limits but must never raise them above the
+compiled safety ceilings.
 
-- warning threshold: 8,000,000,000 bytes;
-- absolute application hard cap: 9,000,000,000 bytes;
-- Cloudflare included Standard storage: 10 GB-month/month.
+Rendered Shorts must remain on R2 Standard storage.
 
-The 9 GB cap is deliberately below the included 10 GB-month allowance to leave
-billing margin.
+## Storage safety envelope
 
-Application code may allow operators to LOWER the hard cap, but it must never
-allow configuration to raise it above 9,000,000,000 bytes.
+Cloudflare Standard currently includes 10 GB-month of storage each month.
 
-## Upload enforcement
+Content Platform limits:
 
-Before every rendered-Short upload:
+- warning: 8,000,000,000 bytes;
+- absolute application hard cap: 9,000,000,000 bytes.
 
-1. list every object in the dedicated R2 bucket;
-2. sum actual object sizes;
-3. account for replacement of the same deterministic object key so it is not
-   double-counted;
-4. add the incoming MP4 size;
-5. refuse the upload if projected storage is greater than 9 GB.
+Before every rendered-Short upload the application:
 
-The check covers the entire configured bucket, not only objects known to the
-local database.
+1. enumerates the configured bucket;
+2. sums actual object sizes;
+3. accounts for replacement of the deterministic target key;
+4. adds the incoming MP4 size;
+5. blocks the upload before projected usage can exceed 9 GB.
 
-The upload explicitly uses R2 Standard storage. Do not switch rendered Shorts
-to Infrequent Access because the normal R2 storage free tier does not apply to
-that storage class.
+The guard covers the whole configured bucket, not only objects represented in
+the local database.
 
-## Phone alerts
+## Operation safety envelope
 
-At or above 8 GB after a successful upload, send a Telegram ACTION_REQUIRED
-notification:
+Cloudflare Standard currently includes:
+
+- 1,000,000 Class A operations per month;
+- 10,000,000 Class B operations per month.
+
+Content Platform uses stricter monthly UTC budgets:
+
+| Operation class | Warning | Application hard cap | Provider free tier |
+| --- | ---: | ---: | ---: |
+| Class A | 800,000 | 900,000 | 1,000,000 |
+| Class B | 8,000,000 | 9,000,000 | 10,000,000 |
+
+The application may be configured to use lower thresholds, but code clamps
+configuration so it cannot raise either hard cap.
+
+### Durable reservation ledger
+
+Operation reservations are persisted in PostgreSQL table
+`r2_operation_usage`, keyed by UTC billing month and R2 operation class.
+
+Before an R2 request initiated by Content Platform:
+
+1. reserve its operation count in a new committed transaction;
+2. lock the month's operation row while evaluating the projected count;
+3. refuse the operation if the reservation would exceed the hard cap;
+4. only after the reservation commits may the R2 request execute.
+
+Reservations are intentionally conservative. A failed network call can consume
+a reservation even if Cloudflare ultimately does not bill that attempt. It is
+safer to over-count than to accidentally under-count.
+
+### Class A requests
+
+Current rendered-Short storage uses Class A for:
+
+- each `ListObjectsV2` request while calculating bucket usage;
+- each `PutObject` rendered-Short upload.
+
+The AWS SDK R2 client is configured with `maxAttempts(1)`. SDK-level automatic
+retries are disabled so one reserved request cannot silently become several
+remote attempts. Higher-level artifact retry remains available and each retry
+must reserve its own R2 operations first.
+
+### Class B / private review links
+
+`GetObject` is a Class B operation.
+
+Creating an S3-compatible presigned URL is local signing and does not itself
+call R2, but the eventual phone/browser GET does. Raw presigned URLs bypass the
+Content Platform server, so the application cannot synchronously count every
+actual replay of a previously issued URL.
+
+To make normal private review traffic strongly fail-safe, every generated
+review URL therefore reserves **100 Class B reads up front** before the URL is
+issued. The monthly Class B application hard cap is 9,000,000, leaving another
+1,000,000 operations below Cloudflare's current free allowance as provider-level
+safety margin.
+
+This protects normal/accidental platform usage very conservatively. A raw
+presigned URL can still be replayed externally more than its reserved amount.
+A literal hard cap against hostile or extreme replay would require replacing
+raw presigned GETs with a metered gateway that can reject each read before it
+reaches R2. Do not claim the current raw-link design can technically prevent
+arbitrary external replay.
+
+## Alerts and blocking
+
+At storage warning threshold:
 
     ⚠️ R2 storage warning
 
     <usage> used • 9 GB safety cap
 
-The warning is deduplicated for the UTC calendar month.
-
-If an upload would cross the 9 GB hard cap:
-
-- do not upload the object;
-- mark that remote artifact sync attempt FAILED without changing the underlying
-  completed render;
-- send a Telegram ACTION_REQUIRED notification:
+If storage would exceed the hard cap:
 
     🛑 R2 upload blocked
 
     <projected usage> projected • 9 GB safety cap
 
-The block notification is also deduplicated for the UTC calendar month.
+At an operation warning threshold:
 
-Telegram formatting uses the same platform-wide spacing rule: title/status,
-detail, and timing/action sections are separated by a blank line where present.
+    ⚠️ R2 Class A operations warning
 
-The user/ChatGPT must decide what old R2 artifacts to delete or otherwise clean
-up before explicitly retrying the remote-access sync.
+    <reserved> reserved • <hard cap> safety cap
 
-## Billing context
+or the equivalent Class B message.
 
-Cloudflare R2 Standard currently includes:
-- 10 GB-month storage per month;
-- 1 million Class A operations per month;
-- 10 million Class B operations per month;
-- free Internet egress.
+If an operation reservation would exceed its hard cap:
 
-The current hard guard specifically guarantees that Content Platform uploads
-cannot push this dedicated bucket above the conservative 9 GB storage ceiling.
-Normal Content Platform object operation volume is expected to remain far below
-the included operation allowances, but operation counts should remain simple
-and intentional.
+    🛑 R2 Class A operations blocked
 
-R2 billing/pricing may change. Before materially changing this subsystem,
-re-check the current Cloudflare pricing documentation.
+    <projected> projected • <hard cap> safety cap
+
+or the equivalent Class B message.
+
+All alerts use the existing generalized Telegram notification outbox and are
+deduplicated by UTC month, operation class and warning/block state.
+
+A blocked operation is not retried blindly.
+
+## Why Cloudflare alerts are not the guard
+
+Cloudflare budget/usage alerts are useful secondary observability but are
+informational. They do not stop R2 usage.
+
+The Content Platform's own pre-request storage and operation guards are the
+authoritative protection against accidental paid usage.
 
 ## Scope
 
-Only finished rendered Shorts use this bucket.
+Only finished rendered Shorts use this R2 bridge.
 
-Raw anime episodes and analysis proxies must remain local unless the user
-explicitly changes that policy.
+Raw anime episodes and analysis proxies remain local unless the user explicitly
+changes that policy.
 
-Never remove, raise, or bypass the 9 GB hard cap without an explicit user
-decision that supersedes this rule.
-
+Do not remove, raise or bypass any R2 storage or operation safety ceiling
+without explicit user approval.
 
 ## Runtime validation
 
-Validated on 2026-10-04.
+Storage guard validation completed on 2026-10-04 with real media job #22:
 
-Deployment:
-- strict R2 guard deployed successfully;
-- focused deployment gate passed 29 tests, 0 failures/errors;
-- R2 hard-cap tests prove configuration cannot raise the cap above
-  9,000,000,000 bytes.
-
-First real guarded upload:
-- media job #22;
-- object:
-  `rendered-shorts/media-job-22/content-86-moment-hook-candidate-0-stronges-rcae59c5f.mp4`;
+- private object uploaded successfully;
 - object size: 30,079,158 bytes;
-- upload succeeded only after the storage guard enumerated bucket objects and
-  accepted the projected total below the safety threshold;
-- no storage warning fired because usage is far below 8 GB.
+- bucket usage was enumerated before upload;
+- projected storage was accepted below the 9 GB hard cap;
+- artifact became AVAILABLE;
+- 24-hour private review URL was generated.
 
-Current deployment SHA after 24-hour link fix:
-`c650cc7bcea4f82343b7ad5dfc4d6fd9f1551755`.
+Operation-guard implementation added on 2026-10-04:
+
+- Flyway V33 persists monthly operation reservations;
+- Class A requests reserve before ListObjectsV2/PutObject;
+- SDK retries are disabled for the R2 client;
+- signed review URLs reserve 100 Class B reads before issuance;
+- operation hard limits are compiled below Cloudflare's current free limits;
+- focused CI validation is required before deployment.
