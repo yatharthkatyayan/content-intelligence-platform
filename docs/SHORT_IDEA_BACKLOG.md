@@ -1,6 +1,6 @@
 # Anime Short Idea Backlog
 
-Updated: 2026-10-04
+Updated: 2026-10-05
 
 This is the canonical durable record of meaningful anime Short ideas.
 Future ChatGPT sessions must read it before serious ideation and update it during the same work session whenever an idea becomes materially worth considering.
@@ -244,9 +244,11 @@ needs below and ask the user before paid/cloud GPU preprocessing.
 - YouTube-performance hypothesis: a courtroom verdict is an instantly
   understandable first receipt, followed by the Shibuya contrast; this should
   fit the channel's need for faster first payoff.
-- Source material required: S02E16/S02E17 context plus JJK S03E09.
-- Preprocessing required: S02E16/S02E17 locally if needed; S03E09 is not
-  currently downloaded.
+- Source material required: S02E16/S02E17 context plus local JJK S03E09
+  (sourceContentId 95).
+- Preprocessing required: S03E09 still needs the approved proxy-first WhisperX
+  lifecycle and full-episode transcript verification before production; reuse
+  any valid cached Shibuya preprocessing where available.
 - Experimental element: cross-season psychological argument built around a
   literal legal verdict.
 - Risks / factual checks: distinguish legal responsibility, moral guilt and
@@ -538,7 +540,7 @@ not episode order.
 
 ### Yuji confessed to Sukuna's massacre because he wanted to be guilty
 
-- Status: GPU_PREPROCESSING_IN_PROGRESS
+- Status: NEEDS_PREPROCESSING (local S03E09 / sourceContentId 95 confirmed)
 - Source: JJK S03E09 -> sourceContentId 95.
 - Anime / arc: JJK S03E09, Tokyo No. 1 Colony / Yuji vs Higuruma.
 - Hook / thesis: Higuruma's court gives Yuji a chance to defend himself, but
@@ -561,7 +563,9 @@ not episode order.
   guilt, and Sukuna's agency. Do not present Yuji as canonically responsible for
   Sukuna's actions.
 - Source material required: S03E09 plus cached/available Shibuya receipts.
-- Next action: second Season 3 source priority after S03E04.
+- Next action: after the current branch is deployed and preprocessing recovery
+  is verified, use proxy-first preprocessing for source 95. A new paid GPU
+  launch requires explicit user approval.
 - Research signal:
   https://www.reddit.com/r/anime/comments/1rllfh6/jujutsu_kaisen_shimetsu_kaiyu_zenpen_jujutsu/
 
@@ -762,12 +766,22 @@ searchable rather than automatically selecting the easiest local episode.
 
 ### S03E09 preprocessing note — 2026-10-05
 
-JJK S03E09 is currently being preprocessed on a validated RTX 3060 12 GB
-GridShare worker at ₹15/hour. The CUDA/WhisperX smoke test passed.
+JJK S03E09 is local as sourceContentId 95, but it is **not** currently in an
+active paid-GPU preprocessing run.
 
-After GPU transcript/proxy artifacts are fetched/imported locally, do **not**
-jump directly to candidate planning or rendering. The new mandatory production
-gate requires full-episode WhisperX transcript verification/correction first:
-review every WhisperX word, preserve WhisperX timing, correct misheard wording,
-resolve ambiguity, persist READY verification, and only then use S03E09 for
-production.
+The prior RTX 3060 attempt validated CUDA/WhisperX bootstrap but became stuck in
+the legacy synchronous full-resolution upload path. That attempt ended without
+the approved full preprocessing lifecycle, and the paid GPU is now STOPPED.
+
+Do not infer that a reusable whole-episode transcript/verification exists from
+that abandoned run.
+
+When source 95 is resumed:
+1. deploy the current branch first;
+2. create/reuse the local audio-copy analysis proxy;
+3. obtain explicit user approval before any paid/cloud GPU launch;
+4. run observable GPU WhisperX on the proxy;
+5. fetch/verify/import durable artifacts locally and auto-stop the GPU;
+6. complete mandatory word-by-word full-episode transcript verification;
+7. only then move this idea into normal production planning.
+
