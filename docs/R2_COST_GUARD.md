@@ -88,3 +88,26 @@ explicitly changes that policy.
 
 Never remove, raise, or bypass the 9 GB hard cap without an explicit user
 decision that supersedes this rule.
+
+
+## Runtime validation
+
+Validated on 2026-10-04.
+
+Deployment:
+- strict R2 guard deployed successfully;
+- focused deployment gate passed 29 tests, 0 failures/errors;
+- R2 hard-cap tests prove configuration cannot raise the cap above
+  9,000,000,000 bytes.
+
+First real guarded upload:
+- media job #22;
+- object:
+  `rendered-shorts/media-job-22/content-86-moment-hook-candidate-0-stronges-rcae59c5f.mp4`;
+- object size: 30,079,158 bytes;
+- upload succeeded only after the storage guard enumerated bucket objects and
+  accepted the projected total below the safety threshold;
+- no storage warning fired because usage is far below 8 GB.
+
+Current deployment SHA after 24-hour link fix:
+`c650cc7bcea4f82343b7ad5dfc4d6fd9f1551755`.
