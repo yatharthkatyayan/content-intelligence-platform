@@ -16,6 +16,7 @@ import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntell
 import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptCacheService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptSegmentMaterializer;
+import com.yatharth.contentplatform.source.anime.transcript.verification.AnimeDubTranscriptVerificationService;
 import com.yatharth.contentplatform.source.anime.video.AnimeEpisodeVideoAnalysisService;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
@@ -42,6 +43,7 @@ public class AnimeEpisodeWorkflowProcessor {
     private final SourceContentRepository sourceContentRepository;
     private final AnimeDubTranscriptCacheService transcriptCacheService;
     private final AnimeDubTranscriptSegmentMaterializer transcriptSegmentMaterializer;
+    private final AnimeDubTranscriptVerificationService transcriptVerificationService;
     private final AnimeEpisodeVideoAnalysisService videoAnalysisService;
     private final LocalAnimeMediaClient localAnimeMediaClient;
     private final AnimeEpisodeIntelligenceService episodeIntelligenceService;
@@ -64,6 +66,10 @@ public class AnimeEpisodeWorkflowProcessor {
         try {
             switch (stage) {
                 case AUDIO_PREPROCESSING -> processAudio(
+                        workflowId,
+                        sourceContentId
+                );
+                case TRANSCRIPT_VERIFICATION -> processTranscriptVerification(
                         workflowId,
                         sourceContentId
                 );
@@ -149,6 +155,28 @@ public class AnimeEpisodeWorkflowProcessor {
         workflowService.advance(
                 workflowId,
                 AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING,
+                AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION
+        );
+    }
+
+    private void processTranscriptVerification(
+            Long workflowId,
+            Long sourceContentId
+    ) {
+        log.info(
+                "[ANIME-WORKFLOW] TRANSCRIPT_VERIFICATION started. workflowId={}, sourceContentId={}",
+                workflowId,
+                sourceContentId
+        );
+
+        if (transcriptVerificationService.findReady(sourceContentId).isEmpty()) {
+            workflowService.markWaitingForTranscriptVerification(workflowId);
+            return;
+        }
+
+        workflowService.advance(
+                workflowId,
+                AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION,
                 AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING
         );
     }
