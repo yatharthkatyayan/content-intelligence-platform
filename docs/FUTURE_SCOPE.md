@@ -150,21 +150,27 @@ crop/detail/motion validation and final rendering.
 
 ## Rendered-Short review access
 
-Status: PLANNED
+Status: IN_PROGRESS
 
-Current workflow:
-- `GENERATED_VIDEO` support exists in the local review-artifact API for
-  metadata/frames/shots;
-- full final rendered Shorts are still uploaded by the user into the active
-  ChatGPT chat for complete pacing/motion/audio/visual review;
-- no object-storage provider is configured.
+Implemented:
+- `GENERATED_VIDEO` local metadata/frames/shots review remains available;
+- completed creative renders now persist a rendered_short_artifacts record;
+- Cloudflare R2 private upload is implemented through the S3-compatible API;
+- upload state is independent from render state and has bounded retry;
+- artifact size and SHA-256 fingerprint are persisted;
+- `media.rendered-access-ensure` can queue old completed jobs;
+- `media.rendered-access` returns status and a short-lived signed URL when
+  AVAILABLE;
+- only finished rendered Shorts are eligible; raw episodes/proxies are excluded.
 
-A future private full-artifact bridge can be reconsidered only if local review
-plus user-uploaded final Shorts becomes insufficient.
+The code is deployed and local queueing was validated with media job #28.
+Remote validation is pending only R2 account/bucket/API credential setup.
+
+See `docs/RENDERED_SHORT_ACCESS.md`.
 
 ## Private artifact/object storage bridge
 
-Status: PLANNED
+Status: IN_PROGRESS
 
 Current work does not require object storage because analysis proxies are
 reviewable locally and the user uploads final rendered Shorts into ChatGPT.
