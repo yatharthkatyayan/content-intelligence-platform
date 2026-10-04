@@ -96,6 +96,40 @@ how to use it from that file.
 Repository validation checks that all allowlisted control-agent actions and
 media-worker HTTP routes are represented in the capability index.
 
+## Mandatory YouTube-feedback loop for idea discovery
+
+Every serious anime Short idea-discovery or idea-ranking cycle must use the
+latest available real YouTube performance data before selecting what to make
+next.
+
+This is mandatory even when the creative session is primarily about fandom
+research, a newly downloaded episode, cross-episode ideas, cross-anime ideas or
+a new experimental format.
+
+At minimum:
+- check `youtube.analytics.status`;
+- use the freshest persisted channel/video data and run
+  `youtube.analytics.sync` when the available data is stale enough to warrant
+  refresh;
+- compare the strongest and weakest relevant published Shorts;
+- inspect views/engaged views, average view duration, average percentage viewed,
+  likes, comments, shares and subscriber conversion;
+- inspect retention curves, traffic sources and reach/CTR when available and
+  mature enough to interpret;
+- distinguish delayed deep Analytics from near-real-time public statistics for
+  newly published Shorts;
+- explicitly translate the evidence into hypotheses for the next ideas, hooks,
+  runtime, pacing, source-audio/narration mix, comment structure and format
+  experiments.
+
+Do not merely read the metrics. Discovery must attempt to improve on what the
+channel has actually learned. Preserve important performance-driven learnings
+and changed hypotheses in the repository so the next chat starts from the
+latest evidence rather than restarting analysis.
+
+Do not overfit a tiny sample or treat one successful/unsuccessful Short as a
+universal rule.
+
 ## Mandatory idea-backlog checkpoint
 
 `docs/SHORT_IDEA_BACKLOG.md` is the canonical durable record of meaningful
