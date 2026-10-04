@@ -451,3 +451,20 @@ specific instance, and subsequent SSH/SCP calls for the same instance must
 continue matching it.
 
 Do not disable SSH host-key checking globally to work around relay reuse.
+
+
+## Durable local anime-library discovery
+
+The local anime source library is configured by `ANIME_MEDIA_HOST_PATH`
+(repository default `./local-media`) and is mounted read-only at
+`/app/local-media` inside the media worker and Content Control Agent.
+
+ChatGPT should normally use `local-media.search` and the source-content
+workflow rather than asking the user for the host path.
+
+As of 2026-10-05, `local-media.search` confirmed JJK Season 3 Part 1
+S03E01-S03E12 English-dub 1080p files are present in this mounted library.
+
+See `docs/FUTURE_CHAT_HANDOFF.md` for the mandatory rule requiring future
+sessions to persist newly discovered source locations, reusable IDs, cache
+state, capabilities and other cross-chat facts.
