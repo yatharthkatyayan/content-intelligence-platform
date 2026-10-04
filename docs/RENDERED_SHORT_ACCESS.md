@@ -247,3 +247,24 @@ Validation:
 
 See `docs/R2_COST_GUARD.md` for the exact hard-cap invariants and the raw
 presigned-link replay caveat.
+
+
+## Local-first lifecycle deployment validation
+
+Deployed successfully on 2026-10-04 at:
+
+    f44d84ffac75b8a4c303d7a36d65a9b51a4024f7
+
+Validation:
+- focused R2/notification GitHub suite: 30 tests, 0 failures/errors;
+- capability-index suite: 2 tests, 0 failures/errors;
+- local updater deployment gate: 39 tests, 0 failures/errors;
+- Spring/media-worker/control-agent images rebuilt successfully;
+- stack health check passed after deployment;
+- Flyway V34 and the updated JPA schema validated during Spring startup.
+
+The automatic cleanup path is intentionally not forced against the current
+real R2 Short merely for validation; doing so would prematurely remove a valid
+temporary review object. Cleanup/re-hydration behavior is covered by focused
+tests and will execute naturally when an R2 object reaches the retention
+window.
