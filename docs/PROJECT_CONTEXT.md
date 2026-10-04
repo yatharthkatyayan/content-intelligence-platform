@@ -703,10 +703,13 @@ Durable idea memory:
   workflow reference the backlog.
 
 Local source inventory:
-- JJK Season 2 episodes S02E01-S02E23 are downloaded locally and were
+- JJK Season 2 episode files S02E01-S02E23 are present locally and were
   re-confirmed through `local-media.search` on 2026-10-05;
+- S02E22 is currently unusable: FFmpeg fails at byte 0 with EBML header parsing
+  failure / invalid Matroska data, so it requires a clean redownload before
+  preprocessing;
 - current analysis proxies map to S02E01-S02E04;
-- the remaining Season 2 episodes are available for persistent local background
+- the other 22 Season 2 episodes are available for persistent local background
   preprocessing;
 - one Bleach TYBW source episode is also present.
 
