@@ -5,6 +5,7 @@ import com.yatharth.contentplatform.content.moment.creative.CreativeScene;
 import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
 import com.yatharth.contentplatform.content.pipeline.ContentProductionJobRepository;
 import com.yatharth.contentplatform.content.video.media.notification.MediaJobNotificationOutboxService;
+import com.yatharth.contentplatform.content.video.media.artifact.RenderedShortArtifactService;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import org.junit.jupiter.api.Test;
@@ -58,7 +59,8 @@ class MediaProcessingJobServiceTests {
                         sourceContentRepository,
                         new MediaRetryProperties(3, 10),
                         new ObjectMapper(),
-                        mock(MediaJobNotificationOutboxService.class)
+                        mock(MediaJobNotificationOutboxService.class),
+                        mock(RenderedShortArtifactService.class)
                 );
 
         CreativeRenderRequest request = request("candidate-0.mp4");
@@ -140,7 +142,8 @@ class MediaProcessingJobServiceTests {
                 sourceContentRepository,
                 new MediaRetryProperties(3, 10),
                 new ObjectMapper(),
-                mock(MediaJobNotificationOutboxService.class)
+                mock(MediaJobNotificationOutboxService.class),
+                mock(RenderedShortArtifactService.class)
         );
 
         CreativeRenderRequest firstRequest = request("first.mp4");
@@ -191,7 +194,8 @@ class MediaProcessingJobServiceTests {
                 mock(SourceContentRepository.class),
                 new MediaRetryProperties(3, 10),
                 new ObjectMapper(),
-                mock(MediaJobNotificationOutboxService.class)
+                mock(MediaJobNotificationOutboxService.class),
+                mock(RenderedShortArtifactService.class)
         );
 
         CreativeRenderRequest first = request("first-name.mp4");
@@ -235,7 +239,8 @@ class MediaProcessingJobServiceTests {
                 mock(SourceContentRepository.class),
                 new MediaRetryProperties(3, 10),
                 new ObjectMapper(),
-                mock(MediaJobNotificationOutboxService.class)
+                mock(MediaJobNotificationOutboxService.class),
+                mock(RenderedShortArtifactService.class)
         );
 
         MediaProcessingJob oldJob = creativeJob(19L, "candidate-a", 5,
@@ -285,7 +290,8 @@ class MediaProcessingJobServiceTests {
                 sourceContentRepository,
                 new MediaRetryProperties(3, 10),
                 new ObjectMapper(),
-                mock(MediaJobNotificationOutboxService.class)
+                mock(MediaJobNotificationOutboxService.class),
+                mock(RenderedShortArtifactService.class)
         );
 
         service.pauseCreativeJobsForSource(86L);
@@ -325,7 +331,8 @@ class MediaProcessingJobServiceTests {
                 sourceContentRepository,
                 new MediaRetryProperties(3, 10),
                 new ObjectMapper(),
-                mock(MediaJobNotificationOutboxService.class)
+                mock(MediaJobNotificationOutboxService.class),
+                mock(RenderedShortArtifactService.class)
         );
 
         MediaProcessingFailureResult failure =
@@ -360,7 +367,8 @@ class MediaProcessingJobServiceTests {
                 sourceContentRepository,
                 new MediaRetryProperties(3, 10),
                 new ObjectMapper(),
-                mock(MediaJobNotificationOutboxService.class)
+                mock(MediaJobNotificationOutboxService.class),
+                mock(RenderedShortArtifactService.class)
         );
 
         MediaProcessingJob resumed = service.resumeCreativeJobIfPaused(14L);
