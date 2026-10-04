@@ -38,6 +38,26 @@ a later cleanup pass. A new chat may begin after any message.
 If the turn adds no reusable project information, no repository write is
 required, but the durability check still is.
 
+## Manual deployment-listener invariant
+
+The Content Platform host updater is intentionally **manual and work-session
+scoped**.
+
+There is no scheduled updater while the machine is idle. Seeing
+`ContentPlatformControlAgentUpdater` absent is expected and must not be
+diagnosed as a broken deployment mechanism.
+
+When repository changes need local deployment:
+1. call `control-agent.listener-status`;
+2. if it is `LISTENING`, request `control-agent.update`;
+3. if it is `STOPPED`, ask the user to start:
+
+    powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\start-control-agent-update-listener.ps1"
+
+Do not recreate a scheduled updater unless the user explicitly changes this
+operating policy. The listener is user-managed and may stay open across an
+active work session.
+
 ## Per-turn durability checkpoint
 
 Before every final project response, ask:
@@ -141,7 +161,8 @@ Current useful persisted mappings:
 - JJK S02E17 -> sourceContentId 93 -> workflowId 8;
   last checked 2026-10-05: PROCESSING / AUDIO_PREPROCESSING.
 - JJK S03E04 "Perfect Preparation" -> sourceContentId 94 -> workflowId 9;
-  preprocessing queued behind the current work.
+  last checked through control issue #477: stale PROCESSING /
+  AUDIO_PREPROCESSING from the pre-recovery deployment.
 - S03E04 is approximately 1685.077 seconds, 1920x1080, 24000/1001 fps,
   English AAC dub.
 - Its embedded English subtitle stream is "English Signs [CR]" and must not be
@@ -174,7 +195,8 @@ Current isolated paths:
 - media worker -> dedicated media notification threads;
 - control agent -> dedicated notification threads;
 - explicit notification control issues -> independent side-channel loop;
-- Spring durable outbox -> dedicated multi-thread Telegram dispatcher.
+- Spring durable outbox -> dedicated poll scheduler -> multi-thread delivery
+  executor -> Telegram.
 
 If a notification is delayed, investigate the notification lane/outbox/provider;
 do not accept "the media worker was busy" as expected behavior.
@@ -243,23 +265,33 @@ Deploy only after the active GPU/control-agent operation is safely complete or
 stopped.
 
 
-## Current status-query blockage — 2026-10-05
+## Current live-control/deployment state — 2026-10-05
 
-The running control agent is currently blocked inside legacy synchronous
-`gridshare.worker.upload-episode` issue #468 for JJK S03E09. Consequently,
-later control issues cannot execute until the transfer returns.
+The legacy synchronous GPU upload blockage has ended.
 
-Queued status checks:
-- #470 -> sourceContentId 93 (S02E17);
-- #471 -> sourceContentId 94 (S03E04);
-- #472 -> current paid GPU instance.
+Verified results:
+- issue #468 closed as `UNCERTAIN_PREVIOUS_ATTEMPT`; do not replay that old
+  full-resolution upload automatically;
+- issue #472 confirmed GridShare instance
+  `b39e441f-b68a-4aef-b8f3-7bcaf9485847` is STOPPED;
+- issue #473 returned HTTP 204 for the stop request;
+- issue #474 successfully requested deployment of the active feature branch,
+  but request acceptance is not deployment completion;
+- issue #475 showed `UPDATE_PENDING`; deployed SHA was still
+  `b3ec03382a28dea4fb82dd8d58667da9c33e1562`;
+- issue #476 still showed source 93 / workflow 8 as stale PROCESSING /
+  AUDIO_PREPROCESSING;
+- issue #477 still showed source 94 / workflow 9 as stale PROCESSING /
+  AUDIO_PREPROCESSING.
 
-Do not rediscover why those issues are idle. Once #468 returns, read these
-queued results and persist the updated workflow/GPU states.
+The old paid GPU is therefore not a current billing risk. The remaining blocker
+is deploying the current branch through the intentionally manual work-session
+listener.
 
-Last confirmed pre-block states:
-- source 93 / workflow 8: PROCESSING / AUDIO_PREPROCESSING;
-- source 94 / workflow 9: QUEUED / AUDIO_PREPROCESSING.
+Do not manually requeue sources 93/94 before the new stack starts. The current
+repository contains application-start recovery that should convert interrupted
+PROCESSING workflows back to QUEUED at their persisted stage. After deployment,
+query both workflows and only intervene if recovery did not occur.
 
 
 ## Verified action-item state — 2026-10-05
@@ -311,26 +343,33 @@ subprocess timeout. The queued sequence remains:
 - #473: stop the legacy GPU;
 - #474: request deployment of the latest branch.
 
-After deployment completes, explicitly call `episode.preprocess` for sources
-93 and 94 to reset/requeue Stage 1 on the new scheduler/transcript-verification
-workflow, then persist their new status.
+After deployment completes, first let application-start recovery reconcile
+interrupted PROCESSING workflows. Query sources 93 and 94 before issuing any
+manual `episode.preprocess` reset. Only requeue explicitly if recovery fails
+or the persisted state is otherwise invalid.
 
 
-## Current stuck-run recovery sequence — 2026-10-05
+## Current recovery sequence — 2026-10-05
 
-The paid RTX 3060 is not doing WhisperX. It is trapped behind legacy synchronous
-upload issue #468. GPU stop issue #473 and deployment issue #474 are already
-queued.
+The old RTX 3060 is already stopped; do not issue another paid-GPU launch as
+part of deployment recovery.
 
-The latest repo adds:
-- priority control side channel for notifications/status/GPU stop/update;
+The current repository now includes:
+- priority control side channel for notification/status/update/emergency GPU
+  stop actions;
+- actual concurrent Spring notification delivery via poller + delivery executor;
+- API/control-plane startup decoupled from media-worker startup;
+- persisted episode-level preprocessing notifications;
 - automatic application-start recovery of anime workflows left PROCESSING;
-- separate anime/media/analytics/notification schedulers.
+- separate anime/media/analytics/notification processing lanes;
+- mandatory explicit full-episode transcript verification.
 
-After the latest stack deploys, interrupted S02E17 should automatically requeue
-at its persisted stage and S03E04 should remain queued behind it. Verify their
-fresh states and update this file.
+Next operational order:
+1. validate repository CI;
+2. check the manual work-session listener;
+3. deploy the active branch;
+4. verify startup recovery for sources 93 and 94;
+5. verify notification delivery while media work is active;
+6. resume preprocessing using cached/proxy-first artifacts;
+7. obtain explicit user approval before any new paid GPU launch.
 
-If the legacy #468 upload must be broken immediately before its 7200-second
-timeout, only the control-agent container needs to be restarted. Do not restart
-the media worker merely to release the control-plane SCP.
