@@ -1728,6 +1728,56 @@ class ContentControlAgentTest(unittest.TestCase):
         )
 
 
+    def test_episode_transcript_verification_context_maps_to_api(self):
+        call = app.command_to_call(
+            "episode.transcript-verification-context",
+            {"sourceContentId": 95},
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/anime-source-content/95/dub-transcript/verification-context"
+            )
+        )
+        self.assertIsNone(call.body)
+
+    def test_episode_transcript_verification_get_maps_to_api(self):
+        call = app.command_to_call(
+            "episode.transcript-verification",
+            {"sourceContentId": 95},
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/anime-source-content/95/dub-transcript/verification"
+            )
+        )
+
+    def test_episode_transcript_verification_submit_maps_to_api(self):
+        payload = {
+            "sourceFingerprint": "source",
+            "configFingerprint": "config",
+            "rawTranscriptFingerprint": "raw",
+            "spans": [],
+        }
+        call = app.command_to_call(
+            "episode.transcript-verification.submit",
+            {
+                "sourceContentId": 95,
+                "payload": payload,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/anime-source-content/95/dub-transcript/verification"
+            )
+        )
+        self.assertEqual(payload, call.body)
+
     def test_episode_preprocess_maps_to_whitelisted_endpoint(self):
         call = app.command_to_call(
             "episode.preprocess",
