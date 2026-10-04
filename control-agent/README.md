@@ -393,7 +393,11 @@ control agent can report `LISTENING` or `STOPPED`.
 
 ### Stop the work session
 
-At the end of active work, ChatGPT should send:
+The listener is user-managed and may remain running across an active work
+session. ChatGPT must not stop it automatically merely because one task or
+response is finished.
+
+Only when the user explicitly asks to stop the listener, ChatGPT may send:
 
     {
       "version": 1,
