@@ -1037,3 +1037,49 @@ Do not assume the currently running control-agent/media-worker containers
 already expose `gridshare.worker.upload-analysis-proxy` or analysis-proxy
 `v2-audio-copy`. After the active upload/run is safely completed or stopped,
 deploy the branch before using the new path.
+
+
+### Transcript verification is now an explicit preprocessing stage — 2026-10-05
+
+The anime workflow now models full-episode transcript verification as a real
+Stage 1 gate:
+
+`AUDIO_PREPROCESSING -> TRANSCRIPT_VERIFICATION -> VIDEO_PREPROCESSING ->
+EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+
+New workflow status:
+- `WAITING_FOR_TRANSCRIPT_VERIFICATION`.
+
+The workflow persists `transcript_verified_at` (Flyway V36). After WhisperX
+audio preprocessing completes, the processor waits at transcript verification
+until a READY full-episode artifact exists. Submitting a READY verification
+records the completion time and automatically resumes the workflow.
+
+This closes the previous loophole where rendering was blocked by verification
+but the workflow itself could still call preprocessing complete without it.
+
+### Live preprocessing/GPU audit — 2026-10-05
+
+Latest control-state audit:
+- current paid GPU instance:
+  `b39e441f-b68a-4aef-b8f3-7bcaf9485847`;
+- CUDA/WhisperX bootstrap had already completed successfully;
+- legacy full S03E09 upload control issue #468 is still PROCESSING;
+- because `gridshare.worker.upload-episode` is synchronous, the single control
+  agent cannot service later status actions until that transfer returns;
+- fresh status requests were queued as issues #470 (S02E17/source 93),
+  #471 (S03E04/source 94), and #472 (GPU instance);
+- therefore no newer live local-workflow result is yet available.
+
+Last confirmed local workflow states before the control-agent blockage:
+- S02E17 / sourceContentId 93 / workflowId 8:
+  PROCESSING / AUDIO_PREPROCESSING;
+- S03E04 / sourceContentId 94 / workflowId 9:
+  QUEUED / AUDIO_PREPROCESSING.
+
+Do not present those two local states as fresh once the queued status issues have
+returned; update this document with the newer results.
+
+Notification reliability/proxy-first changes remain committed but must not be
+assumed deployed until the active legacy GPU transfer is safely complete and
+the platform update is applied.
