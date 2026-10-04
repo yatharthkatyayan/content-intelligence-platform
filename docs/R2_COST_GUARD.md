@@ -7,11 +7,30 @@ Updated: 2026-10-04
 The Content Platform must not intentionally cross Cloudflare R2's included
 Standard-storage or operation allowances.
 
+R2 is temporary access/cache storage only. The durable authoritative copy of
+every file placed in R2 must exist locally first.
+
 The application therefore fails closed below the provider free-tier limits.
 Configuration may LOWER these limits but must never raise them above the
 compiled safety ceilings.
 
 Rendered Shorts must remain on R2 Standard storage.
+
+## Local-first retention invariant
+
+For every Content Platform file copied to R2:
+
+1. a durable local copy must already exist;
+2. R2 must never become the only authoritative copy;
+3. the temporary R2 copy must be deleted after the configured retention window;
+4. code hard-caps that window at 72 hours;
+5. cleanup must re-verify the local copy before deleting R2;
+6. if local verification fails, retain R2 and notify the user instead of
+   risking data loss;
+7. after cleanup, later remote access is satisfied by re-uploading from local
+   storage only when needed.
+
+This rule applies to future R2-backed artifact types as well as rendered Shorts.
 
 ## Storage safety envelope
 
@@ -71,7 +90,8 @@ safer to over-count than to accidentally under-count.
 Current rendered-Short storage uses Class A for:
 
 - each `ListObjectsV2` request while calculating bucket usage;
-- each `PutObject` rendered-Short upload.
+- each `PutObject` rendered-Short upload;
+- each `DeleteObject` cleanup of an expired temporary R2 copy.
 
 The AWS SDK R2 client is configured with `maxAttempts(1)`. SDK-level automatic
 retries are disabled so one reserved request cannot silently become several
@@ -145,10 +165,12 @@ authoritative protection against accidental paid usage.
 
 ## Scope
 
-Only finished rendered Shorts use this R2 bridge.
+Only finished rendered Shorts currently use this R2 bridge.
 
 Raw anime episodes and analysis proxies remain local unless the user explicitly
-changes that policy.
+changes that policy. Any future R2 artifact bridge must follow the same
+local-authoritative / temporary-remote lifecycle unless the user explicitly
+changes the policy.
 
 Do not remove, raise or bypass any R2 storage or operation safety ceiling
 without explicit user approval.
