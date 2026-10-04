@@ -64,6 +64,22 @@ assumptions.
 Do not propose reimplementing functionality that already exists and is
 validated.
 
+## Mandatory durable idea-capture gate
+
+Before generating serious new ideas, read `docs/SHORT_IDEA_BACKLOG.md`.
+
+During discovery:
+- append every idea that becomes materially worth considering;
+- preserve promising ideas even when they are not selected now;
+- record why rejected/deferred ideas were dropped so future chats do not repeat
+  the same dead end;
+- record missing source/proxy/preprocessing requirements;
+- record the retention/engagement hypothesis and any external fandom research
+  that motivated the idea.
+
+Before leaving discovery or declaring the creative session complete, reconcile
+the backlog statuses.
+
 ## Mandatory performance-feedback gate before idea selection
 
 If the channel has published Shorts, review current YouTube performance before
