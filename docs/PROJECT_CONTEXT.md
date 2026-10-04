@@ -163,7 +163,8 @@ before replacing the CPU baseline.
 
 ## Local deployment workflow
 
-There is no scheduled PowerShell updater while idle.
+There is no scheduled PowerShell updater while idle. This is intentional
+work-session control, not a missing service or deployment defect.
 
 When ChatGPT needs to deploy repository changes, the user manually starts:
 
@@ -296,9 +297,9 @@ For the next serious Short cycle:
 5. perform targeted original-1080p validation on shortlisted ranges;
 6. build the precise CreativePlan and render.
 
-Future task-completion notifications, a unified persistent renderer queue,
-automatic review bundles and the quality-gated GPU render experiment remain
-tracked in `docs/FUTURE_SCOPE.md`.
+Task-completion notifications are now an implemented platform capability. A
+unified persistent renderer queue, automatic review bundles and the
+quality-gated GPU render experiment remain tracked in `docs/FUTURE_SCOPE.md`.
 
 
 ## Missing proxy/preprocessing behavior
@@ -381,6 +382,9 @@ Current behavior:
   time;
 - ChatGPT can send INFO, APPROVAL_REQUIRED and ACTION_REQUIRED messages through
   the control-agent action `notification.send`;
+- persisted anime episode preprocessing stages now notify actual STARTED /
+  COMPLETED, transcript/intelligence WAITING, READY, retry/recovery and
+  permanent failure states without notifying simple QUEUED state;
 - progress ticks internal to one task stay in logs rather than spamming the
   phone.
 
@@ -813,10 +817,11 @@ busy**.
 Implementation:
 - media-worker TASK callbacks use dedicated notification threads;
 - control-agent generated notifications use dedicated notification threads;
-- explicit `notification.send` and notification-test control issues use a
-  separate control-agent side-channel loop;
-- Spring notification outbox dispatch uses a dedicated multi-thread scheduler
-  with concurrent SKIP-LOCKED claims.
+- explicit notification/status/update/GPU-stop control issues use a separate
+  control-agent priority side-channel loop;
+- Spring uses a lightweight notification poll scheduler and a dedicated
+  multi-thread delivery executor; workers claim with SKIP LOCKED;
+- Spring API/control-plane startup no longer depends on media-worker startup.
 
 The local media worker, anime workflow processor, GridShare operations, YouTube
 analytics scheduler, or another long-running process must not serialize or block
@@ -908,21 +913,23 @@ discovery. Continue the creative/research lane independently and treat source
 readiness only as a production dependency.
 
 
-### Episode notification preference and deferred work
+### Episode preprocessing notifications
 
-Accepted on 2026-10-05.
+Implemented in the repository on 2026-10-05.
 
-The user does not want a phone notification merely because an episode
-preprocessing workflow was QUEUED. Queue state remains visible in the admin UI
-and persisted workflow state.
+The user does not receive a phone notification merely because an episode
+preprocessing workflow is QUEUED. Queue state remains visible in persisted
+workflow/admin state.
 
-After the currently running JJK S02E17 / sourceContentId 93 preprocessing
-finishes, future notification work may add compact episode-level notifications
-for actual processing start, important stage completion, external-intelligence
-handoff, READY/completion, retry and failure. Do not redeploy or disturb an
-active episode preprocessing job solely to add this notification feature.
+The persisted anime workflow now emits compact events for:
+- actual preprocessing-stage STARTED and COMPLETED;
+- mandatory transcript-verification WAITING/completion;
+- external Episode Intelligence WAITING/completion;
+- preprocessing READY;
+- application-restart recovery and meaningful retries;
+- permanent preprocessing-stage failure.
 
-Per-chunk WhisperX progress must stay in logs rather than producing phone spam.
+Per-chunk WhisperX progress stays in logs rather than producing phone spam.
 
 
 ### Mandatory creative-breadth attempt rule
@@ -1196,8 +1203,9 @@ The platform now uses separate schedulers:
 - `mediaProcessingTaskScheduler` — one thread, preserves the intentional
   one-media-job-at-a-time model;
 - `analyticsTaskScheduler` — one thread for YouTube analytics refresh;
-- `notificationTaskScheduler` — multi-threaded and dedicated to notification
-  outbox delivery.
+- `notificationTaskScheduler` — lightweight dedicated poll lane;
+- `notificationDeliveryExecutor` — multi-threaded Telegram/outbox delivery
+  workers with SKIP-LOCKED claims.
 
 A long local WhisperX/media call must no longer prevent media-job polling,
 analytics, or Telegram notification delivery.
