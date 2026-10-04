@@ -207,3 +207,22 @@ check deployment state before assuming the running control agent supports
 
 Deploy only after the active GPU/control-agent operation is safely complete or
 stopped.
+
+
+## Current status-query blockage — 2026-10-05
+
+The running control agent is currently blocked inside legacy synchronous
+`gridshare.worker.upload-episode` issue #468 for JJK S03E09. Consequently,
+later control issues cannot execute until the transfer returns.
+
+Queued status checks:
+- #470 -> sourceContentId 93 (S02E17);
+- #471 -> sourceContentId 94 (S03E04);
+- #472 -> current paid GPU instance.
+
+Do not rediscover why those issues are idle. Once #468 returns, read these
+queued results and persist the updated workflow/GPU states.
+
+Last confirmed pre-block states:
+- source 93 / workflow 8: PROCESSING / AUDIO_PREPROCESSING;
+- source 94 / workflow 9: QUEUED / AUDIO_PREPROCESSING.
