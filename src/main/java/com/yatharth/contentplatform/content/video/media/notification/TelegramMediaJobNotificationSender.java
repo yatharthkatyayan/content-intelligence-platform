@@ -49,6 +49,31 @@ public class TelegramMediaJobNotificationSender
         payload.put("text", formatMessage(event));
         payload.put("disable_web_page_preview", true);
 
+        if (event.getActionUrl() != null
+                && !event.getActionUrl().isBlank()) {
+            String actionLabel = (
+                    event.getActionLabel() == null
+                            || event.getActionLabel().isBlank()
+            )
+                    ? "Open"
+                    : event.getActionLabel().trim();
+
+            payload.put(
+                    "reply_markup",
+                    Map.of(
+                            "inline_keyboard",
+                            java.util.List.of(
+                                    java.util.List.of(
+                                            Map.of(
+                                                    "text", actionLabel,
+                                                    "url", event.getActionUrl()
+                                            )
+                                    )
+                            )
+                    )
+            );
+        }
+
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(
                         "https://api.telegram.org/bot"
@@ -89,6 +114,52 @@ public class TelegramMediaJobNotificationSender
     }
 
     String formatMessage(MediaJobNotificationEvent event) {
+        PlatformNotificationKind kind = event.getNotificationKind();
+
+        if (kind != null
+                && kind != PlatformNotificationKind.MEDIA_JOB) {
+            return formatPlatformMessage(event, kind);
+        }
+
+        return formatMediaJobMessage(event);
+    }
+
+    private String formatPlatformMessage(
+            MediaJobNotificationEvent event,
+            PlatformNotificationKind kind
+    ) {
+        String title = switch (kind) {
+            case TASK -> taskTitle(event);
+            case INFO -> firstNonBlank(event.getTitle(), "ℹ️ Update");
+            case APPROVAL_REQUIRED ->
+                    firstNonBlank(event.getTitle(), "🟠 Approval needed");
+            case ACTION_REQUIRED ->
+                    firstNonBlank(event.getTitle(), "🔔 Action needed");
+            case ARTIFACT_READY ->
+                    firstNonBlank(event.getTitle(), "▶️ Short ready");
+            case MEDIA_JOB -> "";
+        };
+
+        StringBuilder message = new StringBuilder(title);
+
+        if (event.getMessage() != null
+                && !event.getMessage().isBlank()) {
+            message.append("\n")
+                    .append(shorten(event.getMessage(), 180));
+        }
+
+        if (event.getElapsedSeconds() != null
+                && event.getElapsedSeconds() >= 0) {
+            message.append("\n⏱ ")
+                    .append(formatElapsed(event.getElapsedSeconds()));
+        }
+
+        return message.toString();
+    }
+
+    private String formatMediaJobMessage(
+            MediaJobNotificationEvent event
+    ) {
         boolean testNotification = event.getFromStatus() != null
                 && event.getFromStatus() == event.getToStatus();
 
@@ -133,6 +204,85 @@ public class TelegramMediaJobNotificationSender
         }
 
         return message.toString();
+    }
+
+    private String taskTitle(MediaJobNotificationEvent event) {
+        String status = (
+                event.getTaskStatus() == null
+                        ? ""
+                        : event.getTaskStatus().trim().toUpperCase()
+        );
+        String base = friendlyTaskName(event.getTaskType());
+
+        return switch (status) {
+            case "COMPLETED" -> "✅ " + base + " complete";
+            case "FAILED" -> "❌ " + base + " failed";
+            case "QUEUED" -> "🕒 " + base + " queued";
+            case "PROCESSING", "STARTED" -> "⚙️ " + base;
+            default -> "ℹ️ " + base;
+        };
+    }
+
+    private String friendlyTaskName(String taskType) {
+        if (taskType == null || taskType.isBlank()) {
+            return "Task";
+        }
+
+        return switch (taskType.trim().toUpperCase()) {
+            case "ANIME_ANALYSIS_PROXY" -> "Analysis proxy";
+            case "WHISPERX_FULL_EPISODE" -> "Episode preprocessing";
+            case "WHISPERX_WINDOW" -> "Transcript window";
+            case "SUBTITLE_TRANSCRIPT" -> "Subtitle transcript";
+            case "GEMINI_VIDEO_UPLOAD" -> "Analysis video";
+            case "LOCAL_EPISODE_INSPECT" -> "Episode inspection";
+            case "VISUAL_CONTEXT" -> "Visual review";
+            case "SHOT_ANALYSIS" -> "Shot analysis";
+            case "REVIEW_ARTIFACT_FRAMES" -> "Review frames";
+            case "REVIEW_ARTIFACT_SHOTS" -> "Review analysis";
+            case "GRIDSHARE.WORKER.BOOTSTRAP" -> "GPU setup";
+            case "GRIDSHARE.WORKER.UPLOAD-EPISODE" -> "GPU episode upload";
+            case "GRIDSHARE.WORKER.BENCHMARK" -> "GPU benchmark";
+            case "GRIDSHARE.WORKER.FETCH-ARTIFACTS" -> "GPU artifact download";
+            case "GRIDSHARE.INSTANCE.LAUNCH",
+                 "GRIDSHARE.LAUNCH-BEST-GPU" -> "GPU launch";
+            case "GRIDSHARE.INSTANCE.STOP" -> "GPU stop";
+            default -> taskType
+                    .trim()
+                    .replace('_', ' ')
+                    .replace('.', ' ');
+        };
+    }
+
+    private String formatElapsed(double seconds) {
+        long rounded = Math.max(0L, Math.round(seconds));
+
+        if (rounded < 60) {
+            if (seconds < 10.0) {
+                return String.format(
+                        java.util.Locale.ROOT,
+                        "%.1fs",
+                        seconds
+                );
+            }
+            return rounded + "s";
+        }
+
+        long minutes = rounded / 60;
+        long remainingSeconds = rounded % 60;
+
+        if (minutes < 60) {
+            return minutes + "m " + remainingSeconds + "s";
+        }
+
+        long hours = minutes / 60;
+        long remainingMinutes = minutes % 60;
+        return hours + "h " + remainingMinutes + "m";
+    }
+
+    private String firstNonBlank(String value, String fallback) {
+        return value == null || value.isBlank()
+                ? fallback
+                : value.trim();
     }
 
     private String statusEmoji(MediaJobNotificationEvent event) {
