@@ -7,7 +7,11 @@ import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.services.s3.model.ListObjectsV2Request;
+import software.amazon.awssdk.services.s3.model.ListObjectsV2Response;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
+import software.amazon.awssdk.services.s3.model.S3Object;
+import software.amazon.awssdk.services.s3.model.StorageClass;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
 
@@ -23,6 +27,9 @@ import java.util.HexFormat;
 
 @Component
 public class R2RenderedShortStorage implements RenderedShortStorage {
+
+    static final long ABSOLUTE_HARD_LIMIT_BYTES = 9_000_000_000L;
+    static final long DEFAULT_WARNING_BYTES = 8_000_000_000L;
 
     private final RenderedShortAccessProperties properties;
 
@@ -50,7 +57,42 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
                 + "/"
                 + fileName;
 
+        final long incomingBytes;
+        try {
+            incomingBytes = Files.size(localFile);
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "Unable to read rendered Short size before R2 upload",
+                    exception
+            );
+        }
+
+        long warningBytes = warningBytes();
+        long hardLimitBytes = hardLimitBytes();
+
+        long currentUsageBytes;
+        long existingObjectBytes;
+        long projectedUsageBytes;
+
         try (S3Client client = s3Client()) {
+            BucketUsage usage = bucketUsage(client, properties.r2Bucket(), objectKey);
+            currentUsageBytes = usage.totalBytes();
+            existingObjectBytes = usage.existingObjectBytes();
+            projectedUsageBytes = projectedUsageBytes(
+                    currentUsageBytes,
+                    existingObjectBytes,
+                    incomingBytes
+            );
+
+            if (projectedUsageBytes > hardLimitBytes) {
+                throw new R2StorageLimitExceededException(
+                        currentUsageBytes,
+                        incomingBytes,
+                        projectedUsageBytes,
+                        hardLimitBytes
+                );
+            }
+
             client.putObject(
                     PutObjectRequest.builder()
                             .bucket(properties.r2Bucket())
@@ -59,24 +101,84 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
                             .contentDisposition(
                                     "inline; filename=\"" + fileName + "\""
                             )
+                            .storageClass(StorageClass.STANDARD)
                             .build(),
                     RequestBody.fromFile(localFile)
             );
         }
 
-        try {
-            return new RenderedShortUploadResult(
-                    objectKey,
-                    properties.r2Bucket(),
-                    Files.size(localFile),
-                    sha256(localFile)
+        return new RenderedShortUploadResult(
+                objectKey,
+                properties.r2Bucket(),
+                incomingBytes,
+                sha256(localFile),
+                projectedUsageBytes,
+                projectedUsageBytes >= warningBytes
+        );
+    }
+
+    private BucketUsage bucketUsage(
+            S3Client client,
+            String bucket,
+            String targetObjectKey
+    ) {
+        long totalBytes = 0L;
+        long existingObjectBytes = 0L;
+        String continuationToken = null;
+
+        do {
+            ListObjectsV2Response response = client.listObjectsV2(
+                    ListObjectsV2Request.builder()
+                            .bucket(bucket)
+                            .continuationToken(continuationToken)
+                            .build()
             );
-        } catch (IOException exception) {
-            throw new IllegalStateException(
-                    "Rendered Short uploaded but local metadata read failed",
-                    exception
-            );
+
+            for (S3Object object : response.contents()) {
+                long size = object.size() == null ? 0L : object.size();
+                totalBytes += size;
+                if (targetObjectKey.equals(object.key())) {
+                    existingObjectBytes = size;
+                }
+            }
+
+            continuationToken = Boolean.TRUE.equals(response.isTruncated())
+                    ? response.nextContinuationToken()
+                    : null;
+        } while (continuationToken != null && !continuationToken.isBlank());
+
+        return new BucketUsage(totalBytes, existingObjectBytes);
+    }
+
+    static long projectedUsageBytes(
+            long currentUsageBytes,
+            long existingObjectBytes,
+            long incomingBytes
+    ) {
+        return Math.max(0L, currentUsageBytes - existingObjectBytes)
+                + Math.max(0L, incomingBytes);
+    }
+
+    private long warningBytes() {
+        long configured = properties.r2WarningBytes();
+        if (configured <= 0L) {
+            return DEFAULT_WARNING_BYTES;
         }
+        return Math.min(configured, ABSOLUTE_HARD_LIMIT_BYTES - 1L);
+    }
+
+    private long hardLimitBytes() {
+        long configured = properties.r2HardLimitBytes();
+        if (configured <= 0L) {
+            return ABSOLUTE_HARD_LIMIT_BYTES;
+        }
+        return Math.min(configured, ABSOLUTE_HARD_LIMIT_BYTES);
+    }
+
+    private record BucketUsage(
+            long totalBytes,
+            long existingObjectBytes
+    ) {
     }
 
     @Override
