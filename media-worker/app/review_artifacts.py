@@ -272,49 +272,81 @@ def _validate_range(
 def list_review_artifacts(
     request: ReviewArtifactListRequest,
 ):
-    root = _artifact_root(request.artifactType)
-    if not root.exists():
-        return ReviewArtifactListResponse(
-            artifactType=request.artifactType,
-            artifacts=[],
-        )
-
-    candidates = [
-        path
-        for path in root.iterdir()
-        if (
-            path.is_file()
-            and path.suffix.lower() in SUPPORTED_VIDEO_SUFFIXES
-            and (
-                request.artifactType != "ANALYSIS_PROXY"
-                or path.name.startswith("anime-analysis-")
-            )
-        )
-    ]
-    candidates.sort(
-        key=lambda path: path.stat().st_mtime_ns,
-        reverse=True,
+    task_type = "REVIEW_ARTIFACT_LIST"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        artifactType=request.artifactType,
+        limit=request.limit,
     )
 
-    artifacts: list[ReviewArtifactMetadata] = []
-    for path in candidates[: request.limit]:
-        try:
-            artifacts.append(
-                _metadata_for(
-                    request.artifactType,
-                    path.name,
-                    path,
+    try:
+        root = _artifact_root(request.artifactType)
+        if not root.exists():
+            response = ReviewArtifactListResponse(
+                artifactType=request.artifactType,
+                artifacts=[],
+            )
+            complete_media_task(
+                task_id,
+                task_type,
+                task_started_at,
+                artifactType=request.artifactType,
+                artifactCount=0,
+            )
+            return response
+
+        candidates = [
+            path
+            for path in root.iterdir()
+            if (
+                path.is_file()
+                and path.suffix.lower() in SUPPORTED_VIDEO_SUFFIXES
+                and (
+                    request.artifactType != "ANALYSIS_PROXY"
+                    or path.name.startswith("anime-analysis-")
                 )
             )
-        except Exception:
-            # A partial/corrupt artifact must not make discovery of all other
-            # valid review artifacts fail.
-            continue
+        ]
+        candidates.sort(
+            key=lambda path: path.stat().st_mtime_ns,
+            reverse=True,
+        )
 
-    return ReviewArtifactListResponse(
-        artifactType=request.artifactType,
-        artifacts=artifacts,
-    )
+        artifacts: list[ReviewArtifactMetadata] = []
+        for path in candidates[: request.limit]:
+            try:
+                artifacts.append(
+                    _metadata_for(
+                        request.artifactType,
+                        path.name,
+                        path,
+                    )
+                )
+            except Exception:
+                # A partial/corrupt artifact must not make discovery of all other
+                # valid review artifacts fail.
+                continue
+
+        response = ReviewArtifactListResponse(
+            artifactType=request.artifactType,
+            artifacts=artifacts,
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            artifactType=request.artifactType,
+            artifactCount=len(artifacts),
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
 
 
 @router.post(
@@ -324,10 +356,36 @@ def list_review_artifacts(
 def review_artifact_metadata(
     request: ReviewArtifactRef,
 ):
-    return _metadata_for(
-        request.artifactType,
-        request.artifactId,
+    task_type = "REVIEW_ARTIFACT_METADATA"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        artifactType=request.artifactType,
+        artifactId=request.artifactId,
     )
+
+    try:
+        response = _metadata_for(
+            request.artifactType,
+            request.artifactId,
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            sizeBytes=response.sizeBytes,
+            durationSeconds=response.durationSeconds,
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
 
 
 @router.post(
