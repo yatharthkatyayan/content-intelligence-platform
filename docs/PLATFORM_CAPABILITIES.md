@@ -206,6 +206,9 @@ Available control actions:
   - 100-point YouTube retention curve when available.
 - `youtube.analytics.traffic-sources`
   - persisted traffic-source breakdown.
+- `youtube.analytics.reach`
+  - daily thumbnail impressions and thumbnail CTR from the YouTube Reporting
+    API; optional `days`, default 30.
 
 Analytics persistence currently includes:
 - channel video catalog;
@@ -215,7 +218,15 @@ Analytics persistence currently includes:
 - near-real-time Data API snapshots for views/likes/comments because deep
   Analytics can lag by roughly 48-72 hours;
 - retention curve points;
-- traffic-source aggregates.
+- traffic-source aggregates;
+- daily thumbnail impressions and impression CTR from
+  `channel_reach_basic_a1`.
+
+`youtube.analytics.sync` also ensures the read-only Reporting API reach job
+exists and imports any new downloadable reports. A new reach job may initially
+return `WAITING_FOR_REPORT`; YouTube says the first generated report can take
+up to about 24 hours, while historical reports for roughly the prior 30 days
+are generated after a new job is scheduled.
 
 Automatic refresh is disabled until the channel is re-authorized with the new
 read-only scopes and YouTube Analytics API access is confirmed.
