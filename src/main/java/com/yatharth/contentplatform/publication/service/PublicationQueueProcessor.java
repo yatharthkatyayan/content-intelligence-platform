@@ -2,6 +2,7 @@ package com.yatharth.contentplatform.publication.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -15,11 +16,17 @@ public class PublicationQueueProcessor {
     private final PublicationService publicationService;
     private final YouTubePublicationService youTubePublicationService;
 
+    @Value("${content.publication.youtube-write-enabled:false}")
+    private boolean youtubeWriteEnabled;
+
     @Scheduled(
             fixedDelayString =
                     "${content.publication.queue.poll-ms:5000}"
     )
     public void processQueue() {
+        if (!youtubeWriteEnabled) {
+            return;
+        }
         processNextUpload();
         processNextApprovedPublication();
     }
