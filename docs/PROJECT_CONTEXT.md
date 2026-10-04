@@ -18,6 +18,17 @@ For detailed operating rules also read:
 - `docs/PLATFORM_NOTIFICATIONS.md`
 - `docs/RENDERED_SHORT_ACCESS.md`
 
+## Repository operating mode
+
+GitHub is the Content Platform code source of truth.
+
+Current working branch:
+
+    feature/engagement-bait-cross-episode-render
+
+Normal development changes are made directly in the connected repository.
+ZIP-file handoffs are retired unless the user explicitly asks for one.
+
 ## What the platform is
 
 The Content Platform is an automated content-intelligence and media-production
