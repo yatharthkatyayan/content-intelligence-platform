@@ -19,6 +19,7 @@ That includes:
 - code changes;
 - newly available capabilities;
 - removed/deprecated capabilities;
+- newly discovered reusable operational tools/endpoints;
 - validated behavior;
 - failed approaches and why they failed;
 - important bugs and their known causes;
@@ -49,6 +50,8 @@ At minimum:
   `docs/ENGAGEMENT_BAIT_BASELINE.md`
 - cross-project continuity / current handoff:
   `docs/PROJECT_CONTEXT.md`
+- operational capabilities/actions/endpoints:
+  `docs/PLATFORM_CAPABILITIES.md`
 - agent operating rules:
   `AGENTS.md`
 
@@ -83,10 +86,11 @@ At the beginning of a new Content Platform chat/session, read:
 
 1. `AGENTS.md`
 2. `docs/PROJECT_CONTEXT.md`
-3. `docs/PROJECT_CONTINUITY.md`
-4. `docs/FUTURE_SCOPE.md`
-5. `docs/CURRENT_ANIME_SHORTS_STATE.md`
-6. any linked focused document relevant to the requested task.
+3. `docs/PLATFORM_CAPABILITIES.md`
+4. `docs/PROJECT_CONTINUITY.md`
+5. `docs/FUTURE_SCOPE.md`
+6. `docs/CURRENT_ANIME_SHORTS_STATE.md`
+7. any linked focused document relevant to the requested task.
 
 Then inspect the current code before making implementation assumptions.
 
@@ -107,7 +111,8 @@ Before declaring a substantial project task complete, ask:
 - Did we learn something from a render/test/failure?
 - Did the current next step change?
 - Did the operational workflow change?
-- Did we add/remove a capability?
+- Did we add/remove/discover a capability or important endpoint?
+- Is `docs/PLATFORM_CAPABILITIES.md` still accurate?
 - Would a fresh chat know what just happened?
 
 If any answer is yes, update the repository context first.
