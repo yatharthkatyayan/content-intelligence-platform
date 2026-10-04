@@ -2623,6 +2623,7 @@ def command_to_call(
         "youtube.analytics.video",
         "youtube.analytics.retention",
         "youtube.analytics.traffic-sources",
+        "youtube.analytics.reach",
     }:
         video_id = required_text(args, "videoId")
         encoded_video_id = quote(video_id, safe="")
@@ -2637,6 +2638,29 @@ def command_to_call(
         if action == "youtube.analytics.traffic-sources":
             suffix = (
                 f"/videos/{encoded_video_id}/traffic-sources"
+            )
+            return HttpCall(
+                "GET",
+                f"{youtube_analytics_base}{suffix}",
+            )
+
+        if action == "youtube.analytics.reach":
+            days_value = args.get("days", 30)
+            if isinstance(days_value, bool):
+                raise ValueError("days must be an integer")
+            try:
+                days = int(days_value)
+            except (TypeError, ValueError) as exception:
+                raise ValueError(
+                    "days must be an integer"
+                ) from exception
+            if days <= 0 or days > 3650:
+                raise ValueError(
+                    "days must be between 1 and 3650"
+                )
+            suffix = (
+                f"/videos/{encoded_video_id}/reach"
+                f"?days={days}"
             )
             return HttpCall(
                 "GET",
