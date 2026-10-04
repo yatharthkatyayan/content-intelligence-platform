@@ -109,3 +109,22 @@ Do not create a second notification architecture for those workflows.
 Phone notifications require the Content Platform/Spring API to be running and
 internet-connected. The PowerShell update listener is not required for normal
 notification delivery; it is only needed for host Git/build/deploy updates.
+
+
+## Validation
+
+Validated end to end on 2026-10-04.
+
+A safe notification probe was created for completed media job #28 without
+changing its render state. The event was persisted in PostgreSQL and delivered
+through the normal dispatcher to Telegram. The user confirmed receipt on the
+phone.
+
+Current phone copy is deliberately compact:
+
+    ✅ Short generated
+    #501 • 82s
+
+Other status messages follow the same compact pattern. Failure notifications
+include only a short error line; full diagnostics remain in the platform and
+can be queried by job ID.
