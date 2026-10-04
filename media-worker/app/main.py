@@ -136,8 +136,21 @@ PLATFORM_NOTIFICATION_EXECUTOR = ThreadPoolExecutor(
 # phone notifications. These are intentionally quiet because ChatGPT may call
 # them frequently while exploring sources.
 SILENT_NOTIFICATION_TASK_TYPES = {
+    # Read-only discovery/review and transcript primitives are intentionally
+    # quiet. Episode-level workflow notifications own preprocessing milestones
+    # so internal calls do not spam the phone.
     "LOCAL_EPISODE_INSPECT",
     "REVIEW_ARTIFACT_LIST",
+    "REVIEW_ARTIFACT_METADATA",
+    "REVIEW_ARTIFACT_FRAMES",
+    "REVIEW_ARTIFACT_SHOTS",
+    "VISUAL_CONTEXT",
+    "SHOT_ANALYSIS",
+    "SUBTITLE_TRANSCRIPT",
+    "WHISPERX_CACHE_KEY",
+    "WHISPERX_WINDOW",
+    "WHISPERX_FULL_EPISODE",
+    "GEMINI_VIDEO_UPLOAD",
 }
 
 
