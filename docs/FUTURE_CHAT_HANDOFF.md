@@ -9,8 +9,8 @@ Platform chat/session.
 
 A useful discovery must not live only in the conversation. If the information
 would save a future chat from rediscovering, re-asking, re-inspecting, repeating
-expensive work, or making a stale assumption, persist it in the repository
-before ending the relevant work session.
+expensive work, or making a stale assumption, persist it in the repository in
+the same conversation turn in which it is learned.
 
 The repository is the durable cross-chat source of truth.
 
@@ -25,12 +25,35 @@ context before asking the user to repeat information or re-running discovery:
 - `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` for anime production;
 - this file.
 
-During the session, whenever materially reusable information is discovered,
-update the appropriate canonical repository document in the same session.
+After every meaningful project user/assistant exchange, perform a durability
+check before sending the assistant's final response.
 
-Before ending or switching away from a substantial workstream, perform a
-durability check: if a new chat would otherwise have to rediscover an important
-fact, write it down.
+If materially reusable information was discovered, changed, validated, rejected
+or reprioritized in that turn, update the appropriate canonical repository
+document immediately in that same turn.
+
+Do not postpone documentation until the end of the chat, the end of a task, or
+a later cleanup pass. A new chat may begin after any message.
+
+If the turn adds no reusable project information, no repository write is
+required, but the durability check still is.
+
+## Per-turn durability checkpoint
+
+Before every final project response, ask:
+
+1. What did this turn teach us that a future chat would otherwise have to
+   rediscover?
+2. Did any durable ID, file/source location, availability, workflow state,
+   capability, decision, preference, validation result, failure lesson, idea,
+   blocker or next step change?
+3. Which canonical document owns that information?
+4. Has that document already been updated in this turn?
+
+If new reusable information exists and question 4 is no, update the repository
+before replying.
+
+This checkpoint applies continuously throughout a chat.
 
 ## Information that must be persisted when discovered
 
@@ -124,7 +147,7 @@ Current useful persisted mappings:
   treated as authoritative dubbed dialogue; WhisperX remains required for
   dialogue timing/text.
 
-## Session-close durability checklist
+## Additional session-close durability checklist
 
 Before ending substantial work, ask:
 
