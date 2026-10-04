@@ -1831,6 +1831,17 @@ class ContentControlAgentTest(unittest.TestCase):
         )
         self.assertEqual(payload, call.body)
 
+    def test_analysis_proxy_path_is_constrained_to_proxy_root(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            proxy = root / "proxy.mp4"
+            proxy.write_bytes(b"proxy")
+            with patch.object(app, "ANALYSIS_PROXY_ROOT", root):
+                resolved = app.validated_analysis_proxy_path("proxy.mp4")
+                self.assertEqual(proxy, resolved)
+                with self.assertRaises(ValueError):
+                    app.validated_analysis_proxy_path("../proxy.mp4")
+
     def test_episode_preprocess_maps_to_whitelisted_endpoint(self):
         call = app.command_to_call(
             "episode.preprocess",
