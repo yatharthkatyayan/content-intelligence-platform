@@ -6,6 +6,7 @@ import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -15,6 +16,45 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class AnimeEpisodeWorkflowServiceTests {
+
+    @Test
+    void recoverInterruptedProcessingRequeuesDeadWorkerLease() {
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setId(8L);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.PROCESSING);
+        workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
+        workflow.setWorkerId("anime-episode-workflow-1");
+        workflow.setRetryCount(0);
+
+        when(workflowRepository.findAllByStatus(
+                AnimeEpisodeWorkflowStatus.PROCESSING
+        )).thenReturn(List.of(workflow));
+
+        AnimeEpisodeWorkflowService service =
+                new AnimeEpisodeWorkflowService(
+                        workflowRepository,
+                        sourceContentRepository,
+                        properties(),
+                        new ObjectMapper()
+                );
+
+        int recovered = service.recoverInterruptedProcessing();
+
+        assertThat(recovered).isEqualTo(1);
+        assertThat(workflow.getStatus())
+                .isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
+        assertThat(workflow.getWorkerId()).isNull();
+        assertThat(workflow.getNextAttemptAt()).isNull();
+        assertThat(workflow.getErrorMessage())
+                .contains("Recovered interrupted workflow");
+        verify(workflowRepository).saveAll(List.of(workflow));
+        verify(workflowRepository).flush();
+    }
 
     @Test
     void startsNewEpisodeAtQueuedAudioPreprocessingStage() {
