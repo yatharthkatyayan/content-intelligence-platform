@@ -14,6 +14,28 @@ public class MediaJobNotificationOutboxService {
     private final MediaJobNotificationEventRepository repository;
     private final MediaJobNotificationProperties properties;
 
+    public MediaJobNotificationEvent recordTestNotification(
+            MediaProcessingJob job
+    ) {
+        if (!properties.enabled()) {
+            throw new IllegalStateException(
+                    "Media job notifications are disabled"
+            );
+        }
+        if (job == null || job.getId() == null || job.getStatus() == null) {
+            throw new IllegalArgumentException(
+                    "Persisted media job with status is required"
+            );
+        }
+
+        MediaJobNotificationEvent event = snapshot(
+                job,
+                job.getStatus(),
+                job.getStatus()
+        );
+        return repository.save(event);
+    }
+
     public void recordStatusTransition(
             MediaProcessingJob job,
             MediaProcessingJobStatus previousStatus
@@ -27,6 +49,16 @@ public class MediaJobNotificationOutboxService {
             return;
         }
 
+        repository.save(
+                snapshot(job, previousStatus, nextStatus)
+        );
+    }
+
+    private MediaJobNotificationEvent snapshot(
+            MediaProcessingJob job,
+            MediaProcessingJobStatus previousStatus,
+            MediaProcessingJobStatus nextStatus
+    ) {
         MediaJobNotificationEvent event = new MediaJobNotificationEvent();
         event.setMediaJobId(job.getId());
         event.setJobType(job.getJobType());
@@ -43,7 +75,6 @@ public class MediaJobNotificationOutboxService {
         event.setDeliveryStatus(MediaJobNotificationDeliveryStatus.PENDING);
         event.setDeliveryAttemptCount(0);
         event.setOccurredAt(Instant.now());
-
-        repository.save(event);
+        return event;
     }
 }
