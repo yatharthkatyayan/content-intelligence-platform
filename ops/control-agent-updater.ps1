@@ -445,12 +445,14 @@ Invoke-Checked "docker" @(
     (Join-Path $deployRepo "media-worker")
 )
 
-Write-UpdaterLog "running media-worker review-artifact unit tests"
+Write-UpdaterLog "running media-worker notification/review unit tests"
 Invoke-Checked "docker" @(
     "run", "--rm",
     "--entrypoint", "python",
     $mediaCandidate,
-    "-m", "unittest", "app.test_review_artifacts"
+    "-m", "unittest",
+    "app.test_review_artifacts",
+    "app.test_task_notifications"
 )
 
 $controlRollbackAvailable = Save-RollbackImage $controlStable $controlRollback "content-platform-control-agent"
