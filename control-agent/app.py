@@ -564,15 +564,47 @@ def gridshare_ssh_target(
     return host, port, user
 
 
+def prepared_ssh_key_path() -> Path:
+    if not SSH_KEY_PATH.is_file():
+        raise RuntimeError(
+            f"GridShare SSH private key was not found: {SSH_KEY_PATH}"
+        )
+
+    state_root = STATE_DB.parent.resolve()
+    state_root.mkdir(parents=True, exist_ok=True)
+    runtime_key = (state_root / "gridshare_id_ed25519").resolve()
+
+    try:
+        runtime_key.relative_to(state_root)
+    except ValueError as exception:
+        raise RuntimeError(
+            "Prepared GridShare SSH key escapes the control-agent state root"
+        ) from exception
+
+    source_bytes = SSH_KEY_PATH.read_bytes()
+    if (
+        not runtime_key.exists()
+        or runtime_key.read_bytes() != source_bytes
+    ):
+        temporary = runtime_key.with_suffix(".tmp")
+        temporary.write_bytes(source_bytes)
+        os.chmod(temporary, 0o600)
+        temporary.replace(runtime_key)
+
+    os.chmod(runtime_key, 0o600)
+    return runtime_key
+
+
 def ssh_base_args(
     instance_body: dict[str, Any],
 ) -> tuple[list[str], str]:
     host, port, user = gridshare_ssh_target(
         instance_body
     )
+    key_path = prepared_ssh_key_path()
     common = [
         "-i",
-        str(SSH_KEY_PATH),
+        str(key_path),
         "-o",
         "BatchMode=yes",
         "-o",
@@ -599,9 +631,10 @@ def scp_base_args(
     host, port, user = gridshare_ssh_target(
         instance_body
     )
+    key_path = prepared_ssh_key_path()
     common = [
         "-i",
-        str(SSH_KEY_PATH),
+        str(key_path),
         "-o",
         "BatchMode=yes",
         "-o",
