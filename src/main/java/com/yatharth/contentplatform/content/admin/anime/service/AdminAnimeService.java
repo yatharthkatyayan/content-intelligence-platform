@@ -12,6 +12,8 @@ import com.yatharth.contentplatform.content.video.media.MediaProcessingJobReposi
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobResponse;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobType;
+import com.yatharth.contentplatform.content.video.media.notification.MediaJobNotificationOutboxService;
+import com.yatharth.contentplatform.content.video.media.notification.MediaJobNotificationTestResponse;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.anime.video.AnimeEpisodeVideoAnalysis;
 import com.yatharth.contentplatform.source.anime.video.AnimeEpisodeVideoAnalysisRepository;
@@ -50,6 +52,7 @@ public class AdminAnimeService {
     private final AnimeEpisodeWorkflowService workflowService;
     private final AnimeEpisodeVideoAnalysisRepository videoAnalysisRepository;
     private final MediaProcessingJobRepository mediaProcessingJobRepository;
+    private final MediaJobNotificationOutboxService mediaJobNotificationOutboxService;
 
     @Transactional(readOnly = true)
     public AdminAnimeOverviewResponse getOverview() {
@@ -154,6 +157,20 @@ public class AdminAnimeService {
                 .filter(job -> status == null || job.getStatus() == status)
                 .map(MediaProcessingJobResponse::from)
                 .toList();
+    }
+
+    @Transactional
+    public MediaJobNotificationTestResponse enqueueMediaJobNotificationTest(
+            Long mediaJobId
+    ) {
+        MediaProcessingJob job = mediaProcessingJobRepository.findById(mediaJobId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Media processing job not found: " + mediaJobId
+                ));
+
+        return MediaJobNotificationTestResponse.from(
+                mediaJobNotificationOutboxService.recordTestNotification(job)
+        );
     }
 
     @Transactional(readOnly = true)
