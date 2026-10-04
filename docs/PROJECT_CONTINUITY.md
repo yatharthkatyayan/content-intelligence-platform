@@ -103,7 +103,11 @@ repository context.
 
 ## End-of-work rule
 
-Before declaring a substantial project task complete, ask:
+Before declaring a substantial project task complete, the future-scope review
+is mandatory. Read `docs/FUTURE_SCOPE.md` again and update it if the session
+added, completed, deferred, superseded or reprioritized future work.
+
+Then ask:
 
 - Did the code change?
 - Did the architecture change?
@@ -111,6 +115,7 @@ Before declaring a substantial project task complete, ask:
 - Did we learn something from a render/test/failure?
 - Did the current next step change?
 - Did the operational workflow change?
+- Did future scope change, and is `docs/FUTURE_SCOPE.md` updated?
 - Did we add/remove/discover a capability or important endpoint?
 - Is `docs/PLATFORM_CAPABILITIES.md` still accurate?
 - Would a fresh chat know what just happened?
