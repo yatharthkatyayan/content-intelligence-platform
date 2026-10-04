@@ -294,3 +294,23 @@ remote benchmark success -> local verified artifact fetch -> automatic GPU stop
 Do not assume the currently running containers have this behavior until the
 legacy blocking GPU upload (#468) releases the control agent and the updated
 branch is deployed.
+
+
+## Scheduled-lane isolation and current recovery — 2026-10-05
+
+Long Spring scheduled jobs are now separated by responsibility. Anime episode
+preprocessing, media rendering queue processing, YouTube analytics, and
+notification delivery no longer share one scheduled execution lane.
+
+Current live recovery is still blocked by legacy control issue #468, which is
+running the old synchronous full-episode SCP implementation with a 7200-second
+subprocess timeout. The queued sequence remains:
+- #470: fresh S02E17/source 93 status;
+- #471: fresh S03E04/source 94 status;
+- #472: GPU status;
+- #473: stop the legacy GPU;
+- #474: request deployment of the latest branch.
+
+After deployment completes, explicitly call `episode.preprocess` for sources
+93 and 94 to reset/requeue Stage 1 on the new scheduler/transcript-verification
+workflow, then persist their new status.
