@@ -160,3 +160,24 @@ If projected usage would exceed 9 GB, the Short remains safely completed
 locally but remote upload is blocked and the user is notified.
 
 See `docs/R2_COST_GUARD.md`.
+
+
+### Real R2 validation — job #22
+
+Validated on 2026-10-04:
+- private R2 credentials loaded successfully from local `.env`;
+- completed media job #22 uploaded to the private bucket;
+- uploaded size: 30,079,158 bytes;
+- artifact fingerprint:
+  `ff5a4d251f152cee98ea47ea934d43159c25fc6d545f7dc4d6dc79fe3541c503`;
+- access status became `AVAILABLE`;
+- a fresh signed GET URL was generated with `X-Amz-Expires=86400`;
+- expiry was exactly 24 hours after generation;
+- Telegram event #15 was queued with a `▶️ Watch Short` button.
+
+The older job #28 could not be used for the R2 test because its historical local
+MP4 is no longer present. Job #22 was selected because its exact completed
+output still exists locally.
+
+The storage upload was protected by the strict R2 cost guard documented in
+`docs/R2_COST_GUARD.md`.
