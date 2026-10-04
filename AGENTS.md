@@ -187,6 +187,11 @@ COMPLETED/READY, and terminal FAILED. Do not emit phone notifications for
 WhisperX transcript windows, cache checks, subtitle extraction, full-episode
 WhisperX callback internals, visual/shot inspection, or review-artifact sampling.
 
+When queueing many episodes at once, use `episode.preprocess-batch` so the
+QUEUED transition is represented by one coalesced batch notification instead
+of one phone message per episode. Individual later lifecycle milestones remain
+per episode.
+
 
 ## Mandatory GPU audio auto-finalization
 
