@@ -260,7 +260,7 @@ needs below and ask the user before paid/cloud GPU preprocessing.
 
 ### Jogo had the worst matchmaking in JJK
 
-- Status: DISCOVERED
+- Status: SUPERSEDED
 - Anime / arc: JJK Season 1 + Shibuya
 - Hook / thesis: Jogo's reputation looks worse because his signature matchups
   were against Gojo and Sukuna rather than peers.
@@ -276,7 +276,7 @@ needs below and ask the user before paid/cloud GPU preprocessing.
 - Risks / factual checks: avoid unsupported numerical scaling.
 - Next action: defer until a stronger script angle or Season 1 source justifies
   acquisition.
-- Decision notes: lower priority than the character-psychology concepts above.
+- Decision notes: superseded on 2026-10-05 by the stronger "Gojo vs Sukuna gave Jogo opposite performance reviews" framing, which preserves the same matchup insight but adds a cleaner contradiction, better hook, and stronger comment prompt.
 
 ## Current preprocessing priority
 
@@ -294,3 +294,202 @@ Highest-value missing download discovered so far:
 - JJK S03E09 for the Yuji/Higuruma guilt-versus-responsibility concept;
 - if obtaining the full JJK Season 3 is convenient, it would materially expand
   the current/timely idea pool ahead of Season 4 hype.
+
+
+## Discovery continuation — 2026-10-05
+
+### Performance signal used for this pass
+
+Latest 30-day channel snapshot:
+- 3 published Shorts;
+- 2,607 views / 1,586 engaged views;
+- 30.63s average view duration;
+- 36.31% average viewed;
+- 94 likes but only 3 comments;
+- 5 subscribers gained.
+
+Among the two mature comparable uploads:
+- "Why This Hallway Never Ends in Jujutsu Kaisen" currently leads with about
+  33.03s average view duration, 37.62% average viewed, and 4 subscribers gained;
+- "Gojo's Mission Had a Second Threat" is around 28.19s average view duration,
+  34.98% average viewed, and 1 subscriber gained.
+
+Retention still drops sharply in the opening portion, while the stronger
+"hallway" Short holds the remaining audience materially better through the
+middle. Current discovery implication:
+- show the first visual receipt/payoff inside roughly 1-3 seconds;
+- preserve a real explanatory/mystery/argument body after the hook;
+- prioritize ideas with a natural disagreement prompt because comment
+  conversion is currently much weaker than like conversion;
+- do not substitute faster cutting for a stronger premise.
+
+### Did Megumi accidentally create the disaster Yuji blamed himself for?
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK Shibuya, S02E17 with Yuji aftermath context.
+- Hook / thesis: Yuji carries enormous guilt for Sukuna's Shibuya destruction,
+  but Megumi's desperate Mahoraga summon is what created the specific fight
+  Sukuna turned into a city-level catastrophe. The Short should put the fandom
+  argument on trial rather than declare Megumi solely responsible.
+- Why viewers may care: combines the "Megumi bum" meme, Yuji guilt, Mahoraga,
+  Sukuna and one of Shibuya's biggest spectacle sequences in a single
+  defend-your-character argument.
+- Evidence / receipts: Megumi exhausted after Dagon/Toji, Haruta encounter,
+  Mahoraga ritual, Sukuna intervening to preserve Megumi, Sukuna vs Mahoraga,
+  Yuji seeing the aftermath.
+- Current fandom signal: a May 2026 Jujutsufolk "Megumi should feel way more
+  guilty than Yuji" thread exceeded 9k votes and produced a large disagreement
+  over whether Megumi could reasonably have predicted Sukuna's intervention.
+  An August 2026 thread defending the Haruta summon also drew hundreds of votes.
+- YouTube-performance hypothesis: open immediately on the Shibuya crater /
+  Mahoraga receipt with "Yuji blamed himself for this—but should Megumi get some
+  of that blame?" Then reveal the strongest defense against the claim. This
+  gives a fast receipt, an escalating argument, and a built-in comment split.
+- Source material required: S02E17 plus short Yuji aftermath context from the
+  immediately relevant episode.
+- Preprocessing required: S02E17.
+- Experimental element: character-liability "trial" format where the Short
+  presents prosecution and defense receipts before asking for a verdict.
+- Risks / factual checks: do not state that Megumi knowingly caused the
+  destruction; Mahoraga would normally disappear when the ritual ends and
+  Megumi could not reasonably predict Sukuna would save him/fight Mahoraga.
+  Present the responsibility question as an argument, not canon fact.
+- Next action: make this one of the first scripts after S02E17 becomes
+  searchable; compare directly against the existing "Megumi was not a bum"
+  defense concept and select whichever version has the stronger first 10
+  seconds.
+- Decision notes: currently one of the highest raw comment-potential ideas in
+  the backlog.
+- Research signals:
+  https://www.reddit.com/r/Jujutsufolk/comments/1tmwpkk/hot_take_megumi_should_feel_way_more_guilty_about/
+  https://www.reddit.com/r/Jujutsufolk/comments/1w0f0fo/you_guys_dont_actually_think_megumi_is_an_bum_for/
+
+### Gojo and Sukuna gave Jogo opposite performance reviews
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK Season 1 Jogo vs Gojo + Shibuya S02E16 Sukuna vs Jogo.
+- Hook / thesis: Jogo gets destroyed by both strongest characters, yet Gojo
+  treats him as weak while Sukuna explicitly acknowledges his strength. The
+  interesting question is not "is Jogo strong?" but why the two strongest
+  characters judge the exact same opponent so differently.
+- Why viewers may care: instantly understandable contradiction, elite fight
+  footage, powerscaling without needing arbitrary numbers, and a funny
+  "performance review" framing that naturally invites viewers to side with Gojo
+  or Sukuna.
+- Evidence / receipts: Gojo's treatment/dialogue during the Season 1 Jogo fight;
+  Sukuna's treatment and final acknowledgment during S02E16.
+- Current fandom signal: a September 10, 2026 Jujutsufolk thread built around
+  this exact contradiction exceeded 1.8k votes and asked why Sukuna was the
+  "emotionally supportive" one.
+- YouTube-performance hypothesis: first 2-3 seconds can hard-cut Gojo's verdict
+  against Sukuna's opposite verdict, then explain that their standards,
+  personalities and circumstances differ. This is stronger than the generic
+  "Jogo had bad matchmaking" concept because the contradiction itself is the
+  hook.
+- Source material required: JJK Season 1 Episode 7 and JJK S02E16.
+- Preprocessing required: S02E16 plus Season 1 Episode 7 if/when obtained.
+- Experimental element: split-screen / back-to-back "two boss reviews" framing
+  with a final "whose review was actually fair?" verdict prompt.
+- Risks / factual checks: verify exact dubbed wording; do not reduce Sukuna's
+  acknowledgment to objective tier placement.
+- Next action: request/download Season 1 Episode 7 when convenient and keep
+  S02E16 as a second-wave preprocessing target.
+- Decision notes: supersedes the older generic Jogo matchmaking idea and is one
+  of the strongest visually spectacular concepts discovered so far.
+- Research signal:
+  https://www.reddit.com/r/Jujutsufolk/comments/1wcul51/whos_right_about_jogo_gojo_or_sukuna/
+
+### Mechamaru's contingency plan warned everyone after the worst thing happened
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK S02E06-S02E09.
+- Hook / thesis: Mechamaru built a contingency specifically for Shibuya, but his
+  posthumous warning activates only after Gojo is sealed. The real question is
+  whether that timing was a genuine strategic mistake or an unavoidable result
+  of his binding-vow/escape constraints.
+- Why viewers may care: converts a plot-mechanics question into a "bro had one
+  job" roast while still giving a real explanation. It also has the mystery/
+  explanation structure that currently converts subscribers better on the
+  channel.
+- Evidence / receipts: Mechamaru's Mahito/Kenjaku deal and attempt to escape,
+  stored communication devices, activation after Gojo's sealing, and any source
+  explanation of the activation condition.
+- Current fandom signal: a September 1, 2026 rewatch thread again asked why
+  Mechamaru did not warn Gojo earlier; a June 2026 Jujutsufolk thread argued
+  Mechamaru was dramatically underrated and might have stopped the Shibuya plan
+  under different conditions.
+- YouTube-performance hypothesis: cold-open with "Satoru Gojo has been sealed"
+  followed immediately by "Mechamaru's emergency plan finally activates...
+  after the emergency already happened." Then test whether the roast is
+  actually fair.
+- Source material required: S02E06-S02E09.
+- Preprocessing required: S02E06-S02E09 as needed; S02E09 is already a high
+  priority target.
+- Experimental element: "plot decision on trial" / roast-then-explain format.
+- Risks / factual checks: binding-vow mechanics and the exact reason for the
+  activation condition must be verified from source/canon; do not call it a
+  plot hole without evidence.
+- Next action: inspect S02E06-S02E07 once searchable and determine whether canon
+  gives a defensible answer. Reject the idea if the source explanation makes
+  the question trivial.
+- Decision notes: promising because it combines our better-performing
+  explanation format with stronger comment bait than the current uploads.
+- Research signals:
+  https://www.reddit.com/r/Jujutsu_Kaisen/comments/1w4gzt9/mechamaru/
+  https://www.reddit.com/r/Jujutsufolk/comments/1udpyic/i_swear_megumi_is_not_the_potenial_man/
+
+### Geto's body became the weapon that beat Gojo
+
+- Status: NEEDS_SOURCE
+- Anime / arc: Hidden Inventory -> Shibuya.
+- Hook / thesis: Gojo became too strong to beat head-on, so the successful
+  Shibuya plan exploited the one face that could stop him mentally: Geto's.
+  Geto's fall did not merely hurt Gojo emotionally; his body later became a
+  literal weapon against him.
+- Why viewers may care: tragic cross-arc callback with an immediate visual
+  reveal, strong character emotion, and a clearer "this caused that" payoff
+  than a generic recap of the Prison Realm mechanics.
+- Evidence / receipts: Gojo/Geto bond and split in Hidden Inventory/S02E05;
+  Kenjaku appearing in Geto's body; Gojo's reaction and the Prison Realm's
+  subjective-time condition in S02E09.
+- Current fandom signal: late-September 2026 discussion still actively explores
+  how Shibuya changes if the real Geto is present, while another September
+  discussion notes how removing Gojo's sealing rewrites nearly the entire arc.
+- YouTube-performance hypothesis: show Geto's face behind Gojo as the first
+  receipt, then explain why that face mattered more than another powerful
+  fighter. It keeps the channel's stronger explanation/mystery structure while
+  adding emotional weight and fandom debate.
+- Source material required: S02E01-S02E05 plus S02E09.
+- Preprocessing required: S02E05/S02E09 searchable editorial context; the early
+  Hidden Inventory material is already substantially available.
+- Experimental element: cross-episode cause/effect tragedy rather than
+  chronology-based recap.
+- Risks / factual checks: distinguish "Geto's face/body created the necessary
+  psychological opening" from claiming Geto himself participated in the plan.
+- Next action: treat this as the preferred alternate hook for the existing
+  "Gojo was sealed by nostalgia, not strength" concept once S02E09 is available.
+- Decision notes: likely stronger subscriber-conversion potential than pure
+  powerscaling because it combines explanation, emotion and payoff.
+- Research signals:
+  https://www.reddit.com/r/Jujutsufolk/comments/1wptpcw/what_if_geto_is_the_real_geto_in_shibuya/
+  https://www.reddit.com/r/Jujutsufolk/comments/1vfxeow/what_if_this_never_happened/
+
+### Current ranking after 2026-10-05 discovery
+
+Highest-value concepts to validate next:
+1. Did Megumi accidentally create the disaster Yuji blamed himself for?
+2. Gojo and Sukuna gave Jogo opposite performance reviews.
+3. Geto's body became the weapon that beat Gojo.
+4. Mechamaru's contingency plan warned everyone after the worst thing happened.
+5. Geto did not snap because Riko died / Toji's biggest victim was Geto.
+6. Nanami survival counterfactual.
+
+Zero-GPU lane:
+- "Toji lost because he stopped being Toji" remains the strongest fully
+  searchable existing-source concept, but avoid immediately publishing another
+  Toji Short until the newest Toji upload has enough real Analytics to judge
+  repetition risk.
+
+GPU/source availability must not block discovery. Continue researching and
+ranking ideas while preprocessing capacity is unavailable; launch paid GPU work
+only when a target source materially unlocks a top-ranked concept.
