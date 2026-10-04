@@ -69,7 +69,7 @@ public class AnimeEpisodeWorkflowProcessor {
                         workflowId,
                         sourceContentId
                 );
-                case TRANSCRIPT_VERIFICATION -> processTranscriptVerification(
+                case CAPTION_CORRECTION -> processCaptionCorrection(
                         workflowId,
                         sourceContentId
                 );
@@ -155,29 +155,29 @@ public class AnimeEpisodeWorkflowProcessor {
         workflowService.advance(
                 workflowId,
                 AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING,
-                AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION
+                AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING
         );
     }
 
-    private void processTranscriptVerification(
+    private void processCaptionCorrection(
             Long workflowId,
             Long sourceContentId
     ) {
         log.info(
-                "[ANIME-WORKFLOW] TRANSCRIPT_VERIFICATION started. workflowId={}, sourceContentId={}",
+                "[ANIME-WORKFLOW] CAPTION_CORRECTION started. workflowId={}, sourceContentId={}",
                 workflowId,
                 sourceContentId
         );
 
         if (transcriptVerificationService.findReady(sourceContentId).isEmpty()) {
-            workflowService.markWaitingForTranscriptVerification(workflowId);
+            workflowService.markWaitingForCaptionCorrection(workflowId);
             return;
         }
 
         workflowService.advance(
                 workflowId,
-                AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION,
-                AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING
+                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION,
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE
         );
     }
 
@@ -198,7 +198,7 @@ public class AnimeEpisodeWorkflowProcessor {
         workflowService.advance(
                 workflowId,
                 AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING,
-                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE
+                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION
         );
     }
 
