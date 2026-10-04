@@ -148,6 +148,28 @@ Do not leave materially considered ideas only in chat history.
 Repository validation requires the startup/continuity/creative-workflow docs to
 reference this backlog.
 
+## Mandatory proxy-first anime GPU preprocessing
+
+For cloud/GPU anime preprocessing, never upload the full-resolution source
+episode merely to run WhisperX.
+
+Required order:
+
+1. create/reuse the analysis proxy **locally** first;
+2. the proxy may reduce video resolution/bitrate, but it must preserve the
+   selected English-dub audio bitstream with audio copy;
+3. upload that small local proxy to the GPU;
+4. run full-episode WhisperX on the proxy;
+5. fetch/import the transcript and artifacts locally;
+6. bind the imported transcript to the original episode's authoritative
+   source/transcription fingerprints;
+7. perform the mandatory full-episode transcript verification;
+8. use the original full-resolution episode as rendering/visual authority.
+
+Do not lossy-reencode the dubbed audio for the WhisperX proxy path. If the
+selected audio cannot be copied safely into the proxy container, fail closed and
+fix the proxy/container path rather than silently degrading transcription input.
+
 ## Mandatory whole-episode transcript verification
 
 For English-dub anime production, WhisperX word timings are authoritative and
