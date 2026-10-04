@@ -198,6 +198,12 @@ Current isolated paths:
 - Spring durable outbox -> dedicated poll scheduler -> multi-thread delivery
   executor -> Telegram.
 
+Phone policy is deliberately low-noise. Episode preprocessing should notify only
+QUEUED, first STARTED, CAPTION_CORRECTION waiting, terminal COMPLETED/READY and
+terminal FAILED. Transcript windows/cache checks/full-episode callback internals,
+review/inspection tasks, stage-by-stage completion, normal retries and Episode
+Intelligence handoffs remain silent on phone.
+
 If a notification is delayed, investigate the notification lane/outbox/provider;
 do not accept "the media worker was busy" as expected behavior.
 
@@ -298,6 +304,29 @@ preprocessed from the abandoned legacy GPU attempt. Future preprocessing must
 use local audio-copy proxy -> GPU WhisperX -> durable artifact import ->
 full-episode transcript verification.
 
+## Preprocessing-order and notification-policy update — 2026-10-05
+
+User-approved canonical preprocessing order:
+
+`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
+EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+
+`CAPTION_CORRECTION` is performed by ChatGPT using the existing full-episode
+transcript-verification context/submission APIs. Do not reintroduce verification
+before video preprocessing.
+
+Phone policy:
+- notify episode QUEUED;
+- notify first actual STARTED;
+- notify CAPTION_CORRECTION waiting;
+- notify terminal COMPLETED/READY or FAILED;
+- do not notify transcript windows, cache checks, subtitle extraction,
+  full-episode WhisperX media callbacks, review/inspection calls, per-stage
+  completion, routine retry, or Episode Intelligence handoff.
+
+This policy exists specifically to avoid Telegram spam while retaining
+meaningful episode status changes.
+
 ## Current recovery sequence — 2026-10-05
 
 The old RTX 3060 is already stopped; do not issue another paid-GPU launch as
@@ -308,10 +337,11 @@ The current repository now includes:
   stop actions;
 - actual concurrent Spring notification delivery via poller + delivery executor;
 - API/control-plane startup decoupled from media-worker startup;
-- persisted episode-level preprocessing notifications;
+- milestone-only episode-level preprocessing notifications;
 - automatic application-start recovery of anime workflows left PROCESSING;
 - separate anime/media/analytics/notification processing lanes;
-- mandatory explicit full-episode transcript verification.
+- mandatory preprocessing order AUDIO -> VIDEO -> CAPTION_CORRECTION ->
+  EPISODE_INTELLIGENCE.
 
 Next operational order:
 1. validate repository CI;
@@ -334,14 +364,10 @@ Validated in GitHub Actions run `37239838557`:
 - Telegram WAITING/RETRY presentation;
 - existing media/R2 notification behavior.
 
-Control issue #479 most recently reports the manual work-session listener as `STOPPED` with no heartbeat.
-That is expected when no work-session listener window is open.
+Control issue #480 verified the manual work-session listener is currently
+`LISTENING` with a live 2-second heartbeat (PID 5304).
 
-Do not create a scheduled updater. To deploy this branch, ask the user to start:
-
-    powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\start-control-agent-update-listener.ps1"
-
-Then verify `control-agent.listener-status == LISTENING`, request
+Do not create a scheduled updater. While this heartbeat remains live, request
 `control-agent.update`, wait for deployed SHA confirmation, and only then
 inspect startup recovery for source 93/workflow 8 and source 94/workflow 9.
 
