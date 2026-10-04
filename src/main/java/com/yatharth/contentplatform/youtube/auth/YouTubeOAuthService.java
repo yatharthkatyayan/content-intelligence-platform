@@ -202,13 +202,16 @@ public class YouTubeOAuthService {
                                         )
                                 );
 
-                try (var response = request.execute()) {
+                var response = request.execute();
+                try {
                     if (!response.isSuccessStatusCode()) {
                         throw new IllegalStateException(
                                 "Google OAuth revocation returned HTTP "
                                         + response.getStatusCode()
                         );
                     }
+                } finally {
+                    response.disconnect();
                 }
             }
 
