@@ -937,3 +937,22 @@ message and recover the durable state from the repository.
 
 See `AGENTS.md`, `docs/PROJECT_CONTINUITY.md` and
 `docs/FUTURE_CHAT_HANDOFF.md`.
+
+
+### Mandatory performance-driven idea discovery
+
+Accepted on 2026-10-05.
+
+Every serious anime Short idea-discovery/ranking cycle must use the latest
+available YouTube performance evidence as an input to idea generation, not only
+as a final check after ideas already exist.
+
+Future chats must inspect the freshest channel/video metrics and relevant
+retention/traffic/reach data, refresh analytics when materially stale, compare
+strong and weak published Shorts, and explicitly turn the evidence into the
+next creative hypotheses and experiments.
+
+The goal is continuous improvement: preserve what real viewer data says is
+working, deliberately attack weak metrics, and avoid blindly repeating a format
+or optimizing only for views. Important performance-driven learnings and changed
+hypotheses must be persisted in the repository in the same turn.
