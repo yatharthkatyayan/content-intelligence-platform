@@ -148,6 +148,33 @@ Do not leave materially considered ideas only in chat history.
 Repository validation requires the startup/continuity/creative-workflow docs to
 reference this backlog.
 
+## Mandatory GPU audio auto-finalization
+
+Paid GPU audio preprocessing must be self-cleaning.
+
+A GPU WhisperX run is not considered complete merely because the remote process
+exits. The control agent must automatically:
+
+1. detect the real benchmark completion;
+2. fetch transcript/summary/proxy artifacts back to durable local storage;
+3. verify the fetched artifact bundle and write the local manifest;
+4. stop the paid GPU automatically;
+5. import the now-local artifacts into the normal local pipeline;
+6. emit the terminal phone notification only after this lifecycle has completed.
+
+The GPU stop is not optional for normal audio preprocessing. If artifact fetch
+fails, retry it a bounded number of times; after those retries, stop the paid
+GPU anyway and report the failure rather than leaving an idle billable worker.
+
+The paid GPU lifetime must never depend on the local media worker being free.
+Artifact fetch + GPU stop happen in the control agent. Local import may happen
+after the GPU is already stopped.
+
+GPU lifecycle notifications also must not depend on media-worker availability.
+They are emitted by the control agent directly to the Spring notification
+outbox. Observable `*-start` actions must not send a fake terminal
+`COMPLETED` notification when the background process merely starts.
+
 ## Mandatory proxy-first anime GPU preprocessing
 
 For cloud/GPU anime preprocessing, never upload the full-resolution source
