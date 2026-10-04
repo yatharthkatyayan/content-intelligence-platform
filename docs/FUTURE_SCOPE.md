@@ -251,6 +251,56 @@ Durable workflow details live in
 `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` and
 `docs/CURRENT_ANIME_SHORTS_STATE.md`.
 
+## Render-preemptible background preprocessing
+
+Status: PLANNED
+
+Accepted on 2026-10-05.
+
+Local episode preprocessing should be able to run continuously in otherwise idle
+media-worker time so downloaded episodes gradually become production-ready
+without requiring a specific Short first.
+
+A requested Short render must have higher execution priority than background
+episode preprocessing.
+
+Required behavior:
+
+1. downloaded episodes may remain persistently QUEUED for background
+   preprocessing;
+2. preprocessing keeps durable per-episode stage/checkpoint state and never
+   relies on an in-memory-only continuation;
+3. when an explicit render request becomes runnable, the platform stops claiming
+   new background preprocessing work;
+4. if preprocessing is currently between safe units/stages, yield immediately;
+5. if one non-interruptible external/media operation is already running, let that
+   atomic unit finish safely rather than corrupting/cancelling its artifact, then
+   yield before the next preprocessing unit;
+6. process the higher-priority render through the existing persistent media
+   queue;
+7. after the render reaches a terminal state, resume background preprocessing
+   from the persisted stage/checkpoint where it left off;
+8. pausing for a render must not reset WhisperX/video-analysis progress, discard
+   cached artifacts, increment failure retries, or emit a misleading failure;
+9. phone notifications remain milestone-based and must not spam the user merely
+   because background preprocessing yielded/resumed.
+
+Implementation direction:
+- reuse the existing DB-backed anime workflow and media queues;
+- add explicit priority/work-class semantics rather than a second queue system;
+- render/foreground creative work > interactive/operator work > background
+  preprocessing;
+- make scheduler admission/claim logic priority-aware;
+- add a durable YIELDED/PAUSED_FOR_PRIORITY-style reason or equivalent metadata
+  without conflating it with user PAUSED or FAILED;
+- checkpoint long preprocessing into resumable safe units where practical;
+- preserve the serialized media-worker model initially; do not introduce Kafka
+  for this feature.
+
+The goal is to keep the machine productive in free time while guaranteeing that
+an urgent Short render is not stuck behind a long backlog of episode
+preprocessing.
+
 ## Unified renderer queue
 
 Status: PLANNED
