@@ -53,6 +53,32 @@ class MediaTaskNotificationTests(unittest.TestCase):
             payload["message"],
         )
 
+    def test_routine_discovery_tasks_do_not_notify(self):
+        with (
+            patch.object(
+                main,
+                "PLATFORM_NOTIFICATION_URL",
+                "http://content-api:8080/api/v1/notifications/events",
+            ),
+            patch.object(main, "urlopen") as urlopen_mock,
+        ):
+            main._notify_platform_task(
+                "inspect-1",
+                "LOCAL_EPISODE_INSPECT",
+                "COMPLETED",
+                0.5,
+                source="JJK/episode.mkv",
+            )
+            main._notify_platform_task(
+                "artifacts-1",
+                "REVIEW_ARTIFACT_LIST",
+                "COMPLETED",
+                0.5,
+                artifactType="ANALYSIS_PROXY",
+            )
+
+        urlopen_mock.assert_not_called()
+
     def test_notification_callback_failure_never_fails_media_task(self):
         with (
             patch.object(
