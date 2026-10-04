@@ -115,3 +115,9 @@ whole episode merely because the proxy is absent when the platform can generate
 what is needed.
 
 Never enqueue preprocessing/proxy generation without the user's approval.
+
+
+## Rendered Short access
+
+Read `docs/RENDERED_SHORT_ACCESS.md` before changing the finished-Short
+review bridge or remote artifact workflow.
