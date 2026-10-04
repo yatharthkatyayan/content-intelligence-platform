@@ -35,6 +35,29 @@ class AnimeEpisodeWorkflowNotificationServiceTests {
     }
 
     @Test
+    void batchQueueUsesOneCoalescedNotification() {
+        MediaJobNotificationOutboxService outbox =
+                mock(MediaJobNotificationOutboxService.class);
+        AnimeEpisodeWorkflowNotificationService service =
+                new AnimeEpisodeWorkflowNotificationService(outbox);
+
+        service.batchQueued(java.util.List.of(86L, 87L, 88L), 3L);
+
+        PlatformNotificationRequest request = captured(outbox);
+
+        assertThat(request.taskId())
+                .startsWith("anime-preprocess-batch-");
+        assertThat(request.taskType())
+                .isEqualTo("ANIME_EPISODE_PREPROCESSING_BATCH");
+        assertThat(request.taskStatus()).isEqualTo("QUEUED");
+        assertThat(request.message())
+                .isEqualTo("3 episodes queued for background preprocessing.");
+        assertThat(request.metadata())
+                .containsEntry("requestedEpisodeCount", 3)
+                .containsEntry("queuedEpisodeCount", 3L);
+    }
+
+    @Test
     void captionCorrectionWaitingIsMeaningfulEpisodeHandoff() {
         MediaJobNotificationOutboxService outbox =
                 mock(MediaJobNotificationOutboxService.class);
