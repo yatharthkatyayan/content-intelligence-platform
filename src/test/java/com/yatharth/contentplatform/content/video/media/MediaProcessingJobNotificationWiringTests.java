@@ -3,6 +3,7 @@ package com.yatharth.contentplatform.content.video.media;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yatharth.contentplatform.content.pipeline.ContentProductionJobRepository;
 import com.yatharth.contentplatform.content.video.media.notification.MediaJobNotificationOutboxService;
+import com.yatharth.contentplatform.content.video.media.artifact.RenderedShortArtifactService;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import org.junit.jupiter.api.Test;
 
@@ -19,6 +20,8 @@ class MediaProcessingJobNotificationWiringTests {
                 mock(MediaProcessingJobRepository.class);
         MediaJobNotificationOutboxService outbox =
                 mock(MediaJobNotificationOutboxService.class);
+        RenderedShortArtifactService renderedArtifact =
+                mock(RenderedShortArtifactService.class);
 
         MediaProcessingJob job = new MediaProcessingJob();
         job.setId(501L);
@@ -38,7 +41,8 @@ class MediaProcessingJobNotificationWiringTests {
                         mock(SourceContentRepository.class),
                         new MediaRetryProperties(3, 10),
                         new ObjectMapper(),
-                        outbox
+                        outbox,
+                        renderedArtifact
                 );
 
         service.complete(
@@ -53,5 +57,6 @@ class MediaProcessingJobNotificationWiringTests {
                 job,
                 MediaProcessingJobStatus.PROCESSING
         );
+        verify(renderedArtifact).queueForCompletedJob(job);
     }
 }
