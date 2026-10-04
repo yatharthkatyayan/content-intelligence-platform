@@ -158,3 +158,17 @@ and verified state in the repository's durable current-state/handoff docs.
 Future chats must reuse the persisted full-episode verification and must not
 repeat the expensive review unless the source fingerprint, transcription config
 or immutable WhisperX transcript changes.
+
+
+## Workflow-stage enforcement — 2026-10-05
+
+Full-episode verification is now an explicit persisted preprocessing stage, not
+only a render-time guard.
+
+Order:
+`AUDIO_PREPROCESSING -> TRANSCRIPT_VERIFICATION -> VIDEO_PREPROCESSING ->
+EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+
+The workflow waits with `WAITING_FOR_TRANSCRIPT_VERIFICATION` until a READY
+verification exists. A READY submission records `transcript_verified_at` and
+resumes Stage 1 automatically.
