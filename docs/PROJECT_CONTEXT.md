@@ -787,3 +787,14 @@ SSH/SCP. The private key is mode 0600, never committed to Git, and requires no
 user passphrase.
 
 This supersedes the earlier runtime-copy/public-key-derivation workaround.
+
+
+### GridShare relay host-key reuse
+
+A later RTX 5070 Ti bootstrap reached the correct automation SSH identity but
+failed because GridShare reused a relay host/port whose host key differed from
+an older ephemeral instance stored in the shared known-hosts file.
+
+The control agent now isolates OpenSSH known-hosts state per GridShare instance:
+first connection uses `accept-new`, while later connections to that same
+instance must match the recorded key. Global host-key checking remains enabled.
