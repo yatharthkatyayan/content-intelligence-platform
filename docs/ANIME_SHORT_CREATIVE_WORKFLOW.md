@@ -69,9 +69,10 @@ validated.
 Every substantial anime creative/production chat must follow
 `docs/FUTURE_CHAT_HANDOFF.md`.
 
-Materially reusable information discovered during the session must be persisted
-to the appropriate canonical repository document before the workstream is
-considered complete. This includes source locations/discovery methods,
+After every meaningful anime project exchange, materially reusable information
+discovered or changed in that turn must be persisted to the appropriate
+canonical repository document before the assistant's final response. Do not
+wait until the workstream or chat is complete. This includes source locations/discovery methods,
 source/workflow/media-job IDs, available episodes, preprocessing/cache state,
 validated capabilities, accepted creative rules, known defects, failed
 approaches worth avoiding, external source requirements and the next meaningful
