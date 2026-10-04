@@ -1183,3 +1183,24 @@ The runtime behavior is:
 
 These changes are committed but remain pending runtime deployment while legacy
 issue #468 is still holding the currently deployed control-agent process.
+
+
+### Scheduled processing lanes are isolated — 2026-10-05
+
+A root cause of cross-feature blocking was identified: Spring's default scheduled
+execution lane was being shared by long-running processors.
+
+The platform now uses separate schedulers:
+- `animeWorkflowTaskScheduler` — one thread, preserves serialized episode
+  workflow processing;
+- `mediaProcessingTaskScheduler` — one thread, preserves the intentional
+  one-media-job-at-a-time model;
+- `analyticsTaskScheduler` — one thread for YouTube analytics refresh;
+- `notificationTaskScheduler` — multi-threaded and dedicated to notification
+  outbox delivery.
+
+A long local WhisperX/media call must no longer prevent media-job polling,
+analytics, or Telegram notification delivery.
+
+The currently deployed pre-change process may still be blocked; this scheduler
+separation takes effect after the pending platform deployment.
