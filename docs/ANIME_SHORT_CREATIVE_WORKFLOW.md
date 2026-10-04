@@ -152,6 +152,48 @@ Do not optimize only for raw views. Engaged views, retention shape, average view
 duration, average percentage viewed, subscriber conversion and meaningful
 engagement quality are primary signals.
 
+## Mandatory whole-episode dub transcript verification gate
+
+Every anime episode used for production must have a READY **full-episode**
+WhisperX transcript verification before editorial planning/rendering is allowed.
+
+This is a preprocessing requirement, not a clip-level cleanup step.
+
+Rules:
+
+- WhisperX word timestamps remain authoritative for dubbed-audio timing.
+- Embedded subtitles/closed captions may be wrong, may describe a different
+  translation, and must never replace WhisperX wording automatically.
+- The Creative Director must self-assess the **entire episode transcript**,
+  explicitly covering every WhisperX word through the full-episode verification
+  artifact.
+- Correct misheard names, terminology and dialogue wording word-by-word while
+  preserving the original WhisperX timing anchors.
+- Suppress genuine ASR non-speech/filler only when justified.
+- Any uncertain wording must remain AMBIGUOUS / NEEDS_REVIEW rather than being
+  guessed.
+- Corrections must include confidence/reason evidence where the verification
+  schema requires it.
+- A verification is production-ready only when it covers every WhisperX word
+  contiguously and has no unresolved ambiguous spans.
+- Do this once for the whole episode and persist it so every future Short can
+  reuse the corrected transcript without repeating clip-specific correction.
+- Do not render an anime Short from an episode whose full-episode verification
+  is missing or not READY.
+
+Control-agent actions used by future chats:
+
+- `episode.transcript-verification-context` — fetch the immutable WhisperX
+  words/timings and current correction context for the entire episode;
+- `episode.transcript-verification.submit` — submit the complete verified
+  word/span coverage;
+- `episode.transcript-verification` — inspect the persisted current
+  verification.
+
+The application editorial-context path now calls
+`AnimeDubTranscriptVerificationService.getReady(...)`, so legacy correction
+overlays alone no longer unlock normal anime editorial production.
+
 ## Non-blocking preprocessing rule
 
 Creative discovery, idea ranking, scripting and research must continue even when
