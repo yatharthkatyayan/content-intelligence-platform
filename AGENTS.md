@@ -162,6 +162,15 @@ This is a strict user requirement:
   9,000,000,000 bytes;
 - keep rendered Short objects on R2 Standard storage;
 - application configuration may lower but must never raise the 9 GB cap;
-- notify the user through Telegram when the warning threshold is reached or an
-  upload is blocked;
-- do not remove/bypass this guard without explicit user approval.
+- Class A operations warn at 800,000 and hard-stop at 900,000 per UTC month;
+- Class B operation capacity warns at 8,000,000 and hard-stops at 9,000,000
+  per UTC month;
+- configuration may lower but must never raise either operation hard cap;
+- reserve R2 operation budget durably before every platform-initiated request;
+- keep AWS SDK retries disabled for the guarded R2 client so one reservation
+  maps to at most one platform-initiated HTTP attempt;
+- reserve 100 Class B reads before issuing each raw private review URL;
+- notify the user through Telegram when any warning threshold is reached or an
+  R2 action is blocked;
+- do not remove/bypass any storage or operation guard without explicit user
+  approval.
