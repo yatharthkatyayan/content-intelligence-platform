@@ -183,6 +183,11 @@ The platform does **not** currently request `youtube.upload` or
 
 Available control actions:
 
+- `youtube.channels`
+  - lists every YouTube channel owned by the current OAuth identity;
+  - use this when a Google account owns both a personal channel and one or
+    more Brand Account channels so analytics can be pinned to the intended
+    channel ID instead of trusting API response order.
 - `youtube.auth-test`
 - `youtube.auth-url`
   - returns the one-time browser authorization URL.
