@@ -1,6 +1,6 @@
 # Content Platform Future Scope
 
-Updated: 2026-10-04
+Updated: 2026-10-05
 
 This is the canonical backlog for future Content Platform capabilities and
 ideas that are intentionally not part of the immediate task.
@@ -37,7 +37,9 @@ Current notification preference:
 
 ## Task-completion notifications
 
-Status: DONE
+Status: IN_PROGRESS — core notifications are deployed; the 2026-10-05
+episode-lifecycle/concurrency isolation expansion is repository-validated and
+awaiting runtime deployment/validation
 
 Goal: the user should not have to sit in chat or manually poll long-running
 Content Platform tasks.
@@ -313,38 +315,42 @@ crop/detail/motion validation and final rendering.
 
 ## Rendered-Short review access
 
-Status: IN_PROGRESS
+Status: DONE
 
-Implemented:
-- `GENERATED_VIDEO` local metadata/frames/shots review remains available;
-- completed creative renders now persist a rendered_short_artifacts record;
-- Cloudflare R2 private upload is implemented through the S3-compatible API;
+Validated behavior:
+- `GENERATED_VIDEO` local metadata/frames/shots review is available;
+- completed creative renders persist a rendered_short_artifacts record;
+- Cloudflare R2 private upload is operational through the S3-compatible API;
+- local generated media remains authoritative;
 - upload state is independent from render state and has bounded retry;
 - artifact size and SHA-256 fingerprint are persisted;
-- `media.rendered-access-ensure` can queue old completed jobs;
-- `media.rendered-access` returns status and a short-lived signed URL when
-  AVAILABLE;
-- only finished rendered Shorts are eligible; raw episodes/proxies are excluded.
+- `media.rendered-access-ensure` can rehydrate a LOCAL_ONLY completed Short;
+- `media.rendered-access` returns current status and a short-lived signed URL;
+- only finished rendered Shorts are eligible; raw episodes/proxies are excluded;
+- R2 retention is hard-capped at 72 hours and cleanup verifies the local MP4.
 
-The code is deployed and local queueing was validated with media job #28.
-Remote validation is pending only R2 account/bucket/API credential setup.
+Real server-side validation completed with media job #22: private upload,
+AVAILABLE state, a 24-hour signed GET URL and the Telegram `▶️ Watch Short`
+action were all produced.
 
-See `docs/RENDERED_SHORT_ACCESS.md`.
+See `docs/RENDERED_SHORT_ACCESS.md` and `docs/R2_COST_GUARD.md`.
 
 ## Private artifact/object storage bridge
 
-Status: IN_PROGRESS
+Status: DONE for finished rendered Shorts
 
-Current work does not require object storage because analysis proxies are
-reviewable locally and the user uploads final rendered Shorts into ChatGPT.
+Cloudflare R2 is implemented as a temporary private review bridge for completed
+Shorts only. It is not authoritative storage.
 
-If full private artifact transfer becomes necessary, Cloudflare R2 is the
-preferred first provider to evaluate because it supports private buckets,
-S3-compatible access and time-limited presigned URLs, with a useful free tier
-and no Internet egress charge on R2 Standard.
+Current constraints:
+- authoritative MP4 remains local;
+- raw anime episodes and analysis proxies remain local;
+- remote copies expire/clean up within the 72-hour cap;
+- storage and operation cost guards remain mandatory;
+- a LOCAL_ONLY Short can be explicitly rehydrated later.
 
-Do not configure/upload copyrighted episode media to an external object store
-without explicit user approval. Prefer local proxy review first.
+Do not expand R2 to copyrighted raw episode/proxy storage without explicit user
+approval.
 
 ## Automatic review bundle
 
@@ -414,8 +420,10 @@ Future improvement:
 - allow the main control loop to continue serving status/notification issues
   during a large transfer.
 
-Do not interrupt the currently active paid GPU run merely to deploy this
-improvement.
+There is no currently active paid GPU from the S03E09 legacy attempt; that
+instance was stopped. Keep this item PLANNED because asynchronous upload still
+improves normal-command concurrency and progress observability, but it is no
+longer a blocker for notification/status/emergency-stop responsiveness.
 
 
 ## Prebuilt GPU preprocessing worker image
