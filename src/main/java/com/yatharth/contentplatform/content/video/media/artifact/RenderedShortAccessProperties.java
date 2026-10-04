@@ -14,6 +14,8 @@ public record RenderedShortAccessProperties(
         String r2AccountId,
         String r2Bucket,
         String r2AccessKeyId,
-        String r2SecretAccessKey
+        String r2SecretAccessKey,
+        long r2WarningBytes,
+        long r2HardLimitBytes
 ) {
 }
