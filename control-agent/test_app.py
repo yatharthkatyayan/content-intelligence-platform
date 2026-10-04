@@ -22,58 +22,85 @@ class ContentControlAgentTest(unittest.TestCase):
         self._derived_key_patcher.start()
         self.addCleanup(self._derived_key_patcher.stop)
 
-    def test_prepared_ssh_key_uses_private_runtime_permissions(self):
+    def test_gridshare_automation_keypair_is_generated_in_state(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
-            mounted = root / "mounted" / "id_ed25519"
-            mounted.parent.mkdir(parents=True)
-            mounted.write_bytes(b"private-key")
-            mounted.chmod(0o777)
-
             state_db = root / "state" / "control-agent.db"
 
-            with (
-                patch.object(app, "SSH_KEY_PATH", mounted.resolve()),
-                patch.object(app, "STATE_DB", state_db),
-            ):
-                prepared = app.prepared_ssh_key_path()
-
-            self.assertNotEqual(mounted.resolve(), prepared)
-            self.assertEqual(b"private-key", prepared.read_bytes())
-            self.assertEqual(0o600, prepared.stat().st_mode & 0o777)
-
-    def test_derived_ssh_public_key_uses_prepared_private_key(self):
-        prepared = Path("/tmp/gridshare_id_ed25519")
-        with (
-            patch.object(
-                app,
-                "prepared_ssh_key_path",
-                return_value=prepared,
-            ),
-            patch.object(
-                app,
-                "run_local_command",
-                return_value={
+            def fake_keygen(command):
+                private_path = Path(
+                    command[command.index("-f") + 1]
+                )
+                private_path.parent.mkdir(
+                    parents=True,
+                    exist_ok=True,
+                )
+                private_path.write_text(
+                    "private-key",
+                    encoding="utf-8",
+                )
+                Path(str(private_path) + ".pub").write_text(
+                    "ssh-ed25519 AAAATESTKEY content-platform-gridshare\n",
+                    encoding="utf-8",
+                )
+                return {
                     "command": "ssh-keygen",
                     "returnCode": 0,
-                    "stdout": "ssh-ed25519 AAAATESTKEY\n",
+                    "stdout": "",
                     "stderr": "",
-                },
-            ) as run_mock,
-        ):
-            public_key = ORIGINAL_DERIVED_SSH_PUBLIC_KEY()
+                }
+
+            with (
+                patch.object(app, "STATE_DB", state_db),
+                patch.object(
+                    app,
+                    "run_local_command",
+                    side_effect=fake_keygen,
+                ) as run_mock,
+            ):
+                private_key, public_key = (
+                    app.ensure_gridshare_ssh_keypair()
+                )
+
+            self.assertEqual(
+                root / "state" / "gridshare_automation_id_ed25519",
+                private_key,
+            )
+            self.assertEqual(
+                Path(str(private_key) + ".pub"),
+                public_key,
+            )
+            self.assertEqual(
+                0o600,
+                private_key.stat().st_mode & 0o777,
+            )
+            self.assertEqual(
+                0o644,
+                public_key.stat().st_mode & 0o777,
+            )
+            self.assertEqual(1, run_mock.call_count)
+
+    def test_derived_ssh_public_key_reads_automation_public_key(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            private_key = root / "gridshare_automation_id_ed25519"
+            public_key = Path(str(private_key) + ".pub")
+            private_key.write_text("private-key", encoding="utf-8")
+            public_key.write_text(
+                "ssh-ed25519 AAAATESTKEY content-platform-gridshare\n",
+                encoding="utf-8",
+            )
+
+            with patch.object(
+                app,
+                "ensure_gridshare_ssh_keypair",
+                return_value=(private_key, public_key),
+            ):
+                resolved = ORIGINAL_DERIVED_SSH_PUBLIC_KEY()
 
         self.assertEqual(
-            "ssh-ed25519 AAAATESTKEY",
-            public_key,
-        )
-        run_mock.assert_called_once_with(
-            [
-                "ssh-keygen",
-                "-y",
-                "-f",
-                str(prepared),
-            ]
+            "ssh-ed25519 AAAATESTKEY content-platform-gridshare",
+            resolved,
         )
 
     def test_parse_raw_json_command(self):
