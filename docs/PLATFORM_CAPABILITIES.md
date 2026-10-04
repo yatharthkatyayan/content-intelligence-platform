@@ -115,6 +115,16 @@ arbitrary filesystem access and preserve source timestamp mapping.
 
 - `episode.ingest`
 - `episode.preprocess`
+- `episode.transcript-verification-context`
+  - returns the full immutable WhisperX word/timing verification context;
+  - use this for mandatory whole-episode wording review/correction before
+    production.
+- `episode.transcript-verification.submit`
+  - persists complete word/span verification for the entire episode;
+  - production requires the resulting verification to be READY with no
+    ambiguous spans.
+- `episode.transcript-verification`
+  - reads the current persisted whole-episode verification.
 - `episode.status`
 - `episode.editorial-context`
 - `episode.analysis-proxy`
@@ -468,3 +478,15 @@ S03E01-S03E12 English-dub 1080p files are present in this mounted library.
 See `docs/FUTURE_CHAT_HANDOFF.md` for the mandatory rule requiring future
 sessions to persist newly discovered source locations, reusable IDs, cache
 state, capabilities and other cross-chat facts.
+
+
+### Whole-episode dubbed transcript correctness
+
+Anime production treats WhisperX timing as authoritative. Embedded subtitle and
+closed-caption wording is advisory only and must not blindly overwrite the
+English dub transcript.
+
+Before an episode can enter normal editorial production, the full episode must
+have a READY persisted transcript verification covering every WhisperX word.
+Future Shorts reuse this verified whole-episode artifact rather than correcting
+only the selected clip.
