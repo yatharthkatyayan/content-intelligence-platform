@@ -33,10 +33,28 @@ That includes:
 
 Do not rely on chat history alone for project continuity.
 
+## Per-turn continuity rule
+
+Continuity updates are not an end-of-session cleanup task.
+
+After every meaningful project conversation turn, before the assistant sends its
+final response, it must determine whether that turn produced reusable project
+knowledge. If yes, the relevant canonical repository documentation must be
+updated in that same turn.
+
+Do not accumulate several turns of useful discoveries and plan to document them
+later. A new chat may begin at any point, so the repository should be able to
+represent the latest durable state after each meaningful exchange.
+
+A documentation write is not required for purely conversational turns that add
+no reusable project information, but the check itself is required every turn.
+
+See `docs/FUTURE_CHAT_HANDOFF.md` for the routing policy and examples.
+
 ## Required update behavior
 
 When a material project change happens, update the relevant canonical document
-in the same work session.
+in the same conversation turn before the assistant's final response.
 
 At minimum:
 
