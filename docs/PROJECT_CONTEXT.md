@@ -1083,3 +1083,33 @@ returned; update this document with the newer results.
 Notification reliability/proxy-first changes remain committed but must not be
 assumed deployed until the active legacy GPU transfer is safely complete and
 the platform update is applied.
+
+
+### Action-item verification status — 2026-10-05
+
+The full-episode transcript verification workflow is now implemented and CI
+validated:
+- explicit `TRANSCRIPT_VERIFICATION` preprocessing stage;
+- `WAITING_FOR_TRANSCRIPT_VERIFICATION` status;
+- persisted `transcript_verified_at` via Flyway V36;
+- AUDIO_PREPROCESSING advances into verification rather than directly to video;
+- missing READY verification pauses Stage 1;
+- submitting READY verification resumes preprocessing automatically;
+- creative and moment queue APIs also fail closed without READY verification;
+- validation run 37235450604 completed successfully, including Spring compile,
+  control-agent tests, PowerShell parse and Compose validation.
+
+The GPU notification reliability fix is committed but is still **not deployed**
+because the currently running legacy synchronous GPU upload is occupying the
+control agent. The local media worker being busy is not the intended cause of
+missing GPU notifications; GridShare notifications post directly to the Spring
+notification outbox. The committed fix retries transient callback failures.
+
+Current live-control situation:
+- issue #468 remains PROCESSING in legacy `gridshare.worker.upload-episode`;
+- fresh status queries #470 (source 93), #471 (source 94), #472 (GPU) are queued
+  behind it;
+- issue #473 is queued to stop the legacy GPU instance once the blocking upload
+  returns, before any WhisperX benchmark is started on the full episode;
+- after that stop, deploy the proxy-first + notification + transcript-stage
+  changes before restarting GPU preprocessing.
