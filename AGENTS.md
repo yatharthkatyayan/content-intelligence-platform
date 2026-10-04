@@ -7,9 +7,10 @@ rendering content:
 2. `docs/PLATFORM_CAPABILITIES.md`
 3. `docs/PROJECT_CONTINUITY.md`
 4. `docs/FUTURE_SCOPE.md`
-5. `docs/CURRENT_ANIME_SHORTS_STATE.md`
-6. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
-7. `docs/ENGAGEMENT_BAIT_BASELINE.md`
+5. `docs/SHORT_IDEA_BACKLOG.md`
+6. `docs/CURRENT_ANIME_SHORTS_STATE.md`
+7. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
+8. `docs/ENGAGEMENT_BAIT_BASELINE.md`
 
 Treat `docs/PROJECT_CONTEXT.md` as the new-chat handoff entry point,
 `docs/PLATFORM_CAPABILITIES.md` as the canonical operational/tool index, and
@@ -62,6 +63,23 @@ how to use it from that file.
 
 Repository validation checks that all allowlisted control-agent actions and
 media-worker HTTP routes are represented in the capability index.
+
+## Mandatory idea-backlog checkpoint
+
+`docs/SHORT_IDEA_BACKLOG.md` is the canonical durable record of meaningful
+Short ideas.
+
+Every serious discovery/ideation session must:
+1. read it before generating new serious ideas;
+2. update it whenever an idea reaches meaningful consideration;
+3. record selected, deferred, rejected, experimental and source-blocked ideas;
+4. preserve source/preprocessing requirements and the engagement hypothesis;
+5. reconcile statuses before the session is considered complete.
+
+Do not leave materially considered ideas only in chat history.
+
+Repository validation requires the startup/continuity/creative-workflow docs to
+reference this backlog.
 
 ## Anime Short workflow
 
