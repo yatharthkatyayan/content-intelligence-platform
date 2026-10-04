@@ -51,6 +51,28 @@ function Invoke-Checked {
     }
 }
 
+function Invoke-CheckedLogged {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$FilePath,
+
+        [Parameter(Mandatory = $true)]
+        [string[]]$ArgumentList,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Description
+    )
+
+    Write-UpdaterLog $Description
+
+    & $FilePath @ArgumentList 2>&1 |
+        Tee-Object -FilePath $logFile -Append
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "$FilePath failed with exit code $LASTEXITCODE"
+    }
+}
+
 function Get-DotEnvValue {
     param(
         [string]$Path,
@@ -385,11 +407,10 @@ Invoke-Checked "docker" @(
     "-m", "unittest", "test_app"
 )
 
-Write-UpdaterLog "running media job notification unit tests"
-Invoke-Checked (Join-Path $deployRepo "mvnw.cmd") @(
+Invoke-CheckedLogged (Join-Path $deployRepo "mvnw.cmd") @(
     "-Dtest=MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,TelegramMediaJobNotificationSenderTests,MediaProcessingJobNotificationWiringTests,MediaProcessingJobServiceTests",
     "test"
-)
+) "running media job notification unit tests"
 
 Write-UpdaterLog "building Spring API candidate $shortSha"
 Invoke-Checked "docker" @(
