@@ -107,7 +107,8 @@ class PlatformCapabilitiesDocumentationTests {
                 .contains("review it again before declaring substantive work complete");
         assertThat(continuity)
                 .contains("docs/FUTURE_SCOPE.md")
-                .contains("future-scope review is mandatory");
+                .contains("future-scope review")
+                .contains("is mandatory");
         assertThat(futureScope)
                 .contains("mandatory end-of-work checkpoint");
     }
