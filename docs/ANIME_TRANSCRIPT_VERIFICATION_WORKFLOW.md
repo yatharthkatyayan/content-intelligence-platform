@@ -1,0 +1,143 @@
+# Anime Full-Episode Transcript Verification Workflow
+
+Updated: 2026-10-05
+
+## Purpose
+
+Every English-dub anime episode used for production must have one reusable,
+READY full-episode transcript verification built on the immutable WhisperX
+transcript.
+
+This is mandatory preprocessing. It is not a clip-level caption cleanup step.
+
+## Authority rules
+
+1. WhisperX word indexes and timestamps are authoritative.
+2. Embedded subtitles and closed captions are supporting evidence only.
+3. Subtitle/CC wording must never blindly replace dubbed WhisperX wording.
+4. Existing sparse correction overlays are context, not a substitute for the
+   complete full-episode verification.
+5. Java derives timing from authoritative WhisperX word indexes. External
+   verification does not invent or shift timestamps.
+
+## Required process
+
+For every episode before normal editorial planning/rendering:
+
+1. Ensure the complete full-episode WhisperX transcript exists.
+2. Fetch:
+   `episode.transcript-verification-context`.
+3. Review the entire episode transcript, not only candidate/Short ranges.
+4. Explicitly account for every WhisperX word in transcript order.
+5. Correct misunderstood wording, names, terminology and dialogue where the
+   audio/context supports it.
+6. Suppress only genuine ASR non-speech/filler when justified.
+7. Mark uncertain wording AMBIGUOUS rather than guessing.
+8. Submit the complete result through:
+   `episode.transcript-verification.submit`.
+9. Read back:
+   `episode.transcript-verification`.
+10. Proceed only when status is READY and ambiguousSpanCount is zero.
+
+Existing/cached episodes are not grandfathered. Verify them once before their
+next new production render if they do not already have a READY verification.
+
+## Submission contract
+
+The application record is
+`AnimeDubTranscriptVerificationSubmission`.
+
+Top-level fields:
+
+- `sourceFingerprint`
+- `configFingerprint`
+- `rawTranscriptFingerprint`
+- `spans`
+
+Each span contains:
+
+- `startWordIndex`
+- `endWordIndex`
+- `originalWords`
+- `verifiedWords`
+- `status`
+- `confidence`
+- `reason`
+
+Allowed span statuses:
+
+- `VERIFIED_UNCHANGED`
+- `VERIFIED_CORRECTED`
+- `SUPPRESSED_NON_SPEECH`
+- `AMBIGUOUS`
+
+Spans must cover every WhisperX word exactly once, contiguously, in transcript
+order. Java rejects gaps, overlaps and originalWords that do not exactly match
+the immutable WhisperX transcript.
+
+## How to self-assess wording
+
+Use all available context:
+
+- the actual English-dub audio;
+- surrounding dialogue and story context;
+- character names;
+- JJK/anime terminology;
+- previously verified names/terms in the same episode;
+- optional subtitle/CC wording only as a clue, never as authority;
+- WhisperX confidence as a signal for where extra scrutiny is useful.
+
+For corrections, preserve the WhisperX time anchors and change only the
+effective verified wording.
+
+Do not convert uncertainty into fake certainty. If the audio remains genuinely
+unclear after contextual review, use AMBIGUOUS and keep production blocked until
+it is resolved.
+
+## Word-by-word requirement
+
+Verification may group a contiguous phrase into one span when a correction
+requires phrase-level context, but every individual WhisperX word must still be
+explicitly covered exactly once by the complete span set.
+
+The requirement is semantic word-by-word verification of the full episode, not
+necessarily one JSON span object per word.
+
+## Large submissions
+
+Whole-episode verification payloads can be too large for one GitHub issue body.
+
+`episode.transcript-verification.submit` accepts either:
+
+- `args.payload`; or
+- `args.repoFile` plus optional `ref`.
+
+Use the repo-file path for large submissions. The persisted database
+verification remains the authoritative runtime artifact.
+
+Avoid unnecessarily committing raw full transcript exports as permanent project
+documentation. Store only the minimum submission artifact needed to execute the
+private verification handoff, and rely on persisted verification/cache state
+afterward.
+
+## Production enforcement
+
+Normal production now fails closed in multiple places:
+
+- `AnimeEpisodeEditorialContextService` requires
+  `AnimeDubTranscriptVerificationService.getReady(sourceContentId)`;
+- `episode.creative` requires READY full-episode verification;
+- `moment.queue` and `moment.queue-all` require READY full-episode
+  verification.
+
+Therefore a missing or NEEDS_REVIEW verification is a preprocessing blocker,
+not something the renderer should work around.
+
+## Handoff requirement
+
+When an episode reaches READY verification, record the episode/sourceContentId
+and verified state in the repository's durable current-state/handoff docs.
+
+Future chats must reuse the persisted full-episode verification and must not
+repeat the expensive review unless the source fingerprint, transcription config
+or immutable WhisperX transcript changes.
