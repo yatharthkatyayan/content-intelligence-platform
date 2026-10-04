@@ -153,6 +153,22 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_media_notification_test_maps_to_admin_api(self):
+        call = app.command_to_call(
+            "media.notification-test",
+            {
+                "mediaJobId": 28,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/admin/anime/media-jobs/28/notifications/test"
+            )
+        )
+        self.assertEqual({}, call.body)
+
     def test_media_job_maps_to_admin_api(self):
         call = app.command_to_call(
             "media.job",
