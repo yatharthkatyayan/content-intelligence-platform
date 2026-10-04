@@ -25,6 +25,7 @@ public class YouTubeAnalyticsSyncService {
     private final YouTubeChannelCatalogService channelCatalogService;
     private final YouTubeAnalyticsReportClient analyticsClient;
     private final YouTubeAnalyticsRepository analyticsRepository;
+    private final YouTubeReachReportingService reachReportingService;
 
     @Value("${youtube.analytics.refresh-lookback-days:14}")
     private int refreshLookbackDays;
@@ -197,6 +198,15 @@ public class YouTubeAnalyticsSyncService {
             }
         }
 
+        YouTubeReachReportingService.ReachSyncResult reachResult = null;
+        String reachError = null;
+
+        try {
+            reachResult = reachReportingService.syncReach();
+        } catch (RuntimeException exception) {
+            reachError = rootMessage(exception);
+        }
+
         return new SyncResult(
                 catalog.channelId(),
                 catalog.channelTitle(),
@@ -207,6 +217,8 @@ public class YouTubeAnalyticsSyncService {
                 realtimeSnapshots,
                 retentionPoints,
                 trafficSources,
+                reachResult,
+                reachError,
                 Map.copyOf(failures),
                 startedAt,
                 Instant.now()
@@ -314,6 +326,8 @@ public class YouTubeAnalyticsSyncService {
             int realtimeSnapshotsInserted,
             int retentionPointsStored,
             int trafficSourcesStored,
+            YouTubeReachReportingService.ReachSyncResult reach,
+            String reachError,
             Map<String, String> failures,
             Instant startedAt,
             Instant completedAt
