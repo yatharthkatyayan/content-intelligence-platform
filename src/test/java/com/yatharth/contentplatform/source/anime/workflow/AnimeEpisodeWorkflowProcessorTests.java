@@ -7,6 +7,7 @@ import com.yatharth.contentplatform.source.anime.LocalAnimeMediaClient;
 import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceResult;
 import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptCacheService;
+import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptSnapshot;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptSegmentMaterializer;
 import com.yatharth.contentplatform.source.anime.transcript.verification.AnimeDubTranscriptVerificationService;
 import com.yatharth.contentplatform.source.anime.video.AnimeEpisodeVideoAnalysisService;
@@ -26,6 +27,117 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class AnimeEpisodeWorkflowProcessorTests {
+
+    @Test
+    void audioPreprocessingAdvancesDirectlyToVideoPreprocessing() {
+        AnimeEpisodeWorkflowService workflowService =
+                mock(AnimeEpisodeWorkflowService.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+        AnimeDubTranscriptCacheService transcriptCacheService =
+                mock(AnimeDubTranscriptCacheService.class);
+        AnimeDubTranscriptSegmentMaterializer segmentMaterializer =
+                mock(AnimeDubTranscriptSegmentMaterializer.class);
+
+        AnimeEpisodeWorkflow workflow = workflow(
+                AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING,
+                0
+        );
+        SourceContent sourceContent = workflow.getSourceContent();
+        sourceContent.setUrl("local-media:///jjk-episode.mkv");
+
+        AnimeDubTranscriptSnapshot snapshot =
+                mock(AnimeDubTranscriptSnapshot.class);
+        AnimeDubTranscriptCacheService.PreprocessResult preprocessResult =
+                mock(AnimeDubTranscriptCacheService.PreprocessResult.class);
+
+        when(workflowService.claimNext("anime-episode-workflow-1"))
+                .thenReturn(workflow);
+        when(sourceContentRepository.findById(85L))
+                .thenReturn(Optional.of(sourceContent));
+        when(transcriptCacheService.preprocessEpisode(
+                sourceContent,
+                60.0,
+                6.0
+        )).thenReturn(preprocessResult);
+        when(preprocessResult.transcript()).thenReturn(snapshot);
+
+        AnimeEpisodeWorkflowProcessor processor =
+                new AnimeEpisodeWorkflowProcessor(
+                        workflowService,
+                        new AnimeEpisodeWorkflowProperties(
+                                8, 30, 900, 5, 60.0, 6.0, 60
+                        ),
+                        sourceContentRepository,
+                        transcriptCacheService,
+                        segmentMaterializer,
+                        mock(AnimeDubTranscriptVerificationService.class),
+                        mock(AnimeEpisodeVideoAnalysisService.class),
+                        mock(LocalAnimeMediaClient.class),
+                        mock(AnimeEpisodeIntelligenceService.class),
+                        null,
+                        null,
+                        mock(MediaProcessingJobService.class)
+                );
+
+        processor.processNext();
+
+        verify(segmentMaterializer).ensureSegments(sourceContent, snapshot);
+        verify(workflowService).advance(
+                7L,
+                AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING,
+                AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING
+        );
+    }
+
+    @Test
+    void videoPreprocessingAdvancesToCaptionCorrection() {
+        AnimeEpisodeWorkflowService workflowService =
+                mock(AnimeEpisodeWorkflowService.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+        AnimeEpisodeVideoAnalysisService videoAnalysisService =
+                mock(AnimeEpisodeVideoAnalysisService.class);
+
+        AnimeEpisodeWorkflow workflow = workflow(
+                AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING,
+                0
+        );
+        SourceContent sourceContent = workflow.getSourceContent();
+        sourceContent.setUrl("local-media:///jjk-episode.mkv");
+
+        when(workflowService.claimNext("anime-episode-workflow-1"))
+                .thenReturn(workflow);
+        when(sourceContentRepository.findById(85L))
+                .thenReturn(Optional.of(sourceContent));
+
+        AnimeEpisodeWorkflowProcessor processor =
+                new AnimeEpisodeWorkflowProcessor(
+                        workflowService,
+                        new AnimeEpisodeWorkflowProperties(
+                                8, 30, 900, 5, 60.0, 6.0, 60
+                        ),
+                        sourceContentRepository,
+                        mock(AnimeDubTranscriptCacheService.class),
+                        mock(AnimeDubTranscriptSegmentMaterializer.class),
+                        mock(AnimeDubTranscriptVerificationService.class),
+                        videoAnalysisService,
+                        mock(LocalAnimeMediaClient.class),
+                        mock(AnimeEpisodeIntelligenceService.class),
+                        null,
+                        null,
+                        mock(MediaProcessingJobService.class)
+                );
+
+        processor.processNext();
+
+        verify(videoAnalysisService).preprocess(sourceContent);
+        verify(workflowService).advance(
+                7L,
+                AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING,
+                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION
+        );
+    }
 
     @Test
     void completesWorkflowAfterAllCandidateMediaJobsComplete() {
