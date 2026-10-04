@@ -160,15 +160,21 @@ repeat the expensive review unless the source fingerprint, transcription config
 or immutable WhisperX transcript changes.
 
 
-## Workflow-stage enforcement — 2026-10-05
+## Caption-correction workflow-stage enforcement — 2026-10-05
 
-Full-episode verification is now an explicit persisted preprocessing stage, not
-only a render-time guard.
+The persisted full-episode verification artifact remains the correctness
+mechanism, but the user-facing workflow stage is now `CAPTION_CORRECTION`.
 
-Order:
-`AUDIO_PREPROCESSING -> TRANSCRIPT_VERIFICATION -> VIDEO_PREPROCESSING ->
+Mandatory preprocessing order:
+
+`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
 EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-The workflow waits with `WAITING_FOR_TRANSCRIPT_VERIFICATION` until a READY
-verification exists. A READY submission records `transcript_verified_at` and
-resumes Stage 1 automatically.
+Audio/WhisperX work finishes first. Video preprocessing finishes second. Only
+then does the workflow enter `WAITING_FOR_CAPTION_CORRECTION` so ChatGPT can
+perform the mandatory whole-episode word-by-word correction using the existing
+transcript-verification context/submission APIs.
+
+A READY verification records `transcript_verified_at` and resumes the workflow
+at Episode Intelligence. Do not block video preprocessing on caption
+correction.
