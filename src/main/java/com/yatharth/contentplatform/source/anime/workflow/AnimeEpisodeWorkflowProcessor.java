@@ -51,7 +51,7 @@ public class AnimeEpisodeWorkflowProcessor {
     private final AnimeMomentHookBatchProductionService batchProductionService;
     private final MediaProcessingJobService mediaProcessingJobService;
 
-    @Scheduled(fixedDelay = 1000)
+    @Scheduled(fixedDelay = 1000, scheduler = "animeWorkflowTaskScheduler")
     public void processNext() {
         AnimeEpisodeWorkflow workflow = workflowService.claimNext(WORKER_ID);
 
