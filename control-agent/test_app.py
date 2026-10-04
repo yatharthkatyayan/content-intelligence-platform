@@ -557,7 +557,7 @@ class ContentControlAgentTest(unittest.TestCase):
             {"httpStatus": 201, "body": {"id": 1}},
         ]
 
-        app.post_platform_notification(
+        app._send_platform_notification(
             {
                 "notificationKind": "TASK",
                 "sourceSystem": "control-agent",
@@ -569,6 +569,55 @@ class ContentControlAgentTest(unittest.TestCase):
 
         self.assertEqual(2, endpoint_request.call_count)
         sleep.assert_called_once_with(1)
+
+    @patch("app.endpoint_request")
+    @patch.object(app.CONTROL_NOTIFICATION_EXECUTOR, "submit")
+    def test_platform_notification_enqueue_is_non_blocking(
+        self,
+        submit,
+        endpoint_request,
+    ):
+        app.post_platform_notification(
+            {
+                "notificationKind": "TASK",
+                "sourceSystem": "control-agent",
+                "taskId": "task-1",
+                "taskType": "gridshare.worker.benchmark-start",
+                "taskStatus": "STARTED",
+            }
+        )
+
+        submit.assert_called_once()
+        endpoint_request.assert_not_called()
+
+    def test_notification_actions_use_dedicated_side_channel(self):
+        self.assertIn(
+            "notification.send",
+            app.NOTIFICATION_SIDE_CHANNEL_ACTIONS,
+        )
+        self.assertIn(
+            "media.notification-test",
+            app.NOTIFICATION_SIDE_CHANNEL_ACTIONS,
+        )
+
+        issue = {
+            "body": json.dumps(
+                {
+                    "version": 1,
+                    "action": "notification.send",
+                    "idempotencyKey": "notify-1",
+                    "args": {
+                        "kind": "INFO",
+                        "title": "Update",
+                        "message": "Ready",
+                    },
+                }
+            )
+        }
+        self.assertEqual(
+            "notification.send",
+            app.control_issue_action(issue),
+        )
 
     def test_notification_send_maps_to_platform_outbox(self):
         call = app.command_to_call(
