@@ -1,0 +1,181 @@
+# Platform Notifications
+
+Updated: 2026-10-04
+
+## Goal
+
+Use one persisted notification pipeline and the same Telegram bot for all
+important Content Platform work, not only creative render jobs.
+
+The user should be able to leave the laptop, receive compact phone updates, and
+return to ChatGPT later with the task/job ID or approval request.
+
+## Notification categories
+
+### Media job lifecycle
+
+Persisted MediaProcessingJob transitions continue to notify:
+
+- QUEUED
+- PROCESSING
+- PAUSED
+- retry -> QUEUED
+- COMPLETED
+- FAILED
+
+Example:
+
+    ✅ Short generated
+    #501 • 82s
+
+### Media-worker task lifecycle
+
+Every current /api/v1/media/... endpoint is instrumented with task lifecycle
+notifications.
+
+This includes:
+
+- local episode inspection;
+- subtitle extraction;
+- WhisperX cache-key checks;
+- WhisperX window transcription/alignment;
+- full-episode WhisperX preprocessing;
+- Gemini/analysis video preparation;
+- analysis proxy generation;
+- visual context;
+- shot analysis;
+- standard assembly;
+- creative rendering;
+- review-artifact discovery;
+- review metadata;
+- review frame sampling;
+- review shot analysis.
+
+Media-worker tasks send compact STARTED and terminal COMPLETED/FAILED events.
+
+COMPLETED/FAILED messages include elapsed wall-clock time.
+
+Example:
+
+    ✅ Analysis proxy complete
+    episode.mkv
+    ⏱ 2m 14s
+
+Progress ticks inside one request remain in logs and are not sent to Telegram.
+This prevents one operation from generating dozens of phone messages.
+
+Media task notification failures must never fail the media operation itself.
+
+## GPU / GridShare task lifecycle
+
+Mutating GridShare control actions are wrapped by the same notification
+pipeline.
+
+Examples include:
+
+- GPU launch;
+- GPU bootstrap/setup;
+- episode upload to GPU;
+- GPU benchmark;
+- artifact fetch;
+- GPU stop.
+
+STARTED and terminal COMPLETED/FAILED notifications are emitted.
+
+Terminal notifications include elapsed time measured by the control agent.
+
+The notification channel is independent from GridShare itself, so provider
+failures do not hide the actual control result.
+
+## ChatGPT attention messages
+
+The control agent exposes:
+
+    notification.send
+
+Supported kinds:
+
+- INFO
+- APPROVAL_REQUIRED
+- ACTION_REQUIRED
+
+This lets ChatGPT proactively use the same Telegram bot when the user needs to
+see or approve something.
+
+Examples:
+
+    🟠 Approval needed
+    Review the Geto/Gojo Short idea
+
+    🔔 Action needed
+    R2 credentials need updating
+
+The Telegram token/chat ID never need to be given back to ChatGPT.
+
+## Persistent outbox
+
+The former media-job-specific outbox has been generalized in-place to the
+platform_notification_events table.
+
+There is still one delivery architecture:
+
+    producer -> PostgreSQL outbox -> dispatcher -> Telegram
+
+Task notifications are idempotent by:
+
+    source_system + task_id + task_status
+
+Delivery still has independent:
+
+- PENDING
+- RETRY
+- DELIVERED
+- FAILED
+
+state and bounded retry.
+
+Notification failure must never roll back the work being reported.
+
+## Rendered Short phone access
+
+When R2 rendered-Short access is enabled, a completed Short is uploaded to the
+private R2 bucket by the independent rendered-artifact sync lifecycle.
+
+When the upload becomes AVAILABLE, the same Telegram bot sends:
+
+    🎬 Short ready
+    #<mediaJobId> • <duration>s
+
+with an inline button:
+
+    ▶️ Watch Short
+
+The button targets a private presigned R2 GET URL.
+
+The default signed URL lifetime is 24 hours so a render that finishes while the
+user is asleep can still be watched from the phone later.
+
+If the link has expired, ChatGPT can request a fresh signed URL by media job ID.
+
+Only finished rendered Shorts use this external bridge. Raw anime episodes and
+analysis proxies remain local.
+
+## Current validation
+
+Deployed SHA:
+    b3f56a23fdc04884fde78e6c7cce23e83b7a5e8d
+
+Deployment gates passed:
+- 24 focused Spring notification/artifact tests;
+- control-agent tests;
+- media-worker review + task-notification tests.
+
+Real runtime checks executed:
+- local-media.inspect against JJK S02E01 completed successfully and exercised
+  the media-worker task callback path;
+- notification.send created approval event #5 through the production outbox.
+
+User confirmation of those new phone messages is still pending.
+
+Rendered-Short R2 watch-button validation is pending R2 credentials/bucket
+setup.
