@@ -20,6 +20,23 @@ This is mandatory preprocessing. It is not a clip-level caption cleanup step.
 5. Java derives timing from authoritative WhisperX word indexes. External
    verification does not invent or shift timestamps.
 
+## Proxy prerequisite for GPU transcription
+
+Before GPU WhisperX work, create/reuse the local analysis proxy.
+
+The proxy must preserve the selected English-dub audio bitstream. Only the video
+is reduced. This ensures WhisperX hears the same compressed audio data as the
+original source while upload size is dominated by the much smaller 480p video.
+
+The GPU transcript may therefore be generated from the proxy, but the imported
+transcript is persisted against the original episode's authoritative
+source/transcription fingerprints. The original episode remains authoritative
+for final rendering.
+
+Do not use the historical 96 kbps AAC proxy configuration for new
+transcription. The current proxy generation baseline is audio-copy
+`v2-audio-copy`.
+
 ## Required process
 
 For every episode before normal editorial planning/rendering:
