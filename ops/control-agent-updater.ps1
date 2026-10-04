@@ -65,11 +65,28 @@ function Invoke-CheckedLogged {
 
     Write-UpdaterLog $Description
 
-    & $FilePath @ArgumentList 2>&1 |
-        Tee-Object -FilePath $logFile -Append
+    $previousErrorActionPreference = $ErrorActionPreference
+    try {
+        # Native tools such as Maven legitimately write JVM warnings to stderr.
+        # Do not let PowerShell's ErrorActionPreference=Stop turn stderr text
+        # into a false deployment failure. The native exit code is authoritative.
+        $ErrorActionPreference = "Continue"
 
-    if ($LASTEXITCODE -ne 0) {
-        throw "$FilePath failed with exit code $LASTEXITCODE"
+        $output = @(& $FilePath @ArgumentList 2>&1)
+        $exitCode = $LASTEXITCODE
+
+        foreach ($line in $output) {
+            $text = [string]$line
+            Write-Host $text
+            Add-Content -LiteralPath $logFile -Value $text -Encoding UTF8
+        }
+    }
+    finally {
+        $ErrorActionPreference = $previousErrorActionPreference
+    }
+
+    if ($exitCode -ne 0) {
+        throw "$FilePath failed with exit code $exitCode"
     }
 }
 
