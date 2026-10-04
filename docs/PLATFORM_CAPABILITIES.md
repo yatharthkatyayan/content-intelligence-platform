@@ -405,19 +405,22 @@ Only ask the user for an operation when the required capability genuinely is
 not available or requires explicit user permission.
 
 
-### GridShare SSH key handling on Windows hosts
+### GridShare SSH automation key
 
-The host SSH directory is mounted read-only into the control-agent container.
-Windows bind mounts can appear as mode `0777` inside Linux, which OpenSSH
-rejects for private keys.
+GridShare does not use the user's personal SSH key.
 
-The control agent therefore copies the configured private key into its own
-persistent state directory and forces mode `0600` before every SSH/SCP
-operation. GridShare launches also derive the SSH public key from that exact
-runtime private key with `ssh-keygen -y`, so provisioning and subsequent
-SSH/SCP always use a matching key pair even when Windows does not expose a
-sibling `.pub` file.
+The control agent maintains a dedicated ED25519 automation keypair under its
+private persistent state directory:
 
-Future chats should use the normal GridShare control actions; do not ask the
-user to manually chmod the Windows-mounted key or manually create/copy a public
-key.
+- generated automatically with no passphrase;
+- private key mode forced to `0600`;
+- public key supplied on every GridShare instance launch;
+- matching private key used for all SSH/SCP operations;
+- never committed to Git;
+- independent from Windows-mounted personal SSH keys.
+
+This avoids Windows bind-mount permission issues and avoids requiring a user's
+personal SSH-key passphrase for unattended GPU work.
+
+Future chats should use the normal GridShare control actions and should not ask
+the user for an SSH passphrase or manually generated GridShare key.
