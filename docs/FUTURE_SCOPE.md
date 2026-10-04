@@ -10,6 +10,11 @@ when they are identified. New chats/agents must read this file before planning
 substantial work so they know what is already intended and do not lose or
 silently reinvent future plans.
 
+This file is also a mandatory end-of-work checkpoint. Before substantive work
+is declared complete, future scope must be reconciled here whenever the session
+accepted, changed, activated, deferred, completed or rejected meaningful future
+work.
+
 ## Status meanings
 
 - PLANNED — accepted future scope, not yet active
