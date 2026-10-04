@@ -221,9 +221,10 @@ ChatGPT should check `control-agent.listener-status` before requesting a deploy.
 If the listener is stopped, ask the user to start it rather than assuming host
 update access.
 
-When the work session is finished, ChatGPT should send
-`control-agent.listener-stop` so the PowerShell listener exits cleanly. The
-user may also stop it with Ctrl+C.
+The listener is user-managed. ChatGPT must not stop it automatically merely
+because one task or response is finished; the user may keep it running across
+the active work session. Send `control-agent.listener-stop` only when the user
+explicitly asks for the listener to be stopped.
 
 A one-shot alternative is available at:
 
