@@ -145,19 +145,18 @@ def main() -> int:
             "stderr": nvenc.stderr[-2000:],
         }
         if nvenc.returncode != 0:
-            payload["status"] = "FAILED"
-            payload["error"] = "FFmpeg h264_nvenc smoke encode failed"
-            print(json.dumps(payload, indent=2))
-            return 5
+            payload["h264Nvenc"]["requiredForPreprocessing"] = False
+            payload["h264Nvenc"]["warning"] = (
+                "NVENC is unavailable; WhisperX preprocessing and "
+                "analysis-proxy generation can continue with CUDA + libx264"
+            )
     except Exception as exception:
-        payload["status"] = "FAILED"
-        payload["errorType"] = type(exception).__name__
-        payload["error"] = (
-            "FFmpeg h264_nvenc smoke encode failed: "
-            + str(exception)
-        )
-        print(json.dumps(payload, indent=2))
-        return 5
+        payload["h264Nvenc"] = {
+            "status": "UNAVAILABLE",
+            "requiredForPreprocessing": False,
+            "errorType": type(exception).__name__,
+            "error": str(exception),
+        }
 
     payload["status"] = "OK"
     payload["elapsedSeconds"] = round(
