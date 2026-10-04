@@ -77,9 +77,16 @@ Completion/failure/queue/processing messages are intentionally compact rather
 than diagnostic dumps. ChatGPT can inspect the referenced job ID when more
 detail is needed.
 
-After media-job notification validation, extend the same outbox/provider model
-to other long-running workflow types as priorities require. Do not create a
-second notification architecture.
+Platform-wide expansion validated in code/deployment on 2026-10-04:
+- the same outbox now supports generic media-worker tasks;
+- every current media-worker endpoint is instrumented;
+- terminal task messages include elapsed time;
+- mutating GridShare/GPU actions use the same notification channel;
+- ChatGPT can send INFO / APPROVAL_REQUIRED / ACTION_REQUIRED through
+  `notification.send`;
+- rendered R2 artifacts can attach a `Watch Short` action button.
+
+Do not create a second notification architecture.
 
 ## Unified renderer queue
 
