@@ -538,10 +538,14 @@ ChatGPT-facing controls:
 - `youtube.analytics.video`
 - `youtube.analytics.retention`
 - `youtube.analytics.traffic-sources`
+- `youtube.analytics.reach`
 
 The next user-side prerequisite is a one-time Google re-authorization after
 the YouTube Analytics API is enabled. Scheduled sync remains disabled until the
 first real backfill is validated.
 
-YouTube Reporting API reach/impression/CTR ingestion and eventual restoration
-of publication writes are tracked in `docs/FUTURE_SCOPE.md`.
+YouTube Reporting API reach/impression/CTR ingestion is now implemented in
+code around `channel_reach_basic_a1`, but still awaits real Google API
+enablement/read-only OAuth validation and the first generated report. Eventual
+restoration of publication writes remains deferred in
+`docs/FUTURE_SCOPE.md`.
