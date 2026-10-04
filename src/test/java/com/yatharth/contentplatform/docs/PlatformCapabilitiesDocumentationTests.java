@@ -15,10 +15,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 class PlatformCapabilitiesDocumentationTests {
 
     private static final Pattern CONTROL_ACTION = Pattern.compile(
-            "action\\s*==\\s*\\"([^\\"]+)\\""
+            "action\\s*==\\s*\"([^\"]+)\""
     );
     private static final Pattern MEDIA_ROUTE = Pattern.compile(
-            "@app\\.(get|post|put|delete|patch)\\(\\s*[\\\"']([^\\\"']+)[\\\"']"
+            "@app\\.(get|post|put|delete|patch)\\(\\s*[\"']([^\"']+)[\"']"
     );
 
     @Test
