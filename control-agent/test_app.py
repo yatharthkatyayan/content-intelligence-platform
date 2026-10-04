@@ -122,6 +122,44 @@ class ContentControlAgentTest(unittest.TestCase):
             self.assertIn("instance-one", first.name)
             self.assertIn("instance-two", second.name)
 
+    def test_gridshare_ssh_and_scp_share_instance_known_hosts(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            state_db = root / "state" / "control-agent.db"
+            key_path = root / "gridshare-key"
+
+            with (
+                patch.object(app, "STATE_DB", state_db),
+                patch.object(
+                    app,
+                    "prepared_ssh_key_path",
+                    return_value=key_path,
+                ),
+                patch.object(
+                    app,
+                    "gridshare_ssh_target",
+                    return_value=("relay.example", 2222, "root"),
+                ),
+            ):
+                ssh_args, ssh_target = app.ssh_base_args(
+                    {"id": "instance-one"}
+                )
+                scp_args, scp_target = app.scp_base_args(
+                    {"id": "instance-one"}
+                )
+
+            expected = (
+                root
+                / "state"
+                / "gridshare_known_hosts_instance-one"
+            ).resolve()
+            expected_option = f"UserKnownHostsFile={expected}"
+
+            self.assertIn(expected_option, ssh_args)
+            self.assertIn(expected_option, scp_args)
+            self.assertEqual("root@relay.example", ssh_target)
+            self.assertEqual("root@relay.example", scp_target)
+
     def test_parse_raw_json_command(self):
         parsed = app.parse_command(
             json.dumps(
