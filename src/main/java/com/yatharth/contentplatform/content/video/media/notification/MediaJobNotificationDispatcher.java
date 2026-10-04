@@ -22,7 +22,8 @@ public class MediaJobNotificationDispatcher {
     private final List<MediaJobNotificationSender> senders;
 
     @Scheduled(
-            fixedDelayString = "$" + "{content.media.notifications.poll-ms:2000}"
+            fixedRateString = "$" + "{content.media.notifications.poll-ms:2000}",
+            scheduler = "notificationTaskScheduler"
     )
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void dispatchNext() {
