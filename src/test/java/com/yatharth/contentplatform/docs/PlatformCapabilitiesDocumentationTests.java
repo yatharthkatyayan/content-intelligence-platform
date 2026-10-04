@@ -113,6 +113,34 @@ class PlatformCapabilitiesDocumentationTests {
                 .contains("mandatory end-of-work checkpoint");
     }
 
+
+    @Test
+    void creativeSessionsRequireDurableIdeaBacklog() throws IOException {
+        Path root = repositoryRoot();
+
+        String agents = Files.readString(root.resolve("AGENTS.md"));
+        String continuity = Files.readString(
+                root.resolve("docs/PROJECT_CONTINUITY.md")
+        );
+        String workflow = Files.readString(
+                root.resolve("docs/ANIME_SHORT_CREATIVE_WORKFLOW.md")
+        );
+        String backlog = Files.readString(
+                root.resolve("docs/SHORT_IDEA_BACKLOG.md")
+        );
+
+        assertThat(agents)
+                .contains("docs/SHORT_IDEA_BACKLOG.md");
+        assertThat(continuity)
+                .contains("docs/SHORT_IDEA_BACKLOG.md");
+        assertThat(workflow)
+                .contains("docs/SHORT_IDEA_BACKLOG.md");
+        assertThat(backlog)
+                .contains("Mandatory process")
+                .contains("Status:")
+                .contains("YouTube-performance hypothesis:");
+    }
+
     private Set<String> matches(
             Pattern pattern,
             String value,
