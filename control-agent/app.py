@@ -102,6 +102,7 @@ TITLE_PREFIX = "[CONTROL]"
 
 MUTATING_ACTIONS = {
     "control-agent.update",
+    "media.notification-test",
     "control-agent.listener-stop",
     "episode.ingest",
     "episode.preprocess",
@@ -2379,6 +2380,21 @@ def command_to_call(
                 "/api/v1/admin/anime/media-jobs/"
                 f"{media_job_id}"
             ),
+        )
+
+    if action == "media.notification-test":
+        media_job_id = required_int(
+            args,
+            "mediaJobId",
+        )
+        return HttpCall(
+            "POST",
+            (
+                f"{SPRING_BASE_URL}"
+                "/api/v1/admin/anime/media-jobs/"
+                f"{media_job_id}/notifications/test"
+            ),
+            {},
         )
 
     if action == "media.render":
