@@ -6,11 +6,12 @@ rendering content:
 1. `docs/PROJECT_CONTEXT.md`
 2. `docs/PLATFORM_CAPABILITIES.md`
 3. `docs/PROJECT_CONTINUITY.md`
-4. `docs/FUTURE_SCOPE.md`
-5. `docs/SHORT_IDEA_BACKLOG.md`
-6. `docs/CURRENT_ANIME_SHORTS_STATE.md`
-7. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
-8. `docs/ENGAGEMENT_BAIT_BASELINE.md`
+4. `docs/FUTURE_CHAT_HANDOFF.md`
+5. `docs/FUTURE_SCOPE.md`
+6. `docs/SHORT_IDEA_BACKLOG.md`
+7. `docs/CURRENT_ANIME_SHORTS_STATE.md`
+8. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
+9. `docs/ENGAGEMENT_BAIT_BASELINE.md`
 
 Treat `docs/PROJECT_CONTEXT.md` as the new-chat handoff entry point,
 `docs/PLATFORM_CAPABILITIES.md` as the canonical operational/tool index, and
@@ -20,6 +21,37 @@ truth when older notes conflict with them.
 Before asking the user to perform a manual operational step, check
 `docs/PLATFORM_CAPABILITIES.md` for an existing platform/control capability.
 
+
+## Mandatory per-turn repository durability
+
+This rule applies after **every meaningful Content Platform user/assistant
+exchange**, not only when a task, chat or work session is ending.
+
+Before sending the final response for a project turn, perform a durability
+check. If the turn created, discovered, changed, validated, rejected or
+reprioritized information that would be useful in a future chat, update the
+appropriate canonical repository document **in that same turn before replying**.
+
+Examples include:
+- new source/file locations or reliable discovery methods;
+- episode/source/workflow/media-job IDs or durable status changes;
+- newly available episodes or artifacts;
+- preprocessing/cache state;
+- implementation decisions and validation results;
+- important bugs, failures and lessons;
+- user preferences or accepted process rules;
+- creative ideas, rankings, evidence requirements or source needs;
+- operational capabilities and commands;
+- blockers, next steps or changed priorities.
+
+Do not defer these updates until the end of the chat. Documentation is part of
+completing the turn.
+
+If the turn contains no new reusable project information, no documentation
+commit is required, but the durability check is still mandatory.
+
+Follow `docs/FUTURE_CHAT_HANDOFF.md` for routing information to the correct
+canonical document. Never persist secrets, credentials or unverified guesses.
 
 ## GitHub source-of-truth rule
 
