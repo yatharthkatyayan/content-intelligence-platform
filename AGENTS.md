@@ -15,6 +15,16 @@ Treat `docs/PROJECT_CONTEXT.md` as the new-chat handoff entry point and
 truth when older notes conflict with them.
 
 
+## GitHub source-of-truth rule
+
+The connected GitHub repository and the active project branch are the source of
+truth for Content Platform code.
+
+- inspect the current GitHub branch before making code assumptions;
+- make code/documentation changes directly in the repository;
+- do not use ZIP-file handoffs for normal development work;
+- only create/use a ZIP handoff if the user explicitly asks for one.
+
 ## New-chat execution rule
 
 After reading the canonical project context and relevant code, but before
