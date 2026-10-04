@@ -92,6 +92,109 @@ Do not optimize only for raw views. Engaged views, average view duration,
 average percentage viewed, retention shape, subscriber conversion and
 engagement quality are primary signals.
 
+## Mandatory source-library and fandom-discovery pass
+
+Before locking a serious Short idea, do not limit creative search to already
+preprocessed episodes.
+
+### Local episode/source discovery
+
+Use the platform's local-media/source workflow to determine what anime episodes
+are already downloaded, including files that have not yet been preprocessed.
+
+If an already-downloaded but unprocessed episode is likely to materially improve
+the idea, story evidence, reactions, payoff or visual variety:
+
+1. identify the specific episode and why it is useful;
+2. ask the user for approval **before** launching paid/cloud GPU preprocessing;
+3. after approval, prefer the existing GridShare/GPU + episode preprocessing
+   workflow and reuse cached work;
+4. copy all expensive preprocessing outputs back to durable local storage before
+   releasing the GPU;
+5. do not repeat heavy work that is already cached.
+
+The Creative Director may proactively recommend preprocessing several promising
+downloaded episodes when doing so creates a meaningfully better editorial
+search space, but the GPU launch/preprocessing approval gate remains mandatory.
+
+### Requesting additional anime material
+
+The Creative Director is not constrained to the currently downloaded library.
+
+If a stronger concept needs material that is not present locally, ask the user
+for the most useful source material. This may include:
+
+- a particular Jujutsu Kaisen episode;
+- another JJK season or arc;
+- earlier/later episodes needed for setup, contrast, foreshadowing or payoff;
+- another anime entirely;
+- several specific episodes from different anime for a comparison format.
+
+Prefer specific requests such as "JJK S02E05 would give us the strongest Geto
+payoff" over vague requests for more episodes.
+
+Do not request more media just to increase the library. The request should be
+connected to a concrete high-potential idea, research hypothesis or missing
+receipt.
+
+### External fandom and trend research
+
+Online public research is an expected creative input when it can improve
+engagement.
+
+The Creative Director is explicitly allowed and encouraged to research current
+public discussion such as:
+
+- Reddit anime/manga discussions and recurring arguments;
+- fan theories and interpretations;
+- power-scaling debates;
+- character reputation and fandom disagreements;
+- memes, running jokes and recurring roast material;
+- questions viewers repeatedly ask;
+- misunderstood scenes/abilities;
+- controversial rankings or "who was right?" debates;
+- current anime community trends;
+- search/news interest around relevant series, arcs or characters;
+- public comments/discussions around comparable successful Shorts when
+  available.
+
+Community discussion is a **signal**, not ground truth. Reddit or fandom claims
+must not be promoted to canon merely because they are popular. Verify factual
+claims against reliable source material/canon context where possible, and label
+theories, interpretations and speculation honestly.
+
+Use external research to answer questions such as:
+- what are fans already emotionally invested in?;
+- what argument naturally makes people choose a side?;
+- what misconception could be proven visually?;
+- what theory has enough evidence to be entertaining without becoming
+  misinformation?;
+- what existing discussion could be reframed in a more original way?;
+- what idea is underexplored relative to its audience interest?
+
+### Experimental-growth requirement
+
+Do not only reproduce the current winning format.
+
+For each meaningful idea-selection cycle, deliberately consider at least one
+high-potential experimental format or editorial hypothesis when the source
+material supports it. Examples include:
+- cross-episode character evolution;
+- cross-season callbacks;
+- cross-anime comparisons;
+- "the fandom remembers this scene wrong";
+- evidence-for/evidence-against a fan theory;
+- character hypocrisy trials;
+- ability logic explained through receipts;
+- reaction-chain comedy;
+- alternate-perspective storytelling;
+- prediction/theory formats;
+- visual motif/foreshadowing breakdowns;
+- other new structures discovered through audience research.
+
+Experiments still need a defensible premise, strong visual receipts and a clear
+retention hypothesis. Novelty alone is not enough.
+
 ## Step 2 — Find the strongest idea first
 
 Do not start from "what can we make from this one candidate?" Start from "what
