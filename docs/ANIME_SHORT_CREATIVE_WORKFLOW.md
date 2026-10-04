@@ -98,32 +98,58 @@ During discovery:
 Before leaving discovery or declaring the creative session complete, reconcile
 the backlog statuses.
 
-## Mandatory performance-feedback gate before idea selection
+## Mandatory performance-feedback gate for every idea-discovery cycle
 
-If the channel has published Shorts, review current YouTube performance before
-locking the next serious idea.
+Every serious idea-discovery, expansion or ranking cycle must begin from the
+latest available real YouTube performance evidence. This is not only a final
+selection check; it is an input to generating the ideas themselves.
+
+Do this even when the current trigger is:
+- a newly available episode;
+- fandom/trend research;
+- a cross-episode/cross-season search;
+- a cross-anime comparison pass;
+- an experimental-format search;
+- a source/preprocessing opportunity.
 
 Minimum review:
 - confirm `youtube.analytics.status` is enabled;
-- refresh recent metrics when needed with `youtube.analytics.sync`;
+- use the freshest persisted analytics and run `youtube.analytics.sync` when
+  the stored data is stale enough that a refresh can materially change the
+  decision;
 - inspect `youtube.analytics.channel` and `youtube.analytics.videos`;
-- inspect retention/traffic sources for the strongest and weakest comparable
-  Shorts;
-- distinguish near-real-time public statistics from delayed deep Analytics
-  rows, especially for newly published Shorts;
-- use the evidence to form creative hypotheses, but do not overfit a tiny
-  sample.
+- compare the strongest and weakest relevant published Shorts;
+- inspect engaged views, average view duration, average percentage viewed,
+  likes, comments, shares and subscriber conversion;
+- inspect retention curves and traffic sources for comparable Shorts;
+- inspect reach/impressions/CTR when the Reporting data is available;
+- distinguish near-real-time Data API statistics from delayed deep Analytics,
+  especially for newly published Shorts;
+- avoid overfitting when the channel sample is still small.
 
-Translate performance into editorial decisions such as:
-- hook structure and first-15-second pacing;
-- how quickly the first receipt/payoff arrives;
-- idea specificity versus generic recap/setup;
-- narration density and source-audio balance;
-- runtime earned by the story;
-- comment prompt and subscriber-conversion opportunities.
+Translate the evidence into explicit discovery hypotheses. Examples:
+- what kind of hook/receipt should appear in the first 1-3 seconds;
+- which premise types appear to retain viewers versus lose them;
+- whether runtime should be earned by more story or reduced;
+- how much narration versus original source audio is working;
+- whether explanation, roast, trial, contradiction, theory or another format is
+  converting better;
+- what is producing likes but not comments;
+- what appears to convert subscribers;
+- which new experiment is most likely to improve a weak metric.
 
-Do not optimize only for raw views. Engaged views, average view duration,
-average percentage viewed, retention shape, subscriber conversion and
+Idea generation must then try to improve on those observed weaknesses while
+preserving what is working. Do not simply repeat the current best-performing
+format; use the data to generate both refinements and deliberate experiments.
+
+When the performance review changes a creative hypothesis, ranking, or next
+experiment, persist that learning in the appropriate repository document in the
+same conversation turn. At minimum, update the relevant idea entries/ranking in
+`docs/SHORT_IDEA_BACKLOG.md`; update the current creative/performance baseline
+when the learning is broader than one idea.
+
+Do not optimize only for raw views. Engaged views, retention shape, average view
+duration, average percentage viewed, subscriber conversion and meaningful
 engagement quality are primary signals.
 
 ## Non-blocking preprocessing rule
