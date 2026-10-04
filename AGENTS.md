@@ -88,25 +88,24 @@ and existing platform functionality.
 
 
 
-## Future-scope rule
+## Mandatory future-scope checkpoint
 
-`docs/FUTURE_SCOPE.md` is a mandatory project ledger, not an optional backlog.
+`docs/FUTURE_SCOPE.md` is a required project-control document.
 
-At the start of every substantial Content Platform chat, read it before
-planning work.
+Every Content Platform chat/session must:
 
-At the end of every meaningful work session, explicitly review whether:
-- a new future idea was accepted;
-- an existing future item changed priority/status;
-- active work completed or superseded a future item;
-- a current decision implies deferred follow-up work.
+1. read `docs/FUTURE_SCOPE.md` during startup before substantive planning;
+2. check it before implementing something that may already be planned/deferred;
+3. update it in the same work session whenever the user accepts, changes,
+   defers, activates, completes or rejects meaningful future scope;
+4. review it again before declaring substantive work complete and reconcile
+   statuses/next steps with what actually changed.
 
-If any answer is yes, update `docs/FUTURE_SCOPE.md` in the same session before
-declaring the task complete.
+Do not leave accepted future work, deferred decisions, experiments or quality
+gates only in chat history.
 
-All accepted future ideas must be written there (or in a linked focused
-document) during the same work session. Do not leave future scope only in chat
-history.
+A task is not complete if it materially changes future scope and
+`docs/FUTURE_SCOPE.md` was not reconciled.
 
 ## Mandatory project continuity
 
