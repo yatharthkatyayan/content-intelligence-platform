@@ -321,6 +321,29 @@ public class AnimeEpisodeWorkflowService {
         );
     }
 
+    @Transactional
+    public int recoverInterruptedProcessing() {
+        List<AnimeEpisodeWorkflow> interrupted = workflowRepository
+                .findAllByStatus(AnimeEpisodeWorkflowStatus.PROCESSING);
+
+        for (AnimeEpisodeWorkflow workflow : interrupted) {
+            workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
+            workflow.setWorkerId(null);
+            workflow.setNextAttemptAt(null);
+            workflow.setCompletedAt(null);
+            workflow.setErrorMessage(
+                    "Recovered interrupted workflow after application restart"
+            );
+        }
+
+        if (!interrupted.isEmpty()) {
+            workflowRepository.saveAll(interrupted);
+            workflowRepository.flush();
+        }
+
+        return interrupted.size();
+    }
+
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public AnimeEpisodeWorkflow claimNext(String workerId) {
         AnimeEpisodeWorkflow workflow = workflowRepository
