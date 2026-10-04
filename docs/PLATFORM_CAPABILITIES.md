@@ -171,6 +171,15 @@ Mutating / lifecycle:
 Cloud GPU scratch storage is disposable. Important preprocessing outputs must be
 copied back to durable local storage before a GPU is released.
 
+For anime creative discovery:
+- use `local-media.search` to discover downloaded episodes before assuming a
+  source is unavailable;
+- downloaded-but-unprocessed episodes may be sent through the existing
+  GridShare/episode preprocessing workflow;
+- paid/cloud GPU preprocessing requires explicit user approval before launch;
+- future chats may ask the user for a specific missing episode/season/anime when
+  a concrete editorial hypothesis needs it.
+
 ### YouTube analytics / feedback loop
 
 Current OAuth mode is intentionally read-only:
@@ -238,8 +247,13 @@ return `WAITING_FOR_REPORT`; YouTube says the first generated report can take
 up to about 24 hours, while historical reports for roughly the prior 30 days
 are generated after a new job is scheduled.
 
-Automatic refresh is disabled until the channel is re-authorized with the new
-read-only scopes and YouTube Analytics API access is confirmed.
+Automatic read-only refresh is live and runtime-validated:
+- enabled: true;
+- cadence: 30 minutes;
+- rolling refresh lookback: 14 days.
+
+The first reach/CTR Reporting job exists and will be ingested automatically
+when YouTube generates downloadable reports.
 
 ### YouTube publication
 
