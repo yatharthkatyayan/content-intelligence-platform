@@ -403,3 +403,15 @@ Examples:
 
 Only ask the user for an operation when the required capability genuinely is
 not available or requires explicit user permission.
+
+
+### GridShare SSH key handling on Windows hosts
+
+The host SSH directory is mounted read-only into the control-agent container.
+Windows bind mounts can appear as mode `0777` inside Linux, which OpenSSH
+rejects for private keys.
+
+The control agent therefore copies the configured private key into its own
+persistent state directory and forces mode `0600` before every SSH/SCP
+operation. Future chats should use the normal GridShare control actions; do not
+ask the user to manually chmod the Windows-mounted key.
