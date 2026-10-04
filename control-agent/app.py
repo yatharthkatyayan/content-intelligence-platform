@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import shlex
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -75,6 +76,12 @@ CLOUD_ARTIFACT_ROOT = Path(
         "/app/cloud-artifacts",
     )
 ).resolve()
+ANALYSIS_PROXY_ROOT = Path(
+    os.getenv(
+        "CONTENT_CONTROL_ANALYSIS_PROXY_ROOT",
+        "/app/analysis-proxy",
+    )
+).resolve()
 SSH_KEY_PATH = Path(
     os.getenv(
         "CONTENT_CONTROL_SSH_KEY_PATH",
@@ -127,6 +134,7 @@ MUTATING_ACTIONS = {
     "gridshare.launch-best-gpu",
     "gridshare.instance.stop",
     "gridshare.worker.fetch-artifacts",
+    "gridshare.worker.import-artifacts",
     "gridshare.worker.benchmark",
     "gridshare.worker.upload-episode",
     "gridshare.worker.bootstrap",
@@ -1018,6 +1026,165 @@ def execute_gridshare_action(
                     remote_relative_path
                 ),
                 "result": benchmark_result,
+            },
+        }
+
+    if action == "gridshare.worker.import-artifacts":
+        artifact_key = required_text(args, "artifactKey")
+        source_content_id = required_int(args, "sourceContentId")
+        source_relative_path = required_text(args, "sourceRelativePath")
+        remote_relative_path = required_text(args, "remoteRelativePath")
+
+        artifact_root = (CLOUD_ARTIFACT_ROOT / artifact_key).resolve()
+        try:
+            artifact_root.relative_to(CLOUD_ARTIFACT_ROOT)
+        except ValueError as exception:
+            raise ValueError(
+                "Artifact path escapes cloud artifact root"
+            ) from exception
+        if not artifact_root.is_dir():
+            raise FileNotFoundError(
+                f"Fetched artifact bundle does not exist: {artifact_key}"
+            )
+
+        summaries = []
+        for summary_path in artifact_root.rglob("*-summary.json"):
+            try:
+                parsed = json.loads(
+                    summary_path.read_text(encoding="utf-8")
+                )
+            except Exception:
+                continue
+            if str(parsed.get("episode") or "") == remote_relative_path:
+                summaries.append((summary_path, parsed))
+
+        if not summaries:
+            raise RuntimeError(
+                "No benchmark summary matched the requested remote episode"
+            )
+        summaries.sort(
+            key=lambda item: item[0].stat().st_mtime_ns,
+            reverse=True,
+        )
+        summary_path, summary = summaries[0]
+
+        whisper_stage = (
+            (summary.get("stages") or {}).get("whisperx") or {}
+        )
+        transcript_remote = str(
+            whisper_stage.get("transcriptFile") or ""
+        ).strip()
+        if not transcript_remote:
+            raise RuntimeError(
+                "Benchmark summary omitted transcriptFile"
+            )
+        transcript_name = Path(transcript_remote).name
+        transcript_matches = list(
+            artifact_root.rglob(transcript_name)
+        )
+        if not transcript_matches:
+            raise RuntimeError(
+                "Fetched transcript artifact was not found"
+            )
+        transcript = json.loads(
+            transcript_matches[0].read_text(encoding="utf-8")
+        )
+
+        inspection_result = endpoint_request(
+            HttpCall(
+                "POST",
+                (
+                    f"{MEDIA_WORKER_BASE_URL}"
+                    "/api/v1/media/local-episode/inspect"
+                ),
+                {"relativePath": source_relative_path},
+            )
+        )
+        inspection = inspection_result.get("body") or {}
+        authoritative_source_fingerprint = str(
+            inspection.get("sourceFingerprint") or ""
+        ).strip()
+        if not authoritative_source_fingerprint:
+            raise RuntimeError(
+                "Local source inspection omitted sourceFingerprint"
+            )
+
+        transcript["sourceFingerprint"] = (
+            authoritative_source_fingerprint
+        )
+        transcript["windowStartTimeSeconds"] = None
+        transcript["windowEndTimeSeconds"] = None
+
+        imported = endpoint_request(
+            HttpCall(
+                "POST",
+                (
+                    f"{SPRING_BASE_URL}"
+                    f"/api/v1/anime-source-content/{source_content_id}"
+                    "/dub-transcript/import"
+                ),
+                transcript,
+            )
+        )
+
+        proxy_stage = (
+            (summary.get("stages") or {}).get("analysisProxy") or {}
+        )
+        proxy_body = proxy_stage.get("body") or {}
+        proxy_name = str(
+            proxy_body.get("proxyFileName") or ""
+        ).strip()
+        proxy_config_fingerprint = str(
+            proxy_body.get("proxyConfigFingerprint") or ""
+        ).strip()
+        if not proxy_name or not proxy_config_fingerprint:
+            raise RuntimeError(
+                "Benchmark summary omitted analysis proxy identity"
+            )
+
+        proxy_matches = list(artifact_root.rglob(proxy_name))
+        if not proxy_matches:
+            raise RuntimeError(
+                "Fetched analysis proxy artifact was not found"
+            )
+        source_proxy = proxy_matches[0]
+        if not source_proxy.is_file() or source_proxy.stat().st_size <= 0:
+            raise RuntimeError(
+                "Fetched analysis proxy artifact is invalid"
+            )
+
+        promoted_name = (
+            "anime-analysis-"
+            + authoritative_source_fingerprint[:16]
+            + "-"
+            + proxy_config_fingerprint[:10]
+            + ".mp4"
+        )
+        ANALYSIS_PROXY_ROOT.mkdir(parents=True, exist_ok=True)
+        promoted_path = (ANALYSIS_PROXY_ROOT / promoted_name).resolve()
+        try:
+            promoted_path.relative_to(ANALYSIS_PROXY_ROOT)
+        except ValueError as exception:
+            raise RuntimeError(
+                "Promoted analysis proxy escapes approved root"
+            ) from exception
+
+        temporary_path = promoted_path.with_suffix(".tmp.mp4")
+        shutil.copy2(source_proxy, temporary_path)
+        temporary_path.replace(promoted_path)
+
+        return {
+            "httpStatus": 200,
+            "body": {
+                "status": "IMPORTED_TO_LOCAL_PIPELINE",
+                "artifactKey": artifact_key,
+                "sourceContentId": source_content_id,
+                "sourceRelativePath": source_relative_path,
+                "sourceFingerprint": authoritative_source_fingerprint,
+                "summaryPath": str(summary_path),
+                "transcriptImport": imported.get("body"),
+                "promotedProxyFileName": promoted_name,
+                "promotedProxySizeBytes": promoted_path.stat().st_size,
             },
         }
 
