@@ -264,3 +264,17 @@ Queued behind #468:
 Once #468 releases the agent, read those results, stop the old GPU path, deploy
 the branch, then restart preprocessing using local audio-copy proxy -> GPU
 WhisperX -> full-episode verification.
+
+
+## GPU auto-finalization validated — 2026-10-05
+
+CI validation succeeded in workflow run 37236098202, with the separate
+control-agent test run 37236098180 also successful.
+
+Future chats should treat automatic paid-GPU cleanup as implemented in the repo:
+remote benchmark success -> local verified artifact fetch -> automatic GPU stop
+-> local import -> terminal notification.
+
+Do not assume the currently running containers have this behavior until the
+legacy blocking GPU upload (#468) releases the control agent and the updated
+branch is deployed.
