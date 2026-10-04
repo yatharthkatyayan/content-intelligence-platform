@@ -595,6 +595,28 @@ def prepared_ssh_key_path() -> Path:
     return runtime_key
 
 
+def derived_ssh_public_key() -> str:
+    key_path = prepared_ssh_key_path()
+    result = run_local_command(
+        [
+            "ssh-keygen",
+            "-y",
+            "-f",
+            str(key_path),
+        ]
+    )
+    public_key = str(
+        result.get("stdout") or ""
+    ).strip()
+    if not public_key.startswith(
+        ("ssh-ed25519 ", "ssh-rsa ")
+    ):
+        raise RuntimeError(
+            "Unable to derive a supported SSH public key from the configured private key"
+        )
+    return public_key
+
+
 def ssh_base_args(
     instance_body: dict[str, Any],
 ) -> tuple[list[str], str]:
@@ -1858,27 +1880,18 @@ def execute_gridshare_action(
 
         ssh_public_key = args.get("sshPublicKey")
         if ssh_public_key is None:
-            public_key_path = Path(
-                str(SSH_KEY_PATH) + ".pub"
-            )
-            if public_key_path.is_file():
-                ssh_public_key = (
-                    public_key_path.read_text(
-                        encoding="utf-8"
-                    ).strip()
-                )
+            ssh_public_key = derived_ssh_public_key()
 
-        if ssh_public_key is not None:
-            ssh_public_key = str(
-                ssh_public_key
-            ).strip()
-            if not ssh_public_key.startswith(
-                ("ssh-ed25519 ", "ssh-rsa ")
-            ):
-                raise ValueError(
-                    "sshPublicKey must be an SSH public key"
-                )
-            payload["ssh_pubkey"] = ssh_public_key
+        ssh_public_key = str(
+            ssh_public_key
+        ).strip()
+        if not ssh_public_key.startswith(
+            ("ssh-ed25519 ", "ssh-rsa ")
+        ):
+            raise ValueError(
+                "sshPublicKey must be an SSH public key"
+            )
+        payload["ssh_pubkey"] = ssh_public_key
 
         launch_result = gridshare_request(
             "POST",
