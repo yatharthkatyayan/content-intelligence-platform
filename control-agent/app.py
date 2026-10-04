@@ -118,6 +118,7 @@ MUTATING_ACTIONS = {
     "control-agent.listener-stop",
     "episode.ingest",
     "episode.preprocess",
+    "episode.transcript-verification.submit",
     "episode.analysis-proxy",
     "episode.intelligence.submit",
     "episode.creative",
@@ -277,22 +278,36 @@ def endpoint_request(call: HttpCall) -> Any:
 def post_platform_notification(
     payload: dict[str, Any],
 ) -> None:
-    try:
-        endpoint_request(
-            HttpCall(
-                "POST",
-                (
-                    f"{SPRING_BASE_URL}"
-                    "/api/v1/notifications/events"
-                ),
-                payload,
+    # Notification delivery must not depend on the media worker being idle.
+    # The callback goes directly to the Spring notification outbox. Retry short
+    # transient API/container hiccups instead of silently losing a GPU event.
+    max_attempts = 4
+    for attempt in range(1, max_attempts + 1):
+        try:
+            endpoint_request(
+                HttpCall(
+                    "POST",
+                    (
+                        f"{SPRING_BASE_URL}"
+                        "/api/v1/notifications/events"
+                    ),
+                    payload,
+                )
             )
-        )
-    except Exception as exception:
-        log(
-            "notification callback failed: "
-            f"{type(exception).__name__}: {exception}"
-        )
+            return
+        except Exception as exception:
+            if attempt >= max_attempts:
+                log(
+                    "notification callback failed after retries: "
+                    f"{type(exception).__name__}: {exception}"
+                )
+                return
+            log(
+                "notification callback attempt failed; retrying. "
+                f"attempt={attempt}/{max_attempts} "
+                f"error={type(exception).__name__}: {exception}"
+            )
+            time.sleep(min(2 ** (attempt - 1), 4))
 
 
 def post_control_task_notification(
@@ -3235,6 +3250,27 @@ def command_to_call(
 
     if action == "episode.preprocess":
         return HttpCall("POST", f"{source_base}/preprocess")
+    if action == "episode.transcript-verification-context":
+        return HttpCall(
+            "GET",
+            f"{source_base}/dub-transcript/verification-context",
+        )
+    if action == "episode.transcript-verification":
+        return HttpCall(
+            "GET",
+            f"{source_base}/dub-transcript/verification",
+        )
+    if action == "episode.transcript-verification.submit":
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "episode.transcript-verification.submit requires args.payload"
+            )
+        return HttpCall(
+            "POST",
+            f"{source_base}/dub-transcript/verification",
+            payload,
+        )
     if action == "episode.status":
         return HttpCall("GET", f"{source_base}/process")
     if action == "episode.editorial-context":
