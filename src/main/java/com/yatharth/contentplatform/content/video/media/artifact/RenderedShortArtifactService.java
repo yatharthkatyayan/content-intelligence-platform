@@ -18,6 +18,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.YearMonth;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Locale;
 
@@ -129,6 +131,31 @@ public class RenderedShortArtifactService {
             artifact.setLastError(null);
             artifactRepository.save(artifact);
 
+            if (uploaded.storageWarning()) {
+                String monthKey = YearMonth.now(ZoneOffset.UTC).toString();
+                notificationOutboxService.recordPlatformEvent(
+                        new PlatformNotificationRequest(
+                                PlatformNotificationKind.ACTION_REQUIRED,
+                                "content-api",
+                                "r2-storage-warning-" + monthKey,
+                                "R2_STORAGE_GUARD",
+                                "WARNING",
+                                "⚠️ R2 storage warning",
+                                formatStorage(uploaded.bucketUsageBytesAfterUpload())
+                                        + " used • 9 GB safety cap",
+                                null,
+                                null,
+                                null,
+                                java.util.Map.of(
+                                        "bucketUsageBytes",
+                                        uploaded.bucketUsageBytesAfterUpload(),
+                                        "hardLimitBytes",
+                                        R2RenderedShortStorage.ABSOLUTE_HARD_LIMIT_BYTES
+                                )
+                        )
+                );
+            }
+
             Duration notificationLifetime = Duration.ofMinutes(
                     Math.max(
                             1L,
@@ -162,6 +189,38 @@ public class RenderedShortArtifactService {
                                     "mediaJobId", job.getId(),
                                     "artifactFingerprint",
                                     uploaded.artifactFingerprint()
+                            )
+                    )
+            );
+        } catch (R2StorageLimitExceededException exception) {
+            artifact.setStatus(RenderedShortArtifactStatus.FAILED);
+            artifact.setNextAttemptAt(null);
+            artifact.setLastError(shorten(exception.getMessage()));
+            artifactRepository.save(artifact);
+
+            String monthKey = YearMonth.now(ZoneOffset.UTC).toString();
+            notificationOutboxService.recordPlatformEvent(
+                    new PlatformNotificationRequest(
+                            PlatformNotificationKind.ACTION_REQUIRED,
+                            "content-api",
+                            "r2-storage-blocked-" + monthKey,
+                            "R2_STORAGE_GUARD",
+                            "BLOCKED",
+                            "🛑 R2 upload blocked",
+                            formatStorage(exception.getProjectedUsageBytes())
+                                    + " projected • 9 GB safety cap",
+                            null,
+                            null,
+                            null,
+                            java.util.Map.of(
+                                    "currentUsageBytes",
+                                    exception.getCurrentUsageBytes(),
+                                    "incomingBytes",
+                                    exception.getIncomingBytes(),
+                                    "projectedUsageBytes",
+                                    exception.getProjectedUsageBytes(),
+                                    "hardLimitBytes",
+                                    exception.getHardLimitBytes()
                             )
                     )
             );
@@ -340,6 +399,14 @@ public class RenderedShortArtifactService {
 
     private String defaultIfBlank(String value, String fallback) {
         return value == null || value.isBlank() ? fallback : value;
+    }
+
+    private String formatStorage(long bytes) {
+        return String.format(
+                Locale.ROOT,
+                "%.2f GB",
+                bytes / 1_000_000_000.0
+        );
     }
 
     private String shorten(String value) {
