@@ -140,3 +140,18 @@ ACTION_REQUIRED rather than relying on the user to keep the chat open.
 
 When a private rendered Short becomes available in R2, use the existing
 artifact-ready notification with the `Watch Short` button.
+
+
+## R2 cost-safety rule
+
+Read `docs/R2_COST_GUARD.md` before changing rendered-Short object storage.
+
+This is a strict user requirement:
+- warn at 8,000,000,000 bytes;
+- never permit Content Platform uploads to push the dedicated R2 bucket above
+  9,000,000,000 bytes;
+- keep rendered Short objects on R2 Standard storage;
+- application configuration may lower but must never raise the 9 GB cap;
+- notify the user through Telegram when the warning threshold is reached or an
+  upload is blocked;
+- do not remove/bypass this guard without explicit user approval.
