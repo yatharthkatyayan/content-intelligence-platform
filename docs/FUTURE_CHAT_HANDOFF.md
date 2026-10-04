@@ -161,3 +161,20 @@ Before ending substantial work, ask:
 
 If any answer is yes, update the appropriate repository documentation before
 considering the session complete.
+
+
+## Mandatory anime transcript-correction handoff
+
+For every English-dub anime episode intended for production, future chats must
+treat full-episode WhisperX verification as reusable preprocessing state.
+
+Do not trust embedded subtitle/CC wording as authoritative. Preserve WhisperX
+timing, verify/correct every word across the whole episode, persist a READY
+verification, and reuse it for all later Shorts.
+
+When an episode's transcript verification becomes READY, persist that fact and
+its sourceContentId in the repository so later chats do not repeat the
+whole-episode review unnecessarily.
+
+Current new mapping:
+- JJK S03E09 -> sourceContentId 95.
