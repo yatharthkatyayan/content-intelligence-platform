@@ -1136,12 +1136,13 @@ The corrected notification architecture is repository-validated:
 - API/control-plane Docker startup is decoupled from media-worker startup;
 - Spring notification polling fans out into dedicated concurrent delivery
   workers using SKIP-LOCKED claims;
-- persisted anime preprocessing emits meaningful episode lifecycle events;
-- routine QUEUED/chunk-level noise remains suppressed;
-- GitHub Actions run `37239838557` passed 44 tests with zero
+- episode preprocessing is phone-visible only at meaningful milestones;
+- QUEUED is intentionally visible, while transcript/chunk/internal-stage noise
+  remains suppressed;
+- GitHub Actions run `37239838557` passed the prior isolation gate with zero
   failures/errors/skips.
 
-Runtime deployment remains pending because the intentionally manual update
-listener is currently STOPPED (control issue #478). This is expected work-session
-behavior, not a broken scheduled updater.
+A newer caption-correction/low-noise notification change is awaiting its current
+CI gate and runtime deployment. Control issue #480 confirms the manual listener
+is LISTENING with a live 2-second heartbeat.
 
