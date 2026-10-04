@@ -108,6 +108,27 @@ class MediaTaskNotificationTests(unittest.TestCase):
                 0.5,
                 artifactType="ANALYSIS_PROXY",
             )
+            main._notify_platform_task(
+                "window-1",
+                "WHISPERX_WINDOW",
+                "COMPLETED",
+                1.2,
+                source="JJK/episode.mkv",
+            )
+            main._notify_platform_task(
+                "full-transcript-1",
+                "WHISPERX_FULL_EPISODE",
+                "COMPLETED",
+                42.0,
+                source="JJK/episode.mkv",
+            )
+            main._notify_platform_task(
+                "frames-1",
+                "REVIEW_ARTIFACT_FRAMES",
+                "COMPLETED",
+                0.8,
+                artifactType="ANALYSIS_PROXY",
+            )
 
         urlopen_mock.assert_not_called()
         submit_mock.assert_not_called()
