@@ -1,0 +1,52 @@
+name: Validate YouTube analytics feedback
+
+on:
+  push:
+    branches:
+      - feature/engagement-bait-cross-episode-render
+    paths:
+      - ".github/workflows/validate-youtube-analytics.yml"
+      - "AGENTS.md"
+      - "docs/PROJECT_CONTEXT.md"
+      - "docs/PROJECT_CONTINUITY.md"
+      - "docs/FUTURE_SCOPE.md"
+      - "docs/PLATFORM_CAPABILITIES.md"
+      - "control-agent/app.py"
+      - "control-agent/test_app.py"
+      - "src/main/resources/application.properties"
+      - "src/main/resources/db/migration/V35__create_youtube_performance_feedback.sql"
+      - "src/main/java/com/yatharth/contentplatform/youtube/**"
+      - "src/main/java/com/yatharth/contentplatform/publication/**"
+      - "src/test/java/com/yatharth/contentplatform/youtube/**"
+      - "src/test/java/com/yatharth/contentplatform/publication/**"
+      - "src/test/java/com/yatharth/contentplatform/docs/PlatformCapabilitiesDocumentationTests.java"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Run YouTube feedback tests
+        run: |
+          chmod +x mvnw
+          ./mvnw             -Dtest=YouTubeOAuthServiceScopesTests,YouTubeVideoMetricsTests,YouTubeAnalyticsSyncServiceTests,YouTubeReadOnlyPublicationGuardTests,PlatformCapabilitiesDocumentationTests             test
+
+      - name: Validate control-agent mappings
+        run: |
+          docker build -t content-platform-control-agent:youtube-analytics-ci ./control-agent
+          docker run --rm --entrypoint python content-platform-control-agent:youtube-analytics-ci -m unittest test_app
