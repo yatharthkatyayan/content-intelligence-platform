@@ -25,8 +25,9 @@ public class AnimeEpisodeWorkflowService {
     private final ObjectMapper objectMapper;
 
     /**
-     * Stage 1 only: audio preprocessing, video preprocessing, then Episode Intelligence.
-     * When all three are complete, the workflow becomes READY and waits for an
+     * Stage 1 only: audio preprocessing, mandatory full-episode transcript
+     * verification, video preprocessing, then Episode Intelligence.
+     * When all four are complete, the workflow becomes READY and waits for an
      * explicit creative-stage start from the operator.
      */
     @Transactional
@@ -52,6 +53,7 @@ public class AnimeEpisodeWorkflowService {
         // Preprocessing is already complete. Normalize the workflow to the
         // explicit hand-off point instead of re-running expensive work.
         if (workflow.getAudioCompletedAt() != null
+                && workflow.getTranscriptVerifiedAt() != null
                 && workflow.getVideoCompletedAt() != null
                 && workflow.getIntelligenceCompletedAt() != null) {
             workflow.setStage(AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED);
@@ -71,6 +73,8 @@ public class AnimeEpisodeWorkflowService {
         // instead of re-running either expensive local preprocessing stage.
         if (workflow.getAudioCompletedAt() == null) {
             workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
+        } else if (workflow.getTranscriptVerifiedAt() == null) {
+            workflow.setStage(AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION);
         } else if (workflow.getVideoCompletedAt() == null) {
             workflow.setStage(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
         } else {
@@ -98,10 +102,11 @@ public class AnimeEpisodeWorkflowService {
                 ));
 
         if (workflow.getAudioCompletedAt() == null
+                || workflow.getTranscriptVerifiedAt() == null
                 || workflow.getVideoCompletedAt() == null
                 || workflow.getIntelligenceCompletedAt() == null) {
             throw new IllegalStateException(
-                    "Creative production requires completed audio, video, and Episode Intelligence preprocessing"
+                    "Creative production requires completed audio, full-episode transcript verification, video, and Episode Intelligence preprocessing"
             );
         }
 
@@ -177,9 +182,10 @@ public class AnimeEpisodeWorkflowService {
                 ));
 
         if (workflow.getAudioCompletedAt() == null
+                || workflow.getTranscriptVerifiedAt() == null
                 || workflow.getVideoCompletedAt() == null) {
             throw new IllegalStateException(
-                    "External Episode Intelligence requires completed audio and video preprocessing"
+                    "External Episode Intelligence requires completed audio, transcript verification, and video preprocessing"
             );
         }
         if (workflow.getIntelligenceCompletedAt() != null) {
@@ -197,6 +203,66 @@ public class AnimeEpisodeWorkflowService {
                             + workflow.getStatus()
             );
         }
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void markWaitingForTranscriptVerification(Long workflowId) {
+        AnimeEpisodeWorkflow workflow = findRequired(workflowId);
+
+        if (workflow.getStage() != AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION) {
+            throw new IllegalStateException(
+                    "Only the transcript verification stage can wait for external verification"
+            );
+        }
+
+        workflow.setStatus(
+                AnimeEpisodeWorkflowStatus.WAITING_FOR_TRANSCRIPT_VERIFICATION
+        );
+        workflow.setNextAttemptAt(null);
+        workflow.setWorkerId(null);
+        workflow.setErrorMessage(null);
+        workflowRepository.save(workflow);
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void recordTranscriptVerificationReady(Long sourceContentId) {
+        AnimeEpisodeWorkflow workflow = workflowRepository
+                .findBySourceContentId(sourceContentId)
+                .orElse(null);
+
+        if (workflow == null) {
+            return;
+        }
+
+        if (workflow.getAudioCompletedAt() == null) {
+            throw new IllegalStateException(
+                    "Transcript verification cannot complete before audio preprocessing"
+            );
+        }
+
+        if (workflow.getTranscriptVerifiedAt() == null) {
+            workflow.setTranscriptVerifiedAt(Instant.now());
+        }
+
+        if (workflow.getStage() == AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION) {
+            if (workflow.getVideoCompletedAt() == null) {
+                workflow.setStage(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
+                queueNow(workflow, true);
+            } else if (workflow.getIntelligenceCompletedAt() == null) {
+                workflow.setStage(AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE);
+                queueNow(workflow, true);
+            } else {
+                workflow.setStage(AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED);
+                workflow.setStatus(AnimeEpisodeWorkflowStatus.READY);
+                workflow.setRetryCount(0);
+                workflow.setNextAttemptAt(null);
+                workflow.setWorkerId(null);
+                workflow.setErrorMessage(null);
+                workflow.setCompletedAt(null);
+            }
+        }
+
+        workflowRepository.saveAndFlush(workflow);
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -234,9 +300,10 @@ public class AnimeEpisodeWorkflowService {
             );
         }
         if (workflow.getAudioCompletedAt() == null
+                || workflow.getTranscriptVerifiedAt() == null
                 || workflow.getVideoCompletedAt() == null) {
             throw new IllegalStateException(
-                    "External Episode Intelligence requires completed audio and video preprocessing"
+                    "External Episode Intelligence requires completed audio, transcript verification, and video preprocessing"
             );
         }
 
@@ -294,6 +361,7 @@ public class AnimeEpisodeWorkflowService {
 
         switch (completedStage) {
             case AUDIO_PREPROCESSING -> workflow.setAudioCompletedAt(now);
+            case TRANSCRIPT_VERIFICATION -> workflow.setTranscriptVerifiedAt(now);
             case VIDEO_PREPROCESSING -> workflow.setVideoCompletedAt(now);
             case EPISODE_INTELLIGENCE -> workflow.setIntelligenceCompletedAt(now);
             case MOMENT_HOOK_PLANNING -> workflow.setPlanningCompletedAt(now);
