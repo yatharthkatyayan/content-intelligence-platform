@@ -376,3 +376,25 @@ upload and accounts correctly for replacing an existing deterministic object
 key.
 
 See `docs/R2_COST_GUARD.md`.
+
+
+## Real private R2 upload validation
+
+R2 credentials are configured locally and the private rendered-Short bridge is
+operational.
+
+Validated with media job #22:
+- real MP4 uploaded successfully to private R2;
+- artifact status AVAILABLE;
+- 30,079,158-byte object;
+- 24-hour signed GET URL generated successfully;
+- Telegram event #15 queued with `▶️ Watch Short`.
+
+The R2 cost guard is also deployed:
+- warn at 8 GB;
+- hard stop at 9 GB;
+- code cannot be configured above 9 GB;
+- R2 Standard only;
+- Telegram warning/block notification.
+
+See `docs/RENDERED_SHORT_ACCESS.md` and `docs/R2_COST_GUARD.md`.
