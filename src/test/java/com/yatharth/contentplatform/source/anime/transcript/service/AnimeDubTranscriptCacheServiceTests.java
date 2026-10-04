@@ -2,6 +2,8 @@ package com.yatharth.contentplatform.source.anime.transcript.service;
 
 import com.yatharth.contentplatform.content.moment.creative.CreativeScene;
 import com.yatharth.contentplatform.source.anime.LocalAnimeMediaClient;
+import com.yatharth.contentplatform.source.anime.transcript.AnimeDubTranscriptImportRequest;
+import com.yatharth.contentplatform.source.entity.SourceContent;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -9,6 +11,8 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 class AnimeDubTranscriptCacheServiceTests {
 
@@ -142,6 +146,104 @@ class AnimeDubTranscriptCacheServiceTests {
                                 130.0
                         )
                 );
+    }
+
+    @Test
+    void importsGpuFullEpisodeAgainstAuthoritativeLocalFingerprint() {
+        LocalAnimeMediaClient mediaClient =
+                mock(LocalAnimeMediaClient.class);
+        AnimeDubTranscriptPersistenceService persistence =
+                mock(AnimeDubTranscriptPersistenceService.class);
+        AnimeDubTranscriptCacheService service =
+                new AnimeDubTranscriptCacheService(
+                        mediaClient,
+                        persistence
+                );
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(89L);
+        sourceContent.setUrl(
+                "local-media:///JJK%20S02E05.mkv"
+        );
+
+        when(mediaClient.inspect("JJK S02E05.mkv"))
+                .thenReturn(
+                        new LocalAnimeMediaClient.Inspection(
+                                "JJK S02E05.mkv",
+                                1435.0,
+                                1920,
+                                1080,
+                                "24000/1001",
+                                "local-source-fingerprint",
+                                "local-runtime-config",
+                                List.of()
+                        )
+                );
+
+        AnimeDubTranscriptSnapshot expected =
+                new AnimeDubTranscriptSnapshot(
+                        89L,
+                        "local-source-fingerprint",
+                        "gpu-large-v3-config",
+                        null,
+                        null,
+                        1,
+                        "en",
+                        "WHISPER_X",
+                        "large-v3",
+                        "hello",
+                        List.of()
+                );
+
+        when(persistence.saveFullEpisode(
+                org.mockito.ArgumentMatchers.eq(89L),
+                org.mockito.ArgumentMatchers.any(
+                        LocalAnimeMediaClient.DubTranscript.class
+                )
+        )).thenReturn(expected);
+
+        AnimeDubTranscriptImportRequest request =
+                new AnimeDubTranscriptImportRequest(
+                        "local-source-fingerprint",
+                        "gpu-large-v3-config",
+                        null,
+                        null,
+                        1,
+                        "en",
+                        "WHISPER_X",
+                        "large-v3",
+                        "hello",
+                        List.of(
+                                new AnimeDubTranscriptImportRequest.Word(
+                                        0,
+                                        "hello",
+                                        1.0,
+                                        1.4,
+                                        0.9
+                                )
+                        )
+                );
+
+        assertThat(
+                service.importFullEpisode(
+                        sourceContent,
+                        request
+                )
+        ).isSameAs(expected);
+
+        verify(persistence).saveFullEpisode(
+                org.mockito.ArgumentMatchers.eq(89L),
+                org.mockito.ArgumentMatchers.argThat(
+                        transcript ->
+                                transcript.sourceFingerprint()
+                                        .equals(
+                                                "local-source-fingerprint"
+                                        )
+                                        && transcript.model()
+                                        .equals("large-v3")
+                                        && transcript.words().size() == 1
+                )
+        );
     }
 
     @Test
