@@ -93,14 +93,23 @@ Completion/failure/queue/processing messages are intentionally compact rather
 than diagnostic dumps. ChatGPT can inspect the referenced job ID when more
 detail is needed.
 
-Platform-wide expansion validated in code/deployment on 2026-10-04:
-- the same outbox now supports generic media-worker tasks;
+Platform-wide expansion:
+- the same outbox supports generic media-worker tasks;
 - every current media-worker endpoint is instrumented;
 - terminal task messages include elapsed time;
 - mutating GridShare/GPU actions use the same notification channel;
 - ChatGPT can send INFO / APPROVAL_REQUIRED / ACTION_REQUIRED through
   `notification.send`;
-- rendered R2 artifacts can attach a `Watch Short` action button.
+- rendered R2 artifacts can attach a `Watch Short` action button;
+- persisted anime preprocessing now emits meaningful stage
+  STARTED/COMPLETED/WAITING/READY/retry/failure events;
+- notification polling and Telegram delivery are separated so multiple outbox
+  rows can actually deliver concurrently;
+- API/control-plane startup is no longer gated on media-worker startup.
+
+The 2026-10-05 episode/concurrency changes are repository-complete but must be
+runtime-deployed and validated before calling that new layer production
+validated.
 
 Do not create a second notification architecture.
 
@@ -388,13 +397,14 @@ Status: PLANNED
 Discovered during the 2026-10-05 JJK S03E09 GPU run.
 
 Current `gridshare.worker.upload-episode` performs SCP + remote SHA verification
-synchronously inside the single control-agent issue loop. While that transfer is
-active, later GitHub control issues—including a manually queued
-`notification.send` or read-only status request—wait behind it.
+synchronously inside the single control-agent issue loop. While that transfer is active, later **normal-priority** control issues can
+still wait behind it.
 
-This does not block the built-in START notification emitted inside the upload
-action itself, but it reduces observability and makes independent control
-requests appear stuck.
+Notification sends/tests, deployment/status checks, episode status, GPU status,
+and emergency GPU stop now use the separate priority side channel, so those
+control-plane operations no longer depend on the main synchronous upload loop.
+Asynchronous upload is still desirable for upload progress/normal-command
+concurrency, not as a prerequisite for notification delivery.
 
 Future improvement:
 - add `gridshare.worker.upload-start`;
