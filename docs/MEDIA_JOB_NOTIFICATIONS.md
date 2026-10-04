@@ -1,6 +1,6 @@
 # Media Job Phone Notifications
 
-Updated: 2026-10-04
+Updated: 2026-10-05
 
 ## Goal
 
@@ -29,9 +29,12 @@ Notifications use a persistent transactional outbox:
 1. MediaProcessingJobService changes/persists the job status.
 2. In the same database transaction it records a
    media_job_notification_events row.
-3. MediaJobNotificationDispatcher claims pending notification events.
-4. A provider-specific sender delivers the phone notification.
-5. Delivery state and retry metadata are persisted independently of the media
+3. MediaJobNotificationPoller fans out delivery attempts to the dedicated
+   notification-delivery executor.
+4. Each MediaJobNotificationDispatcher worker transactionally claims one
+   pending event with FOR UPDATE SKIP LOCKED.
+5. A provider-specific sender delivers the phone notification.
+6. Delivery state and retry metadata are persisted independently of the media
    job.
 
 A notification outage must never roll back or block a media render job.
@@ -94,20 +97,28 @@ Typical workflow:
 
 ## Scope
 
-This implementation covers MediaProcessingJob transitions.
+The same generalized outbox now covers more than MediaProcessingJob
+transitions.
 
-Future notification expansion can reuse the same architecture for:
-- episode preprocessing/workflows;
-- publication/upload jobs;
-- GPU tasks;
-- other long-running persisted jobs.
+Implemented producers include:
+- persisted media-job lifecycle;
+- media-worker task lifecycle;
+- GridShare/GPU task lifecycle;
+- persisted anime episode preprocessing workflow lifecycle;
+- rendered-artifact/R2 safety events;
+- explicit INFO / APPROVAL_REQUIRED / ACTION_REQUIRED messages.
 
-Do not create a second notification architecture for those workflows.
+Anime episode preprocessing emits actual stage STARTED/COMPLETED,
+transcript/intelligence WAITING, READY, retry/recovery and permanent failure
+events while leaving simple QUEUED and chunk-level progress silent.
+
+Do not create a second notification architecture for other workflows.
 
 ## Runtime requirement
 
 Phone notifications require the Content Platform/Spring API to be running and
-internet-connected. The PowerShell update listener is not required for normal
+internet-connected. The Spring API and control plane are not startup-gated on
+the media worker. The PowerShell update listener is not required for normal
 notification delivery; it is only needed for host Git/build/deploy updates.
 
 
