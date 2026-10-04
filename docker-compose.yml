@@ -145,8 +145,6 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-      media-worker:
-        condition: service_started
 
 
   content-control-agent:
@@ -192,8 +190,6 @@ services:
         target: /app/updater
 
     depends_on:
-      media-worker:
-        condition: service_started
       content-api:
         condition: service_started
 
