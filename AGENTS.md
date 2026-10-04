@@ -148,6 +148,34 @@ Do not leave materially considered ideas only in chat history.
 Repository validation requires the startup/continuity/creative-workflow docs to
 reference this backlog.
 
+## Mandatory platform-wide notification isolation
+
+All user-facing notifications must use isolated notification delivery paths and
+must not wait for unrelated processing work to finish.
+
+This applies to:
+- media-worker task notifications;
+- GPU/GridShare lifecycle notifications;
+- media-job/render lifecycle notifications;
+- approval/action/info notifications;
+- rendered-artifact notifications;
+- storage/R2 warnings;
+- publication/analytics notifications when added.
+
+Required architecture:
+- producers only enqueue/post a notification event; they must not perform
+  blocking Telegram delivery inline with the main work;
+- the media worker emits to the Spring outbox on dedicated notification threads;
+- the control agent emits to the Spring outbox on dedicated notification
+  threads and processes explicit notification control issues on a separate
+  side-channel loop;
+- Spring delivers the durable outbox using a dedicated multi-thread notification
+  scheduler, separate from media/anime/analytics scheduled processing;
+- slow/failing Telegram delivery must not block unrelated notifications;
+- notification failure must never fail the underlying media/GPU/business task.
+
+The durable Spring outbox remains the central delivery authority.
+
 ## Mandatory GPU audio auto-finalization
 
 Paid GPU audio preprocessing must be self-cleaning.
