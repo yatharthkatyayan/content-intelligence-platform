@@ -219,6 +219,44 @@ Use external research to answer questions such as:
 - what existing discussion could be reframed in a more original way?;
 - what idea is underexplored relative to its audience interest?
 
+### Mandatory creative-breadth attempt gate
+
+Before locking the next serious Short idea, the Creative Director must actively
+try to generate strong candidates across multiple creative scopes instead of
+stopping at the first workable same-episode concept.
+
+For every meaningful idea-selection cycle, explicitly attempt all of the
+following:
+
+- at least one strong same-episode idea;
+- at least one cross-episode or cross-season idea;
+- at least one cross-anime comparison, parallel, contrast or other
+  multi-series concept when there is a defensible connection;
+- at least one genuinely new creative/editorial format or hypothesis that is
+  not simply a renamed version of the current winning template.
+
+These are mandatory **attempts**, not mandatory production quotas. Do not force
+a weak cross-anime comparison, cross-episode story or experimental format just
+to satisfy the checklist. If one scope produces no idea strong enough to keep,
+record that conclusion and move on.
+
+The breadth pass must produce materially different concepts, not superficial
+variants of the same thesis. Compare the strongest results across scopes before
+selecting the winner.
+
+When a promising cross-episode, cross-season or cross-anime idea needs missing
+material, identify the exact episode/anime/arc required and ask the user for
+that source rather than silently dropping the idea.
+
+Before selection, preserve every materially promising result in
+`docs/SHORT_IDEA_BACKLOG.md`, including source-blocked ideas. This allows future
+chats to continue the creative search instead of restarting from whichever
+episode happens to be available.
+
+Creative breadth is a discovery requirement. The final Short should still be
+the strongest idea found, regardless of whether it uses one episode, several
+episodes, one anime or several anime.
+
 ### Experimental-growth requirement
 
 Do not only reproduce the current winning format.
