@@ -618,6 +618,10 @@ class ContentControlAgentTest(unittest.TestCase):
             "youtube.analytics.traffic-sources",
             {"videoId": "abc123"},
         )
+        reach = app.command_to_call(
+            "youtube.analytics.reach",
+            {"videoId": "abc123", "days": 21},
+        )
 
         self.assertEqual("POST", sync.method)
         self.assertIn(
@@ -644,6 +648,11 @@ class ContentControlAgentTest(unittest.TestCase):
         self.assertTrue(
             traffic.url.endswith(
                 "/api/v1/youtube/analytics/videos/abc123/traffic-sources"
+            )
+        )
+        self.assertTrue(
+            reach.url.endswith(
+                "/api/v1/youtube/analytics/videos/abc123/reach?days=21"
             )
         )
 
