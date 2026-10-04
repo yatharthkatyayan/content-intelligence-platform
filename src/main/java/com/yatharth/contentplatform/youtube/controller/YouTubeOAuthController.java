@@ -60,39 +60,46 @@ public class YouTubeOAuthController {
         );
     }
 
-    @GetMapping("/auth/test")
-    public String testAuthentication() {
-
-        YouTube youtube =
-                youTubeOAuthService.getYouTubeClient();
+    @GetMapping("/channels")
+    public List<Map<String, String>> ownedChannels() {
+        YouTube youtube = youTubeOAuthService.getYouTubeClient();
 
         try {
+            var response = youtube.channels()
+                    .list(List.of("snippet"))
+                    .setMine(true)
+                    .execute();
 
-            YouTube.Channels.List request =
-                    youtube.channels()
-                            .list(List.of("snippet"))
-                            .setMine(true);
-
-            var response = request.execute();
-
-            if (response.getItems() == null
-                    || response.getItems().isEmpty()) {
-
-                return "YouTube OAuth succeeded, but no channel was found.";
+            if (response.getItems() == null) {
+                return List.of();
             }
 
-            var channel =
-                    response.getItems().getFirst();
-
-            return "YouTube OAuth successful. Channel: "
-                    + channel.getSnippet().getTitle();
-
+            return response.getItems().stream()
+                    .map(channel -> Map.of(
+                            "channelId", channel.getId(),
+                            "title",
+                            channel.getSnippet() == null
+                                    || channel.getSnippet().getTitle() == null
+                                    ? ""
+                                    : channel.getSnippet().getTitle()
+                    ))
+                    .toList();
         } catch (Exception exception) {
-
             throw new IllegalStateException(
-                    "YouTube API authentication test failed",
+                    "YouTube owned-channel lookup failed",
                     exception
             );
         }
+    }
+
+    @GetMapping("/auth/test")
+    public Map<String, Object> testAuthentication() {
+        List<Map<String, String>> channels = ownedChannels();
+
+        return Map.of(
+                "authorized", true,
+                "ownedChannels", channels,
+                "ownedChannelCount", channels.size()
+        );
     }
 }
