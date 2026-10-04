@@ -938,7 +938,15 @@ def execute_gridshare_action(
         )
 
         bootstrap_command = (
-            "chmod +x "
+            "sed -i 's/\\r$//' "
+            + shlex.quote(
+                f"{remote_root}/gridshare-bootstrap.sh"
+            )
+            + " "
+            + shlex.quote(
+                f"{remote_root}/gridshare-run-benchmark.sh"
+            )
+            + " && chmod +x "
             + shlex.quote(
                 f"{remote_root}/gridshare-bootstrap.sh"
             )
