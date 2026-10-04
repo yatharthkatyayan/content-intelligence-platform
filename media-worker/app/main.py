@@ -120,6 +120,14 @@ PLATFORM_NOTIFICATION_TIMEOUT_SECONDS = float(
     os.getenv("PLATFORM_NOTIFICATION_TIMEOUT_SECONDS", "5")
 )
 
+# Routine read-only discovery/inspection tasks stay in logs but do not generate
+# phone notifications. These are intentionally quiet because ChatGPT may call
+# them frequently while exploring sources.
+SILENT_NOTIFICATION_TASK_TYPES = {
+    "LOCAL_EPISODE_INSPECT",
+    "REVIEW_ARTIFACT_LIST",
+}
+
 
 # ============================================================
 # Existing media assembly models
@@ -446,7 +454,10 @@ def _notify_platform_task(
     elapsed_seconds: Optional[float] = None,
     **details,
 ) -> None:
-    if not PLATFORM_NOTIFICATION_URL:
+    if (
+        not PLATFORM_NOTIFICATION_URL
+        or task_type in SILENT_NOTIFICATION_TASK_TYPES
+    ):
         return
 
     payload = {
