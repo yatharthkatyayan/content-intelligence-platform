@@ -281,6 +281,33 @@ jobs: bootstrap-start / benchmark-start must eventually notify on the true
 background job terminal state, not merely when the start command returns.
 
 
+## GPU notifications are independent of media-worker workload
+
+GPU/GridShare lifecycle notifications are control-plane events.
+
+They are emitted by the Content Control Agent directly to the Spring
+`/api/v1/notifications/events` outbox and do not use the media-worker task
+queue. A local media worker processing WhisperX, rendering, proxy creation or
+another media request must not suppress or delay the built-in GPU lifecycle
+notification path.
+
+The control agent retries transient Spring callback failures. The Spring outbox
+owns Telegram delivery afterward.
+
+For observable background GPU actions:
+- STARTED is emitted at launch;
+- no immediate fake COMPLETED is emitted when the `*-start` request returns;
+- bootstrap terminal status is emitted when bootstrap actually exits;
+- GPU preprocessing terminal COMPLETED is emitted only after remote processing
+  completes, artifacts are verified locally, the paid GPU is stopped, and the
+  local artifact import succeeds;
+- failures attempt GPU shutdown automatically and emit FAILED.
+
+A separately queued `notification.send` GitHub control issue can still wait
+behind a synchronous legacy control action. That is why built-in lifecycle
+notifications, emitted inside the control/background lifecycle itself, are the
+required mechanism for GPU events.
+
 ## GPU control-agent notification reliability — 2026-10-05
 
 A missing GridShare/GPU START phone notification was observed while local media
