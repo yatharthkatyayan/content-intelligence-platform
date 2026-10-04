@@ -8,7 +8,19 @@ from unittest.mock import patch
 import app
 
 
+ORIGINAL_DERIVED_SSH_PUBLIC_KEY = app.derived_ssh_public_key
+
+
 class ContentControlAgentTest(unittest.TestCase):
+
+    def setUp(self):
+        self._derived_key_patcher = patch.object(
+            app,
+            "derived_ssh_public_key",
+            return_value="ssh-ed25519 AAAATESTKEY",
+        )
+        self._derived_key_patcher.start()
+        self.addCleanup(self._derived_key_patcher.stop)
 
     def test_prepared_ssh_key_uses_private_runtime_permissions(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -49,7 +61,7 @@ class ContentControlAgentTest(unittest.TestCase):
                 },
             ) as run_mock,
         ):
-            public_key = app.derived_ssh_public_key()
+            public_key = ORIGINAL_DERIVED_SSH_PUBLIC_KEY()
 
         self.assertEqual(
             "ssh-ed25519 AAAATESTKEY",
@@ -1190,7 +1202,7 @@ class ContentControlAgentTest(unittest.TestCase):
         )
 
     @patch("app.gridshare_request")
-    def test_gridshare_launch_uses_mounted_public_key(
+    def test_gridshare_launch_uses_explicit_public_key(
         self,
         gridshare_request,
     ):
@@ -1227,38 +1239,24 @@ class ContentControlAgentTest(unittest.TestCase):
             },
         ]
 
-        with tempfile.TemporaryDirectory() as temp_dir:
-            private_key = Path(temp_dir) / "id_ed25519"
-            public_key = Path(
-                str(private_key) + ".pub"
-            )
-            public_key.write_text(
-                (
+        result = app.execute_gridshare_action(
+            "gridshare.instance.launch",
+            {
+                "nodeId": "node-pytorch",
+                "diskGb": 50,
+                "image": (
+                    "pytorch/pytorch:"
+                    "2.8.0-cuda12.8-cudnn9-runtime"
+                ),
+                "exposedPorts": [8090],
+                "maxHourlyRateInr": 37,
+                "sshPublicKey": (
                     "ssh-ed25519 "
                     "AAAAC3NzaC1lZDI1NTE5AAAAITest "
                     "content-platform-gridshare"
                 ),
-                encoding="utf-8",
-            )
-
-            with patch.object(
-                app,
-                "SSH_KEY_PATH",
-                private_key,
-            ):
-                result = app.execute_gridshare_action(
-                    "gridshare.instance.launch",
-                    {
-                        "nodeId": "node-pytorch",
-                        "diskGb": 50,
-                        "image": (
-                            "pytorch/pytorch:"
-                            "2.8.0-cuda12.8-cudnn9-runtime"
-                        ),
-                        "exposedPorts": [8090],
-                        "maxHourlyRateInr": 37,
-                    },
-                )
+            },
+        )
 
         self.assertEqual(201, result["httpStatus"])
         _, _, payload = (
