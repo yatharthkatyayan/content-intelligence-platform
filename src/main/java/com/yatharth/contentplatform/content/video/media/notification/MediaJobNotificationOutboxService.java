@@ -68,7 +68,9 @@ public class MediaJobNotificationOutboxService {
                         "TASK notifications require sourceSystem, taskId, taskType and taskStatus"
                 );
             }
+        }
 
+        if (sourceSystem != null && taskId != null && taskStatus != null) {
             MediaJobNotificationEvent existing = repository
                     .findFirstBySourceSystemAndTaskIdAndTaskStatus(
                             sourceSystem,
