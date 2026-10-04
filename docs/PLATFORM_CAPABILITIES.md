@@ -121,6 +121,8 @@ arbitrary filesystem access and preserve source timestamp mapping.
     production.
 - `episode.transcript-verification.submit`
   - persists complete word/span verification for the entire episode;
+  - accepts `args.payload` or `args.repoFile` + optional `ref` for large
+    whole-episode submissions;
   - production requires the resulting verification to be READY with no
     ambiguous spans.
 - `episode.transcript-verification`
