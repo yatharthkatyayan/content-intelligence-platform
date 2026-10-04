@@ -175,7 +175,13 @@ Real runtime checks executed:
   the media-worker task callback path;
 - notification.send created approval event #5 through the production outbox.
 
-User confirmation of those new phone messages is still pending.
+Additional runtime validation on 2026-10-04:
+- review.metadata completed successfully against the known JJK S02E01 analysis
+  proxy and exercised the live media-worker notification callback path;
+- notification.send created approval event #8 through the production outbox.
+
+User confirmation of the latest TASK/APPROVAL phone messages is the remaining
+human-side validation for those two presentation paths.
 
 Rendered-Short R2 watch-button validation is pending R2 credentials/bucket
 setup.
