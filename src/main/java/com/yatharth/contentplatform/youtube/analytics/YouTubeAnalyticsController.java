@@ -70,8 +70,15 @@ public class YouTubeAnalyticsController {
                 )
         );
         result.put(
-                "snapshots",
+                "analyticsSnapshots",
                 analyticsRepository.snapshots(
+                        videoId,
+                        100
+                )
+        );
+        result.put(
+                "realtimeSnapshots",
+                analyticsRepository.realtimeSnapshots(
                         videoId,
                         100
                 )
