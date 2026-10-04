@@ -189,3 +189,22 @@ output still exists locally.
 
 The storage upload was protected by the strict R2 cost guard documented in
 `docs/R2_COST_GUARD.md`.
+
+### Operation-guard runtime validation
+
+Deployed on 2026-10-04 at platform SHA
+`6dbc249c7d0d60fd8b18219ac9f69b424bb431ff`.
+
+Validation:
+- GitHub focused R2/notification suite: 26 tests, 0 failures/errors;
+- local deployment gate: 29 tests, 0 failures/errors;
+- Flyway V33 was accepted by the deployed Spring application;
+- a live `media.rendered-access` request for job #22 returned AVAILABLE and a
+  fresh 24-hour URL, which exercises the durable Class B reservation before
+  signing;
+- each private review URL now reserves 100 Class B reads in advance;
+- Class A remote calls are reserved before execution and SDK retries are
+  disabled for the guarded R2 client.
+
+See `docs/R2_COST_GUARD.md` for the exact hard-cap invariants and the raw
+presigned-link replay caveat.
