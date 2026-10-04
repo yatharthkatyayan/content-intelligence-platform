@@ -157,6 +157,8 @@ Read-only / discovery:
 - `gridshare.gpus`
 - `gridshare.instances`
 - `gridshare.instance.status`
+- `gridshare.worker.bootstrap-status`
+- `gridshare.worker.benchmark-status`
 
 Mutating / lifecycle:
 
@@ -164,8 +166,10 @@ Mutating / lifecycle:
 - `gridshare.launch-best-gpu`
 - `gridshare.instance.stop`
 - `gridshare.worker.bootstrap`
+- `gridshare.worker.bootstrap-start`
 - `gridshare.worker.upload-episode`
 - `gridshare.worker.benchmark`
+- `gridshare.worker.benchmark-start`
 - `gridshare.worker.fetch-artifacts`
 - `gridshare.worker.import-artifacts`
   - imports a fetched full-episode GPU WhisperX transcript into the persisted
@@ -178,6 +182,14 @@ Mutating / lifecycle:
 
 Cloud GPU scratch storage is disposable. Important preprocessing outputs must be
 copied back to durable local storage before a GPU is released.
+
+Paid GPU execution must use observable start/status actions by default.
+`bootstrap-status` and `benchmark-status` expose persisted local job state,
+PID, inferred stage, elapsed time, log size/age/tail, live `nvidia-smi`
+utilization/VRAM, active GPU compute processes, artifact counts/bytes, and
+`stallSuspected`. A running instance alone is never proof of useful work.
+When a paid GPU job fails or is reported stalled, stop the instance promptly
+before debugging or retrying.
 
 For anime creative discovery:
 - use `local-media.search` to discover downloaded episodes before assuming a
