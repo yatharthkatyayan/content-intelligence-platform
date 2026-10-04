@@ -130,11 +130,16 @@ Validated now:
 - performance review is now a mandatory pre-idea step in the anime creative
   workflow.
 
+Deployed automatic-refresh validation:
+- runtime deployment SHA:
+  `adb4f0eb8b31dd73a1a2a1afcff968dde1c534bd`;
+- `youtube.analytics.status` reports `enabled=true`;
+- refresh cadence is 1,800,000 ms (30 minutes);
+- rolling recent-data refresh lookback is 14 days.
+
 Remaining before this becomes DONE:
 1. validate the first generated YouTube Reporting reach/impression/CTR report
-   after Google makes it available;
-2. confirm the deployed automatic-refresh status through
-   `youtube.analytics.status`.
+   after Google makes it available.
 
 ### YouTube reach / Reporting API
 
