@@ -1243,3 +1243,19 @@ For immediate manual recovery of this one legacy incident only, restarting the
 `content-platform-control-agent` container kills the stuck local SCP while
 leaving Spring/media-worker data intact; persisted command state then prevents
 blind replay and allows the queued stop/deploy sequence to continue.
+
+### Notification isolation repository validation — 2026-10-05
+
+The corrected notification architecture is repository-validated:
+- API/control-plane Docker startup is decoupled from media-worker startup;
+- Spring notification polling fans out into dedicated concurrent delivery
+  workers using SKIP-LOCKED claims;
+- persisted anime preprocessing emits meaningful episode lifecycle events;
+- routine QUEUED/chunk-level noise remains suppressed;
+- GitHub Actions run `37239838557` passed 44 tests with zero
+  failures/errors/skips.
+
+Runtime deployment remains pending because the intentionally manual update
+listener is currently STOPPED (control issue #478). This is expected work-session
+behavior, not a broken scheduled updater.
+
