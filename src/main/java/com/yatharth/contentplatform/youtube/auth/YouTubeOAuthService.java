@@ -6,6 +6,7 @@ import com.google.api.client.googleapis.auth.oauth2.GoogleClientSecrets;
 import com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse;
 import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
 import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.HttpResponseException;
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.UrlEncodedContent;
@@ -202,16 +203,26 @@ public class YouTubeOAuthService {
                                         )
                                 );
 
-                var response = request.execute();
                 try {
-                    if (!response.isSuccessStatusCode()) {
-                        throw new IllegalStateException(
-                                "Google OAuth revocation returned HTTP "
-                                        + response.getStatusCode()
-                        );
+                    var response = request.execute();
+                    try {
+                        if (!response.isSuccessStatusCode()) {
+                            throw new IllegalStateException(
+                                    "Google OAuth revocation returned HTTP "
+                                            + response.getStatusCode()
+                            );
+                        }
+                    } finally {
+                        response.disconnect();
                     }
-                } finally {
-                    response.disconnect();
+                } catch (HttpResponseException exception) {
+                    if (exception.getStatusCode() != 400) {
+                        throw exception;
+                    }
+                    // Google returns 400 for an invalid/already-revoked token.
+                    // In that case the remote credential is already unusable,
+                    // so clear our persisted local grant and require a fresh
+                    // authorization with the current read-only scopes.
                 }
             }
 
