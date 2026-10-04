@@ -10,6 +10,7 @@ For detailed operating rules also read:
 - `AGENTS.md`
 - `docs/PLATFORM_CAPABILITIES.md`
 - `docs/PROJECT_CONTINUITY.md`
+- `docs/FUTURE_CHAT_HANDOFF.md`
 - `docs/FUTURE_SCOPE.md`
 - `docs/CURRENT_ANIME_SHORTS_STATE.md`
 - `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
@@ -917,3 +918,22 @@ preferences, important failures/lessons, missing-source requirements and the
 next meaningful action.
 
 Do not persist secrets or unverified guesses.
+
+
+### Per-conversation-turn durability requirement
+
+Updated on 2026-10-05.
+
+Repository continuity is continuous, not an end-of-chat cleanup step. After
+every meaningful Content Platform exchange, the assistant must check whether
+the turn produced reusable project information. If it did, the relevant
+canonical documentation must be updated in the same turn before the final
+response.
+
+Do not defer useful discoveries, state changes, decisions, ideas, source
+locations, IDs, validation results, failures, preferences, blockers or next
+steps to a later handoff. A new chat should be able to start after any project
+message and recover the durable state from the repository.
+
+See `AGENTS.md`, `docs/PROJECT_CONTINUITY.md` and
+`docs/FUTURE_CHAT_HANDOFF.md`.
