@@ -15,6 +15,7 @@ For detailed operating rules also read:
 - `docs/ENGAGEMENT_BAIT_BASELINE.md`
 - `docs/GPU_CREATIVE_RENDER_BENCHMARK.md`
 - `docs/MEDIA_JOB_NOTIFICATIONS.md`
+- `docs/PLATFORM_NOTIFICATIONS.md`
 - `docs/RENDERED_SHORT_ACCESS.md`
 
 ## What the platform is
@@ -162,11 +163,13 @@ ChatGPT must not stop it automatically. Only request
 Analysis proxies are inspected through local Content Platform review/control
 tooling.
 
-Private finished-Short access is now implemented but not yet remotely enabled:
+Private finished-Short access is implemented but not yet remotely enabled:
 - completed creative renders queue a persisted rendered Short artifact;
 - Cloudflare R2 private upload + short-lived signed URLs are implemented;
 - control actions are `media.rendered-access-ensure` and
   `media.rendered-access`;
+- once R2 is enabled, artifact-ready Telegram messages include a
+  `▶️ Watch Short` button backed by a 24-hour private presigned GET URL;
 - media job #28 successfully created a PENDING R2 artifact record while remote
   storage was disabled;
 - final remote validation is waiting on R2 bucket/API credentials in local
@@ -321,3 +324,35 @@ After R2 is configured:
 3. obtain its expiring review URL;
 4. have ChatGPT retrieve and inspect the MP4;
 5. record the real validation and mark the feature DONE.
+
+
+## Platform-wide phone notification rule
+
+The same Telegram bot is the user-facing notification channel for the whole
+Content Platform.
+
+Current behavior:
+- persisted media-job transitions notify;
+- every current media-worker API task sends STARTED and COMPLETED/FAILED;
+- terminal media-worker notifications include elapsed time;
+- mutating GridShare/GPU actions send STARTED and COMPLETED/FAILED with elapsed
+  time;
+- ChatGPT can send INFO, APPROVAL_REQUIRED and ACTION_REQUIRED messages through
+  the control-agent action `notification.send`;
+- progress ticks internal to one task stay in logs rather than spamming the
+  phone.
+
+The notification architecture is one generalized PostgreSQL outbox
+(`platform_notification_events`) with independent delivery retry.
+
+Real deployment/runtime validation completed on 2026-10-04:
+- deployed SHA `b3f56a23fdc04884fde78e6c7cce23e83b7a5e8d`;
+- 24 focused Spring tests passed;
+- media-worker notification/review tests passed;
+- JJK S02E01 local-media.inspect exercised the real media-worker notification
+  callback path;
+- approval notification event #5 was accepted through `notification.send`.
+
+User confirmation of the two new phone-message styles is pending.
+
+See `docs/PLATFORM_NOTIFICATIONS.md`.
