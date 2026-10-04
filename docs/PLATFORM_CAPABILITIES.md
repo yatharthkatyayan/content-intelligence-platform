@@ -424,3 +424,18 @@ personal SSH-key passphrase for unattended GPU work.
 
 Future chats should use the normal GridShare control actions and should not ask
 the user for an SSH passphrase or manually generated GridShare key.
+
+
+### GridShare relay host-key isolation
+
+GridShare relay host/port combinations can be reused across different
+ephemeral instances. A single shared OpenSSH `known_hosts` file therefore
+creates false host-key-change alarms when a new instance inherits an old relay
+endpoint.
+
+The control agent uses one private known-hosts file per GridShare instance.
+`StrictHostKeyChecking=accept-new` accepts the first host key for that
+specific instance, and subsequent SSH/SCP calls for the same instance must
+continue matching it.
+
+Do not disable SSH host-key checking globally to work around relay reuse.
