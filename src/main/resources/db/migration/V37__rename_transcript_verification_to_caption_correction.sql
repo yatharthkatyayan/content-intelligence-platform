@@ -1,0 +1,7 @@
+UPDATE anime_episode_workflows
+SET stage = 'CAPTION_CORRECTION'
+WHERE stage = 'TRANSCRIPT_VERIFICATION';
+
+UPDATE anime_episode_workflows
+SET status = 'WAITING_FOR_CAPTION_CORRECTION'
+WHERE status = 'WAITING_FOR_TRANSCRIPT_VERIFICATION';
