@@ -202,8 +202,11 @@ Additional runtime validation on 2026-10-04:
 User confirmation of the latest TASK/APPROVAL phone messages is the remaining
 human-side validation for those two presentation paths.
 
-Rendered-Short R2 watch-button validation is pending R2 credentials/bucket
-setup.
+Rendered-Short R2 server-side validation is complete with media job #22:
+private upload, AVAILABLE artifact state, 24-hour signed GET URL and the
+artifact-ready `▶️ Watch Short` action were all produced successfully. The
+remaining check is the live phone presentation after the latest spacing change
+is deployed.
 
 
 ## Latest repository validation
