@@ -115,6 +115,28 @@ public class YouTubeAnalyticsRepository {
         );
     }
 
+    public void insertRealtimeSnapshot(
+            YouTubeRealtimeStatistics statistics,
+            Instant capturedAt
+    ) {
+        jdbcTemplate.update(
+                """
+                INSERT INTO youtube_video_realtime_snapshots (
+                    video_id,
+                    captured_at,
+                    views,
+                    likes,
+                    comments
+                ) VALUES (?, ?, ?, ?, ?)
+                """,
+                statistics.videoId(),
+                Timestamp.from(capturedAt),
+                statistics.views(),
+                statistics.likes(),
+                statistics.comments()
+        );
+    }
+
     public void insertSnapshot(
             String videoId,
             YouTubeVideoMetrics metrics,
@@ -423,6 +445,27 @@ public class YouTubeAnalyticsRepository {
                 ORDER BY views DESC, traffic_source_type
                 """,
                 videoId
+        );
+    }
+
+    public List<Map<String, Object>> realtimeSnapshots(
+            String videoId,
+            int limit
+    ) {
+        return jdbcTemplate.queryForList(
+                """
+                SELECT
+                    captured_at,
+                    views,
+                    likes,
+                    comments
+                FROM youtube_video_realtime_snapshots
+                WHERE video_id = ?
+                ORDER BY captured_at DESC
+                LIMIT ?
+                """,
+                videoId,
+                Math.max(1, Math.min(limit, 500))
         );
     }
 
