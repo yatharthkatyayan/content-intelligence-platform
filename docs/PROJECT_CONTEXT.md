@@ -879,3 +879,24 @@ handoff, READY/completion, retry and failure. Do not redeploy or disturb an
 active episode preprocessing job solely to add this notification feature.
 
 Per-chunk WhisperX progress must stay in logs rather than producing phone spam.
+
+
+### Mandatory creative-breadth attempt rule
+
+Accepted on 2026-10-05.
+
+Every meaningful anime Short idea-selection cycle must explicitly try:
+- same-episode ideas;
+- cross-episode/cross-season ideas;
+- cross-anime comparisons/parallels when a defensible connection exists;
+- at least one genuinely new creative/editorial format or hypothesis.
+
+These are discovery attempts, not production quotas. Weak ideas must not be
+forced merely to satisfy the categories. If a category produces nothing worth
+keeping, record that outcome and continue.
+
+Promising breadth-pass ideas must be persisted in
+`docs/SHORT_IDEA_BACKLOG.md`, including source-blocked concepts. If a strong
+idea requires an unavailable episode/anime, future chats should request the
+specific missing source rather than narrowing the creative search to whatever
+is already processed.
