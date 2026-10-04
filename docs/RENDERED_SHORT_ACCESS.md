@@ -79,33 +79,29 @@ media.rendered-access
 
 ## Validation status
 
-Repository implementation is deployed.
+The private R2 bridge is operational and server-side validation is complete.
 
-Deployment validation:
-- notification/rendered-artifact gate: 21 tests passed, 0 failures/errors;
-- V31 migration deployed successfully;
-- media.rendered-access-ensure was executed for completed media job #28;
-- result was PENDING with provider r2 while remote access was intentionally
-  disabled;
-- no remote upload has occurred yet.
+Validated on 2026-10-04 with completed media job #22:
+- the real MP4 uploaded to the private R2 bucket;
+- the artifact became AVAILABLE;
+- the uploaded object size was 30,079,158 bytes;
+- a fresh 24-hour presigned GET URL was generated successfully;
+- the artifact-ready Telegram event included a `▶️ Watch Short` action;
+- the strict R2 storage guard executed before upload.
 
-Remaining validation:
-1. create private Cloudflare R2 bucket;
-2. create bucket-scoped Object Read & Write S3 credentials;
-3. add four R2 values to local .env;
-4. set RENDERED_SHORT_ACCESS_ENABLED=true;
-5. redeploy/restart content-api;
-6. allow job #28 to upload;
-7. request media.rendered-access until AVAILABLE;
-8. retrieve the signed MP4 from ChatGPT;
-9. inspect the real rendered Short;
-10. mark rendered-Short review access DONE.
+The older job #28 could not be used for the final R2 test because its historical
+local MP4 was no longer present.
+
+Remaining human-side validation is presentation-only: after the latest Telegram
+spacing change is deployed, confirm that the artifact-ready message is visually
+clean on the phone and that the `▶️ Watch Short` button opens the private Short.
 
 ## Phone workflow
 
-The normal user workflow should become:
+The normal user workflow is:
 
     ✅ Short generated
+
     #<mediaJobId> • <duration>s
 
 The user can open ChatGPT from the phone and say:
@@ -134,6 +130,7 @@ After the private R2 upload becomes AVAILABLE, a second compact
 ARTIFACT_READY notification is sent:
 
     🎬 Short ready
+
     #<mediaJobId> • <duration>s
 
 with an inline:
