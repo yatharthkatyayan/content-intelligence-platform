@@ -2581,6 +2581,12 @@ def command_to_call(
         f"{SPRING_BASE_URL}/api/v1/youtube/analytics"
     )
 
+    if action == "youtube.analytics.status":
+        return HttpCall(
+            "GET",
+            f"{youtube_analytics_base}/status",
+        )
+
     if action == "youtube.analytics.sync":
         backfill = args.get("backfill", False)
         if not isinstance(backfill, bool):
