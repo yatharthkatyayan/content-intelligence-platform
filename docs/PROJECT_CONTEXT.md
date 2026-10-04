@@ -772,3 +772,18 @@ now derives the public key directly from the prepared private key using
 `ssh-keygen -y` and always supplies it to GridShare. This keeps launch and
 bootstrap on the same key pair even when the Windows-mounted `.pub` file is
 absent.
+
+
+### Dedicated GridShare automation SSH identity
+
+The initial Windows-mounted personal-key approach was retired after validation
+showed the user's personal key is passphrase-protected. That is appropriate for
+personal SSH use but unsuitable for unattended GPU automation.
+
+The control agent now creates its own persistent ED25519 automation keypair
+under the private control-agent state volume. The public half is attached to
+every GridShare instance at launch and the matching private half is used for
+SSH/SCP. The private key is mode 0600, never committed to Git, and requires no
+user passphrase.
+
+This supersedes the earlier runtime-copy/public-key-derivation workaround.
