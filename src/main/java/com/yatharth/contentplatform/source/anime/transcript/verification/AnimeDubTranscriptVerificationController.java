@@ -32,7 +32,7 @@ public class AnimeDubTranscriptVerificationController {
     ) {
         AnimeDubTranscriptVerificationResponse response =
                 verificationService.submit(sourceContentId, submission);
-        if (response.ready()) {
+        if (response.readyForProduction()) {
             workflowService.recordTranscriptVerificationReady(sourceContentId);
         }
         return response;
