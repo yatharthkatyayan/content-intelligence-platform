@@ -88,6 +88,68 @@ Platform-wide expansion validated in code/deployment on 2026-10-04:
 
 Do not create a second notification architecture.
 
+
+## YouTube performance feedback loop
+
+Status: IN_PROGRESS
+
+Goal: make real channel/video performance a first-class input to future Short
+idea selection, scripting, editing and publishing decisions.
+
+Current implementation direction:
+- OAuth is intentionally read-only: `youtube.readonly` +
+  `yt-analytics.readonly`;
+- `youtube.upload` and `youtube.force-ssl` are removed while production
+  quality is still being validated;
+- historical Analytics backfill and ongoing refresh are persisted locally;
+- persisted metrics include engaged views, views, watch time, average view
+  duration/percentage, likes, comments, shares, subscriber gains/losses;
+- per-video retention curves and traffic-source breakdowns are persisted;
+- periodic lifetime snapshots support future early-life comparisons;
+- ChatGPT-facing control actions expose sync/channel/videos/video/retention/
+  traffic-source access.
+
+Still required before this becomes DONE:
+1. enable YouTube Analytics API in the Google Cloud project;
+2. re-authorize the channel once with the new read-only OAuth scopes;
+3. run a real historical backfill and inspect the returned channel/video data;
+4. enable scheduled refresh after real validation;
+5. integrate performance review into the mandatory pre-idea creative workflow.
+
+### YouTube reach / Reporting API
+
+Status: PLANNED
+
+Add YouTube Reporting API ingestion using the already approved
+`yt-analytics.readonly` scope so no further OAuth write permission is needed.
+
+Primary target:
+- `channel_reach_basic_a1` for video thumbnail impressions and CTR;
+- later consider traffic-source/device reach reports when they materially help
+  strategy.
+
+Persist generated bulk reports locally and merge reach signals into the same
+per-video feedback view. This should help distinguish distribution/reach
+problems from retention/content-quality problems.
+
+## Restore YouTube publication writes after quality gate
+
+Status: DEFERRED
+
+Current decision: keep YouTube publication OAuth and worker capabilities
+read-only until generated Shorts consistently meet the user's production
+quality bar.
+
+Do not restore `youtube.upload`, `youtube.force-ssl`, or enable
+`YOUTUBE_PUBLICATION_WRITE_ENABLED` without explicit user approval.
+
+When the quality gate is accepted:
+1. restore only the minimum write scopes actually needed;
+2. re-authorize OAuth intentionally;
+3. re-enable the publication worker;
+4. validate unlisted upload -> approval -> publish flow on one controlled
+   Short before normal publication automation resumes.
+
 ## Unified renderer queue
 
 Status: PLANNED
