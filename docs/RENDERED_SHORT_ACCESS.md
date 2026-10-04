@@ -45,14 +45,16 @@ The bucket must remain private.
 The API credential should have Object Read & Write access scoped to only the
 rendered-Short bucket.
 
-The current signed review URL lifetime defaults to 15 minutes and is capped by
-application code at 60 minutes.
+The current signed review URL lifetime defaults to 24 hours. Application code
+allows up to 7 days, matching Cloudflare R2 presigned-URL limits. The 24-hour
+default is intended to cover renders that finish while the user is away or
+asleep while keeping the bucket private.
 
 Current R2 configuration:
 
     RENDERED_SHORT_ACCESS_ENABLED=false
     RENDERED_SHORT_ACCESS_PROVIDER=r2
-    RENDERED_SHORT_SIGNED_URL_MINUTES=15
+    RENDERED_SHORT_SIGNED_URL_MINUTES=1440
     R2_ACCOUNT_ID=
     R2_BUCKET=
     R2_ACCESS_KEY_ID=
@@ -120,3 +122,25 @@ ChatGPT should:
 
 The PowerShell update listener is not required for normal R2 upload or review
 URL creation. It is only required when Git/build/deployment changes are needed.
+
+
+## Platform-wide notification interaction
+
+Rendered-Short access uses the same generalized platform notification outbox.
+
+A completed render first produces the compact media-job completion notification.
+
+After the private R2 upload becomes AVAILABLE, a second compact
+ARTIFACT_READY notification is sent:
+
+    🎬 Short ready
+    #<mediaJobId> • <duration>s
+
+with an inline:
+
+    ▶️ Watch Short
+
+button backed by the private presigned R2 URL.
+
+This keeps render completion independent from remote artifact upload while
+still giving the user direct phone access when the private copy is ready.
