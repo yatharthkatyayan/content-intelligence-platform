@@ -132,7 +132,7 @@ public class RenderedShortArtifactService {
             Duration notificationLifetime = Duration.ofMinutes(
                     Math.max(
                             1L,
-                            Math.min(properties.signedUrlMinutes(), 60L)
+                            Math.min(properties.signedUrlMinutes(), 10080L)
                     )
             );
             String watchUrl = storage.presignGet(
@@ -216,7 +216,7 @@ public class RenderedShortArtifactService {
         if (artifact.getStatus() == RenderedShortArtifactStatus.AVAILABLE) {
             long minutes = Math.max(
                     1L,
-                    Math.min(properties.signedUrlMinutes(), 60L)
+                    Math.min(properties.signedUrlMinutes(), 10080L)
             );
             Duration lifetime = Duration.ofMinutes(minutes);
             URI signed = storageFor(artifact.getProvider())
