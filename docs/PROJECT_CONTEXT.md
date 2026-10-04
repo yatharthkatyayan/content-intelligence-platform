@@ -1,6 +1,6 @@
 # Content Platform Project Context
 
-Updated: 2026-10-04
+Updated: 2026-10-05
 
 This is the short handoff document for new Content Platform chats. Read this
 before planning or changing the project.
@@ -1052,197 +1052,79 @@ The application editorial-context path now requires
 Control-agent verification context/get/submit actions are documented in
 `docs/PLATFORM_CAPABILITIES.md`.
 
-### Current JJK S03E09 GPU preprocessing run
+### Current preprocessing/deployment state — 2026-10-05
 
-Updated on 2026-10-05.
+The legacy S03E09 full-resolution GPU upload attempt is over and must not be
+treated as active work.
 
-- JJK S03E09 is sourceContentId 95.
-- Local file: `[Yameii] Jujutsu Kaisen - S03E09 [English Dub] [CR WEB-DL 1080p H264 AAC] [BA885113].mkv`.
-- Runtime: ~1420.01s, 1920x1080, 24000/1001, English AAC dub.
-- Embedded subtitle tracks include English Signs and English Closed Captions;
-  neither is authoritative over WhisperX.
-- Paid GPU instance: `b39e441f-b68a-4aef-b8f3-7bcaf9485847`.
-- Allocated GPU: RTX 3060 12 GB at ₹15/hour.
-- CUDA/WhisperX bootstrap completed successfully: torch 2.8.0+cu128,
-  CTranslate2 4.8.2, CUDA available, WhisperX import OK.
-- NVENC is unavailable on the provider node but is non-blocking for this
-  preprocessing path; analysis proxy uses libx264.
-- Attempts to obtain advertised RTX 5070 / RTX 3080 Ti nodes were substituted
-  by GridShare to the same RTX 3060 node; the platform mismatch guard rejected
-  and auto-stopped those substitute allocations.
-- Current next operation: upload S03E09, start observable benchmark/preprocessing,
-  verify WhisperX/GPU progress, fetch/import durable artifacts, then stop GPU.
-- Do not redeploy the control agent while this paid GPU run is active.
+Current verified runtime state:
+- JJK S02E17 -> sourceContentId 93 -> workflowId 8 was last observed in stale
+  pre-recovery `PROCESSING / AUDIO_PREPROCESSING`;
+- JJK S03E04 -> sourceContentId 94 -> workflowId 9 was last observed in stale
+  pre-recovery `PROCESSING / AUDIO_PREPROCESSING`;
+- JJK S03E09 -> sourceContentId 95 is available locally, but the legacy GPU
+  attempt did not complete the approved preprocessing lifecycle;
+- GridShare instance `b39e441f-b68a-4aef-b8f3-7bcaf9485847` is STOPPED;
+- there is currently no paid GPU that should be kept alive for this recovery;
+- the old synchronous upload issue #468 ended as
+  `UNCERTAIN_PREVIOUS_ATTEMPT` and must not be blindly replayed.
 
+The active branch contains the replacement architecture:
+- proxy-first GPU transfer with English-dub audio copy;
+- explicit full-episode `TRANSCRIPT_VERIFICATION` workflow stage;
+- application-start recovery for workflows left PROCESSING;
+- observable GPU bootstrap/benchmark lifecycle with automatic artifact fetch,
+  local verification, GPU stop and local import;
+- separated anime/media/analytics/notification execution lanes;
+- real concurrent notification delivery through poller + delivery executor;
+- API/control-plane startup independence from the media worker.
 
-### Proxy-first deployment state — 2026-10-05
+Repository validation:
+- transcript-stage validation run `37235450604` passed;
+- GPU auto-finalization validation run `37236098202` passed;
+- expanded notification validation run `37239838557` passed 44 tests with
+  zero failures/errors/skips.
 
-The proxy-first GPU preprocessing implementation is committed on
-`feature/engagement-bait-cross-episode-render` but is intentionally **not yet
-deployed** while the current S03E09 paid-GPU `gridshare.worker.upload-episode`
-operation is active.
+Runtime deployment is still pending. The latest heartbeat check, control issue
+#479, returned `STOPPED` with no listener heartbeat. This is expected because
+the updater is intentionally manual and work-session scoped.
 
-Do not assume the currently running control-agent/media-worker containers
-already expose `gridshare.worker.upload-analysis-proxy` or analysis-proxy
-`v2-audio-copy`. After the active upload/run is safely completed or stopped,
-deploy the branch before using the new path.
+Required recovery order:
+1. the user starts the manual update listener;
+2. verify `control-agent.listener-status == LISTENING`;
+3. request deployment of the current branch and confirm the deployed SHA;
+4. allow application-start recovery to reconcile sources 93 and 94;
+5. query their fresh states before any explicit requeue;
+6. validate notification delivery while unrelated media work is active;
+7. resume source 95 preprocessing only through the proxy-first flow;
+8. obtain explicit user approval before launching any new paid/cloud GPU.
 
+Do not manually reset/requeue sources 93/94 before the new stack has had a
+chance to perform startup recovery.
 
-### Transcript verification is now an explicit preprocessing stage — 2026-10-05
+### Transcript verification is an explicit preprocessing stage — 2026-10-05
 
-The anime workflow now models full-episode transcript verification as a real
-Stage 1 gate:
+The mandatory Stage 1 order is:
 
 `AUDIO_PREPROCESSING -> TRANSCRIPT_VERIFICATION -> VIDEO_PREPROCESSING ->
 EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-New workflow status:
-- `WAITING_FOR_TRANSCRIPT_VERIFICATION`.
+The workflow waits at `WAITING_FOR_TRANSCRIPT_VERIFICATION` until the full
+episode verification is READY with no ambiguous spans. WhisperX timing remains
+authoritative; subtitle/CC wording remains supporting evidence only.
 
-The workflow persists `transcript_verified_at` (Flyway V36). After WhisperX
-audio preprocessing completes, the processor waits at transcript verification
-until a READY full-episode artifact exists. Submitting a READY verification
-records the completion time and automatically resumes the workflow.
+### Scheduled processing and notification lanes — 2026-10-05
 
-This closes the previous loophole where rendering was blocked by verification
-but the workflow itself could still call preprocessing complete without it.
+The repository uses separate execution lanes:
+- `animeWorkflowTaskScheduler` — serialized episode workflow processing;
+- `mediaProcessingTaskScheduler` — serialized media-job processing;
+- `analyticsTaskScheduler` — YouTube analytics refresh;
+- `notificationTaskScheduler` — lightweight notification polling;
+- `notificationDeliveryExecutor` — concurrent outbox/Telegram delivery
+  workers using SKIP LOCKED claims.
 
-### Live preprocessing/GPU audit — 2026-10-05
-
-Latest control-state audit:
-- current paid GPU instance:
-  `b39e441f-b68a-4aef-b8f3-7bcaf9485847`;
-- CUDA/WhisperX bootstrap had already completed successfully;
-- legacy full S03E09 upload control issue #468 is still PROCESSING;
-- because `gridshare.worker.upload-episode` is synchronous, the single control
-  agent cannot service later status actions until that transfer returns;
-- fresh status requests were queued as issues #470 (S02E17/source 93),
-  #471 (S03E04/source 94), and #472 (GPU instance);
-- therefore no newer live local-workflow result is yet available.
-
-Last confirmed local workflow states before the control-agent blockage:
-- S02E17 / sourceContentId 93 / workflowId 8:
-  PROCESSING / AUDIO_PREPROCESSING;
-- S03E04 / sourceContentId 94 / workflowId 9:
-  QUEUED / AUDIO_PREPROCESSING.
-
-Do not present those two local states as fresh once the queued status issues have
-returned; update this document with the newer results.
-
-Notification reliability/proxy-first changes remain committed but must not be
-assumed deployed until the active legacy GPU transfer is safely complete and
-the platform update is applied.
-
-
-### Action-item verification status — 2026-10-05
-
-The full-episode transcript verification workflow is now implemented and CI
-validated:
-- explicit `TRANSCRIPT_VERIFICATION` preprocessing stage;
-- `WAITING_FOR_TRANSCRIPT_VERIFICATION` status;
-- persisted `transcript_verified_at` via Flyway V36;
-- AUDIO_PREPROCESSING advances into verification rather than directly to video;
-- missing READY verification pauses Stage 1;
-- submitting READY verification resumes preprocessing automatically;
-- creative and moment queue APIs also fail closed without READY verification;
-- validation run 37235450604 completed successfully, including Spring compile,
-  control-agent tests, PowerShell parse and Compose validation.
-
-The GPU notification reliability fix is committed but is still **not deployed**
-because the currently running legacy synchronous GPU upload is occupying the
-control agent. The local media worker being busy is not the intended cause of
-missing GPU notifications; GridShare notifications post directly to the Spring
-notification outbox. The committed fix retries transient callback failures.
-
-Current live-control situation:
-- issue #468 remains PROCESSING in legacy `gridshare.worker.upload-episode`;
-- fresh status queries #470 (source 93), #471 (source 94), #472 (GPU) are queued
-  behind it;
-- issue #473 is queued to stop the legacy GPU instance once the blocking upload
-  returns, before any WhisperX benchmark is started on the full episode;
-- after that stop, deploy the proxy-first + notification + transcript-stage
-  changes before restarting GPU preprocessing.
-
-
-### GPU auto-finalization validation — 2026-10-05
-
-The automatic GPU audio lifecycle and notification-isolation changes are now CI
-validated.
-
-Workflow run 37236098202 completed successfully:
-- Spring compile: success;
-- control-agent build/tests: success;
-- updater PowerShell parse: success;
-- Docker Compose validation: success.
-
-Separate control-agent test run 37236098180 also passed.
-
-The runtime behavior is:
-- observable GPU START notification is emitted at real launch;
-- no fake immediate COMPLETED for `bootstrap-start` or `benchmark-start`;
-- benchmark terminal success automatically fetches required artifacts locally;
-- fetched transcript/summary/proxy are verified and manifested locally;
-- `gridshare.worker.fetch-artifacts` always stops the paid GPU afterward;
-- local artifact import happens after GPU stop;
-- terminal COMPLETED is emitted only after finalization succeeds;
-- background/bootstrap/benchmark failure attempts automatic GPU shutdown;
-- bounded artifact-fetch failure also stops the GPU to prevent idle charges.
-
-These changes are committed but remain pending runtime deployment while legacy
-issue #468 is still holding the currently deployed control-agent process.
-
-
-### Scheduled processing lanes are isolated — 2026-10-05
-
-A root cause of cross-feature blocking was identified: Spring's default scheduled
-execution lane was being shared by long-running processors.
-
-The platform now uses separate schedulers:
-- `animeWorkflowTaskScheduler` — one thread, preserves serialized episode
-  workflow processing;
-- `mediaProcessingTaskScheduler` — one thread, preserves the intentional
-  one-media-job-at-a-time model;
-- `analyticsTaskScheduler` — one thread for YouTube analytics refresh;
-- `notificationTaskScheduler` — lightweight dedicated poll lane;
-- `notificationDeliveryExecutor` — multi-threaded Telegram/outbox delivery
-  workers with SKIP-LOCKED claims.
-
-A long local WhisperX/media call must no longer prevent media-job polling,
-analytics, or Telegram notification delivery.
-
-The currently deployed pre-change process may still be blocked; this scheduler
-separation takes effect after the pending platform deployment.
-
-
-### Current legacy GPU upload recovery decision — 2026-10-05
-
-The current RTX 3060 is not running WhisperX/audio preprocessing. The workflow
-never reached `gridshare.worker.benchmark-start`; control issue #468 is still
-inside the legacy synchronous full-episode SCP upload.
-
-Therefore the GPU should be stopped rather than allowed to remain billable.
-Issue #473 is already queued to stop instance
-`b39e441f-b68a-4aef-b8f3-7bcaf9485847`.
-
-Because the deployed control agent predates the new priority side channel, #473
-cannot execute until #468 exits (the legacy SCP subprocess has a 7200-second
-timeout).
-
-Recovery queue after #468:
-- #470 -> read source 93 status;
-- #471 -> read source 94 status;
-- #472 -> read GPU status;
-- #473 -> stop GPU;
-- #474 -> request deployment of the latest branch.
-
-The updated application now auto-requeues any anime workflow left PROCESSING by
-an application restart, so S02E17 does not require a manual database reset after
-deployment. S03E04 is already queued.
-
-For immediate manual recovery of this one legacy incident only, restarting the
-`content-platform-control-agent` container kills the stuck local SCP while
-leaving Spring/media-worker data intact; persisted command state then prevents
-blind replay and allows the queued stop/deploy sequence to continue.
+These changes are repository-validated but must not be described as live until
+the current branch is deployed and runtime-checked.
 
 ### Notification isolation repository validation — 2026-10-05
 
