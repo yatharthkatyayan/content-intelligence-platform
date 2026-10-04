@@ -60,3 +60,237 @@ Discovery for the next post-analytics Short starts on 2026-10-04 using:
 - experimental-format exploration.
 
 Ideas from this session are appended below.
+
+## Discovery snapshot — 2026-10-04
+
+### Source inventory
+
+Local media discovery found:
+- Jujutsu Kaisen Season 2 episodes 1 through 21 in English dub;
+- one Bleach TYBW source episode.
+
+Existing analysis proxies map to:
+- JJK S02E01;
+- JJK S02E02;
+- JJK S02E03;
+- JJK S02E04.
+
+JJK S02E05 through S02E21 are locally available but do not currently have
+analysis proxies. Do not preprocess them indiscriminately; use the ranked idea
+needs below and ask the user before paid/cloud GPU preprocessing.
+
+### Toji lost because he stopped being Toji
+
+- Status: READY_TO_SCRIPT
+- Anime / arc: JJK S02E04, Hidden Inventory
+- Hook / thesis: Toji had already proved his strategy worked; the rematch went
+  wrong when pride made him fight awakened Gojo instead of leaving.
+- Why viewers may care: turns a famous power-scaling scene into a character flaw
+  argument and naturally invites "Toji could/couldn't have escaped" comments.
+- Evidence / receipts: S02E04 source is already proxied; verify exact source
+  dialogue about choosing to fight instead of running before scripting.
+- Current fandom signal: a July 2026 Jujutsufolk Toji thread exceeded 4k votes
+  and directly re-litigated whether he fought Gojo because he wanted to rather
+  than because he had no escape.
+- YouTube-performance hypothesis: immediate claim + immediate rematch receipt can
+  avoid the channel's current first-15-second setup problem.
+- Source material required: existing S02E04 proxy/original.
+- Preprocessing required: none.
+- Experimental element: character-psychology argument instead of recap.
+- Risks / factual checks: verify wording and avoid claiming survival was certain.
+- Next action: hold until the current Toji Short's deep Analytics matures, then
+  decide whether another Toji upload is smart or repetitive.
+- Decision notes: strongest zero-GPU option discovered so far.
+- Research signal:
+  https://www.reddit.com/r/Jujutsufolk/comments/1v450ek/it_is_not_fair_toji/
+
+### Toji's biggest victim was Geto, not Gojo
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK Hidden Inventory, S02E03-S02E05
+- Hook / thesis: Gojo survived Toji and became stronger; Geto survived Toji's
+  aftermath and began falling apart.
+- Why viewers may care: reframes one of JJK's most famous fights around its
+  longer emotional consequence instead of the obvious winner/loser.
+- Evidence / receipts: Riko's death, Geto's loss to Toji, Gojo's awakening, then
+  Geto's isolation/radicalization in S02E05.
+- Current fandom signal: Toji moral debate remains active, while April 2026
+  Geto/Kenjaku slander discussion exceeded 2k votes and included the recurring
+  oversimplification that Geto "turned evil because the kid he babysat died."
+- YouTube-performance hypothesis: combines the current Toji interest with the
+  deeper character analysis that previously converted better to subscribers.
+- Source material required: existing S02E03/E04 proxies plus S02E05.
+- Preprocessing required: S02E05 analysis proxy/transcript/editorial context.
+- Experimental element: consequence-chain storytelling across episodes.
+- Risks / factual checks: frame Toji as a catalyst, not the sole cause of
+  Geto's ideology.
+- Next action: high-priority candidate if S02E05 preprocessing is approved.
+- Decision notes: one of the strongest growth candidates from the first research
+  pass.
+- Research signal:
+  https://www.reddit.com/r/Jujutsufolk/comments/1sbikxl/there_is_never_enough_geto_and_kenjaku_slander/
+
+### Geto did not snap because Riko died
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK Hidden Inventory, S02E03-S02E05
+- Hook / thesis: the fandom compresses Geto's fall into one death, but the anime
+  shows a sequence of trauma, ideological isolation and reinforcing events.
+- Why viewers may care: directly challenges a current fandom shorthand and gives
+  viewers a reason to argue about whether Geto was understandable or simply
+  indefensible.
+- Evidence / receipts: Riko/Toji aftermath plus S02E05 deterioration and
+  ideological turning points.
+- Current fandom signal: current Geto slander discussion shows the simplified
+  "one event made him evil" framing is still common and emotionally charged.
+- YouTube-performance hypothesis: "the fandom remembers this wrong" gives a
+  clear opening conflict and can deliver the first proof within seconds.
+- Source material required: S02E03/E04 plus S02E05.
+- Preprocessing required: S02E05.
+- Experimental element: misconception-correction format.
+- Risks / factual checks: do not excuse mass murder; explain causal progression
+  without moral endorsement.
+- Next action: compare against "Toji's biggest victim was Geto" after S02E05 is
+  searchable.
+- Decision notes: likely overlaps the previous concept; preserve both until the
+  better script thesis is proven.
+
+### Megumi was not a bum for summoning Mahoraga
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK Shibuya, primarily S02E17
+- Hook / thesis: the "Mahoraga merchant" meme ignores that Megumi was already
+  critically depleted and believed he was about to die.
+- Why viewers may care: directly engages one of JJK fandom's longest-running
+  memes while giving both Megumi defenders and slanderers a side to take.
+- Evidence / receipts: Megumi's condition immediately before Haruta and the
+  Mahoraga ritual.
+- Current fandom signal: August 2026 Jujutsufolk discussion explicitly
+  re-litigating this scene reached hundreds of votes; another 2026 meme thread
+  around Megumi constantly summoning Mahoraga reached thousands.
+- YouTube-performance hypothesis: meme-recognition in the first second, then an
+  immediate visual receipt, should improve post-hook retention and comments.
+- Source material required: S02E17.
+- Preprocessing required: S02E17.
+- Experimental element: "the fandom meme is wrong" defense/roast hybrid.
+- Risks / factual checks: preserve the joke; do not overstate Megumi's exact
+  remaining cursed energy without source confirmation.
+- Next action: high-priority Shibuya preprocessing candidate.
+- Research signals:
+  https://www.reddit.com/r/Jujutsufolk/comments/1w0f0fo/you_guys_dont_actually_think_megumi_is_an_bum_for/
+  https://www.reddit.com/r/Jujutsufolk/comments/1ryvpks/bro/
+
+### Gojo was sealed by nostalgia, not strength
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK Shibuya + Hidden Inventory
+- Hook / thesis: the villains could not overpower Gojo, so Kenjaku weaponized
+  Geto's face and the Prison Realm's one-minute mental-time condition.
+- Why viewers may care: converts familiar plot mechanics into a psychological
+  attack thesis and connects two seasons/eras emotionally.
+- Evidence / receipts: Geto/Gojo relationship from Hidden Inventory and Gojo's
+  reaction during the Shibuya sealing sequence.
+- Current fandom signal: 2026 discussion continues to frame Gojo as carrying the
+  entire Shibuya side and debate matchups where brute force would fail.
+- YouTube-performance hypothesis: open with the sealing result immediately,
+  then reveal the emotional exploit instead of spending time on setup.
+- Source material required: existing S02E01-E04 context plus S02E09.
+- Preprocessing required: S02E09.
+- Experimental element: psychological-heist explanation rather than fight recap.
+- Risks / factual checks: verify the exact Prison Realm timing explanation and
+  source dialogue.
+- Next action: high-priority preprocessing candidate.
+
+### Nanami was not necessarily doomed after Jogo
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK Shibuya, S02E14/S02E18
+- Hook / thesis: Mahito may have been the event that made Nanami's death
+  unavoidable; the burn injuries alone were not obviously an instant death
+  sentence.
+- Why viewers may care: emotionally charged "what if" around a beloved character
+  with a simple yes/no debate.
+- Evidence / receipts: Nanami after Jogo, his movement before meeting Mahito,
+  and comparative canon context that must be verified before scripting.
+- Current fandom signal: April 2026 "could Nanami have survived Shibuya if
+  Mahito didn't kill him" discussion exceeded 2k votes; a related "what role
+  would he play if he survived" thread exceeded 4k.
+- YouTube-performance hypothesis: a direct counterfactual question can create
+  comments without delaying the first source receipt.
+- Source material required: S02E14 and S02E18; later-season footage only if the
+  idea expands beyond the survival question.
+- Preprocessing required: S02E14 and S02E18.
+- Experimental element: evidence-based alternate-timeline format.
+- Risks / factual checks: survival cannot be presented as certain; verify all
+  injury comparisons against canon/source material.
+- Next action: medium-high priority after the faster one-episode experiments.
+- Research signals:
+  https://www.reddit.com/r/Jujutsufolk/comments/1smyk9l/could_nanami_have_survived_shibuya_if_mahito/
+  https://www.reddit.com/r/Jujutsufolk/comments/1sgundg/if_nanami_survived_what_roles_would_he_play_in/
+
+### Yuji was found not guilty and still convicted himself
+
+- Status: NEEDS_SOURCE
+- Anime / arc: JJK Shibuya -> Season 3 Culling Game
+- Hook / thesis: Higuruma's courtroom gives Yuji a legal reason not to own
+  Sukuna's Shibuya massacre, but Yuji's guilt is so deep that he still treats
+  himself as responsible.
+- Why viewers may care: timely Season 3 material, a strong emotional argument,
+  and a natural debate over guilt/responsibility.
+- Evidence / receipts: Shibuya destruction/guilt plus Yuji vs Higuruma trial.
+- Current fandom signal: Season 3 Episode 9 discussion praised this exact
+  narrative point and the Higuruma fight; the anime adaptation itself generated
+  strong discussion around Higuruma and Yuji.
+- YouTube-performance hypothesis: a courtroom verdict is an instantly
+  understandable first receipt, followed by the Shibuya contrast; this should
+  fit the channel's need for faster first payoff.
+- Source material required: S02E16/S02E17 context plus JJK S03E09.
+- Preprocessing required: S02E16/S02E17 locally if needed; S03E09 is not
+  currently downloaded.
+- Experimental element: cross-season psychological argument built around a
+  literal legal verdict.
+- Risks / factual checks: distinguish legal responsibility, moral guilt and
+  Yuji's subjective self-blame.
+- Next action: recommend acquiring JJK S03E09; if convenient, acquiring the full
+  Season 3 gives a timely current-anime idea pool.
+- Decision notes: highest-upside missing-source idea from the current research
+  pass because it is both current and character-driven.
+- Research signal:
+  https://www.reddit.com/r/Jujutsufolk/comments/1rlju2i/jujutsu_kaisen_season_3_episode_9_discussion/
+
+### Jogo had the worst matchmaking in JJK
+
+- Status: DISCOVERED
+- Anime / arc: JJK Season 1 + Shibuya
+- Hook / thesis: Jogo's reputation looks worse because his signature matchups
+  were against Gojo and Sukuna rather than peers.
+- Why viewers may care: familiar "fraud" discourse, power-scaling comments and
+  visually spectacular fight receipts.
+- Evidence / receipts: Gojo vs Jogo plus Sukuna vs Jogo.
+- Current fandom signal: ongoing Shibuya power-scaling discussion remains active.
+- YouTube-performance hypothesis: high visual intensity and a simple argument,
+  but risks becoming generic powerscaling.
+- Source material required: S02E16 plus the relevant Season 1 Jogo/Gojo episode.
+- Preprocessing required: S02E16 and missing Season 1 source.
+- Experimental element: matchmaking/statistical-reputation framing.
+- Risks / factual checks: avoid unsupported numerical scaling.
+- Next action: defer until a stronger script angle or Season 1 source justifies
+  acquisition.
+- Decision notes: lower priority than the character-psychology concepts above.
+
+## Current preprocessing priority
+
+Do not launch GPU work without user approval.
+
+If approved, the first targeted local batch should be:
+1. S02E05 — unlocks the strongest Geto/Toji consequence ideas;
+2. S02E09 — unlocks the Gojo sealing/psychological exploit idea;
+3. S02E17 — unlocks the current Megumi/Mahoraga fandom debate;
+4. S02E18 — unlocks the Nanami survival counterfactual.
+
+S02E14 and S02E16 are useful second-wave additions depending on which idea wins.
+
+Highest-value missing download discovered so far:
+- JJK S03E09 for the Yuji/Higuruma guilt-versus-responsibility concept;
+- if obtaining the full JJK Season 3 is convenient, it would materially expand
+  the current/timely idea pool ahead of Season 4 hype.
