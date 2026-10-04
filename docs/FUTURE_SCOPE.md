@@ -118,19 +118,28 @@ Still required before this becomes DONE:
 
 ### YouTube reach / Reporting API
 
-Status: PLANNED
+Status: IN_PROGRESS
 
-Add YouTube Reporting API ingestion using the already approved
-`yt-analytics.readonly` scope so no further OAuth write permission is needed.
+Implemented in code:
+- read-only Reporting API client using the existing
+  `yt-analytics.readonly` scope;
+- idempotent discovery/creation of `channel_reach_basic_a1`;
+- persisted reporting job and processed-report identities;
+- authorized CSV download/import;
+- daily `video_thumbnail_impressions` and
+  `video_thumbnail_impressions_ctr` persistence;
+- reach aggregates merged into channel/video summaries;
+- `youtube.analytics.reach` control action.
 
-Primary target:
-- `channel_reach_basic_a1` for video thumbnail impressions and CTR;
-- later consider traffic-source/device reach reports when they materially help
-  strategy.
+Remaining before DONE:
+1. enable YouTube Reporting API in the Google Cloud project;
+2. re-authorize the narrowed read-only OAuth grant;
+3. create/validate the real reach job;
+4. ingest the first generated/historical reach reports as YouTube makes them
+   available.
 
-Persist generated bulk reports locally and merge reach signals into the same
-per-video feedback view. This should help distinguish distribution/reach
-problems from retention/content-quality problems.
+Later consider combined reach/device/traffic reports only when they materially
+improve strategy.
 
 ## Restore YouTube publication writes after quality gate
 
