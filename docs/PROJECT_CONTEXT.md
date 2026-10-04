@@ -1135,3 +1135,31 @@ Current live-control situation:
   returns, before any WhisperX benchmark is started on the full episode;
 - after that stop, deploy the proxy-first + notification + transcript-stage
   changes before restarting GPU preprocessing.
+
+
+### GPU auto-finalization validation — 2026-10-05
+
+The automatic GPU audio lifecycle and notification-isolation changes are now CI
+validated.
+
+Workflow run 37236098202 completed successfully:
+- Spring compile: success;
+- control-agent build/tests: success;
+- updater PowerShell parse: success;
+- Docker Compose validation: success.
+
+Separate control-agent test run 37236098180 also passed.
+
+The runtime behavior is:
+- observable GPU START notification is emitted at real launch;
+- no fake immediate COMPLETED for `bootstrap-start` or `benchmark-start`;
+- benchmark terminal success automatically fetches required artifacts locally;
+- fetched transcript/summary/proxy are verified and manifested locally;
+- `gridshare.worker.fetch-artifacts` always stops the paid GPU afterward;
+- local artifact import happens after GPU stop;
+- terminal COMPLETED is emitted only after finalization succeeds;
+- background/bootstrap/benchmark failure attempts automatic GPU shutdown;
+- bounded artifact-fetch failure also stops the GPU to prevent idle charges.
+
+These changes are committed but remain pending runtime deployment while legacy
+issue #468 is still holding the currently deployed control-agent process.
