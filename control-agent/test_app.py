@@ -566,6 +566,87 @@ class ContentControlAgentTest(unittest.TestCase):
             )
         )
 
+    def test_youtube_auth_url_maps_to_spring(self):
+        call = app.command_to_call(
+            "youtube.auth-url",
+            {},
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/youtube/oauth/start"
+            )
+        )
+
+    def test_youtube_auth_revoke_maps_to_spring(self):
+        call = app.command_to_call(
+            "youtube.auth-revoke",
+            {},
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/youtube/oauth/revoke"
+            )
+        )
+        self.assertEqual({}, call.body)
+
+    def test_youtube_analytics_actions_map_to_spring(self):
+        sync = app.command_to_call(
+            "youtube.analytics.sync",
+            {"backfill": True},
+        )
+        channel = app.command_to_call(
+            "youtube.analytics.channel",
+            {"days": 14},
+        )
+        videos = app.command_to_call(
+            "youtube.analytics.videos",
+            {"days": 30},
+        )
+        video = app.command_to_call(
+            "youtube.analytics.video",
+            {"videoId": "abc123", "days": 90},
+        )
+        retention = app.command_to_call(
+            "youtube.analytics.retention",
+            {"videoId": "abc123"},
+        )
+        traffic = app.command_to_call(
+            "youtube.analytics.traffic-sources",
+            {"videoId": "abc123"},
+        )
+
+        self.assertEqual("POST", sync.method)
+        self.assertIn(
+            "/api/v1/youtube/analytics/sync?backfill=true",
+            sync.url,
+        )
+        self.assertIn(
+            "/api/v1/youtube/analytics/channel?days=14",
+            channel.url,
+        )
+        self.assertIn(
+            "/api/v1/youtube/analytics/videos?days=30",
+            videos.url,
+        )
+        self.assertIn(
+            "/api/v1/youtube/analytics/videos/abc123?days=90",
+            video.url,
+        )
+        self.assertTrue(
+            retention.url.endswith(
+                "/api/v1/youtube/analytics/videos/abc123/retention"
+            )
+        )
+        self.assertTrue(
+            traffic.url.endswith(
+                "/api/v1/youtube/analytics/videos/abc123/traffic-sources"
+            )
+        )
+
     def test_publication_queue_maps_to_spring(self):
         call = app.command_to_call(
             "publication.queue",
