@@ -8,6 +8,7 @@ import com.yatharth.contentplatform.content.admin.anime.service.AdminAnimeServic
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobResponse;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import com.yatharth.contentplatform.content.video.media.notification.MediaJobNotificationTestResponse;
+import com.yatharth.contentplatform.content.video.media.artifact.RenderedShortAccessResponse;
 import com.yatharth.contentplatform.source.anime.workflow.AnimeEpisodeWorkflowStage;
 import com.yatharth.contentplatform.source.anime.workflow.AnimeEpisodeWorkflowStatus;
 import lombok.RequiredArgsConstructor;
@@ -60,6 +61,24 @@ public class AdminAnimeController {
     ) {
         return ResponseEntity.ok(
                 adminAnimeService.getCreativeMediaJobs(status, sourceContentId)
+        );
+    }
+
+    @PostMapping("/media-jobs/{mediaJobId}/rendered-access")
+    public ResponseEntity<RenderedShortAccessResponse> ensureRenderedShortAccess(
+            @PathVariable Long mediaJobId
+    ) {
+        return ResponseEntity.ok(
+                adminAnimeService.ensureRenderedShortAccess(mediaJobId)
+        );
+    }
+
+    @GetMapping("/media-jobs/{mediaJobId}/rendered-access")
+    public ResponseEntity<RenderedShortAccessResponse> getRenderedShortAccess(
+            @PathVariable Long mediaJobId
+    ) {
+        return ResponseEntity.ok(
+                adminAnimeService.getRenderedShortAccess(mediaJobId)
         );
     }
 
