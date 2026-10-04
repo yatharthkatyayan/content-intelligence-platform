@@ -535,3 +535,30 @@ Background bootstrap/benchmark failures also attempt automatic GPU shutdown.
 GPU lifecycle notifications are emitted directly by the control agent through
 the Spring notification outbox and are independent of media-worker queue
 activity.
+
+
+### Priority side channel
+
+The control agent has a dedicated priority polling lane for operations that must
+remain responsive while a normal control action is long-running:
+
+- `notification.send`
+- `media.notification-test`
+- `episode.status`
+- `gridshare.instance.status`
+- `gridshare.worker.bootstrap-status`
+- `gridshare.worker.benchmark-status`
+- `gridshare.instance.stop`
+- `control-agent.update`
+- `control-agent.update-status`
+- `control-agent.listener-status`
+
+This prevents long uploads or provider calls from blocking notification
+delivery, status inspection, emergency GPU shutdown, or deployment requests.
+
+For legacy deployments that predate this side channel, a synchronous SCP may
+still block the whole agent. If immediate recovery is required, restarting only
+the `content-platform-control-agent` container terminates that local SCP
+process. Persisted idempotency state prevents blind replay; queued status/stop/
+update commands can then drain. Do not restart the media worker solely to
+recover the control agent.
