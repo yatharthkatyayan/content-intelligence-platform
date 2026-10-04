@@ -68,6 +68,7 @@ Persist information such as:
 - known-good control-agent actions/endpoints and operational workflows;
 - runtime/deployment facts that change how future work should be performed;
 - accepted creative/process rules and user preferences;
+- meaningful YouTube performance learnings, creative hypotheses and experiment results;
 - validated quality baselines and known defects;
 - failed approaches and why they failed when repeating them would waste time;
 - external source requirements that should be requested later;
