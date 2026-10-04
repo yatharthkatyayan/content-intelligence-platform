@@ -190,7 +190,9 @@ Available control actions:
   - explicitly revokes/deletes the stored OAuth credential before narrowing
     scopes; mutating external auth state.
 - `youtube.analytics.sync`
-  - mutating local state only; never writes to YouTube;
+  - mutates the local analytics store and may idempotently create the
+    read-only YouTube Reporting job used for reach data;
+  - it never uploads, edits, schedules, publishes or deletes YouTube content;
   - `backfill=true` discovers the owned channel/uploads and refreshes all
     available historical Analytics data;
   - `backfill=false` refreshes the recent lookback window plus current
