@@ -10,6 +10,26 @@ import app
 
 class ContentControlAgentTest(unittest.TestCase):
 
+    def test_prepared_ssh_key_uses_private_runtime_permissions(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            mounted = root / "mounted" / "id_ed25519"
+            mounted.parent.mkdir(parents=True)
+            mounted.write_bytes(b"private-key")
+            mounted.chmod(0o777)
+
+            state_db = root / "state" / "control-agent.db"
+
+            with (
+                patch.object(app, "SSH_KEY_PATH", mounted.resolve()),
+                patch.object(app, "STATE_DB", state_db),
+            ):
+                prepared = app.prepared_ssh_key_path()
+
+            self.assertNotEqual(mounted.resolve(), prepared)
+            self.assertEqual(b"private-key", prepared.read_bytes())
+            self.assertEqual(0o600, prepared.stat().st_mode & 0o777)
+
     def test_parse_raw_json_command(self):
         parsed = app.parse_command(
             json.dumps(
