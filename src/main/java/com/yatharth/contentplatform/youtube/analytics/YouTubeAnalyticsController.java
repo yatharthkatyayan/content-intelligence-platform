@@ -88,6 +88,13 @@ public class YouTubeAnalyticsController {
                 analyticsRepository.trafficSources(videoId)
         );
         result.put(
+                "reach",
+                analyticsRepository.reachDaily(
+                        videoId,
+                        boundedDays
+                )
+        );
+        result.put(
                 "retention",
                 analyticsRepository.retention(videoId)
         );
@@ -100,6 +107,17 @@ public class YouTubeAnalyticsController {
             @PathVariable String videoId
     ) {
         return analyticsRepository.retention(videoId);
+    }
+
+    @GetMapping("/videos/{videoId}/reach")
+    public List<Map<String, Object>> reach(
+            @PathVariable String videoId,
+            @RequestParam(defaultValue = "30") int days
+    ) {
+        return analyticsRepository.reachDaily(
+                videoId,
+                boundedDays(days)
+        );
     }
 
     @GetMapping("/videos/{videoId}/traffic-sources")
