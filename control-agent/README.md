@@ -510,3 +510,28 @@ After full-episode WhisperX preprocessing and before normal creative/render work
 
 This is reusable episode preprocessing; do not correct only the selected Short
 range.
+
+
+### Automatic paid-GPU audio finalization
+
+Normal `gridshare.worker.benchmark-start` calls must include the local source
+identity (`sourceContentId`, `sourceRelativePath`) in addition to the uploaded
+proxy's `remoteRelativePath`.
+
+The background benchmark owns its terminal lifecycle:
+- remote WhisperX/proxy work finishes;
+- artifacts are fetched to `CLOUD_ARTIFACT_ROOT`;
+- transcript/summary/proxy presence and local SHA manifest are verified;
+- the paid GridShare instance is stopped automatically;
+- the local bundle is imported into the normal transcript/proxy caches;
+- only then is terminal COMPLETED notified.
+
+`gridshare.worker.fetch-artifacts` always stops the paid instance after a
+verified local copy. Disabling that stop is not supported for normal audio
+preprocessing.
+
+Background bootstrap/benchmark failures also attempt automatic GPU shutdown.
+
+GPU lifecycle notifications are emitted directly by the control agent through
+the Spring notification outbox and are independent of media-worker queue
+activity.
