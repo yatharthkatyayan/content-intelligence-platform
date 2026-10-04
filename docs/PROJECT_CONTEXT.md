@@ -725,3 +725,14 @@ Current editorial hypothesis:
 - do not overfit the small three-Short data sample;
 - the current channel needs stronger comment prompts/argument structure, not
   merely faster cutting.
+
+
+### Notification preference for discovery
+
+Accepted on 2026-10-04:
+- do not send Telegram/platform task notifications for routine artifact
+  discovery;
+- do not send Telegram/platform task notifications for local episode
+  inspection;
+- keep those tasks in normal logs/observability;
+- meaningful preprocessing/GPU/render work and failures continue to notify.
