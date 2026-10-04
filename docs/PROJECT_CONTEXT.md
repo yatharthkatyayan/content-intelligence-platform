@@ -598,3 +598,40 @@ the Google account's **default YouTube channel for third-party apps** before
 authorizing the Content Platform. Then re-authorize and verify
 `youtube.channels` returns Anime Moment Lab before running the historical
 analytics backfill.
+
+
+### First real Anime Moment Lab analytics baseline
+
+Historical backfill completed on 2026-10-04 against the verified Brand Account
+channel `UCTRpUFj2JlOaEmprYFjaylw`.
+
+Backfill result:
+- 3 published videos discovered;
+- 6 daily metric rows upserted;
+- 3 lifetime Analytics snapshots;
+- 3 near-real-time public-stat snapshots;
+- 200 retention points;
+- 15 traffic-source rows;
+- zero per-video failures.
+
+The YouTube Reporting reach job was created successfully but is still
+`WAITING_FOR_REPORT`; impressions/CTR will populate after YouTube generates
+the first report.
+
+Initial strategy signal:
+- Hallway is the strongest measured Short so far: ~66.4% engaged-views/views,
+  ~33.0s average view duration, ~37.6% average percentage viewed, and 4
+  subscribers gained;
+- Second Threat is weaker: ~55.2% engaged-views/views, ~28.2s average view
+  duration, ~35.0% average percentage viewed, and 1 subscriber gained;
+- both mature retention curves show the biggest problem in the first
+  approximately 15-20 seconds;
+- Second Threat specifically drops sharply after the opening hook;
+- prioritize a faster first receipt/payoff and stronger post-hook bridge rather
+  than blindly shortening coherent stories;
+- Toji currently has 1,269 near-real-time views and 45 likes, but deep Analytics
+  had not populated at the first backfill, so defer retention conclusions for
+  that Short.
+
+Real performance review is now mandatory before selecting the next serious
+Short idea.
