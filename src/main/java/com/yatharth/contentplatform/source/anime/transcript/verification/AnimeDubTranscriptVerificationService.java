@@ -159,8 +159,8 @@ public class AnimeDubTranscriptVerificationService {
 
     /**
      * Returns the current READY full-episode verification when one exists for the
-     * immutable WhisperX transcript. Missing or NEEDS_REVIEW artifacts intentionally
-     * fall back to the legacy correction overlay for downstream editorial context.
+     * immutable WhisperX transcript. Production/editorial paths must call getReady
+     * and fail closed when verification is missing or still NEEDS_REVIEW.
      */
     @Transactional(readOnly = true)
     public Optional<AnimeDubTranscriptVerificationResponse> findReady(
