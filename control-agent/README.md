@@ -70,6 +70,9 @@ allowlisted action or important operational capability changes.
 - media.jobs
 - episode.ingest
 - episode.preprocess
+- episode.transcript-verification-context
+- episode.transcript-verification.submit
+- episode.transcript-verification
 - episode.status
 - episode.editorial-context
 - episode.analysis-proxy
@@ -484,3 +487,21 @@ CreativePlan without timestamp ambiguity.
 The analysis proxy is the default editorial copy. The original full-resolution
 episode remains authoritative for targeted final crop/detail validation and
 final rendering.
+
+
+### Whole-episode transcript verification
+
+For English-dub anime, production uses WhisperX timing as authoritative. Subtitle
+and CC text is supporting evidence only.
+
+After full-episode WhisperX preprocessing and before normal creative/render work:
+
+1. fetch `episode.transcript-verification-context`;
+2. self-review every WhisperX word for the complete episode;
+3. submit full contiguous coverage through
+   `episode.transcript-verification.submit`;
+4. inspect `episode.transcript-verification`;
+5. proceed only when the verification is READY with no ambiguous spans.
+
+This is reusable episode preprocessing; do not correct only the selected Short
+range.
