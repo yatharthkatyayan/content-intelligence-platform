@@ -248,10 +248,13 @@ public class TelegramMediaJobNotificationSender
             case "REVIEW_ARTIFACT_METADATA" -> "Artifact metadata";
             case "REVIEW_ARTIFACT_FRAMES" -> "Review frames";
             case "REVIEW_ARTIFACT_SHOTS" -> "Review analysis";
-            case "GRIDSHARE.WORKER.BOOTSTRAP" -> "GPU setup";
+            case "GRIDSHARE.WORKER.BOOTSTRAP",
+                 "GRIDSHARE.WORKER.BOOTSTRAP-START" -> "GPU setup";
             case "GRIDSHARE.WORKER.UPLOAD-EPISODE" -> "GPU episode upload";
-            case "GRIDSHARE.WORKER.BENCHMARK" -> "GPU benchmark";
+            case "GRIDSHARE.WORKER.BENCHMARK",
+                 "GRIDSHARE.WORKER.BENCHMARK-START" -> "GPU preprocessing";
             case "GRIDSHARE.WORKER.FETCH-ARTIFACTS" -> "GPU artifact download";
+            case "GRIDSHARE.WORKER.IMPORT-ARTIFACTS" -> "GPU artifact import";
             case "GRIDSHARE.INSTANCE.LAUNCH",
                  "GRIDSHARE.LAUNCH-BEST-GPU" -> "GPU launch";
             case "GRIDSHARE.INSTANCE.STOP" -> "GPU stop";
