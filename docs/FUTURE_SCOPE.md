@@ -24,6 +24,17 @@ work.
 - DEFERRED — intentionally postponed
 - DONE — implemented and validated; move durable details to current-state docs
 
+## Routine discovery notification suppression
+
+Status: DONE
+
+Current notification preference:
+- artifact discovery is silent on phone;
+- episode inspection is silent on phone;
+- the tasks remain logged;
+- preprocessing, GPU work, renders, failures and approval/action-required
+  events continue to notify.
+
 ## Task-completion notifications
 
 Status: DONE
