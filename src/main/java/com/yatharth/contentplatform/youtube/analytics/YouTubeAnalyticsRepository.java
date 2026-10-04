@@ -115,6 +115,125 @@ public class YouTubeAnalyticsRepository {
         );
     }
 
+    public boolean videoExists(String videoId) {
+        Integer count =
+                jdbcTemplate.queryForObject(
+                        """
+                        SELECT COUNT(*)
+                        FROM youtube_channel_videos
+                        WHERE video_id = ?
+                        """,
+                        Integer.class,
+                        videoId
+                );
+
+        return count != null && count > 0;
+    }
+
+    public void upsertReportingJob(
+            YouTubeReportingClient.ReportingJob job,
+            Instant checkedAt
+    ) {
+        jdbcTemplate.update(
+                """
+                INSERT INTO youtube_reporting_jobs (
+                    report_type_id,
+                    job_id,
+                    job_name,
+                    created_at,
+                    last_checked_at
+                ) VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT (report_type_id) DO UPDATE SET
+                    job_id = EXCLUDED.job_id,
+                    job_name = EXCLUDED.job_name,
+                    created_at = EXCLUDED.created_at,
+                    last_checked_at = EXCLUDED.last_checked_at
+                """,
+                job.reportTypeId(),
+                job.id(),
+                job.name(),
+                parseTimestamp(job.createTime()),
+                Timestamp.from(checkedAt)
+        );
+    }
+
+    public boolean reportingReportProcessed(
+            String reportId
+    ) {
+        Integer count =
+                jdbcTemplate.queryForObject(
+                        """
+                        SELECT COUNT(*)
+                        FROM youtube_reporting_processed_reports
+                        WHERE report_id = ?
+                        """,
+                        Integer.class,
+                        reportId
+                );
+
+        return count != null && count > 0;
+    }
+
+    public void markReportingReportProcessed(
+            YouTubeReportingClient.ReportingReport report,
+            Instant processedAt
+    ) {
+        jdbcTemplate.update(
+                """
+                INSERT INTO youtube_reporting_processed_reports (
+                    report_id,
+                    job_id,
+                    start_time,
+                    end_time,
+                    create_time,
+                    processed_at
+                ) VALUES (?, ?, ?, ?, ?, ?)
+                ON CONFLICT (report_id) DO UPDATE SET
+                    start_time = EXCLUDED.start_time,
+                    end_time = EXCLUDED.end_time,
+                    create_time = EXCLUDED.create_time,
+                    processed_at = EXCLUDED.processed_at
+                """,
+                report.id(),
+                report.jobId(),
+                parseTimestamp(report.startTime()),
+                parseTimestamp(report.endTime()),
+                parseTimestamp(report.createTime()),
+                Timestamp.from(processedAt)
+        );
+    }
+
+    public void upsertReachDaily(
+            String videoId,
+            LocalDate metricDate,
+            long impressions,
+            double ctr,
+            Instant syncedAt
+    ) {
+        jdbcTemplate.update(
+                """
+                INSERT INTO youtube_video_reach_daily_metrics (
+                    video_id,
+                    metric_date,
+                    thumbnail_impressions,
+                    thumbnail_impressions_ctr,
+                    synced_at
+                ) VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT (video_id, metric_date) DO UPDATE SET
+                    thumbnail_impressions =
+                        EXCLUDED.thumbnail_impressions,
+                    thumbnail_impressions_ctr =
+                        EXCLUDED.thumbnail_impressions_ctr,
+                    synced_at = EXCLUDED.synced_at
+                """,
+                videoId,
+                Date.valueOf(metricDate),
+                impressions,
+                ctr,
+                Timestamp.from(syncedAt)
+        );
+    }
+
     public void insertRealtimeSnapshot(
             YouTubeRealtimeStatistics statistics,
             Instant capturedAt
@@ -272,12 +391,31 @@ public class YouTubeAnalyticsRepository {
                         AS subscribers_gained,
                     COALESCE(SUM(d.subscribers_lost), 0)
                         AS subscribers_lost,
+                    COALESCE((
+                        SELECT SUM(r.thumbnail_impressions)
+                        FROM youtube_video_reach_daily_metrics r
+                        WHERE r.metric_date >= CURRENT_DATE - ?
+                    ), 0) AS thumbnail_impressions,
+                    COALESCE((
+                        SELECT
+                            CASE
+                                WHEN SUM(r.thumbnail_impressions) = 0 THEN 0
+                                ELSE SUM(
+                                    r.thumbnail_impressions_ctr
+                                    * r.thumbnail_impressions
+                                ) / SUM(r.thumbnail_impressions)
+                            END
+                        FROM youtube_video_reach_daily_metrics r
+                        WHERE r.metric_date >= CURRENT_DATE - ?
+                    ), 0) AS thumbnail_impressions_ctr,
                     MAX(v.last_synced_at) AS last_synced_at
                 FROM youtube_channel_videos v
                 LEFT JOIN youtube_video_daily_metrics d
                     ON d.video_id = v.video_id
                     AND d.metric_date >= CURRENT_DATE - ?
                 """,
+                Math.max(1, days),
+                Math.max(1, days),
                 Math.max(1, days)
         );
     }
@@ -312,7 +450,26 @@ public class YouTubeAnalyticsRepository {
                     COALESCE(SUM(d.subscribers_gained), 0)
                         AS subscribers_gained,
                     COALESCE(SUM(d.subscribers_lost), 0)
-                        AS subscribers_lost
+                        AS subscribers_lost,
+                    COALESCE((
+                        SELECT SUM(r.thumbnail_impressions)
+                        FROM youtube_video_reach_daily_metrics r
+                        WHERE r.video_id = v.video_id
+                          AND r.metric_date >= CURRENT_DATE - ?
+                    ), 0) AS thumbnail_impressions,
+                    COALESCE((
+                        SELECT
+                            CASE
+                                WHEN SUM(r.thumbnail_impressions) = 0 THEN 0
+                                ELSE SUM(
+                                    r.thumbnail_impressions_ctr
+                                    * r.thumbnail_impressions
+                                ) / SUM(r.thumbnail_impressions)
+                            END
+                        FROM youtube_video_reach_daily_metrics r
+                        WHERE r.video_id = v.video_id
+                          AND r.metric_date >= CURRENT_DATE - ?
+                    ), 0) AS thumbnail_impressions_ctr
                 FROM youtube_channel_videos v
                 LEFT JOIN youtube_video_daily_metrics d
                     ON d.video_id = v.video_id
@@ -324,6 +481,8 @@ public class YouTubeAnalyticsRepository {
                     v.last_synced_at
                 ORDER BY v.published_at DESC NULLS LAST, v.video_id
                 """,
+                Math.max(1, days),
+                Math.max(1, days),
                 Math.max(1, days)
         );
     }
@@ -363,7 +522,27 @@ public class YouTubeAnalyticsRepository {
                             COALESCE(SUM(d.subscribers_gained), 0)
                                 AS subscribers_gained,
                             COALESCE(SUM(d.subscribers_lost), 0)
-                                AS subscribers_lost
+                                AS subscribers_lost,
+                            COALESCE((
+                                SELECT SUM(r.thumbnail_impressions)
+                                FROM youtube_video_reach_daily_metrics r
+                                WHERE r.video_id = v.video_id
+                                  AND r.metric_date >= CURRENT_DATE - ?
+                            ), 0) AS thumbnail_impressions,
+                            COALESCE((
+                                SELECT
+                                    CASE
+                                        WHEN SUM(r.thumbnail_impressions) = 0
+                                            THEN 0
+                                        ELSE SUM(
+                                            r.thumbnail_impressions_ctr
+                                            * r.thumbnail_impressions
+                                        ) / SUM(r.thumbnail_impressions)
+                                    END
+                                FROM youtube_video_reach_daily_metrics r
+                                WHERE r.video_id = v.video_id
+                                  AND r.metric_date >= CURRENT_DATE - ?
+                            ), 0) AS thumbnail_impressions_ctr
                         FROM youtube_channel_videos v
                         LEFT JOIN youtube_video_daily_metrics d
                             ON d.video_id = v.video_id
@@ -375,6 +554,8 @@ public class YouTubeAnalyticsRepository {
                             v.published_at,
                             v.last_synced_at
                         """,
+                        Math.max(1, days),
+                        Math.max(1, days),
                         Math.max(1, days),
                         videoId
                 );
@@ -448,6 +629,27 @@ public class YouTubeAnalyticsRepository {
         );
     }
 
+    public List<Map<String, Object>> reachDaily(
+            String videoId,
+            int days
+    ) {
+        return jdbcTemplate.queryForList(
+                """
+                SELECT
+                    metric_date,
+                    thumbnail_impressions,
+                    thumbnail_impressions_ctr,
+                    synced_at
+                FROM youtube_video_reach_daily_metrics
+                WHERE video_id = ?
+                  AND metric_date >= CURRENT_DATE - ?
+                ORDER BY metric_date ASC
+                """,
+                videoId,
+                Math.max(1, days)
+        );
+    }
+
     public List<Map<String, Object>> realtimeSnapshots(
             String videoId,
             int limit
@@ -495,6 +697,13 @@ public class YouTubeAnalyticsRepository {
                 videoId,
                 Math.max(1, Math.min(limit, 500))
         );
+    }
+
+    private Timestamp parseTimestamp(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return Timestamp.from(Instant.parse(value));
     }
 
     private Timestamp timestamp(Instant instant) {
