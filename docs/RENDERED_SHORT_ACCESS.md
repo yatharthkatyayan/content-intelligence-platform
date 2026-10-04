@@ -144,3 +144,19 @@ button backed by the private presigned R2 URL.
 
 This keeps render completion independent from remote artifact upload while
 still giving the user direct phone access when the private copy is ready.
+
+
+## R2 cost safety
+
+Before every upload, the R2 storage implementation measures the actual bucket
+object bytes and calculates projected storage after the incoming Short.
+
+Safety thresholds:
+- Telegram warning at 8 GB;
+- absolute hard stop at 9 GB;
+- configuration may lower but cannot raise the 9 GB hard stop.
+
+If projected usage would exceed 9 GB, the Short remains safely completed
+locally but remote upload is blocked and the user is notified.
+
+See `docs/R2_COST_GUARD.md`.
