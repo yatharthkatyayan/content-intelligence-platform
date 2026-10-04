@@ -237,8 +237,9 @@ high-resolution crop/detail/motion checks and final rendering. Existing
 `local-media.visual-context` and `local-media.shot-analysis` remain the
 targeted source-episode inspection path.
 
-Finished rendered Shorts will still be uploaded by the user into ChatGPT for
-complete final review for now.
+Finished rendered Shorts may still be uploaded manually as a fallback, but the
+preferred path is the private R2 rendered-Short bridge once its local
+credentials are enabled and real-MP4 validation is complete.
 
 A Windows PowerShell 5 UTF-8 BOM issue was found during validation: listener
 heartbeat JSON must be read with `utf-8-sig`. This is fixed and validated;
