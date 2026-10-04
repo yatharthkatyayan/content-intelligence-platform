@@ -429,6 +429,31 @@ class ContentControlAgentTest(unittest.TestCase):
         )
         self.assertEqual({}, call.body)
 
+    @patch("app.time.sleep")
+    @patch("app.endpoint_request")
+    def test_platform_notification_retries_transient_callback_failures(
+        self,
+        endpoint_request,
+        sleep,
+    ):
+        endpoint_request.side_effect = [
+            RuntimeError("spring temporarily unavailable"),
+            {"httpStatus": 201, "body": {"id": 1}},
+        ]
+
+        app.post_platform_notification(
+            {
+                "notificationKind": "TASK",
+                "sourceSystem": "control-agent",
+                "taskId": "gpu-test",
+                "taskType": "gridshare.instance.launch",
+                "taskStatus": "STARTED",
+            }
+        )
+
+        self.assertEqual(2, endpoint_request.call_count)
+        sleep.assert_called_once_with(1)
+
     def test_notification_send_maps_to_platform_outbox(self):
         call = app.command_to_call(
             "notification.send",
