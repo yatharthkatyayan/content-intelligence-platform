@@ -212,6 +212,25 @@ For anime creative discovery:
 - future chats may ask the user for a specific missing episode/season/anime when
   a concrete editorial hypothesis needs it.
 
+## Notification execution isolation
+
+Notification production/delivery is now isolated from long processing lanes:
+
+- media-worker notifications -> dedicated media notification executor -> Spring
+  notification outbox;
+- control-agent task notifications -> dedicated control notification executor ->
+  Spring notification outbox;
+- explicit `notification.send` / `media.notification-test` controls ->
+  dedicated control-agent notification issue loop;
+- Spring outbox -> dedicated multi-thread notification scheduler -> Telegram.
+
+The central outbox uses `FOR UPDATE SKIP LOCKED`, allowing concurrent
+notification delivery without duplicate claims.
+
+Therefore media rendering, WhisperX, local preprocessing, GPU work, analytics
+sync, and other long jobs must not be used as a reason for delaying a
+user-facing notification.
+
 ### YouTube analytics / feedback loop
 
 Current OAuth mode is intentionally read-only:
