@@ -333,3 +333,18 @@ Retention lesson from the two mature Shorts:
 Do not overfit these conclusions: the channel sample is only three published
 Shorts and one still has delayed deep Analytics. Treat this as the first real
 feedback baseline and keep updating the hypothesis as more Shorts publish.
+
+
+## Full-episode dubbed transcript correctness baseline — 2026-10-05
+
+The production baseline now requires a READY full-episode transcript
+verification before normal anime editorial/render work.
+
+- WhisperX timing is authoritative.
+- Embedded subtitle/CC wording is advisory only.
+- Every WhisperX word across the entire episode must be explicitly reviewed.
+- Misheard wording, names and terminology are corrected without replacing the
+  WhisperX timing anchors.
+- Uncertain spans remain AMBIGUOUS and block READY status.
+- Clip-only correction is insufficient; one verified whole-episode artifact is
+  persisted and reused for every future Short from that source.
