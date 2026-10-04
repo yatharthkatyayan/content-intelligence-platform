@@ -13,7 +13,7 @@ public class YouTubeAnalyticsSyncScheduler {
 
     private final YouTubeAnalyticsSyncService syncService;
 
-    @Value("${youtube.analytics.enabled:false}")
+    @Value("${youtube.analytics.enabled:true}")
     private boolean enabled;
 
     @Scheduled(
