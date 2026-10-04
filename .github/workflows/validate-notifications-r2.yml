@@ -45,5 +45,5 @@ jobs:
         run: |
           chmod +x mvnw
           ./mvnw \
-            -Dtest=TelegramMediaJobNotificationSenderTests,R2RenderedShortStorageTests,R2OperationBudgetServiceTests,RenderedShortArtifactServiceTests,MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaJobNotificationPollerTests,MediaProcessingJobNotificationWiringTests,AnimeEpisodeWorkflowNotificationServiceTests,AnimeEpisodeWorkflowServiceTests \
+            -Dtest=TelegramMediaJobNotificationSenderTests,R2RenderedShortStorageTests,R2OperationBudgetServiceTests,RenderedShortArtifactServiceTests,MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaJobNotificationPollerTests,MediaProcessingJobNotificationWiringTests,AnimeEpisodeWorkflowNotificationServiceTests,AnimeEpisodeWorkflowServiceTests,AnimeEpisodeWorkflowProcessorTests \
             test
