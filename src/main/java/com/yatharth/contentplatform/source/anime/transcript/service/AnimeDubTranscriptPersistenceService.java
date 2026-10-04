@@ -80,6 +80,113 @@ public class AnimeDubTranscriptPersistenceService {
         );
     }
 
+    @Transactional(readOnly = true)
+    public Optional<AnimeDubTranscriptSnapshot> findFullEpisode(
+            Long sourceContentId,
+            String sourceFingerprint
+    ) {
+        return transcriptRepository
+                .findBySourceContentIdAndSourceFingerprint(
+                        sourceContentId,
+                        sourceFingerprint
+                )
+                .stream()
+                .filter(transcript ->
+                        transcript.getWindowStartTimeSeconds() == null
+                                && transcript.getWindowEndTimeSeconds() == null
+                )
+                .sorted(
+                        Comparator.comparing(
+                                AnimeDubTranscript::getUpdatedAt,
+                                Comparator.nullsLast(
+                                        Comparator.reverseOrder()
+                                )
+                        )
+                )
+                .map(this::toSnapshotIfComplete)
+                .flatMap(Optional::stream)
+                .findFirst();
+    }
+
+    @Transactional
+    public AnimeDubTranscriptSnapshot saveFullEpisode(
+            Long sourceContentId,
+            LocalAnimeMediaClient.DubTranscript response
+    ) {
+        if (response.windowStartTimeSeconds() != null
+                || response.windowEndTimeSeconds() != null) {
+            throw new IllegalArgumentException(
+                    "Full-episode anime dub transcript import must not include window bounds"
+            );
+        }
+
+        Optional<AnimeDubTranscriptSnapshot> existing =
+                transcriptRepository
+                        .findBySourceContentIdAndSourceFingerprintAndConfigFingerprint(
+                                sourceContentId,
+                                response.sourceFingerprint(),
+                                response.transcriptionConfigFingerprint()
+                        )
+                        .stream()
+                        .filter(transcript ->
+                                transcript.getWindowStartTimeSeconds() == null
+                                        && transcript.getWindowEndTimeSeconds() == null
+                        )
+                        .map(this::toSnapshotIfComplete)
+                        .flatMap(Optional::stream)
+                        .findFirst();
+
+        if (existing.isPresent()) {
+            return existing.get();
+        }
+
+        SourceContent sourceContent = sourceContentRepository
+                .findById(sourceContentId)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Source content not found with id: " + sourceContentId
+                ));
+
+        AnimeDubTranscript transcript = new AnimeDubTranscript();
+        transcript.setSourceContent(sourceContent);
+        transcript.setSourceFingerprint(response.sourceFingerprint());
+        transcript.setConfigFingerprint(
+                response.transcriptionConfigFingerprint()
+        );
+        transcript.setWindowStartTimeSeconds(null);
+        transcript.setWindowEndTimeSeconds(null);
+        transcript.setAudioStreamIndex(response.audioStreamIndex());
+        transcript.setLanguage(response.language());
+        transcript.setEngine(response.engine());
+        transcript.setModelName(response.model());
+        transcript.setTranscriptText(response.text());
+        transcript.setWordCount(response.words().size());
+
+        transcript = transcriptRepository.save(transcript);
+
+        List<AnimeDubTranscriptWord> entities =
+                new ArrayList<>(response.words().size());
+
+        for (LocalAnimeMediaClient.AlignedWord word : response.words()) {
+            AnimeDubTranscriptWord entity =
+                    new AnimeDubTranscriptWord();
+
+            entity.setTranscript(transcript);
+            entity.setWordIndex(word.wordIndex());
+            entity.setText(word.text());
+            entity.setStartTimeSeconds(word.startTimeSeconds());
+            entity.setEndTimeSeconds(word.endTimeSeconds());
+            entity.setConfidence(word.confidence());
+
+            entities.add(entity);
+        }
+
+        if (!entities.isEmpty()) {
+            wordRepository.saveAll(entities);
+        }
+
+        return toSnapshot(transcript, entities);
+    }
+
     @Transactional
     public AnimeDubTranscriptSnapshot saveWindow(
             Long sourceContentId,
