@@ -162,6 +162,7 @@ private R2 bucket by the independent rendered-artifact sync lifecycle.
 When the upload becomes AVAILABLE, the same Telegram bot sends:
 
     🎬 Short ready
+
     #<mediaJobId> • <duration>s
 
 with an inline button:
@@ -203,3 +204,29 @@ human-side validation for those two presentation paths.
 
 Rendered-Short R2 watch-button validation is pending R2 credentials/bucket
 setup.
+
+
+## Latest repository validation
+
+Latest repository validation for the spacing/R2 notification path completed on
+2026-10-04 through GitHub Actions.
+
+Focused gate:
+- workflow: `.github/workflows/validate-notifications-r2.yml`;
+- Java: 25;
+- tests run: 22;
+- failures: 0;
+- errors: 0;
+- skipped: 0;
+- Maven result: BUILD SUCCESS.
+
+Covered test groups:
+- Telegram formatting;
+- R2 storage guard helpers;
+- rendered-Short artifact service;
+- notification outbox;
+- notification dispatcher;
+- media-job notification/artifact wiring.
+
+The code-level spacing change is validated. Live phone appearance still needs
+one post-deployment Telegram message so the user can confirm the visual spacing.
