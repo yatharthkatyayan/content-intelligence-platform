@@ -8,6 +8,7 @@ before planning or changing the project.
 For detailed operating rules also read:
 
 - `AGENTS.md`
+- `docs/PLATFORM_CAPABILITIES.md`
 - `docs/PROJECT_CONTINUITY.md`
 - `docs/FUTURE_SCOPE.md`
 - `docs/CURRENT_ANIME_SHORTS_STATE.md`
@@ -28,6 +29,11 @@ Current working branch:
 
 Normal development changes are made directly in the connected repository.
 ZIP-file handoffs are retired unless the user explicitly asks for one.
+
+The canonical operational action/endpoint/tool index is
+`docs/PLATFORM_CAPABILITIES.md`. Future chats must read it before asking the
+user for manual operational work and must update it whenever capabilities
+change.
 
 ## What the platform is
 
@@ -178,9 +184,10 @@ ChatGPT must not stop it automatically. Only request
 Analysis proxies are inspected through local Content Platform review/control
 tooling.
 
-Private finished-Short access through Cloudflare R2 is operational:
-- completed creative renders queue a persisted rendered Short artifact;
-- finished Shorts upload only to the private R2 bucket;
+Private finished-Short access through Cloudflare R2 is operational, but R2 is
+temporary access storage only. Local generated media is authoritative:
+- completed creative renders remain durably available on the local machine;
+- finished Shorts may be copied temporarily to the private R2 bucket;
 - control actions are `media.rendered-access-ensure` and
   `media.rendered-access`;
 - artifact-ready Telegram messages include a `▶️ Watch Short` button backed by
@@ -191,7 +198,13 @@ Private finished-Short access through Cloudflare R2 is operational:
 - monthly Class B capacity warns at 8,000,000 and hard-stops at 9,000,000;
 - every private review URL reserves 100 Class B reads before issuance;
 - R2 operation reservations are persisted by Flyway V33 before guarded
-  operations execute.
+  operations execute;
+- Flyway V34 tracks temporary remote deletion state;
+- R2 retention defaults to and is hard-capped at 72 hours;
+- cleanup verifies the local MP4 before DeleteObject;
+- successful cleanup changes the remote artifact to `LOCAL_ONLY`;
+- `media.rendered-access-ensure` can re-upload a `LOCAL_ONLY` file when
+  temporary remote access is needed again.
 
 Only finished rendered Shorts are eligible for this bridge. Raw anime episodes
 and analysis proxies must remain local unless the user explicitly changes that
