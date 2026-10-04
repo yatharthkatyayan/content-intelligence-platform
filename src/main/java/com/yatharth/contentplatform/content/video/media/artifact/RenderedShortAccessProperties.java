@@ -16,6 +16,11 @@ public record RenderedShortAccessProperties(
         String r2AccessKeyId,
         String r2SecretAccessKey,
         long r2WarningBytes,
-        long r2HardLimitBytes
+        long r2HardLimitBytes,
+        long r2ClassAWarningOperations,
+        long r2ClassAHardLimitOperations,
+        long r2ClassBWarningOperations,
+        long r2ClassBHardLimitOperations,
+        long r2SignedGetReserveOperations
 ) {
 }
