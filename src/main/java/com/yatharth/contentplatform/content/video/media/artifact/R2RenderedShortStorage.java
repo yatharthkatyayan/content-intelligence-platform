@@ -32,11 +32,14 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
     static final long DEFAULT_WARNING_BYTES = 8_000_000_000L;
 
     private final RenderedShortAccessProperties properties;
+    private final R2OperationBudgetService operationBudgetService;
 
     public R2RenderedShortStorage(
-            RenderedShortAccessProperties properties
+            RenderedShortAccessProperties properties,
+            R2OperationBudgetService operationBudgetService
     ) {
         this.properties = properties;
+        this.operationBudgetService = operationBudgetService;
     }
 
     @Override
@@ -93,6 +96,12 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
                 );
             }
 
+            operationBudgetService.reserve(
+                    R2OperationClass.CLASS_A,
+                    1L,
+                    "PutObject rendered Short media job #" + mediaJobId
+            );
+
             client.putObject(
                     PutObjectRequest.builder()
                             .bucket(properties.r2Bucket())
@@ -127,6 +136,12 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
         String continuationToken = null;
 
         do {
+            operationBudgetService.reserve(
+                    R2OperationClass.CLASS_A,
+                    1L,
+                    "ListObjectsV2 rendered Short storage usage"
+            );
+
             ListObjectsV2Response response = client.listObjectsV2(
                     ListObjectsV2Request.builder()
                             .bucket(bucket)
@@ -187,6 +202,12 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
     ) {
         requireConfigured();
 
+        operationBudgetService.reserve(
+                R2OperationClass.CLASS_B,
+                operationBudgetService.signedGetReserveOperations(),
+                "presigned GetObject review capacity"
+        );
+
         try (S3Presigner presigner = presigner()) {
             return presigner.presignGetObject(
                     GetObjectPresignRequest.builder()
@@ -214,6 +235,11 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
                         S3Configuration.builder()
                                 .pathStyleAccessEnabled(true)
                                 .build()
+                )
+                .overrideConfiguration(
+                        configuration -> configuration.retryStrategy(
+                                retry -> retry.maxAttempts(1)
+                        )
                 )
                 .build();
     }
