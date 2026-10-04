@@ -18,4 +18,9 @@ public interface RenderedShortStorage {
             String objectKey,
             Duration lifetime
     );
+
+    void delete(
+            String bucket,
+            String objectKey
+    );
 }
