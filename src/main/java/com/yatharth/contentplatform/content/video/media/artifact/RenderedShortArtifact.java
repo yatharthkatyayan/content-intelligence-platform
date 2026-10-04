@@ -62,6 +62,9 @@ public class RenderedShortArtifact {
     @Column(name = "uploaded_at")
     private Instant uploadedAt;
 
+    @Column(name = "remote_deleted_at")
+    private Instant remoteDeletedAt;
+
     @Column(nullable = false)
     private Instant createdAt;
 
