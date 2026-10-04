@@ -314,3 +314,23 @@ subprocess timeout. The queued sequence remains:
 After deployment completes, explicitly call `episode.preprocess` for sources
 93 and 94 to reset/requeue Stage 1 on the new scheduler/transcript-verification
 workflow, then persist their new status.
+
+
+## Current stuck-run recovery sequence — 2026-10-05
+
+The paid RTX 3060 is not doing WhisperX. It is trapped behind legacy synchronous
+upload issue #468. GPU stop issue #473 and deployment issue #474 are already
+queued.
+
+The latest repo adds:
+- priority control side channel for notifications/status/GPU stop/update;
+- automatic application-start recovery of anime workflows left PROCESSING;
+- separate anime/media/analytics/notification schedulers.
+
+After the latest stack deploys, interrupted S02E17 should automatically requeue
+at its persisted stage and S03E04 should remain queued behind it. Verify their
+fresh states and update this file.
+
+If the legacy #468 upload must be broken immediately before its 7200-second
+timeout, only the control-agent container needs to be restarted. Do not restart
+the media worker merely to release the control-plane SCP.
