@@ -119,6 +119,20 @@ NOTIFICATION_SIDE_CHANNEL_ACTIONS = {
     "media.notification-test",
 }
 
+PRIORITY_SIDE_CHANNEL_ACTIONS = (
+    NOTIFICATION_SIDE_CHANNEL_ACTIONS
+    | {
+        "control-agent.update",
+        "control-agent.update-status",
+        "control-agent.listener-status",
+        "gridshare.instance.stop",
+        "gridshare.instance.status",
+        "gridshare.worker.bootstrap-status",
+        "gridshare.worker.benchmark-status",
+        "episode.status",
+    }
+)
+
 CONTROL_NOTIFICATION_EXECUTOR = ThreadPoolExecutor(
     max_workers=max(
         2,
@@ -4653,17 +4667,17 @@ def execute_issue(
 
 def notification_side_channel_loop() -> None:
     connection = init_state()
-    log("notification side channel started")
+    log("priority control side channel started")
     while True:
         try:
             issues = list_control_issues()
             for issue in issues:
                 action = control_issue_action(issue)
-                if action in NOTIFICATION_SIDE_CHANNEL_ACTIONS:
+                if action in PRIORITY_SIDE_CHANNEL_ACTIONS:
                     execute_issue(connection, issue)
         except Exception as exception:
             log(
-                "notification side-channel poll failed: "
+                "priority side-channel poll failed: "
                 f"{exception}"
             )
             traceback.print_exc()
@@ -4692,7 +4706,7 @@ def main() -> None:
             issues = list_control_issues()
             for issue in issues:
                 action = control_issue_action(issue)
-                if action in NOTIFICATION_SIDE_CHANNEL_ACTIONS:
+                if action in PRIORITY_SIDE_CHANNEL_ACTIONS:
                     continue
                 execute_issue(connection, issue)
         except KeyboardInterrupt:
