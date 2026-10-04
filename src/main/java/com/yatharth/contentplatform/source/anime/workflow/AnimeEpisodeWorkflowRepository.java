@@ -3,12 +3,17 @@ package com.yatharth.contentplatform.source.anime.workflow;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface AnimeEpisodeWorkflowRepository
         extends JpaRepository<AnimeEpisodeWorkflow, Long> {
 
     Optional<AnimeEpisodeWorkflow> findBySourceContentId(Long sourceContentId);
+
+    List<AnimeEpisodeWorkflow> findAllByStatus(
+            AnimeEpisodeWorkflowStatus status
+    );
 
     @Query(
             value = """
