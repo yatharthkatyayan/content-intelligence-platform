@@ -201,6 +201,35 @@ class ContentControlAgentTest(unittest.TestCase):
         )
         self.assertEqual({}, call.body)
 
+    def test_notification_send_maps_to_platform_outbox(self):
+        call = app.command_to_call(
+            "notification.send",
+            {
+                "kind": "APPROVAL_REQUIRED",
+                "title": "🟠 Approval needed",
+                "message": "Review Short idea #12",
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/notifications/events"
+            )
+        )
+        self.assertEqual(
+            "APPROVAL_REQUIRED",
+            call.body["notificationKind"],
+        )
+        self.assertEqual(
+            "chatgpt-control-agent",
+            call.body["sourceSystem"],
+        )
+        self.assertEqual(
+            "Review Short idea #12",
+            call.body["message"],
+        )
+
     def test_media_job_maps_to_admin_api(self):
         call = app.command_to_call(
             "media.job",
