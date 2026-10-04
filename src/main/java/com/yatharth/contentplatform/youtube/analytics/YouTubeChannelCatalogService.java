@@ -9,7 +9,9 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -72,6 +74,74 @@ public class YouTubeChannelCatalogService {
         } catch (Exception exception) {
             throw new IllegalStateException(
                     "Failed to read owned YouTube channel catalog",
+                    exception
+            );
+        }
+    }
+
+    public Map<String, YouTubeRealtimeStatistics> loadRealtimeStatistics(
+            List<YouTubeChannelVideo> videos
+    ) {
+        if (videos == null || videos.isEmpty()) {
+            return Map.of();
+        }
+
+        try {
+            YouTube youtube =
+                    youTubeOAuthService.getYouTubeClient();
+
+            Map<String, YouTubeRealtimeStatistics> statistics =
+                    new LinkedHashMap<>();
+
+            for (int start = 0;
+                 start < videos.size();
+                 start += 50) {
+                int end = Math.min(start + 50, videos.size());
+
+                List<String> ids =
+                        videos.subList(start, end)
+                                .stream()
+                                .map(YouTubeChannelVideo::videoId)
+                                .toList();
+
+                var response =
+                        youtube.videos()
+                                .list(List.of("statistics"))
+                                .setId(ids)
+                                .execute();
+
+                if (response.getItems() == null) {
+                    continue;
+                }
+
+                for (var item : response.getItems()) {
+                    var stats = item.getStatistics();
+
+                    statistics.put(
+                            item.getId(),
+                            new YouTubeRealtimeStatistics(
+                                    item.getId(),
+                                    stats == null
+                                            || stats.getViewCount() == null
+                                            ? 0L
+                                            : stats.getViewCount().longValue(),
+                                    stats == null
+                                            || stats.getLikeCount() == null
+                                            ? 0L
+                                            : stats.getLikeCount().longValue(),
+                                    stats == null
+                                            || stats.getCommentCount() == null
+                                            ? 0L
+                                            : stats.getCommentCount().longValue()
+                            )
+                    );
+                }
+            }
+
+            return Map.copyOf(statistics);
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Failed to read near-real-time YouTube video statistics",
                     exception
             );
         }
