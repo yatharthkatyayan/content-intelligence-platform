@@ -21,7 +21,7 @@ silently reinvent future plans.
 
 ## Task-completion notifications
 
-Status: IN_PROGRESS
+Status: DONE
 
 Goal: the user should not have to sit in chat or manually poll long-running
 Content Platform tasks.
@@ -69,9 +69,13 @@ Current media-job implementation:
   a phone notification;
 - detailed design/setup is in docs/MEDIA_JOB_NOTIFICATIONS.md.
 
-This remains IN_PROGRESS until the code is deployed, Telegram credentials are
-configured locally, and a real media-job transition is confirmed on the user's
-phone.
+Validated on 2026-10-04 with a real Telegram phone delivery using media job
+#28 and persisted notification event #1. The notification reached the user's
+phone successfully.
+
+Completion/failure/queue/processing messages are intentionally compact rather
+than diagnostic dumps. ChatGPT can inspect the referenced job ID when more
+detail is needed.
 
 After media-job notification validation, extend the same outbox/provider model
 to other long-running workflow types as priorities require. Do not create a
