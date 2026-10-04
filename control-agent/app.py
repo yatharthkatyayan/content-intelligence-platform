@@ -3263,8 +3263,16 @@ def command_to_call(
     if action == "episode.transcript-verification.submit":
         payload = args.get("payload")
         if not isinstance(payload, dict):
+            repo_path = args.get("repoFile")
+            if repo_path:
+                payload = repo_file_json(
+                    str(repo_path),
+                    args.get("ref"),
+                )
+        if not isinstance(payload, dict):
             raise ValueError(
-                "episode.transcript-verification.submit requires args.payload"
+                "episode.transcript-verification.submit requires "
+                "args.payload or args.repoFile"
             )
         return HttpCall(
             "POST",
