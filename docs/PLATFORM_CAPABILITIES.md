@@ -194,6 +194,9 @@ Available control actions:
 - `youtube.auth-revoke`
   - explicitly revokes/deletes the stored OAuth credential before narrowing
     scopes; mutating external auth state.
+- `youtube.analytics.status`
+  - reports whether automatic read-only refresh is enabled plus cadence and
+    recent-lookback configuration.
 - `youtube.analytics.sync`
   - mutates the local analytics store and may idempotently create the
     read-only YouTube Reporting job used for reach data;
