@@ -465,6 +465,35 @@ continue matching it.
 Do not disable SSH host-key checking globally to work around relay reuse.
 
 
+## Automatic GPU audio finalization
+
+`gridshare.worker.benchmark-start` now owns the complete paid-GPU audio
+lifecycle. For normal preprocessing it requires:
+
+- `instanceId`
+- `remoteRelativePath`
+- `sourceContentId`
+- `sourceRelativePath`
+- optional `artifactKey`
+
+When the remote benchmark actually exits successfully, the control agent
+automatically fetches the transcript/summary/proxy artifacts, verifies them
+locally, stops the GridShare instance, then imports the local artifacts into the
+normal pipeline.
+
+`gridshare.worker.fetch-artifacts` has a hard cost-safety invariant: once the
+required bundle is verified locally it always stops the paid GPU. There is no
+normal `stopAfterFetch=false` escape hatch.
+
+If remote preprocessing fails, the control agent attempts to stop the GPU
+automatically. If artifact retrieval fails after bounded retries, the control
+agent also stops the GPU and reports failure rather than leaving it billable.
+
+Observable GPU `bootstrap-start` and `benchmark-start` notifications now
+represent the actual background lifecycle. STARTED is emitted when launched;
+terminal COMPLETED/FAILED is emitted by the background lifecycle, not when the
+start API merely returns 202.
+
 ## Proxy-first GPU preprocessing
 
 The approved GPU preprocessing transfer path is now:
