@@ -63,6 +63,8 @@ public class AnimeEpisodeWorkflow {
 
     private Instant audioCompletedAt;
 
+    private Instant transcriptVerifiedAt;
+
     private Instant videoCompletedAt;
 
     private Instant intelligenceCompletedAt;
