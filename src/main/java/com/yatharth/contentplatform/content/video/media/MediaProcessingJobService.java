@@ -6,6 +6,7 @@ import com.yatharth.contentplatform.content.moment.render.CreativeRenderRequest;
 import com.yatharth.contentplatform.content.pipeline.ContentProductionJob;
 import com.yatharth.contentplatform.content.pipeline.ContentProductionJobRepository;
 import com.yatharth.contentplatform.content.video.media.notification.MediaJobNotificationOutboxService;
+import com.yatharth.contentplatform.content.video.media.artifact.RenderedShortArtifactService;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import lombok.RequiredArgsConstructor;
@@ -33,6 +34,7 @@ public class MediaProcessingJobService {
     private final MediaRetryProperties mediaRetryProperties;
     private final ObjectMapper objectMapper;
     private final MediaJobNotificationOutboxService notificationOutboxService;
+    private final RenderedShortArtifactService renderedShortArtifactService;
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public MediaProcessingJob enqueue(
@@ -198,7 +200,9 @@ public class MediaProcessingJobService {
         job.setNextAttemptAt(null);
         job.setErrorMessage(null);
 
-        saveAndNotify(job, previousStatus, false);
+        MediaProcessingJob completed =
+                saveAndNotify(job, previousStatus, false);
+        renderedShortArtifactService.queueForCompletedJob(completed);
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
