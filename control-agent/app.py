@@ -431,6 +431,442 @@ def run_local_command(
     return payload
 
 
+def gridshare_job_paths(
+    instance_id: str,
+    job_type: str,
+    remote_relative_path: str | None = None,
+) -> dict[str, Path]:
+    if job_type not in {"bootstrap", "benchmark"}:
+        raise ValueError("Unsupported GridShare job type")
+
+    suffix = ""
+    if remote_relative_path:
+        suffix = "-" + hashlib.sha256(
+            remote_relative_path.encode("utf-8")
+        ).hexdigest()[:12]
+
+    root = (STATE_DB.parent / "gridshare-jobs").resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    stem = f"{job_type}-{instance_id}{suffix}"
+    job_root = (root / stem).resolve()
+    try:
+        job_root.relative_to(root)
+    except ValueError as exception:
+        raise RuntimeError(
+            "GridShare job state escapes the control-agent state root"
+        ) from exception
+    job_root.mkdir(parents=True, exist_ok=True)
+    return {
+        "root": job_root,
+        "state": job_root / "state.json",
+        "log": job_root / "job.log",
+    }
+
+
+def _write_gridshare_job_state(
+    state_path: Path,
+    payload: dict[str, Any],
+) -> None:
+    temporary = state_path.with_suffix(".tmp")
+    temporary.write_text(
+        json.dumps(
+            payload,
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    temporary.replace(state_path)
+
+
+def _read_gridshare_job_state(
+    state_path: Path,
+) -> dict[str, Any]:
+    if not state_path.exists():
+        return {}
+    try:
+        parsed = json.loads(
+            state_path.read_text(
+                encoding="utf-8",
+                errors="replace",
+            )
+        )
+        return parsed if isinstance(parsed, dict) else {}
+    except Exception:
+        return {}
+
+
+def _process_is_running(pid: int | None) -> bool:
+    if not pid or pid <= 0:
+        return False
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def _infer_gridshare_job_stage(
+    job_type: str,
+    log_text: str,
+) -> str:
+    if job_type == "bootstrap":
+        if '"status": "OK"' in log_text:
+            return "CUDA_SMOKE_COMPLETE"
+        if "[GRIDSHARE-BOOTSTRAP] complete" in log_text:
+            return "GPU_SMOKE"
+        if "[GRIDSHARE-BOOTSTRAP] verifying Python stack" in log_text:
+            return "CUDA_STACK_VERIFY"
+        if (
+            "Installing collected packages:" in log_text
+            or "Successfully installed" in log_text
+            or "Downloading torch-" in log_text
+        ):
+            return "PYTHON_DEPENDENCIES"
+        if (
+            "Reading package lists" in log_text
+            or "Setting up ffmpeg" in log_text
+        ):
+            return "SYSTEM_PACKAGES"
+        return "STARTING"
+
+    if "[GPU-BENCHMARK] analysis-proxy completed" in log_text:
+        return "COMPLETE"
+    if "[GPU-BENCHMARK] whisperx completed" in log_text:
+        return "ANALYSIS_PROXY"
+    if "[GPU-BENCHMARK] inspect completed" in log_text:
+        return "WHISPERX"
+    if "[GRIDSHARE-RUN] media worker ready" in log_text:
+        return "INSPECT"
+    return "STARTING"
+
+
+def start_gridshare_background_job(
+    command: list[str],
+    *,
+    instance_id: str,
+    job_type: str,
+    remote_relative_path: str | None = None,
+) -> dict[str, Any]:
+    paths = gridshare_job_paths(
+        instance_id,
+        job_type,
+        remote_relative_path,
+    )
+    state_path = paths["state"]
+    log_path = paths["log"]
+
+    prior = _read_gridshare_job_state(state_path)
+    prior_pid = prior.get("localProcessPid")
+    if isinstance(prior_pid, int) and _process_is_running(prior_pid):
+        return {
+            **prior,
+            "status": "ALREADY_RUNNING",
+            "logPath": str(log_path),
+        }
+
+    log_handle = log_path.open("ab", buffering=0)
+    process = subprocess.Popen(
+        command,
+        stdout=log_handle,
+        stderr=subprocess.STDOUT,
+        stdin=subprocess.DEVNULL,
+        start_new_session=True,
+    )
+    started_at = time.time()
+    state = {
+        "status": "RUNNING",
+        "jobType": job_type,
+        "instanceId": instance_id,
+        "remoteRelativePath": remote_relative_path,
+        "localProcessPid": process.pid,
+        "startedAtEpoch": started_at,
+        "completedAtEpoch": None,
+        "returnCode": None,
+        "logPath": str(log_path),
+    }
+    _write_gridshare_job_state(
+        state_path,
+        state,
+    )
+
+    def wait_for_completion() -> None:
+        return_code = process.wait()
+        try:
+            log_handle.flush()
+        finally:
+            log_handle.close()
+        latest = _read_gridshare_job_state(
+            state_path
+        )
+        latest.update(
+            {
+                "status": (
+                    "COMPLETED"
+                    if return_code == 0
+                    else "FAILED"
+                ),
+                "returnCode": return_code,
+                "completedAtEpoch": time.time(),
+            }
+        )
+        _write_gridshare_job_state(
+            state_path,
+            latest,
+        )
+
+    threading.Thread(
+        target=wait_for_completion,
+        name=(
+            f"gridshare-{job_type}-"
+            f"{instance_id[:8]}"
+        ),
+        daemon=True,
+    ).start()
+
+    return state
+
+
+def _read_gridshare_job_log(
+    log_path: Path,
+    max_chars: int = 20000,
+) -> tuple[str, int, float | None]:
+    if not log_path.exists():
+        return "", 0, None
+    size = log_path.stat().st_size
+    modified = log_path.stat().st_mtime
+    with log_path.open(
+        "rb",
+    ) as handle:
+        if size > max_chars:
+            handle.seek(-max_chars, os.SEEK_END)
+        raw = handle.read()
+    return (
+        raw.decode("utf-8", errors="replace"),
+        size,
+        modified,
+    )
+
+
+def gridshare_remote_observation(
+    instance_body: dict[str, Any],
+) -> dict[str, Any]:
+    ssh_args, ssh_target = ssh_base_args(
+        instance_body
+    )
+
+    gpu_result = run_local_command(
+        [
+            *ssh_args,
+            ssh_target,
+            (
+                "nvidia-smi --query-gpu="
+                "name,memory.total,memory.used,"
+                "utilization.gpu,temperature.gpu,power.draw "
+                "--format=csv,noheader,nounits"
+            ),
+        ],
+        timeout_seconds=60,
+    )
+    gpu_line = gpu_result["stdout"].strip().splitlines()
+    gpu: dict[str, Any] | None = None
+    if gpu_line:
+        values = [
+            item.strip()
+            for item in gpu_line[0].split(",")
+        ]
+        if len(values) >= 6:
+            gpu = {
+                "name": values[0],
+                "memoryTotalMiB": values[1],
+                "memoryUsedMiB": values[2],
+                "utilizationPercent": values[3],
+                "temperatureC": values[4],
+                "powerDrawW": values[5],
+            }
+
+    compute_result = run_local_command(
+        [
+            *ssh_args,
+            ssh_target,
+            (
+                "nvidia-smi --query-compute-apps="
+                "pid,process_name,used_gpu_memory "
+                "--format=csv,noheader,nounits || true"
+            ),
+        ],
+        timeout_seconds=60,
+    )
+    compute_processes = [
+        line.strip()
+        for line in compute_result["stdout"].splitlines()
+        if line.strip()
+    ]
+
+    artifact_result = run_local_command(
+        [
+            *ssh_args,
+            ssh_target,
+            (
+                "find /workspace/benchmarks "
+                "/workspace/analysis-proxy "
+                "-type f -printf '%s\\n' "
+                "2>/dev/null || true"
+            ),
+        ],
+        timeout_seconds=60,
+    )
+    sizes = []
+    for line in artifact_result["stdout"].splitlines():
+        value = line.strip()
+        if value.isdigit():
+            sizes.append(int(value))
+
+    return {
+        "gpu": gpu,
+        "computeProcesses": compute_processes,
+        "artifactFileCount": len(sizes),
+        "artifactBytes": sum(sizes),
+    }
+
+
+def gridshare_observable_job_status(
+    instance_id: str,
+    job_type: str,
+    remote_relative_path: str | None = None,
+) -> dict[str, Any]:
+    paths = gridshare_job_paths(
+        instance_id,
+        job_type,
+        remote_relative_path,
+    )
+    state = _read_gridshare_job_state(
+        paths["state"]
+    )
+    log_text, log_size, log_modified = (
+        _read_gridshare_job_log(
+            paths["log"]
+        )
+    )
+    pid = state.get("localProcessPid")
+    process_running = (
+        isinstance(pid, int)
+        and _process_is_running(pid)
+    )
+    now = time.time()
+    started_at = state.get("startedAtEpoch")
+    elapsed = (
+        max(0.0, now - float(started_at))
+        if isinstance(started_at, (int, float))
+        else None
+    )
+    log_age = (
+        max(0.0, now - log_modified)
+        if log_modified is not None
+        else None
+    )
+
+    instance_body = gridshare_instance_body(
+        instance_id
+    )
+    instance_status = str(
+        instance_body.get("status") or ""
+    ).lower()
+    remote = {
+        "gpu": None,
+        "computeProcesses": [],
+        "artifactFileCount": 0,
+        "artifactBytes": 0,
+    }
+    remote_error = None
+    if instance_status == "running":
+        try:
+            remote = gridshare_remote_observation(
+                instance_body
+            )
+        except Exception as exception:
+            remote_error = str(exception)
+
+    gpu_utilization = 0
+    gpu = remote.get("gpu")
+    if isinstance(gpu, dict):
+        try:
+            gpu_utilization = int(
+                str(
+                    gpu.get(
+                        "utilizationPercent",
+                        "0",
+                    )
+                ).strip()
+            )
+        except ValueError:
+            gpu_utilization = 0
+
+    stage = _infer_gridshare_job_stage(
+        job_type,
+        log_text,
+    )
+    current_status = str(
+        state.get("status") or "NOT_STARTED"
+    )
+    if current_status == "RUNNING" and not process_running:
+        current_status = "UNKNOWN_EXIT"
+
+    stall_suspected = bool(
+        current_status == "RUNNING"
+        and elapsed is not None
+        and elapsed >= 120
+        and log_age is not None
+        and log_age >= 180
+        and gpu_utilization <= 0
+    )
+
+    meaningful_progress = bool(
+        current_status == "COMPLETED"
+        or gpu_utilization > 0
+        or log_size > 0
+        or int(remote.get("artifactBytes") or 0) > 0
+    )
+
+    return {
+        **state,
+        "status": current_status,
+        "instanceStatus": instance_status,
+        "localProcessRunning": process_running,
+        "stage": stage,
+        "elapsedSeconds": (
+            round(elapsed, 3)
+            if elapsed is not None
+            else None
+        ),
+        "logSizeBytes": log_size,
+        "logAgeSeconds": (
+            round(log_age, 3)
+            if log_age is not None
+            else None
+        ),
+        "logTail": log_text.splitlines()[-120:],
+        "gpu": remote.get("gpu"),
+        "computeProcesses": remote.get(
+            "computeProcesses"
+        ),
+        "artifactFileCount": remote.get(
+            "artifactFileCount"
+        ),
+        "artifactBytes": remote.get(
+            "artifactBytes"
+        ),
+        "remoteObservationError": remote_error,
+        "meaningfulProgress": meaningful_progress,
+        "stallSuspected": stall_suspected,
+        "recommendedAction": (
+            "STOP_INSTANCE"
+            if stall_suspected
+            else None
+        ),
+    }
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
