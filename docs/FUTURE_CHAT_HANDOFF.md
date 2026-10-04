@@ -373,3 +373,29 @@ Next operational order:
 6. resume preprocessing using cached/proxy-first artifacts;
 7. obtain explicit user approval before any new paid GPU launch.
 
+## Notification-fix validation and deployment handoff — 2026-10-05
+
+Repository notification fixes are complete and CI-validated.
+
+Validated in GitHub Actions run `37239838557`:
+- 44 tests;
+- zero failures/errors/skips;
+- concurrent outbox poller/delivery workers;
+- episode workflow notification publishing;
+- Telegram WAITING/RETRY presentation;
+- existing media/R2 notification behavior.
+
+Control issue #478 reports the manual work-session listener as `STOPPED`.
+That is expected when no work-session listener window is open.
+
+Do not create a scheduled updater. To deploy this branch, ask the user to start:
+
+    powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\start-control-agent-update-listener.ps1"
+
+Then verify `control-agent.listener-status == LISTENING`, request
+`control-agent.update`, wait for deployed SHA confirmation, and only then
+inspect startup recovery for source 93/workflow 8 and source 94/workflow 9.
+
+Do not launch a new paid GPU merely to validate deployment. Any new paid/cloud
+GPU preprocessing still requires explicit user approval.
+
