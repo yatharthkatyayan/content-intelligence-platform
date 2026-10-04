@@ -4,10 +4,10 @@ import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobRepository;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobType;
-import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.content.video.media.notification.MediaJobNotificationOutboxService;
 import com.yatharth.contentplatform.content.video.media.notification.PlatformNotificationKind;
 import com.yatharth.contentplatform.content.video.media.notification.PlatformNotificationRequest;
+import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -22,12 +22,15 @@ import java.time.YearMonth;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
 public class RenderedShortArtifactService {
 
     private static final int MAX_ERROR_LENGTH = 2000;
+    static final long DEFAULT_R2_RETENTION_HOURS = 72L;
+    static final long ABSOLUTE_MAX_R2_RETENTION_HOURS = 72L;
 
     private final RenderedShortArtifactRepository artifactRepository;
     private final MediaProcessingJobRepository mediaJobRepository;
@@ -69,6 +72,23 @@ public class RenderedShortArtifactService {
                                         "Rendered Short artifact was not queued"
                                 )
                         );
+
+        if (artifact.getStatus() == RenderedShortArtifactStatus.AVAILABLE
+                && remoteRetentionExpired(artifact)) {
+            expireRemoteCopy(artifact, job);
+        }
+
+        if (artifact.getStatus() == RenderedShortArtifactStatus.LOCAL_ONLY) {
+            // Local storage is authoritative. Re-upload only after confirming
+            // the durable local rendered file still exists.
+            resolveLocalVideo(job);
+            artifact.setStatus(RenderedShortArtifactStatus.PENDING);
+            artifact.setAttemptCount(0);
+            artifact.setNextAttemptAt(null);
+            artifact.setLastError(null);
+            artifact.setUploadedAt(null);
+            artifactRepository.save(artifact);
+        }
 
         return response(artifact);
     }
@@ -127,6 +147,7 @@ public class RenderedShortArtifactService {
             );
             artifact.setStatus(RenderedShortArtifactStatus.AVAILABLE);
             artifact.setUploadedAt(Instant.now());
+            artifact.setRemoteDeletedAt(null);
             artifact.setNextAttemptAt(null);
             artifact.setLastError(null);
             artifactRepository.save(artifact);
@@ -146,7 +167,7 @@ public class RenderedShortArtifactService {
                                 null,
                                 null,
                                 null,
-                                java.util.Map.of(
+                                Map.of(
                                         "bucketUsageBytes",
                                         uploaded.bucketUsageBytesAfterUpload(),
                                         "hardLimitBytes",
@@ -157,42 +178,40 @@ public class RenderedShortArtifactService {
             }
 
             try {
-                Duration notificationLifetime = Duration.ofMinutes(
-                        Math.max(
-                                1L,
-                                Math.min(properties.signedUrlMinutes(), 10080L)
-                        )
-                );
-                String watchUrl = storage.presignGet(
-                        uploaded.bucket(),
-                        uploaded.objectKey(),
-                        notificationLifetime
-                ).toString();
+                Duration notificationLifetime = signedLifetimeFor(artifact);
+                if (!notificationLifetime.isZero()
+                        && !notificationLifetime.isNegative()) {
+                    String watchUrl = storage.presignGet(
+                            uploaded.bucket(),
+                            uploaded.objectKey(),
+                            notificationLifetime
+                    ).toString();
 
-                String summary = "#" + job.getId();
-                if (job.getDurationSeconds() != null) {
-                    summary += " • " + job.getDurationSeconds() + "s";
+                    String summary = "#" + job.getId();
+                    if (job.getDurationSeconds() != null) {
+                        summary += " • " + job.getDurationSeconds() + "s";
+                    }
+
+                    notificationOutboxService.recordPlatformEvent(
+                            new PlatformNotificationRequest(
+                                    PlatformNotificationKind.ARTIFACT_READY,
+                                    "content-api",
+                                    "rendered-short-" + job.getId(),
+                                    "RENDERED_SHORT_ACCESS",
+                                    "COMPLETED",
+                                    "🎬 Short ready",
+                                    summary,
+                                    null,
+                                    "▶️ Watch Short",
+                                    watchUrl,
+                                    Map.of(
+                                            "mediaJobId", job.getId(),
+                                            "artifactFingerprint",
+                                            uploaded.artifactFingerprint()
+                                    )
+                            )
+                    );
                 }
-
-                notificationOutboxService.recordPlatformEvent(
-                        new PlatformNotificationRequest(
-                                PlatformNotificationKind.ARTIFACT_READY,
-                                "content-api",
-                                "rendered-short-" + job.getId(),
-                                "RENDERED_SHORT_ACCESS",
-                                "COMPLETED",
-                                "🎬 Short ready",
-                                summary,
-                                null,
-                                "▶️ Watch Short",
-                                watchUrl,
-                                java.util.Map.of(
-                                        "mediaJobId", job.getId(),
-                                        "artifactFingerprint",
-                                        uploaded.artifactFingerprint()
-                                )
-                        )
-                );
             } catch (R2OperationLimitExceededException exception) {
                 artifact.setLastError(shorten(exception.getMessage()));
                 artifactRepository.save(artifact);
@@ -222,7 +241,7 @@ public class RenderedShortArtifactService {
                             null,
                             null,
                             null,
-                            java.util.Map.of(
+                            Map.of(
                                     "currentUsageBytes",
                                     exception.getCurrentUsageBytes(),
                                     "incomingBytes",
@@ -254,7 +273,7 @@ public class RenderedShortArtifactService {
                                 null,
                                 null,
                                 null,
-                                java.util.Map.of(
+                                Map.of(
                                         "mediaJobId", artifact.getMediaJobId()
                                 )
                         )
@@ -276,31 +295,119 @@ public class RenderedShortArtifactService {
         }
     }
 
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void cleanupNext() {
+        if (!properties.enabled()) {
+            return;
+        }
+
+        Instant cutoff = Instant.now().minus(
+                Duration.ofHours(retentionHours())
+        );
+
+        RenderedShortArtifact artifact =
+                artifactRepository.findNextForCleanup(cutoff).orElse(null);
+
+        if (artifact == null) {
+            return;
+        }
+
+        try {
+            MediaProcessingJob job =
+                    requiredCompletedCreativeJob(artifact.getMediaJobId());
+            expireRemoteCopy(artifact, job);
+        } catch (R2OperationLimitExceededException exception) {
+            // The operation-budget service already emits the cost-safety
+            // notification. Keep the remote copy until a later cleanup pass.
+            artifact.setLastError(shorten(exception.getMessage()));
+            artifactRepository.save(artifact);
+        } catch (RuntimeException exception) {
+            // Never delete the remote copy if the authoritative local file
+            // cannot be verified. This preserves the only known copy instead
+            // of turning a local-storage problem into data loss.
+            artifact.setLastError(shorten(exception.getMessage()));
+            artifactRepository.save(artifact);
+
+            notificationOutboxService.recordPlatformEvent(
+                    new PlatformNotificationRequest(
+                            PlatformNotificationKind.ACTION_REQUIRED,
+                            "content-api",
+                            "r2-cleanup-" + artifact.getMediaJobId(),
+                            "R2_TEMPORARY_CLEANUP",
+                            "BLOCKED",
+                            "⚠️ R2 cleanup blocked",
+                            "#" + artifact.getMediaJobId()
+                                    + " • local copy must be verified",
+                            null,
+                            null,
+                            null,
+                            Map.of(
+                                    "mediaJobId", artifact.getMediaJobId(),
+                                    "error", shorten(exception.getMessage())
+                            )
+                    )
+            );
+        }
+    }
+
+    private void expireRemoteCopy(
+            RenderedShortArtifact artifact,
+            MediaProcessingJob job
+    ) {
+        // This verification is deliberately before DeleteObject. R2 is only a
+        // temporary access cache; local storage must remain authoritative.
+        resolveLocalVideo(job);
+
+        if (artifact.getBucket() == null
+                || artifact.getBucket().isBlank()
+                || artifact.getObjectKey() == null
+                || artifact.getObjectKey().isBlank()) {
+            throw new IllegalStateException(
+                    "Available rendered Short has no remote object identity"
+            );
+        }
+
+        storageFor(artifact.getProvider()).delete(
+                artifact.getBucket(),
+                artifact.getObjectKey()
+        );
+
+        artifact.setStatus(RenderedShortArtifactStatus.LOCAL_ONLY);
+        artifact.setRemoteDeletedAt(Instant.now());
+        artifact.setNextAttemptAt(null);
+        artifact.setLastError(null);
+        artifactRepository.save(artifact);
+    }
+
     private RenderedShortAccessResponse response(
             RenderedShortArtifact artifact
     ) {
         String reviewUrl = null;
         Instant expiresAt = null;
+        RenderedShortArtifactStatus responseStatus = artifact.getStatus();
 
-        if (artifact.getStatus() == RenderedShortArtifactStatus.AVAILABLE) {
-            long minutes = Math.max(
-                    1L,
-                    Math.min(properties.signedUrlMinutes(), 10080L)
-            );
-            Duration lifetime = Duration.ofMinutes(minutes);
-            URI signed = storageFor(artifact.getProvider())
-                    .presignGet(
-                            artifact.getBucket(),
-                            artifact.getObjectKey(),
-                            lifetime
-                    );
-            reviewUrl = signed.toString();
-            expiresAt = Instant.now().plus(lifetime);
+        if (responseStatus == RenderedShortArtifactStatus.AVAILABLE
+                && remoteRetentionExpired(artifact)) {
+            responseStatus = RenderedShortArtifactStatus.LOCAL_ONLY;
+        }
+
+        if (responseStatus == RenderedShortArtifactStatus.AVAILABLE) {
+            Duration lifetime = signedLifetimeFor(artifact);
+            if (!lifetime.isZero() && !lifetime.isNegative()) {
+                URI signed = storageFor(artifact.getProvider())
+                        .presignGet(
+                                artifact.getBucket(),
+                                artifact.getObjectKey(),
+                                lifetime
+                        );
+                reviewUrl = signed.toString();
+                expiresAt = Instant.now().plus(lifetime);
+            }
         }
 
         return new RenderedShortAccessResponse(
                 artifact.getMediaJobId(),
-                artifact.getStatus(),
+                responseStatus,
                 artifact.getProvider(),
                 artifact.getObjectKey(),
                 artifact.getSizeBytes(),
@@ -309,6 +416,63 @@ public class RenderedShortArtifactService {
                 expiresAt,
                 artifact.getLastError()
         );
+    }
+
+    private Duration signedLifetimeFor(
+            RenderedShortArtifact artifact
+    ) {
+        long configuredMinutes = Math.max(
+                1L,
+                Math.min(properties.signedUrlMinutes(), 10080L)
+        );
+
+        if (artifact.getUploadedAt() == null) {
+            return Duration.ofMinutes(configuredMinutes);
+        }
+
+        Instant remoteDeleteAt = artifact.getUploadedAt().plus(
+                Duration.ofHours(retentionHours())
+        );
+        Duration remaining = Duration.between(
+                Instant.now(),
+                remoteDeleteAt
+        );
+
+        if (remaining.isZero() || remaining.isNegative()) {
+            return Duration.ZERO;
+        }
+
+        Duration configured = Duration.ofMinutes(configuredMinutes);
+        return remaining.compareTo(configured) < 0
+                ? remaining
+                : configured;
+    }
+
+    private boolean remoteRetentionExpired(
+            RenderedShortArtifact artifact
+    ) {
+        if (artifact.getUploadedAt() == null) {
+            return false;
+        }
+
+        Instant deleteAt = artifact.getUploadedAt().plus(
+                Duration.ofHours(retentionHours())
+        );
+        return !Instant.now().isBefore(deleteAt);
+    }
+
+    static long boundedRetentionHours(long configured) {
+        if (configured <= 0L) {
+            return DEFAULT_R2_RETENTION_HOURS;
+        }
+        return Math.min(
+                configured,
+                ABSOLUTE_MAX_R2_RETENTION_HOURS
+        );
+    }
+
+    private long retentionHours() {
+        return boundedRetentionHours(properties.r2RetentionHours());
     }
 
     private MediaProcessingJob requiredCompletedCreativeJob(
