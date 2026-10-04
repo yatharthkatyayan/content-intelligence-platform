@@ -125,6 +125,13 @@ used by ChatGPT to complete that stage.
 
 - `episode.ingest`
 - `episode.preprocess`
+- `episode.preprocess-batch`
+  - args: `sourceContentIds`;
+  - queues up to 100 episodes idempotently;
+  - suppresses per-item QUEUED phone events and emits one coalesced batch QUEUED
+    notification instead;
+  - individual episodes still notify when they actually START, wait for
+    CAPTION_CORRECTION, complete, or fail.
 - `episode.transcript-verification-context`
   - returns the full immutable WhisperX word/timing verification context;
   - use this for mandatory whole-episode wording review/correction before
