@@ -40,6 +40,26 @@ class TelegramMediaJobNotificationSenderTests {
     }
 
     @Test
+    void testNotificationIsClearlyLabeled() {
+        TelegramMediaJobNotificationSender sender =
+                new TelegramMediaJobNotificationSender(
+                        properties(),
+                        new ObjectMapper()
+                );
+
+        MediaJobNotificationEvent event = new MediaJobNotificationEvent();
+        event.setMediaJobId(28L);
+        event.setJobType(MediaProcessingJobType.CREATIVE_RENDER);
+        event.setFromStatus(MediaProcessingJobStatus.COMPLETED);
+        event.setToStatus(MediaProcessingJobStatus.COMPLETED);
+
+        assertThat(sender.formatMessage(event))
+                .contains("Media notification test")
+                .contains("job #28")
+                .contains("COMPLETED");
+    }
+
+    @Test
     void failedMessageIncludesUsefulError() {
         TelegramMediaJobNotificationSender sender =
                 new TelegramMediaJobNotificationSender(
