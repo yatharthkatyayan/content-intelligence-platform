@@ -11,6 +11,7 @@ import sys
 import threading
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -112,6 +113,19 @@ ASYNC_GRIDSHARE_ACTIONS = {
     "gridshare.worker.bootstrap-start",
     "gridshare.worker.benchmark-start",
 }
+
+NOTIFICATION_SIDE_CHANNEL_ACTIONS = {
+    "notification.send",
+    "media.notification-test",
+}
+
+CONTROL_NOTIFICATION_EXECUTOR = ThreadPoolExecutor(
+    max_workers=max(
+        2,
+        int(os.getenv("CONTENT_CONTROL_NOTIFICATION_WORKERS", "2")),
+    ),
+    thread_name_prefix="control-notify",
+)
 
 MUTATING_ACTIONS = {
     "control-agent.update",
@@ -281,12 +295,12 @@ def endpoint_request(call: HttpCall) -> Any:
         ) from exception
 
 
-def post_platform_notification(
+def _send_platform_notification(
     payload: dict[str, Any],
 ) -> None:
-    # Notification delivery must not depend on the media worker being idle.
-    # The callback goes directly to the Spring notification outbox. Retry short
-    # transient API/container hiccups instead of silently losing a GPU event.
+    # Notification delivery must not depend on any long-running control/media
+    # action. This runs on dedicated notification threads and only hands events
+    # to the durable Spring outbox.
     max_attempts = 4
     for attempt in range(1, max_attempts + 1):
         try:
@@ -314,6 +328,23 @@ def post_platform_notification(
                 f"error={type(exception).__name__}: {exception}"
             )
             time.sleep(min(2 ** (attempt - 1), 4))
+
+
+def post_platform_notification(
+    payload: dict[str, Any],
+) -> None:
+    try:
+        CONTROL_NOTIFICATION_EXECUTOR.submit(
+            _send_platform_notification,
+            payload,
+        )
+    except Exception as exception:
+        # Notification enqueue failure is logged but never blocks/fails the
+        # task that produced the event.
+        log(
+            "notification enqueue failed: "
+            f"{type(exception).__name__}: {exception}"
+        )
 
 
 def post_control_task_notification(
@@ -4317,6 +4348,16 @@ def parse_command(body: str | None) -> dict[str, Any]:
     return parsed
 
 
+def control_issue_action(
+    issue: dict[str, Any],
+) -> str | None:
+    try:
+        command = parse_command(issue.get("body"))
+        return required_text(command, "action")
+    except Exception:
+        return None
+
+
 def list_control_issues() -> list[dict[str, Any]]:
     issues = github_request(
         "GET",
@@ -4610,9 +4651,35 @@ def execute_issue(
         traceback.print_exc()
 
 
+def notification_side_channel_loop() -> None:
+    connection = init_state()
+    log("notification side channel started")
+    while True:
+        try:
+            issues = list_control_issues()
+            for issue in issues:
+                action = control_issue_action(issue)
+                if action in NOTIFICATION_SIDE_CHANNEL_ACTIONS:
+                    execute_issue(connection, issue)
+        except Exception as exception:
+            log(
+                "notification side-channel poll failed: "
+                f"{exception}"
+            )
+            traceback.print_exc()
+        time.sleep(min(POLL_SECONDS, 2.0))
+
+
 def main() -> None:
     require_configuration()
     connection = init_state()
+
+    threading.Thread(
+        target=notification_side_channel_loop,
+        name="control-notification-side-channel",
+        daemon=True,
+    ).start()
+
     log(
         f"started repo={GITHUB_REPOSITORY} "
         f"ref={GITHUB_REF} pollSeconds={POLL_SECONDS} "
@@ -4624,6 +4691,9 @@ def main() -> None:
         try:
             issues = list_control_issues()
             for issue in issues:
+                action = control_issue_action(issue)
+                if action in NOTIFICATION_SIDE_CHANNEL_ACTIONS:
+                    continue
                 execute_issue(connection, issue)
         except KeyboardInterrupt:
             raise
