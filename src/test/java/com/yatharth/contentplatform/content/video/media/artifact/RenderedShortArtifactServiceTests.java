@@ -304,7 +304,12 @@ class RenderedShortArtifactServiceTests {
                 "access",
                 "secret",
                 8_000_000_000L,
-                9_000_000_000L
+                9_000_000_000L,
+                800_000L,
+                900_000L,
+                8_000_000L,
+                9_000_000L,
+                100L
         );
     }
 }
