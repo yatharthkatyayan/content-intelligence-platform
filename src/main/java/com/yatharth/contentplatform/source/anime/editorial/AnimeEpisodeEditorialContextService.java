@@ -70,6 +70,12 @@ public class AnimeEpisodeEditorialContextService {
                                 + sourceContentId
                 ));
 
+        // Production/editorial use requires a READY verification for the complete
+        // immutable WhisperX transcript. Subtitle/CC tracks are never authoritative
+        // replacements for dubbed wording, and legacy correction overlays alone are
+        // no longer sufficient to unlock production.
+        verificationService.getReady(sourceContentId);
+
         List<AnimeDubTranscriptWordCorrection> corrections = correctionService.findAll(
                 sourceContentId,
                 inspection.sourceFingerprint(),
