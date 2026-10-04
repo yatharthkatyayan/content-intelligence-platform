@@ -1294,6 +1294,74 @@ class ContentControlAgentTest(unittest.TestCase):
         )
 
     @patch("app.gridshare_request")
+    def test_gridshare_launch_accepts_equivalent_substitution_meeting_requested_floor(
+        self,
+        gridshare_request,
+    ):
+        inventory = [
+            {
+                "id": "node-preferred",
+                "is_available": True,
+                "cuda_available": True,
+                "hw_class": "cuda",
+                "gpu_name": "RTX 3060",
+                "gpu_vram_gb": 12.0,
+                "ram_total_gb": 15.6,
+                "price_per_hour_inr": 15.0,
+                "reliability_score": 5.0,
+                "benchmark_tflops": 22.1,
+            },
+            {
+                "id": "node-returned",
+                "is_available": True,
+                "cuda_available": True,
+                "hw_class": "cuda",
+                "gpu_name": "RTX 3060",
+                "gpu_vram_gb": 12.0,
+                "ram_total_gb": 13.8,
+                "price_per_hour_inr": 15.0,
+                "reliability_score": 5.0,
+                "benchmark_tflops": 24.6,
+            },
+        ]
+        gridshare_request.side_effect = [
+            {"httpStatus": 200, "body": inventory},
+            {
+                "httpStatus": 201,
+                "body": {
+                    "id": "inst-equivalent",
+                    "node_id": "node-returned",
+                    "rate_per_hr_inr": 15.0,
+                },
+            },
+            {
+                "httpStatus": 200,
+                "body": {
+                    "id": "inst-equivalent",
+                    "node_id": "node-returned",
+                    "rate_per_hr_inr": 15.0,
+                },
+            },
+        ]
+
+        result = app.execute_gridshare_action(
+            "gridshare.instance.launch",
+            {
+                "nodeId": "node-preferred",
+                "minVramGb": 12,
+                "minSystemRamGb": 12,
+                "minReliabilityScore": 2.5,
+                "maxHourlyRateInr": 40,
+            },
+        )
+
+        self.assertEqual(201, result["httpStatus"])
+        self.assertEqual(
+            "node-returned",
+            result["body"]["selection"]["actualNode"]["id"],
+        )
+
+    @patch("app.gridshare_request")
     def test_gridshare_launch_rejects_unavailable_requested_node(
         self,
         gridshare_request,
