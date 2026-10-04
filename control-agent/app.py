@@ -704,6 +704,9 @@ def scp_base_args(
         instance_body
     )
     key_path = prepared_ssh_key_path()
+    known_hosts = gridshare_known_hosts_path(
+        instance_body
+    )
     common = [
         "-i",
         str(key_path),
