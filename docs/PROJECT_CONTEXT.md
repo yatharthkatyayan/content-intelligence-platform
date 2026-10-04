@@ -736,3 +736,18 @@ Accepted on 2026-10-04:
   inspection;
 - keep those tasks in normal logs/observability;
 - meaningful preprocessing/GPU/render work and failures continue to notify.
+
+
+### GridShare substitution guard refinement
+
+During the 2026-10-04 Season 2 preprocessing launch, GridShare returned a
+different RTX 3060 node for a requested RTX 3060 fallback. The platform safely
+stopped it, but the guard was stricter than the user's actual requirements.
+
+The launch guard now:
+- still rejects a real GPU performance downgrade;
+- validates returned VRAM/RAM/reliability against the user's requested floors;
+- accepts an equivalent or stronger returned CUDA node within the rate ceiling;
+- does not treat post-allocation `cuda_available=false` as proof that rented
+  hardware lacks CUDA; bootstrap still performs the real CUDA smoke test;
+- always stops rejected instances.
