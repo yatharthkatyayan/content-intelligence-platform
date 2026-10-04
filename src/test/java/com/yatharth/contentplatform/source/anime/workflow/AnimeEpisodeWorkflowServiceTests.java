@@ -304,6 +304,7 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setRetryCount(2);
         workflow.setNextAttemptAt(Instant.now().plusSeconds(600));
         workflow.setAudioCompletedAt(Instant.now());
+        workflow.setTranscriptVerifiedAt(Instant.now());
         workflow.setVideoCompletedAt(Instant.now());
         workflow.setIntelligenceCompletedAt(Instant.now());
 
