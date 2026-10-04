@@ -36,14 +36,14 @@ ANALYSIS_PROXY_MAXRATE = os.getenv(
 ANALYSIS_PROXY_BUFSIZE = os.getenv(
     "ANALYSIS_PROXY_BUFSIZE", "1700k"
 ).strip()
-ANALYSIS_PROXY_AUDIO_BITRATE = os.getenv(
-    "ANALYSIS_PROXY_AUDIO_BITRATE", "96k"
-).strip()
+ANALYSIS_PROXY_AUDIO_MODE = os.getenv(
+    "ANALYSIS_PROXY_AUDIO_MODE", "copy"
+).strip().lower()
 ANALYSIS_PROXY_PRESET = os.getenv(
     "ANALYSIS_PROXY_PRESET", "veryfast"
 ).strip()
 ANALYSIS_PROXY_VERSION = os.getenv(
-    "ANALYSIS_PROXY_VERSION", "v1"
+    "ANALYSIS_PROXY_VERSION", "v2-audio-copy"
 ).strip()
 
 
@@ -72,7 +72,7 @@ def _proxy_config_fingerprint() -> str:
             ANALYSIS_PROXY_VIDEO_BITRATE,
             ANALYSIS_PROXY_MAXRATE,
             ANALYSIS_PROXY_BUFSIZE,
-            ANALYSIS_PROXY_AUDIO_BITRATE,
+            ANALYSIS_PROXY_AUDIO_MODE,
             ANALYSIS_PROXY_PRESET,
         ]
     )
@@ -90,7 +90,7 @@ def _validate_proxy_configuration() -> None:
         "ANALYSIS_PROXY_VIDEO_BITRATE": ANALYSIS_PROXY_VIDEO_BITRATE,
         "ANALYSIS_PROXY_MAXRATE": ANALYSIS_PROXY_MAXRATE,
         "ANALYSIS_PROXY_BUFSIZE": ANALYSIS_PROXY_BUFSIZE,
-        "ANALYSIS_PROXY_AUDIO_BITRATE": ANALYSIS_PROXY_AUDIO_BITRATE,
+        "ANALYSIS_PROXY_AUDIO_MODE": ANALYSIS_PROXY_AUDIO_MODE,
         "ANALYSIS_PROXY_PRESET": ANALYSIS_PROXY_PRESET,
         "ANALYSIS_PROXY_VERSION": ANALYSIS_PROXY_VERSION,
     }
@@ -103,6 +103,14 @@ def _validate_proxy_configuration() -> None:
         raise HTTPException(
             status_code=500,
             detail=f"Missing analysis proxy configuration: {', '.join(missing)}",
+        )
+    if ANALYSIS_PROXY_AUDIO_MODE != "copy":
+        raise HTTPException(
+            status_code=500,
+            detail=(
+                "ANALYSIS_PROXY_AUDIO_MODE must be copy so WhisperX receives "
+                "the original selected English-dub audio bitstream"
+            ),
         )
 
 
@@ -192,11 +200,7 @@ def _prepare_analysis_proxy(
                 "-pix_fmt",
                 "yuv420p",
                 "-c:a",
-                "aac",
-                "-b:a",
-                ANALYSIS_PROXY_AUDIO_BITRATE,
-                "-ac",
-                "2",
+                "copy",
                 "-movflags",
                 "+faststart",
                 str(temporary_path),
