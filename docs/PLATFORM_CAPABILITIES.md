@@ -41,7 +41,9 @@ Active working branch:
 
 Normal code changes are made directly in GitHub.
 
-Local deployment uses the manually started Windows update listener. Future
+Local deployment uses the manually started Windows update listener. This is
+deliberate work-session control: there is no scheduled updater while the machine
+is idle, and the absence of a scheduled updater task is not a failure. Future
 sessions do not need the user to git pull, rebuild or redeploy manually while
 the listener is running.
 
@@ -222,10 +224,13 @@ Notification production/delivery is now isolated from long processing lanes:
   Spring notification outbox;
 - explicit `notification.send` / `media.notification-test` controls ->
   dedicated control-agent notification issue loop;
-- Spring outbox -> dedicated multi-thread notification scheduler -> Telegram.
+- Spring outbox -> lightweight notification poll scheduler -> dedicated
+  multi-thread delivery executor -> Telegram;
+- Spring API/control-plane startup is not gated on media-worker startup.
 
-The central outbox uses `FOR UPDATE SKIP LOCKED`, allowing concurrent
-notification delivery without duplicate claims.
+The central outbox uses `FOR UPDATE SKIP LOCKED`; the poller fans out one
+transactional claim per delivery worker, allowing true concurrent notification
+delivery without duplicate claims.
 
 Therefore media rendering, WhisperX, local preprocessing, GPU work, analytics
 sync, and other long jobs must not be used as a reason for delaying a
@@ -418,6 +423,8 @@ Current supported notification use includes:
 - media job lifecycle;
 - media-worker task STARTED/COMPLETED/FAILED;
 - GridShare/GPU task STARTED/COMPLETED/FAILED;
+- episode preprocessing stage STARTED/COMPLETED, transcript/intelligence
+  WAITING, READY, retry/recovery and permanent failure;
 - rendered Short ready/watch links;
 - ChatGPT information/approval/action requests;
 - R2 storage/operation safety warnings and blocks.
