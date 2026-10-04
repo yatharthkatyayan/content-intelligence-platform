@@ -900,3 +900,20 @@ Promising breadth-pass ideas must be persisted in
 idea requires an unavailable episode/anime, future chats should request the
 specific missing source rather than narrowing the creative search to whatever
 is already processed.
+
+
+### Mandatory repository handoff rule
+
+Accepted on 2026-10-05.
+
+Every substantial Content Platform chat must follow
+`docs/FUTURE_CHAT_HANDOFF.md`. Important reusable information discovered in a
+chat must be written to the appropriate canonical repository documentation in
+the same session so future chats do not depend on conversation memory.
+
+This includes source/library discovery, useful file locations, durable IDs,
+workflow/cache/preprocessing state, validated capabilities, accepted
+preferences, important failures/lessons, missing-source requirements and the
+next meaningful action.
+
+Do not persist secrets or unverified guesses.
