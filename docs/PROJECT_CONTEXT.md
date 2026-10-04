@@ -163,6 +163,10 @@ When ChatGPT needs to deploy repository changes, the user manually starts:
 
 ChatGPT should check `control-agent.listener-status` first.
 
+Live heartbeat validation on 2026-10-04 used control issue #210 and returned
+`LISTENING` with a 2-second heartbeat poll, proving the GitHub -> local update
+listener path is operational.
+
 If the listener is stopped, ask the user to start it.
 
 The listener is user-managed and may remain running across work sessions.
@@ -182,8 +186,12 @@ Private finished-Short access through Cloudflare R2 is operational:
 - artifact-ready Telegram messages include a `▶️ Watch Short` button backed by
   a 24-hour private presigned GET URL;
 - real upload validation completed with media job #22;
-- the strict R2 guard warns at 8 GB and blocks projected bucket usage above
-  9 GB.
+- storage warns at 8 GB and hard-stops projected bucket usage above 9 GB;
+- monthly Class A operations warn at 800,000 and hard-stop at 900,000;
+- monthly Class B capacity warns at 8,000,000 and hard-stops at 9,000,000;
+- every private review URL reserves 100 Class B reads before issuance;
+- R2 operation reservations are persisted by Flyway V33 before guarded
+  operations execute.
 
 Only finished rendered Shorts are eligible for this bridge. Raw anime episodes
 and analysis proxies must remain local unless the user explicitly changes that
@@ -383,36 +391,56 @@ See `docs/PLATFORM_NOTIFICATIONS.md`.
 
 ## Latest notification/R2 repository validation
 
-Focused GitHub Actions validation for the Telegram spacing/R2 path passed on
-2026-10-04.
+Focused GitHub Actions validation for the Telegram spacing/R2 operation-guard
+path passed on 2026-10-04.
 
 - workflow: `.github/workflows/validate-notifications-r2.yml`;
 - Java 25;
-- 22 tests;
+- 26 tests;
 - 0 failures;
 - 0 errors;
 - 0 skipped;
 - Maven BUILD SUCCESS.
 
-The spacing change is code-level validated. Local deployment and one live
-Telegram phone check remain before the presentation change is considered
-runtime-validated.
+Local deployment also passed its 29-test gate and deployed platform SHA
+`6dbc249c7d0d60fd8b18219ac9f69b424bb431ff` successfully.
+
+Post-deploy runtime validation:
+- `media.rendered-access` for media job #22 returned AVAILABLE;
+- a fresh 24-hour private URL was generated through the new Class B
+  reservation path, proving Flyway V33 and the operation ledger are active;
+- Telegram spacing validation event #16 was queued with a title and detail
+  separated by one blank line.
+
+The only remaining human-side check is visual confirmation of that Telegram
+message on the phone.
 
 ## Strict R2 cost guard
 
-R2 remote access must stay inside the free Standard-storage allowance.
+R2 remote access must stay inside conservative limits below Cloudflare
+Standard's included storage and operation allowances.
 
 Hard project rule:
-- warn at 8 GB;
-- hard-stop all Content Platform uploads above a projected 9 GB bucket total;
-- the code may lower but cannot raise that 9 GB ceiling;
+- storage warning at 8 GB and hard stop at 9 GB;
+- Class A warning at 800,000 and hard stop at 900,000 operations per UTC month;
+- Class B warning at 8,000,000 and hard stop at 9,000,000 reserved operations
+  per UTC month;
+- configuration may lower but cannot raise any compiled hard cap;
+- operation reservations are persisted before remote execution;
+- SDK retries are disabled for the guarded R2 client;
+- each raw private review URL reserves 100 Class B reads before issuance;
 - rendered Short uploads explicitly use R2 Standard storage;
 - warning/block events go through the same Telegram outbox;
-- do not bypass this rule without explicit user approval.
+- do not bypass any R2 guard without explicit user approval.
 
-The guard measures actual objects in the whole configured bucket before each
-upload and accounts correctly for replacing an existing deterministic object
-key.
+The storage guard measures actual objects in the whole configured bucket before
+each upload and accounts correctly for replacement of an existing deterministic
+object key.
+
+Raw presigned GET URLs are intentionally over-reserved because their actual
+phone/browser replays bypass the application. A literal hard cap against
+arbitrary external replay would require a metered gateway; do not misrepresent
+the raw-link design as being able to block hostile replay request-by-request.
 
 See `docs/R2_COST_GUARD.md`.
 
@@ -430,9 +458,12 @@ Validated with media job #22:
 - Telegram event #15 queued with `▶️ Watch Short`.
 
 The R2 cost guard is also deployed:
-- warn at 8 GB;
-- hard stop at 9 GB;
-- code cannot be configured above 9 GB;
+- storage warns at 8 GB and hard-stops at 9 GB;
+- Class A warns at 800,000 and hard-stops at 900,000/month;
+- Class B reserved capacity warns at 8,000,000 and hard-stops at
+  9,000,000/month;
+- each review URL reserves 100 Class B reads;
+- compiled ceilings cannot be raised through configuration;
 - R2 Standard only;
 - Telegram warning/block notification.
 
