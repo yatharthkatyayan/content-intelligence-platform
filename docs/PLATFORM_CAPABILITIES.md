@@ -465,6 +465,26 @@ continue matching it.
 Do not disable SSH host-key checking globally to work around relay reuse.
 
 
+## Proxy-first GPU preprocessing
+
+The approved GPU preprocessing transfer path is now:
+
+1. `episode.analysis-proxy` — create/reuse the small proxy locally;
+2. `gridshare.worker.upload-analysis-proxy` — copy the approved proxy file
+   from `ANALYSIS_PROXY_ROOT` to the GPU scratch media directory with SHA-256
+   verification;
+3. `gridshare.worker.benchmark-start` — run full-episode WhisperX/proxy
+   preprocessing on the uploaded proxy;
+4. `gridshare.worker.fetch-artifacts`;
+5. `gridshare.worker.import-artifacts` — rebind the transcript to the
+   authoritative original source fingerprint and transcription config.
+
+Analysis proxy v2 compresses video but uses `-c:a copy`; GPU WhisperX must not
+use a lossy 96 kbps re-encode of the dub.
+
+The original local episode is never replaced by the proxy and remains
+authoritative for final rendering.
+
 ## Durable local anime-library discovery
 
 The local anime source library is configured by `ANIME_MEDIA_HOST_PATH`
