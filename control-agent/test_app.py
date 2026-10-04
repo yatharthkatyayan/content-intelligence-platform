@@ -590,6 +590,22 @@ class ContentControlAgentTest(unittest.TestCase):
         submit.assert_called_once()
         endpoint_request.assert_not_called()
 
+    def test_priority_side_channel_keeps_stop_status_and_update_responsive(self):
+        for action in (
+            "notification.send",
+            "media.notification-test",
+            "gridshare.instance.stop",
+            "gridshare.instance.status",
+            "gridshare.worker.benchmark-status",
+            "episode.status",
+            "control-agent.update",
+            "control-agent.update-status",
+        ):
+            self.assertIn(
+                action,
+                app.PRIORITY_SIDE_CHANNEL_ACTIONS,
+            )
+
     def test_notification_actions_use_dedicated_side_channel(self):
         self.assertIn(
             "notification.send",
