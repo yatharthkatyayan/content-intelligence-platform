@@ -170,9 +170,25 @@ transcription work rather than moving/decoding unnecessary 1080p video.
 
 The required episode order is now:
 
-`local source -> local audio-preserving analysis proxy -> GPU WhisperX -> durable
-artifact import -> full-episode word verification -> episode/editorial
-intelligence -> candidate planning -> rendering from original source`.
+`local source -> local audio-preserving analysis proxy -> GPU/local WhisperX ->
+durable audio artifact import -> video preprocessing -> full-episode caption
+correction/word verification -> episode/editorial intelligence -> candidate
+planning -> rendering from original source`.
+
+## Mandatory preprocessing stage order
+
+Episode preprocessing must proceed in this order:
+
+1. AUDIO_PREPROCESSING — produce/reuse the authoritative WhisperX timing/text
+   artifact;
+2. VIDEO_PREPROCESSING — build/reuse visual analysis while caption correction is
+   not yet blocking the worker;
+3. CAPTION_CORRECTION — ChatGPT performs full-episode word-by-word correction
+   using WhisperX timing as authority;
+4. EPISODE_INTELLIGENCE;
+5. PREPROCESSING_COMPLETED / READY.
+
+Do not move caption correction ahead of video preprocessing.
 
 ## Mandatory whole-episode dub transcript verification gate
 
