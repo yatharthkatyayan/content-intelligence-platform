@@ -8,6 +8,7 @@ on:
       - ".github/workflows/validate-notifications-r2.yml"
       - "pom.xml"
       - "src/main/resources/application.properties"
+      - "src/main/resources/db/migration/**"
       - "src/main/java/com/yatharth/contentplatform/content/video/media/notification/**"
       - "src/main/java/com/yatharth/contentplatform/content/video/media/artifact/**"
       - "src/test/java/com/yatharth/contentplatform/content/video/media/notification/**"
@@ -38,5 +39,5 @@ jobs:
         run: |
           chmod +x mvnw
           ./mvnw \
-            -Dtest=TelegramMediaJobNotificationSenderTests,R2RenderedShortStorageTests,RenderedShortArtifactServiceTests,MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaProcessingJobNotificationWiringTests \
+            -Dtest=TelegramMediaJobNotificationSenderTests,R2RenderedShortStorageTests,R2OperationBudgetServiceTests,RenderedShortArtifactServiceTests,MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaProcessingJobNotificationWiringTests \
             test
