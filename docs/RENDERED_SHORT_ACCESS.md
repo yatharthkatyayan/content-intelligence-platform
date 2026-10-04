@@ -149,12 +149,23 @@ Before every upload, the R2 storage implementation measures the actual bucket
 object bytes and calculates projected storage after the incoming Short.
 
 Safety thresholds:
-- Telegram warning at 8 GB;
-- absolute hard stop at 9 GB;
-- configuration may lower but cannot raise the 9 GB hard stop.
+- storage warning at 8 GB and absolute hard stop at 9 GB;
+- Class A operation warning at 800,000 and hard stop at 900,000 per UTC month;
+- Class B capacity warning at 8,000,000 and hard stop at 9,000,000 per UTC
+  month;
+- configuration may lower but cannot raise any compiled hard stop.
 
-If projected usage would exceed 9 GB, the Short remains safely completed
-locally but remote upload is blocked and the user is notified.
+Before every platform-initiated R2 request, operation capacity is durably
+reserved in PostgreSQL. The guarded S3 client has SDK retries disabled so one
+reservation cannot silently fan out into multiple remote attempts.
+
+Each generated private review URL conservatively reserves 100 Class B
+`GetObject` reads before it is issued. This leaves substantial headroom for
+normal phone review/replay traffic while keeping the raw R2 bucket private.
+
+If projected storage or operation usage would cross an application cap, the
+remote action is blocked before execution and the user is notified through
+Telegram. A completed local render remains completed.
 
 See `docs/R2_COST_GUARD.md`.
 
