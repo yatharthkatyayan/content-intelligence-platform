@@ -2558,6 +2558,12 @@ def command_to_call(
             f"{SPRING_BASE_URL}/api/v1/youtube/auth/test",
         )
 
+    if action == "youtube.channels":
+        return HttpCall(
+            "GET",
+            f"{SPRING_BASE_URL}/api/v1/youtube/channels",
+        )
+
     if action == "youtube.auth-url":
         return HttpCall(
             "GET",
