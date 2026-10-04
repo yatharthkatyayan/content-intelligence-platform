@@ -160,6 +160,84 @@ class ContentControlAgentTest(unittest.TestCase):
             self.assertEqual("root@relay.example", ssh_target)
             self.assertEqual("root@relay.example", scp_target)
 
+    def test_gridshare_observable_job_paths_are_scoped(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            state_db = root / "state" / "control-agent.db"
+
+            with patch.object(app, "STATE_DB", state_db):
+                bootstrap = app.gridshare_job_paths(
+                    "instance-one",
+                    "bootstrap",
+                )
+                benchmark = app.gridshare_job_paths(
+                    "instance-one",
+                    "benchmark",
+                    "episode.mkv",
+                )
+
+            expected_root = root / "state" / "gridshare-jobs"
+            self.assertEqual(
+                expected_root,
+                bootstrap["root"].parent,
+            )
+            self.assertEqual(
+                expected_root,
+                benchmark["root"].parent,
+            )
+            self.assertNotEqual(
+                bootstrap["root"],
+                benchmark["root"],
+            )
+
+    def test_gridshare_job_stage_inference(self):
+        self.assertEqual(
+            "PYTHON_DEPENDENCIES",
+            app._infer_gridshare_job_stage(
+                "bootstrap",
+                "Downloading torch-2.8.0.whl",
+            ),
+        )
+        self.assertEqual(
+            "CUDA_STACK_VERIFY",
+            app._infer_gridshare_job_stage(
+                "bootstrap",
+                "[GRIDSHARE-BOOTSTRAP] verifying Python stack",
+            ),
+        )
+        self.assertEqual(
+            "WHISPERX",
+            app._infer_gridshare_job_stage(
+                "benchmark",
+                "[GPU-BENCHMARK] inspect completed in 0.25s",
+            ),
+        )
+        self.assertEqual(
+            "ANALYSIS_PROXY",
+            app._infer_gridshare_job_stage(
+                "benchmark",
+                "[GPU-BENCHMARK] whisperx completed in 8.1s",
+            ),
+        )
+
+    def test_gridshare_observable_status_actions_are_read_only(self):
+        self.assertIn(
+            "gridshare.worker.bootstrap-start",
+            app.MUTATING_ACTIONS,
+        )
+        self.assertIn(
+            "gridshare.worker.benchmark-start",
+            app.MUTATING_ACTIONS,
+        )
+        self.assertNotIn(
+            "gridshare.worker.bootstrap-status",
+            app.MUTATING_ACTIONS,
+        )
+        self.assertNotIn(
+            "gridshare.worker.benchmark-status",
+            app.MUTATING_ACTIONS,
+        )
+
     def test_parse_raw_json_command(self):
         parsed = app.parse_command(
             json.dumps(
