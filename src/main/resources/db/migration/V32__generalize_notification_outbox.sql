@@ -29,3 +29,12 @@ CREATE INDEX idx_platform_notification_task
         task_id,
         created_at
     );
+
+CREATE UNIQUE INDEX uq_platform_notification_task_status
+    ON platform_notification_events (
+        source_system,
+        task_id,
+        task_status
+    )
+    WHERE task_id IS NOT NULL
+      AND task_status IS NOT NULL;
