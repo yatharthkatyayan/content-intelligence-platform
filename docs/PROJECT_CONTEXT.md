@@ -828,3 +828,37 @@ control loop does not become blocked by GPU setup/preprocessing.
 For preprocessing, NVENC is optional. CUDA/PyTorch/CTranslate2/WhisperX are the
 required GPU checks; analysis-proxy generation uses `libx264`. Missing NVENC
 must be reported but must not block transcript/proxy preprocessing.
+
+
+### Non-blocking episode preprocessing and notification rule
+
+Accepted on 2026-10-05.
+
+Episode preprocessing must not block creative discovery or idea generation.
+
+For locally downloaded episodes:
+- if the local platform can queue the episode, queue it and let the persisted
+  workflow continue asynchronously;
+- do not keep the creative session waiting for local preprocessing to finish;
+- completion/failure is expected to reach the user through the configured phone
+  notification path;
+- continue researching, ranking and documenting ideas while the episode works in
+  the background.
+
+For paid GridShare/GPU preprocessing:
+- use the observable asynchronous bootstrap/benchmark lifecycle only;
+- actively inspect logs/status after launch;
+- do not stop watching merely because the GPU instance is RUNNING;
+- remain on the run until bootstrap has passed the CUDA/WhisperX smoke checks
+  and the requested episode preprocessing has actually started;
+- confirm advancing logs, the expected worker/process, meaningful GPU activity
+  where applicable, and a real stage such as WhisperX before treating the run as
+  healthy;
+- if meaningful preprocessing does not start, or bootstrap/benchmark stalls or
+  fails, stop the paid GPU promptly;
+- once episode preprocessing is demonstrably underway, the persisted queue and
+  phone notifications may own completion monitoring.
+
+GPU availability or preprocessing latency is never a reason to stop idea
+discovery. Continue the creative/research lane independently and treat source
+readiness only as a production dependency.
