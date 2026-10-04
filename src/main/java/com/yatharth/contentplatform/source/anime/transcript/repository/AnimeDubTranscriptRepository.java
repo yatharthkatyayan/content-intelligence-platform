@@ -13,4 +13,9 @@ public interface AnimeDubTranscriptRepository
             String sourceFingerprint,
             String configFingerprint
     );
+
+    List<AnimeDubTranscript> findBySourceContentIdAndSourceFingerprint(
+            Long sourceContentId,
+            String sourceFingerprint
+    );
 }
