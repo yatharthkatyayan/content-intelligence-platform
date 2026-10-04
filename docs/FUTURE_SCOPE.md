@@ -182,6 +182,31 @@ When the quality gate is accepted:
 4. validate unlisted upload -> approval -> publish flow on one controlled
    Short before normal publication automation resumes.
 
+## Creative discovery, source expansion and fandom research
+
+Status: DONE
+
+Accepted current operating policy:
+- future Short ideation may use any useful locally downloaded episode, even if
+  it has not yet been preprocessed;
+- ChatGPT may propose preprocessing those episodes on GridShare/cloud GPUs but
+  must receive user approval before launching paid/cloud preprocessing;
+- cached preprocessing outputs are durable local assets and should not be
+  recomputed unnecessarily;
+- ChatGPT may request specific JJK episodes, other seasons/arcs or other anime
+  when a concrete high-potential idea needs them;
+- current public web/fandom research is allowed and encouraged for growth,
+  including Reddit discussions, fan theories, memes, debates and recurring
+  audience questions;
+- community discussion is a discovery/engagement signal rather than an
+  authoritative canon source;
+- future idea cycles should intentionally consider experimental editorial
+  formats when they have a clear engagement/retention hypothesis.
+
+Durable workflow details live in
+`docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` and
+`docs/CURRENT_ANIME_SHORTS_STATE.md`.
+
 ## Unified renderer queue
 
 Status: PLANNED
