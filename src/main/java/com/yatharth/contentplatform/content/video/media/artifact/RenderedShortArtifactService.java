@@ -5,6 +5,9 @@ import com.yatharth.contentplatform.content.video.media.MediaProcessingJobReposi
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobType;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
+import com.yatharth.contentplatform.content.video.media.notification.MediaJobNotificationOutboxService;
+import com.yatharth.contentplatform.content.video.media.notification.PlatformNotificationKind;
+import com.yatharth.contentplatform.content.video.media.notification.PlatformNotificationRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -28,6 +31,7 @@ public class RenderedShortArtifactService {
     private final MediaProcessingJobRepository mediaJobRepository;
     private final RenderedShortAccessProperties properties;
     private final List<RenderedShortStorage> storages;
+    private final MediaJobNotificationOutboxService notificationOutboxService;
 
     public void queueForCompletedJob(MediaProcessingJob job) {
         if (job == null
@@ -124,6 +128,43 @@ public class RenderedShortArtifactService {
             artifact.setNextAttemptAt(null);
             artifact.setLastError(null);
             artifactRepository.save(artifact);
+
+            Duration notificationLifetime = Duration.ofMinutes(
+                    Math.max(
+                            1L,
+                            Math.min(properties.signedUrlMinutes(), 60L)
+                    )
+            );
+            String watchUrl = storage.presignGet(
+                    uploaded.bucket(),
+                    uploaded.objectKey(),
+                    notificationLifetime
+            ).toString();
+
+            String summary = "#" + job.getId();
+            if (job.getDurationSeconds() != null) {
+                summary += " • " + job.getDurationSeconds() + "s";
+            }
+
+            notificationOutboxService.recordPlatformEvent(
+                    new PlatformNotificationRequest(
+                            PlatformNotificationKind.ARTIFACT_READY,
+                            "content-api",
+                            "rendered-short-" + job.getId(),
+                            "RENDERED_SHORT_ACCESS",
+                            "COMPLETED",
+                            "🎬 Short ready",
+                            summary,
+                            null,
+                            "▶️ Watch Short",
+                            watchUrl,
+                            java.util.Map.of(
+                                    "mediaJobId", job.getId(),
+                                    "artifactFingerprint",
+                                    uploaded.artifactFingerprint()
+                            )
+                    )
+            );
         } catch (RuntimeException exception) {
             int maxAttempts = Math.max(1, properties.maxAttempts());
             artifact.setLastError(shorten(exception.getMessage()));
@@ -131,6 +172,24 @@ public class RenderedShortArtifactService {
             if (attempt >= maxAttempts) {
                 artifact.setStatus(RenderedShortArtifactStatus.FAILED);
                 artifact.setNextAttemptAt(null);
+
+                notificationOutboxService.recordPlatformEvent(
+                        new PlatformNotificationRequest(
+                                PlatformNotificationKind.ACTION_REQUIRED,
+                                "content-api",
+                                "rendered-short-" + artifact.getMediaJobId(),
+                                "RENDERED_SHORT_ACCESS",
+                                "FAILED",
+                                "⚠️ Short upload failed",
+                                "#" + artifact.getMediaJobId(),
+                                null,
+                                null,
+                                null,
+                                java.util.Map.of(
+                                        "mediaJobId", artifact.getMediaJobId()
+                                )
+                        )
+                );
             } else {
                 artifact.setStatus(RenderedShortArtifactStatus.RETRY);
                 long baseDelay = Math.max(
