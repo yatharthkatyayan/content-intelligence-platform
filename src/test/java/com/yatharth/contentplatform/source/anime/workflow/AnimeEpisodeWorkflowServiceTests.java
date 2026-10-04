@@ -40,7 +40,8 @@ class AnimeEpisodeWorkflowServiceTests {
                         workflowRepository,
                         sourceContentRepository,
                         properties(),
-                        new ObjectMapper()
+                        new ObjectMapper(),
+                        mock(AnimeEpisodeWorkflowNotificationService.class)
                 );
 
         int recovered = service.recoverInterruptedProcessing();
@@ -84,7 +85,8 @@ class AnimeEpisodeWorkflowServiceTests {
                         workflowRepository,
                         sourceContentRepository,
                         properties(),
-                        new ObjectMapper()
+                        new ObjectMapper(),
+                        mock(AnimeEpisodeWorkflowNotificationService.class)
                 );
 
         AnimeEpisodeWorkflowResponse response = service.startPreprocessing(91L);
@@ -124,7 +126,8 @@ class AnimeEpisodeWorkflowServiceTests {
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         AnimeEpisodeWorkflowService service = new AnimeEpisodeWorkflowService(
-                workflowRepository, sourceContentRepository, properties(), new ObjectMapper()
+                workflowRepository, sourceContentRepository, properties(), new ObjectMapper(),
+                mock(AnimeEpisodeWorkflowNotificationService.class)
         );
 
         AnimeEpisodeWorkflowResponse response = service.startPreprocessing(86L);
@@ -161,7 +164,8 @@ class AnimeEpisodeWorkflowServiceTests {
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         AnimeEpisodeWorkflowService service = new AnimeEpisodeWorkflowService(
-                workflowRepository, sourceContentRepository, properties(), new ObjectMapper()
+                workflowRepository, sourceContentRepository, properties(), new ObjectMapper(),
+                mock(AnimeEpisodeWorkflowNotificationService.class)
         );
 
         AnimeEpisodeWorkflowResponse response = service.startPreprocessing(86L);
@@ -205,7 +209,8 @@ class AnimeEpisodeWorkflowServiceTests {
                 workflowRepository,
                 sourceContentRepository,
                 properties(),
-                new ObjectMapper()
+                new ObjectMapper(),
+                mock(AnimeEpisodeWorkflowNotificationService.class)
         );
 
         service.recordTranscriptVerificationReady(95L);
@@ -245,7 +250,8 @@ class AnimeEpisodeWorkflowServiceTests {
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         AnimeEpisodeWorkflowService service = new AnimeEpisodeWorkflowService(
-                workflowRepository, sourceContentRepository, properties(), new ObjectMapper()
+                workflowRepository, sourceContentRepository, properties(), new ObjectMapper(),
+                mock(AnimeEpisodeWorkflowNotificationService.class)
         );
 
         service.markWaitingForEpisodeIntelligence(1L);
@@ -294,7 +300,8 @@ class AnimeEpisodeWorkflowServiceTests {
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         AnimeEpisodeWorkflowService service = new AnimeEpisodeWorkflowService(
-                workflowRepository, sourceContentRepository, properties(), new ObjectMapper()
+                workflowRepository, sourceContentRepository, properties(), new ObjectMapper(),
+                mock(AnimeEpisodeWorkflowNotificationService.class)
         );
 
         AnimeEpisodeWorkflowResponse paused = service.pause(86L);
@@ -338,7 +345,8 @@ class AnimeEpisodeWorkflowServiceTests {
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         AnimeEpisodeWorkflowService service = new AnimeEpisodeWorkflowService(
-                workflowRepository, sourceContentRepository, properties(), new ObjectMapper()
+                workflowRepository, sourceContentRepository, properties(), new ObjectMapper(),
+                mock(AnimeEpisodeWorkflowNotificationService.class)
         );
 
         AnimeEpisodeWorkflowResponse restarted = service.startCreative(86L);
