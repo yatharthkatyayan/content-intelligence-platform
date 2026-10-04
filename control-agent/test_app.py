@@ -220,6 +220,55 @@ class ContentControlAgentTest(unittest.TestCase):
             ),
         )
 
+    @patch("app.start_gridshare_background_job")
+    @patch("app.ssh_base_args")
+    @patch("app.wait_for_gridshare_running")
+    def test_benchmark_start_carries_automatic_finalization_context(
+        self,
+        wait_for_gridshare_running,
+        ssh_base_args,
+        start_gridshare_background_job,
+    ):
+        wait_for_gridshare_running.return_value = {
+            "status": "running",
+            "node_id": "node-1",
+        }
+        ssh_base_args.return_value = (
+            ["ssh", "-p", "1234"],
+            "root@relay.gridshare.in",
+        )
+        start_gridshare_background_job.return_value = {
+            "status": "RUNNING",
+        }
+
+        result = app.execute_gridshare_action(
+            "gridshare.worker.benchmark-start",
+            {
+                "instanceId": "instance-1",
+                "remoteRelativePath": "proxy.mp4",
+                "sourceContentId": 95,
+                "sourceRelativePath": "JJK/S03E09.mkv",
+                "artifactKey": "s03e09",
+                "_taskNotificationId": "task-1",
+            },
+        )
+
+        self.assertEqual(202, result["httpStatus"])
+        kwargs = start_gridshare_background_job.call_args.kwargs
+        self.assertEqual(
+            "gridshare.worker.benchmark-start",
+            kwargs["notification_action"],
+        )
+        self.assertEqual("task-1", kwargs["notification_task_id"])
+        self.assertEqual(
+            {
+                "artifactKey": "s03e09",
+                "sourceContentId": 95,
+                "sourceRelativePath": "JJK/S03E09.mkv",
+            },
+            kwargs["finalization"],
+        )
+
     def test_gridshare_observable_status_actions_are_read_only(self):
         self.assertIn(
             "gridshare.worker.bootstrap-start",
@@ -236,6 +285,73 @@ class ContentControlAgentTest(unittest.TestCase):
         self.assertNotIn(
             "gridshare.worker.benchmark-status",
             app.MUTATING_ACTIONS,
+        )
+
+    @patch("app.execute_gridshare_action")
+    def test_gpu_audio_finalization_fetches_imports_and_reports_stopped(
+        self,
+        execute_gridshare_action,
+    ):
+        execute_gridshare_action.side_effect = [
+            {
+                "httpStatus": 200,
+                "body": {
+                    "status": "ARTIFACTS_VERIFIED_LOCALLY",
+                    "stopAfterFetch": True,
+                },
+            },
+            {
+                "httpStatus": 200,
+                "body": {
+                    "status": "IMPORTED_TO_LOCAL_PIPELINE",
+                },
+            },
+        ]
+
+        result = app.finalize_gridshare_audio_preprocessing(
+            instance_id="instance-1",
+            artifact_key="artifact-1",
+            source_content_id=95,
+            source_relative_path="JJK/S03E09.mkv",
+            remote_relative_path="proxy.mp4",
+        )
+
+        self.assertTrue(result["gpuStopped"])
+        self.assertEqual(
+            "gridshare.worker.fetch-artifacts",
+            execute_gridshare_action.call_args_list[0].args[0],
+        )
+        self.assertEqual(
+            "gridshare.worker.import-artifacts",
+            execute_gridshare_action.call_args_list[1].args[0],
+        )
+
+    @patch("app.time.sleep")
+    @patch("app.gridshare_request")
+    def test_gpu_stop_retries_transient_provider_failure(
+        self,
+        gridshare_request,
+        sleep,
+    ):
+        gridshare_request.side_effect = [
+            RuntimeError("temporary provider failure"),
+            {"httpStatus": 200, "body": {"status": "stopped"}},
+        ]
+
+        result = app.stop_gridshare_instance_with_retries("instance-1")
+
+        self.assertEqual(2, gridshare_request.call_count)
+        sleep.assert_called_once_with(1)
+        self.assertEqual(200, result["httpStatus"])
+
+    def test_observable_gpu_start_actions_own_terminal_notifications(self):
+        self.assertIn(
+            "gridshare.worker.bootstrap-start",
+            app.ASYNC_GRIDSHARE_ACTIONS,
+        )
+        self.assertIn(
+            "gridshare.worker.benchmark-start",
+            app.ASYNC_GRIDSHARE_ACTIONS,
         )
 
     def test_parse_raw_json_command(self):
