@@ -92,7 +92,7 @@ class AnimeEpisodeWorkflowProcessorTests {
 
 
     @Test
-    void missingTranscriptVerificationWaitsBeforeVideoPreprocessing() {
+    void missingCaptionCorrectionWaitsAfterVideoPreprocessing() {
         AnimeEpisodeWorkflowService workflowService =
                 mock(AnimeEpisodeWorkflowService.class);
         SourceContentRepository sourceContentRepository =
@@ -101,7 +101,7 @@ class AnimeEpisodeWorkflowProcessorTests {
                 mock(AnimeDubTranscriptVerificationService.class);
 
         AnimeEpisodeWorkflow workflow = workflow(
-                AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION,
+                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION,
                 0
         );
         when(workflowService.claimNext("anime-episode-workflow-1"))
@@ -130,11 +130,11 @@ class AnimeEpisodeWorkflowProcessorTests {
         processor.processNext();
 
         verify(workflowService)
-                .markWaitingForTranscriptVerification(7L);
+                .markWaitingForCaptionCorrection(7L);
         verify(workflowService, never()).advance(
                 7L,
-                AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION,
-                AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING
+                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION,
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE
         );
     }
 
