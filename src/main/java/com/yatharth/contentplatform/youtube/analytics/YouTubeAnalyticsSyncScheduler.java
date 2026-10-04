@@ -18,7 +18,8 @@ public class YouTubeAnalyticsSyncScheduler {
 
     @Scheduled(
             fixedDelayString =
-                    "${youtube.analytics.sync-poll-ms:1800000}"
+                    "${youtube.analytics.sync-poll-ms:1800000}",
+            scheduler = "analyticsTaskScheduler"
     )
     public void syncRecentPerformance() {
         if (!enabled) {
