@@ -90,11 +90,22 @@ public class TelegramMediaJobNotificationSender
     String formatMessage(MediaJobNotificationEvent event) {
         StringBuilder message = new StringBuilder();
 
-        message.append(statusEmoji(event))
-                .append(" Media job #")
-                .append(event.getMediaJobId())
-                .append(": ")
-                .append(event.getToStatus());
+        boolean testNotification = event.getFromStatus() != null
+                && event.getFromStatus() == event.getToStatus();
+
+        if (testNotification) {
+            message.append("🧪 Media notification test — job #")
+                    .append(event.getMediaJobId())
+                    .append(" (")
+                    .append(event.getToStatus())
+                    .append(")");
+        } else {
+            message.append(statusEmoji(event))
+                    .append(" Media job #")
+                    .append(event.getMediaJobId())
+                    .append(": ")
+                    .append(event.getToStatus());
+        }
 
         if (event.getJobType() != null) {
             message.append("\nType: ").append(event.getJobType());
