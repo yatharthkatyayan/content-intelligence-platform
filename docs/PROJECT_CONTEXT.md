@@ -764,3 +764,11 @@ The failed GPU was immediately stopped before preprocessing.
 The control agent now prepares a private `0600` runtime copy under its
 persistent state directory for SSH/SCP use. This removes the need for manual
 host chmod work and should be used for all future GridShare worker operations.
+
+
+A second bootstrap attempt then reached SSH correctly but was denied because the
+instance had not been provisioned with a matching public key. The launch path
+now derives the public key directly from the prepared private key using
+`ssh-keygen -y` and always supplies it to GridShare. This keeps launch and
+bootstrap on the same key pair even when the Windows-mounted `.pub` file is
+absent.
