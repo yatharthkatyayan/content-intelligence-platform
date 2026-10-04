@@ -1,6 +1,8 @@
 package com.yatharth.contentplatform.content.video.media.notification;
 
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,6 +15,7 @@ public class MediaJobNotificationOutboxService {
 
     private final MediaJobNotificationEventRepository repository;
     private final MediaJobNotificationProperties properties;
+    private final ObjectMapper objectMapper;
 
     public MediaJobNotificationEvent recordTestNotification(
             MediaProcessingJob job
@@ -33,6 +36,67 @@ public class MediaJobNotificationOutboxService {
                 job.getStatus(),
                 job.getStatus()
         );
+        return repository.save(event);
+    }
+
+    public MediaJobNotificationEvent recordPlatformEvent(
+            PlatformNotificationRequest request
+    ) {
+        if (!properties.enabled()) {
+            return null;
+        }
+        if (request == null || request.notificationKind() == null) {
+            throw new IllegalArgumentException(
+                    "notificationKind is required"
+            );
+        }
+        if (request.notificationKind() == PlatformNotificationKind.MEDIA_JOB) {
+            throw new IllegalArgumentException(
+                    "MEDIA_JOB notifications must use the media job lifecycle"
+            );
+        }
+
+        String sourceSystem = trimToNull(request.sourceSystem());
+        String taskId = trimToNull(request.taskId());
+        String taskStatus = upperTrimToNull(request.taskStatus());
+
+        if (request.notificationKind() == PlatformNotificationKind.TASK) {
+            if (sourceSystem == null || taskId == null
+                    || trimToNull(request.taskType()) == null
+                    || taskStatus == null) {
+                throw new IllegalArgumentException(
+                        "TASK notifications require sourceSystem, taskId, taskType and taskStatus"
+                );
+            }
+
+            MediaJobNotificationEvent existing = repository
+                    .findFirstBySourceSystemAndTaskIdAndTaskStatus(
+                            sourceSystem,
+                            taskId,
+                            taskStatus
+                    )
+                    .orElse(null);
+            if (existing != null) {
+                return existing;
+            }
+        }
+
+        MediaJobNotificationEvent event = new MediaJobNotificationEvent();
+        event.setNotificationKind(request.notificationKind());
+        event.setSourceSystem(sourceSystem);
+        event.setTaskId(taskId);
+        event.setTaskType(trimToNull(request.taskType()));
+        event.setTaskStatus(taskStatus);
+        event.setTitle(trimToNull(request.title()));
+        event.setMessage(trimToNull(request.message()));
+        event.setElapsedSeconds(request.elapsedSeconds());
+        event.setActionLabel(trimToNull(request.actionLabel()));
+        event.setActionUrl(trimToNull(request.actionUrl()));
+        event.setMetadataJson(serializeMetadata(request));
+        event.setDeliveryStatus(MediaJobNotificationDeliveryStatus.PENDING);
+        event.setDeliveryAttemptCount(0);
+        event.setOccurredAt(Instant.now());
+
         return repository.save(event);
     }
 
@@ -60,6 +124,7 @@ public class MediaJobNotificationOutboxService {
             MediaProcessingJobStatus nextStatus
     ) {
         MediaJobNotificationEvent event = new MediaJobNotificationEvent();
+        event.setNotificationKind(PlatformNotificationKind.MEDIA_JOB);
         event.setMediaJobId(job.getId());
         event.setJobType(job.getJobType());
         event.setSourceContentId(job.getSourceContentId());
@@ -77,4 +142,33 @@ public class MediaJobNotificationOutboxService {
         event.setOccurredAt(Instant.now());
         return event;
     }
+    private String serializeMetadata(
+            PlatformNotificationRequest request
+    ) {
+        if (request.metadata() == null || request.metadata().isEmpty()) {
+            return null;
+        }
+        try {
+            return objectMapper.writeValueAsString(request.metadata());
+        } catch (JsonProcessingException exception) {
+            throw new IllegalArgumentException(
+                    "Notification metadata could not be serialized",
+                    exception
+            );
+        }
+    }
+
+    private String trimToNull(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
+    }
+
+    private String upperTrimToNull(String value) {
+        String trimmed = trimToNull(value);
+        return trimmed == null ? null : trimmed.toUpperCase();
+    }
+
 }
