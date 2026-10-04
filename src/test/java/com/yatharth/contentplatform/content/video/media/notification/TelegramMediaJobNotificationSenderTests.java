@@ -53,6 +53,51 @@ class TelegramMediaJobNotificationSenderTests {
     }
 
     @Test
+    void taskCompletionShowsFriendlyNameAndElapsedTime() {
+        TelegramMediaJobNotificationSender sender =
+                new TelegramMediaJobNotificationSender(
+                        properties(),
+                        new ObjectMapper()
+                );
+
+        MediaJobNotificationEvent event = new MediaJobNotificationEvent();
+        event.setNotificationKind(PlatformNotificationKind.TASK);
+        event.setTaskType("ANIME_ANALYSIS_PROXY");
+        event.setTaskStatus("COMPLETED");
+        event.setMessage("episode.mkv");
+        event.setElapsedSeconds(74.0);
+
+        assertThat(sender.formatMessage(event))
+                .isEqualTo(
+                        "✅ Analysis proxy complete\n"
+                                + "episode.mkv\n"
+                                + "⏱ 1m 14s"
+                );
+    }
+
+    @Test
+    void approvalRequestUsesCompactAttentionFormat() {
+        TelegramMediaJobNotificationSender sender =
+                new TelegramMediaJobNotificationSender(
+                        properties(),
+                        new ObjectMapper()
+                );
+
+        MediaJobNotificationEvent event = new MediaJobNotificationEvent();
+        event.setNotificationKind(
+                PlatformNotificationKind.APPROVAL_REQUIRED
+        );
+        event.setTitle("🟠 Approval needed");
+        event.setMessage("Review Gojo/Geto Short idea");
+
+        assertThat(sender.formatMessage(event))
+                .isEqualTo(
+                        "🟠 Approval needed\n"
+                                + "Review Gojo/Geto Short idea"
+                );
+    }
+
+    @Test
     void failedMessageIncludesUsefulError() {
         TelegramMediaJobNotificationSender sender =
                 new TelegramMediaJobNotificationSender(
