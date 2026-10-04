@@ -59,6 +59,22 @@ CREATE TABLE youtube_video_performance_snapshots (
 CREATE INDEX idx_youtube_performance_snapshots_video_time
     ON youtube_video_performance_snapshots (video_id, captured_at DESC);
 
+CREATE TABLE youtube_video_realtime_snapshots (
+    id BIGSERIAL PRIMARY KEY,
+    video_id VARCHAR(32) NOT NULL,
+    captured_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    views BIGINT NOT NULL DEFAULT 0,
+    likes BIGINT NOT NULL DEFAULT 0,
+    comments BIGINT NOT NULL DEFAULT 0,
+    CONSTRAINT fk_youtube_realtime_snapshots_video
+        FOREIGN KEY (video_id)
+        REFERENCES youtube_channel_videos(video_id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX idx_youtube_realtime_snapshots_video_time
+    ON youtube_video_realtime_snapshots (video_id, captured_at DESC);
+
 CREATE TABLE youtube_video_retention_points (
     id BIGSERIAL PRIMARY KEY,
     video_id VARCHAR(32) NOT NULL,
