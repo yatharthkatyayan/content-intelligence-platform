@@ -167,6 +167,14 @@ Mutating / lifecycle:
 - `gridshare.worker.upload-episode`
 - `gridshare.worker.benchmark`
 - `gridshare.worker.fetch-artifacts`
+- `gridshare.worker.import-artifacts`
+  - imports a fetched full-episode GPU WhisperX transcript into the persisted
+    local transcript cache after validating the authoritative local source
+    fingerprint;
+  - promotes the fetched analysis proxy into the normal local
+    `analysis-proxy` cache using the authoritative local source fingerprint;
+  - makes expensive cloud preprocessing immediately reusable by normal
+    editorial/review workflows.
 
 Cloud GPU scratch storage is disposable. Important preprocessing outputs must be
 copied back to durable local storage before a GPU is released.
