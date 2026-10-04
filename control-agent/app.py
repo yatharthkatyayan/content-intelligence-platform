@@ -1307,6 +1307,134 @@ def execute_gridshare_action(
             f"/v1/instances/{instance_id}",
         )
 
+    if action == "gridshare.worker.bootstrap-status":
+        instance_id = required_instance_id(args)
+        return {
+            "httpStatus": 200,
+            "body": gridshare_observable_job_status(
+                instance_id,
+                "bootstrap",
+            ),
+        }
+
+    if action == "gridshare.worker.bootstrap-start":
+        instance_id = required_instance_id(args)
+        max_wait_seconds = int(
+            args.get("maxWaitSeconds", 900)
+        )
+        instance_body = wait_for_gridshare_running(
+            instance_id,
+            max_wait_seconds=max_wait_seconds,
+        )
+
+        required_paths = [
+            REPO_MEDIA_WORKER_ROOT / "app",
+            REPO_MEDIA_WORKER_ROOT / "requirements.gpu.txt",
+            REPO_MEDIA_WORKER_ROOT / "gpu-smoke.py",
+            REPO_MEDIA_WORKER_ROOT / "gpu-benchmark.py",
+            REPO_MEDIA_WORKER_ROOT / "gridshare-bootstrap.sh",
+            REPO_MEDIA_WORKER_ROOT / "gridshare-run-benchmark.sh",
+        ]
+        missing = [
+            str(path)
+            for path in required_paths
+            if not path.exists()
+        ]
+        if missing:
+            raise RuntimeError(
+                "Required GPU worker files are missing: "
+                + ", ".join(missing)
+            )
+
+        ssh_args, ssh_target = ssh_base_args(
+            instance_body
+        )
+        scp_args, scp_target = scp_base_args(
+            instance_body
+        )
+        remote_root = (
+            "/workspace/content-platform-media-worker"
+        )
+
+        mkdir_result = run_local_command(
+            [
+                *ssh_args,
+                ssh_target,
+                (
+                    "mkdir -p "
+                    + shlex.quote(remote_root)
+                ),
+            ]
+        )
+        upload_result = run_local_command(
+            [
+                *scp_args,
+                "-r",
+                *[
+                    str(path)
+                    for path in required_paths
+                ],
+                (
+                    f"{scp_target}:"
+                    f"{remote_root}/"
+                ),
+            ],
+            timeout_seconds=max(
+                REQUEST_TIMEOUT_SECONDS,
+                1800,
+            ),
+        )
+        bootstrap_command = (
+            "sed -i 's/\\r$//' "
+            + shlex.quote(
+                f"{remote_root}/gridshare-bootstrap.sh"
+            )
+            + " "
+            + shlex.quote(
+                f"{remote_root}/gridshare-run-benchmark.sh"
+            )
+            + " && chmod +x "
+            + shlex.quote(
+                f"{remote_root}/gridshare-bootstrap.sh"
+            )
+            + " "
+            + shlex.quote(
+                f"{remote_root}/gridshare-run-benchmark.sh"
+            )
+            + " && "
+            + shlex.quote(
+                f"{remote_root}/gridshare-bootstrap.sh"
+            )
+            + " && source "
+            + shlex.quote(
+                f"{remote_root}/gridshare-runtime.env"
+            )
+            + " && python "
+            + shlex.quote(
+                f"{remote_root}/gpu-smoke.py"
+            )
+        )
+        job = start_gridshare_background_job(
+            [
+                *ssh_args,
+                ssh_target,
+                bootstrap_command,
+            ],
+            instance_id=instance_id,
+            job_type="bootstrap",
+        )
+        return {
+            "httpStatus": 202,
+            "body": {
+                "status": "BOOTSTRAP_STARTED",
+                "instanceId": instance_id,
+                "nodeId": instance_body.get("node_id"),
+                "mkdir": mkdir_result,
+                "upload": upload_result,
+                "job": job,
+            },
+        }
+
     if action == "gridshare.worker.bootstrap":
         instance_id = required_instance_id(args)
         max_wait_seconds = int(
@@ -1518,6 +1646,83 @@ def execute_gridshare_action(
                 "sizeBytes": local_path.stat().st_size,
                 "sha256": local_hash,
                 "upload": upload_result,
+            },
+        }
+
+    if action == "gridshare.worker.benchmark-status":
+        instance_id = required_instance_id(args)
+        remote_relative_path = required_text(
+            args,
+            "remoteRelativePath",
+        )
+        return {
+            "httpStatus": 200,
+            "body": gridshare_observable_job_status(
+                instance_id,
+                "benchmark",
+                remote_relative_path,
+            ),
+        }
+
+    if action == "gridshare.worker.benchmark-start":
+        instance_id = required_instance_id(args)
+        remote_relative_path = required_text(
+            args,
+            "remoteRelativePath",
+        )
+        if (
+            "/" in remote_relative_path
+            or "\\" in remote_relative_path
+            or ".." in remote_relative_path
+        ):
+            raise ValueError(
+                "remoteRelativePath must be a single safe filename"
+            )
+        if Path(
+            remote_relative_path
+        ).suffix.lower() not in {
+            ".mkv",
+            ".mp4",
+            ".mov",
+            ".webm",
+        }:
+            raise ValueError(
+                "Unsupported remote episode media type"
+            )
+
+        instance_body = wait_for_gridshare_running(
+            instance_id,
+            max_wait_seconds=int(
+                args.get("maxWaitSeconds", 900)
+            ),
+        )
+        ssh_args, ssh_target = ssh_base_args(
+            instance_body
+        )
+        command = (
+            "/workspace/content-platform-media-worker/"
+            "gridshare-run-benchmark.sh "
+            + shlex.quote(remote_relative_path)
+        )
+        job = start_gridshare_background_job(
+            [
+                *ssh_args,
+                ssh_target,
+                command,
+            ],
+            instance_id=instance_id,
+            job_type="benchmark",
+            remote_relative_path=remote_relative_path,
+        )
+        return {
+            "httpStatus": 202,
+            "body": {
+                "status": "BENCHMARK_STARTED",
+                "instanceId": instance_id,
+                "remoteRelativePath": (
+                    remote_relative_path
+                ),
+                "job": job,
             },
         }
 
