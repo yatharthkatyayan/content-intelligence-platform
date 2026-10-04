@@ -31,30 +31,15 @@ Example:
 
 ### Media-worker task lifecycle
 
-Every current /api/v1/media/... endpoint is instrumented with task lifecycle
-notifications.
+Media-worker endpoints remain instrumented for logs/observability, but phone
+notifications are intentionally selective.
 
-This includes:
+Meaningful standalone production work such as creative rendering/assembly may
+send compact STARTED and terminal COMPLETED/FAILED events. Internal/read-only
+episode work is silent on phone when the persisted episode workflow already
+owns the useful lifecycle.
 
-- local episode inspection;
-- subtitle extraction;
-- WhisperX cache-key checks;
-- WhisperX window transcription/alignment;
-- full-episode WhisperX preprocessing;
-- Gemini/analysis video preparation;
-- analysis proxy generation;
-- visual context;
-- shot analysis;
-- standard assembly;
-- creative rendering;
-- review-artifact discovery;
-- review metadata;
-- review frame sampling;
-- review shot analysis.
-
-Media-worker tasks send compact STARTED and terminal COMPLETED/FAILED events.
-
-COMPLETED/FAILED messages include elapsed wall-clock time.
+COMPLETED/FAILED messages for notifying tasks include elapsed wall-clock time.
 
 Example:
 
@@ -235,47 +220,57 @@ The code-level spacing change is validated. Live phone appearance still needs
 one post-deployment Telegram message so the user can confirm the visual spacing.
 
 
-## Silent routine discovery tasks
+## Silent routine/internal media tasks
 
-The user does not want phone notifications for routine read-only discovery.
+The user explicitly prefers low-noise phone notifications.
 
-The following media-worker task types remain observable in logs but are
-intentionally excluded from platform/Telegram task notifications:
+These media-worker task types remain visible in logs/observability but are
+intentionally silent on Telegram:
 
 - `LOCAL_EPISODE_INSPECT`
 - `REVIEW_ARTIFACT_LIST`
+- `REVIEW_ARTIFACT_METADATA`
+- `REVIEW_ARTIFACT_FRAMES`
+- `REVIEW_ARTIFACT_SHOTS`
+- `VISUAL_CONTEXT`
+- `SHOT_ANALYSIS`
+- `SUBTITLE_TRANSCRIPT`
+- `WHISPERX_CACHE_KEY`
+- `WHISPERX_WINDOW`
+- `WHISPERX_FULL_EPISODE`
+- `GEMINI_VIDEO_UPLOAD`
 
-Artifact discovery and episode inspection may be called frequently during
-creative exploration and should stay quiet.
+In particular, transcript windows must never create phone notifications.
 
-Meaningful preprocessing, analysis-proxy generation, GPU work, rendering,
-failures and approval/action requests continue to notify normally.
-
+The durable episode workflow owns preprocessing progress so the user receives
+one meaningful episode lifecycle instead of duplicate notifications for every
+internal HTTP call.
 
 ## Episode-workflow notifications
 
-Implemented in the repository on 2026-10-05.
+Updated on 2026-10-05 to use milestone-only episode notifications.
 
-`AnimeEpisodeWorkflow` lifecycle changes now write TASK events into the same
-durable Spring outbox used by media/GPU notifications.
+A preprocessing episode may emit at most these normal lifecycle milestones:
 
-Phone behavior:
-- DO NOT notify when an episode is merely QUEUED;
-- notify when AUDIO_PREPROCESSING actually starts and completes;
-- notify when full-episode TRANSCRIPT_VERIFICATION starts/completes or is
-  WAITING for the required correction handoff;
-- notify when VIDEO_PREPROCESSING actually starts and completes;
-- notify when EPISODE_INTELLIGENCE starts/completes or is WAITING for external
-  intelligence;
-- notify when preprocessing becomes fully READY;
-- notify application-restart recovery, meaningful retry, and permanent
-  preprocessing failure states.
+- `QUEUED` — preprocessing was explicitly queued/recovered;
+- first `STARTED` — the episode actually began processing;
+- `WAITING` at `CAPTION_CORRECTION` — audio and video preprocessing are
+  complete and ChatGPT can perform the whole-episode correction;
+- terminal `COMPLETED` / READY;
+- terminal `FAILED`.
 
-Per-chunk WhisperX progress remains log-only. The episode lifecycle is the phone
-notification unit so a single episode does not create chunk-level spam.
+Do not notify each internal stage transition, retry, transcript window, cache
+lookup, subtitle extraction, visual-analysis call, or Episode Intelligence
+handoff. Those remain persisted/logged but should not spam the phone.
+
+The persisted preprocessing order is:
+
+`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
+EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
 These events are application-owned and persisted by Spring; they do not depend
 on media-worker task callbacks for their lifecycle state.
+
 
 ## Platform-wide notification isolation
 
