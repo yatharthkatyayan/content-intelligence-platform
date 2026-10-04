@@ -68,6 +68,9 @@ services:
       ANALYSIS_PROXY_PRESET: ${ANALYSIS_PROXY_PRESET:-veryfast}
       ANALYSIS_PROXY_VERSION: ${ANALYSIS_PROXY_VERSION:-v1}
 
+      PLATFORM_NOTIFICATION_URL: http://content-api:8080/api/v1/notifications/events
+      PLATFORM_NOTIFICATION_TIMEOUT_SECONDS: ${PLATFORM_NOTIFICATION_TIMEOUT_SECONDS:-5}
+
     volumes:
       - "${CONTENT_PLATFORM_GENERATED_HOST_PATH:-./generated}:/app/generated"
       - ml_model_cache:/app/model-cache
