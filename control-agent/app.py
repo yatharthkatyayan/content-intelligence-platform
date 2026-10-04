@@ -106,6 +106,7 @@ MUTATING_ACTIONS = {
     "notification.send",
     "media.rendered-access-ensure",
     "youtube.analytics.sync",
+    "youtube.auth-revoke",
     "control-agent.listener-stop",
     "episode.ingest",
     "episode.preprocess",
@@ -2555,6 +2556,19 @@ def command_to_call(
         return HttpCall(
             "GET",
             f"{SPRING_BASE_URL}/api/v1/youtube/auth/test",
+        )
+
+    if action == "youtube.auth-url":
+        return HttpCall(
+            "GET",
+            f"{SPRING_BASE_URL}/api/v1/youtube/oauth/start",
+        )
+
+    if action == "youtube.auth-revoke":
+        return HttpCall(
+            "POST",
+            f"{SPRING_BASE_URL}/api/v1/youtube/oauth/revoke",
+            {},
         )
 
     youtube_analytics_base = (
