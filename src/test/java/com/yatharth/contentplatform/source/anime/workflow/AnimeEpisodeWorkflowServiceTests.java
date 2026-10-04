@@ -24,12 +24,20 @@ class AnimeEpisodeWorkflowServiceTests {
         SourceContentRepository sourceContentRepository =
                 mock(SourceContentRepository.class);
 
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(93L);
+        sourceContent.setUrl("local-media:///jjk-s02e17.mkv");
+
         AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
         workflow.setId(8L);
+        workflow.setSourceContent(sourceContent);
         workflow.setStatus(AnimeEpisodeWorkflowStatus.PROCESSING);
         workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
         workflow.setWorkerId("anime-episode-workflow-1");
         workflow.setRetryCount(0);
+
+        AnimeEpisodeWorkflowNotificationService notificationService =
+                mock(AnimeEpisodeWorkflowNotificationService.class);
 
         when(workflowRepository.findAllByStatus(
                 AnimeEpisodeWorkflowStatus.PROCESSING
@@ -41,7 +49,7 @@ class AnimeEpisodeWorkflowServiceTests {
                         sourceContentRepository,
                         properties(),
                         new ObjectMapper(),
-                        mock(AnimeEpisodeWorkflowNotificationService.class)
+                        notificationService
                 );
 
         int recovered = service.recoverInterruptedProcessing();
@@ -55,6 +63,11 @@ class AnimeEpisodeWorkflowServiceTests {
                 .contains("Recovered interrupted workflow");
         verify(workflowRepository).saveAll(List.of(workflow));
         verify(workflowRepository).flush();
+        verify(notificationService).recoveredAfterRestart(
+                8L,
+                93L,
+                AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING
+        );
     }
 
     @Test
