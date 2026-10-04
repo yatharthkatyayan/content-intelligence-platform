@@ -60,6 +60,41 @@ class MediaJobNotificationOutboxServiceTests {
     }
 
     @Test
+    void testNotificationUsesCurrentJobStatusWithoutChangingJob() {
+        MediaJobNotificationEventRepository repository =
+                mock(MediaJobNotificationEventRepository.class);
+
+        when(repository.save(any(MediaJobNotificationEvent.class)))
+                .thenAnswer(invocation -> {
+                    MediaJobNotificationEvent event = invocation.getArgument(0);
+                    event.setId(77L);
+                    return event;
+                });
+
+        MediaJobNotificationOutboxService service =
+                new MediaJobNotificationOutboxService(
+                        repository,
+                        properties(true)
+                );
+
+        MediaProcessingJob job = job();
+        job.setStatus(MediaProcessingJobStatus.COMPLETED);
+
+        MediaJobNotificationEvent event =
+                service.recordTestNotification(job);
+
+        assertThat(job.getStatus())
+                .isEqualTo(MediaProcessingJobStatus.COMPLETED);
+        assertThat(event.getId()).isEqualTo(77L);
+        assertThat(event.getFromStatus())
+                .isEqualTo(MediaProcessingJobStatus.COMPLETED);
+        assertThat(event.getToStatus())
+                .isEqualTo(MediaProcessingJobStatus.COMPLETED);
+        assertThat(event.getDeliveryStatus())
+                .isEqualTo(MediaJobNotificationDeliveryStatus.PENDING);
+    }
+
+    @Test
     void skipsEventWhenNotificationsAreDisabled() {
         MediaJobNotificationEventRepository repository =
                 mock(MediaJobNotificationEventRepository.class);
