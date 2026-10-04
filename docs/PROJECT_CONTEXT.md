@@ -751,3 +751,16 @@ The launch guard now:
 - does not treat post-allocation `cuda_available=false` as proof that rented
   hardware lacks CUDA; bootstrap still performs the real CUDA smoke test;
 - always stops rejected instances.
+
+
+### GridShare Windows SSH-key compatibility
+
+During the first 2026-10-04 RTX 5070 Ti preprocessing attempt, worker bootstrap
+failed because the Windows-mounted private SSH key appeared as mode `0777`
+inside the Linux control-agent container and OpenSSH refused it.
+
+The failed GPU was immediately stopped before preprocessing.
+
+The control agent now prepares a private `0600` runtime copy under its
+persistent state directory for SSH/SCP use. This removes the need for manual
+host chmod work and should be used for all future GridShare worker operations.
