@@ -125,10 +125,13 @@ Still required before this becomes DONE:
 1. enable YouTube Analytics API in the Google Cloud project if not already
    enabled;
 2. enable YouTube Reporting API in the same project if not already enabled;
-3. re-authorize the channel once with the new read-only OAuth grant;
-4. run a real historical backfill and inspect the returned channel/video data;
-5. enable scheduled refresh after real validation;
-6. integrate performance review into the mandatory pre-idea creative workflow.
+3. set Anime Moment Lab as the Google account's default YouTube channel for
+   third-party apps, then re-authorize the read-only OAuth grant;
+4. verify `youtube.channels` resolves Anime Moment Lab rather than the
+   personal channel;
+5. run a real historical backfill and inspect the returned channel/video data;
+6. enable scheduled refresh after real validation;
+7. integrate performance review into the mandatory pre-idea creative workflow.
 
 ### YouTube reach / Reporting API
 
