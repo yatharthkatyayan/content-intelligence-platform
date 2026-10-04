@@ -103,6 +103,7 @@ TITLE_PREFIX = "[CONTROL]"
 MUTATING_ACTIONS = {
     "control-agent.update",
     "media.notification-test",
+    "notification.send",
     "media.rendered-access-ensure",
     "control-agent.listener-stop",
     "episode.ingest",
@@ -258,6 +259,48 @@ def endpoint_request(call: HttpCall) -> Any:
         raise RuntimeError(
             f"Endpoint request failed for {call.url}: {exception}"
         ) from exception
+
+
+def post_platform_notification(
+    payload: dict[str, Any],
+) -> None:
+    try:
+        endpoint_request(
+            HttpCall(
+                "POST",
+                (
+                    f"{SPRING_BASE_URL}"
+                    "/api/v1/notifications/events"
+                ),
+                payload,
+            )
+        )
+    except Exception as exception:
+        log(
+            "notification callback failed: "
+            f"{type(exception).__name__}: {exception}"
+        )
+
+
+def post_control_task_notification(
+    action: str,
+    task_id: str,
+    status: str,
+    elapsed_seconds: float | None = None,
+    message: str | None = None,
+) -> None:
+    post_platform_notification(
+        {
+            "notificationKind": "TASK",
+            "sourceSystem": "control-agent",
+            "taskId": task_id,
+            "taskType": action,
+            "taskStatus": status,
+            "message": message,
+            "elapsedSeconds": elapsed_seconds,
+            "metadata": {},
+        }
+    )
 
 
 def gridshare_request(
@@ -2344,6 +2387,51 @@ def command_to_call(
             payload,
         )
 
+    if action == "notification.send":
+        kind = required_text(
+            args,
+            "kind",
+        ).upper()
+        if kind not in {
+            "INFO",
+            "APPROVAL_REQUIRED",
+            "ACTION_REQUIRED",
+        }:
+            raise ValueError(
+                "notification.send kind must be "
+                "INFO, APPROVAL_REQUIRED, or ACTION_REQUIRED"
+            )
+
+        title = required_text(args, "title")
+        message = args.get("message")
+        if message is not None:
+            message = str(message).strip() or None
+
+        action_label = args.get("actionLabel")
+        if action_label is not None:
+            action_label = str(action_label).strip() or None
+
+        action_url = args.get("actionUrl")
+        if action_url is not None:
+            action_url = str(action_url).strip() or None
+
+        return HttpCall(
+            "POST",
+            (
+                f"{SPRING_BASE_URL}"
+                "/api/v1/notifications/events"
+            ),
+            {
+                "notificationKind": kind,
+                "sourceSystem": "chatgpt-control-agent",
+                "title": title,
+                "message": message,
+                "actionLabel": action_label,
+                "actionUrl": action_url,
+                "metadata": {},
+            },
+        )
+
     if action == "media.jobs":
         query_values: dict[str, Any] = {}
         status = args.get("status")
@@ -2866,10 +2954,53 @@ def execute_issue(
                 None,
             )
 
-        endpoint_result = execute_action(
-            action,
-            args,
+        task_notify = (
+            action.startswith("gridshare.")
+            and action in MUTATING_ACTIONS
         )
+        task_started_at = time.monotonic()
+        task_notification_id = (
+            idempotency_key
+            or f"issue-{issue_number}-{action}"
+        )
+
+        if task_notify:
+            post_control_task_notification(
+                action,
+                task_notification_id,
+                "STARTED",
+            )
+
+        try:
+            endpoint_result = execute_action(
+                action,
+                args,
+            )
+        except Exception as exception:
+            if task_notify:
+                post_control_task_notification(
+                    action,
+                    task_notification_id,
+                    "FAILED",
+                    round(
+                        time.monotonic() - task_started_at,
+                        3,
+                    ),
+                    str(exception)[:180],
+                )
+            raise
+
+        if task_notify:
+            post_control_task_notification(
+                action,
+                task_notification_id,
+                "COMPLETED",
+                round(
+                    time.monotonic() - task_started_at,
+                    3,
+                ),
+            )
+
         log(
             f"issue={issue_number} action={action} executed"
         )
