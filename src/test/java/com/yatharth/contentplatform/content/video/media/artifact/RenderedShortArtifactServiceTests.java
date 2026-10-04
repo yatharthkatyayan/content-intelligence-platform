@@ -302,7 +302,9 @@ class RenderedShortArtifactServiceTests {
                 "account",
                 "content-platform-shorts",
                 "access",
-                "secret"
+                "secret",
+                8_000_000_000L,
+                9_000_000_000L
         );
     }
 }
