@@ -31,7 +31,7 @@ class TelegramMediaJobNotificationSenderTests {
         String message = sender.formatMessage(event);
 
         assertThat(message)
-                .isEqualTo("✅ Short generated\\n#501 • 91s");
+                .isEqualTo("✅ Short generated\n#501 • 91s");
     }
 
     @Test
@@ -49,7 +49,7 @@ class TelegramMediaJobNotificationSenderTests {
         event.setToStatus(MediaProcessingJobStatus.COMPLETED);
 
         assertThat(sender.formatMessage(event))
-                .isEqualTo("🧪 Notification test\\n#28 • completed");
+                .isEqualTo("🧪 Notification test\n#28 • completed");
     }
 
     @Test
@@ -68,7 +68,7 @@ class TelegramMediaJobNotificationSenderTests {
         event.setErrorMessage("render request failed");
 
         assertThat(sender.formatMessage(event))
-                .isEqualTo("❌ Render failed\\n#502\\nrender request failed");
+                .isEqualTo("❌ Render failed\n#502\nrender request failed");
     }
 
     private MediaJobNotificationProperties properties() {
