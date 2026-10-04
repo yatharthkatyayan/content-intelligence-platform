@@ -11,14 +11,14 @@ import java.time.Instant;
 
 @Entity
 @Table(
-        name = "media_job_notification_events",
+        name = "platform_notification_events",
         indexes = {
                 @Index(
-                        name = "idx_media_job_notification_delivery",
+                        name = "idx_platform_notification_delivery",
                         columnList = "delivery_status, next_attempt_at, created_at"
                 ),
                 @Index(
-                        name = "idx_media_job_notification_media_job",
+                        name = "idx_platform_notification_media_job",
                         columnList = "media_job_id, created_at"
                 )
         }
@@ -32,11 +32,11 @@ public class MediaJobNotificationEvent {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "media_job_id", nullable = false)
+    @Column(name = "media_job_id")
     private Long mediaJobId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "job_type", nullable = false, length = 30)
+    @Column(name = "job_type", length = 30)
     private MediaProcessingJobType jobType;
 
     @Column(name = "source_content_id")
@@ -50,7 +50,7 @@ public class MediaJobNotificationEvent {
     private MediaProcessingJobStatus fromStatus;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "to_status", nullable = false, length = 20)
+    @Column(name = "to_status", length = 20)
     private MediaProcessingJobStatus toStatus;
 
     @Column(name = "job_retry_count", nullable = false)
@@ -63,6 +63,40 @@ public class MediaJobNotificationEvent {
 
     @Column(name = "error_message", columnDefinition = "TEXT")
     private String errorMessage;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "notification_kind", nullable = false, length = 30)
+    private PlatformNotificationKind notificationKind;
+
+    @Column(name = "source_system", length = 50)
+    private String sourceSystem;
+
+    @Column(name = "task_id", length = 128)
+    private String taskId;
+
+    @Column(name = "task_type", length = 100)
+    private String taskType;
+
+    @Column(name = "task_status", length = 30)
+    private String taskStatus;
+
+    @Column(length = 160)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String message;
+
+    @Column(name = "elapsed_seconds")
+    private Double elapsedSeconds;
+
+    @Column(name = "action_label", length = 80)
+    private String actionLabel;
+
+    @Column(name = "action_url", columnDefinition = "TEXT")
+    private String actionUrl;
+
+    @Column(name = "metadata_json", columnDefinition = "TEXT")
+    private String metadataJson;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "delivery_status", nullable = false, length = 20)
@@ -92,6 +126,9 @@ public class MediaJobNotificationEvent {
         Instant now = Instant.now();
         if (occurredAt == null) {
             occurredAt = now;
+        }
+        if (notificationKind == null) {
+            notificationKind = PlatformNotificationKind.MEDIA_JOB;
         }
         if (deliveryStatus == null) {
             deliveryStatus = MediaJobNotificationDeliveryStatus.PENDING;
