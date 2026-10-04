@@ -8,6 +8,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import threading
 import time
 import traceback
 from dataclasses import dataclass
@@ -136,6 +137,8 @@ MUTATING_ACTIONS = {
     "gridshare.worker.fetch-artifacts",
     "gridshare.worker.import-artifacts",
     "gridshare.worker.benchmark",
+    "gridshare.worker.benchmark-start",
+    "gridshare.worker.bootstrap-start",
     "gridshare.worker.upload-episode",
     "gridshare.worker.bootstrap",
 }
