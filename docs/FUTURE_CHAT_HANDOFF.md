@@ -163,6 +163,24 @@ If any answer is yes, update the appropriate repository documentation before
 considering the session complete.
 
 
+## Mandatory GPU cleanup/notification handoff
+
+Future chats must assume the paid-GPU preprocessing contract is:
+
+`benchmark-start -> remote WhisperX -> automatic artifact fetch -> local
+verification -> automatic GPU stop -> local import -> terminal phone
+notification`.
+
+Do not wait for the user or another chat turn to stop a successfully completed
+GPU preprocessing worker.
+
+If local artifact retrieval repeatedly fails, the GPU must still be stopped
+after bounded retries and the failure surfaced.
+
+GPU lifecycle phone notifications come from the control agent -> Spring
+notification outbox path and must not depend on whether the local media worker
+is idle or busy.
+
 ## Mandatory proxy-first GPU handoff
 
 Future chats must not rediscover or reverse this preprocessing decision.
