@@ -4665,7 +4665,7 @@ def execute_issue(
         traceback.print_exc()
 
 
-def notification_side_channel_loop() -> None:
+def priority_side_channel_loop() -> None:
     connection = init_state()
     log("priority control side channel started")
     while True:
@@ -4689,8 +4689,8 @@ def main() -> None:
     connection = init_state()
 
     threading.Thread(
-        target=notification_side_channel_loop,
-        name="control-notification-side-channel",
+        target=priority_side_channel_loop,
+        name="control-priority-side-channel",
         daemon=True,
     ).start()
 
