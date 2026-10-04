@@ -35,4 +35,19 @@ class R2RenderedShortStorageTests {
         assertThat(R2RenderedShortStorage.DEFAULT_WARNING_BYTES)
                 .isEqualTo(8_000_000_000L);
     }
+
+    @Test
+    void configurationCanLowerButNeverRaiseTheHardLimit() {
+        assertThat(
+                R2RenderedShortStorage.boundedHardLimitBytes(
+                        8_500_000_000L
+                )
+        ).isEqualTo(8_500_000_000L);
+
+        assertThat(
+                R2RenderedShortStorage.boundedHardLimitBytes(
+                        10_000_000_000L
+                )
+        ).isEqualTo(9_000_000_000L);
+    }
 }
