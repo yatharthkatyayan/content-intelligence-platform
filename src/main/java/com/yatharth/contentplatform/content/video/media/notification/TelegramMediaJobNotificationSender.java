@@ -232,11 +232,14 @@ public class TelegramMediaJobNotificationSender
             case "ANIME_ANALYSIS_PROXY" -> "Analysis proxy";
             case "WHISPERX_FULL_EPISODE" -> "Episode preprocessing";
             case "WHISPERX_WINDOW" -> "Transcript window";
+            case "WHISPERX_CACHE_KEY" -> "Transcript cache check";
             case "SUBTITLE_TRANSCRIPT" -> "Subtitle transcript";
             case "GEMINI_VIDEO_UPLOAD" -> "Analysis video";
             case "LOCAL_EPISODE_INSPECT" -> "Episode inspection";
             case "VISUAL_CONTEXT" -> "Visual review";
             case "SHOT_ANALYSIS" -> "Shot analysis";
+            case "REVIEW_ARTIFACT_LIST" -> "Artifact discovery";
+            case "REVIEW_ARTIFACT_METADATA" -> "Artifact metadata";
             case "REVIEW_ARTIFACT_FRAMES" -> "Review frames";
             case "REVIEW_ARTIFACT_SHOTS" -> "Review analysis";
             case "GRIDSHARE.WORKER.BOOTSTRAP" -> "GPU setup";
