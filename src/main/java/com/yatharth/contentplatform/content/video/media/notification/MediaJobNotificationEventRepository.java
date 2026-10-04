@@ -11,7 +11,7 @@ public interface MediaJobNotificationEventRepository
     @Query(
             value = """
                     SELECT *
-                    FROM media_job_notification_events
+                    FROM platform_notification_events
                     WHERE delivery_status IN ('PENDING', 'RETRY')
                       AND (
                           next_attempt_at IS NULL
