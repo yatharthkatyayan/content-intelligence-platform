@@ -915,21 +915,23 @@ readiness only as a production dependency.
 
 ### Episode preprocessing notifications
 
-Implemented in the repository on 2026-10-05.
+Updated on 2026-10-05 for low-noise milestone delivery.
 
-The user does not receive a phone notification merely because an episode
-preprocessing workflow is QUEUED. Queue state remains visible in persisted
-workflow/admin state.
+The user wants meaningful episode-level status notifications without internal
+task spam.
 
-The persisted anime workflow now emits compact events for:
-- actual preprocessing-stage STARTED and COMPLETED;
-- mandatory transcript-verification WAITING/completion;
-- external Episode Intelligence WAITING/completion;
-- preprocessing READY;
-- application-restart recovery and meaningful retries;
-- permanent preprocessing-stage failure.
+Normal episode preprocessing phone milestones are:
+- QUEUED;
+- first actual STARTED;
+- CAPTION_CORRECTION waiting after audio + video preprocessing finish;
+- terminal COMPLETED / READY;
+- terminal FAILED.
 
-Per-chunk WhisperX progress stays in logs rather than producing phone spam.
+Do not notify transcript windows, cache checks, subtitle extraction,
+full-episode WhisperX callback internals, visual/shot review, individual stage
+completion, Episode Intelligence waiting/completion, or normal retries.
+
+Per-chunk/progress detail stays in logs and persisted workflow state.
 
 
 ### Mandatory creative-breadth attempt rule
@@ -1071,7 +1073,7 @@ Current verified runtime state:
 
 The active branch contains the replacement architecture:
 - proxy-first GPU transfer with English-dub audio copy;
-- explicit full-episode `TRANSCRIPT_VERIFICATION` workflow stage;
+- explicit full-episode `CAPTION_CORRECTION` workflow stage after video preprocessing;
 - application-start recovery for workflows left PROCESSING;
 - observable GPU bootstrap/benchmark lifecycle with automatic artifact fetch,
   local verification, GPU stop and local import;
@@ -1085,9 +1087,9 @@ Repository validation:
 - expanded notification validation run `37239838557` passed 44 tests with
   zero failures/errors/skips.
 
-Runtime deployment is still pending. The latest heartbeat check, control issue
-#479, returned `STOPPED` with no listener heartbeat. This is expected because
-the updater is intentionally manual and work-session scoped.
+Runtime deployment is still pending. Control issue #480 verified the current
+manual work-session listener is `LISTENING` with a live 2-second heartbeat
+(PID 5304), so deployment may proceed after repository validation passes.
 
 Required recovery order:
 1. the user starts the manual update listener;
@@ -1102,16 +1104,18 @@ Required recovery order:
 Do not manually reset/requeue sources 93/94 before the new stack has had a
 chance to perform startup recovery.
 
-### Transcript verification is an explicit preprocessing stage — 2026-10-05
+### Caption correction is an explicit preprocessing stage — 2026-10-05
 
 The mandatory Stage 1 order is:
 
-`AUDIO_PREPROCESSING -> TRANSCRIPT_VERIFICATION -> VIDEO_PREPROCESSING ->
+`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
 EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-The workflow waits at `WAITING_FOR_TRANSCRIPT_VERIFICATION` until the full
-episode verification is READY with no ambiguous spans. WhisperX timing remains
-authoritative; subtitle/CC wording remains supporting evidence only.
+The workflow waits at `WAITING_FOR_CAPTION_CORRECTION` only after both audio
+and video preprocessing are complete. ChatGPT then performs the mandatory
+whole-episode correction using the existing transcript-verification artifact.
+WhisperX timing remains authoritative; subtitle/CC wording remains supporting
+evidence only.
 
 ### Scheduled processing and notification lanes — 2026-10-05
 
