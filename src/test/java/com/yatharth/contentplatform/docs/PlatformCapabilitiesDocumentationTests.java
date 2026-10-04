@@ -89,6 +89,29 @@ class PlatformCapabilitiesDocumentationTests {
                 .contains("docs/PLATFORM_CAPABILITIES.md");
     }
 
+
+    @Test
+    void startupAndCompletionDocumentsRequireFutureScope() throws IOException {
+        Path root = repositoryRoot();
+
+        String agents = Files.readString(root.resolve("AGENTS.md"));
+        String continuity = Files.readString(
+                root.resolve("docs/PROJECT_CONTINUITY.md")
+        );
+        String futureScope = Files.readString(
+                root.resolve("docs/FUTURE_SCOPE.md")
+        );
+
+        assertThat(agents)
+                .contains("docs/FUTURE_SCOPE.md")
+                .contains("review it again before declaring substantive work complete");
+        assertThat(continuity)
+                .contains("docs/FUTURE_SCOPE.md")
+                .contains("future-scope review is mandatory");
+        assertThat(futureScope)
+                .contains("mandatory end-of-work checkpoint");
+    }
+
     private Set<String> matches(
             Pattern pattern,
             String value,
