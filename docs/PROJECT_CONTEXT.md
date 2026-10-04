@@ -651,3 +651,33 @@ Deployed and runtime-validated on 2026-10-04 at:
 The Content Platform will now keep read-only YouTube performance data refreshed
 without manual backfill calls. The reach/CTR Reporting job remains pending its
 first Google-generated report and will be picked up by subsequent syncs.
+
+
+## Creative source expansion and external research policy
+
+Accepted on 2026-10-04.
+
+Future anime-Short creative work is not constrained to already preprocessed
+episodes.
+
+Rules:
+- inspect downloaded local episodes even when they are not preprocessed;
+- ChatGPT may propose GPU preprocessing for promising local episodes, but must
+  obtain user approval before launching paid/cloud GPU work;
+- expensive preprocessing outputs must be cached/copied back to durable local
+  storage before GPU release;
+- ChatGPT may ask the user for specific additional JJK episodes, other JJK
+  seasons/arcs, or episodes from other anime when they would materially improve
+  a concrete Short idea;
+- public online research is allowed and expected when useful for growth,
+  including Reddit discussions, fan theories, fandom arguments, memes,
+  misconceptions and current anime-community trends;
+- community discussion is used as an engagement/idea signal, not automatically
+  as canon;
+- factual claims still require grounding and speculation/theories should be
+  labeled honestly;
+- future creative cycles should deliberately consider experimental formats and
+  new editorial hypotheses instead of only repeating existing templates.
+
+The required workflow in `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` contains the
+full policy.
