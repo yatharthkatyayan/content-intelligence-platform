@@ -108,6 +108,11 @@ UPDATER_LISTENER_STOP_PATH = (
 )
 TITLE_PREFIX = "[CONTROL]"
 
+ASYNC_GRIDSHARE_ACTIONS = {
+    "gridshare.worker.bootstrap-start",
+    "gridshare.worker.benchmark-start",
+}
+
 MUTATING_ACTIONS = {
     "control-agent.update",
     "media.notification-test",
@@ -409,6 +414,92 @@ def gridshare_request(
         ) from exception
 
 
+def stop_gridshare_instance_with_retries(
+    instance_id: str,
+    max_attempts: int = 4,
+) -> dict[str, Any]:
+    last_error: Exception | None = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return gridshare_request(
+                "DELETE",
+                f"/v1/instances/{instance_id}",
+            )
+        except Exception as exception:
+            last_error = exception
+            if attempt >= max_attempts:
+                break
+            time.sleep(min(2 ** (attempt - 1), 4))
+    raise RuntimeError(
+        "Failed to stop GridShare instance after retries: "
+        f"{instance_id}: {last_error}"
+    )
+
+
+def finalize_gridshare_audio_preprocessing(
+    *,
+    instance_id: str,
+    artifact_key: str,
+    source_content_id: int,
+    source_relative_path: str,
+    remote_relative_path: str,
+) -> dict[str, Any]:
+    fetch_error: Exception | None = None
+    fetch_result: dict[str, Any] | None = None
+
+    # Paid GPU cleanup must not depend on a later chat/manual command. Retry
+    # durable artifact retrieval briefly while the worker is still available.
+    for attempt in range(1, 4):
+        try:
+            fetch_result = execute_gridshare_action(
+                "gridshare.worker.fetch-artifacts",
+                {
+                    "instanceId": instance_id,
+                    "artifactKey": artifact_key,
+                },
+            )
+            fetch_error = None
+            break
+        except Exception as exception:
+            fetch_error = exception
+            if attempt < 3:
+                time.sleep(10 * attempt)
+
+    if fetch_result is None:
+        # Cost safety wins after bounded retrieval retries. Do not leave a paid
+        # worker running indefinitely because local artifact transfer failed.
+        try:
+            stop_gridshare_instance_with_retries(instance_id)
+        except Exception:
+            log(
+                "automatic GPU stop also failed after artifact fetch failure. "
+                f"instanceId={instance_id}"
+            )
+        raise RuntimeError(
+            "GPU preprocessing completed but durable artifact retrieval failed "
+            f"after retries: {fetch_error}"
+        )
+
+    # fetch-artifacts has already verified the local bundle and stopped the GPU.
+    # Import is intentionally local-only from this point onward, so a busy media
+    # worker can never extend paid GPU lifetime.
+    import_result = execute_gridshare_action(
+        "gridshare.worker.import-artifacts",
+        {
+            "artifactKey": artifact_key,
+            "sourceContentId": source_content_id,
+            "sourceRelativePath": source_relative_path,
+            "remoteRelativePath": remote_relative_path,
+        },
+    )
+
+    return {
+        "fetch": fetch_result,
+        "import": import_result,
+        "gpuStopped": True,
+    }
+
+
 def required_instance_id(
     args: dict[str, Any],
 ) -> str:
@@ -563,6 +654,9 @@ def start_gridshare_background_job(
     instance_id: str,
     job_type: str,
     remote_relative_path: str | None = None,
+    notification_action: str | None = None,
+    notification_task_id: str | None = None,
+    finalization: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     paths = gridshare_job_paths(
         instance_id,
@@ -600,6 +694,10 @@ def start_gridshare_background_job(
         "completedAtEpoch": None,
         "returnCode": None,
         "logPath": str(log_path),
+        "notificationAction": notification_action,
+        "notificationTaskId": notification_task_id,
+        "finalization": finalization,
+        "finalizationStatus": None,
     }
     _write_gridshare_job_state(
         state_path,
@@ -612,24 +710,166 @@ def start_gridshare_background_job(
             log_handle.flush()
         finally:
             log_handle.close()
+
+        latest = _read_gridshare_job_state(
+            state_path
+        )
+        elapsed_seconds = max(
+            0.0,
+            time.time() - float(
+                latest.get("startedAtEpoch") or started_at
+            ),
+        )
+
+        if return_code != 0:
+            latest.update(
+                {
+                    "status": "FAILED",
+                    "returnCode": return_code,
+                    "completedAtEpoch": time.time(),
+                    "finalizationStatus": "NOT_RUN",
+                }
+            )
+            _write_gridshare_job_state(
+                state_path,
+                latest,
+            )
+            if job_type in {"bootstrap", "benchmark"}:
+                try:
+                    stop_gridshare_instance_with_retries(
+                        instance_id
+                    )
+                except Exception as exception:
+                    log(
+                        "failed to stop GPU after background job failure. "
+                        f"instanceId={instance_id} error={exception}"
+                    )
+            if notification_action and notification_task_id:
+                post_control_task_notification(
+                    notification_action,
+                    notification_task_id,
+                    "FAILED",
+                    round(elapsed_seconds, 3),
+                    (
+                        "GPU background task failed; paid worker stop was "
+                        "attempted automatically."
+                    ),
+                )
+            return
+
+        finalization_result = None
+        if job_type == "benchmark" and finalization:
+            latest.update(
+                {
+                    "status": "FINALIZING",
+                    "returnCode": return_code,
+                    "finalizationStatus": "RUNNING",
+                }
+            )
+            _write_gridshare_job_state(
+                state_path,
+                latest,
+            )
+            try:
+                finalization_result = (
+                    finalize_gridshare_audio_preprocessing(
+                        instance_id=instance_id,
+                        artifact_key=str(
+                            finalization["artifactKey"]
+                        ),
+                        source_content_id=int(
+                            finalization["sourceContentId"]
+                        ),
+                        source_relative_path=str(
+                            finalization["sourceRelativePath"]
+                        ),
+                        remote_relative_path=str(
+                            remote_relative_path
+                        ),
+                    )
+                )
+            except Exception as exception:
+                latest = _read_gridshare_job_state(
+                    state_path
+                )
+                latest.update(
+                    {
+                        "status": "FAILED",
+                        "returnCode": return_code,
+                        "completedAtEpoch": time.time(),
+                        "finalizationStatus": "FAILED",
+                        "finalizationError": str(exception),
+                    }
+                )
+                _write_gridshare_job_state(
+                    state_path,
+                    latest,
+                )
+                if notification_action and notification_task_id:
+                    post_control_task_notification(
+                        notification_action,
+                        notification_task_id,
+                        "FAILED",
+                        round(
+                            max(
+                                0.0,
+                                time.time()
+                                - float(
+                                    latest.get("startedAtEpoch")
+                                    or started_at
+                                ),
+                            ),
+                            3,
+                        ),
+                        str(exception)[:180],
+                    )
+                return
+
         latest = _read_gridshare_job_state(
             state_path
         )
         latest.update(
             {
-                "status": (
-                    "COMPLETED"
-                    if return_code == 0
-                    else "FAILED"
-                ),
+                "status": "COMPLETED",
                 "returnCode": return_code,
                 "completedAtEpoch": time.time(),
+                "finalizationStatus": (
+                    "COMPLETED"
+                    if finalization_result is not None
+                    else "NOT_REQUIRED"
+                ),
+                "finalizationResult": finalization_result,
             }
         )
         _write_gridshare_job_state(
             state_path,
             latest,
         )
+
+        if notification_action and notification_task_id:
+            message = None
+            if job_type == "benchmark" and finalization_result is not None:
+                message = (
+                    "GPU preprocessing finished, artifacts were verified/"
+                    "imported locally, and the paid GPU was stopped."
+                )
+            post_control_task_notification(
+                notification_action,
+                notification_task_id,
+                "COMPLETED",
+                round(
+                    max(
+                        0.0,
+                        time.time()
+                        - float(
+                            latest.get("startedAtEpoch")
+                            or started_at
+                        ),
+                    ),
+                    3,
+                ),
+                message,
+            )
 
     threading.Thread(
         target=wait_for_completion,
@@ -1348,9 +1588,8 @@ def execute_gridshare_action(
 
     if action == "gridshare.instance.stop":
         instance_id = required_instance_id(args)
-        return gridshare_request(
-            "DELETE",
-            f"/v1/instances/{instance_id}",
+        return stop_gridshare_instance_with_retries(
+            instance_id
         )
 
     if action == "gridshare.worker.bootstrap-status":
@@ -1468,6 +1707,11 @@ def execute_gridshare_action(
             ],
             instance_id=instance_id,
             job_type="bootstrap",
+            notification_action="gridshare.worker.bootstrap-start",
+            notification_task_id=(
+                str(args.get("_taskNotificationId") or "").strip()
+                or None
+            ),
         )
         return {
             "httpStatus": 202,
@@ -1832,6 +2076,33 @@ def execute_gridshare_action(
             "gridshare-run-benchmark.sh "
             + shlex.quote(remote_relative_path)
         )
+        source_content_id = required_int(
+            args,
+            "sourceContentId",
+        )
+        source_relative_path = required_text(
+            args,
+            "sourceRelativePath",
+        )
+        artifact_key = str(
+            args.get("artifactKey") or instance_id
+        ).strip()
+        if (
+            not artifact_key
+            or ".." in artifact_key
+            or any(
+                char not in (
+                    "abcdefghijklmnopqrstuvwxyz"
+                    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                    "0123456789-_."
+                )
+                for char in artifact_key
+            )
+        ):
+            raise ValueError(
+                "artifactKey contains unsupported characters"
+            )
+
         job = start_gridshare_background_job(
             [
                 *ssh_args,
@@ -1841,6 +2112,16 @@ def execute_gridshare_action(
             instance_id=instance_id,
             job_type="benchmark",
             remote_relative_path=remote_relative_path,
+            notification_action="gridshare.worker.benchmark-start",
+            notification_task_id=(
+                str(args.get("_taskNotificationId") or "").strip()
+                or None
+            ),
+            finalization={
+                "artifactKey": artifact_key,
+                "sourceContentId": source_content_id,
+                "sourceRelativePath": source_relative_path,
+            },
         )
         return {
             "httpStatus": 202,
@@ -2256,15 +2537,13 @@ def execute_gridshare_action(
             encoding="utf-8",
         )
 
-        stop_after_fetch = bool(
-            args.get("stopAfterFetch", True)
+        # Hard cost-safety invariant for GPU audio preprocessing:
+        # once required artifacts are verified on durable local storage, the
+        # paid GPU must be stopped automatically. This is intentionally not
+        # caller-configurable.
+        stop_result = stop_gridshare_instance_with_retries(
+            instance_id
         )
-        stop_result = None
-        if stop_after_fetch:
-            stop_result = gridshare_request(
-                "DELETE",
-                f"/v1/instances/{instance_id}",
-            )
 
         return {
             "httpStatus": 200,
@@ -2290,7 +2569,7 @@ def execute_gridshare_action(
                 ),
                 "benchmarkCopy": benchmark_copy,
                 "proxyCopy": proxy_copy,
-                "stopAfterFetch": stop_after_fetch,
+                "stopAfterFetch": True,
                 "stopResult": stop_result,
             },
         }
@@ -4241,10 +4520,16 @@ def execute_issue(
                 "STARTED",
             )
 
+        execute_args = dict(args)
+        if action in ASYNC_GRIDSHARE_ACTIONS:
+            execute_args["_taskNotificationId"] = (
+                task_notification_id
+            )
+
         try:
             endpoint_result = execute_action(
                 action,
-                args,
+                execute_args,
             )
         except Exception as exception:
             if task_notify:
@@ -4260,7 +4545,7 @@ def execute_issue(
                 )
             raise
 
-        if task_notify:
+        if task_notify and action not in ASYNC_GRIDSHARE_ACTIONS:
             post_control_task_notification(
                 action,
                 task_notification_id,
