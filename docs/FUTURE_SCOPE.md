@@ -121,17 +121,20 @@ Validated on 2026-10-04:
   `yt-analytics.readonly`;
 - publication writes remain disabled.
 
-Still required before this becomes DONE:
-1. enable YouTube Analytics API in the Google Cloud project if not already
-   enabled;
-2. enable YouTube Reporting API in the same project if not already enabled;
-3. set Anime Moment Lab as the Google account's default YouTube channel for
-   third-party apps, then re-authorize the read-only OAuth grant;
-4. verify `youtube.channels` resolves Anime Moment Lab rather than the
-   personal channel;
-5. run a real historical backfill and inspect the returned channel/video data;
-6. enable scheduled refresh after real validation;
-7. integrate performance review into the mandatory pre-idea creative workflow.
+Validated now:
+- YouTube Analytics API and Reporting API authorization path is working;
+- `youtube.channels` resolves Anime Moment Lab;
+- the real historical backfill completed with no per-video failures;
+- retention and traffic-source data are persisted;
+- automatic read-only refresh is being enabled at a 30-minute cadence;
+- performance review is now a mandatory pre-idea step in the anime creative
+  workflow.
+
+Remaining before this becomes DONE:
+1. validate the first generated YouTube Reporting reach/impression/CTR report
+   after Google makes it available;
+2. confirm the deployed automatic-refresh status through
+   `youtube.analytics.status`.
 
 ### YouTube reach / Reporting API
 
@@ -149,11 +152,9 @@ Implemented in code:
 - `youtube.analytics.reach` control action.
 
 Remaining before DONE:
-1. enable YouTube Reporting API in the Google Cloud project;
-2. re-authorize the narrowed read-only OAuth grant;
-3. create/validate the real reach job;
-4. ingest the first generated/historical reach reports as YouTube makes them
-   available.
+1. wait for YouTube to generate the first report for the validated reach job
+   `174d62fc-9fac-4a55-a269-1c68d590fc55`;
+2. ingest and validate its first real impression/CTR rows.
 
 Later consider combined reach/device/traffic reports only when they materially
 improve strategy.
