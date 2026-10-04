@@ -630,6 +630,40 @@ def derived_ssh_public_key() -> str:
     ).strip()
 
 
+def gridshare_known_hosts_path(
+    instance_body: dict[str, Any],
+) -> Path:
+    instance_id = str(
+        instance_body.get("id") or ""
+    ).strip()
+    allowed = (
+        "abcdefghijklmnopqrstuvwxyz"
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        "0123456789-_"
+    )
+    if (
+        not instance_id
+        or any(char not in allowed for char in instance_id)
+    ):
+        raise RuntimeError(
+            "GridShare instance id is invalid for known-hosts isolation"
+        )
+
+    state_root = STATE_DB.parent.resolve()
+    state_root.mkdir(parents=True, exist_ok=True)
+    known_hosts = (
+        state_root
+        / f"gridshare_known_hosts_{instance_id}"
+    ).resolve()
+    try:
+        known_hosts.relative_to(state_root)
+    except ValueError as exception:
+        raise RuntimeError(
+            "GridShare known-hosts file escapes the control-agent state root"
+        ) from exception
+    return known_hosts
+
+
 def ssh_base_args(
     instance_body: dict[str, Any],
 ) -> tuple[list[str], str]:
@@ -637,6 +671,9 @@ def ssh_base_args(
         instance_body
     )
     key_path = prepared_ssh_key_path()
+    known_hosts = gridshare_known_hosts_path(
+        instance_body
+    )
     common = [
         "-i",
         str(key_path),
@@ -647,7 +684,7 @@ def ssh_base_args(
         "-o",
         "StrictHostKeyChecking=accept-new",
         "-o",
-        "UserKnownHostsFile=/app/state/gridshare_known_hosts",
+        f"UserKnownHostsFile={known_hosts}",
         "-o",
         "ConnectTimeout=20",
     ]
@@ -677,7 +714,7 @@ def scp_base_args(
         "-o",
         "StrictHostKeyChecking=accept-new",
         "-o",
-        "UserKnownHostsFile=/app/state/gridshare_known_hosts",
+        f"UserKnownHostsFile={known_hosts}",
         "-o",
         "ConnectTimeout=20",
     ]
