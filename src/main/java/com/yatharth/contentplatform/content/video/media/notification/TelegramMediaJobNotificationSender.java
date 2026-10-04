@@ -244,6 +244,7 @@ public class TelegramMediaJobNotificationSender
             case "ANIME_VIDEO_PREPROCESSING" -> "Episode video preprocessing";
             case "ANIME_EPISODE_INTELLIGENCE" -> "Episode intelligence";
             case "ANIME_EPISODE_PREPROCESSING" -> "Episode preprocessing";
+            case "ANIME_EPISODE_PREPROCESSING_BATCH" -> "Episode preprocessing batch";
             case "ANIME_MOMENT_HOOK_PLANNING" -> "Moment Hook planning";
             case "ANIME_MEDIA_RENDERING" -> "Anime media rendering";
             case "ANIME_EPISODE_WORKFLOW" -> "Anime episode workflow";
