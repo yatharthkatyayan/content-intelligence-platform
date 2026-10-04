@@ -108,6 +108,37 @@ Do not optimize only for raw views. Engaged views, average view duration,
 average percentage viewed, retention shape, subscriber conversion and
 engagement quality are primary signals.
 
+## Non-blocking preprocessing rule
+
+Creative discovery, idea ranking, scripting and research must continue even when
+an episode still needs preprocessing.
+
+When a high-value idea needs a locally downloaded episode that is not processed:
+- queue the local episode through the platform when the local workflow can do the
+  work without paid cloud GPU;
+- do not keep the chat blocked waiting for that local preprocessing to finish;
+- rely on the existing media/GPU notification path to notify the user on phone
+  when meaningful preprocessing completes or fails;
+- continue idea discovery and source research in parallel.
+
+When paid/cloud GPU is used:
+- use the observable asynchronous GridShare start/status lifecycle;
+- after launch, actively watch bootstrap status until real progress is visible;
+- do not leave the session merely because the instance reports RUNNING;
+- continue checking until bootstrap passes its CUDA/WhisperX smoke checks and the
+  requested episode preprocessing itself has actually started;
+- verify a running worker/process, advancing logs, expected GPU activity and a
+  real preprocessing stage such as WhisperX before considering the launch
+  successful;
+- if bootstrap/preprocessing stalls or fails before meaningful work starts, stop
+  the paid GPU promptly;
+- only after actual episode preprocessing has started may the run be left to the
+  persisted queue/notification workflow.
+
+GPU availability must never prevent continued idea discovery. Source readiness
+changes production timing, not whether an idea should be discovered, evaluated
+or documented.
+
 ## Mandatory source-library and fandom-discovery pass
 
 Before locking a serious Short idea, do not limit creative search to already
