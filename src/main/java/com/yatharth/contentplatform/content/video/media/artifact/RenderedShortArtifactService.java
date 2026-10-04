@@ -156,42 +156,52 @@ public class RenderedShortArtifactService {
                 );
             }
 
-            Duration notificationLifetime = Duration.ofMinutes(
-                    Math.max(
-                            1L,
-                            Math.min(properties.signedUrlMinutes(), 10080L)
-                    )
-            );
-            String watchUrl = storage.presignGet(
-                    uploaded.bucket(),
-                    uploaded.objectKey(),
-                    notificationLifetime
-            ).toString();
+            try {
+                Duration notificationLifetime = Duration.ofMinutes(
+                        Math.max(
+                                1L,
+                                Math.min(properties.signedUrlMinutes(), 10080L)
+                        )
+                );
+                String watchUrl = storage.presignGet(
+                        uploaded.bucket(),
+                        uploaded.objectKey(),
+                        notificationLifetime
+                ).toString();
 
-            String summary = "#" + job.getId();
-            if (job.getDurationSeconds() != null) {
-                summary += " • " + job.getDurationSeconds() + "s";
+                String summary = "#" + job.getId();
+                if (job.getDurationSeconds() != null) {
+                    summary += " • " + job.getDurationSeconds() + "s";
+                }
+
+                notificationOutboxService.recordPlatformEvent(
+                        new PlatformNotificationRequest(
+                                PlatformNotificationKind.ARTIFACT_READY,
+                                "content-api",
+                                "rendered-short-" + job.getId(),
+                                "RENDERED_SHORT_ACCESS",
+                                "COMPLETED",
+                                "🎬 Short ready",
+                                summary,
+                                null,
+                                "▶️ Watch Short",
+                                watchUrl,
+                                java.util.Map.of(
+                                        "mediaJobId", job.getId(),
+                                        "artifactFingerprint",
+                                        uploaded.artifactFingerprint()
+                                )
+                        )
+                );
+            } catch (R2OperationLimitExceededException exception) {
+                artifact.setLastError(shorten(exception.getMessage()));
+                artifactRepository.save(artifact);
             }
-
-            notificationOutboxService.recordPlatformEvent(
-                    new PlatformNotificationRequest(
-                            PlatformNotificationKind.ARTIFACT_READY,
-                            "content-api",
-                            "rendered-short-" + job.getId(),
-                            "RENDERED_SHORT_ACCESS",
-                            "COMPLETED",
-                            "🎬 Short ready",
-                            summary,
-                            null,
-                            "▶️ Watch Short",
-                            watchUrl,
-                            java.util.Map.of(
-                                    "mediaJobId", job.getId(),
-                                    "artifactFingerprint",
-                                    uploaded.artifactFingerprint()
-                            )
-                    )
-            );
+        } catch (R2OperationLimitExceededException exception) {
+            artifact.setStatus(RenderedShortArtifactStatus.FAILED);
+            artifact.setNextAttemptAt(null);
+            artifact.setLastError(shorten(exception.getMessage()));
+            artifactRepository.save(artifact);
         } catch (R2StorageLimitExceededException exception) {
             artifact.setStatus(RenderedShortArtifactStatus.FAILED);
             artifact.setNextAttemptAt(null);
