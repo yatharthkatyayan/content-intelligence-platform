@@ -20,7 +20,7 @@ public class TelegramMediaJobNotificationSender
         implements MediaJobNotificationSender {
 
     private static final int MAX_ERROR_LENGTH = 700;
-    private static final String SECTION_BREAK = "\\n\\n";
+    private static final String SECTION_BREAK = "\n\n";
 
     private final MediaJobNotificationProperties properties;
     private final ObjectMapper objectMapper;
@@ -145,13 +145,14 @@ public class TelegramMediaJobNotificationSender
 
         if (event.getMessage() != null
                 && !event.getMessage().isBlank()) {
-            message.append("\n")
+            message.append(SECTION_BREAK)
                     .append(shorten(event.getMessage(), 180));
         }
 
         if (event.getElapsedSeconds() != null
                 && event.getElapsedSeconds() >= 0) {
-            message.append("\n⏱ ")
+            message.append(SECTION_BREAK)
+                    .append("⏱ ")
                     .append(formatElapsed(event.getElapsedSeconds()));
         }
 
@@ -165,7 +166,9 @@ public class TelegramMediaJobNotificationSender
                 && event.getFromStatus() == event.getToStatus();
 
         if (testNotification) {
-            return "🧪 Notification test\n#"
+            return "🧪 Notification test"
+                    + SECTION_BREAK
+                    + "#"
                     + event.getMediaJobId()
                     + " • "
                     + event.getToStatus().name().toLowerCase();
@@ -188,7 +191,9 @@ public class TelegramMediaJobNotificationSender
             case FAILED -> message.append("❌ Render failed");
         }
 
-        message.append("\n#").append(event.getMediaJobId());
+        message.append(SECTION_BREAK)
+                .append("#")
+                .append(event.getMediaJobId());
 
         if (event.getToStatus() == MediaProcessingJobStatus.COMPLETED
                 && event.getDurationSeconds() != null) {
@@ -200,7 +205,7 @@ public class TelegramMediaJobNotificationSender
         if (event.getToStatus() == MediaProcessingJobStatus.FAILED
                 && event.getErrorMessage() != null
                 && !event.getErrorMessage().isBlank()) {
-            message.append("\n")
+            message.append(SECTION_BREAK)
                     .append(shorten(event.getErrorMessage(), 140));
         }
 
