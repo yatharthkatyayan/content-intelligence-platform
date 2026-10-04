@@ -112,6 +112,14 @@ CREATIVE_MASTER_TRUE_PEAK_DBTP = float(
 )
 CREATIVE_MASTER_LRA = float(os.getenv("CREATIVE_MASTER_LRA", "11.0"))
 
+PLATFORM_NOTIFICATION_URL = os.getenv(
+    "PLATFORM_NOTIFICATION_URL",
+    "",
+).strip()
+PLATFORM_NOTIFICATION_TIMEOUT_SECONDS = float(
+    os.getenv("PLATFORM_NOTIFICATION_TIMEOUT_SECONDS", "5")
+)
+
 
 # ============================================================
 # Existing media assembly models
@@ -399,6 +407,92 @@ class LocalEpisodeDubTranscriptCacheKeyResponse(BaseModel):
 # Media task observability
 # ============================================================
 
+def _notification_metadata(details: dict) -> dict:
+    safe: dict[str, object] = {}
+    for key, value in details.items():
+        if value is None:
+            continue
+        if isinstance(value, (str, int, float, bool)):
+            text_value = value
+            if isinstance(value, str) and len(value) > 500:
+                text_value = value[:497] + "..."
+            safe[key] = text_value
+    return safe
+
+
+def _task_notification_message(
+    task_type: str,
+    details: dict,
+) -> Optional[str]:
+    for key in (
+        "outputName",
+        "artifactId",
+        "source",
+        "relativePath",
+    ):
+        value = details.get(key)
+        if isinstance(value, str) and value.strip():
+            text = Path(value.strip()).name
+            if len(text) > 90:
+                text = text[:87] + "..."
+            return text
+    return None
+
+
+def _notify_platform_task(
+    task_id: str,
+    task_type: str,
+    task_status: str,
+    elapsed_seconds: Optional[float] = None,
+    **details,
+) -> None:
+    if not PLATFORM_NOTIFICATION_URL:
+        return
+
+    payload = {
+        "notificationKind": "TASK",
+        "sourceSystem": "media-worker",
+        "taskId": task_id,
+        "taskType": task_type,
+        "taskStatus": task_status,
+        "message": _task_notification_message(
+            task_type,
+            details,
+        ),
+        "elapsedSeconds": elapsed_seconds,
+        "metadata": _notification_metadata(details),
+    }
+
+    request = Request(
+        PLATFORM_NOTIFICATION_URL,
+        data=json.dumps(
+            payload,
+            ensure_ascii=False,
+            default=str,
+        ).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+        method="POST",
+    )
+
+    try:
+        with urlopen(
+            request,
+            timeout=PLATFORM_NOTIFICATION_TIMEOUT_SECONDS,
+        ) as response:
+            response.read()
+    except Exception as exception:
+        print(
+            "[MEDIA-NOTIFY] callback failed "
+            f"taskId={task_id} taskType={task_type} "
+            f"status={task_status} error={exception}",
+            flush=True,
+        )
+
+
+
 def _media_task_log(
     event: str,
     task_id: str,
@@ -429,6 +523,12 @@ def start_media_task(
         task_type,
         **details
     )
+    _notify_platform_task(
+        task_id,
+        task_type,
+        "STARTED",
+        **details,
+    )
     return task_id, started_at
 
 
@@ -453,12 +553,23 @@ def complete_media_task(
     started_at: float,
     **details
 ) -> None:
+    elapsed_seconds = round(
+        time.monotonic() - started_at,
+        3,
+    )
     _media_task_log(
         "COMPLETE",
         task_id,
         task_type,
-        elapsedSeconds=round(time.monotonic() - started_at, 3),
+        elapsedSeconds=elapsed_seconds,
         **details
+    )
+    _notify_platform_task(
+        task_id,
+        task_type,
+        "COMPLETED",
+        elapsed_seconds,
+        **details,
     )
 
 
@@ -469,13 +580,30 @@ def fail_media_task(
     exception: Exception
 ) -> None:
     detail = getattr(exception, "detail", None)
+    elapsed_seconds = round(
+        time.monotonic() - started_at,
+        3,
+    )
+    error_value = (
+        detail
+        if detail is not None
+        else str(exception)
+    )
     _media_task_log(
         "FAILED",
         task_id,
         task_type,
-        elapsedSeconds=round(time.monotonic() - started_at, 3),
+        elapsedSeconds=elapsed_seconds,
         errorType=type(exception).__name__,
-        error=(detail if detail is not None else str(exception)),
+        error=error_value,
+    )
+    _notify_platform_task(
+        task_id,
+        task_type,
+        "FAILED",
+        elapsed_seconds,
+        errorType=type(exception).__name__,
+        error=str(error_value),
     )
 
 
