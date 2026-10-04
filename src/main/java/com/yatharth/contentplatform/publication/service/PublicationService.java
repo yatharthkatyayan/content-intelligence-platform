@@ -33,8 +33,12 @@ public class PublicationService {
     @Value("${content.publication.retry.base-delay-seconds:60}")
     private long retryBaseDelaySeconds;
 
+    @Value("${content.publication.youtube-write-enabled:false}")
+    private boolean youtubeWriteEnabled;
+
     @Transactional
     public Publication createForVideo(Long videoId) {
+        requireWriteEnabled();
         Publication existing =
                 publicationRepository.findByVideoId(videoId)
                         .orElse(null);
@@ -66,6 +70,7 @@ public class PublicationService {
 
     @Transactional
     public Publication createForMediaJob(Long mediaJobId) {
+        requireWriteEnabled();
         Publication existing =
                 publicationRepository.findByMediaJobId(mediaJobId)
                         .orElse(null);
@@ -192,6 +197,7 @@ public class PublicationService {
 
     @Transactional
     public PublicationResponse approve(Long publicationId) {
+        requireWriteEnabled();
         Publication publication = getRequired(publicationId);
 
         if (publication.getStatus()
@@ -223,6 +229,7 @@ public class PublicationService {
 
     @Transactional
     public PublicationResponse retryFailed(Long publicationId) {
+        requireWriteEnabled();
         Publication publication = getRequired(publicationId);
 
         if (publication.getStatus() != PublicationStatus.FAILED) {
@@ -518,6 +525,15 @@ public class PublicationService {
         publication.setNextAttemptAt(now);
         publication.setRetryCount(0);
         publication.setErrorMessage(null);
+    }
+
+    private void requireWriteEnabled() {
+        if (!youtubeWriteEnabled) {
+            throw new IllegalStateException(
+                    "YouTube publication writes are disabled during "
+                            + "quality-validation mode"
+            );
+        }
     }
 
     private Publication getRequired(Long publicationId) {
