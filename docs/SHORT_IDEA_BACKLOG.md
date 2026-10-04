@@ -497,13 +497,15 @@ only when a target source materially unlocks a top-ranked concept.
 
 ## JJK Season 3 discovery lane — 2026-10-05
 
-Season 3 Part 1 has 12 aired episodes. Source acquisition is in progress.
-Discovery should continue before every episode is locally available; request the
-highest-value episode first when one episode materially unlocks a strong idea.
+Season 3 Part 1 has 12 aired episodes. On 2026-10-05 all 12 English-dub 1080p
+episodes (S03E01-S03E12) were confirmed present in the local media library.
+Source acquisition is therefore no longer the constraint for this Season 3
+lane; preprocessing/editorial readiness should be prioritized by idea value,
+not episode order.
 
 ### Was Maki defending herself, or did revenge take over?
 
-- Status: NEEDS_SOURCE
+- Status: NEEDS_PREPROCESSING (local S03E04 source confirmed)
 - Anime / arc: JJK S03E04, "Perfect Preparation".
 - Hook / thesis: do not reduce the Zenin massacre to either "Maki did nothing
   wrong" or "Maki murdered an entire innocent clan." Put the source receipts on
@@ -527,8 +529,8 @@ highest-value episode first when one episode materially unlocks a strong idea.
   The Short must use only what the anime/source actually establishes and avoid
   claiming women/children/noncombatants were killed unless the source proves it.
 - Source material required: S03E04.
-- Next action: PRIORITY SOURCE REQUEST. If Season 3 episodes arrive gradually,
-  provide S03E04 first.
+- Next action: ingest/queue S03E04 as the first Season 3 preprocessing target,
+  then verify the exact anime evidence before scripting.
 - Research signals:
   https://www.reddit.com/r/anime/comments/1qjyiwr/jujutsu_kaisen_shimetsu_kaiyu_zenpen_jujutsu/
   https://www.reddit.com/r/JuJutsuKaisen/comments/1qkw1m5/important_clarification_about_ep_4_maki_did_not/
@@ -536,7 +538,7 @@ highest-value episode first when one episode materially unlocks a strong idea.
 
 ### Yuji confessed to Sukuna's massacre because he wanted to be guilty
 
-- Status: NEEDS_SOURCE
+- Status: NEEDS_PREPROCESSING (local S03E09 source confirmed)
 - Anime / arc: JJK S03E09, Tokyo No. 1 Colony / Yuji vs Higuruma.
 - Hook / thesis: Higuruma's court gives Yuji a chance to defend himself, but
   Yuji accepts responsibility for the Shibuya massacre committed while Sukuna
@@ -564,7 +566,7 @@ highest-value episode first when one episode materially unlocks a strong idea.
 
 ### Yuta technically executed Yuji and saved him at the same time
 
-- Status: NEEDS_SOURCE
+- Status: NEEDS_PREPROCESSING (local S03E01-S03E02 sources confirmed)
 - Anime / arc: JJK S03E01-S03E02, Execution.
 - Hook / thesis: Yuta appears to fulfill the order/binding vow to execute Yuji,
   but immediately uses reverse cursed technique to bring him back. Frame it as
@@ -587,7 +589,7 @@ highest-value episode first when one episode materially unlocks a strong idea.
 
 ### Takaba's strongest ability is limited by his own insecurity
 
-- Status: NEEDS_SOURCE
+- Status: NEEDS_PREPROCESSING (local S03E10 source confirmed)
 - Anime / arc: JJK S03E10 onward, first meaningful Comedian demonstration.
 - Hook / thesis: Takaba can alter reality when he genuinely finds something
   funny, making the technique absurdly powerful—but his confidence and sense of
@@ -610,14 +612,148 @@ highest-value episode first when one episode materially unlocks a strong idea.
   https://www.reddit.com/r/Jujutsufolk/comments/1s20j7m/hot_take_takaba_isnt_the_best_possible_user_of/
   https://www.reddit.com/r/Jujutsufolk/comments/1m91c1d/takabas_ct_is_seriously_broken/
 
-### Season 3 source priority
+### Season 3 preprocessing priority
 
-If Season 3 download/source availability is staggered:
+All S03E01-S03E12 files are now local. Do not preprocess the whole season merely
+because it is available. Prioritize preprocessing by editorial value:
 1. S03E04 — strongest immediate comment-war opportunity; process first.
 2. S03E09 — strongest Yuji character/guilt bridge and pairs with current
    Shibuya/Megumi research.
-3. S03E01-S03E02 — Yuta/Yuji execution loophole.
+3. S03E01-S03E02 — Yuta/Yuji execution loophole and a stronger cross-episode
+   "two executioners" concept documented below.
 4. S03E10 — Takaba broken-technique roast/explainer.
 5. S03E12 — high-action Sendai/Yuta source for a later dedicated discovery pass.
 
-Do not wait for the whole season before processing a high-value episode.
+Queueing/preprocessing availability must not substitute for the creative ranking.
+
+
+## Creative-breadth pass after full JJK Season 3 local availability — 2026-10-05
+
+This pass was performed under the mandatory breadth-attempt gate after all
+S03E01-S03E12 files became locally available.
+
+### The Zenin clan created the same nightmare twice
+
+- Status: NEEDS_PREPROCESSING / CROSS_SEASON
+- Scope: JJK Hidden Inventory Toji material + S03E04 Maki.
+- Hook / thesis: the Zenin clan treated people without conventional cursed
+  energy as failures, produced Toji, survived that warning, then repeated the
+  same mistake with Maki. The strongest framing is not "Maki is female Toji";
+  it is "the Zenin clan got the same warning twice and learned nothing."
+- Why it may outperform a plain Maki recap: it gives S03E04 a setup viewers
+  already emotionally understand, creates a clean cross-season payoff, and
+  turns Heavenly Restriction into a story about institutional blindness rather
+  than raw powerscaling.
+- Receipts: Toji's relationship to/rejection by the Zenin clan; Maki's earlier
+  treatment by the clan; Mai's death/full Heavenly Restriction outcome; the
+  clan sending combat units against Maki; visual Toji/Maki parallels.
+- First-3-second hypothesis: hard cut Toji -> awakened Maki with "The Zenin clan
+  created this problem twice."
+- Comment prompt: "Who was the bigger indictment of the Zenin clan: Toji or
+  Maki?"
+- Risks: do not imply Toji and Maki made identical choices or had identical
+  motives; distinguish their different life paths.
+- Source required: existing/available Hidden Inventory Toji material + local
+  S03E04.
+- Next action: compare against the Maki morality-trial concept after S03E04 is
+  searchable. Keep both if they serve distinct audience goals.
+- Research signal: current fandom continues to compare Maki and Toji's Heavenly
+  Restriction, while the anime's S03E04 discussion strongly revived Maki/Zenin
+  discourse.
+
+### Yuji got sentenced to death twice and recruited both executioners
+
+- Status: NEEDS_PREPROCESSING / CROSS_EPISODE
+- Scope: S03E01-S03E02 Yuta + S03E08-S03E09 Higuruma, with optional earlier
+  Todo/Choso callback if useful.
+- Hook / thesis: Yuji enters Season 3 with people literally assigned or empowered
+  to execute him, yet both Yuta and Higuruma ultimately become helpers instead.
+  The comedic framing is that Yuji's real "cursed technique" is converting men
+  who try to kill him into allies.
+- Why viewers may care: fast recognizable receipts, Yuta + Higuruma in one
+  Short, a character-driven pattern rather than recap, and natural meme energy.
+- First-3-second hypothesis: "Yuji got sentenced to death twice this season...
+  and recruited both executioners."
+- Story progression:
+  1. Yuta's execution order and lethal strike;
+  2. immediate revival/reveal of Yuta's actual intent;
+  3. Higuruma's courtroom death sentence;
+  4. Yuji's refusal to dodge his guilt;
+  5. Higuruma abandoning the execution and helping him.
+- Optional escalation: Todo and Choso can become quick earlier-season receipts
+  for the broader joke that fighting Yuji is suspiciously likely to end in
+  friendship/brotherhood.
+- Experimental element: recurring-character-pattern comedy with evidence, not
+  a normal fight explainer.
+- Risks: clearly present "real cursed technique" as a joke, not canon. Yuta was
+  intentionally executing/reviving Yuji under a plan, so do not falsely equate
+  his motivation with Higuruma's.
+- Source required: local S03E01, S03E02, S03E08/S03E09; optional older sources.
+- Next action: high-priority cross-episode contender after E04/E09 readiness.
+- Research signal: the S03E09 anime-only discussion independently joked that
+  Yuji keeps turning opponents into "besto friendos."
+
+### Shibuya liability court: Sukuna did it, Yuji confessed, Megumi started the chain
+
+- Status: NEEDS_PREPROCESSING / CROSS_SEASON / EXPERIMENTAL
+- Scope: S02E17 Mahoraga/Sukuna destruction + Yuji aftermath + S03E09 Higuruma.
+- Hook / thesis: combine the existing Megumi-liability and Yuji-guilt ideas into
+  one causal trial. Sukuna is the direct actor; Megumi's Mahoraga summon creates
+  the fight Sukuna chooses to enter; Yuji later carries/confesses to the guilt.
+  The Short asks viewers to separate direct responsibility, causal contribution
+  and survivor guilt instead of pretending they are the same thing.
+- Why it may be stronger than either standalone concept: three recognizable
+  characters occupy three different moral positions, the story crosses seasons,
+  and the verdict cannot be answered honestly with a one-line hot take.
+- Suggested structure: "Charge" -> Sukuna receipt -> Megumi causal receipt ->
+  Yuji confession -> defense for Megumi -> verdict.
+- First-3-second hypothesis: Shibuya crater + "Yuji pleaded guilty for this. But
+  he wasn't the only person in the chain."
+- Comment prompt: "If you had to assign the blame, what percentage goes to
+  Sukuna, Megumi and Yuji?"
+- Risks: this must not frame Megumi as canonically guilty for Sukuna's choices,
+  and Yuji's confession must not be treated as objective legal/moral truth.
+- Source required: currently processing S02E17 + local S03E09.
+- Next action: compare this merged version against the standalone Megumi trial
+  once S02E17 is searchable. Prefer the version with the clearest first 15
+  seconds and least forced context.
+
+### Maki vs Itachi: the same 'clan killer' label hides two very different cases
+
+- Status: SOURCE_BLOCKED / CROSS_ANIME_EXPERIMENT
+- Scope: JJK S03E04 + Naruto/Itachi clan-massacre source not currently confirmed
+  in the local library.
+- Hook / thesis: both characters get summarized online as someone who
+  "massacred their clan," but that label hides radically different targets,
+  coercion, motives and moral circumstances.
+- Why it is worth preserving: this exact comparison already appears in current
+  fandom morality discussion, and it gives us a genuine cross-anime moral
+  comparison rather than arbitrary powerscaling.
+- Potential format: two-column prosecution/defense case file rather than "who
+  wins?"
+- Risks: extremely sensitive to factual accuracy. Do not flatten the Uchiha
+  massacre or the Zenin incident; verify targets, orders, coercion and
+  noncombatant claims directly from each anime source.
+- Source required: S03E04 plus specific Naruto/Itachi flashback episodes if this
+  survives ranking.
+- Decision: promising experiment, but do not request/download Naruto solely for
+  this until it beats the strongest JJK-native concepts on expected viewer
+  value.
+- Research signals:
+  https://www.reddit.com/r/MoralityScaling/comments/1s7hrou/which_character_who_massacre_their_clan_is_worst/
+  https://www.reddit.com/r/Naruto/comments/1ql14p1/people_are_trying_to_compare_itachi_uchiha_clan/
+
+### Breadth-pass assessment
+
+- Same-episode attempt: the S03E04 Maki morality trial remains strong.
+- Cross-episode/cross-season attempt: "Zenin created the same nightmare twice,"
+  "Yuji recruited both executioners," and "Shibuya liability court" are all
+  strong enough to preserve.
+- Cross-anime attempt: Maki vs Itachi is defensible enough to preserve as an
+  experiment, but not strong enough yet to trigger new source acquisition.
+- New-format attempt: multi-defendant liability court and recurring-character-
+  pattern comedy are materially different from the current explanation/recap
+  templates.
+
+Current creative ranking should be re-evaluated after S02E17 and S03E04 become
+searchable rather than automatically selecting the easiest local episode.
