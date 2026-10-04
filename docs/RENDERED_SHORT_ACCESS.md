@@ -15,6 +15,10 @@ Do not upload raw anime episodes or analysis proxies through this feature.
 
 The local rendered file remains the production source of truth.
 
+R2 is not durable storage for the Content Platform. It is a temporary private
+access cache used so ChatGPT and the user's phone can reach selected finished
+files without requiring a manual upload from the laptop.
+
 When a CREATIVE_RENDER media job reaches COMPLETED:
 
 1. MediaProcessingJobService persists the completed media job.
@@ -33,6 +37,13 @@ When a CREATIVE_RENDER media job reaches COMPLETED:
 7. Spring creates a short-lived signed GET URL.
 8. ChatGPT can retrieve the MP4 for review.
 9. The signed URL expires automatically.
+10. The R2 object is automatically deleted after the temporary retention
+    window, currently 72 hours maximum.
+11. Cleanup verifies the authoritative local MP4 still exists before deleting
+    the R2 object.
+12. After remote deletion the artifact becomes `LOCAL_ONLY`.
+13. If remote access is needed later, `media.rendered-access-ensure` requeues
+    the local MP4 for a fresh temporary R2 upload.
 
 Object storage failure must never change a COMPLETED render back to FAILED.
 
@@ -55,6 +66,8 @@ Current R2 configuration:
     RENDERED_SHORT_ACCESS_ENABLED=false
     RENDERED_SHORT_ACCESS_PROVIDER=r2
     RENDERED_SHORT_SIGNED_URL_MINUTES=1440
+    RENDERED_SHORT_CLEANUP_POLL_MS=900000
+    R2_RETENTION_HOURS=72
     R2_ACCOUNT_ID=
     R2_BUCKET=
     R2_ACCESS_KEY_ID=
@@ -68,12 +81,14 @@ media.rendered-access-ensure
 - mutating;
 - requires mediaJobId;
 - queues a rendered-access record for an existing COMPLETED creative render;
-- useful for older completed jobs rendered before automatic queueing existed.
+- rehydrates a `LOCAL_ONLY` artifact from the authoritative local MP4;
+- useful for older completed jobs rendered before automatic queueing existed
+  and for Shorts whose temporary R2 copy has already expired.
 
 media.rendered-access
 - read-only;
 - requires mediaJobId;
-- returns PENDING / RETRY / AVAILABLE / FAILED;
+- returns PENDING / RETRY / AVAILABLE / LOCAL_ONLY / FAILED;
 - when AVAILABLE, returns a short-lived reviewUrl plus expiry and artifact
   fingerprint.
 
@@ -95,6 +110,30 @@ local MP4 was no longer present.
 Remaining human-side validation is presentation-only: after the latest Telegram
 spacing change is deployed, confirm that the artifact-ready message is visually
 clean on the phone and that the `▶️ Watch Short` button opens the private Short.
+
+## Local-first retention lifecycle
+
+The durable copy of every rendered Short remains under the configured local
+generated-video root.
+
+Temporary R2 lifecycle:
+
+- upload requires the local MP4 to exist;
+- `AVAILABLE` means the temporary private R2 object exists;
+- retention defaults to 72 hours and code will not allow a value above 72;
+- the cleanup scheduler checks for expired R2 objects periodically;
+- before `DeleteObject`, the service re-resolves and verifies the local MP4;
+- if the local file is missing, cleanup is BLOCKED and the R2 copy is retained
+  to avoid data loss;
+- successful deletion records `remote_deleted_at` and changes the artifact to
+  `LOCAL_ONLY`;
+- old presigned links stop working after the object is removed;
+- future access uses `media.rendered-access-ensure` to upload the local file
+  again and generate a new temporary access path.
+
+This is the default model for future R2-backed artifacts too: **local first,
+temporary R2 second**. No future R2 upload feature may use R2 as the only copy
+without an explicit user decision that supersedes this rule.
 
 ## Phone workflow
 
