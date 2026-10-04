@@ -1,0 +1,111 @@
+package com.yatharth.contentplatform.youtube.analytics;
+
+import com.yatharth.contentplatform.exception.ResourceNotFoundException;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/v1/youtube/analytics")
+@RequiredArgsConstructor
+public class YouTubeAnalyticsController {
+
+    private final YouTubeAnalyticsSyncService syncService;
+    private final YouTubeAnalyticsRepository analyticsRepository;
+
+    @PostMapping("/sync")
+    public YouTubeAnalyticsSyncService.SyncResult sync(
+            @RequestParam(defaultValue = "false") boolean backfill
+    ) {
+        return syncService.sync(backfill);
+    }
+
+    @GetMapping("/channel")
+    public Map<String, Object> channel(
+            @RequestParam(defaultValue = "30") int days
+    ) {
+        return analyticsRepository.channelSummary(
+                boundedDays(days)
+        );
+    }
+
+    @GetMapping("/videos")
+    public List<Map<String, Object>> videos(
+            @RequestParam(defaultValue = "30") int days
+    ) {
+        return analyticsRepository.videoSummaries(
+                boundedDays(days)
+        );
+    }
+
+    @GetMapping("/videos/{videoId}")
+    public Map<String, Object> video(
+            @PathVariable String videoId,
+            @RequestParam(defaultValue = "30") int days
+    ) {
+        int boundedDays = boundedDays(days);
+
+        Map<String, Object> summary =
+                analyticsRepository.videoSummary(
+                                videoId,
+                                boundedDays
+                        )
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException(
+                                        "YouTube analytics video not found: "
+                                                + videoId
+                                )
+                        );
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("summary", summary);
+        result.put(
+                "daily",
+                analyticsRepository.dailyMetrics(
+                        videoId,
+                        boundedDays
+                )
+        );
+        result.put(
+                "snapshots",
+                analyticsRepository.snapshots(
+                        videoId,
+                        100
+                )
+        );
+        result.put(
+                "trafficSources",
+                analyticsRepository.trafficSources(videoId)
+        );
+        result.put(
+                "retention",
+                analyticsRepository.retention(videoId)
+        );
+
+        return result;
+    }
+
+    @GetMapping("/videos/{videoId}/retention")
+    public List<Map<String, Object>> retention(
+            @PathVariable String videoId
+    ) {
+        return analyticsRepository.retention(videoId);
+    }
+
+    @GetMapping("/videos/{videoId}/traffic-sources")
+    public List<Map<String, Object>> trafficSources(
+            @PathVariable String videoId
+    ) {
+        return analyticsRepository.trafficSources(videoId);
+    }
+
+    private int boundedDays(int days) {
+        return Math.max(
+                1,
+                Math.min(days, 3650)
+        );
+    }
+}
