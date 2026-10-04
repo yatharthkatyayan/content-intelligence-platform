@@ -233,3 +233,20 @@ Covered test groups:
 
 The code-level spacing change is validated. Live phone appearance still needs
 one post-deployment Telegram message so the user can confirm the visual spacing.
+
+
+## Silent routine discovery tasks
+
+The user does not want phone notifications for routine read-only discovery.
+
+The following media-worker task types remain observable in logs but are
+intentionally excluded from platform/Telegram task notifications:
+
+- `LOCAL_EPISODE_INSPECT`
+- `REVIEW_ARTIFACT_LIST`
+
+Artifact discovery and episode inspection may be called frequently during
+creative exploration and should stay quiet.
+
+Meaningful preprocessing, analysis-proxy generation, GPU work, rendering,
+failures and approval/action requests continue to notify normally.
