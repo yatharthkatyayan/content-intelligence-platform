@@ -400,3 +400,31 @@ Operational behavior after the priority-side-channel change:
 Do not redeploy the control agent while an observable paid-GPU background job is
 actively tied to its process unless that job has first been safely finalized or
 stopped.
+
+## Notification isolation repository validation — 2026-10-05
+
+The expanded notification gate is green in GitHub Actions run
+`37239838557`.
+
+Result:
+- 44 tests;
+- 0 failures;
+- 0 errors;
+- 0 skipped;
+- Maven BUILD SUCCESS.
+
+The suite now includes:
+- real notification poller fan-out;
+- transactional outbox dispatcher;
+- Telegram WAITING/RETRY formatting;
+- anime workflow outbox contract;
+- anime workflow recovery/state tests;
+- existing media-job/R2 notification coverage.
+
+An earlier expanded run correctly exposed one stale anime workflow test fixture
+that omitted the now-mandatory `transcriptVerifiedAt` prerequisite. The fixture
+was corrected; the production requirement was not weakened.
+
+Repository validation is complete. Runtime deployment/phone validation remains
+pending until the intentionally manual work-session update listener is running.
+
