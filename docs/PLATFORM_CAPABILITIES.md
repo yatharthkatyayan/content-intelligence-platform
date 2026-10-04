@@ -184,6 +184,11 @@ The platform does **not** currently request `youtube.upload` or
 Available control actions:
 
 - `youtube.auth-test`
+- `youtube.auth-url`
+  - returns the one-time browser authorization URL.
+- `youtube.auth-revoke`
+  - explicitly revokes/deletes the stored OAuth credential before narrowing
+    scopes; mutating external auth state.
 - `youtube.analytics.sync`
   - mutating local state only; never writes to YouTube;
   - `backfill=true` discovers the owned channel/uploads and refreshes all
@@ -206,7 +211,9 @@ Analytics persistence currently includes:
 - channel video catalog;
 - daily engaged views/views/watch time/average duration/average percentage;
 - likes/comments/shares/subscriber gains/losses;
-- periodic total snapshots for future early-life comparisons;
+- periodic Analytics total snapshots;
+- near-real-time Data API snapshots for views/likes/comments because deep
+  Analytics can lag by roughly 48-72 hours;
 - retention curve points;
 - traffic-source aggregates.
 
