@@ -114,12 +114,21 @@ Current implementation direction:
 - ChatGPT-facing control actions expose sync/channel/videos/video/retention/
   traffic-source access.
 
+Validated on 2026-10-04:
+- the production stack is deployed with the read-only scope guard;
+- the old broader OAuth grant was explicitly revoked successfully;
+- the fresh OAuth flow requests only `youtube.readonly` and
+  `yt-analytics.readonly`;
+- publication writes remain disabled.
+
 Still required before this becomes DONE:
-1. enable YouTube Analytics API in the Google Cloud project;
-2. re-authorize the channel once with the new read-only OAuth scopes;
-3. run a real historical backfill and inspect the returned channel/video data;
-4. enable scheduled refresh after real validation;
-5. integrate performance review into the mandatory pre-idea creative workflow.
+1. enable YouTube Analytics API in the Google Cloud project if not already
+   enabled;
+2. enable YouTube Reporting API in the same project if not already enabled;
+3. re-authorize the channel once with the new read-only OAuth grant;
+4. run a real historical backfill and inspect the returned channel/video data;
+5. enable scheduled refresh after real validation;
+6. integrate performance review into the mandatory pre-idea creative workflow.
 
 ### YouTube reach / Reporting API
 
