@@ -1,6 +1,6 @@
 # Current Anime Shorts State
 
-Updated: 2026-10-04
+Updated: 2026-10-05
 
 This document is the current source of truth for anime Short creative direction.
 When older notes conflict with this document, follow this document.
@@ -335,6 +335,21 @@ Do not overfit these conclusions: the channel sample is only three published
 Shorts and one still has delayed deep Analytics. Treat this as the first real
 feedback baseline and keep updating the hypothesis as more Shorts publish.
 
+
+## Episode preprocessing order and phone-noise policy — 2026-10-05
+
+Before an episode becomes production-ready, use:
+
+`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
+EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+
+Caption correction is ChatGPT-owned and uses the reusable whole-episode
+WhisperX verification artifact. Video preprocessing must finish before the
+workflow waits for caption correction.
+
+Phone notifications should remain sparse: episode QUEUED, first STARTED,
+CAPTION_CORRECTION waiting, terminal COMPLETED/READY, or terminal FAILED.
+Transcript windows and other internal/read-only media calls remain silent.
 
 ## Full-episode dubbed transcript correctness baseline — 2026-10-05
 
