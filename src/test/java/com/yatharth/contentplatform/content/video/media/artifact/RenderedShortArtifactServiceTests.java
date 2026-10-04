@@ -95,7 +95,9 @@ class RenderedShortArtifactServiceTests {
                                 "rendered-shorts/media-job-28/short.mp4",
                                 "content-platform-shorts",
                                 4L,
-                                "abc123"
+                                "abc123",
+                                4L,
+                                false
                         )
                 );
         when(storage.presignGet(
@@ -144,6 +146,80 @@ class RenderedShortArtifactServiceTests {
                 .isEqualTo("▶️ Watch Short");
         assertThat(notification.actionUrl())
                 .isEqualTo("https://example.test/watch-short");
+    }
+
+    @Test
+    void storageLimitFailureStopsImmediatelyAndNotifiesUser() throws Exception {
+        Path videoRoot = Files.createDirectories(
+                tempDir.resolve("videos")
+        );
+        Path video = videoRoot.resolve("short.mp4");
+        Files.write(video, new byte[]{1, 2, 3, 4});
+
+        RenderedShortArtifactRepository artifactRepository =
+                mock(RenderedShortArtifactRepository.class);
+        MediaProcessingJobRepository mediaJobRepository =
+                mock(MediaProcessingJobRepository.class);
+        RenderedShortStorage storage = mockStorage();
+        MediaJobNotificationOutboxService notificationOutbox =
+                mock(MediaJobNotificationOutboxService.class);
+
+        MediaProcessingJob job = completedJob();
+        job.setOutputFilePath("generated/videos/short.mp4");
+
+        RenderedShortArtifact artifact = new RenderedShortArtifact();
+        artifact.setId(7L);
+        artifact.setMediaJobId(28L);
+        artifact.setProvider("r2");
+        artifact.setStatus(RenderedShortArtifactStatus.PENDING);
+        artifact.setAttemptCount(0);
+
+        when(artifactRepository.findNextForSync())
+                .thenReturn(Optional.of(artifact));
+        when(mediaJobRepository.findById(28L))
+                .thenReturn(Optional.of(job));
+        when(storage.upload(eq(28L), eq(video)))
+                .thenThrow(
+                        new R2StorageLimitExceededException(
+                                8_900_000_000L,
+                                200_000_000L,
+                                9_100_000_000L,
+                                9_000_000_000L
+                        )
+                );
+
+        RenderedShortArtifactService service =
+                new RenderedShortArtifactService(
+                        artifactRepository,
+                        mediaJobRepository,
+                        properties(true),
+                        List.of(storage),
+                        notificationOutbox
+                );
+
+        service.syncNext();
+
+        assertThat(artifact.getStatus())
+                .isEqualTo(RenderedShortArtifactStatus.FAILED);
+        assertThat(artifact.getNextAttemptAt()).isNull();
+
+        var notificationCaptor =
+                org.mockito.ArgumentCaptor.forClass(
+                        PlatformNotificationRequest.class
+                );
+        verify(notificationOutbox).recordPlatformEvent(
+                notificationCaptor.capture()
+        );
+
+        PlatformNotificationRequest notification =
+                notificationCaptor.getValue();
+        assertThat(notification.notificationKind())
+                .isEqualTo(PlatformNotificationKind.ACTION_REQUIRED);
+        assertThat(notification.title())
+                .isEqualTo("🛑 R2 upload blocked");
+        assertThat(notification.message())
+                .contains("9.10 GB projected")
+                .contains("9 GB safety cap");
     }
 
     @Test
