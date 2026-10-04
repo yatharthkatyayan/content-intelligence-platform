@@ -163,6 +163,23 @@ If any answer is yes, update the appropriate repository documentation before
 considering the session complete.
 
 
+## Mandatory proxy-first GPU handoff
+
+Future chats must not rediscover or reverse this preprocessing decision.
+
+For anime GPU preprocessing:
+- create/reuse the analysis proxy locally first;
+- proxy video is small/low-resolution;
+- selected English-dub audio is copied, not lossy-reencoded;
+- upload the proxy, not the original 1080p episode, for WhisperX;
+- after GPU artifact import, persist the transcript under the original source
+  identity/configuration;
+- verify/correct the full episode transcript before rendering;
+- render from the original source media.
+
+If a prior GPU run used the old full-episode upload path, do not treat that as
+the preferred workflow for future episodes.
+
 ## Mandatory anime transcript-correction handoff
 
 For every English-dub anime episode intended for production, future chats must
