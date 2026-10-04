@@ -580,3 +580,21 @@ Remaining user-side setup:
 
 Do not restore YouTube write/upload scopes until the user explicitly accepts
 the production-quality gate.
+
+
+### Brand Account OAuth selection note
+
+Validated on 2026-10-04:
+- after the primary owner authorized the Google account, the YouTube Data API
+  still resolved only the personal channel `yatharth katyayan`;
+- the platform now exposes `youtube.channels` to enumerate the OAuth-bound
+  YouTube channels instead of trusting the first `channels.list(mine=true)`
+  item;
+- the incorrect personal-channel grant was revoked immediately and no analytics
+  backfill was run against it.
+
+For Brand Account channels, set the intended YouTube Brand Account channel as
+the Google account's **default YouTube channel for third-party apps** before
+authorizing the Content Platform. Then re-authorize and verify
+`youtube.channels` returns Anime Moment Lab before running the historical
+analytics backfill.
