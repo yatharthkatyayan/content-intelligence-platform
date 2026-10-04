@@ -43,6 +43,7 @@ At or above 8 GB after a successful upload, send a Telegram ACTION_REQUIRED
 notification:
 
     ⚠️ R2 storage warning
+
     <usage> used • 9 GB safety cap
 
 The warning is deduplicated for the UTC calendar month.
@@ -55,9 +56,13 @@ If an upload would cross the 9 GB hard cap:
 - send a Telegram ACTION_REQUIRED notification:
 
     🛑 R2 upload blocked
+
     <projected usage> projected • 9 GB safety cap
 
 The block notification is also deduplicated for the UTC calendar month.
+
+Telegram formatting uses the same platform-wide spacing rule: title/status,
+detail, and timing/action sections are separated by a blank line where present.
 
 The user/ChatGPT must decide what old R2 artifacts to delete or otherwise clean
 up before explicitly retrying the remote-access sync.
