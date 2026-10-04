@@ -8,6 +8,7 @@ import com.yatharth.contentplatform.content.anime.moment.script.editorial.AnimeM
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobResponse;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobService;
+import com.yatharth.contentplatform.source.anime.transcript.verification.AnimeDubTranscriptVerificationService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,6 +26,7 @@ public class AnimeMomentHookController {
     private final AnimeMomentHookPipelineService pipelineService;
     private final AnimeMomentHookBatchProductionService batchProductionService;
     private final MediaProcessingJobService mediaProcessingJobService;
+    private final AnimeDubTranscriptVerificationService transcriptVerificationService;
 
     @PostMapping("/{sourceContentId}/moment-hook/plan")
     public AnimeMomentHookPlanResponse createMomentHookPlan(
@@ -127,6 +129,7 @@ public class AnimeMomentHookController {
             @PathVariable String candidateKey,
             @RequestParam(defaultValue = "false") boolean forceReplan
     ) {
+        transcriptVerificationService.getReady(sourceContentId);
         return batchProductionService.queueCandidateByKey(
                 sourceContentId,
                 candidateKey,
@@ -138,6 +141,7 @@ public class AnimeMomentHookController {
     public AnimeMomentHookBatchQueueResponse queueAllMomentHookCandidates(
             @PathVariable Long sourceContentId
     ) {
+        transcriptVerificationService.getReady(sourceContentId);
         return batchProductionService.queueAllCandidates(
                 sourceContentId
         );
