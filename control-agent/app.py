@@ -151,6 +151,7 @@ MUTATING_ACTIONS = {
     "control-agent.listener-stop",
     "episode.ingest",
     "episode.preprocess",
+    "episode.preprocess-batch",
     "episode.transcript-verification.submit",
     "episode.analysis-proxy",
     "episode.intelligence.submit",
@@ -3685,6 +3686,39 @@ def command_to_call(
             "POST",
             f"{SPRING_BASE_URL}/api/v1/anime-episodes/ingest",
             payload,
+        )
+
+    if action == "episode.preprocess-batch":
+        source_content_ids = args.get("sourceContentIds")
+        if not isinstance(source_content_ids, list) or not source_content_ids:
+            raise ValueError(
+                "episode.preprocess-batch requires args.sourceContentIds"
+            )
+        if len(source_content_ids) > 100:
+            raise ValueError(
+                "episode.preprocess-batch supports at most 100 episodes"
+            )
+        normalized_ids = []
+        for value in source_content_ids:
+            try:
+                source_content_id = int(value)
+            except (TypeError, ValueError) as exception:
+                raise ValueError(
+                    "sourceContentIds must contain only positive integers"
+                ) from exception
+            if source_content_id <= 0:
+                raise ValueError(
+                    "sourceContentIds must contain only positive integers"
+                )
+            if source_content_id not in normalized_ids:
+                normalized_ids.append(source_content_id)
+        return HttpCall(
+            "POST",
+            (
+                f"{SPRING_BASE_URL}"
+                "/api/v1/anime-source-content/preprocess-batch"
+            ),
+            normalized_ids,
         )
 
     source_base = None
