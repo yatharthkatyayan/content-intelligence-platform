@@ -30,6 +30,40 @@ class ContentControlAgentTest(unittest.TestCase):
             self.assertEqual(b"private-key", prepared.read_bytes())
             self.assertEqual(0o600, prepared.stat().st_mode & 0o777)
 
+    def test_derived_ssh_public_key_uses_prepared_private_key(self):
+        prepared = Path("/tmp/gridshare_id_ed25519")
+        with (
+            patch.object(
+                app,
+                "prepared_ssh_key_path",
+                return_value=prepared,
+            ),
+            patch.object(
+                app,
+                "run_local_command",
+                return_value={
+                    "command": "ssh-keygen",
+                    "returnCode": 0,
+                    "stdout": "ssh-ed25519 AAAATESTKEY\n",
+                    "stderr": "",
+                },
+            ) as run_mock,
+        ):
+            public_key = app.derived_ssh_public_key()
+
+        self.assertEqual(
+            "ssh-ed25519 AAAATESTKEY",
+            public_key,
+        )
+        run_mock.assert_called_once_with(
+            [
+                "ssh-keygen",
+                "-y",
+                "-f",
+                str(prepared),
+            ]
+        )
+
     def test_parse_raw_json_command(self):
         parsed = app.parse_command(
             json.dumps(
