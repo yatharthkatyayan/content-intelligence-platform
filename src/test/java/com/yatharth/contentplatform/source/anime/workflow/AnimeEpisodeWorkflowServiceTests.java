@@ -63,11 +63,7 @@ class AnimeEpisodeWorkflowServiceTests {
                 .contains("Recovered interrupted workflow");
         verify(workflowRepository).saveAll(List.of(workflow));
         verify(workflowRepository).flush();
-        verify(notificationService).recoveredAfterRestart(
-                8L,
-                93L,
-                AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING
-        );
+        verify(notificationService).queued(8L, 93L);
     }
 
     @Test
@@ -152,7 +148,7 @@ class AnimeEpisodeWorkflowServiceTests {
     }
 
     @Test
-    void legacyAudioAndVideoPreprocessingRequiresTranscriptVerificationFirst() {
+    void completedAudioAndVideoWaitForCaptionCorrection() {
         AnimeEpisodeWorkflowRepository workflowRepository =
                 mock(AnimeEpisodeWorkflowRepository.class);
         SourceContentRepository sourceContentRepository =
@@ -185,7 +181,7 @@ class AnimeEpisodeWorkflowServiceTests {
 
         assertThat(response.status()).isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
         assertThat(response.stage()).isEqualTo(
-                AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION
+                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION
         );
         assertThat(response.transcriptVerifiedAt()).isNull();
         assertThat(response.intelligenceCompletedAt()).isNull();
@@ -193,7 +189,7 @@ class AnimeEpisodeWorkflowServiceTests {
 
 
     @Test
-    void readyTranscriptVerificationResumesWaitingWorkflowAtVideoPreprocessing() {
+    void readyCaptionCorrectionResumesWaitingWorkflowAtEpisodeIntelligence() {
         AnimeEpisodeWorkflowRepository workflowRepository =
                 mock(AnimeEpisodeWorkflowRepository.class);
         SourceContentRepository sourceContentRepository =
@@ -207,10 +203,11 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setId(12L);
         workflow.setSourceContent(sourceContent);
         workflow.setStatus(
-                AnimeEpisodeWorkflowStatus.WAITING_FOR_TRANSCRIPT_VERIFICATION
+                AnimeEpisodeWorkflowStatus.WAITING_FOR_CAPTION_CORRECTION
         );
-        workflow.setStage(AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION);
+        workflow.setStage(AnimeEpisodeWorkflowStage.CAPTION_CORRECTION);
         workflow.setAudioCompletedAt(Instant.now());
+        workflow.setVideoCompletedAt(Instant.now());
         workflow.setRetryCount(0);
 
         when(workflowRepository.findBySourceContentId(95L))
@@ -230,7 +227,7 @@ class AnimeEpisodeWorkflowServiceTests {
 
         assertThat(workflow.getTranscriptVerifiedAt()).isNotNull();
         assertThat(workflow.getStage())
-                .isEqualTo(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
+                .isEqualTo(AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE);
         assertThat(workflow.getStatus())
                 .isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
     }
