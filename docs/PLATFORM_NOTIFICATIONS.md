@@ -1,6 +1,6 @@
 # Platform Notifications
 
-Updated: 2026-10-04
+Updated: 2026-10-05
 
 ## Goal
 
@@ -252,34 +252,30 @@ Meaningful preprocessing, analysis-proxy generation, GPU work, rendering,
 failures and approval/action requests continue to notify normally.
 
 
-## Deferred episode-workflow notification improvements
+## Episode-workflow notifications
 
-Deferred on 2026-10-05 until the currently running JJK S02E17
-(sourceContentId 93) preprocessing has finished. Do not interrupt or redeploy the
-active local preprocessing job merely to add notification coverage.
+Implemented in the repository on 2026-10-05.
 
-When this work resumes, add episode-level notification events around the
-persisted AnimeEpisodeWorkflow lifecycle. The desired phone behavior is:
+`AnimeEpisodeWorkflow` lifecycle changes now write TASK events into the same
+durable Spring outbox used by media/GPU notifications.
 
+Phone behavior:
 - DO NOT notify when an episode is merely QUEUED;
-- notify when AUDIO_PREPROCESSING actually starts;
-- notify when audio preprocessing completes;
-- notify when VIDEO_PREPROCESSING actually starts;
-- notify when video preprocessing completes;
-- notify when preprocessing reaches WAITING_FOR_INTELLIGENCE / requires an
-  external intelligence handoff;
-- notify when episode preprocessing is fully READY / completed;
-- notify meaningful retry and permanent failure states.
+- notify when AUDIO_PREPROCESSING actually starts and completes;
+- notify when full-episode TRANSCRIPT_VERIFICATION starts/completes or is
+  WAITING for the required correction handoff;
+- notify when VIDEO_PREPROCESSING actually starts and completes;
+- notify when EPISODE_INTELLIGENCE starts/completes or is WAITING for external
+  intelligence;
+- notify when preprocessing becomes fully READY;
+- notify application-restart recovery, meaningful retry, and permanent
+  preprocessing failure states.
 
-Do not emit one Telegram message per WhisperX chunk/window. Chunk-level
-WHISPERX_WINDOW progress remains in logs. Phone notifications should describe
-the episode-level lifecycle so one episode produces a small number of meaningful
-messages rather than notification spam.
+Per-chunk WhisperX progress remains log-only. The episode lifecycle is the phone
+notification unit so a single episode does not create chunk-level spam.
 
-Also preserve the previously identified follow-up for asynchronous GridShare
-jobs: bootstrap-start / benchmark-start must eventually notify on the true
-background job terminal state, not merely when the start command returns.
-
+These events are application-owned and persisted by Spring; they do not depend
+on media-worker task callbacks for their lifecycle state.
 
 ## Platform-wide notification isolation
 
@@ -291,11 +287,15 @@ Notification independence is a platform invariant, not a GPU-only rule.
 
 `platform_notification_events` remains the durable central outbox.
 
-The dispatcher now runs on a dedicated `notificationTaskScheduler` with
-multiple threads and fixed-rate dispatch. The repository already claims events
-with `FOR UPDATE SKIP LOCKED`, so slow Telegram sends can overlap safely
-without duplicate delivery and without sharing Spring's normal scheduled-work
-lane.
+A lightweight one-thread `notificationTaskScheduler` only triggers polling.
+Each poll fans out into the dedicated multi-thread
+`notificationDeliveryExecutor` (default four workers). Each delivery worker
+claims one event transactionally with `FOR UPDATE SKIP LOCKED`.
+
+This is intentional: merely giving one `@Scheduled` method a multi-thread
+scheduler does not make one periodic invocation deliver several events at the
+same time. The explicit poller + delivery-executor split gives real concurrent
+Telegram delivery without duplicate claims.
 
 Long anime preprocessing, media-job polling, YouTube analytics sync, or another
 scheduled task must not delay notification dispatch.
@@ -315,9 +315,21 @@ is delivered independently.
 Control-agent lifecycle notifications are queued to dedicated
 `control-notify` threads before being posted to the Spring outbox.
 
-Explicit `notification.send` and `media.notification-test` GitHub control
-issues are processed on a separate notification side-channel polling loop, so a
-long normal control action does not hold those notification commands behind it.
+Explicit `notification.send`, `media.notification-test`, status/update
+checks and emergency GPU stop actions are processed on the control agent's
+priority side-channel loop, so a long normal control action does not hold those
+control-plane requests behind it.
+
+### Service startup independence
+
+The Spring API/notification authority no longer declares a Docker Compose
+startup dependency on the media worker. The control agent depends on the API,
+not on the media worker.
+
+This means a stopped/restarting media worker must not prevent the API outbox or
+control-plane notification path from starting. Operations that actually need
+the media worker may fail/retry independently; notification/control availability
+must remain separate.
 
 ### Delivery guarantee boundary
 
@@ -351,10 +363,11 @@ For observable background GPU actions:
   local artifact import succeeds;
 - failures attempt GPU shutdown automatically and emit FAILED.
 
-A separately queued `notification.send` GitHub control issue can still wait
-behind a synchronous legacy control action. That is why built-in lifecycle
-notifications, emitted inside the control/background lifecycle itself, are the
-required mechanism for GPU events.
+The current control agent also serves `notification.send`, notification tests,
+status/update checks and emergency GPU stop through its priority side-channel.
+Those control-plane requests are therefore no longer expected to wait behind a
+long normal control action. Built-in lifecycle notifications remain the required
+source of truth for GPU STARTED/terminal state.
 
 ## GPU control-agent notification reliability — 2026-10-05
 
@@ -377,13 +390,13 @@ Repository fix:
 - keep the generalized Spring notification outbox/Telegram provider as the only
   phone-delivery architecture.
 
-Operational caveat: GitHub control issues are processed serially by the control
-agent. A separate `notification.send` issue queued *after* a blocking action
-such as a large `gridshare.worker.upload-episode` may wait until that action
-returns. Built-in GridShare START notifications are emitted inside the running
-action before the long operation and are therefore the preferred lifecycle
-notification.
+Operational behavior after the priority-side-channel change:
+- normal non-priority control actions may still serialize on the main loop;
+- notification sends/tests, deployment/status checks, episode status, GPU
+  status and emergency GPU stop remain independently serviceable;
+- built-in GridShare lifecycle events remain preferred over manually synthesizing
+  lifecycle notifications.
 
-Do not redeploy the control agent while an observable paid-GPU bootstrap/upload/
-benchmark job is actively tied to its process. Deploy this reliability patch
-after the current GPU artifact run is safely completed/stopped.
+Do not redeploy the control agent while an observable paid-GPU background job is
+actively tied to its process unless that job has first been safely finalized or
+stopped.
