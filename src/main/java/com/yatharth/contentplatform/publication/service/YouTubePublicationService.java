@@ -7,6 +7,7 @@ import com.google.api.services.youtube.model.Video;
 import com.google.api.services.youtube.model.VideoSnippet;
 import com.yatharth.contentplatform.youtube.auth.YouTubeOAuthService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.io.InputStream;
@@ -23,9 +24,13 @@ public class YouTubePublicationService {
 
     private final YouTubeOAuthService youTubeOAuthService;
 
+    @Value("${content.publication.youtube-write-enabled:false}")
+    private boolean youtubeWriteEnabled;
+
     public UnlistedUploadResult uploadUnlisted(
             PublicationUploadWork work
     ) {
+        requireWriteEnabled();
         Path videoPath =
                 Path.of(work.filePath())
                         .toAbsolutePath()
@@ -122,6 +127,7 @@ public class YouTubePublicationService {
     public FinalizeResult finalizePublication(
             PublicationFinalizeWork work
     ) {
+        requireWriteEnabled();
         if (work.youtubeVideoId() == null
                 || work.youtubeVideoId().isBlank()) {
             throw new IllegalArgumentException(
@@ -275,6 +281,15 @@ public class YouTubePublicationService {
         return getVideoState(
                 youtubeVideoId
         ).privacyStatus();
+    }
+
+    private void requireWriteEnabled() {
+        if (!youtubeWriteEnabled) {
+            throw new IllegalStateException(
+                    "YouTube publication writes are disabled during "
+                            + "quality-validation mode"
+            );
+        }
     }
 
     private String rootMessage(Throwable throwable) {
