@@ -2038,6 +2038,26 @@ class ContentControlAgentTest(unittest.TestCase):
             )
         )
 
+    def test_episode_preprocess_batch_maps_to_whitelisted_endpoint(self):
+        call = app.command_to_call(
+            "episode.preprocess-batch",
+            {
+                "sourceContentIds": [86, 87, 86],
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/anime-source-content/preprocess-batch"
+            )
+        )
+        self.assertEqual([86, 87], call.body)
+        self.assertIn(
+            "episode.preprocess-batch",
+            app.MUTATING_ACTIONS,
+        )
+
     def test_unknown_action_is_rejected(self):
         with self.assertRaises(ValueError):
             app.command_to_call(
