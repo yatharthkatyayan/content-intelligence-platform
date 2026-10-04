@@ -1363,9 +1363,6 @@ def execute_gridshare_action(
             ),
         )
         for key in (
-            "minVramGb",
-            "minSystemRamGb",
-            "minReliabilityScore",
             "maxAttempts",
         ):
             common_args.pop(key, None)
@@ -1586,6 +1583,19 @@ def execute_gridshare_action(
         preferred_price = float(
             preferred_node.get("price_per_hour_inr") or 0
         )
+        preferred_tflops = float(
+            preferred_node.get("benchmark_tflops") or 0
+        )
+
+        minimum_vram = float(
+            args.get("minVramGb", preferred_vram)
+        )
+        minimum_system_ram = float(
+            args.get("minSystemRamGb", preferred_ram)
+        )
+        minimum_reliability = float(
+            args.get("minReliabilityScore", 0)
+        )
 
         if preferred_vram <= 0:
             raise RuntimeError(
@@ -1742,23 +1752,44 @@ def execute_gridshare_action(
             actual_ram = float(
                 actual_node.get("ram_total_gb") or 0
             )
-            if not bool(actual_node.get("cuda_available")):
+            actual_tflops = float(
+                actual_node.get("benchmark_tflops") or 0
+            )
+            actual_reliability = float(
+                actual_node.get("reliability_score") or 0
+            )
+            actual_hw_class = str(
+                actual_node.get("hw_class") or ""
+            ).strip().lower()
+
+            # A rented CUDA node may report cuda_available=false after
+            # allocation because it is no longer available to the marketplace.
+            # Hardware class plus the bootstrap CUDA smoke test are the stable
+            # post-launch checks.
+            if actual_hw_class != "cuda":
                 rejection_reasons.append(
                     "RETURNED_NODE_NOT_CUDA"
                 )
-            if actual_gpu != preferred_gpu:
+            if (
+                actual_gpu != preferred_gpu
+                and actual_tflops + 0.01 < preferred_tflops
+            ):
                 rejection_reasons.append(
                     "GPU_MODEL_MISMATCH"
                 )
-            if actual_vram + 0.01 < preferred_vram:
+            if actual_vram + 0.01 < minimum_vram:
                 rejection_reasons.append(
-                    "VRAM_BELOW_SELECTED_NODE"
+                    "VRAM_BELOW_REQUIRED_MINIMUM"
                 )
-            # Host RAM is a post-launch guard because the public launch API
-            # does not expose a minimum-RAM scheduler constraint.
-            if actual_ram + 0.01 < preferred_ram:
+            # Validate against the caller's real floor, not the exact preferred
+            # node's RAM. GridShare may substitute an equivalent node.
+            if actual_ram + 0.01 < minimum_system_ram:
                 rejection_reasons.append(
-                    "SYSTEM_RAM_BELOW_SELECTED_NODE"
+                    "SYSTEM_RAM_BELOW_REQUIRED_MINIMUM"
+                )
+            if actual_reliability + 0.001 < minimum_reliability:
+                rejection_reasons.append(
+                    "RELIABILITY_BELOW_REQUIRED_MINIMUM"
                 )
 
         if returned_rate > parsed_max_rate:
