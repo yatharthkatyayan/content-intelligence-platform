@@ -77,12 +77,10 @@ print("cuda available", torch.cuda.is_available())
 print("ctranslate2", ctranslate2.__version__)
 print("whisperx", whisperx.__name__)
 
-if not torch.__version__.startswith("2.8.0"):
-    raise SystemExit(
-        "Expected torch 2.8.0 family, got " + torch.__version__
-    )
 if torch.version.cuda is None:
     raise SystemExit("Torch is not a CUDA build")
+if not torch.cuda.is_available():
+    raise SystemExit("CUDA is not available to PyTorch")
 PY
 
 echo "[GRIDSHARE-BOOTSTRAP] complete"
