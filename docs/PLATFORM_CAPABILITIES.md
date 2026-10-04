@@ -413,5 +413,11 @@ rejects for private keys.
 
 The control agent therefore copies the configured private key into its own
 persistent state directory and forces mode `0600` before every SSH/SCP
-operation. Future chats should use the normal GridShare control actions; do not
-ask the user to manually chmod the Windows-mounted key.
+operation. GridShare launches also derive the SSH public key from that exact
+runtime private key with `ssh-keygen -y`, so provisioning and subsequent
+SSH/SCP always use a matching key pair even when Windows does not expose a
+sibling `.pub` file.
+
+Future chats should use the normal GridShare control actions; do not ask the
+user to manually chmod the Windows-mounted key or manually create/copy a public
+key.
