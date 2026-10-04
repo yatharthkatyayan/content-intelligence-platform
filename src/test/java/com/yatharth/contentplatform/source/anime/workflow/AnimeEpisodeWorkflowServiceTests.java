@@ -73,6 +73,7 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setStatus(AnimeEpisodeWorkflowStatus.FAILED);
         workflow.setStage(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
         workflow.setAudioCompletedAt(Instant.now());
+        workflow.setTranscriptVerifiedAt(Instant.now());
         workflow.setVideoCompletedAt(Instant.now());
         workflow.setIntelligenceCompletedAt(Instant.now());
         workflow.setRetryCount(3);
@@ -95,7 +96,7 @@ class AnimeEpisodeWorkflowServiceTests {
     }
 
     @Test
-    void legacyAudioAndVideoPreprocessingResumesAtEpisodeIntelligence() {
+    void legacyAudioAndVideoPreprocessingRequiresTranscriptVerificationFirst() {
         AnimeEpisodeWorkflowRepository workflowRepository =
                 mock(AnimeEpisodeWorkflowRepository.class);
         SourceContentRepository sourceContentRepository =
@@ -126,8 +127,54 @@ class AnimeEpisodeWorkflowServiceTests {
         AnimeEpisodeWorkflowResponse response = service.startPreprocessing(86L);
 
         assertThat(response.status()).isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
-        assertThat(response.stage()).isEqualTo(AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE);
+        assertThat(response.stage()).isEqualTo(
+                AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION
+        );
+        assertThat(response.transcriptVerifiedAt()).isNull();
         assertThat(response.intelligenceCompletedAt()).isNull();
+    }
+
+
+    @Test
+    void readyTranscriptVerificationResumesWaitingWorkflowAtVideoPreprocessing() {
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(95L);
+        sourceContent.setUrl("local-media:///jjk-s03e09.mkv");
+
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setId(12L);
+        workflow.setSourceContent(sourceContent);
+        workflow.setStatus(
+                AnimeEpisodeWorkflowStatus.WAITING_FOR_TRANSCRIPT_VERIFICATION
+        );
+        workflow.setStage(AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION);
+        workflow.setAudioCompletedAt(Instant.now());
+        workflow.setRetryCount(0);
+
+        when(workflowRepository.findBySourceContentId(95L))
+                .thenReturn(Optional.of(workflow));
+        when(workflowRepository.saveAndFlush(any(AnimeEpisodeWorkflow.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        AnimeEpisodeWorkflowService service = new AnimeEpisodeWorkflowService(
+                workflowRepository,
+                sourceContentRepository,
+                properties(),
+                new ObjectMapper()
+        );
+
+        service.recordTranscriptVerificationReady(95L);
+
+        assertThat(workflow.getTranscriptVerifiedAt()).isNotNull();
+        assertThat(workflow.getStage())
+                .isEqualTo(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
+        assertThat(workflow.getStatus())
+                .isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
     }
 
     @Test
@@ -147,6 +194,7 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setStatus(AnimeEpisodeWorkflowStatus.PROCESSING);
         workflow.setStage(AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE);
         workflow.setAudioCompletedAt(Instant.now());
+        workflow.setTranscriptVerifiedAt(Instant.now());
         workflow.setVideoCompletedAt(Instant.now());
         workflow.setRetryCount(2);
         workflow.setWorkerId("anime-episode-workflow-1");
@@ -238,6 +286,7 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setStatus(AnimeEpisodeWorkflowStatus.PAUSED);
         workflow.setStage(AnimeEpisodeWorkflowStage.MEDIA_RENDERING);
         workflow.setAudioCompletedAt(Instant.now());
+        workflow.setTranscriptVerifiedAt(Instant.now());
         workflow.setVideoCompletedAt(Instant.now());
         workflow.setIntelligenceCompletedAt(Instant.now());
         workflow.setPlanningCompletedAt(Instant.now());
