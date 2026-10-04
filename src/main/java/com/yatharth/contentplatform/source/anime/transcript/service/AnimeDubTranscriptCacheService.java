@@ -70,6 +70,80 @@ public class AnimeDubTranscriptCacheService {
         }
     }
 
+    public AnimeDubTranscriptSnapshot importFullEpisode(
+            SourceContent sourceContent,
+            com.yatharth.contentplatform.source.anime.transcript.AnimeDubTranscriptImportRequest request
+    ) {
+        validateSourceContent(sourceContent);
+        if (request == null
+                || request.sourceFingerprint() == null
+                || request.sourceFingerprint().isBlank()
+                || request.transcriptionConfigFingerprint() == null
+                || request.transcriptionConfigFingerprint().isBlank()
+                || request.audioStreamIndex() == null
+                || request.language() == null
+                || request.language().isBlank()
+                || request.engine() == null
+                || request.engine().isBlank()
+                || request.model() == null
+                || request.model().isBlank()
+                || request.text() == null
+                || request.words() == null
+                || request.words().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Complete GPU transcript import metadata and words are required"
+            );
+        }
+        if (request.windowStartTimeSeconds() != null
+                || request.windowEndTimeSeconds() != null) {
+            throw new IllegalArgumentException(
+                    "GPU transcript import must represent a complete episode"
+            );
+        }
+
+        String relativePath = relativePath(sourceContent.getUrl());
+        LocalAnimeMediaClient.Inspection inspection =
+                mediaClient.inspect(relativePath);
+
+        if (!inspection.sourceFingerprint().equals(
+                request.sourceFingerprint()
+        )) {
+            throw new IllegalStateException(
+                    "Imported GPU transcript does not match the authoritative local anime source"
+            );
+        }
+
+        LocalAnimeMediaClient.DubTranscript transcript =
+                new LocalAnimeMediaClient.DubTranscript(
+                        relativePath,
+                        request.sourceFingerprint(),
+                        request.transcriptionConfigFingerprint(),
+                        null,
+                        null,
+                        request.audioStreamIndex(),
+                        request.language(),
+                        request.engine(),
+                        request.model(),
+                        request.text(),
+                        request.words().stream()
+                                .map(word ->
+                                        new LocalAnimeMediaClient.AlignedWord(
+                                                word.wordIndex(),
+                                                word.text(),
+                                                word.startTimeSeconds(),
+                                                word.endTimeSeconds(),
+                                                word.confidence()
+                                        )
+                                )
+                                .toList()
+                );
+
+        return persistenceService.saveFullEpisode(
+                sourceContent.getId(),
+                transcript
+        );
+    }
+
     public AnimeDubTranscriptSnapshot getOrCreateWindow(
             SourceContent sourceContent,
             double startTimeSeconds,
@@ -153,13 +227,17 @@ public class AnimeDubTranscriptCacheService {
             }
 
             AnimeDubTranscriptSnapshot complete = persistenceService
-                    .findCovering(
+                    .findFullEpisode(
+                            sourceContentId,
+                            inspection.sourceFingerprint()
+                    )
+                    .or(() -> persistenceService.findCovering(
                             sourceContentId,
                             inspection.sourceFingerprint(),
                             inspection.transcriptionConfigFingerprint(),
                             0.0,
                             inspection.durationSeconds()
-                    )
+                    ))
                     .orElseThrow(() -> new IllegalStateException(
                             "Anime dub preprocessing finished its chunks but full episode coverage could not be reconstructed"
                     ));
@@ -277,13 +355,16 @@ public class AnimeDubTranscriptCacheService {
             double startTimeSeconds,
             double endTimeSeconds
     ) {
-        var cached = persistenceService.findCovering(
+        var cached = persistenceService.findFullEpisode(
+                sourceContent.getId(),
+                inspection.sourceFingerprint()
+        ).or(() -> persistenceService.findCovering(
                 sourceContent.getId(),
                 inspection.sourceFingerprint(),
                 inspection.transcriptionConfigFingerprint(),
                 startTimeSeconds,
                 endTimeSeconds
-        );
+        ));
 
         if (cached.isPresent()) {
             AnimeDubTranscriptSnapshot snapshot = cached.get();
