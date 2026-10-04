@@ -141,6 +141,7 @@ MUTATING_ACTIONS = {
     "gridshare.worker.benchmark-start",
     "gridshare.worker.bootstrap-start",
     "gridshare.worker.upload-episode",
+    "gridshare.worker.upload-analysis-proxy",
     "gridshare.worker.bootstrap",
 }
 
@@ -926,6 +927,36 @@ def validated_local_episode_path(
     return candidate
 
 
+def validated_analysis_proxy_path(
+    proxy_file_name: str,
+) -> Path:
+    if Path(proxy_file_name).name != proxy_file_name:
+        raise ValueError(
+            "proxyFileName must be a single safe filename"
+        )
+    candidate = (ANALYSIS_PROXY_ROOT / proxy_file_name).resolve()
+    try:
+        candidate.relative_to(ANALYSIS_PROXY_ROOT)
+    except ValueError as exception:
+        raise ValueError(
+            "Analysis proxy path escapes approved root"
+        ) from exception
+    if not candidate.is_file():
+        raise FileNotFoundError(
+            f"Analysis proxy does not exist: {proxy_file_name}"
+        )
+    if candidate.suffix.lower() not in {
+        ".mkv",
+        ".mp4",
+        ".mov",
+        ".webm",
+    }:
+        raise ValueError(
+            "Unsupported analysis proxy media type"
+        )
+    return candidate
+
+
 def gridshare_instance_body(
     instance_id: str,
 ) -> dict[str, Any]:
@@ -1573,6 +1604,88 @@ def execute_gridshare_action(
             },
         }
 
+    if action == "gridshare.worker.upload-analysis-proxy":
+        instance_id = required_instance_id(args)
+        proxy_file_name = required_text(
+            args,
+            "proxyFileName",
+        )
+        local_path = validated_analysis_proxy_path(
+            proxy_file_name
+        )
+        instance_body = wait_for_gridshare_running(
+            instance_id,
+            max_wait_seconds=int(
+                args.get("maxWaitSeconds", 900)
+            ),
+        )
+
+        local_hash = sha256_file(local_path)
+        remote_name = (
+            local_hash[:16]
+            + local_path.suffix.lower()
+        )
+        remote_path = (
+            f"/workspace/local-media/{remote_name}"
+        )
+
+        ssh_args, ssh_target = ssh_base_args(
+            instance_body
+        )
+        scp_args, scp_target = scp_base_args(
+            instance_body
+        )
+
+        run_local_command(
+            [
+                *ssh_args,
+                ssh_target,
+                "mkdir -p /workspace/local-media",
+            ]
+        )
+        upload_result = run_local_command(
+            [
+                *scp_args,
+                str(local_path),
+                f"{scp_target}:{remote_path}",
+            ],
+            timeout_seconds=max(
+                REQUEST_TIMEOUT_SECONDS,
+                3600,
+            ),
+        )
+
+        remote_hash_result = run_local_command(
+            [
+                *ssh_args,
+                ssh_target,
+                "sha256sum " + shlex.quote(remote_path),
+            ]
+        )
+        remote_hash = (
+            remote_hash_result["stdout"]
+            .strip()
+            .split()[0]
+        )
+        if remote_hash != local_hash:
+            raise RuntimeError(
+                "Uploaded analysis proxy SHA-256 mismatch"
+            )
+
+        return {
+            "httpStatus": 200,
+            "body": {
+                "status": "ANALYSIS_PROXY_UPLOADED",
+                "instanceId": instance_id,
+                "proxyFileName": proxy_file_name,
+                "remoteRelativePath": remote_name,
+                "remotePath": remote_path,
+                "sizeBytes": local_path.stat().st_size,
+                "sha256": local_hash,
+                "upload": upload_result,
+            },
+        }
+
     if action == "gridshare.worker.upload-episode":
         instance_id = required_instance_id(args)
         relative_path = required_text(
@@ -1879,13 +1992,27 @@ def execute_gridshare_action(
         authoritative_source_fingerprint = str(
             inspection.get("sourceFingerprint") or ""
         ).strip()
+        authoritative_config_fingerprint = str(
+            inspection.get("transcriptionConfigFingerprint") or ""
+        ).strip()
         if not authoritative_source_fingerprint:
             raise RuntimeError(
                 "Local source inspection omitted sourceFingerprint"
             )
+        if not authoritative_config_fingerprint:
+            raise RuntimeError(
+                "Local source inspection omitted transcriptionConfigFingerprint"
+            )
 
         transcript["sourceFingerprint"] = (
             authoritative_source_fingerprint
+        )
+        # The GPU may transcribe an audio-identical low-resolution proxy whose
+        # container/stream layout differs from the original. Persist the transcript
+        # under the original episode's authoritative transcription config so all
+        # later verification/editorial lookups reuse it.
+        transcript["transcriptionConfigFingerprint"] = (
+            authoritative_config_fingerprint
         )
         transcript["windowStartTimeSeconds"] = None
         transcript["windowEndTimeSeconds"] = None
