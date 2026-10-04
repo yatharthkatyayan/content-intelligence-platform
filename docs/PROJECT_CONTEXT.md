@@ -798,3 +798,33 @@ an older ephemeral instance stored in the shared known-hosts file.
 The control agent now isolates OpenSSH known-hosts state per GridShare instance:
 first connection uses `accept-new`, while later connections to that same
 instance must match the recorded key. Global host-key checking remains enabled.
+
+
+### Mandatory paid-GPU observability and idle-prevention
+
+Accepted on 2026-10-04 after the JJK S02E09 GridShare benchmark attempts.
+
+Paid GPU work must not use an opaque long-running control action as the normal
+path. Use the observable asynchronous lifecycle:
+
+- launch a compliant GPU;
+- start bootstrap with `gridshare.worker.bootstrap-start`;
+- poll `gridshare.worker.bootstrap-status` and verify the process/log is
+  advancing and the CUDA smoke test completes;
+- upload the episode with SHA-256 verification;
+- start preprocessing with `gridshare.worker.benchmark-start`;
+- poll `gridshare.worker.benchmark-status` and verify WhisperX/proxy progress,
+  GPU utilization/VRAM/processes, elapsed time, log activity and artifact growth;
+- fetch and verify durable artifacts before releasing the worker.
+
+A GridShare instance being merely `running` is never considered successful.
+If bootstrap/benchmark fails, or status reports `stallSuspected=true`, stop
+the paid instance promptly before debugging or retrying.
+
+The control agent persists observable job state under its private state root and
+status remains queryable while the long SSH command is running, so the GitHub
+control loop does not become blocked by GPU setup/preprocessing.
+
+For preprocessing, NVENC is optional. CUDA/PyTorch/CTranslate2/WhisperX are the
+required GPU checks; analysis-proxy generation uses `libx264`. Missing NVENC
+must be reported but must not block transcript/proxy preprocessing.
