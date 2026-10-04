@@ -20,6 +20,11 @@ class MediaTaskNotificationTests(unittest.TestCase):
                 "http://content-api:8080/api/v1/notifications/events",
             ),
             patch.object(main, "urlopen", return_value=response) as urlopen_mock,
+            patch.object(
+                main.PLATFORM_NOTIFICATION_EXECUTOR,
+                "submit",
+                side_effect=lambda fn, *args: fn(*args),
+            ),
             patch.object(main.time, "monotonic", side_effect=[10.0, 14.25]),
         ):
             task_id, started_at = main.start_media_task(
@@ -53,6 +58,29 @@ class MediaTaskNotificationTests(unittest.TestCase):
             payload["message"],
         )
 
+    def test_notification_enqueue_is_non_blocking(self):
+        with (
+            patch.object(
+                main,
+                "PLATFORM_NOTIFICATION_URL",
+                "http://content-api:8080/api/v1/notifications/events",
+            ),
+            patch.object(
+                main.PLATFORM_NOTIFICATION_EXECUTOR,
+                "submit",
+            ) as submit_mock,
+            patch.object(main, "urlopen") as urlopen_mock,
+        ):
+            main._notify_platform_task(
+                "task-async",
+                "CREATIVE_RENDER",
+                "STARTED",
+                outputName="short.mp4",
+            )
+
+        submit_mock.assert_called_once()
+        urlopen_mock.assert_not_called()
+
     def test_routine_discovery_tasks_do_not_notify(self):
         with (
             patch.object(
@@ -61,6 +89,10 @@ class MediaTaskNotificationTests(unittest.TestCase):
                 "http://content-api:8080/api/v1/notifications/events",
             ),
             patch.object(main, "urlopen") as urlopen_mock,
+            patch.object(
+                main.PLATFORM_NOTIFICATION_EXECUTOR,
+                "submit",
+            ) as submit_mock,
         ):
             main._notify_platform_task(
                 "inspect-1",
@@ -78,6 +110,7 @@ class MediaTaskNotificationTests(unittest.TestCase):
             )
 
         urlopen_mock.assert_not_called()
+        submit_mock.assert_not_called()
 
     def test_notification_callback_failure_never_fails_media_task(self):
         with (
@@ -91,6 +124,12 @@ class MediaTaskNotificationTests(unittest.TestCase):
                 "urlopen",
                 side_effect=OSError("platform unavailable"),
             ),
+            patch.object(
+                main.PLATFORM_NOTIFICATION_EXECUTOR,
+                "submit",
+                side_effect=lambda fn, *args: fn(*args),
+            ),
+            patch.object(main.time, "sleep"),
         ):
             main._notify_platform_task(
                 "task-1",
