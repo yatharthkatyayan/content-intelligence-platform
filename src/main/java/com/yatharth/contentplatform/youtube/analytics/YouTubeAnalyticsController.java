@@ -2,6 +2,7 @@ package com.yatharth.contentplatform.youtube.analytics;
 
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.LinkedHashMap;
@@ -15,6 +16,24 @@ public class YouTubeAnalyticsController {
 
     private final YouTubeAnalyticsSyncService syncService;
     private final YouTubeAnalyticsRepository analyticsRepository;
+
+    @Value("${youtube.analytics.enabled:true}")
+    private boolean enabled;
+
+    @Value("${youtube.analytics.sync-poll-ms:1800000}")
+    private long syncPollMs;
+
+    @Value("${youtube.analytics.refresh-lookback-days:14}")
+    private int refreshLookbackDays;
+
+    @GetMapping("/status")
+    public Map<String, Object> status() {
+        return Map.of(
+                "enabled", enabled,
+                "syncPollMs", syncPollMs,
+                "refreshLookbackDays", refreshLookbackDays
+        );
+    }
 
     @PostMapping("/sync")
     public YouTubeAnalyticsSyncService.SyncResult sync(
