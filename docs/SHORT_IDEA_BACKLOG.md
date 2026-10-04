@@ -538,7 +538,8 @@ not episode order.
 
 ### Yuji confessed to Sukuna's massacre because he wanted to be guilty
 
-- Status: NEEDS_PREPROCESSING (local S03E09 source confirmed)
+- Status: GPU_PREPROCESSING_IN_PROGRESS
+- Source: JJK S03E09 -> sourceContentId 95.
 - Anime / arc: JJK S03E09, Tokyo No. 1 Colony / Yuji vs Higuruma.
 - Hook / thesis: Higuruma's court gives Yuji a chance to defend himself, but
   Yuji accepts responsibility for the Shibuya massacre committed while Sukuna
@@ -757,3 +758,16 @@ S03E01-S03E12 files became locally available.
 
 Current creative ranking should be re-evaluated after S02E17 and S03E04 become
 searchable rather than automatically selecting the easiest local episode.
+
+
+### S03E09 preprocessing note — 2026-10-05
+
+JJK S03E09 is currently being preprocessed on a validated RTX 3060 12 GB
+GridShare worker at ₹15/hour. The CUDA/WhisperX smoke test passed.
+
+After GPU transcript/proxy artifacts are fetched/imported locally, do **not**
+jump directly to candidate planning or rendering. The new mandatory production
+gate requires full-episode WhisperX transcript verification/correction first:
+review every WhisperX word, preserve WhisperX timing, correct misheard wording,
+resolve ambiguity, persist READY verification, and only then use S03E09 for
+production.
