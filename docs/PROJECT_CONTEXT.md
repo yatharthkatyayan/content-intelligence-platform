@@ -163,22 +163,26 @@ ChatGPT must not stop it automatically. Only request
 Analysis proxies are inspected through local Content Platform review/control
 tooling.
 
-Private finished-Short access is implemented but not yet remotely enabled:
+Private finished-Short access through Cloudflare R2 is operational:
 - completed creative renders queue a persisted rendered Short artifact;
-- Cloudflare R2 private upload + short-lived signed URLs are implemented;
+- finished Shorts upload only to the private R2 bucket;
 - control actions are `media.rendered-access-ensure` and
   `media.rendered-access`;
-- once R2 is enabled, artifact-ready Telegram messages include a
-  `▶️ Watch Short` button backed by a 24-hour private presigned GET URL;
-- media job #28 successfully created a PENDING R2 artifact record while remote
-  storage was disabled;
-- final remote validation is waiting on R2 bucket/API credentials in local
-  .env.
+- artifact-ready Telegram messages include a `▶️ Watch Short` button backed by
+  a 24-hour private presigned GET URL;
+- real upload validation completed with media job #22;
+- the strict R2 guard warns at 8 GB and blocks projected bucket usage above
+  9 GB.
 
-Only finished rendered Shorts are eligible for this bridge. Do not upload raw
-episodes or analysis proxies through it.
+Only finished rendered Shorts are eligible for this bridge. Raw anime episodes
+and analysis proxies must remain local unless the user explicitly changes that
+policy.
 
-See `docs/RENDERED_SHORT_ACCESS.md`.
+The remaining user-side check is presentation-only: after the latest Telegram
+spacing change is deployed, confirm that the phone message is visually clean
+and that the `▶️ Watch Short` button opens the private Short.
+
+See `docs/RENDERED_SHORT_ACCESS.md` and `docs/R2_COST_GUARD.md`.
 
 ## Continuity requirement
 
@@ -297,9 +301,11 @@ See `docs/MEDIA_JOB_NOTIFICATIONS.md`.
 Real-device validation completed on 2026-10-04 using media job #28 and
 notification event #1. The user confirmed Telegram delivery.
 
-Phone messages should remain compact. COMPLETED should look like:
+Phone messages should remain compact, with one blank line between meaningful
+sections. COMPLETED should look like:
 
     ✅ Short generated
+
     #<jobId> • <duration>s
 
 The job ID is the handoff key for ChatGPT to inspect details when the user
@@ -308,24 +314,25 @@ returns from a phone notification.
 
 ## Current rendered-Short access milestone
 
-Phone notifications are DONE and real-device validated.
+Phone notifications and the private rendered-Short R2 bridge are implemented.
 
-Completion messages are intentionally compact:
+Media-job completion messages remain compact, but meaningful sections are
+separated by one blank line:
 
     ✅ Short generated
+
     #<jobId> • <duration>s
 
-Rendered-Short private access is IN_PROGRESS. The implementation is deployed
-and the local persistent queue/API path is validated. The next step is only
-Cloudflare R2 setup and a real signed-MP4 retrieval test.
+Server-side R2 validation is DONE:
+- media job #22 uploaded successfully;
+- artifact status became AVAILABLE;
+- the object remained private;
+- a 24-hour presigned GET URL was generated;
+- the artifact-ready notification included `▶️ Watch Short`;
+- the strict 8 GB warning / 9 GB hard-stop guard executed before upload.
 
-After R2 is configured:
-1. enable RENDERED_SHORT_ACCESS_ENABLED;
-2. ensure/upload completed media job #28;
-3. obtain its expiring review URL;
-4. have ChatGPT retrieve and inspect the MP4;
-5. record the real validation and mark the feature DONE.
-
+The only remaining validation is the updated phone presentation after the
+Telegram spacing change is deployed.
 
 ## Platform-wide phone notification rule
 
@@ -345,6 +352,10 @@ Current behavior:
 
 The notification architecture is one generalized PostgreSQL outbox
 (`platform_notification_events`) with independent delivery retry.
+
+Telegram presentation now uses one blank line between meaningful sections
+(title/status, detail/error, and elapsed time when present). Do not send empty
+messages merely to create spacing.
 
 Real deployment/runtime validation completed on 2026-10-04:
 - deployed SHA `b3f56a23fdc04884fde78e6c7cce23e83b7a5e8d`;
