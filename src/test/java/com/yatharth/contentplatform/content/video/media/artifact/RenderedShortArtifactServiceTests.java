@@ -14,6 +14,7 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -129,6 +130,7 @@ class RenderedShortArtifactServiceTests {
         assertThat(artifact.getArtifactFingerprint())
                 .isEqualTo("abc123");
         assertThat(artifact.getUploadedAt()).isNotNull();
+        assertThat(artifact.getRemoteDeletedAt()).isNull();
         assertThat(artifact.getLastError()).isNull();
 
         var notificationCaptor =
@@ -241,6 +243,7 @@ class RenderedShortArtifactServiceTests {
         );
         artifact.setSizeBytes(1234L);
         artifact.setArtifactFingerprint("abc123");
+        artifact.setUploadedAt(Instant.now());
 
         when(mediaJobRepository.findById(28L))
                 .thenReturn(Optional.of(job));
@@ -273,6 +276,183 @@ class RenderedShortArtifactServiceTests {
         assertThat(response.reviewUrlExpiresAt()).isNotNull();
     }
 
+    @Test
+    void cleanupDeletesExpiredRemoteCopyOnlyAfterLocalFileIsVerified()
+            throws Exception {
+        Path videoRoot = Files.createDirectories(
+                tempDir.resolve("videos")
+        );
+        Files.write(
+                videoRoot.resolve("short.mp4"),
+                new byte[]{1, 2, 3, 4}
+        );
+
+        RenderedShortArtifactRepository artifactRepository =
+                mock(RenderedShortArtifactRepository.class);
+        MediaProcessingJobRepository mediaJobRepository =
+                mock(MediaProcessingJobRepository.class);
+        RenderedShortStorage storage = mockStorage();
+
+        MediaProcessingJob job = completedJob();
+        job.setOutputFilePath("generated/videos/short.mp4");
+
+        RenderedShortArtifact artifact = availableArtifact();
+        artifact.setUploadedAt(Instant.now().minus(Duration.ofHours(80)));
+
+        when(artifactRepository.findNextForCleanup(any(Instant.class)))
+                .thenReturn(Optional.of(artifact));
+        when(mediaJobRepository.findById(28L))
+                .thenReturn(Optional.of(job));
+
+        RenderedShortArtifactService service =
+                new RenderedShortArtifactService(
+                        artifactRepository,
+                        mediaJobRepository,
+                        properties(true),
+                        List.of(storage),
+                        mock(MediaJobNotificationOutboxService.class)
+                );
+
+        service.cleanupNext();
+
+        verify(storage).delete(
+                "content-platform-shorts",
+                "rendered-shorts/media-job-28/short.mp4"
+        );
+        assertThat(artifact.getStatus())
+                .isEqualTo(RenderedShortArtifactStatus.LOCAL_ONLY);
+        assertThat(artifact.getRemoteDeletedAt()).isNotNull();
+        assertThat(artifact.getLastError()).isNull();
+    }
+
+    @Test
+    void cleanupRetainsRemoteCopyWhenAuthoritativeLocalFileIsMissing() {
+        RenderedShortArtifactRepository artifactRepository =
+                mock(RenderedShortArtifactRepository.class);
+        MediaProcessingJobRepository mediaJobRepository =
+                mock(MediaProcessingJobRepository.class);
+        RenderedShortStorage storage = mockStorage();
+        MediaJobNotificationOutboxService notifications =
+                mock(MediaJobNotificationOutboxService.class);
+
+        MediaProcessingJob job = completedJob();
+        job.setOutputFilePath("generated/videos/missing.mp4");
+
+        RenderedShortArtifact artifact = availableArtifact();
+        artifact.setUploadedAt(Instant.now().minus(Duration.ofHours(80)));
+
+        when(artifactRepository.findNextForCleanup(any(Instant.class)))
+                .thenReturn(Optional.of(artifact));
+        when(mediaJobRepository.findById(28L))
+                .thenReturn(Optional.of(job));
+
+        RenderedShortArtifactService service =
+                new RenderedShortArtifactService(
+                        artifactRepository,
+                        mediaJobRepository,
+                        properties(true),
+                        List.of(storage),
+                        notifications
+                );
+
+        service.cleanupNext();
+
+        verify(storage, never()).delete(anyString(), anyString());
+        assertThat(artifact.getStatus())
+                .isEqualTo(RenderedShortArtifactStatus.AVAILABLE);
+        assertThat(artifact.getLastError())
+                .contains("was not found");
+
+        var captor = org.mockito.ArgumentCaptor.forClass(
+                PlatformNotificationRequest.class
+        );
+        verify(notifications).recordPlatformEvent(captor.capture());
+        assertThat(captor.getValue().notificationKind())
+                .isEqualTo(PlatformNotificationKind.ACTION_REQUIRED);
+        assertThat(captor.getValue().title())
+                .isEqualTo("⚠️ R2 cleanup blocked");
+    }
+
+    @Test
+    void localOnlyArtifactCanBeRequeuedFromAuthoritativeLocalFile()
+            throws Exception {
+        Path videoRoot = Files.createDirectories(
+                tempDir.resolve("videos")
+        );
+        Files.write(
+                videoRoot.resolve("short.mp4"),
+                new byte[]{1, 2, 3, 4}
+        );
+
+        RenderedShortArtifactRepository artifactRepository =
+                mock(RenderedShortArtifactRepository.class);
+        MediaProcessingJobRepository mediaJobRepository =
+                mock(MediaProcessingJobRepository.class);
+        RenderedShortStorage storage = mockStorage();
+
+        MediaProcessingJob job = completedJob();
+        job.setOutputFilePath("generated/videos/short.mp4");
+
+        RenderedShortArtifact artifact = availableArtifact();
+        artifact.setStatus(RenderedShortArtifactStatus.LOCAL_ONLY);
+        artifact.setRemoteDeletedAt(Instant.now());
+
+        when(mediaJobRepository.findById(28L))
+                .thenReturn(Optional.of(job));
+        when(artifactRepository.findByMediaJobId(28L))
+                .thenReturn(Optional.of(artifact));
+
+        RenderedShortArtifactService service =
+                new RenderedShortArtifactService(
+                        artifactRepository,
+                        mediaJobRepository,
+                        properties(true),
+                        List.of(storage),
+                        mock(MediaJobNotificationOutboxService.class)
+                );
+
+        RenderedShortAccessResponse response = service.ensureAccess(28L);
+
+        assertThat(response.status())
+                .isEqualTo(RenderedShortArtifactStatus.PENDING);
+        assertThat(artifact.getStatus())
+                .isEqualTo(RenderedShortArtifactStatus.PENDING);
+        assertThat(artifact.getAttemptCount()).isZero();
+        assertThat(artifact.getUploadedAt()).isNull();
+        assertThat(response.reviewUrl()).isNull();
+    }
+
+    @Test
+    void configurationCanNeverKeepR2CopyBeyondSeventyTwoHours() {
+        assertThat(
+                RenderedShortArtifactService.boundedRetentionHours(48L)
+        ).isEqualTo(48L);
+
+        assertThat(
+                RenderedShortArtifactService.boundedRetentionHours(72L)
+        ).isEqualTo(72L);
+
+        assertThat(
+                RenderedShortArtifactService.boundedRetentionHours(168L)
+        ).isEqualTo(72L);
+    }
+
+    private RenderedShortArtifact availableArtifact() {
+        RenderedShortArtifact artifact = new RenderedShortArtifact();
+        artifact.setId(7L);
+        artifact.setMediaJobId(28L);
+        artifact.setProvider("r2");
+        artifact.setStatus(RenderedShortArtifactStatus.AVAILABLE);
+        artifact.setBucket("content-platform-shorts");
+        artifact.setObjectKey(
+                "rendered-shorts/media-job-28/short.mp4"
+        );
+        artifact.setSizeBytes(1234L);
+        artifact.setArtifactFingerprint("abc123");
+        artifact.setAttemptCount(0);
+        return artifact;
+    }
+
     private MediaProcessingJob completedJob() {
         MediaProcessingJob job = new MediaProcessingJob();
         job.setId(28L);
@@ -299,6 +479,8 @@ class RenderedShortArtifactServiceTests {
                 5,
                 30,
                 15,
+                900000,
+                72,
                 "account",
                 "content-platform-shorts",
                 "access",
