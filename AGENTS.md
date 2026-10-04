@@ -169,8 +169,12 @@ Required architecture:
 - the control agent emits to the Spring outbox on dedicated notification
   threads and processes explicit notification control issues on a separate
   side-channel loop;
-- Spring delivers the durable outbox using a dedicated multi-thread notification
-  scheduler, separate from media/anime/analytics scheduled processing;
+- Spring uses a lightweight dedicated notification poll scheduler plus a
+  separate multi-thread notification delivery executor; each delivery worker
+  claims one outbox row with SKIP LOCKED;
+- the Spring API/control plane must be able to start independently of the media
+  worker so media-worker unavailability cannot suppress notification/control
+  availability;
 - slow/failing Telegram delivery must not block unrelated notifications;
 - notification failure must never fail the underlying media/GPU/business task.
 
