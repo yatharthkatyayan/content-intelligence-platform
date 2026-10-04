@@ -4,5 +4,6 @@ public enum RenderedShortArtifactStatus {
     PENDING,
     RETRY,
     AVAILABLE,
+    LOCAL_ONLY,
     FAILED
 }
