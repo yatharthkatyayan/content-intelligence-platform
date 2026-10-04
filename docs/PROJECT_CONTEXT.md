@@ -802,6 +802,26 @@ first connection uses `accept-new`, while later connections to that same
 instance must match the recorded key. Global host-key checking remains enabled.
 
 
+### Platform-wide notification isolation
+
+Accepted on 2026-10-05.
+
+The requirement is broader than GPU events: **all user-facing platform
+notifications must remain deliverable while unrelated workers/processes are
+busy**.
+
+Implementation:
+- media-worker TASK callbacks use dedicated notification threads;
+- control-agent generated notifications use dedicated notification threads;
+- explicit `notification.send` and notification-test control issues use a
+  separate control-agent side-channel loop;
+- Spring notification outbox dispatch uses a dedicated multi-thread scheduler
+  with concurrent SKIP-LOCKED claims.
+
+The local media worker, anime workflow processor, GridShare operations, YouTube
+analytics scheduler, or another long-running process must not serialize or block
+notification delivery.
+
 ### Mandatory GPU audio auto-stop and notification isolation
 
 Accepted on 2026-10-05.
