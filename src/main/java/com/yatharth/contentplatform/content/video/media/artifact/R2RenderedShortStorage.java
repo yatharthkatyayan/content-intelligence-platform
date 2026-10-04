@@ -67,8 +67,8 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
             );
         }
 
-        long warningBytes = warningBytes();
-        long hardLimitBytes = hardLimitBytes();
+        long warningBytes = boundedWarningBytes(properties.r2WarningBytes());
+        long hardLimitBytes = boundedHardLimitBytes(properties.r2HardLimitBytes());
 
         long currentUsageBytes;
         long existingObjectBytes;
@@ -159,16 +159,14 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
                 + Math.max(0L, incomingBytes);
     }
 
-    private long warningBytes() {
-        long configured = properties.r2WarningBytes();
+    static long boundedWarningBytes(long configured) {
         if (configured <= 0L) {
             return DEFAULT_WARNING_BYTES;
         }
         return Math.min(configured, ABSOLUTE_HARD_LIMIT_BYTES - 1L);
     }
 
-    private long hardLimitBytes() {
-        long configured = properties.r2HardLimitBytes();
+    static long boundedHardLimitBytes(long configured) {
         if (configured <= 0L) {
             return ABSOLUTE_HARD_LIMIT_BYTES;
         }
