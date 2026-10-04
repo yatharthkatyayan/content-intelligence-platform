@@ -152,6 +152,28 @@ Do not optimize only for raw views. Engaged views, retention shape, average view
 duration, average percentage viewed, subscriber conversion and meaningful
 engagement quality are primary signals.
 
+## Mandatory proxy-first preprocessing order
+
+GPU preprocessing must operate on a locally generated analysis proxy rather
+than uploading the full-resolution episode.
+
+The proxy is a transfer/analysis artifact only:
+- video is downscaled/compressed locally;
+- the selected English-dub audio is copied bit-for-bit;
+- WhisperX runs against that audio-identical proxy;
+- the imported transcript is associated with the authoritative original
+  episode identity/configuration;
+- the original episode remains the only final-render/source-detail authority.
+
+This keeps cloud transfer small and reserves paid GPU time for heavy
+transcription work rather than moving/decoding unnecessary 1080p video.
+
+The required episode order is now:
+
+`local source -> local audio-preserving analysis proxy -> GPU WhisperX -> durable
+artifact import -> full-episode word verification -> episode/editorial
+intelligence -> candidate planning -> rendering from original source`.
+
 ## Mandatory whole-episode dub transcript verification gate
 
 Every anime episode used for production must have a READY **full-episode**
