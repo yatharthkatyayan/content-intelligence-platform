@@ -76,6 +76,23 @@ class TelegramMediaJobNotificationSenderTests {
     }
 
     @Test
+    void observableGpuStartUsesFriendlyName() {
+        TelegramMediaJobNotificationSender sender =
+                new TelegramMediaJobNotificationSender(
+                        properties(),
+                        new ObjectMapper()
+                );
+
+        MediaJobNotificationEvent event = new MediaJobNotificationEvent();
+        event.setNotificationKind(PlatformNotificationKind.TASK);
+        event.setTaskType("gridshare.worker.benchmark-start");
+        event.setTaskStatus("STARTED");
+
+        assertThat(sender.formatMessage(event))
+                .isEqualTo("⚙️ GPU preprocessing");
+    }
+
+    @Test
     void approvalRequestUsesCompactAttentionFormat() {
         TelegramMediaJobNotificationSender sender =
                 new TelegramMediaJobNotificationSender(
