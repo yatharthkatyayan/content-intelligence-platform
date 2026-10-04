@@ -44,7 +44,7 @@ jobs:
       - name: Run YouTube feedback tests
         run: |
           chmod +x mvnw
-          ./mvnw             -Dtest=YouTubeOAuthServiceScopesTests,YouTubeVideoMetricsTests,YouTubeAnalyticsSyncServiceTests,YouTubeReadOnlyPublicationGuardTests,PlatformCapabilitiesDocumentationTests             test
+          ./mvnw             -Dtest=YouTubeOAuthServiceScopesTests,YouTubeVideoMetricsTests,YouTubeAnalyticsSyncServiceTests,YouTubeReachReportingServiceTests,YouTubeReadOnlyPublicationGuardTests,PlatformCapabilitiesDocumentationTests             test
 
       - name: Validate control-agent mappings
         run: |
