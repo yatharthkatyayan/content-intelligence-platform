@@ -180,6 +180,14 @@ Required architecture:
 
 The durable Spring outbox remains the central delivery authority.
 
+The phone notification policy must also remain low-noise. Episode
+preprocessing uses episode-level milestones rather than internal media calls:
+QUEUED, first actual STARTED, CAPTION_CORRECTION waiting, terminal
+COMPLETED/READY, and terminal FAILED. Do not emit phone notifications for
+WhisperX transcript windows, cache checks, subtitle extraction, full-episode
+WhisperX callback internals, visual/shot inspection, or review-artifact sampling.
+
+
 ## Mandatory GPU audio auto-finalization
 
 Paid GPU audio preprocessing must be self-cleaning.
@@ -228,6 +236,19 @@ Required order:
 Do not lossy-reencode the dubbed audio for the WhisperX proxy path. If the
 selected audio cannot be copied safely into the proxy container, fail closed and
 fix the proxy/container path rather than silently degrading transcription input.
+
+## Mandatory anime episode preprocessing order
+
+For anime episode preprocessing, preserve this exact persisted order:
+
+`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
+EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+
+Caption correction is ChatGPT-owned. It uses the existing full-episode
+transcript-verification artifact and WhisperX timing, but it must happen only
+after audio and video preprocessing are complete.
+
+Do not reintroduce the older audio -> transcript verification -> video order.
 
 ## Mandatory whole-episode transcript verification
 
