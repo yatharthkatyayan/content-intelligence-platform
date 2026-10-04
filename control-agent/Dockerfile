@@ -14,6 +14,7 @@ COPY test_app.py /app/test_app.py
 RUN mkdir -p \
     /app/state \
     /app/cloud-artifacts \
+    /app/analysis-proxy \
     /app/ssh
 
 CMD ["python", "-u", "/app/app.py"]
