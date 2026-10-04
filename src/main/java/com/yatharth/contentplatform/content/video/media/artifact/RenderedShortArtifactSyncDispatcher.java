@@ -16,4 +16,11 @@ public class RenderedShortArtifactSyncDispatcher {
     public void syncNext() {
         artifactService.syncNext();
     }
+
+    @Scheduled(
+            fixedDelayString = "$" + "{content.media.rendered-access.cleanup-poll-ms:900000}"
+    )
+    public void cleanupNext() {
+        artifactService.cleanupNext();
+    }
 }
