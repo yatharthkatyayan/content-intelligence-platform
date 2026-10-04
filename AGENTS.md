@@ -147,6 +147,29 @@ Do not leave materially considered ideas only in chat history.
 Repository validation requires the startup/continuity/creative-workflow docs to
 reference this backlog.
 
+## Mandatory whole-episode transcript verification
+
+For English-dub anime production, WhisperX word timings are authoritative and
+embedded subtitle/closed-caption wording is non-authoritative supporting
+evidence only.
+
+Before normal editorial planning or rendering from an episode:
+- fetch the complete full-episode WhisperX verification context;
+- self-assess every WhisperX word across the episode;
+- correct misunderstood names, terms and dialogue wording while preserving
+  WhisperX timing anchors;
+- persist complete contiguous verification coverage;
+- resolve or explicitly leave uncertain wording AMBIGUOUS;
+- require a READY verification with zero unresolved ambiguous spans.
+
+Clip-only cleanup is forbidden as the production baseline. The verified
+whole-episode transcript is reusable preprocessing state and must be reused by
+all future Shorts from that episode.
+
+Use the control actions documented in `docs/PLATFORM_CAPABILITIES.md`.
+Do not begin normal anime rendering when the full-episode verification is
+missing or not READY.
+
 ## Anime Short workflow
 
 Do not jump directly from a candidate/episode to a render.
