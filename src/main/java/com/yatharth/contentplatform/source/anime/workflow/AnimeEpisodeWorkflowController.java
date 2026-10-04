@@ -3,6 +3,7 @@ package com.yatharth.contentplatform.source.anime.workflow;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobService;
 import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceHandoffService;
 import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceResult;
+import com.yatharth.contentplatform.source.anime.transcript.verification.AnimeDubTranscriptVerificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,6 +22,7 @@ public class AnimeEpisodeWorkflowController {
     private final AnimeEpisodeWorkflowService workflowService;
     private final MediaProcessingJobService mediaProcessingJobService;
     private final AnimeEpisodeIntelligenceHandoffService intelligenceHandoffService;
+    private final AnimeDubTranscriptVerificationService transcriptVerificationService;
 
     /**
      * Stage 1: audio preprocessing + video preprocessing + Episode Intelligence.
@@ -73,6 +75,8 @@ public class AnimeEpisodeWorkflowController {
     public AnimeEpisodeWorkflowResponse startCreative(
             @PathVariable Long sourceContentId
     ) {
+        transcriptVerificationService.getReady(sourceContentId);
+
         // Explicit creative start always enters a fast reconciliation pass first.
         // Healthy jobs are reused; errored jobs are freshly replanned before they
         // are allowed back into the render queue.
