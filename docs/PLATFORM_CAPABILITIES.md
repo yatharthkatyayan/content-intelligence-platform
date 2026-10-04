@@ -1,6 +1,6 @@
 # Platform Capabilities and Control Index
 
-Updated: 2026-10-04
+Updated: 2026-10-05
 
 This is the canonical operational capability index for the Content Platform.
 
@@ -114,6 +114,14 @@ These are the preferred whole-episode/editorial review tools. They avoid
 arbitrary filesystem access and preserve source timestamp mapping.
 
 ### Anime episode workflow
+
+Persisted preprocessing order:
+`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
+EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+
+`CAPTION_CORRECTION` is the user-facing workflow stage. The existing
+`episode.transcript-verification-*` actions are the correctness/storage APIs
+used by ChatGPT to complete that stage.
 
 - `episode.ingest`
 - `episode.preprocess`
@@ -235,6 +243,13 @@ delivery without duplicate claims.
 Therefore media rendering, WhisperX, local preprocessing, GPU work, analytics
 sync, and other long jobs must not be used as a reason for delaying a
 user-facing notification.
+
+Routine internal media calls are intentionally silent on phone when the
+persisted episode workflow already owns the meaningful lifecycle. This includes
+WhisperX windows/cache checks/full-episode callbacks, subtitle extraction,
+visual/shot review and review-artifact sampling. Logs/observability remain
+available.
+
 
 ### YouTube analytics / feedback loop
 
@@ -423,8 +438,8 @@ Current supported notification use includes:
 - media job lifecycle;
 - media-worker task STARTED/COMPLETED/FAILED;
 - GridShare/GPU task STARTED/COMPLETED/FAILED;
-- episode preprocessing stage STARTED/COMPLETED, transcript/intelligence
-  WAITING, READY, retry/recovery and permanent failure;
+- episode preprocessing milestone notifications: QUEUED, first STARTED,
+  CAPTION_CORRECTION waiting, terminal COMPLETED/READY, and terminal FAILED;
 - rendered Short ready/watch links;
 - ChatGPT information/approval/action requests;
 - R2 storage/operation safety warnings and blocks.
