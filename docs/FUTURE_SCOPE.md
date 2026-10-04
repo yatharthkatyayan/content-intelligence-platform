@@ -379,3 +379,30 @@ Whenever a new future idea is accepted:
    current-state document and mark the backlog item DONE.
 
 Do not leave accepted future scope only in chat history.
+
+
+## Observable asynchronous GPU episode upload
+
+Status: PLANNED
+
+Discovered during the 2026-10-05 JJK S03E09 GPU run.
+
+Current `gridshare.worker.upload-episode` performs SCP + remote SHA verification
+synchronously inside the single control-agent issue loop. While that transfer is
+active, later GitHub control issues—including a manually queued
+`notification.send` or read-only status request—wait behind it.
+
+This does not block the built-in START notification emitted inside the upload
+action itself, but it reduces observability and makes independent control
+requests appear stuck.
+
+Future improvement:
+- add `gridshare.worker.upload-start`;
+- add `gridshare.worker.upload-status`;
+- persist upload PID/state/log/progress similarly to bootstrap/benchmark;
+- keep SHA-256 verification before declaring the upload complete;
+- allow the main control loop to continue serving status/notification issues
+  during a large transfer.
+
+Do not interrupt the currently active paid GPU run merely to deploy this
+improvement.
