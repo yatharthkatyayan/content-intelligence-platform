@@ -112,6 +112,21 @@ fact in several places:
 Use this file as the policy/index, not as a dumping ground for every transient
 status update.
 
+## JJK Season 2 local inventory — 2026-10-05
+
+`local-media.search` confirmed all 23 Jujutsu Kaisen Season 2 English-dub
+episodes, S02E01 through S02E23, are present in the mounted local anime library.
+
+The user approved queueing the remaining Season 2 episodes for local
+preprocessing. Reuse idempotent ingest by relative path and existing
+source/workflow records rather than creating duplicates.
+
+Future scheduler requirement: background episode preprocessing should consume
+idle capacity, but an explicit Short render must preempt/yield background
+preprocessing at a safe checkpoint. After the render finishes, preprocessing
+resumes from persisted state. Do not restart completed expensive stages and do
+not classify a priority yield as failure.
+
 ## Current local anime source discovery
 
 The local anime library is provided to Docker through:
