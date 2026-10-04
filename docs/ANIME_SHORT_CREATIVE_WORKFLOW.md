@@ -64,6 +64,34 @@ assumptions.
 Do not propose reimplementing functionality that already exists and is
 validated.
 
+## Mandatory performance-feedback gate before idea selection
+
+If the channel has published Shorts, review current YouTube performance before
+locking the next serious idea.
+
+Minimum review:
+- confirm `youtube.analytics.status` is enabled;
+- refresh recent metrics when needed with `youtube.analytics.sync`;
+- inspect `youtube.analytics.channel` and `youtube.analytics.videos`;
+- inspect retention/traffic sources for the strongest and weakest comparable
+  Shorts;
+- distinguish near-real-time public statistics from delayed deep Analytics
+  rows, especially for newly published Shorts;
+- use the evidence to form creative hypotheses, but do not overfit a tiny
+  sample.
+
+Translate performance into editorial decisions such as:
+- hook structure and first-15-second pacing;
+- how quickly the first receipt/payoff arrives;
+- idea specificity versus generic recap/setup;
+- narration density and source-audio balance;
+- runtime earned by the story;
+- comment prompt and subscriber-conversion opportunities.
+
+Do not optimize only for raw views. Engaged views, average view duration,
+average percentage viewed, retention shape, subscriber conversion and
+engagement quality are primary signals.
+
 ## Step 2 — Find the strongest idea first
 
 Do not start from "what can we make from this one candidate?" Start from "what
