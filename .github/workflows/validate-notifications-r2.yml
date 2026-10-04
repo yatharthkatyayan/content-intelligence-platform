@@ -1,0 +1,42 @@
+name: Validate notifications and R2
+
+on:
+  push:
+    branches:
+      - feature/engagement-bait-cross-episode-render
+    paths:
+      - ".github/workflows/validate-notifications-r2.yml"
+      - "pom.xml"
+      - "src/main/resources/application.properties"
+      - "src/main/java/com/yatharth/contentplatform/content/video/media/notification/**"
+      - "src/main/java/com/yatharth/contentplatform/content/video/media/artifact/**"
+      - "src/test/java/com/yatharth/contentplatform/content/video/media/notification/**"
+      - "src/test/java/com/yatharth/contentplatform/content/video/media/artifact/**"
+      - "src/test/java/com/yatharth/contentplatform/content/video/media/MediaProcessingJobNotificationWiringTests.java"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Run focused notification and R2 tests
+        run: |
+          chmod +x mvnw
+          ./mvnw \
+            -Dtest=TelegramMediaJobNotificationSenderTests,R2RenderedShortStorageTests,RenderedShortArtifactServiceTests,MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaProcessingJobNotificationWiringTests \
+            test
