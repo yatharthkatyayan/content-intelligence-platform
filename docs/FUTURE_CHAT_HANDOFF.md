@@ -226,3 +226,23 @@ queued results and persist the updated workflow/GPU states.
 Last confirmed pre-block states:
 - source 93 / workflow 8: PROCESSING / AUDIO_PREPROCESSING;
 - source 94 / workflow 9: QUEUED / AUDIO_PREPROCESSING.
+
+
+## Verified action-item state — 2026-10-05
+
+Full-episode transcript verification is now implemented as a real preprocessing
+stage and passed CI in workflow run 37235450604.
+
+The current running environment has not yet been redeployed with the newest
+notification/proxy-first/transcript-stage changes because legacy GPU upload
+issue #468 is still blocking the single control-agent loop.
+
+Queued behind #468:
+- #470: fresh S02E17/source 93 status;
+- #471: fresh S03E04/source 94 status;
+- #472: fresh GPU status;
+- #473: stop the legacy full-episode GPU instance before any benchmark starts.
+
+Once #468 releases the agent, read those results, stop the old GPU path, deploy
+the branch, then restart preprocessing using local audio-copy proxy -> GPU
+WhisperX -> full-episode verification.
