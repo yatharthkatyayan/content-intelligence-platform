@@ -239,7 +239,8 @@ public class TelegramMediaJobNotificationSender
         return switch (taskType.trim().toUpperCase()) {
             case "ANIME_ANALYSIS_PROXY" -> "Analysis proxy";
             case "ANIME_AUDIO_PREPROCESSING" -> "Episode audio preprocessing";
-            case "ANIME_TRANSCRIPT_VERIFICATION" -> "Transcript verification";
+            case "ANIME_TRANSCRIPT_VERIFICATION",
+                 "ANIME_CAPTION_CORRECTION" -> "Caption correction";
             case "ANIME_VIDEO_PREPROCESSING" -> "Episode video preprocessing";
             case "ANIME_EPISODE_INTELLIGENCE" -> "Episode intelligence";
             case "ANIME_EPISODE_PREPROCESSING" -> "Episode preprocessing";
