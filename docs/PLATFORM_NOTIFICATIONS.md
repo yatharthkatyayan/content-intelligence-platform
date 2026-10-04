@@ -26,6 +26,7 @@ Persisted MediaProcessingJob transitions continue to notify:
 Example:
 
     ✅ Short generated
+
     #501 • 82s
 
 ### Media-worker task lifecycle
@@ -58,7 +59,9 @@ COMPLETED/FAILED messages include elapsed wall-clock time.
 Example:
 
     ✅ Analysis proxy complete
+
     episode.mkv
+
     ⏱ 2m 14s
 
 Progress ticks inside one request remain in logs and are not sent to Telegram.
@@ -105,12 +108,27 @@ see or approve something.
 Examples:
 
     🟠 Approval needed
+
     Review the Geto/Gojo Short idea
 
     🔔 Action needed
+
     R2 credentials need updating
 
 The Telegram token/chat ID never need to be given back to ChatGPT.
+
+## Telegram presentation spacing
+
+Meaningful sections inside one Telegram notification are separated by one blank
+line so the message does not read as a dense cluster.
+
+Use the spacing between:
+- title/status;
+- detail, identifier or short error text;
+- elapsed time.
+
+Do not send separate empty Telegram messages merely to create visual spacing.
+The spacing belongs inside the existing notification payload.
 
 ## Persistent outbox
 
