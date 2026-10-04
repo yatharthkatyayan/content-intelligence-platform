@@ -49,6 +49,33 @@ public class AnimeDubTranscriptController {
         );
     }
 
+    @PostMapping("/{sourceContentId}/dub-transcript/import")
+    public AnimeDubTranscriptCacheResponse importFullEpisodeDubTranscript(
+            @PathVariable Long sourceContentId,
+            @RequestBody AnimeDubTranscriptImportRequest request
+    ) {
+        SourceContent sourceContent = findSourceContent(sourceContentId);
+
+        AnimeDubTranscriptSnapshot snapshot =
+                cacheService.importFullEpisode(
+                        sourceContent,
+                        request
+                );
+
+        return new AnimeDubTranscriptCacheResponse(
+                snapshot.sourceContentId(),
+                snapshot.sourceFingerprint(),
+                snapshot.configFingerprint(),
+                snapshot.windowStartTimeSeconds(),
+                snapshot.windowEndTimeSeconds(),
+                snapshot.audioStreamIndex(),
+                snapshot.language(),
+                snapshot.engine(),
+                snapshot.modelName(),
+                snapshot.words().size()
+        );
+    }
+
     @PostMapping("/{sourceContentId}/dub-transcript/preprocess")
     public AnimeDubTranscriptPreprocessResponse preprocessDubTranscript(
             @PathVariable Long sourceContentId,
