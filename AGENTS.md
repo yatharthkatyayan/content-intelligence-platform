@@ -90,13 +90,23 @@ and existing platform functionality.
 
 ## Future-scope rule
 
-All accepted future ideas must be written to `docs/FUTURE_SCOPE.md` during the
-same work session.
+`docs/FUTURE_SCOPE.md` is a mandatory project ledger, not an optional backlog.
 
-New chats/agents must read that file before planning substantial work so future
-intent is preserved alongside current-state context.
+At the start of every substantial Content Platform chat, read it before
+planning work.
 
-Do not leave accepted future scope only in chat history.
+At the end of every meaningful work session, explicitly review whether:
+- a new future idea was accepted;
+- an existing future item changed priority/status;
+- active work completed or superseded a future item;
+- a current decision implies deferred follow-up work.
+
+If any answer is yes, update `docs/FUTURE_SCOPE.md` in the same session before
+declaring the task complete.
+
+All accepted future ideas must be written there (or in a linked focused
+document) during the same work session. Do not leave future scope only in chat
+history.
 
 ## Mandatory project continuity
 
