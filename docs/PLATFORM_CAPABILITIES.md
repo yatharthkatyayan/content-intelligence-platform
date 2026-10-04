@@ -1,0 +1,299 @@
+# Platform Capabilities and Control Index
+
+Updated: 2026-10-04
+
+This is the canonical operational capability index for the Content Platform.
+
+Future ChatGPT sessions must read this file during startup before asking the
+user to perform a manual operation. If the platform can already do something,
+reuse the existing capability instead of asking the user to repeat work.
+
+## Maintenance rule
+
+This file is part of the implementation contract.
+
+Whenever a meaningful capability is added, removed, renamed, discovered or
+materially changed, update this file in the same repository change. This
+includes:
+
+- control-agent actions;
+- media-worker endpoints;
+- important Spring/admin/review endpoints;
+- deployment/rebuild controls;
+- local/remote artifact access;
+- GPU lifecycle controls;
+- notification controls;
+- publication controls;
+- any other operational tool future chats are expected to reuse.
+
+Do not leave a new operational capability documented only in chat history or
+only in source code.
+
+## Repository and deployment control
+
+Repository source of truth:
+
+    yatharthkatyayan/content-intelligence-platform
+
+Active working branch:
+
+    feature/engagement-bait-cross-episode-render
+
+Normal code changes are made directly in GitHub.
+
+Local deployment uses the manually started Windows update listener. Future
+sessions do not need the user to git pull, rebuild or redeploy manually while
+the listener is running.
+
+Preferred control sequence:
+
+- `control-agent.listener-status`
+  - verify the listener heartbeat before requesting deployment;
+  - returns `LISTENING` or `STOPPED` and heartbeat metadata.
+- `control-agent.update`
+  - requests the host updater to fetch the active branch and deploy it;
+  - the updater uses its isolated deployment clone;
+  - runs control-agent tests;
+  - runs focused Spring tests;
+  - builds Spring API, media worker and control-agent images;
+  - deploys the stack;
+  - health-checks it and preserves rollback images.
+- `control-agent.update-status`
+  - returns deployed SHA, pending request and updater log tail.
+- `control-agent.listener-stop`
+  - stops the listener only when the user explicitly asks.
+
+If `listener-status` reports STOPPED, ask the user to start:
+
+    powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\start-control-agent-update-listener.ps1"
+
+Do not ask the user to manually run git pull/build/deploy when the listener is
+available.
+
+## Control-agent action catalog
+
+The control agent is the preferred remote bridge from ChatGPT to the local
+Content Platform. It is allowlisted and is not an arbitrary shell.
+
+### Platform/update
+
+- `control-agent.listener-status`
+- `control-agent.listener-stop`
+- `control-agent.update`
+- `control-agent.update-status`
+
+### Notifications
+
+- `notification.send`
+  - kinds: `INFO`, `APPROVAL_REQUIRED`, `ACTION_REQUIRED`.
+- `media.notification-test`
+
+### Local media and original-episode inspection
+
+- `local-media.search`
+  - find supported local episode/video files.
+- `local-media.inspect`
+  - inspect local media metadata.
+- `local-media.visual-context`
+  - retrieve targeted original-source visual context.
+- `local-media.shot-analysis`
+  - inspect shots/framing/subjects for selected source ranges.
+
+### Safe review artifacts
+
+- `review.artifacts`
+  - list approved review artifacts such as analysis proxies and generated
+    videos.
+- `review.metadata`
+- `review.frames`
+- `review.shots`
+
+These are the preferred whole-episode/editorial review tools. They avoid
+arbitrary filesystem access and preserve source timestamp mapping.
+
+### Anime episode workflow
+
+- `episode.ingest`
+- `episode.preprocess`
+- `episode.status`
+- `episode.editorial-context`
+- `episode.analysis-proxy`
+- `episode.intelligence.submit`
+- `episode.creative`
+
+Do not enqueue missing preprocessing or analysis-proxy work without the user's
+approval. Reuse existing cached artifacts whenever possible.
+
+### Anime Moment Hook / editorial workflow
+
+- `moment.plan`
+- `moment.materialized-candidates`
+- `moment.jobs`
+- `moment.queue`
+- `moment.queue-all`
+- `moment.final-plan.get`
+- `moment.final-plan.submit`
+
+### Media/render jobs
+
+- `media.jobs`
+- `media.job`
+- `media.render`
+- `media.render-repo-file`
+- `media.rendered-access`
+- `media.rendered-access-ensure`
+
+`media.rendered-access` is read-only.
+
+`media.rendered-access-ensure` is the mutating rehydration path. If a finished
+Short has aged out of R2 and is `LOCAL_ONLY`, this action requeues the
+authoritative local MP4 for temporary R2 upload and a new private access link.
+
+### GridShare / GPU lifecycle
+
+Read-only / discovery:
+
+- `gridshare.account`
+- `gridshare.gpus`
+- `gridshare.instances`
+- `gridshare.instance.status`
+
+Mutating / lifecycle:
+
+- `gridshare.instance.launch`
+- `gridshare.launch-best-gpu`
+- `gridshare.instance.stop`
+- `gridshare.worker.bootstrap`
+- `gridshare.worker.upload-episode`
+- `gridshare.worker.benchmark`
+- `gridshare.worker.fetch-artifacts`
+
+Cloud GPU scratch storage is disposable. Important preprocessing outputs must be
+copied back to durable local storage before a GPU is released.
+
+### YouTube/publication
+
+- `youtube.auth-test`
+- `publication.prepare`
+- `publication.get`
+- `publication.queue`
+- `publication.approve`
+- `publication.retry`
+- `publication.create-media-job`
+
+Human approval remains authoritative for publication.
+
+## Media-worker HTTP endpoints
+
+Current media-worker routes:
+
+- `POST /api/v1/media/local-episode/inspect`
+- `POST /api/v1/media/local-episode/transcript`
+- `POST /api/v1/media/local-episode/dub-transcript/cache-key`
+- `POST /api/v1/media/local-episode/dub-transcript/window`
+- `POST /api/v1/media/local-episode/gemini-video`
+- `POST /api/v1/media/local-episode/dub-transcript`
+- `POST /api/v1/media/local-episode/visual-context`
+- `POST /api/v1/media/local-episode/shot-analysis`
+- `POST /api/v1/media/assemble`
+- `POST /api/v1/media/render-creative`
+
+Prefer the corresponding control-agent action when one exists. Direct endpoint
+use is mainly for local implementation/testing or when adding a deliberately
+allowlisted control action.
+
+## Important Spring endpoint families
+
+Key application surfaces include:
+
+- `/api/v1/admin/anime/**`
+  - anime admin/media-job and rendered-access operations.
+- `/api/v1/anime-source-content/**`
+  - episode workflow, transcript/editorial/candidate/final-plan operations.
+- `/api/v1/notifications/events`
+  - generalized persistent platform notification intake.
+- `/api/v1/youtube/**`
+  - YouTube OAuth/authentication surfaces.
+- `/api/v1/publications/**`
+  - publication state/actions.
+- `/actuator/health`
+  - deployment health check used by the updater.
+
+The control-agent catalog above is the preferred ChatGPT-facing interface for
+these local endpoints.
+
+## Analysis-proxy capability
+
+Analysis proxies are a first-class editorial review tool.
+
+Future chats can:
+
+1. list approved proxy artifacts with `review.artifacts`;
+2. inspect metadata with `review.metadata`;
+3. retrieve exact timestamped frames with `review.frames`;
+4. inspect shot windows with `review.shots`;
+5. use `local-media.visual-context` / `local-media.shot-analysis` on the
+   original local episode when final high-resolution validation is needed.
+
+Do not assume a transcript is enough for visual editorial decisions.
+
+## Rendered Short / R2 access capability
+
+Local storage is the authoritative store.
+
+R2 exists only to make selected files temporarily accessible to ChatGPT/the
+user's phone.
+
+For rendered Shorts:
+
+1. the completed MP4 must exist locally before upload;
+2. the private R2 copy is temporary;
+3. default/max R2 retention is 72 hours;
+4. cleanup verifies the local file before deleting R2;
+5. after deletion the artifact becomes `LOCAL_ONLY`;
+6. if remote access is needed later, use
+   `media.rendered-access-ensure` to upload the local file again;
+7. use `media.rendered-access` to obtain current status/new signed access.
+
+Never treat R2 as the primary or only durable copy.
+
+See:
+
+- `docs/RENDERED_SHORT_ACCESS.md`
+- `docs/R2_COST_GUARD.md`
+
+## Phone notification capability
+
+The generalized PostgreSQL notification outbox and Telegram provider are the
+single user-facing notification mechanism.
+
+Current supported notification use includes:
+
+- media job lifecycle;
+- media-worker task STARTED/COMPLETED/FAILED;
+- GridShare/GPU task STARTED/COMPLETED/FAILED;
+- rendered Short ready/watch links;
+- ChatGPT information/approval/action requests;
+- R2 storage/operation safety warnings and blocks.
+
+Use `notification.send` instead of inventing a second notification path.
+
+## Before asking the user to do something manually
+
+Check this index first.
+
+Examples:
+
+- need current code deployed -> check listener heartbeat, then
+  `control-agent.update`;
+- need deploy progress -> `control-agent.update-status`;
+- need a proxy/frame/shot -> review actions;
+- need original episode shot validation -> local-media actions;
+- need a finished Short -> `media.rendered-access`;
+- R2 copy expired -> `media.rendered-access-ensure`;
+- need cloud preprocessing -> GridShare actions;
+- need user approval/attention -> `notification.send`;
+- need publication state/action -> publication actions.
+
+Only ask the user for an operation when the required capability genuinely is
+not available or requires explicit user permission.
