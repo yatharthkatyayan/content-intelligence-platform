@@ -956,3 +956,47 @@ The goal is continuous improvement: preserve what real viewer data says is
 working, deliberately attack weak metrics, and avoid blindly repeating a format
 or optimizing only for views. Important performance-driven learnings and changed
 hypotheses must be persisted in the repository in the same turn.
+
+
+### Whole-episode transcript verification requirement
+
+Accepted on 2026-10-05.
+
+For English-dub anime, WhisperX timing is authoritative. Embedded subtitles/CC
+are not trusted as authoritative wording and must only be used as supporting
+evidence.
+
+Before any normal anime editorial/render production, ChatGPT must self-assess
+and verify the complete episode WhisperX transcript, explicitly covering every
+word and correcting misunderstood names/terms/dialogue while preserving
+WhisperX timing. The resulting full-episode verification must be READY with no
+ambiguous spans and is then reusable for every future Short from that episode.
+
+Clip-only transcript correction is not sufficient.
+
+The application editorial-context path now requires
+`AnimeDubTranscriptVerificationService.getReady(sourceContentId)`.
+Control-agent verification context/get/submit actions are documented in
+`docs/PLATFORM_CAPABILITIES.md`.
+
+### Current JJK S03E09 GPU preprocessing run
+
+Updated on 2026-10-05.
+
+- JJK S03E09 is sourceContentId 95.
+- Local file: `[Yameii] Jujutsu Kaisen - S03E09 [English Dub] [CR WEB-DL 1080p H264 AAC] [BA885113].mkv`.
+- Runtime: ~1420.01s, 1920x1080, 24000/1001, English AAC dub.
+- Embedded subtitle tracks include English Signs and English Closed Captions;
+  neither is authoritative over WhisperX.
+- Paid GPU instance: `b39e441f-b68a-4aef-b8f3-7bcaf9485847`.
+- Allocated GPU: RTX 3060 12 GB at ₹15/hour.
+- CUDA/WhisperX bootstrap completed successfully: torch 2.8.0+cu128,
+  CTranslate2 4.8.2, CUDA available, WhisperX import OK.
+- NVENC is unavailable on the provider node but is non-blocking for this
+  preprocessing path; analysis proxy uses libx264.
+- Attempts to obtain advertised RTX 5070 / RTX 3080 Ti nodes were substituted
+  by GridShare to the same RTX 3060 node; the platform mismatch guard rejected
+  and auto-stopped those substitute allocations.
+- Current next operation: upload S03E09, start observable benchmark/preprocessing,
+  verify WhisperX/GPU progress, fetch/import durable artifacts, then stop GPU.
+- Do not redeploy the control agent while this paid GPU run is active.
