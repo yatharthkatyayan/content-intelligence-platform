@@ -162,6 +162,10 @@ Before normal editorial planning or rendering from an episode:
 - resolve or explicitly leave uncertain wording AMBIGUOUS;
 - require a READY verification with zero unresolved ambiguous spans.
 
+Existing/cached episodes are not grandfathered. If an older episode does not
+yet have a READY full-episode verification, verify it once before its next new
+production render.
+
 Clip-only cleanup is forbidden as the production baseline. The verified
 whole-episode transcript is reusable preprocessing state and must be reused by
 all future Shorts from that episode.
