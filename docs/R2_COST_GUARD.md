@@ -200,3 +200,19 @@ Operation-guard implementation and deployment completed on 2026-10-04:
 - post-deploy `media.rendered-access` for media job #22 returned AVAILABLE and
   generated a fresh 24-hour review URL through the guarded Class B reservation
   path, proving the V33 ledger is live.
+
+
+## Temporary-storage deployment validation
+
+The local-first temporary R2 lifecycle was deployed on 2026-10-04 at platform
+SHA `f44d84ffac75b8a4c303d7a36d65a9b51a4024f7`.
+
+The deployment gate passed 39 tests with no failures/errors. This includes:
+- 8 rendered-artifact lifecycle tests;
+- 4 R2 operation-budget tests;
+- 4 R2 storage tests;
+- 2 capability-index synchronization tests.
+
+The cleanup implementation reserves Class A capacity before DeleteObject and
+will not delete a remote object unless the authoritative local file is
+successfully resolved first.
