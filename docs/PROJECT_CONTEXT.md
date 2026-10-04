@@ -481,3 +481,31 @@ The R2 cost guard is also deployed:
 - Telegram warning/block notification.
 
 See `docs/RENDERED_SHORT_ACCESS.md` and `docs/R2_COST_GUARD.md`.
+
+
+## Local-first R2 lifecycle and capability-index milestone
+
+Validated and deployed on 2026-10-04.
+
+Runtime deployment SHA:
+
+    f44d84ffac75b8a4c303d7a36d65a9b51a4024f7
+
+Validated behavior:
+- local generated media is authoritative; R2 is temporary access/cache only;
+- R2 retention defaults to and cannot exceed 72 hours;
+- cleanup verifies the local MP4 before deleting the remote object;
+- if local verification fails, the remote copy is retained and the user is
+  notified rather than risking data loss;
+- successful remote cleanup changes the artifact to `LOCAL_ONLY`;
+- `media.rendered-access-ensure` rehydrates `LOCAL_ONLY` artifacts from local
+  storage when remote access is needed again;
+- Flyway V34 tracks `remote_deleted_at` and supports cleanup lookup;
+- DeleteObject is protected by the existing Class A operation budget;
+- focused R2/notification CI passed 30 tests with 0 failures/errors;
+- the local deployment gate passed 39 tests with 0 failures/errors;
+- the canonical operational index is now `docs/PLATFORM_CAPABILITIES.md`;
+- a dedicated repository test verifies every allowlisted control-agent action
+  and every media-worker HTTP route is represented in that index.
+
+Future chats must read and maintain `docs/PLATFORM_CAPABILITIES.md`.
