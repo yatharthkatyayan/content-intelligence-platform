@@ -24,4 +24,11 @@ public interface MediaJobNotificationEventRepository
             nativeQuery = true
     )
     Optional<MediaJobNotificationEvent> findNextForDelivery();
+
+    Optional<MediaJobNotificationEvent>
+    findFirstBySourceSystemAndTaskIdAndTaskStatus(
+            String sourceSystem,
+            String taskId,
+            String taskStatus
+    );
 }
