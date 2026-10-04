@@ -8,6 +8,7 @@ import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.entity.SourceContent;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,12 +18,14 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AnimeEpisodeWorkflowService {
 
     private final AnimeEpisodeWorkflowRepository workflowRepository;
     private final SourceContentRepository sourceContentRepository;
     private final AnimeEpisodeWorkflowProperties properties;
     private final ObjectMapper objectMapper;
+    private final AnimeEpisodeWorkflowNotificationService notificationService;
 
     /**
      * Stage 1 only: audio preprocessing, mandatory full-episode transcript
@@ -222,6 +225,11 @@ public class AnimeEpisodeWorkflowService {
         workflow.setWorkerId(null);
         workflow.setErrorMessage(null);
         workflowRepository.save(workflow);
+
+        notifySafely(() -> notificationService.waitingForTranscriptVerification(
+                workflow.getId(),
+                workflow.getSourceContent().getId()
+        ));
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -240,11 +248,14 @@ public class AnimeEpisodeWorkflowService {
             );
         }
 
+        boolean wasTranscriptVerificationStage =
+                workflow.getStage() == AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION;
+
         if (workflow.getTranscriptVerifiedAt() == null) {
             workflow.setTranscriptVerifiedAt(Instant.now());
         }
 
-        if (workflow.getStage() == AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION) {
+        if (wasTranscriptVerificationStage) {
             if (workflow.getVideoCompletedAt() == null) {
                 workflow.setStage(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
                 queueNow(workflow, true);
@@ -263,6 +274,22 @@ public class AnimeEpisodeWorkflowService {
         }
 
         workflowRepository.saveAndFlush(workflow);
+
+        if (wasTranscriptVerificationStage) {
+            notifySafely(() -> notificationService.stageCompleted(
+                    workflow.getId(),
+                    workflow.getSourceContent().getId(),
+                    AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION
+            ));
+        }
+        if (workflow.getStatus() == AnimeEpisodeWorkflowStatus.READY
+                && workflow.getStage()
+                == AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED) {
+            notifySafely(() -> notificationService.preprocessingReady(
+                    workflow.getId(),
+                    workflow.getSourceContent().getId()
+            ));
+        }
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -280,6 +307,11 @@ public class AnimeEpisodeWorkflowService {
         workflow.setWorkerId(null);
         workflow.setErrorMessage(null);
         workflowRepository.save(workflow);
+
+        notifySafely(() -> notificationService.waitingForEpisodeIntelligence(
+                workflow.getId(),
+                workflow.getSourceContent().getId()
+        ));
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -316,9 +348,19 @@ public class AnimeEpisodeWorkflowService {
         workflow.setErrorMessage(null);
         workflow.setCompletedAt(null);
 
-        return AnimeEpisodeWorkflowResponse.from(
-                workflowRepository.saveAndFlush(workflow)
-        );
+        AnimeEpisodeWorkflow saved = workflowRepository.saveAndFlush(workflow);
+
+        notifySafely(() -> notificationService.stageCompleted(
+                saved.getId(),
+                saved.getSourceContent().getId(),
+                AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE
+        ));
+        notifySafely(() -> notificationService.preprocessingReady(
+                saved.getId(),
+                saved.getSourceContent().getId()
+        ));
+
+        return AnimeEpisodeWorkflowResponse.from(saved);
     }
 
     @Transactional
@@ -339,6 +381,16 @@ public class AnimeEpisodeWorkflowService {
         if (!interrupted.isEmpty()) {
             workflowRepository.saveAll(interrupted);
             workflowRepository.flush();
+
+            for (AnimeEpisodeWorkflow workflow : interrupted) {
+                if (isPreprocessingNotificationStage(workflow.getStage())) {
+                    notifySafely(() -> notificationService.recoveredAfterRestart(
+                            workflow.getId(),
+                            workflow.getSourceContent().getId(),
+                            workflow.getStage()
+                    ));
+                }
+            }
         }
 
         return interrupted.size();
@@ -363,7 +415,17 @@ public class AnimeEpisodeWorkflowService {
             workflow.setStartedAt(Instant.now());
         }
 
-        return workflowRepository.saveAndFlush(workflow);
+        AnimeEpisodeWorkflow saved = workflowRepository.saveAndFlush(workflow);
+
+        if (isPreprocessingNotificationStage(saved.getStage())) {
+            notifySafely(() -> notificationService.stageStarted(
+                    saved.getId(),
+                    saved.getSourceContent().getId(),
+                    saved.getStage()
+            ));
+        }
+
+        return saved;
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -407,6 +469,20 @@ public class AnimeEpisodeWorkflowService {
         }
 
         workflowRepository.save(workflow);
+
+        if (isPreprocessingNotificationStage(completedStage)) {
+            notifySafely(() -> notificationService.stageCompleted(
+                    workflow.getId(),
+                    workflow.getSourceContent().getId(),
+                    completedStage
+            ));
+        }
+        if (nextStage == AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED) {
+            notifySafely(() -> notificationService.preprocessingReady(
+                    workflow.getId(),
+                    workflow.getSourceContent().getId()
+            ));
+        }
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -562,6 +638,15 @@ public class AnimeEpisodeWorkflowService {
             workflow.setErrorMessage(errorMessage);
             workflow.setCompletedAt(Instant.now());
             workflowRepository.save(workflow);
+
+            if (isPreprocessingNotificationStage(workflow.getStage())) {
+                notifySafely(() -> notificationService.stageFailed(
+                        workflow.getId(),
+                        workflow.getSourceContent().getId(),
+                        workflow.getStage(),
+                        errorMessage
+                ));
+            }
             return;
         }
 
@@ -576,6 +661,36 @@ public class AnimeEpisodeWorkflowService {
         workflow.setErrorMessage(errorMessage);
         workflow.setCompletedAt(null);
         workflowRepository.save(workflow);
+
+        if (isPreprocessingNotificationStage(workflow.getStage())) {
+            notifySafely(() -> notificationService.retryScheduled(
+                    workflow.getId(),
+                    workflow.getSourceContent().getId(),
+                    workflow.getStage(),
+                    nextRetry,
+                    errorMessage
+            ));
+        }
+    }
+
+    private boolean isPreprocessingNotificationStage(
+            AnimeEpisodeWorkflowStage stage
+    ) {
+        return stage == AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING
+                || stage == AnimeEpisodeWorkflowStage.TRANSCRIPT_VERIFICATION
+                || stage == AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING
+                || stage == AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE;
+    }
+
+    private void notifySafely(Runnable notification) {
+        try {
+            notification.run();
+        } catch (RuntimeException exception) {
+            log.warn(
+                    "[ANIME-WORKFLOW] Notification enqueue failed without blocking workflow progress: {}",
+                    exception.getMessage()
+            );
+        }
     }
 
     private void queueNow(
