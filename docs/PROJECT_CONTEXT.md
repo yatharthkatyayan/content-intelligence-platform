@@ -15,6 +15,7 @@ For detailed operating rules also read:
 - `docs/ENGAGEMENT_BAIT_BASELINE.md`
 - `docs/GPU_CREATIVE_RENDER_BENCHMARK.md`
 - `docs/MEDIA_JOB_NOTIFICATIONS.md`
+- `docs/RENDERED_SHORT_ACCESS.md`
 
 ## What the platform is
 
@@ -158,17 +159,23 @@ ChatGPT must not stop it automatically. Only request
 
 ## Current media-review access
 
-For now:
+Analysis proxies are inspected through local Content Platform review/control
+tooling.
 
-- analysis proxies should be inspected through local Content Platform
-  review/control tooling;
-- the user will upload the finished rendered Short into the active ChatGPT chat
-  for full final visual/audio review;
-- no external object-storage provider is configured;
-- do not block current creative work on a remote full-video bridge.
+Private finished-Short access is now implemented but not yet remotely enabled:
+- completed creative renders queue a persisted rendered Short artifact;
+- Cloudflare R2 private upload + short-lived signed URLs are implemented;
+- control actions are `media.rendered-access-ensure` and
+  `media.rendered-access`;
+- media job #28 successfully created a PENDING R2 artifact record while remote
+  storage was disabled;
+- final remote validation is waiting on R2 bucket/API credentials in local
+  .env.
 
-Future review-access improvements are tracked in
-`docs/FUTURE_SCOPE.md`.
+Only finished rendered Shorts are eligible for this bridge. Do not upload raw
+episodes or analysis proxies through it.
+
+See `docs/RENDERED_SHORT_ACCESS.md`.
 
 ## Continuity requirement
 
@@ -293,3 +300,24 @@ Phone messages should remain compact. COMPLETED should look like:
 
 The job ID is the handoff key for ChatGPT to inspect details when the user
 returns from a phone notification.
+
+
+## Current rendered-Short access milestone
+
+Phone notifications are DONE and real-device validated.
+
+Completion messages are intentionally compact:
+
+    ✅ Short generated
+    #<jobId> • <duration>s
+
+Rendered-Short private access is IN_PROGRESS. The implementation is deployed
+and the local persistent queue/API path is validated. The next step is only
+Cloudflare R2 setup and a real signed-MP4 retrieval test.
+
+After R2 is configured:
+1. enable RENDERED_SHORT_ACCESS_ENABLED;
+2. ensure/upload completed media job #28;
+3. obtain its expiring review URL;
+4. have ChatGPT retrieve and inspect the MP4;
+5. record the real validation and mark the feature DONE.
