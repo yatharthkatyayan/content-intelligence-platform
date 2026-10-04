@@ -681,3 +681,47 @@ Rules:
 
 The required workflow in `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` contains the
 full policy.
+
+
+## Current performance-driven Short discovery state
+
+Discovery started on 2026-10-04 after the first real YouTube analytics
+backfill.
+
+Durable idea memory:
+- canonical idea record: `docs/SHORT_IDEA_BACKLOG.md`;
+- future chats must read it before serious ideation and update it for every
+  materially considered selected/deferred/rejected/source-blocked/experimental
+  idea;
+- repository validation enforces that AGENTS, continuity and the creative
+  workflow reference the backlog.
+
+Local source inventory:
+- JJK Season 2 episodes 1-21 are downloaded locally;
+- current analysis proxies map to S02E01-S02E04;
+- S02E05-S02E21 are available locally for targeted preprocessing when justified;
+- one Bleach TYBW source episode is also present.
+
+Current highest-value discovered ideas are recorded in the backlog. The leading
+source-expansion candidates are:
+1. S02E05 for Geto/Toji consequence and Geto-downfall analysis;
+2. S02E09 for Gojo sealing as a psychological exploit;
+3. S02E17 for the current Megumi/Mahoraga fandom debate;
+4. S02E18 for the Nanami survival counterfactual.
+
+Do not launch paid/cloud GPU preprocessing for those episodes without explicit
+user approval.
+
+Highest-value missing download identified so far:
+- JJK S03E09, enabling the cross-season "Yuji was found not guilty and still
+  convicted himself" Higuruma/Shibuya concept;
+- if convenient, the full JJK Season 3 would materially improve timely idea
+  discovery while Season 4 anticipation remains active.
+
+Current editorial hypothesis:
+- prioritize a fast first receipt/payoff inside roughly the first 3-5 seconds;
+- use defensible character/fandom arguments that naturally force side-taking;
+- preserve coherent story after the hook;
+- do not overfit the small three-Short data sample;
+- the current channel needs stronger comment prompts/argument structure, not
+  merely faster cutting.
