@@ -11,6 +11,8 @@ public record RenderedShortAccessProperties(
         int maxAttempts,
         long baseDelaySeconds,
         long signedUrlMinutes,
+        long cleanupPollMs,
+        long r2RetentionHours,
         String r2AccountId,
         String r2Bucket,
         String r2AccessKeyId,
