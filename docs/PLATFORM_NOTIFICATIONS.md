@@ -281,6 +281,54 @@ jobs: bootstrap-start / benchmark-start must eventually notify on the true
 background job terminal state, not merely when the start command returns.
 
 
+## Platform-wide notification isolation
+
+Accepted on 2026-10-05.
+
+Notification independence is a platform invariant, not a GPU-only rule.
+
+### Spring outbox delivery
+
+`platform_notification_events` remains the durable central outbox.
+
+The dispatcher now runs on a dedicated `notificationTaskScheduler` with
+multiple threads and fixed-rate dispatch. The repository already claims events
+with `FOR UPDATE SKIP LOCKED`, so slow Telegram sends can overlap safely
+without duplicate delivery and without sharing Spring's normal scheduled-work
+lane.
+
+Long anime preprocessing, media-job polling, YouTube analytics sync, or another
+scheduled task must not delay notification dispatch.
+
+### Media worker
+
+Media-worker TASK events no longer call the Spring outbox synchronously on the
+request/render/preprocessing thread. They are queued onto dedicated
+`media-notify` threads which perform bounded callback retries.
+
+The media task continues immediately after notification enqueue. A busy media
+worker may continue rendering or preprocessing while its notification callback
+is delivered independently.
+
+### Content Control Agent
+
+Control-agent lifecycle notifications are queued to dedicated
+`control-notify` threads before being posted to the Spring outbox.
+
+Explicit `notification.send` and `media.notification-test` GitHub control
+issues are processed on a separate notification side-channel polling loop, so a
+long normal control action does not hold those notification commands behind it.
+
+### Delivery guarantee boundary
+
+The producer-to-Spring callback uses bounded retries and never fails the
+underlying task. Once Spring accepts the event, the database outbox owns
+Telegram retries/delivery.
+
+Routine intentionally silent events remain silent only when explicitly listed
+by notification policy; silence must never be caused by another worker being
+busy.
+
 ## GPU notifications are independent of media-worker workload
 
 GPU/GridShare lifecycle notifications are control-plane events.
