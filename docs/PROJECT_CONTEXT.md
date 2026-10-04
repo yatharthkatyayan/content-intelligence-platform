@@ -357,3 +357,22 @@ Real deployment/runtime validation completed on 2026-10-04:
 User confirmation of the two new phone-message styles is pending.
 
 See `docs/PLATFORM_NOTIFICATIONS.md`.
+
+
+## Strict R2 cost guard
+
+R2 remote access must stay inside the free Standard-storage allowance.
+
+Hard project rule:
+- warn at 8 GB;
+- hard-stop all Content Platform uploads above a projected 9 GB bucket total;
+- the code may lower but cannot raise that 9 GB ceiling;
+- rendered Short uploads explicitly use R2 Standard storage;
+- warning/block events go through the same Telegram outbox;
+- do not bypass this rule without explicit user approval.
+
+The guard measures actual objects in the whole configured bucket before each
+upload and accounts correctly for replacing an existing deterministic object
+key.
+
+See `docs/R2_COST_GUARD.md`.
