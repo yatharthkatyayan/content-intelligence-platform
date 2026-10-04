@@ -33,10 +33,13 @@ public class YouTubeOAuthService {
 
     private static final List<String> SCOPES =
             List.of(
-                    "https://www.googleapis.com/auth/youtube.upload",
-                    "https://www.googleapis.com/auth/youtube.force-ssl",
-                    "https://www.googleapis.com/auth/youtube.readonly"
+                    "https://www.googleapis.com/auth/youtube.readonly",
+                    "https://www.googleapis.com/auth/yt-analytics.readonly"
             );
+
+    static List<String> requestedScopes() {
+        return SCOPES;
+    }
 
     private static final String LEGACY_CREDENTIALS_RESOURCE =
             "/youtube/client_secret.json";
