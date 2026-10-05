@@ -1112,6 +1112,13 @@ fingerprint, proxy-config fingerprint and duration. Caption-validation context
 uses this persisted proxy metadata plus cached WhisperX coverage and no longer
 reopens the full source MKV merely to construct validation context.
 
+Caption validation is now explicitly **audio-backed, word-by-word, and
+two-pass**. Every WhisperX word must be reviewed against English-dub proxy audio
+and reviewed again before READY. The verification-v2 submission contract
+requires the exact proxy artifact ID, audio-review model, reviewPassCount >= 2,
+and the complete ordered list of reviewed WhisperX word indexes. Internal
+`review.audio-transcript` windows remain silent on phone.
+
 Legacy fully completed preprocessing is grandfathered for creative production:
 introducing proxy metadata does not invalidate already completed expensive
 work. New or explicitly re-preprocessed workflows use the proxy-first contract.
