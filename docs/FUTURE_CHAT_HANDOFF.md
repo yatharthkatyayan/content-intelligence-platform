@@ -574,3 +574,8 @@ The S02E02 proxy extraction itself is already proven: bounded `review.audio` ret
 User approved temporary upload of the whole persisted analysis proxy to private R2 so ChatGPT can use the proxy directly for audio-backed caption validation. Local proxy remains authoritative. Default/max proxy remote TTL is 96 hours (4 days), with explicit early deletion supported. Expired/deleted copies are rehydrated from local on demand; do not regenerate the proxy or WhisperX work.
 
 This is an explicit exception to the older statement that raw analysis proxies remain local-only and to the rendered-Short 72-hour retention ceiling. Rendered Shorts still remain capped at 72 hours. Proxy remote copies share the existing strict R2 9 GB and operation-budget guards.
+
+
+### Analysis-proxy R2 transfer hardening — 2026-10-05
+
+The first S02E02 whole-proxy R2 upload exposed that a monolithic S3 PutObject is too fragile/slow for the local uplink even though the proxy is only 140,008,100 bytes. Analysis-proxy uploads therefore use multipart R2 transfer with 8 MiB parts, bounded per-part retries, abort-on-failure, deterministic object keys, and durable FAILED/root-cause state. Rendered-Short upload behavior remains unchanged.
