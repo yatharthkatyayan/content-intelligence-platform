@@ -128,7 +128,7 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
 - `review.metadata`
 - `review.audio`
   - returns a direct compressed audio clip from an `ANALYSIS_PROXY` only;
-  - requires an exact timestamp range and rejects windows longer than 45 seconds;
+  - requires an exact timestamp range within the approved proxy duration; there is no application-enforced maximum clip duration;
   - returns the proxy artifact fingerprint, exact start/end timestamps,
     `audio/mpeg` MIME type and base64 audio payload;
   - this is the mandatory direct-audio evidence path for word-by-word caption
@@ -679,12 +679,16 @@ The local stack now includes:
 - `content-platform-media-bridge`;
 - host loopback `127.0.0.1:8092`;
 - Streamable HTTP MCP path `/mcp`;
-- `get_analysis_proxy_audio` -> actual MCP audio/mpeg content, <=45 sec;
+- `get_analysis_proxy_audio` -> actual MCP audio/mpeg content for any exact in-artifact time range; no application hard cap;
 - `get_review_frames` -> actual MCP image content;
 - `get_review_metadata`.
 
 The service delegates to the existing allowlisted media-worker review endpoints
 and therefore does not accept arbitrary filesystem paths or arbitrary URLs.
+The tunnel-visible bridge additionally defaults
+`MEDIA_BRIDGE_ALLOWED_ARTIFACT_TYPES=ANALYSIS_PROXY`, so MCP access resolves
+only beneath the worker's approved `/app/analysis-proxy` root unless a broader
+artifact scope is explicitly configured.
 
 Repository support also includes optional service `media-bridge-tunnel` using
 OpenAI's official tunnel-client. When local `.env` contains both
