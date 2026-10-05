@@ -1017,6 +1017,22 @@ class ContentControlAgentTest(unittest.TestCase):
             result["body"]["deployedSha"],
         )
 
+    def test_episode_transcript_preprocess_maps_to_spring(self):
+        call = app.command_to_call(
+            "episode.transcript-preprocess",
+            {
+                "sourceContentId": 87,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/anime-source-content/87/dub-transcript/preprocess"
+            )
+        )
+        self.assertEqual({}, call.body)
+
     def test_youtube_auth_test_maps_to_spring(self):
         call = app.command_to_call(
             "youtube.auth-test",
