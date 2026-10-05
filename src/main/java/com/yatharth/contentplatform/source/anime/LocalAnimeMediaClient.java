@@ -93,6 +93,23 @@ public class LocalAnimeMediaClient {
         );
     }
 
+    public DubTranscript dubTranscriptFullEpisode(
+            String relativePath,
+            Integer audioStreamIndex,
+            String language
+    ) {
+        return post(
+                "/api/v1/media/local-episode/dub-transcript",
+                new DubTranscriptRequest(
+                        relativePath,
+                        audioStreamIndex,
+                        language
+                ),
+                DubTranscript.class,
+                TRANSCRIPTION_TIMEOUT
+        );
+    }
+
     public DubTranscript dubTranscriptWindow(
             String relativePath,
             Integer audioStreamIndex,
@@ -233,6 +250,13 @@ public class LocalAnimeMediaClient {
     ) {
     }
 
+    public record DubTranscriptRequest(
+            String relativePath,
+            Integer audioStreamIndex,
+            String language
+    ) {
+    }
+
     public record DubTranscriptWindowRequest(
             String relativePath,
             Integer audioStreamIndex,
@@ -275,7 +299,9 @@ public class LocalAnimeMediaClient {
     public record DubTranscriptCacheKey(
             String relativePath,
             String sourceFingerprint,
-            String transcriptionConfigFingerprint
+            String transcriptionConfigFingerprint,
+            String provider,
+            boolean fullEpisodePreferred
     ) {
     }
 
