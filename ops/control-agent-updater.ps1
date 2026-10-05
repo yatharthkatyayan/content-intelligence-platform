@@ -45,9 +45,25 @@ function Invoke-Checked {
         [string[]]$ArgumentList
     )
 
-    & $FilePath @ArgumentList
-    if ($LASTEXITCODE -ne 0) {
-        throw "$FilePath failed with exit code $LASTEXITCODE"
+    $previousErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        $output = @(& $FilePath @ArgumentList 2>&1)
+        $exitCode = $LASTEXITCODE
+
+        foreach ($line in $output) {
+            Write-Host ([string]$line)
+        }
+    }
+    finally {
+        $ErrorActionPreference = $previousErrorActionPreference
+    }
+
+    if ($exitCode -ne 0) {
+        foreach ($line in $output) {
+            Add-Content -LiteralPath $logFile -Value ([string]$line) -Encoding UTF8
+        }
+        throw "$FilePath failed with exit code $exitCode"
     }
 }
 
