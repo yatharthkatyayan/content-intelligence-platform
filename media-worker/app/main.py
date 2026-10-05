@@ -19,7 +19,11 @@ from fastapi import Body, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .anime_shot_analyzer import analyze_shots, sample_visual_context
-from .groq_transcriber import FREE_TIER_SAFE_FILE_BYTES
+from .groq_transcriber import (
+    FREE_TIER_SAFE_FILE_BYTES,
+    GroqAlignedWordResult,
+    GroqTranscriptResult,
+)
 from .audio_design import (
     generate_roast_bed,
     generate_roast_bed_v2,
@@ -438,6 +442,281 @@ class LocalEpisodeDubTranscriptResponse(BaseModel):
     model: str
     text: str
     words: List[AlignedDubWord]
+
+GROQ_FULL_EPISODE_OVERLAP_SECONDS = 6.0
+GROQ_FULL_EPISODE_MAX_CHUNKS = 3
+GROQ_FULL_EPISODE_MAX_PARALLEL_REQUESTS = 3
+
+
+def _groq_equal_overlap_windows(
+    episode_duration_seconds: float,
+    chunk_count: int,
+    overlap_seconds: float = GROQ_FULL_EPISODE_OVERLAP_SECONDS,
+) -> list[tuple[float, float]]:
+    if not float(episode_duration_seconds) > 0.0:
+        raise ValueError("Episode duration must be positive")
+    if chunk_count < 1 or chunk_count > GROQ_FULL_EPISODE_MAX_CHUNKS:
+        raise ValueError("Groq full-episode chunk count must be between 1 and 3")
+    if overlap_seconds < 0.0:
+        raise ValueError("Groq overlap must be non-negative")
+    if chunk_count == 1:
+        return [(0.0, round(float(episode_duration_seconds), 3))]
+
+    duration = float(episode_duration_seconds)
+    chunk_span = (
+        duration + overlap_seconds * (chunk_count - 1)
+    ) / chunk_count
+    stride = chunk_span - overlap_seconds
+    if stride <= 0.0:
+        raise ValueError("Groq chunk overlap is too large for the episode")
+
+    windows: list[tuple[float, float]] = []
+    for index in range(chunk_count):
+        start = round(index * stride, 3)
+        end = (
+            round(duration, 3)
+            if index == chunk_count - 1
+            else round(min(duration, start + chunk_span), 3)
+        )
+        windows.append((start, end))
+    return windows
+
+
+def _extract_groq_chunk_flac(
+    episode_path: Path,
+    audio_stream_index: int,
+    work_dir: Path,
+    start_time_seconds: float,
+    end_time_seconds: float,
+    chunk_index: int,
+) -> Path:
+    audio_path = work_dir / f"dub-audio-part-{chunk_index + 1}.flac"
+    run_command(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            str(episode_path),
+            "-ss",
+            f"{start_time_seconds:.3f}",
+            "-t",
+            f"{end_time_seconds - start_time_seconds:.3f}",
+            "-map",
+            f"0:{audio_stream_index}",
+            "-vn",
+            "-ac",
+            "1",
+            "-ar",
+            "16000",
+            "-c:a",
+            "flac",
+            str(audio_path),
+        ],
+        (
+            "EXTRACT GROQ ENGLISH DUB FLAC "
+            f"PART {chunk_index + 1}"
+        ),
+    )
+    return audio_path
+
+
+def _prepare_groq_full_episode_audio(
+    episode_path: Path,
+    audio_stream_index: int,
+    episode_duration_seconds: float,
+    work_dir: Path,
+) -> tuple[list[tuple[float, float]], list[Path], str]:
+    full_audio_path = work_dir / "dub-audio.flac"
+    run_command(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-i",
+            str(episode_path),
+            "-map",
+            f"0:{audio_stream_index}",
+            "-vn",
+            "-ac",
+            "1",
+            "-ar",
+            "16000",
+            "-c:a",
+            "flac",
+            str(full_audio_path),
+        ],
+        "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC",
+    )
+
+    if full_audio_path.stat().st_size <= FREE_TIER_SAFE_FILE_BYTES:
+        return (
+            [(0.0, round(episode_duration_seconds, 3))],
+            [full_audio_path],
+            "single_flac",
+        )
+
+    full_audio_path.unlink(missing_ok=True)
+
+    for chunk_count in range(2, GROQ_FULL_EPISODE_MAX_CHUNKS + 1):
+        windows = _groq_equal_overlap_windows(
+            episode_duration_seconds,
+            chunk_count,
+        )
+        chunk_paths = [
+            _extract_groq_chunk_flac(
+                episode_path,
+                audio_stream_index,
+                work_dir,
+                start,
+                end,
+                index,
+            )
+            for index, (start, end) in enumerate(windows)
+        ]
+
+        if all(
+            path.stat().st_size <= FREE_TIER_SAFE_FILE_BYTES
+            for path in chunk_paths
+        ):
+            return (
+                windows,
+                chunk_paths,
+                f"{chunk_count}_chunk_flac",
+            )
+
+        for path in chunk_paths:
+            path.unlink(missing_ok=True)
+
+    raise HTTPException(
+        status_code=413,
+        detail=(
+            "Groq Free full-episode audio still exceeds the safe upload "
+            "limit after 3 lossless FLAC chunks"
+        ),
+    )
+
+
+def _merge_groq_chunk_transcripts(
+    windows: list[tuple[float, float]],
+    transcripts: list[GroqTranscriptResult],
+) -> GroqTranscriptResult:
+    if not transcripts or len(windows) != len(transcripts):
+        raise ValueError("Groq chunk windows/transcripts do not match")
+
+    ownership_left: list[float] = []
+    ownership_right: list[float] = []
+    for index, (start, end) in enumerate(windows):
+        if index == 0:
+            ownership_left.append(float("-inf"))
+        else:
+            previous_end = windows[index - 1][1]
+            ownership_left.append(
+                (start + previous_end) / 2.0
+            )
+
+        if index == len(windows) - 1:
+            ownership_right.append(float("inf"))
+        else:
+            next_start = windows[index + 1][0]
+            ownership_right.append(
+                (end + next_start) / 2.0
+            )
+
+    merged_words: list[GroqAlignedWordResult] = []
+    for index, transcript in enumerate(transcripts):
+        window_start, window_end = windows[index]
+        left = ownership_left[index]
+        right = ownership_right[index]
+
+        for word in transcript.words:
+            start = round(
+                window_start + word.start_time_seconds,
+                3,
+            )
+            end = round(
+                window_start + word.end_time_seconds,
+                3,
+            )
+            start = max(window_start, min(window_end, start))
+            end = max(window_start, min(window_end, end))
+            if end <= start:
+                continue
+
+            midpoint = (start + end) / 2.0
+            if midpoint < left:
+                continue
+            if index < len(windows) - 1 and midpoint >= right:
+                continue
+
+            merged_words.append(
+                GroqAlignedWordResult(
+                    word_index=len(merged_words),
+                    text=word.text,
+                    start_time_seconds=start,
+                    end_time_seconds=end,
+                    confidence=word.confidence,
+                )
+            )
+
+    merged_words.sort(
+        key=lambda word: (
+            word.start_time_seconds,
+            word.end_time_seconds,
+            word.word_index,
+        )
+    )
+    reindexed_words = [
+        GroqAlignedWordResult(
+            word_index=index,
+            text=word.text,
+            start_time_seconds=word.start_time_seconds,
+            end_time_seconds=word.end_time_seconds,
+            confidence=word.confidence,
+        )
+        for index, word in enumerate(merged_words)
+    ]
+
+    if not reindexed_words:
+        raise RuntimeError(
+            "Groq chunked full-episode transcription returned no timed words"
+        )
+
+    first = transcripts[0]
+    return GroqTranscriptResult(
+        language=first.language,
+        model=first.model,
+        text=" ".join(word.text for word in reindexed_words),
+        words=reindexed_words,
+    )
+
+
+def _transcribe_groq_full_episode_audio(
+    audio_paths: list[Path],
+    windows: list[tuple[float, float]],
+    language: str,
+) -> GroqTranscriptResult:
+    if len(audio_paths) == 1:
+        return transcribe_aligned(audio_paths[0], language)
+
+    workers = min(
+        len(audio_paths),
+        GROQ_FULL_EPISODE_MAX_PARALLEL_REQUESTS,
+    )
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        transcripts = list(
+            executor.map(
+                lambda path: transcribe_aligned(path, language),
+                audio_paths,
+            )
+        )
+
+    return _merge_groq_chunk_transcripts(
+        windows,
+        transcripts,
+    )
 
 
 class LocalEpisodeDubTranscriptCacheKeyResponse(BaseModel):
@@ -4763,10 +5042,17 @@ def extract_local_episode_dub_transcript_window(
             durationSeconds=duration,
         )
         try:
-            transcript = transcribe_aligned(
-                audio_path,
-                request.language or "en"
-            )
+            if transcription_provider() == "groq":
+                transcript = _transcribe_groq_full_episode_audio(
+                    transcription_audio_paths,
+                    transcription_windows,
+                    request.language or "en",
+                )
+            else:
+                transcript = transcribe_aligned(
+                    transcription_audio_paths[0],
+                    request.language or "en"
+                )
         except RuntimeError as exception:
             # A PLAY_SOURCE window can intentionally be action-only or silent.
             # Cache that coverage as an empty transcript instead of making the
@@ -4992,90 +5278,21 @@ def extract_local_episode_dub_transcript(
             episodeDurationSeconds=round(episode_duration, 3),
         )
 
+        transcription_windows = [
+            (0.0, round(episode_duration, 3))
+        ]
+        transcription_strategy = "single_local"
         if transcription_provider() == "groq":
-            audio_path = work_dir / "dub-audio.flac"
-            run_command(
-                [
-                    "ffmpeg",
-                    "-y",
-                    "-v",
-                    "error",
-                    "-i",
-                    str(episode_path),
-                    "-map",
-                    f"0:{audio_stream['index']}",
-                    "-vn",
-                    "-ac",
-                    "1",
-                    "-ar",
-                    "16000",
-                    "-c:a",
-                    "flac",
-                    str(audio_path),
-                ],
-                "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC"
+            (
+                transcription_windows,
+                transcription_audio_paths,
+                transcription_strategy,
+            ) = _prepare_groq_full_episode_audio(
+                episode_path,
+                audio_stream["index"],
+                episode_duration,
+                work_dir,
             )
-
-            if audio_path.stat().st_size > FREE_TIER_SAFE_FILE_BYTES:
-                audio_path = work_dir / "dub-audio.m4a"
-                run_command(
-                    [
-                        "ffmpeg",
-                        "-y",
-                        "-v",
-                        "error",
-                        "-i",
-                        str(episode_path),
-                        "-map",
-                        f"0:{audio_stream['index']}",
-                        "-vn",
-                        "-ac",
-                        "1",
-                        "-ar",
-                        "16000",
-                        "-c:a",
-                        "aac",
-                        "-b:a",
-                        "96k",
-                        str(audio_path),
-                    ],
-                    "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ M4A"
-                )
-
-            if audio_path.stat().st_size > FREE_TIER_SAFE_FILE_BYTES:
-                audio_path = work_dir / "dub-audio-64k.m4a"
-                run_command(
-                    [
-                        "ffmpeg",
-                        "-y",
-                        "-v",
-                        "error",
-                        "-i",
-                        str(episode_path),
-                        "-map",
-                        f"0:{audio_stream['index']}",
-                        "-vn",
-                        "-ac",
-                        "1",
-                        "-ar",
-                        "16000",
-                        "-c:a",
-                        "aac",
-                        "-b:a",
-                        "64k",
-                        str(audio_path),
-                    ],
-                    "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ M4A 64K"
-                )
-
-            if audio_path.stat().st_size > FREE_TIER_SAFE_FILE_BYTES:
-                raise HTTPException(
-                    status_code=413,
-                    detail=(
-                        "Prepared full-episode Groq audio still exceeds the Free "
-                        "Plan upload limit; use windowed preprocessing"
-                    ),
-                )
         else:
             audio_path = work_dir / "dub-audio.wav"
             run_command(
@@ -5099,13 +5316,29 @@ def extract_local_episode_dub_transcript(
                 ],
                 "EXTRACT ENGLISH DUB AUDIO FOR TRANSCRIPTION"
             )
+            transcription_audio_paths = [audio_path]
 
+        total_audio_bytes = sum(
+            path.stat().st_size
+            for path in transcription_audio_paths
+        )
         media_task_progress(
             task_id,
             task_type,
             "AUDIO_READY",
-            audioBytes=audio_path.stat().st_size,
-            audioFormat=audio_path.suffix.lower().lstrip("."),
+            audioBytes=total_audio_bytes,
+            audioFormat=(
+                transcription_audio_paths[0]
+                .suffix.lower()
+                .lstrip(".")
+            ),
+            audioFileCount=len(transcription_audio_paths),
+            overlapSeconds=(
+                GROQ_FULL_EPISODE_OVERLAP_SECONDS
+                if len(transcription_audio_paths) > 1
+                else 0.0
+            ),
+            strategy=transcription_strategy,
         )
 
         media_task_progress(
@@ -5153,7 +5386,14 @@ def extract_local_episode_dub_transcript(
             wordCount=len(response.words),
             model=response.model,
             provider=transcription_provider(),
-            audioBytes=audio_path.stat().st_size,
+            audioBytes=total_audio_bytes,
+            requestCount=len(transcription_audio_paths),
+            overlapSeconds=(
+                GROQ_FULL_EPISODE_OVERLAP_SECONDS
+                if len(transcription_audio_paths) > 1
+                else 0.0
+            ),
+            strategy=transcription_strategy,
         )
         return response
     except Exception as exception:
