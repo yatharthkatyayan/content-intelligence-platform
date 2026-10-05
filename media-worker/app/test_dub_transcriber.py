@@ -1,0 +1,65 @@
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+MEDIA_WORKER_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(MEDIA_WORKER_ROOT))
+
+from app import dub_transcriber  # noqa: E402
+
+
+class DubTranscriberTest(unittest.TestCase):
+    def test_local_provider_preserves_historical_fingerprint(self):
+        with patch.dict(
+            os.environ,
+            {"ANIME_DUB_TRANSCRIPTION_PROVIDER": "local_whisperx"},
+            clear=False,
+        ), patch(
+            "app.dub_transcriber.whisperx_config_fingerprint",
+            return_value="legacy-whisperx-fingerprint",
+        ):
+            self.assertEqual(
+                "legacy-whisperx-fingerprint",
+                dub_transcriber.transcription_config_fingerprint(),
+            )
+            self.assertEqual("WHISPER_X", dub_transcriber.transcription_engine())
+
+    def test_groq_provider_has_separate_cache_identity(self):
+        with patch.dict(
+            os.environ,
+            {
+                "ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq",
+                "GROQ_TRANSCRIPTION_MODEL": "whisper-large-v3",
+                "WHISPERX_LANGUAGE": "en",
+            },
+            clear=False,
+        ):
+            fingerprint = dub_transcriber.transcription_config_fingerprint()
+        self.assertEqual(64, len(fingerprint))
+
+    def test_groq_dispatches_without_loading_local_whisper(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            audio = Path(temp_dir) / "window.wav"
+            audio.write_bytes(b"wav")
+            sentinel = object()
+            with patch.dict(
+                os.environ,
+                {"ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq"},
+                clear=False,
+            ), patch(
+                "app.dub_transcriber.groq_transcribe_aligned",
+                return_value=sentinel,
+            ) as groq_mock, patch(
+                "app.dub_transcriber.whisperx_transcribe_aligned",
+            ) as local_mock:
+                result = dub_transcriber.transcribe_aligned(audio, "en")
+            self.assertIs(sentinel, result)
+            groq_mock.assert_called_once_with(audio, "en")
+            local_mock.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
