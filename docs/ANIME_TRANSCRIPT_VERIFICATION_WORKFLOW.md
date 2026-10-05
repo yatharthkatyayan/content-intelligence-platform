@@ -163,17 +163,22 @@ or immutable WhisperX transcript changes.
 ## Caption-correction workflow-stage enforcement — 2026-10-05
 
 The persisted full-episode verification artifact remains the correctness
-mechanism, but the user-facing workflow stage is now `CAPTION_CORRECTION`.
+mechanism, but the user-facing workflow stage is now `CAPTION_VALIDATION`.
 
 Mandatory preprocessing order:
 
-`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
-EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+`ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
+CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-Audio/WhisperX work finishes first. Video preprocessing finishes second. Only
-then does the workflow enter `WAITING_FOR_CAPTION_CORRECTION` so ChatGPT can
-perform the mandatory whole-episode word-by-word correction using the existing
-transcript-verification context/submission APIs.
+The analysis proxy is created first, then audio/WhisperX preprocessing, then
+video preprocessing. Only then does the workflow enter
+`WAITING_FOR_CAPTION_VALIDATION`.
+
+The validation-context API reads persisted proxy metadata plus cached WhisperX
+coverage; it does not inspect/reopen the full source MKV merely to construct the
+validation context. ChatGPT should use the returned analysis-proxy artifact ID
+for visual/context review and the WhisperX word timings/text identity as the
+authoritative transcript basis.
 
 A READY verification records `transcript_verified_at` and resumes the workflow
 at Episode Intelligence. Do not block video preprocessing on caption
