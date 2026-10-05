@@ -545,3 +545,57 @@ Remaining before DONE:
 4. validate one real S02E02 proxy AudioContent round trip;
 5. validate rendered-output review transport before claiming full video QA.
 
+
+
+## Current-laptop resource-aware preprocessing/review flow
+
+Status: READY_FOR_DESIGN — documentation/design only; no implementation is
+authorized until the user explicitly asks.
+
+Current hardware constraint:
+- 8 GB system RAM;
+- approximately 4 GB allocated to Docker;
+- local WhisperX intentionally uses `distil-large-v3` with batch size 1 rather
+  than `large-v3` because memory is constrained;
+- the repo already records real `Cannot allocate memory` preprocessing failures.
+
+Potential operating model:
+
+`CREATIVE_RENDER > INTERACTIVE_HEAVY_REVIEW > BACKGROUND_PREPROCESSING`
+
+with a separate lightweight read-only ChatGPT review lane.
+
+The current machine should have only **one heavy media/ML operation at a time**.
+Background preprocessing may run continuously when idle, but should yield at a
+safe persisted chunk/stage boundary when a render becomes runnable. Lightweight
+review operations (metadata, transcript reads, cached audio delivery and similar)
+may run concurrently only after a controlled memory benchmark proves adequate
+headroom.
+
+Do not assume a second container/service implies enough memory for a second
+heavy pipeline. A future review service must contain no ML models and should use
+one-operation concurrency on this hardware.
+
+Detailed design and benchmark plan:
+`docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
+
+## Higher-spec local hardware throughput expansion
+
+Status: PLANNED
+
+When the Content Platform moves to materially stronger hardware, reevaluate
+current conservative concurrency limits.
+
+Potential future improvements:
+- larger Docker memory budget;
+- benchmark `large-v3` or stronger transcription models;
+- larger WhisperX batch size where justified;
+- multiple preprocessing workers;
+- concurrent rendering/preprocessing when resource isolation is proven;
+- concurrent heavy review/shot analysis;
+- local GPU acceleration and dedicated worker pools.
+
+Do not redesign correctness/state management for stronger hardware. Persisted
+checkpoints, priority, idempotency, caption verification, notification
+isolation, local-authoritative artifacts and cost safety remain invariant.
+
