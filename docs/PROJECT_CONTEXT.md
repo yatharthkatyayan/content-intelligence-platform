@@ -1654,3 +1654,8 @@ Notebooks provide free remote compute but are not a reliable always-on productio
 service. Cloudflare Stream encoding itself is free but storage/delivery is billed,
 so it is not a zero-cost runtime replacement. Revisit only if local video work
 becomes a real bottleneck.
+
+
+### 2026-10-06 update
+
+Groq quality policy: caption quality outranks minimum request count. Whole-episode lossless FLAC is preferred only when it safely fits the Free upload limit; otherwise use 2, then at most 3, lossless FLAC chunks with 6-second overlap. The 2-3 Groq requests may run concurrently with a cap of 3; current Groq Free limits are 20 RPM, 7,200 audio-seconds/hour and 28,800 audio-seconds/day for `whisper-large-v3`. No lossy AAC fallback is used.
