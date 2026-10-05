@@ -23,14 +23,17 @@ For every Content Platform file copied to R2:
 1. a durable local copy must already exist;
 2. R2 must never become the only authoritative copy;
 3. the temporary R2 copy must be deleted after the configured retention window;
-4. code hard-caps that window at 72 hours;
+4. code hard-caps rendered-Short retention at 72 hours and the explicitly
+   approved whole-analysis-proxy review exception at 96 hours;
 5. cleanup must re-verify the local copy before deleting R2;
 6. if local verification fails, retain R2 and notify the user instead of
    risking data loss;
 7. after cleanup, later remote access is satisfied by re-uploading from local
    storage only when needed.
 
-This rule applies to future R2-backed artifact types as well as rendered Shorts.
+This local-first rule applies to future R2-backed artifact types as well as
+rendered Shorts and the approved analysis-proxy exception. Each artifact class
+must have its own compiled retention ceiling.
 
 ## Storage safety envelope
 
@@ -165,12 +168,14 @@ authoritative protection against accidental paid usage.
 
 ## Scope
 
-Only finished rendered Shorts currently use this R2 bridge.
+The R2 bridge currently supports:
+- finished rendered Shorts, with <=72-hour remote retention;
+- whole persisted analysis proxies under the explicit review exception, with
+  <=96-hour remote retention.
 
-Raw anime episodes and analysis proxies remain local unless the user explicitly
-changes that policy. Any future R2 artifact bridge must follow the same
-local-authoritative / temporary-remote lifecycle unless the user explicitly
-changes the policy.
+Raw source anime episodes remain local. Any future R2 artifact class must follow
+the same local-authoritative / temporary-remote lifecycle unless the user
+explicitly changes the policy.
 
 Do not remove, raise or bypass any R2 storage or operation safety ceiling
 without explicit user approval.
