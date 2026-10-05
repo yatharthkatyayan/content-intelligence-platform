@@ -260,12 +260,7 @@ Other episodes may continue background preprocessing, but do not advance that
 episode into Episode Intelligence, creative planning or rendering until the
 full two-pass verification is READY.
 
-Caption validation must use direct persisted-proxy audio evidence, not only
-ASR-to-ASR comparison. Read the persisted transcript model before choosing
-supporting ASR: run full-episode `large-v3` verification when the authoritative
-transcript came from a different/weaker model such as `distil-large-v3`; when
-the authoritative transcript is already `large-v3`, do not duplicate the same
-full-model pass merely for validation. Use `review.audio` for bounded <=45-second English-dub
+Caption validation must use direct persisted-proxy audio evidence, not ASR-to-ASR comparison. The persisted preprocessing transcript is the immutable baseline for word timing and word indexes. Do not run `large-v3` or any other local full-episode ASR model as a caption-validation pass. Review every baseline word against the persisted analysis-proxy English-dub audio, use original-episode audio only when proxy evidence is insufficient or ambiguous, apply corrections as the immutable overlay, then perform a second complete word-by-word audio-backed pass over the entire episode. Use `review.audio` for bounded <=45-second English-dub
 listening windows. The verification-context boundary must fail closed unless
 analysis proxy, audio preprocessing and video preprocessing are all complete.
 
@@ -273,11 +268,6 @@ Caption validation is explicitly word-by-word and two-pass:
 - every WhisperX word index must be reviewed against the English-dub audio in
   the persisted analysis proxy, including words ultimately left unchanged;
 - do not review only low-confidence or suspicious words;
-- use `review.audio-transcript-full` once per proxy/model as the primary
-  independent audio-derived verification pass; the result is cached and reused;
-- use `review.audio-transcript` only for focused <=45-second rechecks, which
-  should read from the matching full cache when available;
-- `large-v3` is the default verification model unless a better approved local
   verifier replaces it;
 - perform a second complete pass over every word before submission;
 - the submission must identify the exact proxy artifact, verification model,
