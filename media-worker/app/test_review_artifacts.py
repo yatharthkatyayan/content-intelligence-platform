@@ -316,6 +316,135 @@ class ReviewArtifactTests(unittest.TestCase):
         self.assertEqual(10.25, response.words[0].startTimeSeconds)
         self.assertEqual(10.55, response.words[0].endTimeSeconds)
 
+    def test_full_audio_transcript_is_cached_and_window_reuses_cache(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            cache_root = root / "review-cache"
+            proxy = root / "anime-analysis-source-config.mp4"
+            proxy.write_bytes(b"proxy")
+
+            probe = {
+                "format": {"duration": "100.0"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 854,
+                        "height": 480,
+                        "r_frame_rate": "24/1",
+                    },
+                    {
+                        "codec_type": "audio",
+                    },
+                ],
+            }
+            transcript = SimpleNamespace(
+                language="en",
+                model="large-v3",
+                text="Star Plasma Vessel is safe",
+                words=[
+                    SimpleNamespace(
+                        word_index=0,
+                        text="Star",
+                        start_time_seconds=10.25,
+                        end_time_seconds=10.55,
+                        confidence=0.99,
+                    ),
+                    SimpleNamespace(
+                        word_index=1,
+                        text="Plasma",
+                        start_time_seconds=10.56,
+                        end_time_seconds=10.9,
+                        confidence=0.98,
+                    ),
+                    SimpleNamespace(
+                        word_index=2,
+                        text="Vessel",
+                        start_time_seconds=11.0,
+                        end_time_seconds=11.4,
+                        confidence=0.97,
+                    ),
+                    SimpleNamespace(
+                        word_index=3,
+                        text="is",
+                        start_time_seconds=50.0,
+                        end_time_seconds=50.1,
+                        confidence=0.96,
+                    ),
+                    SimpleNamespace(
+                        word_index=4,
+                        text="safe",
+                        start_time_seconds=50.2,
+                        end_time_seconds=50.5,
+                        confidence=0.95,
+                    ),
+                ],
+            )
+
+            with (
+                patch.object(
+                    review_artifacts,
+                    "ANALYSIS_PROXY_ROOT",
+                    root,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "REVIEW_AUDIO_CACHE_ROOT",
+                    cache_root,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "probe_local_episode",
+                    return_value=probe,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "run_command",
+                ),
+                patch.object(
+                    review_artifacts,
+                    "transcribe_aligned",
+                    return_value=transcript,
+                ) as transcribe,
+                patch.object(
+                    review_artifacts,
+                    "start_media_task",
+                    return_value=("task-1", 1.0),
+                ),
+                patch.object(
+                    review_artifacts,
+                    "complete_media_task",
+                ),
+            ):
+                request = review_artifacts.ReviewFullAudioTranscriptRequest(
+                    artifactType="ANALYSIS_PROXY",
+                    artifactId=proxy.name,
+                    verificationModel="large-v3",
+                )
+                first = review_artifacts.review_artifact_full_audio_transcript(
+                    request
+                )
+                second = review_artifacts.review_artifact_full_audio_transcript(
+                    request
+                )
+                window = review_artifacts.review_artifact_audio_transcript(
+                    review_artifacts.ReviewAudioTranscriptRequest(
+                        artifactType="ANALYSIS_PROXY",
+                        artifactId=proxy.name,
+                        startTimeSeconds=10.0,
+                        endTimeSeconds=12.0,
+                        verificationModel="large-v3",
+                    )
+                )
+
+        self.assertFalse(first.cacheHit)
+        self.assertTrue(second.cacheHit)
+        self.assertTrue(window.cacheHit)
+        self.assertEqual(
+            ["Star", "Plasma", "Vessel"],
+            [word.text for word in window.words],
+        )
+        transcribe.assert_called_once()
+
     def test_review_shots_preserve_scene_order_and_source_times(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
