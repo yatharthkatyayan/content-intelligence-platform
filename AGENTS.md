@@ -249,11 +249,13 @@ For anime episode preprocessing, preserve this exact persisted order:
 `ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
 CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-Caption correction is ChatGPT-owned. It uses the existing full-episode
-transcript-verification artifact and WhisperX timing, but it must happen only
-after audio and video preprocessing are complete.
+Caption validation is ChatGPT-owned. The persisted analysis proxy is the
+visual/context artifact for this stage; cached WhisperX remains authoritative
+for word timing/order and transcript identity. Validation must happen only after
+analysis-proxy, audio and video preprocessing are complete.
 
-Do not reintroduce the older audio -> transcript verification -> video order.
+Do not reintroduce the older audio -> transcript verification -> video order,
+and do not bypass the proxy-first stage.
 
 ## Mandatory whole-episode transcript verification
 
