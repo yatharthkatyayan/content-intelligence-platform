@@ -288,6 +288,24 @@ The OpenAI Platform API-key endpoint permissions themselves are not visible to
 ChatGPT. A working tunnel proves sufficient tunnel permissions, but cannot prove
 that unrelated API permissions were disabled on the key.
 
+## MCP AudioContent versus ChatGPT audio-input clarification — 2026-10-06
+
+The failed direct-listening test does **not** show that the connector transcribed
+the MCP audio. The bridge returned a two-part MCP result: a text descriptor plus
+an `AudioContent(audio/mpeg)` block. The active ChatGPT connector exposed the
+text descriptor to the model but did not expose the audio block. No transcript
+of that requested 0-60 second clip was returned, so there is no evidence that
+the connector silently ran speech-to-text; the safer interpretation is that this
+ChatGPT MCP surface currently omits/does not route MCP audio content to the model.
+
+This must be distinguished from native ChatGPT audio/voice inputs. Some native
+ChatGPT voice/dictation paths are documented by OpenAI as transcribing the audio
+before the assistant responds. If the user directly uploads/records audio in a
+ChatGPT surface that accepts it, the assistant may receive a transcript or other
+native audio representation depending on that surface. That can still answer
+"what was said", but a transcript-only path is not independent raw-audio
+verification of WhisperX.
+
 ## Audio delivery validation note — 2026-10-06
 
 A 0-60 second S02E02 `get_analysis_proxy_audio` call completed through the
