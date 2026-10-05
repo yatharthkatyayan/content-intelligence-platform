@@ -550,3 +550,5 @@ GPU preprocessing still requires explicit user approval.
 ### Render-aware deployment guard quoting fix — 2026-10-05
 
 The first render-aware deployment attempt rolled back safely because nested `sh -lc` quoting stripped SQL string literals and PostgreSQL interpreted `PROCESSING` as a column. `ops/control-agent-updater.ps1` now passes the render-count SQL as a separate positional shell argument to `psql -c`, while reading `POSTGRES_USER` and `POSTGRES_DB` from the running PostgreSQL container. Deployment must still fail closed if render state cannot be read, wait only for actively PROCESSING CREATIVE_RENDER jobs, and allow resumable preprocessing to be interrupted/recovered.
+
+The first follow-up quoting fix still allowed the shell to split the SQL at whitespace (`psql: extra command-line argument "COUNT(*)"`). The final updater implementation removes `sh` from the render-count query entirely: it resolves `POSTGRES_USER` and `POSTGRES_DB` from the deployment `.env` with Compose-compatible defaults and passes the SQL directly from PowerShell to `docker exec ... psql -c`. Both failed attempts rolled back safely and did not advance the deployed SHA.
