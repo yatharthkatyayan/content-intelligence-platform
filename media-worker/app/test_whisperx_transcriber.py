@@ -140,6 +140,7 @@ class WhisperXTranscriberTest(unittest.TestCase):
                 request = json.loads(request_path.read_text(encoding="utf-8"))
                 self.assertEqual(str(audio.resolve()), request["audioPath"])
                 self.assertEqual("en", request["language"])
+                self.assertEqual("large-v3", request["modelOverride"])
                 result_path.write_text(
                     json.dumps({
                         "ok": True,
@@ -163,7 +164,7 @@ class WhisperXTranscriberTest(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0)
 
             with patch("app.whisperx_transcriber.subprocess.run", side_effect=fake_run):
-                result = transcribe_aligned(audio, "en")
+                result = transcribe_aligned(audio, "en", "large-v3")
 
         self.assertEqual("distil-large-v3", result.model)
         self.assertEqual("hello world", result.text)
