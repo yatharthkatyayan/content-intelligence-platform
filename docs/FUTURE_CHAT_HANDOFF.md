@@ -645,3 +645,30 @@ The currently deployed MCP bridge still calls the existing media worker. Direct
 read-only finalized-artifact review is a potential future flow, not current
 runtime behavior.
 
+
+
+### Light-review functional benchmark result — 2026-10-05
+
+A real current-laptop overlap test was performed without code/config changes.
+
+Background:
+- source 106 / workflow 21 actively PROCESSING / VIDEO_PREPROCESSING.
+
+Concurrent review against finalized S02E02 proxy:
+- metadata: HTTP 200;
+- 40s-70s audio extraction: HTTP 200, real audio/mpeg;
+- one frame from 40s-70s: HTTP 200.
+
+Afterward source 106 remained PROCESSING / VIDEO_PREPROCESSING with retryCount=0
+and no error.
+
+Treat this as a **provisional pass only for very lightweight review during video
+preprocessing**.
+
+Do NOT claim review overlap with local WhisperX is validated. No WhisperX stage
+was active and there is no current container-RAM telemetry. Conservative rule
+until tested: when distil-large-v3 is resident, allow metadata/transcript reads
+but defer FFmpeg review extraction.
+
+See `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
+
