@@ -252,6 +252,45 @@ The tunnel client authenticates to OpenAI over outbound HTTPS on
 `/v1/tunnel/*`. A runtime key does not itself invoke a model; model/API billing
 is a separate concern from tunnel transport.
 
+## Live tunnel validation — 2026-10-06
+
+The Secure MCP Tunnel is now operational on the local Content Platform.
+
+Validated through the deployed read-only control action `mcp.tunnel.status`:
+- tunnel-client `/healthz`: HTTP 200, `live`;
+- tunnel-client `/readyz`: HTTP 200, `ready`;
+- local stack deployment SHA:
+  `673a5ccd5b90d17c49d981a5d94c461defc90236`;
+- updater detected configured tunnel credentials and started the
+  `media-bridge-tunnel` sidecar automatically.
+
+This proves the local tunnel client is running, healthy and ready to poll/forward
+MCP traffic. It does **not** by itself prove the ChatGPT MCP app is installed.
+
+Current ChatGPT-side validation in the same conversation:
+- no `get_analysis_proxy_audio`, `get_review_frames` or
+  `get_review_metadata` tools are exposed to the conversation yet;
+- ChatGPT app permissions report `Content Platform Media Review` as
+  **not installed**;
+- therefore the next account-side step is to create/install the MCP app using
+  **Plugins -> Add -> Create MCP App -> Tunnel** and select the working tunnel,
+  then start a new chat with the app enabled.
+
+Permission audit boundary:
+- the bridge itself exposes only the three read-only media tools documented
+  below;
+- ChatGPT cannot inspect the actual endpoint permission grants of the user's
+  Platform runtime API key. A READY tunnel proves the key has sufficient tunnel
+  access, but does not prove the key lacks unrelated API permissions;
+- if the key was created as **All** rather than **Restricted**, that is broader
+  than required and should be replaced/limited;
+- the runtime identity needs only organization-level **Tunnels Read + Use** for
+  steady-state operation. **Tunnels Manage** is not needed by tunnel-client
+  after the tunnel already exists;
+- keep Responses, Models, Files, Assistants, Fine-tuning and other unrelated API
+  endpoint permissions disabled on the dedicated tunnel key when the key editor
+  permits endpoint-level restriction.
+
 ## Exact tunnel exposure / security boundary — 2026-10-06
 
 The Secure MCP Tunnel does **not** expose the laptop, Docker daemon, filesystem,
