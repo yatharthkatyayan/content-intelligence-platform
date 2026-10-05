@@ -216,3 +216,10 @@ The deployment gate passed 39 tests with no failures/errors. This includes:
 The cleanup implementation reserves Class A capacity before DeleteObject and
 will not delete a remote object unless the authoritative local file is
 successfully resolved first.
+
+
+## Analysis proxy exception to the 72-hour Short lifecycle — 2026-10-05
+
+By explicit user decision, whole analysis proxies may now use R2 as temporary ChatGPT review artifacts. Local proxy files remain authoritative and must be verified before manual/automatic remote deletion. Proxy R2 retention defaults to and is hard-capped at 96 hours (4 days), independently from rendered Shorts, which remain capped at 72 hours.
+
+Proxy objects use deterministic per-source-content keys, share the existing bucket-wide 9 GB storage guard and monthly Class A/Class B reservation ledger, and may be manually deleted before TTL expiry. After deletion/expiry they may be re-uploaded from the existing local proxy when needed; do not regenerate preprocessing merely to restore remote review access.
