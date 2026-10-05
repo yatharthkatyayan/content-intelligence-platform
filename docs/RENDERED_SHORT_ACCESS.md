@@ -351,3 +351,17 @@ user to expose R2 credentials on the phone.
 MCP remains the desired later automation for removing the manual
 download-and-upload step.
 
+
+
+## Rendered-Short R2 retention decision — 2026-10-05
+
+Rendered Shorts are temporary R2 phone/review artifacts.
+
+Accepted policy:
+- retain remotely for approximately 2-3 days;
+- hard maximum remains 72 hours;
+- local rendered MP4 remains authoritative;
+- normal expiry/cleanup is silent;
+- after cleanup the artifact becomes LOCAL_ONLY;
+- if phone/ChatGPT access is needed later, re-upload the existing local MP4 and create a fresh signed URL;
+- never rerender merely because the R2 copy expired.
