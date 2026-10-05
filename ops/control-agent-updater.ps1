@@ -568,7 +568,9 @@ Invoke-Checked "docker" @(
     "-m", "unittest",
     "app.test_review_artifacts",
     "app.test_task_notifications",
-    "app.test_whisperx_transcriber"
+    "app.test_whisperx_transcriber",
+    "app.test_groq_transcriber",
+    "app.test_local_episode"
 )
 
 Write-UpdaterLog "building media-bridge candidate $shortSha"
