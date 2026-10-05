@@ -4,7 +4,10 @@ Updated: 2026-10-06
 
 ## Status
 
-IN_PROGRESS — required before ChatGPT-owned direct-audio caption validation and autonomous rendered-Short media QA can be considered operational.
+CONNECTED_FOR_READ_ONLY_REVIEW — Secure MCP Tunnel and app calls are operational.
+Direct AudioContent delivery is not model-consumable in the active ChatGPT
+connector, so caption verification uses the approved contextual fallback rather
+than blocking on further transport work.
 
 ## Why this exists
 
@@ -517,9 +520,10 @@ firewall/public listener.
 
 ## Validation gate
 
-The bridge is not considered end-to-end DONE until ChatGPT itself calls
-`get_analysis_proxy_audio` through the connected Secure MCP Tunnel and receives
-a real audio content block from S02E02.
+Tunnel/app connectivity is considered operational after the verified S02E02
+metadata and audio-tool calls. Direct model listening remains unsupported by the
+active connector despite the bridge returning MCP AudioContent; this no longer
+blocks caption validation under the user-approved contextual fallback.
 
 First test:
 - sourceContentId: 87;
