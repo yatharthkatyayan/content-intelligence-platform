@@ -36,6 +36,25 @@ claim ChatGPT audio verification is operational until ChatGPT itself receives
 and consumes a real AudioContent result from this deployed bridge.
 
 
+### ChatGPT Desktop local media plugin — 2026-10-06
+
+The repository now packages a local Desktop plugin at
+`plugins/content-platform-media-review` and exposes it through
+`.agents/plugins/marketplace.json` as `content-platform-media-review`. Its
+portable `mcp.json` points only to `http://127.0.0.1:8092/mcp`, so the media
+bridge remains loopback-only while ChatGPT Desktop can consume actual MCP
+AudioContent/ImageContent when local MCP plugins are available on the user's
+account/surface. The bridge itself still defaults to ANALYSIS_PROXY-only access.
+
+Install-source command for a supported local client:
+`codex plugin marketplace add yatharthkatyayan/content-intelligence-platform --ref feature/engagement-bait-cross-episode-render`.
+Restart ChatGPT Desktop after adding/installing the plugin. Do not claim audio
+verification is operational until a Desktop chat actually calls
+`get_analysis_proxy_audio` and receives consumable audio.
+
+Secure MCP Tunnel remains optional for supported web/remote custom-MCP access;
+it is not required for the Desktop-local plugin route.
+
 ## Repository operating mode
 
 GitHub is the Content Platform code source of truth.
