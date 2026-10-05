@@ -253,6 +253,31 @@ Do not lossy-reencode the dubbed audio for the WhisperX proxy path. If the
 selected audio cannot be copied safely into the proxy container, fail closed and
 fix the proxy/container path rather than silently degrading transcription input.
 
+## Dubbed-anime ASR provider rule
+
+The persisted aligned preprocessing transcript is the provider-neutral
+authoritative baseline for word indexes/order/timestamps.
+
+Supported primary providers:
+- `local_whisperx` — existing local WhisperX fallback/default until Groq live
+  validation completes;
+- `groq` — Groq Free `whisper-large-v3`, implemented behind the same
+  transcript window/cache/persistence contract.
+
+Do not assume every new transcript was produced by WhisperX. Read the persisted
+`engine` / `modelName` and use the immutable aligned word rows from that
+transcript. Caption corrections remain an overlay and must not shift those
+baseline timestamps.
+
+Groq is Free-Plan-only by explicit user decision. Never add billing, upgrade the
+Groq account, silently switch to a paid STT provider, or use paid OpenAI
+transcription without new explicit user approval. If the free quota is exhausted,
+defer/fail safely.
+
+Do not remove local WhisperX or its durable caches until Groq has passed real
+window + whole-episode validation and multiple production episodes demonstrate
+acceptable timing/coverage/quality.
+
 ## Mandatory anime episode preprocessing order
 
 For anime episode preprocessing, preserve this exact persisted order:
@@ -261,8 +286,9 @@ For anime episode preprocessing, preserve this exact persisted order:
 CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
 Caption validation is ChatGPT-owned. The persisted analysis proxy is the
-audio/visual review artifact for this stage; cached WhisperX remains
-authoritative for word timing/order and transcript identity. Validation must
+audio/visual review artifact for this stage; the persisted aligned preprocessing
+transcript remains authoritative for word timing/order and transcript identity,
+regardless of whether its engine is local WhisperX or validated Groq. Validation must
 happen only after analysis-proxy, audio and video preprocessing are complete.
 
 When an episode reaches `WAITING_FOR_CAPTION_VALIDATION`, treat caption
@@ -293,13 +319,14 @@ verification-context boundary must fail closed unless analysis proxy, audio
 preprocessing and video preprocessing are all complete.
 
 Caption validation is explicitly word-by-word and two-pass:
-- every WhisperX word index must be reviewed against the English-dub audio in
-  the persisted analysis proxy, including words ultimately left unchanged;
+- every persisted aligned baseline word index must be reviewed using the
+  approved evidence path, including words ultimately left unchanged;
 - do not review only low-confidence or suspicious words;
-  verifier replaces it;
+- the verifier changes wording through the correction overlay, not baseline
+  timing/index identity;
 - perform a second complete pass over every word before submission;
 - the submission must identify the exact proxy artifact, verification model,
-  `reviewPassCount >= 2`, and explicitly enumerate every reviewed WhisperX
+  `reviewPassCount >= 2`, and explicitly enumerate every reviewed baseline
   word index in order;
 - unresolved wording must remain AMBIGUOUS rather than being guessed;
 - subtitles/CC may support names/terminology but must never override what is
@@ -310,15 +337,15 @@ and do not bypass the proxy-first stage.
 
 ## Mandatory whole-episode transcript verification
 
-For English-dub anime production, WhisperX word timings are authoritative and
-embedded subtitle/closed-caption wording is non-authoritative supporting
-evidence only.
+For English-dub anime production, the persisted preprocessing transcript's
+aligned word timings/indexes are authoritative and embedded subtitle/closed-
+caption wording is non-authoritative supporting evidence only.
 
 Before normal editorial planning or rendering from an episode:
-- fetch the complete full-episode WhisperX verification context;
-- self-assess every WhisperX word across the episode;
+- fetch the complete full-episode aligned-transcript verification context;
+- self-assess every aligned baseline word across the episode;
 - correct misunderstood names, terms and dialogue wording while preserving
-  WhisperX timing anchors;
+  baseline timing anchors;
 - persist complete contiguous verification coverage;
 - resolve or explicitly leave uncertain wording AMBIGUOUS;
 - require a READY verification with zero unresolved ambiguous spans.
@@ -495,7 +522,8 @@ After each successfully persisted and quality-checked phase, send the user a con
 
 ## ChatGPT-owned direct-audio caption transcription
 
-Caption validation must not run Whisper `large-v3` (or another full/focused ASR verifier) on the user's local machine or paid GPU as the second opinion. The preprocessing WhisperX transcript remains the immutable word-index/timing baseline.
+Caption validation must not run Whisper `large-v3` (or another full/focused ASR verifier) on the user's local machine or paid GPU as the second opinion. The persisted aligned preprocessing transcript remains the immutable
+word-index/timing baseline.
 
 For each validation range, prefer the selected English-dub audio from the exact
 persisted analysis proxy when ChatGPT can consume it. Direct audio extraction has
