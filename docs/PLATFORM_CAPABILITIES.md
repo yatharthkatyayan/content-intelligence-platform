@@ -648,3 +648,15 @@ Control actions:
 - `episode.analysis-proxy-remote-delete` (mutating, requires `sourceContentId`) — immediately remove the R2 copy after verifying the local proxy.
 
 Default/max proxy TTL is 96 hours (4 days). Expired/deleted proxies can be re-added from local without repeating preprocessing. Rendered-Short retention remains independently capped at 72 hours.
+
+
+## ChatGPT media bridge — not yet operational
+
+R2 remote access currently provides private temporary object access, but a signed MP4/MP3 URL is not itself proof that ChatGPT can consume the artifact as audio/video.
+
+The platform is adding a dedicated narrow read-only media bridge. Until its first real media round trip is validated:
+- do not claim ChatGPT can inspect an R2-only rendered Short as video/audio;
+- do not mark caption words verified from URL/base64-only evidence;
+- continue using the existing R2/local lifecycle and review extraction primitives;
+- treat `docs/CHATGPT_MEDIA_BRIDGE.md` as the design authority for this capability.
+
