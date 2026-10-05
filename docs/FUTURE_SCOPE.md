@@ -620,3 +620,32 @@ plane has no RAM telemetry.
 Before implementation, repeat the minimal overlap test during a naturally active
 local WhisperX stage or add approved resource telemetry.
 
+
+
+### Worst-case light-review benchmark decision — 2026-10-05
+
+Status: DESIGN VIABLE WITH STRICT BOUNDARY; implementation still requires
+explicit user approval.
+
+Measured stress:
+- 4 minutes of bounded audio extraction in six consecutive requests: PASS;
+- 2-minute / 18-frame visual sweep: PASS;
+- 2-minute shot/face analysis: PASS but HEAVY;
+- uncached 45-second local distil-large-v3 inference: PASS itself;
+- concurrent heavy source-101 proxy work failed with explicit
+  `Cannot allocate memory`.
+
+Therefore:
+- preserve exactly one heavy media/ML lane on current hardware;
+- LIGHT_REVIEW can be designed separately and may overlap where it avoids model
+  loads/heavy transcode;
+- heavy review joins the heavy lane;
+- render takes priority over background preprocessing at safe checkpoints;
+- true multi-review concurrency remains unvalidated and should not be enabled;
+- literal 2-minute video-clip transport remains unbenchmarked because no
+  existing endpoint exposes it.
+
+Potential later optimization:
+- move the tiny MCP/tunnel control bridge to the Windows host to avoid consuming
+  the limited Docker budget, while keeping media/ML execution in Docker.
+
