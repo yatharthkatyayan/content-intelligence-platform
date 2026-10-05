@@ -5348,10 +5348,17 @@ def extract_local_episode_dub_transcript(
             episodeDurationSeconds=round(episode_duration, 3),
         )
         try:
-            transcript = transcribe_aligned(
-                audio_path,
-                request.language or "en"
-            )
+            if transcription_provider() == "groq":
+                transcript = _transcribe_groq_full_episode_audio(
+                    transcription_audio_paths,
+                    transcription_windows,
+                    request.language or "en",
+                )
+            else:
+                transcript = transcribe_aligned(
+                    transcription_audio_paths[0],
+                    request.language or "en"
+                )
         except Exception as exception:
             raise HTTPException(
                 status_code=500,
