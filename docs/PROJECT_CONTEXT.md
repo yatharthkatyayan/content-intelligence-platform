@@ -1076,55 +1076,35 @@ Control-agent verification context/get/submit actions are documented in
 
 ### Current preprocessing/deployment state — 2026-10-05
 
-The legacy S03E09 full-resolution GPU upload attempt is over and must not be
-treated as active work.
+Current deployed stack:
+- deployed SHA: `1135b3d4309d43e20f5b492d0555f5e0f94d7e6e`;
+- work-session listener is active;
+- the newer proxy-first workflow branch has not yet been deployed.
 
-Current verified runtime state:
-- JJK S02E17 -> sourceContentId 93 -> workflowId 8 was last observed in stale
-  pre-recovery `PROCESSING / AUDIO_PREPROCESSING`;
-- JJK S03E04 -> sourceContentId 94 -> workflowId 9 was last observed in stale
-  pre-recovery `PROCESSING / AUDIO_PREPROCESSING`;
-- JJK S03E09 -> sourceContentId 95 is available locally, but the legacy GPU
-  attempt did not complete the approved preprocessing lifecycle;
-- GridShare instance `b39e441f-b68a-4aef-b8f3-7bcaf9485847` is STOPPED;
-- there is currently no paid GPU that should be kept alive for this recovery;
-- the old synchronous upload issue #468 ended as
-  `UNCERTAIN_PREVIOUS_ATTEMPT` and must not be blindly replayed.
+Season 2 runtime:
+- source 100 / S02E12 has a completed analysis proxy and workflow 10 is
+  PROCESSING / AUDIO_PREPROCESSING;
+- source 101 / S02E13 is ingested; first proxy creation returned HTTP 500 and
+  needs inspection/retry;
+- source 102 / S02E14 proxy creation is currently in progress;
+- S02E22 local file is corrupt (invalid EBML header at byte 0) and must be
+  redownloaded before ingest/preprocessing;
+- other valid Season 2 episodes are ingested or locally available for the
+  background queue.
 
-The active branch contains the replacement architecture:
-- persisted `ANALYSIS_PROXY` as the first episode-preprocessing stage;
-- the proxy preserves timeline and selected English-dub audio and is reused for
-  caption-validation visual/context review;
-- explicit full-episode `CAPTION_VALIDATION` workflow stage after video preprocessing;
-- application-start recovery for workflows left PROCESSING;
-- observable GPU bootstrap/benchmark lifecycle with automatic artifact fetch,
-  local verification, GPU stop and local import;
-- separated anime/media/analytics/notification execution lanes;
-- real concurrent notification delivery through poller + delivery executor;
-- API/control-plane startup independence from the media worker.
+The branch now implements the canonical preprocessing architecture:
+`ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
+CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-Repository validation:
-- transcript-stage validation run `37235450604` passed;
-- GPU auto-finalization validation run `37236098202` passed;
-- expanded notification validation run `37239838557` passed 44 tests with
-  zero failures/errors/skips.
+The persisted analysis-proxy stage stores the proxy artifact ID, original-source
+fingerprint, proxy-config fingerprint and duration. Caption-validation context
+uses this persisted proxy metadata plus cached WhisperX coverage and no longer
+reopens the full source MKV merely to construct the validation context.
 
-Runtime deployment is still pending. Control issue #480 verified the current
-manual work-session listener is `LISTENING` with a live 2-second heartbeat
-(PID 5304), so deployment may proceed after repository validation passes.
+Deployment is intentionally held until the currently useful E12 audio/E14 proxy
+operations reach a safe boundary. Do not interrupt them just to update the
+stack.
 
-Required recovery order:
-1. the user starts the manual update listener;
-2. verify `control-agent.listener-status == LISTENING`;
-3. request deployment of the current branch and confirm the deployed SHA;
-4. allow application-start recovery to reconcile sources 93 and 94;
-5. query their fresh states before any explicit requeue;
-6. validate notification delivery while unrelated media work is active;
-7. resume source 95 preprocessing only through the proxy-first flow;
-8. obtain explicit user approval before launching any new paid/cloud GPU.
-
-Do not manually reset/requeue sources 93/94 before the new stack has had a
-chance to perform startup recovery.
 
 ### Caption correction is an explicit preprocessing stage — 2026-10-05
 
