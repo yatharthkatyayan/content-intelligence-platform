@@ -2053,6 +2053,26 @@ class ContentControlAgentTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     app.validated_analysis_proxy_path("../proxy.mp4")
 
+    def test_mcp_tunnel_status_checks_health_and_readiness(self):
+        with patch.object(
+            app,
+            "endpoint_request",
+            side_effect=[
+                {"httpStatus": 200, "body": {"rawResponse": "ok"}},
+                {"httpStatus": 200, "body": {"rawResponse": "ready"}},
+            ],
+        ) as endpoint_mock:
+            result = app.mcp_tunnel_status()
+
+        self.assertEqual("READY", result["status"])
+        self.assertEqual(2, endpoint_mock.call_count)
+        self.assertTrue(
+            endpoint_mock.call_args_list[0].args[0].url.endswith("/healthz")
+        )
+        self.assertTrue(
+            endpoint_mock.call_args_list[1].args[0].url.endswith("/readyz")
+        )
+
     def test_episode_preprocess_maps_to_whitelisted_endpoint(self):
         call = app.command_to_call(
             "episode.preprocess",
