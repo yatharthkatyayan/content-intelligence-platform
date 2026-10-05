@@ -542,3 +542,43 @@ Until hardware changes and a new benchmark proves otherwise:
 The media bridge may eventually run on the host instead of Docker to preserve
 Docker RAM, but do not move/remove it without explicit user approval.
 
+
+
+### Idle-only preprocessing rule for current hardware
+
+This supersedes the earlier overlap-oriented LIGHT_REVIEW rule.
+
+On the current 8-GB / ~4-GB-Docker laptop:
+- background anime preprocessing runs only while the media lane is idle;
+- user-driven review/render/interactive media work has priority;
+- when interactive media work arrives, stop claiming new preprocessing units,
+  finish the current safe atomic unit, persist progress, and yield;
+- yielding must not increment retry count or mark the workflow FAILED;
+- resume background preprocessing from persisted stage/chunk after interactive
+  work ends and the system is idle again;
+- do not run local WhisperX/proxy generation/video preprocessing concurrently
+  with user-driven review/render media work merely because a specific benchmark
+  once succeeded.
+
+Notifications, status reads, database reads and control-plane operations remain
+independent unless they perform material media compute.
+
+Do not claim the source-101 memory failure was caused by the stress benchmark;
+similar memory/proxy problems existed before it.
+
+### Review-audio phone-notification rule
+
+Routine `REVIEW_ARTIFACT_AUDIO` tasks must be silent on Telegram/phone.
+They remain logged for observability.
+
+Caption-validation phase completion is a separate meaningful user milestone and
+must still send its concise notification.
+
+### Media-bridge container rule
+
+The port-8092 `content-platform-media-bridge` is an MCP adapter, not a media
+processor. It currently forwards narrow review requests to the media worker and
+returns MCP media content.
+
+Do not remove/move it merely to reduce containers. Final Docker-vs-host placement
+must be decided as part of the approved media-bridge implementation design.
