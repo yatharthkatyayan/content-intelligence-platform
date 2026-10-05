@@ -629,3 +629,159 @@ The light-review concept remains viable, with a much clearer boundary:
 - YES: benchmark evidence supports continuing design work;
 - NO: current evidence does not justify parallel heavy-worker implementation.
 
+
+
+## Superseding scheduling decision — preprocessing is idle-only — 2026-10-05
+
+This section supersedes the earlier candidate design that allowed LIGHT_REVIEW
+to overlap background preprocessing.
+
+By explicit user decision, the current 8-GB / ~4-GB-Docker laptop should use a
+simpler and safer resource policy:
+
+**background preprocessing runs only while the platform is otherwise idle.**
+
+When user-driven media work is requested, preprocessing yields and the requested
+work owns the machine's media capacity.
+
+This decision is motivated by:
+- the very small current Docker memory budget;
+- prior pre-existing `Cannot allocate memory` failures before the stress test;
+- the desire to avoid a fragile distinction between "light enough to overlap"
+  and "too heavy to overlap";
+- the fact that review needs may expand from a short audio extraction to several
+  minutes of audio, broad frame inspection, shot analysis or video review;
+- the requirement that interactive review/render work should remain responsive.
+
+The source-101 memory failure observed during stress testing must **not** be
+documented as a newly discovered root cause. Source 101 already had memory/read/
+duration failures before the benchmark. The stress test only reinforced the
+decision to avoid relying on concurrent heavy work.
+
+### Current-machine execution model
+
+Treat media capacity as one exclusive interactive/heavy lane plus one idle
+background producer.
+
+Priority:
+
+`USER_INTERACTIVE_MEDIA / REVIEW / RENDER > BACKGROUND_PREPROCESSING`
+
+Background preprocessing:
+- may run while the system is idle;
+- must not start a new atomic preprocessing unit after an interactive media
+  request becomes pending;
+- if already inside one safe/non-interruptible atomic unit, finish that unit;
+- persist/checkpoint completion;
+- transition to a resumable paused/yielded state;
+- must not increment retry count merely because it yielded;
+- must not mark the episode FAILED merely because it yielded.
+
+Interactive media work includes:
+- ChatGPT proxy audio retrieval for caption validation;
+- frame/video review;
+- shot/face analysis;
+- rendered-Short QA;
+- creative rendering;
+- other user-requested FFmpeg/model/media operations.
+
+After interactive work is finished:
+- wait until the platform is idle again;
+- resume the oldest/next eligible background preprocessing job from its persisted
+  stage/chunk;
+- reuse completed proxy/audio/video/transcript artifacts;
+- never restart an episode from the beginning merely because it yielded.
+
+### What does NOT need to pause preprocessing
+
+Do not treat every API call as interactive media work.
+
+These should remain independently serviceable:
+- notification delivery;
+- control/status reads;
+- GitHub/control-agent coordination;
+- database reads;
+- simple workflow/queue status checks;
+- other operations that do not materially consume the constrained media/ML
+  resources.
+
+The resource scheduler should protect **media compute**, not freeze the entire
+platform.
+
+### Review lane classification
+
+For the current laptop, there is no longer a concurrency distinction between
+LIGHT_REVIEW and HEAVY_REVIEW for scheduling purposes.
+
+Some review operations are objectively cheap, but all user-driven review media
+operations should receive exclusive priority over background preprocessing.
+
+This intentionally trades a little theoretical throughput for:
+- predictable memory use;
+- simpler scheduling;
+- fewer OOM edge cases;
+- responsive ChatGPT review;
+- easier reasoning and recovery.
+
+The benchmark remains useful because it proved that the review operations
+themselves can run on the laptop. It should no longer be interpreted as a reason
+to overlap them with preprocessing.
+
+### Idle/resume design requirements
+
+Future implementation should define an explicit activity lease rather than
+guessing from CPU use.
+
+Conceptual states:
+
+- `BACKGROUND_ACTIVE`
+- `YIELD_REQUESTED`
+- `PAUSED_FOR_INTERACTIVE`
+- `INTERACTIVE_ACTIVE`
+- `IDLE_COOLDOWN`
+- `BACKGROUND_RESUMING`
+
+Suggested behavior:
+1. preprocessing is running;
+2. interactive review/render request arrives;
+3. scheduler sets `YIELD_REQUESTED`;
+4. current atomic preprocessing unit finishes;
+5. progress is persisted;
+6. preprocessing releases the media lane;
+7. interactive work runs;
+8. when no interactive media lease/request remains, begin a short idle cooldown;
+9. resume background preprocessing from the persisted continuation point.
+
+The exact cooldown should be benchmarked/selected during implementation; do not
+hard-code a value in design documentation.
+
+### Render priority within interactive work
+
+Creative render remains high priority.
+
+Suggested interactive ordering:
+
+`CREATIVE_RENDER > ACTIVE_USER_REVIEW > OTHER_INTERACTIVE_MEDIA > BACKGROUND_PREPROCESSING`
+
+Do not interrupt an already executing atomic render/review operation merely to
+start another one unless a future explicit cancellation model is designed.
+
+### Review audio notifications
+
+Review artifact operations are internal/editorial tools and should remain silent
+on the phone.
+
+The current media-worker silent-notification set already includes metadata,
+frames, transcript review and shot review, but currently omits
+`REVIEW_ARTIFACT_AUDIO`.
+
+Required future implementation:
+- add `REVIEW_ARTIFACT_AUDIO` to the silent notification policy;
+- preserve task logs/observability;
+- do not send STARTED/COMPLETED/FAILED Telegram messages for routine review-audio
+  extraction;
+- caption-validation **phase completion** notifications remain required because
+  those are meaningful user milestones.
+
+No code change is authorized yet.
+
