@@ -1318,3 +1318,24 @@ Net change from the earlier evening snapshot: S02E18, S02E19, S02E20 and S02E21 
 The canonical persisted order remains:
 `ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
+
+
+### Current-laptop scheduler decision superseded — 2026-10-05
+
+The user chose a simpler current-hardware model after benchmarking:
+
+**preprocessing is idle/background work only.**
+
+Any user-driven media review, caption-audio retrieval, visual review, shot analysis or creative render should cause preprocessing to yield at the next safe persisted boundary and resume later from the same stage/chunk.
+
+Do not attempt to maximize overlap between review and preprocessing on the current 8-GB / ~4-GB-Docker laptop. Treat review as potentially heavy even when a particular request is cheap.
+
+Control/status/database/notification operations remain independent and do not need to pause media preprocessing.
+
+The source-101 `Cannot allocate memory` failure was not newly introduced by the benchmark; similar memory/read/proxy failures existed earlier. Do not claim benchmark causality.
+
+The current `content-platform-media-bridge` container on `127.0.0.1:8092` is only the MCP translation adapter:
+MCP request -> media-worker review HTTP endpoint -> MCP AudioContent/ImageContent.
+It is not another renderer/preprocessor. Core media processing does not require it, but the currently planned Secure MCP ChatGPT media-access path does.
+
+Review artifact audio extraction must become phone-silent during implementation; caption-validation phase completion notifications remain required.
