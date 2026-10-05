@@ -765,3 +765,23 @@ Future use requires:
 Default expectation: zero hosted Actions usage during normal Content Platform
 development.
 
+## Free hosted video-processing offload
+
+Status: DEFERRED
+
+The user asked whether local video-processing load can also be moved to a free
+hosted service, but explicitly asked not to implement such a service now.
+
+Current assessment:
+- Cloudinary Free is the closest managed video transformation/transcoding option
+  and currently provides a limited monthly free credit pool;
+- Kaggle Notebooks provide free remote CPU/GPU compute and can run FFmpeg, but
+  session limits and availability make them unsuitable as an always-on
+  production service;
+- Cloudflare Stream has free ingress/encoding but paid storage and delivery, so
+  it is not a zero-cost replacement for the local video pipeline.
+
+Keep lightweight FFmpeg video preparation local while Groq removes the expensive
+ASR load. Revisit only if measurements show video preprocessing is the next
+material bottleneck, and perform a fresh cost/quota/automation review before any
+hosted video service is introduced.
