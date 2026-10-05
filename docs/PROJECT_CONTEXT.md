@@ -1362,3 +1362,12 @@ Do not require a Cloudflare mobile app or expose R2 credentials on the phone.
 The autonomous MCP bridge remains future work and is no longer a blocker for
 current caption/media review.
 
+
+
+### Minimal phone notification policy — 2026-10-05
+
+The user does not want technical lifecycle spam. Telegram should carry only actionable milestones: caption validation ready, caption phase complete, final Short ready with Watch Short button, terminal render/preprocessing failures, explicit proxy-download readiness, real approval/action requests, paid-GPU start/terminal state, and R2 safety warnings/blocks.
+
+Queue/start/pause/retry/resume/chunk/review-artifact/internal R2/analytics events should stay in logs/status APIs.
+
+Rendered Shorts are temporary R2 artifacts for roughly 2-3 days (hard max 72h) and can be re-uploaded later from the authoritative local MP4 after becoming LOCAL_ONLY.
