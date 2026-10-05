@@ -81,6 +81,66 @@ public class AnimeDubTranscriptPersistenceService {
     }
 
     @Transactional(readOnly = true)
+    public Optional<AnimeDubTranscriptSnapshot> findBestFullCoverage(
+            Long sourceContentId,
+            String sourceFingerprint,
+            double episodeDurationSeconds
+    ) {
+        if (sourceContentId == null
+                || sourceFingerprint == null
+                || sourceFingerprint.isBlank()
+                || !Double.isFinite(episodeDurationSeconds)
+                || episodeDurationSeconds <= 0.0) {
+            throw new IllegalArgumentException(
+                    "Source identity and positive duration are required"
+            );
+        }
+
+        List<AnimeDubTranscript> transcripts = transcriptRepository
+                .findBySourceContentIdAndSourceFingerprint(
+                        sourceContentId,
+                        sourceFingerprint
+                );
+
+        Optional<AnimeDubTranscriptSnapshot> exactFullEpisode = transcripts.stream()
+                .filter(transcript ->
+                        transcript.getWindowStartTimeSeconds() == null
+                                && transcript.getWindowEndTimeSeconds() == null
+                )
+                .sorted(
+                        Comparator.comparing(
+                                AnimeDubTranscript::getUpdatedAt,
+                                Comparator.nullsLast(
+                                        Comparator.reverseOrder()
+                                )
+                        )
+                )
+                .map(this::toSnapshotIfComplete)
+                .flatMap(Optional::stream)
+                .findFirst();
+
+        if (exactFullEpisode.isPresent()) {
+            return exactFullEpisode;
+        }
+
+        return transcripts.stream()
+                .map(AnimeDubTranscript::getConfigFingerprint)
+                .filter(config -> config != null && !config.isBlank())
+                .distinct()
+                .map(config -> findCovering(
+                        sourceContentId,
+                        sourceFingerprint,
+                        config,
+                        0.0,
+                        episodeDurationSeconds
+                ))
+                .flatMap(Optional::stream)
+                .max(Comparator.comparingInt(
+                        snapshot -> snapshot.words().size()
+                ));
+    }
+
+    @Transactional(readOnly = true)
     public Optional<AnimeDubTranscriptSnapshot> findFullEpisode(
             Long sourceContentId,
             String sourceFingerprint
