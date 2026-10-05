@@ -1201,6 +1201,25 @@ Post-deploy safety follow-up:
 - the PROCESSING-workflow idempotency guard is deployed in the current local
   stack and is now the runtime baseline.
 
+### Render-aware, preprocessing-resumable deployment — 2026-10-05
+
+Platform deployment must fail closed around active creative rendering. The
+Windows updater waits immediately before container replacement while any
+`media_processing_jobs` row is `PROCESSING` with
+`job_type = CREATIVE_RENDER`. Queued render jobs do not block a deployment;
+only an actually executing render is protected from interruption.
+
+Background episode preprocessing does not block deployment. If container
+replacement interrupts a PROCESSING anime workflow, the existing
+`AnimeEpisodeWorkflowRecovery` requeues it on `ApplicationReadyEvent` at the
+same persisted stage without incrementing retry count. Completed stage
+timestamps and cache-backed artifacts remain authoritative, so restart resumes
+from the durable stage/cache rather than restarting the whole episode.
+
+The updater deliberately checks render-idle status only after candidate images
+and tests are ready, minimizing the time between the final render check and
+replacement. If PostgreSQL/render state cannot be read, deployment fails closed.
+
 ### Caption-validation direct-audio safety gate — 2026-10-05
 
 Caption validation now has a mandatory direct-audio evidence path. The
