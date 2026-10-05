@@ -599,3 +599,24 @@ Do not redesign correctness/state management for stronger hardware. Persisted
 checkpoints, priority, idempotency, caption verification, notification
 isolation, local-authoritative artifacts and cost safety remain invariant.
 
+
+
+### Light-review lane benchmark status — 2026-10-05
+
+Status remains EXPERIMENT / READY_FOR_DESIGN, not implementation-approved.
+
+First live test:
+- source 106 actively VIDEO_PREPROCESSING;
+- concurrent metadata read: PASS;
+- concurrent 30-second proxy audio extraction: PASS;
+- concurrent single-frame extraction: PASS;
+- source 106 remained retryCount=0 / errorMessage=null.
+
+This is enough to keep the light-review-lane idea viable, but not enough to
+enable it generally. Overlap with local distil-large-v3 WhisperX remains
+unproven because no AUDIO_PREPROCESSING stage was active and the current control
+plane has no RAM telemetry.
+
+Before implementation, repeat the minimal overlap test during a naturally active
+local WhisperX stage or add approved resource telemetry.
+
