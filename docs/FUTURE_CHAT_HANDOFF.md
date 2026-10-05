@@ -173,6 +173,26 @@ result. Issue #614 is the active full-proxy `large-v3` transcription for
 S02E02; reuse its persisted cache once complete rather than starting uncached
 window transcriptions.
 
+## Caption-validation readiness hardening — 2026-10-05
+
+Before resuming any episode caption validation, the branch was hardened so the
+process cannot rely on transcript-to-transcript comparison alone:
+- new allowlisted `review.audio` returns a direct <=45-second compressed audio
+  clip from the persisted `ANALYSIS_PROXY`, with exact timestamps and proxy
+  fingerprint;
+- verification context now fails closed unless analysis proxy, audio
+  preprocessing and video preprocessing are all complete;
+- `AnimeEpisodeWorkflowStage` declaration now matches the canonical runtime
+  order with VIDEO_PREPROCESSING before CAPTION_VALIDATION;
+- direct English-dub proxy audio is mandatory evidence for every word in both
+  complete review passes; cached `large-v3` review remains supporting evidence,
+  not a substitute for listening;
+- do not start/resume caption validation merely because these changes are in the
+  repository. First deploy and validate the code/tests/runtime capability, then
+  begin validation only as a separate explicit next action.
+
+No caption-verification submission was performed as part of this hardening.
+
 ## Current caption-validation work — 2026-10-05
 
 S02E02/source 87 is selected as the first explicit caption-validation episode.
