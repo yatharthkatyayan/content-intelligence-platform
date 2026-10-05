@@ -25,9 +25,7 @@ WHERE analysis_proxy_completed_at IS NULL
       'QUEUED',
       'PROCESSING',
       'WAITING_FOR_CAPTION_VALIDATION',
-      'WAITING_FOR_INTELLIGENCE',
-      'FAILED',
-      'PAUSED'
+      'WAITING_FOR_INTELLIGENCE'
   )
   AND stage NOT IN (
       'PREPROCESSING_COMPLETED',
