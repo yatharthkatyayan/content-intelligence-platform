@@ -27,8 +27,8 @@ public class AnimeEpisodeWorkflowController {
     private final AnimeDubTranscriptVerificationService transcriptVerificationService;
 
     /**
-     * Stage 1: audio preprocessing + video preprocessing + caption correction
-     * + Episode Intelligence.
+     * Stage 1: analysis proxy + audio preprocessing + video preprocessing
+     * + caption validation + Episode Intelligence.
      *
      * Kept as /process for backward compatibility, but it now intentionally
      * stops at PREPROCESSING_COMPLETED after durable Episode Intelligence instead
