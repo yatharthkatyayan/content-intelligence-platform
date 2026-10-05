@@ -459,3 +459,38 @@ notifications. A successfully persisted caption-validation phase should still
 send its one concise phase-complete notification and wait for explicit user
 continuation.
 
+
+
+## Temporary media-download actions — 2026-10-05
+
+Accepted current phone workflow:
+
+### Rendered Short
+
+Keep the existing compact artifact-ready notification and
+`▶️ Watch Short` signed-R2 action. The user may download that MP4 and upload it
+directly into ChatGPT when complete model-side audio/video inspection is needed.
+
+### Analysis proxy
+
+When an explicitly requested whole analysis proxy becomes AVAILABLE in guarded
+private R2, provide a concise artifact-ready notification with:
+
+`⬇️ Download Proxy`
+
+The action targets a short-lived private presigned GET URL.
+
+Do not send notification spam for:
+- individual review.audio calls;
+- frame samples;
+- metadata lookups;
+- internal proxy reads.
+
+A proxy-download-ready message is allowed because it is an actionable
+user-facing transfer milestone.
+
+The Download Proxy action is an accepted implementation requirement. Do not
+claim it is deployed until runtime validation confirms the button/link.
+
+No R2 API credentials should be exposed in Telegram or required on the phone.
+
