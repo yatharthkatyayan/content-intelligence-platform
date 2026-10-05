@@ -149,6 +149,13 @@ resumes from persisted state. Do not restart completed expensive stages and do
 not classify a priority yield as failure.
 
 
+Proxy-first repository validation is green:
+- notification/workflow run `37252768290` passed 56 tests with zero
+  failures/errors;
+- GPU/media-worker run `37252594323` succeeded;
+- deploy only after currently active local work reaches a safe boundary.
+
+
 ## Current local anime source discovery
 
 The local anime library is provided to Docker through:
