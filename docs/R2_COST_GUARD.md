@@ -252,3 +252,10 @@ This does not change any cost-safety invariant:
 A Telegram download action must use the same guarded presigned-GET path and must
 not bypass operation reservations or expose permanent bucket credentials.
 
+
+
+## Rendered-Short TTL clarification — 2026-10-05
+
+Rendered Shorts use a temporary 2-3 day R2 lifecycle, with 72 hours remaining the absolute hard ceiling. They may be cleaned up earlier within that window when configured or appropriate.
+
+After remote cleanup, the local copy remains authoritative and may be uploaded again later when phone/ChatGPT access is requested. Expiry is normal and should not generate a phone notification.
