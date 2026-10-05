@@ -282,3 +282,11 @@ Rendered Shorts retain their existing maximum 72-hour remote retention. Both art
 ### Proxy upload transport
 
 Whole analysis proxies use multipart R2 upload rather than the rendered-Short single-Put path. Parts are 8 MiB with bounded retries and failed multipart sessions are aborted. This isolates slow/interrupted home-uplink failures to a small part and does not alter the existing rendered-Short upload contract.
+
+
+## ChatGPT model-consumable media handoff
+
+The existing R2 layer solves temporary private storage and phone/browser access, but not the final ChatGPT media-ingestion hop. A signed rendered-Short URL must not be treated as proof that ChatGPT can inspect the video/audio.
+
+A reusable read-only ChatGPT media bridge is now IN_PROGRESS. It will preserve the existing rendered-Short R2 lifecycle and expose only approved media by platform ID. See `docs/CHATGPT_MEDIA_BRIDGE.md`.
+
