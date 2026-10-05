@@ -579,3 +579,36 @@ This is an explicit exception to the older statement that raw analysis proxies r
 ### Analysis-proxy R2 transfer hardening — 2026-10-05
 
 The first S02E02 whole-proxy R2 upload exposed that a monolithic S3 PutObject is too fragile/slow for the local uplink even though the proxy is only 140,008,100 bytes. Analysis-proxy uploads therefore use multipart R2 transfer with 8 MiB parts, bounded per-part retries, abort-on-failure, deterministic object keys, and durable FAILED/root-cause state. Rendered-Short upload behavior remains unchanged.
+
+
+### Resume point: ChatGPT media bridge — 2026-10-05
+
+Do not redesign the media bridge from scratch.
+
+Selected primary path:
+`existing media-worker -> local read-only MCP media-bridge -> OpenAI Secure MCP Tunnel -> ChatGPT`.
+
+Already deployed:
+- local media bridge at SHA `6d45f0edc0510a25d7e05e66bac5787a93f71d78`;
+- bridge provides actual AudioContent for <=45-second ANALYSIS_PROXY audio and
+  ImageContent for approved proxy/generated-video frames.
+
+Repository but not yet deployed:
+- optional official `ghcr.io/openai/tunnel-client:v0.0.15` sidecar;
+- updater auto-start when local tunnel ID/API key exist.
+
+Current operational blocker:
+- manual update listener reported STOPPED after the local bridge deployment;
+- before the next repo deployment, ask the user to start the documented manual
+  listener if it remains stopped.
+
+One-time user/account action still required:
+- create/associate OpenAI Secure MCP Tunnel;
+- place tunnel ID/runtime API key in local `.env` only;
+- connect a ChatGPT developer-mode app using Tunnel.
+
+Immediately after connection, test S02E02 artifact
+`anime-analysis-942952424ae41b06-7c80c32d4d.mp4` through
+`get_analysis_proxy_audio`. Do not resume word verification until actual audio
+is received by the model.
+
