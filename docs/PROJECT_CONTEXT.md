@@ -1144,9 +1144,12 @@ Caption-validation v2 work in the current branch:
   `reviewPassCount >= 2`, and every WhisperX word index in order;
 - every word, including unchanged words, must be reviewed against proxy audio
   and then rechecked in a second complete pass;
-- this v2 audio-review capability is repository-validated on the Spring side
-  and is awaiting media-worker validation/deployment before S02E02 can be
-  submitted READY.
+- caption-validation v2 is deployed at
+  `b48791f5e467548eebdeb51efc2f50ae46c3f5ce`;
+- local deployment passed 86 Spring tests plus the media-worker
+  review/notification/WhisperX tests and post-deploy health;
+- S02E02 pass 1 has started with proxy-audio review window 1/45
+  (word indexes 0-22, 13.326s-44.040s) using `large-v3`.
 
 Post-deploy safety follow-up:
 - a later batch-queue race was identified: a new preprocess/batch request could
@@ -1154,9 +1157,8 @@ Post-deploy safety follow-up:
 - the repository now makes preprocess requests idempotent for PROCESSING
   workflows: return the live state without requeue/restage;
 - regression coverage is green in GitHub Actions;
-- this safety patch is **not yet deployed** because S02E01/source 86 is actively
-  running ANALYSIS_PROXY and should be allowed to finish that atomic unit first;
-- do not submit another bulk preprocess batch until this guard is deployed.
+- the PROCESSING-workflow idempotency guard is deployed in the current local
+  stack and is now the runtime baseline.
 
 ### Caption validation is an explicit preprocessing stage — 2026-10-05
 
