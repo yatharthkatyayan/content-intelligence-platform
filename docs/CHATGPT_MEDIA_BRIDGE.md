@@ -259,14 +259,28 @@ transport when ChatGPT Desktop supports local MCP plugins for the user's account
 - server remains loopback-only;
 - default bridge artifact scope remains `ANALYSIS_PROXY` only.
 
-The repo marketplace can be added from a supported local client with:
+The Codex CLI is **optional**, not required. On the user's current Windows
+machine the `codex` executable is not installed/on PATH, so do not block this
+integration on that command.
 
-`codex plugin marketplace add yatharthkatyayan/content-intelligence-platform --ref feature/engagement-bait-cross-episode-render`
+Preferred account-side setup in ChatGPT Desktop:
+1. open **Plugins**;
+2. select **Add (+)**;
+3. if available, choose **Create custom MCP server**;
+4. use `http://127.0.0.1:8092/mcp` as the MCP server URL;
+5. accept the local-MCP risk warning only after confirming the URL is loopback;
+6. choose **Create as a plugin**;
+7. test the resulting Desktop-only plugin in a new chat.
 
-Then restart ChatGPT Desktop, install `content-platform-media-review` from the
-`Content Platform Local` marketplace, and test in a new Desktop chat. Local MCP
-plugin tools do not become available in web/mobile merely because the plugin is
-saved to the account.
+Alternative repo-local path: when ChatGPT Desktop/Codex is opened against the
+trusted local repository, it can discover
+`$REPO_ROOT/.agents/plugins/marketplace.json` directly. The CLI command
+`codex plugin marketplace add ...` is only a convenience for explicitly
+registering a marketplace source; it is not a runtime requirement.
+
+After installing/creating the plugin, restart ChatGPT Desktop if needed and test
+in a new Desktop chat. Local MCP plugin tools do not become available in
+web/mobile merely because the plugin is saved to the account.
 
 This Desktop path does not require exposing the bridge publicly or provisioning
 a Secure MCP Tunnel. Secure MCP Tunnel remains the separate option for supported
