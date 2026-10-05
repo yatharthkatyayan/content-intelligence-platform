@@ -1345,3 +1345,28 @@ Tunnel is unavailable.
 End-to-end status remains IN_PROGRESS until ChatGPT receives a real S02E02 audio
 content block through the tunnel. See `docs/CHATGPT_MEDIA_BRIDGE.md`.
 
+
+
+### Current-machine hardware plan recorded — 2026-10-05
+
+The Content Platform laptop has 8 GB RAM with approximately 4 GB allocated to
+Docker. Local preprocessing intentionally uses `distil-large-v3` and
+`WHISPERX_BATCH_SIZE=1`; the repo already contains real preprocessing
+`Cannot allocate memory` failures. Therefore current throughput design must
+assume little memory headroom.
+
+The accepted **potential** architecture is one serialized heavy media/ML lane
+plus a lightweight independent ChatGPT review/control lane. Background
+preprocessing may continuously consume the heavy lane when idle; a render must
+take priority and background work should yield at a safe persisted unit/stage.
+Lightweight review may overlap only after real memory benchmarking confirms safe
+headroom. Heavy review joins the serialized heavy lane.
+
+The currently deployed MCP bridge still delegates extraction to the media
+worker; separating finalized-artifact review into a tiny read-only service is
+future design only and is not authorized for implementation yet.
+
+A dedicated current-hardware design is now authoritative at
+`docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`. Stronger future hardware should improve
+concurrency/model quality without changing workflow correctness/invariants.
+
