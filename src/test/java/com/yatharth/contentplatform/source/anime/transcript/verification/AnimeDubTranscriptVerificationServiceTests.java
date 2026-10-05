@@ -28,6 +28,10 @@ class AnimeDubTranscriptVerificationServiceTests {
                         "source-fingerprint",
                         "whisper-config",
                         "raw-fingerprint",
+                        "anime-analysis-source.mp4",
+                        "large-v3",
+                        2,
+                        List.of(0, 1, 2, 3),
                         List.of(
                                 new AnimeDubTranscriptVerificationSubmission.Span(
                                         0,
@@ -92,6 +96,10 @@ class AnimeDubTranscriptVerificationServiceTests {
                         "source-fingerprint",
                         "whisper-config",
                         "raw-fingerprint",
+                        "anime-analysis-source.mp4",
+                        "large-v3",
+                        2,
+                        List.of(0, 1, 2, 3),
                         List.of(
                                 unchanged(0, 0, List.of("the")),
                                 unchanged(2, 3, List.of("plasma", "fessel"))
@@ -105,6 +113,65 @@ class AnimeDubTranscriptVerificationServiceTests {
     }
 
     @Test
+    void rejectsIncompleteOrSinglePassAudioReviewAttestation() {
+        Fixture fixture = fixture();
+
+        AnimeDubTranscriptVerificationSubmission incomplete =
+                new AnimeDubTranscriptVerificationSubmission(
+                        "source-fingerprint",
+                        "whisper-config",
+                        "raw-fingerprint",
+                        "anime-analysis-source.mp4",
+                        "large-v3",
+                        2,
+                        List.of(0, 1, 2),
+                        List.of(
+                                unchanged(
+                                        0,
+                                        3,
+                                        List.of(
+                                                "the",
+                                                "star",
+                                                "plasma",
+                                                "fessel"
+                                        )
+                                )
+                        )
+                );
+
+        assertThatThrownBy(() -> fixture.service().submit(86L, incomplete))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("every WhisperX word");
+
+        AnimeDubTranscriptVerificationSubmission singlePass =
+                new AnimeDubTranscriptVerificationSubmission(
+                        "source-fingerprint",
+                        "whisper-config",
+                        "raw-fingerprint",
+                        "anime-analysis-source.mp4",
+                        "large-v3",
+                        1,
+                        List.of(0, 1, 2, 3),
+                        List.of(
+                                unchanged(
+                                        0,
+                                        3,
+                                        List.of(
+                                                "the",
+                                                "star",
+                                                "plasma",
+                                                "fessel"
+                                        )
+                                )
+                        )
+                );
+
+        assertThatThrownBy(() -> fixture.service().submit(86L, singlePass))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("at least two complete audio review passes");
+    }
+
+    @Test
     void rejectsLowConfidenceVerifiedSpanAndRequiresAmbiguousInstead() {
         Fixture fixture = fixture();
 
@@ -113,6 +180,10 @@ class AnimeDubTranscriptVerificationServiceTests {
                         "source-fingerprint",
                         "whisper-config",
                         "raw-fingerprint",
+                        "anime-analysis-source.mp4",
+                        "large-v3",
+                        2,
+                        List.of(0, 1, 2, 3),
                         List.of(
                                 new AnimeDubTranscriptVerificationSubmission.Span(
                                         0,
@@ -141,6 +212,10 @@ class AnimeDubTranscriptVerificationServiceTests {
                         "source-fingerprint",
                         "whisper-config",
                         "raw-fingerprint",
+                        "anime-analysis-source.mp4",
+                        "large-v3",
+                        2,
+                        List.of(0, 1, 2, 3),
                         List.of(
                                 unchanged(0, 2, List.of("the", "star", "plasma")),
                                 new AnimeDubTranscriptVerificationSubmission.Span(
