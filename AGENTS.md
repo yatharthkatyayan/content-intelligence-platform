@@ -638,3 +638,24 @@ Keep queue/start/process/pause/retry/resume/chunk/window/review-artifact/interna
 Normal background preprocessing yield/resume and normal R2 TTL cleanup must be silent.
 
 Rendered Shorts may remain in guarded R2 for roughly 2-3 days, never above 72 hours, and may later be re-uploaded from the authoritative local copy.
+
+
+### GitHub Actions exception-only rule
+
+Read `docs/GITHUB_ACTIONS_POLICY.md` before changing or running hosted CI.
+
+GitHub Actions is not part of the normal Content Platform validation path.
+The local deployment updater is authoritative.
+
+Do not:
+- restore automatic push/PR/schedule triggers;
+- manually dispatch workflows for ordinary commits;
+- run broad hosted validation merely for extra confidence;
+- spend hosted-runner minutes when the local deployment gate already answers
+  the validation question.
+
+A hosted workflow may be used only when a concrete issue genuinely requires a
+GitHub-hosted environment and the user explicitly approves that specific run.
+
+Prefer zero GitHub Actions usage during normal development.
+
