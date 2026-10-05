@@ -104,7 +104,7 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
         long projectedUsageBytes;
         final long partSize = 8L * 1024L * 1024L;
 
-        try (S3Client client = s3Client()) {
+        try (S3Client client = s3Client(3)) {
             BucketUsage usage = bucketUsage(client, properties.r2Bucket(), objectKey);
             projectedUsageBytes = projectedUsageBytes(
                     usage.totalBytes(), usage.existingObjectBytes(), incomingBytes);
@@ -396,6 +396,10 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
     }
 
     private S3Client s3Client() {
+        return s3Client(1);
+    }
+
+    private S3Client s3Client(int maxAttempts) {
         return S3Client.builder()
                 .endpointOverride(endpoint())
                 .region(Region.of("auto"))
@@ -407,7 +411,7 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
                 )
                 .overrideConfiguration(
                         configuration -> configuration.retryStrategy(
-                                retry -> retry.maxAttempts(1)
+                                retry -> retry.maxAttempts(maxAttempts)
                         )
                 )
                 .build();
