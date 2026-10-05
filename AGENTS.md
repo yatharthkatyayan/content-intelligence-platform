@@ -250,9 +250,24 @@ For anime episode preprocessing, preserve this exact persisted order:
 CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
 Caption validation is ChatGPT-owned. The persisted analysis proxy is the
-visual/context artifact for this stage; cached WhisperX remains authoritative
-for word timing/order and transcript identity. Validation must happen only after
-analysis-proxy, audio and video preprocessing are complete.
+audio/visual review artifact for this stage; cached WhisperX remains
+authoritative for word timing/order and transcript identity. Validation must
+happen only after analysis-proxy, audio and video preprocessing are complete.
+
+Caption validation is explicitly word-by-word and two-pass:
+- every WhisperX word index must be reviewed against the English-dub audio in
+  the persisted analysis proxy, including words ultimately left unchanged;
+- do not review only low-confidence or suspicious words;
+- use `review.audio-transcript` on proxy time windows as the independent
+  audio-derived verification pass; `large-v3` is the default verification
+  model unless a better approved local verifier replaces it;
+- perform a second complete pass over every word before submission;
+- the submission must identify the exact proxy artifact, verification model,
+  `reviewPassCount >= 2`, and explicitly enumerate every reviewed WhisperX
+  word index in order;
+- unresolved wording must remain AMBIGUOUS rather than being guessed;
+- subtitles/CC may support names/terminology but must never override what is
+  actually spoken in the English-dub proxy audio.
 
 Do not reintroduce the older audio -> transcript verification -> video order,
 and do not bypass the proxy-first stage.
