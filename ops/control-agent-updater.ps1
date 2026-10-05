@@ -259,11 +259,32 @@ function Test-SpringHealthy {
     }
 }
 
+function Test-MediaBridgeTunnelConfigured {
+    $tunnelEnabled = Get-DotEnvValue $envFile "CONTENT_PLATFORM_MCP_TUNNEL_ENABLED"
+    $tunnelId = Get-DotEnvValue $envFile "CONTENT_PLATFORM_MCP_TUNNEL_ID"
+    $tunnelApiKey = Get-DotEnvValue $envFile "CONTENT_PLATFORM_MCP_TUNNEL_API_KEY"
+
+    return (
+        $tunnelEnabled -eq "true" -and
+        [bool]$tunnelId -and
+        [bool]$tunnelApiKey
+    )
+}
+
 function Test-PlatformStackHealthy {
+    $bridgeReady = $true
+
+    if (Test-MediaBridgeTunnelConfigured) {
+        $bridgeReady = (
+            (Test-ContainerRunning "content-platform-media-bridge") -and
+            (Test-ContainerRunning "content-platform-media-bridge-tunnel")
+        )
+    }
+
     return (
         (Test-ContainerRunning "content-platform-postgres") -and
         (Test-ContainerRunning "content-platform-media-worker") -and
-        (Test-ContainerRunning "content-platform-media-bridge") -and
+        $bridgeReady -and
         (Test-ContainerRunning "content-platform-api") -and
         (Test-ContainerRunning "content-platform-control-agent") -and
         (Test-SpringHealthy)
