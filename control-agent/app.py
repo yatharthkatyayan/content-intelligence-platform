@@ -158,6 +158,7 @@ MUTATING_ACTIONS = {
     "episode.ingest",
     "episode.preprocess",
     "episode.preprocess-batch",
+    "episode.transcript-preprocess",
     "episode.transcript-verification.submit",
     "episode.analysis-proxy",
     "episode.intelligence.submit",
@@ -3876,6 +3877,17 @@ def command_to_call(
 
     if action == "episode.preprocess":
         return HttpCall("POST", f"{source_base}/preprocess")
+    if action == "episode.transcript-preprocess":
+        payload = {}
+        if args.get("chunkSeconds") is not None:
+            payload["chunkSeconds"] = float(args["chunkSeconds"])
+        if args.get("overlapSeconds") is not None:
+            payload["overlapSeconds"] = float(args["overlapSeconds"])
+        return HttpCall(
+            "POST",
+            f"{source_base}/dub-transcript/preprocess",
+            payload,
+        )
     if action == "episode.transcript-verification-context":
         return HttpCall(
             "GET",
