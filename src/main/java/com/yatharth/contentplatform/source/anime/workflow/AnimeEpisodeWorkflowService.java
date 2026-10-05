@@ -562,11 +562,26 @@ public class AnimeEpisodeWorkflowService {
         workflow.setAnalysisProxyFileName(proxyFileName);
         workflow.setAnalysisProxyDurationSeconds(durationSeconds);
         workflow.setAnalysisProxyCompletedAt(Instant.now());
-        workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
         workflow.setRetryCount(0);
         workflow.setNextAttemptAt(null);
         workflow.setWorkerId(null);
         workflow.setErrorMessage(null);
+
+        if (workflow.getAudioCompletedAt() == null) {
+            workflow.setStage(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
+        } else if (workflow.getVideoCompletedAt() == null) {
+            workflow.setStage(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
+        } else if (workflow.getTranscriptVerifiedAt() == null) {
+            workflow.setStage(AnimeEpisodeWorkflowStage.CAPTION_VALIDATION);
+        } else if (workflow.getIntelligenceCompletedAt() == null) {
+            workflow.setStage(AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE);
+        } else {
+            workflow.setStage(AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED);
+            workflow.setStatus(AnimeEpisodeWorkflowStatus.READY);
+            workflow.setCompletedAt(null);
+            workflowRepository.save(workflow);
+            return;
+        }
 
         if (workflow.getStatus() == AnimeEpisodeWorkflowStatus.PAUSED) {
             workflow.setStatus(AnimeEpisodeWorkflowStatus.PAUSED);
