@@ -750,3 +750,30 @@ Notification requirement:
 - caption-validation phase-complete notification remains required.
 
 No code has been authorized for this scheduler/notification change yet.
+
+
+### Current media-review transfer workflow — 2026-10-05
+
+Do not block current review work on MCP setup.
+
+Accepted temporary path:
+
+`local artifact -> guarded private R2 -> Telegram signed-link action -> user
+downloads on phone -> user uploads actual MP4 into ChatGPT`.
+
+Rendered Short:
+- existing `Watch Short` action is the phone entry point;
+- direct ChatGPT MP4 upload is used for complete media inspection.
+
+Analysis proxy:
+- explicit <=96-hour temporary R2 exception remains valid;
+- desired Telegram action: `Download Proxy`;
+- user uploads downloaded proxy to ChatGPT;
+- ChatGPT can continue phased review against that uploaded file.
+
+Do not ask the user to install a third-party R2 browser or provide Cloudflare
+credentials on the phone.
+
+MCP remains future autonomy work to eliminate this manual handoff, but it is not
+required to continue caption/media QA.
+
