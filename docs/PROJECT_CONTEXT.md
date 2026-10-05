@@ -36,6 +36,27 @@ claim ChatGPT audio verification is operational until ChatGPT itself receives
 and consumes a real AudioContent result from this deployed bridge.
 
 
+### No-paid-transcription policy and free cloud options — 2026-10-06
+
+The user explicitly does not want to spend money on caption-verification
+transcription. Do not wire OpenAI paid transcription or other paid STT without
+new explicit approval.
+
+Preferred remote/no-local-ASR-compute option is Groq Free Plan with
+`whisper-large-v3`. Current official free limits allow 28,800 audio seconds/day
+(480 minutes/day), 7,200 seconds/hour, 2,000 requests/day, and 25 MB uploads.
+Keep the account on Free; hitting quota should defer/fail, never trigger an
+automatic paid upgrade.
+
+Cloudflare Workers AI is the second choice because the project already uses
+Cloudflare/R2. Workers Free currently provides 10,000 shared Neurons/day at no
+charge and does not bill overage unless the account is moved to Workers Paid.
+Cloudflare hosts Whisper and Whisper Large v3 Turbo ASR models.
+
+These services are independent lexical ASR opinions only. WhisperX remains
+authoritative for timing/indexes, and ChatGPT still owns contextual
+reconciliation/two-pass caption verification.
+
 ### Optional cloud transcription path — 2026-10-06
 
 If independent transcription is needed without consuming laptop CPU/GPU for ASR,
