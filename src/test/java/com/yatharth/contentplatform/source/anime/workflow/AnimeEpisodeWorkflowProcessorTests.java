@@ -3,7 +3,9 @@ package com.yatharth.contentplatform.source.anime.workflow;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobService;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
+import com.yatharth.contentplatform.source.anime.AnimeAnalysisProxyService;
 import com.yatharth.contentplatform.source.anime.LocalAnimeMediaClient;
+import com.yatharth.contentplatform.source.anime.dto.AnimeAnalysisProxyResponse;
 import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceResult;
 import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptCacheService;
@@ -27,6 +29,66 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class AnimeEpisodeWorkflowProcessorTests {
+
+    @Test
+    void analysisProxyCompletesBeforeAudioPreprocessing() {
+        AnimeEpisodeWorkflowService workflowService =
+                mock(AnimeEpisodeWorkflowService.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+        AnimeAnalysisProxyService analysisProxyService =
+                mock(AnimeAnalysisProxyService.class);
+
+        AnimeEpisodeWorkflow workflow = workflow(
+                AnimeEpisodeWorkflowStage.ANALYSIS_PROXY,
+                0
+        );
+        when(workflowService.claimNext("anime-episode-workflow-1"))
+                .thenReturn(workflow);
+        when(analysisProxyService.create(85L))
+                .thenReturn(new AnimeAnalysisProxyResponse(
+                        85L,
+                        "JJK episode",
+                        "source-fingerprint",
+                        "proxy-config",
+                        "anime-analysis-source.mp4",
+                        "/app/analysis-proxy/anime-analysis-source.mp4",
+                        1440.0,
+                        854,
+                        480,
+                        50_000_000L,
+                        false
+                ));
+
+        AnimeEpisodeWorkflowProcessor processor =
+                new AnimeEpisodeWorkflowProcessor(
+                        workflowService,
+                        new AnimeEpisodeWorkflowProperties(
+                                8, 30, 900, 5, 60.0, 6.0, 60
+                        ),
+                        sourceContentRepository,
+                        analysisProxyService,
+                        mock(AnimeDubTranscriptCacheService.class),
+                        mock(AnimeDubTranscriptSegmentMaterializer.class),
+                        mock(AnimeDubTranscriptVerificationService.class),
+                        mock(AnimeEpisodeVideoAnalysisService.class),
+                        mock(LocalAnimeMediaClient.class),
+                        mock(AnimeEpisodeIntelligenceService.class),
+                        null,
+                        null,
+                        mock(MediaProcessingJobService.class)
+                );
+
+        processor.processNext();
+
+        verify(workflowService).completeAnalysisProxy(
+                7L,
+                "source-fingerprint",
+                "proxy-config",
+                "anime-analysis-source.mp4",
+                1440.0
+        );
+    }
 
     @Test
     void audioPreprocessingAdvancesDirectlyToVideoPreprocessing() {
@@ -69,6 +131,7 @@ class AnimeEpisodeWorkflowProcessorTests {
                                 8, 30, 900, 5, 60.0, 6.0, 60
                         ),
                         sourceContentRepository,
+                        mock(AnimeAnalysisProxyService.class),
                         transcriptCacheService,
                         segmentMaterializer,
                         mock(AnimeDubTranscriptVerificationService.class),
@@ -118,6 +181,7 @@ class AnimeEpisodeWorkflowProcessorTests {
                                 8, 30, 900, 5, 60.0, 6.0, 60
                         ),
                         sourceContentRepository,
+                        mock(AnimeAnalysisProxyService.class),
                         mock(AnimeDubTranscriptCacheService.class),
                         mock(AnimeDubTranscriptSegmentMaterializer.class),
                         mock(AnimeDubTranscriptVerificationService.class),
@@ -135,7 +199,7 @@ class AnimeEpisodeWorkflowProcessorTests {
         verify(workflowService).advance(
                 7L,
                 AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING,
-                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION
+                AnimeEpisodeWorkflowStage.CAPTION_VALIDATION
         );
     }
 
@@ -204,7 +268,7 @@ class AnimeEpisodeWorkflowProcessorTests {
 
 
     @Test
-    void missingCaptionCorrectionWaitsAfterVideoPreprocessing() {
+    void missingCaptionValidationWaitsAfterVideoPreprocessing() {
         AnimeEpisodeWorkflowService workflowService =
                 mock(AnimeEpisodeWorkflowService.class);
         SourceContentRepository sourceContentRepository =
@@ -213,7 +277,7 @@ class AnimeEpisodeWorkflowProcessorTests {
                 mock(AnimeDubTranscriptVerificationService.class);
 
         AnimeEpisodeWorkflow workflow = workflow(
-                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION,
+                AnimeEpisodeWorkflowStage.CAPTION_VALIDATION,
                 0
         );
         when(workflowService.claimNext("anime-episode-workflow-1"))
@@ -228,6 +292,7 @@ class AnimeEpisodeWorkflowProcessorTests {
                                 8, 30, 900, 5, 60.0, 6.0, 60
                         ),
                         sourceContentRepository,
+                        mock(AnimeAnalysisProxyService.class),
                         mock(AnimeDubTranscriptCacheService.class),
                         mock(AnimeDubTranscriptSegmentMaterializer.class),
                         verificationService,
@@ -242,10 +307,10 @@ class AnimeEpisodeWorkflowProcessorTests {
         processor.processNext();
 
         verify(workflowService)
-                .markWaitingForCaptionCorrection(7L);
+                .markWaitingForCaptionValidation(7L);
         verify(workflowService, never()).advance(
                 7L,
-                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION,
+                AnimeEpisodeWorkflowStage.CAPTION_VALIDATION,
                 AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE
         );
     }
@@ -490,6 +555,7 @@ class AnimeEpisodeWorkflowProcessorTests {
                         60
                 ),
                 sourceContentRepository,
+                mock(AnimeAnalysisProxyService.class),
                 mock(AnimeDubTranscriptCacheService.class),
                 mock(AnimeDubTranscriptSegmentMaterializer.class),
                 mock(AnimeDubTranscriptVerificationService.class),
