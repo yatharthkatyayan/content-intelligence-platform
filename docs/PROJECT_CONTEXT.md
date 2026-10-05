@@ -1370,3 +1370,28 @@ A dedicated current-hardware design is now authoritative at
 `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`. Stronger future hardware should improve
 concurrency/model quality without changing workflow correctness/invariants.
 
+
+
+### First current-laptop light-review benchmark — 2026-10-05
+
+A non-invasive live overlap test was completed with source 106 actively
+PROCESSING / VIDEO_PREPROCESSING. While that background stage remained active,
+S02E02's finalized proxy successfully served:
+- review.metadata;
+- one 30-second review.audio extraction (HTTP 200, audio/mpeg);
+- one single-frame review.frames extraction (HTTP 200).
+
+Source 106 remained PROCESSING / VIDEO_PREPROCESSING afterward with retryCount=0
+and errorMessage=null.
+
+Interpretation: this is a provisional functional pass for a very small
+LIGHT_REVIEW lane during VIDEO_PREPROCESSING. It is **not** evidence that review
+FFmpeg work is safe while local distil-large-v3 WhisperX is resident. No
+WhisperX stage was active during the test and current control actions expose no
+Docker RAM telemetry. Until a WhisperX-specific benchmark succeeds, defer
+FFmpeg-based review extraction while WhisperX is active and allow only
+metadata/transcript reads.
+
+Full evidence and limits:
+`docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
+
