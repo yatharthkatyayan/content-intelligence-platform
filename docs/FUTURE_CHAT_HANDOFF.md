@@ -546,3 +546,7 @@ design.
 Do not launch a new paid GPU merely to validate deployment. Any new paid/cloud
 GPU preprocessing still requires explicit user approval.
 
+
+### Render-aware deployment guard quoting fix — 2026-10-05
+
+The first render-aware deployment attempt rolled back safely because nested `sh -lc` quoting stripped SQL string literals and PostgreSQL interpreted `PROCESSING` as a column. `ops/control-agent-updater.ps1` now passes the render-count SQL as a separate positional shell argument to `psql -c`, while reading `POSTGRES_USER` and `POSTGRES_DB` from the running PostgreSQL container. Deployment must still fail closed if render state cannot be read, wait only for actively PROCESSING CREATIVE_RENDER jobs, and allow resumable preprocessing to be interrupted/recovered.
