@@ -606,3 +606,24 @@ the phone.
 
 MCP remains future automation for removing the manual transfer step.
 
+
+
+### Minimal phone-notification rule
+
+Telegram is for actionable milestones, not observability.
+
+Phone-worthy:
+- caption validation ready;
+- persisted caption-validation phase complete;
+- final Short ready with Watch Short action;
+- terminal Short/preprocessing failure;
+- explicitly requested proxy ready with Download Proxy action;
+- genuine approval/action request;
+- paid GPU billable start and terminal stopped/failure state;
+- R2 safety warning/block.
+
+Keep queue/start/process/pause/retry/resume/chunk/window/review-artifact/internal storage/analytics/status details in logs/APIs.
+
+Normal background preprocessing yield/resume and normal R2 TTL cleanup must be silent.
+
+Rendered Shorts may remain in guarded R2 for roughly 2-3 days, never above 72 hours, and may later be re-uploaded from the authoritative local copy.
