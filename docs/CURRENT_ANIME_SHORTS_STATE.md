@@ -343,9 +343,10 @@ Before an episode becomes production-ready, use:
 `ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
 CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-Caption correction is ChatGPT-owned and uses the reusable whole-episode
-WhisperX verification artifact. Video preprocessing must finish before the
-workflow waits for caption correction.
+Caption validation is ChatGPT-owned. Use the persisted analysis proxy for
+visual/context review and cached whole-episode WhisperX for authoritative word
+timing/order. Analysis proxy, audio and video preprocessing must finish before
+the workflow waits for caption validation.
 
 Phone notifications should remain sparse: episode QUEUED, first STARTED,
 CAPTION_VALIDATION waiting, terminal COMPLETED/READY, or terminal FAILED.
