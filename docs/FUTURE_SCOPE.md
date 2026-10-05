@@ -680,3 +680,28 @@ This design intentionally treats the review lane as potentially heavy so future 
 The earlier source-101 `Cannot allocate memory` condition pre-dated the benchmark; do not present it as a new benchmark-caused defect. The benchmark only reinforced the conservative scheduling decision.
 
 Review-artifact audio notifications must be made silent when implementation is authorized.
+
+
+## Temporary R2 phone handoff for ChatGPT media review
+
+Status: ACCEPTED CURRENT WORKFLOW
+
+Until autonomous MCP media delivery is connected and validated, use:
+
+`local media -> temporary private R2 -> Telegram download/watch action -> user phone -> direct ChatGPT upload`.
+
+Rendered Shorts:
+- retain the existing `Watch Short` action;
+- user can download/upload the MP4 to ChatGPT for complete review.
+
+Analysis proxies:
+- retain the approved <=96-hour whole-proxy R2 exception;
+- add a concise `Download Proxy` Telegram action;
+- user downloads and uploads the proxy MP4 directly to ChatGPT.
+
+This avoids blocking the project on MCP and avoids third-party R2 mobile apps or
+phone-side R2 credentials.
+
+MCP remains future automation whose value is removing this manual transfer step,
+not replacing the local-authoritative/R2 lifecycle.
+
