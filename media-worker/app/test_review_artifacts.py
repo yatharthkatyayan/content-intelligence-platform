@@ -227,6 +227,95 @@ class ReviewArtifactTests(unittest.TestCase):
 
         self.assertEqual(400, context.exception.status_code)
 
+    def test_review_audio_transcript_uses_analysis_proxy_audio(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            proxy = root / "anime-analysis-source-config.mp4"
+            proxy.write_bytes(b"proxy")
+
+            probe = {
+                "format": {"duration": "100.0"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 854,
+                        "height": 480,
+                        "r_frame_rate": "24/1",
+                    },
+                    {
+                        "codec_type": "audio",
+                    },
+                ],
+            }
+            transcript = SimpleNamespace(
+                language="en",
+                model="large-v3",
+                text="Star Plasma Vessel",
+                words=[
+                    SimpleNamespace(
+                        word_index=0,
+                        text="Star",
+                        start_time_seconds=0.25,
+                        end_time_seconds=0.55,
+                        confidence=0.99,
+                    ),
+                    SimpleNamespace(
+                        word_index=1,
+                        text="Plasma",
+                        start_time_seconds=0.56,
+                        end_time_seconds=0.9,
+                        confidence=0.98,
+                    ),
+                ],
+            )
+
+            with (
+                patch.object(
+                    review_artifacts,
+                    "ANALYSIS_PROXY_ROOT",
+                    root,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "probe_local_episode",
+                    return_value=probe,
+                ),
+                patch.object(
+                    review_artifacts,
+                    "run_command",
+                ) as run_command,
+                patch.object(
+                    review_artifacts,
+                    "transcribe_aligned",
+                    return_value=transcript,
+                ) as transcribe,
+                patch.object(
+                    review_artifacts,
+                    "start_media_task",
+                    return_value=("task-1", 1.0),
+                ),
+                patch.object(
+                    review_artifacts,
+                    "complete_media_task",
+                ),
+            ):
+                response = review_artifacts.review_artifact_audio_transcript(
+                    review_artifacts.ReviewAudioTranscriptRequest(
+                        artifactType="ANALYSIS_PROXY",
+                        artifactId=proxy.name,
+                        startTimeSeconds=10.0,
+                        endTimeSeconds=20.0,
+                        verificationModel="large-v3",
+                    )
+                )
+
+        run_command.assert_called_once()
+        transcribe.assert_called_once()
+        self.assertEqual("large-v3", response.model)
+        self.assertEqual("Star Plasma Vessel", response.text)
+        self.assertEqual(10.25, response.words[0].startTimeSeconds)
+        self.assertEqual(10.55, response.words[0].endTimeSeconds)
+
     def test_review_shots_preserve_scene_order_and_source_times(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
