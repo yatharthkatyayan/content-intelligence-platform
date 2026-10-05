@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "content-platform-media-review",
+  "version": "0.1.0",
+  "description": "Read-only ChatGPT Desktop access to approved local Content Platform analysis proxies for direct audio and frame review.",
+  "repository": "https://github.com/yatharthkatyayan/content-intelligence-platform",
+  "keywords": [
+    "media-review",
+    "audio",
+    "caption-validation",
+    "anime"
+  ]
+}
