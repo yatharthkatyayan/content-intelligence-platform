@@ -260,3 +260,17 @@ authoritative transcript basis.
 
 A READY verification records `transcript_verified_at` and resumes the workflow
 at Episode Intelligence. Do not block video preprocessing on caption validation.
+
+## Mandatory phased execution for ChatGPT caption validation
+
+Full-episode caption validation must be executed in bounded, resumable phases to avoid chat/tool timeout and to preserve review quality. A phase must cover a deterministic contiguous word-index/time range from the immutable transcript. Do not skip words between phases and do not begin the next phase automatically.
+
+For each phase:
+1. fetch/reuse the authoritative verification context and exact persisted analysis proxy;
+2. review every baseline word in the phase against bounded direct proxy-audio windows, using original episode audio only when needed;
+3. persist the phase's reviewed word indexes, corrections, ambiguities, evidence/range, and pass number durably before considering the phase complete;
+4. perform quality checks for complete contiguous coverage of that phase and no guessed unresolved wording;
+5. send the user a concise completion notification through the existing generalized notification outbox/Telegram path, identifying episode, pass, completed range/progress, and that explicit user continuation is required;
+6. stop. Continue only after the user asks to proceed.
+
+Pass 1 may therefore span multiple phases. Pass 2 is a separate complete beginning-to-end recheck and may also span multiple phases. READY submission is allowed only after every word has completed both passes, all phase state is durably reconciled into complete contiguous coverage, and ambiguousSpanCount is zero. A chat timeout/restart must resume from the last durably completed phase rather than restarting the episode.
