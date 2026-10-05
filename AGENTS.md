@@ -582,3 +582,27 @@ returns MCP media content.
 
 Do not remove/move it merely to reduce containers. Final Docker-vs-host placement
 must be decided as part of the approved media-bridge implementation design.
+
+
+### Current temporary ChatGPT media handoff
+
+Until MCP media delivery is fully connected and validated, do not block media
+review on MCP.
+
+Use the accepted phone-transfer workflow:
+- local artifact remains authoritative;
+- mirror rendered Shorts or explicitly approved analysis proxies to guarded
+  private R2;
+- provide a short-lived Telegram signed-link action;
+- user downloads the actual MP4 on the phone;
+- user uploads the MP4 directly into ChatGPT for full audio/video review.
+
+Rendered Short action: existing `Watch Short`.
+Analysis proxy action: desired `Download Proxy` (do not claim deployed until
+validated).
+
+Do not require third-party R2 mobile apps or expose bucket/API credentials on
+the phone.
+
+MCP remains future automation for removing the manual transfer step.
+
