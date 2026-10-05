@@ -612,3 +612,36 @@ Immediately after connection, test S02E02 artifact
 `get_analysis_proxy_audio`. Do not resume word verification until actual audio
 is received by the model.
 
+
+
+### Hardware-aware media/review design checkpoint — 2026-10-05
+
+Do not implement the proposed review-service separation or queue/preemption
+changes unless the user explicitly asks.
+
+Current hardware:
+- 8 GB host RAM;
+- ~4 GB Docker allocation;
+- local WhisperX = `distil-large-v3`;
+- batch size = 1;
+- real `Cannot allocate memory` failures already exist in preprocessing history.
+
+Design conclusion:
+- one heavy media/ML operation at a time on current hardware;
+- background preprocessing may run continuously when otherwise idle;
+- creative render gets highest heavy-lane priority and background preprocessing
+  yields at a safe persisted boundary;
+- lightweight ChatGPT review/control can be independent and potentially
+  concurrent, but only for low-memory operations and only after benchmarking;
+- no second ASR/model load in review service;
+- heavy review work shares the serialized heavy lane;
+- consider a reusable English-dub audio sidecar to make caption review mostly
+  disk I/O rather than repeated proxy decode.
+
+Full plan:
+`docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
+
+The currently deployed MCP bridge still calls the existing media worker. Direct
+read-only finalized-artifact review is a potential future flow, not current
+runtime behavior.
+
