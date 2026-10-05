@@ -1,20 +1,11 @@
 name: Validate GPU media worker
 
+# Cost policy: GitHub-hosted validation is manual-only.
+# The local deployment updater is the authoritative build/test/health gate.
+# Do not add push, pull_request, schedule, or other automatic triggers without
+# explicit user approval.
 on:
-  push:
-    branches:
-      - feature/engagement-bait-cross-episode-render
-    paths:
-      - ".github/workflows/validate-gpu-media-worker.yml"
-      - "media-worker/Dockerfile.gpu"
-      - "media-worker/requirements.txt"
-      - "media-worker/requirements.gpu.txt"
-      - "media-worker/gpu-smoke.py"
-      - "media-worker/gpu-benchmark.py"
-      - "media-worker/docker-compose.gpu.yml"
-      - "media-worker/app/**"
   workflow_dispatch:
-
 concurrency:
   group: validate-gpu-media-worker-${{ github.ref }}
   cancel-in-progress: true
@@ -63,5 +54,3 @@ jobs:
           file: media-worker/Dockerfile.gpu
           push: false
           tags: content-platform-media-worker-gpu:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max

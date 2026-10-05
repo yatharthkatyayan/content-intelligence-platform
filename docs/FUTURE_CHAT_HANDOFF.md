@@ -58,6 +58,14 @@ Do not recreate a scheduled updater unless the user explicitly changes this
 operating policy. The listener is user-managed and may stay open across an
 active work session.
 
+## Hosted CI cost invariant
+
+GitHub Actions is optional remote validation, not platform runtime. All hosted
+workflows are manual-only and must not be dispatched or given automatic triggers
+without explicit user approval. The local work-session updater remains the
+authoritative build/test/deploy/health gate. Read
+`docs/GITHUB_ACTIONS_POLICY.md` before changing this policy.
+
 ## Per-turn durability checkpoint
 
 Before every final project response, ask:

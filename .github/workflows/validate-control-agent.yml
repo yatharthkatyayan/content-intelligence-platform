@@ -1,14 +1,11 @@
 name: Validate control agent
 
+# Cost policy: GitHub-hosted validation is manual-only.
+# The local deployment updater is the authoritative build/test/health gate.
+# Do not add push, pull_request, schedule, or other automatic triggers without
+# explicit user approval.
 on:
-  push:
-    branches:
-      - feature/engagement-bait-cross-episode-render
-    paths:
-      - ".github/workflows/validate-control-agent.yml"
-      - "control-agent/**"
   workflow_dispatch:
-
 permissions:
   contents: read
 

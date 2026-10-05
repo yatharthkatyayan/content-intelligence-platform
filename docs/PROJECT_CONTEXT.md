@@ -32,6 +32,22 @@ Current working branch:
 Normal development changes are made directly in the connected repository.
 ZIP-file handoffs are retired unless the user explicitly asks for one.
 
+## GitHub Actions / CI cost policy
+
+GitHub Actions is not part of Content Platform runtime execution. All repository
+validation workflows are manual-only as of 2026-10-06 because normal development
+already passes through the local updater's build/test/deploy/health gate and the
+account is intentionally conserving hosted-runner minutes.
+
+The local `content-platform-control-agent:local`, Spring API, media worker and
+media bridge are built/tested locally by the updater. They do not depend on an
+Actions artifact or successful Actions check. Anime preprocessing, GridShare,
+rendering, notification, R2, YouTube analytics and publication functionality
+continue normally when GitHub Actions is completely idle.
+
+Do not restore automatic hosted CI without explicit user approval. See
+`docs/GITHUB_ACTIONS_POLICY.md`.
+
 The canonical operational action/endpoint/tool index is
 `docs/PLATFORM_CAPABILITIES.md`. Future chats must read it before asking the
 user for manual operational work and must update it whenever capabilities

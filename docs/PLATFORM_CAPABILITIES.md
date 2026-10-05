@@ -80,6 +80,17 @@ If `listener-status` reports STOPPED, ask the user to start:
 Do not ask the user to manually run git pull/build/deploy when the listener is
 available.
 
+### GitHub Actions are optional/manual-only
+
+Repository GitHub Actions are not an operational dependency. They do not launch
+the control agent, preprocess anime, run GridShare jobs, render Shorts, send
+Telegram events, move R2 artifacts, or publish to YouTube.
+
+The local updater is the authoritative deploy gate and directly builds/tests the
+candidate stack before assigning the stable `:local` image tags. All hosted
+validation workflows are therefore `workflow_dispatch` only. See
+`docs/GITHUB_ACTIONS_POLICY.md`.
+
 ## Control-agent action catalog
 
 The control agent is the preferred remote bridge from ChatGPT to the local

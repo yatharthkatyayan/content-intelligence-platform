@@ -1,20 +1,11 @@
 name: Validate platform capabilities
 
+# Cost policy: GitHub-hosted validation is manual-only.
+# The local deployment updater is the authoritative build/test/health gate.
+# Do not add push, pull_request, schedule, or other automatic triggers without
+# explicit user approval.
 on:
-  push:
-    branches:
-      - feature/engagement-bait-cross-episode-render
-    paths:
-      - ".github/workflows/validate-platform-capabilities.yml"
-      - "AGENTS.md"
-      - "docs/PROJECT_CONTEXT.md"
-      - "docs/PROJECT_CONTINUITY.md"
-      - "docs/PLATFORM_CAPABILITIES.md"
-      - "control-agent/app.py"
-      - "media-worker/app/main.py"
-      - "src/test/java/com/yatharth/contentplatform/docs/PlatformCapabilitiesDocumentationTests.java"
   workflow_dispatch:
-
 permissions:
   contents: read
 

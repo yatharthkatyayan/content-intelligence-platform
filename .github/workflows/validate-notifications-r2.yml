@@ -1,29 +1,11 @@
 name: Validate notifications and R2
 
+# Cost policy: GitHub-hosted validation is manual-only.
+# The local deployment updater is the authoritative build/test/health gate.
+# Do not add push, pull_request, schedule, or other automatic triggers without
+# explicit user approval.
 on:
-  push:
-    branches:
-      - feature/engagement-bait-cross-episode-render
-    paths:
-      - ".github/workflows/validate-notifications-r2.yml"
-      - "pom.xml"
-      - "src/main/resources/application.properties"
-      - "src/main/resources/db/migration/**"
-      - "src/main/java/com/yatharth/contentplatform/content/video/media/notification/**"
-      - "src/main/java/com/yatharth/contentplatform/config/NotificationSchedulingConfig.java"
-      - "src/main/java/com/yatharth/contentplatform/source/anime/workflow/AnimeEpisodeWorkflowNotificationService.java"
-      - "src/main/java/com/yatharth/contentplatform/source/anime/workflow/AnimeEpisodeWorkflowService.java"
-      - "src/main/java/com/yatharth/contentplatform/source/anime/transcript/verification/**"
-      - "src/test/java/com/yatharth/contentplatform/source/anime/transcript/verification/**"
-      - "src/test/java/com/yatharth/contentplatform/source/anime/workflow/AnimeEpisodeWorkflowNotificationServiceTests.java"
-      - "src/test/java/com/yatharth/contentplatform/source/anime/workflow/AnimeEpisodeWorkflowServiceTests.java"
-      - "docker-compose.yml"
-      - "src/main/java/com/yatharth/contentplatform/content/video/media/artifact/**"
-      - "src/test/java/com/yatharth/contentplatform/content/video/media/notification/**"
-      - "src/test/java/com/yatharth/contentplatform/content/video/media/artifact/**"
-      - "src/test/java/com/yatharth/contentplatform/content/video/media/MediaProcessingJobNotificationWiringTests.java"
   workflow_dispatch:
-
 permissions:
   contents: read
 

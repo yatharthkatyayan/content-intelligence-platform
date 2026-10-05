@@ -1,27 +1,11 @@
 name: Validate YouTube analytics feedback
 
+# Cost policy: GitHub-hosted validation is manual-only.
+# The local deployment updater is the authoritative build/test/health gate.
+# Do not add push, pull_request, schedule, or other automatic triggers without
+# explicit user approval.
 on:
-  push:
-    branches:
-      - feature/engagement-bait-cross-episode-render
-    paths:
-      - ".github/workflows/validate-youtube-analytics.yml"
-      - "AGENTS.md"
-      - "docs/PROJECT_CONTEXT.md"
-      - "docs/PROJECT_CONTINUITY.md"
-      - "docs/FUTURE_SCOPE.md"
-      - "docs/PLATFORM_CAPABILITIES.md"
-      - "control-agent/app.py"
-      - "control-agent/test_app.py"
-      - "src/main/resources/application.properties"
-      - "src/main/resources/db/migration/V35__create_youtube_performance_feedback.sql"
-      - "src/main/java/com/yatharth/contentplatform/youtube/**"
-      - "src/main/java/com/yatharth/contentplatform/publication/**"
-      - "src/test/java/com/yatharth/contentplatform/youtube/**"
-      - "src/test/java/com/yatharth/contentplatform/publication/**"
-      - "src/test/java/com/yatharth/contentplatform/docs/PlatformCapabilitiesDocumentationTests.java"
   workflow_dispatch:
-
 permissions:
   contents: read
 

@@ -64,6 +64,17 @@ truth for Content Platform code.
 - do not use ZIP-file handoffs for normal development work;
 - only create/use a ZIP handoff if the user explicitly asks for one.
 
+## GitHub Actions cost policy
+
+Read `docs/GITHUB_ACTIONS_POLICY.md` before changing or running repository CI.
+
+All GitHub-hosted Actions workflows are manual-only. They are optional remote
+validation and are not part of runtime platform execution or the normal deploy
+gate. Do not add automatic `push`, `pull_request`, `schedule` or other hosted
+runner triggers, and do not manually dispatch a hosted workflow, without
+explicit user approval. Normal development validation belongs to the local
+updater/deployment gate.
+
 ## New-chat execution rule
 
 After reading the canonical project context and relevant code, but before

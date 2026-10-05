@@ -1,21 +1,11 @@
 name: Validate control agent updater
 
+# Cost policy: GitHub-hosted validation is manual-only.
+# The local deployment updater is the authoritative build/test/health gate.
+# Do not add push, pull_request, schedule, or other automatic triggers without
+# explicit user approval.
 on:
-  push:
-    branches:
-      - feature/engagement-bait-cross-episode-render
-    paths:
-      - ".github/workflows/validate-control-agent-updater.yml"
-      - "ops/control-agent-updater-bootstrap.ps1"
-      - "ops/control-agent-updater.ps1"
-      - "ops/install-control-agent-updater.ps1"
-      - "ops/uninstall-control-agent-updater.ps1"
-      - "docker-compose.yml"
-      - "Dockerfile"
-      - ".dockerignore"
-      - ".env.example"
   workflow_dispatch:
-
 permissions:
   contents: read
 
