@@ -170,6 +170,105 @@ class AnimeEpisodeWorkflowServiceTests {
     }
 
     @Test
+    void proxyCompletionResumesAtFirstIncompleteStage() {
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(100L);
+        sourceContent.setUrl("local-media:///jjk-s02e12.mkv");
+
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setId(10L);
+        workflow.setSourceContent(sourceContent);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.PROCESSING);
+        workflow.setStage(AnimeEpisodeWorkflowStage.ANALYSIS_PROXY);
+        workflow.setAudioCompletedAt(Instant.now());
+        workflow.setRetryCount(0);
+
+        when(workflowRepository.findById(10L))
+                .thenReturn(Optional.of(workflow));
+
+        AnimeEpisodeWorkflowService service =
+                new AnimeEpisodeWorkflowService(
+                        workflowRepository,
+                        sourceContentRepository,
+                        properties(),
+                        new ObjectMapper(),
+                        mock(AnimeEpisodeWorkflowNotificationService.class)
+                );
+
+        service.completeAnalysisProxy(
+                10L,
+                "source-fingerprint",
+                "proxy-config",
+                "anime-analysis-source.mp4",
+                1435.132
+        );
+
+        assertThat(workflow.getAnalysisProxyCompletedAt()).isNotNull();
+        assertThat(workflow.getStage())
+                .isEqualTo(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
+        assertThat(workflow.getStatus())
+                .isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
+        verify(workflowRepository).save(workflow);
+    }
+
+    @Test
+    void proxyCompletionDoesNotRedoAlreadyCompletedPreprocessing() {
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+        AnimeEpisodeWorkflowNotificationService notificationService =
+                mock(AnimeEpisodeWorkflowNotificationService.class);
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(86L);
+        sourceContent.setUrl("local-media:///jjk-s02e01.mkv");
+
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setId(1L);
+        workflow.setSourceContent(sourceContent);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.PROCESSING);
+        workflow.setStage(AnimeEpisodeWorkflowStage.ANALYSIS_PROXY);
+        workflow.setAudioCompletedAt(Instant.now());
+        workflow.setVideoCompletedAt(Instant.now());
+        workflow.setTranscriptVerifiedAt(Instant.now());
+        workflow.setIntelligenceCompletedAt(Instant.now());
+        workflow.setRetryCount(0);
+
+        when(workflowRepository.findById(1L))
+                .thenReturn(Optional.of(workflow));
+
+        AnimeEpisodeWorkflowService service =
+                new AnimeEpisodeWorkflowService(
+                        workflowRepository,
+                        sourceContentRepository,
+                        properties(),
+                        new ObjectMapper(),
+                        notificationService
+                );
+
+        service.completeAnalysisProxy(
+                1L,
+                "source-fingerprint",
+                "proxy-config",
+                "anime-analysis-source.mp4",
+                1435.132
+        );
+
+        assertThat(workflow.getStage())
+                .isEqualTo(AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED);
+        assertThat(workflow.getStatus())
+                .isEqualTo(AnimeEpisodeWorkflowStatus.READY);
+        verify(workflowRepository).save(workflow);
+        verify(notificationService).preprocessingReady(1L, 86L);
+    }
+
+    @Test
     void completedPreprocessingBecomesReadyAndWaitsForCreativeStart() {
         AnimeEpisodeWorkflowRepository workflowRepository =
                 mock(AnimeEpisodeWorkflowRepository.class);
