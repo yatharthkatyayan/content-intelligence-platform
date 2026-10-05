@@ -228,3 +228,27 @@ successfully resolved first.
 By explicit user decision, whole analysis proxies may now use R2 as temporary ChatGPT review artifacts. Local proxy files remain authoritative and must be verified before manual/automatic remote deletion. Proxy R2 retention defaults to and is hard-capped at 96 hours (4 days), independently from rendered Shorts, which remain capped at 72 hours.
 
 Proxy objects use deterministic per-source-content keys, share the existing bucket-wide 9 GB storage guard and monthly Class A/Class B reservation ledger, and may be manually deleted before TTL expiry. After deletion/expiry they may be re-uploaded from the existing local proxy when needed; do not regenerate preprocessing merely to restore remote review access.
+
+
+## Temporary phone-transfer use — 2026-10-05
+
+R2 is currently approved as the temporary transfer layer for both:
+- rendered Shorts;
+- whole analysis proxies under the explicit <=96-hour exception.
+
+The intended phone workflow is private signed-link access from Telegram. The
+user may download an artifact on the phone and upload it directly to ChatGPT for
+actual media inspection.
+
+This does not change any cost-safety invariant:
+- local copy remains authoritative;
+- rendered Shorts remain <=72 hours remotely;
+- analysis proxies remain <=96 hours remotely;
+- 8 GB warning / 9 GB hard storage guard remains mandatory;
+- Class A / Class B operation guards remain mandatory;
+- rehydrate only from verified local artifacts;
+- never retain R2 solely because ChatGPT review is incomplete.
+
+A Telegram download action must use the same guarded presigned-GET path and must
+not bypass operation reservations or expose permanent bucket credentials.
+
