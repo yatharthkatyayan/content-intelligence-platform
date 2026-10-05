@@ -285,3 +285,32 @@ The immutable preprocessing WhisperX transcript supplies word identity/order/ind
 The existing `review.audio` extraction endpoint remains the canonical bounded extraction primitive (<=45 seconds). Existing `review.audio-transcript` and `review.audio-transcript-full` capabilities may remain available for diagnostics/backward compatibility, but their ASR output is not acceptable as the mandatory direct-audio evidence and must not replace ChatGPT listening.
 
 Use bounded original-episode audio only when the corresponding proxy audio is insufficient or genuinely ambiguous. Any transport added to expose audio to ChatGPT must be additive: preserve existing endpoint contracts and add regression coverage before deployment.
+
+
+## Temporary whole-proxy ChatGPT review transport — 2026-10-05
+
+Until direct MCP audio/media delivery is connected and validated, a whole
+persisted analysis proxy may use the approved temporary R2 review path:
+
+1. keep the authoritative proxy locally;
+2. mirror it to guarded private R2 under the existing <=96-hour exception;
+3. issue a short-lived signed download URL;
+4. expose that URL to the user as a Telegram `Download Proxy` action;
+5. user downloads the MP4 on the phone and uploads it directly into ChatGPT;
+6. ChatGPT performs the caption/media review against the uploaded media in
+   bounded logical phases;
+7. R2 remains temporary and may expire/delete independently after local safety
+   checks.
+
+Direct ChatGPT upload of the proxy counts as actual media evidence. A signed R2
+URL alone does not.
+
+This temporary transport changes only how ChatGPT receives the media. It does
+not change the verification contract:
+- persisted WhisperX word indexes/timings remain authoritative;
+- no second ASR pass substitutes for direct audio review;
+- every word must be reviewed;
+- two complete passes remain mandatory;
+- corrections remain an overlay;
+- unresolved wording remains AMBIGUOUS.
+
