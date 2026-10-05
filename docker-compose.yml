@@ -58,6 +58,15 @@ services:
       WHISPERX_VAD_METHOD: ${WHISPERX_VAD_METHOD:-silero}
       WHISPERX_CONFIG_VERSION: ${WHISPERX_CONFIG_VERSION:-v1}
 
+      # Primary dubbed-anime aligned transcript provider. Keep local_whisperx
+      # as the safe default until a Groq Free key is configured and validated.
+      ANIME_DUB_TRANSCRIPTION_PROVIDER: ${ANIME_DUB_TRANSCRIPTION_PROVIDER:-local_whisperx}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_API_BASE_URL: ${GROQ_API_BASE_URL:-https://api.groq.com/openai/v1}
+      GROQ_TRANSCRIPTION_MODEL: ${GROQ_TRANSCRIPTION_MODEL:-whisper-large-v3}
+      GROQ_TRANSCRIPTION_TIMEOUT_SECONDS: ${GROQ_TRANSCRIPTION_TIMEOUT_SECONDS:-180}
+      GROQ_TRANSCRIPTION_CONFIG_VERSION: ${GROQ_TRANSCRIPTION_CONFIG_VERSION:-groq-v1}
+
       LOCAL_MEDIA_ROOT: /app/local-media
       ANALYSIS_PROXY_ROOT: /app/analysis-proxy
       ANALYSIS_PROXY_HEIGHT: ${ANALYSIS_PROXY_HEIGHT:-480}
