@@ -252,6 +252,39 @@ The tunnel client authenticates to OpenAI over outbound HTTPS on
 `/v1/tunnel/*`. A runtime key does not itself invoke a model; model/API billing
 is a separate concern from tunnel transport.
 
+## ChatGPT MCP app attached and callable — 2026-10-06
+
+The ChatGPT-side MCP app is now attached successfully under the app name
+`content platform MCP`.
+
+Verified from the active ChatGPT conversation:
+- all three expected tools are present:
+  `get_analysis_proxy_audio`, `get_review_frames`,
+  `get_review_metadata`;
+- a real metadata call for S02E02 proxy
+  `anime-analysis-942952424ae41b06-7c80c32d4d.mp4` succeeded through the
+  tunnel and returned the persisted proxy fingerprint, 140008100-byte size,
+  1435.04-second duration, 854x480 video, 24000/1001 frame rate, and
+  `audioPresent=True`;
+- a GENERATED_VIDEO metadata probe failed at runtime;
+- deployed configuration still defaults
+  `MEDIA_BRIDGE_ALLOWED_ARTIFACT_TYPES=ANALYSIS_PROXY`, so the generic
+  GENERATED_VIDEO enum visible in the MCP schema is not an effective runtime
+  permission in the current deployment;
+- the ChatGPT app permission setting is `Use my default`, and the account
+  default is `Allow low-risk actions`.
+
+Remaining security gap before calling the bridge file-scoped:
+- the runtime is type/root scoped to ANALYSIS_PROXY, not single-artifact scoped;
+- any valid analysis-proxy artifact ID under the approved root can still be
+  requested if known;
+- implement an explicit artifact-ID allowlist before claiming that only one
+  proxy file is exposed.
+
+The OpenAI Platform API-key endpoint permissions themselves are not visible to
+ChatGPT. A working tunnel proves sufficient tunnel permissions, but cannot prove
+that unrelated API permissions were disabled on the key.
+
 ## Live tunnel validation — 2026-10-06
 
 The Secure MCP Tunnel is now operational on the local Content Platform.
