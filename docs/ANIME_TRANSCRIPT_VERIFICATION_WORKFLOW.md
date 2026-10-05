@@ -25,10 +25,13 @@ preprocessing artifact; do not infer it from today's container defaults.
 
 Caption validation must not run a second full-episode ASR model on the local machine. The transcript produced by preprocessing is the immutable baseline for timestamps and word indexes regardless of which preprocessing model produced it. Validate every baseline word directly against English-dub audio from the persisted analysis proxy. Use original-episode audio only when the proxy is insufficient or an item remains ambiguous. After corrections/ambiguities are recorded, perform a second complete word-by-word audio-backed review of the entire episode.
 
- Use `review.audio` for bounded
-<=45-second listening windows. `review.audio-transcript-full` and focused
-`review.audio-transcript` remain useful independent ASR evidence, but comparing
-one transcript to another is not a substitute for direct audio review.
+Use `review.audio` for exact listening ranges from the persisted proxy.
+Direct audio delivery has no application-enforced 45-second ceiling. Prefer
+shorter ranges when they improve word-level listening precision or request
+reliability, but longer ranges are allowed when useful. `review.audio-transcript-full`
+and focused `review.audio-transcript` remain useful independent ASR evidence,
+but comparing one transcript to another is not a substitute for direct audio
+review.
 
 Required evidence sequence: immutable WhisperX context -> direct proxy-audio
 review for every word -> independent/cached ASR plus visual/subtitle context
@@ -133,7 +136,7 @@ Required process:
 1. call `episode.transcript-verification-context`;
 2. read the returned WhisperX words/timings and
    `analysisProxyArtifactId`;
-3. review every baseline word against bounded direct-audio windows from the exact persisted analysis proxy; use original-episode audio only for insufficient/ambiguous proxy evidence;
+3. review every baseline word against exact direct-audio ranges from the persisted analysis proxy; ranges may exceed 45 seconds when useful, and original-episode audio is used only for insufficient/ambiguous proxy evidence;
 4. persist/reuse that full proxy-audio verification transcript; it is keyed by
    proxy fingerprint + language + verification model + cache version, so later
    chats/passes do not reload WhisperX unnecessarily;
@@ -282,7 +285,7 @@ The caption-verification second opinion is **not** another Whisper transcription
 
 The immutable preprocessing WhisperX transcript supplies word identity/order/indexes and timestamps. For each bounded phase, the platform must extract the actual selected English-dub audio from the exact persisted analysis proxy and deliver that clip to ChatGPT in a model-consumable audio form. ChatGPT independently determines the spoken wording from the audio and compares it against every baseline word in the covered range.
 
-The existing `review.audio` extraction endpoint remains the canonical bounded extraction primitive (<=45 seconds). Existing `review.audio-transcript` and `review.audio-transcript-full` capabilities may remain available for diagnostics/backward compatibility, but their ASR output is not acceptable as the mandatory direct-audio evidence and must not replace ChatGPT listening.
+The existing `review.audio` extraction endpoint remains the canonical direct-audio extraction primitive. It has no application-enforced maximum duration; the requested range must simply remain within the approved proxy duration. Existing `review.audio-transcript` and `review.audio-transcript-full` capabilities may remain available for diagnostics/backward compatibility, but their ASR output is not acceptable as the mandatory direct-audio evidence and must not replace ChatGPT listening.
 
 Use bounded original-episode audio only when the corresponding proxy audio is insufficient or genuinely ambiguous. Any transport added to expose audio to ChatGPT must be additive: preserve existing endpoint contracts and add regression coverage before deployment.
 
