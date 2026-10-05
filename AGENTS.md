@@ -582,8 +582,9 @@ similar memory/proxy problems existed before it.
 
 ### Review-audio phone-notification rule
 
-Routine `REVIEW_ARTIFACT_AUDIO` tasks must be silent on Telegram/phone.
-They remain logged for observability.
+Routine `REVIEW_ARTIFACT_AUDIO` tasks must be silent on Telegram/phone,
+including audio fetched through the ChatGPT MCP bridge. They remain logged for
+observability.
 
 Caption-validation phase completion is a separate meaningful user milestone and
 must still send its concise notification.
