@@ -107,11 +107,23 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - list approved review artifacts such as analysis proxies and generated
     videos.
 - `review.metadata`
+- `review.audio-transcript-full`
+  - reads the full English-dub audio from one `ANALYSIS_PROXY`;
+  - independently transcribes it once with a verification model (default
+    `large-v3`);
+  - persists a reusable cache keyed by proxy fingerprint + language + model +
+    cache version;
+  - returns absolute proxy/episode word timestamps;
+  - later calls reuse the cached transcript unless the proxy/model changes;
+  - is intentionally silent on phone because it is an internal validation
+    primitive.
 - `review.audio-transcript`
   - reads audio from an `ANALYSIS_PROXY` only;
   - accepts an exact <=45-second time window;
-  - independently transcribes that proxy-audio window with a verification model
-    (default `large-v3`);
+  - when the matching full-audio review cache exists, slices that cached
+    transcript without launching WhisperX again;
+  - otherwise independently transcribes only that proxy-audio window with the
+    requested verification model;
   - returns absolute proxy/episode timestamps for the verification words;
   - is intentionally silent on phone because it is an internal validation
     primitive.
