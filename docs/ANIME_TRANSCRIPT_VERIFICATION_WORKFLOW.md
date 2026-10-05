@@ -10,6 +10,25 @@ transcript.
 
 This is mandatory preprocessing. It is not a clip-level caption cleanup step.
 
+## Mandatory direct-audio evidence gate
+
+Caption validation must not begin until the persisted episode workflow has all
+three prerequisites complete: analysis proxy, audio preprocessing, and video
+preprocessing. The verification-context API fails closed when either audio or
+video preprocessing is incomplete; scheduler ordering alone is not a sufficient
+safety boundary.
+
+Every word-by-word validation pass must use the English-dub audio from the
+persisted analysis proxy as direct evidence. Use `review.audio` for bounded
+<=45-second listening windows. `review.audio-transcript-full` and focused
+`review.audio-transcript` remain useful independent ASR evidence, but comparing
+one transcript to another is not a substitute for direct audio review.
+
+Required evidence sequence: immutable WhisperX context -> direct proxy-audio
+review for every word -> independent/cached ASR plus visual/subtitle context
+where useful -> second complete direct-audio-backed pass -> complete verification
+submission. Unresolved wording remains `AMBIGUOUS`.
+
 ## Authority rules
 
 1. WhisperX word indexes and timestamps are authoritative.
