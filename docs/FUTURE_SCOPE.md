@@ -705,3 +705,29 @@ phone-side R2 credentials.
 MCP remains future automation whose value is removing this manual transfer step,
 not replacing the local-authoritative/R2 lifecycle.
 
+
+
+## GitHub Actions usage policy
+
+Status: ACCEPTED / ACTIVE
+
+GitHub Actions is intentionally reserved for exceptional diagnostics only.
+
+Normal development/deployment uses the local updater as the authoritative
+validation gate. Hosted workflows remain manual-only and should not be run for
+routine commits, documentation changes or ordinary code updates already covered
+by local validation.
+
+Reason:
+- repeated hosted validation duplicated local deployment checks;
+- prior automatic runs consumed limited monthly Actions minutes;
+- hosted Actions does not drive the running Content Platform.
+
+Future use requires:
+- a concrete question local validation cannot answer;
+- the smallest relevant workflow;
+- explicit user approval before dispatch.
+
+Default expectation: zero hosted Actions usage during normal Content Platform
+development.
+
