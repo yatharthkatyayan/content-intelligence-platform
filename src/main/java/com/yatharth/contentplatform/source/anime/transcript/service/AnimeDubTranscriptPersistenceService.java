@@ -168,6 +168,36 @@ public class AnimeDubTranscriptPersistenceService {
                 .findFirst();
     }
 
+    @Transactional(readOnly = true)
+    public Optional<AnimeDubTranscriptSnapshot> findFullEpisode(
+            Long sourceContentId,
+            String sourceFingerprint,
+            String configFingerprint
+    ) {
+        return transcriptRepository
+                .findBySourceContentIdAndSourceFingerprintAndConfigFingerprint(
+                        sourceContentId,
+                        sourceFingerprint,
+                        configFingerprint
+                )
+                .stream()
+                .filter(transcript ->
+                        transcript.getWindowStartTimeSeconds() == null
+                                && transcript.getWindowEndTimeSeconds() == null
+                )
+                .sorted(
+                        Comparator.comparing(
+                                AnimeDubTranscript::getUpdatedAt,
+                                Comparator.nullsLast(
+                                        Comparator.reverseOrder()
+                                )
+                        )
+                )
+                .map(this::toSnapshotIfComplete)
+                .flatMap(Optional::stream)
+                .findFirst();
+    }
+
     @Transactional
     public AnimeDubTranscriptSnapshot saveFullEpisode(
             Long sourceContentId,
