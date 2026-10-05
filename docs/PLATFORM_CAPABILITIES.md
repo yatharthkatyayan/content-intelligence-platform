@@ -697,8 +697,11 @@ OpenAI's official tunnel-client. When local `.env` contains both
 automatically. Secrets must remain local and must not be committed or pasted
 into chat.
 
-The bridge is not yet ChatGPT-callable until the one-time tunnel/app association
-is completed and the new tunnel-sidecar repository change is deployed.
+The bridge is not yet ChatGPT-callable until the one-time Secure MCP
+Tunnel/app association is completed. A direct Desktop Server URL attempt using
+`http://127.0.0.1:8092/mcp` failed as expected because ChatGPT does not
+directly reach developer-machine loopback MCP servers. Use the **Tunnel** tab in
+Create MCP App; do not retry localhost as a Server URL.
 
 
 
