@@ -226,3 +226,34 @@ First test:
 - confirm the model can consume the audio;
 - only then classify/persist words as audio-verified.
 
+
+
+## Whole-artifact versus bounded-review semantics — 2026-10-05
+
+The <=45-second rule is **not** a video/proxy transport limit. It is the
+current safety/quality bound on one direct caption-review audio extraction.
+
+The authoritative analysis proxy remains one whole stable local artifact for
+the episode. ChatGPT should retain/reuse its artifact identity and request
+deterministic bounded slices from that same proxy as each validation phase
+advances. The platform must not re-upload, retranscribe or regenerate the proxy
+between phases.
+
+This is intentionally preferable to pushing the full ~140 MB proxy through
+every MCP tool result:
+- one stable source identity/fingerprint is preserved;
+- each phase transfers only the evidence the model needs;
+- retry/failure scope stays small;
+- no large base64/MCP response is required;
+- caption verification stays aligned to exact WhisperX ranges.
+
+If ChatGPT/OpenAI later exposes a documented model-consumable video-content
+transport for MCP, the bridge may additionally expose the complete approved
+video artifact. Until that is validated, do not assume that returning a large
+MP4 blob/resource means the model can inspect it as video.
+
+The bridge itself is local-artifact access, not arbitrary Internet fetching.
+Its current authority is limited to media-worker-approved ANALYSIS_PROXY and
+GENERATED_VIDEO roots. Internet media should continue to enter the platform
+through explicit acquisition/ingestion workflows or existing web tooling rather
+than through an unrestricted URL-fetch MCP tool.
