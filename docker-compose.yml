@@ -78,6 +78,29 @@ services:
       - "${ANIME_ANALYSIS_PROXY_HOST_PATH:-./analysis-proxy}:/app/analysis-proxy"
 
 
+  media-bridge:
+    image: content-platform-media-bridge:local
+
+    build:
+      context: ./media-bridge
+
+    container_name: content-platform-media-bridge
+    restart: unless-stopped
+
+    # Host-loopback only. Secure MCP Tunnel reaches this endpoint from the
+    # user's machine without exposing the bridge to the LAN/public Internet.
+    ports:
+      - "127.0.0.1:8092:8092"
+
+    environment:
+      MEDIA_BRIDGE_MEDIA_WORKER_BASE_URL: http://media-worker:8090
+      MEDIA_BRIDGE_REQUEST_TIMEOUT_SECONDS: ${MEDIA_BRIDGE_REQUEST_TIMEOUT_SECONDS:-90}
+
+    depends_on:
+      media-worker:
+        condition: service_started
+
+
   content-api:
     image: content-platform-api:local
 
