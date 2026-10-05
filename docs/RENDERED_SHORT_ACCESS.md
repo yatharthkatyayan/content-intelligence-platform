@@ -268,3 +268,12 @@ real R2 Short merely for validation; doing so would prematurely remove a valid
 temporary review object. Cleanup/re-hydration behavior is covered by focused
 tests and will execute naturally when an R2 object reaches the retention
 window.
+
+
+## Analysis proxy temporary R2 access — 2026-10-05
+
+The user explicitly extended the local-first R2 model to whole analysis proxies for ChatGPT episode/caption review. This does not change rendered-Short retention.
+
+Analysis proxies remain authoritative locally. A proxy may be copied to the same private guarded R2 bucket under an `analysis-proxies/source-content-<id>/` key and exposed by short-lived signed GET URLs. Proxy remote retention defaults to 96 hours (4 days) and is independently hard-capped at 96 hours. The remote copy may be deleted earlier through the analysis-proxy remote-access DELETE endpoint. After expiry/manual deletion, a later ensure call re-uploads the existing local proxy; preprocessing/proxy generation is not repeated.
+
+Rendered Shorts retain their existing maximum 72-hour remote retention. Both artifact types share the same R2 storage and operation budget guards.
