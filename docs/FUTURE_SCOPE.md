@@ -75,7 +75,7 @@ Important constraints:
   user repeatedly;
 - notification delivery state should be persisted;
 - episode preprocessing is intentionally milestone-only on phone: QUEUED,
-  first STARTED, CAPTION_CORRECTION waiting, terminal COMPLETED/READY or FAILED;
+  first STARTED, CAPTION_VALIDATION waiting, terminal COMPLETED/READY or FAILED;
 - transcript windows, cache checks, subtitle extraction, full-episode WhisperX
   callback internals, read-only review/inspection, stage-by-stage completions
   and routine retries stay silent.
