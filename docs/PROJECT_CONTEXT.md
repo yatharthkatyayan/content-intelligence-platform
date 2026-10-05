@@ -21,6 +21,21 @@ For detailed operating rules also read:
 - `docs/PLATFORM_NOTIFICATIONS.md`
 - `docs/RENDERED_SHORT_ACCESS.md`
 
+### ChatGPT MCP audio bridge deployment — 2026-10-06
+
+The restricted direct-audio bridge is deployed locally at
+`95e3e67b723ad328a2ca2f21c95f7bf5539633d4`. The local deployment gate passed
+Spring (87 tests), media-worker review/notification tests, and media-bridge unit
+tests before replacing the stack. The bridge defaults to ANALYSIS_PROXY-only
+MCP access and direct proxy-audio ranges have no application-enforced 45-second
+ceiling. Arbitrary filesystem paths remain unsupported.
+
+The Secure MCP Tunnel is **not configured yet**. Runtime remains loopback-only
+at `127.0.0.1:8092` until account-side MCP/tunnel setup is completed. Do not
+claim ChatGPT audio verification is operational until ChatGPT itself receives
+and consumes a real AudioContent result from this deployed bridge.
+
+
 ## Repository operating mode
 
 GitHub is the Content Platform code source of truth.
