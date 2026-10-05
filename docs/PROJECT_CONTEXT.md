@@ -943,7 +943,7 @@ task spam.
 Normal episode preprocessing phone milestones are:
 - QUEUED;
 - first actual STARTED;
-- CAPTION_CORRECTION waiting after audio + video preprocessing finish;
+- CAPTION_VALIDATION waiting after audio + video preprocessing finish;
 - terminal COMPLETED / READY;
 - terminal FAILED.
 
@@ -1092,8 +1092,10 @@ Current verified runtime state:
   `UNCERTAIN_PREVIOUS_ATTEMPT` and must not be blindly replayed.
 
 The active branch contains the replacement architecture:
-- proxy-first GPU transfer with English-dub audio copy;
-- explicit full-episode `CAPTION_CORRECTION` workflow stage after video preprocessing;
+- persisted `ANALYSIS_PROXY` as the first episode-preprocessing stage;
+- the proxy preserves timeline and selected English-dub audio and is reused for
+  caption-validation visual/context review;
+- explicit full-episode `CAPTION_VALIDATION` workflow stage after video preprocessing;
 - application-start recovery for workflows left PROCESSING;
 - observable GPU bootstrap/benchmark lifecycle with automatic artifact fetch,
   local verification, GPU stop and local import;
@@ -1128,14 +1130,15 @@ chance to perform startup recovery.
 
 The mandatory Stage 1 order is:
 
-`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
-EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+`ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
+CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-The workflow waits at `WAITING_FOR_CAPTION_CORRECTION` only after both audio
-and video preprocessing are complete. ChatGPT then performs the mandatory
-whole-episode correction using the existing transcript-verification artifact.
-WhisperX timing remains authoritative; subtitle/CC wording remains supporting
-evidence only.
+The workflow waits at `WAITING_FOR_CAPTION_VALIDATION` only after the analysis
+proxy, audio preprocessing and video preprocessing are complete. ChatGPT uses
+the persisted analysis proxy for visual/context review and the cached
+full-episode WhisperX verification artifact for authoritative word timing/text
+identity. The full source episode is not required just to build validation
+context. Subtitle/CC wording remains supporting evidence only.
 
 ### Scheduled processing and notification lanes — 2026-10-05
 
