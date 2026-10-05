@@ -277,3 +277,8 @@ The user explicitly extended the local-first R2 model to whole analysis proxies 
 Analysis proxies remain authoritative locally. A proxy may be copied to the same private guarded R2 bucket under an `analysis-proxies/source-content-<id>/` key and exposed by short-lived signed GET URLs. Proxy remote retention defaults to 96 hours (4 days) and is independently hard-capped at 96 hours. The remote copy may be deleted earlier through the analysis-proxy remote-access DELETE endpoint. After expiry/manual deletion, a later ensure call re-uploads the existing local proxy; preprocessing/proxy generation is not repeated.
 
 Rendered Shorts retain their existing maximum 72-hour remote retention. Both artifact types share the same R2 storage and operation budget guards.
+
+
+### Proxy upload transport
+
+Whole analysis proxies use multipart R2 upload rather than the rendered-Short single-Put path. Parts are 8 MiB with bounded retries and failed multipart sessions are aborted. This isolates slow/interrupted home-uplink failures to a small part and does not alter the existing rendered-Short upload contract.
