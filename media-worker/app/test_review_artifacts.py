@@ -377,13 +377,13 @@ class ReviewArtifactTests(unittest.TestCase):
         self.assertEqual(25.0, response.endTimeSeconds)
         self.assertTrue(response.base64Data)
 
-    def test_review_audio_rejects_window_over_45_seconds(self):
+    def test_review_audio_allows_window_longer_than_45_seconds(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
             proxy = root / "anime-analysis-source-config.mp4"
             proxy.write_bytes(b"proxy")
             probe = {
-                "format": {"duration": "100.0"},
+                "format": {"duration": "180.0"},
                 "streams": [
                     {
                         "codec_type": "video",
@@ -394,6 +394,10 @@ class ReviewArtifactTests(unittest.TestCase):
                     {"codec_type": "audio"},
                 ],
             }
+
+            def create_audio(command, _label):
+                Path(command[-1]).write_bytes(b"long-direct-audio")
+
             with (
                 patch.object(review_artifacts, "ANALYSIS_PROXY_ROOT", root),
                 patch.object(
@@ -403,22 +407,34 @@ class ReviewArtifactTests(unittest.TestCase):
                 ),
                 patch.object(
                     review_artifacts,
+                    "source_fingerprint",
+                    return_value="proxy-fingerprint",
+                ),
+                patch.object(
+                    review_artifacts,
+                    "run_command",
+                    side_effect=create_audio,
+                ) as run_command,
+                patch.object(
+                    review_artifacts,
                     "start_media_task",
                     return_value=("task-1", 1.0),
                 ),
-                patch.object(review_artifacts, "fail_media_task"),
+                patch.object(review_artifacts, "complete_media_task"),
             ):
-                with self.assertRaises(HTTPException) as context:
-                    review_artifacts.review_artifact_audio(
-                        review_artifacts.ReviewAudioClipRequest(
-                            artifactType="ANALYSIS_PROXY",
-                            artifactId=proxy.name,
-                            startTimeSeconds=0.0,
-                            endTimeSeconds=46.0,
-                        )
+                response = review_artifacts.review_artifact_audio(
+                    review_artifacts.ReviewAudioClipRequest(
+                        artifactType="ANALYSIS_PROXY",
+                        artifactId=proxy.name,
+                        startTimeSeconds=0.0,
+                        endTimeSeconds=120.0,
                     )
+                )
 
-        self.assertEqual(400, context.exception.status_code)
+        self.assertEqual(120.0, response.endTimeSeconds)
+        self.assertTrue(response.base64Data)
+        command = run_command.call_args.args[0]
+        self.assertEqual("120.000", command[command.index("-t") + 1])
 
     def test_full_audio_transcript_is_cached_and_window_reuses_cache(self):
         with tempfile.TemporaryDirectory() as temp_dir:
