@@ -1112,6 +1112,13 @@ fingerprint, proxy-config fingerprint and duration. Caption-validation context
 uses this persisted proxy metadata plus cached WhisperX coverage and no longer
 reopens the full source MKV merely to construct validation context.
 
+Operational sequencing rule:
+- once an episode reaches `WAITING_FOR_CAPTION_VALIDATION`, start its
+  ChatGPT-owned caption validation as the next operator task;
+- other episodes may continue preprocessing in parallel/background;
+- that episode must not advance to Episode Intelligence or creative production
+  until the complete two-pass verification is READY.
+
 Caption validation is now explicitly **audio-backed, word-by-word, and
 two-pass**. Every WhisperX word must be reviewed against English-dub proxy audio
 and reviewed again before READY. The verification-v2 submission contract
