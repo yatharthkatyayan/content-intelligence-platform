@@ -597,10 +597,10 @@ Repository but not yet deployed:
 - optional official `ghcr.io/openai/tunnel-client:v0.0.15` sidecar;
 - updater auto-start when local tunnel ID/API key exist.
 
-Current operational blocker:
-- manual update listener reported STOPPED after the local bridge deployment;
-- before the next repo deployment, ask the user to start the documented manual
-  listener if it remains stopped.
+Update-listener status correction:
+- the earlier STOPPED result was stale;
+- recheck issue #704 returned LISTENING, PID 848, pollSeconds=2;
+- do not ask the user to restart it unless a fresh status check later reports STOPPED.
 
 One-time user/account action still required:
 - create/associate OpenAI Secure MCP Tunnel;
