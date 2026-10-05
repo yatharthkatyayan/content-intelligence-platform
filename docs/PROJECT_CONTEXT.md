@@ -1133,6 +1133,20 @@ Repository/runtime validation:
 - stale legacy caption-stage naming and old stage-order references have been
   removed from the canonical docs.
 
+Caption-validation audio-review optimization in the current branch:
+- repeated <=45-second `large-v3` review calls were found to launch a fresh
+  isolated WhisperX subprocess each time;
+- `review.audio-transcript-full` now transcribes one complete analysis-proxy
+  audio track and persists the result under generated media storage;
+- cache identity is proxy fingerprint + language + verification model + cache
+  version, so source/model changes invalidate it automatically;
+- targeted `review.audio-transcript` windows reuse the full cache when present;
+- this changes performance only, not the quality requirement: every WhisperX
+  word still receives two explicit review passes and unresolved wording stays
+  AMBIGUOUS;
+- implementation/tests are in the branch and deployment must wait until the
+  currently running S02E02 uncached window reaches a safe boundary.
+
 Caption-validation v2 work in the current branch:
 - S02E02/source 87 is the first explicit word-by-word validation target;
 - its context contains 2,540 WhisperX words and analysis proxy
