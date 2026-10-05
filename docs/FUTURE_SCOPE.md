@@ -520,3 +520,23 @@ Goals:
 
 Detailed requirements: `docs/CHATGPT_MEDIA_BRIDGE.md`.
 
+
+
+### ChatGPT media bridge implementation update — 2026-10-05
+
+The preferred design has been selected and partly deployed:
+- local read-only MCP adapter beside the existing media worker;
+- actual MCP AudioContent/ImageContent output;
+- local bridge deployed at `6d45f0edc0510a25d7e05e66bac5787a93f71d78`;
+- official OpenAI Secure MCP Tunnel selected as the primary private transport;
+- optional pinned tunnel-client Compose sidecar is now in the repository and
+  auto-starts after local tunnel credentials are configured;
+- Cloudflare Worker/R2 remains the cloud relay fallback, not the FFmpeg engine.
+
+Remaining before DONE:
+1. deploy the tunnel-sidecar/updater commit;
+2. user provisions/associates one OpenAI tunnel and runtime key locally;
+3. connect ChatGPT developer-mode app to that tunnel;
+4. validate one real S02E02 proxy AudioContent round trip;
+5. validate rendered-output review transport before claiming full video QA.
+
