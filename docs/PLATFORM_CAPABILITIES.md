@@ -47,6 +47,14 @@ is idle, and the absence of a scheduled updater task is not a failure. Future
 sessions do not need the user to git pull, rebuild or redeploy manually while
 the listener is running.
 
+Deployment replacement is render-aware. Candidate builds/tests may proceed in
+advance, but immediately before container replacement the updater waits while
+any `CREATIVE_RENDER` media job is actually `PROCESSING`. If render state
+cannot be read, deployment fails closed. Background anime preprocessing does
+not block deployment: application-start recovery requeues an interrupted
+PROCESSING episode workflow at the same persisted stage without incrementing
+retry count, and completed/cache-backed artifacts are reused.
+
 Preferred control sequence:
 
 - `control-agent.listener-status`
