@@ -231,6 +231,7 @@ intentionally silent on Telegram:
 - `REVIEW_ARTIFACT_LIST`
 - `REVIEW_ARTIFACT_METADATA`
 - `REVIEW_ARTIFACT_FRAMES`
+- `REVIEW_ARTIFACT_AUDIO`
 - `REVIEW_ARTIFACT_AUDIO_TRANSCRIPT`
 - `REVIEW_ARTIFACT_SHOTS`
 - `VISUAL_CONTEXT`
@@ -241,7 +242,9 @@ intentionally silent on Telegram:
 - `WHISPERX_FULL_EPISODE`
 - `GEMINI_VIDEO_UPLOAD`
 
-In particular, transcript windows must never create phone notifications.
+In particular, transcript windows and bounded `REVIEW_ARTIFACT_AUDIO` fetches
+must never create phone notifications. They are review primitives, not
+user-action milestones.
 
 The durable episode workflow owns preprocessing progress so the user receives
 one meaningful episode lifecycle instead of duplicate notifications for every
