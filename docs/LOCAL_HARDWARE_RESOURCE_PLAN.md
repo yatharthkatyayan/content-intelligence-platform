@@ -140,10 +140,11 @@ Preferred flow:
 8. background preprocessing of other episodes may continue because caption
    review itself does not load WhisperX.
 
-The <=45-second existing review-audio limit is not the caption phase size and is
-not an architectural media limit. One logical validation phase may cover
-multiple minutes / hundreds of words and use several ordered audio slices from
-the same immutable proxy fingerprint.
+Direct `review.audio` delivery no longer has an application-enforced
+45-second limit. One logical validation phase may cover multiple minutes /
+hundreds of words and may use one longer audio range or several ordered slices
+from the same immutable proxy fingerprint. Smaller slices remain a precision
+and resource-management choice, not a transport invariant.
 
 ### Resource rule during WhisperX
 
@@ -889,7 +890,7 @@ Example caption-validation phase:
 - optional frames;
 - persisted correction/coverage result.
 
-Do not release the media slot between every 30-45 second audio slice. That would
+Do not release the media slot between every audio slice in one logical review phase. That would
 allow background preprocessing to restart between calls and cause resource
 thrashing.
 
