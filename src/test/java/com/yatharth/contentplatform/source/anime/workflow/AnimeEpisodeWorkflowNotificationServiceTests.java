@@ -72,7 +72,7 @@ class AnimeEpisodeWorkflowNotificationServiceTests {
         assertThat(request.taskType()).isEqualTo("ANIME_CAPTION_VALIDATION");
         assertThat(request.taskStatus()).isEqualTo("WAITING");
         assertThat(request.message())
-                .contains("Audio and video preprocessing are complete")
+                .contains("Analysis proxy, audio and video preprocessing are complete")
                 .contains("Caption validation");
     }
 
