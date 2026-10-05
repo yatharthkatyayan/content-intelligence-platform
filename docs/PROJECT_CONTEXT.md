@@ -1090,6 +1090,14 @@ Canonical preprocessing order:
 `ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
 CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
+Season 2 background preprocessing failures observed during caption work:
+- S02E07/source 96: ANALYSIS_PROXY completed; AUDIO_PREPROCESSING retry 1 is
+  queued after WhisperX child exited without a result payload;
+- S02E08/source 97: ANALYSIS_PROXY retry 1 is queued after FFmpeg hit source
+  read/decode errors and then `Cannot allocate memory`; do not yet classify the
+  episode as corrupt because the failure also contains an explicit memory
+  exhaustion signal.
+
 Season 2 background queue:
 - control issue #568 queued all 22 valid JJK Season 2 sources through
   `episode.preprocess-batch`;
