@@ -68,7 +68,7 @@ class AnimeEpisodeWorkflowServiceTests {
     }
 
     @Test
-    void startsNewEpisodeAtQueuedAudioPreprocessingStage() {
+    void startsNewEpisodeAtQueuedAnalysisProxyStage() {
         AnimeEpisodeWorkflowRepository workflowRepository =
                 mock(AnimeEpisodeWorkflowRepository.class);
         SourceContentRepository sourceContentRepository =
@@ -103,7 +103,7 @@ class AnimeEpisodeWorkflowServiceTests {
 
         assertThat(response.sourceContentId()).isEqualTo(91L);
         assertThat(response.status()).isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
-        assertThat(response.stage()).isEqualTo(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
+        assertThat(response.stage()).isEqualTo(AnimeEpisodeWorkflowStage.ANALYSIS_PROXY);
         assertThat(response.retryCount()).isZero();
     }
 
@@ -161,7 +161,7 @@ class AnimeEpisodeWorkflowServiceTests {
                     assertThat(response.status())
                             .isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
                     assertThat(response.stage())
-                            .isEqualTo(AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING);
+                            .isEqualTo(AnimeEpisodeWorkflowStage.ANALYSIS_PROXY);
                 });
 
         verify(notificationService)
@@ -185,6 +185,11 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setSourceContent(sourceContent);
         workflow.setStatus(AnimeEpisodeWorkflowStatus.FAILED);
         workflow.setStage(AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING);
+        workflow.setAnalysisProxyCompletedAt(Instant.now());
+        workflow.setAnalysisProxySourceFingerprint("source-fingerprint");
+        workflow.setAnalysisProxyConfigFingerprint("proxy-config");
+        workflow.setAnalysisProxyFileName("anime-analysis-source.mp4");
+        workflow.setAnalysisProxyDurationSeconds(1440.0);
         workflow.setAudioCompletedAt(Instant.now());
         workflow.setTranscriptVerifiedAt(Instant.now());
         workflow.setVideoCompletedAt(Instant.now());
@@ -210,7 +215,7 @@ class AnimeEpisodeWorkflowServiceTests {
     }
 
     @Test
-    void completedAudioAndVideoWaitForCaptionCorrection() {
+    void completedProxyAudioAndVideoWaitForCaptionValidation() {
         AnimeEpisodeWorkflowRepository workflowRepository =
                 mock(AnimeEpisodeWorkflowRepository.class);
         SourceContentRepository sourceContentRepository =
@@ -225,6 +230,11 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setSourceContent(sourceContent);
         workflow.setStatus(AnimeEpisodeWorkflowStatus.READY);
         workflow.setStage(AnimeEpisodeWorkflowStage.PREPROCESSING_COMPLETED);
+        workflow.setAnalysisProxyCompletedAt(Instant.now());
+        workflow.setAnalysisProxySourceFingerprint("source-fingerprint");
+        workflow.setAnalysisProxyConfigFingerprint("proxy-config");
+        workflow.setAnalysisProxyFileName("anime-analysis-source.mp4");
+        workflow.setAnalysisProxyDurationSeconds(1440.0);
         workflow.setAudioCompletedAt(Instant.now());
         workflow.setVideoCompletedAt(Instant.now());
         workflow.setRetryCount(0);
@@ -243,7 +253,7 @@ class AnimeEpisodeWorkflowServiceTests {
 
         assertThat(response.status()).isEqualTo(AnimeEpisodeWorkflowStatus.QUEUED);
         assertThat(response.stage()).isEqualTo(
-                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION
+                AnimeEpisodeWorkflowStage.CAPTION_VALIDATION
         );
         assertThat(response.transcriptVerifiedAt()).isNull();
         assertThat(response.intelligenceCompletedAt()).isNull();
@@ -251,7 +261,7 @@ class AnimeEpisodeWorkflowServiceTests {
 
 
     @Test
-    void readyCaptionCorrectionResumesWaitingWorkflowAtEpisodeIntelligence() {
+    void readyCaptionValidationResumesWaitingWorkflowAtEpisodeIntelligence() {
         AnimeEpisodeWorkflowRepository workflowRepository =
                 mock(AnimeEpisodeWorkflowRepository.class);
         SourceContentRepository sourceContentRepository =
@@ -265,9 +275,14 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setId(12L);
         workflow.setSourceContent(sourceContent);
         workflow.setStatus(
-                AnimeEpisodeWorkflowStatus.WAITING_FOR_CAPTION_CORRECTION
+                AnimeEpisodeWorkflowStatus.WAITING_FOR_CAPTION_VALIDATION
         );
-        workflow.setStage(AnimeEpisodeWorkflowStage.CAPTION_CORRECTION);
+        workflow.setStage(AnimeEpisodeWorkflowStage.CAPTION_VALIDATION);
+        workflow.setAnalysisProxyCompletedAt(Instant.now());
+        workflow.setAnalysisProxySourceFingerprint("source-fingerprint");
+        workflow.setAnalysisProxyConfigFingerprint("proxy-config");
+        workflow.setAnalysisProxyFileName("anime-analysis-source.mp4");
+        workflow.setAnalysisProxyDurationSeconds(1440.0);
         workflow.setAudioCompletedAt(Instant.now());
         workflow.setVideoCompletedAt(Instant.now());
         workflow.setRetryCount(0);
@@ -310,6 +325,11 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setSourceContent(sourceContent);
         workflow.setStatus(AnimeEpisodeWorkflowStatus.PROCESSING);
         workflow.setStage(AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE);
+        workflow.setAnalysisProxyCompletedAt(Instant.now());
+        workflow.setAnalysisProxySourceFingerprint("source-fingerprint");
+        workflow.setAnalysisProxyConfigFingerprint("proxy-config");
+        workflow.setAnalysisProxyFileName("anime-analysis-source.mp4");
+        workflow.setAnalysisProxyDurationSeconds(1440.0);
         workflow.setAudioCompletedAt(Instant.now());
         workflow.setTranscriptVerifiedAt(Instant.now());
         workflow.setVideoCompletedAt(Instant.now());
@@ -360,6 +380,11 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setSourceContent(sourceContent);
         workflow.setStatus(AnimeEpisodeWorkflowStatus.QUEUED);
         workflow.setStage(AnimeEpisodeWorkflowStage.MOMENT_HOOK_PLANNING);
+        workflow.setAnalysisProxyCompletedAt(Instant.now());
+        workflow.setAnalysisProxySourceFingerprint("source-fingerprint");
+        workflow.setAnalysisProxyConfigFingerprint("proxy-config");
+        workflow.setAnalysisProxyFileName("anime-analysis-source.mp4");
+        workflow.setAnalysisProxyDurationSeconds(1440.0);
         workflow.setRetryCount(2);
         workflow.setNextAttemptAt(Instant.now().plusSeconds(600));
         workflow.setAudioCompletedAt(Instant.now());
@@ -405,6 +430,11 @@ class AnimeEpisodeWorkflowServiceTests {
         workflow.setSourceContent(sourceContent);
         workflow.setStatus(AnimeEpisodeWorkflowStatus.PAUSED);
         workflow.setStage(AnimeEpisodeWorkflowStage.MEDIA_RENDERING);
+        workflow.setAnalysisProxyCompletedAt(Instant.now());
+        workflow.setAnalysisProxySourceFingerprint("source-fingerprint");
+        workflow.setAnalysisProxyConfigFingerprint("proxy-config");
+        workflow.setAnalysisProxyFileName("anime-analysis-source.mp4");
+        workflow.setAnalysisProxyDurationSeconds(1440.0);
         workflow.setAudioCompletedAt(Instant.now());
         workflow.setTranscriptVerifiedAt(Instant.now());
         workflow.setVideoCompletedAt(Instant.now());
