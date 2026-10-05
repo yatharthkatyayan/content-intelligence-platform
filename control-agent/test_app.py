@@ -2088,6 +2088,29 @@ class ContentControlAgentTest(unittest.TestCase):
             app.MUTATING_ACTIONS,
         )
 
+    def test_review_audio_transcript_full_maps_to_proxy_endpoint(self):
+        call = app.command_to_call(
+            "review.audio-transcript-full",
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-test.mp4",
+                "language": "en",
+                "verificationModel": "large-v3",
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/review/audio-transcript-full"
+            )
+        )
+        self.assertEqual(
+            "anime-analysis-test.mp4",
+            call.body["artifactId"],
+        )
+        self.assertEqual("large-v3", call.body["verificationModel"])
+
     def test_unknown_action_is_rejected(self):
         with self.assertRaises(ValueError):
             app.command_to_call(
