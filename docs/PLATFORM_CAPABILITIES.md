@@ -102,6 +102,12 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
 - `control-agent.listener-stop`
 - `control-agent.update`
 - `control-agent.update-status`
+- `mcp.tunnel.status`
+  - read-only local tunnel-client health/readiness check;
+  - queries only the tunnel sidecar's private `/healthz` and `/readyz`
+    endpoints;
+  - returns READY, HEALTHY_NOT_READY or UNAVAILABLE;
+  - does not expose the tunnel API key or tunnel ID.
 
 ### Notifications
 
