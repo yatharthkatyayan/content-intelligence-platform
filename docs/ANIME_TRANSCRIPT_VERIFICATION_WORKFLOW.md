@@ -10,7 +10,7 @@ transcript.
 
 This is mandatory preprocessing. It is not a clip-level caption cleanup step.
 
-## Mandatory direct-audio evidence gate
+## Preferred direct-audio evidence path and approved fallback
 
 Caption validation must not begin until the persisted episode workflow has all
 three prerequisites complete: analysis proxy, audio preprocessing, and video
@@ -18,12 +18,34 @@ preprocessing. The verification-context API fails closed when either audio or
 video preprocessing is incomplete; scheduler ordering alone is not a sufficient
 safety boundary.
 
-Every word-by-word validation pass must use the English-dub audio from the
-persisted analysis proxy as direct evidence. The persisted transcript's own
-`model` field is authoritative evidence of which ASR model produced that
-preprocessing artifact; do not infer it from today's container defaults.
+Direct English-dub proxy audio is the preferred lexical evidence when ChatGPT's
+active connector/runtime actually delivers the MCP AudioContent to the model.
+The persisted transcript's own `model` field remains authoritative evidence of
+which ASR model produced the preprocessing artifact; do not infer it from
+today's container defaults.
 
-Caption validation must not run a second full-episode ASR model on the local machine. The transcript produced by preprocessing is the immutable baseline for timestamps and word indexes regardless of which preprocessing model produced it. Validate every baseline word directly against English-dub audio from the persisted analysis proxy. Use original-episode audio only when the proxy is insufficient or an item remains ambiguous. After corrections/ambiguities are recorded, perform a second complete word-by-word audio-backed review of the entire episode.
+On 2026-10-06 the Content Platform bridge/tunnel was proven end-to-end and the
+bridge returned MCP `AudioContent(audio/mpeg)`, but the active ChatGPT connector
+surface exposed only the text descriptor and did not make the audio payload
+model-consumable. By explicit user decision, do not spend additional engineering
+time trying alternate audio transports before caption work can continue.
+
+When direct model listening is unavailable after that focused transport check,
+use the approved fallback evidence stack for the entire episode:
+- immutable WhisperX word indexes/order/timestamps and baseline wording;
+- surrounding full-episode transcript/story context;
+- online-available English CC/subtitles/transcript references where present;
+- character names, canonical JJK terminology and already-verified terminology;
+- proxy review frames/visual context when it disambiguates names/actions/speakers;
+- other trustworthy contextual sources that materially improve lexical accuracy.
+
+Online CC/subtitles are supporting evidence, not automatic authority: dubbed
+wording may differ. Reconcile conflicts contextually and mark genuinely
+unresolved wording `AMBIGUOUS` rather than guessing.
+
+Do not run a second full-episode ASR model merely to replace this fallback.
+After corrections/ambiguities are recorded, perform a second complete
+word-by-word contextual verification pass over the entire episode.
 
 Use `review.audio` for exact listening ranges from the persisted proxy.
 Direct audio delivery has no application-enforced 45-second ceiling. Prefer
@@ -33,9 +55,13 @@ and focused `review.audio-transcript` remain useful independent ASR evidence,
 but comparing one transcript to another is not a substitute for direct audio
 review.
 
-Required evidence sequence: immutable WhisperX context -> direct proxy-audio
-review for every word -> independent/cached ASR plus visual/subtitle context
-where useful -> second complete direct-audio-backed pass -> complete verification
+Preferred evidence sequence: immutable WhisperX context -> direct proxy audio
+when the model can consume it -> contextual/CC/subtitle/visual evidence ->
+second complete verification pass -> complete verification submission.
+
+Approved current fallback sequence: immutable WhisperX context -> contextual
+full-episode review + online CC/subtitle/canonical terminology + proxy visual
+context where useful -> second complete contextual pass -> complete verification
 submission. Unresolved wording remains `AMBIGUOUS`.
 
 ## Authority rules
@@ -270,7 +296,9 @@ Full-episode caption validation must be executed in bounded, resumable phases to
 
 For each phase:
 1. fetch/reuse the authoritative verification context and exact persisted analysis proxy;
-2. review every baseline word in the phase against bounded direct proxy-audio windows, using original episode audio only when needed;
+2. review every baseline word in the phase using direct proxy-audio windows when
+   ChatGPT can actually consume the AudioContent; otherwise use the approved
+   contextual/online-CC/subtitle/visual fallback evidence stack;
 3. persist the phase's reviewed word indexes, corrections, ambiguities, evidence/range, and pass number durably before considering the phase complete;
 4. perform quality checks for complete contiguous coverage of that phase and no guessed unresolved wording;
 5. send the user a concise completion notification through the existing generalized notification outbox/Telegram path, identifying episode, pass, completed range/progress, and that explicit user continuation is required;
@@ -279,13 +307,26 @@ For each phase:
 Pass 1 may therefore span multiple phases. Pass 2 is a separate complete beginning-to-end recheck and may also span multiple phases. READY submission is allowed only after every word has completed both passes, all phase state is durably reconciled into complete contiguous coverage, and ambiguousSpanCount is zero. A chat timeout/restart must resume from the last durably completed phase rather than restarting the episode.
 
 
-## ChatGPT direct-audio interpretation is the verification second opinion
+## ChatGPT verification evidence selection
 
 The caption-verification second opinion is **not** another Whisper transcription job. Do not run `large-v3`, another Whisper model, or another local/GPU ASR pass merely to grade the preprocessing transcript.
 
-The immutable preprocessing WhisperX transcript supplies word identity/order/indexes and timestamps. For each bounded phase, the platform must extract the actual selected English-dub audio from the exact persisted analysis proxy and deliver that clip to ChatGPT in a model-consumable audio form. ChatGPT independently determines the spoken wording from the audio and compares it against every baseline word in the covered range.
+The immutable preprocessing WhisperX transcript supplies word
+identity/order/indexes and timestamps. The existing `review.audio` endpoint and
+MCP bridge remain the preferred direct-audio path when ChatGPT can actually
+consume the returned AudioContent. There is no application-enforced maximum
+duration; the requested range must remain within the approved proxy duration.
 
-The existing `review.audio` extraction endpoint remains the canonical direct-audio extraction primitive. It has no application-enforced maximum duration; the requested range must simply remain within the approved proxy duration. Existing `review.audio-transcript` and `review.audio-transcript-full` capabilities may remain available for diagnostics/backward compatibility, but their ASR output is not acceptable as the mandatory direct-audio evidence and must not replace ChatGPT listening.
+The 2026-10-06 validation proved extraction, MCP AudioContent construction,
+Secure MCP Tunnel readiness, MCP app attachment, metadata calls and the audio
+tool call itself. The active ChatGPT connector nevertheless surfaced only the
+text descriptor for the audio request. Treat this as a connector/runtime media
+delivery limitation, not a reason to keep redesigning the platform.
+
+Until that connector behavior changes, use the user-approved contextual
+verification fallback above. Existing `review.audio-transcript` and
+`review.audio-transcript-full` capabilities remain diagnostics/backward
+compatibility only and must not become a second full-episode ASR authority.
 
 Use bounded original-episode audio only when the corresponding proxy audio is insufficient or genuinely ambiguous. Any transport added to expose audio to ChatGPT must be additive: preserve existing endpoint contracts and add regression coverage before deployment.
 
