@@ -263,7 +263,7 @@ function Get-ActiveCreativeRenderCount {
     # PostgreSQL treated PROCESSING/CREATIVE_RENDER as column identifiers.
     $query = "SELECT COUNT(*) FROM media_processing_jobs WHERE status = 'PROCESSING' AND job_type = 'CREATIVE_RENDER';"
     $output = @(
-        & docker exec content-platform-postgres psql -U postgres -d content_platform -tA -c $query 2>$null
+        & docker exec content-platform-postgres sh -c 'exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tA -c "$1"' _ $query 2>$null
     )
 
     if ($LASTEXITCODE -ne 0) {
