@@ -13,6 +13,8 @@ on:
       - "src/main/java/com/yatharth/contentplatform/config/NotificationSchedulingConfig.java"
       - "src/main/java/com/yatharth/contentplatform/source/anime/workflow/AnimeEpisodeWorkflowNotificationService.java"
       - "src/main/java/com/yatharth/contentplatform/source/anime/workflow/AnimeEpisodeWorkflowService.java"
+      - "src/main/java/com/yatharth/contentplatform/source/anime/transcript/verification/**"
+      - "src/test/java/com/yatharth/contentplatform/source/anime/transcript/verification/**"
       - "src/test/java/com/yatharth/contentplatform/source/anime/workflow/AnimeEpisodeWorkflowNotificationServiceTests.java"
       - "src/test/java/com/yatharth/contentplatform/source/anime/workflow/AnimeEpisodeWorkflowServiceTests.java"
       - "docker-compose.yml"
@@ -45,5 +47,5 @@ jobs:
         run: |
           chmod +x mvnw
           ./mvnw \
-            -Dtest=TelegramMediaJobNotificationSenderTests,R2RenderedShortStorageTests,R2OperationBudgetServiceTests,RenderedShortArtifactServiceTests,MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaJobNotificationPollerTests,MediaProcessingJobNotificationWiringTests,AnimeEpisodeWorkflowNotificationServiceTests,AnimeEpisodeWorkflowServiceTests,AnimeEpisodeWorkflowProcessorTests \
+            -Dtest=TelegramMediaJobNotificationSenderTests,R2RenderedShortStorageTests,R2OperationBudgetServiceTests,RenderedShortArtifactServiceTests,MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaJobNotificationPollerTests,MediaProcessingJobNotificationWiringTests,AnimeEpisodeWorkflowNotificationServiceTests,AnimeEpisodeWorkflowServiceTests,AnimeEpisodeWorkflowProcessorTests,AnimeDubTranscriptVerificationServiceTests,AnimeDubTranscriptVerificationContextServiceTests \
             test
