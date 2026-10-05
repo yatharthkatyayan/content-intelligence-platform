@@ -1318,3 +1318,9 @@ Live control-agent `episode.status` checks on 2026-10-05 establish the current J
 
 Important interpretation: `WAITING_FOR_CAPTION_VALIDATION` means the expensive proxy/audio/video preprocessing is complete, but the episode is **not** fully production-ready. The persisted canonical order remains `ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
+
+
+### ChatGPT media bridge is now active work — 2026-10-05
+
+R2 upload is operational for rendered Shorts and whole analysis proxies, but signed URLs alone do not make the media model-consumable in the current ChatGPT runtime. The next platform capability is a reusable read-only ChatGPT media bridge. It must be free/free-tier where practical, must not expose the user's laptop or R2 credentials, and must return actual media content to ChatGPT. The first validation target is bounded audio from S02E02/sourceContentId 87's AVAILABLE R2 proxy. See `docs/CHATGPT_MEDIA_BRIDGE.md`.
+
