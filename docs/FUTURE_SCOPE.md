@@ -785,3 +785,8 @@ Keep lightweight FFmpeg video preparation local while Groq removes the expensive
 ASR load. Revisit only if measurements show video preprocessing is the next
 material bottleneck, and perform a fresh cost/quota/automation review before any
 hosted video service is introduced.
+
+
+### 2026-10-06 update
+
+Free/low-cost remote video processing was evaluated but is not being implemented now. Google Cloud Run can run FFmpeg jobs and has an always-free CPU/memory allowance, but video transcoding can still incur Cloud Build/Artifact Registry/storage/egress costs and GPU transcoding is explicitly billable. It is therefore not a strict zero-cost substitute we can safely depend on. Other free notebook/trial services are less reliable/automatable. Keep local video preprocessing/rendering as the current default and revisit remote video processing only when a truly predictable no-charge option or a justified paid option is available.
