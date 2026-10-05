@@ -19,6 +19,7 @@ from fastapi import Body, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .anime_shot_analyzer import analyze_shots, sample_visual_context
+from .groq_transcriber import FREE_TIER_SAFE_FILE_BYTES
 from .audio_design import (
     generate_roast_bed,
     generate_roast_bed_v2,
@@ -443,6 +444,8 @@ class LocalEpisodeDubTranscriptCacheKeyResponse(BaseModel):
     relativePath: str
     sourceFingerprint: str
     transcriptionConfigFingerprint: str
+    provider: str
+    fullEpisodePreferred: bool
 
 
 # ============================================================
@@ -4642,10 +4645,13 @@ def local_episode_dub_transcript_cache_key(
 
     try:
         episode_path = resolve_local_episode(request.relativePath)
+        provider = transcription_provider()
         response = LocalEpisodeDubTranscriptCacheKeyResponse(
             relativePath=request.relativePath,
             sourceFingerprint=source_fingerprint(episode_path),
             transcriptionConfigFingerprint=transcription_config_fingerprint(),
+            provider=provider,
+            fullEpisodePreferred=(provider == "groq"),
         )
         complete_media_task(
             task_id,
@@ -4953,15 +4959,6 @@ def upload_local_episode_gemini_video(
 def extract_local_episode_dub_transcript(
     request: LocalEpisodeDubTranscriptRequest = Body(...)
 ):
-    if transcription_provider() == "groq":
-        raise HTTPException(
-            status_code=409,
-            detail=(
-                "Groq Free transcription uses the existing windowed preprocessing "
-                "path so each upload stays below the 25 MB free-tier limit"
-            ),
-        )
-
     task_type = "DUB_TRANSCRIPT_FULL_EPISODE"
     task_id, task_started_at = start_media_task(
         task_type,
@@ -4986,7 +4983,6 @@ def extract_local_episode_dub_transcript(
     )
 
     try:
-        audio_path = work_dir / "dub-audio.wav"
         episode_duration = float(probe.get("format", {}).get("duration") or 0.0)
         media_task_progress(
             task_id,
@@ -4995,26 +4991,121 @@ def extract_local_episode_dub_transcript(
             audioStreamIndex=audio_stream["index"],
             episodeDurationSeconds=round(episode_duration, 3),
         )
-        run_command(
-            [
-                "ffmpeg",
-                "-y",
-                "-v",
-                "error",
-                "-i",
-                str(episode_path),
-                "-map",
-                f"0:{audio_stream['index']}",
-                "-vn",
-                "-ac",
-                "1",
-                "-ar",
-                "16000",
-                "-c:a",
-                "pcm_s16le",
-                str(audio_path),
-            ],
-            "EXTRACT ENGLISH DUB AUDIO FOR TRANSCRIPTION"
+
+        if transcription_provider() == "groq":
+            audio_path = work_dir / "dub-audio.flac"
+            run_command(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-v",
+                    "error",
+                    "-i",
+                    str(episode_path),
+                    "-map",
+                    f"0:{audio_stream['index']}",
+                    "-vn",
+                    "-ac",
+                    "1",
+                    "-ar",
+                    "16000",
+                    "-c:a",
+                    "flac",
+                    str(audio_path),
+                ],
+                "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC"
+            )
+
+            if audio_path.stat().st_size > FREE_TIER_SAFE_FILE_BYTES:
+                audio_path = work_dir / "dub-audio.m4a"
+                run_command(
+                    [
+                        "ffmpeg",
+                        "-y",
+                        "-v",
+                        "error",
+                        "-i",
+                        str(episode_path),
+                        "-map",
+                        f"0:{audio_stream['index']}",
+                        "-vn",
+                        "-ac",
+                        "1",
+                        "-ar",
+                        "16000",
+                        "-c:a",
+                        "aac",
+                        "-b:a",
+                        "96k",
+                        str(audio_path),
+                    ],
+                    "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ M4A"
+                )
+
+            if audio_path.stat().st_size > FREE_TIER_SAFE_FILE_BYTES:
+                audio_path = work_dir / "dub-audio-64k.m4a"
+                run_command(
+                    [
+                        "ffmpeg",
+                        "-y",
+                        "-v",
+                        "error",
+                        "-i",
+                        str(episode_path),
+                        "-map",
+                        f"0:{audio_stream['index']}",
+                        "-vn",
+                        "-ac",
+                        "1",
+                        "-ar",
+                        "16000",
+                        "-c:a",
+                        "aac",
+                        "-b:a",
+                        "64k",
+                        str(audio_path),
+                    ],
+                    "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ M4A 64K"
+                )
+
+            if audio_path.stat().st_size > FREE_TIER_SAFE_FILE_BYTES:
+                raise HTTPException(
+                    status_code=413,
+                    detail=(
+                        "Prepared full-episode Groq audio still exceeds the Free "
+                        "Plan upload limit; use windowed preprocessing"
+                    ),
+                )
+        else:
+            audio_path = work_dir / "dub-audio.wav"
+            run_command(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-v",
+                    "error",
+                    "-i",
+                    str(episode_path),
+                    "-map",
+                    f"0:{audio_stream['index']}",
+                    "-vn",
+                    "-ac",
+                    "1",
+                    "-ar",
+                    "16000",
+                    "-c:a",
+                    "pcm_s16le",
+                    str(audio_path),
+                ],
+                "EXTRACT ENGLISH DUB AUDIO FOR TRANSCRIPTION"
+            )
+
+        media_task_progress(
+            task_id,
+            task_type,
+            "AUDIO_READY",
+            audioBytes=audio_path.stat().st_size,
+            audioFormat=audio_path.suffix.lower().lstrip("."),
         )
 
         media_task_progress(
@@ -5061,6 +5152,8 @@ def extract_local_episode_dub_transcript(
             episodeDurationSeconds=round(episode_duration, 3),
             wordCount=len(response.words),
             model=response.model,
+            provider=transcription_provider(),
+            audioBytes=audio_path.stat().st_size,
         )
         return response
     except Exception as exception:
