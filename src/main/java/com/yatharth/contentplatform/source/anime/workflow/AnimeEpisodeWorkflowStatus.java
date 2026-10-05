@@ -3,7 +3,7 @@ package com.yatharth.contentplatform.source.anime.workflow;
 public enum AnimeEpisodeWorkflowStatus {
     QUEUED,
     PROCESSING,
-    WAITING_FOR_CAPTION_CORRECTION,
+    WAITING_FOR_CAPTION_VALIDATION,
     WAITING_FOR_INTELLIGENCE,
     READY,
     PAUSED,
