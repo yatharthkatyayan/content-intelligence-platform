@@ -38,10 +38,13 @@ from .speech_timing import (
     concatenate_audio_with_pauses,
     trim_audio_to_speech,
 )
-from .whisperx_transcriber import (
-    WHISPERX_ENGINE,
+from .dub_transcriber import (
+    is_empty_timed_words_error,
     source_fingerprint,
     transcription_config_fingerprint,
+    transcription_engine,
+    transcription_model,
+    transcription_provider,
     transcribe_aligned,
 )
 
@@ -153,6 +156,9 @@ SILENT_NOTIFICATION_TASK_TYPES = {
     "WHISPERX_CACHE_KEY",
     "WHISPERX_WINDOW",
     "WHISPERX_FULL_EPISODE",
+    "DUB_TRANSCRIPT_CACHE_KEY",
+    "DUB_TRANSCRIPT_WINDOW",
+    "DUB_TRANSCRIPT_FULL_EPISODE",
     "GEMINI_VIDEO_UPLOAD",
 }
 
@@ -4628,7 +4634,7 @@ def extract_local_episode_transcript(
 def local_episode_dub_transcript_cache_key(
     request: LocalEpisodeRequest = Body(...)
 ):
-    task_type = "WHISPERX_CACHE_KEY"
+    task_type = "DUB_TRANSCRIPT_CACHE_KEY"
     task_id, task_started_at = start_media_task(
         task_type,
         source=request.relativePath,
@@ -4665,7 +4671,7 @@ def local_episode_dub_transcript_cache_key(
 def extract_local_episode_dub_transcript_window(
     request: LocalEpisodeDubTranscriptWindowRequest = Body(...)
 ):
-    task_type = "WHISPERX_WINDOW"
+    task_type = "DUB_TRANSCRIPT_WINDOW"
     task_id, task_started_at = start_media_task(
         task_type,
         source=request.relativePath,
@@ -4701,7 +4707,7 @@ def extract_local_episode_dub_transcript_window(
     job_id = str(uuid.uuid4())
     work_dir = Path(
         tempfile.mkdtemp(
-            prefix=f"whisperx-window-{job_id}-",
+            prefix=f"dub-transcript-window-{job_id}-",
             dir=str(SOURCE_DIR)
         )
     )
@@ -4740,14 +4746,14 @@ def extract_local_episode_dub_transcript_window(
                 "pcm_s16le",
                 str(audio_path),
             ],
-            "EXTRACT SELECTED ENGLISH DUB WINDOW FOR WHISPERX"
+            "EXTRACT SELECTED ENGLISH DUB WINDOW FOR TRANSCRIPTION"
         )
 
         transcript = None
         media_task_progress(
             task_id,
             task_type,
-            "WHISPERX_TRANSCRIBE_ALIGN",
+            "DUB_TRANSCRIBE_ALIGN",
             durationSeconds=duration,
         )
         try:
@@ -4759,15 +4765,19 @@ def extract_local_episode_dub_transcript_window(
             # A PLAY_SOURCE window can intentionally be action-only or silent.
             # Cache that coverage as an empty transcript instead of making the
             # whole Moment Hook plan fail and retry the same silent range later.
-            if "alignment returned no timed words" not in str(exception).lower():
+            if not is_empty_timed_words_error(exception):
                 raise HTTPException(
                     status_code=500,
-                    detail=f"WhisperX transcription failed: {exception}"
+                    detail=(
+                        f"{transcription_provider()} transcription failed: {exception}"
+                    )
                 ) from exception
         except Exception as exception:
             raise HTTPException(
                 status_code=500,
-                detail=f"WhisperX transcription failed: {exception}"
+                detail=(
+                    f"{transcription_provider()} transcription failed: {exception}"
+                )
             ) from exception
 
         absolute_words = []
@@ -4797,8 +4807,8 @@ def extract_local_episode_dub_transcript_window(
             windowEndTimeSeconds=end_time,
             audioStreamIndex=audio_stream["index"],
             language=(transcript.language if transcript is not None else (request.language or "en")),
-            engine=WHISPERX_ENGINE,
-            model=(transcript.model if transcript is not None else os.getenv("WHISPERX_MODEL", "large-v3")),
+            engine=transcription_engine(),
+            model=(transcript.model if transcript is not None else transcription_model()),
             text=(transcript.text if transcript is not None else ""),
             words=absolute_words
         )
@@ -4943,7 +4953,7 @@ def upload_local_episode_gemini_video(
 def extract_local_episode_dub_transcript(
     request: LocalEpisodeDubTranscriptRequest = Body(...)
 ):
-    task_type = "WHISPERX_FULL_EPISODE"
+    task_type = "DUB_TRANSCRIPT_FULL_EPISODE"
     task_id, task_started_at = start_media_task(
         task_type,
         source=request.relativePath,
@@ -4961,7 +4971,7 @@ def extract_local_episode_dub_transcript(
     job_id = str(uuid.uuid4())
     work_dir = Path(
         tempfile.mkdtemp(
-            prefix=f"whisperx-{job_id}-",
+            prefix=f"dub-transcript-{job_id}-",
             dir=str(SOURCE_DIR)
         )
     )
@@ -4995,13 +5005,13 @@ def extract_local_episode_dub_transcript(
                 "pcm_s16le",
                 str(audio_path),
             ],
-            "EXTRACT ENGLISH DUB AUDIO FOR WHISPERX"
+            "EXTRACT ENGLISH DUB AUDIO FOR TRANSCRIPTION"
         )
 
         media_task_progress(
             task_id,
             task_type,
-            "WHISPERX_TRANSCRIBE_ALIGN",
+            "DUB_TRANSCRIBE_ALIGN",
             episodeDurationSeconds=round(episode_duration, 3),
         )
         try:
@@ -5012,7 +5022,7 @@ def extract_local_episode_dub_transcript(
         except Exception as exception:
             raise HTTPException(
                 status_code=500,
-                detail=f"WhisperX transcription failed: {exception}"
+                detail=f"{transcription_provider()} transcription failed: {exception}"
             ) from exception
 
         response = LocalEpisodeDubTranscriptResponse(
@@ -5021,7 +5031,7 @@ def extract_local_episode_dub_transcript(
             transcriptionConfigFingerprint=transcription_config_fingerprint(),
             audioStreamIndex=audio_stream["index"],
             language=transcript.language,
-            engine=WHISPERX_ENGINE,
+            engine=transcription_engine(),
             model=transcript.model,
             text=transcript.text,
             words=[
