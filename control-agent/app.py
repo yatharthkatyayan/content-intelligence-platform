@@ -146,6 +146,8 @@ MUTATING_ACTIONS = {
     "media.notification-test",
     "notification.send",
     "media.rendered-access-ensure",
+    "episode.analysis-proxy-remote-ensure",
+    "episode.analysis-proxy-remote-delete",
     "youtube.analytics.sync",
     "youtube.auth-revoke",
     "control-agent.listener-stop",
@@ -4055,6 +4057,22 @@ def command_to_call(
                 f"{media_job_id}"
             ),
         )
+
+    if action in {
+        "episode.analysis-proxy-remote-access",
+        "episode.analysis-proxy-remote-ensure",
+        "episode.analysis-proxy-remote-delete",
+    }:
+        source_content_id = required_int(args, "sourceContentId")
+        url = (
+            f"{SPRING_BASE_URL}/api/v1/anime-source-content/"
+            f"{source_content_id}/analysis-proxy/remote-access"
+        )
+        if action == "episode.analysis-proxy-remote-ensure":
+            return HttpCall("POST", url, {})
+        if action == "episode.analysis-proxy-remote-delete":
+            return HttpCall("DELETE", url)
+        return HttpCall("GET", url)
 
     if action == "media.rendered-access":
         media_job_id = required_int(
