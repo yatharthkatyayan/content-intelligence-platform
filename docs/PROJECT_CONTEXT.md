@@ -1201,6 +1201,20 @@ Post-deploy safety follow-up:
 - the PROCESSING-workflow idempotency guard is deployed in the current local
   stack and is now the runtime baseline.
 
+### Caption-validation direct-audio safety gate — 2026-10-05
+
+Caption validation now has a mandatory direct-audio evidence path. The
+allowlisted `review.audio` capability exposes only bounded <=45-second audio
+from the persisted analysis proxy and returns the proxy fingerprint plus exact
+source timestamps. Full/focused independent ASR review remains useful evidence
+but is not sufficient by itself for word-by-word approval.
+
+The verification-context API also fails closed until analysis proxy, audio
+preprocessing and video preprocessing are all complete. The enum declaration
+has been aligned with the canonical proxy -> audio -> video -> caption order.
+These readiness changes must be deployed/tested before caption validation is
+resumed; implementation of the gate is not itself permission to start a review.
+
 ### Caption validation is an explicit preprocessing stage — 2026-10-05
 
 The mandatory Stage 1 order is:
