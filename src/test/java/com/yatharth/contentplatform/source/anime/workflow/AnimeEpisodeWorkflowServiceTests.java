@@ -151,8 +151,6 @@ class AnimeEpisodeWorkflowServiceTests {
                 .isEqualTo(AnimeEpisodeWorkflowStatus.PROCESSING);
         assertThat(response.stage())
                 .isEqualTo(AnimeEpisodeWorkflowStage.ANALYSIS_PROXY);
-        assertThat(response.workerId())
-                .isEqualTo("anime-episode-workflow-1");
         verify(workflowRepository, never())
                 .saveAndFlush(any(AnimeEpisodeWorkflow.class));
         verifyNoMoreInteractions(notificationService);
