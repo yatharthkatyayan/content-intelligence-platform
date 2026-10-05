@@ -329,6 +329,33 @@ WhisperX text, then compare against the baseline. If the model cannot reliably
 access/understand the audio track, fall back to the approved contextual
 verification workflow rather than spending more engineering time on transport.
 
+## Cloud transcription option without laptop ASR compute — 2026-10-06
+
+A separate OpenAI-hosted transcription path is technically available through
+the OpenAI Audio Transcriptions API. This would move speech-to-text inference
+off the user's laptop/GPU and onto OpenAI infrastructure.
+
+Current documented file-transcription options include `gpt-transcribe`,
+`gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and `whisper-1`.
+The recommended ordinary file-transcription model is `gpt-transcribe`.
+The API accepts common audio/video containers including MP3, MP4, M4A, WAV and
+WebM, with a 25 MB per-file request limit.
+
+Important project policy:
+- this is **not currently wired into ChatGPT or the Content Platform**;
+- it requires an OpenAI API key and is API-billed;
+- do not enable or call it without explicit user approval;
+- it would avoid local ASR inference compute, though lightweight local
+  FFmpeg extraction/chunking may still be used to prepare <25 MB audio ranges;
+- current published estimated transcription pricing is approximately
+  $0.0045/min for `gpt-transcribe`, $0.003/min for
+  `gpt-4o-mini-transcribe`, and $0.006/min for
+  `gpt-4o-transcribe`; re-check pricing before enabling.
+
+This would provide an independent cloud ASR opinion, not direct raw-audio
+listening by the ChatGPT text model. WhisperX remains authoritative for timing
+and indexes unless the project explicitly changes that contract.
+
 ## Current ChatGPT audio capability boundary — 2026-10-06
 
 For this active text/file-upload surface, the assistant cannot directly hear an
