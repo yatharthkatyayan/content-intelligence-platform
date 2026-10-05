@@ -779,3 +779,32 @@ third-party Cloudflare/R2 app.
 
 MCP remains a future autonomy layer for removing the manual download/upload step.
 
+### Groq full-episode lossless chunking and MCP runtime profile — 2026-10-06
+
+Dubbed-anime Groq preprocessing now has a quality-first full-episode strategy:
+
+- single 16 kHz mono FLAC request when the prepared file is safely below the
+  Groq Free upload ceiling;
+- otherwise 2 equal-duration FLAC chunks with 6-second overlap;
+- otherwise 3 FLAC chunks with 6-second overlap;
+- maximum concurrent Groq requests for those chunks: 3;
+- overlap words are deterministically owned by the midpoint of the shared
+  6-second region before absolute timestamp reindexing;
+- no AAC/lossy size fallback;
+- persistence remains the existing full-episode AnimeDubTranscript contract.
+
+The local deployment gate runs app.test_groq_transcriber and
+app.test_local_episode in addition to the existing media-worker validation.
+
+MCP review runtime is on-demand:
+- docker-compose.yml puts media-bridge under the media-bridge-tunnel profile;
+- CONTENT_PLATFORM_MCP_TUNNEL_ENABLED defaults to false;
+- the updater removes content-platform-media-bridge and
+  content-platform-media-bridge-tunnel when the flag is false or credentials are
+  incomplete;
+- when the flag is true and both tunnel credentials are present, the updater
+  starts both services together;
+- the source, images and Compose definitions are retained for future direct
+  ChatGPT media review;
+- updater logs include a contentplatform Docker container inventory after
+  runtime reconciliation.
