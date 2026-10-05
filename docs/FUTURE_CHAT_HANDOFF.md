@@ -197,6 +197,17 @@ transcript is already `large-v3`, do not rerun the same full model merely as a
 second opinion; use two complete direct-proxy-audio review passes and focused
 ASR rechecks only where ambiguity warrants them.
 
+## Caption validation uses preprocessing transcript plus direct audio — 2026-10-05
+
+The authoritative preprocessing transcript is the immutable baseline for word
+indexes and timings. Caption validation must not run a second full-episode
+`large-v3` (or other local ASR) pass. ChatGPT reviews every baseline word
+against English-dub audio from the persisted analysis proxy, falling back to
+original-episode audio only when proxy evidence is insufficient or ambiguous.
+Corrections are stored as the existing immutable overlay. A second complete
+word-by-word audio-backed pass over the entire episode is mandatory before the
+verification may become READY.
+
 ## Caption-validation readiness hardening — 2026-10-05
 
 Before resuming any episode caption validation, the branch was hardened so the
