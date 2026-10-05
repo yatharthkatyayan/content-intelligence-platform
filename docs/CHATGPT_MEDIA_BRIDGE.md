@@ -300,3 +300,35 @@ See `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
 
 No code should be written for this separation until the user explicitly asks.
 
+
+
+## Hardware-placement update after stress benchmark — 2026-10-05
+
+The media bridge is logically independent from Docker. Its current Docker
+deployment is an operational packaging choice, not an architectural
+requirement.
+
+On the current 8-GB host / ~4-GB-Docker laptop, worst-case benchmarking showed
+that heavy model + heavy FFmpeg overlap can produce a real memory-exhaustion
+failure. Therefore a future host-native bridge/tunnel is worth considering so
+transport/control overhead does not consume the constrained Docker budget.
+
+Any host-native bridge must remain:
+- read-only;
+- allowlisted to finalized Content Platform artifacts;
+- free of ML/model dependencies;
+- single-operation for current hardware;
+- authenticated through the Secure MCP Tunnel;
+- unable to fetch arbitrary local paths or arbitrary Internet URLs.
+
+No migration from the currently deployed Docker bridge is approved yet.
+
+Stress evidence also establishes that:
+- sustained four-minute bounded audio review is practical;
+- 2-minute max-frame review is practical;
+- 2-minute shot/face analysis is heavy and must not be treated as review-lane
+  work;
+- heavy Distil/WhisperX + another heavy media job is NO-GO.
+
+See `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
+
