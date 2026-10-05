@@ -194,7 +194,9 @@ word-index attestation before the artifact can become READY.
   - individual episodes still notify when they actually START, wait for
     CAPTION_VALIDATION, complete, or fail.
 - `episode.transcript-verification-context`
-  - returns the full immutable WhisperX word/timing verification context;
+  - returns the full immutable persisted aligned-transcript word/timing
+    verification context, regardless of whether it was produced by local
+    WhisperX or the validated Groq provider;
   - use this for mandatory whole-episode wording review/correction before
     production.
 - `episode.transcript-verification.submit`
@@ -416,6 +418,39 @@ production-quality gate.
 
 Human approval remains authoritative for publication even after writes are
 eventually restored.
+
+## Dubbed-anime transcription providers
+
+The existing dubbed-transcript HTTP/storage contract is provider-neutral.
+
+Runtime configuration:
+- `ANIME_DUB_TRANSCRIPTION_PROVIDER=local_whisperx|groq`;
+- default: `local_whisperx`;
+- Groq Free model default: `GROQ_TRANSCRIPTION_MODEL=whisper-large-v3`;
+- Groq secret: `GROQ_API_KEY` (local runtime secret only; never commit);
+- Groq base URL default:
+  `https://api.groq.com/openai/v1`;
+- Groq configuration identity:
+  `GROQ_TRANSCRIPTION_CONFIG_VERSION=groq-v1`.
+
+The same endpoints remain authoritative:
+- `POST /api/v1/media/local-episode/dub-transcript/cache-key`;
+- `POST /api/v1/media/local-episode/dub-transcript/window`.
+
+Normal episode preprocessing continues through Java
+`AnimeDubTranscriptCacheService` using ~60-second windows with overlap and
+persists the same `AnimeDubTranscript` / word rows. A Groq response is
+normalized into the existing aligned-word response shape with
+`engine=GROQ_WHISPER`, `model=whisper-large-v3`, absolute episode word
+timestamps and nullable confidence.
+
+The legacy whole-episode `/dub-transcript` endpoint is intentionally rejected
+in Groq mode so the Free Plan's 25 MB file limit cannot be exceeded by a
+full-episode PCM WAV. Use the normal windowed preprocessing path.
+
+Cost invariant: Groq is Free-Plan-only for this project. Quota/rate-limit
+exhaustion must defer/fail; never auto-upgrade, add billing, or switch to a paid
+transcription provider without explicit user approval.
 
 ## Media-worker HTTP endpoints
 
@@ -645,12 +680,14 @@ state, capabilities and other cross-chat facts.
 
 ### Whole-episode dubbed transcript correctness
 
-Anime production treats WhisperX timing as authoritative. Embedded subtitle and
-closed-caption wording is advisory only and must not blindly overwrite the
-English dub transcript.
+Anime production treats the persisted preprocessing transcript's aligned word
+indexes/timestamps as authoritative. Embedded subtitle and closed-caption
+wording is advisory only and must not blindly overwrite the English dub
+transcript.
 
 Before an episode can enter normal editorial production, the full episode must
-have a READY persisted transcript verification covering every WhisperX word.
+have a READY persisted transcript verification covering every aligned baseline
+word.
 Future Shorts reuse this verified whole-episode artifact rather than correcting
 only the selected clip.
 
