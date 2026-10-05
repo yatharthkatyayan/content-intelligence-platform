@@ -200,6 +200,26 @@ Business/Enterprise/Edu for full MCP; Plus is not listed for custom MCP
 developer-mode connectivity. Re-check the official OpenAI documentation before
 account changes because this availability can change.
 
+## Billing note — 2026-10-06
+
+OpenAI's current Secure MCP Tunnel documentation does **not** publish a
+separate tunnel transport price or per-request tunnel fee. Creating a
+`tunnel_id` or a runtime API key is authentication/configuration and is not,
+by itself, evidence of billable model usage.
+
+Keep the billing paths distinct:
+- when the tunnel is used by ChatGPT through a custom MCP app/plugin, model
+  usage follows the user's applicable ChatGPT plan/workspace billing and limits;
+- when the same tunnel is used through the OpenAI Responses API or another API
+  surface, the underlying API/model calls are billable under normal API pricing;
+- local Content Platform compute, Docker, FFmpeg and local network traffic do not
+  become OpenAI API usage merely because `tunnel-client` is running.
+
+Do **not** claim the tunnel is guaranteed free forever. Before any change that
+could create new API-billed usage, re-check current OpenAI pricing/billing docs
+and ask the user first. For the current ChatGPT Desktop caption-validation goal,
+prefer the ChatGPT custom-MCP path rather than introducing Responses API calls.
+
 ## Free / near-free analysis
 
 ### Preferred: OpenAI Secure MCP Tunnel
