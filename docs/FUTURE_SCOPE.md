@@ -649,3 +649,34 @@ Potential later optimization:
 - move the tiny MCP/tunnel control bridge to the Windows host to avoid consuming
   the limited Docker budget, while keeping media/ML execution in Docker.
 
+
+
+## Idle-only background preprocessing scheduler
+
+Status: DESIGN ACCEPTED — implementation not yet authorized.
+
+The current-laptop scheduling direction has changed.
+
+Do not rely on concurrent LIGHT_REVIEW + preprocessing even though several benchmark operations succeeded.
+
+Accepted current-machine behavior:
+
+`CREATIVE_RENDER / USER_REVIEW / INTERACTIVE_MEDIA > BACKGROUND_PREPROCESSING`
+
+Background episode preprocessing should run only when the system is otherwise idle.
+
+When review, render or another interactive media operation is requested:
+- stop admitting new preprocessing chunks/units;
+- allow the current atomic safe unit to finish;
+- persist its progress;
+- yield/pause preprocessing without counting it as retry/failure;
+- execute the interactive request;
+- resume preprocessing from the persisted continuation point after the platform returns to idle.
+
+Notifications/control/status/database reads remain independent and should not pause preprocessing unless they perform material media compute.
+
+This design intentionally treats the review lane as potentially heavy so future review requirements can expand to multi-minute audio/video/frame/shot work without redesigning memory assumptions.
+
+The earlier source-101 `Cannot allocate memory` condition pre-dated the benchmark; do not present it as a new benchmark-caused defect. The benchmark only reinforced the conservative scheduling decision.
+
+Review-artifact audio notifications must be made silent when implementation is authorized.
