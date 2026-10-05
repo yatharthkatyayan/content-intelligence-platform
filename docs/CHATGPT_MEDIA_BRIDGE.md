@@ -263,21 +263,32 @@ The Codex CLI is **optional**, not required. On the user's current Windows
 machine the `codex` executable is not installed/on PATH, so do not block this
 integration on that command.
 
-Preferred account-side setup in ChatGPT Desktop, validated against the user's
-actual Windows Desktop UI on 2026-10-06:
-1. open **Plugins**;
-2. select **Add**;
-3. choose **Create MCP App** (this is the exact label in the current UI);
-4. use `http://127.0.0.1:8092/mcp` as the MCP server URL;
-5. if transport is requested, use **Streamable HTTP**;
-6. if authentication is requested, use **None / No authentication** for this
-   loopback-only bridge;
-7. accept any local-MCP risk warning only after confirming the URL is loopback;
-8. create/save the MCP App;
-9. test it in a new Desktop chat.
+The user's actual Windows ChatGPT Desktop UI exposes **Add -> Create MCP App**,
+with **Server URL** and **Tunnel** connection tabs.
 
-Do not tell the user to choose **Create plugin** for this direct connection; the
-correct current UI action is **Create MCP App**.
+Important correction from the 2026-10-06 live test:
+- entering `http://127.0.0.1:8092/mcp` under **Server URL** fails with
+  "Couldn't create MCP app. Try again.";
+- this is expected because ChatGPT's Server URL connection is resolved from
+  OpenAI's hosted service and cannot directly call a developer-machine
+  loopback/private MCP server;
+- OpenAI's current documentation explicitly requires **Secure MCP Tunnel** for
+  private/on-prem/developer-machine MCP servers that should remain non-public.
+
+Therefore the correct flow for this project is:
+1. keep the local bridge bound to `127.0.0.1:8092`;
+2. create an OpenAI Secure MCP Tunnel in Platform tunnel settings;
+3. associate it with the same personal ChatGPT workspace/account and Platform
+   organization;
+4. create a runtime tunnel API key with Tunnels Read + Use;
+5. place only the tunnel ID/runtime key in the local Content Platform `.env`;
+6. let the existing `media-bridge-tunnel` sidecar connect outbound to OpenAI;
+7. in **Plugins -> Add -> Create MCP App**, choose the **Tunnel** tab, select
+   the tunnel, use No authentication for the MCP app itself, accept the risk
+   warning, and create it.
+
+Do not instruct the user to put localhost/127.0.0.1 in the **Server URL** tab
+again.
 
 Alternative repo-local path: when ChatGPT Desktop/Codex is opened against the
 trusted local repository, it can discover
@@ -289,15 +300,17 @@ After installing/creating the plugin, restart ChatGPT Desktop if needed and test
 in a new Desktop chat. Local MCP plugin tools do not become available in
 web/mobile merely because the plugin is saved to the account.
 
-This Desktop path does not require exposing the bridge publicly or provisioning
-a Secure MCP Tunnel. Secure MCP Tunnel remains the separate option for supported
-web/remote custom-MCP access.
+The Desktop UI does not make the Server URL path local merely because ChatGPT
+Desktop is running on the same machine. For this private bridge, Secure MCP
+Tunnel is required unless OpenAI introduces a separately documented local MCP
+runtime path. The tunnel still keeps the bridge private and requires no inbound
+firewall/public listener.
 
 ## Validation gate
 
 The bridge is not considered end-to-end DONE until ChatGPT itself calls
-`get_analysis_proxy_audio` through the connected tunnel and receives a real
-audio content block from S02E02.
+`get_analysis_proxy_audio` through the connected Secure MCP Tunnel and receives
+a real audio content block from S02E02.
 
 First test:
 - sourceContentId: 87;
