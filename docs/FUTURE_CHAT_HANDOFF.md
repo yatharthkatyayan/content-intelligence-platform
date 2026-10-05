@@ -173,6 +173,25 @@ result. Issue #614 is the active full-proxy `large-v3` transcription for
 S02E02; reuse its persisted cache once complete rather than starting uncached
 window transcriptions.
 
+## Render-aware deployment and WhisperX model rule — 2026-10-05
+
+Deployment now waits for an actively PROCESSING CREATIVE_RENDER immediately
+before stack replacement. Background anime preprocessing is allowed to be
+interrupted because application-start recovery requeues PROCESSING workflows at
+the same persisted stage without retry increment and completed/cache-backed
+artifacts are reused. Deployment fails closed if active-render state cannot be
+read. Queued-but-not-started renders do not block deployment.
+
+WhisperX model selection must be read from each persisted transcript artifact.
+The normal local media-worker Compose default is `distil-large-v3`, while paid
+GPU preprocessing has been explicitly configured with `large-v3` for the recent
+anime runs. Do not assume either based on current defaults. For caption
+validation, a full additional `large-v3` ASR pass is useful when preprocessing
+used a different/weaker model such as Distil. If the authoritative persisted
+transcript is already `large-v3`, do not rerun the same full model merely as a
+second opinion; use two complete direct-proxy-audio review passes and focused
+ASR rechecks only where ambiguity warrants them.
+
 ## Caption-validation readiness hardening — 2026-10-05
 
 Before resuming any episode caption validation, the branch was hardened so the
