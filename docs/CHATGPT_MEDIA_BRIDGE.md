@@ -288,6 +288,26 @@ The OpenAI Platform API-key endpoint permissions themselves are not visible to
 ChatGPT. A working tunnel proves sufficient tunnel permissions, but cannot prove
 that unrelated API permissions were disabled on the key.
 
+## Direct ChatGPT video-file fallback — 2026-10-06
+
+OpenAI's current ChatGPT help documentation says video files can be attached
+through supported upload methods, and explicitly notes that video/audio analysis
+may be incomplete. This is a separate native ChatGPT ingestion path from the MCP
+connector.
+
+For the current caption-verification experiment, a short MP4/MOV clip with its
+English-dub audio track may be uploaded directly into the chat. Use a short,
+known range first. The purpose of the test is to determine empirically whether
+the active ChatGPT file-upload path gives the model useful access to the spoken
+audio (or only a transcript/visual interpretation) before relying on it for
+word-level verification.
+
+Do not assume success merely because the video attachment uploads. Ask the model
+to identify exact spoken wording from the clip without first showing it the
+WhisperX text, then compare against the baseline. If the model cannot reliably
+access/understand the audio track, fall back to the approved contextual
+verification workflow rather than spending more engineering time on transport.
+
 ## MCP AudioContent versus ChatGPT audio-input clarification — 2026-10-06
 
 The failed direct-listening test does **not** show that the connector transcribed
