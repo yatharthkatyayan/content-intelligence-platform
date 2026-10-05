@@ -567,3 +567,10 @@ User decision: the verification second opinion must come from ChatGPT interpreti
 Primary path: persisted analysis proxy -> bounded exact audio extraction -> model-consumable audio input to ChatGPT -> independent spoken-word interpretation -> word-by-word comparison -> immutable correction overlay. Use original episode audio only when a proxy window is insufficient/ambiguous. Do not substitute `review.audio-transcript` or `review.audio-transcript-full` for this direct review.
 
 The S02E02 proxy extraction itself is already proven: bounded `review.audio` returned HTTP 200, `audio/mpeg`, exact source timestamps and the expected proxy fingerprint. The unresolved blocker is transport: GitHub control comments expose the MP3 as base64 text rather than audio input. Implement the model-consumable delivery path additively and preserve/regression-test all existing endpoint contracts before deployment. Resume S02E02 Phase 1 only after ChatGPT can actually consume a test proxy clip as audio.
+
+
+## Whole analysis proxy R2 review decision — 2026-10-05
+
+User approved temporary upload of the whole persisted analysis proxy to private R2 so ChatGPT can use the proxy directly for audio-backed caption validation. Local proxy remains authoritative. Default/max proxy remote TTL is 96 hours (4 days), with explicit early deletion supported. Expired/deleted copies are rehydrated from local on demand; do not regenerate the proxy or WhisperX work.
+
+This is an explicit exception to the older statement that raw analysis proxies remain local-only and to the rendered-Short 72-hour retention ceiling. Rendered Shorts still remain capped at 72 hours. Proxy remote copies share the existing strict R2 9 GB and operation-budget guards.
