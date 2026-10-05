@@ -92,6 +92,29 @@ Spans must cover every WhisperX word exactly once, contiguously, in transcript
 order. Java rejects gaps, overlaps and originalWords that do not exactly match
 the immutable WhisperX transcript.
 
+## Proxy-backed caption-validation operator flow
+
+When an episode reaches `WAITING_FOR_CAPTION_VALIDATION`, ChatGPT should:
+
+1. call `episode.transcript-verification-context`;
+2. read the returned WhisperX words/timings and
+   `analysisProxyArtifactId`;
+3. use `review.frames` with:
+   - `artifactType=ANALYSIS_PROXY`;
+   - `artifactId=<analysisProxyArtifactId>`;
+   - targeted time ranges around uncertain/misheard wording, speaker changes,
+     names/terminology, or other places where visual context helps;
+4. self-assess the transcript word-by-word using anime/story context and the
+   proxy visuals as supporting evidence;
+5. keep WhisperX timing/order authoritative;
+6. submit the complete reviewed artifact through
+   `episode.transcript-verification.submit`;
+7. leave genuinely unresolved wording AMBIGUOUS rather than guessing.
+
+Do **not** call `local-media.inspect`, full-episode frame extraction, or other
+whole-MKV review operations merely to perform caption validation. The persisted
+analysis proxy is the review video for this stage.
+
 ## How to self-assess wording
 
 Use all available context:
@@ -160,7 +183,7 @@ repeat the expensive review unless the source fingerprint, transcription config
 or immutable WhisperX transcript changes.
 
 
-## Caption-correction workflow-stage enforcement — 2026-10-05
+## Caption-validation workflow-stage enforcement — 2026-10-05
 
 The persisted full-episode verification artifact remains the correctness
 mechanism, but the user-facing workflow stage is now `CAPTION_VALIDATION`.
@@ -181,5 +204,4 @@ for visual/context review and the WhisperX word timings/text identity as the
 authoritative transcript basis.
 
 A READY verification records `transcript_verified_at` and resumes the workflow
-at Episode Intelligence. Do not block video preprocessing on caption
-correction.
+at Episode Intelligence. Do not block video preprocessing on caption validation.
