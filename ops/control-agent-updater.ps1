@@ -253,6 +253,54 @@ function Test-PlatformStackHealthy {
     )
 }
 
+function Get-ActiveCreativeRenderCount {
+    if (-not (Test-ContainerRunning "content-platform-postgres")) {
+        return 0
+    }
+
+    $query = "SELECT COUNT(*) FROM media_processing_jobs WHERE status = 'PROCESSING' AND job_type = 'CREATIVE_RENDER';"
+    $output = @(
+        & docker exec content-platform-postgres sh -lc (
+            'PGPASSWORD="$POSTGRES_PASSWORD" psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tA -c ' +
+            [char]39 + $query + [char]39
+        ) 2>$null
+    )
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Unable to determine whether a creative render is active; deployment fails closed."
+    }
+
+    $value = ($output | Select-Object -Last 1).Trim()
+    $count = 0
+    if (-not [int]::TryParse($value, [ref]$count)) {
+        throw "Unexpected active-render count from PostgreSQL: $value"
+    }
+    return $count
+}
+
+function Wait-ForCreativeRenderIdle {
+    param(
+        [int]$PollSeconds = 5
+    )
+
+    $loggedWaiting = $false
+    while ($true) {
+        $activeCount = Get-ActiveCreativeRenderCount
+        if ($activeCount -le 0) {
+            if ($loggedWaiting) {
+                Write-UpdaterLog "active creative render finished; deployment may replace the platform stack"
+            }
+            return
+        }
+
+        if (-not $loggedWaiting) {
+            Write-UpdaterLog "deployment waiting for $activeCount active creative render job(s); preprocessing may continue until replacement begins"
+            $loggedWaiting = $true
+        }
+        Start-Sleep -Seconds $PollSeconds
+    }
+}
+
 function Wait-ForPlatformStack {
     param(
         [int]$TimeoutSeconds = 180
@@ -465,7 +513,13 @@ Invoke-Checked "docker" @("tag", $apiCandidate, $apiStable)
 Invoke-Checked "docker" @("tag", $mediaCandidate, $mediaStable)
 
 try {
-    Write-UpdaterLog "deploying local platform stack $shortSha"
+    # Rendering is not safely preemptible. Background anime preprocessing is:
+    # application startup requeues interrupted PROCESSING workflows at the same
+    # persisted stage without incrementing retries, and stage services reuse
+    # completed/cache-backed artifacts.
+    Wait-ForCreativeRenderIdle
+
+    Write-UpdaterLog "deploying local platform stack $shortSha; interrupted preprocessing will resume from persisted stage/cache"
 
     Start-PlatformStackFromStableImages -ForceRecreate
     Wait-ForPlatformStack
