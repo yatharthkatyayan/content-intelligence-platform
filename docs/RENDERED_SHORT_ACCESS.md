@@ -290,3 +290,64 @@ The existing R2 layer solves temporary private storage and phone/browser access,
 
 A reusable read-only ChatGPT media bridge is now IN_PROGRESS. It will preserve the existing rendered-Short R2 lifecycle and expose only approved media by platform ID. See `docs/CHATGPT_MEDIA_BRIDGE.md`.
 
+
+
+## Temporary phone-to-ChatGPT media handoff — 2026-10-05
+
+This is the accepted current operating workflow until the MCP media bridge is
+fully connected and validated.
+
+The private R2 layer is used as a **temporary phone-access bridge**, not as
+model-consumable media transport.
+
+### Rendered Short
+
+Current human-assisted review flow:
+
+1. completed rendered Short remains authoritative locally;
+2. platform mirrors it temporarily to guarded private R2;
+3. the existing artifact-ready Telegram notification provides the private
+   `▶️ Watch Short` action;
+4. the user may open/download the MP4 on the phone;
+5. when full ChatGPT audio/video inspection is needed, the user uploads that MP4
+   directly into the ChatGPT conversation;
+6. ChatGPT reviews the uploaded media normally;
+7. the temporary R2 lifecycle/cleanup remains unchanged.
+
+Do not claim that a signed R2 URL by itself means ChatGPT has natively watched
+or listened to the Short.
+
+### Analysis proxy
+
+Whole persisted analysis proxies may use the approved <=96-hour R2 exception.
+
+Accepted temporary workflow:
+
+1. authoritative analysis proxy remains local;
+2. platform uploads/reuses a temporary private R2 copy;
+3. platform creates a short-lived signed GET URL;
+4. Telegram should expose a concise `⬇️ Download Proxy` action when that proxy
+   is ready for user review;
+5. the user downloads the proxy on the phone;
+6. the user uploads the MP4 directly to ChatGPT when whole-proxy visual/audio
+   review is useful;
+7. ChatGPT may then work through the uploaded episode/proxy in bounded logical
+   review phases without another R2 transfer;
+8. the R2 proxy may be deleted early or expires within the existing <=96-hour
+   cap.
+
+The Download Proxy Telegram action is an accepted implementation requirement,
+not yet claimed as deployed unless separately validated.
+
+### Why this temporary path is preferred now
+
+It avoids blocking caption/media review on MCP setup and gives ChatGPT the same
+kind of actual media attachment that already works reliably when a user uploads
+an MP4 directly.
+
+It also avoids third-party Cloudflare/R2 mobile apps and does not require the
+user to expose R2 credentials on the phone.
+
+MCP remains the desired later automation for removing the manual
+download-and-upload step.
+
