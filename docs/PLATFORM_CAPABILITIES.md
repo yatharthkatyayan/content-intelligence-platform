@@ -636,3 +636,15 @@ Before an episode can enter normal editorial production, the full episode must
 have a READY persisted transcript verification covering every WhisperX word.
 Future Shorts reuse this verified whole-episode artifact rather than correcting
 only the selected clip.
+
+
+### Temporary analysis-proxy remote review access
+
+Whole persisted analysis proxies can be temporarily mirrored to private guarded R2 for ChatGPT review while the local proxy remains authoritative.
+
+Control actions:
+- `episode.analysis-proxy-remote-ensure` (mutating, requires `sourceContentId`) — upload/reuse the local proxy and return signed review access;
+- `episode.analysis-proxy-remote-access` (read-only, requires `sourceContentId`) — inspect current remote state/access;
+- `episode.analysis-proxy-remote-delete` (mutating, requires `sourceContentId`) — immediately remove the R2 copy after verifying the local proxy.
+
+Default/max proxy TTL is 96 hours (4 days). Expired/deleted proxies can be re-added from local without repeating preprocessing. Rendered-Short retention remains independently capped at 72 hours.
