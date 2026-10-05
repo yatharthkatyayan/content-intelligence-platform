@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import os
+import shutil
+import tempfile
+import uuid
 from pathlib import Path
 from typing import Literal
 
@@ -12,9 +15,10 @@ from .main import (
     complete_media_task,
     fail_media_task,
     probe_local_episode,
+    run_command,
     start_media_task,
 )
-from .whisperx_transcriber import source_fingerprint
+from .whisperx_transcriber import source_fingerprint, transcribe_aligned
 
 
 router = APIRouter()
@@ -88,6 +92,37 @@ class ReviewFramesResponse(BaseModel):
     startTimeSeconds: float
     endTimeSeconds: float
     samples: list[ReviewFrameSample]
+
+
+class ReviewAudioTranscriptRequest(ReviewArtifactRef):
+    startTimeSeconds: float = Field(ge=0)
+    endTimeSeconds: float = Field(gt=0)
+    language: str = Field(default="en", min_length=2, max_length=16)
+    verificationModel: str = Field(
+        default="large-v3",
+        min_length=1,
+        max_length=128,
+    )
+
+
+class ReviewAudioWord(BaseModel):
+    wordIndex: int
+    text: str
+    startTimeSeconds: float
+    endTimeSeconds: float
+    confidence: float | None
+
+
+class ReviewAudioTranscriptResponse(BaseModel):
+    artifactType: ArtifactType
+    artifactId: str
+    artifactFingerprint: str
+    startTimeSeconds: float
+    endTimeSeconds: float
+    language: str
+    model: str
+    text: str
+    words: list[ReviewAudioWord]
 
 
 class ReviewShotRange(BaseModel):
@@ -466,6 +501,150 @@ def review_artifact_frames(
             exception,
         )
         raise
+
+
+@router.post(
+    "/api/v1/media/review/audio-transcript",
+    response_model=ReviewAudioTranscriptResponse,
+)
+def review_artifact_audio_transcript(
+    request: ReviewAudioTranscriptRequest,
+):
+    task_type = "REVIEW_ARTIFACT_AUDIO_TRANSCRIPT"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        artifactType=request.artifactType,
+        artifactId=request.artifactId,
+        startTimeSeconds=request.startTimeSeconds,
+        endTimeSeconds=request.endTimeSeconds,
+        verificationModel=request.verificationModel,
+    )
+
+    work_dir: Path | None = None
+    try:
+        if request.artifactType != "ANALYSIS_PROXY":
+            raise HTTPException(
+                status_code=400,
+                detail="Audio transcript review currently requires ANALYSIS_PROXY",
+            )
+
+        path = resolve_review_artifact(
+            request.artifactType,
+            request.artifactId,
+        )
+        metadata = _metadata_for(
+            request.artifactType,
+            request.artifactId,
+            path,
+        )
+        if not metadata.audioPresent:
+            raise HTTPException(
+                status_code=422,
+                detail="Analysis proxy contains no audio stream",
+            )
+
+        _validate_range(
+            request.startTimeSeconds,
+            request.endTimeSeconds,
+            metadata.durationSeconds,
+        )
+
+        start = round(float(request.startTimeSeconds), 3)
+        end = round(float(request.endTimeSeconds), 3)
+        duration = round(end - start, 3)
+        if duration > 45.0:
+            raise HTTPException(
+                status_code=400,
+                detail="Audio transcript review window must be <= 45 seconds",
+            )
+
+        work_dir = Path(
+            tempfile.mkdtemp(
+                prefix=f"review-audio-{uuid.uuid4().hex[:12]}-",
+            )
+        )
+        audio_path = work_dir / "proxy-audio.wav"
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-ss",
+                f"{start:.3f}",
+                "-i",
+                str(path),
+                "-t",
+                f"{duration:.3f}",
+                "-map",
+                "0:a:0",
+                "-vn",
+                "-ac",
+                "1",
+                "-ar",
+                "16000",
+                "-c:a",
+                "pcm_s16le",
+                str(audio_path),
+            ],
+            "EXTRACT ANALYSIS PROXY AUDIO FOR CAPTION VALIDATION",
+        )
+
+        transcript = transcribe_aligned(
+            audio_path,
+            request.language,
+            request.verificationModel,
+        )
+
+        response = ReviewAudioTranscriptResponse(
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            artifactFingerprint=metadata.artifactFingerprint,
+            startTimeSeconds=start,
+            endTimeSeconds=end,
+            language=transcript.language,
+            model=transcript.model,
+            text=transcript.text,
+            words=[
+                ReviewAudioWord(
+                    wordIndex=word.word_index,
+                    text=word.text,
+                    startTimeSeconds=round(
+                        start + word.start_time_seconds,
+                        3,
+                    ),
+                    endTimeSeconds=round(
+                        start + word.end_time_seconds,
+                        3,
+                    ),
+                    confidence=word.confidence,
+                )
+                for word in transcript.words
+            ],
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            startTimeSeconds=start,
+            endTimeSeconds=end,
+            verificationModel=response.model,
+            wordCount=len(response.words),
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
+    finally:
+        if work_dir is not None:
+            shutil.rmtree(work_dir, ignore_errors=True)
 
 
 @router.post(
