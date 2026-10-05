@@ -36,6 +36,20 @@ claim ChatGPT audio verification is operational until ChatGPT itself receives
 and consumes a real AudioContent result from this deployed bridge.
 
 
+### Optional cloud transcription path — 2026-10-06
+
+If independent transcription is needed without consuming laptop CPU/GPU for ASR,
+OpenAI's hosted Audio Transcriptions API can process bounded audio/video files.
+This is not enabled today. It requires an API key, is billed separately from the
+ChatGPT subscription, and must not be introduced without explicit user approval.
+
+Use it only as an independent lexical/ASR opinion. Keep persisted WhisperX
+indexes/timestamps authoritative unless the user explicitly changes that
+architecture. The current API limit is 25 MB per transcription request, so
+full-episode use would require compressed/chunked audio; lightweight local
+FFmpeg preparation is acceptable if needed because the expensive inference
+would remain cloud-side.
+
 ### Direct uploaded MP4 audio test — 2026-10-06
 
 The user uploaded a real MP4 with embedded audio and requested an audio-only
