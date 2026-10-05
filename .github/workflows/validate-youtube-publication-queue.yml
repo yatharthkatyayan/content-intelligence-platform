@@ -1,12 +1,11 @@
 name: Validate YouTube publication queue
 
+# Cost policy: GitHub-hosted validation is manual-only.
+# The active Content Platform branch uses the local deployment updater as the
+# authoritative build/test/health gate. Do not restore automatic hosted CI
+# without explicit user approval.
 on:
-  push:
-    branches:
-      - automation/youtube-publication-queue-v1
-      - feature/engagement-bait-cross-episode-render
   workflow_dispatch:
-
 permissions:
   contents: read
 
