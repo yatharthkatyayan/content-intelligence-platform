@@ -257,3 +257,46 @@ Its current authority is limited to media-worker-approved ANALYSIS_PROXY and
 GENERATED_VIDEO roots. Internet media should continue to enter the platform
 through explicit acquisition/ingestion workflows or existing web tooling rather
 than through an unrestricted URL-fetch MCP tool.
+
+
+## Potential resource-separated review flow for the current laptop
+
+This is a **design candidate, not yet implemented**.
+
+The currently deployed MCP bridge delegates review extraction to the existing
+media worker. That is functionally useful, but the desired long-term design for
+the current 8-GB / ~4-GB-Docker laptop is to separate lightweight review access
+from the heavy production lane so background preprocessing can continue.
+
+Potential flow:
+
+`finalized local artifacts -> lightweight read-only review service -> MCP bridge/tunnel -> ChatGPT`
+
+while independently:
+
+`background preprocessing -> serialized heavy lane`
+
+and:
+
+`creative render -> highest-priority heavy-lane work`.
+
+The review service must not load torch, WhisperX, CTranslate2 or another ML
+model. It should read only finalized artifacts and perform only lightweight
+operations concurrently. Heavy review work (video transcode, broad shot
+analysis, long decode) should join the same serialized/admission-controlled
+heavy lane rather than compete with WhisperX/rendering.
+
+Caption validation should reuse the same immutable proxy/audio artifact across
+phases. One logical phase may consume several bounded audio slices. The existing
+<=45-second extraction limit is a transport/review bound, not a phase-size or
+whole-proxy limitation.
+
+A seek-friendly cached English-dub audio sidecar is a strong future optimization
+for this hardware because it can reduce repeated MP4 decode/transcode during
+caption review.
+
+Before enabling concurrent review + preprocessing, benchmark real memory peaks.
+See `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
+
+No code should be written for this separation until the user explicitly asks.
+
