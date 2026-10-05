@@ -1113,8 +1113,8 @@ Repository validation for the proxy-first branch:
   0 failures, 0 errors, BUILD SUCCESS;
 - GPU/media-worker gate run `37252594323`: SUCCESS;
 - platform capability validation is green;
-- stale `CAPTION_CORRECTION` / old stage-order references were removed from the
-  canonical docs.
+- stale legacy caption-stage naming and old stage-order references were removed
+  from the canonical docs.
 
 
 ### Caption validation is an explicit preprocessing stage — 2026-10-05
