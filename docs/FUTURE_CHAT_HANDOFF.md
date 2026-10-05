@@ -386,8 +386,8 @@ The current repository now includes:
 - milestone-only episode-level preprocessing notifications;
 - automatic application-start recovery of anime workflows left PROCESSING;
 - separate anime/media/analytics/notification processing lanes;
-- mandatory preprocessing order AUDIO -> VIDEO -> CAPTION_VALIDATION ->
-  EPISODE_INTELLIGENCE.
+- mandatory preprocessing order ANALYSIS_PROXY -> AUDIO -> VIDEO ->
+  CAPTION_VALIDATION -> EPISODE_INTELLIGENCE.
 
 Next operational order:
 1. validate repository CI;
