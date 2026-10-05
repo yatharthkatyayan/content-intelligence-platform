@@ -74,3 +74,47 @@ for runtime operation or deployment.
 These workflows may be removed later if they cease to provide diagnostic value,
 but keeping them manual-only consumes no hosted-runner minutes until explicitly
 dispatched.
+
+
+## Exception-only usage decision — 2026-10-06
+
+By explicit user decision, GitHub-hosted workflows are not part of the normal
+Content Platform development or validation loop.
+
+The reason is cost efficiency:
+
+- the platform already performs authoritative validation during local deployment;
+- repeated hosted validation duplicates work already performed by the updater;
+- the repository previously generated a large number of hosted workflow runs from
+  normal commits, consuming limited monthly runner minutes without materially
+  improving the runtime architecture;
+- the user prefers to preserve GitHub Actions minutes for rare cases where a
+  GitHub-hosted environment provides unique diagnostic value.
+
+Therefore the standing rule is:
+
+**Do not use GitHub Actions unless there is a concrete, exceptional reason that
+cannot be answered adequately by the local deployment/test path.**
+
+Examples of potentially justified use:
+- reproducing a problem that occurs only on a clean GitHub-hosted runner;
+- validating Windows/Linux hosted-runner behavior specifically;
+- checking a workflow file itself after a meaningful CI change;
+- an explicit one-off diagnostic requested/approved by the user.
+
+Not sufficient justification:
+- a normal commit;
+- documentation changes;
+- ordinary Spring/control-agent/media-worker changes already covered locally;
+- "extra confidence" without a specific unresolved risk;
+- running every available validation workflow before deployment.
+
+Before manually dispatching any hosted workflow:
+1. identify the exact question the hosted run will answer;
+2. explain why local validation is insufficient;
+3. choose the single smallest relevant workflow;
+4. obtain explicit user approval;
+5. avoid reruns unless the first result reveals a concrete reason.
+
+Normal development should consume zero GitHub-hosted Actions minutes.
+
