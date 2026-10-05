@@ -95,6 +95,15 @@ public class AnimeEpisodeWorkflowService {
                 .findBySourceContentId(sourceContentId)
                 .orElse(null);
 
+        if (workflow != null
+                && workflow.getStatus() == AnimeEpisodeWorkflowStatus.PROCESSING) {
+            // Idempotency/safety: never rewrite the stage or lease of a workflow
+            // that has already been claimed. A batch queue request may race the
+            // serialized processor while a long proxy/WhisperX/video call is in
+            // flight; returning the live state avoids corrupting that execution.
+            return AnimeEpisodeWorkflowResponse.from(workflow);
+        }
+
         if (workflow == null) {
             workflow = new AnimeEpisodeWorkflow();
             workflow.setSourceContent(sourceContent);
