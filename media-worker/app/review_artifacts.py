@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import shutil
 import tempfile
@@ -32,6 +34,16 @@ GENERATED_VIDEO_ROOT = (
     Path(os.getenv("MEDIA_ROOT", "/app/generated")).resolve()
     / "videos"
 ).resolve()
+REVIEW_AUDIO_CACHE_ROOT = Path(
+    os.getenv(
+        "REVIEW_AUDIO_CACHE_ROOT",
+        str(
+            Path(os.getenv("MEDIA_ROOT", "/app/generated")).resolve()
+            / "review-audio-cache"
+        ),
+    )
+).resolve()
+REVIEW_AUDIO_CACHE_VERSION = "v1"
 
 SUPPORTED_VIDEO_SUFFIXES = {
     ".mp4",
@@ -105,6 +117,15 @@ class ReviewAudioTranscriptRequest(ReviewArtifactRef):
     )
 
 
+class ReviewFullAudioTranscriptRequest(ReviewArtifactRef):
+    language: str = Field(default="en", min_length=2, max_length=16)
+    verificationModel: str = Field(
+        default="large-v3",
+        min_length=1,
+        max_length=128,
+    )
+
+
 class ReviewAudioWord(BaseModel):
     wordIndex: int
     text: str
@@ -123,6 +144,7 @@ class ReviewAudioTranscriptResponse(BaseModel):
     model: str
     text: str
     words: list[ReviewAudioWord]
+    cacheHit: bool = False
 
 
 class ReviewShotRange(BaseModel):
@@ -272,6 +294,104 @@ def _metadata_for(
             stream.get("codec_type") == "audio"
             for stream in streams
         ),
+    )
+
+
+def _review_audio_cache_path(
+    metadata: ReviewArtifactMetadata,
+    language: str,
+    verification_model: str,
+) -> Path:
+    REVIEW_AUDIO_CACHE_ROOT.mkdir(parents=True, exist_ok=True)
+    key = "|".join(
+        (
+            REVIEW_AUDIO_CACHE_VERSION,
+            metadata.artifactFingerprint,
+            language.strip().lower(),
+            verification_model.strip(),
+        )
+    )
+    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
+    return (REVIEW_AUDIO_CACHE_ROOT / f"{digest}.json").resolve()
+
+
+def _load_full_review_audio_cache(
+    metadata: ReviewArtifactMetadata,
+    language: str,
+    verification_model: str,
+) -> ReviewAudioTranscriptResponse | None:
+    cache_path = _review_audio_cache_path(
+        metadata,
+        language,
+        verification_model,
+    )
+    if not cache_path.is_file():
+        return None
+    try:
+        response = ReviewAudioTranscriptResponse.model_validate_json(
+            cache_path.read_text(encoding="utf-8")
+        )
+    except Exception:
+        return None
+
+    if (
+        response.artifactFingerprint != metadata.artifactFingerprint
+        or response.artifactId != metadata.artifactId
+        or response.language.lower() != language.strip().lower()
+        or response.model != verification_model.strip()
+        or abs(response.startTimeSeconds) > 0.050
+        or abs(response.endTimeSeconds - metadata.durationSeconds) > 0.100
+    ):
+        return None
+
+    return response.model_copy(update={"cacheHit": True})
+
+
+def _save_full_review_audio_cache(
+    metadata: ReviewArtifactMetadata,
+    language: str,
+    verification_model: str,
+    response: ReviewAudioTranscriptResponse,
+) -> None:
+    cache_path = _review_audio_cache_path(
+        metadata,
+        language,
+        verification_model,
+    )
+    temporary = cache_path.with_suffix(".tmp.json")
+    temporary.write_text(
+        response.model_copy(update={"cacheHit": False}).model_dump_json(
+            indent=2
+        ),
+        encoding="utf-8",
+    )
+    temporary.replace(cache_path)
+
+
+def _window_from_full_review_cache(
+    cached: ReviewAudioTranscriptResponse,
+    start: float,
+    end: float,
+) -> ReviewAudioTranscriptResponse:
+    words = [
+        word
+        for word in cached.words
+        if (
+            word.endTimeSeconds >= start
+            and word.startTimeSeconds < end
+        )
+    ]
+    return ReviewAudioTranscriptResponse(
+        artifactType=cached.artifactType,
+        artifactId=cached.artifactId,
+        artifactFingerprint=cached.artifactFingerprint,
+        startTimeSeconds=start,
+        endTimeSeconds=end,
+        language=cached.language,
+        model=cached.model,
+        text=" ".join(word.text for word in words),
+        words=words,
+        cacheHit=True,
     )
 
 
@@ -543,14 +663,39 @@ def review_artifact_audio_transcript(
                 detail="Analysis proxy contains no audio stream",
             )
 
+        start = round(float(request.startTimeSeconds), 3)
+        end = round(float(request.endTimeSeconds), 3)
+        cached = _load_full_review_audio_cache(
+            metadata,
+            request.language,
+            request.verificationModel,
+        )
+        if cached is not None:
+            response = _window_from_full_review_cache(
+                cached,
+                start,
+                end,
+            )
+            complete_media_task(
+                task_id,
+                task_type,
+                task_started_at,
+                artifactType=request.artifactType,
+                artifactId=request.artifactId,
+                startTimeSeconds=start,
+                endTimeSeconds=end,
+                verificationModel=response.model,
+                wordCount=len(response.words),
+                cacheHit=True,
+            )
+            return response
+
         _validate_range(
             request.startTimeSeconds,
             request.endTimeSeconds,
             metadata.durationSeconds,
         )
 
-        start = round(float(request.startTimeSeconds), 3)
-        end = round(float(request.endTimeSeconds), 3)
         duration = round(end - start, 3)
         if duration > 45.0:
             raise HTTPException(
@@ -632,6 +777,155 @@ def review_artifact_audio_transcript(
             endTimeSeconds=end,
             verificationModel=response.model,
             wordCount=len(response.words),
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
+    finally:
+        if work_dir is not None:
+            shutil.rmtree(work_dir, ignore_errors=True)
+
+
+@router.post(
+    "/api/v1/media/review/audio-transcript-full",
+    response_model=ReviewAudioTranscriptResponse,
+)
+def review_artifact_full_audio_transcript(
+    request: ReviewFullAudioTranscriptRequest,
+):
+    task_type = "REVIEW_ARTIFACT_AUDIO_TRANSCRIPT"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        artifactType=request.artifactType,
+        artifactId=request.artifactId,
+        fullEpisode=True,
+        verificationModel=request.verificationModel,
+    )
+
+    work_dir: Path | None = None
+    try:
+        if request.artifactType != "ANALYSIS_PROXY":
+            raise HTTPException(
+                status_code=400,
+                detail="Full audio transcript review requires ANALYSIS_PROXY",
+            )
+
+        path = resolve_review_artifact(
+            request.artifactType,
+            request.artifactId,
+        )
+        metadata = _metadata_for(
+            request.artifactType,
+            request.artifactId,
+            path,
+        )
+        if not metadata.audioPresent:
+            raise HTTPException(
+                status_code=422,
+                detail="Analysis proxy contains no audio stream",
+            )
+
+        cached = _load_full_review_audio_cache(
+            metadata,
+            request.language,
+            request.verificationModel,
+        )
+        if cached is not None:
+            complete_media_task(
+                task_id,
+                task_type,
+                task_started_at,
+                artifactType=request.artifactType,
+                artifactId=request.artifactId,
+                fullEpisode=True,
+                verificationModel=cached.model,
+                wordCount=len(cached.words),
+                cacheHit=True,
+            )
+            return cached
+
+        work_dir = Path(
+            tempfile.mkdtemp(
+                prefix=f"review-audio-full-{uuid.uuid4().hex[:12]}-",
+            )
+        )
+        audio_path = work_dir / "proxy-audio-full.wav"
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(path),
+                "-map",
+                "0:a:0",
+                "-vn",
+                "-ac",
+                "1",
+                "-ar",
+                "16000",
+                "-c:a",
+                "pcm_s16le",
+                str(audio_path),
+            ],
+            "EXTRACT FULL ANALYSIS PROXY AUDIO FOR CAPTION VALIDATION",
+        )
+
+        transcript = transcribe_aligned(
+            audio_path,
+            request.language,
+            request.verificationModel,
+        )
+        response = ReviewAudioTranscriptResponse(
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            artifactFingerprint=metadata.artifactFingerprint,
+            startTimeSeconds=0.0,
+            endTimeSeconds=metadata.durationSeconds,
+            language=transcript.language,
+            model=transcript.model,
+            text=transcript.text,
+            words=[
+                ReviewAudioWord(
+                    wordIndex=word.word_index,
+                    text=word.text,
+                    startTimeSeconds=round(
+                        word.start_time_seconds,
+                        3,
+                    ),
+                    endTimeSeconds=round(
+                        word.end_time_seconds,
+                        3,
+                    ),
+                    confidence=word.confidence,
+                )
+                for word in transcript.words
+            ],
+            cacheHit=False,
+        )
+        _save_full_review_audio_cache(
+            metadata,
+            request.language,
+            request.verificationModel,
+            response,
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            fullEpisode=True,
+            verificationModel=response.model,
+            wordCount=len(response.words),
+            cacheHit=False,
         )
         return response
     except Exception as exception:
