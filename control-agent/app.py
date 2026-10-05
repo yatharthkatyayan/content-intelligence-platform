@@ -39,6 +39,10 @@ MEDIA_WORKER_BASE_URL = os.getenv(
     "CONTENT_CONTROL_MEDIA_WORKER_BASE_URL",
     "http://media-worker:8090",
 ).rstrip("/")
+MCP_TUNNEL_ADMIN_BASE_URL = os.getenv(
+    "CONTENT_CONTROL_MCP_TUNNEL_ADMIN_BASE_URL",
+    "http://media-bridge-tunnel:8080",
+).rstrip("/")
 
 GRIDSHARE_API_BASE = os.getenv(
     "GRIDSHARE_API_BASE",
@@ -3442,6 +3446,39 @@ def platform_update_status() -> dict[str, Any]:
     }
 
 
+def mcp_tunnel_status() -> dict[str, Any]:
+    checks: dict[str, Any] = {}
+    for name, path in (("health", "/healthz"), ("ready", "/readyz")):
+        try:
+            checks[name] = endpoint_request(
+                HttpCall(
+                    "GET",
+                    f"{MCP_TUNNEL_ADMIN_BASE_URL}{path}",
+                )
+            )
+        except Exception as exception:
+            checks[name] = {
+                "httpStatus": None,
+                "error": str(exception),
+            }
+
+    health_ok = int(checks["health"].get("httpStatus") or 0) < 400
+    ready_ok = int(checks["ready"].get("httpStatus") or 0) < 400
+    status = (
+        "READY"
+        if health_ok and ready_ok
+        else "HEALTHY_NOT_READY"
+        if health_ok
+        else "UNAVAILABLE"
+    )
+    return {
+        "status": status,
+        "adminBaseUrl": MCP_TUNNEL_ADMIN_BASE_URL,
+        "health": checks["health"],
+        "ready": checks["ready"],
+    }
+
+
 def execute_action(
     action: str,
     args: dict[str, Any],
@@ -3468,6 +3505,12 @@ def execute_action(
         return {
             "httpStatus": 200,
             "body": platform_update_status(),
+        }
+
+    if action == "mcp.tunnel.status":
+        return {
+            "httpStatus": 200,
+            "body": mcp_tunnel_status(),
         }
 
     if action.startswith("gridshare."):
