@@ -258,8 +258,10 @@ public class AdminAnimeService {
                 workflow != null && workflow.getVideoCompletedAt() != null,
                 workflow != null && workflow.getIntelligenceCompletedAt() != null,
                 workflow != null
+                        && workflow.getAnalysisProxyCompletedAt() != null
                         && workflow.getAudioCompletedAt() != null
                         && workflow.getVideoCompletedAt() != null
+                        && workflow.getTranscriptVerifiedAt() != null
                         && workflow.getIntelligenceCompletedAt() != null,
                 workflow == null ? null : workflow.getDiscoveredCandidateCount(),
                 mediaJobs.size(),
@@ -379,8 +381,10 @@ public class AdminAnimeService {
             return AdminAnimeEpisodeState.COMPLETED_WITH_FAILURES;
         }
 
-        if (workflow.getStage() == AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING
+        if (workflow.getStage() == AnimeEpisodeWorkflowStage.ANALYSIS_PROXY
+                || workflow.getStage() == AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING
                 || workflow.getStage() == AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING
+                || workflow.getStage() == AnimeEpisodeWorkflowStage.CAPTION_VALIDATION
                 || workflow.getStage() == AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE) {
             return workflow.getStatus() == AnimeEpisodeWorkflowStatus.PROCESSING
                     ? AdminAnimeEpisodeState.PREPROCESSING
