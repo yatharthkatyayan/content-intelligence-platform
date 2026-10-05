@@ -1339,3 +1339,26 @@ MCP request -> media-worker review HTTP endpoint -> MCP AudioContent/ImageConten
 It is not another renderer/preprocessor. Core media processing does not require it, but the currently planned Secure MCP ChatGPT media-access path does.
 
 Review artifact audio extraction must become phone-silent during implementation; caption-validation phase completion notifications remain required.
+
+
+### Temporary media-review handoff decision — 2026-10-05
+
+The accepted current media-review path is now human-assisted rather than blocked
+on MCP:
+
+`local artifact -> private guarded R2 -> Telegram action -> phone download -> direct ChatGPT MP4 upload`.
+
+For rendered Shorts, reuse the existing R2 artifact and `Watch Short` phone
+action. For complete ChatGPT review, the user uploads the downloaded MP4 into
+the conversation.
+
+For analysis proxies, use the existing explicit <=96-hour whole-proxy R2
+exception and add a concise `Download Proxy` Telegram action. The user can
+download the proxy on the phone and upload it into ChatGPT. Once uploaded,
+ChatGPT may work through the same media in multiple logical review phases.
+
+Do not require a Cloudflare mobile app or expose R2 credentials on the phone.
+
+The autonomous MCP bridge remains future work and is no longer a blocker for
+current caption/media review.
+
