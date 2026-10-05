@@ -41,9 +41,7 @@ public class AnalysisProxyRemoteAccessService {
 
         if (artifact.getStatus() == AnalysisProxyRemoteArtifactStatus.AVAILABLE
                 && artifact.getExpiresAt() != null
-                && Instant.now().isBefore(artifact.getExpiresAt())
-                && workflow.getAnalysisProxySourceFingerprint() != null
-                && workflow.getAnalysisProxySourceFingerprint().equals(artifact.getArtifactFingerprint())) {
+                && Instant.now().isBefore(artifact.getExpiresAt())) {
             return response(artifact);
         }
 
