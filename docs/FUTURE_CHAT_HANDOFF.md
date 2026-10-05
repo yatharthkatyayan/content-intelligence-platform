@@ -114,23 +114,40 @@ status update.
 
 ## JJK Season 2 local inventory — 2026-10-05
 
-`local-media.search` confirmed all 23 Jujutsu Kaisen Season 2 English-dub
-episodes, S02E01 through S02E23, are present in the mounted local anime library.
+All Season 2 files S02E01-S02E23 are present locally, but S02E22 is corrupt and
+cannot be ingested until redownloaded.
 
-The user approved queueing the remaining Season 2 episodes for local
-preprocessing. Reuse idempotent ingest by relative path and existing
-source/workflow records rather than creating duplicates.
+Verified sourceContentId map:
+- E01=86, E02=87, E03=88, E04=89, E05=90, E06=91;
+- E07=96, E08=97, E09=92, E10=98, E11=99, E12=100;
+- E13=101, E14=102, E15=103, E16=104, E17=93;
+- E18=105, E19=106, E20=107, E21=108, E23=109;
+- E22 has no valid ingested source because the local Matroska file fails EBML
+  parsing at byte 0.
 
-S02E22 is the one current exception: its local MKV exists but FFmpeg inspection
-fails immediately with an invalid EBML header at byte 0. Treat it as
-SOURCE_BLOCKED/CORRUPT and ask for a clean redownload when that episode is
-needed; do not repeatedly retry preprocessing against the broken file.
+Current active work:
+- E12/source 100 analysis proxy is complete
+  (`anime-analysis-7266cad2cde3a6ee-7c80c32d4d.mp4`) and workflow 10 is
+  PROCESSING / AUDIO_PREPROCESSING on the currently deployed pre-proxy-stage
+  stack;
+- E13/source 101 is ingested but its first explicit proxy creation attempt
+  failed with HTTP 500; do not classify the source as corrupt without further
+  inspection/retry;
+- E14/source 102 proxy creation is currently in progress;
+- the new persisted proxy-first workflow is implemented in the branch but not
+  deployed yet because active useful preprocessing/proxy work is being allowed
+  to reach a safe boundary first.
+
+The user approved queueing valid Season 2 episodes for local background
+preprocessing. Reuse idempotent ingest/workflow records rather than creating
+duplicates.
 
 Future scheduler requirement: background episode preprocessing should consume
 idle capacity, but an explicit Short render must preempt/yield background
 preprocessing at a safe checkpoint. After the render finishes, preprocessing
 resumes from persisted state. Do not restart completed expensive stages and do
 not classify a priority yield as failure.
+
 
 ## Current local anime source discovery
 
