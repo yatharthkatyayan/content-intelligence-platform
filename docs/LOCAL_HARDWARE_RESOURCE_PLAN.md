@@ -785,3 +785,161 @@ Required future implementation:
 
 No code change is authorized yet.
 
+
+
+## Detailed idle-only scheduler design — 2026-10-05
+
+Design only. No code is authorized yet.
+
+### One physical media slot
+
+For the current laptop, model the constrained media capacity as one exclusive
+machine-level media slot.
+
+All media-compute classes use the same slot:
+
+- BACKGROUND_PREPROCESSING;
+- CREATIVE_RENDER;
+- INTERACTIVE_REVIEW;
+- other user-driven media work.
+
+Control/status/notification/database operations do not use this slot.
+
+The media worker remains the single heavy executor. A separate heavy review
+worker is not required.
+
+### Coordinator ownership
+
+The preferred future control point is a durable Spring-owned media-capacity
+coordinator because Spring already owns persisted workflow/job state.
+
+Conceptually persist one machine media lease with:
+- ownerType;
+- ownerId/sessionId;
+- priority;
+- acquiredAt;
+- lease/heartbeat expiry;
+- yieldRequested;
+- state.
+
+The exact schema/API is implementation detail, but ownership must survive
+process restarts and must not rely only on an in-memory mutex.
+
+### Priority
+
+Recommended priority:
+
+1. CREATIVE_RENDER
+2. ACTIVE_USER_REVIEW
+3. OTHER_INTERACTIVE_MEDIA
+4. BACKGROUND_PREPROCESSING
+
+Do not preempt one already-running interactive atomic operation with another
+unless explicit cancellation semantics are designed later.
+
+### Background preprocessing admission
+
+The anime workflow scheduler may claim/start background media work only when:
+- no interactive/render lease is active;
+- no higher-priority media request is pending;
+- the media slot is idle.
+
+Once a higher-priority request arrives:
+- mark yieldRequested;
+- do not begin the next preprocessing atomic unit;
+- let the current atomic unit finish;
+- persist/cache its result;
+- release the media slot;
+- leave the episode in a resumable non-failure state.
+
+### Existing safe boundaries
+
+Repository inspection shows useful persisted boundaries already exist.
+
+AUDIO_PREPROCESSING:
+- full-episode preprocessing is split into ~60-second windows with overlap;
+- each completed WhisperX window is persisted/cached;
+- future yield check belongs between windows;
+- never kill the isolated WhisperX subprocess mid-window merely to preempt.
+
+VIDEO_PREPROCESSING:
+- episode analysis is split into ~60-second chunks;
+- each completed chunk is persisted in the video-analysis chunk cache;
+- future yield check belongs between chunks.
+
+ANALYSIS_PROXY:
+- currently one monolithic FFmpeg operation;
+- no internal persisted chunk boundary exists;
+- if interactive work arrives while proxy generation is already running,
+  finish that proxy invocation, validate/persist it, then yield;
+- do not kill/restart proxy creation by default.
+
+CREATIVE_RENDER:
+- interactive/high-priority;
+- once started, let its atomic render finish unless explicit cancellation is
+  designed later.
+
+### Review session lease
+
+A single ChatGPT review task often needs multiple media calls.
+
+Example caption-validation phase:
+- verification context;
+- several ordered audio slices;
+- optional frames;
+- persisted correction/coverage result.
+
+Do not release the media slot between every 30-45 second audio slice. That would
+allow background preprocessing to restart between calls and cause resource
+thrashing.
+
+Instead, one logical review phase should acquire an INTERACTIVE_REVIEW session
+lease, renew it while the phase is active, perform all required review media
+calls, persist the phase, then release it.
+
+After the required phase-complete notification is emitted and ChatGPT waits for
+the user's explicit continue, the review lease is released and background
+preprocessing may resume automatically.
+
+### MCP bridge interaction
+
+The 8092 MCP adapter should not independently decide concurrency.
+
+Future request flow:
+
+1. ChatGPT calls media bridge;
+2. bridge identifies whether the operation needs media capacity;
+3. bridge requests/renews an interactive media lease from the Spring coordinator;
+4. coordinator requests preprocessing yield when necessary;
+5. bridge waits until the media slot is granted;
+6. bridge calls the existing media-worker review endpoint;
+7. result is converted to MCP media content;
+8. bridge releases or renews the review-session lease.
+
+Pure metadata/status calls may bypass the media lease.
+
+### Idle resume
+
+Background preprocessing resumes only when:
+- no interactive media lease is active;
+- no render/interactive request is pending;
+- any short idle cooldown has elapsed.
+
+Resume from persisted stage/chunk/window caches. Do not increment retryCount for
+a normal priority yield.
+
+### Notification behavior
+
+Routine scheduler transitions should be low noise.
+
+Do not send phone notifications for:
+- preprocessing yielded for review;
+- preprocessing resumed after review;
+- individual review audio/frame calls.
+
+Keep meaningful notifications:
+- episode lifecycle milestones already defined by platform policy;
+- rendered Short ready;
+- caption-validation phase complete;
+- failures requiring user attention.
+
