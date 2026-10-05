@@ -184,6 +184,17 @@ word-index attestation before the artifact can become READY.
 
 - `episode.ingest`
 - `episode.preprocess`
+- `episode.transcript-preprocess`
+  - mutating direct transcript-preprocessing control for a persisted source;
+  - calls the production `/{sourceContentId}/dub-transcript/preprocess`
+    endpoint rather than a benchmark-only path;
+  - with Groq configured, prefers one full-episode request and persists the
+    result in the same `AnimeDubTranscript` / aligned-word storage used by
+    local WhisperX;
+  - response includes full coverage, total request/chunk count, engine, model,
+    word count and measured `elapsedSeconds`;
+  - use for controlled provider validation/benchmarking and explicit transcript
+    refreshes; do not use it to bypass normal episode workflow gating.
 - `episode.preprocess-batch`
   - args: `sourceContentIds`;
   - queues up to 100 episodes idempotently;
