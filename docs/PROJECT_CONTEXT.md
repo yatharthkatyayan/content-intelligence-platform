@@ -36,6 +36,48 @@ claim ChatGPT audio verification is operational until ChatGPT itself receives
 and consumes a real AudioContent result from this deployed bridge.
 
 
+### Groq Free primary-audio-preprocessing experiment — 2026-10-06
+
+Phase 1 is implemented and deployed at
+`1411844b5fa3177e97fcc961eec91debaea12986`.
+
+The media worker now supports a provider-neutral dubbed-anime transcription
+layer behind the existing transcript endpoints. The safe repository/runtime
+default remains `local_whisperx` until a Groq Free key is configured and one
+real window + one full episode are validated.
+
+Groq mode:
+- provider: `groq`;
+- model: `whisper-large-v3`;
+- persisted engine: `GROQ_WHISPER`;
+- uses Groq `verbose_json` word timestamps;
+- per-word confidence is persisted as null because Groq's word timestamp
+  objects do not expose the same score field as WhisperX;
+- 429/free-quota errors fail/defer and never fall through to a paid provider;
+- the adapter rejects files above 25 MB.
+
+Compatibility is deliberate: Java still writes the same
+`AnimeDubTranscript` and `AnimeDubTranscriptWord` records through the same
+cache/persistence services. The normal workflow still uses the existing
+60-second windows with 6-second overlap, so each upload is well below the Groq
+Free direct-upload limit. No DB migration or downstream editorial/render change
+was required.
+
+The expensive ASR inference moves off the laptop. Local work is reduced to
+lightweight FFmpeg extraction of the selected English-dub window plus normal
+HTTP/persistence work. `AUDIO_PREPROCESSING` remains the workflow stage name;
+it no longer necessarily means local WhisperX inference.
+
+If live validation succeeds, Groq Free becomes the preferred primary
+transcription provider for new/unprocessed episodes. Keep local WhisperX as a
+fallback until multiple real episodes prove coverage/timing/quality. Do not
+delete existing local WhisperX caches or recompute already-valid transcripts.
+
+For transcripts produced by Groq, the authoritative timing/index baseline is
+the **persisted aligned preprocessing transcript**, not a provider-specific
+"WhisperX" identity. ChatGPT verification remains an immutable overlay on that
+baseline and still requires two complete passes before READY.
+
 ### No-paid-transcription policy and free cloud options — 2026-10-06
 
 The user explicitly does not want to spend money on caption-verification
@@ -53,9 +95,10 @@ Cloudflare/R2. Workers Free currently provides 10,000 shared Neurons/day at no
 charge and does not bill overage unless the account is moved to Workers Paid.
 Cloudflare hosts Whisper and Whisper Large v3 Turbo ASR models.
 
-These services are independent lexical ASR opinions only. WhisperX remains
-authoritative for timing/indexes, and ChatGPT still owns contextual
-reconciliation/two-pass caption verification.
+Groq is now also being evaluated as the primary preprocessing ASR, not merely a
+second opinion. For each persisted episode transcript, the selected
+preprocessing provider's aligned word indexes/timestamps are authoritative;
+ChatGPT still owns contextual reconciliation and two-pass caption verification.
 
 ### Optional cloud transcription path — 2026-10-06
 
