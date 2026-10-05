@@ -125,6 +125,13 @@ Verified sourceContentId map:
 - E22 has no valid ingested source because the local Matroska file fails EBML
   parsing at byte 0.
 
+Background retry notes:
+- S02E07/source 96 has proxy complete and AUDIO_PREPROCESSING queued at retry 1
+  after a WhisperX subprocess exited without a result payload;
+- S02E08/source 97 remains at ANALYSIS_PROXY retry 1 after source decode/read
+  errors plus an FFmpeg `Cannot allocate memory` failure; investigate memory
+  pressure/source integrity before declaring the file corrupt.
+
 Current runtime:
 - proxy-first deployment is live at
   `906628de334938b1fa1eda9a588f38f791755565`;
@@ -158,9 +165,13 @@ The branch now provides `review.audio-transcript-full`:
 - targeted `review.audio-transcript` windows read from that cache when present;
 - the mandatory two-pass, every-word ChatGPT review is unchanged.
 
-This optimization is repository-implemented and should be deployed only after
-the currently active S02E02 uncached audio-window request reaches a safe
-boundary.
+This optimization is deployed at
+`28d6f5dd3be8ff8c6c24032995be1c8d749f1298`.
+
+The old uncached window request #602 failed with HTTP 500 and has no reusable
+result. Issue #614 is the active full-proxy `large-v3` transcription for
+S02E02; reuse its persisted cache once complete rather than starting uncached
+window transcriptions.
 
 ## Current caption-validation work — 2026-10-05
 
