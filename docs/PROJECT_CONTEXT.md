@@ -36,6 +36,21 @@ claim ChatGPT audio verification is operational until ChatGPT itself receives
 and consumes a real AudioContent result from this deployed bridge.
 
 
+### ChatGPT MCP app callable — 2026-10-06
+
+The `content platform MCP` app is now visible and callable from ChatGPT. The
+three intended media tools are present, and a real S02E02 ANALYSIS_PROXY metadata
+request succeeded end-to-end through the Secure MCP Tunnel.
+
+Runtime scope remains ANALYSIS_PROXY-only by default; a GENERATED_VIDEO probe
+was rejected. However, the current bridge is still analysis-proxy-root scoped,
+not single-artifact scoped. Add an explicit approved-artifact-ID allowlist
+before describing the connection as restricted to one exact proxy file.
+
+The ChatGPT app currently follows the account's default app permission:
+`Allow low-risk actions`. Platform API-key endpoint permissions cannot be
+inspected from ChatGPT and should remain dedicated/restricted to tunnel use.
+
 ### Secure MCP Tunnel live status — 2026-10-06
 
 The local Secure MCP Tunnel is now **READY**. Deployment
