@@ -95,6 +95,9 @@ services:
     environment:
       MEDIA_BRIDGE_MEDIA_WORKER_BASE_URL: http://media-worker:8090
       MEDIA_BRIDGE_REQUEST_TIMEOUT_SECONDS: ${MEDIA_BRIDGE_REQUEST_TIMEOUT_SECONDS:-90}
+      # Secure MCP defaults to the analysis-proxy root only. The bridge accepts
+      # artifact IDs, never arbitrary filesystem paths.
+      MEDIA_BRIDGE_ALLOWED_ARTIFACT_TYPES: ${MEDIA_BRIDGE_ALLOWED_ARTIFACT_TYPES:-ANALYSIS_PROXY}
 
     depends_on:
       media-worker:
