@@ -1,0 +1,20 @@
+{
+  "name": "content-platform-local",
+  "interface": {
+    "displayName": "Content Platform Local"
+  },
+  "plugins": [
+    {
+      "name": "content-platform-media-review",
+      "source": {
+        "source": "local",
+        "path": "./plugins/content-platform-media-review"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
