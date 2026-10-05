@@ -1295,3 +1295,8 @@ live 2-second heartbeat before the successful deployment.
 Caption-validation lexical verification is now explicitly independent ChatGPT audio understanding, not a second local Whisper run. The persisted preprocessing WhisperX output remains authoritative for word indexes and timing. For each bounded phase/window the platform extracts actual English-dub audio from the exact persisted analysis proxy and must deliver the clip to ChatGPT as model-consumable audio. ChatGPT determines what is spoken, compares it word-by-word with the baseline, and writes only the correction overlay. Original-episode audio is a bounded fallback for proxy ambiguity.
 
 Do not launch local/GPU `large-v3` or use `review.audio-transcript(-full)` as the caption-verification second opinion. Existing review endpoints remain supported; the pending engineering task is an additive transport that makes the already-working bounded `review.audio` MP3 extraction directly consumable by ChatGPT without breaking endpoint contracts.
+
+
+### Whole-proxy R2 review lifecycle — 2026-10-05
+
+Whole persisted analysis proxies are now approved as temporary private R2 review artifacts for ChatGPT audio/caption validation. The local proxy remains authoritative. Proxy remote TTL defaults to/maxes at 96 hours, supports explicit early deletion, and can be rehydrated later from local without regenerating proxy/WhisperX work. This lifecycle is independent of rendered Shorts, whose remote retention remains capped at 72 hours. Proxy storage shares the existing R2 9 GB and operation-budget safety guards.
