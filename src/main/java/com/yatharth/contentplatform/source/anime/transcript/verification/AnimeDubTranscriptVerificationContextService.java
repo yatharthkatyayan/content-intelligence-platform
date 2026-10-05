@@ -72,6 +72,20 @@ public class AnimeDubTranscriptVerificationContextService {
             );
         }
 
+        if (workflow.getAudioCompletedAt() == null) {
+            throw new IllegalStateException(
+                    "Audio preprocessing is not complete for caption validation. sourceContentId="
+                            + sourceContentId
+            );
+        }
+
+        if (workflow.getVideoCompletedAt() == null) {
+            throw new IllegalStateException(
+                    "Video preprocessing is not complete for caption validation. sourceContentId="
+                            + sourceContentId
+            );
+        }
+
         AnimeDubTranscriptSnapshot transcript = transcriptPersistenceService
                 .findBestFullCoverage(
                         sourceContentId,
