@@ -27,7 +27,7 @@ import java.util.Map;
 public class AnimeDubTranscriptVerificationContextService {
 
     public static final String VERIFICATION_CONTEXT_VERSION =
-            "anime-dub-transcript-verification-context-v1";
+            "anime-dub-transcript-verification-context-v2";
 
     private static final String RAW_FINGERPRINT_VERSION =
             "anime-dub-transcript-raw-v1";
