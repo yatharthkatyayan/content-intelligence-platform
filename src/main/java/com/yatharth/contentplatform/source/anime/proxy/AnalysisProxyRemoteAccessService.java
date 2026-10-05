@@ -45,19 +45,26 @@ public class AnalysisProxyRemoteAccessService {
             return response(artifact);
         }
 
-        RenderedShortUploadResult uploaded = storage.uploadAnalysisProxy(sourceContentId, local);
-        Instant now = Instant.now();
-        artifact.setStatus(AnalysisProxyRemoteArtifactStatus.AVAILABLE);
-        artifact.setObjectKey(uploaded.objectKey());
-        artifact.setBucket(uploaded.bucket());
-        artifact.setSizeBytes(uploaded.sizeBytes());
-        artifact.setArtifactFingerprint(uploaded.artifactFingerprint());
-        artifact.setUploadedAt(now);
-        artifact.setExpiresAt(now.plus(Duration.ofHours(retentionHours())));
-        artifact.setRemoteDeletedAt(null);
-        artifact.setLastError(null);
-        repository.save(artifact);
-        return response(artifact);
+        try {
+            RenderedShortUploadResult uploaded = storage.uploadAnalysisProxy(sourceContentId, local);
+            Instant now = Instant.now();
+            artifact.setStatus(AnalysisProxyRemoteArtifactStatus.AVAILABLE);
+            artifact.setObjectKey(uploaded.objectKey());
+            artifact.setBucket(uploaded.bucket());
+            artifact.setSizeBytes(uploaded.sizeBytes());
+            artifact.setArtifactFingerprint(uploaded.artifactFingerprint());
+            artifact.setUploadedAt(now);
+            artifact.setExpiresAt(now.plus(Duration.ofHours(retentionHours())));
+            artifact.setRemoteDeletedAt(null);
+            artifact.setLastError(null);
+            repository.save(artifact);
+            return response(artifact);
+        } catch (RuntimeException exception) {
+            artifact.setStatus(AnalysisProxyRemoteArtifactStatus.FAILED);
+            artifact.setLastError(rootCauseMessage(exception));
+            repository.save(artifact);
+            return response(artifact);
+        }
     }
 
     @Transactional(readOnly = true)
@@ -130,6 +137,17 @@ public class AnalysisProxyRemoteAccessService {
             throw new IllegalStateException("Local analysis proxy file was not found: " + fileName);
         }
         return path;
+    }
+
+    private String rootCauseMessage(Throwable throwable) {
+        Throwable current = throwable;
+        while (current.getCause() != null && current.getCause() != current) {
+            current = current.getCause();
+        }
+        String message = current.getMessage();
+        String value = current.getClass().getSimpleName()
+                + (message == null || message.isBlank() ? "" : ": " + message.trim());
+        return value.length() <= 4000 ? value : value.substring(0, 4000);
     }
 
     static long boundedRetentionHours(long configured) {
