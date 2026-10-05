@@ -42,7 +42,7 @@ public class LocalAnimeEpisodeIngestionService {
                     transcript.subtitleStreamIndex(), transcript.language(), transcript.title(), transcript.cues().size());
         } else {
             log.info(
-                    "[ANIME-INGEST] No subtitle stream found. Ingesting metadata only; workflow AUDIO_PREPROCESSING will create the episode transcript with WhisperX."
+                    "[ANIME-INGEST] No subtitle stream found. Ingesting metadata only; workflow ANALYSIS_PROXY runs first, then AUDIO_PREPROCESSING creates the episode transcript with WhisperX."
             );
         }
         String sourceUrl = toLocalMediaUrl(request.relativePath());
