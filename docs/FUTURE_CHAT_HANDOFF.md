@@ -672,3 +672,46 @@ but defer FFmpeg review extraction.
 
 See `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
 
+
+
+### Worst-case current-laptop review benchmark — 2026-10-05
+
+Do not repeat the stress test unless a materially different hardware/runtime
+configuration is being evaluated.
+
+Results:
+- sustained 4-minute audio review burst: PASS;
+- 2-minute max-frame visual review: PASS;
+- 2-minute shot/face analysis: PASS but heavy/slow;
+- uncached distil-large-v3 45-second synthetic review ASR: PASS;
+- during the heavy Distil + proxy-generation overlap, source 101 failed with
+  explicit FFmpeg `Cannot allocate memory` and retryCount became 4.
+
+Source 101 has its own historical source/proxy issues, so do not claim strict
+causality. Still, fail closed: heavy ML + heavy FFmpeg overlap is not allowed on
+the current ~4-GB Docker allocation.
+
+Use:
+`one heavy lane + optional single-operation LIGHT_REVIEW lane`.
+
+Light candidates:
+- metadata/transcript reads;
+- bounded proxy-audio extraction;
+- representative/max-sample frame extraction.
+
+Heavy/serialized:
+- WhisperX/Distil;
+- proxy generation;
+- video preprocessing;
+- creative render;
+- broad shot/face analysis;
+- long video transcoding.
+
+True simultaneous multiple review jobs were not measurable because normal
+GitHub control-agent review actions are serialized. This matches the preferred
+current-hardware design anyway: review concurrency should be 1.
+
+The current media bridge does not fundamentally require Docker. A future
+host-native tiny MCP/tunnel bridge is a valid memory-preservation option, but no
+change is authorized yet.
+
