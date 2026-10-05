@@ -1076,46 +1076,55 @@ Control-agent verification context/get/submit actions are documented in
 
 ### Current preprocessing/deployment state — 2026-10-05
 
-Current deployed stack:
-- deployed SHA: `1135b3d4309d43e20f5b492d0555f5e0f94d7e6e`;
-- work-session listener is active;
-- the newer proxy-first workflow branch has not yet been deployed.
+Proxy-first preprocessing is live.
 
-Season 2 runtime:
-- source 100 / S02E12 has a completed analysis proxy and workflow 10 is
-  PROCESSING / AUDIO_PREPROCESSING;
-- source 101 / S02E13 is ingested and full-source inspection is healthy; its
-  first proxy creation returned HTTP 500, and a second proxy attempt is
-  currently in progress;
-- source 102 / S02E14 analysis proxy completed successfully and workflow 11 is
-  QUEUED / AUDIO_PREPROCESSING;
-- S02E22 local file is corrupt (invalid EBML header at byte 0) and must be
-  redownloaded before ingest/preprocessing;
-- other valid Season 2 episodes are ingested or locally available for the
-  background queue.
+Current deployed runtime:
+- deployed SHA: `906628de334938b1fa1eda9a588f38f791755565`;
+- local updater validation passed 78 Spring tests with zero failures/errors;
+- control-agent, media-worker notification/review tests, candidate builds,
+  deployment and post-deploy health all completed successfully;
+- the manual work-session listener remains the intended deployment mechanism;
+  no scheduled updater should be created.
 
-The branch now implements the canonical preprocessing architecture:
+Canonical preprocessing order:
 `ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
 CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-The persisted analysis-proxy stage stores the proxy artifact ID, original-source
+Season 2 background queue:
+- control issue #568 queued all 22 valid JJK Season 2 sources through
+  `episode.preprocess-batch`;
+- every returned workflow was persisted as `QUEUED / ANALYSIS_PROXY`;
+- E12/source 100 and E14/source 102 retain their completed audio + video
+  timestamps, so after proxy metadata is backfilled they must jump directly to
+  CAPTION_VALIDATION rather than repeat expensive audio/video work;
+- E17/source 93 retains completed audio and is queued at ANALYSIS_PROXY;
+- E22 remains excluded because its local MKV has an invalid EBML header and must
+  be redownloaded before ingest/preprocessing;
+- E13/source 101's earlier one-off proxy HTTP 500 is no longer treated as a
+  special manual blocker; its persisted workflow is queued normally at
+  ANALYSIS_PROXY and will use the workflow retry lifecycle.
+
+S03E04/source 94 was also reconciled by the migration and is now
+`QUEUED / ANALYSIS_PROXY` with its completed audio timestamp preserved.
+
+The persisted analysis-proxy stage stores proxy artifact ID, original-source
 fingerprint, proxy-config fingerprint and duration. Caption-validation context
 uses this persisted proxy metadata plus cached WhisperX coverage and no longer
-reopens the full source MKV merely to construct the validation context.
+reopens the full source MKV merely to construct validation context.
 
-Deployment is intentionally held until the currently useful E12 audio/E14 proxy
-operations reach a safe boundary. Do not interrupt them just to update the
-stack.
+Legacy fully completed preprocessing is grandfathered for creative production:
+introducing proxy metadata does not invalidate already completed expensive
+work. New or explicitly re-preprocessed workflows use the proxy-first contract.
 
-
-Repository validation for the proxy-first branch:
-- GitHub Actions notification/workflow gate run `37252768290`: 56 tests,
-  0 failures, 0 errors, BUILD SUCCESS;
-- GPU/media-worker gate run `37252594323`: SUCCESS;
-- platform capability validation is green;
-- stale legacy caption-stage naming and old stage-order references were removed
-  from the canonical docs.
-
+Repository/runtime validation:
+- notification/workflow GitHub Actions gate passed;
+- GPU/media-worker gate passed;
+- platform capability validation passed;
+- local deployment gate passed 78 Spring tests;
+- proxy-first deployment completed successfully at SHA
+  `906628de334938b1fa1eda9a588f38f791755565`;
+- stale legacy caption-stage naming and old stage-order references have been
+  removed from the canonical docs.
 
 ### Caption validation is an explicit preprocessing stage — 2026-10-05
 
@@ -1141,8 +1150,8 @@ The repository uses separate execution lanes:
 - `notificationDeliveryExecutor` — concurrent outbox/Telegram delivery
   workers using SKIP LOCKED claims.
 
-These changes are repository-validated but must not be described as live until
-the current branch is deployed and runtime-checked.
+These scheduling and notification-lane changes are live in the current local
+deployment and should be treated as the runtime baseline.
 
 ### Notification isolation repository validation — 2026-10-05
 
@@ -1156,7 +1165,7 @@ The corrected notification architecture is repository-validated:
 - GitHub Actions run `37239838557` passed the prior isolation gate with zero
   failures/errors/skips.
 
-A newer caption-correction/low-noise notification change is awaiting its current
-CI gate and runtime deployment. Control issue #480 confirms the manual listener
-is LISTENING with a live 2-second heartbeat.
+The low-noise notification architecture and caption-validation workflow are
+deployed. Control issue #559 confirmed the manual listener was LISTENING with a
+live 2-second heartbeat before the successful deployment.
 
