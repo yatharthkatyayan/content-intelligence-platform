@@ -23,13 +23,7 @@ persisted analysis proxy as direct evidence. The persisted transcript's own
 `model` field is authoritative evidence of which ASR model produced that
 preprocessing artifact; do not infer it from today's container defaults.
 
-An additional full-episode `large-v3` ASR pass is required only when it adds
-independent model evidence (for example, the persisted preprocessing transcript
-was produced by `distil-large-v3`). If the persisted authoritative transcript
-was already produced by `large-v3`, do not rerun the same full-episode model
-solely for caption validation. Reuse that transcript and perform both complete
-word-by-word passes against direct proxy audio. Focused ASR rechecks remain
-available for genuinely ambiguous <=45-second windows.
+Caption validation must not run a second full-episode ASR model on the local machine. The transcript produced by preprocessing is the immutable baseline for timestamps and word indexes regardless of which preprocessing model produced it. Validate every baseline word directly against English-dub audio from the persisted analysis proxy. Use original-episode audio only when the proxy is insufficient or an item remains ambiguous. After corrections/ambiguities are recorded, perform a second complete word-by-word audio-backed review of the entire episode.
 
  Use `review.audio` for bounded
 <=45-second listening windows. `review.audio-transcript-full` and focused
@@ -139,8 +133,7 @@ Required process:
 1. call `episode.transcript-verification-context`;
 2. read the returned WhisperX words/timings and
    `analysisProxyArtifactId`;
-3. call `review.audio-transcript-full` once for that exact
-   `ANALYSIS_PROXY` and verification model (normally `large-v3`);
+3. review every baseline word against bounded direct-audio windows from the exact persisted analysis proxy; use original-episode audio only for insufficient/ambiguous proxy evidence;
 4. persist/reuse that full proxy-audio verification transcript; it is keyed by
    proxy fingerprint + language + verification model + cache version, so later
    chats/passes do not reload WhisperX unnecessarily;
