@@ -12,6 +12,7 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
@@ -107,6 +108,55 @@ class AnimeEpisodeWorkflowServiceTests {
         assertThat(response.retryCount()).isZero();
     }
 
+
+    @Test
+    void preprocessingRequestDoesNotRewriteAlreadyProcessingWorkflow() {
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
+        SourceContentRepository sourceContentRepository =
+                mock(SourceContentRepository.class);
+        AnimeEpisodeWorkflowNotificationService notificationService =
+                mock(AnimeEpisodeWorkflowNotificationService.class);
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(100L);
+        sourceContent.setUrl("local-media:///jjk-s02e12.mkv");
+
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setId(10L);
+        workflow.setSourceContent(sourceContent);
+        workflow.setStatus(AnimeEpisodeWorkflowStatus.PROCESSING);
+        workflow.setStage(AnimeEpisodeWorkflowStage.ANALYSIS_PROXY);
+        workflow.setWorkerId("anime-episode-workflow-1");
+        workflow.setRetryCount(0);
+
+        when(sourceContentRepository.findById(100L))
+                .thenReturn(Optional.of(sourceContent));
+        when(workflowRepository.findBySourceContentId(100L))
+                .thenReturn(Optional.of(workflow));
+
+        AnimeEpisodeWorkflowService service =
+                new AnimeEpisodeWorkflowService(
+                        workflowRepository,
+                        sourceContentRepository,
+                        properties(),
+                        new ObjectMapper(),
+                        notificationService
+                );
+
+        AnimeEpisodeWorkflowResponse response =
+                service.startPreprocessing(100L);
+
+        assertThat(response.status())
+                .isEqualTo(AnimeEpisodeWorkflowStatus.PROCESSING);
+        assertThat(response.stage())
+                .isEqualTo(AnimeEpisodeWorkflowStage.ANALYSIS_PROXY);
+        assertThat(response.workerId())
+                .isEqualTo("anime-episode-workflow-1");
+        verify(workflowRepository, never())
+                .saveAndFlush(any(AnimeEpisodeWorkflow.class));
+        verifyNoMoreInteractions(notificationService);
+    }
 
     @Test
     void batchPreprocessingCoalescesQueuedNotification() {
