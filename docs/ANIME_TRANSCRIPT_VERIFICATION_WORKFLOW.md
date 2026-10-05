@@ -94,26 +94,51 @@ the immutable WhisperX transcript.
 
 ## Proxy-backed caption-validation operator flow
 
-When an episode reaches `WAITING_FOR_CAPTION_VALIDATION`, ChatGPT should:
+When an episode reaches `WAITING_FOR_CAPTION_VALIDATION`, ChatGPT must perform
+an explicit **two-pass review of every WhisperX word**.
+
+Primary evidence:
+- the English-dub audio in the persisted analysis proxy.
+
+Authoritative alignment:
+- WhisperX word indexes/order/timestamps.
+
+Required process:
 
 1. call `episode.transcript-verification-context`;
 2. read the returned WhisperX words/timings and
    `analysisProxyArtifactId`;
-3. use `review.frames` with:
-   - `artifactType=ANALYSIS_PROXY`;
-   - `artifactId=<analysisProxyArtifactId>`;
-   - targeted time ranges around uncertain/misheard wording, speaker changes,
-     names/terminology, or other places where visual context helps;
-4. self-assess the transcript word-by-word using anime/story context and the
-   proxy visuals as supporting evidence;
-5. keep WhisperX timing/order authoritative;
-6. submit the complete reviewed artifact through
-   `episode.transcript-verification.submit`;
-7. leave genuinely unresolved wording AMBIGUOUS rather than guessing.
+3. divide the episode into manageable proxy-audio windows;
+4. call `review.audio-transcript` for each window using the exact
+   `ANALYSIS_PROXY` artifact;
+5. compare the audio-derived verification transcript against **every**
+   corresponding WhisperX word, not only low-confidence words;
+6. use `review.frames` on the same proxy when visual context helps with names,
+   speakers, signs, lip context, or scene interpretation;
+7. first pass: explicitly classify/correct every WhisperX word;
+8. second pass: recheck every word from beginning to end against proxy audio,
+   revisiting all corrections and unchanged decisions;
+9. supporting subtitles/CC may help with names/terminology, but English-dub proxy
+   audio wins when subtitle wording differs;
+10. submit the complete reviewed artifact through
+    `episode.transcript-verification.submit`.
 
-Do **not** call `local-media.inspect`, full-episode frame extraction, or other
-whole-MKV review operations merely to perform caption validation. The persisted
-analysis proxy is the review video for this stage.
+Submission invariants:
+- `audioReviewArtifactId` must exactly equal the context's persisted
+  `analysisProxyArtifactId`;
+- `audioReviewModel` is required;
+- `reviewPassCount >= 2`;
+- `reviewedWordIndexes` must exactly equal every WhisperX word index once and
+  in order;
+- verification spans must still cover the entire WhisperX transcript with no
+  gaps/overlaps;
+- unchanged words still count as explicit review decisions;
+- genuinely unresolved wording remains `AMBIGUOUS`, which blocks READY.
+
+Do **not** use the raw full episode merely to perform caption validation and do
+not treat the original WhisperX transcript itself as sufficient evidence that a
+word is correct.
+
 
 ## How to self-assess wording
 
