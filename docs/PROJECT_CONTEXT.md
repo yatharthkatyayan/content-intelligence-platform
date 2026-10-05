@@ -1395,3 +1395,37 @@ metadata/transcript reads.
 Full evidence and limits:
 `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
 
+
+
+### Worst-case local review benchmark result — 2026-10-05
+
+The current 8-GB / ~4-GB-Docker laptop was stress-tested without code/config
+changes.
+
+Results:
+- six consecutive 40-second proxy-audio extractions (4 minutes total): PASS;
+- 2-minute visual sweep at maxSamples=18: PASS;
+- 2-minute shot/face analysis: PASS but took several minutes and is classified
+  HEAVY_REVIEW;
+- uncached 45-second `distil-large-v3` review transcription: PASS itself;
+- concurrent source-101 ANALYSIS_PROXY work then failed with explicit
+  `Cannot allocate memory` and moved to retry 4.
+
+Source 101 already had independent file/proxy instability, so causality is not
+proven. The memory error occurring during the deliberate heavy-overlap test is
+nevertheless sufficient to make heavy overlap a fail-closed NO-GO on this
+hardware.
+
+Current design boundary:
+- LIGHT_REVIEW may overlap preprocessing;
+- all ML/ASR, render, proxy generation, broad shot analysis and other heavy work
+  share one serialized heavy lane;
+- do not overlap local Distil/WhisperX with another heavy FFmpeg task.
+
+The media bridge itself does not inherently need Docker. Host-running the future
+tiny bridge/tunnel is a potential optimization to preserve Docker RAM, but the
+current Docker bridge must not be moved/removed without explicit approval and
+measurement.
+
+See `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
+
