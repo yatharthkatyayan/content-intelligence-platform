@@ -116,12 +116,16 @@ arbitrary filesystem access and preserve source timestamp mapping.
 ### Anime episode workflow
 
 Persisted preprocessing order:
-`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
-EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+`ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
+CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-`CAPTION_CORRECTION` is the user-facing workflow stage. The existing
+`ANALYSIS_PROXY` is persisted first and stores the reusable proxy artifact
+identity/source fingerprint/config fingerprint/duration on the episode workflow.
+`CAPTION_VALIDATION` is the user-facing validation stage. The existing
 `episode.transcript-verification-*` actions are the correctness/storage APIs
-used by ChatGPT to complete that stage.
+used by ChatGPT to complete that stage, and the returned validation context
+includes the analysis-proxy artifact ID for visual review without reopening the
+full episode.
 
 - `episode.ingest`
 - `episode.preprocess`
@@ -131,7 +135,7 @@ used by ChatGPT to complete that stage.
   - suppresses per-item QUEUED phone events and emits one coalesced batch QUEUED
     notification instead;
   - individual episodes still notify when they actually START, wait for
-    CAPTION_CORRECTION, complete, or fail.
+    CAPTION_VALIDATION, complete, or fail.
 - `episode.transcript-verification-context`
   - returns the full immutable WhisperX word/timing verification context;
   - use this for mandatory whole-episode wording review/correction before
@@ -446,7 +450,7 @@ Current supported notification use includes:
 - media-worker task STARTED/COMPLETED/FAILED;
 - GridShare/GPU task STARTED/COMPLETED/FAILED;
 - episode preprocessing milestone notifications: QUEUED, first STARTED,
-  CAPTION_CORRECTION waiting, terminal COMPLETED/READY, and terminal FAILED;
+  CAPTION_VALIDATION waiting, terminal COMPLETED/READY, and terminal FAILED;
 - rendered Short ready/watch links;
 - ChatGPT information/approval/action requests;
 - R2 storage/operation safety warnings and blocks.
