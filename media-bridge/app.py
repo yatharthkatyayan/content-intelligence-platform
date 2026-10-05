@@ -124,7 +124,6 @@ def get_analysis_proxy_audio(
     not run Whisper or any other ASR model.
     """
     _require_allowed_artifact_type("ANALYSIS_PROXY")
-    _require_allowed_artifact_type(artifact_type)
     artifact_id = artifact_id.strip()
     if not artifact_id:
         raise ValueError("artifact_id is required")
@@ -158,6 +157,7 @@ def get_review_frames(
     rendered-Short QA. The media worker enforces approved local roots and exact
     artifact IDs; arbitrary filesystem paths are not accepted.
     """
+    _require_allowed_artifact_type(artifact_type)
     artifact_id = artifact_id.strip()
     if not artifact_id:
         raise ValueError("artifact_id is required")
