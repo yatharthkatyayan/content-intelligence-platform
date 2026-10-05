@@ -665,6 +665,12 @@ def review_artifact_audio_transcript(
 
         start = round(float(request.startTimeSeconds), 3)
         end = round(float(request.endTimeSeconds), 3)
+        _validate_range(
+            start,
+            end,
+            metadata.durationSeconds,
+        )
+
         cached = _load_full_review_audio_cache(
             metadata,
             request.language,
@@ -689,12 +695,6 @@ def review_artifact_audio_transcript(
                 cacheHit=True,
             )
             return response
-
-        _validate_range(
-            request.startTimeSeconds,
-            request.endTimeSeconds,
-            metadata.durationSeconds,
-        )
 
         duration = round(end - start, 3)
         if duration > 45.0:
