@@ -444,3 +444,188 @@ Container/process RAM telemetry would improve confidence, but adding such
 instrumentation requires explicit user approval because the current control plane
 does not expose it.
 
+
+
+## Worst-case overlap benchmark — 2026-10-05
+
+This benchmark intentionally pushed the current 8-GB / ~4-GB-Docker laptop
+beyond the initial light-review test, using existing runtime endpoints only.
+No production code, Docker limits, queue policy, model choice, batch size or
+worker count was changed.
+
+### Sustained audio review during background preprocessing
+
+Against the finalized S02E02 analysis proxy, six consecutive 40-second
+`review.audio` requests were executed, covering 0-240 seconds total.
+
+Result:
+- 6/6 returned HTTP 200;
+- total requested review audio: 240 seconds / 4 minutes;
+- each request produced real `audio/mpeg`;
+- the background preprocessing lane remained operational during the run.
+
+During this sequence, source 108 completed its active
+`VIDEO_PREPROCESSING` stage successfully and reached
+`WAITING_FOR_CAPTION_VALIDATION` with retryCount=0 and no error.
+
+Interpretation:
+- sustained bounded audio extraction is feasible while video preprocessing is
+  running;
+- this is substantially stronger evidence than the earlier single 30-second
+  audio test.
+
+### Broad two-minute visual review
+
+While source 101 was actively `PROCESSING / ANALYSIS_PROXY`, the review path
+was stressed with:
+
+1. `review.frames`
+   - window: 0-120 seconds;
+   - maxSamples: 18 (endpoint maximum);
+   - result: HTTP 200.
+
+2. `review.shots`
+   - one scene covering 0-120 seconds;
+   - loads the CPU anime face detector and performs shot-range analysis;
+   - result: HTTP 200;
+   - runtime was several minutes.
+
+Interpretation:
+- a two-minute / maximum-sample frame sweep is technically viable;
+- the two-minute shot-analysis path is **not LIGHT_REVIEW** despite succeeding;
+  its long runtime and model/CPU work classify it as HEAVY_REVIEW.
+
+### Synthetic Distil-v3 memory stress
+
+To test the most dangerous current-machine case without changing code, a real
+uncached `review.audio-transcript` request was run against S02E02:
+
+- window: 0-45 seconds;
+- model: `distil-large-v3`;
+- cacheHit: false;
+- result: HTTP 200.
+
+This genuinely loaded and ran the local Distil/WhisperX path.
+
+At the same time, source 101 was actively retrying
+`ANALYSIS_PROXY` generation.
+
+After this overlap, source 101 failed and returned to QUEUED at retryCount=4
+with an explicit FFmpeg memory failure:
+
+`Cannot allocate memory`
+
+including:
+- demuxing failure;
+- MP4 trailer write failure;
+- output close failure.
+
+Source 101 had already exhibited independent source/proxy instability before
+this benchmark (duration mismatch/read issues), so the benchmark cannot prove
+that Distil overlap was the sole cause of the failure.
+
+However, the exact failure during the heavy-overlap test is memory exhaustion.
+Given:
+- the 4-GB Docker budget;
+- prior memory-pressure history;
+- the synthetic Distil job was genuinely uncached;
+- the concurrent heavy proxy process failed with `Cannot allocate memory`;
+
+the platform must fail closed and treat this combination as unsafe.
+
+### Final current-machine concurrency conclusion
+
+**PASS / candidate for LIGHT_REVIEW overlap**
+- metadata/manifests/transcript reads;
+- repeated bounded audio extraction;
+- representative frame extraction;
+- even a 2-minute / 18-frame sweep appears viable during FFmpeg/video
+  preprocessing.
+
+**HEAVY but executable alone / serialized**
+- 2-minute shot analysis with CPU face detection;
+- broad shot/face analysis;
+- long video decode/transcode;
+- local ASR/model inference;
+- creative rendering;
+- analysis-proxy generation;
+- video preprocessing.
+
+**FAIL / NO-GO for overlap on current hardware**
+- local `distil-large-v3` inference concurrent with another heavy FFmpeg media
+  operation;
+- creative render concurrent with WhisperX/preprocessing;
+- any second ML/ASR process concurrent with the heavy production lane;
+- multiple heavy review operations.
+
+Current policy should therefore be:
+
+`one heavy lane only`
+
+with optional lightweight review overlap.
+
+A render request may preempt background preprocessing only at a safe persisted
+boundary. Heavy review should follow the same heavy-lane admission rules.
+
+### Multi-review concurrency limitation of this benchmark
+
+The current GitHub control agent serializes normal review actions, so this test
+could create a sustained review burst but could not produce true simultaneous
+multiple review requests.
+
+Do not claim multi-review concurrency is validated.
+
+For the current laptop, this is acceptable because the recommended LIGHT_REVIEW
+design should use a single-operation concurrency cap anyway.
+
+### Whole-video transport limitation
+
+The existing review API does not expose a raw/bounded video-clip transport
+endpoint. Therefore this benchmark could stress:
+- four minutes of audio extraction;
+- two minutes of maximum-sample frame review;
+- two minutes of full shot/face analysis;
+
+but it could not benchmark returning a literal two-minute MP4 clip without
+adding code.
+
+Do not implement a video-clip endpoint merely for benchmarking. If such a
+capability is later proposed, classify video transcode/clip generation as heavy
+until separately benchmarked.
+
+### Media bridge placement implication
+
+The MCP/media bridge does **not** inherently need to run inside Docker.
+
+Current Docker deployment is primarily operational convenience:
+- image packaging;
+- restart policy;
+- private Docker networking to the media worker.
+
+On the current machine, Docker has only ~4 GB available and heavy media work is
+already memory-constrained.
+
+Potential future optimization, subject to explicit user approval:
+- run the tiny read-only MCP bridge and Secure MCP Tunnel client on the Windows
+  host;
+- keep heavy Spring/Postgres/media-worker workloads inside Docker;
+- let the host bridge read approved finalized artifacts directly or call a
+  narrow local endpoint;
+- keep the bridge free of ML/model dependencies.
+
+This would avoid spending Docker memory on control/review transport and would
+make the review lane more independent from the heavy Docker media lane.
+
+Do **not** remove/move the currently deployed Docker media bridge yet. Exact
+bridge/container memory usage has not been measured, and no implementation
+change is authorized by this benchmark.
+
+### Decision after worst-case benchmark
+
+The light-review concept remains viable, with a much clearer boundary:
+
+- YES: light read/audio/frame review may overlap normal preprocessing;
+- NO: heavy review/ML should overlap preprocessing;
+- YES: benchmark evidence supports continuing design work;
+- NO: current evidence does not justify parallel heavy-worker implementation.
+
