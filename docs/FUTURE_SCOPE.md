@@ -393,20 +393,25 @@ See `docs/RENDERED_SHORT_ACCESS.md` and `docs/R2_COST_GUARD.md`.
 
 ## Private artifact/object storage bridge
 
-Status: DONE for finished rendered Shorts
+Status: DONE for rendered Shorts and the approved analysis-proxy exception
 
-Cloudflare R2 is implemented as a temporary private review bridge for completed
-Shorts only. It is not authoritative storage.
+Cloudflare R2 is implemented as a temporary private review bridge. It is not
+authoritative storage.
 
 Current constraints:
-- authoritative MP4 remains local;
-- raw anime episodes and analysis proxies remain local;
-- remote copies expire/clean up within the 72-hour cap;
+- every authoritative file remains local;
+- raw source anime episodes are not uploaded through this bridge;
+- rendered Shorts have a hard remote-retention ceiling of 72 hours;
+- by explicit user approval, whole persisted analysis proxies may be mirrored
+  temporarily for review with a default/max ceiling of 96 hours;
+- analysis-proxy remote copies may be deleted early and later rehydrated from
+  the authoritative local proxy without rerunning preprocessing;
 - storage and operation cost guards remain mandatory;
-- a LOCAL_ONLY Short can be explicitly rehydrated later.
+- a LOCAL_ONLY artifact may be explicitly rehydrated later from its verified
+  local copy.
 
-Do not expand R2 to copyrighted raw episode/proxy storage without explicit user
-approval.
+Do not expand R2 to raw source episodes or another copyrighted artifact class
+without explicit user approval.
 
 ## Automatic review bundle
 
