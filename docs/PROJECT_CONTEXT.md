@@ -1220,6 +1220,17 @@ The updater deliberately checks render-idle status only after candidate images
 and tests are ready, minimizing the time between the final render check and
 replacement. If PostgreSQL/render state cannot be read, deployment fails closed.
 
+### Caption validation uses preprocessing transcript plus direct audio — 2026-10-05
+
+The authoritative preprocessing transcript is the immutable baseline for word
+indexes and timings. Caption validation must not run a second full-episode
+`large-v3` (or other local ASR) pass. ChatGPT reviews every baseline word
+against English-dub audio from the persisted analysis proxy, falling back to
+original-episode audio only when proxy evidence is insufficient or ambiguous.
+Corrections are stored as the existing immutable overlay. A second complete
+word-by-word audio-backed pass over the entire episode is mandatory before the
+verification may become READY.
+
 ### Caption-validation direct-audio safety gate — 2026-10-05
 
 Caption validation now has a mandatory direct-audio evidence path. The
