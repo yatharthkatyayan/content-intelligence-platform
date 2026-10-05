@@ -1133,6 +1133,21 @@ Repository/runtime validation:
 - stale legacy caption-stage naming and old stage-order references have been
   removed from the canonical docs.
 
+Caption-validation v2 work in the current branch:
+- S02E02/source 87 is the first explicit word-by-word validation target;
+- its context contains 2,540 WhisperX words and analysis proxy
+  `anime-analysis-942952424ae41b06-7c80c32d4d.mp4`;
+- the timing map is partitioned into 45 ordered proxy-audio review windows;
+- `review.audio-transcript` now independently derives text from exact
+  analysis-proxy audio windows, defaulting to `large-v3`;
+- verification-v2 requires exact proxy artifact ID, review model,
+  `reviewPassCount >= 2`, and every WhisperX word index in order;
+- every word, including unchanged words, must be reviewed against proxy audio
+  and then rechecked in a second complete pass;
+- this v2 audio-review capability is repository-validated on the Spring side
+  and is awaiting media-worker validation/deployment before S02E02 can be
+  submitted READY.
+
 Post-deploy safety follow-up:
 - a later batch-queue race was identified: a new preprocess/batch request could
   restage a workflow that had already been claimed as PROCESSING;
