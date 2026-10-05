@@ -7,12 +7,20 @@ import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.services.s3.model.AbortMultipartUploadRequest;
+import software.amazon.awssdk.services.s3.model.CompleteMultipartUploadRequest;
+import software.amazon.awssdk.services.s3.model.CompletedMultipartUpload;
+import software.amazon.awssdk.services.s3.model.CompletedPart;
+import software.amazon.awssdk.services.s3.model.CreateMultipartUploadRequest;
+import software.amazon.awssdk.services.s3.model.CreateMultipartUploadResponse;
 import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
 import software.amazon.awssdk.services.s3.model.ListObjectsV2Request;
 import software.amazon.awssdk.services.s3.model.ListObjectsV2Response;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.S3Object;
 import software.amazon.awssdk.services.s3.model.StorageClass;
+import software.amazon.awssdk.services.s3.model.UploadPartRequest;
+import software.amazon.awssdk.services.s3.model.UploadPartResponse;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
 
@@ -25,6 +33,8 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.util.HexFormat;
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class R2RenderedShortStorage implements RenderedShortStorage {
@@ -65,11 +75,114 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
             Long sourceContentId,
             Path localFile
     ) {
-        return uploadFile(
+        return uploadMultipartFile(
                 "analysis-proxies/source-content-" + sourceContentId + "/",
                 localFile,
                 "video/mp4",
                 "analysis proxy source content #" + sourceContentId
+        );
+    }
+
+    private RenderedShortUploadResult uploadMultipartFile(
+            String objectPrefix,
+            Path localFile,
+            String contentType,
+            String operationLabel
+    ) {
+        requireConfigured();
+        String fileName = localFile.getFileName().toString();
+        String objectKey = objectPrefix + fileName;
+        final long incomingBytes;
+        try {
+            incomingBytes = Files.size(localFile);
+        } catch (IOException exception) {
+            throw new IllegalStateException("Unable to read analysis proxy size before R2 upload", exception);
+        }
+
+        long warningBytes = boundedWarningBytes(properties.r2WarningBytes());
+        long hardLimitBytes = boundedHardLimitBytes(properties.r2HardLimitBytes());
+        long projectedUsageBytes;
+        final long partSize = 8L * 1024L * 1024L;
+
+        try (S3Client client = s3Client()) {
+            BucketUsage usage = bucketUsage(client, properties.r2Bucket(), objectKey);
+            projectedUsageBytes = projectedUsageBytes(
+                    usage.totalBytes(), usage.existingObjectBytes(), incomingBytes);
+            if (projectedUsageBytes > hardLimitBytes) {
+                throw new R2StorageLimitExceededException(
+                        usage.totalBytes(), incomingBytes, projectedUsageBytes, hardLimitBytes);
+            }
+
+            operationBudgetService.reserve(
+                    R2OperationClass.CLASS_A,
+                    2L + Math.max(1L, (incomingBytes + partSize - 1L) / partSize),
+                    "Multipart " + operationLabel
+            );
+
+            CreateMultipartUploadResponse created = client.createMultipartUpload(
+                    CreateMultipartUploadRequest.builder()
+                            .bucket(properties.r2Bucket())
+                            .key(objectKey)
+                            .contentType(contentType)
+                            .contentDisposition("inline; filename=\"" + fileName + "\"")
+                            .build()
+            );
+            String uploadId = created.uploadId();
+            List<CompletedPart> completed = new ArrayList<>();
+            try {
+                long offset = 0L;
+                int partNumber = 1;
+                while (offset < incomingBytes) {
+                    long length = Math.min(partSize, incomingBytes - offset);
+                    UploadPartResponse uploaded = client.uploadPart(
+                            UploadPartRequest.builder()
+                                    .bucket(properties.r2Bucket())
+                                    .key(objectKey)
+                                    .uploadId(uploadId)
+                                    .partNumber(partNumber)
+                                    .contentLength(length)
+                                    .build(),
+                            RequestBody.fromFile(localFile, offset, length)
+                    );
+                    completed.add(CompletedPart.builder()
+                            .partNumber(partNumber)
+                            .eTag(uploaded.eTag())
+                            .build());
+                    offset += length;
+                    partNumber++;
+                }
+                client.completeMultipartUpload(
+                        CompleteMultipartUploadRequest.builder()
+                                .bucket(properties.r2Bucket())
+                                .key(objectKey)
+                                .uploadId(uploadId)
+                                .multipartUpload(CompletedMultipartUpload.builder()
+                                        .parts(completed)
+                                        .build())
+                                .build()
+                );
+            } catch (RuntimeException exception) {
+                try {
+                    client.abortMultipartUpload(
+                            AbortMultipartUploadRequest.builder()
+                                    .bucket(properties.r2Bucket())
+                                    .key(objectKey)
+                                    .uploadId(uploadId)
+                                    .build());
+                } catch (RuntimeException ignored) {
+                    // Preserve the original transfer failure.
+                }
+                throw exception;
+            }
+        }
+
+        return new RenderedShortUploadResult(
+                objectKey,
+                properties.r2Bucket(),
+                incomingBytes,
+                sha256(localFile),
+                projectedUsageBytes,
+                projectedUsageBytes >= warningBytes
         );
     }
 
