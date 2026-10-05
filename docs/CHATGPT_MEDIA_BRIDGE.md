@@ -332,3 +332,61 @@ Stress evidence also establishes that:
 
 See `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
 
+
+
+## Current Docker media-bridge container — exact role
+
+The running `content-platform-media-bridge` container on host-loopback port
+`8092` is an MCP adapter, not a second media worker.
+
+Current responsibilities:
+- expose the Content Platform MCP server on `127.0.0.1:8092`;
+- accept narrow read-only MCP tools such as analysis-proxy audio, review frames
+  and review metadata;
+- call the existing media-worker HTTP review endpoints over the private Docker
+  network;
+- decode the worker's JSON/base64 payloads;
+- return actual MCP `AudioContent`, `ImageContent` and text to ChatGPT.
+
+It does **not** currently:
+- run WhisperX itself;
+- render Shorts;
+- create proxies;
+- own FFmpeg media extraction;
+- access arbitrary Internet URLs;
+- replace the main media worker.
+
+The optional `media-bridge-tunnel` sidecar points to
+`http://media-bridge:8092/mcp`.
+
+Therefore:
+- the core Content Platform can preprocess/render without the 8092 bridge;
+- ChatGPT's current planned Secure-MCP media access needs an MCP bridge somewhere;
+- if the tunnel is not configured, the 8092 service is only locally available
+  and has no ChatGPT consumer;
+- future implementation may keep it in Docker, move the tiny adapter to the
+  Windows host, or disable/start it on demand;
+- do not remove or move it until the final bridge deployment choice is approved.
+
+## Scheduling decision update — preprocessing yields to review
+
+The earlier concurrent light-review proposal is superseded.
+
+On the current laptop, all user-driven media review should be treated as
+interactive priority work. Background preprocessing runs only during idle time
+and yields at the next safe persisted boundary before review/render media work
+starts.
+
+This means the MCP bridge may remain lightweight, but requests flowing through
+it are allowed to trigger exclusive media-lane ownership.
+
+Examples:
+- caption-validation audio fetch -> pause/yield background preprocessing;
+- broad frame/video review -> pause/yield preprocessing;
+- shot analysis -> pause/yield preprocessing;
+- rendered-Short inspection -> pause/yield preprocessing.
+
+Simple MCP metadata/status reads do not need to acquire the heavy media lane.
+
+See `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md` for the scheduler design.
+
