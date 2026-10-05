@@ -580,6 +580,10 @@ public class AnimeEpisodeWorkflowService {
             workflow.setStatus(AnimeEpisodeWorkflowStatus.READY);
             workflow.setCompletedAt(null);
             workflowRepository.save(workflow);
+            notifySafely(() -> notificationService.preprocessingReady(
+                    workflow.getId(),
+                    workflow.getSourceContent().getId()
+            ));
             return;
         }
 
