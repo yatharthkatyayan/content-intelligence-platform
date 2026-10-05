@@ -513,3 +513,32 @@ Until a controlled benchmark proves otherwise:
 The documented review-service separation is potential architecture only. Do not
 write implementation code until the user explicitly asks.
 
+
+
+### Current-laptop benchmark-enforced concurrency boundary
+
+The 2026-10-05 worst-case benchmark is authoritative for the current machine.
+
+Observed:
+- four minutes of sustained bounded review-audio extraction succeeded;
+- 2-minute / max-sample frame review succeeded;
+- 2-minute shot/face analysis succeeded but was slow/heavy;
+- uncached distil-large-v3 inference succeeded;
+- concurrent heavy proxy generation then hit explicit `Cannot allocate memory`.
+
+Because source 101 also has independent media/proxy defects, do not assert strict
+causality. Nevertheless fail closed on memory safety.
+
+Until hardware changes and a new benchmark proves otherwise:
+- only one heavy media/ML operation at a time;
+- never overlap local WhisperX/Distil with proxy generation, creative render or
+  another heavy FFmpeg operation;
+- broad shot/face analysis is HEAVY_REVIEW;
+- LIGHT_REVIEW may consist of metadata/transcript reads, bounded audio
+  extraction and representative frame extraction;
+- current-machine review concurrency target is 1;
+- do not enable multiple parallel review workers.
+
+The media bridge may eventually run on the host instead of Docker to preserve
+Docker RAM, but do not move/remove it without explicit user approval.
+
