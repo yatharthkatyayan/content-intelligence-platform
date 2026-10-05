@@ -190,6 +190,90 @@ public class AnimeDubTranscriptCacheService {
         synchronized (lock) {
             String relativePath = relativePath(sourceContent.getUrl());
             LocalAnimeMediaClient.Inspection inspection = mediaClient.inspect(relativePath);
+            LocalAnimeMediaClient.DubTranscriptCacheKey cacheKey =
+                    mediaClient.dubTranscriptCacheKey(relativePath);
+
+            if (!inspection.sourceFingerprint().equals(cacheKey.sourceFingerprint())
+                    || !inspection.transcriptionConfigFingerprint().equals(
+                    cacheKey.transcriptionConfigFingerprint()
+            )) {
+                throw new IllegalStateException(
+                        "Anime dub transcription identity changed between inspection and preprocessing"
+                );
+            }
+
+            if (cacheKey.fullEpisodePreferred()) {
+                AnimeDubTranscriptSnapshot cachedFullEpisode =
+                        persistenceService
+                                .findFullEpisode(
+                                        sourceContentId,
+                                        inspection.sourceFingerprint(),
+                                        inspection.transcriptionConfigFingerprint()
+                                )
+                                .orElse(null);
+
+                if (cachedFullEpisode != null) {
+                    log.info(
+                            "[ANIME-DUB-TRANSCRIPT] Full-episode cache hit. sourceContentId={}, provider={}, words={}, model={}",
+                            sourceContentId,
+                            cacheKey.provider(),
+                            cachedFullEpisode.words().size(),
+                            cachedFullEpisode.modelName()
+                    );
+
+                    return new PreprocessResult(
+                            inspection.durationSeconds(),
+                            inspection.durationSeconds(),
+                            0.0,
+                            1,
+                            cachedFullEpisode
+                    );
+                }
+
+                log.info(
+                        "[ANIME-DUB-TRANSCRIPT] Starting one-request full-episode preprocessing. sourceContentId={}, durationSeconds={}, provider={}, modelConfig={}",
+                        sourceContentId,
+                        inspection.durationSeconds(),
+                        cacheKey.provider(),
+                        inspection.transcriptionConfigFingerprint()
+                );
+
+                LocalAnimeMediaClient.DubTranscript fullEpisode =
+                        mediaClient.dubTranscriptFullEpisode(
+                                relativePath,
+                                null,
+                                "en"
+                        );
+
+                validateFullEpisodeWorkerResponse(
+                        sourceContent,
+                        inspection,
+                        fullEpisode
+                );
+
+                AnimeDubTranscriptSnapshot persistedFullEpisode =
+                        persistenceService.saveFullEpisode(
+                                sourceContentId,
+                                fullEpisode
+                        );
+
+                log.info(
+                        "[ANIME-DUB-TRANSCRIPT] One-request full-episode preprocessing complete. sourceContentId={}, provider={}, words={}, model={}",
+                        sourceContentId,
+                        cacheKey.provider(),
+                        persistedFullEpisode.words().size(),
+                        persistedFullEpisode.modelName()
+                );
+
+                return new PreprocessResult(
+                        inspection.durationSeconds(),
+                        inspection.durationSeconds(),
+                        0.0,
+                        1,
+                        persistedFullEpisode
+                );
+            }
+
             List<TimeWindow> windows = preprocessWindows(
                     inspection.durationSeconds(),
                     chunkSeconds,
@@ -197,12 +281,13 @@ public class AnimeDubTranscriptCacheService {
             );
 
             log.info(
-                    "[ANIME-DUB-TRANSCRIPT] Starting full-episode preprocessing. sourceContentId={}, durationSeconds={}, chunks={}, chunkSeconds={}, overlapSeconds={}, modelConfig={}",
+                    "[ANIME-DUB-TRANSCRIPT] Starting chunked full-episode preprocessing. sourceContentId={}, durationSeconds={}, chunks={}, chunkSeconds={}, overlapSeconds={}, provider={}, modelConfig={}",
                     sourceContentId,
                     inspection.durationSeconds(),
                     windows.size(),
                     chunkSeconds,
                     overlapSeconds,
+                    cacheKey.provider(),
                     inspection.transcriptionConfigFingerprint()
             );
 
@@ -229,7 +314,8 @@ public class AnimeDubTranscriptCacheService {
             AnimeDubTranscriptSnapshot complete = persistenceService
                     .findFullEpisode(
                             sourceContentId,
-                            inspection.sourceFingerprint()
+                            inspection.sourceFingerprint(),
+                            inspection.transcriptionConfigFingerprint()
                     )
                     .or(() -> persistenceService.findCovering(
                             sourceContentId,
@@ -424,6 +510,39 @@ public class AnimeDubTranscriptCacheService {
         );
 
         return persisted;
+    }
+
+    private void validateFullEpisodeWorkerResponse(
+            SourceContent sourceContent,
+            LocalAnimeMediaClient.Inspection inspection,
+            LocalAnimeMediaClient.DubTranscript transcript
+    ) {
+        if (!inspection.sourceFingerprint().equals(transcript.sourceFingerprint())) {
+            throw new IllegalStateException(
+                    "Anime source changed while full-episode transcription was running; retry transcription"
+            );
+        }
+
+        if (!inspection.transcriptionConfigFingerprint()
+                .equals(transcript.transcriptionConfigFingerprint())) {
+            throw new IllegalStateException(
+                    "Transcription configuration changed while full-episode transcription was running; retry transcription"
+            );
+        }
+
+        if (transcript.windowStartTimeSeconds() != null
+                || transcript.windowEndTimeSeconds() != null) {
+            throw new IllegalStateException(
+                    "Full-episode transcription response unexpectedly contained window bounds"
+            );
+        }
+
+        if (transcript.words() == null || transcript.words().isEmpty()) {
+            throw new IllegalStateException(
+                    "Full-episode transcription returned no aligned words for source content "
+                            + sourceContent.getId()
+            );
+        }
     }
 
     private void validateWorkerResponse(
