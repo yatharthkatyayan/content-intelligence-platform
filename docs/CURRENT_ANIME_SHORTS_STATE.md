@@ -340,15 +340,15 @@ feedback baseline and keep updating the hypothesis as more Shorts publish.
 
 Before an episode becomes production-ready, use:
 
-`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
-EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+`ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
+CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
 Caption correction is ChatGPT-owned and uses the reusable whole-episode
 WhisperX verification artifact. Video preprocessing must finish before the
 workflow waits for caption correction.
 
 Phone notifications should remain sparse: episode QUEUED, first STARTED,
-CAPTION_CORRECTION waiting, terminal COMPLETED/READY, or terminal FAILED.
+CAPTION_VALIDATION waiting, terminal COMPLETED/READY, or terminal FAILED.
 Transcript windows and other internal/read-only media calls remain silent.
 
 ## Full-episode dubbed transcript correctness baseline — 2026-10-05
