@@ -86,13 +86,28 @@ public class AnimeDubTranscriptController {
                 ? new AnimeDubTranscriptPreprocessRequest(null, null)
                 : request;
 
+        long startedAtNanos = System.nanoTime();
+
         AnimeDubTranscriptCacheService.PreprocessResult result = cacheService.preprocessEpisode(
                 sourceContent,
                 resolved.resolvedChunkSeconds(),
                 resolved.resolvedOverlapSeconds()
         );
 
+        double elapsedSeconds =
+                (System.nanoTime() - startedAtNanos)
+                        / 1_000_000_000.0;
+
         AnimeDubTranscriptSnapshot transcript = result.transcript();
+
+        double coverageStartTimeSeconds =
+                transcript.windowStartTimeSeconds() == null
+                        ? 0.0
+                        : transcript.windowStartTimeSeconds();
+        double coverageEndTimeSeconds =
+                transcript.windowEndTimeSeconds() == null
+                        ? result.episodeDurationSeconds()
+                        : transcript.windowEndTimeSeconds();
 
         return new AnimeDubTranscriptPreprocessResponse(
                 transcript.sourceContentId(),
@@ -103,12 +118,13 @@ public class AnimeDubTranscriptController {
                 result.chunkSeconds(),
                 result.overlapSeconds(),
                 result.totalChunks(),
-                transcript.windowStartTimeSeconds(),
-                transcript.windowEndTimeSeconds(),
+                coverageStartTimeSeconds,
+                coverageEndTimeSeconds,
                 transcript.words().size(),
                 transcript.language(),
                 transcript.engine(),
-                transcript.modelName()
+                transcript.modelName(),
+                Math.round(elapsedSeconds * 1000.0) / 1000.0
         );
     }
 
