@@ -19,7 +19,19 @@ video preprocessing is incomplete; scheduler ordering alone is not a sufficient
 safety boundary.
 
 Every word-by-word validation pass must use the English-dub audio from the
-persisted analysis proxy as direct evidence. Use `review.audio` for bounded
+persisted analysis proxy as direct evidence. The persisted transcript's own
+`model` field is authoritative evidence of which ASR model produced that
+preprocessing artifact; do not infer it from today's container defaults.
+
+An additional full-episode `large-v3` ASR pass is required only when it adds
+independent model evidence (for example, the persisted preprocessing transcript
+was produced by `distil-large-v3`). If the persisted authoritative transcript
+was already produced by `large-v3`, do not rerun the same full-episode model
+solely for caption validation. Reuse that transcript and perform both complete
+word-by-word passes against direct proxy audio. Focused ASR rechecks remain
+available for genuinely ambiguous <=45-second windows.
+
+ Use `review.audio` for bounded
 <=45-second listening windows. `review.audio-transcript-full` and focused
 `review.audio-transcript` remain useful independent ASR evidence, but comparing
 one transcript to another is not a substitute for direct audio review.
