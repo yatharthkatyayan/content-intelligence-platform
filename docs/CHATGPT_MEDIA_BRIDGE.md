@@ -106,3 +106,123 @@ The Content Platform can:
 The missing capability is the final ChatGPT-facing binary media transport.
 
 Until the first real AudioContent/media round trip is validated, do not claim that ChatGPT can autonomously inspect R2-only video/audio.
+
+
+## Selected architecture — 2026-10-05
+
+Primary architecture:
+
+`local media-worker -> local read-only media-bridge MCP -> OpenAI Secure MCP Tunnel -> ChatGPT`
+
+This is preferred over a public cloud media service.
+
+Why:
+- the media worker already owns the approved artifact roots, FFmpeg extraction, timestamps and fingerprints;
+- no duplicated FFmpeg/transcoding implementation is required;
+- no inbound laptop/firewall port is required;
+- the MCP server stays private;
+- the tunnel connection is initiated outbound to OpenAI;
+- the bridge can return MCP `AudioContent` / `ImageContent` directly;
+- no additional always-on VM is required;
+- R2 remains available for phone/browser access and remote artifact lifecycle, but ChatGPT does not need to download a whole 140 MB proxy from R2 just to review a 30-45 second audio window.
+
+### Local implementation
+
+Deployed local bridge baseline:
+- deployment SHA: `6d45f0edc0510a25d7e05e66bac5787a93f71d78`;
+- service: `content-platform-media-bridge`;
+- host binding: `127.0.0.1:8092`;
+- private Docker target: `http://media-bridge:8092/mcp`;
+- existing Spring focused suite remained green: 87 tests, 0 failures/errors;
+- media-worker tests passed;
+- media-bridge image built and its unit tests passed.
+
+Current MCP tools:
+- `get_analysis_proxy_audio(artifact_id,start_seconds,end_seconds)`
+  - calls the existing safe media-worker audio endpoint;
+  - <=45 seconds;
+  - no Whisper/ASR;
+  - returns actual MCP `AudioContent` with `audio/mpeg`;
+- `get_review_frames(...)`
+  - supports approved ANALYSIS_PROXY / GENERATED_VIDEO artifacts;
+  - returns actual MCP `ImageContent`;
+- `get_review_metadata(...)`.
+
+### Autonomous tunnel sidecar
+
+Repository code now also includes an optional Compose service:
+- service: `media-bridge-tunnel`;
+- official image pinned to `ghcr.io/openai/tunnel-client:v0.0.15`;
+- restart policy: `unless-stopped`;
+- MCP target: `http://media-bridge:8092/mcp`;
+- local operator UI/health: `127.0.0.1:8093` only;
+- Compose profile: `media-bridge-tunnel`.
+
+The updater automatically starts this sidecar when both local, non-repository
+configuration values are present:
+
+```text
+CONTENT_PLATFORM_MCP_TUNNEL_ID=...
+CONTENT_PLATFORM_MCP_TUNNEL_API_KEY=...
+```
+
+Never commit these values. Never paste the runtime API key into chat.
+
+The sidecar/updater automation was added after deployment SHA
+`6d45f0edc051...`; it requires one later normal platform deployment before it
+becomes the active runtime configuration.
+
+## One-time account-side setup still required
+
+A human account owner must:
+1. create/manage a Secure MCP Tunnel in OpenAI Platform tunnel settings;
+2. ensure the tunnel is associated with the ChatGPT workspace/personal account
+   that will use it;
+3. create a runtime API key with the required tunnel permission;
+4. store the tunnel ID/API key only in the local Content Platform `.env`;
+5. connect a ChatGPT developer-mode app using **Tunnel** and select that tunnel.
+
+After those values are local, normal Content Platform deployment automatically
+starts the tunnel sidecar. No terminal process should need to stay open solely
+for the media bridge.
+
+## Free / near-free analysis
+
+### Preferred: OpenAI Secure MCP Tunnel
+
+The tunnel removes the need to rent a public server and does not expose the
+local MCP server publicly. Treat actual OpenAI account entitlement/usage pricing
+as account-specific; do not claim a separate tunnel fee is zero without current
+billing evidence. Architecturally it eliminates a separate hosting bill.
+
+### Cloudflare Worker + R2 fallback
+
+Cloudflare remains the best cloud-only fallback because the project already uses
+R2 and R2 Standard includes a monthly free tier with free Internet egress.
+
+Do not run FFmpeg in a Workers Free request. The current Workers Free CPU limit
+is too small for media transformation. A Worker may be used only as a narrow
+authenticated relay for already-produced bytes/R2 objects.
+
+### Cloudflare Tunnel fallback
+
+If Secure MCP Tunnel is unavailable for the user's OpenAI account/workspace,
+Cloudflare Tunnel can provide outbound-only reachability to the same local MCP
+bridge. This adds MCP authentication/public-endpoint design work, so it is the
+fallback rather than the primary path.
+
+## Validation gate
+
+The bridge is not considered end-to-end DONE until ChatGPT itself calls
+`get_analysis_proxy_audio` through the connected tunnel and receives a real
+audio content block from S02E02.
+
+First test:
+- sourceContentId: 87;
+- proxy artifact:
+  `anime-analysis-942952424ae41b06-7c80c32d4d.mp4`;
+- use the authoritative verification-context range for Caption Validation Pass 1
+  Phase 1;
+- confirm the model can consume the audio;
+- only then classify/persist words as audio-verified.
+
