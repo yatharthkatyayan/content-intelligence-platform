@@ -214,6 +214,22 @@ Required permission model:
   **Tunnels Read + Use**.
 
 Recommended setup:
+
+**Do not use the global API-key `Read Only` preset for `tunnel-client`.**
+That preset grants read permissions across API endpoints, while the Secure MCP
+Tunnel client performs both polling and response posting on
+`/v1/tunnel/*`. OpenAI documents the organization-level runtime requirement as
+**Tunnels Read + Use**. These are separate permission layers: "Read Only" on the
+API key is not equivalent to "Tunnels Read + Use" on the organization role.
+
+Prefer a **Restricted** project API key. If the key editor exposes tunnel
+endpoint permissions, allow only the tunnel operations needed by
+`tunnel-client` and set unrelated API endpoints to None. If the current key
+editor does not expose tunnel-specific endpoint controls, do not assume the
+Read Only preset is sufficient; use a dedicated short-lived key for the tunnel
+client and keep the identity's organization RBAC limited to **Tunnels Read +
+Use**. Re-check the current OpenAI key UI/docs before broadening the key.
+
 1. in OpenAI Platform, select the same Platform organization that is associated
    with the target ChatGPT workspace/account;
 2. ensure the user/role used for the runtime credential has **Tunnels Read +
