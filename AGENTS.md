@@ -470,3 +470,8 @@ Caption validation must not run Whisper `large-v3` (or another full/focused ASR 
 For each bounded validation window, extract the selected English-dub audio from the exact persisted analysis proxy and deliver that actual audio clip to ChatGPT as model-consumable audio. ChatGPT independently determines the spoken wording from the audio and compares it word-by-word with the baseline. This ChatGPT audio understanding is the verification evidence; it is not a request to rerun local Whisper. Use original-episode audio only as a bounded fallback when proxy audio is insufficient or genuinely ambiguous.
 
 Do not treat `review.audio-transcript`, `review.audio-transcript-full`, or any second ASR transcript as a substitute for direct ChatGPT audio review. Preserve existing review endpoints/contracts for compatibility; add any model-consumable audio delivery capability additively and regression-test existing endpoints.
+
+
+### Analysis-proxy R2 retention exception
+
+By explicit user decision, whole persisted analysis proxies may be mirrored temporarily to private guarded R2 for ChatGPT review. Local proxy remains authoritative. Analysis-proxy remote TTL defaults to and is hard-capped at 96 hours (4 days), and an explicit delete operation may remove it earlier. This supersedes the generic 72-hour wording for analysis proxies only; rendered Shorts remain capped at 72 hours. Rehydrate expired/deleted proxy access from the existing local proxy and never rerun preprocessing solely to restore remote access.
