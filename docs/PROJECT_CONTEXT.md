@@ -36,6 +36,20 @@ claim ChatGPT audio verification is operational until ChatGPT itself receives
 and consumes a real AudioContent result from this deployed bridge.
 
 
+### MCP audio transport interpretation — 2026-10-06
+
+The Content Platform MCP bridge returns both a text descriptor and real
+`AudioContent(audio/mpeg)`. In the live ChatGPT connector test only the text
+descriptor reached the model. There was no returned speech transcript, so do not
+describe this as the connector transcribing the MCP audio; treat it as the
+connector/runtime not exposing that MCP audio content type to the model.
+
+Native ChatGPT audio/voice uploads are a separate ingestion path. Depending on
+the ChatGPT surface, OpenAI may transcribe native audio before the assistant
+responds. Such a transcript can answer what was spoken, but transcript-only
+delivery is not equivalent to independent raw-audio listening for WhisperX
+caption verification.
+
 ### Caption verification fallback decision — 2026-10-06
 
 The user does not want phone/Telegram notifications for
