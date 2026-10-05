@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -104,6 +105,21 @@ class ReviewFramesResponse(BaseModel):
     startTimeSeconds: float
     endTimeSeconds: float
     samples: list[ReviewFrameSample]
+
+
+class ReviewAudioClipRequest(ReviewArtifactRef):
+    startTimeSeconds: float = Field(ge=0)
+    endTimeSeconds: float = Field(gt=0)
+
+
+class ReviewAudioClipResponse(BaseModel):
+    artifactType: ArtifactType
+    artifactId: str
+    artifactFingerprint: str
+    startTimeSeconds: float
+    endTimeSeconds: float
+    mimeType: str
+    base64Data: str
 
 
 class ReviewAudioTranscriptRequest(ReviewArtifactRef):
@@ -621,6 +637,128 @@ def review_artifact_frames(
             exception,
         )
         raise
+
+
+@router.post(
+    "/api/v1/media/review/audio",
+    response_model=ReviewAudioClipResponse,
+)
+def review_artifact_audio(
+    request: ReviewAudioClipRequest,
+):
+    task_type = "REVIEW_ARTIFACT_AUDIO"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        artifactType=request.artifactType,
+        artifactId=request.artifactId,
+        startTimeSeconds=request.startTimeSeconds,
+        endTimeSeconds=request.endTimeSeconds,
+    )
+
+    work_dir: Path | None = None
+    try:
+        if request.artifactType != "ANALYSIS_PROXY":
+            raise HTTPException(
+                status_code=400,
+                detail="Audio review requires ANALYSIS_PROXY",
+            )
+
+        path = resolve_review_artifact(
+            request.artifactType,
+            request.artifactId,
+        )
+        metadata = _metadata_for(
+            request.artifactType,
+            request.artifactId,
+            path,
+        )
+        if not metadata.audioPresent:
+            raise HTTPException(
+                status_code=422,
+                detail="Analysis proxy contains no audio stream",
+            )
+
+        start = round(float(request.startTimeSeconds), 3)
+        end = round(float(request.endTimeSeconds), 3)
+        _validate_range(start, end, metadata.durationSeconds)
+        duration = round(end - start, 3)
+        if duration > 45.0:
+            raise HTTPException(
+                status_code=400,
+                detail="Audio review window must be <= 45 seconds",
+            )
+
+        work_dir = Path(
+            tempfile.mkdtemp(
+                prefix=f"review-audio-clip-{uuid.uuid4().hex[:12]}-",
+            )
+        )
+        audio_path = work_dir / "proxy-audio.mp3"
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-ss",
+                f"{start:.3f}",
+                "-i",
+                str(path),
+                "-t",
+                f"{duration:.3f}",
+                "-map",
+                "0:a:0",
+                "-vn",
+                "-ac",
+                "1",
+                "-ar",
+                "16000",
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "64k",
+                str(audio_path),
+            ],
+            "EXTRACT ANALYSIS PROXY AUDIO FOR DIRECT CAPTION REVIEW",
+        )
+        if not audio_path.is_file() or audio_path.stat().st_size == 0:
+            raise HTTPException(
+                status_code=500,
+                detail="Audio review clip was not created",
+            )
+
+        response = ReviewAudioClipResponse(
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            artifactFingerprint=metadata.artifactFingerprint,
+            startTimeSeconds=start,
+            endTimeSeconds=end,
+            mimeType="audio/mpeg",
+            base64Data=base64.b64encode(audio_path.read_bytes()).decode("ascii"),
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            artifactFingerprint=metadata.artifactFingerprint,
+            startTimeSeconds=start,
+            endTimeSeconds=end,
+            sizeBytes=audio_path.stat().st_size,
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
+    finally:
+        if work_dir is not None:
+            shutil.rmtree(work_dir, ignore_errors=True)
 
 
 @router.post(
