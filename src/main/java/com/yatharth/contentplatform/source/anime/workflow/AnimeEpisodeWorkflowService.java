@@ -310,10 +310,11 @@ public class AnimeEpisodeWorkflowService {
             return;
         }
 
-        if (workflow.getAudioCompletedAt() == null
+        if (workflow.getAnalysisProxyCompletedAt() == null
+                || workflow.getAudioCompletedAt() == null
                 || workflow.getVideoCompletedAt() == null) {
             throw new IllegalStateException(
-                    "Caption validation cannot complete before audio and video preprocessing"
+                    "Caption validation cannot complete before analysis proxy, audio, and video preprocessing"
             );
         }
 
@@ -386,11 +387,12 @@ public class AnimeEpisodeWorkflowService {
                     "Episode workflow is not waiting for external intelligence"
             );
         }
-        if (workflow.getAudioCompletedAt() == null
+        if (workflow.getAnalysisProxyCompletedAt() == null
+                || workflow.getAudioCompletedAt() == null
                 || workflow.getTranscriptVerifiedAt() == null
                 || workflow.getVideoCompletedAt() == null) {
             throw new IllegalStateException(
-                    "External Episode Intelligence requires completed audio, caption validation, and video preprocessing"
+                    "External Episode Intelligence requires completed analysis proxy, audio, caption validation, and video preprocessing"
             );
         }
 
@@ -496,7 +498,7 @@ public class AnimeEpisodeWorkflowService {
         switch (completedStage) {
             case ANALYSIS_PROXY -> workflow.setAnalysisProxyCompletedAt(now);
             case AUDIO_PREPROCESSING -> workflow.setAudioCompletedAt(now);
-            case CAPTION_CORRECTION -> workflow.setTranscriptVerifiedAt(now);
+            case CAPTION_VALIDATION -> workflow.setTranscriptVerifiedAt(now);
             case VIDEO_PREPROCESSING -> workflow.setVideoCompletedAt(now);
             case EPISODE_INTELLIGENCE -> workflow.setIntelligenceCompletedAt(now);
             case MOMENT_HOOK_PLANNING -> workflow.setPlanningCompletedAt(now);
