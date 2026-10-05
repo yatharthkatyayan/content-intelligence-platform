@@ -329,6 +329,24 @@ WhisperX text, then compare against the baseline. If the model cannot reliably
 access/understand the audio track, fall back to the approved contextual
 verification workflow rather than spending more engineering time on transport.
 
+## Current ChatGPT audio capability boundary — 2026-10-06
+
+For this active text/file-upload surface, the assistant cannot directly hear an
+arbitrary uploaded audio track or the embedded audio track of an uploaded MP4.
+Those attachments arrive as files/artifacts, and the active model interface does
+not expose their waveform/audio stream as direct model input.
+
+This does **not** mean ChatGPT as a product has no audio capability. Voice,
+Dictation and Record are separate native product paths. OpenAI documents that
+Standard Voice and Dictation transcribe audio before generating/responding, while
+Live Voice uses a dedicated live audio model. Therefore "ChatGPT can work with
+audio" and "this text/file-upload chat can independently listen to an attached
+audio file" are different claims.
+
+For Content Platform caption verification, do not treat a normal MP3/WAV/MP4
+attachment in this current surface as direct-listening evidence unless the
+runtime explicitly exposes that audio to the model.
+
 ## MCP AudioContent versus ChatGPT audio-input clarification — 2026-10-06
 
 The failed direct-listening test does **not** show that the connector transcribed
