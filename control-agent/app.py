@@ -3651,6 +3651,31 @@ def command_to_call(
             },
         )
 
+    if action == "review.audio-transcript-full":
+        artifact_type = required_review_artifact_type(args)
+        artifact_id = required_text(args, "artifactId")
+        if artifact_type != "ANALYSIS_PROXY":
+            raise ValueError(
+                "review.audio-transcript-full requires artifactType=ANALYSIS_PROXY"
+            )
+        verification_model = str(
+            args.get("verificationModel") or "large-v3"
+        ).strip()
+        language = str(args.get("language") or "en").strip()
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/review/audio-transcript-full"
+            ),
+            {
+                "artifactType": artifact_type,
+                "artifactId": artifact_id,
+                "language": language,
+                "verificationModel": verification_model,
+            },
+        )
+
     if action == "review.audio-transcript":
         artifact_type = required_review_artifact_type(args)
         artifact_id = required_text(args, "artifactId")
