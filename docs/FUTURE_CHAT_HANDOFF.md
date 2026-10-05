@@ -145,6 +145,18 @@ idle capacity, while an explicit Short render should preempt/yield background
 preprocessing at a safe checkpoint and allow it to resume from persisted state
 after rendering.
 
+Current safety follow-up:
+- S02E01/source 86 is confirmed PROCESSING / ANALYSIS_PROXY, proving the
+  background queue is actively advancing;
+- after the 22-episode batch, a race was identified where a new preprocess
+  request could rewrite a workflow that was already PROCESSING;
+- the branch now returns already-PROCESSING workflows unchanged from
+  preprocess/batch requests;
+- CI is green for this guard;
+- the guard is not yet live in the local stack because source 86's current
+  proxy operation should reach a safe boundary before redeployment;
+- until then, do not issue another bulk preprocess batch.
+
 ## Current local anime source discovery
 
 The local anime library is provided to Docker through:
