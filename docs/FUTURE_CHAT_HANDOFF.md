@@ -125,36 +125,25 @@ Verified sourceContentId map:
 - E22 has no valid ingested source because the local Matroska file fails EBML
   parsing at byte 0.
 
-Current active work:
-- E12/source 100 analysis proxy is complete
-  (`anime-analysis-7266cad2cde3a6ee-7c80c32d4d.mp4`) and workflow 10 is
-  PROCESSING / AUDIO_PREPROCESSING on the currently deployed pre-proxy-stage
-  stack;
-- E13/source 101 full-source inspection succeeded; the first proxy attempt
-  failed with HTTP 500 and a second proxy attempt is currently in progress;
-- E14/source 102 analysis proxy completed successfully and workflow 11 is
-  QUEUED / AUDIO_PREPROCESSING;
-- the new persisted proxy-first workflow is implemented in the branch but not
-  deployed yet because active useful preprocessing/proxy work is being allowed
-  to reach a safe boundary first.
+Current runtime:
+- proxy-first deployment is live at
+  `906628de334938b1fa1eda9a588f38f791755565`;
+- issue #568 batch-queued all 22 valid Season 2 sources;
+- every valid Season 2 workflow returned `QUEUED / ANALYSIS_PROXY`;
+- E12/source 100 and E14/source 102 retain completed audio + video state and
+  must resume at CAPTION_VALIDATION after proxy backfill;
+- E17/source 93 retains completed audio and resumes after proxy backfill;
+- E13/source 101 is now handled by normal persistent retry rather than a manual
+  one-off proxy retry;
+- E22 remains blocked pending a clean local redownload.
 
-The user approved queueing valid Season 2 episodes for local background
-preprocessing. Reuse idempotent ingest/workflow records rather than creating
-duplicates.
+Do not create duplicate source/workflow records. Reuse the verified IDs and the
+idempotent batch preprocessing action.
 
-Future scheduler requirement: background episode preprocessing should consume
-idle capacity, but an explicit Short render must preempt/yield background
-preprocessing at a safe checkpoint. After the render finishes, preprocessing
-resumes from persisted state. Do not restart completed expensive stages and do
-not classify a priority yield as failure.
-
-
-Proxy-first repository validation is green:
-- notification/workflow run `37252768290` passed 56 tests with zero
-  failures/errors;
-- GPU/media-worker run `37252594323` succeeded;
-- deploy only after currently active local work reaches a safe boundary.
-
+Future scheduler requirement remains: background episode preprocessing consumes
+idle capacity, while an explicit Short render should preempt/yield background
+preprocessing at a safe checkpoint and allow it to resume from persisted state
+after rendering.
 
 ## Current local anime source discovery
 
@@ -305,48 +294,28 @@ Current new mapping:
 
 ## Current deployment/preprocessing handoff — 2026-10-05
 
-The historical full-resolution S03E09 GPU upload incident is no longer active.
+The historical full-resolution S03E09 GPU upload incident is closed. The old
+paid RTX 3060 is stopped and must not be treated as active work.
 
-Verified state:
-- issue #468 ended as `UNCERTAIN_PREVIOUS_ATTEMPT`; never replay it blindly;
-- issue #472 confirmed GPU
-  `b39e441f-b68a-4aef-b8f3-7bcaf9485847` is STOPPED;
-- issue #473's stop request returned HTTP 204;
-- issue #475 showed the newer branch deployment was still pending;
-- issue #476 left source 93/workflow 8 in stale pre-recovery
-  `PROCESSING / AUDIO_PREPROCESSING`;
-- issue #477 left source 94/workflow 9 in stale pre-recovery
-  `PROCESSING / AUDIO_PREPROCESSING`;
-- issue #479 checked the manual updater heartbeat and returned `STOPPED` with
-  no heartbeat.
+The proxy-first local workflow is deployed at
+`906628de334938b1fa1eda9a588f38f791755565`.
 
-`STOPPED` is expected outside an active work session. Do not recreate a
-scheduled updater and do not diagnose the missing scheduled task as failure.
+Post-deploy recovery is complete:
+- source 93 / S02E17 -> `QUEUED / ANALYSIS_PROXY`, completed audio preserved;
+- source 94 / S03E04 -> `QUEUED / ANALYSIS_PROXY`, completed audio preserved;
+- source 100 / S02E12 -> `QUEUED / ANALYSIS_PROXY`, completed audio + video
+  preserved;
+- source 102 / S02E14 -> `QUEUED / ANALYSIS_PROXY`, completed audio + video
+  preserved;
+- all 22 valid Season 2 episodes were batch-queued at ANALYSIS_PROXY;
+- source 95 / S03E09 remains local but is not considered fully preprocessed
+  from the abandoned legacy GPU attempt.
 
-The current branch is repository-validated for:
-- proxy-first GPU preprocessing;
-- explicit whole-episode transcript-verification stage;
-- automatic paid-GPU finalization/stop;
-- application-start recovery of interrupted anime workflows;
-- priority control side channel;
-- separate processing schedulers;
-- concurrent notification delivery and media-worker-independent API/control
-  startup;
-- persisted episode-level preprocessing notifications.
+Do not manually reset these workflows. The workflow service resumes from
+persisted completion timestamps after proxy creation/reuse, so completed
+WhisperX/video stages must not be repeated.
 
-Next operational sequence:
-1. ask the user to start the manual listener;
-2. verify a live heartbeat before sending `control-agent.update`;
-3. deploy and confirm the deployed SHA;
-4. query sources 93 and 94 after startup recovery;
-5. only manually requeue if recovery did not produce a valid persisted state;
-6. do not launch a new paid GPU merely to validate deployment;
-7. any new paid/cloud GPU launch still requires explicit user approval.
-
-S03E09/source 95 remains locally available but is not considered fully
-preprocessed from the abandoned legacy GPU attempt. Future preprocessing must
-use local audio-copy proxy -> GPU WhisperX -> durable artifact import ->
-full-episode transcript verification.
+Any new paid/cloud GPU launch still requires explicit user approval.
 
 ## Preprocessing-order and notification-policy update — 2026-10-05
 
@@ -375,28 +344,20 @@ meaningful episode status changes.
 
 ## Current recovery sequence — 2026-10-05
 
-The old RTX 3060 is already stopped; do not issue another paid-GPU launch as
-part of deployment recovery.
+Deployment/startup recovery is complete.
 
-The current repository now includes:
-- priority control side channel for notification/status/update/emergency GPU
-  stop actions;
-- actual concurrent Spring notification delivery via poller + delivery executor;
-- API/control-plane startup decoupled from media-worker startup;
-- milestone-only episode-level preprocessing notifications;
-- automatic application-start recovery of anime workflows left PROCESSING;
-- separate anime/media/analytics/notification processing lanes;
-- mandatory preprocessing order ANALYSIS_PROXY -> AUDIO -> VIDEO ->
-  CAPTION_VALIDATION -> EPISODE_INTELLIGENCE.
+Current baseline:
+- proxy-first preprocessing is live;
+- notification delivery is isolated from media/media-worker execution;
+- Season 2 valid sources are queued for background preprocessing;
+- S03E04/source 94 is also safely queued at ANALYSIS_PROXY;
+- no paid GPU is active for this recovery;
+- do not redo completed expensive audio/video work when proxy backfill finishes.
 
-Next operational order:
-1. validate repository CI;
-2. check the manual work-session listener;
-3. deploy the active branch;
-4. verify startup recovery for sources 93 and 94;
-5. verify notification delivery while media work is active;
-6. resume preprocessing using cached/proxy-first artifacts;
-7. obtain explicit user approval before any new paid GPU launch.
+Next work is operational rather than recovery: let background preprocessing
+advance, perform ChatGPT-owned caption validation when episodes reach
+`WAITING_FOR_CAPTION_VALIDATION`, and later implement render-priority yielding
+from `docs/FUTURE_SCOPE.md`.
 
 ## Notification-fix validation and deployment handoff — 2026-10-05
 
@@ -410,12 +371,12 @@ Validated in GitHub Actions run `37239838557`:
 - Telegram WAITING/RETRY presentation;
 - existing media/R2 notification behavior.
 
-Control issue #480 verified the manual work-session listener is currently
-`LISTENING` with a live 2-second heartbeat (PID 5304).
+Control issue #559 verified the manual work-session listener as `LISTENING`
+with a live 2-second heartbeat (PID 5304) immediately before the successful
+proxy-first deployment.
 
-Do not create a scheduled updater. While this heartbeat remains live, request
-`control-agent.update`, wait for deployed SHA confirmation, and only then
-inspect startup recovery for source 93/workflow 8 and source 94/workflow 9.
+Do not create a scheduled updater. Manual work-session control remains by
+design.
 
 Do not launch a new paid GPU merely to validate deployment. Any new paid/cloud
 GPU preprocessing still requires explicit user approval.
