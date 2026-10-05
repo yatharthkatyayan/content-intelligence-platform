@@ -46,11 +46,16 @@ bridge remains loopback-only while ChatGPT Desktop can consume actual MCP
 AudioContent/ImageContent when local MCP plugins are available on the user's
 account/surface. The bridge itself still defaults to ANALYSIS_PROXY-only access.
 
-Install-source command for a supported local client:
-`codex plugin marketplace add yatharthkatyayan/content-intelligence-platform --ref feature/engagement-bait-cross-episode-render`.
-Restart ChatGPT Desktop after adding/installing the plugin. Do not claim audio
-verification is operational until a Desktop chat actually calls
-`get_analysis_proxy_audio` and receives consumable audio.
+The user's Windows machine currently does not have the `codex` CLI available
+on PATH. Do **not** require CLI installation for this bridge. Preferred setup is
+through ChatGPT Desktop: Plugins -> Add (+) -> Create custom MCP server (when
+available), URL `http://127.0.0.1:8092/mcp`, then **Create as a plugin**.
+Alternatively, a trusted Desktop/Codex repo session can discover the existing
+`$REPO_ROOT/.agents/plugins/marketplace.json` directly. The
+`codex plugin marketplace add ...` command is an optional convenience only.
+
+Do not claim audio verification is operational until a Desktop chat actually
+calls `get_analysis_proxy_audio` and receives consumable audio.
 
 Secure MCP Tunnel remains optional for supported web/remote custom-MCP access;
 it is not required for the Desktop-local plugin route.
