@@ -28,14 +28,14 @@ class MediaTaskNotificationTests(unittest.TestCase):
             patch.object(main.time, "monotonic", side_effect=[10.0, 14.25]),
         ):
             task_id, started_at = main.start_media_task(
-                "ANIME_ANALYSIS_PROXY",
+                "CREATIVE_RENDER",
                 source="JJK/episode.mkv",
             )
             main.complete_media_task(
                 task_id,
-                "ANIME_ANALYSIS_PROXY",
+                "CREATIVE_RENDER",
                 started_at,
-                artifactId="anime-analysis-test.mp4",
+                outputName="short.mp4",
             )
 
         self.assertEqual(2, urlopen_mock.call_count)
@@ -48,13 +48,13 @@ class MediaTaskNotificationTests(unittest.TestCase):
         self.assertEqual("TASK", payload["notificationKind"])
         self.assertEqual("media-worker", payload["sourceSystem"])
         self.assertEqual(
-            "ANIME_ANALYSIS_PROXY",
+            "CREATIVE_RENDER",
             payload["taskType"],
         )
         self.assertEqual("COMPLETED", payload["taskStatus"])
         self.assertEqual(4.25, payload["elapsedSeconds"])
         self.assertEqual(
-            "anime-analysis-test.mp4",
+            "short.mp4",
             payload["message"],
         )
 
@@ -100,6 +100,13 @@ class MediaTaskNotificationTests(unittest.TestCase):
                 "COMPLETED",
                 0.5,
                 source="JJK/episode.mkv",
+            )
+            main._notify_platform_task(
+                "proxy-1",
+                "ANIME_ANALYSIS_PROXY",
+                "COMPLETED",
+                8.0,
+                artifactId="anime-analysis-test.mp4",
             )
             main._notify_platform_task(
                 "artifacts-1",
