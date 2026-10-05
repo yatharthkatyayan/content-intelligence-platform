@@ -190,7 +190,8 @@ Episode preprocessing must proceed in this order:
 5. EPISODE_INTELLIGENCE;
 6. PREPROCESSING_COMPLETED / READY.
 
-Do not move caption correction ahead of video preprocessing.
+Do not move caption validation ahead of video preprocessing and do not skip
+the analysis-proxy stage.
 
 ## Mandatory whole-episode dub transcript verification gate
 
