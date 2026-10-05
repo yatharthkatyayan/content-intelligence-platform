@@ -254,8 +254,8 @@ A preprocessing episode may emit at most these normal lifecycle milestones:
 
 - `QUEUED` — preprocessing was explicitly queued/recovered;
 - first `STARTED` — the episode actually began processing;
-- `WAITING` at `CAPTION_CORRECTION` — audio and video preprocessing are
-  complete and ChatGPT can perform the whole-episode correction;
+- `WAITING` at `CAPTION_VALIDATION` — analysis proxy, audio and video
+  preprocessing are complete and ChatGPT can validate/correct the episode;
 - terminal `COMPLETED` / READY;
 - terminal `FAILED`.
 
@@ -265,14 +265,14 @@ handoff. Those remain persisted/logged but should not spam the phone.
 
 Bulk queue exception: when many episodes are submitted through
 `episode.preprocess-batch`, individual QUEUED events are coalesced into one
-batch QUEUED notification. Later per-episode STARTED / CAPTION_CORRECTION /
+batch QUEUED notification. Later per-episode STARTED / CAPTION_VALIDATION /
 COMPLETED / FAILED milestones remain individual because they occur over time
 and are actionable.
 
 The persisted preprocessing order is:
 
-`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
-EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+`ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
+CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
 These events are application-owned and persisted by Spring; they do not depend
 on media-worker task callbacks for their lifecycle state.
