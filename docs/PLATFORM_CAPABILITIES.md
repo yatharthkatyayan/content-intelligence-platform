@@ -107,6 +107,14 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - list approved review artifacts such as analysis proxies and generated
     videos.
 - `review.metadata`
+- `review.audio-transcript`
+  - reads audio from an `ANALYSIS_PROXY` only;
+  - accepts an exact <=45-second time window;
+  - independently transcribes that proxy-audio window with a verification model
+    (default `large-v3`);
+  - returns absolute proxy/episode timestamps for the verification words;
+  - is intentionally silent on phone because it is an internal validation
+    primitive.
 - `review.frames`
 - `review.shots`
 
@@ -123,9 +131,10 @@ CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 identity/source fingerprint/config fingerprint/duration on the episode workflow.
 `CAPTION_VALIDATION` is the user-facing validation stage. The existing
 `episode.transcript-verification-*` actions are the correctness/storage APIs
-used by ChatGPT to complete that stage, and the returned validation context
-includes the analysis-proxy artifact ID for visual review without reopening the
-full episode.
+used by ChatGPT to complete that stage. The returned validation context includes
+the analysis-proxy artifact ID. ChatGPT must use proxy audio for explicit
+word-by-word review, perform two complete passes, and submit the exact reviewed
+word-index attestation before the artifact can become READY.
 
 - `episode.ingest`
 - `episode.preprocess`
