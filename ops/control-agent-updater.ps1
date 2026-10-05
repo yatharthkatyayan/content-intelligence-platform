@@ -247,6 +247,7 @@ function Test-PlatformStackHealthy {
     return (
         (Test-ContainerRunning "content-platform-postgres") -and
         (Test-ContainerRunning "content-platform-media-worker") -and
+        (Test-ContainerRunning "content-platform-media-bridge") -and
         (Test-ContainerRunning "content-platform-api") -and
         (Test-ContainerRunning "content-platform-control-agent") -and
         (Test-SpringHealthy)
@@ -400,6 +401,7 @@ function Start-PlatformStackFromStableImages {
 
         $applicationArgs += @(
             "media-worker",
+            "media-bridge",
             "content-api",
             "content-control-agent"
         )
@@ -461,6 +463,10 @@ $mediaCandidate = "content-platform-media-worker:candidate-$shortSha"
 $mediaStable = "content-platform-media-worker:local"
 $mediaRollback = "content-platform-media-worker:rollback"
 
+$bridgeCandidate = "content-platform-media-bridge:candidate-$shortSha"
+$bridgeStable = "content-platform-media-bridge:local"
+$bridgeRollback = "content-platform-media-bridge:rollback"
+
 Write-UpdaterLog "building control-agent candidate $shortSha"
 Invoke-Checked "docker" @(
     "build",
@@ -508,13 +514,31 @@ Invoke-Checked "docker" @(
     "app.test_whisperx_transcriber"
 )
 
+Write-UpdaterLog "building media-bridge candidate $shortSha"
+Invoke-Checked "docker" @(
+    "build",
+    "-t", $bridgeCandidate,
+    (Join-Path $deployRepo "media-bridge")
+)
+
+Write-UpdaterLog "running media-bridge unit tests"
+Invoke-Checked "docker" @(
+    "run", "--rm",
+    "--entrypoint", "python",
+    $bridgeCandidate,
+    "-m", "unittest",
+    "test_app"
+)
+
 $controlRollbackAvailable = Save-RollbackImage $controlStable $controlRollback "content-platform-control-agent"
 $apiRollbackAvailable = Save-RollbackImage $apiStable $apiRollback "content-platform-api"
 $mediaRollbackAvailable = Save-RollbackImage $mediaStable $mediaRollback "content-platform-media-worker"
+$bridgeRollbackAvailable = Save-RollbackImage $bridgeStable $bridgeRollback "content-platform-media-bridge"
 
 Invoke-Checked "docker" @("tag", $controlCandidate, $controlStable)
 Invoke-Checked "docker" @("tag", $apiCandidate, $apiStable)
 Invoke-Checked "docker" @("tag", $mediaCandidate, $mediaStable)
+Invoke-Checked "docker" @("tag", $bridgeCandidate, $bridgeStable)
 
 try {
     # Rendering is not safely preemptible. Background anime preprocessing is:
@@ -549,10 +573,15 @@ catch {
         Invoke-Checked "docker" @("tag", $mediaRollback, $mediaStable)
     }
 
+    if ($bridgeRollbackAvailable) {
+        Invoke-Checked "docker" @("tag", $bridgeRollback, $bridgeStable)
+    }
+
     if (
         $controlRollbackAvailable -and
         $apiRollbackAvailable -and
-        $mediaRollbackAvailable
+        $mediaRollbackAvailable -and
+        $bridgeRollbackAvailable
     ) {
         Write-UpdaterLog "rolling back the previous local platform stack"
 
@@ -569,7 +598,8 @@ finally {
     foreach ($image in @(
         $controlCandidate,
         $apiCandidate,
-        $mediaCandidate
+        $mediaCandidate,
+        $bridgeCandidate
     )) {
         & docker image rm $image 2>$null | Out-Null
     }
