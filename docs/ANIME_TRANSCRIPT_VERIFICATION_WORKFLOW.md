@@ -436,3 +436,22 @@ not change the verification contract:
 - corrections remain an overlay;
 - unresolved wording remains AMBIGUOUS.
 
+## Groq Free preprocessing segmentation rule — 2026-10-06
+
+Groq preprocessing is allowed to use multiple ASR requests for one episode.
+Caption quality is the priority; request minimization is secondary.
+
+For the primary Groq Free path:
+1. prepare the selected English dub as 16 kHz mono lossless FLAC;
+2. send the whole episode in one request if the FLAC fits the safe upload budget;
+3. otherwise use 2 lossless chunks with a 6-second overlap;
+4. if either 2-part chunk is still too large, use 3 lossless chunks with the same
+   6-second overlap;
+5. up to 3 Groq chunk requests may run concurrently;
+6. restore absolute episode timestamps, resolve the overlaps deterministically,
+   and persist one normal full-episode aligned transcript.
+
+Do not lower lexical/audio quality with AAC compression simply to preserve a
+single request. A 429/free-quota failure defers/fails safely. The mandatory
+ChatGPT two-pass lexical verification rules remain unchanged regardless of how
+many Groq preprocessing requests produced the baseline transcript.
