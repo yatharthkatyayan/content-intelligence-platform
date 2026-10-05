@@ -785,3 +785,23 @@ credentials on the phone.
 MCP remains future autonomy work to eliminate this manual handoff, but it is not
 required to continue caption/media QA.
 
+
+
+### GitHub Actions cost-control handoff — 2026-10-06
+
+Treat GitHub-hosted workflows as exception-only.
+
+Current facts:
+- active-branch workflows are `workflow_dispatch` only;
+- normal commits/pushes should create zero hosted Actions runs;
+- local deployment validation is authoritative;
+- hosted CI is not required for preprocessing, rendering, control-agent
+  operation, notifications, R2, YouTube work or normal deployment.
+
+Do not manually dispatch a workflow unless:
+- there is a specific unresolved question that local validation cannot answer;
+- the smallest relevant hosted workflow has been identified;
+- the user explicitly approves the run.
+
+Preserve GitHub Actions minutes by default.
+
