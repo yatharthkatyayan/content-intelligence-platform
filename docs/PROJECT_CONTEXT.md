@@ -1387,3 +1387,23 @@ The user does not want technical lifecycle spam. Telegram should carry only acti
 Queue/start/pause/retry/resume/chunk/review-artifact/internal R2/analytics events should stay in logs/status APIs.
 
 Rendered Shorts are temporary R2 artifacts for roughly 2-3 days (hard max 72h) and can be re-uploaded later from the authoritative local MP4 after becoming LOCAL_ONLY.
+
+
+### GitHub Actions standing decision — 2026-10-06
+
+GitHub Actions is now intentionally **exception-only** for the Content Platform.
+
+All active-branch workflows are manual-only and normal pushes produce zero
+hosted-runner usage. The local deployment updater remains the authoritative
+build/test/health/rollback gate.
+
+Reason:
+- hosted CI was duplicating validation already done locally;
+- frequent commits previously consumed scarce monthly Actions minutes;
+- hosted runs do not drive the runtime platform or produce the authoritative
+  local deployed images.
+
+Future work should avoid GitHub Actions unless a specific problem genuinely
+requires a clean GitHub-hosted environment. Manual dispatch requires explicit
+user approval and should target only the smallest relevant workflow.
+
