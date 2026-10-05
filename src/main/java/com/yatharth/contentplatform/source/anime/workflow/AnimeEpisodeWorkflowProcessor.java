@@ -11,7 +11,9 @@ import com.yatharth.contentplatform.content.video.media.MediaProcessingJob;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobService;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
+import com.yatharth.contentplatform.source.anime.AnimeAnalysisProxyService;
 import com.yatharth.contentplatform.source.anime.LocalAnimeMediaClient;
+import com.yatharth.contentplatform.source.anime.dto.AnimeAnalysisProxyResponse;
 import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceResult;
 import com.yatharth.contentplatform.source.anime.intelligence.AnimeEpisodeIntelligenceService;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptCacheService;
@@ -41,6 +43,7 @@ public class AnimeEpisodeWorkflowProcessor {
     private final AnimeEpisodeWorkflowService workflowService;
     private final AnimeEpisodeWorkflowProperties properties;
     private final SourceContentRepository sourceContentRepository;
+    private final AnimeAnalysisProxyService analysisProxyService;
     private final AnimeDubTranscriptCacheService transcriptCacheService;
     private final AnimeDubTranscriptSegmentMaterializer transcriptSegmentMaterializer;
     private final AnimeDubTranscriptVerificationService transcriptVerificationService;
@@ -65,11 +68,15 @@ public class AnimeEpisodeWorkflowProcessor {
 
         try {
             switch (stage) {
+                case ANALYSIS_PROXY -> processAnalysisProxy(
+                        workflowId,
+                        sourceContentId
+                );
                 case AUDIO_PREPROCESSING -> processAudio(
                         workflowId,
                         sourceContentId
                 );
-                case CAPTION_CORRECTION -> processCaptionCorrection(
+                case CAPTION_VALIDATION -> processCaptionValidation(
                         workflowId,
                         sourceContentId
                 );
@@ -128,6 +135,29 @@ public class AnimeEpisodeWorkflowProcessor {
         }
     }
 
+    private void processAnalysisProxy(
+            Long workflowId,
+            Long sourceContentId
+    ) {
+        log.info(
+                "[ANIME-WORKFLOW] ANALYSIS_PROXY started. workflowId={}, sourceContentId={}",
+                workflowId,
+                sourceContentId
+        );
+
+        AnimeAnalysisProxyResponse proxy = analysisProxyService.create(
+                sourceContentId
+        );
+
+        workflowService.completeAnalysisProxy(
+                workflowId,
+                proxy.sourceFingerprint(),
+                proxy.proxyConfigFingerprint(),
+                proxy.proxyFileName(),
+                proxy.durationSeconds()
+        );
+    }
+
     private void processAudio(
             Long workflowId,
             Long sourceContentId
@@ -159,24 +189,24 @@ public class AnimeEpisodeWorkflowProcessor {
         );
     }
 
-    private void processCaptionCorrection(
+    private void processCaptionValidation(
             Long workflowId,
             Long sourceContentId
     ) {
         log.info(
-                "[ANIME-WORKFLOW] CAPTION_CORRECTION started. workflowId={}, sourceContentId={}",
+                "[ANIME-WORKFLOW] CAPTION_VALIDATION started. workflowId={}, sourceContentId={}",
                 workflowId,
                 sourceContentId
         );
 
         if (transcriptVerificationService.findReady(sourceContentId).isEmpty()) {
-            workflowService.markWaitingForCaptionCorrection(workflowId);
+            workflowService.markWaitingForCaptionValidation(workflowId);
             return;
         }
 
         workflowService.advance(
                 workflowId,
-                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION,
+                AnimeEpisodeWorkflowStage.CAPTION_VALIDATION,
                 AnimeEpisodeWorkflowStage.EPISODE_INTELLIGENCE
         );
     }
@@ -198,7 +228,7 @@ public class AnimeEpisodeWorkflowProcessor {
         workflowService.advance(
                 workflowId,
                 AnimeEpisodeWorkflowStage.VIDEO_PREPROCESSING,
-                AnimeEpisodeWorkflowStage.CAPTION_CORRECTION
+                AnimeEpisodeWorkflowStage.CAPTION_VALIDATION
         );
     }
 
