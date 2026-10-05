@@ -93,7 +93,10 @@ def source_fingerprint(path: Path) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def resolve_runtime_config(language: str | None = None) -> WhisperXRuntimeConfig:
+def resolve_runtime_config(
+    language: str | None = None,
+    model_override: str | None = None,
+) -> WhisperXRuntimeConfig:
     # This function is intentionally called only inside the ephemeral child
     # process. Keeping torch out of the long-lived FastAPI process is part of
     # the memory-lifecycle boundary.
@@ -117,7 +120,7 @@ def resolve_runtime_config(language: str | None = None) -> WhisperXRuntimeConfig
         Path(model_dir).mkdir(parents=True, exist_ok=True)
 
     return WhisperXRuntimeConfig(
-        model=os.getenv("WHISPERX_MODEL", DEFAULT_MODEL).strip(),
+        model=(model_override or os.getenv("WHISPERX_MODEL", DEFAULT_MODEL)).strip(),
         language=(language or os.getenv("WHISPERX_LANGUAGE", DEFAULT_LANGUAGE)).strip(),
         device=device,
         compute_type=compute_type,
@@ -282,6 +285,7 @@ def _load_asr_model_with_repair(config: WhisperXRuntimeConfig):
 def transcribe_aligned(
     audio_path: Path,
     language: str | None = None,
+    model_override: str | None = None,
 ) -> WhisperXTranscriptResult:
     """Run WhisperX in an ephemeral Python child process.
 
@@ -305,6 +309,7 @@ def transcribe_aligned(
                 {
                     "audioPath": str(audio_path),
                     "language": language,
+                    "modelOverride": model_override,
                 },
                 ensure_ascii=False,
             ),
@@ -434,8 +439,13 @@ def _subprocess_main(request_path: Path, result_path: Path) -> int:
         request = json.loads(request_path.read_text(encoding="utf-8"))
         audio_path = Path(str(request["audioPath"])).resolve()
         language = request.get("language")
+        model_override = request.get("modelOverride")
 
-        result = _transcribe_aligned_in_process(audio_path, language)
+        result = _transcribe_aligned_in_process(
+            audio_path,
+            language,
+            model_override,
+        )
         _write_json_atomic(
             result_path,
             {
@@ -465,11 +475,12 @@ def _subprocess_main(request_path: Path, result_path: Path) -> int:
 def _transcribe_aligned_in_process(
     audio_path: Path,
     language: str | None = None,
+    model_override: str | None = None,
 ) -> WhisperXTranscriptResult:
     """Heavy WhisperX path. This must run only in the ephemeral child process."""
     import whisperx
 
-    config = resolve_runtime_config(language)
+    config = resolve_runtime_config(language, model_override)
 
     # The child currently handles one selected audio window at a time. Keep the
     # lock/cache semantics so this function remains safe if the subprocess is
