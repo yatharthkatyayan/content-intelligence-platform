@@ -540,11 +540,10 @@ The preferred design has been selected and partly deployed:
 - Cloudflare Worker/R2 remains the cloud relay fallback, not the FFmpeg engine.
 
 Remaining before DONE:
-1. confirm the user's ChatGPT plan/workspace supports custom MCP read/fetch access;
-2. provision/associate the account-side MCP transport without exposing the local filesystem or credentials;
-3. connect ChatGPT to the deployed read-only bridge;
-4. validate one real S02E02 proxy AudioContent round trip, including a >45-second request;
-5. only if explicitly desired, enable/validate a broader GENERATED_VIDEO scope before claiming autonomous rendered-video QA.
+1. install/test the repo-local `content-platform-media-review` plugin in ChatGPT Desktop if local MCP plugins are available on the user's account;
+2. validate one real S02E02 proxy AudioContent round trip, including a >45-second request;
+3. use Secure MCP Tunnel only if supported web/remote ChatGPT access is required;
+4. only if explicitly desired, enable/validate a broader GENERATED_VIDEO scope before claiming autonomous rendered-video QA.
 
 The bridge/worker scope-and-duration changes are deployed locally at
 `95e3e67b723ad328a2ca2f21c95f7bf5539633d4`; deployment is no longer an open
