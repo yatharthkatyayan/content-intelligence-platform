@@ -232,9 +232,80 @@ Where am I?
         )
 
         self.assertEqual(
-            "EXTRACT SELECTED ENGLISH DUB WINDOW FOR WHISPERX",
+            "EXTRACT SELECTED ENGLISH DUB WINDOW FOR TRANSCRIPTION",
             captured["label"],
         )
+
+    def test_selective_dub_window_can_emit_groq_identity_without_changing_response_shape(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            episode = root / "episode.mkv"
+            episode.write_bytes(b"episode")
+
+            original_root = main.LOCAL_MEDIA_ROOT
+            original_source_dir = main.SOURCE_DIR
+            original_probe = main.probe_local_episode
+            original_run = main.run_command
+            original_transcribe = main.transcribe_aligned
+
+            main.LOCAL_MEDIA_ROOT = root
+            main.SOURCE_DIR = root
+            main.probe_local_episode = lambda _: {
+                "streams": [{
+                    "index": 1,
+                    "codec_type": "audio",
+                    "tags": {"language": "eng", "title": "English Dub"},
+                }],
+                "format": {"duration": "200.0"},
+            }
+
+            def fake_run(command, label, timeout_seconds=7200):
+                Path(command[-1]).touch()
+                return SimpleNamespace(stdout="", stderr="")
+
+            main.run_command = fake_run
+            main.transcribe_aligned = lambda _audio, _language: SimpleNamespace(
+                language="en",
+                model="whisper-large-v3",
+                text="hello",
+                words=[SimpleNamespace(
+                    word_index=0,
+                    text="hello",
+                    start_time_seconds=0.2,
+                    end_time_seconds=0.6,
+                    confidence=None,
+                )],
+            )
+
+            try:
+                with unittest.mock.patch.dict(
+                    os.environ,
+                    {
+                        "ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq",
+                        "GROQ_TRANSCRIPTION_MODEL": "whisper-large-v3",
+                    },
+                    clear=False,
+                ):
+                    response = main.extract_local_episode_dub_transcript_window(
+                        main.LocalEpisodeDubTranscriptWindowRequest(
+                            relativePath="episode.mkv",
+                            language="en",
+                            startTimeSeconds=10.0,
+                            endTimeSeconds=20.0,
+                        )
+                    )
+            finally:
+                main.LOCAL_MEDIA_ROOT = original_root
+                main.SOURCE_DIR = original_source_dir
+                main.probe_local_episode = original_probe
+                main.run_command = original_run
+                main.transcribe_aligned = original_transcribe
+
+        self.assertEqual("GROQ_WHISPER", response.engine)
+        self.assertEqual("whisper-large-v3", response.model)
+        self.assertEqual("hello", response.text)
+        self.assertEqual(10.2, response.words[0].startTimeSeconds)
+        self.assertIsNone(response.words[0].confidence)
 
     def test_selective_dub_window_caches_silent_action_window_as_empty_transcript(self):
         with tempfile.TemporaryDirectory() as temp_dir:
