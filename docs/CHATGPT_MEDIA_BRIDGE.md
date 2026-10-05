@@ -200,6 +200,53 @@ Business/Enterprise/Edu for full MCP; Plus is not listed for custom MCP
 developer-mode connectivity. Re-check the official OpenAI documentation before
 account changes because this availability can change.
 
+## Exact tunnel exposure / security boundary — 2026-10-06
+
+The Secure MCP Tunnel does **not** expose the laptop, Docker daemon, filesystem,
+media-worker HTTP API, Spring API, database, shell, R2 credentials, YouTube
+credentials, Telegram credentials or local network as general-purpose access.
+
+The tunnel points only at the `content-platform-media-bridge` MCP endpoint.
+The bridge currently advertises exactly three read-only MCP tools:
+
+1. `get_analysis_proxy_audio(artifact_id,start_seconds,end_seconds)`
+   - analysis-proxy audio only;
+   - exact requested time range inside the artifact;
+   - returns actual `audio/mpeg` AudioContent plus artifact/fingerprint/range
+     text;
+   - no ASR, writes, deletes or rendering.
+2. `get_review_frames(artifact_type,artifact_id,start_seconds,end_seconds,max_samples)`
+   - returns sampled JPEG/PNG/WebP frames;
+   - with the current default bridge configuration, only
+     `ANALYSIS_PROXY` is accepted even though the underlying function type also
+     knows about `GENERATED_VIDEO`.
+3. `get_review_metadata(artifact_type,artifact_id)`
+   - returns artifact fingerprint, size, duration, resolution, frame rate and
+     audio-present status;
+   - current default scope is `ANALYSIS_PROXY` only.
+
+The bridge accepts artifact IDs, not arbitrary filesystem paths. The media
+worker resolves ANALYSIS_PROXY artifacts only beneath its approved
+`/app/analysis-proxy` root and rejects path traversal.
+
+Important current scope detail: the default restriction is **root/type scoped**,
+not **single-file scoped**. Therefore a connected ChatGPT MCP app can request any
+valid analysis-proxy artifact under the approved analysis-proxy root if it knows
+or is given that artifact ID. It cannot list that directory through the current
+MCP tool surface, but possession/guessing of another valid artifact ID could
+allow reading that proxy's metadata/frames/audio.
+
+Data that actually crosses the tunnel only when a tool is invoked includes the
+tool request arguments and the returned requested metadata, frame bytes or audio
+bytes. Whole proxy files are not automatically uploaded or mirrored merely
+because the tunnel is connected.
+
+For a stricter security model, add a second allowlist such as
+`MEDIA_BRIDGE_ALLOWED_ARTIFACT_IDS` or a persisted approval manifest so that
+the bridge can be restricted to one or a small explicit set of proxy artifact
+IDs at a time. Prefer this tighter mode if the user wants "only this exact
+episode/proxy" exposed rather than the whole analysis-proxy root.
+
 ## Billing note — 2026-10-06
 
 OpenAI's current Secure MCP Tunnel documentation does **not** publish a
