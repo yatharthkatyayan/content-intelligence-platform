@@ -95,7 +95,12 @@ services:
 
     container_name: content-platform-media-bridge
     restart: unless-stopped
+    profiles:
+      - media-bridge-tunnel
 
+    # On-demand only: the normal platform stack does not run this container.
+    # The updater starts it together with the secure tunnel when tunnel
+    # credentials are configured.
     # Host-loopback only. Secure MCP Tunnel reaches this endpoint from the
     # user's machine without exposing the bridge to the LAN/public Internet.
     ports:
