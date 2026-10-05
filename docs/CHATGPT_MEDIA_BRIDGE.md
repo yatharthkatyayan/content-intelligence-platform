@@ -225,6 +225,28 @@ Cloudflare Tunnel can provide outbound-only reachability to the same local MCP
 bridge. This adds MCP authentication/public-endpoint design work, so it is the
 fallback rather than the primary path.
 
+## 2026-10-06 restricted-audio bridge deployment
+
+The restricted direct-audio bridge changes are now deployed locally at
+`95e3e67b723ad328a2ca2f21c95f7bf5539633d4`.
+
+Validated by the normal local deployment gate:
+- Spring focused/full local suite: 87 tests, 0 failures/errors;
+- media-worker notification/review tests passed;
+- media-bridge unit tests passed;
+- candidate stack deployed successfully;
+- tunnel-visible bridge scope defaults to `ANALYSIS_PROXY` only;
+- direct proxy-audio ranges are no longer capped at 45 seconds by application code.
+
+The first candidate deployment was correctly blocked because one legacy
+media-bridge frame test still requested `GENERATED_VIDEO` under the new
+ANALYSIS_PROXY-only default scope. The test was corrected without weakening the
+security policy, and the retry deployed successfully.
+
+The remaining blocker is account-side transport configuration. Runtime currently
+reports: media bridge tunnel not configured; the local MCP bridge remains
+available only on host loopback.
+
 ## Validation gate
 
 The bridge is not considered end-to-end DONE until ChatGPT itself calls
