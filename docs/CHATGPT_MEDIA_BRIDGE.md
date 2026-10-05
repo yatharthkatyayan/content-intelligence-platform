@@ -1,6 +1,6 @@
 # ChatGPT Media Bridge
 
-Updated: 2026-10-05
+Updated: 2026-10-06
 
 ## Status
 
@@ -20,12 +20,12 @@ The bridge must:
 - avoid exposing the user's laptop, local Spring API, media worker, filesystem or R2 credentials directly to the public Internet;
 - let ChatGPT autonomously fetch temporary approved media without asking the user to manually upload files;
 - support analysis-proxy audio review for caption validation;
-- support rendered-Short video/audio review after generation;
+- support rendered-Short video/audio review after generation when that broader artifact scope is explicitly enabled;
 - reuse existing local-first R2 lifecycle, TTL and cost guards;
 - return actual media content to ChatGPT, not a URL/base64 string that the model cannot consume as media;
 - remain read-only from ChatGPT's perspective;
 - expose platform IDs/ranges rather than arbitrary bucket keys or filesystem paths;
-- fail closed on invalid IDs, expired artifacts, missing local authority, overlong ranges or unsupported media;
+- fail closed on invalid IDs, expired artifacts, missing local authority, out-of-duration ranges or unsupported media;
 - preserve all current control-agent/media-worker/R2 endpoints additively.
 
 ## Required first vertical slice
@@ -33,7 +33,7 @@ The bridge must:
 Prove the smallest complete path before expanding the integration:
 
 1. sourceContentId 87 (JJK S02E02) already has an AVAILABLE whole analysis proxy in private R2;
-2. request one bounded 30-45 second English-dub audio range;
+2. request one exact English-dub audio range from the approved proxy; the first test should be long enough to prove the transport but there is no 45-second application cap;
 3. bridge resolves the approved proxy and extracts/reuses the bounded audio clip;
 4. bridge returns the clip to ChatGPT as actual audio content (for example MCP AudioContent with `audio/mpeg`);
 5. ChatGPT confirms it can genuinely consume/listen to that media;
@@ -45,8 +45,9 @@ Do not use another Whisper/large-v3 pass as the verification substitute.
 
 Keep the initial bridge deliberately small:
 
-- `get_analysis_proxy_audio(sourceContentId, startSeconds, endSeconds)`
-  - maximum bounded range, initially <=45 seconds;
+- `get_analysis_proxy_audio(artifactId, startSeconds, endSeconds)`
+  - accepts any exact range inside the approved analysis proxy;
+  - has no application-enforced maximum clip duration;
   - returns model-consumable audio;
 - `get_rendered_short(mediaJobId)`
   - resolves only a completed approved rendered artifact;
@@ -99,7 +100,7 @@ The Content Platform can:
 - create/reuse analysis proxies;
 - upload whole proxies to guarded private R2;
 - produce signed URLs;
-- extract bounded <=45-second proxy audio locally;
+- extract exact proxy-audio ranges locally with no application-enforced duration ceiling;
 - upload rendered Shorts to private R2;
 - notify the user when artifacts are ready.
 
@@ -124,7 +125,7 @@ Why:
 - the tunnel connection is initiated outbound to OpenAI;
 - the bridge can return MCP `AudioContent` / `ImageContent` directly;
 - no additional always-on VM is required;
-- R2 remains available for phone/browser access and remote artifact lifecycle, but ChatGPT does not need to download a whole 140 MB proxy from R2 just to review a 30-45 second audio window.
+- R2 remains available for phone/browser access and remote artifact lifecycle, but ChatGPT can request only the exact proxy-audio range needed for the current review instead of downloading the whole proxy.
 
 ### Local implementation
 
@@ -140,13 +141,20 @@ Deployed local bridge baseline:
 Current MCP tools:
 - `get_analysis_proxy_audio(artifact_id,start_seconds,end_seconds)`
   - calls the existing safe media-worker audio endpoint;
-  - <=45 seconds;
+  - accepts any exact in-artifact time range; there is no application hard cap;
   - no Whisper/ASR;
   - returns actual MCP `AudioContent` with `audio/mpeg`;
 - `get_review_frames(...)`
-  - supports approved ANALYSIS_PROXY / GENERATED_VIDEO artifacts;
+  - supports artifact types allowed by bridge configuration;
   - returns actual MCP `ImageContent`;
 - `get_review_metadata(...)`.
+
+Tunnel-visible artifact access now defaults to
+`MEDIA_BRIDGE_ALLOWED_ARTIFACT_TYPES=ANALYSIS_PROXY`. Because the bridge never
+accepts filesystem paths and the media worker resolves ANALYSIS_PROXY IDs only
+beneath `/app/analysis-proxy`, the default MCP connection cannot read generated
+videos, raw episodes, arbitrary local files or arbitrary URLs. Broader artifact
+types require an explicit configuration change.
 
 ### Autonomous tunnel sidecar
 
@@ -175,7 +183,7 @@ becomes the active runtime configuration.
 ## One-time account-side setup still required
 
 A human account owner must:
-1. create/manage a Secure MCP Tunnel in OpenAI Platform tunnel settings;
+1. confirm the ChatGPT account/workspace has custom MCP access, then create/manage a Secure MCP Tunnel in OpenAI Platform tunnel settings;
 2. ensure the tunnel is associated with the ChatGPT workspace/personal account
    that will use it;
 3. create a runtime API key with the required tunnel permission;
@@ -185,6 +193,12 @@ A human account owner must:
 After those values are local, normal Content Platform deployment automatically
 starts the tunnel sidecar. No terminal process should need to stay open solely
 for the media bridge.
+
+Account-side availability is an external dependency. As of 2026-10-06, OpenAI's
+current ChatGPT documentation lists Pro for custom MCP read/fetch access and
+Business/Enterprise/Edu for full MCP; Plus is not listed for custom MCP
+developer-mode connectivity. Re-check the official OpenAI documentation before
+account changes because this availability can change.
 
 ## Free / near-free analysis
 
@@ -230,13 +244,12 @@ First test:
 
 ## Whole-artifact versus bounded-review semantics — 2026-10-05
 
-The <=45-second rule is **not** a video/proxy transport limit. It is the
-current safety/quality bound on one direct caption-review audio extraction.
-
-The authoritative analysis proxy remains one whole stable local artifact for
-the episode. ChatGPT should retain/reuse its artifact identity and request
-deterministic bounded slices from that same proxy as each validation phase
-advances. The platform must not re-upload, retranscribe or regenerate the proxy
+Direct analysis-proxy audio delivery has **no application-enforced 45-second
+limit**. The authoritative analysis proxy remains one whole stable local
+artifact for the episode. ChatGPT should retain/reuse its artifact identity and
+request deterministic exact ranges from that same proxy as each validation
+phase advances. Smaller ranges are a precision/resource choice, not a transport
+invariant. The platform must not re-upload, retranscribe or regenerate the proxy
 between phases.
 
 This is intentionally preferable to pushing the full ~140 MB proxy through
@@ -253,8 +266,10 @@ video artifact. Until that is validated, do not assume that returning a large
 MP4 blob/resource means the model can inspect it as video.
 
 The bridge itself is local-artifact access, not arbitrary Internet fetching.
-Its current authority is limited to media-worker-approved ANALYSIS_PROXY and
-GENERATED_VIDEO roots. Internet media should continue to enter the platform
+Its default tunnel-visible authority is limited to media-worker-approved
+ANALYSIS_PROXY artifacts beneath `/app/analysis-proxy`. GENERATED_VIDEO access
+exists in the underlying review API but is blocked by the MCP bridge unless that
+artifact type is explicitly enabled. Internet media should continue to enter the platform
 through explicit acquisition/ingestion workflows or existing web tooling rather
 than through an unrestricted URL-fetch MCP tool.
 
@@ -287,9 +302,10 @@ analysis, long decode) should join the same serialized/admission-controlled
 heavy lane rather than compete with WhisperX/rendering.
 
 Caption validation should reuse the same immutable proxy/audio artifact across
-phases. One logical phase may consume several bounded audio slices. The existing
-<=45-second extraction limit is a transport/review bound, not a phase-size or
-whole-proxy limitation.
+phases. One logical phase may consume one long range or several smaller audio slices.
+There is no application-level duration ceiling on direct audio extraction; tool
+payload size, request timeout and review precision remain operational
+considerations.
 
 A seek-friendly cached English-dub audio sidecar is a strong future optimization
 for this hardware because it can reduce repeated MP4 decode/transcode during
