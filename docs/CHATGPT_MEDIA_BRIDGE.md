@@ -288,6 +288,27 @@ The OpenAI Platform API-key endpoint permissions themselves are not visible to
 ChatGPT. A working tunnel proves sufficient tunnel permissions, but cannot prove
 that unrelated API permissions were disabled on the key.
 
+## Direct MP4 upload audio experiment — 2026-10-06
+
+The user directly uploaded
+`toji-gojo-engagement-bait-v11-final-polish.mp4` into ChatGPT and asked for an
+audio-only listening test without reading video captions.
+
+Empirical result in the active chat runtime:
+- the uploaded MP4 is accessible as a mounted file artifact;
+- ffprobe confirms a real embedded AAC stereo audio stream at 48 kHz;
+- file duration is approximately 101.299 seconds;
+- no video frames/captions were inspected for this test;
+- no Whisper/ASR transcription was run;
+- the active chat runtime did **not** expose the embedded audio track to the
+  model as direct consumable audio.
+
+Therefore a normal MP4 file attachment, on this current surface/runtime, does
+not solve independent direct-audio listening. It may still be useful for visual
+inspection or for other ChatGPT surfaces that natively ingest video/audio, but
+do not assume embedded audio is available to the model merely because the MP4
+was uploaded.
+
 ## Direct ChatGPT video-file fallback — 2026-10-06
 
 OpenAI's current ChatGPT help documentation says video files can be attached
