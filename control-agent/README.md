@@ -66,6 +66,9 @@ allowlisted action or important operational capability changes.
 - review.artifacts
 - review.metadata
 - review.frames
+- review.audio
+- review.audio-transcript-full
+- review.audio-transcript
 - review.shots
 - media.job
 - media.jobs
