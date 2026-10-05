@@ -145,6 +145,23 @@ idle capacity, while an explicit Short render should preempt/yield background
 preprocessing at a safe checkpoint and allow it to resume from persisted state
 after rendering.
 
+## Caption-validation audio-review performance rule — 2026-10-05
+
+Do not review an entire episode as dozens of uncached `large-v3` window
+requests. `transcribe_aligned` intentionally runs in an isolated subprocess,
+so each uncached request reloads the ASR model.
+
+The branch now provides `review.audio-transcript-full`:
+- run one full analysis-proxy audio verification transcription;
+- cache it by proxy fingerprint + language + verification model + cache version;
+- reuse it across chats/passes;
+- targeted `review.audio-transcript` windows read from that cache when present;
+- the mandatory two-pass, every-word ChatGPT review is unchanged.
+
+This optimization is repository-implemented and should be deployed only after
+the currently active S02E02 uncached audio-window request reaches a safe
+boundary.
+
 ## Current caption-validation work — 2026-10-05
 
 S02E02/source 87 is selected as the first explicit caption-validation episode.
