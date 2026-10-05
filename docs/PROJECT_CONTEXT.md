@@ -1084,9 +1084,11 @@ Current deployed stack:
 Season 2 runtime:
 - source 100 / S02E12 has a completed analysis proxy and workflow 10 is
   PROCESSING / AUDIO_PREPROCESSING;
-- source 101 / S02E13 is ingested; first proxy creation returned HTTP 500 and
-  needs inspection/retry;
-- source 102 / S02E14 proxy creation is currently in progress;
+- source 101 / S02E13 is ingested and full-source inspection is healthy; its
+  first proxy creation returned HTTP 500, and a second proxy attempt is
+  currently in progress;
+- source 102 / S02E14 analysis proxy completed successfully and workflow 11 is
+  QUEUED / AUDIO_PREPROCESSING;
 - S02E22 local file is corrupt (invalid EBML header at byte 0) and must be
   redownloaded before ingest/preprocessing;
 - other valid Season 2 episodes are ingested or locally available for the
