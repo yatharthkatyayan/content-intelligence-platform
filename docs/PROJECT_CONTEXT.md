@@ -1250,9 +1250,11 @@ verification may become READY.
 ### Caption-validation direct-audio safety gate — 2026-10-05
 
 Caption validation now has a mandatory direct-audio evidence path. The
-allowlisted `review.audio` capability exposes only bounded <=45-second audio
-from the persisted analysis proxy and returns the proxy fingerprint plus exact
-source timestamps. Full/focused independent ASR review remains useful evidence
+allowlisted `review.audio` capability exposes exact audio ranges from the
+persisted analysis proxy and returns the proxy fingerprint plus exact source
+timestamps. As of 2026-10-06 there is no application-enforced 45-second ceiling
+on direct audio delivery; the requested range must remain within the approved
+proxy duration. Full/focused independent ASR review remains useful evidence
 but is not sufficient by itself for word-by-word approval.
 
 The verification-context API also fails closed until analysis proxy, audio
@@ -1310,7 +1312,7 @@ live 2-second heartbeat before the successful deployment.
 
 Caption-validation lexical verification is now explicitly independent ChatGPT audio understanding, not a second local Whisper run. The persisted preprocessing WhisperX output remains authoritative for word indexes and timing. For each bounded phase/window the platform extracts actual English-dub audio from the exact persisted analysis proxy and must deliver the clip to ChatGPT as model-consumable audio. ChatGPT determines what is spoken, compares it word-by-word with the baseline, and writes only the correction overlay. Original-episode audio is a bounded fallback for proxy ambiguity.
 
-Do not launch local/GPU `large-v3` or use `review.audio-transcript(-full)` as the caption-verification second opinion. Existing review endpoints remain supported; the pending engineering task is an additive transport that makes the already-working bounded `review.audio` MP3 extraction directly consumable by ChatGPT without breaking endpoint contracts.
+Do not launch local/GPU `large-v3` or use `review.audio-transcript(-full)` as the caption-verification second opinion. Existing review endpoints remain supported. The MCP adapter now returns actual AudioContent and the direct-audio endpoint no longer has a 45-second application cap; the remaining blocker is deploying the latest changes and completing account-side Secure MCP Tunnel/custom-app connectivity, then validating a real ChatGPT audio round trip.
 
 
 ### Whole-proxy R2 review lifecycle — 2026-10-05
@@ -1352,7 +1354,7 @@ The source-101 `Cannot allocate memory` failure was not newly introduced by the 
 
 The current `content-platform-media-bridge` container on `127.0.0.1:8092` is only the MCP translation adapter:
 MCP request -> media-worker review HTTP endpoint -> MCP AudioContent/ImageContent.
-It is not another renderer/preprocessor. Core media processing does not require it, but the currently planned Secure MCP ChatGPT media-access path does.
+It is not another renderer/preprocessor. Core media processing does not require it, but the currently planned Secure MCP ChatGPT media-access path does. The bridge now defaults to `MEDIA_BRIDGE_ALLOWED_ARTIFACT_TYPES=ANALYSIS_PROXY`; because artifact IDs are resolved by the worker only beneath `/app/analysis-proxy`, tunnel access cannot read arbitrary local paths or generated-video roots unless scope is explicitly broadened.
 
 Review artifact audio extraction must become phone-silent during implementation; caption-validation phase completion notifications remain required.
 
