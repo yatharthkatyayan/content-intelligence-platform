@@ -74,16 +74,16 @@ public class AnimeEpisodeWorkflowNotificationService {
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public void captionCorrectionRequired(
+    public void captionValidationRequired(
             Long workflowId,
             Long sourceContentId
     ) {
         record(
                 workflowId,
-                "ANIME_CAPTION_CORRECTION",
+                "ANIME_CAPTION_VALIDATION",
                 "WAITING",
                 sourceContentId,
-                "Audio and video preprocessing are complete. Caption correction is ready."
+                "Audio and video preprocessing are complete. Caption validation is ready."
         );
     }
 
