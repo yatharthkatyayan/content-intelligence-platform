@@ -107,6 +107,15 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - list approved review artifacts such as analysis proxies and generated
     videos.
 - `review.metadata`
+- `review.audio`
+  - returns a direct compressed audio clip from an `ANALYSIS_PROXY` only;
+  - requires an exact timestamp range and rejects windows longer than 45 seconds;
+  - returns the proxy artifact fingerprint, exact start/end timestamps,
+    `audio/mpeg` MIME type and base64 audio payload;
+  - this is the mandatory direct-audio evidence path for word-by-word caption
+    validation; ASR-to-ASR comparison alone is not sufficient;
+  - is intentionally silent on phone because it is an internal validation
+    primitive.
 - `review.audio-transcript-full`
   - reads the full English-dub audio from one `ANALYSIS_PROXY`;
   - independently transcribes it once with a verification model (default
@@ -387,6 +396,9 @@ eventually restored.
 
 Current media-worker routes:
 
+- `POST /api/v1/media/review/audio`
+- `POST /api/v1/media/review/audio-transcript`
+- `POST /api/v1/media/review/audio-transcript-full`
 - `POST /api/v1/media/local-episode/inspect`
 - `POST /api/v1/media/local-episode/transcript`
 - `POST /api/v1/media/local-episode/dub-transcript/cache-key`
