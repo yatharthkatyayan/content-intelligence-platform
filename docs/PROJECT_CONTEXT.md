@@ -943,7 +943,7 @@ task spam.
 Normal episode preprocessing phone milestones are:
 - QUEUED;
 - first actual STARTED;
-- CAPTION_VALIDATION waiting after audio + video preprocessing finish;
+- CAPTION_VALIDATION waiting after analysis proxy + audio + video preprocessing finish;
 - terminal COMPLETED / READY;
 - terminal FAILED.
 
@@ -1117,7 +1117,7 @@ Repository validation for the proxy-first branch:
   canonical docs.
 
 
-### Caption correction is an explicit preprocessing stage — 2026-10-05
+### Caption validation is an explicit preprocessing stage — 2026-10-05
 
 The mandatory Stage 1 order is:
 
