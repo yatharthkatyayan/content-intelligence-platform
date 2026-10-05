@@ -1106,6 +1106,15 @@ operations reach a safe boundary. Do not interrupt them just to update the
 stack.
 
 
+Repository validation for the proxy-first branch:
+- GitHub Actions notification/workflow gate run `37252768290`: 56 tests,
+  0 failures, 0 errors, BUILD SUCCESS;
+- GPU/media-worker gate run `37252594323`: SUCCESS;
+- platform capability validation is green;
+- stale `CAPTION_CORRECTION` / old stage-order references were removed from the
+  canonical docs.
+
+
 ### Caption correction is an explicit preprocessing stage — 2026-10-05
 
 The mandatory Stage 1 order is:
