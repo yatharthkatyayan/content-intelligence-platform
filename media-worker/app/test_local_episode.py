@@ -389,6 +389,172 @@ Where am I?
             response.model,
         )
 
+    def test_groq_full_episode_uses_single_compressed_audio_request(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            episode = root / "episode.mkv"
+            episode.write_bytes(b"episode")
+
+            original_root = main.LOCAL_MEDIA_ROOT
+            original_source_dir = main.SOURCE_DIR
+            original_probe = main.probe_local_episode
+            original_run = main.run_command
+            original_transcribe = main.transcribe_aligned
+
+            captured_commands = []
+            main.LOCAL_MEDIA_ROOT = root
+            main.SOURCE_DIR = root
+            main.probe_local_episode = lambda _: {
+                "streams": [{
+                    "index": 1,
+                    "codec_type": "audio",
+                    "tags": {"language": "eng", "title": "English Dub"},
+                }],
+                "format": {"duration": "1435.0"},
+            }
+
+            def fake_run(command, label, timeout_seconds=7200):
+                captured_commands.append((list(command), label))
+                output = Path(command[-1])
+                output.write_bytes(b"compressed-audio")
+                return SimpleNamespace(stdout="", stderr="")
+
+            main.run_command = fake_run
+            main.transcribe_aligned = lambda audio, _language: SimpleNamespace(
+                language="en",
+                model="whisper-large-v3",
+                text="hello world",
+                words=[
+                    SimpleNamespace(
+                        word_index=0,
+                        text="hello",
+                        start_time_seconds=1.0,
+                        end_time_seconds=1.4,
+                        confidence=None,
+                    ),
+                    SimpleNamespace(
+                        word_index=1,
+                        text="world",
+                        start_time_seconds=1.5,
+                        end_time_seconds=1.9,
+                        confidence=None,
+                    ),
+                ],
+            )
+
+            try:
+                with patch.dict(
+                    os.environ,
+                    {
+                        "ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq",
+                        "GROQ_TRANSCRIPTION_MODEL": "whisper-large-v3",
+                    },
+                    clear=False,
+                ):
+                    response = main.extract_local_episode_dub_transcript(
+                        main.LocalEpisodeDubTranscriptRequest(
+                            relativePath="episode.mkv",
+                            language="en",
+                        )
+                    )
+            finally:
+                main.LOCAL_MEDIA_ROOT = original_root
+                main.SOURCE_DIR = original_source_dir
+                main.probe_local_episode = original_probe
+                main.run_command = original_run
+                main.transcribe_aligned = original_transcribe
+
+        self.assertEqual(1, len(captured_commands))
+        self.assertEqual(
+            "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC",
+            captured_commands[0][1],
+        )
+        self.assertIn("flac", captured_commands[0][0])
+        self.assertEqual("GROQ_WHISPER", response.engine)
+        self.assertEqual("whisper-large-v3", response.model)
+        self.assertIsNone(response.windowStartTimeSeconds)
+        self.assertIsNone(response.windowEndTimeSeconds)
+        self.assertEqual(2, len(response.words))
+
+    def test_groq_full_episode_falls_back_when_flac_is_too_large(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            episode = root / "episode.mkv"
+            episode.write_bytes(b"episode")
+
+            original_root = main.LOCAL_MEDIA_ROOT
+            original_source_dir = main.SOURCE_DIR
+            original_probe = main.probe_local_episode
+            original_run = main.run_command
+            original_transcribe = main.transcribe_aligned
+            original_safe_bytes = main.FREE_TIER_SAFE_FILE_BYTES
+
+            captured_labels = []
+            main.LOCAL_MEDIA_ROOT = root
+            main.SOURCE_DIR = root
+            main.FREE_TIER_SAFE_FILE_BYTES = 100
+            main.probe_local_episode = lambda _: {
+                "streams": [{
+                    "index": 1,
+                    "codec_type": "audio",
+                    "tags": {"language": "eng", "title": "English Dub"},
+                }],
+                "format": {"duration": "1435.0"},
+            }
+
+            def fake_run(command, label, timeout_seconds=7200):
+                captured_labels.append(label)
+                output = Path(command[-1])
+                if output.suffix == ".flac":
+                    output.write_bytes(b"x" * 101)
+                else:
+                    output.write_bytes(b"x" * 50)
+                return SimpleNamespace(stdout="", stderr="")
+
+            main.run_command = fake_run
+            main.transcribe_aligned = lambda audio, _language: SimpleNamespace(
+                language="en",
+                model="whisper-large-v3",
+                text="hello",
+                words=[
+                    SimpleNamespace(
+                        word_index=0,
+                        text="hello",
+                        start_time_seconds=1.0,
+                        end_time_seconds=1.4,
+                        confidence=None,
+                    )
+                ],
+            )
+
+            try:
+                with patch.dict(
+                    os.environ,
+                    {"ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq"},
+                    clear=False,
+                ):
+                    main.extract_local_episode_dub_transcript(
+                        main.LocalEpisodeDubTranscriptRequest(
+                            relativePath="episode.mkv",
+                            language="en",
+                        )
+                    )
+            finally:
+                main.LOCAL_MEDIA_ROOT = original_root
+                main.SOURCE_DIR = original_source_dir
+                main.FREE_TIER_SAFE_FILE_BYTES = original_safe_bytes
+                main.probe_local_episode = original_probe
+                main.run_command = original_run
+                main.transcribe_aligned = original_transcribe
+
+        self.assertEqual(
+            [
+                "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC",
+                "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ M4A",
+            ],
+            captured_labels,
+        )
+
     def test_local_media_reference_resolves_inside_configured_root(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
