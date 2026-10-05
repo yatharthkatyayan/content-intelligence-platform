@@ -52,6 +52,8 @@ class AnimeDubTranscriptVerificationContextServiceTests {
         workflow.setAnalysisProxyConfigFingerprint("proxy-config");
         workflow.setAnalysisProxyFileName("anime-analysis-source.mp4");
         workflow.setAnalysisProxyDurationSeconds(1435.086);
+        workflow.setAudioCompletedAt(java.time.Instant.now());
+        workflow.setVideoCompletedAt(java.time.Instant.now());
 
         AnimeDubTranscriptSnapshot transcript = new AnimeDubTranscriptSnapshot(
                 86L,
@@ -134,6 +136,47 @@ class AnimeDubTranscriptVerificationContextServiceTests {
     }
 
     @Test
+    void rejectsExportUntilVideoPreprocessingIsComplete() {
+        SourceContentRepository sourceContentRepository = mock(SourceContentRepository.class);
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
+        AnimeDubTranscriptPersistenceService transcriptPersistenceService =
+                mock(AnimeDubTranscriptPersistenceService.class);
+        AnimeDubTranscriptCorrectionService correctionService =
+                mock(AnimeDubTranscriptCorrectionService.class);
+
+        AnimeDubTranscriptVerificationContextService service =
+                new AnimeDubTranscriptVerificationContextService(
+                        sourceContentRepository,
+                        workflowRepository,
+                        transcriptPersistenceService,
+                        correctionService
+                );
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(86L);
+        sourceContent.setUrl("local-media:///episode.mkv");
+
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setSourceContent(sourceContent);
+        workflow.setAnalysisProxyCompletedAt(java.time.Instant.now());
+        workflow.setAnalysisProxySourceFingerprint("source-fingerprint");
+        workflow.setAnalysisProxyConfigFingerprint("proxy-config");
+        workflow.setAnalysisProxyFileName("anime-analysis-episode.mp4");
+        workflow.setAnalysisProxyDurationSeconds(1200.0);
+        workflow.setAudioCompletedAt(java.time.Instant.now());
+
+        when(sourceContentRepository.findById(86L))
+                .thenReturn(Optional.of(sourceContent));
+        when(workflowRepository.findBySourceContentId(86L))
+                .thenReturn(Optional.of(workflow));
+
+        assertThatThrownBy(() -> service.get(86L))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("Video preprocessing is not complete");
+    }
+
+    @Test
     void rejectsExportUntilFullEpisodeWhisperTranscriptExists() {
         SourceContentRepository sourceContentRepository = mock(SourceContentRepository.class);
         AnimeEpisodeWorkflowRepository workflowRepository =
@@ -163,6 +206,8 @@ class AnimeDubTranscriptVerificationContextServiceTests {
         workflow.setAnalysisProxyConfigFingerprint("proxy-config");
         workflow.setAnalysisProxyFileName("anime-analysis-episode.mp4");
         workflow.setAnalysisProxyDurationSeconds(1200.0);
+        workflow.setAudioCompletedAt(java.time.Instant.now());
+        workflow.setVideoCompletedAt(java.time.Instant.now());
 
         when(sourceContentRepository.findById(86L))
                 .thenReturn(Optional.of(sourceContent));
