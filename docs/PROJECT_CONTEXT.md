@@ -1659,3 +1659,55 @@ becomes a real bottleneck.
 ### 2026-10-06 update
 
 Groq quality policy: caption quality outranks minimum request count. Whole-episode lossless FLAC is preferred only when it safely fits the Free upload limit; otherwise use 2, then at most 3, lossless FLAC chunks with 6-second overlap. The 2-3 Groq requests may run concurrently with a cap of 3; current Groq Free limits are 20 RPM, 7,200 audio-seconds/hour and 28,800 audio-seconds/day for `whisper-large-v3`. No lossy AAC fallback is used.
+
+
+
+### Groq migration / Docker cleanup phase boundary — 2026-10-06
+
+The Groq quality-first transcript path and Docker cleanup work are now split into
+phases to avoid long-chat/tool timeout risk.
+
+Phase 1 is complete:
+- Groq full-episode audio uses lossless 16 kHz mono FLAC.
+- If one FLAC exceeds the safe upload ceiling, use 2 lossless chunks with
+  6-second overlap; if needed, use 3.
+- Up to 3 chunk requests may run concurrently, while rate/quota guards remain
+  authoritative.
+- The Groq cache/config identity was bumped to
+  `groq-v2-lossless-chunked` so earlier Groq-v1 rows cannot be mistaken for
+  results from the new strategy.
+- Runtime-only MCP cleanup is complete: `media-bridge` and
+  `media-bridge-tunnel` are not running when the tunnel is disabled or
+  incomplete, but their code/images/Compose definitions are retained for future
+  direct-media review.
+- Normal runtime inventory after cleanup is Postgres, Spring API, media worker
+  and control agent.
+- Updater health now treats MCP bridge/tunnel as optional unless explicitly
+  configured.
+- Unnecessary `# syntax=docker/dockerfile:1.7` directives were removed from
+  the Spring/media-worker Dockerfiles so an avoidable Dockerfile-frontend
+  registry lookup cannot block an otherwise cacheable local deployment.
+
+Deployment validation:
+- deployed SHA after the Groq-v2/cache-identity rollout:
+  `b399bb316f7b66460a0116ef6d3ff1fd82eb14b3`;
+- Spring focused suite: 87/87 passing;
+- media-worker Groq/full-episode tests and existing media-worker validation ran
+  through the updater gate;
+- runtime inventory after deployment still contains only the four required
+  containers listed above.
+
+Fresh benchmark status:
+- source 87 fresh Groq-v2 benchmark is tracked by control issue #892;
+- it is intentionally using the new config fingerprint so the older Groq-v1
+  transcript cannot satisfy the request;
+- at this phase boundary the issue is still PROCESSING and has no terminal
+  result yet;
+- do not report a first-run Groq duration until #892 returns a terminal result.
+  The earlier 1.881-second source-87 result was a cache hit and is not a valid
+  first-run benchmark.
+
+Phase 2 should begin only when the user asks to continue. It should read #892
+first, then either record the successful fresh benchmark or diagnose the exact
+failure without repeating completed Phase-1 implementation/cleanup work.
+
