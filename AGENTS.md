@@ -260,6 +260,11 @@ Other episodes may continue background preprocessing, but do not advance that
 episode into Episode Intelligence, creative planning or rendering until the
 full two-pass verification is READY.
 
+Caption validation must use direct persisted-proxy audio evidence, not only
+ASR-to-ASR comparison. Use `review.audio` for bounded <=45-second English-dub
+listening windows. The verification-context boundary must fail closed unless
+analysis proxy, audio preprocessing and video preprocessing are all complete.
+
 Caption validation is explicitly word-by-word and two-pass:
 - every WhisperX word index must be reviewed against the English-dub audio in
   the persisted analysis proxy, including words ultimately left unchanged;
