@@ -132,6 +132,7 @@ services:
       R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
       R2_WARNING_BYTES: ${R2_WARNING_BYTES:-8000000000}
       R2_HARD_LIMIT_BYTES: ${R2_HARD_LIMIT_BYTES:-9000000000}
+      ANALYSIS_PROXY_R2_RETENTION_HOURS: ${ANALYSIS_PROXY_R2_RETENTION_HOURS:-96}
 
       YOUTUBE_OAUTH_CLIENT_SECRET_PATH: /app/youtube-oauth/client_secret.json
       YOUTUBE_OAUTH_TOKENS_DIRECTORY: /app/youtube-tokens
@@ -139,6 +140,7 @@ services:
 
     volumes:
       - "${CONTENT_PLATFORM_GENERATED_HOST_PATH:-./generated}:/app/generated:ro"
+      - "${ANIME_ANALYSIS_PROXY_HOST_PATH:-./analysis-proxy}:/app/analysis-proxy:ro"
       - "${YOUTUBE_OAUTH_CONFIG_HOST_PATH:-./youtube-oauth}:/app/youtube-oauth:ro"
       - "${YOUTUBE_OAUTH_TOKENS_HOST_PATH:-./youtube-tokens}:/app/youtube-tokens"
 
