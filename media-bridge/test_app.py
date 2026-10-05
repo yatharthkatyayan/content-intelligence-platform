@@ -53,9 +53,33 @@ class MediaBridgeTests(unittest.TestCase):
         )
         self.assertIsInstance(result.content[1], AudioContent)
 
-    def test_analysis_proxy_audio_rejects_overlong_window(self):
+    @patch("app._post_json")
+    def test_analysis_proxy_audio_allows_window_longer_than_45_seconds(
+        self,
+        post_json,
+    ):
+        payload = base64.b64encode(b"long-audio").decode("ascii")
+        post_json.return_value = {
+            "artifactId": "anime-analysis-test.mp4",
+            "artifactFingerprint": "fingerprint",
+            "startTimeSeconds": 0.0,
+            "endTimeSeconds": 120.0,
+            "mimeType": "audio/mpeg",
+            "base64Data": payload,
+        }
+
+        result = app.get_analysis_proxy_audio(
+            "anime-analysis-test.mp4",
+            0,
+            120,
+        )
+
+        self.assertIsInstance(result.content[1], AudioContent)
+        post_json.assert_called_once()
+
+    def test_generated_video_is_rejected_by_default_bridge_scope(self):
         with self.assertRaises(ValueError):
-            app.get_analysis_proxy_audio("anime-analysis-test.mp4", 0, 45.1)
+            app.get_review_metadata("GENERATED_VIDEO", "content-test.mp4")
 
     @patch("app._post_json")
     def test_review_frames_return_image_content(self, post_json):
