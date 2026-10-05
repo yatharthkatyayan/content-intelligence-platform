@@ -1,7 +1,8 @@
 package com.yatharth.contentplatform.source.anime.transcript.verification;
 
 import com.yatharth.contentplatform.content.moment.render.SourceDialogueWord;
-import com.yatharth.contentplatform.source.anime.LocalAnimeMediaClient;
+import com.yatharth.contentplatform.source.anime.workflow.AnimeEpisodeWorkflow;
+import com.yatharth.contentplatform.source.anime.workflow.AnimeEpisodeWorkflowRepository;
 import com.yatharth.contentplatform.source.anime.transcript.correction.AnimeDubTranscriptCorrectionService;
 import com.yatharth.contentplatform.source.anime.transcript.correction.AnimeDubTranscriptWordCorrection;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptPersistenceService;
@@ -23,7 +24,8 @@ class AnimeDubTranscriptVerificationContextServiceTests {
     @Test
     void exportsEveryWhisperWordAndExistingCorrectionsWithoutChangingTiming() {
         SourceContentRepository sourceContentRepository = mock(SourceContentRepository.class);
-        LocalAnimeMediaClient mediaClient = mock(LocalAnimeMediaClient.class);
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
         AnimeDubTranscriptPersistenceService transcriptPersistenceService =
                 mock(AnimeDubTranscriptPersistenceService.class);
         AnimeDubTranscriptCorrectionService correctionService =
@@ -32,7 +34,7 @@ class AnimeDubTranscriptVerificationContextServiceTests {
         AnimeDubTranscriptVerificationContextService service =
                 new AnimeDubTranscriptVerificationContextService(
                         sourceContentRepository,
-                        mediaClient,
+                        workflowRepository,
                         transcriptPersistenceService,
                         correctionService
                 );
@@ -42,17 +44,14 @@ class AnimeDubTranscriptVerificationContextServiceTests {
         sourceContent.setTitle("Jujutsu Kaisen S02E01");
         sourceContent.setUrl("local-media:///jjk-s02e01.mkv");
 
-        LocalAnimeMediaClient.Inspection inspection =
-                new LocalAnimeMediaClient.Inspection(
-                        "jjk-s02e01.mkv",
-                        1435.086,
-                        1920,
-                        1080,
-                        "24000/1001",
-                        "source-fingerprint",
-                        "whisper-config",
-                        List.of()
-                );
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setId(1L);
+        workflow.setSourceContent(sourceContent);
+        workflow.setAnalysisProxyCompletedAt(java.time.Instant.now());
+        workflow.setAnalysisProxySourceFingerprint("source-fingerprint");
+        workflow.setAnalysisProxyConfigFingerprint("proxy-config");
+        workflow.setAnalysisProxyFileName("anime-analysis-source.mp4");
+        workflow.setAnalysisProxyDurationSeconds(1435.086);
 
         AnimeDubTranscriptSnapshot transcript = new AnimeDubTranscriptSnapshot(
                 86L,
@@ -88,13 +87,11 @@ class AnimeDubTranscriptVerificationContextServiceTests {
 
         when(sourceContentRepository.findById(86L))
                 .thenReturn(Optional.of(sourceContent));
-        when(mediaClient.inspect("jjk-s02e01.mkv"))
-                .thenReturn(inspection);
-        when(transcriptPersistenceService.findCovering(
+        when(workflowRepository.findBySourceContentId(86L))
+                .thenReturn(Optional.of(workflow));
+        when(transcriptPersistenceService.findBestFullCoverage(
                 86L,
                 "source-fingerprint",
-                "whisper-config",
-                0.0,
                 1435.086
         )).thenReturn(Optional.of(transcript));
         when(correctionService.findAll(
@@ -106,9 +103,15 @@ class AnimeDubTranscriptVerificationContextServiceTests {
         AnimeDubTranscriptVerificationContext result = service.get(86L);
 
         assertThat(result.verificationContextVersion())
-                .isEqualTo("anime-dub-transcript-verification-context-v1");
+                .isEqualTo("anime-dub-transcript-verification-context-v2");
         assertThat(result.transcriptWindowStartTimeSeconds()).isEqualTo(0.0);
         assertThat(result.transcriptWindowEndTimeSeconds()).isEqualTo(1435.086);
+        assertThat(result.analysisProxyArtifactId())
+                .isEqualTo("anime-analysis-source.mp4");
+        assertThat(result.analysisProxyConfigFingerprint())
+                .isEqualTo("proxy-config");
+        assertThat(result.analysisProxyDurationSeconds())
+                .isEqualTo(1435.086);
         assertThat(result.audioStreamIndex()).isEqualTo(1);
         assertThat(result.wordCount()).isEqualTo(4);
         assertThat(result.existingCorrectionCount()).isEqualTo(1);
@@ -133,7 +136,8 @@ class AnimeDubTranscriptVerificationContextServiceTests {
     @Test
     void rejectsExportUntilFullEpisodeWhisperTranscriptExists() {
         SourceContentRepository sourceContentRepository = mock(SourceContentRepository.class);
-        LocalAnimeMediaClient mediaClient = mock(LocalAnimeMediaClient.class);
+        AnimeEpisodeWorkflowRepository workflowRepository =
+                mock(AnimeEpisodeWorkflowRepository.class);
         AnimeDubTranscriptPersistenceService transcriptPersistenceService =
                 mock(AnimeDubTranscriptPersistenceService.class);
         AnimeDubTranscriptCorrectionService correctionService =
@@ -142,7 +146,7 @@ class AnimeDubTranscriptVerificationContextServiceTests {
         AnimeDubTranscriptVerificationContextService service =
                 new AnimeDubTranscriptVerificationContextService(
                         sourceContentRepository,
-                        mediaClient,
+                        workflowRepository,
                         transcriptPersistenceService,
                         correctionService
                 );
@@ -151,24 +155,22 @@ class AnimeDubTranscriptVerificationContextServiceTests {
         sourceContent.setId(86L);
         sourceContent.setUrl("local-media:///episode.mkv");
 
+        AnimeEpisodeWorkflow workflow = new AnimeEpisodeWorkflow();
+        workflow.setId(2L);
+        workflow.setSourceContent(sourceContent);
+        workflow.setAnalysisProxyCompletedAt(java.time.Instant.now());
+        workflow.setAnalysisProxySourceFingerprint("source-fingerprint");
+        workflow.setAnalysisProxyConfigFingerprint("proxy-config");
+        workflow.setAnalysisProxyFileName("anime-analysis-episode.mp4");
+        workflow.setAnalysisProxyDurationSeconds(1200.0);
+
         when(sourceContentRepository.findById(86L))
                 .thenReturn(Optional.of(sourceContent));
-        when(mediaClient.inspect("episode.mkv"))
-                .thenReturn(new LocalAnimeMediaClient.Inspection(
-                        "episode.mkv",
-                        1200.0,
-                        1920,
-                        1080,
-                        "24000/1001",
-                        "source-fingerprint",
-                        "whisper-config",
-                        List.of()
-                ));
-        when(transcriptPersistenceService.findCovering(
+        when(workflowRepository.findBySourceContentId(86L))
+                .thenReturn(Optional.of(workflow));
+        when(transcriptPersistenceService.findBestFullCoverage(
                 86L,
                 "source-fingerprint",
-                "whisper-config",
-                0.0,
                 1200.0
         )).thenReturn(Optional.empty());
 
