@@ -193,6 +193,13 @@ process cannot rely on transcript-to-transcript comparison alone:
 
 No caption-verification submission was performed as part of this hardening.
 
+Repository implementation head after the readiness hardening is
+`ba15c6e02ec7d605bbcccd333d08e459cd6cd9a1`. Deployment/runtime validation is
+still pending because the pre-existing control issue #614 is actively running
+the earlier full-proxy large-v3 transcription and the control plane has not yet
+answered the listener-status probe #616. Do not start a new caption-validation
+pass while that deployment gate is unresolved.
+
 ## Current caption-validation work — 2026-10-05
 
 S02E02/source 87 is selected as the first explicit caption-validation episode.
