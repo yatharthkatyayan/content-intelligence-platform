@@ -1335,9 +1335,7 @@ The local bridge is deployed at
 `6d45f0edc0510a25d7e05e66bac5787a93f71d78` and can convert existing safe
 review endpoints into real MCP AudioContent/ImageContent. The repository also
 contains an optional official tunnel-client v0.0.15 Compose sidecar that will
-auto-start when local tunnel ID/runtime-key values exist; that sidecar code is
-not yet runtime-deployed because the manual update listener is currently
-stopped.
+auto-start when local tunnel ID/runtime-key values exist; that sidecar code is not yet runtime-deployed; the manual update listener was rechecked and is currently LISTENING (PID 848, 2-second poll).
 
 R2 remains temporary private artifact storage/phone access. It is no longer the
 preferred path for bounded caption-listening when the authoritative local proxy
