@@ -1126,6 +1126,16 @@ Repository/runtime validation:
 - stale legacy caption-stage naming and old stage-order references have been
   removed from the canonical docs.
 
+Post-deploy safety follow-up:
+- a later batch-queue race was identified: a new preprocess/batch request could
+  restage a workflow that had already been claimed as PROCESSING;
+- the repository now makes preprocess requests idempotent for PROCESSING
+  workflows: return the live state without requeue/restage;
+- regression coverage is green in GitHub Actions;
+- this safety patch is **not yet deployed** because S02E01/source 86 is actively
+  running ANALYSIS_PROXY and should be allowed to finish that atomic unit first;
+- do not submit another bulk preprocess batch until this guard is deployed.
+
 ### Caption validation is an explicit preprocessing stage — 2026-10-05
 
 The mandatory Stage 1 order is:
