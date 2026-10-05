@@ -336,11 +336,21 @@ User-approved canonical preprocessing order:
 `ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
 CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-`CAPTION_VALIDATION` is performed by ChatGPT using the existing full-episode
-transcript-verification context/submission APIs plus the persisted analysis
-proxy artifact for visual/context review. The validation context must not need
-to reopen the full MKV. Do not move validation before video preprocessing and
-do not remove the proxy-first stage.
+`CAPTION_VALIDATION` is performed by ChatGPT using the transcript-verification
+context/submission APIs and the persisted analysis proxy. Proxy English-dub
+audio is the primary lexical evidence.
+
+Mandatory review rule:
+- explicitly review every WhisperX word against proxy audio;
+- use `review.audio-transcript` windows for independent audio-derived checking;
+- then perform a second complete word-by-word pass;
+- submit verification-v2 with exact proxy artifact/model, reviewPassCount >= 2,
+  and every reviewed word index;
+- unresolved words remain AMBIGUOUS;
+- subtitles are supporting terminology/context only.
+
+The validation context must not need to reopen the full MKV. Do not move
+validation before video preprocessing and do not remove the proxy-first stage.
 
 Phone policy:
 - notify episode QUEUED;
