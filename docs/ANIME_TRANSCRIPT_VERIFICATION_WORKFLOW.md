@@ -32,7 +32,7 @@ time trying alternate audio transports before caption work can continue.
 
 When direct model listening is unavailable after that focused transport check,
 use the approved fallback evidence stack for the entire episode:
-- immutable WhisperX word indexes/order/timestamps and baseline wording;
+- immutable persisted aligned-transcript word indexes/order/timestamps and baseline wording;
 - surrounding full-episode transcript/story context;
 - online-available English CC/subtitles/transcript references where present;
 - character names, canonical JJK terminology and already-verified terminology;
@@ -63,6 +63,47 @@ Approved current fallback sequence: immutable WhisperX context -> contextual
 full-episode review + online CC/subtitle/canonical terminology + proxy visual
 context where useful -> second complete contextual pass -> complete verification
 submission. Unresolved wording remains `AMBIGUOUS`.
+
+## Groq Free provider integration — 2026-10-06
+
+The Groq Free `whisper-large-v3` provider is now implemented behind the same
+media-worker/Java persistence contract as local WhisperX and is deployed for
+configuration/live testing.
+
+Storage compatibility:
+- no DB migration;
+- same `AnimeDubTranscript` table/entity;
+- same persisted aligned-word rows;
+- same cache/window reconstruction logic;
+- same source fingerprint validation;
+- separate transcription config fingerprint so Groq and local WhisperX windows
+  can never be accidentally merged;
+- existing valid local/GPU transcript caches remain reusable.
+
+Normal preprocessing continues to use 60-second windows with 6-second overlap.
+In Groq mode those small WAV windows are uploaded to Groq Free, word timestamps
+are converted to absolute episode timestamps, and Java persists the result
+exactly where it persists local WhisperX output today.
+
+Authority is now provider-neutral: the immutable word indexes/order/timestamps
+from the **persisted aligned preprocessing transcript** are authoritative for an
+episode. The engine/model fields record whether that baseline came from
+`GROQ_WHISPER/whisper-large-v3` or `WHISPER_X/<model>`. Caption verification
+changes wording through the existing overlay; it does not shift baseline timing
+anchors.
+
+Live acceptance gate before Groq replaces local preprocessing by default:
+1. configure a Groq Free API key locally and provider `groq`;
+2. verify one real transcript window returns non-empty timed words and persists
+   under the existing cache contract;
+3. compare that window against an already-known local transcript without
+   recomputing local ASR;
+4. run one complete episode through normal windowed `AUDIO_PREPROCESSING`;
+5. verify full coverage, sensible word timing, persisted engine/model, downstream
+   segment materialization and caption-verification context;
+6. compare elapsed time/resource use with the local baseline.
+
+Until that gate passes, repository default remains `local_whisperx`.
 
 ## Zero-cost cloud transcription candidates — 2026-10-06
 
@@ -96,19 +137,19 @@ Other temporary free options may exist (for example provider trial credits),
 but prefer a renewable free tier over one-time promotional credits.
 
 Any remote-ASR integration remains a second lexical opinion only. Preserve:
-- immutable WhisperX word indexes/order/timestamps;
+- immutable persisted aligned-transcript word indexes/order/timestamps;
 - two complete verification passes;
 - contextual/CC/subtitle/name/terminology reconciliation;
 - AMBIGUOUS for unresolved wording.
 
 ## Authority rules
 
-1. WhisperX word indexes and timestamps are authoritative.
+1. Persisted aligned preprocessing word indexes and timestamps are authoritative.
 2. Embedded subtitles and closed captions are supporting evidence only.
 3. Subtitle/CC wording must never blindly replace dubbed WhisperX wording.
 4. Existing sparse correction overlays are context, not a substitute for the
    complete full-episode verification.
-5. Java derives timing from authoritative WhisperX word indexes. External
+5. Java derives timing from authoritative aligned baseline word indexes. External
    verification does not invent or shift timestamps.
 
 ## Proxy prerequisite for GPU transcription
@@ -136,7 +177,7 @@ For every episode before normal editorial planning/rendering:
 2. Fetch:
    `episode.transcript-verification-context`.
 3. Review the entire episode transcript, not only candidate/Short ranges.
-4. Explicitly account for every WhisperX word in transcript order.
+4. Explicitly account for every aligned baseline word in transcript order.
 5. Correct misunderstood wording, names, terminology and dialogue where the
    audio/context supports it.
 6. Suppress only genuine ASR non-speech/filler when justified.
@@ -179,20 +220,20 @@ Allowed span statuses:
 - `SUPPRESSED_NON_SPEECH`
 - `AMBIGUOUS`
 
-Spans must cover every WhisperX word exactly once, contiguously, in transcript
+Spans must cover every aligned baseline word exactly once, contiguously, in transcript
 order. Java rejects gaps, overlaps and originalWords that do not exactly match
 the immutable WhisperX transcript.
 
 ## Proxy-backed caption-validation operator flow
 
 When an episode reaches `WAITING_FOR_CAPTION_VALIDATION`, ChatGPT must perform
-an explicit **two-pass review of every WhisperX word**.
+an explicit **two-pass review of every aligned baseline word**.
 
 Primary evidence:
 - the English-dub audio in the persisted analysis proxy.
 
 Authoritative alignment:
-- WhisperX word indexes/order/timestamps.
+- persisted aligned-transcript word indexes/order/timestamps.
 
 Required process:
 
@@ -210,7 +251,7 @@ Required process:
    launching WhisperX again;
 7. use `review.frames` on the same proxy when visual context helps with names,
    speakers, signs, lip context, or scene interpretation;
-8. first pass: explicitly classify/correct every WhisperX word;
+8. first pass: explicitly classify/correct every aligned baseline word;
 9. second pass: recheck every word from beginning to end against the cached
    proxy-audio transcript/context, revisiting all corrections and unchanged
    decisions;
@@ -224,7 +265,7 @@ Submission invariants:
   `analysisProxyArtifactId`;
 - `audioReviewModel` is required;
 - `reviewPassCount >= 2`;
-- `reviewedWordIndexes` must exactly equal every WhisperX word index once and
+- `reviewedWordIndexes` must exactly equal every aligned baseline word index once and
   in order;
 - verification spans must still cover the entire WhisperX transcript with no
   gaps/overlaps;
@@ -388,7 +429,7 @@ URL alone does not.
 
 This temporary transport changes only how ChatGPT receives the media. It does
 not change the verification contract:
-- persisted WhisperX word indexes/timings remain authoritative;
+- persisted aligned baseline word indexes/timings remain authoritative;
 - no second ASR pass substitutes for direct audio review;
 - every word must be reviewed;
 - two complete passes remain mandatory;
