@@ -181,6 +181,11 @@ interrupted because application-start recovery requeues PROCESSING workflows at
 the same persisted stage without retry increment and completed/cache-backed
 artifacts are reused. Deployment fails closed if active-render state cannot be
 read. Queued-but-not-started renders do not block deployment.
+ Deployment request #617 was created after implementation, but the existing
+control plane is still occupied by pre-change full-audio review issue #614 and
+has not yet serviced listener-status #616 or deployment #617. Treat deployment
+as pending until the listener/control lane processes it and updater health/tests
+confirm the new SHA.
 
 WhisperX model selection must be read from each persisted transcript artifact.
 The normal local media-worker Compose default is `distil-large-v3`, while paid
