@@ -390,3 +390,48 @@ Simple MCP metadata/status reads do not need to acquire the heavy media lane.
 
 See `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md` for the scheduler design.
 
+
+
+## Temporary operating decision: R2 + Telegram + direct ChatGPT upload
+
+Status update — 2026-10-05:
+
+The autonomous MCP media bridge remains future work, but it is **not a blocker**
+for current media review.
+
+Until MCP is fully connected and empirically validated, use this accepted
+human-assisted bridge:
+
+`local artifact -> guarded private R2 -> Telegram signed-link action -> user phone download -> direct ChatGPT file upload`
+
+For rendered Shorts:
+- use the existing temporary rendered-Short R2 object;
+- user may open/download via the Telegram `Watch Short` action;
+- for complete ChatGPT review, upload the actual MP4 into the conversation.
+
+For whole analysis proxies:
+- use the existing explicit <=96-hour R2 proxy exception;
+- provide a concise Telegram `Download Proxy` signed-link action;
+- user downloads the MP4 and uploads it directly to ChatGPT;
+- ChatGPT can then inspect the actual uploaded media and continue review in
+  logical phases using that same uploaded file.
+
+Do not use third-party R2 mobile applications as the normal path and do not put
+R2 credentials on the phone merely to support review.
+
+### MCP status under this decision
+
+MCP is still desirable for full autonomy because it can eventually remove the
+manual phone download/direct-upload step.
+
+However:
+- do not block caption/media QA waiting for MCP;
+- do not claim R2 signed URLs alone are model-consumable;
+- do not overbuild the bridge before testing actual OpenAI media transport
+  behavior;
+- preserve the deployed 8092 adapter for now unless a later implementation
+  decision explicitly changes it.
+
+The direct uploaded MP4 is the authoritative ChatGPT review input for this
+temporary workflow.
+
