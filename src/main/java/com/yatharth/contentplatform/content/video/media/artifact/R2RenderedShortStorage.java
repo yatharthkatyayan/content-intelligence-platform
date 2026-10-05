@@ -134,16 +134,25 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
                 int partNumber = 1;
                 while (offset < incomingBytes) {
                     long length = Math.min(partSize, incomingBytes - offset);
-                    UploadPartResponse uploaded = client.uploadPart(
-                            UploadPartRequest.builder()
-                                    .bucket(properties.r2Bucket())
-                                    .key(objectKey)
-                                    .uploadId(uploadId)
-                                    .partNumber(partNumber)
-                                    .contentLength(length)
-                                    .build(),
-                            RequestBody.fromFile(localFile, offset, length)
-                    );
+                    UploadPartResponse uploaded;
+                    try (InputStream partInput = Files.newInputStream(localFile)) {
+                        partInput.skipNBytes(offset);
+                        uploaded = client.uploadPart(
+                                UploadPartRequest.builder()
+                                        .bucket(properties.r2Bucket())
+                                        .key(objectKey)
+                                        .uploadId(uploadId)
+                                        .partNumber(partNumber)
+                                        .contentLength(length)
+                                        .build(),
+                                RequestBody.fromInputStream(partInput, length)
+                        );
+                    } catch (IOException exception) {
+                        throw new IllegalStateException(
+                                "Unable to read analysis proxy multipart segment",
+                                exception
+                        );
+                    }
                     completed.add(CompletedPart.builder()
                             .partNumber(partNumber)
                             .eTag(uploaded.eTag())
