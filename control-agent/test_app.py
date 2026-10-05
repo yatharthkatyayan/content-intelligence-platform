@@ -2115,16 +2115,16 @@ class ContentControlAgentTest(unittest.TestCase):
                 },
             )
 
-        with self.assertRaises(ValueError):
-            app.command_to_call(
-                "review.audio",
-                {
-                    "artifactType": "ANALYSIS_PROXY",
-                    "artifactId": "anime-analysis-test.mp4",
-                    "startTimeSeconds": 0.0,
-                    "endTimeSeconds": 46.0,
-                },
-            )
+        long_call = app.command_to_call(
+            "review.audio",
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-test.mp4",
+                "startTimeSeconds": 0.0,
+                "endTimeSeconds": 120.0,
+            },
+        )
+        self.assertEqual(120.0, long_call.body["endTimeSeconds"])
 
     def test_review_audio_transcript_full_maps_to_proxy_endpoint(self):
         call = app.command_to_call(
