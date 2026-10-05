@@ -20,7 +20,7 @@ from .whisperx_transcriber import (
 LOCAL_WHISPERX_PROVIDER = "local_whisperx"
 GROQ_PROVIDER = "groq"
 DEFAULT_PROVIDER = LOCAL_WHISPERX_PROVIDER
-GROQ_CONFIG_VERSION = "groq-v1"
+GROQ_CONFIG_VERSION = "groq-v2-lossless-chunked"
 
 
 def transcription_provider() -> str:
