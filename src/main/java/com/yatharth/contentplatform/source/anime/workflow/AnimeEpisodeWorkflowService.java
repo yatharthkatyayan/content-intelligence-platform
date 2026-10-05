@@ -170,13 +170,16 @@ public class AnimeEpisodeWorkflowService {
                         "Anime episode must be preprocessed before creative production"
                 ));
 
-        if (workflow.getAnalysisProxyCompletedAt() == null
-                || workflow.getAudioCompletedAt() == null
+        // Grandfather legacy workflows that completed the pre-proxy contract.
+        // New or explicitly re-preprocessed episodes persist ANALYSIS_PROXY first,
+        // but already-completed expensive work is not invalidated solely because
+        // proxy metadata was introduced later.
+        if (workflow.getAudioCompletedAt() == null
                 || workflow.getTranscriptVerifiedAt() == null
                 || workflow.getVideoCompletedAt() == null
                 || workflow.getIntelligenceCompletedAt() == null) {
             throw new IllegalStateException(
-                    "Creative production requires completed analysis proxy, audio, full-episode caption validation, video, and Episode Intelligence preprocessing"
+                    "Creative production requires completed audio, full-episode caption validation, video, and Episode Intelligence preprocessing"
             );
         }
 
