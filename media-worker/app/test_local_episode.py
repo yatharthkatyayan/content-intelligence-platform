@@ -476,7 +476,7 @@ Where am I?
         self.assertIsNone(response.windowEndTimeSeconds)
         self.assertEqual(2, len(response.words))
 
-    def test_groq_full_episode_falls_back_when_flac_is_too_large(self):
+    def test_groq_full_episode_uses_two_lossless_chunks_when_full_flac_is_too_large(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
             episode = root / "episode.mkv"
@@ -490,6 +490,7 @@ Where am I?
             original_safe_bytes = main.FREE_TIER_SAFE_FILE_BYTES
 
             captured_labels = []
+            transcribed_names = []
             main.LOCAL_MEDIA_ROOT = root
             main.SOURCE_DIR = root
             main.FREE_TIER_SAFE_FILE_BYTES = 100
@@ -505,27 +506,36 @@ Where am I?
             def fake_run(command, label, timeout_seconds=7200):
                 captured_labels.append(label)
                 output = Path(command[-1])
-                if output.suffix == ".flac":
+                if label == "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC":
                     output.write_bytes(b"x" * 101)
                 else:
                     output.write_bytes(b"x" * 50)
                 return SimpleNamespace(stdout="", stderr="")
 
+            def fake_transcribe(audio, _language):
+                transcribed_names.append(Path(audio).name)
+                text = (
+                    "hello"
+                    if "part-1" in Path(audio).name
+                    else "world"
+                )
+                return SimpleNamespace(
+                    language="en",
+                    model="whisper-large-v3",
+                    text=text,
+                    words=[
+                        SimpleNamespace(
+                            word_index=0,
+                            text=text,
+                            start_time_seconds=1.0,
+                            end_time_seconds=1.4,
+                            confidence=None,
+                        )
+                    ],
+                )
+
             main.run_command = fake_run
-            main.transcribe_aligned = lambda audio, _language: SimpleNamespace(
-                language="en",
-                model="whisper-large-v3",
-                text="hello",
-                words=[
-                    SimpleNamespace(
-                        word_index=0,
-                        text="hello",
-                        start_time_seconds=1.0,
-                        end_time_seconds=1.4,
-                        confidence=None,
-                    )
-                ],
-            )
+            main.transcribe_aligned = fake_transcribe
 
             try:
                 with patch.dict(
@@ -533,7 +543,7 @@ Where am I?
                     {"ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq"},
                     clear=False,
                 ):
-                    main.extract_local_episode_dub_transcript(
+                    response = main.extract_local_episode_dub_transcript(
                         main.LocalEpisodeDubTranscriptRequest(
                             relativePath="episode.mkv",
                             language="en",
@@ -550,10 +560,68 @@ Where am I?
         self.assertEqual(
             [
                 "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC",
-                "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ M4A",
+                "EXTRACT GROQ ENGLISH DUB FLAC PART 1",
+                "EXTRACT GROQ ENGLISH DUB FLAC PART 2",
             ],
             captured_labels,
         )
+        self.assertCountEqual(
+            ["dub-audio-part-1.flac", "dub-audio-part-2.flac"],
+            transcribed_names,
+        )
+        self.assertEqual(2, len(response.words))
+        self.assertEqual("hello", response.words[0].text)
+        self.assertEqual("world", response.words[1].text)
+        self.assertGreater(response.words[1].startTimeSeconds, 700.0)
+
+    def test_groq_full_episode_uses_three_lossless_chunks_when_two_are_still_too_large(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            episode = root / "episode.mkv"
+            episode.write_bytes(b"episode")
+
+            original_root = main.LOCAL_MEDIA_ROOT
+            original_source_dir = main.SOURCE_DIR
+            original_run = main.run_command
+            original_safe_bytes = main.FREE_TIER_SAFE_FILE_BYTES
+
+            main.LOCAL_MEDIA_ROOT = root
+            main.SOURCE_DIR = root
+            main.FREE_TIER_SAFE_FILE_BYTES = 100
+
+            def fake_run(command, label, timeout_seconds=7200):
+                output = Path(command[-1])
+                if label == "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC":
+                    output.write_bytes(b"x" * 101)
+                else:
+                    duration = float(command[command.index("-t") + 1])
+                    output.write_bytes(
+                        b"x" * (101 if duration > 600.0 else 50)
+                    )
+                return SimpleNamespace(stdout="", stderr="")
+
+            main.run_command = fake_run
+
+            try:
+                windows, paths, strategy = (
+                    main._prepare_groq_full_episode_audio(
+                        episode,
+                        1,
+                        1435.0,
+                        root,
+                    )
+                )
+            finally:
+                main.LOCAL_MEDIA_ROOT = original_root
+                main.SOURCE_DIR = original_source_dir
+                main.FREE_TIER_SAFE_FILE_BYTES = original_safe_bytes
+                main.run_command = original_run
+
+        self.assertEqual("3_chunk_flac", strategy)
+        self.assertEqual(3, len(windows))
+        self.assertEqual(3, len(paths))
+        self.assertAlmostEqual(6.0, windows[0][1] - windows[1][0], places=2)
+        self.assertAlmostEqual(6.0, windows[1][1] - windows[2][0], places=2)
 
     def test_local_media_reference_resolves_inside_configured_root(self):
         with tempfile.TemporaryDirectory() as temp_dir:
