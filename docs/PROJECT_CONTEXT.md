@@ -36,6 +36,27 @@ claim ChatGPT audio verification is operational until ChatGPT itself receives
 and consumes a real AudioContent result from this deployed bridge.
 
 
+### Caption verification fallback decision — 2026-10-06
+
+The user does not want phone/Telegram notifications for
+`REVIEW_ARTIFACT_AUDIO`; those bounded review fetches are internal review
+primitives and must remain silent.
+
+The MCP bridge/tunnel/app is working, and the bridge returns proper
+`AudioContent(audio/mpeg)`, but the active ChatGPT connector exposes only the
+text descriptor rather than model-consumable audio. Do not spend more time on
+audio transport for the current caption milestone.
+
+Proceed with the approved caption-accuracy fallback:
+immutable WhisperX indexes/timestamps + full transcript/story context +
+online-available English CC/subtitles + canonical character/term knowledge +
+proxy frames/visual context + other trustworthy evidence. CC/subtitles are
+supporting evidence only because dub wording can differ. Keep two complete
+word-by-word passes; mark unresolved wording AMBIGUOUS rather than guessing.
+
+The current ANALYSIS_PROXY-root scope is explicitly acceptable to the user for
+now; no single-artifact MCP allowlist is required.
+
 ### ChatGPT MCP app callable — 2026-10-06
 
 The `content platform MCP` app is now visible and callable from ChatGPT. The
