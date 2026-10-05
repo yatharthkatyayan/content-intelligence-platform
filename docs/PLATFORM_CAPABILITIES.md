@@ -660,3 +660,28 @@ The platform is adding a dedicated narrow read-only media bridge. Until its firs
 - continue using the existing R2/local lifecycle and review extraction primitives;
 - treat `docs/CHATGPT_MEDIA_BRIDGE.md` as the design authority for this capability.
 
+
+
+### Local MCP media bridge — deployed / tunnel pending
+
+The local stack now includes:
+- `content-platform-media-bridge`;
+- host loopback `127.0.0.1:8092`;
+- Streamable HTTP MCP path `/mcp`;
+- `get_analysis_proxy_audio` -> actual MCP audio/mpeg content, <=45 sec;
+- `get_review_frames` -> actual MCP image content;
+- `get_review_metadata`.
+
+The service delegates to the existing allowlisted media-worker review endpoints
+and therefore does not accept arbitrary filesystem paths or arbitrary URLs.
+
+Repository support also includes optional service `media-bridge-tunnel` using
+OpenAI's official tunnel-client. When local `.env` contains both
+`CONTENT_PLATFORM_MCP_TUNNEL_ID` and
+`CONTENT_PLATFORM_MCP_TUNNEL_API_KEY`, the updater starts the tunnel
+automatically. Secrets must remain local and must not be committed or pasted
+into chat.
+
+The bridge is not yet ChatGPT-callable until the one-time tunnel/app association
+is completed and the new tunnel-sidecar repository change is deployed.
+
