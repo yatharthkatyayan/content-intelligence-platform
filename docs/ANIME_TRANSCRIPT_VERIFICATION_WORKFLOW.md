@@ -64,6 +64,43 @@ full-episode review + online CC/subtitle/canonical terminology + proxy visual
 context where useful -> second complete contextual pass -> complete verification
 submission. Unresolved wording remains `AMBIGUOUS`.
 
+## Zero-cost cloud transcription candidates — 2026-10-06
+
+The user does not want to pay for caption-verification transcription. Do not
+introduce OpenAI paid transcription or another paid STT service for this
+workflow without new explicit approval.
+
+Preferred zero-cost remote ASR candidate:
+- **Groq Free Plan** using `whisper-large-v3` for the independent lexical
+  second opinion.
+- Current official Free Plan limits list 28,800 audio seconds/day and 7,200
+  audio seconds/hour for both `whisper-large-v3` and
+  `whisper-large-v3-turbo`, with 2,000 requests/day and a 25 MB free-tier file
+  limit.
+- Stay on Groq Free Plan. Do not add a payment method or upgrade to Developer
+  tier for this workflow. If a free quota/rate limit is reached, fail/defer
+  rather than incur cost.
+- Prefer `whisper-large-v3` over turbo when lexical accuracy matters more than
+  speed; WhisperX remains authoritative for timing/indexes.
+
+Strong fallback because the project already uses Cloudflare:
+- **Cloudflare Workers AI** with `@cf/openai/whisper-large-v3-turbo` or
+  `@cf/openai/whisper`.
+- Workers Free currently includes 10,000 Neurons/day at no charge. On the Free
+  plan, exceeding the free allocation fails rather than silently billing; paid
+  overage requires moving to Workers Paid.
+- The free allocation is shared with any other Workers AI usage, so monitor it
+  rather than assuming all 10,000 Neurons are available for transcription.
+
+Other temporary free options may exist (for example provider trial credits),
+but prefer a renewable free tier over one-time promotional credits.
+
+Any remote-ASR integration remains a second lexical opinion only. Preserve:
+- immutable WhisperX word indexes/order/timestamps;
+- two complete verification passes;
+- contextual/CC/subtitle/name/terminology reconciliation;
+- AMBIGUOUS for unresolved wording.
+
 ## Authority rules
 
 1. WhisperX word indexes and timestamps are authoritative.
