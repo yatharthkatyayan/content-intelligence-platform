@@ -53,13 +53,36 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
             Long mediaJobId,
             Path localFile
     ) {
+        return uploadFile(
+                "rendered-shorts/media-job-" + mediaJobId + "/",
+                localFile,
+                "video/mp4",
+                "rendered Short media job #" + mediaJobId
+        );
+    }
+
+    public RenderedShortUploadResult uploadAnalysisProxy(
+            Long sourceContentId,
+            Path localFile
+    ) {
+        return uploadFile(
+                "analysis-proxies/source-content-" + sourceContentId + "/",
+                localFile,
+                "video/mp4",
+                "analysis proxy source content #" + sourceContentId
+        );
+    }
+
+    private RenderedShortUploadResult uploadFile(
+            String objectPrefix,
+            Path localFile,
+            String contentType,
+            String operationLabel
+    ) {
         requireConfigured();
 
         String fileName = localFile.getFileName().toString();
-        String objectKey = "rendered-shorts/media-job-"
-                + mediaJobId
-                + "/"
-                + fileName;
+        String objectKey = objectPrefix + fileName;
 
         final long incomingBytes;
         try {
@@ -100,14 +123,14 @@ public class R2RenderedShortStorage implements RenderedShortStorage {
             operationBudgetService.reserve(
                     R2OperationClass.CLASS_A,
                     1L,
-                    "PutObject rendered Short media job #" + mediaJobId
+                    "PutObject " + operationLabel
             );
 
             client.putObject(
                     PutObjectRequest.builder()
                             .bucket(properties.r2Bucket())
                             .key(objectKey)
-                            .contentType("video/mp4")
+                            .contentType(contentType)
                             .contentDisposition(
                                     "inline; filename=\"" + fileName + "\""
                             )
