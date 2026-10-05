@@ -247,6 +247,31 @@ The remaining blocker is account-side transport configuration. Runtime currently
 reports: media bridge tunnel not configured; the local MCP bridge remains
 available only on host loopback.
 
+## ChatGPT Desktop local-plugin transport — 2026-10-06
+
+A repo-local Desktop plugin is now packaged as the preferred no-public-exposure
+transport when ChatGPT Desktop supports local MCP plugins for the user's account:
+
+- plugin: `plugins/content-platform-media-review/plugin.json`;
+- MCP wiring: `plugins/content-platform-media-review/mcp.json`;
+- repo marketplace: `.agents/plugins/marketplace.json`;
+- MCP URL: `http://127.0.0.1:8092/mcp`;
+- server remains loopback-only;
+- default bridge artifact scope remains `ANALYSIS_PROXY` only.
+
+The repo marketplace can be added from a supported local client with:
+
+`codex plugin marketplace add yatharthkatyayan/content-intelligence-platform --ref feature/engagement-bait-cross-episode-render`
+
+Then restart ChatGPT Desktop, install `content-platform-media-review` from the
+`Content Platform Local` marketplace, and test in a new Desktop chat. Local MCP
+plugin tools do not become available in web/mobile merely because the plugin is
+saved to the account.
+
+This Desktop path does not require exposing the bridge publicly or provisioning
+a Secure MCP Tunnel. Secure MCP Tunnel remains the separate option for supported
+web/remote custom-MCP access.
+
 ## Validation gate
 
 The bridge is not considered end-to-end DONE until ChatGPT itself calls
