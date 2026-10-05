@@ -10,7 +10,11 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.anyDouble;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -243,6 +247,126 @@ class AnimeDubTranscriptCacheServiceTests {
                                         .equals("large-v3")
                                         && transcript.words().size() == 1
                 )
+        );
+    }
+
+    @Test
+    void groqFullEpisodePreprocessUsesOneRequestAndPersistsSameFullEpisodeContract() {
+        LocalAnimeMediaClient mediaClient = mock(LocalAnimeMediaClient.class);
+        AnimeDubTranscriptPersistenceService persistence =
+                mock(AnimeDubTranscriptPersistenceService.class);
+        AnimeDubTranscriptCacheService service =
+                new AnimeDubTranscriptCacheService(mediaClient, persistence);
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(87L);
+        sourceContent.setUrl("local-media:///JJK%20S02E02.mkv");
+
+        LocalAnimeMediaClient.Inspection inspection =
+                new LocalAnimeMediaClient.Inspection(
+                        "JJK S02E02.mkv",
+                        1435.0,
+                        1920,
+                        1080,
+                        "24000/1001",
+                        "source-fingerprint",
+                        "groq-config-fingerprint",
+                        List.of()
+                );
+
+        LocalAnimeMediaClient.DubTranscriptCacheKey cacheKey =
+                new LocalAnimeMediaClient.DubTranscriptCacheKey(
+                        "JJK S02E02.mkv",
+                        "source-fingerprint",
+                        "groq-config-fingerprint",
+                        "groq",
+                        true
+                );
+
+        LocalAnimeMediaClient.DubTranscript response =
+                new LocalAnimeMediaClient.DubTranscript(
+                        "JJK S02E02.mkv",
+                        "source-fingerprint",
+                        "groq-config-fingerprint",
+                        null,
+                        null,
+                        1,
+                        "en",
+                        "GROQ_WHISPER",
+                        "whisper-large-v3",
+                        "hello world",
+                        List.of(
+                                new LocalAnimeMediaClient.AlignedWord(
+                                        0,
+                                        "hello",
+                                        1.0,
+                                        1.4,
+                                        null
+                                ),
+                                new LocalAnimeMediaClient.AlignedWord(
+                                        1,
+                                        "world",
+                                        1.5,
+                                        1.9,
+                                        null
+                                )
+                        )
+                );
+
+        AnimeDubTranscriptSnapshot persisted =
+                new AnimeDubTranscriptSnapshot(
+                        87L,
+                        "source-fingerprint",
+                        "groq-config-fingerprint",
+                        null,
+                        null,
+                        1,
+                        "en",
+                        "GROQ_WHISPER",
+                        "whisper-large-v3",
+                        "hello world",
+                        List.of()
+                );
+
+        when(mediaClient.inspect("JJK S02E02.mkv"))
+                .thenReturn(inspection);
+        when(mediaClient.dubTranscriptCacheKey("JJK S02E02.mkv"))
+                .thenReturn(cacheKey);
+        when(persistence.findFullEpisode(
+                87L,
+                "source-fingerprint",
+                "groq-config-fingerprint"
+        )).thenReturn(java.util.Optional.empty());
+        when(mediaClient.dubTranscriptFullEpisode(
+                "JJK S02E02.mkv",
+                null,
+                "en"
+        )).thenReturn(response);
+        when(persistence.saveFullEpisode(87L, response))
+                .thenReturn(persisted);
+
+        AnimeDubTranscriptCacheService.PreprocessResult result =
+                service.preprocessEpisode(
+                        sourceContent,
+                        60.0,
+                        6.0
+                );
+
+        assertThat(result.chunkCount()).isEqualTo(1);
+        assertThat(result.transcript()).isSameAs(persisted);
+
+        verify(mediaClient).dubTranscriptFullEpisode(
+                "JJK S02E02.mkv",
+                null,
+                "en"
+        );
+        verify(persistence).saveFullEpisode(87L, response);
+        verify(mediaClient, never()).dubTranscriptWindow(
+                eq("JJK S02E02.mkv"),
+                org.mockito.ArgumentMatchers.<Integer>any(),
+                eq("en"),
+                anyDouble(),
+                anyDouble()
         );
     }
 
