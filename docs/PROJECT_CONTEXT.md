@@ -1324,3 +1324,26 @@ Important interpretation: `WAITING_FOR_CAPTION_VALIDATION` means the expensive p
 
 R2 upload is operational for rendered Shorts and whole analysis proxies, but signed URLs alone do not make the media model-consumable in the current ChatGPT runtime. The next platform capability is a reusable read-only ChatGPT media bridge. It must be free/free-tier where practical, must not expose the user's laptop or R2 credentials, and must return actual media content to ChatGPT. The first validation target is bounded audio from S02E02/sourceContentId 87's AVAILABLE R2 proxy. See `docs/CHATGPT_MEDIA_BRIDGE.md`.
 
+
+
+### Media bridge architecture selected and local adapter deployed — 2026-10-05
+
+The best current architecture for autonomous ChatGPT media access is:
+`media-worker -> local MCP media bridge -> OpenAI Secure MCP Tunnel -> ChatGPT`.
+
+The local bridge is deployed at
+`6d45f0edc0510a25d7e05e66bac5787a93f71d78` and can convert existing safe
+review endpoints into real MCP AudioContent/ImageContent. The repository also
+contains an optional official tunnel-client v0.0.15 Compose sidecar that will
+auto-start when local tunnel ID/runtime-key values exist; that sidecar code is
+not yet runtime-deployed because the manual update listener is currently
+stopped.
+
+R2 remains temporary private artifact storage/phone access. It is no longer the
+preferred path for bounded caption-listening when the authoritative local proxy
+already exists. Cloudflare Worker/R2 is the fallback relay if OpenAI Secure MCP
+Tunnel is unavailable.
+
+End-to-end status remains IN_PROGRESS until ChatGPT receives a real S02E02 audio
+content block through the tunnel. See `docs/CHATGPT_MEDIA_BRIDGE.md`.
+
