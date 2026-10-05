@@ -329,11 +329,6 @@ function Start-MediaBridgeTunnelIfConfigured {
     $tunnelId = Get-DotEnvValue $envFile "CONTENT_PLATFORM_MCP_TUNNEL_ID"
     $tunnelApiKey = Get-DotEnvValue $envFile "CONTENT_PLATFORM_MCP_TUNNEL_API_KEY"
 
-    if (-not $tunnelId -or -not $tunnelApiKey) {
-        Write-UpdaterLog "media bridge tunnel not configured; local MCP bridge remains available on host loopback only"
-        return
-    }
-
     $composeArgs = @(
         "-p", "contentplatform",
         "-f", (Join-Path $deployRepo "docker-compose.yml")
@@ -342,12 +337,41 @@ function Start-MediaBridgeTunnelIfConfigured {
         $composeArgs += @("--env-file", $envFile)
     }
 
+    if (-not $tunnelId -or -not $tunnelApiKey) {
+        Write-UpdaterLog "media bridge tunnel not configured; removing inactive media bridge/tunnel runtime containers"
+        Invoke-Checked "docker" (@("compose") + $composeArgs + @(
+            "--profile", "media-bridge-tunnel",
+            "rm", "-s", "-f",
+            "media-bridge-tunnel",
+            "media-bridge"
+        ))
+        return
+    }
+
     Write-UpdaterLog "starting configured OpenAI Secure MCP tunnel sidecar"
     Invoke-Checked "docker" (@("compose") + $composeArgs + @(
         "--profile", "media-bridge-tunnel",
         "up", "-d", "--no-build",
+        "media-bridge",
         "media-bridge-tunnel"
     ))
+}
+
+function Write-PlatformContainerInventory {
+    $containers = & docker ps -a `
+        --filter "label=com.docker.compose.project=contentplatform" `
+        --format "{{.Names}}|{{.Status}}"
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Unable to inspect Content Platform Docker containers."
+    }
+
+    $summary = ($containers | Sort-Object) -join "; "
+    if (-not $summary) {
+        $summary = "none"
+    }
+
+    Write-UpdaterLog "contentplatform container inventory: $summary"
 }
 
 function Start-PlatformStackFromStableImages {
@@ -426,7 +450,6 @@ function Start-PlatformStackFromStableImages {
 
         $applicationArgs += @(
             "media-worker",
-            "media-bridge",
             "content-api",
             "content-control-agent"
         )
@@ -462,6 +485,7 @@ if ($currentSha -eq $targetSha) {
 
     if (Test-PlatformStackHealthy) {
         Start-MediaBridgeTunnelIfConfigured
+    Write-PlatformContainerInventory
         Write-UpdaterLog "already deployed $targetSha"
         exit 0
     }
@@ -471,6 +495,7 @@ if ($currentSha -eq $targetSha) {
     Start-PlatformStackFromStableImages
     Wait-ForPlatformStack
     Start-MediaBridgeTunnelIfConfigured
+    Write-PlatformContainerInventory
 
     Write-UpdaterLog "recovered deployed stack $targetSha"
     exit 0
@@ -579,6 +604,7 @@ try {
     Start-PlatformStackFromStableImages -ForceRecreate
     Wait-ForPlatformStack
     Start-MediaBridgeTunnelIfConfigured
+    Write-PlatformContainerInventory
 
     Set-Content -LiteralPath $deployedShaFile -Value $targetSha -Encoding ASCII
 
@@ -616,6 +642,7 @@ catch {
         Start-PlatformStackFromStableImages -ForceRecreate
         Wait-ForPlatformStack
         Start-MediaBridgeTunnelIfConfigured
+    Write-PlatformContainerInventory
     }
     else {
         Write-UpdaterLog "no complete previous containerized stack exists yet; leaving deployment state unchanged for automatic retry"
