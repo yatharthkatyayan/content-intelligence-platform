@@ -1711,3 +1711,28 @@ Phase 2 should begin only when the user asks to continue. It should read #892
 first, then either record the successful fresh benchmark or diagnose the exact
 failure without repeating completed Phase-1 implementation/cleanup work.
 
+
+
+### Phase 1 terminal verification — 2026-10-06
+
+Phase 1 was re-verified after the connection interruption:
+- local updater reports IDLE with deployed SHA `b399bb316f7b66460a0116ef6d3ff1fd82eb14b3`;
+- focused Spring validation passed 87/87;
+- media-worker Groq/full-episode tests passed through the updater gate;
+- runtime inventory contains only `content-platform-postgres`,
+  `content-platform-api`, `content-platform-media-worker`, and
+  `content-platform-control-agent`;
+- `content-platform-media-bridge` and
+  `content-platform-media-bridge-tunnel` remain retained in source/Compose but
+  are removed from runtime while MCP tunnel use is disabled/incomplete;
+- Groq quality-first transcription is deployed with lossless single-FLAC
+  preference and 2-then-3 chunk fallback using 6-second overlap, with up to
+  3 concurrent Groq chunk requests;
+- Groq cache identity is `groq-v2-lossless-chunked`, preventing reuse of
+  earlier Groq-v1 results as validation of the new strategy;
+- remote/free video processing was evaluated only; no video-cloud service has
+  been implemented.
+
+Phase 2 is intentionally paused at this boundary. It owns only the fresh Groq
+benchmark and transcript-quality validation. Do not repeat Phase-1 cleanup or
+implementation work when Phase 2 resumes.
