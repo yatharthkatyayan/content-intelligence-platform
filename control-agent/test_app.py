@@ -497,6 +497,36 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_review_audio_transcript_maps_to_analysis_proxy_audio_endpoint(self):
+        call = app.command_to_call(
+            "review.audio-transcript",
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-source.mp4",
+                "startTimeSeconds": 10.0,
+                "endTimeSeconds": 25.0,
+                "verificationModel": "large-v3",
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/review/audio-transcript"
+            )
+        )
+        self.assertEqual(
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-source.mp4",
+                "startTimeSeconds": 10.0,
+                "endTimeSeconds": 25.0,
+                "language": "en",
+                "verificationModel": "large-v3",
+            },
+            call.body,
+        )
+
     def test_media_rendered_access_maps_to_admin_api(self):
         call = app.command_to_call(
             "media.rendered-access",
