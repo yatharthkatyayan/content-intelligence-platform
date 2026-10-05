@@ -303,3 +303,144 @@ For the current 8-GB / ~4-GB-Docker laptop:
 - benchmark actual memory peaks before enabling overlap;
 - future stronger hardware gets a separate throughput-expansion plan.
 
+
+
+## First live overlap benchmark — 2026-10-05
+
+Scope: **non-invasive functional benchmark only**. No production code, Docker
+limits, queue behavior, model configuration, worker count or concurrency settings
+were changed.
+
+### What was active
+
+SourceContentId 106 / workflow 21 was confirmed actively:
+
+- status: `PROCESSING`;
+- stage: `VIDEO_PREPROCESSING`;
+- retryCount: 0;
+- errorMessage: null;
+- analysis proxy already complete;
+- audio preprocessing already complete;
+- video preprocessing still in progress.
+
+This gave a real background heavy-lane workload without starting a synthetic
+benchmark job.
+
+### Review target
+
+S02E02/sourceContentId 87 finalized analysis proxy:
+
+`anime-analysis-942952424ae41b06-7c80c32d4d.mp4`
+
+Fingerprint:
+
+`3d4879683347de51366c36b429a58462492cdca240a2f9a82e09cb777b384b3a`
+
+Proxy metadata:
+- size: 140,008,100 bytes;
+- duration: 1435.04 seconds;
+- video: 854x480 @ 24000/1001;
+- audio present: true.
+
+### Operations tested while source 106 video preprocessing remained active
+
+1. `review.metadata`
+   - result: HTTP 200;
+   - no preprocessing retry/error observed.
+
+2. `review.audio`
+   - range: 40.0s-70.0s;
+   - duration: 30 seconds;
+   - result: HTTP 200;
+   - returned real `audio/mpeg` payload;
+   - no preprocessing retry/error observed afterward.
+
+3. `review.frames`
+   - range: 40.0s-70.0s;
+   - maxSamples: 1;
+   - result: HTTP 200;
+   - returned one real image payload;
+   - no preprocessing retry/error observed afterward.
+
+After the audio and frame operations, source 106 still reported:
+
+- status: `PROCESSING`;
+- stage: `VIDEO_PREPROCESSING`;
+- retryCount: 0;
+- errorMessage: null.
+
+### What this benchmark proves
+
+This test provides real evidence that the current stack can service:
+- metadata reads;
+- one 30-second proxy-audio extraction;
+- one single-frame extraction;
+
+while a real background **video preprocessing** workflow remains active, without
+an immediate workflow failure/retry/corruption signal.
+
+Therefore a very small LIGHT_REVIEW lane appears technically feasible during
+VIDEO_PREPROCESSING on the current machine.
+
+### What this benchmark does NOT prove
+
+It does **not** prove that review extraction is safe while
+`distil-large-v3`/WhisperX is resident.
+
+Reasons:
+- no episode was in AUDIO_PREPROCESSING/WhisperX during this test;
+- the existing control plane has no Docker/container/process memory telemetry;
+- therefore peak RAM/headroom was not measured;
+- the repository already contains a real `Cannot allocate memory` event from
+  preprocessing history.
+
+Do not infer memory safety merely from successful process/container startup.
+
+### Current recommendation after benchmark
+
+**PROVISIONAL GO**:
+- metadata/transcript/manifests;
+- already-produced small media payloads;
+- one bounded audio extraction;
+- one single-frame extraction;
+
+may be considered candidates for a LIGHT_REVIEW lane during VIDEO_PREPROCESSING.
+
+**NO-GO / UNPROVEN**:
+- any review overlap while local WhisperX is actively loaded;
+- multiple simultaneous review extractions;
+- multi-frame/broad visual analysis;
+- long video decode/transcode;
+- shot/face analysis;
+- any second ASR/model process;
+- creative render + preprocessing overlap.
+
+Until a WhisperX-specific overlap benchmark is available, use the conservative
+rule:
+
+`WhisperX active -> metadata/transcript reads only; defer FFmpeg-based review extraction`.
+
+This benchmark is not sufficient justification to implement queue/concurrency
+changes yet. It only establishes that the lightweight-review concept is viable
+enough to continue evaluating.
+
+### Follow-up benchmark needed before implementation decision
+
+When the normal background queue naturally reaches an
+`AUDIO_PREPROCESSING` / local `distil-large-v3` stage, repeat only:
+
+1. metadata read;
+2. one 30-second audio extraction;
+
+against a different already-finalized proxy.
+
+Stop immediately on:
+- OOM/memory allocation errors;
+- WhisperX child failure;
+- retry increment;
+- meaningful preprocessing stall/failure.
+
+Container/process RAM telemetry would improve confidence, but adding such
+instrumentation requires explicit user approval because the current control plane
+does not expose it.
+
