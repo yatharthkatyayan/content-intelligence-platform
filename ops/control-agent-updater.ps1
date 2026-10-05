@@ -326,6 +326,7 @@ function Wait-ForPlatformStack {
 }
 
 function Start-MediaBridgeTunnelIfConfigured {
+    $tunnelEnabled = (Get-DotEnvValue $envFile "CONTENT_PLATFORM_MCP_TUNNEL_ENABLED")
     $tunnelId = Get-DotEnvValue $envFile "CONTENT_PLATFORM_MCP_TUNNEL_ID"
     $tunnelApiKey = Get-DotEnvValue $envFile "CONTENT_PLATFORM_MCP_TUNNEL_API_KEY"
 
@@ -337,8 +338,12 @@ function Start-MediaBridgeTunnelIfConfigured {
         $composeArgs += @("--env-file", $envFile)
     }
 
-    if (-not $tunnelId -or -not $tunnelApiKey) {
-        Write-UpdaterLog "media bridge tunnel not configured; removing inactive media bridge/tunnel runtime containers"
+    if (
+        $tunnelEnabled -ne "true" -or
+        -not $tunnelId -or
+        -not $tunnelApiKey
+    ) {
+        Write-UpdaterLog "media bridge tunnel disabled or incomplete; removing inactive media bridge/tunnel runtime containers"
         Invoke-Checked "docker" (@("compose") + $composeArgs + @(
             "--profile", "media-bridge-tunnel",
             "rm", "-s", "-f",
@@ -485,7 +490,7 @@ if ($currentSha -eq $targetSha) {
 
     if (Test-PlatformStackHealthy) {
         Start-MediaBridgeTunnelIfConfigured
-    Write-PlatformContainerInventory
+        Write-PlatformContainerInventory
         Write-UpdaterLog "already deployed $targetSha"
         exit 0
     }
@@ -642,7 +647,7 @@ catch {
         Start-PlatformStackFromStableImages -ForceRecreate
         Wait-ForPlatformStack
         Start-MediaBridgeTunnelIfConfigured
-    Write-PlatformContainerInventory
+        Write-PlatformContainerInventory
     }
     else {
         Write-UpdaterLog "no complete previous containerized stack exists yet; leaving deployment state unchanged for automatic retry"
