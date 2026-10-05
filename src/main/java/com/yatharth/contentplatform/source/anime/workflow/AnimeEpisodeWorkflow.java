@@ -61,6 +61,19 @@ public class AnimeEpisodeWorkflow {
 
     private Instant startedAt;
 
+    private Instant analysisProxyCompletedAt;
+
+    @Column(length = 128)
+    private String analysisProxySourceFingerprint;
+
+    @Column(length = 128)
+    private String analysisProxyConfigFingerprint;
+
+    @Column(length = 255)
+    private String analysisProxyFileName;
+
+    private Double analysisProxyDurationSeconds;
+
     private Instant audioCompletedAt;
 
     private Instant transcriptVerifiedAt;
@@ -105,7 +118,7 @@ public class AnimeEpisodeWorkflow {
             status = AnimeEpisodeWorkflowStatus.QUEUED;
         }
         if (stage == null) {
-            stage = AnimeEpisodeWorkflowStage.AUDIO_PREPROCESSING;
+            stage = AnimeEpisodeWorkflowStage.ANALYSIS_PROXY;
         }
         if (retryCount == null) {
             retryCount = 0;
