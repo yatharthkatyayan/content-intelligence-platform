@@ -179,14 +179,16 @@ planning -> rendering from original source`.
 
 Episode preprocessing must proceed in this order:
 
-1. AUDIO_PREPROCESSING — produce/reuse the authoritative WhisperX timing/text
+1. ANALYSIS_PROXY — create/reuse the timeline-preserving 480p proxy with the
+   selected English-dub audio preserved;
+2. AUDIO_PREPROCESSING — produce/reuse the authoritative WhisperX timing/text
    artifact;
-2. VIDEO_PREPROCESSING — build/reuse visual analysis while caption correction is
-   not yet blocking the worker;
-3. CAPTION_CORRECTION — ChatGPT performs full-episode word-by-word correction
-   using WhisperX timing as authority;
-4. EPISODE_INTELLIGENCE;
-5. PREPROCESSING_COMPLETED / READY.
+3. VIDEO_PREPROCESSING — build/reuse visual analysis;
+4. CAPTION_VALIDATION — ChatGPT reviews/corrects the full episode using the
+   analysis proxy for visual/context checks and WhisperX timing/text as
+   authority;
+5. EPISODE_INTELLIGENCE;
+6. PREPROCESSING_COMPLETED / READY.
 
 Do not move caption correction ahead of video preprocessing.
 
