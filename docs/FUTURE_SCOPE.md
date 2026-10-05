@@ -517,11 +517,12 @@ Goals:
 - free/free-tier hosting if possible;
 - no public exposure of the user's laptop/local Spring/media-worker services;
 - no R2 credentials exposed to ChatGPT;
-- autonomous bounded analysis-proxy audio access for caption validation;
+- autonomous exact-range analysis-proxy audio access for caption validation, with no application-enforced 45-second ceiling;
 - autonomous rendered-Short media QA;
 - reuse existing local-first R2 TTL/cost guards;
 - narrow platform-ID/range based access only;
-- first proof: S02E02/source 87 bounded 30-45 second proxy audio delivered to ChatGPT as actual model-consumable audio.
+- default MCP artifact scope restricted to ANALYSIS_PROXY beneath the approved analysis-proxy root; no arbitrary filesystem paths;
+- first proof: S02E02/source 87 proxy audio delivered to ChatGPT as actual model-consumable AudioContent over an exact requested range longer than the old 45-second ceiling.
 
 Detailed requirements: `docs/CHATGPT_MEDIA_BRIDGE.md`.
 
@@ -539,11 +540,12 @@ The preferred design has been selected and partly deployed:
 - Cloudflare Worker/R2 remains the cloud relay fallback, not the FFmpeg engine.
 
 Remaining before DONE:
-1. deploy the tunnel-sidecar/updater commit;
-2. user provisions/associates one OpenAI tunnel and runtime key locally;
-3. connect ChatGPT developer-mode app to that tunnel;
-4. validate one real S02E02 proxy AudioContent round trip;
-5. validate rendered-output review transport before claiming full video QA.
+1. deploy the latest bridge/worker scope-and-duration changes;
+2. confirm the user's ChatGPT plan/workspace supports custom MCP read/fetch access;
+3. user provisions/associates one OpenAI tunnel and runtime key locally;
+4. connect a ChatGPT developer-mode app to that tunnel;
+5. validate one real S02E02 proxy AudioContent round trip, including a >45-second request;
+6. only if explicitly desired, enable/validate a broader GENERATED_VIDEO scope before claiming autonomous rendered-video QA.
 
 
 
