@@ -1303,129 +1303,18 @@ Whole persisted analysis proxies are now approved as temporary private R2 review
 
 ## Live preprocessing snapshot — 2026-10-05 evening
 
-Live control-agent `episode.status` checks on 2026-10-05 establish the current JJK preprocessing state:
+Latest live control-agent `episode.status` recheck around 23:14 IST on 2026-10-05:
 
-- S02E01 / sourceContentId 86 is `READY / PREPROCESSING_COMPLETED`; analysis proxy, audio, video, transcript verification and Episode Intelligence are complete.
-- S02E02-E12 (sources 87, 88, 89, 90, 91, 96, 97, 92, 98, 99, 100), S02E14-E17 (102, 103, 104, 93), and S02E23 (109) are `WAITING_FOR_CAPTION_VALIDATION / CAPTION_VALIDATION`. Their analysis proxy, audio and video preprocessing are complete; they must not advance until the mandatory ChatGPT-owned two-pass direct-proxy-audio word-by-word verification is READY.
-- S02E13 / source 101 is `QUEUED / ANALYSIS_PROXY`, retry 2. The last error is proxy duration mismatch: source 1436.660s vs proxy 1435.132s.
-- S02E18 / source 105 is `PROCESSING / VIDEO_PREPROCESSING`; analysis proxy and audio are complete and video preprocessing is the active persisted stage.
-- S02E19 / source 106 is `QUEUED / ANALYSIS_PROXY`, retry 1. The generated proxy was truncated (source 1420.016s vs proxy 94.109s), so this requires proxy retry/diagnosis.
-- S02E20 / source 107 is `QUEUED / VIDEO_PREPROCESSING`; analysis proxy and audio are complete and video remains pending behind the active preprocessing lane.
-- S02E21 / source 108 is `QUEUED / ANALYSIS_PROXY`, retry 1 after Matroska/H264 read errors plus an FFmpeg `Cannot allocate memory` mux failure.
+- S02E01 / source 86 remains `READY / PREPROCESSING_COMPLETED`.
+- S02E02-E12 (87, 88, 89, 90, 91, 96, 97, 92, 98, 99, 100), S02E14-E18 (102, 103, 104, 93, 105), and S02E19-E21 plus E23 (106, 107, 108, 109) are now all `WAITING_FOR_CAPTION_VALIDATION / CAPTION_VALIDATION`. For these episodes, analysis proxy, audio preprocessing and video preprocessing are complete; the next required work is the mandatory ChatGPT-owned two-pass direct-proxy-audio word-by-word caption verification.
+- S02E13 / source 101 is the only valid Season 2 episode still inside preprocessing. Latest completed status check shows `PROCESSING / ANALYSIS_PROXY`, retry count 4, with the worker actively retrying proxy generation after the earlier duration-mismatch failures.
 - S02E22 remains blocked with no valid ingested source because the local file fails Matroska/EBML parsing.
-- GridShare live inventory shows no running paid GPU instances; the visible instances are stopped/error, so there is no current idle GPU billing leak.
-- Outside the Season 2 batch, S03E04 / source 94 is `WAITING_FOR_CAPTION_VALIDATION`. S03E09 / source 95 is ingested but has no episode workflow (`episode.status` returns 404), so it is not fully preprocessed.
+- GridShare live inventory still shows no running paid GPU instances; visible instances are stopped/error, so there is no current idle GPU billing leak.
+- Outside Season 2, S03E04 / source 94 remains `WAITING_FOR_CAPTION_VALIDATION`.
+- S03E09 / source 95 remains ingested without an episode workflow; `episode.status` returns 404, so it is not preprocessed.
 
-Important interpretation: `WAITING_FOR_CAPTION_VALIDATION` means the expensive proxy/audio/video preprocessing is complete, but the episode is **not** fully production-ready. The persisted canonical order remains `ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+Net change from the earlier evening snapshot: S02E18, S02E19, S02E20 and S02E21 all completed their remaining proxy/audio/video work and advanced to CAPTION_VALIDATION. S02E13 is now the only valid Season 2 episode still consuming the preprocessing lane.
 
-
-
-### ChatGPT media bridge is now active work — 2026-10-05
-
-R2 upload is operational for rendered Shorts and whole analysis proxies, but signed URLs alone do not make the media model-consumable in the current ChatGPT runtime. The next platform capability is a reusable read-only ChatGPT media bridge. It must be free/free-tier where practical, must not expose the user's laptop or R2 credentials, and must return actual media content to ChatGPT. The first validation target is bounded audio from S02E02/sourceContentId 87's AVAILABLE R2 proxy. See `docs/CHATGPT_MEDIA_BRIDGE.md`.
-
-
-
-### Media bridge architecture selected and local adapter deployed — 2026-10-05
-
-The best current architecture for autonomous ChatGPT media access is:
-`media-worker -> local MCP media bridge -> OpenAI Secure MCP Tunnel -> ChatGPT`.
-
-The local bridge is deployed at
-`6d45f0edc0510a25d7e05e66bac5787a93f71d78` and can convert existing safe
-review endpoints into real MCP AudioContent/ImageContent. The repository also
-contains an optional official tunnel-client v0.0.15 Compose sidecar that will
-auto-start when local tunnel ID/runtime-key values exist; that sidecar code is not yet runtime-deployed; the manual update listener was rechecked and is currently LISTENING (PID 848, 2-second poll).
-
-R2 remains temporary private artifact storage/phone access. It is no longer the
-preferred path for bounded caption-listening when the authoritative local proxy
-already exists. Cloudflare Worker/R2 is the fallback relay if OpenAI Secure MCP
-Tunnel is unavailable.
-
-End-to-end status remains IN_PROGRESS until ChatGPT receives a real S02E02 audio
-content block through the tunnel. See `docs/CHATGPT_MEDIA_BRIDGE.md`.
-
-
-
-### Current-machine hardware plan recorded — 2026-10-05
-
-The Content Platform laptop has 8 GB RAM with approximately 4 GB allocated to
-Docker. Local preprocessing intentionally uses `distil-large-v3` and
-`WHISPERX_BATCH_SIZE=1`; the repo already contains real preprocessing
-`Cannot allocate memory` failures. Therefore current throughput design must
-assume little memory headroom.
-
-The accepted **potential** architecture is one serialized heavy media/ML lane
-plus a lightweight independent ChatGPT review/control lane. Background
-preprocessing may continuously consume the heavy lane when idle; a render must
-take priority and background work should yield at a safe persisted unit/stage.
-Lightweight review may overlap only after real memory benchmarking confirms safe
-headroom. Heavy review joins the serialized heavy lane.
-
-The currently deployed MCP bridge still delegates extraction to the media
-worker; separating finalized-artifact review into a tiny read-only service is
-future design only and is not authorized for implementation yet.
-
-A dedicated current-hardware design is now authoritative at
-`docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`. Stronger future hardware should improve
-concurrency/model quality without changing workflow correctness/invariants.
-
-
-
-### First current-laptop light-review benchmark — 2026-10-05
-
-A non-invasive live overlap test was completed with source 106 actively
-PROCESSING / VIDEO_PREPROCESSING. While that background stage remained active,
-S02E02's finalized proxy successfully served:
-- review.metadata;
-- one 30-second review.audio extraction (HTTP 200, audio/mpeg);
-- one single-frame review.frames extraction (HTTP 200).
-
-Source 106 remained PROCESSING / VIDEO_PREPROCESSING afterward with retryCount=0
-and errorMessage=null.
-
-Interpretation: this is a provisional functional pass for a very small
-LIGHT_REVIEW lane during VIDEO_PREPROCESSING. It is **not** evidence that review
-FFmpeg work is safe while local distil-large-v3 WhisperX is resident. No
-WhisperX stage was active during the test and current control actions expose no
-Docker RAM telemetry. Until a WhisperX-specific benchmark succeeds, defer
-FFmpeg-based review extraction while WhisperX is active and allow only
-metadata/transcript reads.
-
-Full evidence and limits:
-`docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
-
-
-
-### Worst-case local review benchmark result — 2026-10-05
-
-The current 8-GB / ~4-GB-Docker laptop was stress-tested without code/config
-changes.
-
-Results:
-- six consecutive 40-second proxy-audio extractions (4 minutes total): PASS;
-- 2-minute visual sweep at maxSamples=18: PASS;
-- 2-minute shot/face analysis: PASS but took several minutes and is classified
-  HEAVY_REVIEW;
-- uncached 45-second `distil-large-v3` review transcription: PASS itself;
-- concurrent source-101 ANALYSIS_PROXY work then failed with explicit
-  `Cannot allocate memory` and moved to retry 4.
-
-Source 101 already had independent file/proxy instability, so causality is not
-proven. The memory error occurring during the deliberate heavy-overlap test is
-nevertheless sufficient to make heavy overlap a fail-closed NO-GO on this
-hardware.
-
-Current design boundary:
-- LIGHT_REVIEW may overlap preprocessing;
-- all ML/ASR, render, proxy generation, broad shot analysis and other heavy work
-  share one serialized heavy lane;
-- do not overlap local Distil/WhisperX with another heavy FFmpeg task.
-
-The media bridge itself does not inherently need Docker. Host-running the future
-tiny bridge/tunnel is a potential optimization to preserve Docker RAM, but the
-current Docker bridge must not be moved/removed without explicit approval and
-measurement.
-
-See `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md`.
+The canonical persisted order remains:
+`ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
