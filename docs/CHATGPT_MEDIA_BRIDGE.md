@@ -263,14 +263,21 @@ The Codex CLI is **optional**, not required. On the user's current Windows
 machine the `codex` executable is not installed/on PATH, so do not block this
 integration on that command.
 
-Preferred account-side setup in ChatGPT Desktop:
+Preferred account-side setup in ChatGPT Desktop, validated against the user's
+actual Windows Desktop UI on 2026-10-06:
 1. open **Plugins**;
-2. select **Add (+)**;
-3. if available, choose **Create custom MCP server**;
+2. select **Add**;
+3. choose **Create MCP App** (this is the exact label in the current UI);
 4. use `http://127.0.0.1:8092/mcp` as the MCP server URL;
-5. accept the local-MCP risk warning only after confirming the URL is loopback;
-6. choose **Create as a plugin**;
-7. test the resulting Desktop-only plugin in a new chat.
+5. if transport is requested, use **Streamable HTTP**;
+6. if authentication is requested, use **None / No authentication** for this
+   loopback-only bridge;
+7. accept any local-MCP risk warning only after confirming the URL is loopback;
+8. create/save the MCP App;
+9. test it in a new Desktop chat.
+
+Do not tell the user to choose **Create plugin** for this direct connection; the
+correct current UI action is **Create MCP App**.
 
 Alternative repo-local path: when ChatGPT Desktop/Codex is opened against the
 trusted local repository, it can discover
