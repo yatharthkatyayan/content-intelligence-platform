@@ -36,6 +36,24 @@ claim ChatGPT audio verification is operational until ChatGPT itself receives
 and consumes a real AudioContent result from this deployed bridge.
 
 
+### Secure MCP Tunnel live status — 2026-10-06
+
+The local Secure MCP Tunnel is now **READY**. Deployment
+`673a5ccd5b90d17c49d981a5d94c461defc90236` started the configured
+`media-bridge-tunnel` sidecar, and `mcp.tunnel.status` returned HTTP 200
+`live` from `/healthz` and HTTP 200 `ready` from `/readyz`.
+
+The ChatGPT MCP app is not installed/attached yet in the current conversation:
+the three Content Platform MCP tools are absent and ChatGPT app permissions
+report `Content Platform Media Review` as not installed. Next user-side step is
+Create MCP App -> Tunnel -> select the live tunnel, then test from a new chat.
+
+Security note: READY proves the runtime API key has enough tunnel permission but
+does not reveal whether the key also has unrelated API endpoint permissions.
+For steady state use a dedicated Restricted key and organization-level Tunnels
+Read + Use only; Tunnels Manage is unnecessary after creation. The bridge itself
+remains read-only and defaults to ANALYSIS_PROXY artifact type only.
+
 ### ChatGPT Desktop local media plugin — 2026-10-06
 
 The repository now packages a local Desktop plugin at
