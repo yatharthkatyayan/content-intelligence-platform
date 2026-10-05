@@ -325,6 +325,31 @@ function Wait-ForPlatformStack {
     throw "Platform stack did not become healthy within $TimeoutSeconds seconds."
 }
 
+function Start-MediaBridgeTunnelIfConfigured {
+    $tunnelId = Get-DotEnvValue $envFile "CONTENT_PLATFORM_MCP_TUNNEL_ID"
+    $tunnelApiKey = Get-DotEnvValue $envFile "CONTENT_PLATFORM_MCP_TUNNEL_API_KEY"
+
+    if (-not $tunnelId -or -not $tunnelApiKey) {
+        Write-UpdaterLog "media bridge tunnel not configured; local MCP bridge remains available on host loopback only"
+        return
+    }
+
+    $composeArgs = @(
+        "-p", "contentplatform",
+        "-f", (Join-Path $deployRepo "docker-compose.yml")
+    )
+    if (Test-Path -LiteralPath $envFile) {
+        $composeArgs += @("--env-file", $envFile)
+    }
+
+    Write-UpdaterLog "starting configured OpenAI Secure MCP tunnel sidecar"
+    Invoke-Checked "docker" (@("compose") + $composeArgs + @(
+        "--profile", "media-bridge-tunnel",
+        "up", "-d", "--no-build",
+        "media-bridge-tunnel"
+    ))
+}
+
 function Start-PlatformStackFromStableImages {
     param(
         [switch]$ForceRecreate
@@ -436,6 +461,7 @@ if ($currentSha -eq $targetSha) {
     Install-ManualUpdaterTools
 
     if (Test-PlatformStackHealthy) {
+        Start-MediaBridgeTunnelIfConfigured
         Write-UpdaterLog "already deployed $targetSha"
         exit 0
     }
@@ -444,6 +470,7 @@ if ($currentSha -eq $targetSha) {
 
     Start-PlatformStackFromStableImages
     Wait-ForPlatformStack
+    Start-MediaBridgeTunnelIfConfigured
 
     Write-UpdaterLog "recovered deployed stack $targetSha"
     exit 0
@@ -551,6 +578,7 @@ try {
 
     Start-PlatformStackFromStableImages -ForceRecreate
     Wait-ForPlatformStack
+    Start-MediaBridgeTunnelIfConfigured
 
     Set-Content -LiteralPath $deployedShaFile -Value $targetSha -Encoding ASCII
 
@@ -587,6 +615,7 @@ catch {
 
         Start-PlatformStackFromStableImages -ForceRecreate
         Wait-ForPlatformStack
+        Start-MediaBridgeTunnelIfConfigured
     }
     else {
         Write-UpdaterLog "no complete previous containerized stack exists yet; leaving deployment state unchanged for automatic retry"
