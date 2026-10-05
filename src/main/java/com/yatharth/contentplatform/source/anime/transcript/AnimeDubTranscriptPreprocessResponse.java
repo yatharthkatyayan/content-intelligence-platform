@@ -14,6 +14,7 @@ public record AnimeDubTranscriptPreprocessResponse(
         int wordCount,
         String language,
         String engine,
-        String modelName
+        String modelName,
+        double elapsedSeconds
 ) {
 }
