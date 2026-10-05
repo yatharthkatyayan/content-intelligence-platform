@@ -261,7 +261,11 @@ episode into Episode Intelligence, creative planning or rendering until the
 full two-pass verification is READY.
 
 Caption validation must use direct persisted-proxy audio evidence, not only
-ASR-to-ASR comparison. Use `review.audio` for bounded <=45-second English-dub
+ASR-to-ASR comparison. Read the persisted transcript model before choosing
+supporting ASR: run full-episode `large-v3` verification when the authoritative
+transcript came from a different/weaker model such as `distil-large-v3`; when
+the authoritative transcript is already `large-v3`, do not duplicate the same
+full-model pass merely for validation. Use `review.audio` for bounded <=45-second English-dub
 listening windows. The verification-context boundary must fail closed unless
 analysis proxy, audio preprocessing and video preprocessing are all complete.
 
