@@ -352,7 +352,7 @@ class AnimeDubTranscriptCacheServiceTests {
                         6.0
                 );
 
-        assertThat(result.chunkCount()).isEqualTo(1);
+        assertThat(result.totalChunks()).isEqualTo(1);
         assertThat(result.transcript()).isSameAs(persisted);
 
         verify(mediaClient).dubTranscriptFullEpisode(
