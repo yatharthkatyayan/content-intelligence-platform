@@ -715,3 +715,38 @@ The current media bridge does not fundamentally require Docker. A future
 host-native tiny MCP/tunnel bridge is a valid memory-preservation option, but no
 change is authorized yet.
 
+
+
+### Superseding current-laptop scheduling decision — 2026-10-05
+
+Do not implement concurrent light-review + preprocessing.
+
+Accepted direction:
+- background preprocessing runs only during idle time;
+- any user-driven media review/render/interactive media request gets priority;
+- stop admission of new preprocessing units;
+- finish the current safe atomic unit;
+- persist progress;
+- yield without retry/failure;
+- execute interactive work;
+- resume preprocessing from persisted state when idle again.
+
+Suggested priority:
+`CREATIVE_RENDER > ACTIVE_USER_REVIEW > OTHER_INTERACTIVE_MEDIA > BACKGROUND_PREPROCESSING`.
+
+Status/control/notification/database work stays independently available and does not pause preprocessing unless it consumes real media resources.
+
+Source 101's memory failures existed before the stress benchmark. Do not state that the benchmark caused or discovered the underlying OOM issue.
+
+Media bridge clarification:
+- container `content-platform-media-bridge`, port 8092, is the MCP adapter;
+- it calls media-worker review endpoints and converts JSON/base64 to real MCP media content;
+- it is not required for preprocessing/rendering;
+- it is required somewhere for the current Secure-MCP ChatGPT media path;
+- final placement (Docker vs Windows host vs on-demand) remains an implementation decision.
+
+Notification requirement:
+- `REVIEW_ARTIFACT_AUDIO` must be silent on Telegram;
+- caption-validation phase-complete notification remains required.
+
+No code has been authorized for this scheduler/notification change yet.
