@@ -514,11 +514,9 @@ Where am I?
 
             def fake_transcribe(audio, _language):
                 transcribed_names.append(Path(audio).name)
-                text = (
-                    "hello"
-                    if "part-1" in Path(audio).name
-                    else "world"
-                )
+                is_first = "part-1" in Path(audio).name
+                text = "hello" if is_first else "world"
+                local_start = 1.0 if is_first else 4.0
                 return SimpleNamespace(
                     language="en",
                     model="whisper-large-v3",
@@ -527,8 +525,8 @@ Where am I?
                         SimpleNamespace(
                             word_index=0,
                             text=text,
-                            start_time_seconds=1.0,
-                            end_time_seconds=1.4,
+                            start_time_seconds=local_start,
+                            end_time_seconds=local_start + 0.4,
                             confidence=None,
                         )
                     ],
