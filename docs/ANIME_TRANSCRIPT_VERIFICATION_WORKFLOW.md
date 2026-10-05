@@ -108,19 +108,25 @@ Required process:
 1. call `episode.transcript-verification-context`;
 2. read the returned WhisperX words/timings and
    `analysisProxyArtifactId`;
-3. divide the episode into manageable proxy-audio windows;
-4. call `review.audio-transcript` for each window using the exact
-   `ANALYSIS_PROXY` artifact;
-5. compare the audio-derived verification transcript against **every**
+3. call `review.audio-transcript-full` once for that exact
+   `ANALYSIS_PROXY` and verification model (normally `large-v3`);
+4. persist/reuse that full proxy-audio verification transcript; it is keyed by
+   proxy fingerprint + language + verification model + cache version, so later
+   chats/passes do not reload WhisperX unnecessarily;
+5. compare the cached audio-derived verification transcript against **every**
    corresponding WhisperX word, not only low-confidence words;
-6. use `review.frames` on the same proxy when visual context helps with names,
+6. use `review.audio-transcript` only for focused <=45-second rechecks; when
+   the matching full cache exists these window calls slice the cache instead of
+   launching WhisperX again;
+7. use `review.frames` on the same proxy when visual context helps with names,
    speakers, signs, lip context, or scene interpretation;
-7. first pass: explicitly classify/correct every WhisperX word;
-8. second pass: recheck every word from beginning to end against proxy audio,
-   revisiting all corrections and unchanged decisions;
-9. supporting subtitles/CC may help with names/terminology, but English-dub proxy
-   audio wins when subtitle wording differs;
-10. submit the complete reviewed artifact through
+8. first pass: explicitly classify/correct every WhisperX word;
+9. second pass: recheck every word from beginning to end against the cached
+   proxy-audio transcript/context, revisiting all corrections and unchanged
+   decisions;
+10. supporting subtitles/CC may help with names/terminology, but English-dub
+   proxy audio wins when subtitle wording differs;
+11. submit the complete reviewed artifact through
     `episode.transcript-verification.submit`.
 
 Submission invariants:
