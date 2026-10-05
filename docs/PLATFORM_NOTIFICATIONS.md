@@ -430,3 +430,32 @@ was corrected; the production requirement was not weakened.
 Repository validation is complete. Runtime deployment/phone validation remains
 pending until the intentionally manual work-session update listener is running.
 
+
+
+## Review-audio notification policy — 2026-10-05
+
+By explicit user decision, routine review-artifact audio extraction must not
+produce phone/Telegram notifications.
+
+`REVIEW_ARTIFACT_AUDIO` should be silent exactly like:
+- REVIEW_ARTIFACT_METADATA;
+- REVIEW_ARTIFACT_FRAMES;
+- REVIEW_ARTIFACT_AUDIO_TRANSCRIPT;
+- REVIEW_ARTIFACT_SHOTS.
+
+The current media-worker silent-task set omits `REVIEW_ARTIFACT_AUDIO`, so the
+runtime behavior is currently inconsistent with this policy. Fix that only when
+implementation is explicitly authorized.
+
+Keep:
+- internal task logs;
+- elapsed-time observability;
+- errors available to the calling control/MCP path.
+
+Do not send routine STARTED/COMPLETED/FAILED phone messages for each audio slice.
+
+This does **not** suppress meaningful caption-validation milestone
+notifications. A successfully persisted caption-validation phase should still
+send its one concise phase-complete notification and wait for explicit user
+continuation.
+
