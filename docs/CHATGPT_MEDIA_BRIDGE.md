@@ -200,6 +200,42 @@ Business/Enterprise/Edu for full MCP; Plus is not listed for custom MCP
 developer-mode connectivity. Re-check the official OpenAI documentation before
 account changes because this availability can change.
 
+## Runtime API key setup — 2026-10-06
+
+OpenAI's Secure MCP Tunnel docs use the term **runtime API key** for the
+credential consumed by `tunnel-client`. This is not a separate special key
+type in the documented key-management UI; use a normal OpenAI Platform API key
+owned by an identity that has the required organization-level tunnel
+permissions.
+
+Required permission model:
+- create/edit tunnel: organization-level **Tunnels Read + Manage**;
+- run `tunnel-client` and select/use the tunnel in ChatGPT: organization-level
+  **Tunnels Read + Use**.
+
+Recommended setup:
+1. in OpenAI Platform, select the same Platform organization that is associated
+   with the target ChatGPT workspace/account;
+2. ensure the user/role used for the runtime credential has **Tunnels Read +
+   Use**; if the same user will create the tunnel, it also needs **Manage**;
+3. create a dedicated standard project API key named something like
+   `content-platform-tunnel-client`;
+4. if the API-key permission editor exposes tunnel-specific endpoint scopes,
+   restrict the key to only the tunnel control-plane operations it needs and set
+   unrelated endpoints to None; otherwise use a dedicated short-lived key and
+   rely on the narrow organization tunnel RBAC while validating the client;
+5. never use an organization Admin API key for `tunnel-client`;
+6. copy the secret once and store it only in the local Content Platform
+   `.env` as `CONTENT_PLATFORM_MCP_TUNNEL_API_KEY`; never commit or paste it
+   into chat;
+7. store the created tunnel identifier separately as
+   `CONTENT_PLATFORM_MCP_TUNNEL_ID`;
+8. rotate/revoke the key if it is exposed or once the tunnel is retired.
+
+The tunnel client authenticates to OpenAI over outbound HTTPS on
+`/v1/tunnel/*`. A runtime key does not itself invoke a model; model/API billing
+is a separate concern from tunnel transport.
+
 ## Exact tunnel exposure / security boundary — 2026-10-06
 
 The Secure MCP Tunnel does **not** expose the laptop, Docker daemon, filesystem,
