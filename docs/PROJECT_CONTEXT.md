@@ -1613,3 +1613,44 @@ Future work should avoid GitHub Actions unless a specific problem genuinely
 requires a clean GitHub-hosted environment. Manual dispatch requires explicit
 user approval and should target only the smallest relevant workflow.
 
+### Groq quality-first whole-episode policy and idle MCP runtime cleanup — 2026-10-06
+
+The user explicitly prioritizes caption/transcript quality over minimizing wall-clock
+time. Groq Free whole-episode preprocessing therefore uses lossless 16 kHz mono
+FLAC only:
+
+- try one whole-episode FLAC request when it fits the safe Free direct-upload
+  budget;
+- if the full FLAC is too large, split the episode into 2 lossless FLAC ranges
+  with exactly 6 seconds of overlap;
+- if either 2-part FLAC is still too large, retry as 3 lossless FLAC ranges with
+  6 seconds of overlap;
+- never fall back to lossy AAC merely to force one request;
+- chunk requests may run concurrently with a hard maximum of 3; a Groq 429
+  still fails/defer safely rather than switching to paid usage;
+- merge uses the midpoint of each 6-second overlap as deterministic ownership,
+  shifts word timestamps back to absolute episode time, then reindexes once;
+- Java still receives one provider-neutral full-episode transcript response and
+  persists it through the existing AnimeDubTranscript/AnimeDubTranscriptWord
+  full-episode storage contract.
+
+The normal local WhisperX fallback remains unchanged and may continue using the
+existing smaller hardware-safe windows.
+
+Docker runtime policy also changed. The MCP media bridge and secure tunnel are
+future-use review capabilities, not normal preprocessing dependencies. Their
+Compose/source definitions remain in the repository, but normal platform startup
+must not keep either container running. Runtime is explicitly opt-in through
+CONTENT_PLATFORM_MCP_TUNNEL_ENABLED=true plus the existing tunnel ID/key.
+When disabled or incomplete, the updater stops/removes both media-bridge and
+media-bridge-tunnel containers and logs the resulting Content Platform container
+inventory. Credentials may remain in the local .env for future re-enable; never
+persist those secrets in Git.
+
+Free hosted video-processing offload was evaluated but is not being implemented
+in this work. Keep lightweight FFmpeg video preparation local for now. Cloudinary
+Free is a possible managed transformation/transcoding experiment, while Kaggle
+Notebooks provide free remote compute but are not a reliable always-on production
+service. Cloudflare Stream encoding itself is free but storage/delivery is billed,
+so it is not a zero-cost runtime replacement. Revisit only if local video work
+becomes a real bottleneck.
