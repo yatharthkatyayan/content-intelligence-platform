@@ -254,6 +254,12 @@ audio/visual review artifact for this stage; cached WhisperX remains
 authoritative for word timing/order and transcript identity. Validation must
 happen only after analysis-proxy, audio and video preprocessing are complete.
 
+When an episode reaches `WAITING_FOR_CAPTION_VALIDATION`, treat caption
+validation as the immediate next operator/editorial task for that episode.
+Other episodes may continue background preprocessing, but do not advance that
+episode into Episode Intelligence, creative planning or rendering until the
+full two-pass verification is READY.
+
 Caption validation is explicitly word-by-word and two-pass:
 - every WhisperX word index must be reviewed against the English-dub audio in
   the persisted analysis proxy, including words ultimately left unchanged;
