@@ -191,11 +191,30 @@ Caption-validation v2 is deployed at
 Spring tests plus media-worker review/notification/WhisperX tests and health
 validation.
 
-S02E02 pass 1 is active. Window 1/45 covers word indexes 0-22 at
-13.326s-44.040s using `review.audio-transcript` with `large-v3`. Continue
-persisting actual reviewed-window progress; do not mark READY until all 45
-windows have been reviewed twice and every word index is included in the final
-verification-v2 submission.
+S02E02 review progress:
+- the complete 2,540-word WhisperX context has been reconstructed in order;
+- pass 1 semantic/context review has covered all 2,540 indexes;
+- no lexical correction is final until proxy-audio evidence confirms it;
+- the first uncached `large-v3` review request (#602, 0-45s) is still in
+  progress and has produced no durable result yet;
+- likely non-dialogue song regions to confirm/suppress against audio:
+  word indexes 347-389 (~185-255s) and 2433-2486 (~1339-1415s);
+- high-priority name/term candidates for audio adjudication include:
+  101 (Bayer), 344/348 (Megumi candidate), 409 (Shoko term),
+  466/758/810/832/921/1991 (Riko spelling), 771/918/1008/1181
+  (Satoru spelling), 877 (Suguru), 927 (exorcised), 974/2052
+  (Amanai), 1491/2028 (shikigami), 2001 (Gojo), plus other malformed
+  or duplicated phrases surfaced by the full semantic pass;
+- do not convert these candidates into VERIFIED_CORRECTED merely from context;
+  proxy-audio evidence is mandatory;
+- once the cached full-audio review capability is deployed, run
+  `review.audio-transcript-full` for the exact proxy/model, use that as the
+  pass-1 lexical evidence for all words, then perform the second complete
+  word-by-word pass before submission.
+
+Do not mark READY until every index 0-2539 has two explicit review passes and
+the final verification-v2 submission contains the complete reviewedWordIndexes
+attestation with zero unresolved ambiguity.
 
 Current safety follow-up:
 - S02E01/source 86 is confirmed PROCESSING / ANALYSIS_PROXY, proving the
