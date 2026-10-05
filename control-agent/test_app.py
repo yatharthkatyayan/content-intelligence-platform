@@ -2088,6 +2088,44 @@ class ContentControlAgentTest(unittest.TestCase):
             app.MUTATING_ACTIONS,
         )
 
+    def test_review_audio_maps_to_bounded_proxy_endpoint(self):
+        call = app.command_to_call(
+            "review.audio",
+            {
+                "artifactType": "ANALYSIS_PROXY",
+                "artifactId": "anime-analysis-test.mp4",
+                "startTimeSeconds": 10.0,
+                "endTimeSeconds": 25.0,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith("/api/v1/media/review/audio"))
+        self.assertEqual(10.0, call.body["startTimeSeconds"])
+        self.assertEqual(25.0, call.body["endTimeSeconds"])
+
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "review.audio",
+                {
+                    "artifactType": "GENERATED_VIDEO",
+                    "artifactId": "video.mp4",
+                    "startTimeSeconds": 0.0,
+                    "endTimeSeconds": 5.0,
+                },
+            )
+
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "review.audio",
+                {
+                    "artifactType": "ANALYSIS_PROXY",
+                    "artifactId": "anime-analysis-test.mp4",
+                    "startTimeSeconds": 0.0,
+                    "endTimeSeconds": 46.0,
+                },
+            )
+
     def test_review_audio_transcript_full_maps_to_proxy_endpoint(self):
         call = app.command_to_call(
             "review.audio-transcript-full",
