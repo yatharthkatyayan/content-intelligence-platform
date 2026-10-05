@@ -101,6 +101,30 @@ services:
         condition: service_started
 
 
+  media-bridge-tunnel:
+    image: ghcr.io/openai/tunnel-client:v0.0.15
+    container_name: content-platform-media-bridge-tunnel
+    restart: unless-stopped
+    profiles:
+      - media-bridge-tunnel
+
+    environment:
+      CONTROL_PLANE_API_KEY: ${CONTENT_PLATFORM_MCP_TUNNEL_API_KEY:-}
+      CONTROL_PLANE_TUNNEL_ID: ${CONTENT_PLATFORM_MCP_TUNNEL_ID:-}
+      MCP_SERVER_URL: http://media-bridge:8092/mcp
+      LOG_LEVEL: info
+      LOG_FORMAT: json
+      HEALTH_LISTEN_ADDR: :8080
+
+    # Operator health/admin UI remains host-loopback only.
+    ports:
+      - "127.0.0.1:8093:8080"
+
+    depends_on:
+      media-bridge:
+        condition: service_started
+
+
   content-api:
     image: content-platform-api:local
 
