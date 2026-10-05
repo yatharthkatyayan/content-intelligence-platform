@@ -58,22 +58,22 @@ class AnimeEpisodeWorkflowNotificationServiceTests {
     }
 
     @Test
-    void captionCorrectionWaitingIsMeaningfulEpisodeHandoff() {
+    void captionValidationWaitingIsMeaningfulEpisodeHandoff() {
         MediaJobNotificationOutboxService outbox =
                 mock(MediaJobNotificationOutboxService.class);
         AnimeEpisodeWorkflowNotificationService service =
                 new AnimeEpisodeWorkflowNotificationService(outbox);
 
-        service.captionCorrectionRequired(12L, 95L);
+        service.captionValidationRequired(12L, 95L);
 
         PlatformNotificationRequest request = captured(outbox);
 
         assertThat(request.taskId()).isEqualTo("anime-workflow-12");
-        assertThat(request.taskType()).isEqualTo("ANIME_CAPTION_CORRECTION");
+        assertThat(request.taskType()).isEqualTo("ANIME_CAPTION_VALIDATION");
         assertThat(request.taskStatus()).isEqualTo("WAITING");
         assertThat(request.message())
                 .contains("Audio and video preprocessing are complete")
-                .contains("Caption correction");
+                .contains("Caption validation");
     }
 
     @Test
