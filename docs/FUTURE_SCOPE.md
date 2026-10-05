@@ -487,6 +487,36 @@ improves normal-command concurrency and progress observability, but it is no
 longer a blocker for notification/status/emergency-stop responsiveness.
 
 
+## Groq Free remote audio preprocessing
+
+Status: IN_PROGRESS / EXPERIMENT
+
+The local hardware bottleneck for anime `AUDIO_PREPROCESSING` is the
+CPU/RAM-heavy local WhisperX model. The project is testing Groq Free
+`whisper-large-v3` as the primary aligned transcription provider while keeping
+all transcript persistence/downstream contracts unchanged.
+
+Phase 1 is implemented/deployed:
+- provider-neutral media-worker dispatcher;
+- existing windowed transcript endpoint reused;
+- same Java DB/cache/storage path;
+- Groq word timestamps normalized to existing aligned-word records;
+- provider-specific config fingerprint prevents cross-provider cache merging;
+- Free-plan file-size/rate-limit failures fail closed;
+- local WhisperX remains default/fallback until real validation succeeds.
+
+Acceptance before making Groq the operational default:
+- one real window succeeds and is persisted;
+- one whole episode succeeds through normal 60s/6s-overlap preprocessing;
+- downstream segment materialization and caption context remain correct;
+- Groq timing/word coverage is adequate;
+- elapsed time and local resource use materially improve;
+- no paid Groq tier/payment method is required.
+
+If accepted, local WhisperX/GPU audio preprocessing becomes fallback/legacy
+capacity rather than the normal path. Keep it until multiple Groq episodes have
+been validated; do not delete durable local transcript caches.
+
 ## Prebuilt GPU preprocessing worker image
 
 Status: PLANNED
