@@ -285,6 +285,15 @@ The OpenAI Platform API-key endpoint permissions themselves are not visible to
 ChatGPT. A working tunnel proves sufficient tunnel permissions, but cannot prove
 that unrelated API permissions were disabled on the key.
 
+## Audio delivery validation note — 2026-10-06
+
+A 0-60 second S02E02 `get_analysis_proxy_audio` call completed through the
+connected MCP app. In the active chat, the returned connector result exposed the
+text descriptor for the requested range but did not expose a directly playable
+audio content block to the conversation. Treat tunnel/tool connectivity as
+verified, but keep direct listening validation open until the audio payload is
+actually delivered in a form the chat can consume.
+
 ## Live tunnel validation — 2026-10-06
 
 The Secure MCP Tunnel is now operational on the local Content Platform.
