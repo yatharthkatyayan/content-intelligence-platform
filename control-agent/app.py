@@ -3671,10 +3671,6 @@ def command_to_call(
             raise ValueError(
                 "review.audio requires endTimeSeconds > startTimeSeconds >= 0"
             )
-        if end_time - start_time > 45.0:
-            raise ValueError(
-                "review.audio window must be <= 45 seconds"
-            )
         return HttpCall(
             "POST",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/review/audio",
