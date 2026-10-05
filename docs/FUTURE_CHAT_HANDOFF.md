@@ -558,3 +558,12 @@ Deployment verification: the direct-psql render-guard implementation deployed su
 ### Caption validation phased operator baseline — 2026-10-05
 
 Full-episode ChatGPT caption validation is now mandatory phased work. Each phase is a deterministic contiguous word/time range, every word is directly checked against persisted proxy audio, phase progress/evidence is persisted and quality-checked, then the generalized notification/Telegram path tells the user the episode/pass/range completed and that explicit continuation is required. Never automatically enter the next phase. Both complete passes may be multi-phase. READY requires both passes over every word, complete contiguous reconciliation, and zero unresolved ambiguity. Resume from the last durable completed phase after interruption.
+
+
+## Direct-audio caption-validation handoff — 2026-10-05
+
+User decision: the verification second opinion must come from ChatGPT interpreting the actual bounded English-dub audio, not from rerunning Whisper `large-v3` on the user's machine/GPU. Keep the existing preprocessing WhisperX transcript as the immutable word/timing baseline.
+
+Primary path: persisted analysis proxy -> bounded exact audio extraction -> model-consumable audio input to ChatGPT -> independent spoken-word interpretation -> word-by-word comparison -> immutable correction overlay. Use original episode audio only when a proxy window is insufficient/ambiguous. Do not substitute `review.audio-transcript` or `review.audio-transcript-full` for this direct review.
+
+The S02E02 proxy extraction itself is already proven: bounded `review.audio` returned HTTP 200, `audio/mpeg`, exact source timestamps and the expected proxy fingerprint. The unresolved blocker is transport: GitHub control comments expose the MP3 as base64 text rather than audio input. Implement the model-consumable delivery path additively and preserve/regression-test all existing endpoint contracts before deployment. Resume S02E02 Phase 1 only after ChatGPT can actually consume a test proxy clip as audio.
