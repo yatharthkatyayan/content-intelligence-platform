@@ -18,14 +18,23 @@ REQUEST_TIMEOUT_SECONDS = float(
 )
 
 ArtifactType = Literal["ANALYSIS_PROXY", "GENERATED_VIDEO"]
+ALLOWED_ARTIFACT_TYPES = frozenset(
+    item.strip()
+    for item in os.getenv(
+        "MEDIA_BRIDGE_ALLOWED_ARTIFACT_TYPES",
+        "ANALYSIS_PROXY",
+    ).split(",")
+    if item.strip()
+)
 
 mcp = MCPServer(
     "Content Platform Media Bridge",
     instructions=(
         "Read-only Content Platform media access. "
         "Use exact approved artifact IDs returned by the platform. "
-        "Never invent artifact IDs or paths. Audio caption verification must "
-        "use ANALYSIS_PROXY clips no longer than 45 seconds."
+        "Never invent artifact IDs or paths. The bridge only permits configured "
+        "artifact scopes and never accepts arbitrary filesystem paths. "
+        "Audio review ranges must stay within the approved artifact duration."
     ),
 )
 
@@ -52,6 +61,13 @@ def _post_json(path: str, payload: dict) -> dict:
         raise RuntimeError(
             f"Media worker review request failed: {exception}"
         ) from exception
+
+
+def _require_allowed_artifact_type(artifact_type: str) -> None:
+    if artifact_type not in ALLOWED_ARTIFACT_TYPES:
+        raise ValueError(
+            f"artifact type {artifact_type!r} is not allowed by the media bridge"
+        )
 
 
 def _decode_base64(value: object, label: str) -> bytes:
@@ -103,9 +119,12 @@ def get_analysis_proxy_audio(
 
     Use this for direct ChatGPT caption verification. The exact artifact ID must
     come from the persisted platform verification context. The range must be
-    positive and no longer than 45 seconds. This tool is read-only and does not
-    run Whisper or any other ASR model.
+    positive and remain within the approved proxy duration. There is no
+    application-enforced maximum clip duration. This tool is read-only and does
+    not run Whisper or any other ASR model.
     """
+    _require_allowed_artifact_type("ANALYSIS_PROXY")
+    _require_allowed_artifact_type(artifact_type)
     artifact_id = artifact_id.strip()
     if not artifact_id:
         raise ValueError("artifact_id is required")
@@ -113,9 +132,6 @@ def get_analysis_proxy_audio(
         raise ValueError("start_seconds must be >= 0")
     if end_seconds <= start_seconds:
         raise ValueError("end_seconds must be greater than start_seconds")
-    if end_seconds - start_seconds > 45.0001:
-        raise ValueError("audio review range must be <= 45 seconds")
-
     body = _post_json(
         "/api/v1/media/review/audio",
         {
@@ -203,6 +219,7 @@ def get_review_metadata(
     artifact_id: str,
 ) -> str:
     """Return metadata for an approved analysis proxy or generated video."""
+    _require_allowed_artifact_type(artifact_type)
     artifact_id = artifact_id.strip()
     if not artifact_id:
         raise ValueError("artifact_id is required")
