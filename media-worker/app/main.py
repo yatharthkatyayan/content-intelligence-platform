@@ -140,6 +140,7 @@ SILENT_NOTIFICATION_TASK_TYPES = {
     # quiet. Episode-level workflow notifications own preprocessing milestones
     # so internal calls do not spam the phone.
     "LOCAL_EPISODE_INSPECT",
+    "ANIME_ANALYSIS_PROXY",
     "REVIEW_ARTIFACT_LIST",
     "REVIEW_ARTIFACT_METADATA",
     "REVIEW_ARTIFACT_FRAMES",
