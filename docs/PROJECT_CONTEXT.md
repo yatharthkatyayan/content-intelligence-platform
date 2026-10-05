@@ -36,6 +36,19 @@ claim ChatGPT audio verification is operational until ChatGPT itself receives
 and consumes a real AudioContent result from this deployed bridge.
 
 
+### Direct uploaded MP4 audio test — 2026-10-06
+
+The user uploaded a real MP4 with embedded audio and requested an audio-only
+test without reading burned-in captions. The runtime could mount/read the file
+and ffprobe confirmed AAC stereo 48 kHz audio across a ~101.299-second clip, but
+the embedded audio was not exposed to the model for direct listening. No video
+frames were inspected and no ASR was run.
+
+Treat this as additional evidence that the current ChatGPT surface does not give
+the model direct audio access from either the MCP AudioContent path or a normal
+MP4 attachment. Do not spend more engineering time on audio transport for the
+current caption milestone unless product capability changes.
+
 ### MCP audio transport interpretation — 2026-10-06
 
 The Content Platform MCP bridge returns both a text descriptor and real
