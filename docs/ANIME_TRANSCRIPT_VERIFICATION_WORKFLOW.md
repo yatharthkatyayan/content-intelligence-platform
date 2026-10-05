@@ -274,3 +274,14 @@ For each phase:
 6. stop. Continue only after the user asks to proceed.
 
 Pass 1 may therefore span multiple phases. Pass 2 is a separate complete beginning-to-end recheck and may also span multiple phases. READY submission is allowed only after every word has completed both passes, all phase state is durably reconciled into complete contiguous coverage, and ambiguousSpanCount is zero. A chat timeout/restart must resume from the last durably completed phase rather than restarting the episode.
+
+
+## ChatGPT direct-audio interpretation is the verification second opinion
+
+The caption-verification second opinion is **not** another Whisper transcription job. Do not run `large-v3`, another Whisper model, or another local/GPU ASR pass merely to grade the preprocessing transcript.
+
+The immutable preprocessing WhisperX transcript supplies word identity/order/indexes and timestamps. For each bounded phase, the platform must extract the actual selected English-dub audio from the exact persisted analysis proxy and deliver that clip to ChatGPT in a model-consumable audio form. ChatGPT independently determines the spoken wording from the audio and compares it against every baseline word in the covered range.
+
+The existing `review.audio` extraction endpoint remains the canonical bounded extraction primitive (<=45 seconds). Existing `review.audio-transcript` and `review.audio-transcript-full` capabilities may remain available for diagnostics/backward compatibility, but their ASR output is not acceptable as the mandatory direct-audio evidence and must not replace ChatGPT listening.
+
+Use bounded original-episode audio only when the corresponding proxy audio is insufficient or genuinely ambiguous. Any transport added to expose audio to ChatGPT must be additive: preserve existing endpoint contracts and add regression coverage before deployment.
