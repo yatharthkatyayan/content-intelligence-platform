@@ -500,3 +500,23 @@ Goal:
 - improve batch economics;
 - make GPU launch-to-WhisperX-start much faster and more predictable;
 - preserve the existing fail-fast CUDA validation and artifact durability rules.
+
+
+## ChatGPT media bridge
+
+Status: IN_PROGRESS
+
+The platform needs one reusable read-only media bridge that lets ChatGPT consume approved R2-backed media as actual audio/video rather than merely receiving signed URLs, metadata or base64 text.
+
+Goals:
+- free/free-tier hosting if possible;
+- no public exposure of the user's laptop/local Spring/media-worker services;
+- no R2 credentials exposed to ChatGPT;
+- autonomous bounded analysis-proxy audio access for caption validation;
+- autonomous rendered-Short media QA;
+- reuse existing local-first R2 TTL/cost guards;
+- narrow platform-ID/range based access only;
+- first proof: S02E02/source 87 bounded 30-45 second proxy audio delivered to ChatGPT as actual model-consumable audio.
+
+Detailed requirements: `docs/CHATGPT_MEDIA_BRIDGE.md`.
+
