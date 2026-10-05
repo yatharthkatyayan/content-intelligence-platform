@@ -426,7 +426,7 @@ Invoke-Checked "docker" @(
 
 Invoke-CheckedLogged (Join-Path $deployRepo "mvnw.cmd") @(
     "-f", (Join-Path $deployRepo "pom.xml"),
-    "-Dtest=MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaJobNotificationPollerTests,TelegramMediaJobNotificationSenderTests,MediaProcessingJobNotificationWiringTests,MediaProcessingJobServiceTests,AnimeEpisodeWorkflowNotificationServiceTests,AnimeEpisodeWorkflowServiceTests,AnimeEpisodeWorkflowProcessorTests,RenderedShortArtifactServiceTests,R2RenderedShortStorageTests,R2OperationBudgetServiceTests,PlatformCapabilitiesDocumentationTests,YouTubeOAuthServiceScopesTests,YouTubeVideoMetricsTests,YouTubeAnalyticsSyncServiceTests,YouTubeReachReportingServiceTests,YouTubeReadOnlyPublicationGuardTests",
+    "-Dtest=MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaJobNotificationPollerTests,TelegramMediaJobNotificationSenderTests,MediaProcessingJobNotificationWiringTests,MediaProcessingJobServiceTests,AnimeEpisodeWorkflowNotificationServiceTests,AnimeEpisodeWorkflowServiceTests,AnimeEpisodeWorkflowProcessorTests,AnimeDubTranscriptVerificationServiceTests,AnimeDubTranscriptVerificationContextServiceTests,RenderedShortArtifactServiceTests,R2RenderedShortStorageTests,R2OperationBudgetServiceTests,PlatformCapabilitiesDocumentationTests,YouTubeOAuthServiceScopesTests,YouTubeVideoMetricsTests,YouTubeAnalyticsSyncServiceTests,YouTubeReachReportingServiceTests,YouTubeReadOnlyPublicationGuardTests",
     "test"
 ) "running media job notification unit tests"
 
@@ -452,7 +452,8 @@ Invoke-Checked "docker" @(
     $mediaCandidate,
     "-m", "unittest",
     "app.test_review_artifacts",
-    "app.test_task_notifications"
+    "app.test_task_notifications",
+    "app.test_whisperx_transcriber"
 )
 
 $controlRollbackAvailable = Save-RollbackImage $controlStable $controlRollback "content-platform-control-agent"
