@@ -93,7 +93,7 @@ class TelegramMediaJobNotificationSenderTests {
     }
 
     @Test
-    void captionCorrectionWaitingUsesCompactStatusTitle() {
+    void captionValidationWaitingUsesCompactStatusTitle() {
         TelegramMediaJobNotificationSender sender =
                 new TelegramMediaJobNotificationSender(
                         properties(),
@@ -102,13 +102,13 @@ class TelegramMediaJobNotificationSenderTests {
 
         MediaJobNotificationEvent waiting = new MediaJobNotificationEvent();
         waiting.setNotificationKind(PlatformNotificationKind.TASK);
-        waiting.setTaskType("ANIME_CAPTION_CORRECTION");
+        waiting.setTaskType("ANIME_CAPTION_VALIDATION");
         waiting.setTaskStatus("WAITING");
         waiting.setMessage("Full-episode review required");
 
         assertThat(sender.formatMessage(waiting))
                 .isEqualTo(
-                        "🟠 Caption correction waiting\n\n"
+                        "🟠 Caption validation waiting\n\n"
                                 + "Full-episode review required"
                 );
 
