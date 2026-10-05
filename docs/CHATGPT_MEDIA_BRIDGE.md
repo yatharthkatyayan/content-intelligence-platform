@@ -274,12 +274,12 @@ Verified from the active ChatGPT conversation:
 - the ChatGPT app permission setting is `Use my default`, and the account
   default is `Allow low-risk actions`.
 
-Remaining security gap before calling the bridge file-scoped:
+Current security scope is intentionally accepted by the user for now:
 - the runtime is type/root scoped to ANALYSIS_PROXY, not single-artifact scoped;
-- any valid analysis-proxy artifact ID under the approved root can still be
-  requested if known;
-- implement an explicit artifact-ID allowlist before claiming that only one
-  proxy file is exposed.
+- any valid analysis-proxy artifact ID under the approved root can be requested
+  if known;
+- no single-artifact allowlist is required at this stage unless the user later
+  asks to tighten it.
 
 The OpenAI Platform API-key endpoint permissions themselves are not visible to
 ChatGPT. A working tunnel proves sufficient tunnel permissions, but cannot prove
@@ -288,11 +288,20 @@ that unrelated API permissions were disabled on the key.
 ## Audio delivery validation note — 2026-10-06
 
 A 0-60 second S02E02 `get_analysis_proxy_audio` call completed through the
-connected MCP app. In the active chat, the returned connector result exposed the
-text descriptor for the requested range but did not expose a directly playable
-audio content block to the conversation. Treat tunnel/tool connectivity as
-verified, but keep direct listening validation open until the audio payload is
-actually delivered in a form the chat can consume.
+connected MCP app. The bridge implementation returned a correct MCP
+`AudioContent(type="audio", mime_type="audio/mpeg")` alongside its text
+descriptor, but the active ChatGPT connector surfaced only the text descriptor
+to the conversation. Tunnel/tool connectivity is verified; direct model
+listening is not.
+
+By explicit user decision, this is the stopping point for audio-transport
+engineering for now. Do not spend more time redesigning/repackaging the bridge
+solely to make this connector expose audio. Caption verification may proceed
+using the approved contextual fallback documented in
+`docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`: immutable WhisperX timing and
+word indexes plus full transcript context, online-available CC/subtitles,
+canonical names/terminology, proxy visual context and other trustworthy evidence,
+with a second complete pass and AMBIGUOUS for unresolved wording.
 
 ## Live tunnel validation — 2026-10-06
 
