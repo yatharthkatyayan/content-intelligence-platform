@@ -685,3 +685,25 @@ into chat.
 The bridge is not yet ChatGPT-callable until the one-time tunnel/app association
 is completed and the new tunnel-sidecar repository change is deployed.
 
+
+
+## Temporary phone-to-ChatGPT media handoff — current
+
+Current review workflow does not require MCP to continue.
+
+Supported temporary path:
+- rendered Short or explicitly approved whole analysis proxy is mirrored to guarded private R2;
+- platform issues a short-lived private signed GET URL;
+- Telegram presents the user-facing action;
+- user downloads the actual MP4 on the phone;
+- user uploads that MP4 directly into ChatGPT for full media inspection.
+
+Rendered Short phone action: existing `Watch Short`.
+Analysis proxy phone action: accepted `Download Proxy` requirement, pending implementation/runtime validation.
+
+This workflow preserves local authority and all existing R2 cost/retention guards.
+Do not expose permanent R2 credentials to the phone and do not require a
+third-party Cloudflare/R2 app.
+
+MCP remains a future autonomy layer for removing the manual download/upload step.
+
