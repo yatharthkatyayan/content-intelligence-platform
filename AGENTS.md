@@ -271,9 +271,12 @@ Other episodes may continue background preprocessing, but do not advance that
 episode into Episode Intelligence, creative planning or rendering until the
 full two-pass verification is READY.
 
-Caption validation must use direct persisted-proxy audio evidence, not ASR-to-ASR comparison. The persisted preprocessing transcript is the immutable baseline for word timing and word indexes. Do not run `large-v3` or any other local full-episode ASR model as a caption-validation pass. Review every baseline word against the persisted analysis-proxy English-dub audio, use original-episode audio only when proxy evidence is insufficient or ambiguous, apply corrections as the immutable overlay, then perform a second complete word-by-word audio-backed pass over the entire episode. Use `review.audio` for bounded <=45-second English-dub
-listening windows. The verification-context boundary must fail closed unless
-analysis proxy, audio preprocessing and video preprocessing are all complete.
+Caption validation must use direct persisted-proxy audio evidence, not ASR-to-ASR comparison. The persisted preprocessing transcript is the immutable baseline for word timing and word indexes. Do not run `large-v3` or any other local full-episode ASR model as a caption-validation pass. Review every baseline word against the persisted analysis-proxy English-dub audio, use original-episode audio only when proxy evidence is insufficient or ambiguous, apply corrections as the immutable overlay, then perform a second complete word-by-word audio-backed pass over the entire episode. Use `review.audio` for exact English-dub listening ranges from the persisted
+analysis proxy. There is no application-enforced 45-second ceiling on direct
+audio delivery; choose smaller ranges when they improve lexical precision or
+tool reliability, but do not treat 45 seconds as a hard transport rule. The
+verification-context boundary must fail closed unless analysis proxy, audio
+preprocessing and video preprocessing are all complete.
 
 Caption validation is explicitly word-by-word and two-pass:
 - every WhisperX word index must be reviewed against the English-dub audio in
@@ -480,7 +483,7 @@ After each successfully persisted and quality-checked phase, send the user a con
 
 Caption validation must not run Whisper `large-v3` (or another full/focused ASR verifier) on the user's local machine or paid GPU as the second opinion. The preprocessing WhisperX transcript remains the immutable word-index/timing baseline.
 
-For each bounded validation window, extract the selected English-dub audio from the exact persisted analysis proxy and deliver that actual audio clip to ChatGPT as model-consumable audio. ChatGPT independently determines the spoken wording from the audio and compares it word-by-word with the baseline. This ChatGPT audio understanding is the verification evidence; it is not a request to rerun local Whisper. Use original-episode audio only as a bounded fallback when proxy audio is insufficient or genuinely ambiguous.
+For each validation range, extract the selected English-dub audio from the exact persisted analysis proxy and deliver that actual audio clip to ChatGPT as model-consumable audio. Direct audio delivery has no application-enforced maximum duration; range size is an operational/quality choice and must remain within the approved artifact duration. ChatGPT independently determines the spoken wording from the audio and compares it word-by-word with the baseline. This ChatGPT audio understanding is the verification evidence; it is not a request to rerun local Whisper. Use original-episode audio only as a bounded fallback when proxy audio is insufficient or genuinely ambiguous.
 
 Do not treat `review.audio-transcript`, `review.audio-transcript-full`, or any second ASR transcript as a substitute for direct ChatGPT audio review. Preserve existing review endpoints/contracts for compatibility; add any model-consumable audio delivery capability additively and regression-test existing endpoints.
 
@@ -494,7 +497,7 @@ By explicit user decision, whole persisted analysis proxies may be mirrored temp
 
 Read `docs/CHATGPT_MEDIA_BRIDGE.md` before changing ChatGPT-facing media transport.
 
-Do not equate an R2 signed URL, base64 string or metadata response with model-consumable media. Caption validation requires actual audio delivered to ChatGPT; rendered-Short QA requires actual video/audio delivery. Prefer a free/free-tier, read-only bridge that does not expose the user's laptop, filesystem, local services or R2 credentials. Preserve existing R2 TTL/cost guards and current endpoints additively.
+Do not equate an R2 signed URL, base64 string or metadata response with model-consumable media. Caption validation requires actual audio delivered to ChatGPT; rendered-Short QA requires actual video/audio delivery. The MCP bridge must never accept arbitrary filesystem paths. Its default tunnel-visible scope is ANALYSIS_PROXY only, which resolves only beneath the media worker's approved analysis-proxy root; broader artifact scopes require an explicit configuration decision. Preserve existing R2 TTL/cost guards and current endpoints additively.
 
 
 
