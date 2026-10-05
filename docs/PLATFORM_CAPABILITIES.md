@@ -132,6 +132,8 @@ full episode.
 - `episode.preprocess-batch`
   - args: `sourceContentIds`;
   - queues up to 100 episodes idempotently;
+  - an already-PROCESSING workflow is returned unchanged and is never
+    requeued/restaged underneath its active worker;
   - suppresses per-item QUEUED phone events and emits one coalesced batch QUEUED
     notification instead;
   - individual episodes still notify when they actually START, wait for
