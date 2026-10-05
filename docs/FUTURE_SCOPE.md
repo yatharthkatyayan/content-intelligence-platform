@@ -280,8 +280,9 @@ Required behavior:
    queue;
 7. after the render reaches a terminal state, resume background preprocessing
    from the persisted stage/checkpoint where it left off;
-8. pausing for a render must not reset WhisperX/video-analysis progress, discard
-   cached artifacts, increment failure retries, or emit a misleading failure;
+8. pausing for a render must not reset analysis-proxy, WhisperX or
+   video-analysis progress, discard cached artifacts, increment failure retries,
+   or emit a misleading failure;
 9. phone notifications remain milestone-based and must not spam the user merely
    because background preprocessing yielded/resumed.
 
