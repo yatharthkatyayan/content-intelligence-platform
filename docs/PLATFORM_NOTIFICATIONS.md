@@ -494,3 +494,177 @@ claim it is deployed until runtime validation confirms the button/link.
 
 No R2 API credentials should be exposed in Telegram or required on the phone.
 
+
+
+## Minimal phone-notification policy — 2026-10-05
+
+The user wants Telegram to contain only important/actionable milestones. Routine
+technical lifecycle details belong in logs/status APIs, not on the phone.
+
+Target phone notifications:
+
+1. **Caption validation ready**
+   - sent when an episode has completed proxy + audio + video preprocessing and
+     is waiting for ChatGPT caption validation;
+   - one notification per episode.
+
+   Preferred copy:
+
+       🟠 Caption validation ready
+
+       Source #<sourceContentId>
+
+2. **Caption-validation phase complete**
+   - sent after one persisted/quality-checked review phase;
+   - indicates that the next phase waits for explicit user continuation.
+
+   Preferred copy:
+
+       ✅ Caption phase complete
+
+       Source #<sourceContentId> • Pass <pass> • <progress>
+
+       Next phase waits for you.
+
+3. **Short ready**
+   - this should be the normal successful render notification;
+   - prefer one final actionable notification after the R2 copy is AVAILABLE,
+     rather than separate QUEUED / PROCESSING / COMPLETED / ARTIFACT_READY spam;
+   - include the existing private action button.
+
+   Preferred copy:
+
+       🎬 Short ready
+
+       #<mediaJobId> • <duration>s
+
+   Button:
+
+       ▶️ Watch Short
+
+4. **Short render failed**
+   - terminal failure only;
+   - include job ID and one short reason.
+
+   Preferred copy:
+
+       ❌ Short failed
+
+       #<mediaJobId>
+
+       <short reason>
+
+5. **Proxy ready for phone download**
+   - only when a whole analysis proxy was explicitly requested for phone/ChatGPT
+     transfer;
+   - do not notify for normal internal proxy creation.
+
+   Preferred copy:
+
+       🎞️ Proxy ready
+
+       Source #<sourceContentId>
+
+   Button:
+
+       ⬇️ Download Proxy
+
+6. **Episode preprocessing failed / needs attention**
+   - only terminal/actionable failure, not retry chatter.
+
+   Preferred copy:
+
+       ❌ Episode preprocessing failed
+
+       Source #<sourceContentId>
+
+       <short reason>
+
+7. **Approval/action required from ChatGPT**
+   - only when user input is actually needed.
+
+   Preferred copy:
+
+       🟠 Approval needed
+
+       <one concise request>
+
+   or:
+
+       🔔 Action needed
+
+       <one concise request>
+
+8. **Paid GPU lifecycle**
+   - because this has direct cost implications, notify only the important
+     lifecycle:
+     - GPU actually started/billable;
+     - GPU work completed and GPU stopped;
+     - GPU failed and stop status.
+   - do not notify bootstrap/upload/fetch/import substeps individually unless
+     user intervention is required.
+
+   Preferred copy:
+
+       💳 GPU started
+
+       <job/source> • <provider/instance>
+
+   terminal success:
+
+       ✅ GPU work complete
+
+       <job/source>
+
+       ⏱ <elapsed> • GPU stopped
+
+   terminal failure:
+
+       ❌ GPU work failed
+
+       <short reason>
+
+       GPU <stopped|stop required>
+
+9. **R2 safety warning/block**
+   - only warning/hard-stop events that protect the no-charge requirement.
+
+   Preferred copy:
+
+       ⚠️ R2 usage warning
+
+       <usage summary>
+
+   or:
+
+       🛑 R2 upload blocked
+
+       <reason / projected usage>
+
+### Phone-silent events
+
+Keep these in logs/status APIs only:
+- media job QUEUED;
+- media job PROCESSING;
+- media job PAUSED/yielded for review;
+- normal retry/requeue transitions;
+- background preprocessing queued/started/resumed;
+- individual preprocessing stages/chunks/windows;
+- proxy creation internals;
+- review.audio;
+- review.frames;
+- review.shots;
+- metadata/artifact discovery;
+- transcript windows/cache checks;
+- Episode Intelligence internals;
+- notification delivery retries;
+- normal R2 upload/cleanup/re-upload internals;
+- normal TTL expiry/deletion;
+- analytics refresh/sync;
+- control-agent/update/status requests.
+
+Normal preprocessing pause/resume for interactive work must be silent.
+
+The existing runtime currently emits more media-job lifecycle events than this
+target policy. Treat this section as the accepted phone UX to implement next.
+
