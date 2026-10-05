@@ -455,3 +455,8 @@ Do not lower lexical/audio quality with AAC compression simply to preserve a
 single request. A 429/free-quota failure defers/fails safely. The mandatory
 ChatGPT two-pass lexical verification rules remain unchanged regardless of how
 many Groq preprocessing requests produced the baseline transcript.
+
+
+### 2026-10-06 update
+
+Groq full-episode transcription is quality-first. Use one 16 kHz mono FLAC request when comfortably below the Free upload ceiling. If not, use 2 lossless FLAC chunks with 6-second overlap; if still needed, use 3. Up to 3 Groq transcription requests may run concurrently because the current Groq Free limit for `whisper-large-v3` is 20 requests/minute, while the stricter practical throughput guard is 7,200 audio-seconds/hour. Do not increase parallelism merely for speed if it risks free-tier throttling. Preserve deterministic overlap ownership and absolute timestamp reindexing.
