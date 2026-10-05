@@ -258,9 +258,12 @@ Caption validation is explicitly word-by-word and two-pass:
 - every WhisperX word index must be reviewed against the English-dub audio in
   the persisted analysis proxy, including words ultimately left unchanged;
 - do not review only low-confidence or suspicious words;
-- use `review.audio-transcript` on proxy time windows as the independent
-  audio-derived verification pass; `large-v3` is the default verification
-  model unless a better approved local verifier replaces it;
+- use `review.audio-transcript-full` once per proxy/model as the primary
+  independent audio-derived verification pass; the result is cached and reused;
+- use `review.audio-transcript` only for focused <=45-second rechecks, which
+  should read from the matching full cache when available;
+- `large-v3` is the default verification model unless a better approved local
+  verifier replaces it;
 - perform a second complete pass over every word before submission;
 - the submission must identify the exact proxy artifact, verification model,
   `reviewPassCount >= 2`, and explicitly enumerate every reviewed WhisperX
