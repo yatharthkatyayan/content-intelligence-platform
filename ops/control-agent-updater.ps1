@@ -258,12 +258,16 @@ function Get-ActiveCreativeRenderCount {
         return 0
     }
 
-    # Pass SQL directly as one docker-exec argument. Do not route it through
-    # sh -lc: nested shell quoting previously stripped SQL string quotes and
-    # PostgreSQL treated PROCESSING/CREATIVE_RENDER as column identifiers.
+    # Avoid a nested shell entirely. PowerShell passes the SQL string as one
+    # native-process argument, preserving SQL literals and whitespace.
+    $postgresUser = Get-DotEnvValue $envFile "POSTGRES_USER"
+    if (-not $postgresUser) { $postgresUser = "content_user" }
+    $postgresDb = Get-DotEnvValue $envFile "POSTGRES_DB"
+    if (-not $postgresDb) { $postgresDb = "content_platform" }
+
     $query = "SELECT COUNT(*) FROM media_processing_jobs WHERE status = 'PROCESSING' AND job_type = 'CREATIVE_RENDER';"
     $output = @(
-        & docker exec content-platform-postgres sh -c 'exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tA -c "$1"' _ $query 2>$null
+        & docker exec content-platform-postgres psql -U $postgresUser -d $postgresDb -tA -c $query 2>$null
     )
 
     if ($LASTEXITCODE -ne 0) {
