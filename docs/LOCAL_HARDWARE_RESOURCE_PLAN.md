@@ -12,6 +12,29 @@ resource constraints only. Do not change queueing, worker concurrency, Docker
 limits, WhisperX configuration or review-service execution until the user
 explicitly asks for implementation.
 
+## Remote-ASR relief path — Groq Free experiment
+
+As of 2026-10-06, the media worker can move dubbed-anime ASR inference to Groq
+Free `whisper-large-v3` while preserving the existing local transcript
+persistence contract.
+
+In Groq mode, local `AUDIO_PREPROCESSING` no longer loads torch/WhisperX/
+CTranslate2. Each normal ~60-second source window still uses a small FFmpeg
+operation to extract the selected English-dub audio, then sends that WAV to Groq
+and persists the returned word timestamps. This removes the dominant local ML
+memory/CPU cost but does **not** make the stage zero-cost locally.
+
+Until live validation is complete:
+- keep `local_whisperx` as the repository default/fallback;
+- do not delete WhisperX/model caches;
+- keep one-heavy-lane safety rules for proxy generation/video preprocessing/
+  creative rendering;
+- Groq HTTP waiting itself is not a heavy local ML operation, but each FFmpeg
+  extraction still participates in local media scheduling;
+- if Groq becomes the operational default, revisit whether the strict
+  WhisperX-specific overlap restrictions are still needed for remote-ASR
+  windows, using measured resource behavior rather than assumptions.
+
 ## Current machine constraint
 
 Current operating hardware, by explicit user statement:
