@@ -1300,3 +1300,21 @@ Do not launch local/GPU `large-v3` or use `review.audio-transcript(-full)` as th
 ### Whole-proxy R2 review lifecycle — 2026-10-05
 
 Whole persisted analysis proxies are now approved as temporary private R2 review artifacts for ChatGPT audio/caption validation. The local proxy remains authoritative. Proxy remote TTL defaults to/maxes at 96 hours, supports explicit early deletion, and can be rehydrated later from local without regenerating proxy/WhisperX work. This lifecycle is independent of rendered Shorts, whose remote retention remains capped at 72 hours. Proxy storage shares the existing R2 9 GB and operation-budget safety guards.
+
+## Live preprocessing snapshot — 2026-10-05 evening
+
+Live control-agent `episode.status` checks on 2026-10-05 establish the current JJK preprocessing state:
+
+- S02E01 / sourceContentId 86 is `READY / PREPROCESSING_COMPLETED`; analysis proxy, audio, video, transcript verification and Episode Intelligence are complete.
+- S02E02-E12 (sources 87, 88, 89, 90, 91, 96, 97, 92, 98, 99, 100), S02E14-E17 (102, 103, 104, 93), and S02E23 (109) are `WAITING_FOR_CAPTION_VALIDATION / CAPTION_VALIDATION`. Their analysis proxy, audio and video preprocessing are complete; they must not advance until the mandatory ChatGPT-owned two-pass direct-proxy-audio word-by-word verification is READY.
+- S02E13 / source 101 is `QUEUED / ANALYSIS_PROXY`, retry 2. The last error is proxy duration mismatch: source 1436.660s vs proxy 1435.132s.
+- S02E18 / source 105 is `PROCESSING / VIDEO_PREPROCESSING`; analysis proxy and audio are complete and video preprocessing is the active persisted stage.
+- S02E19 / source 106 is `QUEUED / ANALYSIS_PROXY`, retry 1. The generated proxy was truncated (source 1420.016s vs proxy 94.109s), so this requires proxy retry/diagnosis.
+- S02E20 / source 107 is `QUEUED / VIDEO_PREPROCESSING`; analysis proxy and audio are complete and video remains pending behind the active preprocessing lane.
+- S02E21 / source 108 is `QUEUED / ANALYSIS_PROXY`, retry 1 after Matroska/H264 read errors plus an FFmpeg `Cannot allocate memory` mux failure.
+- S02E22 remains blocked with no valid ingested source because the local file fails Matroska/EBML parsing.
+- GridShare live inventory shows no running paid GPU instances; the visible instances are stopped/error, so there is no current idle GPU billing leak.
+- Outside the Season 2 batch, S03E04 / source 94 is `WAITING_FOR_CAPTION_VALIDATION`. S03E09 / source 95 is ingested but has no episode workflow (`episode.status` returns 404), so it is not fully preprocessed.
+
+Important interpretation: `WAITING_FOR_CAPTION_VALIDATION` means the expensive proxy/audio/video preprocessing is complete, but the episode is **not** fully production-ready. The persisted canonical order remains `ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+
