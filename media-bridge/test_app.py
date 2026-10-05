@@ -95,8 +95,8 @@ class MediaBridgeTests(unittest.TestCase):
         }
 
         result = app.get_review_frames(
-            "GENERATED_VIDEO",
-            "content-test.mp4",
+            "ANALYSIS_PROXY",
+            "anime-analysis-test.mp4",
             0,
             5,
             1,
