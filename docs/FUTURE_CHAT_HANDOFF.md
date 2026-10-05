@@ -130,10 +130,10 @@ Current active work:
   (`anime-analysis-7266cad2cde3a6ee-7c80c32d4d.mp4`) and workflow 10 is
   PROCESSING / AUDIO_PREPROCESSING on the currently deployed pre-proxy-stage
   stack;
-- E13/source 101 is ingested but its first explicit proxy creation attempt
-  failed with HTTP 500; do not classify the source as corrupt without further
-  inspection/retry;
-- E14/source 102 proxy creation is currently in progress;
+- E13/source 101 full-source inspection succeeded; the first proxy attempt
+  failed with HTTP 500 and a second proxy attempt is currently in progress;
+- E14/source 102 analysis proxy completed successfully and workflow 11 is
+  QUEUED / AUDIO_PREPROCESSING;
 - the new persisted proxy-first workflow is implemented in the branch but not
   deployed yet because active useful preprocessing/proxy work is being allowed
   to reach a safe boundary first.
