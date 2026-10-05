@@ -83,7 +83,7 @@ public class AnimeEpisodeWorkflowNotificationService {
                 "ANIME_CAPTION_VALIDATION",
                 "WAITING",
                 sourceContentId,
-                "Audio and video preprocessing are complete. Caption validation is ready."
+                "Analysis proxy, audio and video preprocessing are complete. Caption validation is ready."
         );
     }
 
