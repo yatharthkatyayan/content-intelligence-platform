@@ -682,11 +682,6 @@ def review_artifact_audio(
         end = round(float(request.endTimeSeconds), 3)
         _validate_range(start, end, metadata.durationSeconds)
         duration = round(end - start, 3)
-        if duration > 45.0:
-            raise HTTPException(
-                status_code=400,
-                detail="Audio review window must be <= 45 seconds",
-            )
 
         work_dir = Path(
             tempfile.mkdtemp(
