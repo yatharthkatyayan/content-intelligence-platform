@@ -461,3 +461,12 @@ This is a strict user requirement:
 ChatGPT full-episode caption validation must run in bounded, resumable phases rather than one unbounded chat operation. Each phase covers a deterministic contiguous WhisperX word-index/time range, reviews every word in that range against direct persisted-proxy audio, and durably records phase progress/evidence before it is complete. Never skip ranges and never auto-start the next phase.
 
 After each successfully persisted and quality-checked phase, send the user a concise notification through the existing generalized notification outbox/Telegram path with the episode, review pass, completed range/progress, and that the next phase awaits explicit user continuation. Then stop until the user asks to continue. Both complete word-by-word passes may use multiple phases. Final READY submission is forbidden until all words have completed both passes, phase results reconcile to complete contiguous episode coverage, and no unresolved ambiguity remains. Resume interrupted validation from the last durable phase; do not restart completed phases.
+
+
+## ChatGPT-owned direct-audio caption transcription
+
+Caption validation must not run Whisper `large-v3` (or another full/focused ASR verifier) on the user's local machine or paid GPU as the second opinion. The preprocessing WhisperX transcript remains the immutable word-index/timing baseline.
+
+For each bounded validation window, extract the selected English-dub audio from the exact persisted analysis proxy and deliver that actual audio clip to ChatGPT as model-consumable audio. ChatGPT independently determines the spoken wording from the audio and compares it word-by-word with the baseline. This ChatGPT audio understanding is the verification evidence; it is not a request to rerun local Whisper. Use original-episode audio only as a bounded fallback when proxy audio is insufficient or genuinely ambiguous.
+
+Do not treat `review.audio-transcript`, `review.audio-transcript-full`, or any second ASR transcript as a substitute for direct ChatGPT audio review. Preserve existing review endpoints/contracts for compatibility; add any model-consumable audio delivery capability additively and regression-test existing endpoints.
