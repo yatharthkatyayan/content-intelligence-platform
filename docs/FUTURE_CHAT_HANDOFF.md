@@ -169,8 +169,16 @@ New mandatory v2 rule in the branch:
   `reviewPassCount >= 2`, and all reviewed word indexes in order;
 - unresolved wording remains AMBIGUOUS and blocks READY.
 
-The Spring verification gate is green. Deploy the audio-review media-worker
-capability before attempting the final S02E02 verification submission.
+Caption-validation v2 is deployed at
+`b48791f5e467548eebdeb51efc2f50ae46c3f5ce`. Local deployment passed 86
+Spring tests plus media-worker review/notification/WhisperX tests and health
+validation.
+
+S02E02 pass 1 is active. Window 1/45 covers word indexes 0-22 at
+13.326s-44.040s using `review.audio-transcript` with `large-v3`. Continue
+persisting actual reviewed-window progress; do not mark READY until all 45
+windows have been reviewed twice and every word index is included in the final
+verification-v2 submission.
 
 Current safety follow-up:
 - S02E01/source 86 is confirmed PROCESSING / ANALYSIS_PROXY, proving the
@@ -180,9 +188,8 @@ Current safety follow-up:
 - the branch now returns already-PROCESSING workflows unchanged from
   preprocess/batch requests;
 - CI is green for this guard;
-- the guard is not yet live in the local stack because source 86's current
-  proxy operation should reach a safe boundary before redeployment;
-- until then, do not issue another bulk preprocess batch.
+- the PROCESSING-workflow queue-idempotency guard is deployed and should be
+  treated as live.
 
 ## Current local anime source discovery
 
