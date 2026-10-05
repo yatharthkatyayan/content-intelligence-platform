@@ -5042,17 +5042,10 @@ def extract_local_episode_dub_transcript_window(
             durationSeconds=duration,
         )
         try:
-            if transcription_provider() == "groq":
-                transcript = _transcribe_groq_full_episode_audio(
-                    transcription_audio_paths,
-                    transcription_windows,
-                    request.language or "en",
-                )
-            else:
-                transcript = transcribe_aligned(
-                    transcription_audio_paths[0],
-                    request.language or "en"
-                )
+            transcript = transcribe_aligned(
+                audio_path,
+                request.language or "en"
+            )
         except RuntimeError as exception:
             # A PLAY_SOURCE window can intentionally be action-only or silent.
             # Cache that coverage as an empty transcript instead of making the
