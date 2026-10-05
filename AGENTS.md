@@ -271,7 +271,21 @@ Other episodes may continue background preprocessing, but do not advance that
 episode into Episode Intelligence, creative planning or rendering until the
 full two-pass verification is READY.
 
-Caption validation must use direct persisted-proxy audio evidence, not ASR-to-ASR comparison. The persisted preprocessing transcript is the immutable baseline for word timing and word indexes. Do not run `large-v3` or any other local full-episode ASR model as a caption-validation pass. Review every baseline word against the persisted analysis-proxy English-dub audio, use original-episode audio only when proxy evidence is insufficient or ambiguous, apply corrections as the immutable overlay, then perform a second complete word-by-word audio-backed pass over the entire episode. Use `review.audio` for exact English-dub listening ranges from the persisted
+Caption validation must prefer direct persisted-proxy audio when the active
+ChatGPT connector actually delivers the MCP AudioContent to the model, not
+ASR-to-ASR comparison. The persisted preprocessing transcript is the immutable
+baseline for word timing and word indexes. Do not run `large-v3` or any other
+local full-episode ASR model as a caption-validation pass. The 2026-10-06 tunnel
+test proved the bridge emits valid AudioContent but the active ChatGPT connector
+surfaced only the text descriptor. By explicit user decision, do not block or
+keep re-engineering caption validation on that transport limitation. When direct
+listening is unavailable, review every baseline word using the approved fallback:
+full transcript/story context, online-available English CC/subtitles, canonical
+names/terminology, proxy visual context and other trustworthy evidence. CC is
+supporting evidence only because dub wording may differ. Apply corrections as
+the immutable overlay, perform a second complete word-by-word contextual pass,
+and leave unresolved wording AMBIGUOUS. Use `review.audio` for exact
+English-dub listening ranges when the connector becomes model-consumable.
 analysis proxy. There is no application-enforced 45-second ceiling on direct
 audio delivery; choose smaller ranges when they improve lexical precision or
 tool reliability, but do not treat 45 seconds as a hard transport rule. The
@@ -483,9 +497,16 @@ After each successfully persisted and quality-checked phase, send the user a con
 
 Caption validation must not run Whisper `large-v3` (or another full/focused ASR verifier) on the user's local machine or paid GPU as the second opinion. The preprocessing WhisperX transcript remains the immutable word-index/timing baseline.
 
-For each validation range, extract the selected English-dub audio from the exact persisted analysis proxy and deliver that actual audio clip to ChatGPT as model-consumable audio. Direct audio delivery has no application-enforced maximum duration; range size is an operational/quality choice and must remain within the approved artifact duration. ChatGPT independently determines the spoken wording from the audio and compares it word-by-word with the baseline. This ChatGPT audio understanding is the verification evidence; it is not a request to rerun local Whisper. Use original-episode audio only as a bounded fallback when proxy audio is insufficient or genuinely ambiguous.
+For each validation range, prefer the selected English-dub audio from the exact
+persisted analysis proxy when ChatGPT can consume it. Direct audio extraction has
+no application-enforced maximum duration; range size remains an operational and
+quality choice. If the active connector does not expose the returned AudioContent
+to the model, use the approved contextual fallback rather than adding another
+audio transport or rerunning Whisper.
 
-Do not treat `review.audio-transcript`, `review.audio-transcript-full`, or any second ASR transcript as a substitute for direct ChatGPT audio review. Preserve existing review endpoints/contracts for compatibility; add any model-consumable audio delivery capability additively and regression-test existing endpoints.
+Do not treat `review.audio-transcript`, `review.audio-transcript-full`, or any
+second ASR transcript as a new lexical authority. Preserve existing review
+endpoints/contracts for compatibility.
 
 
 ### Analysis-proxy R2 retention exception
