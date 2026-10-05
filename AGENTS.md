@@ -475,3 +475,11 @@ Do not treat `review.audio-transcript`, `review.audio-transcript-full`, or any s
 ### Analysis-proxy R2 retention exception
 
 By explicit user decision, whole persisted analysis proxies may be mirrored temporarily to private guarded R2 for ChatGPT review. Local proxy remains authoritative. Analysis-proxy remote TTL defaults to and is hard-capped at 96 hours (4 days), and an explicit delete operation may remove it earlier. This supersedes the generic 72-hour wording for analysis proxies only; rendered Shorts remain capped at 72 hours. Rehydrate expired/deleted proxy access from the existing local proxy and never rerun preprocessing solely to restore remote access.
+
+
+## ChatGPT media bridge rule
+
+Read `docs/CHATGPT_MEDIA_BRIDGE.md` before changing ChatGPT-facing media transport.
+
+Do not equate an R2 signed URL, base64 string or metadata response with model-consumable media. Caption validation requires actual audio delivered to ChatGPT; rendered-Short QA requires actual video/audio delivery. Prefer a free/free-tier, read-only bridge that does not expose the user's laptop, filesystem, local services or R2 credentials. Preserve existing R2 TTL/cost guards and current endpoints additively.
+
