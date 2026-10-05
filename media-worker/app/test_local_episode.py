@@ -2,6 +2,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from types import SimpleNamespace
 from pathlib import Path
 
@@ -278,7 +279,7 @@ Where am I?
             )
 
             try:
-                with unittest.mock.patch.dict(
+                with patch.dict(
                     os.environ,
                     {
                         "ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq",
