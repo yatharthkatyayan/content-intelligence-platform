@@ -485,3 +485,31 @@ Read `docs/CHATGPT_MEDIA_BRIDGE.md` before changing ChatGPT-facing media transpo
 
 Do not equate an R2 signed URL, base64 string or metadata response with model-consumable media. Caption validation requires actual audio delivered to ChatGPT; rendered-Short QA requires actual video/audio delivery. Prefer a free/free-tier, read-only bridge that does not expose the user's laptop, filesystem, local services or R2 credentials. Preserve existing R2 TTL/cost guards and current endpoints additively.
 
+
+
+## Current laptop hardware safety rule
+
+Read `docs/LOCAL_HARDWARE_RESOURCE_PLAN.md` before changing local anime
+preprocessing concurrency, review extraction, render priority, Docker memory,
+WhisperX model/batch size or worker count.
+
+Current machine constraints are explicit:
+- 8 GB host RAM;
+- approximately 4 GB available to Docker;
+- local `distil-large-v3` with batch size 1;
+- prior real memory-exhaustion failures.
+
+Until a controlled benchmark proves otherwise:
+- run only one heavy media/ML operation at a time;
+- do not overlap local WhisperX and creative rendering;
+- do not add another local ASR/model process for review;
+- treat lightweight review reads/audio delivery separately from heavy video
+  decode/transcode/analysis;
+- render should take heavy-lane priority over background preprocessing at safe
+  persisted boundaries;
+- do not increase Docker memory, WhisperX model size, batch size or heavy worker
+  concurrency implicitly.
+
+The documented review-service separation is potential architecture only. Do not
+write implementation code until the user explicitly asks.
+
