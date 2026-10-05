@@ -4953,6 +4953,15 @@ def upload_local_episode_gemini_video(
 def extract_local_episode_dub_transcript(
     request: LocalEpisodeDubTranscriptRequest = Body(...)
 ):
+    if transcription_provider() == "groq":
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Groq Free transcription uses the existing windowed preprocessing "
+                "path so each upload stays below the 25 MB free-tier limit"
+            ),
+        )
+
     task_type = "DUB_TRANSCRIPT_FULL_EPISODE"
     task_id, task_started_at = start_media_task(
         task_type,
