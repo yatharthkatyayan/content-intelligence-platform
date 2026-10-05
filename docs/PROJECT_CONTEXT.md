@@ -1154,6 +1154,18 @@ Caption-validation audio-review optimization in the current branch:
 - implementation/tests are in the branch and deployment must wait until the
   currently running S02E02 uncached window reaches a safe boundary.
 
+S02E02/source 87 active validation progress:
+- first semantic/context pass completed across all 2,540 WhisperX word indexes;
+- no candidate correction is accepted without analysis-proxy audio evidence;
+- candidate song/non-dialogue regions are 347-389 and 2433-2486, pending audio
+  confirmation before SUPPRESSED_NON_SPEECH;
+- candidate name/term defects are durably recorded in
+  `docs/FUTURE_CHAT_HANDOFF.md`;
+- the old uncached large-v3 request #602 is still in flight and has not produced
+  a review result;
+- final READY still requires the cached/full proxy-audio evidence plus a second
+  complete review pass over indexes 0-2539.
+
 Caption-validation v2 work in the current branch:
 - S02E02/source 87 is the first explicit word-by-word validation target;
 - its context contains 2,540 WhisperX words and analysis proxy
