@@ -47,9 +47,12 @@ AudioContent/ImageContent when local MCP plugins are available on the user's
 account/surface. The bridge itself still defaults to ANALYSIS_PROXY-only access.
 
 The user's Windows machine currently does not have the `codex` CLI available
-on PATH. Do **not** require CLI installation for this bridge. Preferred setup is
-through ChatGPT Desktop: Plugins -> Add (+) -> Create custom MCP server (when
-available), URL `http://127.0.0.1:8092/mcp`, then **Create as a plugin**.
+on PATH. Do **not** require CLI installation for this bridge. Preferred setup is through ChatGPT Desktop using the user's verified current UI:
+**Plugins -> Add -> Create MCP App**. Use
+`http://127.0.0.1:8092/mcp`; if asked for transport choose Streamable HTTP,
+and if asked for authentication choose None/No authentication because the
+bridge is loopback-only. Do not choose **Create plugin** for this direct MCP
+connection.
 Alternatively, a trusted Desktop/Codex repo session can discover the existing
 `$REPO_ROOT/.agents/plugins/marketplace.json` directly. The
 `codex plugin marketplace add ...` command is an optional convenience only.
