@@ -219,7 +219,7 @@ Current isolated paths:
   executor -> Telegram.
 
 Phone policy is deliberately low-noise. Episode preprocessing should notify only
-QUEUED, first STARTED, CAPTION_CORRECTION waiting, terminal COMPLETED/READY and
+QUEUED, first STARTED, CAPTION_VALIDATION waiting, terminal COMPLETED/READY and
 terminal FAILED. Transcript windows/cache checks/full-episode callback internals,
 review/inspection tasks, stage-by-stage completion, normal retries and Episode
 Intelligence handoffs remain silent on phone.
@@ -328,17 +328,19 @@ full-episode transcript verification.
 
 User-approved canonical preprocessing order:
 
-`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
-EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+`ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
+CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
-`CAPTION_CORRECTION` is performed by ChatGPT using the existing full-episode
-transcript-verification context/submission APIs. Do not reintroduce verification
-before video preprocessing.
+`CAPTION_VALIDATION` is performed by ChatGPT using the existing full-episode
+transcript-verification context/submission APIs plus the persisted analysis
+proxy artifact for visual/context review. The validation context must not need
+to reopen the full MKV. Do not move validation before video preprocessing and
+do not remove the proxy-first stage.
 
 Phone policy:
 - notify episode QUEUED;
 - notify first actual STARTED;
-- notify CAPTION_CORRECTION waiting;
+- notify CAPTION_VALIDATION waiting;
 - notify terminal COMPLETED/READY or FAILED;
 - do not notify transcript windows, cache checks, subtitle extraction,
   full-episode WhisperX media callbacks, review/inspection calls, per-stage
@@ -360,7 +362,7 @@ The current repository now includes:
 - milestone-only episode-level preprocessing notifications;
 - automatic application-start recovery of anime workflows left PROCESSING;
 - separate anime/media/analytics/notification processing lanes;
-- mandatory preprocessing order AUDIO -> VIDEO -> CAPTION_CORRECTION ->
+- mandatory preprocessing order AUDIO -> VIDEO -> CAPTION_VALIDATION ->
   EPISODE_INTELLIGENCE.
 
 Next operational order:
