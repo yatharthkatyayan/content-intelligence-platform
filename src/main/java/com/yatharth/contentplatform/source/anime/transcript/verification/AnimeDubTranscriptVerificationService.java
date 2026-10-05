@@ -28,7 +28,7 @@ import java.util.Set;
 public class AnimeDubTranscriptVerificationService {
 
     public static final String VERIFICATION_VERSION =
-            "anime-dub-transcript-verification-v1";
+            "anime-dub-transcript-verification-v2";
 
     private static final double MIN_VERIFIED_CONFIDENCE = 0.90;
     private static final int MAX_VERIFIED_WORD_LENGTH = 500;
@@ -98,6 +98,10 @@ public class AnimeDubTranscriptVerificationService {
                 validation.verifiedTranscriptFingerprint()
         );
         entity.setVerificationJson(serialize(new PersistedPayload(
+                submission.audioReviewArtifactId(),
+                submission.audioReviewModel(),
+                submission.reviewPassCount(),
+                submission.reviewedWordIndexes(),
                 validation.verifiedText(),
                 validation.spans()
         )));
@@ -204,6 +208,11 @@ public class AnimeDubTranscriptVerificationService {
                 submission.spans() == null ? List.of() : submission.spans();
 
         validateTranscriptWordIdentity(transcriptWords);
+        validateAudioReviewAttestation(
+                context,
+                submission,
+                transcriptWords
+        );
 
         if (transcriptWords.isEmpty()) {
             if (!submittedSpans.isEmpty()) {
@@ -398,6 +407,45 @@ public class AnimeDubTranscriptVerificationService {
                 suppressedSpanCount,
                 ambiguousSpanCount
         );
+    }
+
+    private void validateAudioReviewAttestation(
+            AnimeDubTranscriptVerificationContext context,
+            AnimeDubTranscriptVerificationSubmission submission,
+            List<AnimeDubTranscriptVerificationContext.Word> transcriptWords
+    ) {
+        requireExact(
+                submission.audioReviewArtifactId(),
+                context.analysisProxyArtifactId(),
+                "audioReviewArtifactId"
+        );
+
+        String reviewModel = trimToNull(submission.audioReviewModel());
+        if (reviewModel == null) {
+            throw new IllegalArgumentException(
+                    "audioReviewModel is required"
+            );
+        }
+
+        Integer passCount = submission.reviewPassCount();
+        if (passCount == null || passCount < 2) {
+            throw new IllegalArgumentException(
+                    "Caption validation requires at least two complete audio review passes"
+            );
+        }
+
+        List<Integer> reviewed = submission.reviewedWordIndexes() == null
+                ? List.of()
+                : submission.reviewedWordIndexes();
+        List<Integer> expected = transcriptWords.stream()
+                .map(AnimeDubTranscriptVerificationContext.Word::wordIndex)
+                .toList();
+
+        if (!reviewed.equals(expected)) {
+            throw new IllegalArgumentException(
+                    "Caption validation must explicitly review every WhisperX word exactly once and in order"
+            );
+        }
     }
 
     private void validateTranscriptWordIdentity(
@@ -718,6 +766,10 @@ public class AnimeDubTranscriptVerificationService {
     }
 
     public record PersistedPayload(
+            String audioReviewArtifactId,
+            String audioReviewModel,
+            Integer reviewPassCount,
+            List<Integer> reviewedWordIndexes,
             String verifiedText,
             List<AnimeDubTranscriptVerificationResponse.VerifiedSpan> spans
     ) {
