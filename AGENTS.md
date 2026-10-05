@@ -182,7 +182,7 @@ The durable Spring outbox remains the central delivery authority.
 
 The phone notification policy must also remain low-noise. Episode
 preprocessing uses episode-level milestones rather than internal media calls:
-QUEUED, first actual STARTED, CAPTION_CORRECTION waiting, terminal
+QUEUED, first actual STARTED, CAPTION_VALIDATION waiting, terminal
 COMPLETED/READY, and terminal FAILED. Do not emit phone notifications for
 WhisperX transcript windows, cache checks, subtitle extraction, full-episode
 WhisperX callback internals, visual/shot inspection, or review-artifact sampling.
@@ -246,8 +246,8 @@ fix the proxy/container path rather than silently degrading transcription input.
 
 For anime episode preprocessing, preserve this exact persisted order:
 
-`AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING -> CAPTION_CORRECTION ->
-EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
+`ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
+CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED`.
 
 Caption correction is ChatGPT-owned. It uses the existing full-episode
 transcript-verification artifact and WhisperX timing, but it must happen only
