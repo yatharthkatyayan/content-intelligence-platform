@@ -145,6 +145,33 @@ idle capacity, while an explicit Short render should preempt/yield background
 preprocessing at a safe checkpoint and allow it to resume from persisted state
 after rendering.
 
+## Current caption-validation work — 2026-10-05
+
+S02E02/source 87 is selected as the first explicit caption-validation episode.
+
+Known validation state:
+- workflow: `WAITING_FOR_CAPTION_VALIDATION`;
+- WhisperX words: 2,540;
+- proxy:
+  `anime-analysis-942952424ae41b06-7c80c32d4d.mp4`;
+- full timing map has been partitioned into 45 ordered <=~31-second review
+  windows covering every word;
+- no embedded subtitle track exists on this E02 file, so there is no
+  authoritative subtitle text shortcut.
+
+New mandatory v2 rule in the branch:
+- primary lexical evidence is the English-dub analysis-proxy audio;
+- use `review.audio-transcript` for independent proxy-audio transcription;
+- every WhisperX word index must be explicitly reviewed, not only suspicious
+  words;
+- perform a second complete word-by-word pass;
+- submission requires exact proxy artifact ID, audio review model,
+  `reviewPassCount >= 2`, and all reviewed word indexes in order;
+- unresolved wording remains AMBIGUOUS and blocks READY.
+
+The Spring verification gate is green. Deploy the audio-review media-worker
+capability before attempting the final S02E02 verification submission.
+
 Current safety follow-up:
 - S02E01/source 86 is confirmed PROCESSING / ANALYSIS_PROXY, proving the
   background queue is actively advancing;
