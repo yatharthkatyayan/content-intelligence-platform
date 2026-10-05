@@ -434,7 +434,9 @@ Read `docs/R2_COST_GUARD.md` before changing rendered-Short object storage.
 This is a strict user requirement:
 - local storage is authoritative for every file copied to R2;
 - R2 is temporary access/cache storage only, never the only durable copy;
-- current R2 copies must be cleaned up within a maximum of 72 hours;
+- rendered-Short R2 copies must be cleaned up within a maximum of 72 hours;
+- the explicitly approved whole-analysis-proxy exception is independently
+  capped at 96 hours;
 - cleanup must verify the authoritative local file exists before deleting R2;
 - expired remote artifacts become LOCAL_ONLY and may be explicitly re-uploaded
   when remote access is needed again;
