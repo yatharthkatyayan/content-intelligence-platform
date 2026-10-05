@@ -2,7 +2,8 @@ package com.yatharth.contentplatform.source.anime.transcript.verification;
 
 import com.yatharth.contentplatform.content.moment.render.SourceDialogueWord;
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
-import com.yatharth.contentplatform.source.anime.LocalAnimeMediaClient;
+import com.yatharth.contentplatform.source.anime.workflow.AnimeEpisodeWorkflow;
+import com.yatharth.contentplatform.source.anime.workflow.AnimeEpisodeWorkflowRepository;
 import com.yatharth.contentplatform.source.anime.transcript.correction.AnimeDubTranscriptCorrectionService;
 import com.yatharth.contentplatform.source.anime.transcript.correction.AnimeDubTranscriptWordCorrection;
 import com.yatharth.contentplatform.source.anime.transcript.service.AnimeDubTranscriptPersistenceService;
@@ -13,7 +14,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -36,7 +36,7 @@ public class AnimeDubTranscriptVerificationContextService {
     private static final String LOCAL_MEDIA_PREFIX = "local-media:///";
 
     private final SourceContentRepository sourceContentRepository;
-    private final LocalAnimeMediaClient mediaClient;
+    private final AnimeEpisodeWorkflowRepository workflowRepository;
     private final AnimeDubTranscriptPersistenceService transcriptPersistenceService;
     private final AnimeDubTranscriptCorrectionService correctionService;
 
@@ -50,17 +50,33 @@ public class AnimeDubTranscriptVerificationContextService {
 
         validateLocalSource(sourceContent);
 
-        LocalAnimeMediaClient.Inspection inspection = mediaClient.inspect(
-                relativePath(sourceContent.getUrl())
-        );
+        AnimeEpisodeWorkflow workflow = workflowRepository
+                .findBySourceContentId(sourceContentId)
+                .orElseThrow(() -> new IllegalStateException(
+                        "Episode workflow is not available for sourceContentId="
+                                + sourceContentId
+                ));
+
+        if (workflow.getAnalysisProxyCompletedAt() == null
+                || workflow.getAnalysisProxySourceFingerprint() == null
+                || workflow.getAnalysisProxySourceFingerprint().isBlank()
+                || workflow.getAnalysisProxyConfigFingerprint() == null
+                || workflow.getAnalysisProxyConfigFingerprint().isBlank()
+                || workflow.getAnalysisProxyFileName() == null
+                || workflow.getAnalysisProxyFileName().isBlank()
+                || workflow.getAnalysisProxyDurationSeconds() == null
+                || workflow.getAnalysisProxyDurationSeconds() <= 0.0) {
+            throw new IllegalStateException(
+                    "Analysis proxy is not ready for caption validation. sourceContentId="
+                            + sourceContentId
+            );
+        }
 
         AnimeDubTranscriptSnapshot transcript = transcriptPersistenceService
-                .findCovering(
+                .findBestFullCoverage(
                         sourceContentId,
-                        inspection.sourceFingerprint(),
-                        inspection.transcriptionConfigFingerprint(),
-                        0.0,
-                        inspection.durationSeconds()
+                        workflow.getAnalysisProxySourceFingerprint(),
+                        workflow.getAnalysisProxyDurationSeconds()
                 )
                 .orElseThrow(() -> new IllegalStateException(
                         "Full-episode WhisperX transcript is not ready for sourceContentId="
@@ -69,8 +85,8 @@ public class AnimeDubTranscriptVerificationContextService {
 
         List<AnimeDubTranscriptWordCorrection> corrections = correctionService.findAll(
                 sourceContentId,
-                inspection.sourceFingerprint(),
-                inspection.transcriptionConfigFingerprint()
+                transcript.sourceFingerprint(),
+                transcript.configFingerprint()
         );
 
         Map<WordTimingKey, AnimeDubTranscriptWordCorrection> correctionsByTiming =
@@ -106,9 +122,9 @@ public class AnimeDubTranscriptVerificationContextService {
 
         String rawFingerprint = buildFingerprint(
                 sourceContentId,
-                inspection.sourceFingerprint(),
-                inspection.transcriptionConfigFingerprint(),
-                inspection.durationSeconds(),
+                transcript.sourceFingerprint(),
+                transcript.configFingerprint(),
+                workflow.getAnalysisProxyDurationSeconds(),
                 transcript,
                 words,
                 false
@@ -116,9 +132,9 @@ public class AnimeDubTranscriptVerificationContextService {
 
         String effectiveFingerprint = buildFingerprint(
                 sourceContentId,
-                inspection.sourceFingerprint(),
-                inspection.transcriptionConfigFingerprint(),
-                inspection.durationSeconds(),
+                transcript.sourceFingerprint(),
+                transcript.configFingerprint(),
+                workflow.getAnalysisProxyDurationSeconds(),
                 transcript,
                 words,
                 true
@@ -130,9 +146,12 @@ public class AnimeDubTranscriptVerificationContextService {
                 effectiveFingerprint,
                 sourceContentId,
                 sourceContent.getTitle(),
-                inspection.sourceFingerprint(),
-                inspection.transcriptionConfigFingerprint(),
-                inspection.durationSeconds(),
+                transcript.sourceFingerprint(),
+                transcript.configFingerprint(),
+                workflow.getAnalysisProxyFileName(),
+                workflow.getAnalysisProxyConfigFingerprint(),
+                workflow.getAnalysisProxyDurationSeconds(),
+                workflow.getAnalysisProxyDurationSeconds(),
                 transcript.windowStartTimeSeconds(),
                 transcript.windowEndTimeSeconds(),
                 transcript.audioStreamIndex(),
@@ -245,13 +264,6 @@ public class AnimeDubTranscriptVerificationContextService {
                     "Transcript verification context requires persisted local-media source content"
             );
         }
-    }
-
-    private String relativePath(String sourceUrl) {
-        return URLDecoder.decode(
-                sourceUrl.substring(LOCAL_MEDIA_PREFIX.length()),
-                StandardCharsets.UTF_8
-        ).replace('\\', '/');
     }
 
     private record WordTimingKey(long startBits, long endBits) {
