@@ -3651,6 +3651,39 @@ def command_to_call(
             },
         )
 
+    if action == "review.audio":
+        artifact_type = required_review_artifact_type(args)
+        artifact_id = required_text(args, "artifactId")
+        if artifact_type != "ANALYSIS_PROXY":
+            raise ValueError(
+                "review.audio requires artifactType=ANALYSIS_PROXY"
+            )
+        try:
+            start_time = float(args.get("startTimeSeconds"))
+            end_time = float(args.get("endTimeSeconds"))
+        except (TypeError, ValueError) as exception:
+            raise ValueError(
+                "review.audio requires numeric start/end"
+            ) from exception
+        if start_time < 0 or end_time <= start_time:
+            raise ValueError(
+                "review.audio requires endTimeSeconds > startTimeSeconds >= 0"
+            )
+        if end_time - start_time > 45.0:
+            raise ValueError(
+                "review.audio window must be <= 45 seconds"
+            )
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/review/audio",
+            {
+                "artifactType": artifact_type,
+                "artifactId": artifact_id,
+                "startTimeSeconds": start_time,
+                "endTimeSeconds": end_time,
+            },
+        )
+
     if action == "review.audio-transcript-full":
         artifact_type = required_review_artifact_type(args)
         artifact_id = required_text(args, "artifactId")
