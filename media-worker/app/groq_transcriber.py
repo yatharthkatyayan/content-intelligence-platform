@@ -15,6 +15,7 @@ DEFAULT_GROQ_MODEL = "whisper-large-v3"
 DEFAULT_LANGUAGE = "en"
 DEFAULT_TIMEOUT_SECONDS = 180
 FREE_TIER_MAX_FILE_BYTES = 25 * 1024 * 1024
+FREE_TIER_SAFE_FILE_BYTES = 24 * 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -154,12 +155,27 @@ def _multipart_body(
             'Content-Disposition: form-data; name="file"; '
             f'filename="{audio_path.name}"\r\n'
         ).encode("utf-8"),
-        b"Content-Type: audio/wav\r\n\r\n",
+        f"Content-Type: {_content_type(audio_path)}\r\n\r\n".encode("utf-8"),
         audio_path.read_bytes(),
         b"\r\n",
         f"--{boundary}--\r\n".encode("utf-8"),
     ])
     return b"".join(chunks)
+
+
+def _content_type(audio_path: Path) -> str:
+    suffix = audio_path.suffix.lower()
+    return {
+        ".flac": "audio/flac",
+        ".mp3": "audio/mpeg",
+        ".m4a": "audio/mp4",
+        ".mp4": "audio/mp4",
+        ".mpeg": "audio/mpeg",
+        ".mpga": "audio/mpeg",
+        ".ogg": "audio/ogg",
+        ".wav": "audio/wav",
+        ".webm": "audio/webm",
+    }.get(suffix, "application/octet-stream")
 
 
 def _parse_transcription_payload(
