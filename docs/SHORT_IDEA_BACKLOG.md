@@ -856,3 +856,149 @@ Deprioritized for this immediate cycle:
 This is a pre-research ranking only. Stage 6 public multi-platform research and
 the mandatory breadth pass may introduce or elevate stronger candidates.
 
+## Next Short multi-platform research pass — 2026-10-07
+
+Run:
+- `docs/short-production-runs/2026-10-07-next-short-001.md`.
+
+This pass deliberately expanded beyond Reddit. Useful public signals were found
+across Reddit, YouTube reactions/discussions, anime forums, blogs/podcasts and
+accessible short-form/social mirrors. Direct TikTok access is blocked by robots
+in the current ChatGPT web surface and direct X indexing is inconsistent; those
+limitations were reported through the Telegram blocker path and do not stop
+discovery.
+
+### Strongest current research signals
+
+#### Maki / Zenin morality remains a live argument, not just an episode-hype topic
+
+Signals:
+- r/MoralityScaling's January 2026 "Is Maki justified in killing the Zenin
+  Clan?" thread reached roughly 3.9k votes and contains strong arguments on both
+  sides: self-defense/future threat versus disproportionate revenge/stragglers;
+- a July 2026 Jujutsufolk thread arguing the killing was not morally justifiable
+  still drew active discussion, showing the question survived the airing cycle;
+- a separate May 2026 thread argues the massacre should be read as tragedy,
+  trauma and failed desire for recognition rather than a simple "girlboss"
+  victory;
+- the topic produced a long multi-page SpaceBattles morality thread in January
+  2026, with detailed disagreement over self-defense, enemy combatants,
+  bystanders and responsibility;
+- the Episode 4 anime-only discussion and broader Winter 2026 rankings confirm
+  "Perfect Preparation" was one of the season's major attention spikes;
+- YouTube reaction/discussion examples include DapperDarius' Episode 4 reaction
+  at ~34.5k views / 1.6k likes and UnclesReact at ~17k views / 867 likes;
+- later 2026 podcast/blog coverage continued framing the episode through
+  revenge, Kill Bill, trauma and morality rather than treating it as exhausted
+  news.
+
+Creative implication:
+- the strongest Maki Short should **not** be "Maki is awesome" or a massacre
+  recap;
+- prosecution/defense receipts are much more aligned with the live argument;
+- exact target claims are risky and must be limited to what the anime/source
+  actually establishes;
+- a "where did self-defense become revenge?" structure has genuine evidence of
+  comment pressure.
+
+Research references:
+- https://www.reddit.com/r/MoralityScaling/comments/1qk7y2n/is_maki_justified_in_killing_the_zenin_clan/
+- https://www.reddit.com/r/Jujutsufolk/comments/1v2qyc8/hot_take_i_dont_think_maki_killing_her_clan_is/
+- https://www.reddit.com/r/Jujutsufolk/comments/1tnvw1o/the_zenin_massacre_shouldnt_be_treated_like_some/
+- https://forums.spacebattles.com/threads/who-is-more-evil-the-zenin-clan-vs-maki-zenin-jjk.1283327/
+- https://www.youtube.com/watch?v=SUoqZPqNJEE
+- https://www.youtube.com/watch?v=sS1bIhT8yTc
+
+#### Megumi/Shibuya responsibility is an unusually strong current controversy
+
+Signal:
+- a May 2026 Jujutsufolk post titled "Megumi should feel way more guilty about
+  the Shibuya incident than Yuji does" reached roughly 9.3k votes and directly
+  argues that Megumi's Mahoraga summon belongs in the causal chain while Yuji
+  irrationally carries Sukuna's guilt.
+
+Creative implication:
+- the existing "Shibuya liability court" concept has materially stronger public
+  demand than the pre-research ranking showed;
+- the safe/interesting version separates **direct actor**, **causal
+  contribution**, and **survivor/personal guilt** rather than declaring Megumi
+  canonically guilty;
+- this could be a stronger comment-war format than the standalone Yuji guilt
+  explainer if all source evidence can be verified cleanly.
+
+Research reference:
+- https://www.reddit.com/r/Jujutsufolk/comments/1tmwpkk/hot_take_megumi_should_feel_way_more_guilty_about/
+
+#### Yuji/Higuruma guilt remains emotionally resonant and creator-friendly
+
+Signals:
+- the Season 3 Episode 9 anime-only discussion contains repeated strong reactions
+  to Yuji instantly confessing to the Shibuya mass murder despite Higuruma's
+  evidence showing Sukuna was responsible;
+- a highly upvoted discussion comment frames the courtroom as a system that
+  still fails because an innocent person irrationally accepts guilt;
+- YouTube reaction demand is substantial: one Episode 9 reaction surfaced at
+  ~139.7k views / 6.1k likes, another at ~58k / 2.9k, and another at
+  ~36.9k / 1.9k;
+- current community language repeatedly focuses on guilt, Higuruma's shocked
+  reaction, Yuji's refusal to defend himself and the opponent-to-ally pattern.
+
+Creative implication:
+- the best hook is still the contradiction, not the fight:
+  "Yuji pleaded guilty to something Sukuna did";
+- Higuruma's split-second reaction/evidence reveal is a high-value receipt;
+- if produced standalone, the Short should be psychological/legal rather than a
+  fight recap.
+
+Research references:
+- https://www.reddit.com/r/JuJutsuKaisen/comments/1rlmy92/jujutsu_kaisen_season_3_episode_9_anime_only/
+- https://www.youtube.com/watch?v=smBvXtNl-lQ
+- https://www.youtube.com/watch?v=lOa0LVzPJSE
+- https://www.youtube.com/watch?v=jj5NEc6dIyE
+
+#### Yuji trauma remains highly current
+
+Signal:
+- a September 2026 Jujutsufolk post reminding viewers how much trauma Yuji
+  experiences around Shibuya reached roughly 4.3k votes and drew strong
+  sympathy-focused engagement.
+
+Creative implication:
+- guilt/responsibility concepts still have current emotional relevance months
+  after Season 3 aired;
+- this strengthens Yuji/Higuruma and liability-court ideas more than generic
+  powerscaling.
+
+Research reference:
+- https://www.reddit.com/r/Jujutsufolk/comments/1wo305e/reminder_that_this_all_happened_to_yuji_in_the/
+
+#### Maki/Toji and cross-anime clan-massacre comparisons remain active but are secondary
+
+Signals:
+- Maki-vs-Toji power/narrative arguments continue through 2026, including a
+  February powerscaling thread above 3.4k votes and ongoing later discussions;
+- Maki-vs-Itachi morality comparisons continue appearing in 2026 Reddit/podcast
+  discussion.
+
+Creative implication:
+- "The Zenin clan created the same nightmare twice" remains a defensible
+  cross-season concept;
+- Maki-vs-Itachi remains worth preserving as a cross-anime experiment, but the
+  JJK-native Maki moral trial currently has much stronger production value and
+  requires no new anime acquisition.
+
+### Research-stage ranking shift
+
+After this public research, two concepts clearly lead the current search:
+
+1. **Maki morality trial** — strongest combination of current source
+   availability, visual power and proven moral disagreement.
+2. **Shibuya liability court** — strongest raw controversy signal and potentially
+   highest comment pressure, but more source/preprocessing complexity.
+
+Yuji/Higuruma remains the strongest standalone psychological alternate.
+
+Do not select yet: the mandatory breadth pass must still generate/store the
+same-episode, cross-episode/season, cross-anime and experimental candidates
+before Stage 8 scoring.
+
