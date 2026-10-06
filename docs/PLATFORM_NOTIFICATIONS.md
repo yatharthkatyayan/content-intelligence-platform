@@ -750,3 +750,30 @@ Content Platform behavior:
 - because the platform normally sends sparse actionable notifications to one
   owner chat, the practical safety rule is simply to keep notifications well
   below 1 message/second to that chat and avoid notification spam.
+
+## Telegram 4000-character presentation runtime validation — 2026-10-07
+
+The richer Telegram notification sender is now deployed.
+
+Deployment:
+- local updater listener recovered and consumed the already-pending update;
+- local validation gate ran 91 tests with 0 failures and 0 errors;
+- deployed platform SHA: `38b1ece09e53d98aa275d48b52ef25a7ea04e33f`;
+- the deployed SHA is a descendant of the formatter implementation, formatter
+  tests and capability/documentation commits, so the live stack contains those
+  changes.
+
+Runtime smoke test:
+- control issue #1169 called `notification.send`;
+- explicit title: `✅ Telegram notification upgrade live`;
+- body length: 752 characters, deliberately above the historical 180-character
+  cap;
+- body includes paragraph breaks plus literal `<b>...</b>`, ampersand and
+  quote characters to exercise HTML escaping;
+- Spring accepted the notification into the durable outbox as eventId 397 with
+  HTTP 202 / `PENDING`.
+
+The current ChatGPT/control action returns outbox acceptance, not Telegram's
+final provider-delivery receipt. Do not describe eventId 397 as provider-delivered
+unless a later observable delivery-status surface or user confirmation proves
+that final hop. The sender/outbox remains responsible for delivery retries.
