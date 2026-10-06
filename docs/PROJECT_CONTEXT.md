@@ -2974,3 +2974,30 @@ Source94 phase-3 continuation notification:
 
 The phase is complete and intentionally paused. Do not resume source94 caption work until the user explicitly asks to continue.
 
+### Active next-Short source94 Pass 1 phase 4 — 2026-10-07
+
+Active production run: `docs/short-production-runs/2026-10-07-next-short-001.md`.
+Selected concept remains **Maki's massacre needs three verdicts, not one**, sourceContentId 94 / JJK S03E04.
+
+Stage 11 caption-validation progress:
+- immutable WHISPER_X / distil-large-v3 word count: 1877;
+- Pass 1 explicitly reviewed through index **638**;
+- reviewed words: **639 / 1877 (34.04%)**;
+- next index: **639**;
+- cumulative confirmed correction decisions: 13;
+- cumulative unresolved Pass-1 ambiguities: 4.
+
+Phase-4 review used the persisted verification context, English-dub transcript/context evidence and actual analysis-proxy frames from control issue #1149. Direct model-consumable audio remains unavailable and was not claimed.
+
+Important new phase-4 decisions:
+- correct `Soturu`/`Saturu` -> `Satoru`;
+- correct `power balance between clan` -> `...between clans`;
+- remove spurious low-confidence `I've` from `You haven't read the notices...`;
+- correct `Afterwards, to trust...` -> `Afterwards, the trust...`;
+- repair malformed indexes 602-626 to the complete Naobito/Ogi question;
+- keep indexes 490-491 and 589 ambiguous rather than guessing exact wording.
+
+A narrow optional local lexical recheck (#1150) was started but was not required to force unresolved wording. Redundant queued rechecks #1151/#1152 were cancelled before processing to avoid wasting local media-worker capacity.
+
+Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-4 Telegram continuation checkpoint, resume only from immutable word index **639** after explicit user instruction.
+
