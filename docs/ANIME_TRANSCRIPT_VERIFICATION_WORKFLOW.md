@@ -941,3 +941,22 @@ Source94 Pass 1 chunk 5 notification:
 - next immutable word index 802;
 - wait for explicit user continuation before the next contiguous Pass-1 phase.
 
+### Source 94 phased review checkpoint — Pass 1 chunk 6
+
+Source94 / JJK S03E04 Pass 1 now covers immutable WhisperX indexes **0-964**.
+
+Chunk 6 explicitly reviewed indexes 802-964. Compact ledger ranges are storage compression only; every baseline index in the block was considered.
+
+Confirmed phase-6 corrections:
+- 884 `soul` -> `sole` in `the sole stain on my life`;
+- 943-945 restore Maki's omitted `Wait! What are you talking about? Just come back here!` response over the existing immutable timing span;
+- 963 `Jiu-Jutsu` -> `Jujutsu`.
+
+New ambiguities retained for Pass 2/stronger evidence:
+- 870-879: exact wording of the grammatically broken `your power is ordinary ...` clause;
+- 894-897: supporting sources agree on omitted `it would come to this one day` and `This ... sucks`, but disagree on whether the dub includes `really`.
+
+Actual analysis-proxy frames from 483-647s were consumed for visual/action/speaker continuity. Direct model-consumable audio remains unavailable and was not claimed. Supporting transcripts informed lexical decisions but did not replace immutable WhisperX timing/index authority.
+
+Cumulative progress: **965 / 1877 words (51.41%)**. Continue Pass 1 from immutable word index **965** only after the required Telegram ACTION_REQUIRED phase notification and explicit user continuation.
+
