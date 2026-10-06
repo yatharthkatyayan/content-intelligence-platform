@@ -40,6 +40,35 @@ class DubTranscriberTest(unittest.TestCase):
             fingerprint = dub_transcriber.transcription_config_fingerprint()
         self.assertEqual(64, len(fingerprint))
 
+    def test_groq_cache_identity_changes_with_long_form_chunk_policy(self):
+        with patch.dict(
+            os.environ,
+            {
+                "ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq",
+                "GROQ_TRANSCRIPTION_MODEL": "whisper-large-v3",
+                "GROQ_FULL_EPISODE_PREFERRED_CHUNKS": "3",
+                "GROQ_FULL_EPISODE_SINGLE_REQUEST_MAX_SECONDS": "600.0",
+                "GROQ_FULL_EPISODE_OVERLAP_SECONDS": "6.0",
+            },
+            clear=False,
+        ):
+            three_chunk = dub_transcriber.transcription_config_fingerprint()
+
+        with patch.dict(
+            os.environ,
+            {
+                "ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq",
+                "GROQ_TRANSCRIPTION_MODEL": "whisper-large-v3",
+                "GROQ_FULL_EPISODE_PREFERRED_CHUNKS": "2",
+                "GROQ_FULL_EPISODE_SINGLE_REQUEST_MAX_SECONDS": "600.0",
+                "GROQ_FULL_EPISODE_OVERLAP_SECONDS": "6.0",
+            },
+            clear=False,
+        ):
+            two_chunk = dub_transcriber.transcription_config_fingerprint()
+
+        self.assertNotEqual(three_chunk, two_chunk)
+
     def test_groq_dispatches_without_loading_local_whisper(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             audio = Path(temp_dir) / "window.wav"
