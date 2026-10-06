@@ -771,3 +771,43 @@ being guessed, including the contracted `because/'cause`, duplicate
 Continue Pass 1 from word index 761. After this durable checkpoint, send the
 required Telegram-path `ACTION_REQUIRED` completion event and wait for explicit
 user continuation.
+
+
+### Source 87 phased review checkpoint — Pass 1 chunk 6
+
+Source 87 Pass 1 reached immutable indexes 0-972 before the current phase.
+Canonical names/terms were corrected conservatively and unresolved short
+vocalizations remained ambiguous. The next index at that checkpoint was 973.
+
+### Source 87 phased review checkpoint — Pass 1 chunk 7
+
+Source 87 Pass 1 now covers immutable WhisperX indexes 0-1140.
+
+Chunk 7 covered 973-1140. Every baseline index in the block was explicitly
+considered; the ledger's compact ranges are storage compression only.
+
+Confirmed corrections in this block:
+- `Amonai` -> `Amanai`;
+- `Sataru` -> `Satoru`;
+- two third-person pronoun errors -> first-person `I`;
+- malformed `Jujit Jiu-Jitsu too high?` -> `Jujutsu High?`.
+
+The low-confidence repeated friends/stalkers wording and duplicate
+`What What` remain `PASS1_AMBIGUOUS` for Pass 2/direct-audio resolution.
+
+Continue source 87 Pass 1 from word index 1141.
+
+### Multi-episode caption-validation ownership rule — 2026-10-06
+
+When multiple chats/agents are performing caption validation concurrently, the
+source-specific ledger is the ownership marker.
+
+Current claims:
+- source 87 / S02E02:
+  `docs/transcript-verification/source-87-pass1-ledger.json`;
+- source 88 / S02E03:
+  `docs/transcript-verification/source-88-pass1-ledger.json`.
+
+Do not duplicate review work for a source that has an active IN_PROGRESS ledger
+owned by another workstream. Episode preprocessing may continue independently,
+but ChatGPT word-by-word review must have one durable owner per source/pass.
