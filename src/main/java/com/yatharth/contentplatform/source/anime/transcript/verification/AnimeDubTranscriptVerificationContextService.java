@@ -34,6 +34,7 @@ public class AnimeDubTranscriptVerificationContextService {
     private static final String EFFECTIVE_FINGERPRINT_VERSION =
             "anime-dub-transcript-effective-v1";
     private static final String LOCAL_MEDIA_PREFIX = "local-media:///";
+    private static final String TIMING_AUTHORITATIVE_ENGINE = "WHISPER_X";
 
     private final SourceContentRepository sourceContentRepository;
     private final AnimeEpisodeWorkflowRepository workflowRepository;
@@ -87,14 +88,17 @@ public class AnimeDubTranscriptVerificationContextService {
         }
 
         AnimeDubTranscriptSnapshot transcript = transcriptPersistenceService
-                .findBestFullCoverage(
+                .findBestFullCoverageForEngine(
                         sourceContentId,
                         workflow.getAnalysisProxySourceFingerprint(),
-                        workflow.getAnalysisProxyDurationSeconds()
+                        workflow.getAnalysisProxyDurationSeconds(),
+                        TIMING_AUTHORITATIVE_ENGINE
                 )
                 .orElseThrow(() -> new IllegalStateException(
-                        "Full-episode WhisperX transcript is not ready for sourceContentId="
+                        "Timing-authoritative full-episode transcript is not ready for sourceContentId="
                                 + sourceContentId
+                                + "; requiredEngine="
+                                + TIMING_AUTHORITATIVE_ENGINE
                 ));
 
         List<AnimeDubTranscriptWordCorrection> corrections = correctionService.findAll(
