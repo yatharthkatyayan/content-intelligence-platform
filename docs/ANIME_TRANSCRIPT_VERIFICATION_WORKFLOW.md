@@ -989,3 +989,22 @@ Source94 Pass 1 chunk 7 notification:
 - next immutable word index 1129;
 - wait for explicit user continuation before the next contiguous Pass-1 phase.
 
+### Source 94 phased review checkpoint — Pass 1 chunk 8
+
+Source94 / JJK S03E04 Pass 1 now covers immutable WhisperX indexes **0-1286**.
+
+Chunk 8 explicitly reviewed indexes 1129-1286. Compact ledger ranges are storage compression only; every baseline index in the block was considered.
+
+Confirmed phase-8 corrections:
+- 1167 `Genichi` -> `Jinichi`;
+- 1238-1240 `The kukuru units` -> `The Kukuru Unit`;
+- 1241-1256 restore omitted `the Unit` in `are obligated to join the Unit` while preserving the authoritative timing span;
+- 1273 `hay` -> `Hei`.
+
+New ambiguity retained for Pass 2/stronger evidence:
+- 1161 cut-off Ogi challenge after `Come!`; supporting English-audio ASR and subtitle/context disagree on the exact interrupted words, so no lexical extension was forced.
+
+Actual analysis-proxy frames from 774-870s were consumed for visual/action/speaker continuity. Direct model-consumable audio remains unavailable and was not claimed. Supporting transcripts informed lexical decisions but did not replace immutable WhisperX timing/index authority.
+
+Cumulative progress: **1287 / 1877 words (68.57%)**. Continue Pass 1 from immutable word index **1287** only after the required detailed Telegram ACTION_REQUIRED phase notification and explicit user continuation.
+
