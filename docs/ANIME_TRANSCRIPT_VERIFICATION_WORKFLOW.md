@@ -749,3 +749,25 @@ user does not have to monitor a long-running conversation.
 
 Source 87 Pass 1 chunk 4 covers indexes 421-589. Cumulative Pass-1 coverage is
 0-589; next word index is 590.
+
+
+### Source 87 phased review checkpoint — Pass 1 chunk 5
+
+Source 87 Pass 1 now covers immutable WhisperX indexes 0-760.
+
+Chunk 5 covered 590-760. Every baseline index was explicitly considered.
+Supporting Episode 26 transcript/subtitle references corroborated scene order and
+the canonical Riko Amanai spelling but were not treated as English-dub timing
+authority.
+
+The chunk produced one confirmed lexical correction:
+- 758 `RICO` -> `Riko`.
+
+Several short exact-wording disagreements remain `PASS1_AMBIGUOUS` rather than
+being guessed, including the contracted `because/'cause`, duplicate
+`Listen up`, short realization/interruption vocalizations, and overlapping
+`I'm I'm` duplication.
+
+Continue Pass 1 from word index 761. After this durable checkpoint, send the
+required Telegram-path `ACTION_REQUIRED` completion event and wait for explicit
+user continuation.
