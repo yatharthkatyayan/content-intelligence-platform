@@ -729,3 +729,23 @@ phase-by-phase control.
 
 Source 87 Pass 1 chunk 3 covers indexes 281-420. The cumulative reviewed range is
 0-420, and the next word index is 421.
+
+
+### Telegram completion notification for caption phases — 2026-10-06
+
+The per-phase completion rule uses the platform's generalized notification
+outbox with Telegram as the user-facing provider.
+
+For every completed ChatGPT-owned caption-review chunk:
+1. persist the source ledger checkpoint;
+2. update canonical project/workflow documentation;
+3. send one `notification.send` event with kind `ACTION_REQUIRED`;
+4. the event must state cumulative reviewed progress and the exact next word
+   index;
+5. then stop and wait for the user's explicit continuation request.
+
+Do not merely mention completion in chat. The Telegram path is required so the
+user does not have to monitor a long-running conversation.
+
+Source 87 Pass 1 chunk 4 covers indexes 421-589. Cumulative Pass-1 coverage is
+0-589; next word index is 590.
