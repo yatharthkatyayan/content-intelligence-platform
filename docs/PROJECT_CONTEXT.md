@@ -2847,3 +2847,12 @@ Canonical details:
 - `docs/FUTURE_SCOPE.md` tracks the generated-video audio/full-media review
   gap.
 
+### Rendered review density and audio-perception test — 2026-10-07
+
+The user explicitly authorized increasing the rendered-frame review limit when needed. The old 18-sample ceiling is considered too sparse for final Short QA. Repository code/tests now allow a bounded maximum of 60 `review.frames` samples per request. Use multiple chronological windows when needed; 60 samples do not equal full-motion playback.
+
+Live proxy-audio test #1106 proved `review.audio` can extract real audio from an ANALYSIS_PROXY. It returned a 12-second `audio/mpeg` payload, but the current ChatGPT control path exposed it only as base64 text. No active project tool in this ChatGPT session delivered the clip as model-consumable audio, so direct auditory review is **not** available and must not be claimed.
+
+`mcp.tunnel.status` test #1112 found both tunnel health/readiness URLs unreachable while the old control-agent calculation incorrectly reported READY. The false-READY bug is fixed in repository commits `df5f1a520e72` and `8af15e4aef63`; revalidate after deployment.
+
+Canonical details are in `docs/RENDERED_SHORT_ACCESS.md`, `docs/CHATGPT_MEDIA_BRIDGE.md`, `docs/PLATFORM_CAPABILITIES.md`, and `docs/CURRENT_ANIME_SHORTS_STATE.md`.
