@@ -716,3 +716,37 @@ Telegram ACTION_REQUIRED event #389 was accepted HTTP 202 and returned PENDING.
 Resume only when the user explicitly asks to continue; do not claim Telegram
 delivery until provider/outbox status proves DELIVERED.
 
+### Source94 caption verification Pass 1 phase 2 — 2026-10-07
+
+Active next-Short run:
+- `docs/short-production-runs/2026-10-07-next-short-001.md`;
+- selected idea remains **Maki's massacre needs three verdicts, not one**;
+- sourceContentId 94 / JJK S03E04 remains at the mandatory full-episode caption
+  verification gate.
+
+Pass 1 progress:
+- phase 1: indexes 0-140;
+- phase 2: indexes 141-300;
+- cumulative explicit word-by-word review: **0-300 inclusive**;
+- cumulative words reviewed: **301 / 1877 (16.04%)**;
+- next immutable word index: **301**.
+
+New phase-2 corrections:
+- 145 `Zenning` -> `Zenin`;
+- 149-152 inserts the missing `in`:
+  `it was in Naobito's will.`;
+- 272 `Sotaru` -> `Satoru`;
+- 285-300 removes the spurious `No` and duplicate malformed `Zenian`,
+  producing:
+  `Does it even matter what the members of the Zenin clan think about it?`
+
+The phase used actual proxy visual samples across 169-219s plus English-audio
+transcript/context evidence. Direct model listening remains unavailable and was
+not claimed.
+
+Durable source ledger:
+- `docs/transcript-verification/source-94-pass1-ledger.json`.
+
+The run must stop at this caption phase boundary after sending the required
+Telegram ACTION_REQUIRED continuation event.
+
