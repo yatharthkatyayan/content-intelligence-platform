@@ -485,3 +485,29 @@ Next validation must force **3 lossless FLAC chunks + 6-second overlap**, even
 when one FLAC is under the provider file-size ceiling. Run the three requests in
 parallel within the existing cap, merge deterministically, and compare before
 changing the primary preprocessing default.
+
+
+### Groq Phase 2 validation result — 2026-10-06
+
+A fresh S02E02 Groq-v2 full-episode run completed in 306.339 seconds and
+persisted 2603 words across the complete 1435.039-second episode.
+
+The lexical result is promising and often improves anime-specific names/terms
+over the historical local `distil-large-v3` transcript, but the one-request
+Groq word timestamps have a small but unacceptable large-error tail for direct
+caption timing. Sequence-aligned timing had p95 ~0.445 s but p99 ~10.988 s,
+with some scene/silence-boundary words displaced by >15 s and a maximum observed
+difference >57 s.
+
+Therefore:
+- Groq may be used as a lexical second opinion / candidate primary wording
+  source;
+- current full-episode Groq word timestamps must not be treated as sufficient
+  timing authority for publication captions;
+- caption verification still requires contextual/CC/canonical-term review and
+  two passes;
+- next timing experiment is forced 2-3 lossless chunks with 6-second overlap,
+  even when a single FLAC fits, because caption quality takes priority over
+  minimizing requests;
+- only if that removes the large timestamp outliers should Groq replace the
+  local aligned timing baseline completely.
