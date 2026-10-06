@@ -2728,14 +2728,47 @@ phase itself is durably complete; the notification has been successfully queued
 into the platform notification path.
 
 
-### Recurring Short production operating-cycle design — 2026-10-06
+### Recurring next-Short SOP established — 2026-10-06
 
-The user is transitioning the Content Platform into regular, repeatable anime Short production and wants a durable ChatGPT operator procedure for each production cycle.
+The user is transitioning the Content Platform into regular, repeatable anime
+Short production.
 
-Immediate next design task:
-- derive the recurring operator sequence from the current repository/code and canonical docs rather than from chat memory;
-- preserve the mandatory real-YouTube-performance feedback gate, idea-backlog/breadth discovery, source/preprocessing readiness checks, whole-episode two-pass caption-validation gate, script/story lock before exact scene engineering, production-quality pre-render review, deterministic render/notification flow, rendered-output QA, and same-turn repository durability updates;
-- distinguish current rules from superseded historical notes so the recurring procedure follows the newest canonical decisions;
-- keep user approval gates only where they are genuinely required, especially paid/cloud GPU work, missing-source acquisition, and currently disabled YouTube publication writes.
+Canonical procedure:
+- `docs/NEXT_SHORT_CREATION_SOP.md`.
 
-This repository/document audit is the preparation step. The detailed recurring SOP will be designed with the user next rather than silently inferred or started in this turn.
+When the user says "create the next Short", ChatGPT should execute that ordered
+cycle rather than asking the user to choose the topic/episode when sufficient
+platform evidence exists.
+
+The SOP now explicitly covers:
+- latest-repository/code synchronization;
+- runtime/capability checks;
+- real YouTube performance refresh and hypothesis generation;
+- existing idea-backlog reconciliation;
+- local source/readiness inspection;
+- current fandom/trend research;
+- mandatory same-episode / cross-episode / cross-anime / experimental breadth
+  attempts;
+- winner selection by viewer value rather than easiest implementation;
+- preprocessing and paid-GPU/source approval gates;
+- the canonical proxy -> audio -> video -> caption validation -> episode
+  intelligence readiness order;
+- mandatory two-pass full-episode caption validation;
+- actual source/visual evidence inspection before final scripting;
+- claim/factual-boundary verification;
+- script/story lock before exact scene engineering;
+- exact source ranges, framing, captions, narration/audio intent and persisted
+  CreativePlan;
+- full pre-render QA;
+- one persistent render job;
+- rendered-artifact retrieval and complete output QA;
+- limited evidence-driven rerenders;
+- final artifact/Telegram handoff;
+- same-turn repository durability updates and the next real-performance feedback
+  loop.
+
+Routine production should be autonomous except for genuine approval/dependency
+gates such as paid/cloud GPU launches, enabling paid services, obtaining missing
+source media for a materially better idea, changing cost/security ceilings, and
+YouTube publication/write approval while publication remains disabled.
+
