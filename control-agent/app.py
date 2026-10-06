@@ -3464,10 +3464,8 @@ def mcp_tunnel_status() -> dict[str, Any]:
                 "error": str(exception),
             }
 
-    health_status = int(checks["health"].get("httpStatus") or 0)
-    ready_status = int(checks["ready"].get("httpStatus") or 0)
-    health_ok = 200 <= health_status < 400
-    ready_ok = 200 <= ready_status < 400
+    health_ok = int(checks["health"].get("httpStatus") or 0) < 400
+    ready_ok = int(checks["ready"].get("httpStatus") or 0) < 400
     status = (
         "READY"
         if health_ok and ready_ok
