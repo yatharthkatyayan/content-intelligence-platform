@@ -856,3 +856,25 @@ a separate acceptance gate.
 
 Regardless of experiment outcome, ChatGPT full-episode two-pass word-by-word
 caption verification remains mandatory before production READY.
+
+
+### Groq lexical + forced alignment — reprioritized after WAV parity — 2026-10-06
+
+Status: DEFERRED BEHIND CAPTION VALIDATION / LEXICAL-EVIDENCE FUSION.
+
+The source-87 PCM-WAV parity test proved that feeding Groq the same 16 kHz mono
+pcm_s16le WAV format as WhisperX does not recover the known missing
+approximately 285-295 second dialogue. Forced alignment alone cannot solve
+lexical omissions because it can only place text that exists.
+
+Therefore the immediate production priority is:
+1. preserve WhisperX word indexes/timestamps/coverage;
+2. use Groq only as one lexical second-opinion stream;
+3. let ChatGPT perform the mandatory complete word-by-word two-pass caption
+   validation and correction overlay;
+4. keep unresolved wording AMBIGUOUS.
+
+A later hybrid experiment may map Groq lexical tokens onto the WhisperX baseline
+or forced-align selected Groq lexical suggestions, but it must remain supporting
+evidence until it proves both completeness and timing without weakening the
+ChatGPT verification gate.
