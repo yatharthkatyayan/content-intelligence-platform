@@ -13,7 +13,7 @@ GROQ_ENGINE = "GROQ_WHISPER"
 DEFAULT_GROQ_API_BASE_URL = "https://api.groq.com/openai/v1"
 DEFAULT_GROQ_MODEL = "whisper-large-v3"
 DEFAULT_LANGUAGE = "en"
-DEFAULT_TIMEOUT_SECONDS = 180
+DEFAULT_TIMEOUT_SECONDS = 600
 FREE_TIER_MAX_FILE_BYTES = 25 * 1024 * 1024
 FREE_TIER_SAFE_FILE_BYTES = 24 * 1024 * 1024
 
@@ -68,7 +68,11 @@ def _timeout_seconds() -> int:
         ) from exc
     if value <= 0:
         raise ValueError("GROQ_TRANSCRIPTION_TIMEOUT_SECONDS must be > 0")
-    return value
+
+    # Long-form quality mode uses ~8-minute chunks. Keep a 10-minute minimum
+    # request ceiling even if an older local .env still contains the original
+    # 180-second value; this is a timeout ceiling, not an artificial delay.
+    return max(DEFAULT_TIMEOUT_SECONDS, value)
 
 
 def transcribe_aligned(
