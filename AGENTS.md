@@ -712,3 +712,23 @@ GitHub-hosted environment and the user explicitly approves that specific run.
 
 Prefer zero GitHub Actions usage during normal development.
 
+
+
+## Groq primary dubbed-anime ASR acceptance — 2026-10-06
+
+Groq Free `whisper-large-v3` is the preferred operational audio-preprocessing
+provider for new/unprocessed dubbed-anime episodes when configured. A real
+source-87 whole-episode benchmark completed in 306.339 seconds for 1435.039
+seconds of source audio, persisted 2,603 aligned words, and showed materially
+better lexical handling of JJK names/terms while preserving close timing
+agreement with the old local baseline.
+
+Do not run local WhisperX by default for new anime audio preprocessing when
+Groq Free is available. Keep local WhisperX and existing caches only as fallback,
+compatibility and explicit comparison infrastructure.
+
+Groq remains Free-Plan-only. Rate/quota/network failure must defer or use the
+explicit local fallback; never enable paid STT automatically.
+
+Mandatory transcript verification is unchanged: Groq still requires two complete
+word-by-word correction passes before READY.
