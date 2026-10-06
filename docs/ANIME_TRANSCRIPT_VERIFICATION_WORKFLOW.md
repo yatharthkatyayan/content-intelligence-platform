@@ -1074,3 +1074,21 @@ Source94 Pass 1 chunk 10 notification reconciliation:
 - ACTION_REQUIRED phase-complete eventId **405** via control issue #1186, HTTP 202 / returned PENDING;
 - next immutable word index **1617**;
 - wait for explicit user continuation before the next contiguous Pass-1 phase.
+
+### Source 94 phased review checkpoint — Pass 1 chunk 11
+
+Source94 / JJK S03E04 Pass 1 now covers immutable WhisperX indexes **0-1783**.
+
+Chunk 11 explicitly reviewed indexes 1617-1783. Compact ledger ranges are storage compression only; every baseline index in the block was considered.
+
+Confirmed phase-11 corrections:
+- 1652 `124th` -> `1/24th` for the Projection Sorcery rule;
+- 1700-1708 malformed `old man now, Beto` -> canonical `old man Naobito`;
+- 1715-1722 overlapping `You were are creating...` -> `You are creating 24 motions per second.` using the stronger English-dub wording;
+- 1773-1783 restore the omitted mother/Naoya ending dialogue over the existing authoritative timing span, including the repeated refusal, wounded-Naoya lines and `I'm glad I gave birth to you.`, without inventing per-word timestamps.
+
+No new Pass-1 ambiguity was introduced. The isolated automated-ASR `fate` rendering was rejected in favor of WhisperX plus independent subtitle/context agreement on `bait`.
+
+Actual source94 analysis-proxy frames from 1340-1530s were consumed via control issues #1188-#1189 for visual/action/speaker continuity. Direct model-consumable audio remains unavailable and was not claimed. Dailymotion English-audio ASR plus ForeverDreaming/SubtitleCat were supporting lexical/context evidence only and did not replace immutable WhisperX timing/index authority.
+
+Cumulative progress: **1784 / 1877 words (95.05%)**. Continue Pass 1 from immutable word index **1784** only after the required detailed Telegram ACTION_REQUIRED phase notification and explicit user continuation.
