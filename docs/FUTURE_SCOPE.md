@@ -912,3 +912,18 @@ complete final audiovisual QA requires it.
 Per the platform blocker-notification rule, this limitation was also reported
 through Telegram-path control issue #1100 / notification event #378.
 
+## MCP tunnel no longer active future scope — 2026-10-07
+
+Do not schedule additional Secure MCP Tunnel engineering merely to deliver
+audio. Historical tests already proved:
+- private MCP connectivity can work;
+- Content Platform can return real MCP AudioContent;
+- the active ChatGPT connector did not expose that audio to the model.
+
+Therefore tunnel/audio work is paused indefinitely and removed from the active
+roadmap. Reconsider only after a future ChatGPT/OpenAI capability explicitly
+supports model-consumable MCP audio and an empirical test confirms it.
+
+The current audio/full-playback QA gap remains a ChatGPT media-consumption gap,
+not a reason to keep investing in tunnel transport.
+
