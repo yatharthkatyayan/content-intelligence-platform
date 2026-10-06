@@ -91,10 +91,11 @@ class AnimeDubTranscriptVerificationContextServiceTests {
                 .thenReturn(Optional.of(sourceContent));
         when(workflowRepository.findBySourceContentId(86L))
                 .thenReturn(Optional.of(workflow));
-        when(transcriptPersistenceService.findBestFullCoverage(
+        when(transcriptPersistenceService.findBestFullCoverageForEngine(
                 86L,
                 "source-fingerprint",
-                1435.086
+                1435.086,
+                "WHISPER_X"
         )).thenReturn(Optional.of(transcript));
         when(correctionService.findAll(
                 86L,
@@ -177,7 +178,7 @@ class AnimeDubTranscriptVerificationContextServiceTests {
     }
 
     @Test
-    void rejectsExportUntilFullEpisodeWhisperTranscriptExists() {
+    void rejectsExportUntilTimingAuthoritativeTranscriptExists() {
         SourceContentRepository sourceContentRepository = mock(SourceContentRepository.class);
         AnimeEpisodeWorkflowRepository workflowRepository =
                 mock(AnimeEpisodeWorkflowRepository.class);
@@ -213,14 +214,15 @@ class AnimeDubTranscriptVerificationContextServiceTests {
                 .thenReturn(Optional.of(sourceContent));
         when(workflowRepository.findBySourceContentId(86L))
                 .thenReturn(Optional.of(workflow));
-        when(transcriptPersistenceService.findBestFullCoverage(
+        when(transcriptPersistenceService.findBestFullCoverageForEngine(
                 86L,
                 "source-fingerprint",
-                1200.0
+                1200.0,
+                "WHISPER_X"
         )).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.get(86L))
                 .isInstanceOf(IllegalStateException.class)
-                .hasMessageContaining("Full-episode WhisperX transcript is not ready");
+                .hasMessageContaining("Timing-authoritative full-episode transcript is not ready");
     }
 }
