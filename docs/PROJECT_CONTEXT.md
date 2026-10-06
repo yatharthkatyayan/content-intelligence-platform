@@ -2726,3 +2726,16 @@ For the completed source-87 caption/preprocessing reconciliation phase:
 Do not claim Telegram delivery until the outbox/provider confirms delivery. The
 phase itself is durably complete; the notification has been successfully queued
 into the platform notification path.
+
+
+### Recurring Short production operating-cycle design — 2026-10-06
+
+The user is transitioning the Content Platform into regular, repeatable anime Short production and wants a durable ChatGPT operator procedure for each production cycle.
+
+Immediate next design task:
+- derive the recurring operator sequence from the current repository/code and canonical docs rather than from chat memory;
+- preserve the mandatory real-YouTube-performance feedback gate, idea-backlog/breadth discovery, source/preprocessing readiness checks, whole-episode two-pass caption-validation gate, script/story lock before exact scene engineering, production-quality pre-render review, deterministic render/notification flow, rendered-output QA, and same-turn repository durability updates;
+- distinguish current rules from superseded historical notes so the recurring procedure follows the newest canonical decisions;
+- keep user approval gates only where they are genuinely required, especially paid/cloud GPU work, missing-source acquisition, and currently disabled YouTube publication writes.
+
+This repository/document audit is the preparation step. The detailed recurring SOP will be designed with the user next rather than silently inferred or started in this turn.
