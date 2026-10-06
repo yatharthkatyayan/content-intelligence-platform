@@ -1791,3 +1791,81 @@ Decision:
   proves the missing-dialogue problem is materially improved.
 
 Phase 2B should not repeat Docker/MCP cleanup or the single-request benchmark.
+
+
+### Groq Phase 2 benchmark and quality verdict — 2026-10-06
+
+Phase 2 is complete for sourceContentId 87 / JJK S02E02.
+
+Fresh Groq-v2 benchmark:
+- engine/model: `GROQ_WHISPER / whisper-large-v3`;
+- config fingerprint:
+  `dc43eaf6232e17cc39b11333d1aaa2a96ef0f428badcffdacccff3c56595dec2`;
+- source fingerprint matches the historical local transcript:
+  `942952424ae41b064a24a0c0f6a3a6ce27f97b67b010beb60c8c3c1b39035ae5`;
+- episode duration: 1435.039 s;
+- one full-episode request was used because the lossless FLAC fit the Free upload
+  ceiling;
+- elapsed end-to-end preprocess time: 306.339 s;
+- persisted word count: 2603;
+- persisted coverage: 0.0..1435.039 s;
+- normal `AnimeDubTranscript` persistence and verification-context retrieval
+  succeeded.
+
+Historical local baseline was recovered from persisted control issue #585
+without rerunning local WhisperX:
+- engine/model: `WHISPER_X / distil-large-v3`;
+- words: 2540;
+- full 0..1435.039 s coverage.
+
+Comparison:
+- normalized sequence LCS: 2272 words;
+- sequence LCS F1: 0.8835;
+- normalized edit similarity: 0.8433;
+- 2242/2540 historical words (0.8827) had the same normalized Groq word within
+  0.75 s;
+- for those time-local matches, median midpoint timing difference was 0.046 s
+  and p90 was 0.193 s;
+- global sequence-aligned timing shows a non-trivial outlier tail:
+  median 0.047 s, p90 0.210 s, p95 0.445 s, p99 10.988 s, max 57.307 s;
+- 70 of 2272 sequence-matched words (~3.1%) differed by >=1 s;
+- 11 sequence-matched words differed by >=15 s.
+
+Observed timing/segmentation defects include the opening dialogue being duplicated
+or displaced to 0 s / ~30 s despite the historical aligned timing placing it
+around ~14-29 s, plus additional multi-second outliers near several silence/title/
+scene-boundary regions.
+
+Lexical quality is often materially better than the historical local
+`distil-large-v3` transcript. Examples verified against public English episode
+script/subtitle references include:
+- `Megumi` instead of historical `Megami`;
+- `Riko Amanai` instead of historical `RICO Amanai`;
+- `Satoru` instead of historical `Sautaru/Sataru`;
+- `Gojo` instead of historical `Goja`;
+- `Jujutsu High` instead of historical `Jiu-Jitsu High`;
+- `shikigami` where the historical transcript sometimes produced
+  `shikami`.
+
+Groq is not uniformly more accurate:
+- it produced `you` where the public script supports `eel`;
+- both Groq and the historical transcript produced `Amina's` where the public
+  script supports `Amanai's`;
+- it emitted unsupported/hallucinatory text such as `for watching` in a region
+  where the public episode script has no matching line.
+
+Decision:
+- ACCEPT Groq Free `whisper-large-v3` as the preferred free lexical ASR source
+  for further development;
+- DO NOT yet replace the timing/alignment authority with the current one-request
+  Groq timestamps;
+- DO NOT delete local WhisperX fallback/caches yet;
+- the next quality experiment should force 2-3 lossless Groq chunks even when a
+  single FLAC fits, then repeat the same timing-outlier comparison;
+- if chunking removes the large timestamp outliers, Groq can become the complete
+  primary preprocessing path;
+- if timestamp outliers remain, use Groq for lexical wording plus a lightweight
+  forced-alignment/timing layer rather than full local Whisper ASR.
+
+Phase 2 should not be repeated in future chats; the fresh benchmark and quality
+metrics above are the accepted evidence baseline.
