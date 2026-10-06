@@ -3264,3 +3264,33 @@ Source94 phase-9 notification reconciliation:
 - phase-complete ACTION_REQUIRED notification: control issue #1182, eventId **403**, HTTP 202 / returned PENDING;
 - exact resume index: **1454**;
 - wait for explicit user continuation before further Pass-1 caption work.
+
+### Active next-Short source94 Pass 1 phase 10 — 2026-10-07
+
+Active production run: `docs/short-production-runs/2026-10-07-next-short-001.md`.
+Selected source remains sourceContentId 94 / JJK S03E04.
+
+Stage 11 caption-validation progress:
+- immutable WHISPER_X / distil-large-v3 word count: 1877;
+- Pass 1 explicitly reviewed through index **1616**;
+- reviewed words: **1617 / 1877 (86.15%)**;
+- next index: **1617**;
+- cumulative confirmed Pass-1 correction decisions: **41**;
+- cumulative unresolved Pass-1 ambiguities: **10**.
+
+Phase-10 review used the persisted verification context, English-dub/subtitle supporting evidence and actual source94 analysis-proxy frames from control issues #1184-#1185.
+
+Important phase-10 decisions:
+- malformed Zenin-clan name tokens were normalized to `Zenin`;
+- the collapsed count token was restored to the corroborated spoken count plus the first omitted `You!`, using the existing broad timing anchor only;
+- `Satu` -> `Satoru`;
+- Naoya's two repeated self-comparison lines were repaired to the corroborated wording;
+- `Projections Source` -> `Projection Sorcery`;
+- `Force is wait time speed` -> `Force is weight times speed`;
+- no new ambiguity was added; subtitle-only translation variants were not allowed to override dub-supported wording.
+
+Direct model-consumable audio remains unavailable and was not claimed.
+
+Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-10 Telegram continuation checkpoint, resume only from immutable word index **1617** after explicit user instruction.
+
+Phase 10 is complete and intentionally paused once the required ACTION_REQUIRED notification is recorded. Do not advance source94 beyond Stage 11 until full Pass 1 + Pass 2 verification is READY.
