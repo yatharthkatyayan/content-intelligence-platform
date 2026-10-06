@@ -790,3 +790,16 @@ hosted video service is introduced.
 ### 2026-10-06 update
 
 Free/low-cost remote video processing was evaluated but is not being implemented now. Google Cloud Run can run FFmpeg jobs and has an always-free CPU/memory allowance, but video transcoding can still incur Cloud Build/Artifact Registry/storage/egress costs and GPU transcoding is explicitly billable. It is therefore not a strict zero-cost substitute we can safely depend on. Other free notebook/trial services are less reliable/automatable. Keep local video preprocessing/rendering as the current default and revisit remote video processing only when a truly predictable no-charge option or a justified paid option is available.
+
+
+### Groq Phase 2A benchmark outcome
+
+The first valid source-87 Groq-v2 whole-episode benchmark completed in 306.339s
+for 1435.039s of source audio (~4.69x realtime), but a single long request
+omitted confirmed dialogue around the Shoko/reverse-cursed-energy scene.
+
+Do not optimize for one request. The next experiment is forced 3-chunk lossless
+FLAC transcription with 6-second overlap and up to 3 concurrent Groq requests.
+If that fixes lexical completeness while retaining timing quality, Groq Free can
+replace local WhisperX as the normal new-episode audio preprocessing path while
+local WhisperX remains fallback.
