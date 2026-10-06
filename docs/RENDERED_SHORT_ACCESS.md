@@ -365,3 +365,58 @@ Accepted policy:
 - after cleanup the artifact becomes LOCAL_ONLY;
 - if phone/ChatGPT access is needed later, re-upload the existing local MP4 and create a fresh signed URL;
 - never rerender merely because the R2 copy expired.
+
+## Direct local ChatGPT review path — 2026-10-06
+
+The generated-video review path has now been validated live from ChatGPT through
+the control agent.
+
+Validated control issues:
+- #1095: `review.artifacts` with `artifactType=GENERATED_VIDEO` returned the
+  locally present generated Shorts, including
+  `geto-gojo-morality-patch-engagement-bait-v2.mp4`;
+- #1096: `review.metadata` returned the real local artifact metadata for that
+  Short: 83.11s, 1080x1920, 24000/1001, audio present;
+- #1097: `review.frames` returned real JPEG frame bytes sampled from the local
+  rendered MP4, and ChatGPT successfully consumed/rendered one of those frames
+  in the conversation.
+
+This proves ChatGPT can directly inspect locally present rendered-video visuals
+without asking the user to upload the MP4 and without using R2.
+
+Preferred visual-review sequence:
+1. `review.artifacts(artifactType=GENERATED_VIDEO)`;
+2. `review.metadata`;
+3. repeated targeted `review.frames` / `review.shots` windows as needed for
+   dense visual/editorial QA.
+
+R2 remains a whole-file/phone-access bridge, not the first choice for local
+visual inspection.
+
+### Current full audiovisual QA limitation
+
+The current control-agent `review.audio` action explicitly requires
+`artifactType=ANALYSIS_PROXY`; it rejects `GENERATED_VIDEO`.
+
+Therefore ChatGPT currently has direct local generated-video **visual** access,
+but not equivalent direct generated-video audio access through the review API.
+
+A live whole-file access check also showed:
+- media job #22 still returns R2 status AVAILABLE with a valid private signed
+  review URL;
+- this ChatGPT runtime cannot directly fetch that private R2 MP4 through its
+  current web/container network surface;
+- media job #28 returns rendered-access FAILED because its historical exact
+  output file is no longer present, matching the existing local-first history.
+
+This means autonomous final visual QA is available today, while fully autonomous
+final audiovisual QA remains limited until one of these is available:
+- generated-video audio review through the local review API;
+- a directly model-consumable local/full-video review action;
+- or, as a fallback, a user-attached rendered MP4.
+
+Per current blocker policy, this limitation was sent through the Telegram
+notification path by control issue #1100. Spring accepted notification event
+#378 with HTTP 202; status was PENDING at the time of recording. Do not claim
+Telegram delivery until the notification outbox/provider reports DELIVERED.
+
