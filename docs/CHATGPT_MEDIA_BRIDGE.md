@@ -130,8 +130,10 @@ failed with DNS/name-resolution errors because the tunnel sidecar was not
 running. The cause was that a missing HTTP status was coerced to zero and zero
 was incorrectly treated as a successful status. Repository commits
 `df5f1a520e72` and `8af15e4aef63` fix this to report `UNAVAILABLE` and add
-a regression test. Treat those commits as pending deployment until the deployed
-SHA includes them.
+a regression test. The fix is now deployed inside runtime SHA
+`766a41d85adcc8a0e48dfa9a2551bb4b554541bf`. Live control issue #1133
+confirmed the inactive/missing tunnel sidecar now reports `UNAVAILABLE` with
+the failed health/readiness endpoint details.
 
 Until a real AudioContent/media round trip is validated in the active ChatGPT
 tool surface, do not claim that ChatGPT can autonomously hear proxy/rendered
@@ -926,3 +928,35 @@ The user explicitly asked that this phase make **no tunnel changes**. The
 `UNAVAILABLE` instead of false `READY`; it does not start, configure or alter
 the tunnel transport.
 
+
+
+### Phase 2 final validation — 2026-10-07
+
+No tunnel configuration or tunnel transport implementation was changed in this
+phase.
+
+Validated runtime:
+- deployment #1128 completed successfully at
+  `766a41d85adcc8a0e48dfa9a2551bb4b554541bf`;
+- control issue #1126 proved deployed `review.frames` accepts
+  `maxSamples=60` against a local GENERATED_VIDEO;
+- control issue #1133 proved the tunnel status observability fix: because the
+  sidecar is currently not running/reachable, `mcp.tunnel.status` correctly
+  returns `UNAVAILABLE` rather than false `READY`.
+
+Tunnel/audio conclusion:
+- Secure MCP Tunnel is technically viable for making the private local MCP
+  bridge reachable to supported OpenAI products;
+- this was already empirically proven earlier when the tunnel reached
+  healthy/ready state and ChatGPT successfully invoked the bridge's audio tool;
+- however the active ChatGPT connector surfaced only the textual portion of the
+  MCP result and did not expose the returned `AudioContent(audio/mpeg)` block
+  as model-consumable audio;
+- therefore reactivating the same tunnel today would restore tool reachability,
+  but there is no evidence it would make the model able to hear the audio;
+- the missing capability is at the ChatGPT host/connector media-delivery layer,
+  not the tunnel network path and not Content Platform audio extraction.
+
+Do not spend more project time on tunnel audio until the ChatGPT surface changes
+or OpenAI explicitly documents and exposes model-consumable MCP audio results
+that can be empirically validated.
