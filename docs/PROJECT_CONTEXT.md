@@ -2517,3 +2517,100 @@ are saved. Continue Pass 1 from word index 761.
 ### Caption-validation coordination — S02E03 claimed — 2026-10-06
 
 S02E03 / sourceContentId 88 is waiting at `CAPTION_VALIDATION` with analysis proxy `anime-analysis-fa0c5d4d5581ff2b-7c80c32d4d.mp4`. It is now claimed for phased ChatGPT Pass 1 caption validation in `docs/transcript-verification/source-88-pass1-ledger.json`; other chats must not duplicate this episode while that ledger is active. S02E02 / source 87 remains separately in progress in its own ledger. Verification-context control issue #1073 was queued to obtain the immutable timing-authoritative word context before the first contiguous review range begins.
+
+
+### Source 87 caption validation Pass 1 — chunk 6 checkpoint — 2026-10-06
+
+Pass 1 advanced through immutable WhisperX word index 972 inclusive before the
+current phase.
+
+Durable progress at that checkpoint:
+- reviewed indexes: 0-972;
+- reviewed words: 973 / 2540 (~38.31%);
+- next word index was 973;
+- ledger: `docs/transcript-verification/source-87-pass1-ledger.json`.
+
+Confirmed corrections in the 761-972 block include canonical names/terms:
+`Satoru`, `Riko`, `Suguru`, `Mei`, and `exorcised`. Exact uncertain
+short vocalizations remain ambiguous for Pass 2.
+
+### Source 87 caption validation Pass 1 — chunk 7 checkpoint — 2026-10-06
+
+Pass 1 has now advanced through immutable WhisperX word index 1140 inclusive.
+
+Durable progress:
+- reviewed indexes: 0-1140;
+- reviewed words: 1141 / 2540 (~44.92%);
+- next Pass-1 word index: 1141;
+- ledger: `docs/transcript-verification/source-87-pass1-ledger.json`;
+- chunk-7 ledger commit:
+  `6fe3291d087c14327c5bd62cf2b76a6aeb3f61f3`.
+
+Chunk 7 covered indexes 973-1140 word by word.
+
+Confirmed lexical corrections:
+- 974: `Amonai?` -> `Amanai?`;
+- 1008: `Sataru,` -> `Satoru,`;
+- 1026: `He` -> `I` in Riko's first-person line;
+- 1046: `He` -> `I` in Kuroi's first-person line;
+- 1098-1101: malformed `Jujit Jiu-Jitsu too high?` -> `Jujutsu High?`.
+
+Pass-1 ambiguous spans retained:
+- 1033-1043: low-confidence/repeated wording in Riko's friends/stalkers line;
+- 1087-1088: overlapping duplicate `What What` where supporting evidence
+  contains one `What?`.
+
+All other indexes in 973-1140 were explicitly reviewed and retained unchanged.
+Continue source 87 Pass 1 from word index 1141. Do not submit READY until Pass 1
+and Pass 2 both cover all 2540 immutable baseline indexes.
+
+### JJK Season 2/3 preprocessing inventory reconciliation — 2026-10-06
+
+Local inventory is now complete by filename count:
+- Season 2: 23 downloaded episode files, E01-E23;
+- Season 3: 12 downloaded episode files, E01-E12.
+
+Season 2 source mapping:
+- E01=86, E02=87, E03=88, E04=89, E05=90, E06=91,
+  E07=96, E08=97, E09=92, E10=98, E11=99, E12=100,
+  E13=101, E14=102, E15=103, E16=104, E17=93, E18=105,
+  E19=106, E20=107, E21=108, E23=109;
+- E22 currently has no valid source ID because the local MKV is corrupt.
+
+Season 3 source mapping:
+- E01=110, E02=111, E03=112, E04=94, E05=113, E06=114,
+  E07=115, E08=116, E09=95, E10=117, E11=118, E12=119.
+
+Queue requests:
+- Season 3 all-12 idempotent preprocessing batch is control issue #1059,
+  idempotency key `jjk-s03-all12-preprocess-reconcile-20261006-v1`;
+- Season 2 valid-22 idempotent preprocessing batch is control issue #1061,
+  idempotency key `jjk-s02-e01-e22-preprocess-reconcile-20261006-v1`;
+  despite the issue title, its ID set is all valid Season-2 episodes except
+  corrupt E22, and includes E23/source 109;
+- both batch requests were still waiting in the mutating control lane at the
+  latest check and must not be duplicated.
+
+S02E22 blocker is confirmed, not speculative:
+- file:
+  `[Yameii] Jujutsu Kaisen - S02E22 [English Dub] [CR WEB-DL 1080p] [65CFF3CC].mkv`;
+- repeated ingest returns HTTP 500;
+- direct media inspection reports byte-zero Matroska/EBML corruption:
+  `invalid as first byte of an EBML number`,
+  `EBML header parsing failed`,
+  and `Invalid data found when processing input`;
+- do not retry ingest/preprocess against this same file;
+- E22 must be replaced/redownloaded before it can enter preprocessing.
+
+Current observed partial-preprocessing state includes multiple Season-2 episodes
+already at `WAITING_FOR_CAPTION_VALIDATION / CAPTION_VALIDATION`, with analysis
+proxy, audio and video complete but transcript verification and episode
+intelligence incomplete. S03E09/source 95 had no workflow at the pre-batch status
+check and therefore definitely needs the Season-3 batch to create/queue it.
+
+Caption-validation coordination:
+- source 87 remains owned by
+  `docs/transcript-verification/source-87-pass1-ledger.json`;
+- source 88/S02E03 has now been claimed independently in
+  `docs/transcript-verification/source-88-pass1-ledger.json`;
+- do not duplicate source-88 caption work from this chat.
