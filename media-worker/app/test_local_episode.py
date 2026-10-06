@@ -389,7 +389,7 @@ Where am I?
             response.model,
         )
 
-    def test_groq_short_episode_uses_single_compressed_audio_request(self):
+    def test_groq_short_episode_uses_single_whisperx_format_wav_request(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
             episode = root / "episode.mkv"
@@ -466,17 +466,17 @@ Where am I?
 
         self.assertEqual(1, len(captured_commands))
         self.assertEqual(
-            "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC",
+            "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ WAV PCM",
             captured_commands[0][1],
         )
-        self.assertIn("flac", captured_commands[0][0])
+        self.assertIn("pcm_s16le", captured_commands[0][0])
         self.assertEqual("GROQ_WHISPER", response.engine)
         self.assertEqual("whisper-large-v3", response.model)
         self.assertIsNone(response.windowStartTimeSeconds)
         self.assertIsNone(response.windowEndTimeSeconds)
         self.assertEqual(2, len(response.words))
 
-    def test_groq_short_episode_uses_two_lossless_chunks_when_full_flac_is_too_large(self):
+    def test_groq_short_episode_uses_two_whisperx_format_wav_chunks_when_full_wav_is_too_large(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
             episode = root / "episode.mkv"
@@ -506,7 +506,7 @@ Where am I?
             def fake_run(command, label, timeout_seconds=7200):
                 captured_labels.append(label)
                 output = Path(command[-1])
-                if label == "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC":
+                if label == "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ WAV PCM":
                     output.write_bytes(b"x" * 101)
                 else:
                     output.write_bytes(b"x" * 50)
@@ -557,14 +557,14 @@ Where am I?
 
         self.assertEqual(
             [
-                "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC",
-                "EXTRACT GROQ ENGLISH DUB FLAC PART 1",
-                "EXTRACT GROQ ENGLISH DUB FLAC PART 2",
+                "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ WAV PCM",
+                "EXTRACT GROQ ENGLISH DUB WAV PCM PART 1",
+                "EXTRACT GROQ ENGLISH DUB WAV PCM PART 2",
             ],
             captured_labels,
         )
         self.assertCountEqual(
-            ["dub-audio-part-1.flac", "dub-audio-part-2.flac"],
+            ["dub-audio-part-1.wav", "dub-audio-part-2.wav"],
             transcribed_names,
         )
         self.assertEqual(2, len(response.words))
@@ -572,7 +572,7 @@ Where am I?
         self.assertEqual("world", response.words[1].text)
         self.assertGreater(response.words[1].startTimeSeconds, 140.0)
 
-    def test_groq_long_episode_prefers_three_lossless_chunks_for_quality(self):
+    def test_groq_long_episode_prefers_three_whisperx_format_wav_chunks_for_quality(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
             episode = root / "episode.mkv"
@@ -608,14 +608,14 @@ Where am I?
                 main.SOURCE_DIR = original_source_dir
                 main.run_command = original_run
 
-        self.assertEqual("3_chunk_flac", strategy)
+        self.assertEqual("3_chunk_wav_pcm", strategy)
         self.assertEqual(3, len(windows))
         self.assertEqual(3, len(paths))
         self.assertEqual(
             [
-                "EXTRACT GROQ ENGLISH DUB FLAC PART 1",
-                "EXTRACT GROQ ENGLISH DUB FLAC PART 2",
-                "EXTRACT GROQ ENGLISH DUB FLAC PART 3",
+                "EXTRACT GROQ ENGLISH DUB WAV PCM PART 1",
+                "EXTRACT GROQ ENGLISH DUB WAV PCM PART 2",
+                "EXTRACT GROQ ENGLISH DUB WAV PCM PART 3",
             ],
             captured_labels,
         )
