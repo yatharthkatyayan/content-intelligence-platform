@@ -191,6 +191,14 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - is intentionally silent on phone because it is an internal validation
     primitive.
 - `review.shots`
+  - supports GENERATED_VIDEO as well as ANALYSIS_PROXY;
+  - live validation on 2026-10-06 returned shot framing, motion, faceCount,
+    focusX and confidence from a local rendered Short.
+- generated-video audio limitation:
+  - the deployed control-agent `review.audio` action currently accepts only
+    ANALYSIS_PROXY and rejects GENERATED_VIDEO;
+  - therefore direct local rendered-video visual QA is available, but direct
+    rendered-video audio QA is not yet available through this action.
 
 These are the preferred whole-episode/editorial/review tools. They avoid
 arbitrary filesystem access and preserve source timestamp mapping.
