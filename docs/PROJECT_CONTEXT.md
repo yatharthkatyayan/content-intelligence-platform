@@ -2802,3 +2802,48 @@ Key changes:
 The per-run ledger convention is documented at
 `docs/short-production-runs/README.md`.
 
+### Rendered-Short direct-access validation — 2026-10-06
+
+The user requires every blocker, regardless of size, to be communicated through
+the platform Telegram notification path. Any code/renderer/model/media/caption/
+framing/audio limitation that prevents ChatGPT from reaching the quality level
+it wants is also a blocker and must be surfaced rather than silently accepted.
+
+Live rendered-media validation:
+- control issue #1095: local GENERATED_VIDEO artifact listing succeeded;
+- locally present reviewable generated Shorts include Geto/Gojo engagement-bait
+  v1/v2, Toji/Gojo v10/v11 and the source-86 story-compression render;
+- #1096: local generated-video metadata succeeded;
+- #1097: real JPEG frame bytes were returned from the local rendered MP4 and
+  ChatGPT successfully consumed one frame;
+- #1103: generated-video shot/framing analysis succeeded;
+- direct local generated-video visual QA is therefore operational without R2.
+
+Remaining quality/autonomy blocker:
+- #1101 confirmed the deployed `review.audio` control rejects
+  GENERATED_VIDEO and requires ANALYSIS_PROXY;
+- #1099 confirmed the private R2 bridge for historical media job #22 is still
+  server-side AVAILABLE;
+- the current ChatGPT runtime cannot directly fetch the private R2 MP4 through
+  its available network surface;
+- therefore complete autonomous final audio/mix/full-playback QA is not yet
+  available even though visual QA is.
+
+This blocker was reported through Telegram-path control issue #1100.
+Spring accepted notification event #378 with HTTP 202 and status PENDING at the
+time of recording. Do not claim Telegram delivery until provider/outbox status
+shows DELIVERED.
+
+Small historical blocker:
+- #1098 showed media job #28's exact historical MP4 is no longer present, so
+  its rendered-access state is FAILED;
+- this does not block current production or review of currently local generated
+  Shorts;
+- per the all-blockers rule, a separate INFO notification was queued through
+  control issue #1104.
+
+Canonical details:
+- `docs/RENDERED_SHORT_ACCESS.md`;
+- `docs/FUTURE_SCOPE.md` tracks the generated-video audio/full-media review
+  gap.
+
