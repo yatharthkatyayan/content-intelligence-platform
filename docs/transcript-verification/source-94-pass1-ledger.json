@@ -574,6 +574,14 @@
     ],
     "nextWordIndex": 301,
     "note": "Pass 1 chunk 2 completed. Continue only after the required Telegram ACTION_REQUIRED continuation and explicit user request.",
-    "notification": null
+    "notification": {
+      "controlIssue": 1143,
+      "idempotencyKey": "source94-pass1-phase2-complete-20261007-v1",
+      "eventId": 390,
+      "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "returnedStatus": "PENDING",
+      "message": "S03E04 caption Pass 1 phase 2 complete; continue from immutable word index 301 after explicit user instruction."
+    }
   }
 }
