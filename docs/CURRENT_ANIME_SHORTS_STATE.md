@@ -528,3 +528,7 @@ Current operating conclusion:
   separate non-audio use justifies it or the ChatGPT media-delivery behavior
   changes.
 
+Phase-complete Telegram continuation notification was sent through control issue
+#1134. Spring accepted notification event #384 with HTTP 202 and status PENDING.
+Do not claim Telegram delivery until provider/outbox status shows DELIVERED.
+
