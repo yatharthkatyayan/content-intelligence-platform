@@ -73,6 +73,46 @@ class AnimeDubTranscriptSegmentMaterializerTests {
         verify(repository, never()).saveAll(anyList());
     }
 
+    @Test
+    void replacesSparseSignsOnlySegmentsWithWhisperDialogue() {
+        SourceSegmentRepository repository = mock(SourceSegmentRepository.class);
+        SourceSegment sign = new SourceSegment();
+        sign.setSegmentIndex(0);
+        sign.setText("DEAD OR ALIVE");
+        when(repository.findBySourceContentIdOrderBySegmentIndexAsc(94L))
+                .thenReturn(List.of(sign));
+        when(repository.saveAll(anyList())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        AnimeDubTranscriptSegmentMaterializer materializer =
+                new AnimeDubTranscriptSegmentMaterializer(repository);
+
+        SourceContent content = new SourceContent();
+        content.setId(94L);
+
+        List<SourceSegment> result = materializer.ensureSegments(
+                content,
+                snapshot(List.of(
+                        word(0, "Riko", 0.0, 0.2),
+                        word(1, "has", 0.3, 0.5),
+                        word(2, "music", 0.6, 0.9),
+                        word(3, "this", 1.0, 1.2),
+                        word(4, "period.", 1.3, 1.8),
+                        word(5, "Go", 3.0, 3.2),
+                        word(6, "find", 3.3, 3.5),
+                        word(7, "her", 3.6, 3.8),
+                        word(8, "right", 3.9, 4.1),
+                        word(9, "now.", 4.2, 4.6)
+                ))
+        );
+
+        assertThat(result).isNotEmpty();
+        assertThat(result)
+                .extracting(SourceSegment::getText)
+                .anyMatch(text -> text.contains("Riko has music this period."));
+        verify(repository).deleteAllInBatch(List.of(sign));
+        verify(repository).saveAll(anyList());
+    }
+
     private AnimeDubTranscriptSnapshot snapshot(List<SourceDialogueWord> words) {
         return new AnimeDubTranscriptSnapshot(
                 91L,
