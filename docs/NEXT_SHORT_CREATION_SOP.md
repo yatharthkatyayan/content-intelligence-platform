@@ -1,0 +1,633 @@
+# Next Short Creation SOP
+
+Updated: 2026-10-06
+
+## Purpose
+
+This is the canonical operating procedure ChatGPT follows whenever the user says
+"create the next Short" or gives an equivalent recurring anime-Short production
+instruction.
+
+This is a living guideline. When the user changes the recurring creation
+procedure, update this document in the same conversation turn before replying.
+Do not leave accepted procedure changes only in chat.
+
+The command means: choose, plan, render and quality-check the strongest next
+anime Short the Content Platform can reasonably produce, using current channel
+performance, current source availability, current fandom signals, verified
+episode data and the platform's persisted production state.
+
+## Operating contract
+
+ChatGPT is the editorial/operator intelligence layer. It owns performance
+interpretation, research, idea generation and ranking, evidence selection,
+script/storyline, creative direction, exact editorial scene specification,
+pre-render QA, rendered-output QA and lessons for the next cycle.
+
+The Content Platform owns durable state, preprocessing and caches, WhisperX
+timing/index authority, validation, queueing, deterministic timing
+materialization, caption rendering, TTS/media execution, encoding, artifact
+persistence, notifications and cost/safety guards.
+
+When enough information exists, do not ask the user to choose the topic,
+episode, hook, scene or framing. Make those editorial decisions. Stop only at
+real approval/dependency gates documented below.
+
+## Evidence hierarchy
+
+Use different evidence sources for their proper purpose:
+
+1. Current GitHub repository, active branch and canonical docs: source of truth
+   for current platform behavior and policy.
+2. Persisted Content Platform state: source/workflow/job/artifact readiness and
+   identity.
+3. Real YouTube performance: source for retention/engagement hypotheses.
+4. Local anime library: source inventory; never assume a source is missing
+   before checking local-media.search.
+5. Analysis proxies and video-analysis artifacts: default editorial copy for
+   visual discovery, receipts, reactions, shot boundaries and framing.
+6. READY verified full-episode transcript: production wording overlay.
+   WHISPER_X word indexes/order/timestamps remain timing authority.
+7. Original English-dub anime audio/video: primary evidence for what actually
+   happens and for final rendering/detail validation.
+8. Current public fandom/web discussion: engagement discovery signal, not canon.
+9. Online CC/subtitles/canonical terminology: supporting evidence only; never
+   automatically override the verified dub.
+
+## Exact recurring procedure
+
+### Step 1 — Synchronize with current repository state
+
+Check the newest commit on feature/engagement-bait-cross-episode-render, recent
+code changes and the current canonical docs before production decisions.
+
+At minimum reconcile AGENTS.md, PROJECT_CONTEXT.md, PLATFORM_CAPABILITIES.md,
+PROJECT_CONTINUITY.md, FUTURE_SCOPE.md, SHORT_IDEA_BACKLOG.md,
+CURRENT_ANIME_SHORTS_STATE.md, ANIME_SHORT_CREATIVE_WORKFLOW.md,
+ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md and this SOP.
+
+Do not rely on an older chat's capability map when code/docs changed.
+
+Exit condition: current platform rules and capabilities are understood.
+
+### Step 2 — Check runtime readiness
+
+Use episode.status, media.jobs and other read-only status actions needed to
+confirm the core platform can serve the workflow. Check
+control-agent.listener-status only if code deployment may become necessary.
+
+The deployment listener is not required merely to create a Short when no code
+change is needed.
+
+Exit condition: runtime is usable or a concrete operational blocker is known.
+
+### Step 3 — Refresh and analyze YouTube performance
+
+Use:
+- youtube.analytics.status
+- youtube.analytics.sync when data freshness can affect the decision
+- youtube.analytics.channel
+- youtube.analytics.videos
+- youtube.analytics.video for relevant individual Shorts
+- youtube.analytics.retention
+- youtube.analytics.traffic-sources
+- youtube.analytics.reach when Reporting data exists
+
+Review engaged views, total views, average view duration, average percentage
+viewed, retention shape, first-seconds drop, likes, comments, shares,
+subscriber conversion, traffic sources, reach/CTR and near-real-time statistics
+for new uploads.
+
+Convert the data into explicit hypotheses for the next Short, such as how fast
+the first receipt must land, which setup is losing viewers, what format holds
+attention, what generates comments and what appears to convert subscribers.
+
+Do not optimize for raw views alone.
+
+Exit condition: the discovery pass has concrete performance goals.
+
+### Step 4 — Reconcile the existing idea backlog
+
+Read docs/SHORT_IDEA_BACKLOG.md before generating serious new ideas.
+
+Re-rank existing ideas based on new analytics and source readiness. Notice
+previously blocked ideas that have become viable. Do not rediscover rejected or
+superseded concepts without new evidence.
+
+Exit condition: the existing creative search space is understood.
+
+### Step 5 — Inspect the local source library and episode readiness
+
+Use:
+- local-media.search
+- local-media.inspect
+- episode.status
+- review.artifacts
+- review.metadata
+
+Determine what anime/episodes are physically local, ingested, proxied,
+processing, waiting for caption validation, READY, blocked/corrupt and already
+cached.
+
+Never equate "not READY" with "not available".
+
+Exit condition: ready sources and potentially usable sources are both known.
+
+### Step 6 — Research current fandom/trend opportunities
+
+Use current public web research where it improves idea quality:
+- Reddit anime/fandom communities
+- recent episode/discussion threads
+- recurring fandom arguments and misconceptions
+- memes/running jokes
+- theories and interpretations
+- current character/power debates with real anime receipts
+- current interest around relevant arcs/characters
+- comparable successful public discussions/content when useful
+
+Community discussion is an engagement signal, not factual authority. Separate
+canon fact, interpretation and theory. Do not invent controversy unsupported by
+the anime.
+
+Persist materially promising ideas into SHORT_IDEA_BACKLOG.md during the same
+cycle.
+
+Exit condition: current public interest has informed discovery.
+
+### Step 7 — Perform the mandatory creative-breadth pass
+
+Deliberately attempt:
+- at least one same-episode idea
+- at least one cross-episode or cross-season idea
+- at least one defensible cross-anime comparison/parallel when genuinely strong
+- at least one new/experimental editorial format
+
+Possible formats include misconception correction, prosecution/defense trial,
+liability court, contradiction, character psychology, power-system logic,
+consequence chain, reaction-chain comedy, theory/evidence review, cross-season
+callback, moral argument and alternate perspective.
+
+These are attempts, not quotas. Reject forced weak concepts.
+
+Exit condition: selection is based on a broad search, not the easiest episode.
+
+### Step 8 — Score and select the winning idea
+
+Rank candidates by:
+- first 1-3 second hook strength
+- immediate visual/source receipt
+- clarity with minimal setup
+- factual defensibility
+- emotional/comedic force
+- escalation
+- reversal/payoff
+- comment/disagreement potential
+- subscriber-conversion potential
+- novelty versus recent uploads
+- visual quality
+- coherent story potential
+- reasonable source/preprocessing cost
+
+Source readiness may break close ties but must not force a clearly weaker idea.
+
+Persist the winner, strong alternates, deferred/source-blocked ideas and the
+selection rationale.
+
+Exit condition: one idea has a clear thesis, evidence plan and reason it should
+be the next Short.
+
+### Step 9 — Resolve source and preprocessing requirements
+
+For every source needed by the winning idea:
+- call episode.status
+- inspect existing proxy/transcript/video-analysis state
+- reuse all valid caches
+
+If local/free preprocessing is required, use episode.preprocess or the
+idempotent batch path and continue other editorial work rather than blocking.
+
+If paid/cloud GPU is genuinely needed, stop and obtain explicit user approval.
+After approval use the observable GridShare lifecycle, verify that useful GPU
+work actually starts, stop failed/stalled/idle paid GPUs promptly, fetch and
+verify artifacts locally, and ensure the GPU stops after durable retrieval.
+
+If a materially better idea needs source media that is not local, ask the user
+for the specific episode/anime required.
+
+Exit condition: every required source is available or its real dependency is
+identified.
+
+### Step 10 — Enforce the canonical preprocessing sequence
+
+Every production source must pass:
+
+ANALYSIS_PROXY -> AUDIO_PREPROCESSING -> VIDEO_PREPROCESSING ->
+CAPTION_VALIDATION -> EPISODE_INTELLIGENCE -> PREPROCESSING_COMPLETED
+
+Reuse cached artifacts. The original full-resolution episode remains final
+render/detail authority.
+
+Exit condition: each required source reaches CAPTION_VALIDATION or later.
+
+### Step 11 — Complete full-episode caption verification where required
+
+A source cannot enter normal production unless full-episode transcript
+verification is READY.
+
+Use:
+- episode.transcript-verification-context
+- source-specific ledger under docs/transcript-verification/
+- review.frames and visual context where useful
+- direct proxy audio only when the active ChatGPT surface genuinely makes it
+  model-consumable
+- otherwise the approved contextual evidence fallback
+- episode.transcript-verification.submit
+- episode.transcript-verification
+
+Hard rules:
+- WHISPER_X indexes/order/timestamps are immutable timing authority
+- explicitly review every baseline word
+- perform two complete beginning-to-end passes
+- subtitles, CC, Groq, canonical terms and context are supporting evidence only
+- unresolved wording remains AMBIGUOUS
+- READY requires complete coverage and zero ambiguity
+
+Caption work is phased. After each durable contiguous phase:
+1. persist the ledger/checkpoint;
+2. update canonical docs;
+3. send one Telegram ACTION_REQUIRED notification containing completed progress
+   and exact next word index;
+4. stop caption work until the user explicitly asks to continue.
+
+An active source/pass ledger owns that review; do not duplicate another chat's
+caption work.
+
+Exit condition: every source required by the Short has READY verification.
+
+### Step 12 — Ensure Episode Intelligence/editorial context is ready
+
+After caption verification, allow the episode workflow to advance through
+Episode Intelligence.
+
+Use episode.status and episode.editorial-context. Use
+episode.intelligence.submit only when the active external-intelligence handoff
+requires ChatGPT-generated intelligence.
+
+Reuse cached episode intelligence.
+
+Exit condition: required episode context is production-ready/searchable.
+
+### Step 13 — Inspect actual source evidence before writing the final script
+
+Do not script from titles or transcript snippets alone.
+
+Use:
+- review.artifacts
+- review.metadata
+- review.frames
+- review.shots
+- local-media.visual-context
+- local-media.shot-analysis
+- verified transcript/editorial context
+
+Find:
+- strongest opening receipt
+- proof and contradiction moments
+- character reactions
+- escalation/payoff visuals
+- better adjacent/cross-episode receipts when they exist
+
+Verify the visual actually contains the intended subject/action. Use analysis
+proxies as the default editorial copy and original episodes for targeted final
+detail/crop validation.
+
+Exit condition: every major claim has viable source evidence.
+
+### Step 14 — Fact-check the thesis and claim boundaries
+
+Classify important assertions as:
+- explicit anime/canon fact
+- inference/interpretation
+- theory/speculation
+- joke/roast framing
+
+Use source dialogue/visuals as primary evidence. Use canonical terminology and
+reliable context as support. Fandom research establishes viewer interest, not
+truth.
+
+If the hook overstates the source, rewrite it before scripting.
+
+Exit condition: viewers may disagree with the interpretation without the Short
+depending on a false premise.
+
+### Step 15 — Lock the story/script before exact timestamps
+
+Build the Short as a complete argument/story:
+- hook/thesis
+- immediate first receipt
+- only necessary context
+- creator interpretation/roast
+- source dialogue moments that should breathe
+- additional/contrasting receipt
+- escalation
+- reaction
+- reversal/complication
+- payoff
+- final question/ending beat
+
+Current voice: transformative creator commentary, natural Gen-Z language,
+playful roasting and earned slang. Avoid neutral recap and random meme wording.
+
+Approximately 70-90 seconds is a useful working range when earned. Never pad to
+a target or destroy story coherence to chase cut density.
+
+Exit condition: thesis, evidence order and ending work before scene engineering.
+
+### Step 16 — Resolve exact source ranges and scene structure
+
+Use the verified timing/context plus, where useful:
+- episode.editorial-context
+- moment.plan
+- moment.materialized-candidates
+- moment.final-plan.get
+- moment.final-plan.submit
+- proxy frames/shots
+- original-source shot analysis
+
+For each beat choose the sourceContentId/episode, exact source range, complete
+dialogue boundary, scene type, source audio versus narration, reaction insert
+and visual intent.
+
+Do not let an old automatic candidate constrain a stronger cross-episode edit.
+
+Exit condition: every story beat is grounded to actual media.
+
+### Step 17 — Engineer framing shot by shot
+
+Prefer subject-aware portrait framing when the important subject/action remains
+readable.
+
+Use FIT_BLUR/full-source intentionally for wide two-person compositions, crowds,
+action crossing the full 16:9 frame or scenes where portrait would remove
+important information.
+
+Inspect representative frames first, use precise focusX/subject position where
+available, split ranges at natural shot/composition boundaries and never use
+crop to rescue semantically wrong footage.
+
+Exit condition: important faces/actions/reactions will remain visible.
+
+### Step 18 — Engineer captions, narration and audio intent
+
+Captions:
+- use READY verified transcript wording
+- preserve WhisperX timing anchors
+- current baseline: white source-dialogue captions and orange creator captions
+- keep safe-area/readability and phrase chunking
+- keep source and creator captions visually distinct
+
+Narration:
+- use current Kokoro production voice/config
+- synchronize narration and creator-caption intent
+
+Audio:
+- preserve source audio when the anime receipt/dialogue should speak
+- avoid narration/source-dialogue collisions
+- use music/SFX only when they improve the edit
+
+Exit condition: every spoken/captioned line is correct, intentional and readable.
+
+### Step 19 — Build and persist the authoritative CreativePlan/final plan
+
+ChatGPT owns the creative specification; application/media-worker code owns
+deterministic execution.
+
+Persist one plan precise enough to reproduce scene order, source ranges, scene
+types, narration, source-audio choices, framing/focus, caption intent,
+pauses/pacing, reactions, audio treatment and output settings.
+
+Use the existing final-plan/CreativePlan persistence path rather than ad-hoc
+renderer instructions outside platform state.
+
+Exit condition: one authoritative plan is render-ready.
+
+### Step 20 — Perform the complete pre-render QA gate
+
+Treat the first render as expensive/final.
+
+Check:
+- immediate reason to watch and fast first receipt
+- no weak post-hook setup
+- every line earns runtime
+- receipts support/complicate the thesis
+- story progression and payoff
+- genuinely debatable ending
+- correct subjects and framing
+- intentional FIT_BLUR
+- shot-boundary handling
+- verified caption wording and safe placement
+- correct Kokoro voice
+- intentional source audio
+- no dialogue/narration collision
+- every source exists
+- every source verification is READY
+- timing ranges are legal
+- CreativePlan validates
+- cached work is reused
+- intended quality profile is selected
+
+Do not render with a known material uncertainty merely to "see what happens."
+
+Exit condition: no known production-quality blocker remains.
+
+### Step 21 — Queue one render through the persistent media path
+
+Use:
+- media.render-repo-file for large persisted plans
+- media.render for appropriately small plans
+- media.job / media.jobs for persisted job state
+
+Creative rendering has priority over background preprocessing on the current
+laptop. Background heavy media work should yield at a safe persisted boundary.
+
+Current quality baseline:
+- 1080x1920
+- native anime frame rate where appropriate, normally 24000/1001
+- libx264
+- CRF 18
+- veryfast
+- yuv420p / BT.709
+- AAC 192 kb/s
+- EBU R128 around -14 LUFS / -1.5 dBTP
+- current Kokoro narration voice
+
+Do not adopt GPU/NVENC merely because hardware is available; quality remains the
+gate.
+
+Exit condition: exactly one intended CREATIVE_RENDER job exists.
+
+### Step 22 — Observe the render without duplicating it
+
+Use media.job, media.jobs and the existing notification outbox/Telegram path.
+
+Do not enqueue a duplicate render because the first is slow. GitHub Actions are
+not a runtime/render mechanism.
+
+The desired phone outcome is one actionable Short-ready message when private
+access is available, or a terminal failure message when action is required.
+
+Exit condition: render completes or a concrete failure is diagnosed.
+
+### Step 23 — Retrieve the finished artifact through the local-first path
+
+Authoritative artifact: local generated MP4.
+
+Use:
+- media.rendered-access
+- media.rendered-access-ensure if temporary remote access expired
+
+R2 is temporary private cache only. Rendered-Short remote retention is capped at
+72 hours and the local MP4 remains authoritative.
+
+For complete ChatGPT media QA, use model-consumable media only if the current
+runtime genuinely supports it. Otherwise use the accepted direct-upload
+workflow rather than pretending a signed URL means ChatGPT watched/listened.
+
+Exit condition: actual rendered MP4 is available for full QA.
+
+### Step 24 — Review the complete rendered Short
+
+Compare the output against the authoritative plan.
+
+Review:
+- first 1-3 seconds and hook clarity
+- pacing/retention risk
+- story coherence
+- factual clarity
+- receipt readability
+- framing/subject retention
+- reactions
+- source-dialogue captions
+- creator captions
+- names/terminology
+- narration quality/synchronization
+- source audio
+- music/SFX balance
+- loudness
+- visual quality
+- cuts/transitions
+- ending/comment prompt
+- renderer deviations
+
+Classify defects as creative/editorial, source-selection, framing, caption,
+audio or renderer/technical.
+
+Exit condition: concrete defects are identified rather than vague polish wishes.
+
+### Step 25 — Iterate only for material improvements
+
+If a real defect exists, fix the authoritative source/plan/code decision that
+caused it, rerender deliberately and re-review.
+
+Roughly three intentional creative iterations remain the working guideline
+before real viewer data becomes more valuable. Technical failures producing no
+usable video do not count as creative iterations.
+
+Do not rerender without a specific improvement hypothesis.
+
+Exit condition: the Short meets the current production-quality bar.
+
+### Step 26 — Finalize the Short and notify the user
+
+Final deliverable:
+- authoritative local MP4
+- persisted media job/artifact identity
+- temporary guarded phone/review access when enabled
+- one concise Short-ready Telegram action
+
+At this point the anime Short is generated and final for the current production
+cycle.
+
+YouTube publication is a separate gate. Publication writes are currently
+disabled; do not enable write scopes or upload automatically. Human approval
+remains authoritative when publication is restored.
+
+### Step 27 — Persist the cycle before replying
+
+Before the final ChatGPT response reconcile, as applicable:
+- docs/SHORT_IDEA_BACKLOG.md
+- docs/CURRENT_ANIME_SHORTS_STATE.md
+- docs/ANIME_SHORT_CREATIVE_WORKFLOW.md
+- this SOP
+- docs/PROJECT_CONTEXT.md
+- docs/PLATFORM_CAPABILITIES.md if capabilities changed
+- docs/FUTURE_SCOPE.md
+- source-specific caption ledgers when caption work occurred
+
+Record useful IDs/state, selected idea, sourceContentIds, plan identity, final
+artifact, concrete quality findings, failed approaches worth avoiding and the
+next performance/creative hypothesis.
+
+Exit condition: another chat can continue without rediscovery.
+
+### Step 28 — Feed published performance into the next cycle
+
+When publication writes are intentionally restored and the Short is actually
+published, the next "create the next Short" command restarts this procedure and
+uses the newest audience evidence at Step 3.
+
+## Approval / stop gates
+
+Stop and ask the user when:
+- paid/cloud GPU launch is required
+- a paid API/service must be enabled
+- a materially better idea needs source media not locally available
+- YouTube publication/write scopes or publish approval are required
+- a security/cost ceiling would need to change
+- a genuinely subjective strategic choice requires the user's preference
+
+Do not stop merely to ask:
+- which idea to choose
+- which READY episode to use
+- whether to inspect analytics
+- whether to research fandom
+- whether to reuse cached proxy/transcript/video artifacts
+- whether to perform normal free/local preprocessing
+- whether to inspect frames/shots
+- whether to do normal pre-render QA
+- whether to make a clearly justified defect-fix iteration
+
+## Cost and safety invariants
+
+- GitHub Actions are exception-only/manual and require explicit user approval
+  before dispatch.
+- The local updater is the authoritative deploy gate for code changes.
+- Paid GPU launches require explicit user approval and useful-work verification.
+- Paid GPUs must stop after durable artifact retrieval or on failure/stall.
+- No paid transcription service is authorized by default.
+- Groq remains supporting lexical evidence only, not timing authority.
+- R2 must remain under hard storage/operation safety limits.
+- Raw anime source media stays local.
+- Notification delivery remains independent of media-worker workload.
+- Background preprocessing must not block user-driven render/review work.
+
+## Definition of a final anime Short
+
+A Short is not final merely because FFmpeg produced an MP4.
+
+FINAL means:
+- the idea was selected using current performance/discovery evidence
+- every production source passed the full-episode verification gate
+- claims are defensible
+- script/story was locked before scene engineering
+- exact source ranges/framing were intentional
+- captions/dialogue use verified wording
+- pre-render QA passed
+- render completed through the persistent media path
+- the complete output was reviewed
+- no known material creative/technical defect remains
+- final MP4 is durably local and identified in platform state
+- the production-cycle state/learnings were written back to the repository
+
+Publication is not part of the definition of a generated final Short while
+YouTube write capability remains intentionally disabled.
