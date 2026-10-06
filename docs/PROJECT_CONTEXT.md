@@ -2192,9 +2192,8 @@ Confirmed:
   deployed at SHA `956c812258cb0e777724b0aae96dceb8f33bb290` so the existing
   media-worker full-transcript endpoint can expose the real provider/media error
   without Spring replacing it with a generic 500;
-- exactly one direct source-87 full-episode Groq WAV diagnostic is running as
-  control issue #978. Do not start another full Groq transcription while #978
-  is unresolved.
+- the one direct source-87 full-episode Groq WAV diagnostic completed
+  successfully as control issue #978; do not repeat it.
 
 Caption-verification invariant reconfirmed by the user:
 - ChatGPT must explicitly validate every baseline word index word-by-word;
@@ -2230,14 +2229,18 @@ Result:
 - `engine=GROQ_WHISPER`;
 - `model=whisper-large-v3`;
 - 2,604 Groq words vs 2,540 preserved WhisperX words;
-- normalized LCS token-sequence similarity against the WhisperX baseline:
-  ~88.34%;
+- normalized LCS Dice token-sequence similarity against the WhisperX baseline:
+  ~88.34% (2,272 matched tokens; 89.45% of WhisperX tokens / 87.25% of Groq
+  tokens);
 - sequence-matched midpoint timing error: median ~47 ms, p95 ~440 ms,
-  p99 ~9.426 s, max observed ~57.307 s;
-- 69 matched words exceeded 1 s midpoint difference, 37 exceeded 5 s and
-  20 exceeded 10 s. Repeated/common tokens can make sequence-only matching
+  p99 ~10.878 s, max observed ~57.307 s;
+- 70 matched words exceeded 1 s midpoint difference, 38 exceeded 5 s and
+  25 exceeded 10 s. Repeated/common tokens can make sequence-only matching
   imperfect, so these timing figures are diagnostic rather than a new ground
-  truth.
+  truth;
+- compared with the prior lossless-FLAC Groq v2 transcript, the WAV run is
+  ~99.79% token-sequence identical (2,598 LCS tokens across 2,603 vs 2,604
+  tokens), and both omit the same doctor/Shoko exchange.
 
 Decisive lexical-completeness failure:
 - WhisperX contains the confirmed dialogue at approximately 285-295 seconds:
