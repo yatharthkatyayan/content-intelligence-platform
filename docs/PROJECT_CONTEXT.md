@@ -2371,3 +2371,46 @@ rather than being guessed.
 
 Pass 1 remains IN_PROGRESS. Do not submit READY until every index 0-2539 has
 been reviewed in Pass 1 and then again in Pass 2.
+
+
+### Source 87 caption validation Pass 1 — chunk 3 checkpoint — 2026-10-06
+
+Pass 1 has advanced through immutable WhisperX word index 420 inclusive.
+
+Durable progress:
+- reviewed indexes: 0-420;
+- reviewed words: 421 / 2540 (~16.57%);
+- next Pass-1 word index: 421;
+- ledger: `docs/transcript-verification/source-87-pass1-ledger.json`;
+- ledger commit for this chunk: `7b35cc0cff62284ba0a0a983a8680d0365a90afd`.
+
+Chunk-3 review covered indexes 281-420 word by word.
+
+Confirmed corrections:
+- 302-306: malformed WhisperX `Number one, finish his next.` -> verified
+  `Number one, finishes next.`;
+- 344: `Megami` -> `Megumi`;
+- 409: `Shoko-Khan.` -> `Shoko.`.
+
+New ambiguity retained rather than guessed:
+- 314-321: malformed race-order line; Groq omits racer names while supporting
+  subtitle/script references include Nakaoka/Tanaka;
+- 346-348: Groq supports `Who's Megumi?` while subtitle/script references use
+  `Who's that?`; exact English-dub wording remains unresolved.
+
+Indexes 349-389 are classified for Pass 1 as non-speech suppression because the
+interval is the opening/title-card music block and both ASR outputs are divergent
+lyric/music text that should not become dialogue captions.
+
+The known 285-295s doctor / reverse-cursed-energy / Shoko dialogue remains
+present in WhisperX timing. Groq's omission does not affect the immutable
+coverage baseline.
+
+Notification rule reconfirmed by the user:
+- after every bounded caption-validation phase/chunk, send an
+  `ACTION_REQUIRED` notification with completed progress and the exact next
+  word index;
+- do not rely on the user monitoring the chat to know when the next phase can
+  start.
+
+Pass 1 remains IN_PROGRESS. Continue from word index 421.
