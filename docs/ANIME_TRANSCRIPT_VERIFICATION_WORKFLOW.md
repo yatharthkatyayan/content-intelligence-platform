@@ -378,12 +378,43 @@ For each phase:
 2. review every baseline word in the phase using direct proxy-audio windows when
    ChatGPT can actually consume the AudioContent; otherwise use the approved
    contextual/online-CC/subtitle/visual fallback evidence stack;
-3. persist the phase's reviewed word indexes, corrections, ambiguities, evidence/range, and pass number durably before considering the phase complete;
-4. perform quality checks for complete contiguous coverage of that phase and no guessed unresolved wording;
-5. send the user a concise completion notification through the existing generalized notification outbox/Telegram path, identifying episode, pass, completed range/progress, and that explicit user continuation is required;
-6. stop. Continue only after the user asks to proceed.
+3. persist the phase's reviewed word indexes, corrections, ambiguities,
+   evidence/range, pass number and exact next word index durably before
+   considering the phase complete;
+4. update the active Short-production run ledger/canonical project docs before
+   moving on;
+5. perform quality checks for complete contiguous coverage of that phase and no
+   guessed unresolved wording;
+6. send the user a concise completion notification through the existing
+   generalized notification outbox/Telegram path with kind ACTION_REQUIRED,
+   identifying episode, pass, completed range/progress, exact next word index,
+   and that explicit user continuation is required;
+7. stop. Continue only after the user asks to proceed.
 
-Pass 1 may therefore span multiple phases. Pass 2 is a separate complete beginning-to-end recheck and may also span multiple phases. READY submission is allowed only after every word has completed both passes, all phase state is durably reconciled into complete contiguous coverage, and ambiguousSpanCount is zero. A chat timeout/restart must resume from the last durably completed phase rather than restarting the episode.
+Pass 1 may therefore span multiple phases. Pass 2 is a separate complete
+beginning-to-end recheck and may also span multiple phases. READY submission is
+allowed only after every word has completed both passes, all phase state is
+durably reconciled into complete contiguous coverage, and ambiguousSpanCount is
+zero. A chat timeout/restart must resume from the last durably completed phase
+rather than restarting the episode.
+
+### Cross-chat ownership / takeover rule
+
+A source/pass ledger prevents **concurrent duplicate work**, not permanent
+ownership by one chat.
+
+Before a chat starts or resumes caption validation:
+1. inspect the source-specific ledger/checkpoint;
+2. inspect available current project/chat state for evidence that another chat
+   is actively progressing the same source and pass;
+3. if another chat is actively working it, do not duplicate that range;
+4. if no other chat is actively working it, this chat may take over from the
+   exact last durable next-word index;
+5. when taking over, checkpoint the takeover and exact next range before
+   reviewing more words.
+
+A historical ledger or prior chat claim by itself must not leave caption
+validation abandoned indefinitely.
 
 
 ## ChatGPT verification evidence selection
@@ -718,11 +749,16 @@ For long ChatGPT-owned caption verification, each bounded review chunk is a
 durable phase boundary.
 
 After every completed chunk:
-1. persist the reviewed indexes/decisions in the source-specific ledger;
-2. update the canonical project context/workflow docs;
-3. send one `ACTION_REQUIRED` notification containing the reviewed-through
-   word index and the exact next word index;
+1. persist the reviewed indexes/decisions and exact next index in the
+   source-specific ledger;
+2. update the active production-run ledger plus canonical project/workflow docs;
+3. send one `ACTION_REQUIRED` notification through the Telegram notification
+   path containing the episode/season, pass, reviewed-through word index and
+   exact next word index;
 4. then stop and wait for the user to request continuation.
+
+Do not require the user to actively monitor the chat to know that a caption
+phase is complete.
 
 This avoids requiring the user to monitor the chat while preserving explicit
 phase-by-phase control.
