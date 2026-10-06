@@ -621,3 +621,34 @@ This is a hard production gate:
 - complete a second full beginning-to-end pass before READY;
 - only after both passes cover every baseline word may the episode verification
   be submitted as READY.
+
+
+### Groq PCM-WAV parity result — rejected as authority — 2026-10-06
+
+A controlled source-87 full-episode diagnostic used the same audio extraction
+format as local WhisperX: 16 kHz, mono, `pcm_s16le` WAV, in three chunks with
+6-second overlap.
+
+The change did not solve the known completeness defect. The confirmed
+approximately 285-295 second doctor / reverse-cursed-energy / Shoko dialogue
+remained absent from Groq output.
+
+Measured diagnostic comparison:
+- Groq words: 2,604;
+- preserved WhisperX words: 2,540;
+- normalized LCS token-sequence similarity: ~88.34%;
+- matched-token midpoint error: median ~47 ms, p95 ~440 ms, p99 ~9.426 s,
+  observed max ~57.307 s.
+
+Conclusion:
+- WAV vs lossless FLAC is not the root fix;
+- no further lossless-container iteration is justified for this defect;
+- Groq is supporting lexical evidence only;
+- WhisperX remains immutable timing/coverage authority.
+
+Most importantly, caption validation is not delegated to either ASR provider.
+ChatGPT must explicitly review every immutable baseline word index itself in two
+complete passes. Groq, subtitles/CC, canonical terminology, surrounding story
+context, proxy frames/audio when directly consumable, and other reliable
+evidence may inform the decision, but none may silently replace the required
+ChatGPT word-by-word judgement.
