@@ -1882,8 +1882,12 @@
     "nextWordIndex": 965,
     "note": "Pass 1 chunk 6 completed after explicit user continuation. Canonical docs and Telegram ACTION_REQUIRED continuation must be checkpointed before further caption work.",
     "notification": {
-      "status": "PENDING_SEND",
+      "controlIssue": 1165,
+      "idempotencyKey": "source94-pass1-phase6-complete-20261007-v1",
+      "eventId": 396,
       "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "returnedStatus": "PENDING",
       "message": "S03E04 caption Pass 1 phase 6 complete; continue from immutable word index 965 after explicit user instruction."
     }
   }
