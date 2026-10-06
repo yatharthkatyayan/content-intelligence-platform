@@ -160,6 +160,13 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - supports both `ANALYSIS_PROXY` and `GENERATED_VIDEO`;
   - for GENERATED_VIDEO it returns real sampled JPEG frame bytes from the local
     rendered MP4, not merely paths/metadata;
+  - repository ceiling is now 60 samples per request instead of the old 18;
+  - the sampler remains bounded and shot-aware; prefer targeted chronological
+    windows for dense QA rather than assuming one sparse whole-Short request is
+    sufficient;
+  - use repeated windows when needed so captions, reframing, fast cuts and brief
+    defects are not skipped merely because the Short contains more than 60
+    meaningful visual beats;
   - use it for direct visual inspection of locally present rendered Shorts.
 - `review.audio`
   - returns a direct compressed audio clip from an `ANALYSIS_PROXY` only;
@@ -194,11 +201,18 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - supports GENERATED_VIDEO as well as ANALYSIS_PROXY;
   - live validation on 2026-10-06 returned shot framing, motion, faceCount,
     focusX and confidence from a local rendered Short.
-- generated-video audio limitation:
+- audio transport / perception status:
   - the deployed control-agent `review.audio` action currently accepts only
     ANALYSIS_PROXY and rejects GENERATED_VIDEO;
-  - therefore direct local rendered-video visual QA is available, but direct
-    rendered-video audio QA is not yet available through this action.
+  - live control issue #1106 proved the ANALYSIS_PROXY path itself works and
+    returned a real `audio/mpeg` clip with base64 payload for a 12-second
+    proxy range;
+  - in the current ChatGPT connector/tool surface that payload arrives as text
+    containing base64 rather than as model-consumable AudioContent, so ChatGPT
+    cannot truthfully claim it heard the clip;
+  - therefore extending `review.audio` to GENERATED_VIDEO alone would not fix
+    final audio QA; the transport must expose audio as an actual consumable
+    audio item (or another directly reviewable media primitive).
 
 These are the preferred whole-episode/editorial/review tools. They avoid
 arbitrary filesystem access and preserve source timestamp mapping.
