@@ -2913,3 +2913,36 @@ Do not reintroduce tunnel work merely for audio listening. Historical testing
 already proved that tunnel transport can work while the ChatGPT connector still
 fails to deliver MCP AudioContent to the model.
 
+### Active next-Short run caption phase — 2026-10-07
+
+Active production lineage:
+- run ledger:
+  `docs/short-production-runs/2026-10-07-next-short-001.md`;
+- selected concept:
+  **Maki's massacre needs three verdicts, not one**;
+- selected source:
+  JJK S03E04 / sourceContentId 94.
+
+The recurring SOP has completed Stages 1-10. Stage 11 is active and paused at
+the mandatory caption-validation phase boundary.
+
+Source94 Pass 1 progress:
+- full immutable WhisperX word count: 1877;
+- reviewed indexes 0-140 inclusive;
+- 141 words / 7.51%;
+- next index: **141**;
+- one retained opening ambiguity;
+- one confirmed correction:
+  `shadow Vokotsu` -> `shadow of Okkotsu`;
+- durable ledger:
+  `docs/transcript-verification/source-94-pass1-ledger.json`.
+
+Telegram ACTION_REQUIRED continuation:
+- eventId=389;
+- accepted HTTP 202;
+- returned PENDING.
+
+Do not continue source94 caption validation until the user explicitly asks to
+continue. When they do, resume Pass 1 from immutable word index 141 rather than
+restarting or rediscovering the run.
+
