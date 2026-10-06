@@ -2478,3 +2478,37 @@ acknowledges it and the Spring notification outbox returns an event status.
 
 The caption-review work itself is durable and must not be repeated:
 Pass 1 coverage is 0-589; continue from word index 590.
+
+
+### Source 87 caption validation Pass 1 — chunk 5 checkpoint — 2026-10-06
+
+Pass 1 has advanced through immutable WhisperX word index 760 inclusive.
+
+Durable progress:
+- reviewed indexes: 0-760;
+- reviewed words: 761 / 2540 (~29.96%);
+- next Pass-1 word index: 761;
+- ledger: `docs/transcript-verification/source-87-pass1-ledger.json`;
+- ledger commit for this chunk: `8978e6f84ffaee2677b51a4fd6c9cd6aca3647ee`.
+
+Chunk-5 review covered indexes 590-760 word by word through the end of Yaga's
+`Riko Amanai's demands` line.
+
+Confirmed lexical correction:
+- index 758: `RICO` -> `Riko`.
+
+New Pass-1 ambiguous spans retained rather than guessed:
+- 591: exact `because` versus contracted `'cause`;
+- 598-600: duplicate `Listen up. up.`; supporting episode transcripts favor one
+  `Listen up!`, but direct audio is still unavailable;
+- 698: short `Uh...` / `Oh!` realization vocalization;
+- 715: interruption syllables rendered inconsistently as
+  `Hat-a-da!` / `Ah-tah-tah!` / `Ah-dah-dah!`;
+- 724-725: overlapping duplicate `I'm I'm`; Groq has a single `I'm`.
+
+All remaining indexes in 590-760 were explicitly reviewed and retained unchanged
+for Pass 1.
+
+Per the user's notification rule, every completed caption-review chunk must send
+one Telegram-path `ACTION_REQUIRED` event after the durable checkpoint and docs
+are saved. Continue Pass 1 from word index 761.
