@@ -73,6 +73,32 @@ Where am I?
 
         self.assertEqual(2, selected["index"])
 
+    def test_dialogue_cc_is_preferred_over_signs_track(self):
+        selected = main.select_english_subtitle_stream(
+            {
+                "streams": [
+                    {
+                        "index": 2,
+                        "codec_type": "subtitle",
+                        "tags": {
+                            "language": "eng",
+                            "title": "English Signs [Generated]",
+                        },
+                    },
+                    {
+                        "index": 3,
+                        "codec_type": "subtitle",
+                        "tags": {
+                            "language": "eng",
+                            "title": "English Closed Captions [Official]",
+                        },
+                    },
+                ]
+            }
+        )
+
+        self.assertEqual(3, selected["index"])
+
     def test_english_dub_audio_is_preferred_over_commentary(self):
         selected = main.select_english_audio_stream(
             {
