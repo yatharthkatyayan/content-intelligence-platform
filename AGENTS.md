@@ -40,6 +40,15 @@ a needed source is missing or a paid/cloud GPU approval is required, send an
 ACTION_REQUIRED request through the platform Telegram notification path so the
 user does not need to monitor the chat.
 
+Every blocker discovered during Content Platform work, small or large, must be
+communicated through the Telegram notification path as soon as it is identified.
+Use ACTION_REQUIRED/APPROVAL_REQUIRED when the user must act or approve and INFO
+when the blocker is non-actionable but still important. Do not rely on active
+chat monitoring. A code, renderer, model-access, media-access, caption, framing,
+audio or other platform limitation that prevents the quality level ChatGPT
+believes the Short should reach is itself a blocker and must be notified rather
+than silently lowering the target.
+
 After every numbered stage in `docs/NEXT_SHORT_CREATION_SOP.md`, checkpoint the
 stage durably before advancing. Maintain a per-run ledger under
 `docs/short-production-runs/` and update the specialized canonical documents
