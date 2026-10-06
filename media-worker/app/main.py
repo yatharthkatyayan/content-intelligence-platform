@@ -443,9 +443,17 @@ class LocalEpisodeDubTranscriptResponse(BaseModel):
     text: str
     words: List[AlignedDubWord]
 
-GROQ_FULL_EPISODE_OVERLAP_SECONDS = 6.0
+GROQ_FULL_EPISODE_OVERLAP_SECONDS = float(
+    os.getenv("GROQ_FULL_EPISODE_OVERLAP_SECONDS", "6.0")
+)
 GROQ_FULL_EPISODE_MAX_CHUNKS = 3
 GROQ_FULL_EPISODE_MAX_PARALLEL_REQUESTS = 3
+GROQ_FULL_EPISODE_PREFERRED_CHUNKS = int(
+    os.getenv("GROQ_FULL_EPISODE_PREFERRED_CHUNKS", "3")
+)
+GROQ_FULL_EPISODE_SINGLE_REQUEST_MAX_SECONDS = float(
+    os.getenv("GROQ_FULL_EPISODE_SINGLE_REQUEST_MAX_SECONDS", "600.0")
+)
 
 
 def _groq_equal_overlap_windows(
@@ -528,41 +536,63 @@ def _prepare_groq_full_episode_audio(
     episode_duration_seconds: float,
     work_dir: Path,
 ) -> tuple[list[tuple[float, float]], list[Path], str]:
-    full_audio_path = work_dir / "dub-audio.flac"
-    run_command(
-        [
-            "ffmpeg",
-            "-y",
-            "-v",
-            "error",
-            "-i",
-            str(episode_path),
-            "-map",
-            f"0:{audio_stream_index}",
-            "-vn",
-            "-ac",
-            "1",
-            "-ar",
-            "16000",
-            "-c:a",
-            "flac",
-            str(full_audio_path),
-        ],
-        "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC",
+    duration = float(episode_duration_seconds)
+    if not duration > 0.0:
+        raise ValueError("Episode duration must be positive")
+
+    preferred_chunks = max(
+        1,
+        min(
+            GROQ_FULL_EPISODE_MAX_CHUNKS,
+            GROQ_FULL_EPISODE_PREFERRED_CHUNKS,
+        ),
     )
 
-    if full_audio_path.stat().st_size <= FREE_TIER_SAFE_FILE_BYTES:
-        return (
-            [(0.0, round(episode_duration_seconds, 3))],
-            [full_audio_path],
-            "single_flac",
+    if duration <= GROQ_FULL_EPISODE_SINGLE_REQUEST_MAX_SECONDS:
+        full_audio_path = work_dir / "dub-audio.flac"
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(episode_path),
+                "-map",
+                f"0:{audio_stream_index}",
+                "-vn",
+                "-ac",
+                "1",
+                "-ar",
+                "16000",
+                "-c:a",
+                "flac",
+                str(full_audio_path),
+            ],
+            "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC",
         )
 
-    full_audio_path.unlink(missing_ok=True)
+        if full_audio_path.stat().st_size <= FREE_TIER_SAFE_FILE_BYTES:
+            return (
+                [(0.0, round(duration, 3))],
+                [full_audio_path],
+                "single_flac",
+            )
 
-    for chunk_count in range(2, GROQ_FULL_EPISODE_MAX_CHUNKS + 1):
+        full_audio_path.unlink(missing_ok=True)
+        first_chunk_count = 2
+    else:
+        # Quality-first long-form policy:
+        # normal anime episodes skip one-shot transcription entirely and
+        # begin with the configured preferred chunk count (default: 3).
+        first_chunk_count = max(2, preferred_chunks)
+
+    for chunk_count in range(
+        first_chunk_count,
+        GROQ_FULL_EPISODE_MAX_CHUNKS + 1,
+    ):
         windows = _groq_equal_overlap_windows(
-            episode_duration_seconds,
+            duration,
             chunk_count,
         )
         chunk_paths = [
