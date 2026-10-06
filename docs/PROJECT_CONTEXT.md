@@ -3086,3 +3086,30 @@ After the listener is active again, verify the local updater tests/build,
 confirm the deployed SHA advances to the current branch, then send one real
 `notification.send` test containing a custom title, paragraph breaks and
 literal HTML-sensitive characters to prove the runtime presentation path.
+
+### Active next-Short source94 Pass 1 phase 6 — 2026-10-07
+
+Active production run: `docs/short-production-runs/2026-10-07-next-short-001.md`.
+Selected concept remains **Maki's massacre needs three verdicts, not one**, sourceContentId 94 / JJK S03E04.
+
+Stage 11 caption-validation progress:
+- immutable WHISPER_X / distil-large-v3 word count: 1877;
+- Pass 1 explicitly reviewed through index **964**;
+- reviewed words: **965 / 1877 (51.41%)**;
+- next index: **965**;
+- cumulative confirmed correction decisions: 18;
+- cumulative unresolved Pass-1 ambiguities: 7.
+
+Phase-6 review used the persisted verification context, supporting English-dub/subtitle evidence and actual source94 analysis-proxy frames from control issue #1158.
+
+Important phase-6 decisions:
+- 884 `soul` -> `sole`;
+- 943-945 restore the omitted Maki response `Wait! What are you talking about? Just come back here!`;
+- 963 `Jiu-Jutsu` -> `Jujutsu`;
+- 870-879 remains ambiguous because the baseline and English-audio ASR are grammatically broken while subtitle/context supplies only semantic reconstruction;
+- 894-897 remains ambiguous because the omitted `This ... sucks` line differs on the word `really` across supporting sources.
+
+Direct model-consumable audio remains unavailable and was not claimed.
+
+Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-6 Telegram continuation checkpoint, resume only from immutable word index **965** after explicit user instruction.
+
