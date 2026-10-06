@@ -68,7 +68,9 @@ services:
       GROQ_FULL_EPISODE_PREFERRED_CHUNKS: ${GROQ_FULL_EPISODE_PREFERRED_CHUNKS:-3}
       GROQ_FULL_EPISODE_SINGLE_REQUEST_MAX_SECONDS: ${GROQ_FULL_EPISODE_SINGLE_REQUEST_MAX_SECONDS:-600.0}
       GROQ_FULL_EPISODE_OVERLAP_SECONDS: ${GROQ_FULL_EPISODE_OVERLAP_SECONDS:-6.0}
-      GROQ_TRANSCRIPTION_CONFIG_VERSION: ${GROQ_TRANSCRIPTION_CONFIG_VERSION:-groq-v3-quality-3chunk}
+      # The full-episode Groq quality test intentionally uses the same
+      # 16 kHz mono pcm_s16le WAV extraction as the local WhisperX path.
+      GROQ_TRANSCRIPTION_CONFIG_VERSION: ${GROQ_TRANSCRIPTION_CONFIG_VERSION:-groq-v4-quality-wav-3chunk}
 
       LOCAL_MEDIA_ROOT: /app/local-media
       ANALYSIS_PROXY_ROOT: /app/analysis-proxy
