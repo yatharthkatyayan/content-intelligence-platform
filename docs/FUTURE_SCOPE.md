@@ -876,3 +876,35 @@ A later hybrid experiment may map Groq lexical tokens onto the WhisperX baseline
 or forced-align selected Groq lexical suggestions, but it must remain supporting
 evidence until it proves both completeness and timing without weakening the
 ChatGPT verification gate.
+
+## Generated-video final QA media-access gap — 2026-10-06
+
+Live validation proved that ChatGPT can directly inspect locally present
+`GENERATED_VIDEO` metadata and real rendered JPEG frame bytes through
+`review.artifacts`, `review.metadata` and `review.frames`.
+
+The remaining autonomy/quality gap is final generated-video audio/full-playback
+review:
+
+- control issue #1101 confirmed the deployed `review.audio` action rejects
+  `artifactType=GENERATED_VIDEO` with
+  `review.audio requires artifactType=ANALYSIS_PROXY`;
+- the private R2 whole-file bridge still works server-side for media job #22,
+  but the current ChatGPT runtime cannot fetch that private R2 MP4 through its
+  available web/container network surface;
+- therefore ChatGPT can perform autonomous local visual QA today, but cannot yet
+  independently verify the final Short's generated narration/source-audio mix,
+  timing and audible quality through the same direct local review surface.
+
+Future implementation should expose a safe generated-video audio/full-media
+review capability rather than requiring a manual user attachment. Prefer a
+bounded/read-only action that reuses the generated-video artifact allowlist and
+returns model-consumable audio/media without arbitrary filesystem access.
+
+This is a quality/autonomy issue, not a renderer-output failure. Until fixed,
+request a rendered-media attachment through Telegram ACTION_REQUIRED whenever
+complete final audiovisual QA requires it.
+
+Per the platform blocker-notification rule, this limitation was also reported
+through Telegram-path control issue #1100 / notification event #378.
+
