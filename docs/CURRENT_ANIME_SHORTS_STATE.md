@@ -590,3 +590,28 @@ Current rule: do not use or invest in Secure MCP Tunnel for normal production.
 Revisit only if a future ChatGPT/OpenAI surface empirically exposes
 model-consumable MCP audio.
 
+## Next Short run readiness snapshot — 2026-10-07
+
+Run ledger:
+- `docs/short-production-runs/2026-10-07-next-short-001.md`.
+
+Live readiness checks at run Stage 2:
+- source 86: READY / PREPROCESSING_COMPLETED;
+- source 94 / JJK S03E04: WAITING_FOR_CAPTION_VALIDATION with
+  analysis-proxy/audio/video preprocessing complete;
+- source 95 / JJK S03E09: FAILED at CAPTION_VALIDATION because the authoritative
+  WHISPER_X full-episode transcript is not ready;
+- source 110 / JJK S03E01: FAILED at CAPTION_VALIDATION for the same
+  authoritative-transcript condition;
+- current media-job listing showed only historical completed creative renders,
+  so there is no active creative render blocking this production cycle.
+
+The source 95/110 readiness blockers were reported through Telegram-path
+notification event #385 (HTTP 202, PENDING when returned). Discovery continues
+because source readiness must not artificially weaken idea selection.
+
+The ChatGPT GitHub connector's create-issue write call also failed internally in
+this session. The Content Platform control agent itself remains healthy; closed
+control issue #1143 is being safely reopened/reused as a temporary control
+transport workaround.
+
