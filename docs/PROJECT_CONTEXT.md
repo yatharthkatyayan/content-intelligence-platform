@@ -2713,3 +2713,16 @@ Source-87 caption-validation phase terminal summary:
 Per the user's explicit workflow rule, send one Telegram-path
 `ACTION_REQUIRED` notification after this durable checkpoint and then stop
 until the user explicitly requests continuation.
+
+
+### Phase-complete Telegram event status — 2026-10-06
+
+For the completed source-87 caption/preprocessing reconciliation phase:
+- control issue #1090 executed `notification.send`;
+- Spring accepted the ACTION_REQUIRED event with HTTP 202;
+- notification event ID: 356;
+- current returned status: `PENDING`.
+
+Do not claim Telegram delivery until the outbox/provider confirms delivery. The
+phase itself is durably complete; the notification has been successfully queued
+into the platform notification path.
