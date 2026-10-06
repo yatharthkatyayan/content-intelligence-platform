@@ -365,3 +365,49 @@ verification before normal anime editorial/render work.
 - Uncertain spans remain AMBIGUOUS and block READY status.
 - Clip-only correction is insufficient; one verified whole-episode artifact is
   persisted and reused for every future Short from that source.
+
+## Recurring production refinements — 2026-10-06
+
+The recurring "create the next Short" workflow now uses these current creative
+and operational rules:
+
+- source readiness is not an idea-selection blocker. Local/free processing is
+  operator-owned and should be started/resumed through the existing platform
+  endpoints without making the user operate it manually;
+- if the strongest idea needs missing source media, request the exact
+  anime/season/episode through a Telegram ACTION_REQUIRED notification and keep
+  doing any useful work that does not depend on that source;
+- paid/cloud GPU approval also goes through Telegram ACTION_REQUIRED because the
+  user may not be actively watching the chat;
+- fandom/trend research is multi-platform: use the strongest accessible mix of
+  Reddit, YouTube comments/creator discussion, X/Twitter, TikTok/public
+  short-form discussion, forums/community boards, search/news/trend signals and
+  other public discussion. Community popularity is engagement evidence, not
+  canon;
+- every candidate produced by the mandatory creative-breadth pass is durably
+  stored for future chats with selected/deferred/source-blocked/rejected status
+  and rationale;
+- caption verification remains two complete word-by-word passes and must be
+  executed in bounded phases. Every completed phase is persisted and followed
+  by a Telegram ACTION_REQUIRED continuation notification;
+- caption ownership prevents concurrent duplication, not permanent ownership.
+  If the previous chat is no longer actively working that source/pass, another
+  chat may take over from the exact durable next-word index;
+- Episode Intelligence/editorial context is a reference/navigation aid, not
+  final visual truth. Exact footage, visible subject/action, screen position,
+  reactions and shot changes must be independently verified from actual
+  proxy/video media or sufficiently dense real-source frame/shot inspection;
+- portrait treatment is preferred over FIT_BLUR whenever the full useful scene
+  can be conveyed through subject-aware crop, controlled horizontal pan,
+  subject tracking, shot splitting or editorial portrait reframing. FIT_BLUR is
+  a last-resort fallback rather than the default for wide/two-character shots;
+- rendered media should be accessed directly by ChatGPT through the platform
+  when that path is available. If code/runtime changes make it inaccessible,
+  report the concrete access problem in chat. If the user must attach the
+  rendered media for complete QA, request that attachment through Telegram
+  ACTION_REQUIRED;
+- repository durability is now enforced after every numbered Short-production
+  stage, not only at the end. Active runs use
+  `docs/short-production-runs/` so another chat can resume from the exact next
+  stage.
+
