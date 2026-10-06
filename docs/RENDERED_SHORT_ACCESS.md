@@ -393,6 +393,16 @@ Preferred visual-review sequence:
 3. repeated targeted `review.frames` / `review.shots` windows as needed for
    dense visual/editorial QA.
 
+Frame-density rule:
+- the former `review.frames` ceiling of 18 samples was too sparse for complete
+  review of 70-100+ second Shorts with frequent caption/shot/framing changes;
+- repository code now permits up to 60 shot-aware frame samples per request;
+- 60 is still a safety ceiling, not a completeness guarantee;
+- prefer chronological windows and multiple calls whenever the Short contains
+  more than 60 meaningful visual beats or when a suspicious section needs
+  frame-dense inspection;
+- do not equate one 60-frame request with full-motion playback.
+
 R2 remains a whole-file/phone-access bridge, not the first choice for local
 visual inspection.
 
@@ -404,9 +414,21 @@ The current control-agent `review.audio` action explicitly requires
 Control issue #1101 verified this against the deployed runtime, failing with:
 `review.audio requires artifactType=ANALYSIS_PROXY`.
 
+A separate live test, control issue #1106, called `review.audio` correctly
+against a real ANALYSIS_PROXY for 300-312s. The media worker returned HTTP 200,
+`audio/mpeg`, and a real base64 audio payload. This proves extraction is
+working.
+
+However, in the current ChatGPT-accessible control path the returned audio is
+embedded in GitHub/control-result text as base64. The active tool surface does
+not present that payload to the model as an AudioContent item, so ChatGPT
+cannot truthfully claim to hear/listen to it. Decoding the bytes, inspecting
+waveforms, or transcribing them with another ASR would not be equivalent to
+direct auditory review.
+
 Therefore ChatGPT currently has direct local generated-video **visual** access,
-including real frames and shot/framing analysis, but not equivalent direct
-generated-video audio access through the review API.
+including real frames and shot/framing analysis, but no model-consumable direct
+audio path for either ANALYSIS_PROXY or GENERATED_VIDEO in this chat surface.
 
 A live whole-file access check also showed:
 - media job #22 still returns R2 status AVAILABLE with a valid private signed
