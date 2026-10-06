@@ -775,3 +775,17 @@ Source94 phase-3 Telegram continuation:
 - returned status PENDING;
 - requested next action: resume Pass 1 from immutable index 478 only after explicit user continuation.
 
+### Source94 caption verification Pass 1 phase 4 — 2026-10-07
+
+The active Short remains **Maki's massacre needs three verdicts, not one** using JJK S03E04 / sourceContentId 94.
+
+Mandatory full-episode caption verification now has Pass 1 coverage through index **638**:
+- 639 / 1877 words explicitly reviewed (34.04%);
+- next index: **639**;
+- cumulative confirmed Pass-1 correction decisions: 13;
+- cumulative unresolved Pass-1 ambiguities: 4;
+- new phase-4 corrections include Satoru/Naobito naming repairs, removal of a spurious `I've`, `the trust` repair, and restoration of the malformed Naobito/Ogi question;
+- new unresolved wording is limited to the clan-power-balance phrase at 490-491 and `fault`/`vault` at 589.
+
+Source94 remains at CAPTION_VALIDATION. Do not advance this Short to Episode Intelligence, exact source planning, script lock or rendering until both full word-by-word passes complete and transcript verification becomes READY.
+
