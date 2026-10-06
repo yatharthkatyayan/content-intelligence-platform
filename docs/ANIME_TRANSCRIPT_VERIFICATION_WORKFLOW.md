@@ -636,9 +636,15 @@ remained absent from Groq output.
 Measured diagnostic comparison:
 - Groq words: 2,604;
 - preserved WhisperX words: 2,540;
-- normalized LCS token-sequence similarity: ~88.34%;
-- matched-token midpoint error: median ~47 ms, p95 ~440 ms, p99 ~9.426 s,
-  observed max ~57.307 s.
+- normalized LCS Dice token-sequence similarity vs WhisperX: ~88.34%
+  (2,272 matched tokens; 89.45% of WhisperX tokens / 87.25% of Groq tokens);
+- matched-token midpoint error: median ~47 ms, p95 ~440 ms, p99 ~10.878 s,
+  observed max ~57.307 s;
+- 70 matched tokens exceed 1 s midpoint error, 38 exceed 5 s and 25 exceed
+  10 s;
+- the WAV transcript is ~99.79% token-sequence identical to the prior
+  lossless-FLAC Groq v2 transcript (2,598 LCS tokens across 2,603 vs 2,604
+  tokens), and both omit the same confirmed doctor/Shoko exchange.
 
 Conclusion:
 - WAV vs lossless FLAC is not the root fix;
