@@ -1957,3 +1957,40 @@ Decision:
 - quality-first single-FLAC -> 2-chunk -> 3-chunk lossless strategy remains the
   production policy.
 
+
+
+### Groq Phase 2 final corrected verdict — 2026-10-06
+
+This section supersedes earlier same-day text that marked Groq as the primary
+timing-authoritative provider.
+
+Validated source 87 evidence:
+- fresh Groq v2 one-request benchmark (#892): 1435.039s episode processed in
+  306.339s (~4.69x realtime), 2,603 persisted words;
+- lexical quality is often materially better than local distil-large-v3 for JJK
+  names/terms;
+- sequence-aligned timing outliers are unacceptable for publication captions:
+  p99 ~10.988s and observed maximum >57s;
+- preserved local WhisperX context places "Should we get her to a doctor?" at
+  ~285.042-286.483s and the reverse-cursed-energy/Shoko exchange through
+  ~291s;
+- Groq's targeted 240-300s diagnostic (#927) failed to recover that real
+  dialogue, returning sparse/noisy text instead;
+- forced 3-chunk full-episode attempts (#914 and #919) both failed and did not
+  produce a validated replacement baseline.
+
+Final Phase 2 decision:
+- revoke the premature Groq-primary timing acceptance;
+- keep Groq Free as lexical ASR / remote-compute evidence;
+- keep `WHISPER_X` as timing-authoritative for caption verification;
+- preserve all Groq rows and existing WhisperX caches; do not delete/recompute;
+- caption verification must not choose a newer Groq full-episode row merely
+  because it is newer;
+- Groq-only timing must fail closed for production verification;
+- next engineering phase is Groq lexical ASR + lightweight forced alignment,
+  benchmarked against the preserved WhisperX timing baseline;
+- no paid STT service is authorized.
+
+A Spring safety patch now makes verification request a timing-authoritative
+`WHISPER_X` full-coverage transcript explicitly, preventing the source-87 Groq
+benchmark row from replacing the older safer timing baseline.
