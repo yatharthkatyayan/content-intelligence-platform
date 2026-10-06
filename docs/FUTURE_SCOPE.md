@@ -489,7 +489,7 @@ longer a blocker for notification/status/emergency-stop responsiveness.
 
 ## Groq Free remote audio preprocessing
 
-Status: IN_PROGRESS / EXPERIMENT
+Status: ACCEPTED / PRIMARY OPERATIONAL PATH
 
 The local hardware bottleneck for anime `AUDIO_PREPROCESSING` is the
 CPU/RAM-heavy local WhisperX model. The project is testing Groq Free
@@ -822,3 +822,12 @@ If that experiment fails, stop trying to make Groq timestamps authoritative and
 move to a hybrid architecture: Groq Free for lexical ASR plus a lightweight
 forced-alignment/timing layer. Full local WhisperX ASR should then remain only a
 fallback, not the routine preprocessing path.
+
+
+### 2026-10-06 acceptance result
+
+The Groq Free remote-ASR experiment is accepted. Source 87 processed a ~23m55s
+episode in ~5m06s end-to-end using one lossless FLAC request, with full
+persistence compatibility and materially improved lexical quality versus the
+old local distil-large-v3 baseline. Local WhisperX is now fallback rather than
+the normal path for new dubbed-anime episodes.
