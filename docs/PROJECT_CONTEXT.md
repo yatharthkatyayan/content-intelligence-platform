@@ -3222,3 +3222,38 @@ Source94 phase-8 continuation notification:
 
 Phase 8 is complete and intentionally paused. Do not resume source94 caption work until the user explicitly asks to continue.
 
+
+### Active next-Short source94 Pass 1 phase 9 — 2026-10-07
+
+Active production run: `docs/short-production-runs/2026-10-07-next-short-001.md`.
+Selected concept remains **Maki's massacre needs three verdicts, not one**, sourceContentId 94 / JJK S03E04.
+
+Stage 11 caption-validation progress:
+- immutable WHISPER_X / distil-large-v3 word count: 1877;
+- Pass 1 explicitly reviewed through index **1453**;
+- reviewed words: **1454 / 1877 (77.46%)**;
+- next index: **1454**;
+- cumulative confirmed Pass-1 correction decisions: **34**;
+- cumulative unresolved Pass-1 ambiguities: **10**.
+
+Phase-9 review used the persisted verification context, supporting English-dub/subtitle evidence and actual source94 analysis-proxy frames from control issues #1176-#1179.
+
+Important phase-9 decisions:
+- 1319 malformed `Surrather` -> `Surround her!`;
+- 1352-1355 restore `Hey, how's it coming along?`;
+- 1362-1365 normalize to `That's Chojuro's technique.`;
+- 1367 and 1371 `hay` -> canonical `Hei`;
+- 1388 `High` -> `High's`;
+- 1397-1403 restore `How is she still moving after taking Chojuro's attack?`;
+- 1404-1405 `She's passed` -> `She's fast!`;
+- 1424 `Genichi` -> `Jinichi`;
+- 1406-1410 remains ambiguous because supporting sources disagree on omitted guard-line words;
+- a confirmed real dialogue block exists inside the ~81.79s WhisperX timing gap between indexes 1420 and 1421. Exact missing dub wording/timing remains unresolved and must not be fabricated.
+
+The timing-gap quality limitation was sent through the platform notification path via control issue #1181. A focused local lexical recheck was requested via #1180 but is supporting evidence only and was not treated as direct listening.
+
+Direct model-consumable audio remains unavailable and was not claimed.
+
+Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-9 Telegram continuation checkpoint, resume only from immutable word index **1454** after explicit user instruction.
+
+Phase 9 is complete and intentionally paused once the required ACTION_REQUIRED notification is recorded. Do not advance source94 beyond Stage 11 until full Pass 1 + Pass 2 verification is READY.
