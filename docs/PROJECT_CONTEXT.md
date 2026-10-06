@@ -2614,3 +2614,49 @@ Caption-validation coordination:
 - source 88/S02E03 has now been claimed independently in
   `docs/transcript-verification/source-88-pass1-ledger.json`;
 - do not duplicate source-88 caption work from this chat.
+
+
+### JJK Season 2/3 preprocessing batches accepted — 2026-10-06
+
+Both idempotent season reconciliation batches were accepted by the running
+platform with HTTP 202.
+
+Season 2 valid-local-file result (control issue #1061):
+- S02E01 / source 86 is already `READY / PREPROCESSING_COMPLETED`;
+- 20 episodes are queued/resumed at `CAPTION_VALIDATION` with analysis proxy,
+  audio and video preprocessing already complete:
+  E02-E12, E14-E21 and E23;
+- S02E13 / source 101 is queued at `ANALYSIS_PROXY` and still needs the
+  expensive preprocessing stages;
+- S02E22 remains excluded because its local MKV has a corrupt EBML/Matroska
+  header and cannot be ingested;
+- therefore all 22 valid Season-2 local episodes are now reconciled into the
+  workflow, and only E22 requires source-file replacement before it can join.
+
+Season 3 result (control issue #1059):
+- all 12 downloaded episodes now have persisted workflows;
+- S03E04 / source 94 resumes at `CAPTION_VALIDATION` with proxy/audio/video
+  already complete;
+- S03E01, E02, E03, E05, E06, E07, E08, E09, E10, E11 and E12 were queued at
+  `ANALYSIS_PROXY`;
+- S03E09 / source 95 previously had no workflow, and the batch created workflow
+  32 for it.
+
+Season-3 correctness guard:
+- the active branch contains a required fix that prefers dialogue closed
+  captions where appropriate and replaces sparse signs-only SourceSegments with
+  full WhisperX dialogue;
+- the earlier deploy attempt failed only because updater.log was temporarily
+  locked;
+- the updater listener is healthy;
+- a fresh deployment request was accepted as control issue #1080 before S03E01
+  completed AUDIO_PREPROCESSING;
+- at the latest check S03E01/source 110 had completed ANALYSIS_PROXY and was
+  still queued at AUDIO_PREPROCESSING with audioCompletedAt=null;
+- updater logs then advanced into a fresh build of candidate
+  `cda335b27a1b`; do not submit another deployment request while that build is
+  active.
+
+Do not claim Season 3 preprocessing is fully complete merely because it is
+queued. The new workflows must advance through analysis proxy, audio, video,
+mandatory ChatGPT caption validation and episode intelligence.
