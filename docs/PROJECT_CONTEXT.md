@@ -2334,3 +2334,40 @@ Current durable progress:
 The first review chunk is complete, but the first full beginning-to-end pass is
 not. Do not describe Pass 1 as finished until every immutable word index
 0-2539 has been explicitly reviewed by ChatGPT.
+
+
+### Source 87 caption validation Pass 1 — chunk 2 checkpoint — 2026-10-06
+
+Pass 1 has advanced through immutable WhisperX word index 280 inclusive.
+
+Durable progress:
+- reviewed indexes: 0-280;
+- reviewed words: 281 / 2540 (~11.06%);
+- next Pass-1 word index: 281;
+- ledger: `docs/transcript-verification/source-87-pass1-ledger.json`;
+- ledger commit for this chunk: `b0e03a68a2cd57c3edac6dde75c7c512b2ad6bee`.
+
+Chunk-2 review covered indexes 141-280 word by word. Stable wording was retained,
+while exact wording was deliberately left ambiguous where the supporting streams
+disagreed or WhisperX visibly omitted words.
+
+New Pass-1 ambiguous spans:
+- 151-159: WhisperX inserts ultra-low/zero-confidence overlapping `I` / `was`;
+  Groq supports `Just trying to get some more money.`;
+- 161-162: exact `gonna be` versus `going to be` contraction/tokenization;
+- 176: WhisperX `I'll` versus Groq `Well,` and subtitle/script `Oh,`;
+- 237: `I` versus `I'll` before `have to wear...`;
+- 249-252: WhisperX omits the opening of the utterance; Groq supports
+  `Go do your own damn job`, while subtitle/script references include leading
+  `You`.
+
+All other indexes in 141-280 were explicitly reviewed and retained unchanged for
+Pass 1.
+
+The already-running proxy-audio verification window in control issue #987 also
+failed HTTP 500. Do not repeatedly retry the currently broken proxy transcript
+helper. These ambiguous spans stay unresolved for Pass 2/direct-audio recovery
+rather than being guessed.
+
+Pass 1 remains IN_PROGRESS. Do not submit READY until every index 0-2539 has
+been reviewed in Pass 1 and then again in Pass 2.
