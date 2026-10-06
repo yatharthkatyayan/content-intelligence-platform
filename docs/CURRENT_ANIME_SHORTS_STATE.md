@@ -768,3 +768,10 @@ Mandatory full-episode caption verification has advanced through Pass 1 index **
 
 Source94 remains at the CAPTION_VALIDATION production gate. Do not advance the Short to Episode Intelligence, final script/scene engineering or rendering until both complete word-by-word passes are finished and verification is READY.
 
+Source94 phase-3 Telegram continuation:
+- control issue #1148;
+- notification eventId 391;
+- accepted HTTP 202;
+- returned status PENDING;
+- requested next action: resume Pass 1 from immutable index 478 only after explicit user continuation.
+
