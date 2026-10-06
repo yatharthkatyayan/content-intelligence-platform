@@ -19,9 +19,9 @@
     "runLedger": "docs/short-production-runs/2026-10-07-next-short-001.md",
     "basis": "No source-94 caption ledger existed in the repository when Pass 1 began; work starts from immutable word index 0."
   },
-  "reviewedThroughWordIndex": 1453,
-  "reviewedWordCount": 1454,
-  "reviewedPercent": 77.46,
+  "reviewedThroughWordIndex": 1616,
+  "reviewedWordCount": 1617,
+  "reviewedPercent": 86.15,
   "reviewedWordIndexes": [
     0,
     1,
@@ -1476,7 +1476,170 @@
     1450,
     1451,
     1452,
-    1453
+    1453,
+    1454,
+    1455,
+    1456,
+    1457,
+    1458,
+    1459,
+    1460,
+    1461,
+    1462,
+    1463,
+    1464,
+    1465,
+    1466,
+    1467,
+    1468,
+    1469,
+    1470,
+    1471,
+    1472,
+    1473,
+    1474,
+    1475,
+    1476,
+    1477,
+    1478,
+    1479,
+    1480,
+    1481,
+    1482,
+    1483,
+    1484,
+    1485,
+    1486,
+    1487,
+    1488,
+    1489,
+    1490,
+    1491,
+    1492,
+    1493,
+    1494,
+    1495,
+    1496,
+    1497,
+    1498,
+    1499,
+    1500,
+    1501,
+    1502,
+    1503,
+    1504,
+    1505,
+    1506,
+    1507,
+    1508,
+    1509,
+    1510,
+    1511,
+    1512,
+    1513,
+    1514,
+    1515,
+    1516,
+    1517,
+    1518,
+    1519,
+    1520,
+    1521,
+    1522,
+    1523,
+    1524,
+    1525,
+    1526,
+    1527,
+    1528,
+    1529,
+    1530,
+    1531,
+    1532,
+    1533,
+    1534,
+    1535,
+    1536,
+    1537,
+    1538,
+    1539,
+    1540,
+    1541,
+    1542,
+    1543,
+    1544,
+    1545,
+    1546,
+    1547,
+    1548,
+    1549,
+    1550,
+    1551,
+    1552,
+    1553,
+    1554,
+    1555,
+    1556,
+    1557,
+    1558,
+    1559,
+    1560,
+    1561,
+    1562,
+    1563,
+    1564,
+    1565,
+    1566,
+    1567,
+    1568,
+    1569,
+    1570,
+    1571,
+    1572,
+    1573,
+    1574,
+    1575,
+    1576,
+    1577,
+    1578,
+    1579,
+    1580,
+    1581,
+    1582,
+    1583,
+    1584,
+    1585,
+    1586,
+    1587,
+    1588,
+    1589,
+    1590,
+    1591,
+    1592,
+    1593,
+    1594,
+    1595,
+    1596,
+    1597,
+    1598,
+    1599,
+    1600,
+    1601,
+    1602,
+    1603,
+    1604,
+    1605,
+    1606,
+    1607,
+    1608,
+    1609,
+    1610,
+    1611,
+    1612,
+    1613,
+    1614,
+    1615,
+    1616
   ],
   "evidence": {
     "directModelAudioAvailable": false,
@@ -1821,6 +1984,38 @@
       "gapSeconds": 81.79,
       "blockerNotificationControlIssue": 1181,
       "note": "Independent English-dub/context evidence plus actual proxy frames confirm real dialogue inside this baseline gap. The existing verification overlay can restore lexical text against nearby immutable indexes but cannot create real per-word timing anchors inside the gap. Do not use the missing-timing dialogue as timing-safe source captions unless a later timing-safe handling path resolves it."
+    },
+    "proxyVisualReviewPhase10": {
+      "controlIssues": [
+        1184,
+        1185
+      ],
+      "rangeSeconds": [
+        1237,
+        1340
+      ],
+      "sampleTimesSeconds": [
+        1238.911,
+        1253.335,
+        1257.798,
+        1269.268,
+        1275.712,
+        1286.348,
+        1291.791,
+        1299.736,
+        1306.18,
+        1314.125,
+        1321.654,
+        1326.513,
+        1331.956
+      ],
+      "note": "Actual source94 analysis-proxy JPEG frames were consumed in-chat. They corroborate Naoya's flashback/Toji fixation, transition into the Maki-vs-Naoya fight, Projection Sorcery visual progression and the acceleration/impact sequence. Visuals support scene/speaker/action continuity only; they are not lexical authority."
+    },
+    "phase10SupportingLexicalEvidence": {
+      "englishDubTranscript": "Dailymotion English-audio transcript — Jujutsu Kaisen S03E04 Perfect Preparation",
+      "subtitleContext": "ForeverDreaming and SubtitleCat S03E04 transcript/subtitle context",
+      "canonicalReference": "JJK canonical names/technique terminology for Zenin, Satoru Gojo and Projection Sorcery",
+      "note": "The English-dub transcript was preferred where subtitle translation wording differed. ForeverDreaming/SubtitleCat independently corroborated the count, Toji/Satoru references, Naoya boast, Projection Sorcery terminology and physics line. No direct model-consumable audio was available."
     }
   },
   "decisions": [
@@ -3025,19 +3220,199 @@
       "endWordIndex": 1453,
       "status": "PASS1_VERIFIED_UNCHANGED",
       "reason": "Every immutable word was explicitly reviewed. The English-dub transcript corroborates 'You were able to kill her', Naoya's 'How cruel of you. Have you no heart left inside of you, Maki?', and Maki's reply 'I don't. She took whatever heart I had with her.'"
+    },
+    {
+      "startWordIndex": 1454,
+      "endWordIndex": 1480,
+      "status": "PASS1_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word was explicitly reviewed. The English-dub transcript corroborates Naoya's 'Everyone says I'm a genius', his claim that he will become clan head after his father, and the lead-in 'I heard there's a loser in the...'. Subtitle/context wording differs slightly on filler/intensity but does not justify overriding the dub-supported baseline."
+    },
+    {
+      "startWordIndex": 1481,
+      "endWordIndex": 1482,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Zip...",
+        "Zenning"
+      ],
+      "verifiedWords": [
+        "Zenin"
+      ],
+      "confidence": 0.99,
+      "reason": "The malformed overlapping ASR tokens refer to the Zenin clan. Dailymotion English-dub transcript, ForeverDreaming/SubtitleCat context, and canonical terminology all identify 'Zenin'. Preserve immutable timing/index identity and merge only the lexical content."
+    },
+    {
+      "startWordIndex": 1483,
+      "endWordIndex": 1511,
+      "status": "PASS1_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word was explicitly reviewed. The English-dub transcript corroborates the Zenin-clan line, 'ain't got a bit of cursed energy in his whole body', 'He must be really depressed', and 'I betcha that guy looks pretty pathetic, too.' Subtitle phrasing differs, but the dub transcript supports the baseline."
+    },
+    {
+      "startWordIndex": 1512,
+      "endWordIndex": 1512,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "originalWords": [
+        "3,459."
+      ],
+      "verifiedWords": [
+        "Three,",
+        "four,",
+        "five,",
+        "nine,",
+        "ten,",
+        "eleven.",
+        "You!"
+      ],
+      "confidence": 0.99,
+      "reason": "WhisperX collapsed the spoken count into a bogus numeric token. Both the English-dub transcript and subtitle/context evidence give 'Three, four, five, nine, ten, eleven' followed by an additional first 'You!' before the separately timed second 'You!' at index 1513. Restore the lexical sequence over the existing broad 1512 timing anchor without inventing a new per-word timestamp."
+    },
+    {
+      "startWordIndex": 1513,
+      "endWordIndex": 1535,
+      "status": "PASS1_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word was explicitly reviewed. Index 1513 is the second corroborated 'You!' call; 'Ain't no Toji!', 'The sin of the insignificant is the ignorance of strength', 'No one was able to understand Toji', and 'Except maybe...' are supported by the English-dub transcript. Subtitle honorific/translation variants do not replace dub wording."
+    },
+    {
+      "startWordIndex": 1536,
+      "endWordIndex": 1536,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Satu"
+      ],
+      "verifiedWords": [
+        "Satoru"
+      ],
+      "confidence": 0.99,
+      "reason": "Canonical character naming and subtitle/context evidence identify Satoru Gojo. The English-audio ASR also approximates the same name as 'Saturu'. Preserve immutable timing/index 1536 and correct lexical spelling only."
+    },
+    {
+      "startWordIndex": 1537,
+      "endWordIndex": 1537,
+      "status": "PASS1_VERIFIED_UNCHANGED",
+      "reason": "Explicit word-by-word review. 'Gojo.' completes the canonical Satoru Gojo reference."
+    },
+    {
+      "startWordIndex": 1538,
+      "endWordIndex": 1550,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "originalWords": [
+        "But",
+        "you",
+        "ain't",
+        "the",
+        "one,",
+        "the",
+        "one",
+        "to",
+        "stand",
+        "among",
+        "them!",
+        "It's",
+        "me!"
+      ],
+      "verifiedWords": [
+        "But",
+        "you",
+        "ain't",
+        "the",
+        "one!",
+        "The",
+        "one",
+        "to",
+        "stand",
+        "among",
+        "them",
+        "is",
+        "me!"
+      ],
+      "confidence": 0.99,
+      "reason": "The English-dub transcript and subtitle/context evidence agree on the two-clause boast: 'But you ain't the one! The one to stand among them is me!' Repair punctuation/casing and the ASR 'It's' -> 'is' while preserving the immutable timing span."
+    },
+    {
+      "startWordIndex": 1551,
+      "endWordIndex": 1552,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Projections",
+        "Source!"
+      ],
+      "verifiedWords": [
+        "Projection",
+        "Sorcery"
+      ],
+      "confidence": 0.99,
+      "reason": "The technique is canonically Projection Sorcery. Subtitle/context evidence explicitly gives 'Projection Sorcery', while the English-audio ASR's 'Projection Sources' independently shows the same phonetic phrase. Preserve immutable timing and correct terminology only."
+    },
+    {
+      "startWordIndex": 1553,
+      "endWordIndex": 1592,
+      "status": "PASS1_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word was explicitly reviewed. The English-dub transcript corroborates the explanation that the technique cannot create movements that ignore physics/trajectory, the acceleration limit on activation, and the increasing speed during continuous activation. Subtitle wording adds translation-level qualifiers such as 'excessively'/'Conversely', but the dub transcript supports the baseline wording."
+    },
+    {
+      "startWordIndex": 1593,
+      "endWordIndex": 1598,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "originalWords": [
+        "No",
+        "one",
+        "to",
+        "stand",
+        "among",
+        "them!"
+      ],
+      "verifiedWords": [
+        "The",
+        "one",
+        "to",
+        "stand",
+        "among",
+        "them",
+        "is",
+        "me!"
+      ],
+      "confidence": 0.98,
+      "reason": "Both supporting transcript sources identify the repeated Naoya boast as 'The one to stand among them is me!' WhisperX misheard the opening as 'No' and omitted the closing 'is me'. Restore the complete lexical line over the existing immutable timing span without inventing new timing anchors."
+    },
+    {
+      "startWordIndex": 1599,
+      "endWordIndex": 1611,
+      "status": "PASS1_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word was explicitly reviewed. 'I won't stop now. I won't screw up like I did back then.' is corroborated by both English-dub and subtitle/context evidence."
+    },
+    {
+      "startWordIndex": 1612,
+      "endWordIndex": 1616,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Force",
+        "is",
+        "wait",
+        "time",
+        "speed."
+      ],
+      "verifiedWords": [
+        "Force",
+        "is",
+        "weight",
+        "times",
+        "speed."
+      ],
+      "confidence": 0.99,
+      "reason": "Both the English-dub transcript and subtitle/context evidence give the physics line 'Force is weight times speed.' Preserve immutable timing and correct the two homophone/number-agreement ASR errors."
     }
   ],
   "qualityChecks": {
     "contiguousCoverage": true,
     "expectedStartWordIndex": 0,
-    "expectedEndWordIndex": 1453,
-    "reviewedIndexCount": 1454,
+    "expectedEndWordIndex": 1616,
+    "reviewedIndexCount": 1617,
     "gapCount": 0,
     "overlapCount": 0,
     "explicitWordByWordReview": true,
     "guessedAmbiguityCount": 0,
     "unresolvedPass1AmbiguityCount": 10,
-    "confirmedPass1CorrectionCount": 34
+    "confirmedPass1CorrectionCount": 41
   },
   "invariants": [
     "Every reviewed index 0-1286 was explicitly considered by ChatGPT; compact decision ranges are storage compression only.",
@@ -3056,35 +3431,22 @@
     "Phase-8 omitted 'the Unit' wording is restored only over the existing immutable timing span; no per-word timestamps were invented.",
     "Phase-8 cut-off challenge at index 1161 remains PASS1_AMBIGUOUS because supporting English-dub ASR and subtitle/context sources disagree on the exact interrupted wording.",
     "Phase-9 exact guard wording at indexes 1406-1410 remains PASS1_AMBIGUOUS because the English-audio ASR and subtitle/context evidence disagree on omitted words.",
-    "Phase-9 discovered confirmed dialogue inside the ~81.79s WhisperX gap between indexes 1420 and 1421. The gap is retained as PASS1_AMBIGUOUS at the next timing anchor rather than inventing exact dub wording or per-word timestamps; those missing-timing lines are not safe source-caption material until resolved."
+    "Phase-9 discovered confirmed dialogue inside the ~81.79s WhisperX gap between indexes 1420 and 1421. The gap is retained as PASS1_AMBIGUOUS at the next timing anchor rather than inventing exact dub wording or per-word timestamps; those missing-timing lines are not safe source-caption material until resolved.",
+    "Phase-10 restored a first omitted 'You!' immediately after the spoken count by attaching it to the existing broad index-1512 timing span; no new per-word timestamp was invented.",
+    "Phase-10 subtitle-only wording differences such as 'smidgen', honorifics, 'excessively' and 'Conversely' were not used to overwrite dub-supported WhisperX wording.",
+    "Phase-10 restored the complete repeated Naoya boast 'The one to stand among them is me!' over indexes 1593-1598 without changing immutable source timing."
   ],
   "checkpoint": {
     "completedAt": "2026-10-07",
-    "phase": "PASS_1_CHUNK_9",
-    "reviewedRange": "1287-1453",
-    "cumulativeReviewedRange": "0-1453",
+    "phase": "PASS_1_CHUNK_10",
+    "reviewedRange": "1454-1616",
+    "cumulativeReviewedRange": "0-1616",
     "reviewedTimeRangeSeconds": [
-      870,
-      1236.568
+      1237.889,
+      1338.214
     ],
-    "nextWordIndex": 1454,
-    "note": "Pass 1 chunk 9 completed after explicit user continuation. Canonical docs and the required detailed Telegram ACTION_REQUIRED continuation must be checkpointed before further caption work.",
-    "blockerNotification": {
-      "controlIssue": 1181,
-      "idempotencyKey": "source94-pass1-phase9-transcript-gap-blocker-20261007-v1",
-      "eventId": 402,
-      "kind": "INFO",
-      "httpStatus": 202,
-      "returnedStatus": "PENDING"
-    },
-    "notification": {
-      "controlIssue": 1182,
-      "idempotencyKey": "source94-pass1-phase9-complete-20261007-v1",
-      "eventId": 403,
-      "kind": "ACTION_REQUIRED",
-      "httpStatus": 202,
-      "returnedStatus": "PENDING",
-      "message": "S03E04 caption Pass 1 phase 9 complete; continue from immutable word index 1454 after explicit user instruction."
-    }
+    "nextWordIndex": 1617,
+    "note": "Pass 1 chunk 10 completed after explicit user continuation. Canonical docs and the required detailed Telegram ACTION_REQUIRED continuation must be checkpointed before further caption work.",
+    "notification": null
   }
 }
