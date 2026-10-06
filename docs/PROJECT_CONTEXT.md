@@ -3187,3 +3187,29 @@ Source94 phase-7 continuation notification:
 
 Phase 7 is complete and intentionally paused. Do not resume source94 caption work until the user explicitly asks to continue.
 
+### Active next-Short source94 Pass 1 phase 8 — 2026-10-07
+
+Active production run: `docs/short-production-runs/2026-10-07-next-short-001.md`.
+Selected concept remains **Maki's massacre needs three verdicts, not one**, sourceContentId 94 / JJK S03E04.
+
+Stage 11 caption-validation progress:
+- immutable WHISPER_X / distil-large-v3 word count: 1877;
+- Pass 1 explicitly reviewed through index **1286**;
+- reviewed words: **1287 / 1877 (68.57%)**;
+- next index: **1287**;
+- cumulative confirmed correction decisions: 25;
+- cumulative unresolved Pass-1 ambiguities: 8.
+
+Phase-8 review used the persisted verification context, supporting English-dub/subtitle evidence and actual source94 analysis-proxy frames from control issue #1173.
+
+Important phase-8 decisions:
+- 1167 `Genichi` -> `Jinichi`;
+- 1238-1240 normalize to singular/canonical `The Kukuru Unit`;
+- 1241-1256 restore omitted `the Unit` in the unit-membership narration over the existing immutable timing span;
+- 1273 `hay` -> `Hei`;
+- 1161 remains PASS1_AMBIGUOUS because sources disagree on the exact cut-off challenge after `Come!`.
+
+Direct model-consumable audio remains unavailable and was not claimed.
+
+Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-8 Telegram continuation checkpoint, resume only from immutable word index **1287** after explicit user instruction.
+
