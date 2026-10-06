@@ -78,6 +78,17 @@ class GroqTranscriberTest(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "GROQ_API_KEY is required"):
                     groq_transcriber.transcribe_aligned(audio, "en")
 
+    def test_timeout_uses_long_form_minimum_even_with_stale_env(self):
+        with patch.dict(
+            os.environ,
+            {"GROQ_TRANSCRIPTION_TIMEOUT_SECONDS": "180"},
+            clear=False,
+        ):
+            self.assertEqual(
+                600,
+                groq_transcriber._timeout_seconds(),
+            )
+
     def test_payload_without_timed_words_is_not_accepted(self):
         with self.assertRaisesRegex(RuntimeError, "text without word timestamps"):
             groq_transcriber._parse_transcription_payload(
