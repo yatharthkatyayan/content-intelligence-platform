@@ -490,7 +490,7 @@ def _groq_equal_overlap_windows(
     return windows
 
 
-def _extract_groq_chunk_flac(
+def _extract_groq_chunk_wav(
     episode_path: Path,
     audio_stream_index: int,
     work_dir: Path,
@@ -498,7 +498,7 @@ def _extract_groq_chunk_flac(
     end_time_seconds: float,
     chunk_index: int,
 ) -> Path:
-    audio_path = work_dir / f"dub-audio-part-{chunk_index + 1}.flac"
+    audio_path = work_dir / f"dub-audio-part-{chunk_index + 1}.wav"
     run_command(
         [
             "ffmpeg",
@@ -519,11 +519,11 @@ def _extract_groq_chunk_flac(
             "-ar",
             "16000",
             "-c:a",
-            "flac",
+            "pcm_s16le",
             str(audio_path),
         ],
         (
-            "EXTRACT GROQ ENGLISH DUB FLAC "
+            "EXTRACT GROQ ENGLISH DUB WAV PCM "
             f"PART {chunk_index + 1}"
         ),
     )
@@ -549,7 +549,7 @@ def _prepare_groq_full_episode_audio(
     )
 
     if duration <= GROQ_FULL_EPISODE_SINGLE_REQUEST_MAX_SECONDS:
-        full_audio_path = work_dir / "dub-audio.flac"
+        full_audio_path = work_dir / "dub-audio.wav"
         run_command(
             [
                 "ffmpeg",
@@ -566,17 +566,17 @@ def _prepare_groq_full_episode_audio(
                 "-ar",
                 "16000",
                 "-c:a",
-                "flac",
+                "pcm_s16le",
                 str(full_audio_path),
             ],
-            "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC",
+            "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ WAV PCM",
         )
 
         if full_audio_path.stat().st_size <= FREE_TIER_SAFE_FILE_BYTES:
             return (
                 [(0.0, round(duration, 3))],
                 [full_audio_path],
-                "single_flac",
+                "single_wav_pcm",
             )
 
         full_audio_path.unlink(missing_ok=True)
@@ -596,7 +596,7 @@ def _prepare_groq_full_episode_audio(
             chunk_count,
         )
         chunk_paths = [
-            _extract_groq_chunk_flac(
+            _extract_groq_chunk_wav(
                 episode_path,
                 audio_stream_index,
                 work_dir,
@@ -614,7 +614,7 @@ def _prepare_groq_full_episode_audio(
             return (
                 windows,
                 chunk_paths,
-                f"{chunk_count}_chunk_flac",
+                f"{chunk_count}_chunk_wav_pcm",
             )
 
         for path in chunk_paths:
