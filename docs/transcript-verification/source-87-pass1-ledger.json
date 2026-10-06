@@ -12,8 +12,8 @@
     "rawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1"
   },
   "analysisProxyArtifactId": "anime-analysis-942952424ae41b06-7c80c32d4d.mp4",
-  "reviewedThroughWordIndex": 589,
-  "reviewedWordCount": 590,
+  "reviewedThroughWordIndex": 760,
+  "reviewedWordCount": 761,
   "reviewedWordIndexes": [
     0,
     1,
@@ -604,7 +604,178 @@
     586,
     587,
     588,
-    589
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667,
+    668,
+    669,
+    670,
+    671,
+    672,
+    673,
+    674,
+    675,
+    676,
+    677,
+    678,
+    679,
+    680,
+    681,
+    682,
+    683,
+    684,
+    685,
+    686,
+    687,
+    688,
+    689,
+    690,
+    691,
+    692,
+    693,
+    694,
+    695,
+    696,
+    697,
+    698,
+    699,
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    711,
+    712,
+    713,
+    714,
+    715,
+    716,
+    717,
+    718,
+    719,
+    720,
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738,
+    739,
+    740,
+    741,
+    742,
+    743,
+    744,
+    745,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760
   ],
   "evidence": {
     "verificationContextControlIssue": 983,
@@ -644,7 +815,8 @@
       "Episode 26 transcript/subtitle references for the 103-151s Toji/Kong scene were used only as supporting lexical/context evidence; they are not timing authority and differ from the English dub in several lines.",
       "Episode 26 subtitle/script references corroborate the race-order scene, canonical Megumi spelling, the opening-theme/title-card interval, and the later doctor/Shoko dialogue; used only as lexical/context support, never timing authority.",
       "Official Good Smile Shoko Ieiri product copy independently corroborates the canonical 'fwoo' / 'hyoi' rendering and 'You've got no sense for this' source-sub wording; used only as lexical support, not timing authority.",
-      "Multiple Episode 26 subtitle/script sources corroborate Riko spelling, 'You scum!', 'If you want/think...' scene structure, 'crazy bangs', 'riding on top of', Curse Manipulation, and 'brat'; English-dub ASR remains preferred when the dub wording clearly differs from subtitle wording."
+      "Multiple Episode 26 subtitle/script sources corroborate Riko spelling, 'You scum!', 'If you want/think...' scene structure, 'crazy bangs', 'riding on top of', Curse Manipulation, and 'brat'; English-dub ASR remains preferred when the dub wording clearly differs from subtitle wording.",
+      "Episode 26 subtitle/script references around 378-443s corroborate the scene order, 'Huh?! Listen up!', school/Jujutsu High context, and Riko Amanai spelling; they are supporting lexical/context evidence only and differ from the English dub in several lines."
     ]
   },
   "decisions": [
@@ -1100,6 +1272,106 @@
       "startWordIndex": 558,
       "endWordIndex": 589,
       "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 590,
+      "endWordIndex": 590,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 591,
+      "endWordIndex": 591,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "'cause"
+      ],
+      "alternateCandidateWords": [
+        "because"
+      ],
+      "reason": "WhisperX reads 'because' while Groq reads 'cause' in 'That's ... you really aren't very sophisticated.' Exact contraction cannot be certified without direct audio."
+    },
+    {
+      "startWordIndex": 592,
+      "endWordIndex": 597,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 598,
+      "endWordIndex": 600,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "Listen",
+        "up."
+      ],
+      "reason": "WhisperX has 'Listen up. up.' while Groq also duplicates the phrase timing. Multiple episode subtitle/script references support a single 'Listen up!'. Keep unresolved rather than silently suppressing the extra token without direct audio."
+    },
+    {
+      "startWordIndex": 601,
+      "endWordIndex": 697,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 698,
+      "endWordIndex": 698,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "Uh..."
+      ],
+      "alternateCandidateWords": [
+        "Oh!"
+      ],
+      "reason": "Short realization/interjection between 'I am very popular at school!' and 'School!'. WhisperX and Groq disagree on the exact vocalization; subtitle/script references generally omit it."
+    },
+    {
+      "startWordIndex": 699,
+      "endWordIndex": 714,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 715,
+      "endWordIndex": 715,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "Ah-dah-dah!"
+      ],
+      "alternateCandidateWords": [
+        "Ah-tah-tah!"
+      ],
+      "reason": "WhisperX 'Hat-a-da!' and Groq 'Ah-tah-tah!' both represent the same rapid interruption vocalization. Supporting transcript sources render it differently or paraphrase it as 'Be quiet!'; exact English-dub syllables remain unresolved."
+    },
+    {
+      "startWordIndex": 716,
+      "endWordIndex": 723,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 724,
+      "endWordIndex": 725,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "I'm"
+      ],
+      "reason": "WhisperX contains overlapping duplicate 'I'm I'm' with the second token at zero confidence; Groq has a single 'I'm sure it's a lot safer...'. Do not suppress the duplicate until Pass 2/direct-audio evidence."
+    },
+    {
+      "startWordIndex": 726,
+      "endWordIndex": 757,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 758,
+      "endWordIndex": 758,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "verifiedWords": [
+        "Riko"
+      ],
+      "confidence": 0.99,
+      "reason": "Canonical character name is Riko Amanai. Groq and multiple independent Episode 26 references corroborate the spelling; WhisperX uppercase 'RICO' is a lexical/casing error."
+    },
+    {
+      "startWordIndex": 759,
+      "endWordIndex": 760,
+      "status": "PASS1_VERIFIED_UNCHANGED"
     }
   ],
   "invariants": [
@@ -1110,8 +1382,8 @@
   ],
   "checkpoint": {
     "completedAt": "2026-10-06",
-    "phase": "PASS_1_CHUNK_4",
-    "nextWordIndex": 590,
-    "note": "Pass 1 chunk 4 reviewed immutable indexes 421-589 individually through a natural dialogue boundary. Continue from word index 590. Revisit all ambiguous spans during Pass 2 before final READY submission."
+    "phase": "PASS_1_CHUNK_5",
+    "nextWordIndex": 761,
+    "note": "Pass 1 chunk 5 reviewed immutable indexes 590-760 individually through a natural dialogue boundary. Continue from word index 761. Revisit all ambiguous spans during Pass 2 before final READY submission."
   }
 }
