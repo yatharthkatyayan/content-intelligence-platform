@@ -852,3 +852,10 @@ Mandatory full-episode caption verification now has Pass 1 coverage through inde
 
 Source94 remains at CAPTION_VALIDATION. Do not advance this Short to Episode Intelligence, exact source planning, script lock or rendering until both full word-by-word passes complete and transcript verification becomes READY.
 
+Source94 phase-7 Telegram continuation:
+- control issue #1171;
+- notification eventId 398;
+- accepted HTTP 202;
+- returned status PENDING;
+- requested next action: resume Pass 1 from immutable index 1129 only after explicit user continuation.
+
