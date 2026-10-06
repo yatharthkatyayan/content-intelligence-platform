@@ -2265,3 +2265,56 @@ Source 87 remains `WAITING_FOR_CAPTION_VALIDATION`. The next production-quality
 work should use the immutable WhisperX word/timing sequence plus all available
 supporting lexical/context evidence and begin ChatGPT-owned phased word-by-word
 caption validation.
+
+
+### Source 87 caption validation Pass 1 — chunk 1 checkpoint — 2026-10-06
+
+ChatGPT-owned full-episode caption verification has started from the immutable
+`WHISPER_X / distil-large-v3` baseline.
+
+Pass-1 chunk 1 is durably reviewed through word index 140 inclusive:
+- reviewed indexes: 0-140;
+- reviewed word count: 141;
+- authoritative total word count: 2540;
+- next word index: 141;
+- durable ledger:
+  `docs/transcript-verification/source-87-pass1-ledger.json`.
+
+The ledger is intentionally not a production verification artifact. It records
+ChatGPT's explicit per-word Pass-1 judgement while allowing unresolved spans to
+remain ambiguous until stronger evidence or Pass 2.
+
+Strong correction found in this chunk:
+- WhisperX word index 83, `bears`, is a lexical name error;
+- Pass-1 correction: `Bayer's`;
+- evidence includes Groq's independent reading, nearby WhisperX recognition of
+  `Bayer`, and independent episode subtitle/script references identifying the
+  character as Bayer.
+
+Pass-1 ambiguous spans retained rather than guessed:
+- indexes 0-16: opening apology sequence has conflicting duplication/omission
+  evidence;
+- indexes 17-22: baseline appears to omit the start of the "pull out of the
+  job" line, but the article differs between supporting sources;
+- indexes 23-28: supporting subtitle/script evidence includes a trailing "too"
+  that WhisperX/Groq do not consistently confirm;
+- indexes 46-47: two short interjections are not consistently corroborated.
+
+Indexes 29-45, 48-82 and 84-140 were individually reviewed and recorded as
+Pass-1 unchanged.
+
+Evidence-path finding:
+- the source-87 local MKV contains video + English Dub audio only; there is no
+  subtitle track;
+- `review.audio-transcript-full` failed once with HTTP 500 and was not blindly
+  retried;
+- the first bounded `review.audio-transcript` proxy window also failed with
+  HTTP 500;
+- a second already-started bounded window was allowed to reach its terminal
+  state, while the third queued window was cancelled to avoid repeated failing
+  work;
+- this is an audio-verification-path defect to investigate separately, not
+  evidence that any candidate wording is correct.
+
+Do not submit READY until Pass 1 and Pass 2 both explicitly cover all 2540
+immutable WhisperX word indexes. Continue Pass 1 from word index 141.
