@@ -747,6 +747,10 @@ not claimed.
 Durable source ledger:
 - `docs/transcript-verification/source-94-pass1-ledger.json`.
 
-The run must stop at this caption phase boundary after sending the required
-Telegram ACTION_REQUIRED continuation event.
+The run stops at this caption phase boundary. The required Telegram
+`ACTION_REQUIRED` continuation event was accepted through control issue #1143:
+eventId **390**, HTTP **202**, returned status **PENDING**. Do not claim provider
+delivery until the notification outbox/provider reports `DELIVERED`. Resume
+Pass 1 only after explicit user continuation, starting at immutable word index
+**301**.
 
