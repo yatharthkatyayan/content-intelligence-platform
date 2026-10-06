@@ -838,3 +838,17 @@ Source94 phase-6 Telegram continuation:
 - returned status PENDING;
 - requested next action: resume Pass 1 from immutable index 965 only after explicit user continuation.
 
+### Source94 caption verification Pass 1 phase 7 — 2026-10-07
+
+The active Short remains **Maki's massacre needs three verdicts, not one** using JJK S03E04 / sourceContentId 94.
+
+Mandatory full-episode caption verification now has Pass 1 coverage through index **1128**:
+- 1129 / 1877 words explicitly reviewed (60.15%);
+- next index: **1129**;
+- cumulative confirmed Pass-1 correction decisions: 21;
+- cumulative unresolved Pass-1 ambiguities: 7;
+- new phase-7 fixes: duplicate `pact.` removal, `Jiu-Jutsu` -> `Jujutsu`, and restoration of the omitted `Big sister? / Mai! / Wake up!` grief sequence plus `exorcised` correction;
+- no new ambiguity was guessed or silently resolved.
+
+Source94 remains at CAPTION_VALIDATION. Do not advance this Short to Episode Intelligence, exact source planning, script lock or rendering until both full word-by-word passes complete and transcript verification becomes READY.
+
