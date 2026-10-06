@@ -796,3 +796,17 @@ Source94 phase-4 Telegram continuation:
 - canonical processing used control issue #1148; #1153 later received the cached result for the same idempotency key;
 - requested next action: resume Pass 1 from immutable index 639 only after explicit user continuation.
 
+### Source94 caption verification Pass 1 phase 5 — 2026-10-07
+
+The active Short remains **Maki's massacre needs three verdicts, not one** using JJK S03E04 / sourceContentId 94.
+
+Mandatory full-episode caption verification now has Pass 1 coverage through index **801**:
+- 802 / 1877 words explicitly reviewed (42.73%);
+- next index: **802**;
+- cumulative confirmed Pass-1 correction decisions: 15;
+- cumulative unresolved Pass-1 ambiguities: 5;
+- new phase-5 corrections: `jiu-jutsu` -> `jujutsu`, plus restoration of omitted `one` in `except one`;
+- overlapping sword-break wording at indexes 663-665 remains unresolved rather than guessed.
+
+Source94 remains at CAPTION_VALIDATION. Do not advance this Short to Episode Intelligence, exact source planning, script lock or rendering until both full word-by-word passes complete and transcript verification becomes READY.
+
