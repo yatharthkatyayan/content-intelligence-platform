@@ -3009,3 +3009,27 @@ Source94 phase-4 continuation notification:
 
 Phase 4 is complete and intentionally paused. Do not resume source94 caption work until the user explicitly asks to continue.
 
+### Active next-Short source94 Pass 1 phase 5 — 2026-10-07
+
+Active production run: `docs/short-production-runs/2026-10-07-next-short-001.md`.
+Selected concept remains **Maki's massacre needs three verdicts, not one**, sourceContentId 94 / JJK S03E04.
+
+Stage 11 caption-validation progress:
+- immutable WHISPER_X / distil-large-v3 word count: 1877;
+- Pass 1 explicitly reviewed through index **801**;
+- reviewed words: **802 / 1877 (42.73%)**;
+- next index: **802**;
+- cumulative confirmed correction decisions: 15;
+- cumulative unresolved Pass-1 ambiguities: 5.
+
+Phase-5 review used the persisted verification context, supporting English-dub/subtitle context evidence and actual source94 analysis-proxy frames from control issue #1154.
+
+Important phase-5 decisions:
+- index 760 `jiu-jutsu` -> `jujutsu`;
+- indexes 771-772 restore omitted `one` in `except one`;
+- indexes 663-665 sword-break overlap remains ambiguous because supporting transcripts conflict on the exact overlapped wording and visuals cannot establish lexical content.
+
+Direct model-consumable audio remains unavailable and was not claimed.
+
+Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-5 Telegram continuation checkpoint, resume only from immutable word index **802** after explicit user instruction.
+
