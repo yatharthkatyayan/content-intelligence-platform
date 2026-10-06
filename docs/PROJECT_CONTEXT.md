@@ -2946,3 +2946,23 @@ Do not continue source94 caption validation until the user explicitly asks to
 continue. When they do, resume Pass 1 from immutable word index 141 rather than
 restarting or rediscovering the run.
 
+### Active next-Short source94 Pass 1 phase 3 — 2026-10-07
+
+Active production run: `docs/short-production-runs/2026-10-07-next-short-001.md`.
+Selected concept remains **Maki's massacre needs three verdicts, not one**, sourced from JJK S03E04 / sourceContentId 94.
+
+Stage 11 caption-validation progress after the user's latest continuation:
+- immutable WhisperX word count: 1877;
+- Pass 1 explicitly reviewed through index **477**;
+- reviewed words: **478 / 1877 (25.47%)**;
+- next index: **478**;
+- phase-3 corrections: index 334 `my...` -> `Mai.`; index 388 `Megami` -> `Megumi`;
+- index 320 standalone `It` remains PASS1_AMBIGUOUS because supporting evidence conflicts and direct model listening is unavailable;
+- cumulative Pass-1 ambiguity count: 2;
+- cumulative confirmed correction count: 7.
+
+Fresh persisted context came from control issue #1145. Actual proxy frames were consumed through #1146/#1147. Direct model-consumable audio remains unavailable and was not claimed.
+
+Durable source ledger: `docs/transcript-verification/source-94-pass1-ledger.json`.
+The next work after the required Telegram phase notification and explicit user continuation is source94 Pass 1 from immutable word index **478**.
+
