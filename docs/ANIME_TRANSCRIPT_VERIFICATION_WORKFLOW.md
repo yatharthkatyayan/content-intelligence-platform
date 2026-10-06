@@ -85,12 +85,13 @@ In Groq mode those small WAV windows are uploaded to Groq Free, word timestamps
 are converted to absolute episode timestamps, and Java persists the result
 exactly where it persists local WhisperX output today.
 
-Authority is now provider-neutral: the immutable word indexes/order/timestamps
-from the **persisted aligned preprocessing transcript** are authoritative for an
-episode. The engine/model fields record whether that baseline came from
-`GROQ_WHISPER/whisper-large-v3` or `WHISPER_X/<model>`. Caption verification
-changes wording through the existing overlay; it does not shift baseline timing
-anchors.
+Authority is split by evidence type:
+- the persisted **WHISPER_X** aligned transcript is timing-authoritative for word
+  indexes/order/timestamps;
+- persisted Groq rows are lexical/benchmark evidence only until a separate
+  alignment layer is validated;
+- caption verification changes wording through the existing overlay and does not
+  shift timing anchors.
 
 Live acceptance gate before Groq replaces local preprocessing by default:
 1. configure a Groq Free API key locally and provider `groq`;
@@ -527,28 +528,27 @@ ASR quality failure or fall back to local WhisperX solely because of it.
 
 
 
-### Groq primary-provider acceptance — 2026-10-06
+### Groq timing-authority rejection — 2026-10-06
 
-Groq Free `whisper-large-v3` has passed the first real whole-episode acceptance
-benchmark and is now the preferred primary ASR provider for new dubbed-anime
-audio preprocessing when configured.
+The earlier primary-provider acceptance is superseded.
 
-Source 87 validation:
-- ~23m55s episode processed in ~306.339s;
-- one full-episode lossless FLAC request;
-- 2,603 persisted aligned words;
-- full episode coverage;
-- timing agreement versus the persisted local distil-large-v3 baseline was
-  strong: ~67ms median start delta and ~340ms p95 for same-word nearby matches;
-- lexical quality improved materially on JJK names and terminology.
+The fresh single-request benchmark proved Groq is fast and often lexically
+better, but it is not safe as the timing baseline:
+- p99 sequence-aligned timing error was ~10.988s with observed errors >57s;
+- confirmed dialogue at ~285-294s ("Should we get her to a doctor? ... reverse-
+  cursed energy ... Shoko") was omitted from the long-form Groq transcript;
+- an independent 240-300s Groq window diagnostic also failed to recover that
+  dialogue and returned sparse/noisy words;
+- forced 3-chunk whole-episode attempts failed before producing a validated
+  replacement transcript.
 
-This acceptance does not remove lexical verification. Groq still produced
-mistakes in names/phrases and non-dialogue/music sections. Preserve the existing
-two-pass whole-episode correction process and use contextual/CC/subtitle/canonical
-terminology evidence before READY.
-
-Operational rule:
-- prefer Groq Free for new/unprocessed episodes;
-- local WhisperX is fallback only;
-- if Groq quota/network is unavailable, defer or use local fallback explicitly;
-- never auto-switch to a paid STT provider.
+Therefore:
+- `WHISPER_X` remains timing-authoritative;
+- Groq is a free lexical second opinion / future lexical front-end;
+- production verification must not select Groq timing merely because its row is
+  newer;
+- Groq-only episodes must fail closed for timing-authoritative verification;
+- the next experiment should pair Groq lexical output with lightweight forced
+  alignment and benchmark that alignment path against the preserved WhisperX
+  timings;
+- no paid transcription service is authorized.
