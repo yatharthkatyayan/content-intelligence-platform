@@ -658,3 +658,32 @@ complete passes. Groq, subtitles/CC, canonical terminology, surrounding story
 context, proxy frames/audio when directly consumable, and other reliable
 evidence may inform the decision, but none may silently replace the required
 ChatGPT word-by-word judgement.
+
+
+### Phased review ledger for source 87 — Pass 1 started 2026-10-06
+
+Because full verification submission requires complete two-pass coverage, long
+episodes are reviewed in durable contiguous chunks before the final submission.
+
+For source 87:
+- Pass 1 chunk 1 covers immutable word indexes 0-140;
+- every index in the chunk was explicitly considered by ChatGPT;
+- compact contiguous ranges in the ledger are storage compression only and do
+  not mean confidence filtering or skipped words;
+- unresolved spans remain `PASS1_AMBIGUOUS`;
+- confirmed lexical corrections are recorded separately from unchanged ranges;
+- the next Pass-1 chunk begins at word index 141.
+
+Durable ledger:
+`docs/transcript-verification/source-87-pass1-ledger.json`.
+
+Do not convert the ledger directly into a production READY submission. After
+Pass 1 reaches the final word, perform a second complete beginning-to-end review
+and resolve/reconfirm every range before constructing the final
+`episode.transcript-verification.submit` payload.
+
+The proxy verification-ASR helper currently has a runtime defect on source 87:
+both the full helper and the first bounded helper returned HTTP 500. Do not
+blindly retry identical requests. Continue using the immutable WhisperX
+baseline, Groq as lexical supporting evidence, canonical names/context and other
+reliable evidence while unresolved words remain explicitly ambiguous.
