@@ -804,14 +804,15 @@ third-party Cloudflare/R2 app.
 
 MCP remains a future autonomy layer for removing the manual download/upload step.
 
-### Groq full-episode lossless chunking and MCP runtime profile — 2026-10-06
+### Groq full-episode PCM-WAV chunking and MCP runtime profile — 2026-10-06
 
-Dubbed-anime Groq preprocessing now has a quality-first full-episode strategy:
+Dubbed-anime Groq diagnostic preprocessing now has a quality-first full-episode
+strategy using the same audio extraction format as local WhisperX:
 
-- single 16 kHz mono FLAC request when the prepared file is safely below the
-  Groq Free upload ceiling;
-- otherwise 2 equal-duration FLAC chunks with 6-second overlap;
-- otherwise 3 FLAC chunks with 6-second overlap;
+- single 16 kHz mono `pcm_s16le` WAV request when the prepared file is safely
+  below the Groq Free upload ceiling;
+- otherwise 2 equal-duration PCM-WAV chunks with 6-second overlap;
+- otherwise 3 PCM-WAV chunks with 6-second overlap;
 - maximum concurrent Groq requests for those chunks: 3;
 - overlap words are deterministically owned by the midpoint of the shared
   6-second region before absolute timestamp reindexing;
