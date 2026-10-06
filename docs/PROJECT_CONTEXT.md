@@ -2414,3 +2414,43 @@ Notification rule reconfirmed by the user:
   start.
 
 Pass 1 remains IN_PROGRESS. Continue from word index 421.
+
+
+### Source 87 caption validation Pass 1 — chunk 4 checkpoint — 2026-10-06
+
+Pass 1 has advanced through immutable WhisperX word index 589 inclusive.
+
+Durable progress:
+- reviewed indexes: 0-589;
+- reviewed words: 590 / 2540 (~23.23%);
+- next Pass-1 word index: 590;
+- ledger: `docs/transcript-verification/source-87-pass1-ledger.json`;
+- ledger commit for this chunk: `8d3df3e4227fb23eae9cef2dd681fcb1a59be58e`.
+
+Chunk-4 review covered indexes 421-589 word by word through a natural dialogue
+boundary.
+
+Confirmed lexical corrections in this chunk:
+- 425-428: normalize Shoko's phonetic explanation to canonical
+  `fwoo` / `hyoi` spelling;
+- 444-445: `You're scum!` -> `You scum!`;
+- 446: `When` -> `If` in the English-dub threat line;
+- 466: `Rico` -> `Riko`;
+- 491-497: `crazy things` -> `crazy bangs`;
+- 522: `writing` -> `riding`;
+- 533: possessive nickname `Bang's` -> `Bangs'`;
+- 557: `Brad` -> `brat`.
+
+Index 498 remains Pass-1 AMBIGUOUS because WhisperX contains a short `Ah!`
+vocalization that Groq/supporting transcript sources omit. Do not guess whether
+it belongs in production captions until Pass 2/direct-audio evidence.
+
+All other indexes in 421-589 were explicitly reviewed and retained unchanged.
+
+Completion-notification rule tightened by the user:
+- after every bounded caption-validation phase/chunk, send the completion
+  `ACTION_REQUIRED` event through the platform's Telegram notification path;
+- the user should not need to monitor the chat to know a chunk is complete;
+- include the exact next word index in the Telegram message.
+
+Pass 1 remains IN_PROGRESS. Continue from word index 590.
