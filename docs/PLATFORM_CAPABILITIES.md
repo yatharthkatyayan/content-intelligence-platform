@@ -110,19 +110,18 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
 - `control-agent.listener-stop`
 - `control-agent.update`
 - `control-agent.update-status`
-- `mcp.tunnel.status`
-  - read-only local tunnel-client health/readiness check;
-  - queries only the tunnel sidecar's private `/healthz` and `/readyz`
-    endpoints;
-  - returns READY, HEALTHY_NOT_READY or UNAVAILABLE;
-  - deployed runtime `766a41d85adc...` includes the false-READY fix: missing
-    or unreachable health endpoints are UNAVAILABLE, not success;
-  - live validation #1133 confirms the currently absent/inactive sidecar reports
-    UNAVAILABLE;
-  - tunnel readiness means MCP transport connectivity only. It must never be
-    treated as evidence that ChatGPT can consume MCP AudioContent as audible
-    model input;
-  - does not expose the tunnel API key or tunnel ID.
+- `mcp.tunnel.status` — **legacy / non-production**
+  - retained only because the historical optional tunnel implementation has not
+    been deleted wholesale;
+  - do not use it as part of normal Short production;
+  - the user retired Secure MCP Tunnel from the active production path on
+    2026-10-07 because the tunnel could transport MCP calls but did not make MCP
+    AudioContent listenable by the ChatGPT model;
+  - the temporary 2026-10-07 false-READY observability fix was reverted by user
+    decision, so this legacy diagnostic must not be relied on while the tunnel
+    sidecar is inactive;
+  - tunnel code may be revisited only if ChatGPT/OpenAI later exposes
+    model-consumable MCP audio and a real end-to-end listening test succeeds.
 
 ### Notifications
 
