@@ -1736,3 +1736,58 @@ Phase 1 was re-verified after the connection interruption:
 Phase 2 is intentionally paused at this boundary. It owns only the fresh Groq
 benchmark and transcript-quality validation. Do not repeat Phase-1 cleanup or
 implementation work when Phase 2 resumes.
+
+
+### Groq Phase 2A single-request benchmark verdict — 2026-10-06
+
+Phase 2A is complete.
+
+Fresh source 87 / JJK S02E02 Groq-v2 benchmark:
+- episode duration: 1435.039 seconds (~23m55s);
+- fresh preprocessing elapsed time: 306.339 seconds (~5m06s);
+- speed: ~4.69x faster than real time;
+- engine/model: GROQ_WHISPER / whisper-large-v3;
+- full coverage persisted from 0.0 to 1435.039 seconds;
+- single full-episode request;
+- 2,603 persisted words;
+- result issue: #892;
+- config fingerprint:
+  dc43eaf6232e17cc39b11333d1aaa2a96ef0f428badcffdacccff3c56595dec2.
+
+Comparison against the preserved local WhisperX/distil-large-v3 baseline
+(issue #626, 2,540 words):
+- normalized token-sequence similarity: 84.33%;
+- 2,240 exact tokens matched within +/-1.5 seconds;
+- 88.19% of old local words and 86.05% of Groq words had such an anchored match;
+- median midpoint timing delta on matched words: 0.046s;
+- p95 midpoint timing delta: 0.329s;
+- median start delta: 0.068s;
+- p95 start delta: 0.463s.
+
+Groq materially improves many lexical errors and canonical names:
+- local "Megami" -> Groq "Megumi";
+- local missed Riko as a canonical token while Groq detects Riko repeatedly;
+- local "bears on this job" -> Groq "Bayer's on this job";
+- local "going to be able at that time" -> Groq
+  "going to be able to do it that time";
+- several school-scene phrases and long-lashes wording are materially cleaner.
+
+However, **single-request full-episode Groq fails the quality-first acceptance
+gate**. Around ~240-300s it omits legitimate dialogue confirmed by available
+episode script/CC, including the doctor / reverse cursed energy / Shoko exchange,
+and instead emits unrelated/noisy text around the music transition. This is a
+real omission, not merely disagreement with the local ASR.
+
+Decision:
+- do NOT make one-request whole-episode Groq the final production default;
+- preserve the successful benchmark and persisted row;
+- Phase 2B should force 3 lossless FLAC chunks with 6-second overlap even when a
+  whole-episode FLAC fits;
+- transcribe the 3 chunks concurrently (cap 3), merge by deterministic overlap
+  ownership, persist through the same transcript contract, and compare the
+  resulting transcript against both the local baseline and Groq single-request
+  output;
+- only promote Groq to normal AUDIO_PREPROCESSING after the 3-chunk quality test
+  proves the missing-dialogue problem is materially improved.
+
+Phase 2B should not repeat Docker/MCP cleanup or the single-request benchmark.
