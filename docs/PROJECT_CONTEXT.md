@@ -2318,3 +2318,19 @@ Evidence-path finding:
 
 Do not submit READY until Pass 1 and Pass 2 both explicitly cover all 2540
 immutable WhisperX word indexes. Continue Pass 1 from word index 141.
+
+
+### Source 87 Pass 1 status confirmation — 2026-10-06
+
+Pass 1 is **not complete**.
+
+Current durable progress:
+- reviewed through immutable WhisperX word index 140 inclusive;
+- reviewed words: 141 / 2540 (~5.55%);
+- next Pass-1 word index: 141;
+- Pass-1 ledger status: IN_PROGRESS;
+- durable ledger: `docs/transcript-verification/source-87-pass1-ledger.json`.
+
+The first review chunk is complete, but the first full beginning-to-end pass is
+not. Do not describe Pass 1 as finished until every immutable word index
+0-2539 has been explicitly reviewed by ChatGPT.
