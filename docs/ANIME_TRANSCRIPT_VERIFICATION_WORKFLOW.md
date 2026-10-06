@@ -602,3 +602,22 @@ Caption verification remains ChatGPT-owned and mandatory word-by-word:
 - Groq output is supporting lexical evidence, not a substitute for ChatGPT
   review;
 - unresolved wording is AMBIGUOUS rather than guessed.
+
+
+### User-confirmed ChatGPT word-by-word validation invariant — 2026-10-06
+
+The user explicitly reconfirmed that caption validation must be performed by
+ChatGPT **word by word**.
+
+This is a hard production gate:
+- inspect every immutable WhisperX baseline word index;
+- do not replace explicit review with confidence filtering, bulk ASR acceptance,
+  subtitles, or provider consensus;
+- use Groq, episode context, names/terminology, subtitles and audio evidence only
+  as supporting evidence for the lexical decision;
+- preserve every authoritative WhisperX timestamp/index;
+- corrections are lexical overlays only;
+- unresolved words are marked AMBIGUOUS instead of guessed;
+- complete a second full beginning-to-end pass before READY;
+- only after both passes cover every baseline word may the episode verification
+  be submitted as READY.
