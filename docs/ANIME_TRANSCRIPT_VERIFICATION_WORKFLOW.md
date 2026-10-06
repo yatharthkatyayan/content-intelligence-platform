@@ -710,3 +710,22 @@ failure as lexical evidence and do not blindly repeat the same requests.
 
 Continue Pass 1 from word index 281. All ambiguous spans must be revisited during
 Pass 2 or after the direct-audio evidence path is repaired.
+
+
+### Per-phase completion notification rule — 2026-10-06
+
+For long ChatGPT-owned caption verification, each bounded review chunk is a
+durable phase boundary.
+
+After every completed chunk:
+1. persist the reviewed indexes/decisions in the source-specific ledger;
+2. update the canonical project context/workflow docs;
+3. send one `ACTION_REQUIRED` notification containing the reviewed-through
+   word index and the exact next word index;
+4. then stop and wait for the user to request continuation.
+
+This avoids requiring the user to monitor the chat while preserving explicit
+phase-by-phase control.
+
+Source 87 Pass 1 chunk 3 covers indexes 281-420. The cumulative reviewed range is
+0-420, and the next word index is 421.
