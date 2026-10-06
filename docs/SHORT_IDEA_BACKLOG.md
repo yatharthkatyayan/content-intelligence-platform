@@ -1002,3 +1002,193 @@ Do not select yet: the mandatory breadth pass must still generate/store the
 same-episode, cross-episode/season, cross-anime and experimental candidates
 before Stage 8 scoring.
 
+## Mandatory breadth pass — next Short run 2026-10-07
+
+Run:
+- `docs/short-production-runs/2026-10-07-next-short-001.md`.
+
+This pass was performed after fresh analytics, live local-source inspection and
+multi-platform public research. Every candidate generated in this pass is
+preserved here, including variants that may not be selected.
+
+### Maki's massacre needs three verdicts, not one
+
+- Status: CANDIDATE / SAME_EPISODE / EXPERIMENTAL_TRIAL
+- Source: JJK S03E04 / sourceContentId 94.
+- Core thesis: asking whether Maki was simply "right" or "wrong" flattens three
+  different moral situations. Put separate counts on trial: the father who
+  attempts to kill Maki and Mai; armed Zenin units who engage Maki; and the
+  harder revenge/off-site/family edge cases.
+- Hook: strongest massacre/awakening receipt immediately, then:
+  "Maki's massacre doesn't have one verdict. It has at least three."
+- Structure:
+  1. Count 1 — direct attempted murder/self-defense;
+  2. Count 2 — combatants who actively attack her;
+  3. Count 3 — the point where future threat/revenge becomes morally disputed;
+  4. ask viewers which count crosses the line.
+- Why it may work:
+  - turns the ~3.9k-vote morality argument into a visual case rather than a
+    generic "was she justified?" hot take;
+  - gives the Short progression and reversal;
+  - naturally creates comments because viewers can agree on one count while
+    disagreeing on another;
+  - S03E04 is unusually visual and supports immediate receipts.
+- Factual risk:
+  - must not assert unverified off-screen civilian/child/noncombatant killings;
+  - exact targets and what the anime establishes must be verified directly from
+    the episode and READY transcript.
+- Source need:
+  - source94 full-episode caption verification is not READY.
+- Engagement hypothesis:
+  - stronger than binary morality framing because it gives viewers a specific
+    verdict framework to argue over.
+- Decision status: ADVANCE_TO_SCORING.
+
+### Was Maki defending herself, or did revenge take over?
+
+- Status: CANDIDATE / SAME_EPISODE
+- Source: JJK S03E04 / sourceContentId 94.
+- Core thesis: begin from the undeniable attempted murder and then ask where
+  legitimate self-defense stops and revenge starts.
+- Hook: "The Zenin clan tried to kill Maki first. That does not automatically
+  make every kill after that self-defense."
+- Why it may work:
+  - simplest version of the strongest public morality dispute;
+  - minimal setup;
+  - strong current visual/source interest.
+- Risk:
+  - can feel too binary compared with the three-verdict version;
+  - could invite factual overclaiming about who was attacked/off-site.
+- Source need: source94 caption verification.
+- Decision status: ADVANCE_TO_SCORING, but currently weaker than the
+  three-verdict refinement.
+
+### Shibuya liability court: Sukuna did it, Megumi started the chain, Yuji took the guilt
+
+- Status: CANDIDATE / CROSS_SEASON / EXPERIMENTAL_MULTI_DEFENDANT_TRIAL
+- Sources:
+  - JJK S02E17 / sourceContentId 93;
+  - Yuji Shibuya aftermath as needed;
+  - JJK S03E09 / sourceContentId 95.
+- Core thesis: separate direct responsibility, causal contribution and personal
+  guilt instead of collapsing all three.
+- Hook: crater/destruction receipt + "Yuji pleaded guilty for this. But the
+  actual chain has three different kinds of responsibility."
+- Structure:
+  1. Sukuna — direct actor;
+  2. Megumi — Mahoraga summon as causal trigger/condition, without declaring
+     him morally responsible for Sukuna's choices;
+  3. Yuji — no direct agency during the massacre, yet carries/confesses to the
+     guilt;
+  4. ask viewers how they would split responsibility.
+- Why it may work:
+  - strongest raw current controversy signal in research: ~9.3k-vote Megumi
+    guilt thread;
+  - inherently comment-generating;
+  - cross-season receipts make it feel larger than one episode recap.
+- Risks:
+  - higher context burden in the exact area where current Shorts lose viewers;
+  - easy to become misleading if "causal" is phrased as "guilty";
+  - source95 currently lacks the authoritative WHISPER_X full-episode
+    transcript.
+- Decision status: ADVANCE_TO_SCORING.
+
+### Yuji was legally innocent, but he convicted himself
+
+- Status: CANDIDATE / SAME_EPISODE / PSYCHOLOGICAL_LEGAL
+- Source: JJK S03E09 / sourceContentId 95.
+- Core thesis: the courtroom can produce the evidence that Sukuna was
+  responsible, but it cannot protect Yuji from his own irrational guilt.
+- Hook: Yuji's immediate confession + "The evidence says Sukuna did it. Yuji
+  still pleads guilty."
+- Why it may work:
+  - very clear contradiction;
+  - strong current emotional reaction and YouTube reaction demand;
+  - Higuruma's shocked face/evidence reveal creates a clean payoff.
+- Risk:
+  - less visually explosive than Maki/Shibuya;
+  - source95 authoritative transcript is not ready.
+- Decision status: ADVANCE_TO_SCORING.
+
+### The Zenin clan got the Toji warning and repeated the same mistake with Maki
+
+- Status: CANDIDATE / CROSS_SEASON
+- Sources:
+  - Hidden Inventory/Toji source;
+  - JJK S03E04/source94.
+- Core thesis: the clan already had proof of what zero-cursed-energy Heavenly
+  Restriction could become, then repeated the same contempt with Maki.
+- Hook: Toji -> awakened Maki hard cut:
+  "The Zenin clan got the same warning twice and learned nothing."
+- Why it may work:
+  - strong cross-season payoff;
+  - active Maki-vs-Toji discussion;
+  - easy visual contrast.
+- Risk:
+  - could slide into generic powerscaling or "Maki is Toji 2.0";
+  - less morally debatable than the Maki trial.
+- Decision status: ADVANCE_TO_SCORING.
+
+### Maki vs Itachi: "clan killer" is doing way too much work here
+
+- Status: CANDIDATE / CROSS_ANIME / SOURCE_BLOCKED_EXPERIMENT
+- Sources:
+  - JJK S03E04/source94;
+  - specific Naruto/Itachi massacre source not currently confirmed locally.
+- Core thesis: fandom uses the same "killed their clan" label for two cases with
+  radically different coercion, targets and moral circumstances.
+- Format: two-column case file, explicitly comparing facts rather than
+  powerscaling.
+- Why it may work:
+  - cross-anime argument already appears in 2026 morality/podcast discussion;
+  - invites fans of two large franchises.
+- Risks:
+  - extremely high factual burden;
+  - Naruto source is not currently part of the confirmed local library;
+  - weaker current evidence than JJK-native Maki debate.
+- Decision status: DEFER / PRESERVE. Do not acquire Naruto solely for this unless
+  later scoring/research materially changes.
+
+### Maki's hardest kill to defend may not be the one viewers remember
+
+- Status: CANDIDATE / SAME_EPISODE / EXPERIMENTAL_SINGLE_RECEIPT
+- Source: JJK S03E04/source94.
+- Core thesis: instead of debating the entire massacre, isolate the scene/target
+  that most complicates the self-defense narrative and build the Short around
+  that one receipt.
+- Candidate focus: Maki's mother or another directly verifiable edge-case target,
+  **only if actual episode/source evidence supports the framing**.
+- Hook: "If you think every Zenin kill was self-defense, this is the scene you
+  have to explain."
+- Why it may work:
+  - extremely fast argument;
+  - one concrete receipt is easier to follow than clan-wide lore;
+  - high comment pressure.
+- Risk:
+  - the candidate must be rejected if direct source verification cannot support
+    the exact moral claim;
+  - cannot rely on manga/fandom claims that the anime does not establish.
+- Decision status: ADVANCE_TO_SOURCE_VERIFICATION ONLY IF SELECTED; lower
+  confidence than the three-verdict concept.
+
+### Breadth-pass completion
+
+- Same-episode attempts:
+  - Maki three-verdict trial;
+  - binary self-defense-vs-revenge;
+  - Yuji legally innocent/self-conviction;
+  - Maki single-edge-case receipt.
+- Cross-episode/cross-season attempts:
+  - Shibuya liability court;
+  - Zenin ignored the Toji warning.
+- Cross-anime attempt:
+  - Maki vs Itachi case-file comparison.
+- New/experimental formats:
+  - three-count moral trial;
+  - multi-defendant liability court;
+  - single-receipt cross-examination.
+
+No candidate was discarded merely because its source is not READY. Stage 8 must
+now score viewer value, hook clarity, factual defensibility, comment pressure
+and context cost before one winner is selected.
+
