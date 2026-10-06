@@ -500,3 +500,31 @@ Phase 2 steps 1-2 are complete and durably checkpointed before the follow-up dep
 - the request remains shot-aware and may return fewer than 60 samples when the selected window contains fewer meaningful shot ranges; use repeated windows for complete QA.
 
 Next Phase 2 action: deploy the already-committed tunnel-status observability fix and later documentation head, without changing the tunnel architecture/configuration itself.
+
+### Dense-frame/audio-access Phase 2 complete — 2026-10-07
+
+Phase 2 is complete.
+
+Validated:
+- first deployment completed at `6d969fa5ce91...`;
+- live `review.frames(maxSamples=60)` validation succeeded through #1126;
+- follow-up deployment completed at
+  `766a41d85adcc8a0e48dfa9a2551bb4b554541bf`;
+- `mcp.tunnel.status` false-READY fix is deployed and live issue #1133 now
+  correctly returns `UNAVAILABLE` while the optional tunnel sidecar is absent.
+
+No tunnel configuration/transport changes were made.
+
+Current operating conclusion:
+- local rendered-Short visual QA is usable and supports up to 60 shot-aware
+  samples per request plus repeated windows;
+- ANALYSIS_PROXY audio extraction works, but current ChatGPT delivery is base64
+  text rather than audible/model-consumable audio;
+- the earlier healthy tunnel successfully transported MCP calls and an
+  AudioContent-bearing result, but the ChatGPT connector omitted that audio
+  block from model input;
+- therefore the tunnel should not be treated as the solution to the current
+  audio-perception limitation and should remain inactive/on-demand unless a
+  separate non-audio use justifies it or the ChatGPT media-delivery behavior
+  changes.
+
