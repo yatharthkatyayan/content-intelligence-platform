@@ -3299,3 +3299,31 @@ Source94 phase-10 notification reconciliation:
 - phase-complete ACTION_REQUIRED notification: control issue #1186, eventId **405**, HTTP 202 / returned PENDING;
 - exact resume index: **1617**;
 - wait for explicit user continuation before further Pass-1 caption work.
+
+### Active next-Short source94 Pass 1 phase 11 — 2026-10-07
+
+Active production run: `docs/short-production-runs/2026-10-07-next-short-001.md`.
+Selected concept remains **Maki's massacre needs three verdicts, not one**, sourceContentId 94 / JJK S03E04.
+
+Stage 11 caption-validation progress:
+- immutable WHISPER_X / distil-large-v3 word count: 1877;
+- Pass 1 explicitly reviewed through index **1783**;
+- reviewed words: **1784 / 1877 (95.05%)**;
+- next index: **1784**;
+- cumulative confirmed Pass-1 correction decisions: **45**;
+- cumulative unresolved Pass-1 ambiguities: **10**.
+
+Phase-11 review used the persisted verification context, English-dub/subtitle supporting evidence and actual source94 analysis-proxy frames from control issues #1188-#1189.
+
+Important phase-11 decisions:
+- `124th` -> `1/24th` for Projection Sorcery;
+- malformed `old man now, Beto` -> canonical `old man Naobito`;
+- remove the overlapping `were are` alternative and use dub-supported `You are creating 24 motions per second`;
+- restore the omitted mother/Naoya ending dialogue over the existing 1773-1783 timing span without fabricating per-word timing;
+- no new ambiguity was added.
+
+Direct model-consumable audio remains unavailable and was not claimed.
+
+Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-11 Telegram continuation checkpoint, resume only from immutable word index **1784** after explicit user instruction.
+
+Phase 11 is complete and intentionally paused once the required ACTION_REQUIRED notification is recorded. Do not advance source94 beyond the current Stage-11 caption gate until the remaining Pass-1 words are reviewed.
