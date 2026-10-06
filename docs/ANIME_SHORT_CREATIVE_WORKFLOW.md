@@ -82,18 +82,31 @@ Do not leave useful operational or creative context only in chat history. A
 future chat should be able to recover the important state from the repository
 without asking the user to repeat it or repeating expensive discovery.
 
+For recurring "create the next Short" work, durability is stricter than an
+end-of-turn summary: after **each production stage** completes, checkpoint that
+stage before advancing. Maintain the active production-run ledger under
+`docs/short-production-runs/` and update specialized canonical documents for
+ideas, transcript verification, current creative state and project context as
+applicable. A chat disconnect between stages must not erase which stage
+completed, what was decided or what comes next.
+
 ## Mandatory durable idea-capture gate
 
 Before generating serious new ideas, read `docs/SHORT_IDEA_BACKLOG.md`.
 
 During discovery:
-- append every idea that becomes materially worth considering;
-- preserve promising ideas even when they are not selected now;
+- append every candidate produced by the mandatory creative-breadth pass, not
+  only the eventual winner;
+- preserve selected, deferred, source-blocked and rejected candidates with an
+  explicit status;
 - record why rejected/deferred ideas were dropped so future chats do not repeat
   the same dead end;
 - record missing source/proxy/preprocessing requirements;
-- record the retention/engagement hypothesis and any external fandom research
-  that motivated the idea.
+- record the retention/engagement hypothesis and the external research signal
+  that motivated the idea;
+- record the same-episode / cross-episode-or-season / cross-anime /
+  experimental scope so future chats can see that breadth was actually
+  attempted.
 
 Before leaving discovery or declaring the creative session complete, reconcile
 the backlog statuses.
@@ -241,15 +254,20 @@ Creative discovery, idea ranking, scripting and research must continue even when
 an episode still needs preprocessing.
 
 When a high-value idea needs a locally downloaded episode that is not processed:
-- queue the local episode through the platform when the local workflow can do the
-  work without paid cloud GPU;
-- do not keep the chat blocked waiting for that local preprocessing to finish;
-- rely on the existing media/GPU notification path to notify the user on phone
-  when meaningful preprocessing completes or fails;
-- continue idea discovery and source research in parallel.
+- treat that readiness as an operator task, not a creative blocker;
+- queue/resume the local episode through the existing platform endpoints when
+  the work can run without paid cloud GPU;
+- do not ask the user to perform processing steps that the platform already
+  exposes to ChatGPT/control-agent actions;
+- do not keep the chat blocked waiting for preprocessing to finish;
+- rely on the existing notification path for meaningful completion/failure;
+- continue idea discovery, sourcing, scripting and research in parallel.
 
-When paid/cloud GPU is used:
-- use the observable asynchronous GridShare start/status lifecycle;
+When paid/cloud GPU is required:
+- explicit user approval remains mandatory;
+- request that approval through the generalized notification outbox with
+  Telegram ACTION_REQUIRED so the user is not required to monitor the chat;
+- after approval, use the observable asynchronous GridShare start/status lifecycle;
 - after launch, actively watch bootstrap status until real progress is visible;
 - do not leave the session merely because the instance reports RUNNING;
 - continue checking until bootstrap passes its CUDA/WhisperX smoke checks and the
@@ -295,8 +313,11 @@ search space, but the GPU launch/preprocessing approval gate remains mandatory.
 
 The Creative Director is not constrained to the currently downloaded library.
 
-If a stronger concept needs material that is not present locally, ask the user
-for the most useful source material. This may include:
+If a stronger concept needs material that is not present locally, request the
+most useful source material through a Telegram-path ACTION_REQUIRED notification
+and record the same dependency in chat/repository state. Do not rely on a
+chat-only question because the user may not be actively monitoring the
+conversation. This may include:
 
 - a particular Jujutsu Kaisen episode;
 - another JJK season or arc;
@@ -316,10 +337,17 @@ receipt.
 Online public research is an expected creative input when it can improve
 engagement.
 
-The Creative Director is explicitly allowed and encouraged to research current
-public discussion such as:
+The Creative Director is explicitly allowed and encouraged to research across
+multiple accessible public platforms rather than treating Reddit as the only
+community signal. Useful sources include:
 
 - Reddit anime/manga discussions and recurring arguments;
+- YouTube comments, creator discussions and comparable Shorts/videos;
+- X/Twitter public discussion;
+- TikTok/public short-form trends and discussion when accessible;
+- anime forums, public community boards and Q&A;
+- search/news/trend-interest signals;
+- fan blogs and other public discussion sites;
 - fan theories and interpretations;
 - power-scaling debates;
 - character reputation and fandom disagreements;
@@ -332,8 +360,9 @@ public discussion such as:
 - public comments/discussions around comparable successful Shorts when
   available.
 
-Community discussion is a **signal**, not ground truth. Reddit or fandom claims
-must not be promoted to canon merely because they are popular. Verify factual
+Community discussion is a **signal**, not ground truth. Claims from Reddit,
+YouTube, X/Twitter, TikTok, forums or other fandom sources must not be promoted
+to canon merely because they are popular. Verify factual
 claims against reliable source material/canon context where possible, and label
 theories, interpretations and speculation honestly.
 
@@ -375,10 +404,11 @@ When a promising cross-episode, cross-season or cross-anime idea needs missing
 material, identify the exact episode/anime/arc required and ask the user for
 that source rather than silently dropping the idea.
 
-Before selection, preserve every materially promising result in
-`docs/SHORT_IDEA_BACKLOG.md`, including source-blocked ideas. This allows future
-chats to continue the creative search instead of restarting from whichever
-episode happens to be available.
+Before selection, preserve **every candidate generated by the mandatory breadth
+pass** in `docs/SHORT_IDEA_BACKLOG.md`, including selected, deferred,
+source-blocked and rejected candidates. Record why weak/rejected candidates were
+discarded. This allows future chats to inspect the full attempted search space
+instead of restarting from whichever episode happens to be available.
 
 Creative breadth is a discovery requirement. The final Short should still be
 the strongest idea found, regardless of whether it uses one episode, several
@@ -503,6 +533,12 @@ Only after the story/script works, design the exact scene plan.
 For every beat:
 
 - choose the strongest source episode/anime;
+- treat Episode Intelligence/editorial summaries as navigation aids only;
+- directly inspect/watch the actual proxy/video evidence for the relevant beat
+  whenever the active media surface supports it;
+- otherwise inspect enough real source frames/shots/visual context to personally
+  verify subject identity, action, screen position, reaction timing and shot
+  changes;
 - inspect the relevant analysis-proxy frames;
 - choose the exact source sub-range;
 - preserve complete dialogue/utterance boundaries where source audio matters;
@@ -518,13 +554,18 @@ Framing should be editorial, not mechanical:
 
 - prefer subject-aware portrait when it can preserve the important
   character/action;
+- before FIT_BLUR, try controlled portrait reframing such as horizontal
+  pan/reframe, subject tracking/focus movement, shot splitting, and
+  editorially motivated portrait reaction cuts from the same widescreen run;
 - use precise focus/tracking rather than coarse left/center/right when
   available;
 - split scenes when the source composition changes;
-- use FIT_BLUR/full-source only when portrait would damage the composition;
+- use FIT_BLUR/full-source only as a last-resort fallback when no sensible
+  portrait crop/pan/reframe can preserve the information the viewer needs;
 - do not keep a semantically wrong source shot and try to "fix" it with crop.
 
-Do not overuse FIT_BLUR simply because it is safe.
+A wide, two-character or action shot does not automatically justify FIT_BLUR if
+portrait panning/reframing can show the whole needed scene cleanly.
 
 ## Step 5 — Pre-render production-quality double check
 
