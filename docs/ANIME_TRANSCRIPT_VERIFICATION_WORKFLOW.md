@@ -890,3 +890,25 @@ Actual analysis-proxy frames were consumed for scene/speaker continuity, but vis
 
 Cumulative progress: 478 / 1877 words (25.47%). Continue Pass 1 from immutable word index **478** only after the required Telegram ACTION_REQUIRED phase notification and explicit user continuation.
 
+### Source 94 phased review checkpoint — Pass 1 chunk 4
+
+Source94 / JJK S03E04 Pass 1 now covers immutable WhisperX indexes **0-638**.
+
+Chunk 4 explicitly reviewed indexes 478-638. Compact ledger ranges are storage compression only; every baseline index in the block was considered.
+
+Confirmed phase-4 corrections:
+- `Soturu` -> `Satoru`;
+- singular `clan` -> `clans` in the power-balance phrase;
+- remove spurious overlapping `I've` from `You haven't read the notices...`;
+- `Saturu` -> `Satoru`;
+- `Afterwards, to trust...` -> `Afterwards, the trust...`;
+- repair the malformed Ogi sentence to `Do you know why they named my older brother Naobito the previous head of the clan instead of me?` while preserving the existing 602-626 timing span.
+
+New ambiguities retained for Pass 2/stronger evidence:
+- indexes 490-491: exact ending of the clan-power-balance sentence;
+- index 589: `fault` versus contextually plausible `vault`.
+
+Actual proxy frames from 316-401s were consumed for visual/speaker continuity. Direct model-consumable audio remains unavailable and was not claimed. Supporting English-audio transcript and subtitle/context evidence informed lexical decisions but did not replace immutable WhisperX timing/index authority.
+
+Cumulative progress: **639 / 1877 words (34.04%)**. Continue Pass 1 from immutable word index **639** only after the required Telegram ACTION_REQUIRED phase notification and explicit user continuation.
+
