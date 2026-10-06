@@ -833,3 +833,20 @@ MCP review runtime is on-demand:
   ChatGPT media review;
 - updater logs include a contentplatform Docker container inventory after
   runtime reconciliation.
+
+
+### Groq WAV parity quality result — 2026-10-06
+
+The deployed full-episode Groq diagnostic has now been tested on source 87 using
+the exact WhisperX-style 16 kHz mono pcm_s16le WAV extraction. The known
+approximately 285-295 second doctor/Shoko dialogue was still omitted. Treat this
+as evidence that the observed completeness defect is not a FLAC-vs-WAV issue.
+
+Operational rule:
+- `local-media.dub-transcript-full` remains diagnostic only;
+- avoid repeated full-episode Groq calls for the same hypothesis because they
+  consume Free quota;
+- production verification remains locked to `WHISPER_X` timing/coverage;
+- Groq is lexical supporting evidence;
+- ChatGPT remains responsible for explicit word-by-word, two-pass full-episode
+  caption validation before READY.
