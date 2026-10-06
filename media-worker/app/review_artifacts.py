@@ -84,7 +84,7 @@ class ReviewArtifactListResponse(BaseModel):
 class ReviewFramesRequest(ReviewArtifactRef):
     startTimeSeconds: float = Field(ge=0)
     endTimeSeconds: float = Field(gt=0)
-    maxSamples: int = Field(default=8, ge=1, le=18)
+    maxSamples: int = Field(default=8, ge=1, le=60)
 
 
 class ReviewFrameSample(BaseModel):
