@@ -5,11 +5,32 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from fastapi import HTTPException
+from pydantic import ValidationError
 
 from app import review_artifacts
 
 
 class ReviewArtifactTests(unittest.TestCase):
+
+    def test_review_frames_request_allows_sixty_samples(self):
+        request = review_artifacts.ReviewFramesRequest(
+            artifactType="GENERATED_VIDEO",
+            artifactId="final-short.mp4",
+            startTimeSeconds=0.0,
+            endTimeSeconds=90.0,
+            maxSamples=60,
+        )
+
+        self.assertEqual(60, request.maxSamples)
+
+        with self.assertRaises(ValidationError):
+            review_artifacts.ReviewFramesRequest(
+                artifactType="GENERATED_VIDEO",
+                artifactId="final-short.mp4",
+                startTimeSeconds=0.0,
+                endTimeSeconds=90.0,
+                maxSamples=61,
+            )
 
     def test_analysis_proxy_resolution_is_confined_to_proxy_root(self):
         with tempfile.TemporaryDirectory() as temp_dir:
