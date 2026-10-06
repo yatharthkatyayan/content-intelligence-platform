@@ -3804,6 +3804,18 @@
     ],
     "nextWordIndex": 1784,
     "note": "Pass 1 chunk 11 completed after explicit user continuation. Canonical docs and the required detailed Telegram ACTION_REQUIRED continuation must be checkpointed before further caption work.",
-    "notification": null
+    "notification": {
+      "controlIssue": 1190,
+      "idempotencyKey": "source94-pass1-phase11-complete-20261007-v1",
+      "kind": "ACTION_REQUIRED",
+      "status": "QUEUED_AT_CONTROL_ISSUE",
+      "note": "At the phase boundary, control issue #1190 was created with the required detailed ACTION_REQUIRED notification but had not yet been consumed because prior short-monitor notification issue #1187 remained stuck in CONTENT CONTROL PROCESSING. Do not claim Spring outbox acceptance/eventId until #1190 records a CONTENT CONTROL RESULT."
+    },
+    "notificationBlocker": {
+      "priorControlIssue": 1187,
+      "observedState": "OPEN_PROCESSING",
+      "action": "notification.send",
+      "note": "This is an operational notification-path delay, not a caption-validation failure. Phase 11 is durably complete at word 1783; resume index remains 1784 after explicit user continuation."
+    }
   }
 }
