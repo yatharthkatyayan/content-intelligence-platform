@@ -59,7 +59,15 @@ Preferred control sequence:
 
 - `control-agent.listener-status`
   - verify the listener heartbeat before requesting deployment;
-  - returns `LISTENING` or `STOPPED` and heartbeat metadata.
+  - returns `LISTENING` or `STOPPED` and heartbeat metadata;
+  - during an in-flight deployment the listener invokes the updater synchronously,
+    so heartbeat refresh pauses until that updater call returns; a stale heartbeat
+    can therefore make this action report `STOPPED` while the user-visible updater
+    terminal is still actively building/deploying;
+  - once an explicit update has started, use updater terminal/log progress and
+    `control-agent.update-status` deployment SHA as the authoritative completion
+    signals; do not restart or duplicate a deployment solely because the heartbeat
+    ages out during the synchronous updater call.
 - `control-agent.update`
   - requests the host updater to fetch the active branch and deploy it;
   - the updater uses its isolated deployment clone;
