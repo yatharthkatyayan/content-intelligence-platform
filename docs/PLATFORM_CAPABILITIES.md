@@ -115,6 +115,13 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - queries only the tunnel sidecar's private `/healthz` and `/readyz`
     endpoints;
   - returns READY, HEALTHY_NOT_READY or UNAVAILABLE;
+  - deployed runtime `766a41d85adc...` includes the false-READY fix: missing
+    or unreachable health endpoints are UNAVAILABLE, not success;
+  - live validation #1133 confirms the currently absent/inactive sidecar reports
+    UNAVAILABLE;
+  - tunnel readiness means MCP transport connectivity only. It must never be
+    treated as evidence that ChatGPT can consume MCP AudioContent as audible
+    model input;
   - does not expose the tunnel API key or tunnel ID.
 
 ### Notifications
