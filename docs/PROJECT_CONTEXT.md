@@ -3001,3 +3001,11 @@ A narrow optional local lexical recheck (#1150) was started but was not required
 
 Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-4 Telegram continuation checkpoint, resume only from immutable word index **639** after explicit user instruction.
 
+Source94 phase-4 continuation notification:
+- eventId **392**;
+- HTTP 202 / returned PENDING;
+- canonical processing control issue #1148; duplicate #1153 resolved to the cached same result;
+- exact next immutable word index: **639**.
+
+Phase 4 is complete and intentionally paused. Do not resume source94 caption work until the user explicitly asks to continue.
+
