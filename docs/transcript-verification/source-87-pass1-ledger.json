@@ -172,19 +172,20 @@
         "controlIssue": 986,
         "startTimeSeconds": 10,
         "endTimeSeconds": 45,
-        "status": "PENDING_AT_CHECKPOINT"
+        "status": "FAILED_HTTP_500",
+        "retried": false
       },
       {
         "controlIssue": 987,
         "startTimeSeconds": 45,
         "endTimeSeconds": 80,
-        "status": "QUEUED_AT_CHECKPOINT"
+        "status": "PROCESSING_AT_CHECKPOINT"
       },
       {
         "controlIssue": 988,
         "startTimeSeconds": 80,
         "endTimeSeconds": 110,
-        "status": "QUEUED_AT_CHECKPOINT"
+        "status": "CANCELLED_NOT_PLANNED"
       }
     ],
     "externalContext": [
@@ -267,5 +268,11 @@
     "No timing or baseline word index is changed.",
     "No final verification submission is allowed until Pass 1 and Pass 2 both cover all 2540 indexes.",
     "AMBIGUOUS decisions remain non-production until resolved or explicitly retained as ambiguous."
-  ]
+  ],
+  "checkpoint": {
+    "completedAt": "2026-10-06",
+    "phase": "PASS_1_CHUNK_1",
+    "nextWordIndex": 141,
+    "note": "Proceed from word index 141. Re-check all ambiguous spans during Pass 2; do not convert this ledger directly to READY."
+  }
 }
