@@ -82,6 +82,13 @@ Do not leave useful operational or creative context only in chat history. A
 future chat should be able to recover the important state from the repository
 without asking the user to repeat it or repeating expensive discovery.
 
+Every creative/production blocker discovered during this workflow, regardless
+of size, must also be surfaced through the generalized Telegram notification
+path. This includes missing sources, processing/runtime failures and any current
+code/renderer/model-access/media-access limitation that prevents ChatGPT from
+reaching or independently verifying the quality level it wants. Do not silently
+lower the creative target to fit a missing capability.
+
 For recurring "create the next Short" work, durability is stricter than an
 end-of-turn summary: after **each production stage** completes, checkpoint that
 stage before advancing. Maintain the active production-run ledger under
