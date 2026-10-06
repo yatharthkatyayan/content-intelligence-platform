@@ -875,3 +875,54 @@ However:
 The direct uploaded MP4 is the authoritative ChatGPT review input for this
 temporary workflow.
 
+## Tunnel viability conclusion — 2026-10-07
+
+Current decision: **do not make further tunnel implementation/configuration
+changes merely to solve audio listening.**
+
+The earlier tunnel work proved two different things:
+
+1. **Secure MCP Tunnel can work as transport.**
+   - The local tunnel client previously reached healthy/ready state.
+   - ChatGPT successfully discovered/called the Content Platform media-review
+     MCP app after the account-side app was connected.
+   - A real `get_analysis_proxy_audio` call completed through that connected
+     MCP path.
+
+2. **The active ChatGPT connector did not make MCP AudioContent audible to the
+   model.**
+   - The bridge returned the correct MCP result containing both a text
+     descriptor and `AudioContent(audio/mpeg)`.
+   - The active ChatGPT conversation exposed the text descriptor but omitted
+     the audio block from model input.
+   - Therefore tunnel connectivity was successful while direct listening still
+     failed.
+
+A tunnel restart/reactivation would therefore restore private MCP reachability
+but, based on the validated behavior, would **not by itself solve direct audio
+perception**. The limiting layer is the ChatGPT client/connector's handling of
+MCP audio content, not the Content Platform's audio extraction and not the
+network tunnel.
+
+OpenAI's current product/developer documentation continues to describe Secure
+MCP Tunnel as the supported way to make private/on-prem/developer-machine MCP
+servers reachable from supported OpenAI products. It does not provide a
+guarantee that arbitrary MCP audio tool-result content is delivered to the
+ChatGPT text model as an audible/model-consumable audio modality.
+
+Operational rule:
+- keep the bridge/tunnel code for future reuse;
+- do not spend production time reactivating or redesigning it solely for audio;
+- only revisit direct-audio tunnel work when the active ChatGPT surface exposes
+  a model-consumable audio result, or current OpenAI documentation explicitly
+  documents such support and it can be empirically revalidated;
+- the current production workflow should continue using direct local visual
+  review plus the approved caption/audio evidence fallback rather than waiting
+  on tunnel audio.
+
+The user explicitly asked that this phase make **no tunnel changes**. The
+2026-10-07 deployment work changes only the already-written
+`mcp.tunnel.status` observability bug so an unreachable sidecar reports
+`UNAVAILABLE` instead of false `READY`; it does not start, configure or alter
+the tunnel transport.
+
