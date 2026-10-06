@@ -568,3 +568,37 @@ A single post-deploy verification-context read returned:
 This confirms that a newer persisted Groq transcript cannot silently replace
 WhisperX as the production caption-timing baseline. Groq remains lexical-only /
 diagnostic until a separate alignment path passes explicit validation.
+
+
+### Groq PCM-WAV parity experiment — 2026-10-06
+
+The next Groq lexical-quality experiment is intentionally format-controlled.
+
+Important existing evidence:
+- the selective Groq diagnostic path already extracts the same audio format as
+  local WhisperX: 16 kHz, mono, PCM signed 16-bit WAV;
+- the earlier targeted 240-300s source-87 Groq diagnostic therefore already
+  tested this same-format path and still missed/noised the doctor / Shoko /
+  reverse-cursed-energy dialogue;
+- FLAC is lossless, so the older full-episode Groq FLAC path should decode to
+  equivalent PCM samples; nevertheless, a provider-side container/decoder effect
+  is still worth ruling out explicitly.
+
+Phase 3A changes the full-episode Groq comparison path to:
+- 16 kHz mono `pcm_s16le` WAV, matching the WhisperX extraction;
+- quality-first 3 chunks for normal ~24-minute episodes;
+- 6-second overlap;
+- existing Groq Free upload-size/rate protections;
+- a distinct transcript cache fingerprint so the WAV run cannot reuse the older
+  FLAC Groq transcript.
+
+This remains a diagnostic/lexical experiment only. Production verification
+continues selecting `WHISPER_X / distil-large-v3` for timing.
+
+Caption verification remains ChatGPT-owned and mandatory word-by-word:
+- every immutable WhisperX baseline word index must be explicitly reviewed;
+- two complete beginning-to-end passes are required;
+- corrections are overlays only and never shift baseline timing/index identity;
+- Groq output is supporting lexical evidence, not a substitute for ChatGPT
+  review;
+- unresolved wording is AMBIGUOUS rather than guessed.
