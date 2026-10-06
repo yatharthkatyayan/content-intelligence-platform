@@ -1098,3 +1098,23 @@ Source94 Pass 1 chunk 11 notification reconciliation:
 - at the durable stop boundary it was queued behind prior short-monitor notification issue #1187, which remained in `CONTENT CONTROL PROCESSING`;
 - do not invent an eventId/HTTP result while the control issue has no CONTENT CONTROL RESULT;
 - next immutable word index remains **1784** and further caption work waits for explicit user continuation.
+
+
+### Source 94 phased review checkpoint — Pass 1 chunk 12 / Pass 1 complete
+
+Source94 / JJK S03E04 Pass 1 now covers immutable WhisperX indexes **0-1876**: **1877 / 1877 words (100%)**. Pass 1 is complete; the next verification phase is Pass 2 from immutable word index **0**, only after explicit user continuation.
+
+Chunk 12 explicitly reviewed indexes 1784-1876. The only confirmed lexical correction in this block is the split preview name `It Adori` -> `Itadori` at indexes 1852-1859.
+
+The closing block exposed reusable verification hazards that must remain visible:
+- a confirmed **~67.935s unanchored transcript gap** after index 1783 contains real English-dub epilogue speech around 1526-1546s, but no immutable WhisperX word anchors;
+- ending-theme/credit audio produced heavily garbled English-looking ASR at indexes 1784-1813;
+- indexes 1814-1840 contain an early/misaligned duplicate of preview-like words while proxy frames still show credits/ending imagery;
+- the true preview visuals begin around 1671s;
+- exact dub wording at indexes 1860-1865 and 1866-1876 still conflicts with subtitle/context wording and remains ambiguous without model-consumable audio.
+
+Operational rule reinforced by this phase: **full-episode caption validation must inspect timestamp continuity and non-dialogue/foreign-language closing material, not merely spell-check baseline tokens.** Real dialogue inside an authoritative timing gap must remain timing-unsafe rather than receiving fabricated per-word timestamps, and ASR hallucinations over songs/credits must not be promoted into source-dialogue captions.
+
+Actual proxy frames were consumed from control issue #1192 over 1530-1685.077s. Dailymotion English-audio transcript was used as supporting dub evidence; ForeverDreaming/SubtitleCat remained supporting context/canonical-name evidence only. No direct model-consumable audio was claimed.
+
+Pass-1 cumulative unresolved ambiguity spans: **14**. Confirmed Pass-1 correction spans: **46**. READY remains forbidden until a second complete 0-1876 review resolves all remaining ambiguities and the final verification is submitted and confirmed.
