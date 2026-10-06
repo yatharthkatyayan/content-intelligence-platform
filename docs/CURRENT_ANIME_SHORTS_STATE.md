@@ -666,3 +666,31 @@ Leading-source validation:
 Source readiness must not substitute for creative ranking. The selected idea may
 still require transcript preprocessing/caption-validation work before render.
 
+## Next Short selected concept and production gate — 2026-10-07
+
+Active run:
+- `docs/short-production-runs/2026-10-07-next-short-001.md`.
+
+Selected idea:
+- **Maki's massacre needs three verdicts, not one**;
+- source: JJK S03E04 / sourceContentId 94;
+- viewer-value score: 9.32/10;
+- structure: separate direct attempted-murder/self-defense, active armed combat,
+  and the hardest directly verifiable revenge/future-threat edge case instead of
+  flattening the whole massacre into one yes/no verdict.
+
+Source94 is correctly waiting at CAPTION_VALIDATION:
+- analysis proxy complete;
+- audio preprocessing complete;
+- video preprocessing complete;
+- no current full-episode transcript verification exists;
+- Episode Intelligence remains downstream of caption verification.
+
+Telegram blocker notification:
+- event #388;
+- accepted HTTP 202, returned PENDING.
+
+No completed expensive preprocessing will be repeated. The active next work is
+the mandatory two-pass, phased full-episode word-by-word verification for
+source94.
+
