@@ -128,6 +128,15 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
 - `local-media.search`
   - find supported local episode/video files.
 - `local-media.inspect`
+- `local-media.dub-transcript-full`
+  - diagnostic direct call to the media worker's existing full-episode dubbed
+    transcript endpoint;
+  - requires `relativePath`; optional `language` and `audioStreamIndex`;
+  - bypasses Spring transcript persistence so provider/media errors remain
+    visible during benchmarking;
+  - when the configured provider is Groq this consumes Groq Free transcription
+    quota, so use only for explicit bounded diagnostics and never as a hidden
+    retry loop.
   - inspect local media metadata.
 - `local-media.dub-transcript-window`
   - read-only diagnostic transcription of an exact local-episode audio window
@@ -457,15 +466,16 @@ Runtime configuration:
 - Groq base URL default:
   `https://api.groq.com/openai/v1`;
 - current Groq experimental configuration identity:
-  `GROQ_TRANSCRIPTION_CONFIG_VERSION=groq-v3-quality-3chunk`.
+  `GROQ_TRANSCRIPTION_CONFIG_VERSION=groq-v4-quality-wav-3chunk`.
 
 The same endpoints remain authoritative:
 - `POST /api/v1/media/local-episode/dub-transcript/cache-key`;
 - `POST /api/v1/media/local-episode/dub-transcript/window`.
 
-Groq experimental preprocessing uses lossless 16 kHz mono FLAC. Long-form
-configuration currently prefers three ranges with 6-second overlap and supports
-up to three parallel Free-tier requests. Responses are normalized into the same
+Groq experimental preprocessing currently uses the same 16 kHz mono
+`pcm_s16le` WAV extraction as local WhisperX. Long-form configuration prefers
+three ranges with 6-second overlap and supports up to three parallel Free-tier
+requests. Responses are normalized into the same
 `AnimeDubTranscript` / aligned-word persistence shape with
 `engine=GROQ_WHISPER`, `model=whisper-large-v3` and nullable confidence.
 
