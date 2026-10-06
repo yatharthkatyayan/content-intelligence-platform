@@ -532,3 +532,26 @@ Phase-complete Telegram continuation notification was sent through control issue
 #1134. Spring accepted notification event #384 with HTTP 202 and status PENDING.
 Do not claim Telegram delivery until provider/outbox status shows DELIVERED.
 
+### Secure MCP Tunnel retired from production path — 2026-10-07
+
+Superseding decision:
+- Secure MCP Tunnel is no longer part of normal Content Platform production;
+- the earlier healthy tunnel proved private MCP connectivity but did not make
+  returned MCP AudioContent audible/model-consumable in ChatGPT;
+- audio listening was the only production reason to keep investing in the
+  tunnel path;
+- the user therefore decided not to keep tunnel work in the current production
+  stack.
+
+Rollback performed:
+- reverted the 2026-10-07 `mcp.tunnel.status` false-READY code change;
+- removed the regression test added only for that observability fix;
+- preserved the already validated 60-frame rendered-review changes;
+- left historical optional tunnel/media-bridge code dormant rather than deleting
+  all prior implementation history.
+
+Future rule:
+- do not start/reconfigure/redesign the tunnel for normal production;
+- only revisit if ChatGPT/OpenAI later exposes model-consumable MCP audio and an
+  actual end-to-end listening test succeeds.
+
