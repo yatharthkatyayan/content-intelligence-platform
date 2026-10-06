@@ -830,6 +830,32 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_review_frames_allows_dense_sixty_sample_review(self):
+        call = app.command_to_call(
+            "review.frames",
+            {
+                "artifactType": "GENERATED_VIDEO",
+                "artifactId": "final-short.mp4",
+                "startTimeSeconds": 0.0,
+                "endTimeSeconds": 90.0,
+                "maxSamples": 60,
+            },
+        )
+
+        self.assertEqual(60, call.body["maxSamples"])
+
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "review.frames",
+                {
+                    "artifactType": "GENERATED_VIDEO",
+                    "artifactId": "final-short.mp4",
+                    "startTimeSeconds": 0.0,
+                    "endTimeSeconds": 90.0,
+                    "maxSamples": 61,
+                },
+            )
+
     def test_review_shots_maps_to_media_worker(self):
         scenes = [
             {
