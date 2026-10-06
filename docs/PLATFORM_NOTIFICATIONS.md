@@ -718,3 +718,26 @@ Therefore the practical body limit for normal `notification.send` messages is
 currently 180 characters even though Telegram itself permits up to 4096.
 If longer operational summaries are needed later, prefer explicit chunking or a
 linked/file artifact rather than silently relying on Telegram's upstream limit.
+
+## Telegram bot send-rate limits — 2026-10-07
+
+Telegram documents rate limits rather than a fixed daily/monthly message quota
+for normal Bot API sends.
+
+Current free/default limits relevant to this project:
+- single private chat: avoid more than about 1 message/second; short bursts may
+  pass, but sustained excess can return HTTP 429;
+- group chats: no more than 20 messages/minute;
+- bulk/broadcast traffic: about 30 messages/second across users by default;
+- paid broadcasts can raise bulk throughput to as much as 1000 messages/second,
+  but this project does not need or intend to use paid broadcasts.
+
+Content Platform behavior:
+- the current Telegram sender has no dedicated rate limiter or message-count
+  quota of its own;
+- the notification outbox retries failed deliveries, so HTTP 429 responses are
+  treated as delivery failures/retries rather than a permanent message-budget
+  exhaustion;
+- because the platform normally sends sparse actionable notifications to one
+  owner chat, the practical safety rule is simply to keep notifications well
+  below 1 message/second to that chat and avoid notification spam.
