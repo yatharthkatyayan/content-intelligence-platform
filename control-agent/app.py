@@ -3744,9 +3744,9 @@ def command_to_call(
             raise ValueError(
                 "review.frames requires endTimeSeconds > startTimeSeconds >= 0"
             )
-        if max_samples < 1 or max_samples > 18:
+        if max_samples < 1 or max_samples > 60:
             raise ValueError(
-                "review.frames maxSamples must be between 1 and 18"
+                "review.frames maxSamples must be between 1 and 60"
             )
         return HttpCall(
             "POST",
