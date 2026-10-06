@@ -448,23 +448,23 @@ Runtime configuration:
 - Groq secret: `GROQ_API_KEY` (local runtime secret only; never commit);
 - Groq base URL default:
   `https://api.groq.com/openai/v1`;
-- Groq configuration identity:
-  `GROQ_TRANSCRIPTION_CONFIG_VERSION=groq-v1`.
+- current Groq experimental configuration identity:
+  `GROQ_TRANSCRIPTION_CONFIG_VERSION=groq-v3-quality-3chunk`.
 
 The same endpoints remain authoritative:
 - `POST /api/v1/media/local-episode/dub-transcript/cache-key`;
 - `POST /api/v1/media/local-episode/dub-transcript/window`.
 
-Normal episode preprocessing continues through Java
-`AnimeDubTranscriptCacheService` using ~60-second windows with overlap and
-persists the same `AnimeDubTranscript` / word rows. A Groq response is
-normalized into the existing aligned-word response shape with
-`engine=GROQ_WHISPER`, `model=whisper-large-v3`, absolute episode word
-timestamps and nullable confidence.
+Groq experimental preprocessing uses lossless 16 kHz mono FLAC. Long-form
+configuration currently prefers three ranges with 6-second overlap and supports
+up to three parallel Free-tier requests. Responses are normalized into the same
+`AnimeDubTranscript` / aligned-word persistence shape with
+`engine=GROQ_WHISPER`, `model=whisper-large-v3` and nullable confidence.
 
-The legacy whole-episode `/dub-transcript` endpoint is intentionally rejected
-in Groq mode so the Free Plan's 25 MB file limit cannot be exceeded by a
-full-episode PCM WAV. Use the normal windowed preprocessing path.
+Important quality boundary: persisted Groq timestamps are **not currently
+timing-authoritative for production captions**. Caption-verification context
+selects `WHISPER_X` timing explicitly. Groq rows remain available for lexical
+comparison/diagnostics and future hybrid alignment work.
 
 Cost invariant: Groq is Free-Plan-only for this project. Quota/rate-limit
 exhaustion must defer/fail; never auto-upgrade, add billing, or switch to a paid
