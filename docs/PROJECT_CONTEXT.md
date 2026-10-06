@@ -2897,3 +2897,19 @@ Current authoritative rule:
 Revisit the tunnel only if ChatGPT/OpenAI later provides a model-consumable MCP
 audio path and that capability is empirically validated.
 
+### Tunnel rollback deployed and validated — 2026-10-07
+
+Authoritative runtime state after the user's rollback decision:
+- deployed SHA:
+  `a32596abbc1089075db2cac5fb2b8ae84bdfc86d`;
+- the tunnel-status observability code/test added in the preceding phase are
+  reverted;
+- Secure MCP Tunnel remains outside the active production path;
+- updater removed inactive bridge/tunnel runtime containers during deployment;
+- 60-frame rendered-video visual review remains deployed and was revalidated
+  live through control issue #1144 with HTTP 200.
+
+Do not reintroduce tunnel work merely for audio listening. Historical testing
+already proved that tunnel transport can work while the ChatGPT connector still
+fails to deliver MCP AudioContent to the model.
+
