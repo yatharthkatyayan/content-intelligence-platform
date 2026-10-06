@@ -1192,3 +1192,81 @@ No candidate was discarded merely because its source is not READY. Stage 8 must
 now score viewer value, hook clarity, factual defensibility, comment pressure
 and context cost before one winner is selected.
 
+## Next Short winner selection — 2026-10-07
+
+Run:
+- `docs/short-production-runs/2026-10-07-next-short-001.md`.
+
+Stage 8 scoring intentionally excluded preprocessing/source readiness from the
+core viewer-value score. Readiness is only a close-tie consideration after
+creative value.
+
+Weighted dimensions:
+- hook strength 13%;
+- immediate source receipt 12%;
+- clarity/minimal setup 10%;
+- factual defensibility 10%;
+- emotional/comedic force 8%;
+- escalation 8%;
+- comment/disagreement potential 14%;
+- subscriber-conversion potential 8%;
+- novelty 6%;
+- visual quality 6%;
+- coherent story potential 5%.
+
+Scores out of 10:
+
+| Candidate | Viewer-value score | Decision |
+| --- | ---: | --- |
+| Maki's massacre needs three verdicts, not one | **9.32** | **SELECTED** |
+| Shibuya liability court | 9.05 | Strong alternate |
+| Binary Maki self-defense vs revenge | 9.05 | Superseded by richer three-verdict format |
+| Yuji was legally innocent, but convicted himself | 9.02 | Strong alternate |
+| Maki single-edge-case cross-examination | 8.97 | Preserve; higher factual-risk until source verified |
+| Zenin got the Toji warning twice | 8.95 | Preserve |
+| Maki vs Itachi case-file | 8.89 | Deferred/source-blocked |
+
+### Selected idea: Maki's massacre needs three verdicts, not one
+
+Selection rationale:
+- it can open on unmistakable high-intensity Maki footage inside 1-3 seconds;
+- the viewer understands the central question with almost no lore setup;
+- it converts an already proven public morality argument into a more original
+  three-count structure rather than repeating the generic "was she justified?"
+  question;
+- it creates built-in escalation: the easiest-to-defend kill first, then active
+  combat, then the hardest moral edge case;
+- the viewer can disagree count-by-count, giving a much more natural comment
+  prompt than a yes/no ending;
+- it matches the channel's best current lesson: fast receipt + coherent
+  explanation/argument body;
+- it avoids another immediate Toji-only Short while retaining highly visual
+  spectacle.
+
+Why Shibuya liability court did not win despite stronger raw controversy:
+- its public controversy signal is enormous, but the three-party causality
+  requires substantially more context;
+- the channel's current retention weakness is precisely the 10-20% range after
+  the hook, so a concept that must explain Sukuna/Mahoraga/Megumi/Yuji legal
+  distinctions carries more early-drop risk;
+- "causal contribution" can easily be misheard as moral guilt, raising factual
+  and framing risk;
+- preserve it as the leading alternate for a later deliberately longer
+  cross-season argument.
+
+Hard factual guard for the winner:
+- the three "counts" are a storytelling framework, not pre-judged facts;
+- do not assert that Maki killed civilians, children, every Zenin member, or any
+  particular off-screen target unless direct anime/source evidence supports it;
+- source94 video and READY verified transcript must determine the exact third
+  count;
+- if the anime cannot support a defensible third count, revise the structure
+  before rendering rather than forcing the premise.
+
+Selected source:
+- JJK S03E04 / sourceContentId 94.
+- Original local English-dub source and analysis proxy are present.
+- Proxy/audio/video preprocessing are already complete.
+- Full-episode transcript verification is **not READY** and is the next
+  production gate.
+
