@@ -837,3 +837,22 @@ three-chunk full-episode attempts did not complete successfully.
 Next direction: Groq lexical transcription + lightweight forced alignment.
 Benchmark that alignment against preserved WhisperX timings. Only after that
 passes may local full WhisperX ASR become a true fallback for new episodes.
+
+
+### Groq lexical + forced alignment — status update 2026-10-06
+
+Status: ACTIVE AFTER PCM-WAV PARITY CHECK.
+
+Before building a separate alignment benchmark, run one controlled source-87
+full-episode Groq test using the exact WhisperX audio format (16 kHz mono
+pcm_s16le WAV, three chunks, six-second overlap). This is a bounded diagnostic,
+not a production authority change.
+
+If the PCM-WAV run still has missing dialogue or unacceptable lexical coverage,
+stop format experimentation and proceed to the already-planned lightweight
+forced-alignment benchmark for Groq lexical text. Forced alignment can repair
+timing but cannot recover dialogue that Groq omitted, so lexical coverage must be
+a separate acceptance gate.
+
+Regardless of experiment outcome, ChatGPT full-episode two-pass word-by-word
+caption verification remains mandatory before production READY.
