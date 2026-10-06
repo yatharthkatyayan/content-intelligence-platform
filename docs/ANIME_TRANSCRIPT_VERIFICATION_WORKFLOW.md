@@ -983,3 +983,9 @@ Actual analysis-proxy frames from 649-774s were consumed for visual/action/speak
 
 Cumulative progress: **1129 / 1877 words (60.15%)**. Continue Pass 1 from immutable word index **1129** only after the required Telegram ACTION_REQUIRED phase notification and explicit user continuation.
 
+Source94 Pass 1 chunk 7 notification:
+- ACTION_REQUIRED eventId 398;
+- HTTP 202 / returned PENDING;
+- next immutable word index 1129;
+- wait for explicit user continuation before the next contiguous Pass-1 phase.
+
