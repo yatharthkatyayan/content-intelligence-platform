@@ -2856,3 +2856,27 @@ Live proxy-audio test #1106 proved `review.audio` can extract real audio from an
 `mcp.tunnel.status` test #1112 found both tunnel health/readiness URLs unreachable while the old control-agent calculation incorrectly reported READY. The false-READY bug is fixed in repository commits `df5f1a520e72` and `8af15e4aef63`; revalidate after deployment.
 
 Canonical details are in `docs/RENDERED_SHORT_ACCESS.md`, `docs/CHATGPT_MEDIA_BRIDGE.md`, `docs/PLATFORM_CAPABILITIES.md`, and `docs/CURRENT_ANIME_SHORTS_STATE.md`.
+
+### Dense-frame/audio-access Phase 2 completed — 2026-10-07
+
+Runtime deployment is now
+`766a41d85adcc8a0e48dfa9a2551bb4b554541bf`.
+
+Important validated state:
+- GENERATED_VIDEO frame review accepts up to 60 samples per request;
+- use repeated chronological windows for dense final QA;
+- ANALYSIS_PROXY audio extraction works but this ChatGPT control path exposes
+  the audio only as base64 text, not direct model audio;
+- historical Secure MCP Tunnel testing already proved tunnel reachability and
+  successful media-bridge tool invocation;
+- the same historical test also proved that the active ChatGPT connector did
+  not expose the returned MCP AudioContent block to the model;
+- therefore tunnel reachability and audio perception are separate issues;
+- do not reactivate/redesign the tunnel solely to solve direct listening;
+- the `mcp.tunnel.status` false-READY bug is fixed/deployed; an absent tunnel
+  sidecar now correctly reports UNAVAILABLE (#1133).
+
+The user explicitly requested no tunnel changes in this phase. Preserve that
+decision until there is new product/runtime evidence that MCP audio content is
+actually model-consumable.
+
