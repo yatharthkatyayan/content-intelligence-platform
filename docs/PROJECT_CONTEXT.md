@@ -2660,3 +2660,56 @@ Season-3 correctness guard:
 Do not claim Season 3 preprocessing is fully complete merely because it is
 queued. The new workflows must advance through analysis proxy, audio, video,
 mandatory ChatGPT caption validation and episode intelligence.
+
+
+### Season 3 dialogue-segment safety deployment complete — 2026-10-06
+
+The Season-3 preprocessing queue is now protected by the required dialogue
+segment fix.
+
+Deployment:
+- fresh update request: control issue #1080;
+- local updater validation completed successfully;
+- deployed runtime SHA:
+  `cda335b27a1b072b0ba101a90bcbf94a288bdc83`;
+- stack replacement completed successfully at 2026-10-06 15:58:59 local
+  updater time;
+- no pending updater request remains.
+
+The deployed code includes:
+- dialogue/closed-caption preference improvements in local episode handling;
+- replacement of sparse signs-only existing SourceSegments with full WhisperX
+  dialogue when the existing text is materially too sparse;
+- focused materializer tests covering sparse-sign replacement.
+
+Safety timing:
+- before deployment S03E01/source 110 had completed ANALYSIS_PROXY only and was
+  queued at AUDIO_PREPROCESSING with `audioCompletedAt=null`;
+- after deployment it remained `QUEUED / AUDIO_PREPROCESSING`,
+  `retryCount=0`, no error, and `audioCompletedAt=null`;
+- therefore S03E01 did not complete audio/segment materialization on the old
+  runtime and will enter that stage under the fixed runtime.
+
+Season preprocessing phase terminal summary:
+- Season 2 local inventory: 23 files;
+- S02E01 is already fully READY;
+- S02E02-E12, E14-E21 and E23 are queued/resumed at CAPTION_VALIDATION;
+- S02E13 is queued at ANALYSIS_PROXY;
+- S02E22 cannot be queued because the downloaded MKV is corrupt at its EBML
+  header and must be replaced/redownloaded;
+- Season 3 local inventory: 12 files;
+- all 12 now have workflows queued/reconciled;
+- S03E04 resumes at CAPTION_VALIDATION;
+- the other 11 Season-3 episodes are queued from ANALYSIS_PROXY, with S03E01
+  already having completed ANALYSIS_PROXY and waiting at AUDIO_PREPROCESSING.
+
+Source-87 caption-validation phase terminal summary:
+- Pass 1 reviewed indexes 0-1140;
+- reviewed words: 1141 / 2540 (~44.92%);
+- next word index: 1141;
+- durable ledger:
+  `docs/transcript-verification/source-87-pass1-ledger.json`.
+
+Per the user's explicit workflow rule, send one Telegram-path
+`ACTION_REQUIRED` notification after this durable checkpoint and then stop
+until the user explicitly requests continuation.
