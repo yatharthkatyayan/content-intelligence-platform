@@ -615,3 +615,37 @@ this session. The Content Platform control agent itself remains healthy; closed
 control issue #1143 is being safely reopened/reused as a temporary control
 transport workaround.
 
+## Next Short performance snapshot — 2026-10-07
+
+Fresh `youtube.analytics.sync(backfill=false)` data for Anime Moment Lab:
+
+- 3,581 views / 2,218 engaged views;
+- 32.12s average view duration;
+- 36.46% average viewed;
+- 134 likes / 3 comments / 2 shares;
+- 5 subscribers gained;
+- 820 thumbnail impressions / 5.24% CTR.
+
+Current per-video comparison:
+- Toji "47 Hours Nerfing Gojo": 37.47s AVD / 37.20% viewed but 0 comments,
+  0 shares and 0 subscribers;
+- "Gojo's Mission Had a Second Threat": 28.04s AVD / 34.82% viewed, 1
+  subscriber;
+- "Why This Hallway Never Ends": 32.94s AVD / 37.68% viewed, 2 comments,
+  2 shares and 4 subscribers; this remains the strongest conversion/engagement
+  proof despite lower raw AVD than the Toji Short.
+
+Retention implication:
+- all current Shorts lose viewers sharply during the opening;
+- the Hallway Short holds the explanatory middle materially better than Toji;
+- next production should combine a source receipt inside roughly 1-3 seconds
+  with a coherent argument/explanation body and a naturally debatable premise.
+
+Avoid optimizing only for spectacle/raw AVD. Current priority is a strong
+contradiction, moral/responsibility dispute, or evidence-backed argument that
+can earn comments and subscriber conversion.
+
+One YouTube backend sub-request returned HTTP 500 for video `bp08AgKPoNo`
+during sync. The overall sync completed and persisted fresh data. Telegram-path
+blocker event #386 was accepted HTTP 202 and was PENDING when returned.
+
