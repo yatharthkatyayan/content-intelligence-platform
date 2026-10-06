@@ -785,3 +785,74 @@ When source 95 is resumed:
 6. complete mandatory word-by-word full-episode transcript verification;
 7. only then move this idea into normal production planning.
 
+## Next Short backlog reconciliation — 2026-10-07
+
+Run:
+- `docs/short-production-runs/2026-10-07-next-short-001.md`.
+
+Fresh performance evidence changes the weighting of the existing backlog:
+- Toji "47 Hours Nerfing Gojo" now has the highest raw AVD (37.47s) but still
+  has 0 comments, 0 shares and 0 subscribers;
+- "Why This Hallway Never Ends" remains the strongest conversion/engagement
+  proof with 37.68% viewed, 2 comments, 2 shares and 4 subscribers;
+- therefore the next Short should not chase spectacle/Toji repetition alone;
+  prefer a fast visual receipt plus a coherent explanatory/argument body and a
+  premise viewers can genuinely disagree about.
+
+Existing-idea re-ranking before new public research:
+
+1. **Was Maki defending herself, or did revenge take over?**
+   - Current status: RESEARCHING / CAPTION_VALIDATION_REQUIRED.
+   - Source 94 / JJK S03E04 is already locally proxied with audio/video
+     preprocessing complete and is waiting at CAPTION_VALIDATION.
+   - Why it rises: strongest direct comment-war/moral-verdict structure, very
+     visual source, current Season 3 relevance, and it directly addresses the
+     channel's weak comment rate.
+
+2. **Shibuya liability court: Sukuna did it, Yuji confessed, Megumi started the
+   chain.**
+   - Current status: RESEARCHING / MULTI_SOURCE_VALIDATION_REQUIRED.
+   - Why it remains strong: three-way responsibility dispute creates a richer
+     natural comment prompt than a one-sided explainer.
+   - Cost: source 95 currently lacks its authoritative WHISPER_X episode
+     transcript and is FAILED at CAPTION_VALIDATION; S02E17 also needs verified
+     production readiness.
+
+3. **Yuji confessed to Sukuna's massacre because he wanted to be guilty.**
+   - Current status: RESEARCHING / TRANSCRIPT_PREPROCESSING_REQUIRED.
+   - Source 95 is local/proxied/video-processed but currently FAILED at
+     CAPTION_VALIDATION because the authoritative WHISPER_X full-episode
+     transcript is not ready.
+   - Why it remains high: immediate courtroom confession + Shibuya contradiction
+     is emotionally strong and easy to understand.
+
+4. **Yuji got sentenced to death twice and recruited both executioners.**
+   - Current status: RESEARCHING / MULTI_EPISODE_VALIDATION_REQUIRED.
+   - Why it remains high: strongest comedy-pattern concept in the backlog and
+     combines contradiction with character payoff.
+   - Cost: requires multiple Season 3 verified sources.
+
+5. **Geto's body became the weapon that beat Gojo.**
+   - Current status: RESEARCHING / SOURCE_VALIDATION_REQUIRED.
+   - Why it remains high: emotional cross-arc explanation aligns with the
+     Hallway Short's stronger explanatory/subscriber-conversion signal.
+
+6. **Gojo and Sukuna gave Jogo opposite performance reviews.**
+   - Current status: RESEARCHING / SOURCE_VALIDATION_REQUIRED.
+   - Strong clean contradiction and visual spectacle, but less inherently
+     comment-generating than the morality/responsibility concepts above.
+
+7. **Megumi accidentally created the disaster Yuji blamed himself for.**
+   - Current status: RESEARCHING / SOURCE_VALIDATION_REQUIRED.
+   - Still provocative, but must be framed carefully so causal contribution is
+     not falsely presented as moral/legal guilt.
+
+Deprioritized for this immediate cycle:
+- **Toji lost because he stopped being Toji** remains viable but is deliberately
+  deprioritized after the latest Toji Short produced no comments/subscribers;
+- pure powerscaling/reputation ideas rank below moral/psychological/causal
+  arguments unless new research reveals a materially stronger hook.
+
+This is a pre-research ranking only. Stage 6 public multi-platform research and
+the mandatory breadth pass may introduce or elevate stronger candidates.
+
