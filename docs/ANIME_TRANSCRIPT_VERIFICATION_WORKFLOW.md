@@ -847,3 +847,29 @@ Current claims:
 Do not duplicate review work for a source that has an active IN_PROGRESS ledger
 owned by another workstream. Episode preprocessing may continue independently,
 but ChatGPT word-by-word review must have one durable owner per source/pass.
+
+### Source 94 phased review checkpoint — Pass 1 chunk 1
+
+Source 94 / JJK S03E04 "Perfect Preparation" is now owned by the active
+2026-10-07 next-Short production run for caption validation.
+
+Durable ledger:
+`docs/transcript-verification/source-94-pass1-ledger.json`.
+
+Pass 1 chunk 1:
+- explicitly reviewed immutable WhisperX indexes 0-140;
+- 141 / 1877 baseline words reviewed (7.51%);
+- one confirmed phrase correction:
+  - indexes 108-109 `shadow Vokotsu` -> `shadow of Okkotsu`;
+- one ambiguity is intentionally retained at index 0 because supporting
+  English-audio evidence contains a possible leading "Well," that is absent
+  from the immutable WhisperX baseline and supporting subtitle;
+- no timing/index changes were made;
+- actual proxy frames for the reviewed scene range were consumed as visual
+  context;
+- direct model-consumable audio was unavailable, so the approved contextual
+  fallback evidence stack was used without claiming direct listening.
+
+Continue source94 Pass 1 from **word index 141** only after the required
+Telegram ACTION_REQUIRED phase notification and explicit user continuation.
+
