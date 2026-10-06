@@ -754,3 +754,17 @@ delivery until the notification outbox/provider reports `DELIVERED`. Resume
 Pass 1 only after explicit user continuation, starting at immutable word index
 **301**.
 
+### Source94 caption verification Pass 1 phase 3 — 2026-10-07
+
+The active next-Short run remains **Maki's massacre needs three verdicts, not one** using JJK S03E04 / sourceContentId 94.
+
+Mandatory full-episode caption verification has advanced through Pass 1 index **477**:
+- 478 / 1877 words explicitly reviewed (25.47%);
+- next index: **478**;
+- phase-3 corrections: `my...` -> `Mai.` and `Megami` -> `Megumi`;
+- index 320 standalone `It` remains unresolved rather than guessed;
+- cumulative Pass-1 ambiguities: 2;
+- cumulative confirmed Pass-1 lexical corrections: 7.
+
+Source94 remains at the CAPTION_VALIDATION production gate. Do not advance the Short to Episode Intelligence, final script/scene engineering or rendering until both complete word-by-word passes are finished and verification is READY.
+
