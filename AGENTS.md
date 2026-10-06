@@ -28,7 +28,23 @@ Before asking the user to perform a manual operational step, check
 
 When the user says "create the next Short" or gives an equivalent recurring anime-Short production instruction, follow `docs/NEXT_SHORT_CREATION_SOP.md` as the canonical ordered operating procedure.
 
-The default behavior is to execute the cycle autonomously using current analytics, backlog, local sources, verified preprocessing state, current fandom research and the existing Content Platform capabilities. Do not ask the user to choose the idea/episode/scene when the platform has enough evidence to make that editorial decision. Stop only at the SOP's explicit approval/dependency gates.
+The default behavior is to execute the cycle autonomously using current
+analytics, backlog, local sources, verified preprocessing state, multi-platform
+public fandom research and the existing Content Platform capabilities. Do not
+ask the user to choose the idea/episode/scene when the platform has enough
+evidence to make that editorial decision.
+
+Source readiness is not a creative blocker. If a needed episode is local,
+advance its available free/local preprocessing through the platform directly. If
+a needed source is missing or a paid/cloud GPU approval is required, send an
+ACTION_REQUIRED request through the platform Telegram notification path so the
+user does not need to monitor the chat.
+
+After every numbered stage in `docs/NEXT_SHORT_CREATION_SOP.md`, checkpoint the
+stage durably before advancing. Maintain a per-run ledger under
+`docs/short-production-runs/` and update the specialized canonical documents
+for ideas, caption verification, project state, creative rules and blockers as
+applicable. End-of-cycle documentation does not replace this per-stage rule.
 
 
 ## Mandatory per-turn repository durability
