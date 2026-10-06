@@ -511,3 +511,17 @@ Therefore:
   minimizing requests;
 - only if that removes the large timestamp outliers should Groq replace the
   local aligned timing baseline completely.
+
+
+### Groq v3 long-form timeout requirement — 2026-10-06
+
+Forced three-chunk long-form transcription uses roughly 8-minute lossless FLAC
+chunks for a normal 24-minute episode. A 180-second HTTP timeout proved too
+short: the first clean v3 source-87 run failed after about 192 seconds before a
+terminal Groq result could be persisted.
+
+Use a minimum 600-second per-request timeout for Groq long-form transcription.
+Keep the outer control-agent timeout at 30 minutes and the Spring media-client
+transcription timeout at 2 hours. Do not interpret the 180-second failure as an
+ASR quality failure or fall back to local WhisperX solely because of it.
+
