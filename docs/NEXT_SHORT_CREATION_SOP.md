@@ -624,9 +624,20 @@ Before asking for an attachment, exhaust the existing direct platform paths:
 GENERATED_VIDEO review artifacts/metadata/frames, media.rendered-access, and
 media.rendered-access-ensure where safe and appropriate.
 
-Never pretend a signed URL, job path, metadata response or frame sample means
-ChatGPT watched/listened to the complete rendered video. Complete QA must use
-actual media evidence appropriate to the quality dimension being judged.
+For visual QA, `review.frames` may request up to 60 shot-aware samples after
+the 2026-10-06 density change. Use repeated chronological windows when needed;
+do not accept the old 18-frame sparsity and do not assume 60 frames equals
+full-motion review.
+
+For audio QA, first distinguish extraction from perception. A successful
+`review.audio` response containing base64 audio proves the platform extracted
+the clip, not that ChatGPT actually heard it. Only claim direct listening when
+the active tool surface exposes the audio as model-consumable media.
+
+Never pretend a signed URL, job path, metadata response, base64 payload or frame
+sample means ChatGPT watched/listened to the complete rendered video. Complete
+QA must use actual media evidence appropriate to the quality dimension being
+judged.
 
 Exit condition: the actual rendered MP4 is directly accessible for full QA, or
 the user has been notified through Telegram of the exact attachment/access
