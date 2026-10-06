@@ -4,6 +4,35 @@ Updated: 2026-10-06
 
 ## Status
 
+## Production decision — 2026-10-07
+
+**Secure MCP Tunnel is no longer part of the active Content Platform production
+path.**
+
+Reason:
+- the tunnel successfully provided private MCP connectivity;
+- the bridge successfully returned MCP `AudioContent(audio/mpeg)`;
+- the active ChatGPT connector still did not expose that AudioContent to the
+  model as listenable/model-consumable audio;
+- audio listening was the production reason for keeping the tunnel.
+
+Therefore:
+- do not start, configure, deploy, health-check or depend on the tunnel for
+  normal Short production;
+- do not spend further engineering time on tunnel audio unless ChatGPT/OpenAI
+  later exposes model-consumable MCP audio and it can be empirically proven;
+- the tunnel/media-bridge history below is retained only as historical reference
+  and possible future reuse;
+- the existing optional tunnel code/config is dormant and is not being removed
+  wholesale in this rollback because the user asked to remove only the tunnel
+  changes introduced in the immediately preceding phase;
+- the 2026-10-07 `mcp.tunnel.status` false-READY fix and its regression test
+  were explicitly reverted before redeployment by user decision.
+
+Any older section below describing the tunnel as preferred, operational, READY,
+or future production infrastructure is historical and superseded by this
+decision.
+
 CODE_AVAILABLE_RUNTIME_TUNNEL_INACTIVE — the read-only media bridge code remains
 in the repository, but the latest live runtime check in this ChatGPT session did
 not have a usable media-bridge tunnel/tool connection.
