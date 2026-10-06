@@ -156,6 +156,11 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - list approved review artifacts such as analysis proxies and generated
     videos.
 - `review.metadata`
+- `review.frames`
+  - supports both `ANALYSIS_PROXY` and `GENERATED_VIDEO`;
+  - for GENERATED_VIDEO it returns real sampled JPEG frame bytes from the local
+    rendered MP4, not merely paths/metadata;
+  - use it for direct visual inspection of locally present rendered Shorts.
 - `review.audio`
   - returns a direct compressed audio clip from an `ANALYSIS_PROXY` only;
   - requires an exact timestamp range within the approved proxy duration; there is no application-enforced maximum clip duration;
@@ -185,10 +190,9 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - returns absolute proxy/episode timestamps for the verification words;
   - is intentionally silent on phone because it is an internal validation
     primitive.
-- `review.frames`
 - `review.shots`
 
-These are the preferred whole-episode/editorial review tools. They avoid
+These are the preferred whole-episode/editorial/review tools. They avoid
 arbitrary filesystem access and preserve source timestamp mapping.
 
 ### Anime episode workflow
@@ -248,8 +252,17 @@ word-index attestation before the artifact can become READY.
 - `episode.intelligence.submit`
 - `episode.creative`
 
-Do not enqueue missing preprocessing or analysis-proxy work without the user's
-approval. Reuse existing cached artifacts whenever possible.
+Reuse existing cached artifacts whenever possible.
+
+Local/free episode preprocessing and analysis-proxy work exposed by the existing
+platform actions is operator-owned: ChatGPT may queue/resume it autonomously
+when it is needed for the selected Short. Do not ask the user to run manual
+processing that an allowlisted platform action can perform.
+
+Explicit user approval remains required before paid/cloud GPU launches, paid
+service enablement or other real cost/security-boundary changes. If approval or
+missing source media is required, send the dependency through the Telegram
+notification path rather than relying on active chat monitoring.
 
 ### Anime Moment Hook / editorial workflow
 
@@ -271,6 +284,15 @@ approval. Reuse existing cached artifacts whenever possible.
 - `media.rendered-access-ensure`
 
 `media.rendered-access` is read-only.
+
+For locally present rendered Shorts, prefer the direct local review path first:
+`review.artifacts` with `artifactType=GENERATED_VIDEO`, then
+`review.metadata` / `review.frames`. This avoids unnecessary R2 use and has
+been live-validated against generated Shorts.
+
+`media.rendered-access` / `media.rendered-access-ensure` remain the
+whole-file private bridge when a complete MP4 must be retrieved outside the
+local review primitives.
 
 `media.rendered-access-ensure` is the mutating rehydration path. If a finished
 Short has aged out of R2 and is `LOCAL_ONLY`, this action requeues the
@@ -348,6 +370,12 @@ delivery without duplicate claims.
 Therefore media rendering, WhisperX, local preprocessing, GPU work, analytics
 sync, and other long jobs must not be used as a reason for delaying a
 user-facing notification.
+
+All blockers, small or large, must be surfaced through `notification.send`.
+Use ACTION_REQUIRED/APPROVAL_REQUIRED when the user must act or approve; use
+INFO when no immediate action is required. This includes any code/platform
+limitation that prevents ChatGPT from producing or verifying the desired Short
+quality.
 
 Routine internal media calls are intentionally silent on phone when the
 persisted episode workflow already owns the meaningful lifecycle. This includes
