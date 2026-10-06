@@ -389,7 +389,7 @@ Where am I?
             response.model,
         )
 
-    def test_groq_full_episode_uses_single_compressed_audio_request(self):
+    def test_groq_short_episode_uses_single_compressed_audio_request(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
             episode = root / "episode.mkv"
@@ -410,7 +410,7 @@ Where am I?
                     "codec_type": "audio",
                     "tags": {"language": "eng", "title": "English Dub"},
                 }],
-                "format": {"duration": "1435.0"},
+                "format": {"duration": "300.0"},
             }
 
             def fake_run(command, label, timeout_seconds=7200):
@@ -476,7 +476,7 @@ Where am I?
         self.assertIsNone(response.windowEndTimeSeconds)
         self.assertEqual(2, len(response.words))
 
-    def test_groq_full_episode_uses_two_lossless_chunks_when_full_flac_is_too_large(self):
+    def test_groq_short_episode_uses_two_lossless_chunks_when_full_flac_is_too_large(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
             episode = root / "episode.mkv"
@@ -500,7 +500,7 @@ Where am I?
                     "codec_type": "audio",
                     "tags": {"language": "eng", "title": "English Dub"},
                 }],
-                "format": {"duration": "1435.0"},
+                "format": {"duration": "300.0"},
             }
 
             def fake_run(command, label, timeout_seconds=7200):
@@ -572,7 +572,7 @@ Where am I?
         self.assertEqual("world", response.words[1].text)
         self.assertGreater(response.words[1].startTimeSeconds, 700.0)
 
-    def test_groq_full_episode_uses_three_lossless_chunks_when_two_are_still_too_large(self):
+    def test_groq_long_episode_prefers_three_lossless_chunks_for_quality(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
             episode = root / "episode.mkv"
@@ -581,21 +581,15 @@ Where am I?
             original_root = main.LOCAL_MEDIA_ROOT
             original_source_dir = main.SOURCE_DIR
             original_run = main.run_command
-            original_safe_bytes = main.FREE_TIER_SAFE_FILE_BYTES
 
             main.LOCAL_MEDIA_ROOT = root
             main.SOURCE_DIR = root
-            main.FREE_TIER_SAFE_FILE_BYTES = 100
+            captured_labels = []
 
             def fake_run(command, label, timeout_seconds=7200):
+                captured_labels.append(label)
                 output = Path(command[-1])
-                if label == "EXTRACT FULL ENGLISH DUB AUDIO FOR GROQ FLAC":
-                    output.write_bytes(b"x" * 101)
-                else:
-                    duration = float(command[command.index("-t") + 1])
-                    output.write_bytes(
-                        b"x" * (101 if duration > 600.0 else 50)
-                    )
+                output.write_bytes(b"lossless-chunk")
                 return SimpleNamespace(stdout="", stderr="")
 
             main.run_command = fake_run
@@ -612,14 +606,29 @@ Where am I?
             finally:
                 main.LOCAL_MEDIA_ROOT = original_root
                 main.SOURCE_DIR = original_source_dir
-                main.FREE_TIER_SAFE_FILE_BYTES = original_safe_bytes
                 main.run_command = original_run
 
         self.assertEqual("3_chunk_flac", strategy)
         self.assertEqual(3, len(windows))
         self.assertEqual(3, len(paths))
-        self.assertAlmostEqual(6.0, windows[0][1] - windows[1][0], places=2)
-        self.assertAlmostEqual(6.0, windows[1][1] - windows[2][0], places=2)
+        self.assertEqual(
+            [
+                "EXTRACT GROQ ENGLISH DUB FLAC PART 1",
+                "EXTRACT GROQ ENGLISH DUB FLAC PART 2",
+                "EXTRACT GROQ ENGLISH DUB FLAC PART 3",
+            ],
+            captured_labels,
+        )
+        self.assertAlmostEqual(
+            6.0,
+            windows[0][1] - windows[1][0],
+            places=2,
+        )
+        self.assertAlmostEqual(
+            6.0,
+            windows[1][1] - windows[2][0],
+            places=2,
+        )
 
     def test_local_media_reference_resolves_inside_configured_root(self):
         with tempfile.TemporaryDirectory() as temp_dir:
