@@ -30,8 +30,38 @@ materialization, caption rendering, TTS/media execution, encoding, artifact
 persistence, notifications and cost/safety guards.
 
 When enough information exists, do not ask the user to choose the topic,
-episode, hook, scene or framing. Make those editorial decisions. Stop only at
-real approval/dependency gates documented below.
+episode, hook, scene or framing. Make those editorial decisions. Source
+readiness is not a creative blocker: locally available processing work is
+operator-owned and should be advanced through the existing platform endpoints.
+
+When user input is genuinely required but the user may not be watching the
+chat, send the request through the platform notification outbox/Telegram path
+with kind ACTION_REQUIRED. The chat may also record the blocker, but chat alone
+is not sufficient for missing-source or paid-GPU approval requests.
+
+## Mandatory per-stage repository checkpoint
+
+Repository durability is a stage boundary, not merely an end-of-cycle task.
+
+After **every numbered SOP stage** reaches its exit condition, and before moving
+to the next stage:
+
+1. perform a durability check;
+2. persist the stage's decisions, discoveries, IDs, state changes, blockers and
+   next action in the appropriate canonical repository document(s);
+3. during an active Short-production cycle, maintain a durable run checkpoint
+   under `docs/short-production-runs/` (one run ledger per production cycle)
+   so another chat can see exactly which stage completed and what stage comes
+   next;
+4. update specialized durable records as applicable, especially
+   `docs/SHORT_IDEA_BACKLOG.md`, source-specific caption ledgers,
+   `docs/CURRENT_ANIME_SHORTS_STATE.md`, `docs/PROJECT_CONTEXT.md`, this SOP
+   and capability/future-scope docs;
+5. only then advance to the next stage.
+
+Even when a stage produces no code change, its meaningful output or no-op
+conclusion must be checkpointed in the run ledger. This rule is strict so a chat
+disconnect cannot erase multi-stage production progress.
 
 ## Evidence hierarchy
 
@@ -131,19 +161,43 @@ cached.
 
 Never equate "not READY" with "not available".
 
-Exit condition: ready sources and potentially usable sources are both known.
+This inventory is **not a blocker on idea quality**:
+- if an episode is local but needs processing, ChatGPT/operator should start or
+  resume the required free/local processing through the existing platform
+  endpoints and reuse caches without asking the user to operate it manually;
+- if the selected idea needs a source that is not local, send the user a
+  Telegram-path ACTION_REQUIRED notification naming the exact anime/season/
+  episode/source needed and why it improves the Short;
+- while that dependency is unresolved, continue every other useful discovery,
+  scripting, evidence-gathering or preparation step that does not depend on the
+  missing source.
+
+Exit condition: ready sources and potentially usable sources are known, and any
+missing-source dependency has been notified without treating inventory itself as
+a creative blocker.
 
 ### Step 6 — Research current fandom/trend opportunities
 
-Use current public web research where it improves idea quality:
-- Reddit anime/fandom communities
+Use broad current public research where it improves idea quality. Do not
+limit discovery to Reddit. Search across accessible public platforms and sources
+such as:
+- Reddit anime/manga/fandom communities
+- YouTube comments, creator discussions and comparable Shorts/videos
+- X/Twitter public discussions and recurring arguments
+- TikTok/public short-form trend discussions when accessible
+- anime forums and other public community boards
+- search/news interest and trend data
+- fan blogs, discussion sites and public Q&A
 - recent episode/discussion threads
 - recurring fandom arguments and misconceptions
 - memes/running jokes
 - theories and interpretations
 - current character/power debates with real anime receipts
 - current interest around relevant arcs/characters
-- comparable successful public discussions/content when useful
+- comparable successful public content when useful
+
+Platform availability can vary, so use the strongest accessible mix rather than
+depending on one community.
 
 Community discussion is an engagement signal, not factual authority. Separate
 canon fact, interpretation and theory. Do not invent controversy unsupported by
@@ -169,7 +223,15 @@ callback, moral argument and alternate perspective.
 
 These are attempts, not quotas. Reject forced weak concepts.
 
-Exit condition: selection is based on a broad search, not the easiest episode.
+**Every candidate produced by this mandatory breadth pass must be durably
+stored for future chats**, including candidates that are selected, deferred,
+source-blocked or rejected. Record at least the premise, scope/format, source
+needs, engagement hypothesis, current status and rejection/defer reason when
+applicable in `docs/SHORT_IDEA_BACKLOG.md` and the active run ledger. Do not
+leave breadth-pass ideas only in chat.
+
+Exit condition: selection is based on a broad search, not the easiest episode,
+and all generated breadth-pass candidates are durably recorded.
 
 ### Step 8 — Score and select the winning idea
 
@@ -206,13 +268,21 @@ For every source needed by the winning idea:
 If local/free preprocessing is required, use episode.preprocess or the
 idempotent batch path and continue other editorial work rather than blocking.
 
-If paid/cloud GPU is genuinely needed, stop and obtain explicit user approval.
+If paid/cloud GPU is genuinely needed, explicit user approval remains required.
+Request that approval through `notification.send` with kind ACTION_REQUIRED so
+the user receives it through Telegram and does not need to monitor the chat.
 After approval use the observable GridShare lifecycle, verify that useful GPU
 work actually starts, stop failed/stalled/idle paid GPUs promptly, fetch and
 verify artifacts locally, and ensure the GPU stops after durable retrieval.
 
-If a materially better idea needs source media that is not local, ask the user
-for the specific episode/anime required.
+If a materially better idea needs source media that is not local, send a
+Telegram-path ACTION_REQUIRED request for the specific episode/anime required
+and explain the concrete editorial reason. Do not rely on a chat-only question
+for this dependency.
+
+All local/free processing that the current platform exposes is operator-owned:
+start/resume it through the existing endpoints without asking the user to run
+manual commands.
 
 Exit condition: every required source is available or its real dependency is
 identified.
@@ -259,8 +329,18 @@ Caption work is phased. After each durable contiguous phase:
    and exact next word index;
 4. stop caption work until the user explicitly asks to continue.
 
-An active source/pass ledger owns that review; do not duplicate another chat's
-caption work.
+Avoid duplicate concurrent caption work, but ownership is not permanent.
+
+Before starting or resuming a source/pass:
+- check the source-specific ledger and the available current project/chat state
+  for evidence that another chat is **actively** progressing that same source
+  and pass;
+- if another chat is actively working it, do not duplicate the review;
+- if the previous chat is no longer actively working the validation, ChatGPT may
+  take over from the last durable ledger checkpoint;
+- when taking over, first checkpoint the takeover/next exact word index in the
+  ledger/run documentation so two chats do not accidentally restart the same
+  range.
 
 Exit condition: every source required by the Short has READY verification.
 
@@ -275,7 +355,14 @@ requires ChatGPT-generated intelligence.
 
 Reuse cached episode intelligence.
 
-Exit condition: required episode context is production-ready/searchable.
+Episode Intelligence is a **navigation/reference artifact**, not final visual or
+editorial truth. It may help locate likely moments, characters, events and
+story context, but it does not dictate exact accuracy, screen composition,
+subject position, framing or the final source range.
+
+Exit condition: required episode context is production-ready/searchable, with
+the understanding that final accuracy still requires direct source-media
+verification.
 
 ### Step 13 — Inspect actual source evidence before writing the final script
 
@@ -297,11 +384,19 @@ Find:
 - escalation/payoff visuals
 - better adjacent/cross-episode receipts when they exist
 
-Verify the visual actually contains the intended subject/action. Use analysis
-proxies as the default editorial copy and original episodes for targeted final
-detail/crop validation.
+ChatGPT must independently verify the actual footage rather than trusting
+Episode Intelligence, transcript summaries or automated shot labels. Watch/
+inspect the real proxy/video segment when directly model-consumable and verify
+the visible subject, action, screen position, shot changes and reaction timing
+personally. When continuous video is not directly consumable, use sufficiently
+dense frame/shot/visual-context inspection to make the same decision from the
+actual source frames.
 
-Exit condition: every major claim has viable source evidence.
+Use analysis proxies as the default editorial copy and original episodes for
+targeted final detail/crop validation.
+
+Exit condition: every major claim has viable source evidence and the relevant
+visual content/subject position has been directly verified from source media.
 
 ### Step 14 — Fact-check the thesis and claim boundaries
 
@@ -367,13 +462,24 @@ Exit condition: every story beat is grounded to actual media.
 Prefer subject-aware portrait framing when the important subject/action remains
 readable.
 
-Use FIT_BLUR/full-source intentionally for wide two-person compositions, crowds,
-action crossing the full 16:9 frame or scenes where portrait would remove
-important information.
+Before using FIT_BLUR/full-source, first attempt to preserve the scene in an
+engaging portrait treatment. Preferred tools include:
+- subject-aware portrait crop;
+- controlled horizontal pan/reframe left-to-right or right-to-left;
+- subject tracking/focus movement;
+- splitting one widescreen source run into editorially motivated portrait
+  reframes/reaction cuts;
+- other deterministic portrait reframing that keeps the required information
+  visible.
 
-Inspect representative frames first, use precise focusX/subject position where
-available, split ranges at natural shot/composition boundaries and never use
-crop to rescue semantically wrong footage.
+FIT_BLUR/full-source is the **last-resort fallback** when no sensible portrait
+crop/pan/reframe can preserve all important characters/action/composition. A
+wide or two-character shot alone is not sufficient reason to choose FIT_BLUR if
+portrait panning/reframing can show the whole needed scene cleanly.
+
+Inspect representative frames and shot changes first, use precise focusX/subject
+position where available, split ranges at natural shot/composition boundaries
+and never use crop to rescue semantically wrong footage.
 
 Exit condition: important faces/actions/reactions will remain visible.
 
@@ -489,11 +595,23 @@ Use:
 R2 is temporary private cache only. Rendered-Short remote retention is capped at
 72 hours and the local MP4 remains authoritative.
 
-For complete ChatGPT media QA, use model-consumable media only if the current
-runtime genuinely supports it. Otherwise use the accepted direct-upload
-workflow rather than pretending a signed URL means ChatGPT watched/listened.
+Prefer direct ChatGPT access to the rendered media through the platform when
+that capability is currently working; do not unnecessarily route through R2 or
+ask the user for an attachment when the rendered artifact is already directly
+accessible.
 
-Exit condition: actual rendered MP4 is available for full QA.
+If a code/runtime change makes the rendered media inaccessible to ChatGPT,
+state that concrete access problem in the chat. If full QA requires the user to
+attach the rendered media, send a Telegram-path ACTION_REQUIRED notification
+asking for that attachment so the user does not need to actively monitor the
+chat.
+
+Never pretend a signed URL or metadata response means ChatGPT actually watched
+or listened to the media.
+
+Exit condition: the actual rendered MP4 is directly accessible for full QA, or
+the user has been notified through Telegram of the exact attachment/access
+dependency.
 
 ### Step 24 — Review the complete rendered Short
 
@@ -552,7 +670,11 @@ YouTube publication is a separate gate. Publication writes are currently
 disabled; do not enable write scopes or upload automatically. Human approval
 remains authoritative when publication is restored.
 
-### Step 27 — Persist the cycle before replying
+### Step 27 — Final cycle reconciliation before replying
+
+This is the final reconciliation, **not the first durability update**. The strict
+per-stage checkpoint rule above requires repository updates after every stage
+throughout the cycle.
 
 Before the final ChatGPT response reconcile, as applicable:
 - docs/SHORT_IDEA_BACKLOG.md
@@ -578,13 +700,18 @@ uses the newest audience evidence at Step 3.
 
 ## Approval / stop gates
 
-Stop and ask the user when:
+Obtain user approval/input when:
 - paid/cloud GPU launch is required
 - a paid API/service must be enabled
 - a materially better idea needs source media not locally available
 - YouTube publication/write scopes or publish approval are required
 - a security/cost ceiling would need to change
 - a genuinely subjective strategic choice requires the user's preference
+
+For paid-GPU approval, missing-source acquisition, rendered-media attachment
+requests and other production dependencies the user may need to act on, send an
+ACTION_REQUIRED Telegram notification through the platform notification path.
+Do not rely on the user continuously watching the chat.
 
 Do not stop merely to ask:
 - which idea to choose
