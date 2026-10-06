@@ -19,7 +19,7 @@ import java.util.Map;
 public class TelegramMediaJobNotificationSender
         implements MediaJobNotificationSender {
 
-    private static final int MAX_ERROR_LENGTH = 700;
+    static final int MAX_TELEGRAM_VISIBLE_TEXT_LENGTH = 4000;
     private static final String SECTION_BREAK = "\n\n";
 
     private final MediaJobNotificationProperties properties;
@@ -47,7 +47,8 @@ public class TelegramMediaJobNotificationSender
 
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("chat_id", chatId);
-        payload.put("text", formatMessage(event));
+        payload.put("text", formatTelegramHtml(event));
+        payload.put("parse_mode", "HTML");
         payload.put("disable_web_page_preview", true);
 
         if (event.getActionUrl() != null
@@ -117,46 +118,63 @@ public class TelegramMediaJobNotificationSender
     String formatMessage(MediaJobNotificationEvent event) {
         PlatformNotificationKind kind = event.getNotificationKind();
 
+        String message;
         if (kind != null
                 && kind != PlatformNotificationKind.MEDIA_JOB) {
-            return formatPlatformMessage(event, kind);
+            message = formatPlatformMessage(event, kind);
+        } else {
+            message = formatMediaJobMessage(event);
         }
 
-        return formatMediaJobMessage(event);
+        return shortenToVisibleLength(
+                message,
+                MAX_TELEGRAM_VISIBLE_TEXT_LENGTH
+        );
+    }
+
+    String formatTelegramHtml(MediaJobNotificationEvent event) {
+        String message = formatMessage(event);
+        int firstBreak = message.indexOf(SECTION_BREAK);
+
+        if (firstBreak < 0) {
+            return "<b>" + escapeHtml(message) + "</b>";
+        }
+
+        String title = message.substring(0, firstBreak);
+        String remainder = message.substring(
+                firstBreak + SECTION_BREAK.length()
+        );
+
+        return "<b>"
+                + escapeHtml(title)
+                + "</b>"
+                + SECTION_BREAK
+                + escapeHtml(remainder);
     }
 
     private String formatPlatformMessage(
             MediaJobNotificationEvent event,
             PlatformNotificationKind kind
     ) {
-        String title = switch (kind) {
+        String generatedTitle = switch (kind) {
             case TASK -> taskTitle(event);
-            case INFO -> firstNonBlank(event.getTitle(), "ℹ️ Update");
-            case APPROVAL_REQUIRED ->
-                    firstNonBlank(event.getTitle(), "🟠 Approval needed");
-            case ACTION_REQUIRED ->
-                    firstNonBlank(event.getTitle(), "🔔 Action needed");
-            case ARTIFACT_READY ->
-                    firstNonBlank(event.getTitle(), "▶️ Short ready");
+            case INFO -> "ℹ️ Update";
+            case APPROVAL_REQUIRED -> "🟠 Approval needed";
+            case ACTION_REQUIRED -> "🔔 Action needed";
+            case ARTIFACT_READY -> "▶️ Short ready";
             case MEDIA_JOB -> "";
         };
 
-        StringBuilder message = new StringBuilder(title);
-
-        if (event.getMessage() != null
-                && !event.getMessage().isBlank()) {
-            message.append(SECTION_BREAK)
-                    .append(shorten(event.getMessage(), 180));
-        }
+        String title = firstNonBlank(event.getTitle(), generatedTitle);
+        String body = normalizeBody(event.getMessage());
+        String footer = null;
 
         if (event.getElapsedSeconds() != null
                 && event.getElapsedSeconds() >= 0) {
-            message.append(SECTION_BREAK)
-                    .append("⏱ ")
-                    .append(formatElapsed(event.getElapsedSeconds()));
+            footer = "⏱ " + formatElapsed(event.getElapsedSeconds());
         }
 
-        return message.toString();
+        return composePlatformMessage(title, body, footer);
     }
 
     private String formatMediaJobMessage(
@@ -206,10 +224,52 @@ public class TelegramMediaJobNotificationSender
                 && event.getErrorMessage() != null
                 && !event.getErrorMessage().isBlank()) {
             message.append(SECTION_BREAK)
-                    .append(shorten(event.getErrorMessage(), 140));
+                    .append(normalizeBody(event.getErrorMessage()));
         }
 
         return message.toString();
+    }
+
+    private String composePlatformMessage(
+            String title,
+            String body,
+            String footer
+    ) {
+        String normalizedTitle = normalizeTitle(title);
+        String normalizedFooter = normalizeBody(footer);
+
+        int fixedLength = normalizedTitle.length();
+        if (normalizedFooter != null) {
+            fixedLength += SECTION_BREAK.length()
+                    + normalizedFooter.length();
+        }
+
+        String normalizedBody = normalizeBody(body);
+        String fittedBody = null;
+        if (normalizedBody != null) {
+            int bodyBudget = MAX_TELEGRAM_VISIBLE_TEXT_LENGTH
+                    - fixedLength
+                    - SECTION_BREAK.length();
+            if (bodyBudget > 0) {
+                fittedBody = shortenToVisibleLength(
+                        normalizedBody,
+                        bodyBudget
+                );
+            }
+        }
+
+        StringBuilder message = new StringBuilder(normalizedTitle);
+        if (fittedBody != null && !fittedBody.isBlank()) {
+            message.append(SECTION_BREAK).append(fittedBody);
+        }
+        if (normalizedFooter != null) {
+            message.append(SECTION_BREAK).append(normalizedFooter);
+        }
+
+        return shortenToVisibleLength(
+                message.toString(),
+                MAX_TELEGRAM_VISIBLE_TEXT_LENGTH
+        );
     }
 
     private String taskTitle(MediaJobNotificationEvent event) {
@@ -309,29 +369,51 @@ public class TelegramMediaJobNotificationSender
                 : value.trim();
     }
 
-    private String statusEmoji(MediaJobNotificationEvent event) {
-        if (event.getToStatus() == null) {
-            return "🎬";
+    private String normalizeTitle(String value) {
+        if (value == null || value.isBlank()) {
+            return "ℹ️ Update";
         }
-        return switch (event.getToStatus()) {
-            case QUEUED -> "🕒";
-            case PROCESSING -> "⚙️";
-            case PAUSED -> "⏸️";
-            case COMPLETED -> "✅";
-            case FAILED -> "❌";
-        };
+        return value.replaceAll("\\s+", " ").trim();
     }
 
-    private String shorten(String value) {
-        return shorten(value, MAX_ERROR_LENGTH);
+    private String normalizeBody(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return value
+                .replace("\r\n", "\n")
+                .replace('\r', '\n')
+                .trim();
     }
 
-    private String shorten(String value, int maxLength) {
-        String normalized = value.replaceAll("\\s+", " ").trim();
-        if (normalized.length() <= maxLength) {
-            return normalized;
+    private String shortenToVisibleLength(
+            String value,
+            int maxLength
+    ) {
+        if (value == null || value.length() <= maxLength) {
+            return value;
         }
-        return normalized.substring(0, maxLength - 3) + "...";
+        if (maxLength <= 3) {
+            return value.substring(0, Math.max(0, maxLength));
+        }
+
+        int end = maxLength - 3;
+        if (end > 0
+                && end < value.length()
+                && Character.isHighSurrogate(value.charAt(end - 1))
+                && Character.isLowSurrogate(value.charAt(end))) {
+            end--;
+        }
+
+        return value.substring(0, end) + "...";
+    }
+
+    private String escapeHtml(String value) {
+        return value
+                .replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;");
     }
 
     private String toJson(Map<String, Object> payload) {
