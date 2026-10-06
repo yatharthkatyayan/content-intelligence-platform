@@ -2772,3 +2772,33 @@ gates such as paid/cloud GPU launches, enabling paid services, obtaining missing
 source media for a materially better idea, changing cost/security ceilings, and
 YouTube publication/write approval while publication remains disabled.
 
+### Recurring SOP refinements accepted — 2026-10-06
+
+The user refined the canonical recurring Short-production procedure. Current
+binding rules are now recorded in `docs/NEXT_SHORT_CREATION_SOP.md`,
+`docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`,
+`docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`,
+`docs/CURRENT_ANIME_SHORTS_STATE.md`, and `AGENTS.md`.
+
+Key changes:
+- local source preprocessing is operator-owned and source readiness must not
+  artificially weaken idea selection;
+- missing-source requests and paid-GPU approval requests must use Telegram
+  ACTION_REQUIRED rather than relying on active chat monitoring;
+- fandom/trend discovery is explicitly multi-platform, not Reddit-only;
+- every mandatory breadth-pass idea is persisted for future chats;
+- caption validation remains phased/two-pass with Telegram continuation after
+  every durable phase, and inactive prior-chat ownership may be taken over from
+  the last persisted index;
+- Episode Intelligence is reference context only; exact visual accuracy and
+  subject position require direct source-media inspection;
+- portrait crop/pan/tracking/reframing is preferred over FIT_BLUR whenever it
+  can preserve the full useful scene;
+- direct rendered-media access should be used when available; if an attachment
+  is required for QA, request it through Telegram ACTION_REQUIRED;
+- repository durability is strictly enforced after **every** numbered SOP
+  stage. Per-run ledgers live under `docs/short-production-runs/`.
+
+The per-run ledger convention is documented at
+`docs/short-production-runs/README.md`.
+
