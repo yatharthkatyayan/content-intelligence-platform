@@ -687,3 +687,26 @@ both the full helper and the first bounded helper returned HTTP 500. Do not
 blindly retry identical requests. Continue using the immutable WhisperX
 baseline, Groq as lexical supporting evidence, canonical names/context and other
 reliable evidence while unresolved words remain explicitly ambiguous.
+
+
+### Source 87 phased review checkpoint — Pass 1 chunk 2
+
+Source 87 Pass 1 now covers immutable WhisperX indexes 0-280.
+
+The second contiguous review chunk covered 141-280. Every baseline index in the
+chunk was explicitly considered; compact ranges in the ledger are storage
+compression only.
+
+New unresolved spans are retained as `PASS1_AMBIGUOUS` where:
+- WhisperX contains overlapping near-zero-confidence insertions;
+- exact contractions/interjections differ across ASR/supporting transcript
+  evidence;
+- WhisperX appears to have omitted leading spoken words.
+
+The proxy verification transcript helper remains broken on source 87:
+`review.audio-transcript-full` and multiple bounded
+`review.audio-transcript` calls returned HTTP 500. Do not treat that runtime
+failure as lexical evidence and do not blindly repeat the same requests.
+
+Continue Pass 1 from word index 281. All ambiguous spans must be revisited during
+Pass 2 or after the direct-audio evidence path is repaired.
