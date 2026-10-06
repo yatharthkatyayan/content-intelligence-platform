@@ -1994,3 +1994,43 @@ Final Phase 2 decision:
 A Spring safety patch now makes verification request a timing-authoritative
 `WHISPER_X` full-coverage transcript explicitly, preventing the source-87 Groq
 benchmark row from replacing the older safer timing baseline.
+
+
+### Phase 2 timeout-safe boundary — 2026-10-06
+
+Phase 2 analysis is complete. Final evidence-based verdict:
+- Groq Free `whisper-large-v3` is useful as remote lexical ASR and completed a
+  fresh source-87 single-request benchmark in 306.339 seconds for 1435.039
+  seconds of source audio;
+- it is **not accepted as timing-authoritative** because the persisted
+  single-request result had large timestamp outliers and omitted confirmed
+  dialogue around ~285-294 seconds;
+- targeted Groq diagnostic issue #927 for 240-300 seconds also failed to recover
+  the known doctor / reverse-cursed-energy / Shoko dialogue;
+- forced three-chunk full-episode attempts #914 and #919 did not produce a
+  successful validated replacement transcript.
+
+Committed safety behavior:
+- caption-verification context explicitly selects a full-coverage
+  `WHISPER_X` transcript for timing authority;
+- newer persisted Groq rows remain available for lexical comparison/benchmarking
+  but cannot silently replace WhisperX timing;
+- Groq-only timing fails closed for production verification;
+- next architecture candidate is Groq lexical ASR plus a lightweight forced
+  alignment layer, benchmarked against preserved WhisperX timing.
+
+Runtime deployment state at this boundary:
+- branch head containing the safety code/docs is
+  `840b108fb61c8f939ad6bf76efd467a3a473805c`;
+- current running deployment is still
+  `ac46e143290974cbc47b2292631334fcbcc2fccd`;
+- local updater has passed the focused Spring suite (87/87) for the new
+  candidate and reached `building media-worker candidate 840b108fb61c`;
+- no terminal deploy success/failure has appeared yet;
+- do not claim the runtime safety selector is active until the updater reports a
+  new deployed SHA and source 87 verification context returns
+  `WHISPER_X / distil-large-v3`.
+
+Next phase must begin by checking the updater terminal state only. If the deploy
+completed, fetch source 87 verification context and verify the engine/model
+selection. Do not repeat the Groq benchmark/comparison work.
