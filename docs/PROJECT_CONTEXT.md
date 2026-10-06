@@ -2880,3 +2880,20 @@ The user explicitly requested no tunnel changes in this phase. Preserve that
 decision until there is new product/runtime evidence that MCP audio content is
 actually model-consumable.
 
+### Tunnel production-path rollback — 2026-10-07
+
+The user decided Secure MCP Tunnel has no current production value because its
+required purpose was direct audio listening, and historical validation already
+proved that the ChatGPT connector did not expose MCP AudioContent to the model.
+
+Current authoritative rule:
+- tunnel is not part of the active production path;
+- do not spend time starting/configuring/debugging it for normal Short work;
+- keep historical bridge/tunnel code dormant for possible future reuse only;
+- the tunnel-status observability code/test added during the immediately prior
+  phase were reverted before redeployment;
+- keep the 60-frame rendered-review enhancement.
+
+Revisit the tunnel only if ChatGPT/OpenAI later provides a model-consumable MCP
+audio path and that capability is empirically validated.
+
