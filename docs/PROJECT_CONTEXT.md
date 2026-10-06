@@ -2139,3 +2139,29 @@ Final Phase 2 rule:
   remote ASR evidence until a separate forced-alignment approach is validated;
 - Groq-only timing must continue to fail closed;
 - do not repeat the Phase 2 Groq benchmark/comparison work.
+
+
+### Phase 3A active — Groq PCM-WAV parity — 2026-10-06
+
+Phase 2 is complete. The active next experiment is a controlled full-episode
+Groq format-parity test on source 87.
+
+Implemented on the active branch:
+- Groq full-episode audio extraction now uses the same 16 kHz mono
+  `pcm_s16le` WAV format used by local WhisperX;
+- long episodes still use three quality-first chunks with 6-second overlap;
+- Groq cache identity now includes `full_episode_audio_format=wav_pcm_s16le`,
+  so the WAV experiment cannot reuse the old FLAC transcript;
+- unit tests were updated to assert the WAV/PCM extraction contract.
+
+Safety invariants remain unchanged:
+- `WHISPER_X / distil-large-v3` remains production timing authority;
+- a new Groq row cannot take over caption verification timing;
+- Groq remains lexical/diagnostic only;
+- caption validation is performed by ChatGPT word-by-word in two complete
+  passes, preserving immutable baseline word indexes/timestamps.
+
+After deployment, run one fresh source-87 Groq WAV full-episode comparison. If
+lexical completeness is still insufficient, do not keep varying lossless
+containers; move to the planned lexical-plus-forced-alignment experiment while
+retaining ChatGPT verification as the final correctness gate.
