@@ -488,3 +488,15 @@ Phase 2, after explicit user continuation:
 3. request one follow-up deployment of the latest branch head because the tunnel-status regression fix/docs were committed after the first updater fetched `6d969fa5ce91`;
 4. verify `mcp.tunnel.status` reports UNAVAILABLE when the sidecar endpoints cannot be reached;
 5. persist the final deployed SHA and live validation results.
+
+### Dense-frame/audio-access Phase 2 checkpoint A — 2026-10-07
+
+Phase 2 steps 1-2 are complete and durably checkpointed before the follow-up deployment:
+
+- updater status #1125 confirms the first deployment completed successfully at `6d969fa5ce91e645507a9f7ccf0f877c39017015`;
+- the long media-worker candidate build finished around 00:20 local, media-worker review tests passed, media-bridge tests passed, and the stack deployed successfully around 00:21:40 local;
+- live control issue #1126 called `review.frames` against local GENERATED_VIDEO `geto-gojo-morality-patch-engagement-bait-v2.mp4` with `maxSamples=60` and received HTTP 200;
+- therefore the deployed runtime now accepts the new bounded 60-frame review request rather than the old 18-frame ceiling;
+- the request remains shot-aware and may return fewer than 60 samples when the selected window contains fewer meaningful shot ranges; use repeated windows for complete QA.
+
+Next Phase 2 action: deploy the already-committed tunnel-status observability fix and later documentation head, without changing the tunnel architecture/configuration itself.
