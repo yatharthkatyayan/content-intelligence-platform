@@ -1041,3 +1041,10 @@ Actual source94 analysis-proxy frames from 870-1240s were consumed via control i
 The timing-gap quality limitation was surfaced through the platform notification path in control issue #1181. Until a timing-safe path exists, dialogue that exists only inside such an unanchored baseline gap must not be treated as timing-safe source-caption material.
 
 Cumulative progress: **1454 / 1877 words (77.46%)**. Continue Pass 1 from immutable word index **1454** only after the required detailed Telegram ACTION_REQUIRED phase notification and explicit user continuation.
+
+Source94 Pass 1 chunk 9 notification reconciliation:
+- timing-gap INFO blocker: eventId **402** via control issue #1181, HTTP 202 / returned PENDING;
+- optional focused lexical helper #1180 failed HTTP 500 and was not used to force any lexical decision;
+- ACTION_REQUIRED phase-complete eventId **403** via control issue #1182, HTTP 202 / returned PENDING;
+- next immutable word index **1454**;
+- wait for explicit user continuation before the next contiguous Pass-1 phase.
