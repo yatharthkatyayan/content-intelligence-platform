@@ -3257,3 +3257,10 @@ Direct model-consumable audio remains unavailable and was not claimed.
 Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-9 Telegram continuation checkpoint, resume only from immutable word index **1454** after explicit user instruction.
 
 Phase 9 is complete and intentionally paused once the required ACTION_REQUIRED notification is recorded. Do not advance source94 beyond Stage 11 until full Pass 1 + Pass 2 verification is READY.
+
+Source94 phase-9 notification reconciliation:
+- transcript-gap blocker notification: control issue #1181, eventId **402**, HTTP 202 / returned PENDING;
+- focused local lexical recheck #1180 failed HTTP 500 and was not used as evidence;
+- phase-complete ACTION_REQUIRED notification: control issue #1182, eventId **403**, HTTP 202 / returned PENDING;
+- exact resume index: **1454**;
+- wait for explicit user continuation before further Pass-1 caption work.
