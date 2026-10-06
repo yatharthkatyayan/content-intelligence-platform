@@ -3213,3 +3213,12 @@ Direct model-consumable audio remains unavailable and was not claimed.
 
 Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-8 Telegram continuation checkpoint, resume only from immutable word index **1287** after explicit user instruction.
 
+Source94 phase-8 continuation notification:
+- control issue #1174;
+- eventId **400**;
+- HTTP 202 / returned PENDING;
+- detailed notification formatting was used as required by the current notification policy;
+- exact next immutable word index: **1287**.
+
+Phase 8 is complete and intentionally paused. Do not resume source94 caption work until the user explicitly asks to continue.
+
