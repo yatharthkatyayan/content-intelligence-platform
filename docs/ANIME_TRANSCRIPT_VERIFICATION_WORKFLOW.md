@@ -873,3 +873,20 @@ Pass 1 chunk 1:
 Continue source94 Pass 1 from **word index 141** only after the required
 Telegram ACTION_REQUIRED phase notification and explicit user continuation.
 
+### Source 94 phased review checkpoint — Pass 1 chunk 3
+
+Source94 / JJK S03E04 Pass 1 resumed after explicit user continuation and now covers immutable WhisperX indexes **0-477**.
+
+Chunk 3 covered indexes 301-477. Every baseline index in that range was explicitly considered; compact decision ranges in the ledger are storage compression only.
+
+Confirmed phase-3 lexical corrections:
+- 334 `my...` -> `Mai.`;
+- 388 `Megami` -> `Megumi`.
+
+New unresolved Pass-1 ambiguity:
+- index 320 standalone `It` has WhisperX confidence 0.0; subtitle/context evidence includes it, while the supporting English-audio transcript omits it. With no model-consumable direct audio, it remains `PASS1_AMBIGUOUS` for Pass 2/stronger evidence rather than being guessed.
+
+Actual analysis-proxy frames were consumed for scene/speaker continuity, but visuals were not treated as lexical authority. WhisperX timing/index identity remains unchanged.
+
+Cumulative progress: 478 / 1877 words (25.47%). Continue Pass 1 from immutable word index **478** only after the required Telegram ACTION_REQUIRED phase notification and explicit user continuation.
+
