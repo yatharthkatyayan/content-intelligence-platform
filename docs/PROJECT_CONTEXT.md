@@ -2034,3 +2034,37 @@ Runtime deployment state at this boundary:
 Next phase must begin by checking the updater terminal state only. If the deploy
 completed, fetch source 87 verification context and verify the engine/model
 selection. Do not repeat the Groq benchmark/comparison work.
+
+
+### Phase 2 deployment continuation — listener stopped — 2026-10-06
+
+Fresh runtime verification after the Phase 2 timeout-safe boundary found that
+the timing-authority safety patch is **still not deployed**.
+
+Confirmed through control issues #940-#943:
+- active repository branch `feature/engagement-bait-cross-episode-render`
+  contained the Phase 2 safety history;
+- runtime remains on deployed SHA
+  `ac46e143290974cbc47b2292631334fcbcc2fccd`;
+- the previous updater attempt stopped after
+  `building media-worker candidate 840b108fb61c`;
+- `control-agent.listener-status` reports `STOPPED`; the heartbeat payload
+  still contains the last LISTENING heartbeat/PID but the authoritative status is
+  STOPPED;
+- the control agent itself remains available and accepted a clean redeploy
+  request;
+- redeploy request #942 targets
+  `feature/engagement-bait-cross-episode-render`;
+- fresh `control-agent.update-status` issue #943 reports
+  `UPDATE_PENDING` with the old deployed SHA and the new pending request.
+
+Required manual unblock:
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\start-control-agent-update-listener.ps1"
+```
+
+After the listener is restarted, continue deployment verification by checking
+`control-agent.update-status` until the new branch SHA is reported deployed.
+Only after successful deployment, fetch sourceContentId 87 verification context
+exactly once and require `WHISPER_X / distil-large-v3` as the selected
+timing-authoritative baseline. Do not rerun Groq benchmarks/comparisons.
