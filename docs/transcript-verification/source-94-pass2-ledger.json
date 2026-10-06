@@ -282,8 +282,16 @@
     "nextWordIndex": 141,
     "note": "Pass 2 chunk 1 completed after the user's explicit authorization to begin Pass 2. Persist docs and phase notification before any later chunk.",
     "notification": {
-      "status": "PENDING_CREATION",
-      "kind": "ACTION_REQUIRED"
+      "controlIssue": 1195,
+      "idempotencyKey": "source94-pass2-phase1-complete-20261007-v1",
+      "kind": "ACTION_REQUIRED",
+      "status": "QUEUED_AT_CONTROL_ISSUE",
+      "note": "Control issue #1195 was created with the required detailed Pass-2 phase-1 continuation notification. At checkpoint time it had not yet produced a CONTENT CONTROL RESULT because the notification.send lane remains delayed behind older issue #1187. Do not claim Spring outbox acceptance/eventId or Telegram delivery until a result appears."
+    },
+    "notificationBlocker": {
+      "priorControlIssue": 1187,
+      "observedState": "OPEN_PROCESSING",
+      "note": "Caption/review work is complete for this phase; only notification-path acceptance is delayed."
     }
   }
 }
