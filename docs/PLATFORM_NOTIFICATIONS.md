@@ -527,6 +527,127 @@ No R2 API credentials should be exposed in Telegram or required on the phone.
 
 
 
+## Mandatory detailed user-facing notification format — 2026-10-07
+
+This section supersedes the older terse-copy examples wherever they conflict.
+
+The **event-selection policy remains sparse**: do not send routine internal
+noise, chunk/window progress, retries that need no user action, metadata reads,
+review primitives, normal background preprocessing chatter, or other events
+listed under `Phone-silent events`.
+
+However, **every notification that is intentionally sent to the user must use
+the richer Telegram presentation capability and contain enough context to be
+useful without opening ChatGPT**.
+
+This requirement applies to all Content Platform user-facing Telegram
+notifications, regardless of which subsystem produced them, including:
+- ChatGPT `INFO`, `ACTION_REQUIRED`, and `APPROVAL_REQUIRED` messages;
+- caption-validation ready and phase-complete notifications;
+- episode preprocessing milestones and failures;
+- paid GPU start / completion / failure notices;
+- creative/render completion and render failures;
+- proxy/artifact-ready notices;
+- R2 safety warnings and hard blocks;
+- publication/publishing milestones and failures;
+- analytics or operational alerts when they are intentionally promoted to the
+  phone;
+- any future user-facing notification path added to the platform.
+
+### Required presentation
+
+Use the existing structured Telegram fields rather than stuffing everything
+into one line:
+
+1. **Title**
+   - always provide a short, human-readable title when the producer has enough
+     context;
+   - include one meaningful status emoji when useful;
+   - Telegram renders the title in bold;
+   - examples:
+     - `✅ S03E04 caption phase complete`
+     - `🎬 Short ready — Maki's three verdicts`
+     - `💳 GPU preprocessing started`
+     - `🛑 R2 upload blocked`.
+
+2. **Body**
+   - use the available body space to explain what happened and why it matters;
+   - preserve short paragraphs / line breaks for readability;
+   - include concrete identifiers in human form where known, such as
+     season/episode, source ID, Short/candidate name, media-job ID or GPU
+     instance;
+   - include important result/progress values, not just a generic
+     `complete`/`failed` label;
+   - include elapsed time, cost/cost-safety state, artifact state or other
+     useful operational facts when relevant;
+   - for failures, include the concise cause and whether the platform will
+     retry automatically or needs user action;
+   - never invent missing context merely to make a message look complete.
+
+3. **Next step**
+   - when the user needs to do something, end with an explicit
+     `Action required:` sentence that says exactly what to do;
+   - when no action is required, state the useful next platform step when it
+     helps orient the user, for example `The next caption phase is waiting for
+     your continuation.`;
+   - do not add fake calls to action to informational messages.
+
+4. **Action button**
+   - use an existing inline button when there is a real destination/action,
+     such as `Watch Short` or `Download Proxy`;
+   - a button complements the body; it does not replace the explanatory text.
+
+### Length and detail rule
+
+The 4000-visible-character Telegram budget is a **ceiling, not a target**.
+Messages should be as detailed as necessary to answer:
+- what happened;
+- what item/source/job it happened to;
+- the important result or problem;
+- what happens next;
+- what the user must do, if anything.
+
+A simple successful event may still be brief, but it should not omit useful
+context solely to mimic the old 180-character notification style. For complex
+failures, caption checkpoints, paid-GPU events, approval requests, publication
+issues, or other consequential events, prefer a well-structured multi-paragraph
+message over an artificially terse one.
+
+### Example
+
+Preferred:
+
+    ✅ S03E04 caption phase complete
+
+    JJK Season 3 Episode 4 • source 94
+    Pass 1 reviewed words 802-964.
+    Cumulative coverage: 965 / 1877 (51.41%).
+    3 confirmed corrections and 2 unresolved ambiguities were added in this
+    phase.
+
+    Next word index: 965.
+
+    Action required: tell ChatGPT to continue the next caption-validation
+    phase.
+
+Avoid reverting to:
+
+    ✅ Caption phase complete
+    Source #94
+
+The shorter form is acceptable only when no additional useful context exists.
+
+### Producer responsibility
+
+Formatting is handled centrally by the Telegram sender, but **content quality is
+owned by the notification producer**. Any code path, control action, agent, or
+future subsystem that creates a user-facing notification must populate a useful
+title and body according to this policy.
+
+When adding or modifying a notification-producing feature, treat the
+notification content as part of the feature's acceptance criteria and update
+tests/documentation when its user-facing information changes.
+
 ## Minimal phone-notification policy — 2026-10-05
 
 The user wants Telegram to contain only important/actionable milestones. Routine
