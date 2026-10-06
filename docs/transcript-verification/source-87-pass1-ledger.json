@@ -12,8 +12,8 @@
     "rawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1"
   },
   "analysisProxyArtifactId": "anime-analysis-942952424ae41b06-7c80c32d4d.mp4",
-  "reviewedThroughWordIndex": 140,
-  "reviewedWordCount": 141,
+  "reviewedThroughWordIndex": 280,
+  "reviewedWordCount": 281,
   "reviewedWordIndexes": [
     0,
     1,
@@ -155,7 +155,147 @@
     137,
     138,
     139,
-    140
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280
   ],
   "evidence": {
     "verificationContextControlIssue": 983,
@@ -179,7 +319,8 @@
         "controlIssue": 987,
         "startTimeSeconds": 45,
         "endTimeSeconds": 80,
-        "status": "PROCESSING_AT_CHECKPOINT"
+        "status": "FAILED_HTTP_500",
+        "retried": false
       },
       {
         "controlIssue": 988,
@@ -190,7 +331,8 @@
     ],
     "externalContext": [
       "Crunchyroll-sourced E26 subtitle archive used only as supporting lexical/context evidence",
-      "Independent episode-script/subtitle mirrors used only to cross-check names and omitted wording"
+      "Independent episode-script/subtitle mirrors used only to cross-check names and omitted wording",
+      "Episode 26 transcript/subtitle references for the 103-151s Toji/Kong scene were used only as supporting lexical/context evidence; they are not timing authority and differ from the English dub in several lines."
     ]
   },
   "decisions": [
@@ -261,6 +403,113 @@
       "startWordIndex": 84,
       "endWordIndex": 140,
       "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 141,
+      "endWordIndex": 150,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 151,
+      "endWordIndex": 159,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "Just",
+        "trying",
+        "to",
+        "get",
+        "some",
+        "more",
+        "money."
+      ],
+      "reason": "WhisperX inserts ultra-low/zero-confidence overlapping words 'I' and 'was' around 109.38-109.48s. Groq reads 'Just trying to get some more money.' and the surrounding phrase is coherent, but the direct proxy-audio verifier is currently failing, so do not finalize the suppression/correction yet."
+    },
+    {
+      "startWordIndex": 160,
+      "endWordIndex": 160,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 161,
+      "endWordIndex": 162,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "gonna",
+        "be"
+      ],
+      "alternateCandidateWords": [
+        "going",
+        "to",
+        "be"
+      ],
+      "reason": "WhisperX hears 'gonna be' while Groq normalizes the same interval as 'going to be'. Exact spoken contraction is not sufficiently certain without direct audio."
+    },
+    {
+      "startWordIndex": 163,
+      "endWordIndex": 175,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 176,
+      "endWordIndex": 176,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "Well,"
+      ],
+      "alternateCandidateWords": [
+        "Oh,"
+      ],
+      "reason": "WhisperX has 'I'll'; Groq hears 'Well,' and multiple subtitle/script references use 'Oh,'. The remainder 'give it a rest' is stable. Exact interjection remains unresolved."
+    },
+    {
+      "startWordIndex": 177,
+      "endWordIndex": 236,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 237,
+      "endWordIndex": 237,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "I"
+      ],
+      "alternateCandidateWords": [
+        "I'll"
+      ],
+      "reason": "WhisperX hears 'I have to wear...' while Groq hears 'I'll have to wear...'; external transcript references favor 'I have to'. Exact contraction remains unresolved pending direct audio."
+    },
+    {
+      "startWordIndex": 238,
+      "endWordIndex": 248,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 249,
+      "endWordIndex": 252,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "Go",
+        "do",
+        "your",
+        "own",
+        "damn",
+        "job."
+      ],
+      "alternateCandidateWords": [
+        "You",
+        "go",
+        "do",
+        "your",
+        "own",
+        "damn",
+        "job."
+      ],
+      "reason": "WhisperX starts at 'your own damn job' and clearly omits the beginning of the utterance. Groq captures 'Go do your own damn job'; multiple transcript/subtitle references contain 'You go do your own damn job'. Exact presence of the leading 'You' remains unresolved."
+    },
+    {
+      "startWordIndex": 253,
+      "endWordIndex": 280,
+      "status": "PASS1_VERIFIED_UNCHANGED"
     }
   ],
   "invariants": [
@@ -271,8 +520,8 @@
   ],
   "checkpoint": {
     "completedAt": "2026-10-06",
-    "phase": "PASS_1_CHUNK_1",
-    "nextWordIndex": 141,
-    "note": "Proceed from word index 141. Re-check all ambiguous spans during Pass 2; do not convert this ledger directly to READY."
+    "phase": "PASS_1_CHUNK_2",
+    "nextWordIndex": 281,
+    "note": "Pass 1 chunk 2 reviewed immutable indexes 141-280 individually. Continue from word index 281. Re-check all ambiguous spans during Pass 2; do not convert this ledger directly to READY."
   }
 }
