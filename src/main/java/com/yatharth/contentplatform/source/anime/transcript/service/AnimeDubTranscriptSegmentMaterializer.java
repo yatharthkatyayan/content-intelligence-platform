@@ -37,18 +37,6 @@ public class AnimeDubTranscriptSegmentMaterializer {
             );
         }
 
-        List<SourceSegment> existing = sourceSegmentRepository
-                .findBySourceContentIdOrderBySegmentIndexAsc(sourceContent.getId());
-
-        if (!existing.isEmpty()) {
-            log.info(
-                    "[ANIME-DUB-SEGMENTS] Reusing {} existing source segments. sourceContentId={}",
-                    existing.size(),
-                    sourceContent.getId()
-            );
-            return existing;
-        }
-
         if (transcript == null
                 || transcript.words() == null
                 || transcript.words().isEmpty()) {
@@ -74,6 +62,42 @@ public class AnimeDubTranscriptSegmentMaterializer {
             throw new IllegalStateException(
                     "Full-episode WhisperX transcript contains no usable aligned words"
             );
+        }
+
+        List<SourceSegment> existing = sourceSegmentRepository
+                .findBySourceContentIdOrderBySegmentIndexAsc(sourceContent.getId());
+
+        if (!existing.isEmpty()) {
+            long existingWordCount = existing.stream()
+                    .map(SourceSegment::getText)
+                    .filter(text -> text != null && !text.isBlank())
+                    .flatMap(text -> java.util.Arrays.stream(text.trim().split("\\s+")))
+                    .filter(token -> !token.isBlank())
+                    .count();
+            long minimumRichSubtitleWords = Math.max(
+                    1L,
+                    (long) Math.ceil(words.size() * 0.50)
+            );
+
+            if (existingWordCount >= minimumRichSubtitleWords) {
+                log.info(
+                        "[ANIME-DUB-SEGMENTS] Reusing {} rich existing source segments. sourceContentId={}, existingWords={}, alignedWords={}",
+                        existing.size(),
+                        sourceContent.getId(),
+                        existingWordCount,
+                        words.size()
+                );
+                return existing;
+            }
+
+            log.warn(
+                    "[ANIME-DUB-SEGMENTS] Replacing sparse existing source segments with WhisperX dialogue. sourceContentId={}, existingSegments={}, existingWords={}, alignedWords={}",
+                    sourceContent.getId(),
+                    existing.size(),
+                    existingWordCount,
+                    words.size()
+            );
+            sourceSegmentRepository.deleteAllInBatch(existing);
         }
 
         List<WordGroup> groups = groupWords(words);
