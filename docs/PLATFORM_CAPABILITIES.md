@@ -126,7 +126,13 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
 ### Notifications
 
 - `notification.send`
-  - kinds: `INFO`, `APPROVAL_REQUIRED`, `ACTION_REQUIRED`.
+  - kinds: `INFO`, `APPROVAL_REQUIRED`, `ACTION_REQUIRED`;
+  - supports a dedicated compact `title` plus a longer `message` body;
+  - Telegram delivery uses a 4000-visible-character total budget, safely below
+    Telegram's 4096-character `sendMessage` ceiling;
+  - the title renders bold, paragraph breaks are preserved, and dynamic content
+    is HTML-escaped before Telegram HTML parsing;
+  - existing inline action buttons remain supported.
 - `media.notification-test`
 
 ### Local media and original-episode inspection
