@@ -1886,3 +1886,20 @@ when an older local .env still contains 180. The timeout is only a ceiling; it
 does not delay fast responses. Re-run the same v3 3-chunk source-87 benchmark
 after deployment before deciding whether Groq can replace local timing.
 
+
+
+### Groq Phase 2B targeted diagnostic — 2026-10-06
+
+After the 600-second Groq request-timeout fix, the clean source-87 v3 full
+3-chunk attempt (#919) survived beyond the old 180-second cutoff but still
+failed after about 325 seconds with Spring's generic 500 wrapper. Because several
+full-episode attempts were clustered inside one Groq Free rolling hour, quota
+pressure is plausible but not yet proven.
+
+A read-only `local-media.dub-transcript-window` control action was added for
+cheap provider diagnostics. It calls the existing provider-backed media-worker
+window endpoint, accepts at most 180 seconds, and does not persist/replace the
+episode baseline. Phase 2B should use the known 240-300s single-request failure
+region first rather than repeatedly spending a full episode's hourly audio
+quota while the exact full-run failure is unresolved.
+
