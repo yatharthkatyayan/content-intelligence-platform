@@ -552,3 +552,19 @@ Therefore:
   alignment and benchmark that alignment path against the preserved WhisperX
   timings;
 - no paid transcription service is authorized.
+
+
+### Runtime validation of WhisperX timing authority — 2026-10-06
+
+The Phase 2 timing-authority safety selector has now been deployed and verified
+against the real source-87 runtime context.
+
+A single post-deploy verification-context read returned:
+- `engine=WHISPER_X`;
+- `modelName=distil-large-v3`;
+- `wordCount=2540`;
+- full episode coverage from 0.0 to 1435.039 seconds.
+
+This confirms that a newer persisted Groq transcript cannot silently replace
+WhisperX as the production caption-timing baseline. Groq remains lexical-only /
+diagnostic until a separate alignment path passes explicit validation.
