@@ -285,6 +285,13 @@
       169.416
     ],
     "nextWordIndex": 141,
-    "note": "Pass 1 chunk 1 completed. Continue only after the required Telegram ACTION_REQUIRED continuation and explicit user request."
+    "note": "Pass 1 chunk 1 completed. Continue only after the required Telegram ACTION_REQUIRED continuation and explicit user request.",
+    "notification": {
+      "controlIssue": 1143,
+      "eventId": 389,
+      "kind": "ACTION_REQUIRED",
+      "status": "PENDING",
+      "note": "Accepted HTTP 202. Do not claim Telegram delivery until provider/outbox status proves DELIVERED."
+    }
   }
 }
