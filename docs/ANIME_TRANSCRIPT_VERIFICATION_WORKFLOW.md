@@ -1069,3 +1069,8 @@ No new Pass-1 ambiguity was introduced. English-dub wording remained preferred o
 Actual source94 analysis-proxy frames from 1237-1340s were consumed via control issues #1184-#1185 for visual/action/speaker continuity. Direct model-consumable audio remains unavailable and was not claimed. Dailymotion English-audio ASR plus ForeverDreaming/SubtitleCat were supporting lexical/context evidence only and did not replace immutable WhisperX timing/index authority.
 
 Cumulative progress: **1617 / 1877 words (86.15%)**. Continue Pass 1 from immutable word index **1617** only after the required detailed Telegram ACTION_REQUIRED phase notification and explicit user continuation.
+
+Source94 Pass 1 chunk 10 notification reconciliation:
+- ACTION_REQUIRED phase-complete eventId **405** via control issue #1186, HTTP 202 / returned PENDING;
+- next immutable word index **1617**;
+- wait for explicit user continuation before the next contiguous Pass-1 phase.
