@@ -49,6 +49,16 @@ audio or other platform limitation that prevents the quality level ChatGPT
 believes the Short should reach is itself a blocker and must be notified rather
 than silently lowering the target.
 
+All user-facing Telegram notifications must follow the canonical rich-notification
+policy in `docs/PLATFORM_NOTIFICATIONS.md`. Event selection remains sparse, but
+every notification that is actually sent must use a useful explicit title and a
+properly structured body with the relevant source/job/result/progress/failure
+context and next step or action required when applicable. Do not intentionally
+collapse meaningful notifications back to the historical one-line/180-character
+style now that the platform supports a 4000-visible-character message budget.
+Treat notification content quality as part of the feature/task acceptance
+criteria.
+
 After every numbered stage in `docs/NEXT_SHORT_CREATION_SOP.md`, checkpoint the
 stage durably before advancing. Maintain a per-run ledger under
 `docs/short-production-runs/` and update the specialized canonical documents
