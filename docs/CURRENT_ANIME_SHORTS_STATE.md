@@ -446,3 +446,26 @@ reported through Telegram-path control issue #1104.
 The canonical detailed access record is
 `docs/RENDERED_SHORT_ACCESS.md`.
 
+## Dense rendered-frame review + proxy-audio test — 2026-10-07
+
+The former rendered/proxy `review.frames` ceiling of 18 samples was confirmed in both the control agent and media worker. That density is too low for reliable complete visual QA of 70-100+ second Shorts with frequent edits, captions and reframing.
+
+Repository code now raises the bounded review ceiling to 60 samples per request:
+- `media-worker/app/anime_shot_analyzer.py`: visual sampler ceiling 60;
+- `media-worker/app/review_artifacts.py`: `ReviewFramesRequest.maxSamples <= 60`;
+- `control-agent/app.py`: `review.frames` accepts 1-60;
+- control-agent and media-worker regression tests cover 60 accepted / 61 rejected.
+
+60 is a safety ceiling rather than a completeness promise. Production QA should use repeated chronological windows whenever the Short has more than 60 meaningful beats or a section needs denser inspection.
+
+Analysis-proxy audio test:
+- control issue #1106 successfully extracted 300-312s from a real ANALYSIS_PROXY;
+- result was HTTP 200, MIME `audio/mpeg`, with real audio bytes;
+- the current ChatGPT control-tool surface delivered those bytes as base64 in text rather than as model-consumable audio;
+- therefore ChatGPT did **not** hear the clip and must not claim otherwise.
+
+Tunnel observability check #1112 found the local media-bridge tunnel sidecar was not reachable, while the old status logic incorrectly labeled missing HTTP statuses as READY. Repository commits `df5f1a520e72` and `8af15e4aef63` fix that false-READY behavior and add a regression test.
+
+Telegram blocker notification #1109 created platform event #380 for the frame density/audio-perception blockers. Event status was PENDING when returned. Control issue #1113 separately reports the tunnel-status observability defect.
+
+The local updater was requested through #1108 to deploy the 60-frame review change. Treat repository code as ahead of runtime until deployed SHA/live `review.frames(maxSamples=60)` validation confirms the rollout.
