@@ -2203,3 +2203,62 @@ Caption-verification invariant reconfirmed by the user:
 - WhisperX word indexes/timestamps remain immutable timing authority;
 - Groq and other evidence may inform lexical corrections but do not replace
   ChatGPT review or timing authority.
+
+
+### Phase 3A complete — PCM-WAV parity rejected — 2026-10-06
+
+The controlled source-87 full-episode Groq PCM-WAV parity experiment is
+complete and does **not** justify changing production transcript authority.
+
+Runtime/deployment:
+- active/deployed branch SHA for the diagnostic capability:
+  `956c812258cb0e777724b0aae96dceb8f33bb290`;
+- local updater completed the normal validation/build/deploy gate successfully;
+- the diagnostic used `local-media.dub-transcript-full`, so it did not persist
+  or replace the authoritative Spring transcript;
+- a duplicate diagnostic issue was closed before execution to avoid consuming a
+  second unnecessary Groq Free request.
+
+Controlled input:
+- sourceContentId 87 / JJK S02E02;
+- full episode;
+- three quality-first chunks with 6-second overlap;
+- 16 kHz mono `pcm_s16le` WAV, matching the local WhisperX extraction format;
+- Groq Free `whisper-large-v3`.
+
+Result:
+- `engine=GROQ_WHISPER`;
+- `model=whisper-large-v3`;
+- 2,604 Groq words vs 2,540 preserved WhisperX words;
+- normalized LCS token-sequence similarity against the WhisperX baseline:
+  ~88.34%;
+- sequence-matched midpoint timing error: median ~47 ms, p95 ~440 ms,
+  p99 ~9.426 s, max observed ~57.307 s;
+- 69 matched words exceeded 1 s midpoint difference, 37 exceeded 5 s and
+  20 exceeded 10 s. Repeated/common tokens can make sequence-only matching
+  imperfect, so these timing figures are diagnostic rather than a new ground
+  truth.
+
+Decisive lexical-completeness failure:
+- WhisperX contains the confirmed dialogue at approximately 285-295 seconds:
+  "Should we get her to a doctor? ... reverse-cursed energy ... Shoko ...";
+- the full Groq WAV run still omits that exchange;
+- Groq jumps from unrelated/noisy wording before the gap to the following
+  "Fiu..." dialogue around 296 seconds;
+- therefore the previous omission was not caused by sending full-episode audio
+  as FLAC rather than WAV.
+
+Decision:
+- stop experimenting with lossless container format as the proposed fix;
+- `WHISPER_X / distil-large-v3` remains the immutable production
+  timing/coverage baseline;
+- Groq remains supporting lexical evidence only;
+- do not allow Groq or any automatic ASR comparison to mark captions correct;
+- final caption validation is owned by ChatGPT and must review **every baseline
+  word index**, word by word, in two complete beginning-to-end passes;
+- unresolved words remain AMBIGUOUS rather than guessed.
+
+Source 87 remains `WAITING_FOR_CAPTION_VALIDATION`. The next production-quality
+work should use the immutable WhisperX word/timing sequence plus all available
+supporting lexical/context evidence and begin ChatGPT-owned phased word-by-word
+caption validation.
