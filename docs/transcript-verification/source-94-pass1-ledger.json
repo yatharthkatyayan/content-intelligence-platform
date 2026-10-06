@@ -3447,6 +3447,14 @@
     ],
     "nextWordIndex": 1617,
     "note": "Pass 1 chunk 10 completed after explicit user continuation. Canonical docs and the required detailed Telegram ACTION_REQUIRED continuation must be checkpointed before further caption work.",
-    "notification": null
+    "notification": {
+      "controlIssue": 1186,
+      "idempotencyKey": "source94-pass1-phase10-complete-20261007-v1",
+      "eventId": 405,
+      "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "returnedStatus": "PENDING",
+      "message": "S03E04 caption Pass 1 phase 10 complete; continue from immutable word index 1617 after explicit user instruction."
+    }
   }
 }
