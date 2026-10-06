@@ -460,3 +460,28 @@ many Groq preprocessing requests produced the baseline transcript.
 ### 2026-10-06 update
 
 Groq full-episode transcription is quality-first. Use one 16 kHz mono FLAC request when comfortably below the Free upload ceiling. If not, use 2 lossless FLAC chunks with 6-second overlap; if still needed, use 3. Up to 3 Groq transcription requests may run concurrently because the current Groq Free limit for `whisper-large-v3` is 20 requests/minute, while the stricter practical throughput guard is 7,200 audio-seconds/hour. Do not increase parallelism merely for speed if it risks free-tier throttling. Preserve deterministic overlap ownership and absolute timestamp reindexing.
+
+
+### Groq single-request quality finding — Phase 2A
+
+A fresh full-episode source-87 test proved that one Groq whisper-large-v3 request
+is fast and timing-compatible but not sufficiently reliable for quality-first
+caption preprocessing.
+
+Measured against the persisted local WhisperX/distil-large-v3 baseline:
+- 2,603 Groq words vs 2,540 local words;
+- 84.33% normalized token-sequence similarity;
+- 2,240 timestamp-anchored exact-token matches;
+- median matched-word midpoint timing difference 46 ms;
+- p95 midpoint difference 329 ms.
+
+Positive lexical examples include canonical Megumi/Riko recovery and cleaner
+dialogue phrases. Negative evidence is decisive: the one-request transcript
+omitted a legitimate dialogue block around the doctor / Shoko / reverse-cursed
+energy exchange and replaced part of the transition with noisy unrelated text.
+
+Therefore request minimization is subordinate to lexical completeness.
+Next validation must force **3 lossless FLAC chunks + 6-second overlap**, even
+when one FLAC is under the provider file-size ceiling. Run the three requests in
+parallel within the existing cap, merge deterministically, and compare before
+changing the primary preprocessing default.
