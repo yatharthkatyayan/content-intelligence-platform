@@ -90,6 +90,34 @@ Supported kinds:
 This lets ChatGPT proactively use the same Telegram bot when the user needs to
 see or approve something.
 
+### Mandatory blocker-notification rule — 2026-10-06
+
+Every blocker discovered during Content Platform work must be communicated to
+the user through this Telegram notification path, regardless of whether the
+blocker is small or large.
+
+- use `ACTION_REQUIRED` when the user must do, provide or approve something;
+- use `APPROVAL_REQUIRED` when explicit approval is the specific requirement;
+- use `INFO` for a non-actionable blocker the user still needs to know about.
+
+Do not rely on the user actively monitoring the ChatGPT conversation.
+
+Examples include:
+- missing anime/source media;
+- paid/cloud GPU approval;
+- corrupt or unusable source files;
+- preprocessing/render failures or stalls;
+- unavailable rendered-media access;
+- broken/stale control or review endpoints;
+- deployment/runtime problems that block the next stage;
+- caption-validation phase continuation;
+- any renderer, code, model-access, media-access, caption, framing, audio or
+  other platform limitation that prevents ChatGPT from reaching or verifying
+  the quality level it believes the final Short should have.
+
+A blocker notification must not be suppressed merely because useful independent
+work can continue. Continue that independent work after notifying.
+
 Examples:
 
     🟠 Approval needed
