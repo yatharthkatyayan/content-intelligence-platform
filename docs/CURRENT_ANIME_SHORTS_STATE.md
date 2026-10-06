@@ -712,6 +712,7 @@ Durable ledger:
 - `docs/transcript-verification/source-94-pass1-ledger.json`.
 
 The active production run must not advance this caption phase automatically.
-After the Telegram ACTION_REQUIRED continuation message, resume only when the
-user explicitly asks to continue.
+Telegram ACTION_REQUIRED event #389 was accepted HTTP 202 and returned PENDING.
+Resume only when the user explicitly asks to continue; do not claim Telegram
+delivery until provider/outbox status proves DELIVERED.
 
