@@ -3121,3 +3121,34 @@ Source94 phase-6 continuation notification:
 
 Phase 6 is complete and intentionally paused. Do not resume source94 caption work until the user explicitly asks to continue.
 
+### Telegram presentation upgrade deployed — 2026-10-07
+
+The previously pending Telegram notification formatter upgrade is now live.
+
+Deployment result:
+- updater listener recovered and processed the existing pending update request;
+- local deploy gate passed 91 tests with 0 failures/errors;
+- deployed platform SHA:
+  `38b1ece09e53d98aa275d48b52ef25a7ea04e33f`;
+- compare checks confirmed this deployed SHA descends from the Telegram formatter,
+  formatter-test and capability-documentation commits.
+
+Live behavior now includes:
+- 4000-visible-character total Telegram notification budget;
+- explicit compact title support;
+- bold title rendering through safe Telegram HTML;
+- preserved body paragraph breaks;
+- escaped dynamic HTML-sensitive content;
+- removal of the old 180-character generic-body and 140-character failed-render
+  sender caps;
+- existing inline action buttons remain supported.
+
+Runtime smoke test:
+- control issue #1169 submitted a 752-character INFO notification with an
+  explicit title, multiple paragraphs and literal HTML-sensitive text;
+- Spring accepted it as durable outbox eventId 397 / HTTP 202 / PENDING;
+- the current control surface exposes outbox acceptance but not a final Telegram
+  provider-delivery receipt, so future chats must distinguish those states.
+
+No GitHub-hosted Actions were used; the normal local updater gate remained the
+authoritative validation/deployment path.
