@@ -1804,7 +1804,14 @@
       "englishDubTranscript": "Dailymotion English-audio transcript — Jujutsu Kaisen S03E04 Perfect Preparation",
       "subtitleContext": "ForeverDreaming and SubtitleCat S03E04 transcript/subtitle context",
       "focusedLexicalRecheckControlIssue": 1180,
-      "note": "English-audio ASR was the stronger dub-wording clue; ForeverDreaming/SubtitleCat independently corroborated Surround her, Hei terminology, Jujutsu High's, the Chojuro question, speed/guard reaction and the missing Jinichi/Ranta/Toji dialogue sequence. The focused local audio-transcript recheck was requested as optional supporting evidence and was not required to force unresolved wording."
+      "note": "English-audio ASR was the stronger dub-wording clue; ForeverDreaming/SubtitleCat independently corroborated Surround her, Hei terminology, Jujutsu High's, the Chojuro question, speed/guard reaction and the missing Jinichi/Ranta/Toji dialogue sequence. The focused local audio-transcript recheck was requested as optional supporting evidence and was not required to force unresolved wording.",
+      "focusedLexicalRecheckResult": {
+        "controlIssue": 1180,
+        "status": "FAILED",
+        "httpStatus": 500,
+        "error": "media-worker /api/v1/media/review/audio-transcript returned Internal Server Error; control agent did not replay the uncertain previous attempt.",
+        "reliedUpon": false
+      }
     },
     "phase9TimingGapFinding": {
       "previousWordIndex": 1420,
@@ -3065,9 +3072,19 @@
     "blockerNotification": {
       "controlIssue": 1181,
       "idempotencyKey": "source94-pass1-phase9-transcript-gap-blocker-20261007-v1",
+      "eventId": 402,
       "kind": "INFO",
-      "returnedStatus": "REQUESTED"
+      "httpStatus": 202,
+      "returnedStatus": "PENDING"
     },
-    "notification": null
+    "notification": {
+      "controlIssue": 1182,
+      "idempotencyKey": "source94-pass1-phase9-complete-20261007-v1",
+      "eventId": 403,
+      "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "returnedStatus": "PENDING",
+      "message": "S03E04 caption Pass 1 phase 9 complete; continue from immutable word index 1454 after explicit user instruction."
+    }
   }
 }
