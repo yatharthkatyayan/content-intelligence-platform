@@ -901,6 +901,10 @@ review capability rather than requiring a manual user attachment. Prefer a
 bounded/read-only action that reuses the generated-video artifact allowlist and
 returns model-consumable audio/media without arbitrary filesystem access.
 
+Important 2026-10-07 finding: ANALYSIS_PROXY `review.audio` extraction already works. The missing layer is not FFmpeg extraction; it is delivery to the active ChatGPT model as actual consumable audio. Do not spend another iteration merely returning more base64/URLs. Any future fix must prove a real model-consumable audio round trip.
+
+The former 18-frame visual-review ceiling is no longer future scope: repository code now raises it to 60 bounded shot-aware samples per request, with repeated windows expected for denser/full review.
+
 This is a quality/autonomy issue, not a renderer-output failure. Until fixed,
 request a rendered-media attachment through Telegram ACTION_REQUIRED whenever
 complete final audiovisual QA requires it.
