@@ -3334,3 +3334,20 @@ Source94 phase-11 notification reconciliation:
 - no outbox eventId or provider-delivery claim is made until #1190 records a result;
 - exact resume index remains **1784**;
 - the caption phase itself is complete; only notification-path acceptance is delayed.
+
+
+### Source94 next-Short caption verification — Pass 1 complete (2026-10-07)
+
+The active next-Short run `docs/short-production-runs/2026-10-07-next-short-001.md` remains in SOP Stage 11 for JJK S03E04 / sourceContentId 94.
+
+Pass 1 is now durably complete:
+- immutable reviewed indexes: **0-1876**;
+- reviewed words: **1877 / 1877 (100%)**;
+- confirmed correction spans: **46**;
+- unresolved Pass-1 ambiguity spans: **14**;
+- next phase after explicit user continuation: **Pass 2 from immutable word index 0**;
+- do not advance to Episode Intelligence, creative planning or rendering until the two-pass verification reaches READY.
+
+The final Pass-1 phase discovered a second major timing-coverage defect: real English-dub epilogue speech exists inside the ~67.935s gap between index 1783 ending at ~1519.603s and index 1784 starting at ~1587.538s. Actual proxy frames and supporting English-dub evidence confirm the missing Maki/Mai epilogue, but there are no immutable word anchors inside the gap. The closing baseline also contains ASR garbage/hallucination over ending-theme/credit material and an early misaligned duplicate of preview-like words before the true preview begins around ~1671s. These findings are intentionally unresolved rather than given fabricated timings.
+
+Reusable rule: caption validation must check **coverage/timestamp continuity and non-dialogue/foreign-language regions**, not only lexical spelling. Missing real dialogue without timing anchors and song/credit ASR hallucinations are production-caption blockers until a timing-safe resolution exists.
