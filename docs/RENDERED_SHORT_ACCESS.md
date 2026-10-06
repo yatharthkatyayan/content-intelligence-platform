@@ -379,7 +379,10 @@ Validated control issues:
   Short: 83.11s, 1080x1920, 24000/1001, audio present;
 - #1097: `review.frames` returned real JPEG frame bytes sampled from the local
   rendered MP4, and ChatGPT successfully consumed/rendered one of those frames
-  in the conversation.
+  in the conversation;
+- #1103: `review.shots` succeeded against the same GENERATED_VIDEO artifact
+  and returned real shot/framing analysis, including portrait framing, PAN_RIGHT
+  motion, face counts, focusX and confidence values for requested time ranges.
 
 This proves ChatGPT can directly inspect locally present rendered-video visuals
 without asking the user to upload the MP4 and without using R2.
@@ -398,8 +401,12 @@ visual inspection.
 The current control-agent `review.audio` action explicitly requires
 `artifactType=ANALYSIS_PROXY`; it rejects `GENERATED_VIDEO`.
 
+Control issue #1101 verified this against the deployed runtime, failing with:
+`review.audio requires artifactType=ANALYSIS_PROXY`.
+
 Therefore ChatGPT currently has direct local generated-video **visual** access,
-but not equivalent direct generated-video audio access through the review API.
+including real frames and shot/framing analysis, but not equivalent direct
+generated-video audio access through the review API.
 
 A live whole-file access check also showed:
 - media job #22 still returns R2 status AVAILABLE with a valid private signed
@@ -419,4 +426,10 @@ Per current blocker policy, this limitation was sent through the Telegram
 notification path by control issue #1100. Spring accepted notification event
 #378 with HTTP 202; status was PENDING at the time of recording. Do not claim
 Telegram delivery until the notification outbox/provider reports DELIVERED.
+
+The historical job-#28 missing-artifact condition is a separate small blocker:
+the database job is COMPLETED but its exact historical local MP4 no longer
+exists. It does not block current production or review of the currently present
+GENERATED_VIDEO artifacts. Per the all-blockers policy, control issue #1104
+queued a separate INFO notification for that condition.
 
