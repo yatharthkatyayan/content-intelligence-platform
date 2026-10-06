@@ -1591,15 +1591,25 @@ def select_english_subtitle_stream(
             detail="Local episode contains no subtitle stream"
         )
 
-    return min(
-        candidates,
-        key=lambda stream: (
-            "sdh" in (
-                (stream.get("tags") or {}).get("title", "").lower()
-            ),
-            stream.get("index", 0)
+    def subtitle_priority(stream: dict) -> tuple[int, int, int, int]:
+        title = ((stream.get("tags") or {}).get("title") or "").lower()
+        signs_or_forced = any(
+            token in title
+            for token in ("sign", "song", "forced")
         )
-    )
+        explicit_dialogue = any(
+            token in title
+            for token in ("closed caption", "captions", "dialogue")
+        )
+        sdh = "sdh" in title
+        return (
+            1 if signs_or_forced else 0,
+            0 if explicit_dialogue else 1,
+            1 if sdh else 0,
+            stream.get("index", 0),
+        )
+
+    return min(candidates, key=subtitle_priority)
 
 
 def select_english_audio_stream(
