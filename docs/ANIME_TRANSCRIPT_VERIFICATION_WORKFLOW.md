@@ -525,3 +525,30 @@ Keep the outer control-agent timeout at 30 minutes and the Spring media-client
 transcription timeout at 2 hours. Do not interpret the 180-second failure as an
 ASR quality failure or fall back to local WhisperX solely because of it.
 
+
+
+### Groq primary-provider acceptance — 2026-10-06
+
+Groq Free `whisper-large-v3` has passed the first real whole-episode acceptance
+benchmark and is now the preferred primary ASR provider for new dubbed-anime
+audio preprocessing when configured.
+
+Source 87 validation:
+- ~23m55s episode processed in ~306.339s;
+- one full-episode lossless FLAC request;
+- 2,603 persisted aligned words;
+- full episode coverage;
+- timing agreement versus the persisted local distil-large-v3 baseline was
+  strong: ~67ms median start delta and ~340ms p95 for same-word nearby matches;
+- lexical quality improved materially on JJK names and terminology.
+
+This acceptance does not remove lexical verification. Groq still produced
+mistakes in names/phrases and non-dialogue/music sections. Preserve the existing
+two-pass whole-episode correction process and use contextual/CC/subtitle/canonical
+terminology evidence before READY.
+
+Operational rule:
+- prefer Groq Free for new/unprocessed episodes;
+- local WhisperX is fallback only;
+- if Groq quota/network is unavailable, defer or use local fallback explicitly;
+- never auto-switch to a paid STT provider.
