@@ -803,3 +803,22 @@ FLAC transcription with 6-second overlap and up to 3 concurrent Groq requests.
 If that fixes lexical completeness while retaining timing quality, Groq Free can
 replace local WhisperX as the normal new-episode audio preprocessing path while
 local WhisperX remains fallback.
+
+
+### Groq timing follow-up after Phase 2
+
+The next transcription experiment is not another one-request benchmark. Force
+2 or 3 lossless FLAC chunks with 6-second overlap on the same already-benchmarked
+episode and compare against the persisted historical timing baseline.
+
+Acceptance target:
+- retain Groq's lexical improvements;
+- materially reduce or eliminate sequence-matched timing outliers >=1 s;
+- no repeated/shifted opening-dialogue behavior;
+- no new overlap duplication at chunk boundaries;
+- full persisted coverage and deterministic reindexing.
+
+If that experiment fails, stop trying to make Groq timestamps authoritative and
+move to a hybrid architecture: Groq Free for lexical ASR plus a lightweight
+forced-alignment/timing layer. Full local WhisperX ASR should then remain only a
+fallback, not the routine preprocessing path.
