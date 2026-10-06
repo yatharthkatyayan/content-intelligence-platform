@@ -624,7 +624,7 @@ def _prepare_groq_full_episode_audio(
         status_code=413,
         detail=(
             "Groq Free full-episode audio still exceeds the safe upload "
-            "limit after 3 lossless FLAC chunks"
+            "limit after 3 PCM WAV chunks"
         ),
     )
 
