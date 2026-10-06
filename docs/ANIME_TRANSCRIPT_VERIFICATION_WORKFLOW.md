@@ -1048,3 +1048,24 @@ Source94 Pass 1 chunk 9 notification reconciliation:
 - ACTION_REQUIRED phase-complete eventId **403** via control issue #1182, HTTP 202 / returned PENDING;
 - next immutable word index **1454**;
 - wait for explicit user continuation before the next contiguous Pass-1 phase.
+
+### Source 94 phased review checkpoint — Pass 1 chunk 10
+
+Source94 / JJK S03E04 Pass 1 now covers immutable WhisperX indexes **0-1616**.
+
+Chunk 10 explicitly reviewed indexes 1454-1616. Compact ledger ranges are storage compression only; every baseline index in the block was considered.
+
+Confirmed phase-10 corrections:
+- 1481-1482 malformed clan-name tokens -> canonical `Zenin`;
+- 1512 bogus numeric token -> the corroborated spoken count plus the first omitted `You!`, restored over the existing broad timing anchor without inventing a new per-word timestamp;
+- 1536 `Satu` -> `Satoru`;
+- 1538-1550 repaired to the corroborated Naoya boast ending in `is me!`;
+- 1551-1552 `Projections Source!` -> `Projection Sorcery`;
+- 1593-1598 repaired to the repeated corroborated boast ending in `is me!`;
+- 1612-1616 `Force is wait time speed.` -> `Force is weight times speed.`.
+
+No new Pass-1 ambiguity was introduced. English-dub wording remained preferred over subtitle-only translation variants where they differed, including intensity wording, honorifics and explanatory qualifiers.
+
+Actual source94 analysis-proxy frames from 1237-1340s were consumed via control issues #1184-#1185 for visual/action/speaker continuity. Direct model-consumable audio remains unavailable and was not claimed. Dailymotion English-audio ASR plus ForeverDreaming/SubtitleCat were supporting lexical/context evidence only and did not replace immutable WhisperX timing/index authority.
+
+Cumulative progress: **1617 / 1877 words (86.15%)**. Continue Pass 1 from immutable word index **1617** only after the required detailed Telegram ACTION_REQUIRED phase notification and explicit user continuation.
