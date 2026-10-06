@@ -2068,3 +2068,40 @@ After the listener is restarted, continue deployment verification by checking
 Only after successful deployment, fetch sourceContentId 87 verification context
 exactly once and require `WHISPER_X / distil-large-v3` as the selected
 timing-authoritative baseline. Do not rerun Groq benchmarks/comparisons.
+
+
+### Phase 2 redeploy in-flight boundary — 2026-10-06
+
+The user restarted the manual Windows update listener and the previously queued
+Phase 2 safety deployment was picked up successfully.
+
+Observed evidence:
+- listener terminal reported RUNNING and detected the explicit platform update;
+- deployment clone advanced from `840b108...` to documentation head
+  `07be4c57b8d4a1802e4ae9ae28f3a4d94810fa82`;
+- control-agent candidate built and its 76 unit tests passed;
+- focused Spring validation passed again: 87 tests, 0 failures/errors;
+- Spring API candidate `07be4c57b8d4` built successfully;
+- updater then entered `building media-worker candidate 07be4c57b8d4`;
+- repeated `control-agent.update-status` checks still show the old deployed SHA
+  `ac46e143290974cbc47b2292631334fcbcc2fccd` and no terminal deploy/rollback
+  line yet;
+- do not fetch source 87 verification context until the deployment reaches a
+  successful terminal deployment line.
+
+Important observability finding:
+- `start-control-agent-update-listener.ps1` invokes the updater bootstrap
+  synchronously inside its listener loop;
+- while a deployment/build is running, the listener cannot refresh its heartbeat;
+- therefore `control-agent.listener-status` may report `STOPPED` from a stale
+  heartbeat even though the user-visible listener terminal is actively running
+  the updater;
+- during an in-flight deploy, use updater terminal output / updater log progress
+  as authority and do not restart or duplicate the deployment solely because the
+  heartbeat ages out.
+
+Next step:
+- continue with one terminal-state deployment check only;
+- if deployment succeeds, fetch sourceContentId 87 verification context exactly
+  once and require `WHISPER_X / distil-large-v3`;
+- do not repeat Groq benchmarks/comparisons.
