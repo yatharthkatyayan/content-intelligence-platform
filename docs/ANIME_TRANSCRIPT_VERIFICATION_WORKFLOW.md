@@ -1015,3 +1015,29 @@ Source94 Pass 1 chunk 8 notification:
 - next immutable word index 1287;
 - wait for explicit user continuation before the next contiguous Pass-1 phase.
 
+
+### Source 94 phased review checkpoint — Pass 1 chunk 9
+
+Source94 / JJK S03E04 Pass 1 now covers immutable WhisperX indexes **0-1453**.
+
+Chunk 9 explicitly reviewed indexes 1287-1453. Compact ledger ranges are storage compression only; every baseline index in the block was considered.
+
+Confirmed phase-9 corrections:
+- 1319 malformed `Surrather.` -> `Surround her!`;
+- 1352-1355 restore `Hey, how's it coming along?`;
+- 1362-1365 `This is Chojuro's technique.` -> `That's Chojuro's technique.`;
+- 1366-1369 and 1370-1371 normalize homophone `hay` -> canonical `Hei`;
+- 1388 `High` -> `High's` in `Jujutsu High's standards`;
+- 1397-1403 restore `How is she still moving after taking Chojuro's attack?`;
+- 1404-1405 `She's passed` -> `She's fast!`;
+- 1424 `Genichi` -> `Jinichi`.
+
+New ambiguities retained for Pass 2/stronger evidence:
+- 1406-1410: supporting English-audio ASR and subtitle/context disagree on whether the guard line contains an additional leading `She` and trailing `of cursed energy`; exact dub wording is not forced;
+- the boundary before index 1421 contains a confirmed real dialogue sequence inside an approximately **81.79-second** WhisperX gap (index 1420 ends ~1124.904s; index 1421 begins ~1206.694s). Supporting sources and actual proxy frames confirm the Jinichi/Ranta/Toji exchange, but no immutable WhisperX word anchors exist inside that interval. The missing sequence remains unresolved rather than assigning fabricated per-word timing.
+
+Actual source94 analysis-proxy frames from 870-1240s were consumed via control issues #1176-#1179 for visual/action/speaker continuity. Direct model-consumable audio remains unavailable and was not claimed. Dailymotion English-audio ASR plus ForeverDreaming/SubtitleCat were supporting lexical/context evidence only. A focused local `review.audio-transcript` recheck is tracked in #1180 and is not treated as direct listening or timing authority.
+
+The timing-gap quality limitation was surfaced through the platform notification path in control issue #1181. Until a timing-safe path exists, dialogue that exists only inside such an unanchored baseline gap must not be treated as timing-safe source-caption material.
+
+Cumulative progress: **1454 / 1877 words (77.46%)**. Continue Pass 1 from immutable word index **1454** only after the required detailed Telegram ACTION_REQUIRED phase notification and explicit user continuation.
