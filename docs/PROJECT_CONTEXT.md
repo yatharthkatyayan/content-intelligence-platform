@@ -1903,3 +1903,57 @@ episode baseline. Phase 2B should use the known 240-300s single-request failure
 region first rather than repeatedly spending a full episode's hourly audio
 quota while the exact full-run failure is unresolved.
 
+
+
+### Groq Phase 2 accepted benchmark — 2026-10-06
+
+Phase 2 completed successfully on sourceContentId 87 / JJK S02E02.
+
+Fresh Groq v2 benchmark:
+- engine/model: `GROQ_WHISPER / whisper-large-v3`;
+- config fingerprint:
+  `dc43eaf6232e17cc39b11333d1aaa2a96ef0f428badcffdacccff3c56595dec2`;
+- source duration: 1435.039 seconds (~23m55s);
+- strategy: one full-episode lossless FLAC request;
+- totalChunks: 1;
+- persisted full coverage: 0.0 -> 1435.039 seconds;
+- word count: 2,603;
+- elapsed end-to-end preprocessing time: 306.339 seconds (~5m06s);
+- effective throughput: about 4.68x real time;
+- result persisted through the same production AnimeDubTranscript storage contract.
+
+Persisted comparison against the prior local baseline:
+- old baseline: `WHISPER_X / distil-large-v3`, 2,540 words;
+- normalized LCS: 2,272 words;
+- LCS agreement: 89.45% relative to old, 87.28% relative to Groq;
+- same-word nearby timing matches: 2,213 / 2,540 old words (87.13%);
+- matched-word start delta median: ~0.067s;
+- start delta p90: ~0.173s;
+- start delta p95: ~0.340s;
+- end delta median: ~0.038s;
+- end delta p90: ~0.216s;
+- end delta p95: ~0.423s.
+
+Observed lexical quality improvement is material. Groq correctly recovered or
+substantially improved multiple recurring JJK names/terms that local
+distil-large-v3 misheard, including Megumi, Riko, Satoru, Suguru, Bayer, Gojo,
+Jujutsu and Shikigami. It also removed several obvious malformed forms present
+in the old baseline such as Megami, Sautaru/Sataru, Sugaru, Shikami, Goja and
+Jiu-Jitsu/Jujit variants.
+
+Groq is not perfect. Remaining issues include some wrong names/phrases,
+song/opening/ending lyric hallucinations, and occasional dialogue-order or
+punctuation artifacts. Therefore the mandatory two-pass caption correction
+workflow remains required.
+
+Decision:
+- Groq Free `whisper-large-v3` is accepted as the preferred operational
+  dubbed-anime audio preprocessing provider when the Free API key is configured;
+- do not run local WhisperX for normal new-episode audio preprocessing unless
+  Groq is unavailable, quota-limited, or specifically requested for comparison;
+- keep local WhisperX code/caches as fallback and compatibility infrastructure;
+- do not delete existing local transcripts;
+- Groq remains Free-Plan-only and must fail/defer rather than incur paid usage;
+- quality-first single-FLAC -> 2-chunk -> 3-chunk lossless strategy remains the
+  production policy.
+
