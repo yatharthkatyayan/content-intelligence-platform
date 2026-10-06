@@ -469,3 +469,22 @@ Tunnel observability check #1112 found the local media-bridge tunnel sidecar was
 Telegram blocker notification #1109 created platform event #380 for the frame density/audio-perception blockers. Event status was PENDING when returned. Control issue #1113 separately reports the tunnel-status observability defect.
 
 The local updater was requested through #1108 to deploy the 60-frame review change. Treat repository code as ahead of runtime until deployed SHA/live `review.frames(maxSamples=60)` validation confirms the rollout.
+
+### Dense-frame/audio-access task phase checkpoint — 2026-10-07
+
+Phase 1 is complete:
+- confirmed the old deployed `review.frames` limit is 18; live probe #1117 with 19 samples still failed on the old runtime;
+- repository code/tests raise the bounded ceiling to 60;
+- live ANALYSIS_PROXY `review.audio` test #1106 returned real `audio/mpeg` bytes;
+- current ChatGPT receives those bytes only as base64 text and therefore cannot directly hear them;
+- media-bridge tunnel check #1112 found the tunnel sidecar unreachable and exposed the false-READY status bug;
+- repository code/tests fix the false-READY calculation.
+
+Deployment #1108 fetched branch head `6d969fa5ce91` and passed the focused Spring test gate, then entered the media-worker candidate build at approximately 00:06 local. Subsequent updater-status checks through #1123 have not advanced past `building media-worker candidate 6d969fa5ce91`; deployed SHA remains `cda335b27a1b...`. Listener status appears STOPPED only because the synchronous updater freezes the listener heartbeat; do not start a duplicate deployment solely for that stale heartbeat.
+
+Phase 2, after explicit user continuation:
+1. re-check updater terminal/deployed SHA;
+2. if the first deployment completed, live-test `review.frames(maxSamples=60)` against a local GENERATED_VIDEO;
+3. request one follow-up deployment of the latest branch head because the tunnel-status regression fix/docs were committed after the first updater fetched `6d969fa5ce91`;
+4. verify `mcp.tunnel.status` reports UNAVAILABLE when the sidecar endpoints cannot be reached;
+5. persist the final deployed SHA and live validation results.
