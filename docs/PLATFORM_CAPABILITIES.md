@@ -132,7 +132,15 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
     Telegram's 4096-character `sendMessage` ceiling;
   - the title renders bold, paragraph breaks are preserved, and dynamic content
     is HTML-escaped before Telegram HTML parsing;
-  - existing inline action buttons remain supported.
+  - existing inline action buttons remain supported;
+  - all user-facing notifications must follow
+    `docs/PLATFORM_NOTIFICATIONS.md`'s mandatory detailed format: a useful
+    title plus enough body context to explain what happened, which
+    source/job/artifact it concerns, the important result or failure, what
+    happens next, and any explicit user action required;
+  - the 4000-character budget is a ceiling rather than a target, but meaningful
+    context must not be discarded merely to imitate the historical terse
+    notification style.
 - `media.notification-test`
 
 ### Local media and original-episode inspection
