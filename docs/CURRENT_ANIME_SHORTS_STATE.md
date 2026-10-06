@@ -649,3 +649,20 @@ One YouTube backend sub-request returned HTTP 500 for video `bp08AgKPoNo`
 during sync. The overall sync completed and persisted fresh data. Telegram-path
 blocker event #386 was accepted HTTP 202 and was PENDING when returned.
 
+## Next Short source-inventory checkpoint — 2026-10-07
+
+The active production run confirmed 35 local JJK English-dub 1080p files:
+Season 2 E01-E23 and Season 3 E01-E12 are physically present. Source acquisition
+is therefore not a current blocker for the JJK-native discovery lane.
+
+Leading-source validation:
+- S03E04/source94 original: 1685.077s, 1920x1080, 24000/1001, H.264;
+- English Dub AAC track present;
+- embedded English subtitle track is signs-only, so it cannot replace WhisperX
+  + mandatory full-episode transcript verification;
+- local analysis proxy
+  `anime-analysis-ac921b35bf2b24e8-7c80c32d4d.mp4` is present with audio.
+
+Source readiness must not substitute for creative ranking. The selected idea may
+still require transcript preprocessing/caption-validation work before render.
+
