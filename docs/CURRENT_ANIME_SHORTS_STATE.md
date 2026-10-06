@@ -555,3 +555,38 @@ Future rule:
 - only revisit if ChatGPT/OpenAI later exposes model-consumable MCP audio and an
   actual end-to-end listening test succeeds.
 
+### Tunnel rollback deployment validated — 2026-10-07
+
+The user requested removal of the tunnel-related code changes introduced in the
+immediately preceding phase because Secure MCP Tunnel did not provide the
+required model-consumable audio capability.
+
+Rollback result:
+- reverted the temporary `mcp.tunnel.status` false-READY code change;
+- removed the regression test added solely for that fix;
+- preserved the 60-frame `review.frames` enhancement;
+- preserved all unrelated Content Platform functionality;
+- historical optional tunnel/media-bridge code remains dormant and is not part
+  of the active production path.
+
+Deployment:
+- updater built/tested branch head `a32596abbc10...`;
+- focused Spring suite passed: 87 tests, 0 failures/errors;
+- media-worker notification/review tests passed;
+- media-bridge unit tests passed;
+- local stack deployed successfully at
+  `a32596abbc1089075db2cac5fb2b8ae84bdfc86d`;
+- updater explicitly removed inactive media-bridge/tunnel runtime containers.
+
+Post-deploy regression:
+- control issue #1144 called
+  `review.frames(artifactType=GENERATED_VIDEO,maxSamples=60)`;
+- returned HTTP 200 against
+  `geto-gojo-morality-patch-engagement-bait-v2.mp4`;
+- therefore the desired dense visual-review capability remains live after the
+  tunnel rollback.
+
+Current rule: do not use or invest in Secure MCP Tunnel for normal production.
+Revisit only if a future ChatGPT/OpenAI surface empirically exposes
+model-consumable MCP audio.
+
