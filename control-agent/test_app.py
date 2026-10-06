@@ -2165,6 +2165,21 @@ class ContentControlAgentTest(unittest.TestCase):
             endpoint_mock.call_args_list[1].args[0].url.endswith("/readyz")
         )
 
+    def test_mcp_tunnel_status_reports_unavailable_when_endpoints_fail(self):
+        with patch.object(
+            app,
+            "endpoint_request",
+            side_effect=[
+                RuntimeError("health endpoint unavailable"),
+                RuntimeError("ready endpoint unavailable"),
+            ],
+        ):
+            result = app.mcp_tunnel_status()
+
+        self.assertEqual("UNAVAILABLE", result["status"])
+        self.assertIsNone(result["health"]["httpStatus"])
+        self.assertIsNone(result["ready"]["httpStatus"])
+
     def test_episode_preprocess_maps_to_whitelisted_endpoint(self):
         call = app.command_to_call(
             "episode.preprocess",
