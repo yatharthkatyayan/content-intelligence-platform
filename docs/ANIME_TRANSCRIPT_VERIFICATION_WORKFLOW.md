@@ -1118,3 +1118,22 @@ Operational rule reinforced by this phase: **full-episode caption validation mus
 Actual proxy frames were consumed from control issue #1192 over 1530-1685.077s. Dailymotion English-audio transcript was used as supporting dub evidence; ForeverDreaming/SubtitleCat remained supporting context/canonical-name evidence only. No direct model-consumable audio was claimed.
 
 Pass-1 cumulative unresolved ambiguity spans: **14**. Confirmed Pass-1 correction spans: **46**. READY remains forbidden until a second complete 0-1876 review resolves all remaining ambiguities and the final verification is submitted and confirmed.
+
+
+### Source 94 phased review checkpoint — Pass 2 chunk 1
+
+Source94 / JJK S03E04 Pass 2 now covers immutable WhisperX indexes **0-140**: **141 / 1877 words (7.51%)**.
+
+Pass 2 is an independent second review, not a mechanical acceptance of Pass-1 decisions. Chunk 1 explicitly re-reviewed every baseline index 0-140.
+
+Pass-2 findings:
+- index 0 remains `PASS2_AMBIGUOUS`: the supporting English-dub transcript contains a leading `Well,`, while immutable WhisperX plus SubtitleCat/ForeverDreaming begin at `Look`. Without model-consumable audio or an authoritative timing anchor for the extra token, do not insert it;
+- indexes 1-107 are reconfirmed unchanged;
+- indexes 108-109 independently reconfirm `shadow of Okkotsu` over the existing timing span;
+- indexes 110-140 are reconfirmed unchanged.
+
+The actual stored proxy JPEG frames from the 102-170s review window were re-consumed in this Pass-2 chat. They support scene/speaker continuity only, not lexical authority. Dailymotion English-audio transcript remains the strongest supporting dub-wording source; SubtitleCat/ForeverDreaming remain supporting context/canonical-name evidence.
+
+Durable Pass-2 ledger: `docs/transcript-verification/source-94-pass2-ledger.json`.
+
+Next immutable index: **141**. READY remains forbidden until Pass 2 covers all 1877 indexes and remaining ambiguity is resolved or otherwise handled according to the verification contract.
