@@ -2454,3 +2454,27 @@ Completion-notification rule tightened by the user:
 - include the exact next word index in the Telegram message.
 
 Pass 1 remains IN_PROGRESS. Continue from word index 590.
+
+
+### Telegram completion delivery lane status — 2026-10-06
+
+The user requires every bounded caption-validation phase to finish with a
+Telegram bot notification rather than relying on chat monitoring.
+
+For source 87 Pass 1 chunk 4:
+- durable caption checkpoint completed through word index 589;
+- next word index is 590;
+- Telegram `ACTION_REQUIRED` request was created as control issue #992 with
+  idempotency key
+  `source87-caption-pass1-chunk4-telegram-complete-20261006-v1`;
+- at the latest check, issue #992 had not yet been picked up by the local
+  control-agent and had no processing/result comment;
+- prior chunk notification issues #990 and #991 were also still open with no
+  processing comments.
+
+Therefore do **not** claim Telegram delivery for these events yet. Treat the
+notification as queued at GitHub-control level until the local control-agent
+acknowledges it and the Spring notification outbox returns an event status.
+
+The caption-review work itself is durable and must not be repeated:
+Pass 1 coverage is 0-589; continue from word index 590.
