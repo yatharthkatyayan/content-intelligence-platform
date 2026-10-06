@@ -159,6 +159,7 @@ MUTATING_ACTIONS = {
     "episode.preprocess",
     "episode.preprocess-batch",
     "episode.transcript-preprocess",
+    "local-media.dub-transcript-full",
     "episode.transcript-verification.submit",
     "episode.analysis-proxy",
     "episode.intelligence.submit",
@@ -3555,6 +3556,32 @@ def command_to_call(
             {
                 "relativePath": relative_path,
             },
+        )
+
+    if action == "local-media.dub-transcript-full":
+        relative_path = required_text(
+            args,
+            "relativePath",
+        )
+        language = str(
+            args.get("language") or "en"
+        ).strip()
+        payload = {
+            "relativePath": relative_path,
+            "language": language,
+        }
+        if args.get("audioStreamIndex") is not None:
+            payload["audioStreamIndex"] = required_int(
+                args,
+                "audioStreamIndex",
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/local-episode/dub-transcript"
+            ),
+            payload,
         )
 
     if action == "local-media.dub-transcript-window":
