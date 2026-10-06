@@ -4062,8 +4062,17 @@
     "nextWordIndex": 0,
     "note": "Pass 1 is complete after explicit user continuation. The final phase also recorded the missing-timing epilogue gap and ending-theme/preview alignment defects. Canonical docs must be checkpointed and the required detailed ACTION_REQUIRED notification sent before Pass 2 begins.",
     "notification": {
-      "status": "PENDING_CREATION",
-      "kind": "ACTION_REQUIRED"
+      "controlIssue": 1193,
+      "idempotencyKey": "source94-pass1-complete-20261007-v1",
+      "kind": "ACTION_REQUIRED",
+      "status": "QUEUED_AT_CONTROL_ISSUE",
+      "note": "Control issue #1193 was created with the required detailed Pass-1-complete continuation notification. At checkpoint time it had not yet been consumed because earlier notification issue #1187 remained stuck in CONTENT CONTROL PROCESSING; no Spring outbox acceptance/eventId is claimed until a CONTENT CONTROL RESULT appears."
+    },
+    "notificationBlocker": {
+      "priorControlIssue": 1187,
+      "stalePriorContinuationIssue": 1190,
+      "observedState": "NOTIFICATION_PATH_DELAYED",
+      "note": "Review/control actions remain functional (#1192 completed), but notification.send remains delayed. #1190 is the now-stale phase-11 continuation request because the user already continued; #1193 is the current required Pass-1-complete ACTION_REQUIRED request."
     }
   }
 }
