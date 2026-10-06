@@ -2966,3 +2966,11 @@ Fresh persisted context came from control issue #1145. Actual proxy frames were 
 Durable source ledger: `docs/transcript-verification/source-94-pass1-ledger.json`.
 The next work after the required Telegram phase notification and explicit user continuation is source94 Pass 1 from immutable word index **478**.
 
+Source94 phase-3 continuation notification:
+- control issue #1148;
+- eventId 391;
+- HTTP 202 / returned PENDING;
+- exact next immutable word index: **478**.
+
+The phase is complete and intentionally paused. Do not resume source94 caption work until the user explicitly asks to continue.
+
