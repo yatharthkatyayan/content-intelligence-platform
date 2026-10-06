@@ -1869,3 +1869,20 @@ Decision:
 
 Phase 2 should not be repeated in future chats; the fresh benchmark and quality
 metrics above are the accepted evidence baseline.
+
+
+### Groq Phase 2B timeout diagnostic — 2026-10-06
+
+The clean source-87 Groq-v3 3-chunk benchmark in control issue #914 failed after
+approximately 192 seconds with a Spring 500. This timing matches the media
+worker's original 180-second per-Groq-request timeout plus request/processing
+overhead. The control agent allows 30 minutes and Spring allows 2 hours, so the
+3-chunk quality strategy was being cut off by the media-worker HTTP client
+before Groq could finish one of the approximately 8-minute audio chunks.
+
+This is not a transcript-quality verdict. The Groq request timeout ceiling was
+raised to 600 seconds and the media worker now enforces that as a minimum even
+when an older local .env still contains 180. The timeout is only a ceiling; it
+does not delay fast responses. Re-run the same v3 3-chunk source-87 benchmark
+after deployment before deciding whether Groq can replace local timing.
+
