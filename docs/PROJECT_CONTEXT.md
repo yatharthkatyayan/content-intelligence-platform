@@ -2512,3 +2512,8 @@ for Pass 1.
 Per the user's notification rule, every completed caption-review chunk must send
 one Telegram-path `ACTION_REQUIRED` event after the durable checkpoint and docs
 are saved. Continue Pass 1 from word index 761.
+
+
+### Caption-validation coordination — S02E03 claimed — 2026-10-06
+
+S02E03 / sourceContentId 88 is waiting at `CAPTION_VALIDATION` with analysis proxy `anime-analysis-fa0c5d4d5581ff2b-7c80c32d4d.mp4`. It is now claimed for phased ChatGPT Pass 1 caption validation in `docs/transcript-verification/source-88-pass1-ledger.json`; other chats must not duplicate this episode while that ledger is active. S02E02 / source 87 remains separately in progress in its own ledger. Verification-context control issue #1073 was queued to obtain the immutable timing-authoritative word context before the first contiguous review range begins.
