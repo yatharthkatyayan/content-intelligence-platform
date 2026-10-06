@@ -694,3 +694,24 @@ No completed expensive preprocessing will be repeated. The active next work is
 the mandatory two-pass, phased full-episode word-by-word verification for
 source94.
 
+## Next Short source94 caption checkpoint — 2026-10-07
+
+The selected Maki three-verdict Short is paused at the mandatory source94
+full-episode verification gate.
+
+Source94 Pass 1 chunk 1 is complete:
+- immutable word indexes 0-140 reviewed;
+- 141 / 1877 words = 7.51%;
+- next index = 141;
+- one retained ambiguity at opening index 0;
+- one confirmed correction: `shadow Vokotsu` ->
+  `shadow of Okkotsu`;
+- no guessed ambiguity and no timing changes.
+
+Durable ledger:
+- `docs/transcript-verification/source-94-pass1-ledger.json`.
+
+The active production run must not advance this caption phase automatically.
+After the Telegram ACTION_REQUIRED continuation message, resume only when the
+user explicitly asks to continue.
+
