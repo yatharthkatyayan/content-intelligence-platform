@@ -4,10 +4,21 @@ Updated: 2026-10-06
 
 ## Status
 
-CONNECTED_FOR_READ_ONLY_REVIEW — Secure MCP Tunnel and app calls are operational.
-Direct AudioContent delivery is not model-consumable in the active ChatGPT
-connector, so caption verification uses the approved contextual fallback rather
-than blocking on further transport work.
+CODE_AVAILABLE_RUNTIME_TUNNEL_INACTIVE — the read-only media bridge code remains
+in the repository, but the latest live runtime check in this ChatGPT session did
+not have a usable media-bridge tunnel/tool connection.
+
+Direct local control-path extraction is operational: control issue #1106
+successfully returned a real 12-second ANALYSIS_PROXY clip as `audio/mpeg`.
+However, that path delivered the clip as base64 inside text, not as
+model-consumable audio. Therefore ChatGPT must not claim it heard the clip.
+
+The previously implemented MCP bridge is still the intended way to return true
+`AudioContent`, but the current session does not expose
+`get_analysis_proxy_audio` as an available ChatGPT tool and the current local
+tunnel sidecar is not reachable. Caption verification continues to use the
+approved contextual fallback until a genuine model-consumable audio round trip
+is revalidated.
 
 ## Why this exists
 
@@ -107,9 +118,24 @@ The Content Platform can:
 - upload rendered Shorts to private R2;
 - notify the user when artifacts are ready.
 
-The missing capability is the final ChatGPT-facing binary media transport.
+Live test #1106 proved the extraction layer itself is not the blocker: a real
+analysis-proxy range returned HTTP 200 with `audio/mpeg` and audio bytes.
 
-Until the first real AudioContent/media round trip is validated, do not claim that ChatGPT can autonomously inspect R2-only video/audio.
+The missing capability is the final **model-consumable** ChatGPT-facing audio
+transport in the current session. Base64/text delivery is insufficient.
+
+Live tunnel observability test #1112 also exposed a separate bug:
+`mcp.tunnel.status` reported `READY` even though both `/healthz` and `/readyz`
+failed with DNS/name-resolution errors because the tunnel sidecar was not
+running. The cause was that a missing HTTP status was coerced to zero and zero
+was incorrectly treated as a successful status. Repository commits
+`df5f1a520e72` and `8af15e4aef63` fix this to report `UNAVAILABLE` and add
+a regression test. Treat those commits as pending deployment until the deployed
+SHA includes them.
+
+Until a real AudioContent/media round trip is validated in the active ChatGPT
+tool surface, do not claim that ChatGPT can autonomously hear proxy/rendered
+audio merely because extraction, base64 transport, or a signed URL succeeded.
 
 
 ## Selected architecture — 2026-10-05
