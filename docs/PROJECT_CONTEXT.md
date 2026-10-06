@@ -3152,3 +3152,30 @@ Runtime smoke test:
 
 No GitHub-hosted Actions were used; the normal local updater gate remained the
 authoritative validation/deployment path.
+
+### Active next-Short source94 Pass 1 phase 7 — 2026-10-07
+
+Active production run: `docs/short-production-runs/2026-10-07-next-short-001.md`.
+Selected concept remains **Maki's massacre needs three verdicts, not one**, sourceContentId 94 / JJK S03E04.
+
+Stage 11 caption-validation progress:
+- immutable WHISPER_X / distil-large-v3 word count: 1877;
+- Pass 1 explicitly reviewed through index **1128**;
+- reviewed words: **1129 / 1877 (60.15%)**;
+- next index: **1129**;
+- cumulative confirmed correction decisions: 21;
+- cumulative unresolved Pass-1 ambiguities: 7.
+
+Phase-7 review used the persisted verification context, supporting English-dub/subtitle evidence and actual source94 analysis-proxy frames from control issues #1168 and #1170.
+
+Important phase-7 decisions:
+- remove duplicate overlapping `pact.` at 976-981;
+- 1010 `Jiu-Jutsu` -> `Jujutsu`;
+- extend the originally planned phase boundary through index 1128 because WhisperX omitted the entire `Big sister? / Mai! / Wake up!` grief passage between immutable indexes 1121 and 1122;
+- restore that omitted passage and correct `Spirits were exercised?` -> `The cursed spirits were exorcised?` over the existing authoritative timing span without inventing per-word timestamps;
+- retain `Okay, I get it!` at 1079-1082 because a single conflicting automated transcript's possible leading `It's` is not strong enough to override the baseline in Pass 1.
+
+Direct model-consumable audio remains unavailable and was not claimed.
+
+Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-7 Telegram continuation checkpoint, resume only from immutable word index **1129** after explicit user instruction.
+
