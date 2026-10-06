@@ -3041,3 +3041,48 @@ Source94 phase-5 continuation notification:
 
 Phase 5 is complete and intentionally paused. Do not resume source94 caption work until the user explicitly asks to continue.
 
+### Telegram notification presentation upgrade committed; deploy pending — 2026-10-07
+
+User decision: increase Content Platform Telegram notification capacity from the
+historical short-body caps to a conservative 4000-visible-character total
+message budget and make notifications more presentable with a real title.
+
+Repository implementation:
+- `TelegramMediaJobNotificationSender` now budgets up to 4000 visible
+  characters per Telegram `sendMessage`, leaving headroom below Telegram's
+  4096-character upstream limit;
+- the first/title section is rendered bold with Telegram HTML `parse_mode`;
+- dynamic title/body content is HTML-escaped before transport;
+- supplied paragraph breaks are preserved;
+- long platform bodies are truncated only at the overall 4000-character
+  boundary, with title and elapsed-time footer preserved;
+- the previous 180-character generic-body and 140-character failed-render error
+  sender caps are removed;
+- explicit task titles are now honored when supplied, otherwise the existing
+  friendly generated task title remains the fallback;
+- existing inline action buttons remain unchanged;
+- tests were added for 4000-character budgeting, explicit task titles, HTML
+  escaping/bold-title rendering and detailed errors.
+
+Relevant commits:
+- formatter implementation: `cfb32a40850970e527a00399681261796f7783fa`;
+- formatter tests: `bafb2d97da61e91bca17ad7548244c9cf524ebcb`;
+- notification docs: `23d71530ee69e719f94c61f74d087f83704ce7e8`;
+- capability index: `b5d71ec29fe690a7799feea5efcd948a7cfca28d`.
+
+Deployment state:
+- control issue #1159 accepted the local updater request;
+- updater status remained `UPDATE_PENDING` with the old deployed SHA
+  `a32596abbc1089075db2cac5fb2b8ae84bdfc86d`;
+- listener status subsequently returned `STOPPED` with no heartbeat in control
+  issue #1163;
+- therefore do not claim this Telegram formatter is deployed yet;
+- restart the manual work-session updater listener, then continue the already
+  pending update request rather than creating a duplicate deployment;
+- blocker notification issue #1164 was accepted into the notification outbox as
+  eventId 395 / PENDING.
+
+After the listener is active again, verify the local updater tests/build,
+confirm the deployed SHA advances to the current branch, then send one real
+`notification.send` test containing a custom title, paragraph breaks and
+literal HTML-sensitive characters to prove the runtime presentation path.
