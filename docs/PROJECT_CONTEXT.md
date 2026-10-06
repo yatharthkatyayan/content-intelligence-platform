@@ -3351,3 +3351,27 @@ Pass 1 is now durably complete:
 The final Pass-1 phase discovered a second major timing-coverage defect: real English-dub epilogue speech exists inside the ~67.935s gap between index 1783 ending at ~1519.603s and index 1784 starting at ~1587.538s. Actual proxy frames and supporting English-dub evidence confirm the missing Maki/Mai epilogue, but there are no immutable word anchors inside the gap. The closing baseline also contains ASR garbage/hallucination over ending-theme/credit material and an early misaligned duplicate of preview-like words before the true preview begins around ~1671s. These findings are intentionally unresolved rather than given fabricated timings.
 
 Reusable rule: caption validation must check **coverage/timestamp continuity and non-dialogue/foreign-language regions**, not only lexical spelling. Missing real dialogue without timing anchors and song/credit ASR hallucinations are production-caption blockers until a timing-safe resolution exists.
+
+
+### Source94 next-Short caption verification — Pass 2 phase 1 (2026-10-07)
+
+The active next-Short run remains in SOP Stage 11 for JJK S03E04 / sourceContentId 94.
+
+The user explicitly authorized Pass 2 to begin. Pass 2 phase 1 is now durably complete:
+- immutable indexes reviewed: **0-140**;
+- Pass-2 coverage: **141 / 1877 words (7.51%)**;
+- next immutable index: **141**;
+- source timing authority: WHISPER_X / distil-large-v3;
+- no timing/index identity changed.
+
+Second-pass outcome:
+- index 0 remains unresolved because supporting evidence conflicts on a leading `Well,`;
+- indexes 1-107 reconfirm unchanged;
+- indexes 108-109 reconfirm `shadow of Okkotsu`;
+- indexes 110-140 reconfirm unchanged.
+
+New durable ledger: `docs/transcript-verification/source-94-pass2-ledger.json`.
+
+Pass 2 is deliberately independent of Pass 1: earlier corrections are revalidated rather than automatically accepted. Actual persisted proxy frames for 102-170s were re-consumed in this Pass-2 chat. Direct model-consumable audio remains unavailable and was not claimed.
+
+Do not advance source94 beyond Stage 11 until Pass 2 covers all 1877 indexes and the remaining ambiguity/timing-gap issues are reconciled sufficiently for the final verification contract.
