@@ -258,11 +258,11 @@ fix the proxy/container path rather than silently degrading transcription input.
 The persisted aligned preprocessing transcript is the provider-neutral
 authoritative baseline for word indexes/order/timestamps.
 
-Supported primary providers:
-- `local_whisperx` — existing local WhisperX fallback/default until Groq live
-  validation completes;
-- `groq` — Groq Free `whisper-large-v3`, implemented behind the same
-  transcript window/cache/persistence contract.
+Supported providers:
+- `local_whisperx` — current timing-authoritative production baseline;
+- `groq` — Groq Free `whisper-large-v3`, retained as a remote lexical ASR /
+  benchmarking provider behind the same persistence contract, but **not**
+  timing-authoritative until a separate alignment solution passes validation.
 
 Do not assume every new transcript was produced by WhisperX. Read the persisted
 `engine` / `modelName` and use the immutable aligned word rows from that
@@ -274,9 +274,12 @@ Groq account, silently switch to a paid STT provider, or use paid OpenAI
 transcription without new explicit user approval. If the free quota is exhausted,
 defer/fail safely.
 
-Do not remove local WhisperX or its durable caches until Groq has passed real
-window + whole-episode validation and multiple production episodes demonstrate
-acceptable timing/coverage/quality.
+Do not remove local WhisperX or its durable caches. The 2026-10-06 source-87
+Groq tests found materially better lexical wording in many places but also
+confirmed missing dialogue and severe timestamp outliers. Groq may remain
+persisted for lexical comparison, but production caption verification must select
+`WHISPER_X` timing until a later forced-alignment/timing solution is explicitly
+validated.
 
 ## Mandatory anime episode preprocessing order
 
@@ -714,21 +717,28 @@ Prefer zero GitHub Actions usage during normal development.
 
 
 
-## Groq primary dubbed-anime ASR acceptance — 2026-10-06
+## Groq dubbed-anime ASR quality verdict — 2026-10-06
 
-Groq Free `whisper-large-v3` is the preferred operational audio-preprocessing
-provider for new/unprocessed dubbed-anime episodes when configured. A real
-source-87 whole-episode benchmark completed in 306.339 seconds for 1435.039
-seconds of source audio, persisted 2,603 aligned words, and showed materially
-better lexical handling of JJK names/terms while preserving close timing
-agreement with the old local baseline.
+The earlier Groq-primary acceptance is **revoked**.
 
-Do not run local WhisperX by default for new anime audio preprocessing when
-Groq Free is available. Keep local WhisperX and existing caches only as fallback,
-compatibility and explicit comparison infrastructure.
+Source-87 evidence:
+- fresh one-request Groq v2 benchmark: 306.339 seconds for 1435.039 seconds of
+  audio, 2,603 persisted words;
+- lexical handling improved many JJK names/terms;
+- sequence-aligned timing had a dangerous outlier tail (p99 ~10.988s, observed
+  maximum >57s);
+- the one-request transcript omitted real dialogue around ~285-294s;
+- a targeted Groq 240-300s diagnostic also failed to recover that dialogue,
+  returning only sparse/noisy text;
+- forced three-chunk full-episode attempts did not complete successfully.
 
-Groq remains Free-Plan-only. Rate/quota/network failure must defer or use the
-explicit local fallback; never enable paid STT automatically.
-
-Mandatory transcript verification is unchanged: Groq still requires two complete
-word-by-word correction passes before READY.
+Operational rule:
+- `WHISPER_X` remains timing-authoritative for caption verification;
+- Groq may be used as a Free lexical second opinion / experiment and its rows may
+  remain persisted;
+- do not let a newer Groq row replace an existing WhisperX timing baseline;
+- if an episode has only Groq timing, production verification must fail closed
+  until a validated alignment path exists;
+- next engineering direction is Groq lexical ASR plus a lightweight forced
+  alignment/timing layer, not another paid transcription service;
+- Groq remains Free-Plan-only and paid STT must never be enabled automatically.
