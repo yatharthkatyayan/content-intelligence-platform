@@ -2105,3 +2105,37 @@ Next step:
 - if deployment succeeds, fetch sourceContentId 87 verification context exactly
   once and require `WHISPER_X / distil-large-v3`;
 - do not repeat Groq benchmarks/comparisons.
+
+
+### Phase 2 deployment and timing-authority validation complete — 2026-10-06
+
+Phase 2 is now runtime-validated and complete.
+
+Deployment result:
+- the manual updater completed the previously in-flight media-worker build;
+- media-worker notification/review tests and media-bridge tests completed;
+- the local platform stack was recreated successfully;
+- updater terminal state recorded deployed SHA
+  `07be4c57b8d4a1802e4ae9ae28f3a4d94810fa82`;
+- this deployed SHA contains the Groq/WhisperX timing-authority safety behavior;
+- later branch commits only documented deployment/observability findings and do
+  not change that validated timing selector.
+
+Post-deploy source-87 validation:
+- exactly one fresh
+  `episode.transcript-verification-context` request was issued after deploy;
+- request succeeded with HTTP 200 for sourceContentId 87;
+- returned engine: `WHISPER_X`;
+- returned modelName: `distil-large-v3`;
+- returned wordCount: 2540;
+- returned coverage: 0.0 through 1435.039 seconds for the 1435.04-second episode;
+- newer persisted Groq lexical benchmark rows therefore do not replace the
+  production timing-authoritative verification baseline.
+
+Final Phase 2 rule:
+- `WHISPER_X / distil-large-v3` remains timing-authoritative for production
+  caption verification;
+- Groq Free `whisper-large-v3` remains available only as lexical comparison /
+  remote ASR evidence until a separate forced-alignment approach is validated;
+- Groq-only timing must continue to fail closed;
+- do not repeat the Phase 2 Groq benchmark/comparison work.
