@@ -2218,8 +2218,12 @@
     "nextWordIndex": 1129,
     "note": "Pass 1 chunk 7 completed after explicit user continuation. The phase was extended through index 1128 to capture a large omitted grief passage between immutable indexes 1121 and 1122. Canonical docs and Telegram ACTION_REQUIRED continuation must be checkpointed before further caption work.",
     "notification": {
-      "status": "PENDING_SEND",
+      "controlIssue": 1171,
+      "idempotencyKey": "source94-pass1-phase7-complete-20261007-v1",
+      "eventId": 398,
       "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "returnedStatus": "PENDING",
       "message": "S03E04 caption Pass 1 phase 7 complete; continue from immutable word index 1129 after explicit user instruction."
     }
   }
