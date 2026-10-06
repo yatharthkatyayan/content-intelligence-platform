@@ -34,10 +34,25 @@ episode, hook, scene or framing. Make those editorial decisions. Source
 readiness is not a creative blocker: locally available processing work is
 operator-owned and should be advanced through the existing platform endpoints.
 
-When user input is genuinely required but the user may not be watching the
-chat, send the request through the platform notification outbox/Telegram path
-with kind ACTION_REQUIRED. The chat may also record the blocker, but chat alone
-is not sufficient for missing-source or paid-GPU approval requests.
+Every production blocker, regardless of size, must be communicated through the
+platform notification outbox/Telegram path as soon as it is identified. Do not
+reserve Telegram only for major failures.
+
+Use ACTION_REQUIRED when the user needs to do/approve something. Use INFO for a
+non-actionable blocker/status that the user should still know about. The chat
+must also record the blocker, but chat alone is never sufficient.
+
+This applies to missing-source dependencies, paid-GPU approval, inaccessible
+rendered media, stale/broken platform endpoints, caption-validation handoff,
+failed preprocessing/rendering, source corruption, deployment/runtime issues,
+and any other condition that prevents or materially delays the intended next
+stage.
+
+If code/platform limitations prevent ChatGPT from producing or verifying the
+quality level it believes the Short should reach, that limitation is itself a
+blocker. Notify the user through Telegram immediately, record the exact
+limitation and quality impact, and continue any independent work that remains
+useful.
 
 ## Mandatory per-stage repository checkpoint
 
@@ -601,13 +616,17 @@ ask the user for an attachment when the rendered artifact is already directly
 accessible.
 
 If a code/runtime change makes the rendered media inaccessible to ChatGPT,
-state that concrete access problem in the chat. If full QA requires the user to
-attach the rendered media, send a Telegram-path ACTION_REQUIRED notification
-asking for that attachment so the user does not need to actively monitor the
-chat.
+treat that as a blocker: state the concrete problem in chat **and immediately
+send a Telegram notification**. If full QA requires the user to attach the
+rendered media, use ACTION_REQUIRED and ask for the exact artifact.
 
-Never pretend a signed URL or metadata response means ChatGPT actually watched
-or listened to the media.
+Before asking for an attachment, exhaust the existing direct platform paths:
+GENERATED_VIDEO review artifacts/metadata/frames, media.rendered-access, and
+media.rendered-access-ensure where safe and appropriate.
+
+Never pretend a signed URL, job path, metadata response or frame sample means
+ChatGPT watched/listened to the complete rendered video. Complete QA must use
+actual media evidence appropriate to the quality dimension being judged.
 
 Exit condition: the actual rendered MP4 is directly accessible for full QA, or
 the user has been notified through Telegram of the exact attachment/access
@@ -712,6 +731,15 @@ For paid-GPU approval, missing-source acquisition, rendered-media attachment
 requests and other production dependencies the user may need to act on, send an
 ACTION_REQUIRED Telegram notification through the platform notification path.
 Do not rely on the user continuously watching the chat.
+
+**All other blockers also require Telegram communication.** If no user action is
+required, use the appropriate non-approval notification kind while preserving
+the exact blocker in repository/run state.
+
+Any code, renderer, model-access, media-access or platform limitation that
+prevents the desired editorial/visual/audio/caption quality is a blocker and
+must be surfaced through Telegram rather than silently lowering the quality
+target.
 
 Do not stop merely to ask:
 - which idea to choose
