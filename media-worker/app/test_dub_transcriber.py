@@ -69,6 +69,24 @@ class DubTranscriberTest(unittest.TestCase):
 
         self.assertNotEqual(three_chunk, two_chunk)
 
+    def test_groq_cache_identity_includes_whisperx_format_wav_policy(self):
+        with patch.dict(
+            os.environ,
+            {
+                "ANIME_DUB_TRANSCRIPTION_PROVIDER": "groq",
+                "GROQ_TRANSCRIPTION_CONFIG_VERSION": "legacy-local-env-value",
+            },
+            clear=False,
+        ):
+            fingerprint = dub_transcriber.transcription_config_fingerprint()
+
+        self.assertEqual(64, len(fingerprint))
+        self.assertEqual(
+            "groq-v4-quality-wav-3chunk",
+            dub_transcriber.GROQ_CONFIG_VERSION,
+        )
+
+
     def test_groq_dispatches_without_loading_local_whisper(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             audio = Path(temp_dir) / "window.wav"
