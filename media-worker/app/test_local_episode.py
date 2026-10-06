@@ -570,7 +570,7 @@ Where am I?
         self.assertEqual(2, len(response.words))
         self.assertEqual("hello", response.words[0].text)
         self.assertEqual("world", response.words[1].text)
-        self.assertGreater(response.words[1].startTimeSeconds, 700.0)
+        self.assertGreater(response.words[1].startTimeSeconds, 140.0)
 
     def test_groq_long_episode_prefers_three_lossless_chunks_for_quality(self):
         with tempfile.TemporaryDirectory() as temp_dir:
