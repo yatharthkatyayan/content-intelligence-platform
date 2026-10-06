@@ -489,12 +489,13 @@ longer a blocker for notification/status/emergency-stop responsiveness.
 
 ## Groq Free remote audio preprocessing
 
-Status: IN_PROGRESS / LEXICAL ASR ACCEPTED, TIMING AUTHORITY REJECTED
+Status: EXPERIMENT / LEXICAL SUPPORT ACCEPTED, PRODUCTION AUTHORITY REJECTED
 
 The local hardware bottleneck for anime `AUDIO_PREPROCESSING` is the
-CPU/RAM-heavy local WhisperX model. The project is testing Groq Free
-`whisper-large-v3` as the primary aligned transcription provider while keeping
-all transcript persistence/downstream contracts unchanged.
+CPU/RAM-heavy local WhisperX model. Groq Free `whisper-large-v3` has been
+validated as useful remote lexical evidence, but source 87 proved that it cannot
+replace WhisperX for production coverage/timing: it has serious timestamp
+outliers and can omit real dialogue entirely.
 
 Phase 1 is implemented/deployed:
 - provider-neutral media-worker dispatcher;
@@ -505,17 +506,14 @@ Phase 1 is implemented/deployed:
 - Free-plan file-size/rate-limit failures fail closed;
 - local WhisperX remains default/fallback until real validation succeeds.
 
-Acceptance before making Groq the operational default:
-- one real window succeeds and is persisted;
-- one whole episode succeeds through normal 60s/6s-overlap preprocessing;
-- downstream segment materialization and caption context remain correct;
-- Groq timing/word coverage is adequate;
-- elapsed time and local resource use materially improve;
-- no paid Groq tier/payment method is required.
-
-If accepted, local WhisperX/GPU audio preprocessing becomes fallback/legacy
-capacity rather than the normal path. Keep it until multiple Groq episodes have
-been validated; do not delete durable local transcript caches.
+Current decision:
+- do not make Groq the operational production timing/coverage default;
+- keep `WHISPER_X / distil-large-v3` authoritative;
+- use Groq only as supporting lexical evidence under the Free-plan invariant;
+- do not delete durable WhisperX caches;
+- immediate work is ChatGPT-owned two-pass word-by-word caption validation;
+- any future hybrid/forced-alignment experiment must separately prove lexical
+  completeness as well as timing accuracy before it can reduce WhisperX work.
 
 ## Prebuilt GPU preprocessing worker image
 
