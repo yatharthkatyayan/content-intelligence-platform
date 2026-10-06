@@ -3557,6 +3557,45 @@ def command_to_call(
             },
         )
 
+    if action == "local-media.dub-transcript-window":
+        relative_path = required_text(
+            args,
+            "relativePath",
+        )
+        try:
+            start_time = float(args.get("startTimeSeconds"))
+            end_time = float(args.get("endTimeSeconds"))
+        except (TypeError, ValueError) as exception:
+            raise ValueError(
+                "local-media.dub-transcript-window requires numeric "
+                "startTimeSeconds and endTimeSeconds"
+            ) from exception
+        if start_time < 0 or end_time <= start_time:
+            raise ValueError(
+                "dub-transcript-window requires "
+                "endTimeSeconds > startTimeSeconds >= 0"
+            )
+        if end_time - start_time > 180.0:
+            raise ValueError(
+                "dub-transcript-window diagnostic window must be <= 180 seconds"
+            )
+        language = str(
+            args.get("language") or "en"
+        ).strip()
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/local-episode/dub-transcript/window"
+            ),
+            {
+                "relativePath": relative_path,
+                "language": language,
+                "startTimeSeconds": start_time,
+                "endTimeSeconds": end_time,
+            },
+        )
+
     if action == "local-media.visual-context":
         relative_path = required_text(
             args,
