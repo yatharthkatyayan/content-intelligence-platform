@@ -411,3 +411,38 @@ and operational rules:
   `docs/short-production-runs/` so another chat can resume from the exact next
   stage.
 
+## Current rendered-Short review capability — 2026-10-06
+
+Live validation of the currently deployed control/media path established:
+
+- `review.artifacts(artifactType=GENERATED_VIDEO)` can enumerate locally
+  present rendered Shorts;
+- `review.metadata` can inspect the real local rendered artifact;
+- `review.frames` returns actual JPEG frame bytes from the local rendered MP4,
+  and ChatGPT successfully consumed one of those frames;
+- `review.shots` works on GENERATED_VIDEO and returns shot/framing/focus
+  analysis for requested ranges;
+- therefore autonomous local **visual** QA of rendered Shorts is available
+  without R2 or user upload.
+
+Current limitation:
+- deployed `review.audio` rejects GENERATED_VIDEO and is restricted to
+  ANALYSIS_PROXY;
+- server-side R2 whole-file access still works for known job #22, but the
+  current ChatGPT runtime cannot directly fetch that private MP4 through its
+  available web/container network surface;
+- therefore final audio/mix/playback QA is not yet fully autonomous.
+
+The generated-video audio/full-media gap is a quality blocker and was reported
+through Telegram-path control issue #1100 / notification event #378 (accepted
+HTTP 202, PENDING when recorded). Do not claim delivery until provider/outbox
+status proves DELIVERED.
+
+Historical media job #28 is also not fully re-reviewable from its original job
+artifact because that exact old local MP4 no longer exists. This is a
+historical-only blocker, not a current production blocker, and was separately
+reported through Telegram-path control issue #1104.
+
+The canonical detailed access record is
+`docs/RENDERED_SHORT_ACCESS.md`.
+
