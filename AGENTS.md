@@ -13,6 +13,7 @@ rendering content:
 8. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
 9. `docs/ENGAGEMENT_BAIT_BASELINE.md`
 10. `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`
+11. `docs/NEXT_SHORT_CREATION_SOP.md`
 
 Treat `docs/PROJECT_CONTEXT.md` as the new-chat handoff entry point,
 `docs/PLATFORM_CAPABILITIES.md` as the canonical operational/tool index, and
@@ -21,6 +22,13 @@ truth when older notes conflict with them.
 
 Before asking the user to perform a manual operational step, check
 `docs/PLATFORM_CAPABILITIES.md` for an existing platform/control capability.
+
+
+## Recurring next-Short command
+
+When the user says "create the next Short" or gives an equivalent recurring anime-Short production instruction, follow `docs/NEXT_SHORT_CREATION_SOP.md` as the canonical ordered operating procedure.
+
+The default behavior is to execute the cycle autonomously using current analytics, backlog, local sources, verified preprocessing state, current fandom research and the existing Content Platform capabilities. Do not ask the user to choose the idea/episode/scene when the platform has enough evidence to make that editorial decision. Stop only at the SOP's explicit approval/dependency gates.
 
 
 ## Mandatory per-turn repository durability
