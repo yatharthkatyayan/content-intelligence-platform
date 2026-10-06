@@ -440,6 +440,33 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_local_media_dub_transcript_window_maps_to_media_worker(self):
+        call = app.command_to_call(
+            "local-media.dub-transcript-window",
+            {
+                "relativePath": "JJK/episode.mkv",
+                "startTimeSeconds": 240.0,
+                "endTimeSeconds": 300.0,
+                "language": "en",
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/local-episode/dub-transcript/window"
+            )
+        )
+        self.assertEqual(
+            {
+                "relativePath": "JJK/episode.mkv",
+                "language": "en",
+                "startTimeSeconds": 240.0,
+                "endTimeSeconds": 300.0,
+            },
+            call.body,
+        )
+
     def test_local_media_visual_context_maps_to_media_worker(self):
         call = app.command_to_call(
             "local-media.visual-context",
