@@ -2165,3 +2165,41 @@ After deployment, run one fresh source-87 Groq WAV full-episode comparison. If
 lexical completeness is still insufficient, do not keep varying lossless
 containers; move to the planned lexical-plus-forced-alignment experiment while
 retaining ChatGPT verification as the final correctness gate.
+
+
+### Phase 3A WAV parity runtime boundary — 2026-10-06
+
+The Groq full-episode PCM-WAV parity experiment is deployed and in runtime
+diagnosis.
+
+Confirmed:
+- deployed platform SHA `6a247222baca038950c88a330c1cfe85a09f4310`
+  contains the full-episode Groq WAV extraction:
+  16 kHz, mono, `pcm_s16le`;
+- the deployment passed 87/87 focused Spring tests plus media-worker and
+  media-bridge validation;
+- source 87 remains Jujutsu Kaisen S02E02 at
+  `[Yameii] Jujutsu Kaisen - S02E02 [English Dub] [CR WEB-DL 1080p] [3A63997E].mkv`;
+- one persisted full-episode source-87 preprocess attempt using the new WAV mode
+  failed through Spring with a generic HTTP 500; it was not blindly retried;
+- a direct 100-120s media-worker smoke check on the same source and same WAV
+  format succeeded with `engine=GROQ_WHISPER`,
+  `model=whisper-large-v3`, proving Groq accepts the WAV format and the
+  configured provider/key are active;
+- therefore the full-episode failure is specific to the full/chunked path, not
+  to basic WAV compatibility;
+- a diagnostic control action `local-media.dub-transcript-full` was added and
+  deployed at SHA `956c812258cb0e777724b0aae96dceb8f33bb290` so the existing
+  media-worker full-transcript endpoint can expose the real provider/media error
+  without Spring replacing it with a generic 500;
+- exactly one direct source-87 full-episode Groq WAV diagnostic is running as
+  control issue #978. Do not start another full Groq transcription while #978
+  is unresolved.
+
+Caption-verification invariant reconfirmed by the user:
+- ChatGPT must explicitly validate every baseline word index word-by-word;
+- validation is not limited to low-confidence/suspicious words;
+- perform two complete beginning-to-end passes before READY;
+- WhisperX word indexes/timestamps remain immutable timing authority;
+- Groq and other evidence may inform lexical corrections but do not replace
+  ChatGPT review or timing authority.
