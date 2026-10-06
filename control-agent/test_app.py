@@ -1044,6 +1044,29 @@ class ContentControlAgentTest(unittest.TestCase):
             result["body"]["deployedSha"],
         )
 
+    def test_local_media_full_dub_transcript_maps_to_worker(self):
+        call = app.command_to_call(
+            "local-media.dub-transcript-full",
+            {
+                "relativePath": "episode.mkv",
+                "language": "en",
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/local-episode/dub-transcript"
+            )
+        )
+        self.assertEqual(
+            {
+                "relativePath": "episode.mkv",
+                "language": "en",
+            },
+            call.body,
+        )
+
     def test_episode_transcript_preprocess_maps_to_spring(self):
         call = app.command_to_call(
             "episode.transcript-preprocess",
