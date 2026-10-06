@@ -12,8 +12,8 @@
     "rawTranscriptFingerprint": "71667cb04271ad9db3a5fbf114234ad8c10d30ddb7de1b0f9edf0b1aa590b1c1"
   },
   "analysisProxyArtifactId": "anime-analysis-942952424ae41b06-7c80c32d4d.mp4",
-  "reviewedThroughWordIndex": 280,
-  "reviewedWordCount": 281,
+  "reviewedThroughWordIndex": 420,
+  "reviewedWordCount": 421,
   "reviewedWordIndexes": [
     0,
     1,
@@ -295,7 +295,147 @@
     277,
     278,
     279,
-    280
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420
   ],
   "evidence": {
     "verificationContextControlIssue": 983,
@@ -332,7 +472,8 @@
     "externalContext": [
       "Crunchyroll-sourced E26 subtitle archive used only as supporting lexical/context evidence",
       "Independent episode-script/subtitle mirrors used only to cross-check names and omitted wording",
-      "Episode 26 transcript/subtitle references for the 103-151s Toji/Kong scene were used only as supporting lexical/context evidence; they are not timing authority and differ from the English dub in several lines."
+      "Episode 26 transcript/subtitle references for the 103-151s Toji/Kong scene were used only as supporting lexical/context evidence; they are not timing authority and differ from the English dub in several lines.",
+      "Episode 26 subtitle/script references corroborate the race-order scene, canonical Megumi spelling, the opening-theme/title-card interval, and the later doctor/Shoko dialogue; used only as lexical/context support, never timing authority."
     ]
   },
   "decisions": [
@@ -510,6 +651,122 @@
       "startWordIndex": 253,
       "endWordIndex": 280,
       "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 281,
+      "endWordIndex": 301,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 302,
+      "endWordIndex": 306,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "verifiedWords": [
+        "Number",
+        "one,",
+        "finishes",
+        "next."
+      ],
+      "confidence": 0.99,
+      "reason": "WhisperX splits the phrase as 'Number one, finish his next.' Groq and independent episode transcript/subtitle evidence agree on 'Number one finishes next.'"
+    },
+    {
+      "startWordIndex": 307,
+      "endWordIndex": 313,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 314,
+      "endWordIndex": 321,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "In",
+        "fourth",
+        "is",
+        "number",
+        "four,",
+        "in",
+        "fifth",
+        "is",
+        "number",
+        "three."
+      ],
+      "alternateCandidateWords": [
+        "In",
+        "fourth",
+        "is",
+        "Number",
+        "4,",
+        "Nakaoka.",
+        "In",
+        "fifth",
+        "is",
+        "Number",
+        "3,",
+        "Tanaka."
+      ],
+      "reason": "WhisperX is malformed here. Groq supports the compact race-order wording without racer names, while subtitle/script references include Nakaoka and Tanaka. Exact English-dub wording is unresolved without direct audio."
+    },
+    {
+      "startWordIndex": 322,
+      "endWordIndex": 343,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 344,
+      "endWordIndex": 344,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "verifiedWords": [
+        "Megumi"
+      ],
+      "confidence": 0.99,
+      "reason": "Canonical character name; Groq and independent episode references both read Megumi."
+    },
+    {
+      "startWordIndex": 345,
+      "endWordIndex": 345,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 346,
+      "endWordIndex": 348,
+      "status": "PASS1_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "Who's",
+        "Megumi?"
+      ],
+      "alternateCandidateWords": [
+        "Who's",
+        "that?"
+      ],
+      "reason": "WhisperX contains 'Hmm? Who's Megami?'; Groq reads 'Who's Megumi?' while subtitle/script references use 'Who's that?'. Exact English-dub wording/interjection remains unresolved."
+    },
+    {
+      "startWordIndex": 349,
+      "endWordIndex": 389,
+      "status": "PASS1_SUPPRESSED_NON_SPEECH",
+      "confidence": 0.99,
+      "reason": "This interval is the episode opening/title-card music block between Toji's scene and the next hotel dialogue. WhisperX/Groq outputs are divergent lyric/music hallucinations and should not become source-dialogue captions."
+    },
+    {
+      "startWordIndex": 390,
+      "endWordIndex": 408,
+      "status": "PASS1_VERIFIED_UNCHANGED"
+    },
+    {
+      "startWordIndex": 409,
+      "endWordIndex": 409,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "verifiedWords": [
+        "Shoko."
+      ],
+      "confidence": 0.99,
+      "reason": "WhisperX 'Shoko-Khan.' is a name error. Canonical character name and independent episode references support Shoko."
+    },
+    {
+      "startWordIndex": 410,
+      "endWordIndex": 420,
+      "status": "PASS1_VERIFIED_UNCHANGED"
     }
   ],
   "invariants": [
@@ -520,8 +777,8 @@
   ],
   "checkpoint": {
     "completedAt": "2026-10-06",
-    "phase": "PASS_1_CHUNK_2",
-    "nextWordIndex": 281,
-    "note": "Pass 1 chunk 2 reviewed immutable indexes 141-280 individually. Continue from word index 281. Re-check all ambiguous spans during Pass 2; do not convert this ledger directly to READY."
+    "phase": "PASS_1_CHUNK_3",
+    "nextWordIndex": 421,
+    "note": "Pass 1 chunk 3 reviewed immutable indexes 281-420 individually. Continue from word index 421. Revisit ambiguous spans and suppression decisions during Pass 2 before final READY submission."
   }
 }
