@@ -1,0 +1,25 @@
+{
+  "version": "source-88-caption-review-ledger-v1",
+  "sourceContentId": 88,
+  "seasonNumber": 2,
+  "episodeNumber": 3,
+  "pass": 1,
+  "status": "CLAIMED_WAITING_FOR_CONTEXT",
+  "claimedAt": "2026-10-06T10:16:00Z",
+  "workflow": {
+    "status": "WAITING_FOR_CAPTION_VALIDATION",
+    "stage": "CAPTION_VALIDATION",
+    "statusControlIssue": 1047
+  },
+  "analysisProxyArtifactId": "anime-analysis-fa0c5d4d5581ff2b-7c80c32d4d.mp4",
+  "verificationContextControlIssue": 1073,
+  "reviewedThroughWordIndex": null,
+  "reviewedWordCount": 0,
+  "reviewedWordIndexes": [],
+  "decisions": [],
+  "notes": [
+    "Claimed by this caption-validation session so parallel chats must not duplicate source 88.",
+    "Source 87/S02E02 already has an in-progress Pass 1 ledger and is intentionally excluded.",
+    "Begin deterministic contiguous Pass 1 review only after issue 1073 returns the immutable timing-authoritative verification context."
+  ]
+}
