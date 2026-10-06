@@ -20,7 +20,7 @@ from .whisperx_transcriber import (
 LOCAL_WHISPERX_PROVIDER = "local_whisperx"
 GROQ_PROVIDER = "groq"
 DEFAULT_PROVIDER = LOCAL_WHISPERX_PROVIDER
-GROQ_CONFIG_VERSION = "groq-v2-lossless-chunked"
+GROQ_CONFIG_VERSION = "groq-v3-quality-3chunk"
 
 
 def transcription_provider() -> str:
@@ -56,6 +56,9 @@ def transcription_config_fingerprint() -> str:
         f"language={os.getenv('WHISPERX_LANGUAGE', 'en').strip()}",
         "response=verbose_json",
         "timestamps=word",
+        f"full_episode_preferred_chunks={os.getenv('GROQ_FULL_EPISODE_PREFERRED_CHUNKS', '3').strip()}",
+        f"full_episode_single_request_max_seconds={os.getenv('GROQ_FULL_EPISODE_SINGLE_REQUEST_MAX_SECONDS', '600.0').strip()}",
+        f"full_episode_overlap_seconds={os.getenv('GROQ_FULL_EPISODE_OVERLAP_SECONDS', '6.0').strip()}",
         f"config={os.getenv('GROQ_TRANSCRIPTION_CONFIG_VERSION', GROQ_CONFIG_VERSION).strip()}",
     ]
     return hashlib.sha256("|".join(values).encode("utf-8")).hexdigest()
