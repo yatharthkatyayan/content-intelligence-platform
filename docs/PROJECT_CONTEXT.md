@@ -3294,3 +3294,8 @@ Direct model-consumable audio remains unavailable and was not claimed.
 Durable ledger: `docs/transcript-verification/source-94-pass1-ledger.json`. After the phase-10 Telegram continuation checkpoint, resume only from immutable word index **1617** after explicit user instruction.
 
 Phase 10 is complete and intentionally paused once the required ACTION_REQUIRED notification is recorded. Do not advance source94 beyond Stage 11 until full Pass 1 + Pass 2 verification is READY.
+
+Source94 phase-10 notification reconciliation:
+- phase-complete ACTION_REQUIRED notification: control issue #1186, eventId **405**, HTTP 202 / returned PENDING;
+- exact resume index: **1617**;
+- wait for explicit user continuation before further Pass-1 caption work.
