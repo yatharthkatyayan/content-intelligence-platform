@@ -966,3 +966,20 @@ Source94 Pass 1 chunk 6 notification:
 - next immutable word index 965;
 - wait for explicit user continuation before the next contiguous Pass-1 phase.
 
+### Source 94 phased review checkpoint — Pass 1 chunk 7
+
+Source94 / JJK S03E04 Pass 1 now covers immutable WhisperX indexes **0-1128**.
+
+Chunk 7 explicitly reviewed indexes 965-1128. Compact ledger ranges are storage compression only; every baseline index in the block was considered.
+
+Confirmed phase-7 corrections:
+- 976-981 remove duplicate overlapping `pact.` from `This goes beyond just pacts.`;
+- 1010 `Jiu-Jutsu` -> `Jujutsu`;
+- 1117-1128 restore the large omitted post-Mai-request grief sequence (`Big sister?`, repeated `Mai!` / `Wake up!`) and correct `exercised` -> `exorcised` while preserving the authoritative timing span.
+
+The phase intentionally expanded beyond the originally identified index-1121 boundary because the omission falls between immutable indexes 1121 and 1122. No per-word timestamps were invented for restored words.
+
+Actual analysis-proxy frames from 649-774s were consumed for visual/action/speaker continuity. Direct model-consumable audio remains unavailable and was not claimed. Supporting transcripts informed lexical decisions but did not replace immutable WhisperX timing/index authority.
+
+Cumulative progress: **1129 / 1877 words (60.15%)**. Continue Pass 1 from immutable word index **1129** only after the required Telegram ACTION_REQUIRED phase notification and explicit user continuation.
+
