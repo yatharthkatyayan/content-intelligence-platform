@@ -121,6 +121,13 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - find supported local episode/video files.
 - `local-media.inspect`
   - inspect local media metadata.
+- `local-media.dub-transcript-window`
+  - read-only diagnostic transcription of an exact local-episode audio window
+    through the currently configured dub-transcription provider;
+  - does not persist or replace the episode's authoritative transcript;
+  - supports windows up to 180 seconds so Groq Free quota/provider health and
+    known lexical problem regions can be checked cheaply before another
+    full-episode run.
 - `local-media.visual-context`
   - retrieve targeted original-source visual context.
 - `local-media.shot-analysis`
