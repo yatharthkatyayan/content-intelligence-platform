@@ -989,3 +989,17 @@ Tunnel/audio conclusion:
 Do not spend more project time on tunnel audio until the ChatGPT surface changes
 or OpenAI explicitly documents and exposes model-consumable MCP audio results
 that can be empirically validated.
+
+### Rollback deployed — 2026-10-07
+
+The temporary tunnel-status observability change from the prior phase has been
+reverted and the rollback is live at
+`a32596abbc1089075db2cac5fb2b8ae84bdfc86d`.
+
+The deployment retained the 60-frame local rendered-video review capability,
+which was revalidated after rollback through control issue #1144.
+
+This document keeps older tunnel implementation/validation sections only as
+historical reference. They are not instructions to start or depend on the
+tunnel in current production.
+
