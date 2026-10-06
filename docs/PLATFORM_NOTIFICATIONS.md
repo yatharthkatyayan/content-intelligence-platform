@@ -699,3 +699,22 @@ Normal preprocessing pause/resume for interactive work must be silent.
 The existing runtime currently emits more media-job lifecycle events than this
 target policy. Treat this section as the accepted phone UX to implement next.
 
+## Telegram text-length limits — 2026-10-07
+
+Telegram Bot API `sendMessage` accepts 1-4096 characters of text after entity
+parsing.
+
+The Content Platform currently applies stricter application-level shortening in
+`TelegramMediaJobNotificationSender`:
+- generic platform notification `message` text is normalized and shortened to
+  180 characters;
+- failed media-job error text is shortened to 140 characters;
+- notification titles are not currently given a dedicated length cap before the
+  final Telegram payload is built;
+- the sender currently emits one Telegram `sendMessage` call and does not split
+  oversized notification text into multiple Telegram messages.
+
+Therefore the practical body limit for normal `notification.send` messages is
+currently 180 characters even though Telegram itself permits up to 4096.
+If longer operational summaries are needed later, prefer explicit chunking or a
+linked/file artifact rather than silently relying on Telegram's upstream limit.
