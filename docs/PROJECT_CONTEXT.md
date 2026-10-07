@@ -3614,3 +3614,13 @@ unavailable and was not claimed.
 
 Resume only from immutable word index **1454** after the next explicit user
 continuation.
+
+
+Source94 Pass 2 phase 9 notification is terminally delivered:
+- control issue **#1223**;
+- Spring event **#419**;
+- terminal status check **#1224**;
+- delivery status **DELIVERED** on attempt 1;
+- next immutable Pass-2 word index remains **1454**.
+
+Resume only from index 1454 on the next continuation.
