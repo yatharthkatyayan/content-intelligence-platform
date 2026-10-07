@@ -1695,3 +1695,93 @@ explicitly selected local comparison artifacts, preserving:
 
 That will let the user watch A and C directly before the production renderer is
 changed globally.
+
+
+## Phase 5B — bounded anime color-grading experiment — PLANNED — 2026-10-08
+
+The user explicitly wants to test whether the successful ~30-second
+visual-retention composition can gain additional **premium perceived quality**
+through color/tonal finishing.
+
+The target is not to copy the Game of Thrones live-action color palette.
+The target is to reach a similarly deliberate/premium **finish quality** while
+preserving the authored anime palette and line art.
+
+### Test source
+
+Use the already-rendered source94 Phase 5A C composition as the editorial
+reference:
+
+`source94-phase5a-C-visual-retention-got-v1-1080.mp4`
+
+For the production-accurate test, rebuild the same locked scenes 5–12 from the
+original episode source and apply the picture grade **before caption burn**.
+
+Do not grade the final burned-caption raster as the preferred production path,
+because that would also alter the intended caption yellow/orange/white colors.
+
+### Required grade variants
+
+**G0 — UNGRADED_CONTROL**
+- current C composition;
+- authored source color unchanged;
+- establishes the visual baseline.
+
+**G1 — PREMIUM_SDR_LIGHT**
+- restrained luma S-curve;
+- slightly deeper blacks without crush;
+- slight midtone/subject lift;
+- gentle highlight shoulder;
+- modest saturation/vibrance increase;
+- no global hue shift;
+- no fake HDR.
+
+**G2 — PREMIUM_SDR_CINEMATIC**
+- same safety rules as G1;
+- somewhat stronger local tonal separation;
+- slightly richer color density;
+- optional very subtle cool-shadow / warm-highlight bias only where the scene
+  supports it;
+- still preserves anime black line work and authored character colors.
+
+The exact numeric filter values are intentionally not production-locked until
+the bounded visual A/B is reviewed.
+
+### Guardrails
+
+Color grading must:
+- preserve BT.709 SDR;
+- preserve TV-range output;
+- avoid black crush;
+- avoid clipped highlights;
+- avoid oversaturated reds/yellows/skin/hair colors;
+- avoid frame-to-frame auto-level or auto-contrast behavior that could flicker;
+- avoid per-frame white-balance changes;
+- preserve line-art edge contrast;
+- preserve caption colors by grading picture before captions;
+- preserve native 24000/1001 cadence;
+- not change audio/timing/story/framing.
+
+### What to judge
+
+Score G0/G1/G2 on:
+1. subject/background separation;
+2. face/eye visual pop;
+3. shadow readability;
+4. highlight cleanliness;
+5. color richness without oversaturation;
+6. anime line-art integrity;
+7. temporal stability;
+8. premium/GOT-like perceived finish;
+9. whether the grade makes an otherwise ordinary beat more enjoyable to watch.
+
+### Acceptance rule
+
+The winning grade must look clearly better than G0 in motion, not merely in one
+hero frame.
+
+If G1/G2 only look "more processed" rather than more premium, keep G0 and do not
+force a production color grade.
+
+After a winner is selected at 1080, apply that same grade logic in the native-4K
+pipeline before captions and final encode.
