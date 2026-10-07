@@ -31,21 +31,36 @@ public class AnimeDubTranscriptSegmentMaterializer {
             SourceContent sourceContent,
             AnimeDubTranscriptSnapshot transcript
     ) {
+        if (transcript == null) {
+            throw new IllegalStateException(
+                    "Full-episode WhisperX transcript is required"
+            );
+        }
+
+        return ensureSegments(
+                sourceContent,
+                transcript.words()
+        );
+    }
+
+    @Transactional
+    public List<SourceSegment> ensureSegments(
+            SourceContent sourceContent,
+            List<SourceDialogueWord> alignedWords
+    ) {
         if (sourceContent == null || sourceContent.getId() == null) {
             throw new IllegalArgumentException(
                     "Source content is required to materialize anime transcript segments"
             );
         }
 
-        if (transcript == null
-                || transcript.words() == null
-                || transcript.words().isEmpty()) {
+        if (alignedWords == null || alignedWords.isEmpty()) {
             throw new IllegalStateException(
-                    "Full-episode WhisperX transcript does not contain aligned words"
+                    "Full-episode aligned transcript does not contain words"
             );
         }
 
-        List<SourceDialogueWord> words = transcript.words().stream()
+        List<SourceDialogueWord> words = alignedWords.stream()
                 .filter(word -> word != null)
                 .filter(word -> word.text() != null && !word.text().isBlank())
                 .filter(word -> Double.isFinite(word.startTimeSeconds()))
@@ -60,7 +75,7 @@ public class AnimeDubTranscriptSegmentMaterializer {
 
         if (words.isEmpty()) {
             throw new IllegalStateException(
-                    "Full-episode WhisperX transcript contains no usable aligned words"
+                    "Full-episode aligned transcript contains no usable words"
             );
         }
 
