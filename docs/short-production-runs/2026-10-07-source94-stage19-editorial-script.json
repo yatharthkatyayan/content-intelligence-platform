@@ -3,9 +3,9 @@
   "contextFingerprint": "73e42199f61229ba7e6c6a3a12ef5d91b9e1b14856ffc0d64815234a5b75e061",
   "candidateKey": "maki-three-verdicts",
   "title": "Maki's massacre needs three verdicts, not one",
-  "openingStrategy": "Receipt-first moral trial: final CreativePlan will cold-open non-linearly on Ogi's attack, then flash back to the murder-plan proof.",
+  "openingStrategy": "Receipt-first moral trial: cold-open non-linearly on Ogi's attack, then flash back to two compact proof receipts before the explicit Verdict one commentary.",
   "spoilerPolicy": "Spoilers through the full Zenin-clan sequence. Do not announce source payoffs before the anime receipt lands.",
-  "targetShortSeconds": 85,
+  "targetShortSeconds": 80,
   "beats": [
     {
       "order": 0,
@@ -40,8 +40,8 @@
       "anchorKey": null,
       "afterAnchorKey": "ogi-authorship",
       "beforeAnchorKey": "mai-request",
-      "narrationText": "Ogi planned Maki, Mai and Megumi's deaths, trapped Maki with cursed spirits, then attacked her. If any kill here looks like immediate self-defense, it's this one.",
-      "storyPurpose": "Verdict one: Ogi is the clearest immediate-lethal-threat case."
+      "narrationText": "Verdict one: Ogi planned their deaths, trapped Maki with cursed spirits, then attacked her. If any kill here looks like immediate self-defense, it's this one.",
+      "storyPurpose": "Explicit Verdict one: Ogi is the clearest immediate-lethal-threat case."
     },
     {
       "order": 4,
@@ -148,8 +148,8 @@
       "anchorKey": null,
       "afterAnchorKey": "naoya-payoff",
       "beforeAnchorKey": "mother-line",
-      "narrationText": "Verdict three is where “all self-defense” starts leaking. Once Naoya is beaten, the story leaves battle for family aftermath. The immediate-attacker context has changed.",
-      "storyPurpose": "Verdict three: explicitly mark the changed aftermath context."
+      "narrationText": "Verdict three is where “all self-defense” starts leaking. Naoya is beaten. Now it's family aftermath, not an active fight. The immediate threat has changed.",
+      "storyPurpose": "Compact Verdict three: explicitly mark the changed aftermath context."
     },
     {
       "order": 16,
