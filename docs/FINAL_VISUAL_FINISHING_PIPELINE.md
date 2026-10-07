@@ -2227,3 +2227,79 @@ choose the grade that maximizes perceived richness/visual retention while still
 preserving skin/face readability, white clothing, anime line art, shadow
 detail, highlight separation and caption colors. Stronger grading is preferred
 when those invariants remain intact.
+
+
+## Phase 5E — expanded 1080 grade search rendered — 2026-10-08
+
+The user explicitly reports that the earlier color-graded outputs look
+substantially better and prefers continuing to explore stronger grading at
+1080 before making 4K the default.
+
+All six new variants rendered successfully from the exact accepted Phase 5C
+composition/camera/audio/caption timeline. Only `pictureGrade` changes.
+
+Artifacts:
+- G4 `PREMIUM_SDR_BOLD`:
+  `source94-phase5e-G4-bold-1080.mp4`
+  — 33.709s, 1080x1920, 23,369,010 bytes,
+  fingerprint `60d5bbb740e42f4393be3320f5f075d56ac8258821ebaca8b5096ff0df726619`;
+- G5 `PREMIUM_SDR_DEEP`:
+  `source94-phase5e-G5-deep-1080.mp4`
+  — 23,008,584 bytes,
+  fingerprint `f7ad5f3a9c2693fe21d309a24aa2779c73d5f4d45a153118ff61184d79d908ac`;
+- G6 `PREMIUM_SDR_VIVID`:
+  `source94-phase5e-G6-vivid-1080.mp4`
+  — 23,010,505 bytes,
+  fingerprint `d34be92a1d4dee85cd093f128fd252d512e32038f8dde851b516fbda90fe2250`;
+- G7 `PREMIUM_SDR_COOL_DRAMA`:
+  `source94-phase5e-G7-cool-drama-1080.mp4`
+  — 24,989,034 bytes,
+  fingerprint `0706099e860da1bec8d40af5920920200a704dd159a4fa172fd9c85016d2244e`;
+- G8 `PREMIUM_SDR_WARM_DRAMA`:
+  `source94-phase5e-G8-warm-drama-1080.mp4`
+  — 26,036,533 bytes,
+  fingerprint `7d2fcaa0d44d7f1f3f0fa7cac6af76c0636909ef970b1c4a1f2919fceca945f8`;
+- G9 `PREMIUM_SDR_MAX_RICH`:
+  `source94-phase5e-G9-max-rich-1080.mp4`
+  — 24,298,267 bytes,
+  fingerprint `44dd68580d6e87b73885699e02bfef094f1c0e343d5ae5a133bc8c50e0cfecde`.
+
+All retain 24000/1001 cadence and 33.709s duration.
+
+Matched generated-frame review at 8.267s, 10.531s, 19.811s, 21.855s,
+28.966s and 32.447s gives this current engineering shortlist:
+
+1. **G4 BOLD** — strongest balanced/punchy candidate; materially deeper and
+   richer than G3 without an obvious white-clothing or line-art failure.
+2. **G6 VIVID** — best high-color-density alternative; stronger chroma with
+   somewhat less aggressive shadow compression than G4/G9.
+3. **G9 MAX_RICH** — useful upper-bound candidate; strongest visual pop while
+   still readable in the inspected frames, but closest to the point where
+   whites/shadows could become too aggressive in other scenes.
+4. G5 DEEP is valid but overlaps G4 while pushing shadows darker, so it is not
+   the primary shortlist.
+5. G7/G8 mood-biased colorbalance variants visibly alter authored hues too
+   much on the tested orange-interior beat and are not recommended for
+   production promotion.
+
+No final winner is declared until the user watches the shortlisted MP4s in
+motion.
+
+The native-4K Phase 5D proof also completed cleanly:
+`source94-phase5d-E-g3-eased-native4k-cas018.mp4`,
+33.709s, 2160x3840, 102,444,492 bytes,
+fingerprint `17729d98962688bb4ff0f6b3e1c1d7cf3ec32455f53353f703ca517f1f0aa25a`.
+Matched 4K/1080 frames show no regression, but the visible improvement at normal
+preview scale is modest relative to its ~4.6x file size, supporting 1080 as the
+current default quality-search canvas.
+
+### Whole-file access blocker
+
+The new guarded `media.generated-video-access-ensure` path was attempted for
+G3/G4/G6/G9 after successful local rendering. The Spring endpoint
+`/api/v1/admin/anime/generated-videos/rendered-access` returned HTTP 500 for
+the attempted review-artifact registrations. This is an **access-layer bug
+only**; the local MP4s, metadata and frame review are healthy.
+
+Do not rerender any grade because of this access failure. Fix/revalidate the
+review-artifact bridge separately if private remote watch links are required.
