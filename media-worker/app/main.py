@@ -68,6 +68,7 @@ MEDIA_ROOT = Path(
 SOURCE_DIR = MEDIA_ROOT / "media"
 VIDEO_DIR = MEDIA_ROOT / "videos"
 IMAGE_DIR = MEDIA_ROOT / "images"
+FINISH_MASTER_DIR = MEDIA_ROOT / "finish-masters"
 LOCAL_MEDIA_ROOT = Path(
     os.getenv("LOCAL_MEDIA_ROOT", "/app/local-media")
 ).resolve()
@@ -96,6 +97,7 @@ GEMINI_FILE_MAX_BYTES = 2 * 1024 * 1024 * 1024
 SOURCE_DIR.mkdir(parents=True, exist_ok=True)
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
 IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+FINISH_MASTER_DIR.mkdir(parents=True, exist_ok=True)
 
 # Source transcript timings are estimates. A short visual handle avoids cuts
 # exactly on a spoken word; a minimum prevents accidental micro-shot edits.
@@ -167,6 +169,21 @@ VISUAL_FINISH_BENCHMARK_FILTERS = {
     ),
 }
 
+# Full-length derived visual-finish masters remain isolated from authoritative
+# generated-video outputs. Phase 4 uses only profiles that passed bounded A/B.
+VISUAL_FINISH_MASTER_CRF = int(
+    os.getenv("VISUAL_FINISH_MASTER_CRF", "15")
+)
+VISUAL_FINISH_MASTER_PRESET = os.getenv(
+    "VISUAL_FINISH_MASTER_PRESET",
+    "veryfast",
+).strip()
+VISUAL_FINISH_MASTER_ALLOWED_PROFILES = {
+    "lanczos",
+    "cas018",
+}
+
+
 PLATFORM_NOTIFICATION_URL = os.getenv(
     "PLATFORM_NOTIFICATION_URL",
     "",
@@ -206,6 +223,7 @@ SILENT_NOTIFICATION_TASK_TYPES = {
     "VISUAL_CONTEXT",
     "SHOT_ANALYSIS",
     "VISUAL_FINISH_BENCHMARK",
+    "VISUAL_FINISH_MASTER",
     "SUBTITLE_TRANSCRIPT",
     "WHISPERX_CACHE_KEY",
     "WHISPERX_WINDOW",
@@ -401,6 +419,29 @@ class VisualFinishBenchmarkResponse(BaseModel):
     width: int
     height: int
     clips: List[VisualFinishBenchmarkClip]
+
+
+class VisualFinishMasterRequest(BaseModel):
+    inputName: str
+    outputName: str
+    profile: str = "cas018"
+    expectedInputSha256: str = Field(min_length=64, max_length=64)
+
+
+class VisualFinishMasterResponse(BaseModel):
+    inputName: str
+    outputName: str
+    profile: str
+    filePath: str
+    inputSha256: str
+    outputSha256: str
+    durationSeconds: float
+    sizeBytes: int
+    width: int
+    height: int
+    frameRate: str
+    audioPresent: bool
+    elapsedSeconds: float
 
 
 # ============================================================
@@ -1200,6 +1241,68 @@ def validate_output_name(
         raise HTTPException(
             status_code=400,
             detail="Invalid output name"
+        )
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def resolve_visual_finish_master_output(
+    output_name: str,
+) -> Path:
+    validate_output_name(output_name)
+
+    root = FINISH_MASTER_DIR.resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    resolved = (root / output_name).resolve()
+
+    try:
+        resolved.relative_to(root)
+    except ValueError as exception:
+        raise HTTPException(
+            status_code=400,
+            detail="Visual finish master output escapes FINISH_MASTER_DIR",
+        ) from exception
+
+    if resolved.exists():
+        raise HTTPException(
+            status_code=409,
+            detail="Visual finish master output already exists",
+        )
+
+    return resolved
+
+
+def validate_visual_finish_master_request(
+    request: VisualFinishMasterRequest,
+) -> None:
+    validate_output_name(request.inputName)
+    validate_output_name(request.outputName)
+
+    if request.inputName == request.outputName:
+        raise HTTPException(
+            status_code=400,
+            detail="Visual finish master outputName must differ from inputName",
+        )
+
+    if request.profile not in VISUAL_FINISH_MASTER_ALLOWED_PROFILES:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Unsupported visual finish master profile: "
+                f"{request.profile}"
+            ),
+        )
+
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", request.expectedInputSha256):
+        raise HTTPException(
+            status_code=400,
+            detail="expectedInputSha256 must be a 64-character SHA-256 hex value",
         )
 
 
@@ -6338,6 +6441,192 @@ def visual_finish_benchmark(
                 f"{VISUAL_FINISH_BENCHMARK_WIDTH}x"
                 f"{VISUAL_FINISH_BENCHMARK_HEIGHT}"
             ),
+        )
+        return response
+
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
+
+
+@app.post(
+    "/api/v1/media/visual-finish-master",
+    response_model=VisualFinishMasterResponse,
+)
+def visual_finish_master(
+    request: VisualFinishMasterRequest = Body(...)
+):
+    task_type = "VISUAL_FINISH_MASTER"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.inputName,
+        outputName=request.outputName,
+        profile=request.profile,
+    )
+    wall_started_at = time.monotonic()
+
+    try:
+        validate_visual_finish_master_request(request)
+        source = resolve_visual_finish_benchmark_input(request.inputName)
+        input_sha256 = file_sha256(source)
+        if input_sha256.lower() != request.expectedInputSha256.lower():
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Visual finish master input SHA-256 does not match "
+                    "expectedInputSha256"
+                ),
+            )
+
+        source_probe = probe_local_episode(source)
+        source_streams = source_probe.get("streams") or []
+        source_video = next(
+            (
+                stream
+                for stream in source_streams
+                if stream.get("codec_type") == "video"
+            ),
+            None,
+        )
+        source_audio = next(
+            (
+                stream
+                for stream in source_streams
+                if stream.get("codec_type") == "audio"
+            ),
+            None,
+        )
+        if source_video is None:
+            raise HTTPException(
+                status_code=422,
+                detail="Visual finish master input contains no video stream",
+            )
+        if source_audio is None:
+            raise HTTPException(
+                status_code=422,
+                detail="Visual finish master input contains no audio stream",
+            )
+
+        output_path = resolve_visual_finish_master_output(
+            request.outputName
+        )
+        video_filter = VISUAL_FINISH_BENCHMARK_FILTERS[
+            request.profile
+        ]
+
+        run_command(
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                str(source),
+                "-map",
+                "0:v:0",
+                "-map",
+                "0:a:0",
+                "-vf",
+                video_filter,
+                "-c:v",
+                "libx264",
+                "-preset",
+                VISUAL_FINISH_MASTER_PRESET,
+                "-crf",
+                str(VISUAL_FINISH_MASTER_CRF),
+                "-pix_fmt",
+                "yuv420p",
+                "-color_primaries",
+                "bt709",
+                "-color_trc",
+                "bt709",
+                "-colorspace",
+                "bt709",
+                "-color_range",
+                "tv",
+                "-c:a",
+                "copy",
+                "-map_metadata",
+                "0",
+                "-movflags",
+                "+faststart",
+                str(output_path),
+            ],
+            (
+                "VISUAL FINISH MASTER "
+                f"{request.profile} {request.outputName}"
+            ),
+        )
+
+        output_probe = probe_local_episode(output_path)
+        output_streams = output_probe.get("streams") or []
+        output_video = next(
+            (
+                stream
+                for stream in output_streams
+                if stream.get("codec_type") == "video"
+            ),
+            None,
+        )
+        output_audio_present = any(
+            stream.get("codec_type") == "audio"
+            for stream in output_streams
+        )
+        if output_video is None:
+            raise HTTPException(
+                status_code=500,
+                detail="Visual finish master output contains no video stream",
+            )
+        if not output_audio_present:
+            raise HTTPException(
+                status_code=500,
+                detail="Visual finish master output lost the audio stream",
+            )
+
+        duration = float(
+            (output_probe.get("format") or {}).get("duration") or 0.0
+        )
+        if duration <= 0:
+            raise HTTPException(
+                status_code=500,
+                detail="Visual finish master output duration is unavailable",
+            )
+
+        elapsed = round(time.monotonic() - wall_started_at, 3)
+        response = VisualFinishMasterResponse(
+            inputName=request.inputName,
+            outputName=request.outputName,
+            profile=request.profile,
+            filePath=str(
+                output_path.relative_to(MEDIA_ROOT)
+            ).replace("\\", "/"),
+            inputSha256=input_sha256,
+            outputSha256=file_sha256(output_path),
+            durationSeconds=round(duration, 3),
+            sizeBytes=output_path.stat().st_size,
+            width=int(output_video.get("width") or 0),
+            height=int(output_video.get("height") or 0),
+            frameRate=str(output_video.get("r_frame_rate") or ""),
+            audioPresent=output_audio_present,
+            elapsedSeconds=elapsed,
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            inputName=request.inputName,
+            outputName=request.outputName,
+            profile=request.profile,
+            resolution=f"{response.width}x{response.height}",
+            durationSeconds=response.durationSeconds,
+            sizeBytes=response.sizeBytes,
+            elapsedSeconds=elapsed,
         )
         return response
 
