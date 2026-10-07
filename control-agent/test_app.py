@@ -854,6 +854,29 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_review_loudness_maps_to_media_worker(self):
+        call = app.command_to_call(
+            "review.loudness",
+            {
+                "artifactType": "GENERATED_VIDEO",
+                "artifactId": "final-short.mp4",
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/review/loudness"
+            )
+        )
+        self.assertEqual(
+            {
+                "artifactType": "GENERATED_VIDEO",
+                "artifactId": "final-short.mp4",
+            },
+            call.body,
+        )
+
     def test_review_frames_maps_to_media_worker(self):
         call = app.command_to_call(
             "review.frames",
