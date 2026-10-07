@@ -1541,3 +1541,157 @@ This test does not:
 If the 30-second C variant materially beats A/B, then the corresponding
 composition/framing/finishing rules become candidates for normal production
 integration.
+
+
+## Phase 5A composition proof — A vs C rendered and visually validated — 2026-10-08
+
+The first bounded visual-retention comparison has now been rendered from the
+**original source episode**, not from the completed 1080 Short.
+
+### Variant A — current renderer baseline
+
+Output:
+`generated/videos/source94-phase5a-A-current-baseline-1080.mp4`
+
+Control render:
+- issue #1637;
+- HTTP 200;
+- actual duration: **33.709s**;
+- 1080x1920;
+- 24000/1001;
+- size: **16,138,564 bytes**.
+
+A keeps the current materialized `videoShotEdits`, which means the shot-aware
+path normally places a 3:4 portrait foreground over a blurred 9:16 background.
+
+### Variant C — first visual-retention / GOT-style composition prototype
+
+Output:
+`generated/videos/source94-phase5a-C-visual-retention-got-v1-1080.mp4`
+
+Control render:
+- issue #1640;
+- HTTP 200;
+- actual duration: **33.709s**;
+- 1080x1920;
+- 24000/1001;
+- size: **17,393,034 bytes**.
+
+C preserves the same story/audio semantics and source windows but suppresses the
+automated shot-edit list so scene-level framing is deterministic:
+- COVER_CROP on single-subject/detail/impact scenes;
+- PORTRAIT_CENTER only where the surrounding group or two-character action
+  geography materially matters.
+
+The C file is only ~7.8% larger than A at the same renderer/encode settings.
+That size difference is incidental; the important change is composition.
+
+### Matched visual evidence
+
+Real JPEGs from the generated A and C files were compared at identical output
+timestamps.
+
+**~7s — Mai portrait**
+- A (#1643): Mai appears inside the existing 3:4 foreground composition with
+  blurred fill above/below.
+- C (#1651): Mai and the ocean/cloud background occupy the complete phone
+  canvas; her face/body become the unmistakable focal subject.
+- Result: **C materially stronger** for visual pull and subject dominance.
+
+**~10.6s — capture-order speaker**
+- A (#1657): safe medium framing retains part of a side guard and leaves the
+  speaker less dominant.
+- C (#1661): the speaker fills far more of the vertical canvas and the face
+  becomes the immediate visual anchor.
+- Result: **C materially stronger** when dialogue semantics belong to the
+  central speaker. The loss of some side-character context is acceptable for
+  this beat.
+
+**~18.6s — Maki surrounded**
+- A (#1659) and C (#1663) intentionally remain effectively the same
+  PORTRAIT_CENTER composition.
+- Reason: the armed people surrounding Maki are factual/visual context. Blindly
+  tightening this shot would weaken the evidence.
+- Result: **wide-safe treatment correctly preserved**.
+
+**~21.6s — smoke/impact**
+- A (#1660): impact is shown in the 3:4 foreground with blurred fill.
+- C (#1664): the impact texture fills the 9:16 canvas.
+- Result: **C more immersive** and less template-like.
+
+**~24s — violent aftermath/structure**
+- A (#1646): clear but visibly presented inside the blurred-fill composition.
+- C (#1654): source imagery fills the display.
+- Result: **C stronger visual presence**.
+
+**~29s — extreme eye detail**
+- A (#1647): eye detail is already strong but still embedded inside the
+  foreground/blur treatment.
+- C (#1655): the eye becomes full-canvas visual texture.
+- Result: **C materially stronger** as an attention-holding detail shot.
+
+**~32.6s — two-character debris action**
+- A (#1648) and C (#1656) intentionally retain the same wide-safe portrait
+  treatment.
+- Reason: both fighters and debris/action geography matter.
+- Result: **do not force tighter crop** merely for subject size.
+
+The same-content matched-frame evidence validates the main creative hypothesis:
+
+> **Subject occupancy and deliberate composition can make the exact same
+> anime/story beat materially more visually rewarding without changing its
+> story or timing.**
+
+### Important limitation
+
+This is **not yet the final GOT-quality proof**.
+
+Variant C currently changes only the visual-language lever that the existing
+renderer can express safely:
+- full-canvas COVER_CROP vs safe 3:4 blurred-fill portrait;
+- scene-specific preservation of wider context.
+
+It does not yet include:
+- 2160x3840 native composition;
+- native 4K captions;
+- per-shot zoomScale/focusY;
+- eased punch-ins;
+- hysteresis-controlled crop tracking;
+- source-aware anime restoration;
+- slower/final delivery encode tuning.
+
+The current result therefore proves **the direction**, not the final ceiling.
+
+### Phase 5A decision
+
+**PASS — continue.**
+
+Do not revert to one global safe framing policy for every anime shot.
+
+Future visual-retention logic should choose among at least:
+- dominant-subject full-canvas portrait;
+- group/context-preserving portrait;
+- wide/action-geography preservation;
+- detail/impact full-canvas treatment.
+
+The strongest next comparison is the same A/C pair at the accepted 4K finishing
+level, followed by controlled zoom/easing only if the 4K composition still
+needs more visual momentum.
+
+### Next operational need
+
+The test files are local GENERATED_VIDEO artifacts, not authoritative media-job
+outputs. Current R2 `media.rendered-access` is tied to completed rendered jobs,
+so there is no approved whole-file temporary access path for these ad-hoc A/C
+comparison outputs yet.
+
+Next phase should add one guarded temporary review-access capability for
+explicitly selected local comparison artifacts, preserving:
+- local authority;
+- private R2;
+- short TTL;
+- storage/operation cost guards;
+- no publication/R2-authoritative promotion.
+
+That will let the user watch A and C directly before the production renderer is
+changed globally.
