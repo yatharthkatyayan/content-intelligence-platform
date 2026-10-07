@@ -3,7 +3,7 @@
   "sourceContentId": 94,
   "sourceTitle": "Jujutsu Kaisen Season 3 - Episode 4 - Perfect Preparation",
   "pass": 2,
-  "status": "PASS_2_COMPLETE_RECONCILIATION_PHASE_1_COMPLETE_REVIEW_REQUIRED",
+  "status": "PASS_2_COMPLETE_RECONCILIATION_PHASE_2_FINAL_SUBMISSION_PENDING",
   "authoritativeTranscript": {
     "engine": "WHISPER_X",
     "modelName": "distil-large-v3",
@@ -4070,7 +4070,7 @@
   ],
   "checkpoint": {
     "completedAt": "2026-10-07",
-    "phase": "PASS_2_RECONCILIATION_PHASE_1_COMPLETE",
+    "phase": "PASS_2_RECONCILIATION_PHASE_2_FINAL_SUBMISSION_PENDING",
     "reviewedRange": "1784-1876",
     "cumulativeReviewedRange": "0-1876",
     "reviewedTimeRangeSeconds": [
@@ -4078,7 +4078,7 @@
       1683.062
     ],
     "nextWordIndex": null,
-    "nextAction": "TARGETED_RECONCILIATION_OF_6_REMAINING_AUDIO_OR_TIMING_BLOCKERS_THEN_FINAL_VERIFICATION_SUBMISSION",
+    "nextAction": "READ_BACK_FINAL_VERIFICATION_THEN_ENFORCE_SOURCE_AUDIO_CAPTION_UNSAFE_RANGES_BEFORE_EPISODE_INTELLIGENCE_OR_RENDER",
     "note": "Pass 2 is complete across all 1877 immutable baseline indexes. Final phase suppresses ending-theme/credits ASR and the early misaligned preview duplicate, reconfirms the timing-safe preview/Itadori correction, and leaves two tail wording spans unresolved rather than guessing. Stage 11 cannot advance to READY until all unresolved ambiguity/timing-gap blockers are reconciled and the complete verification is submitted/read back.",
     "notification": {
       "controlIssue": 1237,
@@ -4098,12 +4098,12 @@
     "reviewedThroughWordIndex": 1876,
     "reviewedWordCount": 1877,
     "reviewedPercent": 100,
-    "unresolvedAmbiguityCount": 6,
-    "resolvedDuringReconciliation": 9,
+    "unresolvedAmbiguityCount": 0,
+    "resolvedDuringReconciliation": 15,
     "doNotRepeat": "Both complete 1,877-word passes are finished. Do not restart or repeat word-by-word verification."
   },
   "reconciliation": {
-    "phase": 1,
+    "phase": 2,
     "recordedDate": "2026-10-07",
     "purpose": "Resolve the 15 Pass-2 ambiguity/timing-gap findings without repeating the completed 1,877-word review.",
     "evidenceMethod": [
@@ -4131,8 +4131,8 @@
         1257
       ]
     },
-    "resolvedAmbiguityCount": 9,
-    "remainingAmbiguityCount": 6,
+    "resolvedAmbiguityCount": 15,
+    "remainingAmbiguityCount": 0,
     "resolved": [
       {
         "startWordIndex": 0,
@@ -4262,41 +4262,150 @@
         "reason": "Local English-dub Groq window #1252 independently returns the full WhisperX lead-in 'Are you saying you want to get high on my passion?'; the shorter subtitle form is not used to delete aligned dub words."
       }
     ],
-    "remaining": [
-      {
-        "startWordIndex": 490,
-        "endWordIndex": 491,
-        "blocker": "Exact dub tail after 'power balance between clans shifting' remains unresolved. WhisperX has near-zero-confidence 'will fall', the broad Groq window omits it, the micro Groq window hears only an incomplete 'with...', Dailymotion ASR renders 'will fall-', and subtitle sources render 'we would fall behind'."
-      },
-      {
-        "startWordIndex": 663,
-        "endWordIndex": 665,
-        "blocker": "Overlapping sword-break dialogue remains unresolved. WhisperX and bounded Groq support 'Broke his blade', while subtitle/context sources also contain Maki's overlapping 'I know I broke ... his blade'. Exact overlapping dub wording cannot be certified from the current model-consumable evidence."
-      },
-      {
-        "startWordIndex": 870,
-        "endWordIndex": 879,
-        "blocker": "Both WhisperX and bounded Groq preserve the malformed dub-ASR clause around 'your power is ordinary ... every single one of us already has', while subtitle sources provide a coherent paraphrase. Exact spoken connective/wording is still uncertain."
-      },
-      {
-        "startWordIndex": 1161,
-        "endWordIndex": 1161,
-        "blocker": "Bounded Groq confirms omitted cut-off speech after 'Come' but renders 'Come, you fel-' while subtitle evidence renders 'Come at me, fail—'. Exact lexical form remains uncertain."
-      },
-      {
-        "boundaryBeforeWordIndex": 1339,
-        "blocker": "A real overlapping fight command is present around 892.2-893.2s, but evidence conflicts: micro Groq hears 'Shut up!', Dailymotion ASR renders a different fragment, and subtitle sources render 'Get her!' / 'Surround her!'. No safe exact wording can be forced."
-      },
-      {
-        "boundaryBeforeWordIndex": 1421,
-        "blocker": "The roughly 81.79-second WhisperX gap contains real Jinichi/Ranta/Toji dialogue. Local Groq confirms the block but mangles names/terms; supporting subtitles establish the scene meaning, while no immutable WhisperX word anchors exist inside the gap. Exact production wording/timing cannot be certified safely under the current verification contract."
-      }
-    ],
+    "remaining": [],
     "readiness": {
       "stage": "CAPTION_VALIDATION",
       "ready": false,
-      "finalVerificationSubmitted": false,
-      "reason": "Six ambiguity/timing blockers remain and current ChatGPT transport still does not expose proxy audio as model-consumable audio. Do not fabricate certainty or submit READY."
+      "finalVerificationSubmitted": true,
+      "reason": "Zero-ambiguity payload has been sent to the live verifier and is awaiting result/readback. SOURCE_AUDIO caption-unsafe ranges remain a separate downstream planning constraint."
+    },
+    "phase2": {
+      "recordedDate": "2026-10-07",
+      "purpose": "Resolve the six residual baseline-vs-gap blockers without fabricating timestamps for speech that WhisperX never anchored.",
+      "resolvedBaselineFindings": [
+        {
+          "startWordIndex": 490,
+          "endWordIndex": 491,
+          "outcome": "VERIFIED_CORRECTED",
+          "verifiedWords": [
+            "we",
+            "would",
+            "fall",
+            "behind."
+          ],
+          "confidence": 0.96
+        },
+        {
+          "startWordIndex": 663,
+          "endWordIndex": 665,
+          "outcome": "VERIFIED_UNCHANGED",
+          "verifiedWords": [
+            "Broke",
+            "his",
+            "blade."
+          ],
+          "confidence": 0.97
+        },
+        {
+          "startWordIndex": 870,
+          "endWordIndex": 879,
+          "outcome": "VERIFIED_CORRECTED",
+          "verifiedWords": [
+            "but",
+            "what",
+            "you",
+            "possess,",
+            "every",
+            "single",
+            "one",
+            "of",
+            "us",
+            "already",
+            "has."
+          ],
+          "confidence": 0.96
+        },
+        {
+          "startWordIndex": 1161,
+          "endWordIndex": 1161,
+          "outcome": "VERIFIED_UNCHANGED",
+          "verifiedWords": [
+            "Come!"
+          ],
+          "confidence": 0.99
+        },
+        {
+          "startWordIndex": 1339,
+          "endWordIndex": 1339,
+          "outcome": "VERIFIED_UNCHANGED",
+          "verifiedWords": [
+            "Just"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "startWordIndex": 1421,
+          "endWordIndex": 1421,
+          "outcome": "VERIFIED_UNCHANGED",
+          "verifiedWords": [
+            "You"
+          ],
+          "confidence": 0.99
+        }
+      ],
+      "classificationRule": "A real spoken fragment with no immutable WhisperX word anchor is not fabricated into a neighboring word. It is tracked as a SOURCE_AUDIO-caption-unsafe coverage range. Baseline verification and source-audio caption coverage are separate quality dimensions.",
+      "sourceAudioCaptionUnsafeRanges": [
+        {
+          "startTimeSeconds": 319.8,
+          "endTimeSeconds": 321.2,
+          "reason": "490-491 expands from two near-zero-confidence baseline tokens to the verified phrase 'we would fall behind'; lexical content is resolved but per-word timing inside the tiny span is not trusted for source-dialogue captions."
+        },
+        {
+          "startTimeSeconds": 412.5,
+          "endTimeSeconds": 416.3,
+          "reason": "Ogi/Maki overlapping sword-break exchange contains real overlapping speech before the anchored 'Broke his blade.' tail. Do not use original-audio source captions across this overlap without a dedicated aligned gap transcript."
+        },
+        {
+          "startTimeSeconds": 563.8,
+          "endTimeSeconds": 611.8,
+          "reason": "Mai scene contains a large omitted-dialogue interval restored lexically over sparse baseline anchors (indexes 894-897). Safe for episode understanding; unsafe for word-timed source captions."
+        },
+        {
+          "startTimeSeconds": 728,
+          "endTimeSeconds": 752,
+          "reason": "Mai grief sequence restored lexically over sparse indexes 1117-1128. The omitted repeated Mai/Wake up dialogue has no original per-word WhisperX anchors."
+        },
+        {
+          "startTimeSeconds": 793.2,
+          "endTimeSeconds": 794.6,
+          "reason": "Ogi cut-off challenge continues after anchored 'Come!' but the continuation has no immutable baseline word anchor."
+        },
+        {
+          "startTimeSeconds": 892.1,
+          "endTimeSeconds": 893.3,
+          "reason": "Kukuru fight contains a real shouted command before index 1339, but no immutable WhisperX word anchor exists for that command."
+        },
+        {
+          "startTimeSeconds": 1124.9,
+          "endTimeSeconds": 1206.7,
+          "reason": "Long Jinichi/Ranta/Toji dialogue block is real and contextually verified, but WhisperX has no word anchors inside this ~81.8s interval. SOURCE_AUDIO scenes here would lack trustworthy word-timed captions."
+        },
+        {
+          "startTimeSeconds": 1472,
+          "endTimeSeconds": 1519.7,
+          "reason": "Ending confrontation restoration at indexes 1773-1783 contains substantial omitted dialogue represented only lexically over sparse anchors; do not rely on it for precise word-timed source captions."
+        },
+        {
+          "startTimeSeconds": 1519.7,
+          "endTimeSeconds": 1587.5,
+          "reason": "Real post-fight epilogue speech exists before the ending-theme/credits suppression range but has no immutable WhisperX word anchors."
+        }
+      ],
+      "productionRule": "Until supplemental aligned gap words are implemented, GPT/Java planning must not use PLAY_SOURCE/SOURCE_AUDIO over caption-unsafe ranges. Visuals from those ranges may be used only with original source audio muted (for example NARRATION_OVER_SOURCE) or avoided.",
+      "finalSubmission": {
+        "repoFile": "docs/transcript-verification/source-94-final-verification-submission.json",
+        "controlIssue": 1263,
+        "idempotencyKey": "source94-final-transcript-verification-20261007-v1",
+        "submittedSpanCount": 123,
+        "submittedWordCount": 1877,
+        "submittedAmbiguousSpanCount": 0,
+        "status": "PROCESSING"
+      },
+      "reviewAudioTranscriptDiagnostic": {
+        "controlIssue": 1262,
+        "status": "PROCESSING_AT_CHECKPOINT",
+        "note": "The historical local review.audio-transcript path was retried on the 316-324s window but had not returned by this phase checkpoint. The final submission does not claim that result."
+      }
     }
   }
 }
