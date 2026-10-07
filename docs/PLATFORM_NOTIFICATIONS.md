@@ -90,6 +90,21 @@ Supported kinds:
 This lets ChatGPT proactively use the same Telegram bot when the user needs to
 see or approve something.
 
+### Caption-phase automatic-continuation rule — 2026-10-07
+
+Caption-validation phase completion remains phone-worthy, but a routine bounded
+phase is not inherently an approval/action request.
+
+When the user has authorized automatic caption continuation:
+- send routine phase-complete notifications as `INFO`;
+- include pass, completed word range, cumulative progress and exact next word
+  index;
+- state that validation is continuing automatically;
+- do not tell the user to say `continue` merely to unlock the next chunk;
+- use `ACTION_REQUIRED` or `APPROVAL_REQUIRED` only when a genuine blocker,
+  missing input, explicit decision/approval, or timeout-safety handoff requires
+  user action.
+
 ### Mandatory blocker-notification rule — 2026-10-06
 
 Every blocker discovered during Content Platform work must be communicated to
