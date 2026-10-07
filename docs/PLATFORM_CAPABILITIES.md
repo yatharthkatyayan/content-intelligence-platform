@@ -186,6 +186,17 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
     not alter or rerender the media;
   - use it to verify final-master loudness empirically instead of assuming the
     configured loudnorm target was achieved.
+- `review.mastering-preview`
+  - accepts an approved `GENERATED_VIDEO` artifact and runs a temporary,
+    non-persistent two-pass mastering experiment against that exact local file;
+  - first measures the input program with FFmpeg loudnorm, then applies a
+    measured second pass while copying the video stream and re-encoding only
+    audio, then measures the temporary result;
+  - returns before/after integrated LUFS, LRA and true-peak metrics;
+  - deletes the temporary remaster after measurement, so it is a QA/proving
+    primitive rather than a publication or artifact-mutation path;
+  - use it before spending a full creative rerender when changing the mastering
+    strategy.
 - `review.frames`
   - supports both `ANALYSIS_PROXY` and `GENERATED_VIDEO`;
   - for GENERATED_VIDEO it returns real sampled JPEG frame bytes from the local
