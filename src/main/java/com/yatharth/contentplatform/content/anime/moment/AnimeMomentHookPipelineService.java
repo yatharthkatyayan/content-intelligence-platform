@@ -734,7 +734,8 @@ public class AnimeMomentHookPipelineService {
     ) {
         List<SourceSegment> episodeSegments;
 
-        if (editorialMaterializer.usesExternalEditorial()) {
+        if (editorialMaterializer.usesExternalEditorial()
+                && editorialSegmentService != null) {
             SourceContent sourceContent = getSourceContent(sourceContentId);
             episodeSegments =
                     editorialSegmentService.ensureVerifiedDialogueSegments(
