@@ -1,0 +1,171 @@
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from fastapi import HTTPException
+
+from app import main
+
+
+class VisualFinishMasterTests(unittest.TestCase):
+
+    def test_visual_finish_master_copies_audio_and_writes_isolated_output(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            media_root = Path(temp_dir).resolve()
+            video_root = media_root / "videos"
+            finish_root = media_root / "finish-masters"
+            video_root.mkdir(parents=True)
+            finish_root.mkdir(parents=True)
+
+            source = video_root / "source94.mp4"
+            source.write_bytes(b"accepted-source94-master")
+            expected_sha = main.file_sha256(source)
+
+            source_probe = {
+                "format": {"duration": "86.959"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 1080,
+                        "height": 1920,
+                        "r_frame_rate": "24000/1001",
+                    },
+                    {
+                        "codec_type": "audio",
+                        "codec_name": "aac",
+                    },
+                ],
+            }
+            output_probe = {
+                "format": {"duration": "86.959"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 2160,
+                        "height": 3840,
+                        "r_frame_rate": "24000/1001",
+                    },
+                    {
+                        "codec_type": "audio",
+                        "codec_name": "aac",
+                    },
+                ],
+            }
+
+            commands = []
+
+            def fake_run(command, _label):
+                commands.append(command)
+                Path(command[-1]).write_bytes(b"finished-4k-master")
+                return SimpleNamespace(stdout="", stderr="")
+
+            with (
+                patch.object(main, "MEDIA_ROOT", media_root),
+                patch.object(main, "VIDEO_DIR", video_root),
+                patch.object(main, "FINISH_MASTER_DIR", finish_root),
+                patch.object(
+                    main,
+                    "probe_local_episode",
+                    side_effect=[source_probe, output_probe],
+                ),
+                patch.object(main, "run_command", side_effect=fake_run),
+                patch.object(
+                    main,
+                    "start_media_task",
+                    return_value=("task-1", 1.0),
+                ),
+                patch.object(main, "complete_media_task"),
+                patch.object(main, "fail_media_task"),
+            ):
+                response = main.visual_finish_master(
+                    main.VisualFinishMasterRequest(
+                        inputName=source.name,
+                        outputName="source94-4k-cas018.mp4",
+                        profile="cas018",
+                        expectedInputSha256=expected_sha,
+                    )
+                )
+
+        self.assertEqual(1, len(commands))
+        command = commands[0]
+        self.assertEqual("copy", command[command.index("-c:a") + 1])
+        self.assertIn("cas=strength=0.18", command[command.index("-vf") + 1])
+        self.assertEqual("libx264", command[command.index("-c:v") + 1])
+        self.assertEqual(2160, response.width)
+        self.assertEqual(3840, response.height)
+        self.assertEqual("24000/1001", response.frameRate)
+        self.assertTrue(response.audioPresent)
+        self.assertEqual(expected_sha, response.inputSha256)
+        self.assertTrue(response.outputSha256)
+        self.assertEqual(
+            "finish-masters/source94-4k-cas018.mp4",
+            response.filePath,
+        )
+
+    def test_visual_finish_master_rejects_sha_mismatch_before_ffmpeg(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            media_root = Path(temp_dir).resolve()
+            video_root = media_root / "videos"
+            finish_root = media_root / "finish-masters"
+            video_root.mkdir(parents=True)
+            finish_root.mkdir(parents=True)
+
+            source = video_root / "source94.mp4"
+            source.write_bytes(b"accepted-source94-master")
+
+            with (
+                patch.object(main, "MEDIA_ROOT", media_root),
+                patch.object(main, "VIDEO_DIR", video_root),
+                patch.object(main, "FINISH_MASTER_DIR", finish_root),
+                patch.object(
+                    main,
+                    "start_media_task",
+                    return_value=("task-1", 1.0),
+                ),
+                patch.object(main, "complete_media_task"),
+                patch.object(main, "fail_media_task"),
+                patch.object(main, "run_command") as run_command,
+            ):
+                with self.assertRaises(HTTPException) as context:
+                    main.visual_finish_master(
+                        main.VisualFinishMasterRequest(
+                            inputName=source.name,
+                            outputName="source94-4k-cas018.mp4",
+                            profile="cas018",
+                            expectedInputSha256="0" * 64,
+                        )
+                    )
+
+        self.assertEqual(409, context.exception.status_code)
+        run_command.assert_not_called()
+
+    def test_visual_finish_master_rejects_unaccepted_profile(self):
+        request = main.VisualFinishMasterRequest(
+            inputName="source94.mp4",
+            outputName="source94-4k.mp4",
+            profile="cas028",
+            expectedInputSha256="a" * 64,
+        )
+
+        with self.assertRaises(HTTPException) as context:
+            main.validate_visual_finish_master_request(request)
+
+        self.assertEqual(400, context.exception.status_code)
+
+    def test_visual_finish_master_output_refuses_overwrite(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            finish_root = Path(temp_dir).resolve()
+            existing = finish_root / "existing.mp4"
+            existing.write_bytes(b"existing")
+
+            with patch.object(main, "FINISH_MASTER_DIR", finish_root):
+                with self.assertRaises(HTTPException) as context:
+                    main.resolve_visual_finish_master_output(existing.name)
+
+        self.assertEqual(409, context.exception.status_code)
+
+
+if __name__ == "__main__":
+    unittest.main()
