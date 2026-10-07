@@ -944,3 +944,51 @@ ordered delivery over concurrent bursts into one private chat.
 A returned `PENDING` event from `notification.send` is an outbox acceptance
 state, not proof of Telegram delivery. Always use the diagnostic actions when
 final delivery state matters.
+
+## Control-agent dead-poll recovery fallback — 2026-10-07
+
+The Telegram/control incident on 2026-10-07 established an additional recovery
+boundary for the local control plane.
+
+A container restart alone is not sufficient evidence of recovery. After
+restarting `content-platform-control-agent`, create a harmless fresh control
+probe and verify that it receives a `CONTENT CONTROL PROCESSING` comment. If a
+fresh priority probe **and** a fresh non-priority/local-only probe remain
+untouched, treat the control agent as non-polling rather than merely blocked on
+one Spring/media request.
+
+When the control agent cannot consume its own update request, the supported
+fallback is the installed one-shot updater:
+
+```powershell
+$root = Join-Path $env:LOCALAPPDATA "ContentPlatform\Updater"
+$config = Get-Content (Join-Path $root "config.json") -Raw | ConvertFrom-Json
+
+@{
+    requestedAtEpoch = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    requestedRef     = [string]$config.branch
+    reason           = "Recover Content Platform control plane"
+} | ConvertTo-Json | Set-Content `
+    -LiteralPath (Join-Path $root "update-request.json") `
+    -Encoding UTF8
+
+powershell -ExecutionPolicy Bypass -File "$root\run-control-agent-update-once.ps1"
+```
+
+The fallback still uses the isolated deployment clone and normal validation /
+rollback path; it is not a bypass around testing.
+
+Live validation from this incident:
+
+- deployed SHA `0734cb4f7a64c2275dfdd87c7a4a40e131fa8cbc`;
+- 94 tests, 0 failures/errors;
+- updater returned `IDLE`;
+- Spring API, control agent, media worker and PostgreSQL were healthy;
+- Telegram status: 0 PENDING, 0 RETRY, 0 FAILED, 405 DELIVERED;
+- historical event 397: DELIVERED on attempt 1;
+- fresh smoke event 406: DELIVERED on attempt 1.
+
+Therefore an outbox `PENDING` response must not be conflated with a stuck
+Telegram provider message, and lack of a control result must not be conflated
+with a failed notification. Diagnose the control plane and outbox/provider state
+independently.
