@@ -161,6 +161,9 @@ hitting a predetermined runtime.
 Quality outranks render speed and cloud cost.
 
 Current production baseline:
+- Kokoro narrator: **am_michael**;
+- Kokoro engine speed: **1.0**;
+- Anime Moment Hook narration playback: **1.0x**;
 - libx264;
 - CRF 18;
 - veryfast;
