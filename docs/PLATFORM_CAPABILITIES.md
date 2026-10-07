@@ -772,6 +772,75 @@ Live validation:
 The benchmark artifacts are visual-only test material and must never be treated
 as publication-ready or authoritative rendered Shorts.
 
+### Full-length visual finish master — Phase 4 repository implementation
+
+Active-branch code now exposes:
+
+- control action: `media.visual-finish-master`;
+- media-worker endpoint: `POST /api/v1/media/visual-finish-master`;
+- review artifact type: `FINISH_MASTER`.
+
+Purpose:
+- create exactly one isolated full-length 2160x3840 comparison master from an
+  already accepted generated Short;
+- leave the authoritative `MEDIA_ROOT/videos` file untouched;
+- preserve the accepted audio stream by FFmpeg stream copy rather than
+  re-encoding it;
+- preserve native source cadence while applying the accepted deterministic
+  finishing profile.
+
+Request contract:
+
+```json
+{
+  "inputName": "content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4",
+  "outputName": "content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b-4k-cas018-phase4.mp4",
+  "profile": "cas018",
+  "expectedInputSha256": "28e30272f806ea3a36f42e6bb089170ce228de0896701ef9d20d956225a65b2d"
+}
+```
+
+Safety/invariants:
+- input is confined to the authoritative generated-video directory;
+- output is confined to `MEDIA_ROOT/finish-masters`;
+- output must not already exist and may not reuse the input name;
+- the caller must supply the exact expected SHA-256 and the worker fails closed
+  on mismatch before FFmpeg runs;
+- accepted profiles are only `lanczos` and `cas018`; experimental
+  `cas028` / global-deband profiles are rejected;
+- current Phase 4 profile uses 2160x3840 Lanczos + CAS 0.18, libx264,
+  CRF 15, veryfast, yuv420p, BT.709 / TV range;
+- audio uses `-c:a copy`;
+- output is a non-authoritative comparison artifact and is not uploaded to R2
+  or publication storage by this action;
+- the internal media task is phone-silent; the explicit phase-complete
+  notification remains the user-facing event.
+
+Review:
+- `review.metadata`, `review.frames`, and `review.loudness` accept
+  `artifactType=FINISH_MASTER`;
+- FINISH_MASTER IDs are flat file names under the isolated finish-master root.
+
+Repository commits:
+- media-worker full-master endpoint:
+  `2faa3ae981b842515eff0c06230f2db6a73ccf67`;
+- finish-master review root:
+  `0681dfcf5810c1eb056a57c77fb9c6c56533603c`;
+- control action:
+  `1cd21cd5c38d437f231a47355977bbc0d9ffd25e`;
+- endpoint tests:
+  `9a12d3a9ddbc0ea795246079b97ed5f8aa74765e`;
+- local updater gate now runs the visual-finishing tests:
+  `be4266a0f5337438f669fc9173664b7f51e11f32`;
+- review path test:
+  `771c6f11e84a6bdd22b5020a7821a35f3c061705`;
+- control/review action tests:
+  `823b1ec46552f2b1f977f1b9e25c0f44d69c6151`.
+
+**Deployment state:** repository-complete, pending the normal local
+updater/test/deploy gate. Do not invoke this action until the deployed SHA
+contains the Phase 4 implementation.
+
 ### Creative narration baseline — 2026-10-07
 
 - local creative narration uses Kokoro by default;
