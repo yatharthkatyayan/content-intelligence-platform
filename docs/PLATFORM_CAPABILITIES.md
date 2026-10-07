@@ -652,11 +652,49 @@ Current media-worker routes:
 - `POST /api/v1/media/local-episode/visual-context`
 - `POST /api/v1/media/local-episode/shot-analysis`
 - `POST /api/v1/media/assemble`
+- `POST /api/v1/media/visual-finish-benchmark`
 - `POST /api/v1/media/render-creative`
 
 Prefer the corresponding control-agent action when one exists. Direct endpoint
 use is mainly for local implementation/testing or when adding a deliberately
 allowlisted control action.
+
+### Visual finishing benchmark — repository-only, pending runtime deployment
+
+Active-branch code now exposes:
+
+- `POST /api/v1/media/visual-finish-benchmark`
+
+Purpose:
+- generate bounded 2160x3840 visual-only A/B clips from an already-generated
+  local Short under `VIDEO_DIR`;
+- compare deterministic finishing filters before committing to a full 4K
+  production render;
+- preserve source frame rate and BT.709 SDR metadata;
+- exclude audio intentionally because the endpoint is a visual benchmark, not a
+  deliverable master.
+
+Current candidates:
+- `lanczos`;
+- `cas018` — Lanczos + CAS strength 0.18;
+- `cas028` — Lanczos + CAS strength 0.28;
+- `deband_cas018` — light deband + CAS 0.18.
+
+Safety bounds:
+- one range <=12 seconds;
+- total requested source duration <=60 seconds;
+- at most eight ranges and four candidates;
+- inputs are restricted to simple generated-video names beneath `VIDEO_DIR`;
+- outputs are written beneath `MEDIA_ROOT/finish-benchmarks`, outside the
+  authoritative rendered-Short directory;
+- benchmark task notifications are phone-silent.
+
+Repository commits:
+- endpoint: `539d597c81f9a67c2819e61a6b646cc3787cdf58`;
+- focused guard tests: `43df8572adb38f5898f073ab0240302f54a9d026`.
+
+**Do not call this runtime capability yet.** It is repository-complete for the
+current phase but has not gone through the local updater/deployment gate.
 
 ### Creative narration baseline — 2026-10-07
 
