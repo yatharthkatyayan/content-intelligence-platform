@@ -18,6 +18,7 @@ from .main import (
     complete_media_task,
     fail_media_task,
     probe_local_episode,
+    remaster_video_audio_two_pass,
     run_command,
     start_media_task,
 )
@@ -89,6 +90,18 @@ class ReviewLoudnessResponse(BaseModel):
     loudnessRangeLu: float
     truePeakDbtp: float
     thresholdLufs: float
+
+
+class ReviewMasteringPreviewResponse(BaseModel):
+    artifactType: ArtifactType
+    artifactId: str
+    artifactFingerprint: str
+    inputIntegratedLufs: float
+    inputLoudnessRangeLu: float
+    inputTruePeakDbtp: float
+    outputIntegratedLufs: float
+    outputLoudnessRangeLu: float
+    outputTruePeakDbtp: float
 
 
 class ReviewFramesRequest(ReviewArtifactRef):
@@ -669,6 +682,90 @@ def review_artifact_loudness(
             exception,
         )
         raise
+
+
+@router.post(
+    "/api/v1/media/review/mastering-preview",
+    response_model=ReviewMasteringPreviewResponse,
+)
+def review_artifact_mastering_preview(
+    request: ReviewArtifactRef,
+):
+    task_type = "REVIEW_ARTIFACT_MASTERING_PREVIEW"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        artifactType=request.artifactType,
+        artifactId=request.artifactId,
+    )
+
+    work_dir: Path | None = None
+    try:
+        if request.artifactType != "GENERATED_VIDEO":
+            raise HTTPException(
+                status_code=400,
+                detail="Mastering preview requires GENERATED_VIDEO",
+            )
+
+        path = resolve_review_artifact(
+            request.artifactType,
+            request.artifactId,
+        )
+        metadata = _metadata_for(
+            request.artifactType,
+            request.artifactId,
+            path,
+        )
+        if not metadata.audioPresent:
+            raise HTTPException(
+                status_code=422,
+                detail="Review artifact contains no audio stream",
+            )
+
+        work_dir = Path(
+            tempfile.mkdtemp(
+                prefix=f"review-mastering-{uuid.uuid4().hex[:12]}-",
+            )
+        )
+        preview_path = work_dir / "mastered-preview.mp4"
+        input_metrics, output_metrics = remaster_video_audio_two_pass(
+            path,
+            preview_path,
+        )
+
+        response = ReviewMasteringPreviewResponse(
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            artifactFingerprint=metadata.artifactFingerprint,
+            inputIntegratedLufs=input_metrics["input_i"],
+            inputLoudnessRangeLu=input_metrics["input_lra"],
+            inputTruePeakDbtp=input_metrics["input_tp"],
+            outputIntegratedLufs=output_metrics["input_i"],
+            outputLoudnessRangeLu=output_metrics["input_lra"],
+            outputTruePeakDbtp=output_metrics["input_tp"],
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            artifactFingerprint=metadata.artifactFingerprint,
+            inputIntegratedLufs=response.inputIntegratedLufs,
+            outputIntegratedLufs=response.outputIntegratedLufs,
+            outputTruePeakDbtp=response.outputTruePeakDbtp,
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
+    finally:
+        if work_dir is not None:
+            shutil.rmtree(work_dir, ignore_errors=True)
 
 
 @router.post(
