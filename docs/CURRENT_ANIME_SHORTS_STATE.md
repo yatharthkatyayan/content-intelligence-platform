@@ -1191,3 +1191,32 @@ Do not rerender source94 automatically from this score alone. The user has
 explicitly said they have additional desired improvements; treat those as the
 next source of revision requirements before deciding whether another render is
 worthwhile.
+
+
+## Final visual-finishing work activated — 2026-10-07
+
+The previously intended premium final-quality pass is now active planned work.
+
+Accepted direction:
+- every generated Short should eventually receive one mandatory final
+  visual-finishing pass before artifact finalization;
+- target vertical 4K-class delivery is **2160x3840** when the benchmark proves
+  it improves the real output;
+- the finishing layer is separate from story/edit decisions and must preserve
+  source/scene timing, native anime frame rate, BT.709 SDR and the accepted
+  audio master;
+- benchmark high-quality deterministic scaling, conservative anime
+  cleanup/sharpness and anime-aware super-resolution rather than assuming that
+  larger dimensions alone equal better quality;
+- keep a local immutable 1080 base master and create a separate finished master;
+- source94/job #30 is the first controlled A/B target;
+- representative ranges will be benchmarked before processing the full
+  86.959-second Short;
+- the user's prior high-quality reference Short should be reattached before
+  final enhancement parameters are locked.
+
+Detailed design:
+`docs/FINAL_VISUAL_FINISHING_PIPELINE.md`.
+
+This feature is not production-live yet. Current normal rendering remains
+1080x1920 until the source94 benchmark and implementation are accepted.
