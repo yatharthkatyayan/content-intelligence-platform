@@ -386,17 +386,29 @@ For each phase:
 5. perform quality checks for complete contiguous coverage of that phase and no
    guessed unresolved wording;
 6. send the user a concise completion notification through the existing
-   generalized notification outbox/Telegram path with kind ACTION_REQUIRED,
-   identifying episode, pass, completed range/progress, exact next word index,
-   and that explicit user continuation is required;
-7. stop. Continue only after the user asks to proceed.
+   generalized notification outbox/Telegram path, identifying episode, pass,
+   completed range/progress and exact next word index;
+7. persist/verify the notification outcome, then continue automatically into the
+   next bounded phase when the user has already authorized automatic caption
+   continuation. A routine phase boundary is a durability checkpoint, not an
+   approval gate. Use INFO for routine phase-complete notifications while
+   automatic continuation is active. Use ACTION_REQUIRED/APPROVAL_REQUIRED and
+   stop only for a genuine blocker, missing input, explicit decision or approval
+   requirement.
+
+If a long-running chat/tool session is approaching a timeout or safe execution
+limit, stop at the last durable phase boundary and send ACTION_REQUIRED so the
+user can resume from the exact persisted next word index. This timeout-safety
+handoff is operational, not approval of the caption decisions already made.
 
 Pass 1 may therefore span multiple phases. Pass 2 is a separate complete
-beginning-to-end recheck and may also span multiple phases. READY submission is
-allowed only after every word has completed both passes, all phase state is
-durably reconciled into complete contiguous coverage, and ambiguousSpanCount is
-zero. A chat timeout/restart must resume from the last durably completed phase
-rather than restarting the episode.
+beginning-to-end recheck and may also span multiple phases. When automatic Pass
+2 continuation has been authorized, do not pause merely to ask the user to say
+"continue" after each routine chunk. READY submission is allowed only after
+every word has completed both passes, all phase state is durably reconciled into
+complete contiguous coverage, and ambiguousSpanCount is zero. A chat
+timeout/restart must resume from the last durably completed phase rather than
+restarting the episode.
 
 ### Cross-chat ownership / takeover rule
 
