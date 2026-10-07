@@ -1593,3 +1593,30 @@ Next step:
   watch the actual comparison;
 - then create matched 4K A/C controls before adding new zoom/tracking
   primitives.
+
+
+## Active visual experiment — Phase 5B color grading — 2026-10-08
+
+After the Phase 5A composition proof passed, the next bounded quality experiment
+is a color/tonal grade on the same ~30-second source94 scene.
+
+Goal:
+- retain the successful C composition;
+- make the picture feel richer, deeper and more premium;
+- preserve the authored anime palette;
+- target GOT-like **finish quality**, not GOT's literal live-action palette.
+
+Planned comparison:
+- G0 ungraded control;
+- G1 restrained premium SDR grade;
+- G2 somewhat stronger cinematic SDR grade.
+
+Production-correct order:
+`source picture -> grade -> composition/effects -> captions -> final encode`.
+
+Do not grade burned captions as the long-term pipeline.
+Do not use fake HDR, automatic frame-by-frame contrast, black crush or global
+oversaturation.
+
+The winning grade, if any, must improve full-motion watchability and not merely
+one still frame.
