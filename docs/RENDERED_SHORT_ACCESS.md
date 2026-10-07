@@ -500,3 +500,31 @@ The source94 incident that motivated this rule had:
   as though it were the file-content SHA-256 used by rendered-access storage.
 
 Do not finalize or publish a Short from a stale remote cache identity.
+
+## Explicit generated-video review artifacts — 2026-10-08
+
+Bounded renderer experiments that live directly under
+`generated/videos` can now use the same private whole-file review bridge
+without pretending to be production creative jobs.
+
+Control action:
+
+`media.generated-video-access-ensure`
+
+Example request semantics:
+- `outputFileName`: basename of an existing local MP4 in the approved
+  generated-video root;
+- `durationSeconds`: optional informational duration.
+
+Spring endpoint:
+
+`POST /api/v1/admin/anime/generated-videos/rendered-access`
+
+The service creates or reuses a completed `REVIEW_ARTIFACT` media job keyed to
+that local output. It then queues the ordinary `RenderedShortArtifact` record.
+The existing dispatcher performs the private R2 upload and produces the normal
+short-lived signed review URL.
+
+This path does **not** make the experiment a publication artifact. Local bytes
+remain authoritative, fingerprints are reconciled before returning stale remote
+access, and normal R2 cleanup/retention/budget safeguards remain mandatory.
