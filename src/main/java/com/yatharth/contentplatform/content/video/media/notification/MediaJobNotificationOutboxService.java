@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -102,6 +103,85 @@ public class MediaJobNotificationOutboxService {
         return repository.save(event);
     }
 
+    public PlatformNotificationStatusResponse status() {
+        List<MediaJobNotificationDeliveryStatus> undelivered =
+                List.of(
+                        MediaJobNotificationDeliveryStatus.PENDING,
+                        MediaJobNotificationDeliveryStatus.RETRY
+                );
+        List<MediaJobNotificationDeliveryStatus> problems =
+                List.of(
+                        MediaJobNotificationDeliveryStatus.RETRY,
+                        MediaJobNotificationDeliveryStatus.FAILED
+                );
+
+        MediaJobNotificationEvent oldestUndelivered = repository
+                .findFirstByDeliveryStatusInOrderByCreatedAtAsc(undelivered)
+                .orElse(null);
+        MediaJobNotificationEvent latestProblem = repository
+                .findFirstByDeliveryStatusInOrderByUpdatedAtDesc(problems)
+                .orElse(null);
+
+        return new PlatformNotificationStatusResponse(
+                properties.enabled(),
+                properties.provider(),
+                configured(properties.telegramBotToken()),
+                configured(properties.telegramChatId()),
+                repository.countByDeliveryStatus(
+                        MediaJobNotificationDeliveryStatus.PENDING
+                ),
+                repository.countByDeliveryStatus(
+                        MediaJobNotificationDeliveryStatus.RETRY
+                ),
+                repository.countByDeliveryStatus(
+                        MediaJobNotificationDeliveryStatus.FAILED
+                ),
+                repository.countByDeliveryStatus(
+                        MediaJobNotificationDeliveryStatus.DELIVERED
+                ),
+                oldestUndelivered == null
+                        ? null
+                        : oldestUndelivered.getId(),
+                oldestUndelivered == null
+                        ? null
+                        : oldestUndelivered.getCreatedAt(),
+                latestProblem == null
+                        ? null
+                        : latestProblem.getId(),
+                latestProblem == null
+                        ? null
+                        : latestProblem.getDeliveryStatus().name(),
+                latestProblem == null
+                        ? null
+                        : latestProblem.getDeliveryAttemptCount(),
+                latestProblem == null
+                        ? null
+                        : latestProblem.getLastDeliveryError()
+        );
+    }
+
+    public PlatformNotificationEventStatusResponse eventStatus(long eventId) {
+        MediaJobNotificationEvent event = repository.findById(eventId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Notification event not found: " + eventId
+                ));
+
+        return new PlatformNotificationEventStatusResponse(
+                event.getId(),
+                event.getNotificationKind(),
+                event.getSourceSystem(),
+                event.getTitle(),
+                event.getDeliveryStatus() == null
+                        ? null
+                        : event.getDeliveryStatus().name(),
+                event.getDeliveryAttemptCount(),
+                event.getNextAttemptAt(),
+                event.getLastDeliveryError(),
+                event.getCreatedAt(),
+                event.getDeliveredAt()
+        );
+    }
+
     public void recordStatusTransition(
             MediaProcessingJob job,
             MediaProcessingJobStatus previousStatus
@@ -158,6 +238,10 @@ public class MediaJobNotificationOutboxService {
                     exception
             );
         }
+    }
+
+    private boolean configured(String value) {
+        return value != null && !value.isBlank();
     }
 
     private String trimToNull(String value) {
