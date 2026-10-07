@@ -587,6 +587,16 @@ Prefer the corresponding control-agent action when one exists. Direct endpoint
 use is mainly for local implementation/testing or when adding a deliberately
 allowlisted control action.
 
+### Creative narration baseline — 2026-10-07
+
+- local creative narration uses Kokoro by default;
+- accepted anime engagement narrator: `am_michael`;
+- media-worker and Docker Compose fallbacks are aligned to `am_michael`;
+- Kokoro engine speed remains 1.0 unless an explicit render policy says otherwise;
+- current Anime Moment Hook pipeline playback rate is 1.0x;
+- `NARRATION_OVER_SOURCE` mutes anime source audio and renders only generated narration;
+- `SOURCE_AUDIO` preserves original anime audio and never receives generated voiceover.
+
 ## Important Spring endpoint families
 
 Key application surfaces include:
