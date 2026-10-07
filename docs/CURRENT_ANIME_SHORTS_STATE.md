@@ -1620,3 +1620,47 @@ oversaturation.
 
 The winning grade, if any, must improve full-motion watchability and not merely
 one still frame.
+
+
+## Phase 5B color grade PASS — G3 rich selected — 2026-10-08
+
+The bounded source94 visual-retention experiment has completed its first
+production-correct color-grade comparison.
+
+Winner:
+`PREMIUM_SDR_RICH`.
+
+Artifact:
+`source94-phase5b-G3-premium-sdr-rich-1080.mp4`.
+
+Metadata:
+- 33.709s;
+- 1080x1920;
+- 24000/1001;
+- 21,178,862 bytes;
+- fingerprint:
+  `cf1682eeefd35d14bc9c7c032e5e2603423633aac3668bb9ae278910a44a8e33`.
+
+The grade is applied before caption burn, preserves BT.709 SDR, and uses a
+deterministic luma curve plus 1.110 saturation. No fake HDR or frame-adaptive
+auto-grade is used.
+
+Matched generated-frame review shows G3 improves:
+- subject/background separation;
+- warm interior depth;
+- smoke/impact tonal structure;
+- eye-detail density;
+- debris/action color separation.
+
+No obvious tested-frame failure in anime line art, white-uniform detail,
+caption color, or action readability was observed.
+
+Status:
+**PASS as the current bounded grading winner.**
+
+Do not apply it to the full Short yet. Continue improving the same 33.7-second
+test scene first with controlled camera/punch-in behavior, native 4K
+composition/captions and final detail/encode finishing.
+
+Current deployed head:
+`e5a04bd1a9a4314bf0f86cc75cb9210465e2fb31`.
