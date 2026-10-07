@@ -177,6 +177,7 @@ MUTATING_ACTIONS = {
     "moment.queue-all",
     "moment.final-plan.submit",
     "media.render",
+    "media.visual-finish-benchmark",
     "media.render-repo-file",
     "publication.prepare",
     "publication.approve",
@@ -4405,6 +4406,21 @@ def command_to_call(
             (
                 f"{MEDIA_WORKER_BASE_URL}"
                 "/api/v1/media/render-creative"
+            ),
+            payload,
+        )
+
+    if action == "media.visual-finish-benchmark":
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "media.visual-finish-benchmark requires args.payload"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/visual-finish-benchmark"
             ),
             payload,
         )
