@@ -28,7 +28,8 @@ class AnimeMomentHookPipelineServiceTests {
     void selectedCandidateFullWindowIsPropagatedRegardlessOfStrategyFocus() {
         AnimeMomentHookPipelineService service = new AnimeMomentHookPipelineService(
                 null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
-        );
+        ,
+                null);
 
         CandidateMoment selectedCandidate = new CandidateMoment(
                 List.of(2209L, 2210L, 2211L, 2212L),
@@ -384,7 +385,8 @@ class AnimeMomentHookPipelineServiceTests {
                 new AnimeMomentHookPipelineService(
                         null, null, null, strategist, null, null, null,
                         null, null, null, null, null, null, null, null
-                );
+                ,
+                        null);
 
         CandidateMoment candidate =
                 new CandidateMoment(
@@ -468,7 +470,8 @@ class AnimeMomentHookPipelineServiceTests {
                 new AnimeMomentHookPipelineService(
                         null, null, null, strategist, null, null, null,
                         null, null, null, null, null, null, null, null
-                );
+                ,
+                        null);
 
         CandidateMoment candidate =
                 new CandidateMoment(
@@ -551,7 +554,8 @@ class AnimeMomentHookPipelineServiceTests {
                 new AnimeMomentHookPipelineService(
                         null, null, null, null, storyPlanner, null, null,
                         null, null, null, null, null, null, null, null
-                );
+                ,
+                        null);
 
         CandidateMoment candidate =
                 new CandidateMoment(
@@ -591,7 +595,8 @@ class AnimeMomentHookPipelineServiceTests {
                 new AnimeMomentHookPipelineService(
                         null, null, null, null, storyPlanner, null, null,
                         null, null, null, null, null, null, null, null
-                );
+                ,
+                        null);
 
         SourceContent source = animeSource(86L);
         CandidateMoment candidate =
@@ -700,7 +705,8 @@ class AnimeMomentHookPipelineServiceTests {
                         null,
                         materializer,
                         null, null
-                );
+                ,
+                        null);
 
         assertThat(service.discoverCandidateDefinitions(86L))
                 .containsExactly(definition);
@@ -755,7 +761,8 @@ class AnimeMomentHookPipelineServiceTests {
                         null,
                         materializer,
                         null, null
-                );
+                ,
+                        null);
 
         List<AnimeMomentHookCandidateDefinition> result =
                 service.discoverCandidateDefinitions(86L);
@@ -836,7 +843,8 @@ class AnimeMomentHookPipelineServiceTests {
                 new AnimeMomentHookPipelineService(
                         null, null, null, null, null, legacyWriter, null,
                         null, null, null, null, null, null, externalScriptMaterializer, null
-                );
+                ,
+                        null);
 
         var resolved =
                 service.resolveScript(
@@ -899,7 +907,8 @@ class AnimeMomentHookPipelineServiceTests {
                 new AnimeMomentHookPipelineService(
                         null, null, null, null, null, legacyWriter, null,
                         null, null, null, null, null, null, externalScriptMaterializer, null
-                );
+                ,
+                        null);
 
         assertThat(service.resolveScript(
                 86L,
@@ -1044,7 +1053,8 @@ class AnimeMomentHookPipelineServiceTests {
                         null,
                         editorialMaterializer,
                         scriptMaterializer, null
-                );
+                ,
+                        null);
 
         var timelines = service.materializeEditorialCreativeTimelines(86L);
 
@@ -1199,7 +1209,8 @@ class AnimeMomentHookPipelineServiceTests {
                         null,
                         editorialMaterializer,
                         scriptMaterializer, null
-                );
+                ,
+                        null);
 
         var materializedPlans = service.materializeEditorialCreativePlans(86L);
         var singleMaterializedPlan =
@@ -1345,7 +1356,8 @@ class AnimeMomentHookPipelineServiceTests {
                         editorialMaterializer,
                         null,
                         finalPlanService
-                );
+                ,
+                        null);
 
         var preview = service.materializeFinalEditorialPlan(86L, "candidate-1");
 
@@ -1359,7 +1371,8 @@ class AnimeMomentHookPipelineServiceTests {
     private AnimeMomentHookPipelineService service() {
         return new AnimeMomentHookPipelineService(
                 null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
-        );
+        ,
+                null);
     }
 
     private SourceContent animeSource(long id) {
