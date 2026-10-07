@@ -1024,44 +1024,59 @@ static post-hook proof, and reconciles final loudness before a single rerender
 and complete re-review.
 
 
-## Source94 Stage25 revision render in flight — 2026-10-07
+## Source94 Stage25 revision QA complete; mastering remains — 2026-10-07
 
-The first Maki three-verdict render (job #29) is not being reused as final.
-Stage25 has now fixed the material QA causes and queued exactly one revision.
+Source94 media job **#30** completed successfully with no retry/error:
+`content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4`.
 
-Reusable renderer changes:
-- oversized ordinary hyphenated creator-caption tokens now wrap across safe
-  lines instead of being ellipsized as though they were pathological ASR
-  strings; pathological oversized tokens still retain display-only truncation;
-- final creative mastering now explicitly forces FFmpeg `loudnorm`
-  `linear=false` while retaining the -14 LUFS / -1.5 dBTP / LRA 11 target.
+Exact revision metadata:
+- 86.959s;
+- 1080x1920;
+- 24000/1001;
+- 35,695,399 bytes;
+- local review fingerprint
+  `a20fb1a65236d675287f36579a448810f4900218ead62fdc2559c7ca4b0ad66e`.
 
-Deployment:
-- runtime SHA `40a0bf7de37920d43c9dff112997bdc5f4e6dd02`;
-- 94 Spring tests passed with zero failures/errors/skips;
-- control-agent/media-worker/media-bridge focused gates passed.
+Compared with job #29 at 94.782s, the revision is **7.823s shorter**.
 
-Source94 editorial revision:
-- explicit “Verdict one” restored;
-- static council proof compressed to the decisive named-kill clause plus
-  “Ogi came up with this plan”;
-- one deliberate mid-utterance flashback start is explicitly marked
-  `intentionalPartialStart=true` rather than weakening the global source-audio
-  boundary guard;
-- Verdict-three creator narration shortened;
-- final plan target is 80s;
-- deterministic materialized CreativePlan is 18 scenes / ~76s estimated.
+Dense direct frame-byte review across 0–86.959s found the intended material
+improvements:
+- kinetic Ogi hook preserved;
+- council/authorship proof compressed to roughly 6.3s;
+- explicit **“VERDICT ONE:”** is visibly present at 18.0s;
+- readable source/creator captions throughout sampled windows;
+- no material face/action crop failure;
+- no material artificial long freeze;
+- no observed creator-caption truncation.
 
-Revision render:
-- media job **#30**;
-- render revision
-  `f4ff7a1b48c55287900218e67f1cfd26b50de595d190f66d24e3e5c7138a94ac`;
-- output
-  `content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4`;
-- latest checked state: **PROCESSING**, retryCount=0, error=null;
-- source94 has exactly historical completed job #29 plus this one active
-  revision job #30.
+The exact old `immediate-attacker` token is absent from the revised script, so
+the finished artifact cannot replay that exact old caption failure. The
+renderer-level regression still proves complete safe wrapping for the token.
 
-Do not enqueue another source94 render while job #30 is active. The next QA must
-test the revision itself for caption wrapping, Verdict-one coherence, tighter
-post-hook pacing, actual runtime and measured loudness before Stage25 can close.
+A reusable read-only `review.loudness` action is now deployed. It measures
+approved local review artifacts with FFmpeg and returns integrated LUFS, LRA,
+true peak and threshold without changing the artifact.
+
+Deployed QA runtime:
+`d41b20d37935f4a80f0d11b1662ff2c7a702efe7`.
+
+Objective job #30 master:
+- integrated: **-16.28 LUFS**;
+- LRA: **6.9 LU**;
+- true peak: **-1.17 dBTP**;
+- threshold: **-26.91 LUFS**.
+
+This is effectively unchanged from job #29's roughly -16.2 LUFS and does not
+meet the intended approximately -14 LUFS / -1.5 dBTP production baseline.
+The Stage-25 single-pass dynamic loudnorm change therefore failed its empirical
+goal.
+
+Current decision:
+- **visual/editorial Stage-25 revision: accepted**;
+- **final mastering: still blocked**;
+- do not queue another full source94 render until a measured mastering path is
+  proven locally;
+- next engineering work should implement/test deterministic peak-aware
+  mastering (prefer measured/two-pass normalization) and then perform at most
+  one additional source94 revision if needed.
+
