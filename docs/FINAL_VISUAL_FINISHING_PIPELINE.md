@@ -7,7 +7,20 @@ Status: **IN_PROGRESS — design activated; implementation not started**
 ## Goal
 
 Every finished generated Short should eventually pass through one deterministic
-final visual-finishing stage before the artifact is called production-final.
+**final polish pipeline** before the artifact is called production-final.
+
+That pipeline has two linked but separate responsibilities:
+
+1. **editorial polish** — shot rhythm, subject scale, punch-ins/reframes, smooth
+   camera motion and avoidance of low-information static holds or jittery
+   micro-cuts;
+2. **technical visual finishing** — source-aware enhancement, high-quality
+   scaling, conservative detail/sharpness recovery, native-resolution captions
+   and final delivery encoding.
+
+Do not expect a 4K scaler to repair weak shot selection/composition. Likewise,
+do not expect tighter editing to repair soft raster quality. Both layers are
+required.
 
 The finishing stage should move the current output from a technically clean
 1080x1920 render toward the visibly polished/crisp look of the high-quality
@@ -27,6 +40,117 @@ The intended qualities include:
 
 This is a **quality-first** feature. Render speed matters, but it is subordinate
 to final visual quality.
+
+## Reference calibration — 2026-10-07
+
+The user reattached two intended quality/style references:
+
+- `Hound feels so proud when Brienne tells him about Arya` — Game of Thrones;
+- `Domain Expansion - Infinite Void` — Jujutsu Kaisen.
+
+Important user clarification:
+- the downloadable JJK copy is only 720p because of download limitations;
+- the original JJK Short's apparent quality is approximately as strong as the
+  GOT reference;
+- the original JJK version also has very little visible jitter.
+
+Therefore **the downloaded JJK file is not a spatial-quality ceiling**. Use it
+primarily for anime editing/detail/motion-language reference. Treat the user's
+statement about the original as part of the target, and use the less-degraded
+GOT download as an additional spatial sharpness/finishing calibration point.
+
+Measured downloaded-file metadata:
+
+| Clip | Download dimensions | FPS | Video bitrate | Color metadata |
+| --- | ---: | ---: | ---: | --- |
+| GOT reference | 720x1280 | 60 | ~3.46 Mb/s | BT.709 |
+| JJK reference download | 720x720 | 30 | ~0.54 Mb/s | mixed legacy/BT.709 tags from the downloaded transcode |
+| Current source94 Maki master | 1080x1920 | 24000/1001 | ~3.09 Mb/s | BT.709 |
+
+The JJK download's low bitrate and square 720x720 transcode mean its visible
+compression/cadence artifacts must not be copied into production.
+
+A rough bitrate-per-pixel-per-frame comparison is also useful diagnostically:
+- GOT download: ~0.0626 bits/pixel/frame;
+- current Maki master: ~0.0621 bits/pixel/frame.
+
+These are nearly identical even though the GOT download appears materially
+crisper in representative frames. This is evidence that the perceived-quality
+gap is **not primarily solved by increasing bitrate**. Source detail, scaling,
+subject occupancy, composition, sharpness and finishing matter more.
+
+A content-dependent edge-acutance probe over representative center-frame
+samples also showed the Maki render materially softer than both references.
+This metric is not an acceptance score because the content differs, but it is a
+useful confirmation that the softness is real rather than an illusion caused by
+nominal resolution.
+
+### Editing-rhythm calibration
+
+A consistent scene-change detector was run across all three files. The numbers
+are approximate and should be treated as editing diagnostics, not universal
+rules:
+
+| Clip | Duration | Detected shots | Mean shot | Median shot | Longest detected shot |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GOT | 63.18s | 28 | 2.26s | 1.79s | 5.73s |
+| JJK downloaded reference | 177.33s | 104 | 1.71s | 1.08s | 11.93s |
+| Current Maki Short | 86.96s | 58 | 1.50s | 0.52s | **16.02s** |
+
+The important result is **not** that the Maki Short needs more cuts. It already
+has many very short cuts. Its rhythm is uneven: clusters of sub-second edits are
+followed by a very long low-change visual stretch.
+
+The 16.02-second detected hold maps to the already-identified early
+council/Ogi proof section. This confirms the viewer-score diagnosis using an
+independent edit-rhythm signal.
+
+Production implication:
+- optimize for **meaningful visual-change rhythm**, not maximum cut count;
+- fast action inserts may legitimately be sub-second;
+- normal explanation/reaction beats should usually get enough dwell to be
+  readable;
+- avoid >5-6 seconds without a meaningful visual change during narration unless
+  the source itself contains compelling continuous action/dialogue;
+- avoid repeated sub-0.5-second crop/shot churn when it creates perceptual
+  jitter rather than emphasis.
+
+### Composition calibration
+
+Representative frames show another major difference:
+- GOT and JJK frequently place the important face/body/action at a larger
+  perceptual scale;
+- the current Maki renderer often keeps the subject safely visible but smaller
+  inside a conservative portrait/blur composition;
+- large low-information background bands reduce apparent detail even when the
+  file resolution is technically higher.
+
+Therefore the polish pipeline needs a **subject-scale/punch-in decision**, not
+only a sharper scaler.
+
+Do not replace safe framing with blind zooming. The goal is:
+- larger subject occupancy when one face/body/action is the clear focus;
+- preserve wider compositions when multiple characters/action geography matter;
+- use smooth subject-aware motion when a crop needs to move;
+- retain FIT_BLUR/full-source fallbacks for compositions that would be damaged
+  by portrait cropping.
+
+### Temporal-stability target
+
+The downloaded references use different delivery frame rates (60 and 30 fps),
+while the current anime render uses native 24000/1001. Do not infer that 60 fps
+itself is the quality target.
+
+The user's JJK target is **low visible jitter**, not synthetic high frame rate.
+
+Achieve that by:
+- keeping native anime FPS;
+- smoothing subject/crop tracking;
+- adding hysteresis so noisy focus detections do not cause unnecessary crop
+  changes;
+- using eased pans/zooms rather than abrupt coordinate jumps;
+- aligning hard reframes/cuts with source-shot or semantic boundaries;
+- never adding optical-flow/frame interpolation by default.
 
 ## Important distinction: 4K dimensions vs 4K quality
 
@@ -159,14 +283,29 @@ Initial planned production profile:
 
 `ANIME_CLEAN_4K_V1`
 
-Contract:
-- input: accepted 1080x1920 creative picture/master;
-- output: 2160x3840;
+Benchmark contract for the already-finished source94 Short:
+- input: the accepted 1080x1920 job #30 master;
+- output: 2160x3840 derived comparison variants;
 - input/output FPS identical;
 - BT.709 SDR preserved;
-- audio unchanged;
-- deterministic enhancement parameters/version;
-- final output receives its own content SHA and finish-profile fingerprint.
+- audio unchanged.
+
+**Production contract after the benchmark is different and higher quality:**
+do not normally upscale the already-compressed 1080 final MP4 as the source of
+the production 4K master.
+
+Instead:
+- reuse the locked CreativePlan, source clips, cached narration and caption cues;
+- render/composite from the original source assets directly at the final target
+  canvas where practical;
+- apply source-aware restoration/upscaling before final caption burn;
+- render captions natively at final resolution;
+- perform only the required final encode/mux.
+
+This avoids needlessly encoding at 1080 and then enlarging that compressed
+raster. The 1080 MP4 remains useful as a cheap editorial-review/base artifact,
+but the final delivery render should recover as much detail as the original
+source permits.
 
 The profile implementation may change during the benchmark. The name should not
 be marked production-stable until the visual comparison is accepted.
@@ -235,6 +374,40 @@ stage within CREATIVE_RENDER) should preserve this invariant:
 
 > A finishing retry must reuse the already-valid base master instead of
 > rerendering the entire CreativePlan.
+
+### F. Add a deterministic editorial-polish pass before final raster finishing
+
+The reference comparison shows that "high quality" also depends on how much of
+the available frame is spent on the thing the viewer should look at.
+
+Before final 4K raster finishing, the locked edit should receive a final
+deterministic polish evaluation:
+
+1. **visual-beat coverage**
+   - detect long narration spans with no meaningful picture change;
+   - require either a stronger source cut, reaction insert, detail insert or one
+     intentional smooth reframing beat.
+
+2. **subject occupancy**
+   - where one subject is clearly dominant, prefer a tighter safe portrait crop
+     or punch-in so the subject carries more of the phone screen;
+   - do not tighten multi-subject/action geography shots blindly.
+
+3. **crop stability**
+   - smooth focusX/zoom decisions across adjacent frames;
+   - use hysteresis/thresholds so detector noise cannot create jitter;
+   - ease pans/zooms.
+
+4. **micro-cut control**
+   - preserve genuinely energetic rapid cuts;
+   - collapse redundant sub-0.5-second edits when they do not add information.
+
+5. **semantic cadence**
+   - visual changes should follow argument/reaction/source-action beats rather
+     than an arbitrary timer.
+
+This pass changes only visual presentation decisions. It must not rewrite the
+story, source-dialogue wording, verified timings or narration thesis.
 
 ## Enhancement benchmark candidates
 
