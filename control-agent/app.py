@@ -3919,6 +3919,19 @@ def command_to_call(
             payload,
         )
 
+    if action == "source.segments":
+        source_content_id = required_int(
+            args,
+            "sourceContentId",
+        )
+        return HttpCall(
+            "GET",
+            (
+                f"{SPRING_BASE_URL}"
+                f"/api/v1/source-content/{source_content_id}/segments"
+            ),
+        )
+
     if action == "episode.preprocess-batch":
         source_content_ids = args.get("sourceContentIds")
         if not isinstance(source_content_ids, list) or not source_content_ids:
