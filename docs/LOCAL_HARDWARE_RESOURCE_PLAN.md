@@ -967,3 +967,29 @@ Keep meaningful notifications:
 - caption-validation phase complete;
 - failures requiring user attention.
 
+
+
+## 4K anime-aware super-resolution decision — 2026-10-08
+
+The source94 4K finishing benchmark established a new heavy-media constraint.
+
+Current local production worker:
+- uses CPU-only PyTorch;
+- has no installed Anime4K/Vulkan production runtime;
+- shares the approximately 4-GB Docker memory envelope;
+- already operates under the one-heavy-lane rule because prior overlap testing
+  produced real memory-allocation failures.
+
+Decision for current hardware:
+- deterministic FFmpeg 4K finishing is allowed only as serialized heavy work;
+- accepted deterministic source94 candidate is Lanczos x2 + CAS 0.18;
+- do **not** add Real-ESRGAN CPU inference to the normal media-worker image;
+- do **not** add a Vulkan/Anime4K dependency merely for the current benchmark;
+- do **not** run neural SR concurrently with WhisperX, preprocessing, rendering
+  or another heavy operation;
+- do not use a paid GPU without explicit user approval.
+
+Anime-aware neural SR remains future/stronger-hardware scope. If revisited,
+benchmark it in an isolated process/runtime with bounded clips first and require
+a visibly material improvement over CAS 0.18 before accepting the dependency
+and compute cost.
