@@ -1544,3 +1544,52 @@ This correction supersedes the earlier same-day inference that Toji had only
 888 current views / 30 likes / 0 comments. Its current realtime signal is
 materially stronger, while subscriber/share conversion remains unknown at the
 same freshness because those fields are only available from processed Analytics.
+
+
+## Phase 5A composition proof PASS — 2026-10-08
+
+The source94 ~30-second visual-retention experiment has produced two real
+original-source renders:
+
+- A:
+  `source94-phase5a-A-current-baseline-1080.mp4`;
+- C:
+  `source94-phase5a-C-visual-retention-got-v1-1080.mp4`.
+
+Both are:
+- 33.709s actual duration;
+- 1080x1920;
+- 24000/1001;
+- identical story/audio semantics.
+
+A uses the existing shot-aware 3:4 foreground-over-blur composition.
+
+C uses stronger full-canvas COVER_CROP on selected single-subject/detail/impact
+beats and keeps wide-safe PORTRAIT_CENTER framing only where group/action
+context matters.
+
+Matched generated-frame inspection shows C materially improves:
+- Mai portrait subject dominance;
+- central dialogue speaker dominance;
+- smoke/impact immersion;
+- violent-detail presence;
+- extreme-eye visual pull.
+
+C deliberately does not tighten:
+- Maki-surrounded group evidence;
+- two-character debris/action geography.
+
+This validates **visual retention through composition** as a real improvement,
+not merely a theoretical reference rule.
+
+Phase 5A status: **PASS / continue**.
+
+C is not yet a complete GOT-quality finish because it is still 1080 and lacks
+native-4K composition/captions, controlled punch-ins/easing and final encode
+polish.
+
+Next step:
+- expose A/C through a guarded temporary whole-file review path so the user can
+  watch the actual comparison;
+- then create matched 4K A/C controls before adding new zoom/tracking
+  primitives.
