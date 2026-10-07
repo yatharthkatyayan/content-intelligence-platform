@@ -3476,3 +3476,14 @@ model-consumable audio remains unavailable and was not claimed.
 
 Resume only from immutable word index **965** after the next explicit user
 continuation.
+
+
+Source94 Pass 2 phase 6 notification is terminally delivered:
+- control issue **#1213**;
+- Spring event **#412**;
+- terminal status check **#1214**;
+- delivery status **DELIVERED** on attempt 1;
+- next immutable Pass-2 word index remains **965**.
+
+This phase is intentionally paused at the requested boundary. Resume only from
+index 965 after explicit user continuation.
