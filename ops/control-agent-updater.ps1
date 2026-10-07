@@ -29,11 +29,52 @@ $updaterTaskName = "ContentPlatformControlAgentUpdater"
 
 New-Item -ItemType Directory -Force -Path $stateRoot, $logRoot | Out-Null
 
+function Add-UpdaterLogText {
+    param([string]$Text)
+
+    if ($null -eq $Text) {
+        return
+    }
+
+    $payload = [string]$Text
+    if (-not $payload.EndsWith([Environment]::NewLine)) {
+        $payload += [Environment]::NewLine
+    }
+
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $bytes = $utf8.GetBytes($payload)
+
+    for ($attempt = 1; $attempt -le 10; $attempt++) {
+        try {
+            $stream = [System.IO.File]::Open(
+                $logFile,
+                [System.IO.FileMode]::Append,
+                [System.IO.FileAccess]::Write,
+                [System.IO.FileShare]::ReadWrite
+            )
+            try {
+                $stream.Write($bytes, 0, $bytes.Length)
+                $stream.Flush()
+            }
+            finally {
+                $stream.Dispose()
+            }
+            return
+        }
+        catch [System.IO.IOException] {
+            if ($attempt -ge 10) {
+                throw
+            }
+            Start-Sleep -Milliseconds (50 * $attempt)
+        }
+    }
+}
+
 function Write-UpdaterLog {
     param([string]$Message)
 
     $line = "{0:u} {1}" -f (Get-Date), $Message
-    Add-Content -LiteralPath $logFile -Value $line -Encoding UTF8
+    Add-UpdaterLogText $line
 }
 
 function Invoke-Checked {
@@ -61,7 +102,7 @@ function Invoke-Checked {
 
     if ($exitCode -ne 0) {
         foreach ($line in $output) {
-            Add-Content -LiteralPath $logFile -Value ([string]$line) -Encoding UTF8
+            Add-UpdaterLogText ([string]$line)
         }
         throw "$FilePath failed with exit code $exitCode"
     }
@@ -94,7 +135,7 @@ function Invoke-CheckedLogged {
         foreach ($line in $output) {
             $text = [string]$line
             Write-Host $text
-            Add-Content -LiteralPath $logFile -Value $text -Encoding UTF8
+            Add-UpdaterLogText $text
         }
     }
     finally {
