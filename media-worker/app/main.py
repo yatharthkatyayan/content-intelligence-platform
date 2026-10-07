@@ -6685,7 +6685,6 @@ def visual_finish_master(
                 resolution=f"{response.width}x{response.height}",
                 durationSeconds=response.durationSeconds,
                 sizeBytes=response.sizeBytes,
-                elapsedSeconds=response.elapsedSeconds,
                 reusedExisting=True,
             )
             return response
@@ -6757,7 +6756,6 @@ def visual_finish_master(
             resolution=f"{response.width}x{response.height}",
             durationSeconds=response.durationSeconds,
             sizeBytes=response.sizeBytes,
-            elapsedSeconds=response.elapsedSeconds,
             reusedExisting=response.reusedExisting,
         )
         return response
