@@ -921,3 +921,26 @@ Operational rule:
 - Groq is lexical supporting evidence;
 - ChatGPT remains responsible for explicit word-by-word, two-pass full-episode
   caption validation before READY.
+
+## Notification delivery diagnostics and fail-fast control lane — 2026-10-07
+
+The notification/control plane now has two read-only diagnostic actions:
+
+- `notification.status` — returns safe Telegram/outbox health including
+  configured/not-configured flags, PENDING/RETRY/FAILED/DELIVERED counts,
+  oldest undelivered event and latest delivery error;
+- `notification.event` with `args.eventId` — returns the delivery state,
+  attempts, retry time/error and delivered timestamp for one outbox event.
+
+Both actions are priority-side-channel operations. Priority HTTP actions have a
+separate 10-second default timeout
+(`CONTENT_CONTROL_PRIORITY_REQUEST_TIMEOUT_SECONDS`) and must never inherit
+the 30-minute timeout intended for long media/control work.
+
+For the single-owner Telegram bot, notification delivery defaults to one
+dispatcher worker. The 2-second poll cadence intentionally favors reliable
+ordered delivery over concurrent bursts into one private chat.
+
+A returned `PENDING` event from `notification.send` is an outbox acceptance
+state, not proof of Telegram delivery. Always use the diagnostic actions when
+final delivery state matters.
