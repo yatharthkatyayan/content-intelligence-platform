@@ -287,6 +287,9 @@ class CreativeVisual(BaseModel):
     source: Optional[str] = None
     framing: Optional[str] = "FIT_BLUR"
     motion: Optional[str] = "STATIC"
+    focusX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    focusY: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    zoomScale: Optional[float] = Field(default=None, ge=1.0, le=1.15)
 
 
 class NarrationBeat(BaseModel):
@@ -3004,24 +3007,123 @@ def _picture_grade_source_prefix(
     )
 
 
+def _cover_crop_filter(
+    source_label: str,
+    grade_prefix: str,
+    motion: str,
+    duration_seconds: Optional[float],
+    focus_x: Optional[float],
+    focus_y: Optional[float],
+    zoom_scale: Optional[float],
+) -> str:
+    normalized_motion = (motion or "STATIC").strip().upper()
+    target_zoom = float(zoom_scale or 1.0)
+    focus_x_value = 0.5 if focus_x is None else float(focus_x)
+    focus_y_value = 0.5 if focus_y is None else float(focus_y)
+
+    if normalized_motion in {"PUSH_IN", "PULL_OUT"}:
+        if duration_seconds is None or duration_seconds <= 0:
+            raise HTTPException(
+                status_code=400,
+                detail=f"{normalized_motion} requires a positive VIDEO duration",
+            )
+        if target_zoom <= 1.0:
+            raise HTTPException(
+                status_code=400,
+                detail=f"{normalized_motion} requires zoomScale > 1.0",
+            )
+        progress = f"min(1,max(0,t/{duration_seconds:.6f}))"
+        eased = f"(({progress})*({progress})*(3-2*({progress})))"
+        if normalized_motion == "PUSH_IN":
+            zoom_expression = (
+                f"(1+{target_zoom - 1.0:.6f}*{eased})"
+            )
+        else:
+            zoom_expression = (
+                f"({target_zoom:.6f}-{target_zoom - 1.0:.6f}*{eased})"
+            )
+    elif normalized_motion == "STATIC":
+        zoom_expression = f"{target_zoom:.6f}"
+    else:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "COVER_CROP supports only STATIC, PUSH_IN, or PULL_OUT "
+                f"motion; got {motion}"
+            ),
+        )
+
+    # Scale to cover the 9:16 canvas, then apply a bounded additional zoom.
+    # Scale is evaluated per frame so PUSH_IN/PULL_OUT remains deterministic.
+    cover_factor = "max(1080/iw,1920/ih)"
+    scale_w = (
+        f"ceil(iw*{cover_factor}*{zoom_expression}/2)*2"
+    )
+    scale_h = (
+        f"ceil(ih*{cover_factor}*{zoom_expression}/2)*2"
+    )
+    crop_x = (
+        "max(0,min(iw-1080,"
+        f"iw*{focus_x_value:.6f}-540))"
+    )
+    crop_y = (
+        "max(0,min(ih-1920,"
+        f"ih*{focus_y_value:.6f}-960))"
+    )
+
+    return (
+        grade_prefix
+        + source_label
+        + "scale=w='"
+        + scale_w
+        + "':h='"
+        + scale_h
+        + "':eval=frame,"
+        + "crop=1080:1920:'"
+        + crop_x
+        + "':'"
+        + crop_y
+        + "',"
+        + "setsar=1,format=yuv420p[video]"
+    )
+
+
 def _vertical_video_filter(
     framing: str,
     motion: str = "STATIC",
     duration_seconds: Optional[float] = None,
     picture_grade: str = "NONE",
+    focus_x: Optional[float] = None,
+    focus_y: Optional[float] = None,
+    zoom_scale: Optional[float] = None,
 ) -> str:
     grade_prefix, source_label = _picture_grade_source_prefix(
         picture_grade
     )
 
     if framing == "COVER_CROP":
-        return (
-            grade_prefix
-            + source_label
-            + "scale=1080:1920:"
-            "force_original_aspect_ratio=increase,"
-            "crop=1080:1920,"
-            "setsar=1,format=yuv420p[video]"
+        if (
+            (motion or "STATIC").upper() == "STATIC"
+            and focus_x is None
+            and focus_y is None
+            and (zoom_scale is None or abs(float(zoom_scale) - 1.0) < 1e-9)
+        ):
+            return (
+                grade_prefix
+                + source_label
+                + "scale=1080:1920:"
+                "force_original_aspect_ratio=increase,"
+                "crop=1080:1920,"
+                "setsar=1,format=yuv420p[video]"
+            )
+        return _cover_crop_filter(
+            source_label,
+            grade_prefix,
+            motion,
+            duration_seconds,
+            focus_x,
+            focus_y,
+            zoom_scale,
         )
 
     portrait_framings = {
@@ -3523,12 +3625,18 @@ def _video_filter_with_optional_ass(
     motion: str = "STATIC",
     duration_seconds: Optional[float] = None,
     picture_grade: str = "NONE",
+    focus_x: Optional[float] = None,
+    focus_y: Optional[float] = None,
+    zoom_scale: Optional[float] = None,
 ) -> tuple[str, str]:
     filter_graph = _vertical_video_filter(
         framing,
         motion=motion,
         duration_seconds=duration_seconds,
         picture_grade=picture_grade,
+        focus_x=focus_x,
+        focus_y=focus_y,
+        zoom_scale=zoom_scale,
     )
     if caption_file is None:
         return filter_graph, "[video]"
@@ -4356,6 +4464,21 @@ def render_play_source_scene(
             ),
             duration_seconds=duration,
             picture_grade=picture_grade,
+            focus_x=(
+                scene.visual.focusX
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else None
+            ),
+            focus_y=(
+                scene.visual.focusY
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else None
+            ),
+            zoom_scale=(
+                scene.visual.zoomScale
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else None
+            ),
         )
 
     run_command(
@@ -4799,6 +4922,21 @@ def render_narration_over_source_scene(
                 motion=motion,
                 duration_seconds=available_visual_duration,
                 picture_grade=picture_grade,
+                focus_x=(
+                    scene.visual.focusX
+                    if scene.visual is not None and scene.visual.type == "VIDEO"
+                    else None
+                ),
+                focus_y=(
+                    scene.visual.focusY
+                    if scene.visual is not None and scene.visual.type == "VIDEO"
+                    else None
+                ),
+                zoom_scale=(
+                    scene.visual.zoomScale
+                    if scene.visual is not None and scene.visual.type == "VIDEO"
+                    else None
+                ),
             )
         hold_seconds = max(0.0, audio_duration - available_visual_duration)
         filter_graph = (
@@ -4839,6 +4977,21 @@ def render_narration_over_source_scene(
             motion=motion,
             duration_seconds=audio_duration,
             picture_grade=picture_grade,
+            focus_x=(
+                scene.visual.focusX
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else None
+            ),
+            focus_y=(
+                scene.visual.focusY
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else None
+            ),
+            zoom_scale=(
+                scene.visual.zoomScale
+                if scene.visual is not None and scene.visual.type == "VIDEO"
+                else None
+            ),
         )
 
     # Render the source crop, generated narration and burned-in caption in a
@@ -5207,6 +5360,8 @@ def validate_creative_scene(
                 "STATIC",
                 "PAN_LEFT",
                 "PAN_RIGHT",
+                "PUSH_IN",
+                "PULL_OUT",
             }:
                 raise HTTPException(
                     status_code=400,
@@ -5217,7 +5372,7 @@ def validate_creative_scene(
                 )
 
             if (
-                video_motion != "STATIC"
+                video_motion in {"PAN_LEFT", "PAN_RIGHT"}
                 and (scene.visual.framing or "PORTRAIT_CENTER")
                 not in {
                     "PORTRAIT_LEFT",
@@ -5232,6 +5387,27 @@ def validate_creative_scene(
                         "a PORTRAIT_LEFT, PORTRAIT_CENTER, or PORTRAIT_RIGHT framing"
                     )
                 )
+
+            if video_motion in {"PUSH_IN", "PULL_OUT"}:
+                if (scene.visual.framing or "PORTRAIT_CENTER") != "COVER_CROP":
+                    raise HTTPException(
+                        status_code=400,
+                        detail=(
+                            f"Scene {scene.order} {video_motion} requires "
+                            "COVER_CROP framing"
+                        ),
+                    )
+                if (
+                    scene.visual.zoomScale is None
+                    or scene.visual.zoomScale <= 1.0
+                ):
+                    raise HTTPException(
+                        status_code=400,
+                        detail=(
+                            f"Scene {scene.order} {video_motion} requires "
+                            "zoomScale > 1.0"
+                        ),
+                    )
 
     if (
         scene.narrationBeats
