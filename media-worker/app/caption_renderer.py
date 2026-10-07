@@ -199,6 +199,33 @@ def _wrap_caption_lines(
     for raw_word in words:
         word = raw_word
         if measure_text_width(word, font_size, font_path) > max_width_pixels:
+            hyphen_parts = word.split("-")
+            can_wrap_hyphenated_token = (
+                2 <= len(hyphen_parts) <= 3
+                and all(hyphen_parts)
+            )
+            if can_wrap_hyphenated_token:
+                wrapped_parts = [
+                    f"{part}-"
+                    for part in hyphen_parts[:-1]
+                ] + [hyphen_parts[-1]]
+                can_wrap_hyphenated_token = all(
+                    measure_text_width(
+                        part,
+                        font_size,
+                        font_path,
+                    ) <= max_width_pixels
+                    for part in wrapped_parts
+                )
+
+            if can_wrap_hyphenated_token:
+                if current:
+                    lines.append(" ".join(current))
+                    current = []
+                lines.extend(wrapped_parts[:-1])
+                current = [wrapped_parts[-1]]
+                continue
+
             word = _truncate_to_width(
                 word,
                 font_size,
