@@ -3399,3 +3399,45 @@ Second-pass results independently reconfirm:
 Actual persisted proxy frames from 169-219s were re-consumed in the current Pass-2 chat. Direct model-consumable audio remains unavailable and was not claimed.
 
 Durable Pass-2 ledger: `docs/transcript-verification/source-94-pass2-ledger.json`. Do not advance beyond Stage 11 until Pass 2 covers the full 1877-word baseline and all remaining ambiguity/timing-gap issues are reconciled.
+
+
+### Source94 next-Short caption verification — Pass 2 phase 4 (2026-10-07)
+
+The active next-Short run remains in SOP Stage 11 for JJK S03E04 /
+sourceContentId 94.
+
+Pass 2 phase 4 is durably complete:
+- immutable indexes reviewed this phase: **461-626**;
+- cumulative Pass-2 coverage: **0-626 / 1877 words (33.40%)**;
+- next immutable index: **627**;
+- timing authority remains WHISPER_X / distil-large-v3;
+- cumulative unresolved Pass-2 ambiguity spans: **4**;
+- cumulative confirmed Pass-2 correction spans: **14**.
+
+Important second-pass decisions:
+- reconfirm `Soturu` -> `Satoru` at 479;
+- reconfirm singular `clan` -> plural `clans` at 488;
+- keep 490-491 ambiguous rather than forcing `will fall` versus
+  `we would fall behind`;
+- remove the overlapping low-confidence `I've` from 505-515;
+- reconfirm `Saturu` -> `Satoru` at 529;
+- reconfirm `to` -> `the` at 553;
+- keep index 589 ambiguous between `fault` and contextually plausible
+  `vault`;
+- reconfirm the malformed 602-626 Ogi/Naobito question as the complete
+  English-dub question without changing timing anchors.
+
+Evidence used:
+- immutable verification context from control issue #1145;
+- stored analysis-proxy frames from control issue #1149 / 316-401s, re-consumed
+  for scene continuity;
+- fresh Dailymotion English-audio transcript checks;
+- fresh SubtitleCat / ForeverDreaming context checks.
+
+Direct model-consumable audio remains unavailable and was not claimed. The
+durable Pass-2 ledger is
+`docs/transcript-verification/source-94-pass2-ledger.json`.
+
+Do not advance beyond SOP Stage 11. After the required ACTION_REQUIRED phase
+notification is delivered, resume only from immutable word index **627** after
+explicit user continuation.
