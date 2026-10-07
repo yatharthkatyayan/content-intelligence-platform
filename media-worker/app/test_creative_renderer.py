@@ -1182,7 +1182,7 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertNotIn("libx264", command)
         audio_filter = command[command.index("-af") + 1]
         self.assertIn("loudnorm=I=-14.0", audio_filter)
-        self.assertIn("TP=-1.5", audio_filter)
+        self.assertIn("TP=-2.0", audio_filter)
         self.assertIn("LRA=11.0", audio_filter)
         self.assertIn("measured_I=-16.280", audio_filter)
         self.assertIn("measured_TP=-1.170", audio_filter)
@@ -1191,6 +1191,20 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("offset=0.020", audio_filter)
         self.assertIn("linear=false", audio_filter)
         self.assertIn("192k", command)
+
+    def test_loudnorm_true_peak_reserves_codec_headroom(self):
+        with (
+            patch.object(main, "CREATIVE_MASTER_TRUE_PEAK_DBTP", -1.5),
+            patch.object(main, "CREATIVE_MASTER_CODEC_HEADROOM_DB", 0.5),
+        ):
+            self.assertEqual(
+                -2.0,
+                main._creative_loudnorm_true_peak_target(),
+            )
+            self.assertIn(
+                "TP=-2.0",
+                main._creative_loudnorm_measure_filter(),
+            )
 
     def test_loudnorm_first_pass_json_builds_second_pass_filter(self):
         stderr = """
