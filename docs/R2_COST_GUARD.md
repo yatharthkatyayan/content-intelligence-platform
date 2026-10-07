@@ -259,3 +259,23 @@ not bypass operation reservations or expose permanent bucket credentials.
 Rendered Shorts use a temporary 2-3 day R2 lifecycle, with 72 hours remaining the absolute hard ceiling. They may be cleaned up earlier within that window when configured or appropriate.
 
 After remote cleanup, the local copy remains authoritative and may be uploaded again later when phone/ChatGPT access is requested. Expiry is normal and should not generate a phone notification.
+
+## REVIEW_ARTIFACT uses the same R2 guardrails — 2026-10-08
+
+The bounded generated-video whole-file access path does not create a second
+storage policy. A `REVIEW_ARTIFACT` is uploaded through the same
+`RenderedShortArtifactService` / `R2RenderedShortStorage` path as ordinary
+rendered-short review access.
+
+Therefore the existing safeguards remain authoritative:
+- private bucket;
+- local file is the source of truth;
+- SHA-256/size reconciliation;
+- operation-budget reservation before R2 calls;
+- configured warning threshold and hard storage cap;
+- signed-GET capacity guard;
+- automatic remote cleanup;
+- **72 hours is still the absolute maximum remote retention**.
+
+Do not bypass these guards for visual-quality experiments. Register the local
+MP4 through `media.generated-video-access-ensure` instead.
