@@ -250,6 +250,55 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertEqual("The other faction", cues[0].text)
         self.assertEqual("uses money.", cues[1].text)
 
+    def test_picture_grade_defaults_to_none(self):
+        request = CreativeRenderRequest(
+            sourceUrl="https://www.youtube.com/watch?v=episode",
+            scenes=[
+                CreativeScene(
+                    order=1,
+                    type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=1.0,
+                    sourceEndTimeSeconds=2.0,
+                )
+            ],
+            outputName="grade-default.mp4",
+        )
+
+        self.assertEqual("NONE", request.pictureGrade)
+
+    def test_picture_grade_is_applied_before_caption_burn(self):
+        graph, video_map = main._video_filter_with_optional_ass(
+            "COVER_CROP",
+            Path("caption.ass"),
+            picture_grade="PREMIUM_SDR_LIGHT",
+        )
+
+        self.assertEqual("[captioned]", video_map)
+        self.assertIn("curves=all=", graph)
+        self.assertIn("eq=saturation=1.055", graph)
+        self.assertIn("ass=filename=", graph)
+        self.assertLess(
+            graph.index("curves=all="),
+            graph.index("ass=filename="),
+        )
+
+    def test_cinematic_picture_grade_uses_stronger_but_bounded_curve(self):
+        graph = _vertical_video_filter(
+            "COVER_CROP",
+            picture_grade="PREMIUM_SDR_CINEMATIC",
+        )
+
+        self.assertIn("0.18/0.13", graph)
+        self.assertIn("0.82/0.885", graph)
+        self.assertIn("eq=saturation=1.085", graph)
+
+    def test_picture_grade_rejects_unknown_profile(self):
+        with self.assertRaises(HTTPException):
+            _vertical_video_filter(
+                "COVER_CROP",
+                picture_grade="MAKE_IT_POP",
+            )
+
     def test_video_framing_defaults_to_non_destructive_fit_blur(self):
         request = CreativeRenderRequest(
             sourceUrl="https://www.youtube.com/watch?v=episode",
