@@ -43,7 +43,7 @@ services:
 
       TTS_ENGINE: ${TTS_ENGINE:-kokoro}
       KOKORO_LANG_CODE: ${KOKORO_LANG_CODE:-a}
-      KOKORO_VOICE: ${KOKORO_VOICE:-af_heart}
+      KOKORO_VOICE: ${KOKORO_VOICE:-am_michael}
       KOKORO_SPEED: ${KOKORO_SPEED:-1.0}
 
       HF_HOME: /app/model-cache/huggingface
