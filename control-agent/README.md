@@ -596,3 +596,38 @@ Examples:
 ```
 
 These diagnostics never return `TELEGRAM_BOT_TOKEN` or the raw chat ID.
+
+### Emergency recovery when the control agent is not polling
+
+A Docker restart is only a first recovery attempt. Verify recovery by creating a
+fresh harmless control issue and confirming that the agent adds a
+`CONTENT CONTROL PROCESSING` comment.
+
+If fresh priority and non-priority probes both remain untouched, the control
+agent is not polling GitHub and therefore cannot execute
+`control-agent.update` for itself. Use the installed one-shot host updater:
+
+```powershell
+$root = Join-Path $env:LOCALAPPDATA "ContentPlatform\Updater"
+$config = Get-Content (Join-Path $root "config.json") -Raw | ConvertFrom-Json
+
+@{
+    requestedAtEpoch = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    requestedRef     = [string]$config.branch
+    reason           = "Recover Content Platform control plane"
+} | ConvertTo-Json | Set-Content `
+    -LiteralPath (Join-Path $root "update-request.json") `
+    -Encoding UTF8
+
+powershell -ExecutionPolicy Bypass -File "$root\run-control-agent-update-once.ps1"
+```
+
+This uses the normal isolated-clone updater, tests, image builds, deployment,
+health check and rollback behavior. PostgreSQL remains the durable authority for
+notification/outbox and workflow state; do not restart PostgreSQL solely to
+recover control polling.
+
+The 2026-10-07 recovery validated this path with deployed SHA
+`0734cb4f7a64c2275dfdd87c7a4a40e131fa8cbc`, 94 passing tests, a clean
+notification queue (0 PENDING/RETRY/FAILED), and a fresh Telegram smoke event
+that reached `DELIVERED` on the first attempt.
