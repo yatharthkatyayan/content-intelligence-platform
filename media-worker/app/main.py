@@ -3014,7 +3014,7 @@ def _vertical_video_filter(
         return (
             grade_prefix
             + source_label
-            "scale=1080:1920:"
+            + "scale=1080:1920:"
             "force_original_aspect_ratio=increase,"
             "crop=1080:1920,"
             "setsar=1,format=yuv420p[video]"
@@ -4263,6 +4263,7 @@ def render_play_source_scene(
     source_dialogue_cues: Optional[List[TranscriptCue]] = None,
     aligned_source_dialogue_words: Optional[List[SourceDialogueWord]] = None,
     video_shot_edits: Optional[List[VideoShotEdit]] = None,
+    picture_grade: str = "NONE",
 ) -> None:
 
     if (
@@ -4329,6 +4330,7 @@ def render_play_source_scene(
             scene.sourceStartTimeSeconds,
             duration,
             scene_edits,
+            picture_grade=picture_grade,
         )
         video_map = "[video]"
         if caption_file is not None:
@@ -4349,6 +4351,7 @@ def render_play_source_scene(
                 else "STATIC"
             ),
             duration_seconds=duration,
+            picture_grade=picture_grade,
         )
 
     run_command(
@@ -4711,6 +4714,7 @@ def render_narration_over_source_scene(
     narration_playback_rate: float = 1.0,
     narration_voice: Optional[str] = None,
     video_shot_edits: Optional[List[VideoShotEdit]] = None,
+    picture_grade: str = "NONE",
 ) -> None:
     if not scene.voiceoverText or not scene.captionText:
         raise HTTPException(
@@ -4783,12 +4787,14 @@ def render_narration_over_source_scene(
                 scene.sourceStartTimeSeconds,
                 available_visual_duration,
                 scene_edits,
+                picture_grade=picture_grade,
             )
         else:
             base_filter = _vertical_video_filter(
                 framing,
                 motion=motion,
                 duration_seconds=available_visual_duration,
+                picture_grade=picture_grade,
             )
         hold_seconds = max(0.0, audio_duration - available_visual_duration)
         filter_graph = (
@@ -4811,6 +4817,7 @@ def render_narration_over_source_scene(
             scene.sourceStartTimeSeconds,
             audio_duration,
             scene_edits,
+            picture_grade=picture_grade,
         )
         video_map = "[video]"
         if caption_file is not None:
@@ -4827,6 +4834,7 @@ def render_narration_over_source_scene(
             caption_file,
             motion=motion,
             duration_seconds=audio_duration,
+            picture_grade=picture_grade,
         )
 
     # Render the source crop, generated narration and burned-in caption in a
@@ -7061,6 +7069,7 @@ def render_creative(
                     scene_source_dialogue_cues,
                     scene_aligned_source_dialogue_words,
                     request.videoShotEdits,
+                    request.pictureGrade,
                 )
 
                 if (
@@ -7155,6 +7164,7 @@ def render_creative(
                     ),
                     request.narrationVoice,
                     request.videoShotEdits,
+                    request.pictureGrade,
                 )
 
                 if (
