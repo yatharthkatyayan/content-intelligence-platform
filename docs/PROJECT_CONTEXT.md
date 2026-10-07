@@ -3575,3 +3575,42 @@ Source94 Pass 2 phase 8 notification is terminally delivered:
 - next immutable Pass-2 word index remains **1287**.
 
 Resume only from index 1287 on the next continuation.
+
+
+### Source94 next-Short caption verification — Pass 2 phase 9 (2026-10-07)
+
+The active next-Short run remains in SOP Stage 11 for JJK S03E04 /
+sourceContentId 94.
+
+Pass 2 phase 9 is durably complete:
+- immutable indexes reviewed this phase: **1287-1453**;
+- cumulative Pass-2 coverage: **0-1453 / 1877 words (77.46%)**;
+- next immutable index: **1454**;
+- timing authority remains WHISPER_X / distil-large-v3;
+- cumulative unresolved Pass-2 ambiguity spans: **12**;
+- cumulative confirmed Pass-2 correction spans: **34**.
+
+Important decisions:
+- reconfirm `Surrather.` -> `Surround her!` at 1319;
+- newly record the short unanchored command before index 1339 as ambiguous:
+  supporting sources agree speech exists in the 1.184s gap but disagree between
+  `Get her!` and `Surround her!`;
+- reconfirm `Hey, how's it coming along?`, Chojuro/Hei terminology,
+  `Jujutsu High's`, the Chojuro attack question and `She's fast!`;
+- preserve 1406-1410 as ambiguous rather than forcing subtitle-only leading/
+  trailing words;
+- independently reconfirm the **81.79s** 1420->1421 missing-timing dialogue
+  blocker with fresh transcript/subtitle evidence and actual proxy frames;
+- reconfirm `Genichi.` -> `Jinichi.` at 1424;
+- preserve immutable timing authority and do not fabricate per-word timing in
+  either unanchored gap.
+
+Actual proxy frames from #1176-#1179 were re-consumed for the matching 870-1240s
+scene range. Fresh ForeverDreaming and SubtitleCat evidence was checked. The
+previously captured Dailymotion English-audio transcript evidence was retained
+only as recorded supporting dub evidence because current web search did not
+rediscover that transcript page. Direct model-consumable audio remains
+unavailable and was not claimed.
+
+Resume only from immutable word index **1454** after the next explicit user
+continuation.
