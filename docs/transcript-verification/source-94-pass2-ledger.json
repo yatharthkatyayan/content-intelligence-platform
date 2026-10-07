@@ -2485,7 +2485,19 @@
     "nextWordIndex": 1287,
     "note": "Pass 2 chunk 8 completed after explicit user continuation. The review is durably checkpointed; send and reconcile the required ACTION_REQUIRED timeout-safe phase notification before later work.",
     "notification": {
-      "status": "NOT_SENT_YET"
+      "controlIssue": 1220,
+      "statusControlIssue": 1221,
+      "idempotencyKey": "source94-pass2-phase8-complete-20261007-v1",
+      "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "eventId": 417,
+      "enqueueStatus": "PENDING",
+      "providerStatus": "DELIVERED",
+      "deliveryAttemptCount": 1,
+      "lastDeliveryError": null,
+      "createdAt": "2026-10-07T07:44:52.981492Z",
+      "deliveredAt": "2026-10-07T07:44:55.899579Z",
+      "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
     }
   }
 }
