@@ -1111,3 +1111,43 @@ the user**. Do not spend another source94 creative rerender without new evidence
 
 Detailed checkpoint:
 `docs/short-production-runs/2026-10-07-source94-stage25-phase4.md`.
+
+
+## Source94 Stage26 finalization complete — 2026-10-07
+
+The selected Short **“Maki's massacre needs three verdicts, not one”** is now
+generated and final for this production cycle.
+
+Authoritative final:
+- sourceContentId: **94** / JJK S03E04;
+- media job: **#30**, COMPLETED with retryCount 0 and no error;
+- artifact:
+  `content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4`;
+- duration: **86.959s**;
+- format: **1080x1920**, 24000/1001, audio present;
+- size: **35,698,219 bytes**;
+- final MP4 content SHA-256:
+  `28e30272f806ea3a36f42e6bb089170ce228de0896701ef9d20d956225a65b2d`;
+- platform review fingerprint:
+  `3a2b4f79c4cd492b33fbd0fc5255d6bd40bd5da2ba8dad4626a92094d754761e`;
+- accepted loudness: **-14.51 LUFS integrated**, **-1.72 dBTP**, **5.8 LU LRA**;
+- final dense visual/editorial QA: **PASS**.
+
+Stage 26 exposed and fixed one finalization defect: job #30's temporary R2 phone
+copy was still the pre-mastering 35,695,399-byte revision. The deployed
+ensure-access reconciliation now invalidates an AVAILABLE remote object when its
+stored byte size/SHA-256 no longer matches the authoritative local MP4, suppresses
+the stale signed URL, and requeues the existing guarded R2 object for replacement.
+
+Live finalization:
+- stale detection/requeue: control issue **#1531**;
+- final R2 readback: control issue **#1535**, AVAILABLE at 35,698,219 bytes with
+  content SHA-256
+  `28e30272f806ea3a36f42e6bb089170ce228de0896701ef9d20d956225a65b2d`;
+- matching ensure check: control issue **#1536**, remained AVAILABLE;
+- phone notification: ARTIFACT_READY event **#532**, `🎬 Short ready`;
+- provider readback: control issue **#1537**, **DELIVERED on attempt 1**, no
+  error.
+
+Do not rerender source94 again without new evidence. YouTube publication has not
+been attempted and remains a separate explicit human-approval/write-scope gate.
