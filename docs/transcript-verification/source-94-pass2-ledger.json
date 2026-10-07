@@ -18,9 +18,9 @@
     "runLedger": "docs/short-production-runs/2026-10-07-next-short-001.md",
     "basis": "User explicitly authorized Pass 2 to start after Pass 1 reached 1877/1877 reviewed words."
   },
-  "reviewedThroughWordIndex": 1128,
-  "reviewedWordCount": 1129,
-  "reviewedPercent": 60.15,
+  "reviewedThroughWordIndex": 1286,
+  "reviewedWordCount": 1287,
+  "reviewedPercent": 68.57,
   "reviewedWordIndexes": [
     0,
     1,
@@ -1150,7 +1150,165 @@
     1125,
     1126,
     1127,
-    1128
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133,
+    1134,
+    1135,
+    1136,
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143,
+    1144,
+    1145,
+    1146,
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153,
+    1154,
+    1155,
+    1156,
+    1157,
+    1158,
+    1159,
+    1160,
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167,
+    1168,
+    1169,
+    1170,
+    1171,
+    1172,
+    1173,
+    1174,
+    1175,
+    1176,
+    1177,
+    1178,
+    1179,
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187,
+    1188,
+    1189,
+    1190,
+    1191,
+    1192,
+    1193,
+    1194,
+    1195,
+    1196,
+    1197,
+    1198,
+    1199,
+    1200,
+    1201,
+    1202,
+    1203,
+    1204,
+    1205,
+    1206,
+    1207,
+    1208,
+    1209,
+    1210,
+    1211,
+    1212,
+    1213,
+    1214,
+    1215,
+    1216,
+    1217,
+    1218,
+    1219,
+    1220,
+    1221,
+    1222,
+    1223,
+    1224,
+    1225,
+    1226,
+    1227,
+    1228,
+    1229,
+    1230,
+    1231,
+    1232,
+    1233,
+    1234,
+    1235,
+    1236,
+    1237,
+    1238,
+    1239,
+    1240,
+    1241,
+    1242,
+    1243,
+    1244,
+    1245,
+    1246,
+    1247,
+    1248,
+    1249,
+    1250,
+    1251,
+    1252,
+    1253,
+    1254,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259,
+    1260,
+    1261,
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268,
+    1269,
+    1270,
+    1271,
+    1272,
+    1273,
+    1274,
+    1275,
+    1276,
+    1277,
+    1278,
+    1279,
+    1280,
+    1281,
+    1282,
+    1283,
+    1284,
+    1285,
+    1286
   ],
   "evidence": {
     "directModelAudioAvailable": false,
@@ -1314,6 +1472,54 @@
         "source": "SubtitleCat English subtitles — JJK S03E04 Perfect Preparation",
         "role": "Independent supporting subtitle/context evidence only",
         "note": "Freshly rechecked the twins/jujutsu explanation and grief sequence. It independently corroborates 'This goes beyond just pacts', identical-twin logic, 'Big Sis?', the repeated Mai/Wake up calls and 'The cursed spirits were exorcised?!'."
+      }
+    ],
+    "reusedProxyVisualReviewPhase8": {
+      "controlIssue": 1173,
+      "rangeSeconds": [
+        774,
+        870
+      ],
+      "sampleTimesSeconds": [
+        775.2,
+        780.968,
+        783.95,
+        786.911,
+        792.271,
+        795.461,
+        809.079,
+        813.333,
+        820.695,
+        822.03,
+        826.659,
+        834.229,
+        846.179,
+        858.587,
+        863.592,
+        865.948
+      ],
+      "note": "Selected actual stored JPEG frames from the source94 774-870s analysis-proxy review window were re-consumed during Pass 2 phase 8. They corroborate Ogi's Blazing Courage/final clash, the action-only gap before the Zenin alarm sequence, Jinichi/Nobuaki context, and Kukuru fighters surrounding Maki. Visuals are context evidence only and do not replace lexical authority."
+    },
+    "externalContextPhase8": [
+      {
+        "source": "Dailymotion English-audio transcript — Jujutsu Kaisen S03E04 Perfect Preparation",
+        "role": "Strongest supporting English-dub lexical evidence",
+        "note": "Freshly rechecked the 12:54-14:28 portion. It corroborates 'I worked so hard to forget that fear', Technique Release/Blazing Courage, Ogi's marrow-of-your-bones line, baseline 'Come!' followed by a conflicting cut-off fragment, 'Oh, why is it so noisy?', the Jinichi/Kukuru alarm exchange, the sleep/toilet line, capture order, the captain/Jinichi-smug line, 'don't kill her yet', singular Kukuru unit, the narration through 'serve under the hay', and 'I wonder what I plan to do'."
+      },
+      {
+        "source": "ForeverDreaming transcript — JJK S03E04 Perfect Preparation",
+        "role": "Independent supporting subtitle/context evidence only",
+        "note": "Freshly rechecked the same sequence. It supports Technique Release - Blazing Courage, Ogi's threat, the alternate cut-off 'Come at me, fail—', Jinichi naming, singular Kukuru Unit, 'join the Unit', Hei terminology and the surrounding Maki/Kukuru scene, while differing from English-audio wording in a few places."
+      },
+      {
+        "source": "SubtitleCat English subtitles — JJK S03E04 Perfect Preparation",
+        "role": "Independent supporting subtitle/context evidence only",
+        "note": "Freshly rechecked the same sequence and independently corroborated the Ogi threat, alternate cut-off challenge, Jinichi, singular Kukuru Unit, 'join the Unit', Hei terminology and scene order. Subtitle wording remains supporting evidence only."
+      },
+      {
+        "source": "Zenin Clan / Episode 51 canonical references",
+        "role": "Canonical names and unit terminology only",
+        "note": "Freshly checked Jinichi Zenin, singular Kukuru Unit and Hei terminology. Canonical references were not used as timing or exact dub-dialogue authority."
       }
     ]
   },
@@ -2144,54 +2350,142 @@
       ],
       "confidence": 0.99,
       "reason": "Pass 2 independently reconfirms the large lexical omission between the last anchored farewell words and the next anchored pit dialogue. Dailymotion explicitly timestamps 'Big sister?' followed by repeated 'Mai!'/'Wake up!' calls and then 'The cursed spirits were exorcised? What? My body remembers.' ForeverDreaming and SubtitleCat independently corroborate the same grief sequence and exorcised wording. Actual proxy frames also show the childhood/beach-to-grief transition and Mai's body. Preserve the existing authoritative 1117-1128 timing span; restore lexical content without fabricating per-word timestamps inside the unanchored gap."
+    },
+    {
+      "startWordIndex": 1129,
+      "endWordIndex": 1160,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1129-1160 was explicitly re-reviewed. Dailymotion's English-audio transcript independently corroborates 'I worked so hard to forget that fear', Technique Release/Blazing Courage, 'Very well, then', and 'This time I'll burn you down, right to the marrow of your bones with my own hands.' ForeverDreaming/SubtitleCat support the same scene and attack terminology. No lexical or timing change is justified."
+    },
+    {
+      "startWordIndex": 1161,
+      "endWordIndex": 1161,
+      "status": "PASS2_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "Come!",
+        "You",
+        "bi..."
+      ],
+      "alternateCandidateWords": [
+        "Come",
+        "at",
+        "me,",
+        "fail—"
+      ],
+      "baselineWords": [
+        "Come!"
+      ],
+      "reason": "Pass 2 independently preserves this cut-off challenge as unresolved. Immutable WhisperX contains only 'Come!'; Dailymotion's English-audio transcript has 'Come!' followed by a different cut-off fragment, while ForeverDreaming/SubtitleCat render 'Come at me, fail—'. Proxy frames confirm the Ogi/Maki clash but cannot settle the exact spoken continuation. Preserve the immutable timing anchor and do not invent words or timestamps."
+    },
+    {
+      "startWordIndex": 1162,
+      "endWordIndex": 1166,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1162-1166 was explicitly re-reviewed. WhisperX 'Why is it so noisy?' and the subtitle contraction 'Why's it so noisy?' agree lexically; Dailymotion adds a possible leading interjection 'Oh,' that is not independently corroborated. Pass 2 therefore keeps the anchored baseline rather than inventing an unanchored interjection."
+    },
+    {
+      "startWordIndex": 1167,
+      "endWordIndex": 1167,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Genichi!"
+      ],
+      "verifiedWords": [
+        "Jinichi!"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms Jinichi Zenin. ForeverDreaming/SubtitleCat and canonical character references use Jinichi; Dailymotion's automated English-audio transcript approximates the name as 'Junichi'. Preserve immutable timing/index 1167 and correct spelling only."
+    },
+    {
+      "startWordIndex": 1168,
+      "endWordIndex": 1237,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1168-1237 was explicitly re-reviewed. The English-audio transcript strongly corroborates Maki losing her mind/killing Ogi, the Kukuru unit response, Ogi being caught off guard in sleep/on the toilet, capture-before-arrival order, the Jinichi-smug line, and 'Oh, don't kill her yet. I'll finish her myself.' Independent subtitle/context evidence supports the same scene."
+    },
+    {
+      "startWordIndex": 1238,
+      "endWordIndex": 1240,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "The",
+        "kukuru",
+        "units."
+      ],
+      "verifiedWords": [
+        "The",
+        "Kukuru",
+        "Unit."
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms singular canonical 'Kukuru Unit'. Dailymotion uses singular 'Kukuru unit', ForeverDreaming/SubtitleCat use 'Kukuru Unit', and canonical references identify that exact unit. Preserve the immutable timing span and correct capitalization/pluralization only."
+    },
+    {
+      "startWordIndex": 1241,
+      "endWordIndex": 1256,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1241-1256 was explicitly re-reviewed. This second pass does NOT carry forward Pass 1's proposed insertion of 'the Unit'. WhisperX and the strongest supporting English-audio transcript both render the dub as 'are obligated to join' followed by 'and the martial arts...', while ForeverDreaming/SubtitleCat include 'join the Unit'. Because subtitle wording cannot override the two audio-derived transcripts without direct model-consumable audio, Pass 2 keeps the immutable baseline and rejects the unsupported lexical insertion."
+    },
+    {
+      "startWordIndex": 1257,
+      "endWordIndex": 1272,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1257-1272 was explicitly re-reviewed. The day-and-night martial-arts training narration and 'serve under the' lead-in are corroborated by the English-audio transcript plus independent subtitle/context evidence."
+    },
+    {
+      "startWordIndex": 1273,
+      "endWordIndex": 1273,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "hay."
+      ],
+      "verifiedWords": [
+        "Hei."
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms the canonical Zenin unit name 'Hei'. Dailymotion's English-audio ASR gives the homophone 'hay', while ForeverDreaming/SubtitleCat and canonical references explicitly use Hei. Preserve immutable timing/index 1273 and correct the proper noun spelling only."
+    },
+    {
+      "startWordIndex": 1274,
+      "endWordIndex": 1286,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1274-1286 was explicitly re-reviewed. WhisperX and the strongest supporting English-audio transcript agree on 'What are you going to do? I wonder what I plan to do.' ForeverDreaming/SubtitleCat use a tense variant ('wanted to do'), so Pass 2 retains the audio-derived baseline."
     }
   ],
   "qualityChecks": {
     "contiguousCoverage": true,
     "expectedStartWordIndex": 0,
-    "expectedEndWordIndex": 1128,
-    "reviewedIndexCount": 1129,
+    "expectedEndWordIndex": 1286,
+    "reviewedIndexCount": 1287,
     "gapCount": 0,
     "overlapCount": 0,
     "explicitWordByWordReview": true,
     "guessedAmbiguityCount": 0,
-    "unresolvedPass2AmbiguityCount": 8,
-    "confirmedPass2CorrectionCount": 22
+    "unresolvedPass2AmbiguityCount": 9,
+    "confirmedPass2CorrectionCount": 25
   },
   "invariants": [
-    "Every baseline index 0-1128 was explicitly considered during Pass 2; compact decision ranges are storage compression only.",
+    "Every baseline index 0-1286 was explicitly considered during Pass 2; compact decision ranges are storage compression only.",
     "WhisperX word indexes/order/timestamps remain immutable timing authority.",
     "Pass-1 decisions were treated as hypotheses to re-check, not copied as automatic Pass-2 acceptance.",
     "Supporting subtitles/transcripts remain lexical/context evidence only and do not replace English-dub timing authority.",
-    "Indexes 0, 320, 490-491, 589, 663-665, 870-879, 894-897 and 1079-1082 remain unresolved rather than guessed.",
+    "Indexes 0, 320, 490-491, 589, 663-665, 870-879, 894-897, 1079-1082 and 1161 remain unresolved rather than guessed.",
+    "Pass 2 explicitly rejects Pass 1's proposed insertion of 'the Unit' at 1241-1256 because both WhisperX and the supporting English-audio transcript omit those words; subtitle wording alone is insufficient to add them.",
     "Confirmed omitted lexical content is restored only over existing authoritative timing spans; no new per-word timestamps are fabricated.",
     "Final READY submission remains forbidden until Pass 2 covers all 1877 indexes and all unresolved ambiguities/timing-gap blockers are reconciled."
   ],
   "checkpoint": {
     "completedAt": "2026-10-07",
-    "phase": "PASS_2_CHUNK_7",
-    "reviewedRange": "965-1128",
-    "cumulativeReviewedRange": "0-1128",
+    "phase": "PASS_2_CHUNK_8",
+    "reviewedRange": "1129-1286",
+    "cumulativeReviewedRange": "0-1286",
     "reviewedTimeRangeSeconds": [
-      649.014,
-      773.202
+      774.444,
+      869.68
     ],
-    "nextWordIndex": 1129,
-    "note": "Pass 2 chunk 7 completed after explicit user continuation. The review is durably checkpointed; send and reconcile the required ACTION_REQUIRED timeout-safe phase notification before later work.",
+    "nextWordIndex": 1287,
+    "note": "Pass 2 chunk 8 completed after explicit user continuation. The review is durably checkpointed; send and reconcile the required ACTION_REQUIRED timeout-safe phase notification before later work.",
     "notification": {
-      "controlIssue": 1216,
-      "statusControlIssue": 1217,
-      "idempotencyKey": "source94-pass2-phase7-complete-20261007-v1",
-      "kind": "ACTION_REQUIRED",
-      "httpStatus": 202,
-      "eventId": 414,
-      "enqueueStatus": "PENDING",
-      "providerStatus": "DELIVERED",
-      "deliveryAttemptCount": 1,
-      "lastDeliveryError": null,
-      "createdAt": "2026-10-07T07:27:32.817354Z",
-      "deliveredAt": "2026-10-07T07:27:34.189414Z",
-      "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
+      "status": "NOT_SENT_YET"
     }
   }
 }
