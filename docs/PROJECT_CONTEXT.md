@@ -3521,3 +3521,13 @@ audio remains unavailable and was not claimed.
 
 Resume only from immutable word index **1129** after the next explicit user
 continuation.
+
+
+Source94 Pass 2 phase 7 notification is terminally delivered:
+- control issue **#1216**;
+- Spring event **#414**;
+- terminal status check **#1217**;
+- delivery status **DELIVERED** on attempt 1;
+- next immutable Pass-2 word index remains **1129**.
+
+Resume only from index 1129 on the next continuation.
