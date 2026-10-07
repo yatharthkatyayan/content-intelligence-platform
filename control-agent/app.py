@@ -156,6 +156,7 @@ MUTATING_ACTIONS = {
     "media.notification-test",
     "notification.send",
     "media.rendered-access-ensure",
+    "media.generated-video-access-ensure",
     "episode.analysis-proxy-remote-ensure",
     "episode.analysis-proxy-remote-delete",
     "youtube.analytics.sync",
