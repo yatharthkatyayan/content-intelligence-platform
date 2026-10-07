@@ -2533,6 +2533,43 @@ class ContentControlAgentTest(unittest.TestCase):
             state,
         )
 
+    def test_visual_finish_benchmark_maps_to_media_worker(self):
+        payload = {
+            "inputName": "content-94.mp4",
+            "ranges": [
+                {
+                    "label": "hook",
+                    "startTimeSeconds": 1.0,
+                    "endTimeSeconds": 3.0,
+                }
+            ],
+            "candidates": ["lanczos", "cas018"],
+        }
+
+        call = app.command_to_call(
+            "media.visual-finish-benchmark",
+            {"payload": payload},
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/visual-finish-benchmark"
+            )
+        )
+        self.assertEqual(payload, call.body)
+        self.assertIn(
+            "media.visual-finish-benchmark",
+            app.MUTATING_ACTIONS,
+        )
+
+    def test_visual_finish_benchmark_requires_payload_object(self):
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "media.visual-finish-benchmark",
+                {"payload": []},
+            )
+
     @patch("app.repo_file_json")
     def test_render_repo_file_fetches_payload(
         self,
