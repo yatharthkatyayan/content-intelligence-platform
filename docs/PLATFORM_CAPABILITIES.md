@@ -553,6 +553,20 @@ Available control actions:
   - daily thumbnail impressions and thumbnail CTR from the YouTube Reporting
     API; optional `days`, default 30.
 
+Freshness interpretation rule:
+
+- use the newest `youtube_video_realtime_snapshots` / Data API
+  `videos.list(statistics)` values as the current source for views, likes and
+  comments on recent uploads;
+- deep YouTube Analytics rows/snapshots can lag Studio/current totals by roughly
+  48-72 hours, especially for the newest Short;
+- engaged views, watch time, AVD, average percentage viewed, shares, subscriber
+  gains/losses, traffic sources and retention remain deep-Analytics metrics, so
+  label them as processed/lagging when their latest populated daily row is behind
+  the current realtime snapshot;
+- current-performance reviews must not treat the lagging deep summary as the
+  current view/like/comment total when a newer realtime snapshot exists.
+
 Analytics persistence currently includes:
 - channel video catalog;
 - daily engaged views/views/watch time/average duration/average percentage;
