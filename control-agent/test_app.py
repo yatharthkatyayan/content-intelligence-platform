@@ -657,6 +657,8 @@ class ContentControlAgentTest(unittest.TestCase):
             "episode.status",
             "control-agent.update",
             "control-agent.update-status",
+            "notification.status",
+            "notification.event",
         ):
             self.assertIn(
                 action,
@@ -719,6 +721,57 @@ class ContentControlAgentTest(unittest.TestCase):
         self.assertEqual(
             "Review Short idea #12",
             call.body["message"],
+        )
+
+    def test_notification_status_maps_to_outbox_health(self):
+        call = app.command_to_call(
+            "notification.status",
+            {},
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/notifications/status"
+            )
+        )
+        self.assertIsNone(call.body)
+
+    def test_notification_event_maps_to_delivery_status(self):
+        call = app.command_to_call(
+            "notification.event",
+            {
+                "eventId": 397,
+            },
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/notifications/events/397"
+            )
+        )
+        self.assertIsNone(call.body)
+
+    @patch("app.endpoint_request")
+    def test_priority_http_action_uses_short_timeout(
+        self,
+        endpoint_request,
+    ):
+        endpoint_request.return_value = {
+            "httpStatus": 200,
+            "body": {},
+        }
+
+        app.execute_action(
+            "notification.status",
+            {},
+        )
+
+        self.assertEqual(1, endpoint_request.call_count)
+        self.assertEqual(
+            app.PRIORITY_REQUEST_TIMEOUT_SECONDS,
+            endpoint_request.call_args.kwargs["timeout_seconds"],
         )
 
     def test_media_job_maps_to_admin_api(self):
