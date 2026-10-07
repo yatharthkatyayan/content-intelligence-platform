@@ -3822,6 +3822,21 @@
       1519.603
     ],
     "nextWordIndex": 1784,
-    "note": "Pass 2 chunk 11 completed after explicit user continuation. The fight mechanics, Naobito reference, 24-motions wording and omitted mother/Naoya ending sequence were independently rechecked with fresh English-audio plus independent transcript/context evidence and re-consumed proxy frames. No timing/index identity was changed. Checkpoint the run ledger and send/reconcile the required ACTION_REQUIRED phase notification before later work."
+    "note": "Pass 2 chunk 11 completed after explicit user continuation. The fight mechanics, Naobito reference, 24-motions wording and omitted mother/Naoya ending sequence were independently rechecked with fresh English-audio plus independent transcript/context evidence and re-consumed proxy frames. No timing/index identity was changed. Checkpoint the run ledger and send/reconcile the required ACTION_REQUIRED phase notification before later work.",
+    "notification": {
+      "controlIssue": 1232,
+      "statusControlIssue": 1233,
+      "idempotencyKey": "source94-pass2-phase11-complete-20261007-v1",
+      "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "eventId": 425,
+      "enqueueStatus": "PENDING",
+      "providerStatus": "DELIVERED",
+      "deliveryAttemptCount": 1,
+      "lastDeliveryError": null,
+      "createdAt": "2026-10-07T08:36:44.527456Z",
+      "deliveredAt": "2026-10-07T08:36:45.629688Z",
+      "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
+    }
   }
 }
