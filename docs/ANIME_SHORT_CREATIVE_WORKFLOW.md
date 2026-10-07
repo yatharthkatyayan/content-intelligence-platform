@@ -788,3 +788,27 @@ Workflow rule:
 - prefer a measured/two-pass or otherwise deterministic peak-aware mastering
   method over repeated blind single-pass parameter changes;
 - prove the mastering method before spending another full creative render.
+
+
+## Control-result sizing rule for rendered frame QA — 2026-10-07
+
+The media worker may support up to 60 rendered-frame samples in one request,
+but the GitHub control transport can become the limiting layer first.
+
+Source94 final QA requested 24 `review.frames` samples over the whole Short.
+The media worker produced the result, but serializing the JPEG bytes required
+19 GitHub result-comment chunks and GitHub returned a transient HTTP 500 while
+the control agent was posting later chunks.
+
+Current operational rule:
+- prefer several chronological `review.frames` windows with roughly **4–8
+  samples each** for routine full-Short QA;
+- use a focused 1–3-sample request for exact critical frames such as a verdict
+  title or caption defect;
+- a GitHub comment-posting failure after `review.frames` does **not** by
+  itself prove media extraction/render failure;
+- retry with smaller windows rather than weakening visual QA or re-rendering
+  the Short.
+
+This is a control-result transport constraint, not a media-worker frame-sampling
+quality limitation.
