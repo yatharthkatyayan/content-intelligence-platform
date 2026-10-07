@@ -604,6 +604,7 @@ Invoke-Checked "docker" @(
     $mediaCandidate,
     "-m", "unittest",
     "app.test_review_artifacts",
+    "app.test_visual_finishing",
     "app.test_task_notifications",
     "app.test_whisperx_transcriber",
     "app.test_groq_transcriber",
