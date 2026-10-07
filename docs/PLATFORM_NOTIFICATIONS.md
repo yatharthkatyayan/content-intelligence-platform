@@ -898,3 +898,50 @@ The current ChatGPT/control action returns outbox acceptance, not Telegram's
 final provider-delivery receipt. Do not describe eventId 397 as provider-delivered
 unless a later observable delivery-status surface or user confirmation proves
 that final hop. The sender/outbox remains responsible for delivery retries.
+
+## Telegram pending-queue recovery and diagnostics — 2026-10-07
+
+A live notification incident exposed two gaps in the previous isolation design.
+
+Observed runtime evidence:
+- control issue #1187 entered `notification.send` and never reached a result;
+- later priority notifications accumulated without even entering processing;
+- a non-priority Spring API probe also entered processing and then stalled;
+- older runtime notification tests had only proved Spring outbox acceptance
+  (`HTTP 202 / PENDING`), not final Telegram delivery.
+
+Root cause / resilience changes:
+- priority control-plane HTTP calls now use
+  `CONTENT_CONTROL_PRIORITY_REQUEST_TIMEOUT_SECONDS` (default 10 seconds)
+  instead of inheriting the general 1800-second media/control timeout;
+- asynchronous control-agent lifecycle notification callbacks use that same
+  bounded timeout, so unavailable Spring cannot pin notification threads for
+  30 minutes;
+- `notification.status` exposes safe outbox diagnostics: notification
+  enablement/provider, whether Telegram bot/chat configuration is present,
+  PENDING/RETRY/FAILED/DELIVERED counts, the oldest undelivered event and the
+  latest delivery problem/error;
+- `notification.event` exposes the provider-delivery state for one known
+  outbox event ID without exposing bot credentials;
+- Telegram delivery defaults to one worker for this single owner chat.
+  With the existing 2000 ms polling interval this drains normally at no more
+  than about one message every two seconds instead of creating multi-worker
+  bursts that can collide with Telegram private-chat rate limits.
+
+Operational rule:
+- an `HTTP 202 / PENDING` response means only that Spring persisted the
+  notification;
+- use `notification.event` or `notification.status` to determine whether
+  Telegram ultimately delivered, retried or failed it;
+- do not expose the Telegram token or chat ID in diagnostics;
+- stale phase/checkpoint notification control issues should be closed rather
+  than delivered late after a recovery, when a newer checkpoint supersedes
+  them.
+
+Recovery boundary for this incident:
+- the existing runtime had already wedged before these changes were deployed;
+- restart only the Spring API and control agent when needed to clear the old
+  blocked HTTP calls; keep PostgreSQL/outbox state and the media worker intact;
+- after the control lane is responsive, deploy this branch through the normal
+  updater and verify the backlog with `notification.status`, then send one
+  real smoke notification and confirm its event reaches `DELIVERED`.
