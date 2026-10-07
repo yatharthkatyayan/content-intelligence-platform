@@ -25,6 +25,9 @@ from app.main import (  # noqa: E402
     CreativeVisual,
     NarrationBeat,
     VideoShotEdit,
+    VisualFinishBenchmarkRequest,
+    VisualFinishBenchmarkRange,
+    VISUAL_FINISH_BENCHMARK_FILTERS,
     _creative_video_encode_args,
     _shot_edit_crop_x_expression,
     _vertical_video_filter,
@@ -33,12 +36,79 @@ from app.main import (  # noqa: E402
     normalize_source_intervals,
     resolve_video_framing,
     validate_creative_scene,
+    validate_visual_finish_benchmark_request,
+    visual_finish_benchmark_label,
     aligned_source_dialogue_cues_for_scene,
     SourceDialogueWord,
 )
 
 
 class CreativeRendererTest(unittest.TestCase):
+
+    def test_visual_finish_benchmark_candidates_are_conservative_and_4k(self):
+        self.assertIn(
+            "scale=2160:3840:flags=lanczos",
+            VISUAL_FINISH_BENCHMARK_FILTERS["lanczos"],
+        )
+        self.assertIn(
+            "cas=strength=0.18",
+            VISUAL_FINISH_BENCHMARK_FILTERS["cas018"],
+        )
+        self.assertIn(
+            "cas=strength=0.28",
+            VISUAL_FINISH_BENCHMARK_FILTERS["cas028"],
+        )
+        self.assertIn(
+            "deband=1thr=0.012",
+            VISUAL_FINISH_BENCHMARK_FILTERS["deband_cas018"],
+        )
+
+    def test_visual_finish_benchmark_rejects_unknown_candidate(self):
+        request = VisualFinishBenchmarkRequest(
+            inputName="short.mp4",
+            ranges=[
+                VisualFinishBenchmarkRange(
+                    label="hook",
+                    startTimeSeconds=1.0,
+                    endTimeSeconds=3.0,
+                )
+            ],
+            candidates=["unknown"],
+        )
+
+        with self.assertRaises(HTTPException):
+            validate_visual_finish_benchmark_request(
+                request,
+                90.0,
+            )
+
+    def test_visual_finish_benchmark_rejects_large_combined_range_budget(self):
+        request = VisualFinishBenchmarkRequest(
+            inputName="short.mp4",
+            ranges=[
+                VisualFinishBenchmarkRange(
+                    label=f"part-{index}",
+                    startTimeSeconds=index * 10.0,
+                    endTimeSeconds=index * 10.0 + 10.0,
+                )
+                for index in range(7)
+            ],
+            candidates=["lanczos"],
+        )
+
+        with self.assertRaises(HTTPException):
+            validate_visual_finish_benchmark_request(
+                request,
+                90.0,
+            )
+
+    def test_visual_finish_benchmark_label_is_path_safe(self):
+        self.assertEqual(
+            "proof-block-01",
+            visual_finish_benchmark_label(
+                " proof block / 01 "
+            ),
+        )
 
     def test_whisperx_words_build_stable_phrase_captions(self):
         words = [
