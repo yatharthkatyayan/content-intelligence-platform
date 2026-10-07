@@ -6769,7 +6769,16 @@ def visual_finish_master(
             task_started_at,
             exception,
         )
-        raise
+        if isinstance(exception, HTTPException):
+            raise
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "message": "Visual finish master finalization failed",
+                "errorType": type(exception).__name__,
+                "error": str(exception),
+            },
+        ) from exception
 
 
 # ============================================================
