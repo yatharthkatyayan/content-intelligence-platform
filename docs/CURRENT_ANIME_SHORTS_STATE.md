@@ -1331,3 +1331,56 @@ Next finishing phase: one full-length derived source94 2160x3840 CAS 0.18
 comparison master, preserving the accepted audio/timing and leaving job #30
 untouched. Production-wide 4K integration and editorial crop/jitter polish are
 still subsequent work.
+
+
+## Source94 finishing Phase 4 — full-length 4K comparison PASS — 2026-10-08
+
+The full 86.959-second source94 4K comparison pass is complete and technically
+accepted.
+
+Input remains immutable job #30:
+- `content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4`;
+- SHA-256:
+  `28e30272f806ea3a36f42e6bb089170ce228de0896701ef9d20d956225a65b2d`.
+
+Isolated Phase 4 master:
+- `finish-masters/content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b-4k-cas018-phase4.mp4`;
+- actual SHA-256:
+  `acf2058100d1bfb95ea3541f349992b32aa24ed2b4e7782a9bcdac8e0f1f29ef`;
+- review fingerprint:
+  `0845817ef7630c2e31917bc9add01f6e912ae51c2485a6687ac2b6282c4257b7`;
+- 2160x3840;
+- 24000/1001;
+- 86.959s;
+- audio present;
+- 197,026,883 bytes (~187.90 MiB).
+
+Audio remains exactly at the accepted master:
+- -14.51 LUFS;
+- -1.72 dBTP;
+- 5.8 LU LRA;
+- -25.12 LUFS threshold.
+
+The first full encode took approximately 4m36s end-to-end through the control
+path before a post-encode finalization error. Recovery was hardened so completed
+valid masters are validated/reused rather than encoded again. Final issue #1599
+returned HTTP 200 in 1.247s with `reusedExisting=true`.
+
+Final deployed SHA:
+`05cf6d476535a8dafd4f909b267934dd6f6e8954`.
+
+Technical Phase 4 status: **PASS**.
+
+This artifact remains a non-authoritative local comparison master:
+- job #30 is unchanged;
+- it has not replaced the normal rendered-video identity;
+- it has not been promoted to R2/publication;
+- YouTube publication remains untouched.
+
+The current 8.0 viewer score is unchanged. The 4K/CAS pass does not fix the
+known editorial issues: static proof stretch, subject scale, crop/reframe
+stability, fragmented creator-caption phrasing or late static pacing.
+
+Next active finishing work is production integration of a versioned final-quality
+profile plus the separate editorial-polish layer. See
+`docs/FINAL_VISUAL_FINISHING_PIPELINE.md`.
