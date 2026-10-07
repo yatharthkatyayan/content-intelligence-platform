@@ -6,7 +6,7 @@
   "storyStartSeconds": 328.681,
   "storyEndSeconds": 1496.326,
   "editorialSummary": "A non-linear receipt-first moral trial: cold-open on Ogi's direct attack, flash back to the murder conspiracy, distinguish active armed combat from later aftermath, use Naoya's 24-frame reversal as the kinetic payoff, then ask where self-defense becomes retaliation or revenge.",
-  "revisionReason": "Stage 25 material-quality revision after rendered QA: preserve the receipt-first three-verdict thesis while tightening the static post-hook proof, restoring explicit Verdict one numbering, shortening the aftermath narration, and rerendering against the corrected caption/loudness renderer. Ogi's murder-plan receipt now keeps only the decisive named-kill clause and the authorship receipt keeps the complete answer, reducing static council time without weakening the claim.",
+  "revisionReason": "Stage 25 material-quality revision after rendered QA: preserve the receipt-first three-verdict thesis while tightening the static post-hook proof, restoring explicit Verdict one numbering, shortening the aftermath narration, and rerendering against the corrected caption/loudness renderer. Ogi's murder-plan receipt now keeps only the decisive named-kill clause and the authorship receipt keeps the complete answer, reducing static council time without weakening the claim. The compact murder-plan receipt intentionally begins on the word “Then” inside the longer council utterance; intentionalPartialStart=true documents that editorial choice so Java still rejects accidental mid-utterance cuts elsewhere.",
   "scenes": [
     {
       "order": 0,
@@ -219,8 +219,8 @@
       "narrationText": null,
       "captionStyle": "NORMAL",
       "framing": "PORTRAIT_CENTER",
-      "storyPurpose": "Compact flashback receipt: prove the named plan to kill Megumi, Maki and Mai without lingering on the static council setup.",
-      "intentionalPartialStart": false,
+      "storyPurpose": "Intentional compressed flashback receipt: start on “Then” mid-utterance to preserve the decisive named-kill clause while removing low-retention static setup.",
+      "intentionalPartialStart": true,
       "intentionalPartialEnd": false,
       "sourceDialogueWords": [
         {
