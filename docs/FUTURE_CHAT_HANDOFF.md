@@ -16,15 +16,25 @@ The repository is the durable cross-chat source of truth.
 
 ## Mandatory rule for every chat
 
-At the start of substantial Content Platform work, read the relevant durable
-context before asking the user to repeat information or re-running discovery:
+At the start of substantial Content Platform work, read the lightweight
+mandatory core:
 
-- `docs/PROJECT_CONTEXT.md`;
-- `docs/PLATFORM_CAPABILITIES.md`;
-- `docs/PLATFORM_NOTIFICATIONS.md` whenever the chat may send Telegram notifications;
-- `docs/SHORT_IDEA_BACKLOG.md` for creative work;
-- `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` for anime production;
-- this file.
+- `AGENTS.md`
+- `docs/AGENT_BOOTSTRAP.md`
+
+Then use the bootstrap's task-routing table. Do **not** load this entire
+historical handoff file, `PROJECT_CONTEXT.md`, the full capability index, all
+creative docs and all future-scope material merely because a chat is new.
+
+This file remains a durable deep-reference/history source. Read the relevant
+section(s) when historical handoff detail is needed, or read more broadly when
+the agent judges that the current task genuinely benefits from it.
+
+Task-specific mandatory reads still apply. For example,
+`docs/PLATFORM_NOTIFICATIONS.md` is required before a chat-authored Telegram
+send, the transcript-verification workflow plus exact source ledger are required
+for caption validation, and the active Short run ledger/SOP are required for a
+continuation of an active production run.
 
 After every meaningful project user/assistant exchange, perform a durability
 check before sending the assistant's final response.
