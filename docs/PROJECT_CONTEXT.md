@@ -3375,3 +3375,27 @@ New durable ledger: `docs/transcript-verification/source-94-pass2-ledger.json`.
 Pass 2 is deliberately independent of Pass 1: earlier corrections are revalidated rather than automatically accepted. Actual persisted proxy frames for 102-170s were re-consumed in this Pass-2 chat. Direct model-consumable audio remains unavailable and was not claimed.
 
 Do not advance source94 beyond Stage 11 until Pass 2 covers all 1877 indexes and the remaining ambiguity/timing-gap issues are reconciled sufficiently for the final verification contract.
+
+
+### Source94 next-Short caption verification — Pass 2 phase 2 (2026-10-07)
+
+The active next-Short run remains in SOP Stage 11 for JJK S03E04 / sourceContentId 94.
+
+Pass 2 phase 2 is durably complete:
+- immutable indexes reviewed this phase: **141-300**;
+- cumulative Pass-2 coverage: **0-300 / 1877 words (16.04%)**;
+- next immutable index: **301**;
+- timing authority remains WHISPER_X / distil-large-v3;
+- cumulative unresolved Pass-2 ambiguities: **1**;
+- cumulative confirmed Pass-2 correction spans: **5**.
+
+Second-pass results independently reconfirm:
+- `Zenning` -> `Zenin`;
+- omitted `in` in `it was in Naobito's will`;
+- `Sotaru` -> `Satoru`;
+- cleanup of the malformed `Does it even No matter ... Zenian Zenin ...` sentence to `Does it even matter what the members of the Zenin clan think about it?`;
+- all remaining indexes 141-284 are unchanged after explicit second review.
+
+Actual persisted proxy frames from 169-219s were re-consumed in the current Pass-2 chat. Direct model-consumable audio remains unavailable and was not claimed.
+
+Durable Pass-2 ledger: `docs/transcript-verification/source-94-pass2-ledger.json`. Do not advance beyond Stage 11 until Pass 2 covers the full 1877-word baseline and all remaining ambiguity/timing-gap issues are reconciled.
