@@ -1330,3 +1330,94 @@ Phase 5 should:
 9. only after a production-path source94 render passes viewer QA should final
    artifact/R2/publication identity switch to the new finished master.
 
+
+
+## Further-than-4K versus GOT-like perceived finish — 2026-10-08
+
+User goal clarification: the target is not merely a higher nominal resolution.
+The desired result is for the generated Short to have the same **perceived
+crispness/polish** as the Game of Thrones reference.
+
+Current evidence already proves those are different problems:
+- the GOT reference download is only 720x1280 yet appears materially crisper
+  than the current Maki output;
+- source94 Phase 4 is already 2160x3840 and still does not fully reach that
+  perceived finish;
+- therefore another blind 2x enlargement to 4320x7680/8K is not expected to
+  close the gap by itself.
+
+### Decision
+
+Do **not** make 8K delivery the next default target.
+
+Technically, the renderer can be extended to create an 8K-class vertical raster,
+but doing that from the already-compressed 1080 or derived 4K master would
+mostly:
+- multiply file size and encode cost;
+- enlarge existing softness/compression artifacts;
+- sharpen already-burned 1080 captions rather than create new source detail;
+- offer little additional phone-viewing benefit.
+
+The preferred path toward the GOT-like finish is:
+
+1. **Return to original source assets.**
+   Re-render the locked CreativePlan from the original episode clips rather than
+   enlarging the finished 1080 MP4.
+2. **Perform source-aware enhancement before composition/caption burn.**
+   Benchmark anime-oriented restoration/upscaling on source footage itself
+   (e.g. Anime4K/Real-ESRGAN AnimeVideo-v3 or another validated equivalent)
+   rather than after captions/background/compositing are baked together.
+3. **Compose directly at 2160x3840.**
+   Source crop/reframe, blur background, overlays and effects should be produced
+   at the final canvas resolution.
+4. **Render captions natively at 2160x3840.**
+   Do not upscale burned 1080 glyphs.
+5. **Improve subject occupancy/editorial framing.**
+   The GOT/JJK references often make the important face/body/action occupy more
+   useful screen area. This perceived-detail gain is as important as the scaler.
+6. **Use conservative local-detail finishing.**
+   CAS/sharpness, deblock/deband and local contrast should be source/shot-aware;
+   avoid global saturation/contrast changes that damage anime line art or SDR
+   color.
+7. **Use a higher-quality final encode rather than bitrate alone.**
+   Benchmark slower encode settings and delivery bitrate/codec so recovered
+   detail survives YouTube recompression.
+8. **Keep native anime cadence.**
+   Do not copy the GOT download's 60 fps; low visible jitter must come from
+   stable crop tracking and editorial motion, not synthetic interpolation.
+
+### Optional >4K use
+
+8K can still be useful as a **bounded supersampling experiment**, especially for
+vector/text/effect layers:
+- render selected ranges or graphics at 4320x7680;
+- downsample once to the 2160x3840 delivery master;
+- compare against native 4K for edge cleanliness.
+
+This is not intended as an 8K upload target and should be accepted only if the
+downsampled 4K result is visibly better.
+
+### Next quality experiment
+
+For source94, the most informative comparison is now:
+
+A. current Phase 4 post-upscaled 4K master;
+B. direct-from-original-source 2160x3840 render with native 4K captions and
+   CAS 0.18;
+C. the same direct 4K render with one anime-aware source-restoration candidate
+   on representative source clips;
+D. optionally, one short 8K-supersampled -> 4K-downsampled range if B/C still
+   show aliasing/softness.
+
+Judge the candidates against the GOT/JJK references on:
+- face/line acutance;
+- subject occupancy;
+- caption edge quality;
+- temporal stability;
+- halo/ringing/shimmer;
+- gradients/banding;
+- source-detail preservation;
+- file size and render cost.
+
+The success criterion is **GOT-like perceived polish at 4K delivery**, not the
+largest output dimensions.
