@@ -3565,3 +3565,13 @@ claimed.
 
 Resume only from immutable word index **1287** after the next explicit user
 continuation.
+
+
+Source94 Pass 2 phase 8 notification is terminally delivered:
+- control issue **#1220**;
+- Spring event **#417**;
+- terminal status check **#1221**;
+- delivery status **DELIVERED** on attempt 1;
+- next immutable Pass-2 word index remains **1287**.
+
+Resume only from index 1287 on the next continuation.
