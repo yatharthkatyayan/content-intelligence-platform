@@ -1227,8 +1227,19 @@
     "nextWordIndex": 627,
     "note": "Pass 2 chunk 4 completed after explicit user continuation. The phase review is durably checkpointed; the required ACTION_REQUIRED notification must be sent and reconciled before any later chunk.",
     "notification": {
-      "status": "NOT_SENT_YET",
-      "note": "Phase checkpoint written before notification dispatch per the caption-validation SOP."
+      "controlIssue": 1210,
+      "statusControlIssue": 1211,
+      "idempotencyKey": "source94-pass2-phase4-complete-20261007-v1",
+      "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "eventId": 410,
+      "enqueueStatus": "PENDING",
+      "providerStatus": "DELIVERED",
+      "deliveryAttemptCount": 1,
+      "lastDeliveryError": null,
+      "createdAt": "2026-10-07T07:09:23.688789Z",
+      "deliveredAt": "2026-10-07T07:09:26.224332Z",
+      "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
     }
   }
 }
