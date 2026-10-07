@@ -1,0 +1,498 @@
+# Final Visual Finishing Pipeline
+
+Updated: 2026-10-07
+
+Status: **IN_PROGRESS — design activated; implementation not started**
+
+## Goal
+
+Every finished generated Short should eventually pass through one deterministic
+final visual-finishing stage before the artifact is called production-final.
+
+The finishing stage should move the current output from a technically clean
+1080x1920 render toward the visibly polished/crisp look of the high-quality
+reference Short previously supplied by the user.
+
+The intended qualities include:
+- 4K-class vertical delivery where it creates a real viewer benefit;
+- cleaner perceived detail and anime line work;
+- conservative sharpness/detail recovery;
+- cleaner gradients/banding when needed;
+- consistent SDR color handling;
+- high-quality final encoding;
+- native-resolution captions at the final delivery resolution where practical;
+- no accidental subject crop/framing regressions;
+- no temporal flicker, halos or hallucinated detail from enhancement;
+- no unnecessary frame interpolation or fake 60-fps conversion.
+
+This is a **quality-first** feature. Render speed matters, but it is subordinate
+to final visual quality.
+
+## Important distinction: 4K dimensions vs 4K quality
+
+The current generated Shorts are 1080x1920. A vertical 2x delivery master is
+2160x3840.
+
+Simply resizing a 1080x1920 H.264 file to 2160x3840 produces 4K-class pixel
+dimensions but does **not** restore detail that was never present.
+
+The pipeline therefore separates:
+
+1. **delivery resolution** — the final 2160x3840 canvas;
+2. **restoration/enhancement** — line/detail recovery, controlled sharpening,
+   optional banding cleanup and high-quality resampling;
+3. **final encoding** — preserving that improvement without reintroducing
+   compression damage.
+
+The first benchmark must always include a plain high-quality 2x scaler as a
+control so an AI/anime-aware enhancer is adopted only when it visibly improves
+the real output.
+
+## Current production baseline
+
+Current creative rendering on the active branch:
+- output canvas: **1080x1920**;
+- normal anime frame rate: **24000/1001**;
+- video: H.264 libx264;
+- preset: veryfast;
+- CRF: 18;
+- yuv420p / BT.709 / TV range;
+- audio: AAC 192 kb/s;
+- final measured EBU R128 mastering around -14 LUFS / -1.5 dBTP;
+- scene video is encoded at 1080x1920;
+- captions are currently burned into scene video at 1080x1920;
+- final creative mastering copies video and remasters/re-encodes audio only.
+
+Relevant current code:
+- `media-worker/app/main.py::_vertical_video_filter` hardcodes the 1080x1920
+  canvas;
+- `media-worker/app/main.py::_creative_video_encode_args` owns the current
+  x264/NVENC encode contract;
+- `media-worker/app/main.py::finalize_creative_video` currently copies the
+  concatenated 1080 video while doing measured two-pass audio mastering;
+- `media-worker/app/caption_renderer.py` currently uses a hardcoded
+  1080x1920 ASS canvas and fixed pixel positions/margins.
+
+Therefore native 4K caption rendering is not just an encoder switch; it requires
+the caption/canvas contract to become resolution-aware or the captions to be
+applied at a later final-resolution stage.
+
+## External technical evidence considered
+
+### YouTube delivery
+
+YouTube supports adaptive playback for vertical/non-16:9 uploads and recommends
+BT.709 for SDR uploads. 4K upload is a supported delivery class.
+
+The platform should therefore keep BT.709 SDR unless a later intentional HDR
+pipeline is designed. Do not create an HDR-looking grade by merely increasing
+contrast/saturation.
+
+### Anime-aware enhancement candidates
+
+Two open-source families are worth benchmarking rather than assuming a winner:
+
+1. **Anime4K**
+   - designed specifically around anime line/detail enhancement and real-time
+     upscaling;
+   - offers x2 upscalers plus deblur/denoise components;
+   - its own documentation warns that remaining degradation is amplified and
+     that some CNN variants can introduce checkerboard artifacts;
+   - for 1080p anime, lighter/Detailed/DTD-style paths may be more appropriate
+     than aggressive CNN processing.
+
+2. **Real-ESRGAN AnimeVideo-v3**
+   - has an anime-video-specific model and supports x2 output;
+   - can restore more perceptual detail than a normal scaler;
+   - must be treated as an experiment because restoration can also hallucinate
+     detail, over-sharpen outlines or create temporal instability.
+
+Neither tool becomes production-default merely because it creates a sharper
+still frame. Full-video temporal behavior is part of the acceptance gate.
+
+## Non-negotiable finishing invariants
+
+1. Preserve the source/creative frame rate. For anime that is normally
+   **24000/1001**. Do not interpolate to 60 fps as part of this feature.
+2. Preserve BT.709 SDR color metadata/range unless an explicit future color
+   pipeline changes that rule.
+3. Final finishing must not alter scene timing, source timing, narration timing,
+   caption wording, editorial order or audio design.
+4. Once the input Short has a validated final audio master, visual finishing
+   should preserve that audio stream without another lossy audio generation
+   where possible.
+5. No aggressive default denoise. Anime grain/texture can be intentional.
+6. No aggressive default saturation/contrast boost.
+7. Sharpening must be conservative enough to avoid white halos/ringing around
+   black anime line art and caption text.
+8. AI restoration must fail the quality gate if it invents facial details,
+   texture, eyes, text, edges or temporal shimmer.
+9. The authoritative local base master must be kept so the finisher is
+   reversible and A/B comparison remains possible.
+10. Final phone/R2/artifact access must point at the finished authoritative
+    artifact, not a pre-finishing copy.
+
+## Recommended architecture
+
+### A. Keep creative editing upstream
+
+Story selection, cut order, reaction shots, zoom/pan/reframing, source receipts,
+caption wording and pacing remain Creative Director / CreativePlan concerns.
+
+The final visual finisher must **not** become a second editor that changes story
+or timing.
+
+This separation matters because "editing quality" in the user's reference has
+two layers:
+
+- **editorial editing**: cuts, visual changes, reactions, reframing, punch-ins;
+- **visual finishing**: detail, scaling, sharpness, gradients, color integrity,
+  final encode.
+
+Both should improve, but they belong to different pipeline stages.
+
+### B. Add one named final-quality profile
+
+Introduce a versioned finishing profile rather than dozens of free-form knobs.
+
+Initial planned production profile:
+
+`ANIME_CLEAN_4K_V1`
+
+Contract:
+- input: accepted 1080x1920 creative picture/master;
+- output: 2160x3840;
+- input/output FPS identical;
+- BT.709 SDR preserved;
+- audio unchanged;
+- deterministic enhancement parameters/version;
+- final output receives its own content SHA and finish-profile fingerprint.
+
+The profile implementation may change during the benchmark. The name should not
+be marked production-stable until the visual comparison is accepted.
+
+### C. Separate a base master from the final master
+
+Do not overwrite the only generated file in place.
+
+Desired artifacts:
+
+1. **BASE_CREATIVE_MASTER**
+   - current accepted 1080x1920 creative render;
+   - story/timing/audio authority;
+   - kept locally.
+
+2. **FINAL_FINISHED_MASTER**
+   - visually enhanced delivery artifact;
+   - normally 2160x3840 once the profile is accepted;
+   - becomes the R2/review/publication artifact.
+
+This avoids the stale-object identity class of bug already seen during source94
+mastering and gives an exact rollback/A-B source.
+
+### D. Production caption architecture
+
+The highest-quality production architecture should avoid running an AI/sharpness
+filter over already-burned caption glyphs.
+
+Preferred long-term flow:
+
+`scene rendering -> clean 1080 picture master -> final visual enhancement/upscale
+-> final-resolution caption burn -> audio mux/master -> final artifact`
+
+Implementation detail:
+- preserve/aggregate deterministic per-scene caption cues into a final timeline;
+- make ASS canvas dimensions, positions, margins, outline sizes and font sizes
+  resolution-aware;
+- render captions natively for 2160x3840 instead of merely enlarging 1080 text;
+- source-dialogue and creator-caption timing remains unchanged.
+
+A single FFmpeg final encode may combine the deterministic FFmpeg finishing
+filters + final ASS overlay when the selected enhancement path is FFmpeg-native.
+
+An external AI SR engine may require an intermediate visually enhanced video,
+after which captions are burned and the mastered audio is muxed.
+
+### E. Persist finishing as part of render completion
+
+Once validated, every normal Short should go through finishing automatically.
+
+The persistent render should not be considered artifact-ready until:
+1. creative base render succeeds;
+2. visual finishing succeeds;
+3. finished-output validation succeeds;
+4. final loudness/audio identity remains valid;
+5. artifact identity is persisted.
+
+Do not silently fall back to the 1080 base after finishing failure once the
+feature becomes mandatory. A failed mandatory finish is a quality blocker.
+
+Implementation should reuse the existing DB-backed media processing path and
+serialized heavy lane. Do not create a second ad-hoc background queue.
+
+The exact persistence choice (new child job type versus resumable finishing
+stage within CREATIVE_RENDER) should preserve this invariant:
+
+> A finishing retry must reuse the already-valid base master instead of
+> rerendering the entire CreativePlan.
+
+## Enhancement benchmark candidates
+
+The first source94 comparison should use identical story/timing/audio and vary
+only the video finishing.
+
+### Candidate 0 — current 1080 control
+
+The exact accepted source94 final MP4.
+
+Purpose:
+- establishes the real baseline;
+- prevents a larger file/resolution from being mistaken for an improvement.
+
+### Candidate 1 — high-quality deterministic 4K scaler
+
+Planned characteristics:
+- 1080x1920 -> 2160x3840;
+- high-quality Lanczos/Spline-class scale;
+- no AI restoration;
+- no color change;
+- conservative final encode;
+- source FPS preserved;
+- existing final audio stream preserved.
+
+Purpose:
+- isolates the benefit/cost of 4K delivery dimensions alone.
+
+### Candidate 2 — deterministic anime-clean 4K
+
+Start from Candidate 1 and benchmark only conservative additions such as:
+- optional mild debanding where it materially helps gradients;
+- mild luma/detail sharpening or contrast-adaptive sharpening;
+- no broad denoise by default;
+- no saturation/contrast "pop" filter by default.
+
+Exact values must be chosen from visual A/B evidence, not aesthetics guessed in
+code.
+
+### Candidate 3 — anime-aware super-resolution experiment
+
+Benchmark at least one anime-aware x2 restoration path:
+- Real-ESRGAN AnimeVideo-v3 x2; and/or
+- Anime4K x2/DTD-style path if the local runtime supports it safely.
+
+Selection criteria:
+- line art;
+- hair/eye detail;
+- fine textures;
+- dark gradients;
+- bright gradients;
+- motion stability;
+- fast action;
+- background blur;
+- caption/text integrity;
+- absence of ringing;
+- absence of fake detail;
+- absence of frame-to-frame shimmer.
+
+The winner must beat Candidate 1/2 visibly enough to justify dependency and
+compute complexity.
+
+## Source94 first validation target
+
+Use the accepted source94 Short:
+
+- source: JJK S03E04 / sourceContentId 94;
+- media job: #30;
+- artifact:
+  `content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4`;
+- duration: 86.959s;
+- current delivery: 1080x1920, 24000/1001;
+- final content SHA-256:
+  `28e30272f806ea3a36f42e6bb089170ce228de0896701ef9d20d956225a65b2d`;
+- accepted audio: -14.51 LUFS, -1.72 dBTP, 5.8 LU LRA.
+
+Why this is the right benchmark:
+- it is already editorially/factually accepted;
+- it contains anime line art, action, dark/light material, portrait crops,
+  blurred backgrounds, white source captions and orange creator captions;
+- its audio can remain identical;
+- any perceived difference can be attributed to the finishing stage rather than
+  a changed story/render.
+
+Do **not** overwrite job #30 for the experiment.
+
+Generate derived benchmark names/profile identities so each variant remains
+independently inspectable.
+
+## Benchmark sequence
+
+### Phase 1 — reference calibration
+
+Before final parameter selection, reattach the user's high-quality reference
+Short to the active chat.
+
+Measure/inspect:
+- actual resolution and frame rate;
+- codec/bitrate/color metadata;
+- line-art sharpness;
+- edge/ringing behavior;
+- local contrast;
+- gradient cleanliness;
+- saturation/black levels;
+- caption sharpness;
+- editing/punch/reframe language;
+- motion behavior.
+
+The reference is not required to design the architecture, but it **is** required
+before claiming that a chosen finish profile matches the intended visual look.
+
+### Phase 2 — representative-range benchmark
+
+Do not process the full 86.959s source94 Short through every expensive
+experimental method first.
+
+Choose several representative ranges covering:
+- opening action + captions;
+- static proof/dialogue;
+- portrait face/detail;
+- fast action;
+- dark gradient;
+- bright/high-contrast scene;
+- blurred-background composition;
+- orange creator captions;
+- final question.
+
+Generate short A/B clips or same-frame outputs for Candidate 0/1/2/3.
+
+This dramatically reduces iteration cost while preserving useful evidence.
+
+### Phase 3 — visual quality gate
+
+For identical timestamps compare:
+- full-frame view;
+- 100%/200% crops around eyes/hair/line art;
+- caption edges;
+- flat anime gradients;
+- dark backgrounds;
+- high-motion edges.
+
+Reject any profile with:
+- halos/ringing;
+- oversharpened eyelashes/hair;
+- false texture;
+- flicker/shimmer;
+- color shift;
+- crushed blacks/highlights;
+- visible new banding;
+- damaged captions;
+- subject/framing change.
+
+### Phase 4 — full source94 finish
+
+Only the winning profile is run over the entire Short.
+
+Validate:
+- output dimensions;
+- duration equality/tolerance;
+- frame-rate equality;
+- audio stream/loudness unchanged;
+- color metadata;
+- representative full-timeline frames;
+- final file size;
+- runtime/resource use;
+- R2 implications;
+- content/fingerprint identity.
+
+### Phase 5 — production integration
+
+After the source94 result is accepted:
+- make the finish profile part of normal creative-render completion;
+- persist base/final identities;
+- make retries resume from the base master;
+- integrate stage/status observability;
+- make final artifact access/Telegram point to the finished master;
+- add focused tests;
+- deploy through the local updater, not GitHub-hosted Actions;
+- update the capability index and production SOP.
+
+## Current-laptop resource constraints
+
+The current laptop has 8 GB total RAM and approximately 4 GB allocated to
+Docker. Existing creative rendering already belongs to the serialized heavy
+compute lane.
+
+4K contains four times the pixels of 1080 vertical output. Therefore:
+- 4K finishing must stay serialized with other heavy local media work;
+- do not run it concurrently with local WhisperX/video preprocessing;
+- keep temporary/intermediate disk use bounded;
+- test short representative ranges first;
+- do not assume a PyTorch AI SR model can safely coexist inside the current
+  media-worker memory envelope.
+
+A lightweight FFmpeg-only finisher is the safest first implementation.
+
+If anime-aware AI SR is materially better, prefer an isolated/runtime-bounded
+implementation (for example a portable/NCNN/Vulkan path when validated) rather
+than loading another large persistent ML stack into the 4-GB Docker worker.
+
+Paid/cloud GPU is not required for the design and must not be launched without
+explicit user approval.
+
+## Encoding direction
+
+First test should keep the current compatibility philosophy:
+- H.264/libx264;
+- BT.709 / yuv420p;
+- native anime FPS;
+- quality-oriented CRF/preset benchmark rather than blindly reusing the
+  1080-speed preset.
+
+The final 4K CRF/preset is intentionally not locked yet. It should be chosen
+after source94 A/B comparison by:
+- visible preservation;
+- file size;
+- wall time;
+- YouTube upload practicality;
+- R2 temporary-review cost envelope.
+
+Do not increase resolution and then erase the benefit with an unnecessarily
+lossy final encode.
+
+## QA / acceptance score
+
+The production finisher is accepted only when all of the following are true:
+
+1. visual improvement is obvious at relevant frames/crops;
+2. no meaningful full-motion regression appears;
+3. captions are at least as readable as the 1080 baseline;
+4. no framing/timing/audio changes occur;
+5. no temporal artifacts are introduced;
+6. the output is stable on the current hardware path;
+7. the final artifact remains inside storage/cost guards;
+8. the user's reference-Short visual target is materially closer;
+9. source94 viewer-quality score is re-evaluated after finishing rather than
+   assuming 4K automatically improves the score.
+
+## Decisions intentionally deferred until the source94 benchmark
+
+Do not lock these before evidence:
+- exact sharpening strength;
+- exact deband amount;
+- Anime4K versus Real-ESRGAN versus deterministic-only production default;
+- exact x264 4K preset/CRF;
+- whether a separate AI-restored picture master is worth its disk/runtime cost;
+- whether post-finish native 4K caption refactor is mandatory based on the first
+  prototype's actual text quality;
+- whether any color-look adjustment from the reference should become a profile
+  parameter.
+
+## Next action
+
+1. retain this design as the accepted implementation direction;
+2. before visual-profile tuning, obtain the user's reference Short again in the
+   active chat;
+3. implement a bounded, local source94 finishing benchmark path that produces
+   immutable comparison variants without changing job #30;
+4. compare representative ranges first;
+5. run the full 86.959s Short only with the selected winner;
+6. after acceptance, integrate the finish stage into every generated Short.
