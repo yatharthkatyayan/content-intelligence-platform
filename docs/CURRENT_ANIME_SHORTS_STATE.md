@@ -1220,3 +1220,49 @@ Detailed design:
 
 This feature is not production-live yet. Current normal rendering remains
 1080x1920 until the source94 benchmark and implementation are accepted.
+
+
+## Source94 finishing reference calibration — 2026-10-07
+
+The user reattached the high-quality reference Shorts for the new final-polish
+work:
+- Game of Thrones/Hound reference;
+- JJK/Infinite Void reference.
+
+User clarification:
+- the attached JJK copy is resolution-limited by the downloader;
+- the original JJK Short is visually approximately as high quality as the GOT
+  reference and has very little visible jitter.
+
+Measured reference downloads:
+- GOT: 720x1280, 60 fps, ~3.46 Mb/s video, BT.709;
+- JJK download: 720x720, 30 fps, ~0.54 Mb/s video, downloader/transcode color
+  tags that are not suitable as a production color target;
+- source94 current final: 1080x1920, 24000/1001, ~3.09 Mb/s, BT.709.
+
+Important conclusions:
+- the JJK download is a style/motion reference, not the resolution/sharpness
+  ceiling;
+- GOT and source94 have roughly similar compressed bits-per-pixel-per-frame,
+  yet GOT appears materially crisper, so higher bitrate alone will not solve the
+  source94 softness;
+- representative framing shows the references often give the primary subject
+  more screen area, while source94 frequently uses a conservative smaller
+  subject inside the portrait/blur layout;
+- scene-change diagnostics show source94 has an uneven rhythm rather than simply
+  too few cuts: many sub-second edits plus one approximately **16.02s** detected
+  static/low-change stretch in the already-known early proof block.
+
+The target pipeline is therefore now explicitly two-layer:
+1. final **editorial polish** for meaningful visual-beat rhythm, subject
+   occupancy and smooth/non-jittery reframing;
+2. final **technical finishing** for source-aware 4K-class rendering,
+   detail/sharpness/gradient cleanup, native-resolution captions and final
+   encoding.
+
+Do not convert anime to 60 fps as a generic quality fix. Preserve native cadence
+and solve visible jitter through stable crop tracking, hysteresis and eased
+camera motion.
+
+Detailed plan:
+`docs/FINAL_VISUAL_FINISHING_PIPELINE.md`.
