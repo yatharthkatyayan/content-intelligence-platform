@@ -3531,3 +3531,37 @@ Source94 Pass 2 phase 7 notification is terminally delivered:
 - next immutable Pass-2 word index remains **1129**.
 
 Resume only from index 1129 on the next continuation.
+
+
+### Source94 next-Short caption verification — Pass 2 phase 8 (2026-10-07)
+
+The active next-Short run remains in SOP Stage 11 for JJK S03E04 /
+sourceContentId 94.
+
+Pass 2 phase 8 is durably complete:
+- immutable indexes reviewed this phase: **1129-1286**;
+- cumulative Pass-2 coverage: **0-1286 / 1877 words (68.57%)**;
+- next immutable index: **1287**;
+- timing authority remains WHISPER_X / distil-large-v3;
+- cumulative unresolved Pass-2 ambiguity spans: **9**;
+- cumulative confirmed Pass-2 correction spans: **25**.
+
+Important decisions:
+- preserve index 1161 as ambiguous instead of choosing between the competing
+  cut-off Ogi challenge variants;
+- reconfirm `Genichi!` -> `Jinichi!` at index 1167;
+- reconfirm singular/canonical `The Kukuru Unit.` at indexes 1238-1240;
+- **do not carry forward** Pass 1's proposed `the Unit` insertion at
+  indexes 1241-1256: both WhisperX and the strongest supporting English-audio
+  transcript omit those words, while only subtitle/context sources include them;
+- reconfirm `hay.` -> `Hei.` at index 1273;
+- preserve immutable timing authority and do not fabricate missing token timing.
+
+Actual proxy frames from control issue #1173 were re-consumed for the matching
+774-870s scene range. Fresh Dailymotion English-audio plus ForeverDreaming /
+SubtitleCat context and canonical terminology checks were used as supporting
+lexical evidence. Direct model-consumable audio remains unavailable and was not
+claimed.
+
+Resume only from immutable word index **1287** after the next explicit user
+continuation.
