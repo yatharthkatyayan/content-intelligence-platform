@@ -126,6 +126,8 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
 ### Notifications
 
 - `notification.send`
+  - Every ChatGPT session must read `docs/PLATFORM_NOTIFICATIONS.md` before its first Telegram send.
+  - Before every chat-authored send, apply the mandatory readability self-check: concrete title, human-readable subject identity, scannable result/progress, explicit action when needed, no raw JSON/log dumps, and phone-friendly paragraph spacing.
   - kinds: `INFO`, `APPROVAL_REQUIRED`, `ACTION_REQUIRED`;
   - supports a dedicated compact `title` plus a longer `message` body;
   - Telegram delivery uses a 4000-visible-character total budget, safely below
