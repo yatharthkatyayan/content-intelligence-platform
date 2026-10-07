@@ -692,7 +692,16 @@ Review:
 Classify defects as creative/editorial, source-selection, framing, caption,
 audio or renderer/technical.
 
-Exit condition: concrete defects are identified rather than vague polish wishes.
+After the final rendered version is accepted, record a pre-publication
+viewer-oriented score in `docs/GENERATED_SHORT_SCORES.md`. Keep this distinct
+from technical PASS/FAIL: score scroll-stop strength, premise clarity,
+story/argument coherence, pacing/retention, visual presentation, caption
+information flow, payoff/comment trigger and transformative originality. If
+subjective audio cannot actually be auditioned in the active ChatGPT surface,
+state that limitation rather than pretending to score it by ear.
+
+Exit condition: concrete defects are identified rather than vague polish wishes,
+and the accepted final render has a durable viewer-score entry.
 
 ### Step 25 — Iterate only for material improvements
 
@@ -729,6 +738,7 @@ per-stage checkpoint rule above requires repository updates after every stage
 throughout the cycle.
 
 Before the final ChatGPT response reconcile, as applicable:
+- docs/GENERATED_SHORT_SCORES.md
 - docs/SHORT_IDEA_BACKLOG.md
 - docs/CURRENT_ANIME_SHORTS_STATE.md
 - docs/ANIME_SHORT_CREATIVE_WORKFLOW.md
