@@ -1,0 +1,883 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E04%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B81FCD58D%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 3,
+      "segmentIds": [
+        8029,
+        8030
+      ],
+      "sourceSegmentId": 8029,
+      "scriptTextRef": "NONE",
+      "voiceoverText": null,
+      "captionText": null,
+      "blurBackground": false,
+      "captionStyle": "NORMAL",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 719.66,
+      "sourceEndTimeSeconds": 722.642,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "COVER_CROP",
+        "motion": "PUSH_IN",
+        "focusX": 0.5,
+        "focusY": 0.46,
+        "zoomScale": 1.045
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 5,
+      "segmentIds": [
+        8031
+      ],
+      "sourceSegmentId": 8031,
+      "scriptTextRef": "FINAL_NARRATION_6",
+      "voiceoverText": "Mai's last request explains the crash-out. It doesn't excuse every choice after.",
+      "captionText": "Mai's last request explains the crash-out. It doesn't excuse every choice after.",
+      "blurBackground": false,
+      "captionStyle": "NORMAL",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 723.182,
+      "sourceEndTimeSeconds": 728.182,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "COVER_CROP",
+        "motion": "PUSH_IN",
+        "focusX": 0.5,
+        "focusY": 0.44,
+        "zoomScale": 1.075
+      }
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 2,
+      "segmentIds": [
+        8041
+      ],
+      "sourceSegmentId": 8041,
+      "scriptTextRef": "NONE",
+      "voiceoverText": null,
+      "captionText": null,
+      "blurBackground": false,
+      "captionStyle": "NORMAL",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 845.443,
+      "sourceEndTimeSeconds": 846.824,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "COVER_CROP",
+        "motion": "PUSH_IN",
+        "focusX": 0.5,
+        "focusY": 0.44,
+        "zoomScale": 1.055
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 3,
+      "segmentIds": [
+        8043,
+        8044
+      ],
+      "sourceSegmentId": 8043,
+      "scriptTextRef": "NONE",
+      "voiceoverText": null,
+      "captionText": null,
+      "blurBackground": false,
+      "captionStyle": "NORMAL",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 853.409,
+      "sourceEndTimeSeconds": 856.203,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "COVER_CROP",
+        "motion": "PUSH_IN",
+        "focusX": 0.48,
+        "focusY": 0.46,
+        "zoomScale": 1.06
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 5,
+      "segmentIds": [
+        8053,
+        8054,
+        8055
+      ],
+      "sourceSegmentId": 8053,
+      "scriptTextRef": "FINAL_NARRATION_9",
+      "voiceoverText": "Verdict two gets messier. Kukuru must capture Maki, not execute her.",
+      "captionText": "Verdict two gets messier. Kukuru must capture Maki, not execute her.",
+      "blurBackground": false,
+      "captionStyle": "EMPHASIS",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 894.353,
+      "sourceEndTimeSeconds": 899.353,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 7,
+      "segmentIds": [],
+      "sourceSegmentId": null,
+      "scriptTextRef": "FINAL_NARRATION_10",
+      "voiceoverText": "They surround her armed. The Hei attack. Naoya says he'll finish her himself. These are active fights.",
+      "captionText": "They surround her armed. The Hei attack. Naoya says he'll finish her himself. These are active fights.",
+      "blurBackground": false,
+      "captionStyle": "NORMAL",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 1059.6,
+      "sourceEndTimeSeconds": 1066.6,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "COVER_CROP",
+        "motion": "PUSH_IN",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomScale": 1.035
+      }
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 4,
+      "segmentIds": [
+        8077
+      ],
+      "sourceSegmentId": 8077,
+      "scriptTextRef": "FINAL_NARRATION_11",
+      "voiceoverText": "Then Naoya gatekeeps Toji like the spot belongs to him.",
+      "captionText": "Then Naoya gatekeeps Toji like the spot belongs to him.",
+      "blurBackground": false,
+      "captionStyle": "NORMAL",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 1266.016,
+      "sourceEndTimeSeconds": 1270.016,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "COVER_CROP",
+        "motion": "PUSH_IN",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomScale": 1.045
+      }
+    },
+    {
+      "order": 7,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 2,
+      "segmentIds": [
+        8079
+      ],
+      "sourceSegmentId": 8079,
+      "scriptTextRef": "NONE",
+      "voiceoverText": null,
+      "captionText": null,
+      "blurBackground": false,
+      "captionStyle": "NORMAL",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 1279.703,
+      "sourceEndTimeSeconds": 1280.885,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      }
+    }
+  ],
+  "outputName": "source94-phase5d-E-g3-eased-native4k-cas018.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 0,
+      "text": "then",
+      "startTimeSeconds": 331.962,
+      "endTimeSeconds": 332.163,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 1,
+      "text": "Megumi,",
+      "startTimeSeconds": 332.223,
+      "endTimeSeconds": 332.723,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 2,
+      "text": "Maki,",
+      "startTimeSeconds": 333.143,
+      "endTimeSeconds": 333.623,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 3,
+      "text": "and",
+      "startTimeSeconds": 333.884,
+      "endTimeSeconds": 333.984,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 4,
+      "text": "Mai",
+      "startTimeSeconds": 334.104,
+      "endTimeSeconds": 334.384,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 5,
+      "text": "can",
+      "startTimeSeconds": 334.444,
+      "endTimeSeconds": 334.584,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 6,
+      "text": "be",
+      "startTimeSeconds": 334.624,
+      "endTimeSeconds": 334.744,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 7,
+      "text": "killed.",
+      "startTimeSeconds": 334.804,
+      "endTimeSeconds": 335.144,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 8,
+      "text": "Ogi",
+      "startTimeSeconds": 348.272,
+      "endTimeSeconds": 348.532,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 9,
+      "text": "came",
+      "startTimeSeconds": 348.572,
+      "endTimeSeconds": 348.752,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 10,
+      "text": "up",
+      "startTimeSeconds": 348.832,
+      "endTimeSeconds": 348.912,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 11,
+      "text": "with",
+      "startTimeSeconds": 348.952,
+      "endTimeSeconds": 349.092,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 12,
+      "text": "this",
+      "startTimeSeconds": 349.132,
+      "endTimeSeconds": 349.292,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 13,
+      "text": "plan.",
+      "startTimeSeconds": 349.392,
+      "endTimeSeconds": 349.773,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 14,
+      "text": "Please...",
+      "startTimeSeconds": 719.66,
+      "endTimeSeconds": 720.12,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 15,
+      "text": "destroy",
+      "startTimeSeconds": 721.662,
+      "endTimeSeconds": 722.142,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 16,
+      "text": "everything.",
+      "startTimeSeconds": 722.202,
+      "endTimeSeconds": 722.642,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 17,
+      "text": "This",
+      "startTimeSeconds": 785.394,
+      "endTimeSeconds": 785.574,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 18,
+      "text": "time",
+      "startTimeSeconds": 785.614,
+      "endTimeSeconds": 785.834,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 19,
+      "text": "I'll",
+      "startTimeSeconds": 785.894,
+      "endTimeSeconds": 786.034,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 20,
+      "text": "burn",
+      "startTimeSeconds": 786.094,
+      "endTimeSeconds": 786.355,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 21,
+      "text": "you",
+      "startTimeSeconds": 786.395,
+      "endTimeSeconds": 786.595,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 22,
+      "text": "down,",
+      "startTimeSeconds": 786.655,
+      "endTimeSeconds": 787.075,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 23,
+      "text": "right",
+      "startTimeSeconds": 787.236,
+      "endTimeSeconds": 787.436,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 24,
+      "text": "to",
+      "startTimeSeconds": 787.456,
+      "endTimeSeconds": 787.576,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 25,
+      "text": "the",
+      "startTimeSeconds": 787.616,
+      "endTimeSeconds": 787.716,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 26,
+      "text": "marrow",
+      "startTimeSeconds": 787.776,
+      "endTimeSeconds": 788.116,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 27,
+      "text": "of",
+      "startTimeSeconds": 788.156,
+      "endTimeSeconds": 788.236,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 28,
+      "text": "your",
+      "startTimeSeconds": 788.256,
+      "endTimeSeconds": 788.437,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 29,
+      "text": "bones",
+      "startTimeSeconds": 788.537,
+      "endTimeSeconds": 788.897,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 30,
+      "text": "with",
+      "startTimeSeconds": 788.937,
+      "endTimeSeconds": 789.097,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 31,
+      "text": "my",
+      "startTimeSeconds": 789.137,
+      "endTimeSeconds": 789.277,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 32,
+      "text": "own",
+      "startTimeSeconds": 789.398,
+      "endTimeSeconds": 789.518,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 33,
+      "text": "hands!",
+      "startTimeSeconds": 789.618,
+      "endTimeSeconds": 790.078,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 34,
+      "text": "Capture",
+      "startTimeSeconds": 845.443,
+      "endTimeSeconds": 845.763,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 35,
+      "text": "her",
+      "startTimeSeconds": 845.803,
+      "endTimeSeconds": 845.883,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 36,
+      "text": "before",
+      "startTimeSeconds": 845.923,
+      "endTimeSeconds": 846.183,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 37,
+      "text": "I",
+      "startTimeSeconds": 846.244,
+      "endTimeSeconds": 846.304,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 38,
+      "text": "get",
+      "startTimeSeconds": 846.364,
+      "endTimeSeconds": 846.544,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 39,
+      "text": "there.",
+      "startTimeSeconds": 846.584,
+      "endTimeSeconds": 846.824,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 40,
+      "text": "Oh,",
+      "startTimeSeconds": 853.409,
+      "endTimeSeconds": 853.549,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 41,
+      "text": "don't",
+      "startTimeSeconds": 853.749,
+      "endTimeSeconds": 853.949,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 42,
+      "text": "kill",
+      "startTimeSeconds": 853.969,
+      "endTimeSeconds": 854.15,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 43,
+      "text": "her",
+      "startTimeSeconds": 854.17,
+      "endTimeSeconds": 854.29,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 44,
+      "text": "yet.",
+      "startTimeSeconds": 854.33,
+      "endTimeSeconds": 854.55,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 45,
+      "text": "I'll",
+      "startTimeSeconds": 855.022,
+      "endTimeSeconds": 855.182,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 46,
+      "text": "finish",
+      "startTimeSeconds": 855.222,
+      "endTimeSeconds": 855.483,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 47,
+      "text": "her",
+      "startTimeSeconds": 855.523,
+      "endTimeSeconds": 855.623,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 48,
+      "text": "myself.",
+      "startTimeSeconds": 855.663,
+      "endTimeSeconds": 856.203,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 49,
+      "text": "Ain't",
+      "startTimeSeconds": 1279.703,
+      "endTimeSeconds": 1279.844,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 50,
+      "text": "no",
+      "startTimeSeconds": 1279.964,
+      "endTimeSeconds": 1280.224,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 51,
+      "text": "Toji!",
+      "startTimeSeconds": 1280.304,
+      "endTimeSeconds": 1280.885,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 52,
+      "text": "You",
+      "startTimeSeconds": 1404.65,
+      "endTimeSeconds": 1404.75,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 53,
+      "text": "are",
+      "startTimeSeconds": 1404.835,
+      "endTimeSeconds": 1404.935,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 54,
+      "text": "creating",
+      "startTimeSeconds": 1404.971,
+      "endTimeSeconds": 1405.351,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 55,
+      "text": "24",
+      "startTimeSeconds": 1405.516,
+      "endTimeSeconds": 1405.676,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 56,
+      "text": "motions",
+      "startTimeSeconds": 1405.912,
+      "endTimeSeconds": 1406.253,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 57,
+      "text": "per",
+      "startTimeSeconds": 1406.313,
+      "endTimeSeconds": 1406.453,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 58,
+      "text": "second.",
+      "startTimeSeconds": 1406.517,
+      "endTimeSeconds": 1406.877,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 59,
+      "text": "Sorry.",
+      "startTimeSeconds": 1441.058,
+      "endTimeSeconds": 1441.458,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 60,
+      "text": "Can",
+      "startTimeSeconds": 1442.919,
+      "endTimeSeconds": 1443.079,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 61,
+      "text": "you",
+      "startTimeSeconds": 1443.119,
+      "endTimeSeconds": 1443.239,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 62,
+      "text": "repeat",
+      "startTimeSeconds": 1443.299,
+      "endTimeSeconds": 1443.699,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 63,
+      "text": "that?",
+      "startTimeSeconds": 1443.779,
+      "endTimeSeconds": 1444.059,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 64,
+      "text": "If",
+      "startTimeSeconds": 1468.46,
+      "endTimeSeconds": 1468.52,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 65,
+      "text": "that's",
+      "startTimeSeconds": 1468.56,
+      "endTimeSeconds": 1468.76,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 66,
+      "text": "the",
+      "startTimeSeconds": 1468.78,
+      "endTimeSeconds": 1468.86,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 67,
+      "text": "way",
+      "startTimeSeconds": 1468.9,
+      "endTimeSeconds": 1469.001,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 68,
+      "text": "you",
+      "startTimeSeconds": 1469.021,
+      "endTimeSeconds": 1469.141,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 69,
+      "text": "feel,",
+      "startTimeSeconds": 1469.181,
+      "endTimeSeconds": 1469.421,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 70,
+      "text": "why",
+      "startTimeSeconds": 1470.522,
+      "endTimeSeconds": 1470.662,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 71,
+      "text": "tell",
+      "startTimeSeconds": 1470.702,
+      "endTimeSeconds": 1470.862,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 72,
+      "text": "me",
+      "startTimeSeconds": 1470.882,
+      "endTimeSeconds": 1470.982,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 73,
+      "text": "to",
+      "startTimeSeconds": 1471.002,
+      "endTimeSeconds": 1471.082,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 74,
+      "text": "come",
+      "startTimeSeconds": 1471.102,
+      "endTimeSeconds": 1471.242,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 75,
+      "text": "back?",
+      "startTimeSeconds": 1471.283,
+      "endTimeSeconds": 1471.483,
+      "confidence": 0.99,
+      "verified": true
+    }
+  ],
+  "videoShotEdits": [],
+  "pictureGrade": "PREMIUM_SDR_RICH",
+  "renderProfile": "PREMIUM_4K_CAS018"
+}
