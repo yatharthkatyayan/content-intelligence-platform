@@ -340,9 +340,14 @@ Hard rules:
 Caption work is phased. After each durable contiguous phase:
 1. persist the ledger/checkpoint;
 2. update canonical docs;
-3. send one Telegram ACTION_REQUIRED notification containing completed progress
+3. send one Telegram phase-complete notification containing completed progress
    and exact next word index;
-4. stop caption work until the user explicitly asks to continue.
+4. if automatic caption continuation has already been authorized, continue into
+   the next bounded phase without waiting for a routine "continue" message.
+   Routine phase boundaries are durability checkpoints, not approval waits.
+   Use INFO for these routine notifications. Stop and use
+   ACTION_REQUIRED/APPROVAL_REQUIRED only for a real blocker, missing input,
+   explicit decision/approval requirement, or a timeout-safety handoff.
 
 Avoid duplicate concurrent caption work, but ownership is not permanent.
 
