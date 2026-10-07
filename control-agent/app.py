@@ -3767,6 +3767,25 @@ def command_to_call(
             },
         )
 
+    if action == "review.mastering-preview":
+        artifact_type = required_review_artifact_type(args)
+        artifact_id = required_text(args, "artifactId")
+        if artifact_type != "GENERATED_VIDEO":
+            raise ValueError(
+                "review.mastering-preview requires artifactType=GENERATED_VIDEO"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/review/mastering-preview"
+            ),
+            {
+                "artifactType": artifact_type,
+                "artifactId": artifact_id,
+            },
+        )
+
     if action == "review.frames":
         artifact_type = required_review_artifact_type(args)
         artifact_id = required_text(args, "artifactId")
