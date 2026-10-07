@@ -812,3 +812,39 @@ Current operational rule:
 
 This is a control-result transport constraint, not a media-worker frame-sampling
 quality limitation.
+
+
+## Visual retention is a first-class creative objective — 2026-10-08
+
+Anime Shorts must not rely exclusively on story interest to retain the viewer.
+
+New creative objective:
+> when a story beat is only moderately interesting, the visual composition
+> should still be strong enough that the viewer receives continuous visual
+> reward from framing, subject scale, motion, reactions, detail and shot
+> progression.
+
+This does **not** mean adding constant random movement or maximum cut frequency.
+
+Apply it through:
+- stronger subject occupancy when a single focal person/action is clear;
+- deliberate portrait close-ups and reaction emphasis;
+- stable subject-aware pans/reframes for widescreen anime;
+- meaningful shot progression rather than dead/static holds;
+- preserving action geography when multiple subjects matter;
+- restrained punch-ins that support semantic emphasis;
+- premium source/detail/caption finish;
+- visually readable dark scenes;
+- hard cuts at meaningful beat changes rather than detector noise.
+
+A scene that is semantically correct but visually passive for too long is a
+creative-quality problem even when the narration is accurate.
+
+A scene that moves constantly without semantic reason is also a quality
+problem.
+
+The target is **controlled visual momentum**.
+
+The first dedicated proof is the source94 Phase 5A 29.339-second
+`VISUAL_RETENTION_GOT_V1` comparison documented in
+`docs/FINAL_VISUAL_FINISHING_PIPELINE.md`.
