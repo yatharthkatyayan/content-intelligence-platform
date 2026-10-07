@@ -3752,6 +3752,21 @@ def command_to_call(
             },
         )
 
+    if action == "review.loudness":
+        artifact_type = required_review_artifact_type(args)
+        artifact_id = required_text(args, "artifactId")
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/review/loudness"
+            ),
+            {
+                "artifactType": artifact_type,
+                "artifactId": artifact_id,
+            },
+        )
+
     if action == "review.frames":
         artifact_type = required_review_artifact_type(args)
         artifact_id = required_text(args, "artifactId")
