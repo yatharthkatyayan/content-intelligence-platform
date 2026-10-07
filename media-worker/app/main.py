@@ -5032,6 +5032,7 @@ def render_narration_over_source_scene(
                 available_visual_duration,
                 scene_edits,
                 picture_grade=picture_grade,
+                render_profile=render_profile,
             )
         else:
             base_filter = _vertical_video_filter(
