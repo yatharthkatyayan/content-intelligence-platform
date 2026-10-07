@@ -1,25 +1,18 @@
 # Content Platform Project Context
 
-Updated: 2026-10-05
+Updated: 2026-10-07
 
-This is the short handoff document for new Content Platform chats. Read this
-before planning or changing the project.
+This is the long-form project history/context reference.
 
-For detailed operating rules also read:
+**Startup policy changed on 2026-10-07:** new chats should read
+`AGENTS.md` + `docs/AGENT_BOOTSTRAP.md` and then load focused documents for
+the actual task. This file is no longer a universal startup requirement.
 
-- `AGENTS.md`
-- `docs/PLATFORM_CAPABILITIES.md`
-- `docs/PROJECT_CONTINUITY.md`
-- `docs/FUTURE_CHAT_HANDOFF.md`
-- `docs/FUTURE_SCOPE.md`
-- `docs/CURRENT_ANIME_SHORTS_STATE.md`
-- `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
-- `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`
-- `docs/ENGAGEMENT_BAIT_BASELINE.md`
-- `docs/GPU_CREATIVE_RENDER_BENCHMARK.md`
-- `docs/MEDIA_JOB_NOTIFICATIONS.md`
-- `docs/PLATFORM_NOTIFICATIONS.md`
-- `docs/RENDERED_SHORT_ACCESS.md`
+Historical sections below may contain older statements such as "future chats
+must read X". Treat those as superseded **startup-loading instructions** when
+they conflict with `docs/AGENT_BOOTSTRAP.md`. The underlying operational
+decisions/history remain useful and should be consulted when their context is
+needed.
 
 ### ChatGPT MCP audio bridge deployment — 2026-10-06
 
