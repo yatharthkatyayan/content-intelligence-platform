@@ -745,3 +745,24 @@ Creative consequence:
   scene framing will win;
 - if the portrait treatment preserves the required subjects/action, prefer it
   and keep FIT_BLUR as the last-resort fallback.
+
+
+## Renderer QA rule: preserve semantic creator-caption tokens — 2026-10-07
+
+Rendered-output QA found that the generic safe-width fallback could ellipsize an
+ordinary hyphenated creator word (`immediate-attacker` ->
+`IMMEDIATE-ATT…`). The renderer now distinguishes that case from a truly
+pathological oversized ASR token.
+
+Current rule:
+- ordinary wide 2–3-part hyphenated creator-caption words should wrap safely
+  across caption lines and retain the complete word;
+- pathological unbreakable oversized tokens may still use display-only
+  truncation to protect the 9:16 safe area;
+- lexical transcript/timing data must never be mutated merely to fit the
+  renderer.
+
+Creative final mastering also explicitly uses FFmpeg loudnorm dynamic mode
+(`linear=false`) at the existing approximately -14 LUFS / -1.5 dBTP target.
+Treat rendered loudness as an empirical QA measurement rather than assuming the
+configured target was achieved.
