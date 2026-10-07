@@ -245,11 +245,7 @@ def github_request(
     try:
         with urlopen(
             request,
-            timeout=(
-                timeout_seconds
-                if timeout_seconds is not None
-                else REQUEST_TIMEOUT_SECONDS
-            ),
+            timeout=REQUEST_TIMEOUT_SECONDS,
         ) as response:
             raw = response.read()
             if not raw:
@@ -292,7 +288,11 @@ def endpoint_request(
     try:
         with urlopen(
             request,
-            timeout=REQUEST_TIMEOUT_SECONDS,
+            timeout=(
+                timeout_seconds
+                if timeout_seconds is not None
+                else REQUEST_TIMEOUT_SECONDS
+            ),
         ) as response:
             raw = response.read()
             if not raw:
