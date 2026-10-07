@@ -27,7 +27,7 @@ from .whisperx_transcriber import source_fingerprint, transcribe_aligned
 
 router = APIRouter()
 
-ArtifactType = Literal["ANALYSIS_PROXY", "GENERATED_VIDEO"]
+ArtifactType = Literal["ANALYSIS_PROXY", "GENERATED_VIDEO", "FINISH_BENCHMARK"]
 
 ANALYSIS_PROXY_ROOT = Path(
     os.getenv("ANALYSIS_PROXY_ROOT", "/app/analysis-proxy")
@@ -35,6 +35,10 @@ ANALYSIS_PROXY_ROOT = Path(
 GENERATED_VIDEO_ROOT = (
     Path(os.getenv("MEDIA_ROOT", "/app/generated")).resolve()
     / "videos"
+).resolve()
+FINISH_BENCHMARK_ROOT = (
+    Path(os.getenv("MEDIA_ROOT", "/app/generated")).resolve()
+    / "finish-benchmarks"
 ).resolve()
 REVIEW_AUDIO_CACHE_ROOT = Path(
     os.getenv(
@@ -222,6 +226,8 @@ def _artifact_root(artifact_type: ArtifactType) -> Path:
         return ANALYSIS_PROXY_ROOT
     if artifact_type == "GENERATED_VIDEO":
         return GENERATED_VIDEO_ROOT
+    if artifact_type == "FINISH_BENCHMARK":
+        return FINISH_BENCHMARK_ROOT
     raise HTTPException(
         status_code=400,
         detail=f"Unsupported review artifact type: {artifact_type}",
@@ -240,7 +246,21 @@ def resolve_review_artifact(
         )
 
     candidate_name = Path(normalized)
-    if (
+
+    if artifact_type == "FINISH_BENCHMARK":
+        if (
+            candidate_name.is_absolute()
+            or ".." in candidate_name.parts
+            or not candidate_name.parts
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Finish benchmark artifactId must be a relative "
+                    "path inside the approved benchmark root"
+                ),
+            )
+    elif (
         candidate_name.name != normalized
         or "/" in normalized
         or "\\" in normalized
