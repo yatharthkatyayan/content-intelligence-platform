@@ -178,6 +178,14 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - list approved review artifacts such as analysis proxies and generated
     videos.
 - `review.metadata`
+- `review.loudness`
+  - performs read-only FFmpeg loudnorm analysis on an approved local review
+    artifact and reports measured input integrated LUFS, loudness range,
+    true peak dBTP and threshold;
+  - supports generated Shorts without downloading/re-uploading them and does
+    not alter or rerender the media;
+  - use it to verify final-master loudness empirically instead of assuming the
+    configured loudnorm target was achieved.
 - `review.frames`
   - supports both `ANALYSIS_PROXY` and `GENERATED_VIDEO`;
   - for GENERATED_VIDEO it returns real sampled JPEG frame bytes from the local
