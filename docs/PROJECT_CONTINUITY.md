@@ -105,22 +105,25 @@ enough to prevent restarting old work.
 At the beginning of a new Content Platform chat/session, read:
 
 1. `AGENTS.md`
-2. `docs/PROJECT_CONTEXT.md`
-3. `docs/PLATFORM_CAPABILITIES.md`
-4. `docs/PROJECT_CONTINUITY.md`
-5. `docs/FUTURE_SCOPE.md`
-6. `docs/SHORT_IDEA_BACKLOG.md`
-7. `docs/CURRENT_ANIME_SHORTS_STATE.md`
-8. any linked focused document relevant to the requested task.
+2. `docs/AGENT_BOOTSTRAP.md`
 
-Then inspect the current code before making implementation assumptions.
+Then use the task-routing table in `docs/AGENT_BOOTSTRAP.md` to load only the
+focused documents needed for the current task. For continuation work, read the
+exact active run/source/pass ledger before substantive work.
+
+The long-form project context, future scope, capability index, creative state,
+backlog and historical handoff documents remain available but are not universal
+startup requirements. Read them when the current task requires them or when
+they materially improve correctness.
+
+Inspect current code before making implementation assumptions.
 
 Before substantive work begins, tell the user the concrete steps you plan to
-take. Include what you will inspect, change/produce, validate, and any user
-input/access you may need.
+take when the work is substantial. Include what you will inspect,
+change/produce, validate, and any user input/access you may need.
 
 Do not ask the user to restate project history that is already available in the
-repository context.
+repository.
 
 ## End-of-work rule
 
@@ -181,5 +184,6 @@ When a future item becomes active, reflect that in `docs/PROJECT_CONTEXT.md`.
 When it is completed, move the validated behavior into the appropriate
 current-state document and update its future-scope status.
 
-New chats must read `docs/FUTURE_SCOPE.md` so they understand both what exists
-now and what is intentionally planned later.
+New chats do not preload `docs/FUTURE_SCOPE.md` by default. Read it whenever
+future-scope planning, activation, completion, deferral or reprioritization is
+part of the current task, as routed by `docs/AGENT_BOOTSTRAP.md`.
