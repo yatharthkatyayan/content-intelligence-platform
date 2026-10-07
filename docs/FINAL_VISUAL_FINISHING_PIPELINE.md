@@ -1946,3 +1946,175 @@ The local updater gate again passed:
 - media-bridge tests;
 - healthy deployed stack.
 
+
+
+## Phase 5C — selective eased camera motion PASS — 2026-10-08
+
+The next bounded visual-retention layer has been validated on the same source94
+~33.7-second test scene.
+
+The starting point remained the Phase 5B winner:
+- composition: `VISUAL_RETENTION_GOT_V1`;
+- grade: `PREMIUM_SDR_RICH`;
+- 1080x1920;
+- 24000/1001;
+- identical story/audio/caption semantics.
+
+### New camera contract
+
+The media worker now supports bounded scene-level VIDEO camera metadata:
+
+- `focusX`: normalized 0.0–1.0;
+- `focusY`: normalized 0.0–1.0;
+- `zoomScale`: 1.0–1.15;
+- VIDEO motion:
+  - `STATIC`;
+  - existing `PAN_LEFT` / `PAN_RIGHT` for portrait framing;
+  - new `PUSH_IN`;
+  - new `PULL_OUT`.
+
+`PUSH_IN` and `PULL_OUT` are intentionally restricted to
+`COVER_CROP` scenes and require `zoomScale > 1.0`.
+
+The scale motion uses a deterministic smoothstep easing curve rather than a
+linear or detector-per-frame zoom:
+
+`p * p * (3 - 2p)`
+
+This means the camera starts and settles gently instead of snapping into motion.
+
+No optical flow, fake 60-fps interpolation, or frame-adaptive detector tracking
+is involved.
+
+### Phase 5C D variant
+
+Request:
+`docs/short-production-runs/2026-10-08-source94-phase5c-eased-camera-render.json`
+
+Output:
+`source94-phase5c-D-g3-eased-camera-1080.mp4`
+
+Metadata:
+- duration: **33.709s**;
+- resolution: **1080x1920**;
+- frame rate: **24000/1001**;
+- size: **22,348,525 bytes**;
+- review fingerprint:
+  `af0c2aac4880f2c6afbf86716b7c842362a43f46af0bf3ccf60d9c166bbc2388`.
+
+Control render issue: **#1750** — HTTP 200.
+
+### Selective treatment
+
+The rule is deliberately **not** “zoom every shot”.
+
+Selective PUSH_IN treatment:
+- scene 0: 1.045x target;
+- scene 1: 1.075x target;
+- scene 2: 1.055x target;
+- scene 3: 1.060x target;
+- scene 5: 1.035x target;
+- scene 6: 1.045x target.
+
+Untouched wide/context scenes:
+- scene 4 — Maki surrounded by the armed group;
+- scene 7 — two-character debris/action geography.
+
+This preserves factual/action context while giving single-subject/detail beats
+more visual momentum.
+
+### Matched-frame comparison against G3
+
+Real generated G3/D frames were inspected at identical output times.
+
+**~7.1s — Mai portrait**
+- G3 issue #1752;
+- D issue #1757.
+- D moves the face/body materially closer without clipping hair, jaw, clothing
+  or the useful sea/cloud depth.
+- Result: **D stronger visual pull**.
+
+**~10.6s — capture-order speaker**
+- G3 #1753;
+- D #1758.
+- D increases face/torso dominance while source-dialogue caption placement
+  remains readable.
+- Result: **D stronger subject authority**.
+
+**~21.6s — smoke/impact**
+- G3 #1754;
+- D #1759.
+- The deliberately smaller 1.035x motion remains subtle; impact structure stays
+  readable.
+- Result: safe / no over-zoom.
+
+**~29.1s — extreme eye detail**
+- G3 #1755;
+- D #1760.
+- D adds a small additional eye-scale increase without visibly clipping the
+  eyelid/iris structure.
+- Result: **D stronger attention detail** without an obvious overcrop.
+
+**~32.6s — two-character debris action**
+- G3 #1756;
+- D #1761.
+- Composition is intentionally unchanged because scene 7 remains
+  PORTRAIT_CENTER / STATIC.
+- Result: action geography preserved.
+
+No inspected D frame showed:
+- subject clipping caused by the new bounded zoom;
+- caption-color damage;
+- new black crush;
+- obvious line-art breakage;
+- accidental zoom on context-critical wide shots.
+
+The motion itself is deterministic/eased from one stable focus point per scene,
+so it does not contain frame-to-frame detector jitter.
+
+### Phase 5C decision
+
+**PASS — keep selective eased camera motion as part of the bounded winner.**
+
+Current best bounded visual stack:
+
+`VISUAL_RETENTION_GOT_V1 composition`
+→ `PREMIUM_SDR_RICH`
+→ selective smoothstep `PUSH_IN` on dominant-subject/detail beats.
+
+Do not yet apply it to the full 86.959-second source94 Short.
+
+### Deployment
+
+Implementation:
+- bounded scene camera motion:
+  `b215be862444008ed55f25338fc54978af2110cc`;
+- focused visual-camera tests:
+  `813103c209baa0ec448b2f6cb674a71f13213362`;
+- local-updater test gate:
+  `1d9af4972ea4d6e46f66b68373e3a4277f3278a1`;
+- D request:
+  `9da2117a2a5a95a342ba741756501941d117fbca`.
+
+Deployed SHA:
+`9da2117a2a5a95a342ba741756501941d117fbca`.
+
+The normal local updater gate passed and the deployed stack is healthy.
+
+### Next bounded quality phase
+
+Continue on this same 33.709s scene.
+
+Next highest-value work:
+1. native 2160x3840 composition rather than 1080 composition followed by
+   post-upscale;
+2. resolution-aware/native 4K captions;
+3. preserve G3 grade before caption burn;
+4. preserve selective eased camera treatment;
+5. CAS 0.18/detail finishing at the final canvas;
+6. benchmark final encoder settings;
+7. guarded whole-file review access so the user can directly watch the
+   comparison variants.
+
+Only after the bounded 4K stack is visually accepted should any of these
+changes be promoted to the full Short.
