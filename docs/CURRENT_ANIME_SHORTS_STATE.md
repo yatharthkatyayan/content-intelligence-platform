@@ -1725,3 +1725,32 @@ Control issue #1788 is the bounded native-4K retry.
 The **full source94 Short remains untouched**. Do not promote the 4K profile or
 apply the finishing stack to the full Short until the bounded artifact is
 rendered, matched against Phase 5C and approved for visual quality.
+
+
+## Visual finishing update — 2026-10-08
+
+The user has now reviewed the graded bounded outputs and reports a large,
+promising perceived-quality improvement from color grading. Current direction
+is therefore to prioritize a broader **1080p color-grade search** before making
+native 4K the normal production target.
+
+Phase 5D native 4K completed successfully:
+- artifact:
+  `source94-phase5d-E-g3-eased-native4k-cas018.mp4`;
+- 33.709s;
+- 2160x3840;
+- 24000/1001;
+- 102,444,492 bytes;
+- review fingerprint:
+  `17729d98962688bb4ff0f6b3e1c1d7cf3ec32455f53353f703ca517f1f0aa25a`.
+
+Matched generated-frame inspection against the accepted 1080 Phase 5C render
+shows the 4K result is clean and stable, including resolution-aware captions and
+CAS finishing, but the visible benefit at normal preview scale is modest
+relative to the much larger file/render cost. 1080 remains fully viable.
+
+Active next phase: keep the exact accepted Phase 5C 1080 composition and eased
+camera behavior, test multiple stronger neutral and mood-biased grades, then
+select the best grade before touching the full source94 Short.
+
+The full source94 Short remains untouched.
