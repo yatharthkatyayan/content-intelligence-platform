@@ -4354,6 +4354,28 @@ def command_to_call(
             return HttpCall("DELETE", url)
         return HttpCall("GET", url)
 
+    if action == "media.generated-video-access-ensure":
+        output_file_name = required_text(
+            args,
+            "outputFileName",
+        )
+        payload = {
+            "outputFileName": output_file_name,
+        }
+        if args.get("durationSeconds") is not None:
+            payload["durationSeconds"] = required_int(
+                args,
+                "durationSeconds",
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{SPRING_BASE_URL}"
+                "/api/v1/admin/anime/generated-videos/rendered-access"
+            ),
+            payload,
+        )
+
     if action == "media.rendered-access":
         media_job_id = required_int(
             args,
