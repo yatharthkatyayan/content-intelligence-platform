@@ -241,7 +241,7 @@ Do not leave architecture decisions, creative lessons, render observations,
 new capabilities, failed experiments, blockers or changed next steps only in a
 chat transcript.
 
-`docs/PROJECT_CONTEXT.md` is the new-chat handoff entry point and
+`docs/AGENT_BOOTSTRAP.md` is the new-chat routing entry point; `docs/PROJECT_CONTEXT.md` is deep history, and
 `docs/PROJECT_CONTINUITY.md` defines the required update behavior.
 
 A future chat should be able to continue the project from the repository
