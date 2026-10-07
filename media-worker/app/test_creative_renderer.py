@@ -1147,6 +1147,7 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("loudnorm=I=-14.0", audio_filter)
         self.assertIn("TP=-1.5", audio_filter)
         self.assertIn("LRA=11.0", audio_filter)
+        self.assertIn("linear=false", audio_filter)
         self.assertIn("192k", command)
 
     def test_end_scene_accepts_explicit_freeze_timestamp(self):
