@@ -877,6 +877,38 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_review_mastering_preview_maps_to_media_worker(self):
+        call = app.command_to_call(
+            "review.mastering-preview",
+            {
+                "artifactType": "GENERATED_VIDEO",
+                "artifactId": "final-short.mp4",
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/review/mastering-preview"
+            )
+        )
+        self.assertEqual(
+            {
+                "artifactType": "GENERATED_VIDEO",
+                "artifactId": "final-short.mp4",
+            },
+            call.body,
+        )
+
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "review.mastering-preview",
+                {
+                    "artifactType": "ANALYSIS_PROXY",
+                    "artifactId": "anime-analysis-test.mp4",
+                },
+            )
+
     def test_review_frames_maps_to_media_worker(self):
         call = app.command_to_call(
             "review.frames",
