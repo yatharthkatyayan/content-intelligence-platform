@@ -3046,7 +3046,8 @@ def finalize_creative_video(
     loudnorm = (
         f"loudnorm=I={CREATIVE_MASTER_LUFS:.1f}:"
         f"TP={CREATIVE_MASTER_TRUE_PEAK_DBTP:.1f}:"
-        f"LRA={CREATIVE_MASTER_LRA:.1f}"
+        f"LRA={CREATIVE_MASTER_LRA:.1f}:"
+        "linear=false"
     )
 
     overlays = audio_overlays or []
