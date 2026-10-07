@@ -488,9 +488,15 @@ finalization when the authoritative local render changed after the original
 upload.
 
 The source94 incident that motivated this rule had:
-- stale R2: 35,695,399 bytes /
+- stale R2 pre-mastering bytes: 35,695,399 bytes /
+  content SHA-256
   `ee90a047cc83e6386d42140784686183fc647350d2e500c108c246c60ee3d710`;
-- authoritative local final: 35,698,219 bytes /
+- authoritative final MP4 bytes: 35,698,219 bytes /
+  content SHA-256
+  `28e30272f806ea3a36f42e6bb089170ce228de0896701ef9d20d956225a65b2d`;
+- the same final master also has platform `review.metadata` fingerprint
   `3a2b4f79c4cd492b33fbd0fc5255d6bd40bd5da2ba8dad4626a92094d754761e`.
+  That review fingerprint is a separate review identity and must not be compared
+  as though it were the file-content SHA-256 used by rendered-access storage.
 
 Do not finalize or publish a Short from a stale remote cache identity.
