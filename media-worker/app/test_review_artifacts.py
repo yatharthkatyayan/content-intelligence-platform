@@ -124,6 +124,109 @@ class ReviewArtifactTests(unittest.TestCase):
         self.assertTrue(artifact.audioPresent)
         self.assertTrue(artifact.artifactFingerprint)
 
+    def test_review_loudness_returns_ffmpeg_input_metrics(self):
+        metadata = review_artifacts.ReviewArtifactMetadata(
+            artifactType="GENERATED_VIDEO",
+            artifactId="final-short.mp4",
+            artifactFingerprint="abc123",
+            sizeBytes=1234,
+            durationSeconds=87.0,
+            width=1080,
+            height=1920,
+            frameRate="24000/1001",
+            audioPresent=True,
+        )
+        stderr = """
+[Parsed_loudnorm_0 @ 000000] {
+    "input_i" : "-14.10",
+    "input_tp" : "-1.32",
+    "input_lra" : "3.40",
+    "input_thresh" : "-24.01",
+    "output_i" : "-14.00"
+}
+"""
+
+        with (
+            patch.object(
+                review_artifacts,
+                "resolve_review_artifact",
+                return_value=Path("/tmp/final-short.mp4"),
+            ),
+            patch.object(
+                review_artifacts,
+                "_metadata_for",
+                return_value=metadata,
+            ),
+            patch.object(
+                review_artifacts,
+                "run_command",
+                return_value=SimpleNamespace(stdout="", stderr=stderr),
+            ) as run_mock,
+            patch.object(
+                review_artifacts,
+                "start_media_task",
+                return_value=("task-1", 1.0),
+            ),
+            patch.object(review_artifacts, "complete_media_task"),
+        ):
+            response = review_artifacts.review_artifact_loudness(
+                review_artifacts.ReviewArtifactRef(
+                    artifactType="GENERATED_VIDEO",
+                    artifactId="final-short.mp4",
+                )
+            )
+
+        self.assertEqual(-14.10, response.integratedLufs)
+        self.assertEqual(-1.32, response.truePeakDbtp)
+        self.assertEqual(3.40, response.loudnessRangeLu)
+        self.assertEqual(-24.01, response.thresholdLufs)
+        command = run_mock.call_args.args[0]
+        self.assertIn(
+            "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+            command,
+        )
+
+    def test_review_loudness_rejects_artifact_without_audio(self):
+        metadata = review_artifacts.ReviewArtifactMetadata(
+            artifactType="GENERATED_VIDEO",
+            artifactId="silent.mp4",
+            artifactFingerprint="abc123",
+            sizeBytes=1234,
+            durationSeconds=10.0,
+            width=1080,
+            height=1920,
+            frameRate="24/1",
+            audioPresent=False,
+        )
+
+        with (
+            patch.object(
+                review_artifacts,
+                "resolve_review_artifact",
+                return_value=Path("/tmp/silent.mp4"),
+            ),
+            patch.object(
+                review_artifacts,
+                "_metadata_for",
+                return_value=metadata,
+            ),
+            patch.object(
+                review_artifacts,
+                "start_media_task",
+                return_value=("task-1", 1.0),
+            ),
+            patch.object(review_artifacts, "fail_media_task"),
+        ):
+            with self.assertRaises(HTTPException) as context:
+                review_artifacts.review_artifact_loudness(
+                    review_artifacts.ReviewArtifactRef(
+                        artifactType="GENERATED_VIDEO",
+                        artifactId="silent.mp4",
+                    )
+                )
+
+        self.assertEqual(422, context.exception.status_code)
+
     def test_review_frames_include_artifact_identity_and_exact_timestamps(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
