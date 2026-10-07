@@ -104,6 +104,103 @@ class VisualFinishMasterTests(unittest.TestCase):
             response.filePath,
         )
 
+    def test_visual_finish_master_reuses_valid_existing_output(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            media_root = Path(temp_dir).resolve()
+            video_root = media_root / "videos"
+            finish_root = media_root / "finish-masters"
+            video_root.mkdir(parents=True)
+            finish_root.mkdir(parents=True)
+
+            source = video_root / "source94.mp4"
+            source.write_bytes(b"accepted-source94-master")
+            expected_sha = main.file_sha256(source)
+
+            output = finish_root / "source94-4k-cas018.mp4"
+            output.write_bytes(b"already-finished-master")
+
+            source_probe = {
+                "format": {"duration": "86.959"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 1080,
+                        "height": 1920,
+                        "r_frame_rate": "24000/1001",
+                    },
+                    {"codec_type": "audio", "codec_name": "aac"},
+                ],
+            }
+            output_probe = {
+                "format": {"duration": "86.959"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 2160,
+                        "height": 3840,
+                        "r_frame_rate": "24000/1001",
+                    },
+                    {"codec_type": "audio", "codec_name": "aac"},
+                ],
+            }
+
+            with (
+                patch.object(main, "MEDIA_ROOT", media_root),
+                patch.object(main, "VIDEO_DIR", video_root),
+                patch.object(main, "FINISH_MASTER_DIR", finish_root),
+                patch.object(
+                    main,
+                    "probe_local_episode",
+                    side_effect=[source_probe, output_probe],
+                ),
+                patch.object(
+                    main,
+                    "start_media_task",
+                    return_value=("task-1", 1.0),
+                ),
+                patch.object(main, "complete_media_task"),
+                patch.object(main, "fail_media_task"),
+                patch.object(main, "run_command") as run_command,
+            ):
+                response = main.visual_finish_master(
+                    main.VisualFinishMasterRequest(
+                        inputName=source.name,
+                        outputName=output.name,
+                        profile="cas018",
+                        expectedInputSha256=expected_sha,
+                    )
+                )
+
+        run_command.assert_not_called()
+        self.assertTrue(response.reusedExisting)
+        self.assertEqual(2160, response.width)
+        self.assertEqual(3840, response.height)
+        self.assertEqual(86.959, response.durationSeconds)
+        self.assertTrue(response.outputSha256)
+
+    def test_stable_probe_retries_transient_post_encode_failure(self):
+        probe = {
+            "format": {"duration": "1.0"},
+            "streams": [{"codec_type": "video"}],
+        }
+        with (
+            patch.object(
+                main,
+                "probe_local_episode",
+                side_effect=[RuntimeError("bind mount settling"), probe],
+            ) as probe_mock,
+            patch.object(main.time, "sleep") as sleep_mock,
+        ):
+            result = main.stable_probe_local_episode(
+                Path("/tmp/output.mp4"),
+                attempts=2,
+                delay_seconds=0.1,
+            )
+
+        self.assertEqual(probe, result)
+        self.assertEqual(2, probe_mock.call_count)
+        sleep_mock.assert_called_once_with(0.1)
+
     def test_visual_finish_master_rejects_sha_mismatch_before_ffmpeg(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             media_root = Path(temp_dir).resolve()
