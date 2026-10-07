@@ -313,6 +313,15 @@ service enablement or other real cost/security-boundary changes. If approval or
 missing source media is required, send the dependency through the Telegram
 notification path rather than relying on active chat monitoring.
 
+### Source-segment inspection
+
+- `source.segments`
+  - read-only view of persisted `SourceSegment` rows for one `sourceContentId`;
+  - use this when candidate/editorial materialization depends on exact segment
+    granularity or anchor-to-segment assignment;
+  - maps to `GET /api/v1/source-content/{sourceContentId}/segments` and does not
+    re-segment or mutate the episode.
+
 ### Anime Moment Hook / editorial workflow
 
 - `moment.plan`
