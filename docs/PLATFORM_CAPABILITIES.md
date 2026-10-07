@@ -999,3 +999,33 @@ Therefore an outbox `PENDING` response must not be conflated with a stuck
 Telegram provider message, and lack of a control result must not be conflated
 with a failed notification. Diagnose the control plane and outbox/provider state
 independently.
+
+
+### Final editorial plans may use intentional flashbacks/replays — 2026-10-07
+
+External GPT/ChatGPT final editorial plans are ordered by **output scene order**,
+not by monotonically increasing timestamps inside one episode.
+
+The final-plan validator therefore permits a later output scene to select an
+earlier source timestamp when the edit intentionally flashes back, replays a
+receipt, or otherwise uses non-linear source chronology. Each selected range
+must still:
+- stay inside the declared story envelope;
+- satisfy its own source/narration duration and dialogue-boundary rules;
+- use explicit contiguous output scene order;
+- preserve the existing source-caption verification contract.
+
+This matches the media worker, which already preserves intentional flashbacks /
+replays while preventing accidental forward overlap. The old Java-only
+monotonic-timestamp validator was removed in commits
+`35fe2125500fcbfbb68947ad27585973957bd0e0`,
+`7ff842038f2b0f608ba4f9047d9543aa0d7f8daa` and
+`4670bd1123413b24e3b5f6116bc3bd4003e8bb58`.
+
+Local updater validation passed **94 Spring tests, 0 failures / 0 errors**, plus
+the existing control-agent/media-worker/media-bridge gates, and deployed SHA
+`4670bd1123413b24e3b5f6116bc3bd4003e8bb58` successfully.
+
+Do not weaken a stronger engagement edit merely to keep episode timestamps
+monotonic. Non-linear editorial order is supported; accidental overlap and
+invalid scene ranges remain rejected/normalized.
