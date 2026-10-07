@@ -18,9 +18,9 @@
     "runLedger": "docs/short-production-runs/2026-10-07-next-short-001.md",
     "basis": "User explicitly authorized Pass 2 to start after Pass 1 reached 1877/1877 reviewed words."
   },
-  "reviewedThroughWordIndex": 300,
-  "reviewedWordCount": 301,
-  "reviewedPercent": 16.04,
+  "reviewedThroughWordIndex": 460,
+  "reviewedWordCount": 461,
+  "reviewedPercent": 24.56,
   "reviewedWordIndexes": [
     0,
     1,
@@ -322,7 +322,167 @@
     297,
     298,
     299,
-    300
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460
   ],
   "evidence": {
     "directModelAudioAvailable": false,
@@ -380,6 +540,17 @@
         215.523
       ],
       "note": "The actual stored JPEG frames from the 169-219s source94 review window were re-consumed in this Pass-2 chat. They corroborate Maki exiting the vault-area sequence and the Maki/Megumi conversation setting, but are not lexical authority."
+    },
+    "reusedProxyVisualReviewPhase3": {
+      "controlIssues": [
+        1146,
+        1147
+      ],
+      "rangeSeconds": [
+        219,
+        316
+      ],
+      "note": "Selected actual stored JPEG frames from the source94 219-316s review windows were re-consumed during Pass 2 phase 3. They corroborate the Maki/Megumi conversation, corridor/vault transition, and later Zenin meeting continuity, but remain visual/context evidence only and are not lexical authority."
     }
   },
   "decisions": [
@@ -534,49 +705,125 @@
       ],
       "confidence": 0.99,
       "reason": "Pass 2 independently reconfirms the coherent dub sentence 'Does it even matter what the members of the Zenin clan think about it?' WhisperX inserted a zero-confidence 'No' and a duplicate malformed 'Zenian' overlapping the correctly recognized 'Zenin'. Preserve the 285-300 timing span and correct the lexical span only."
+    },
+    {
+      "startWordIndex": 301,
+      "endWordIndex": 319,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 301-319 was explicitly re-reviewed. The strongest English-dub lexical evidence corroborates 'you get all those benefits if you became the head, too, so just do it already. It's too soon.' No lexical or timing change is justified."
+    },
+    {
+      "startWordIndex": 320,
+      "endWordIndex": 320,
+      "status": "PASS2_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "It"
+      ],
+      "alternateCandidateWords": [
+        "<omitted>"
+      ],
+      "reason": "Pass 2 independently preserves the ambiguity. Immutable WhisperX contains a zero-confidence standalone 'It' before 'can't be me yet.' Supporting subtitle/context evidence says 'It can't be me yet,' while the English-audio transcript renders 'Can't be me yet.' Direct model-consumable audio is still unavailable, so do not guess or suppress this timing anchor."
+    },
+    {
+      "startWordIndex": 321,
+      "endWordIndex": 333,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 321-333 was explicitly re-reviewed. The line 'can't be me yet. I wouldn't be able to create a place for...' is corroborated by the supporting English-dub/context evidence."
+    },
+    {
+      "startWordIndex": 334,
+      "endWordIndex": 334,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "my..."
+      ],
+      "verifiedWords": [
+        "Mai."
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms the proper name Mai. Subtitle/context evidence explicitly identifies Mai, and the English-audio transcript's 'mine' is consistent with an ASR confusion around the /maɪ/ sound. Preserve immutable timing/index 334 and correct only the lexical token."
+    },
+    {
+      "startWordIndex": 335,
+      "endWordIndex": 387,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 335-387 was explicitly re-reviewed. The Maki confrontation and later 'planning this from the get-go / jumped the gun like always' exchange are corroborated by the English-dub/context evidence, including low-confidence baseline tokens."
+    },
+    {
+      "startWordIndex": 388,
+      "endWordIndex": 388,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Megami"
+      ],
+      "verifiedWords": [
+        "Megumi"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms the canonical character name Megumi Fushiguro. Preserve immutable timing/index 388 and correct spelling only."
+    },
+    {
+      "startWordIndex": 389,
+      "endWordIndex": 438,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 389-438 was explicitly re-reviewed. Supporting English-dub evidence corroborates the discussion of Megumi Fushiguro, repairing relations with the Gojo clan, and the money/cursed-tools concern."
+    },
+    {
+      "startWordIndex": 439,
+      "endWordIndex": 439,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "dilly-dally?"
+      ],
+      "verifiedWords": [
+        "dilly-dallying?"
+      ],
+      "confidence": 0.98,
+      "reason": "Pass 2 found a lexical defect missed in Pass 1. The strongest English-dub transcript and an independent transcript/context source both render the exact line as 'Then why were you dilly-dallying?' Preserve immutable timing/index 439 and correct only the inflected word."
+    },
+    {
+      "startWordIndex": 440,
+      "endWordIndex": 460,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 440-460 was explicitly re-reviewed. The line about Fushiguro's other alliances and being friendly with Noritoshi, the next head of the Kamo clan, is corroborated by English-dub/context evidence."
     }
   ],
   "qualityChecks": {
     "contiguousCoverage": true,
     "expectedStartWordIndex": 0,
-    "expectedEndWordIndex": 300,
-    "reviewedIndexCount": 301,
+    "expectedEndWordIndex": 460,
+    "reviewedIndexCount": 461,
     "gapCount": 0,
     "overlapCount": 0,
     "explicitWordByWordReview": true,
     "guessedAmbiguityCount": 0,
-    "unresolvedPass2AmbiguityCount": 1,
-    "confirmedPass2CorrectionCount": 5
+    "unresolvedPass2AmbiguityCount": 2,
+    "confirmedPass2CorrectionCount": 8
   },
   "invariants": [
-    "Every baseline index 0-140 was explicitly considered during Pass 2; compact decision ranges are storage compression only.",
+    "Every baseline index 0-460 was explicitly considered during Pass 2; compact decision ranges are storage compression only.",
     "WhisperX word indexes/order/timestamps remain immutable timing authority.",
     "Pass-1 decisions were treated as hypotheses to re-check, not copied as automatic Pass-2 acceptance.",
     "Supporting subtitles/transcripts remain lexical/context evidence only and do not replace English-dub timing authority.",
     "Index 0 remains unresolved; no timing-free leading 'Well,' is inserted.",
+    "Index 320 remains unresolved because English-audio/context evidence conflicts on whether the zero-confidence leading 'It' is spoken.",
     "Final READY submission remains forbidden until Pass 2 covers all 1877 indexes and all unresolved ambiguities are reconciled.",
-    "Pass-2 chunk 2 independently reconfirmed the Zenin/Satoru/name and omitted-word repairs in indexes 141-300; no Pass-1 correction in this block was accepted without re-review."
+    "Pass-2 chunk 3 independently reconfirmed Mai/Megumi repairs and found a new correction at index 439: 'dilly-dally?' -> 'dilly-dallying?'."
   ],
   "checkpoint": {
     "completedAt": "2026-10-07",
-    "phase": "PASS_2_CHUNK_2",
-    "reviewedRange": "141-300",
-    "cumulativeReviewedRange": "0-300",
+    "phase": "PASS_2_CHUNK_3",
+    "reviewedRange": "301-460",
+    "cumulativeReviewedRange": "0-460",
     "reviewedTimeRangeSeconds": [
-      169.476,
-      218.51
+      219.432,
+      311.315
     ],
-    "nextWordIndex": 301,
-    "note": "Pass 2 chunk 2 completed after explicit user continuation. Canonical docs and the required phase notification must be checkpointed before any later chunk.",
+    "nextWordIndex": 461,
+    "note": "Pass 2 chunk 3 completed after explicit user continuation. The phase review is durably checkpointed; the required ACTION_REQUIRED notification must be sent and reconciled before any later chunk.",
     "notification": {
-      "controlIssue": 1206,
-      "idempotencyKey": "source94-pass2-phase2-complete-20261007-v1",
-      "kind": "ACTION_REQUIRED",
-      "status": "ACCEPTED_PENDING",
-      "httpStatus": 202,
-      "eventId": 407,
-      "providerStatus": "PENDING",
-      "note": "The control issue completed successfully and Spring accepted notification event #407. Do not claim Telegram provider delivery until outbox/provider state reports DELIVERED."
+      "status": "NOT_SENT_YET",
+      "note": "Phase checkpoint written before notification dispatch per the caption-validation SOP."
     }
   }
 }
