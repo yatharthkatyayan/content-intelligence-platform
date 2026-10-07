@@ -1059,3 +1059,92 @@ action first returned the expected durable acceptance state
 Operationally, this is the required proof pattern for important notifications:
 persist first, then independently confirm `DELIVERED` when final delivery
 matters.
+
+## Mandatory readable Telegram authoring rule for every chat — 2026-10-07
+
+This rule applies to **every ChatGPT chat/session, future agent and code path**
+that sends a user-facing Telegram notification for the Content Platform.
+
+A notification is not acceptable merely because it is technically delivered.
+It must be immediately readable by a human on a phone.
+
+### Mandatory pre-send behavior
+
+Before the first Telegram send in a Content Platform chat/session, that chat
+must read this notification policy. Before **every** `notification.send` call,
+the chat must review the exact title/body it is about to send and rewrite it if
+it reads like machine output, logs, raw state or an internal control response.
+
+ChatGPT-originated notifications must supply an explicit `title` and a useful
+`message`. Do not rely on fallback/generated titles for normal chat-authored
+notifications.
+
+### Required readable structure
+
+Use this default structure unless the event is genuinely simpler:
+
+    <status emoji> <short concrete title>
+
+    <human-readable episode/source/job/Short identity>
+
+    <1-3 short paragraphs or compact bullet lines explaining the important
+    result, progress, failure or decision>
+
+    Next: <what happens next>              # only when useful
+
+    Action needed: <exact user action>     # only when user action is required
+
+Rules:
+- use a concrete title, not generic text such as `Update`, `Done` or
+  `Notification`;
+- pair internal IDs with human context whenever known, for example
+  `JJK S03E04 • source 94`, not only `sourceContentId=94`;
+- use blank lines between title, context, result and action sections;
+- use short sentences and compact bullets when multiple facts must be scanned;
+- keep the most important outcome near the top;
+- state progress in human terms, for example `141 / 1877 words (7.51%)`;
+- make failures understandable in plain English first, with at most the useful
+  technical reason after it;
+- make the exact requested user action explicit when using
+  `ACTION_REQUIRED` or `APPROVAL_REQUIRED`;
+- if no action is required, say so only when that clarification is useful;
+- keep the body concise enough to scan on a phone while preserving necessary
+  context; the 4000-character limit is still only a ceiling.
+
+### Prohibited chat-authored formats
+
+Do **not** send:
+- raw JSON/control responses;
+- stack traces, HTML error pages or full exception dumps;
+- dense log excerpts;
+- database/entity dumps;
+- a wall of text with no paragraph breaks;
+- a title followed only by an internal ID;
+- cryptic machine-state strings such as
+  `PROCESSING sourceContentId=94 nextIndex=141` without explanation;
+- GitHub issue numbers as the main user-facing context;
+- messages that say only `done`, `complete`, `continue` or similar vague
+  status text;
+- Markdown/code fences intended for ChatGPT rendering. Telegram notifications
+  should be authored as normal readable text; the sender owns Telegram HTML
+  escaping/presentation.
+
+If detailed technical diagnostics are useful, keep them in logs/control results
+and summarize only the part the user needs in Telegram.
+
+### Mandatory self-check for every chat
+
+Before sending, the chat must be able to answer **yes** to these questions:
+
+1. Can the user tell what happened from the title and first few lines?
+2. Is the affected episode/source/job/Short identifiable in human terms?
+3. Is the important result, failure or progress easy to scan?
+4. If user action is required, is the exact action stated explicitly?
+5. Have raw logs/JSON/internal-only details been removed or translated?
+6. Does the message use spacing/paragraphs so it is readable on a phone?
+
+If any answer is no, rewrite the notification **before** calling
+`notification.send`.
+
+This is a cross-chat operating invariant. Future chats must not weaken it back
+to terse, machine-oriented or ID-only Telegram messages.
