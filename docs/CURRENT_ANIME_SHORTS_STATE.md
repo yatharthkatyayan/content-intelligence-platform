@@ -881,3 +881,24 @@ Source94 phase-8 Telegram continuation:
 - detailed notification includes source/stage, progress, fixes, ambiguity, evidence and next exact index;
 - requested next action: resume Pass 1 from immutable index 1287 only after explicit user continuation.
 
+### Source94 caption reconciliation phase 1 — 2026-10-07
+
+The active next-Short concept remains **Maki's massacre needs three verdicts, not one** using JJK S03E04 / sourceContentId 94.
+
+Both mandatory whole-episode caption-review passes are complete at **1,877 / 1,877 immutable WhisperX words**. Reconciliation phase 1 then rechecked only the 15 retained ambiguity/timing findings against bounded windows from the exact local English-dub source.
+
+Current result:
+- 9 / 15 retained findings are reconciled;
+- 6 remain unresolved;
+- source94 remains `WAITING_FOR_CAPTION_VALIDATION` / `CAPTION_VALIDATION`;
+- final transcript verification has **not** been submitted;
+- Episode Intelligence, exact source planning and rendering remain gated.
+
+Important rule for continuation:
+- do not repeat either completed word-by-word pass;
+- continue only with the six residual blockers at indexes/ranges 490–491, 663–665, 870–879, 1161, the boundary before 1339, and the long missing-dialogue boundary before 1421;
+- immutable WhisperX timing remains authoritative;
+- do not claim direct listening: current ChatGPT transport still does not expose the proxy audio as model-consumable audio;
+- do not mark READY until the remaining ambiguity count can truthfully reach zero.
+
+Detailed evidence and the exact nine reconciled outcomes are preserved in `docs/transcript-verification/source-94-pass2-ledger.json` and the active run ledger `docs/short-production-runs/2026-10-07-next-short-001.md`.
