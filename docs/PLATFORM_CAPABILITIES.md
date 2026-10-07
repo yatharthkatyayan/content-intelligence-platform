@@ -663,7 +663,8 @@ allowlisted control action.
 
 Active-branch code now exposes:
 
-- `POST /api/v1/media/visual-finish-benchmark`
+- control action: `media.visual-finish-benchmark`;
+- media-worker endpoint: `POST /api/v1/media/visual-finish-benchmark`
 
 Purpose:
 - generate bounded 2160x3840 visual-only A/B clips from an already-generated
@@ -691,7 +692,33 @@ Safety bounds:
 
 Repository commits:
 - endpoint: `539d597c81f9a67c2819e61a6b646cc3787cdf58`;
-- focused guard tests: `43df8572adb38f5898f073ab0240302f54a9d026`.
+- media-worker focused guard tests:
+  `43df8572adb38f5898f073ab0240302f54a9d026`;
+- control action:
+  `4e78abe4e2196a562d63493088a915e71b0941ce`;
+- control-agent action tests:
+  `a9c625fcd03a730edbcacd2a453475462f1a6e41`.
+
+
+
+Control usage after deployment:
+
+`media.visual-finish-benchmark`
+
+with `args.payload` shaped like:
+
+```json
+{
+  "inputName": "content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4",
+  "ranges": [
+    {"label":"hook","startTimeSeconds":1.0,"endTimeSeconds":3.0}
+  ],
+  "candidates": ["lanczos","cas018"]
+}
+```
+
+This control action is mutating because it creates benchmark artifacts, but the
+underlying media-worker task remains phone-silent by policy.
 
 **Do not call this runtime capability yet.** It is repository-complete for the
 current phase but has not gone through the local updater/deployment gate.
