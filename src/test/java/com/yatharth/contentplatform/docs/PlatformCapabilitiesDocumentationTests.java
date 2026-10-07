@@ -91,26 +91,26 @@ class PlatformCapabilitiesDocumentationTests {
 
 
     @Test
-    void startupAndCompletionDocumentsRequireFutureScope() throws IOException {
+    void startupRoutingKeepsFutureScopeAvailableWithoutUniversalPreload()
+            throws IOException {
         Path root = repositoryRoot();
 
         String agents = Files.readString(root.resolve("AGENTS.md"));
-        String continuity = Files.readString(
-                root.resolve("docs/PROJECT_CONTINUITY.md")
+        String bootstrap = Files.readString(
+                root.resolve("docs/AGENT_BOOTSTRAP.md")
         );
         String futureScope = Files.readString(
                 root.resolve("docs/FUTURE_SCOPE.md")
         );
 
         assertThat(agents)
-                .contains("docs/FUTURE_SCOPE.md")
-                .contains("review it again before declaring substantive work complete");
-        assertThat(continuity)
-                .contains("docs/FUTURE_SCOPE.md")
-                .contains("future-scope review")
-                .contains("is mandatory");
-        assertThat(futureScope)
-                .contains("mandatory end-of-work checkpoint");
+                .contains("docs/AGENT_BOOTSTRAP.md")
+                .contains("docs/FUTURE_SCOPE.md");
+        assertThat(bootstrap)
+                .contains("Future-scope planning or a change to deferred work")
+                .contains("`docs/FUTURE_SCOPE.md`")
+                .contains("not on every startup");
+        assertThat(futureScope).isNotBlank();
     }
 
 
