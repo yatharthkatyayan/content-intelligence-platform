@@ -104,3 +104,18 @@ Stage 26 should:
 2. reconcile durable rendered-artifact/access identity as needed;
 3. provide one concise Short-ready Telegram action;
 4. keep YouTube publication separate — write/upload remains a human-approval gate.
+
+
+## Phase-boundary notification
+
+- control issue: **#1520**;
+- idempotency key:
+  `source94-stage25-complete-final-mastering-20261007-v1`;
+- notification event: **#530**;
+- kind: **ACTION_REQUIRED**;
+- delivery status: **DELIVERED**;
+- delivery attempts: **1**;
+- last delivery error: null;
+- delivered at: **2026-10-07T15:31:56.283389Z**;
+- delivery readback issue: **#1521**;
+- requested action: tell ChatGPT to continue to Stage 26.
