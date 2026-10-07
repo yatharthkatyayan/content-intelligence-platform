@@ -292,6 +292,11 @@ word-index attestation before the artifact can become READY.
   - reads the current persisted whole-episode verification.
 - `episode.status`
 - `episode.editorial-context`
+  - returns the production editorial context only after full transcript verification is READY;
+  - uses the READY verification's authoritative transcript configuration identity for transcript/correction lookup instead of the media worker's current transcription-provider config;
+  - this prevents a later provider/config change (for example WHISPER_X -> Groq) from breaking or silently switching the already-verified timing baseline;
+  - live source94 validation on 2026-10-07 returned WHISPER_X / distil-large-v3 with 1,877 verified words and 379 cached video edits after this fix;
+  - Episode Intelligence is still navigation/reference rather than final exact-media truth: final source selections require direct frame/shot/media inspection.
 - `episode.analysis-proxy`
 - `episode.intelligence.submit`
 - `episode.creative`
