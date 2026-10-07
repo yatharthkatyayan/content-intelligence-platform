@@ -117,6 +117,18 @@ CREATIVE_VIDEO_ENCODER = os.getenv(
 CREATIVE_NVENC_PRESET = os.getenv("CREATIVE_NVENC_PRESET", "p6").strip()
 CREATIVE_NVENC_TUNE = os.getenv("CREATIVE_NVENC_TUNE", "hq").strip()
 CREATIVE_NVENC_CQ = os.getenv("CREATIVE_NVENC_CQ", "18").strip()
+CREATIVE_PREMIUM_4K_VIDEO_PRESET = os.getenv(
+    "CREATIVE_PREMIUM_4K_VIDEO_PRESET",
+    "medium",
+).strip()
+CREATIVE_PREMIUM_4K_VIDEO_CRF = os.getenv(
+    "CREATIVE_PREMIUM_4K_VIDEO_CRF",
+    "17",
+).strip()
+CREATIVE_PREMIUM_4K_NVENC_CQ = os.getenv(
+    "CREATIVE_PREMIUM_4K_NVENC_CQ",
+    "17",
+).strip()
 CREATIVE_AUDIO_BITRATE = os.getenv("CREATIVE_AUDIO_BITRATE", "192k")
 CREATIVE_MASTER_LUFS = float(os.getenv("CREATIVE_MASTER_LUFS", "-14.0"))
 CREATIVE_MASTER_TRUE_PEAK_DBTP = float(
@@ -201,6 +213,29 @@ PICTURE_GRADE_FILTERS = {
         "curves=all='0/0 0.18/0.11 0.50/0.535 0.82/0.900 1/1',"
         "eq=saturation=1.110"
     ),
+}
+
+# Named creative-render profiles keep the legacy 1080 contract unchanged while
+# allowing bounded technical-quality experiments to opt into a deterministic
+# native 4K path. CAS is deliberately applied after final-canvas composition
+# and before ASS burn so line/detail enhancement never sharpens caption glyphs.
+CREATIVE_RENDER_PROFILES = {
+    "STANDARD_1080": {
+        "width": 1080,
+        "height": 1920,
+        "finishFilter": None,
+        "x264Preset": CREATIVE_VIDEO_PRESET,
+        "x264Crf": CREATIVE_VIDEO_CRF,
+        "nvencCq": CREATIVE_NVENC_CQ,
+    },
+    "PREMIUM_4K_CAS018": {
+        "width": 2160,
+        "height": 3840,
+        "finishFilter": "cas=strength=0.18,format=yuv420p",
+        "x264Preset": CREATIVE_PREMIUM_4K_VIDEO_PRESET,
+        "x264Crf": CREATIVE_PREMIUM_4K_VIDEO_CRF,
+        "nvencCq": CREATIVE_PREMIUM_4K_NVENC_CQ,
+    },
 }
 
 
@@ -389,6 +424,7 @@ class CreativeRenderRequest(BaseModel):
     narrationVoice: Optional[str] = None
     audioDesign: Optional[CreativeAudioDesign] = None
     pictureGrade: str = "NONE"
+    renderProfile: str = "STANDARD_1080"
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -3007,6 +3043,19 @@ def _picture_grade_source_prefix(
     )
 
 
+def _creative_render_profile_settings(
+    render_profile: str,
+) -> dict[str, object]:
+    normalized = (render_profile or "STANDARD_1080").strip().upper()
+    settings = CREATIVE_RENDER_PROFILES.get(normalized)
+    if settings is None:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported renderProfile: {render_profile}",
+        )
+    return settings
+
+
 def _cover_crop_filter(
     source_label: str,
     grade_prefix: str,
@@ -3015,6 +3064,8 @@ def _cover_crop_filter(
     focus_x: Optional[float],
     focus_y: Optional[float],
     zoom_scale: Optional[float],
+    output_width: int,
+    output_height: int,
 ) -> str:
     normalized_motion = (motion or "STATIC").strip().upper()
     target_zoom = float(zoom_scale or 1.0)
@@ -3053,22 +3104,24 @@ def _cover_crop_filter(
             ),
         )
 
-    # Scale to cover the 9:16 canvas, then apply a bounded additional zoom.
-    # Scale is evaluated per frame so PUSH_IN/PULL_OUT remains deterministic.
-    cover_factor = "max(1080/iw,1920/ih)"
+    # Scale directly from source pixels to the final 9:16 canvas. The 4K
+    # profile therefore does not upscale a previously rendered 1080 master.
+    cover_factor = f"max({output_width}/iw,{output_height}/ih)"
     scale_w = (
         f"ceil(iw*{cover_factor}*{zoom_expression}/2)*2"
     )
     scale_h = (
         f"ceil(ih*{cover_factor}*{zoom_expression}/2)*2"
     )
+    half_width = output_width / 2.0
+    half_height = output_height / 2.0
     crop_x = (
-        "max(0,min(iw-1080,"
-        f"iw*{focus_x_value:.6f}-540))"
+        f"max(0,min(iw-{output_width},"
+        f"iw*{focus_x_value:.6f}-{half_width:.6f}))"
     )
     crop_y = (
-        "max(0,min(ih-1920,"
-        f"ih*{focus_y_value:.6f}-960))"
+        f"max(0,min(ih-{output_height},"
+        f"ih*{focus_y_value:.6f}-{half_height:.6f}))"
     )
 
     return (
@@ -3079,7 +3132,7 @@ def _cover_crop_filter(
         + "':h='"
         + scale_h
         + "':eval=frame,"
-        + "crop=1080:1920:'"
+        + f"crop={output_width}:{output_height}:'"
         + crop_x
         + "':'"
         + crop_y
@@ -3096,7 +3149,16 @@ def _vertical_video_filter(
     focus_x: Optional[float] = None,
     focus_y: Optional[float] = None,
     zoom_scale: Optional[float] = None,
+    render_profile: str = "STANDARD_1080",
 ) -> str:
+    profile = _creative_render_profile_settings(render_profile)
+    output_width = int(profile["width"])
+    output_height = int(profile["height"])
+    portrait_height = int(round(output_height * 0.75))
+    blur_radius = max(
+        1,
+        int(round(25.0 * output_width / 1080.0)),
+    )
     grade_prefix, source_label = _picture_grade_source_prefix(
         picture_grade
     )
@@ -3111,9 +3173,9 @@ def _vertical_video_filter(
             return (
                 grade_prefix
                 + source_label
-                + "scale=1080:1920:"
+                + f"scale={output_width}:{output_height}:"
                 "force_original_aspect_ratio=increase,"
-                "crop=1080:1920,"
+                + f"crop={output_width}:{output_height},"
                 "setsar=1,format=yuv420p[video]"
             )
         return _cover_crop_filter(
@@ -3124,6 +3186,8 @@ def _vertical_video_filter(
             focus_x,
             focus_y,
             zoom_scale,
+            output_width,
+            output_height,
         )
 
     portrait_framings = {
@@ -3169,13 +3233,13 @@ def _vertical_video_filter(
             + source_label
             + "split=2[bg][fg];"
             "[bg]"
-            "scale=1080:1920:"
+            + f"scale={output_width}:{output_height}:"
             "force_original_aspect_ratio=increase,"
-            "crop=1080:1920,"
-            "boxblur=25:10[background];"
+            + f"crop={output_width}:{output_height},"
+            + f"boxblur={blur_radius}:10[background];"
             "[fg]"
-            f"crop='{crop_width}':'ih':'max(0,min(iw-{crop_width},{crop_x}))':0,"
-            "scale=1080:1440,"
+            + f"crop='{crop_width}':'ih':'max(0,min(iw-{crop_width},{crop_x}))':0,"
+            + f"scale={output_width}:{portrait_height},"
             "setsar=1[portrait];"
             "[background][portrait]"
             "overlay=(W-w)/2:(H-h)/2,"
@@ -3188,13 +3252,13 @@ def _vertical_video_filter(
             + source_label
             + "split=2[bg][fg];"
             "[bg]"
-            "scale=1080:1920:"
+            + f"scale={output_width}:{output_height}:"
             "force_original_aspect_ratio=increase,"
-            "crop=1080:1920,"
-            "boxblur=25:10"
+            + f"crop={output_width}:{output_height},"
+            + f"boxblur={blur_radius}:10"
             "[background];"
             "[fg]"
-            "scale=1080:1920:"
+            + f"scale={output_width}:{output_height}:"
             "force_original_aspect_ratio=decrease"
             "[foreground];"
             "[background][foreground]"
@@ -3299,7 +3363,16 @@ def _vertical_video_filter_with_shot_edits(
     duration_seconds: float,
     edits: List[VideoShotEdit],
     picture_grade: str = "NONE",
+    render_profile: str = "STANDARD_1080",
 ) -> str:
+    profile = _creative_render_profile_settings(render_profile)
+    output_width = int(profile["width"])
+    output_height = int(profile["height"])
+    portrait_height = int(round(output_height * 0.75))
+    blur_radius = max(
+        1,
+        int(round(25.0 * output_width / 1080.0)),
+    )
     crop_width = "ih*3/4"
     grade_prefix, source_label = _picture_grade_source_prefix(
         picture_grade
@@ -3313,11 +3386,13 @@ def _vertical_video_filter_with_shot_edits(
         grade_prefix
         + source_label
         + "split=2[bg][fg];"
-        "[bg]scale=1080:1920:force_original_aspect_ratio=increase,"
-        "crop=1080:1920,boxblur=25:10[background];"
+        "[bg]"
+        + f"scale={output_width}:{output_height}:force_original_aspect_ratio=increase,"
+        + f"crop={output_width}:{output_height},"
+        + f"boxblur={blur_radius}:10[background];"
         "[fg]"
-        f"crop='{crop_width}':'ih':'max(0,min(iw-{crop_width},{crop_x}))':0,"
-        "scale=1080:1440,setsar=1[portrait];"
+        + f"crop='{crop_width}':'ih':'max(0,min(iw-{crop_width},{crop_x}))':0,"
+        + f"scale={output_width}:{portrait_height},setsar=1[portrait];"
         "[background][portrait]overlay=(W-w)/2:(H-h)/2,"
         "setsar=1,format=yuv420p[video]"
     )
@@ -3332,7 +3407,10 @@ def _scene_shot_edits(
     return [edit for edit in all_edits if edit.sceneOrder == scene_order]
 
 
-def _creative_video_encode_args() -> List[str]:
+def _creative_video_encode_args(
+    render_profile: str = "STANDARD_1080",
+) -> List[str]:
+    profile = _creative_render_profile_settings(render_profile)
     common = [
         "-pix_fmt", "yuv420p",
         "-color_primaries", "bt709",
@@ -3344,8 +3422,8 @@ def _creative_video_encode_args() -> List[str]:
     if CREATIVE_VIDEO_ENCODER == "libx264":
         return [
             "-c:v", "libx264",
-            "-preset", CREATIVE_VIDEO_PRESET,
-            "-crf", CREATIVE_VIDEO_CRF,
+            "-preset", str(profile["x264Preset"]),
+            "-crf", str(profile["x264Crf"]),
             *common,
         ]
 
@@ -3355,7 +3433,7 @@ def _creative_video_encode_args() -> List[str]:
             "-preset", CREATIVE_NVENC_PRESET,
             "-tune", CREATIVE_NVENC_TUNE,
             "-rc", "vbr",
-            "-cq", CREATIVE_NVENC_CQ,
+            "-cq", str(profile["nvencCq"]),
             "-b:v", "0",
             *common,
         ]
