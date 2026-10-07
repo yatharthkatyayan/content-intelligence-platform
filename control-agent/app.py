@@ -178,6 +178,7 @@ MUTATING_ACTIONS = {
     "moment.final-plan.submit",
     "media.render",
     "media.visual-finish-benchmark",
+    "media.visual-finish-master",
     "media.render-repo-file",
     "publication.prepare",
     "publication.approve",
@@ -1594,9 +1595,10 @@ def required_review_artifact_type(
         "ANALYSIS_PROXY",
         "GENERATED_VIDEO",
         "FINISH_BENCHMARK",
+        "FINISH_MASTER",
     }:
         raise ValueError(
-            "artifactType must be ANALYSIS_PROXY, GENERATED_VIDEO, or FINISH_BENCHMARK"
+            "artifactType must be ANALYSIS_PROXY, GENERATED_VIDEO, FINISH_BENCHMARK, or FINISH_MASTER"
         )
     return artifact_type
 
@@ -4422,6 +4424,21 @@ def command_to_call(
             (
                 f"{MEDIA_WORKER_BASE_URL}"
                 "/api/v1/media/visual-finish-benchmark"
+            ),
+            payload,
+        )
+
+    if action == "media.visual-finish-master":
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "media.visual-finish-master requires args.payload"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{MEDIA_WORKER_BASE_URL}"
+                "/api/v1/media/visual-finish-master"
             ),
             payload,
         )
