@@ -184,6 +184,22 @@ VISUAL_FINISH_MASTER_ALLOWED_PROFILES = {
 }
 
 
+# Named, deterministic SDR picture grades. These are applied to the source
+# picture before framing/composition and before ASS caption burn so subtitle /
+# creator-caption colors remain authoritative.
+PICTURE_GRADE_FILTERS = {
+    "NONE": None,
+    "PREMIUM_SDR_LIGHT": (
+        "curves=all='0/0 0.18/0.15 0.50/0.52 0.82/0.86 1/1',"
+        "eq=saturation=1.055"
+    ),
+    "PREMIUM_SDR_CINEMATIC": (
+        "curves=all='0/0 0.18/0.13 0.50/0.525 0.82/0.885 1/1',"
+        "eq=saturation=1.085"
+    ),
+}
+
+
 PLATFORM_NOTIFICATION_URL = os.getenv(
     "PLATFORM_NOTIFICATION_URL",
     "",
@@ -365,6 +381,7 @@ class CreativeRenderRequest(BaseModel):
     narrationPlaybackRate: float = Field(default=1.0, ge=0.5, le=2.0)
     narrationVoice: Optional[str] = None
     audioDesign: Optional[CreativeAudioDesign] = None
+    pictureGrade: str = "NONE"
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -2963,15 +2980,40 @@ def create_source_clip(
 # A blurred copy fills the 9:16 background.
 # ============================================================
 
+def _picture_grade_source_prefix(
+    picture_grade: str,
+) -> tuple[str, str]:
+    profile = (picture_grade or "NONE").strip().upper()
+    if profile not in PICTURE_GRADE_FILTERS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported pictureGrade: {picture_grade}",
+        )
+
+    grade_filter = PICTURE_GRADE_FILTERS[profile]
+    if grade_filter is None:
+        return "", "[0:v]"
+
+    return (
+        f"[0:v]{grade_filter}[graded_source];",
+        "[graded_source]",
+    )
+
+
 def _vertical_video_filter(
     framing: str,
     motion: str = "STATIC",
     duration_seconds: Optional[float] = None,
+    picture_grade: str = "NONE",
 ) -> str:
+    grade_prefix, source_label = _picture_grade_source_prefix(
+        picture_grade
+    )
 
     if framing == "COVER_CROP":
         return (
-            "[0:v]"
+            grade_prefix
+            + source_label
             "scale=1080:1920:"
             "force_original_aspect_ratio=increase,"
             "crop=1080:1920,"
@@ -3017,7 +3059,9 @@ def _vertical_video_filter(
             )
 
         return (
-            "[0:v]split=2[bg][fg];"
+            grade_prefix
+            + source_label
+            + "split=2[bg][fg];"
             "[bg]"
             "scale=1080:1920:"
             "force_original_aspect_ratio=increase,"
@@ -3034,7 +3078,9 @@ def _vertical_video_filter(
 
     if framing == "FIT_BLUR":
         return (
-            "[0:v]split=2[bg][fg];"
+            grade_prefix
+            + source_label
+            + "split=2[bg][fg];"
             "[bg]"
             "scale=1080:1920:"
             "force_original_aspect_ratio=increase,"
@@ -3146,15 +3192,21 @@ def _vertical_video_filter_with_shot_edits(
     scene_start_time_seconds: float,
     duration_seconds: float,
     edits: List[VideoShotEdit],
+    picture_grade: str = "NONE",
 ) -> str:
     crop_width = "ih*3/4"
+    grade_prefix, source_label = _picture_grade_source_prefix(
+        picture_grade
+    )
     crop_x = _shot_edit_crop_x_expression(
         scene_start_time_seconds,
         duration_seconds,
         edits,
     )
     return (
-        "[0:v]split=2[bg][fg];"
+        grade_prefix
+        + source_label
+        + "split=2[bg][fg];"
         "[bg]scale=1080:1920:force_original_aspect_ratio=increase,"
         "crop=1080:1920,boxblur=25:10[background];"
         "[fg]"
@@ -3466,11 +3518,13 @@ def _video_filter_with_optional_ass(
     caption_file: Optional[Path] = None,
     motion: str = "STATIC",
     duration_seconds: Optional[float] = None,
+    picture_grade: str = "NONE",
 ) -> tuple[str, str]:
     filter_graph = _vertical_video_filter(
         framing,
         motion=motion,
         duration_seconds=duration_seconds,
+        picture_grade=picture_grade,
     )
     if caption_file is None:
         return filter_graph, "[video]"
