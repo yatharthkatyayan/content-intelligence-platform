@@ -2,6 +2,7 @@ import os
 import http.client
 import hashlib
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -151,6 +152,8 @@ SILENT_NOTIFICATION_TASK_TYPES = {
     "ANIME_ANALYSIS_PROXY",
     "REVIEW_ARTIFACT_LIST",
     "REVIEW_ARTIFACT_METADATA",
+    "REVIEW_ARTIFACT_LOUDNESS",
+    "REVIEW_ARTIFACT_MASTERING_PREVIEW",
     "REVIEW_ARTIFACT_FRAMES",
     "REVIEW_ARTIFACT_AUDIO",
     "REVIEW_ARTIFACT_AUDIO_TRANSCRIPT",
@@ -2772,6 +2775,243 @@ def _creative_audio_encode_args() -> List[str]:
     ]
 
 
+def _creative_loudnorm_measure_filter() -> str:
+    return (
+        f"loudnorm=I={CREATIVE_MASTER_LUFS:.1f}:"
+        f"TP={CREATIVE_MASTER_TRUE_PEAK_DBTP:.1f}:"
+        f"LRA={CREATIVE_MASTER_LRA:.1f}:"
+        "print_format=json"
+    )
+
+
+def _parse_creative_loudnorm_measurement(
+    stderr_text: str,
+) -> dict[str, float]:
+    text = stderr_text or ""
+    end = text.rfind("}")
+    start = text.rfind("{", 0, end + 1)
+    if start < 0 or end <= start:
+        raise HTTPException(
+            status_code=500,
+            detail="FFmpeg loudnorm first pass did not return JSON",
+        )
+
+    try:
+        payload = json.loads(text[start : end + 1])
+        measurement = {
+            "input_i": float(payload["input_i"]),
+            "input_tp": float(payload["input_tp"]),
+            "input_lra": float(payload["input_lra"]),
+            "input_thresh": float(payload["input_thresh"]),
+            "target_offset": float(payload["target_offset"]),
+        }
+    except (
+        KeyError,
+        TypeError,
+        ValueError,
+        json.JSONDecodeError,
+    ) as exception:
+        raise HTTPException(
+            status_code=500,
+            detail="FFmpeg loudnorm first pass returned invalid metrics",
+        ) from exception
+
+    if not all(math.isfinite(value) for value in measurement.values()):
+        raise HTTPException(
+            status_code=500,
+            detail="FFmpeg loudnorm first pass returned non-finite metrics",
+        )
+    return measurement
+
+
+def _creative_loudnorm_second_pass_filter(
+    measurement: dict[str, float],
+) -> str:
+    # Explicit dynamic mode is intentional. A linear +2dB gain is often
+    # impossible for anime mixes whose dialogue/action peaks already sit near
+    # the true-peak ceiling. Supplying measured first-pass values gives
+    # loudnorm the information needed to hit integrated loudness while
+    # dynamically containing those peaks.
+    return (
+        f"loudnorm=I={CREATIVE_MASTER_LUFS:.1f}:"
+        f"TP={CREATIVE_MASTER_TRUE_PEAK_DBTP:.1f}:"
+        f"LRA={CREATIVE_MASTER_LRA:.1f}:"
+        f"measured_I={measurement['input_i']:.3f}:"
+        f"measured_TP={measurement['input_tp']:.3f}:"
+        f"measured_LRA={measurement['input_lra']:.3f}:"
+        f"measured_thresh={measurement['input_thresh']:.3f}:"
+        f"offset={measurement['target_offset']:.3f}:"
+        "linear=false:"
+        "print_format=summary"
+    )
+
+
+def _creative_audio_input_command(
+    concat_file: Path,
+    audio_overlays: list[tuple[Path, float, float]],
+) -> list[str]:
+    command = [
+        "ffmpeg",
+        "-y",
+        "-hide_banner",
+        "-nostats",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        str(concat_file),
+    ]
+    for overlay_path, _, _ in audio_overlays:
+        command.extend(["-i", str(overlay_path)])
+    return command
+
+
+def _creative_audio_mix_filter_parts(
+    audio_overlays: list[tuple[Path, float, float]],
+) -> tuple[list[str], str]:
+    filter_parts = ["[0:a:0]volume=1.0[base]"]
+    mix_labels = ["[base]"]
+
+    for index, (_, delay_seconds, volume) in enumerate(
+        audio_overlays,
+        start=1,
+    ):
+        delay_ms = max(
+            0,
+            int(round(delay_seconds * 1000.0)),
+        )
+        label = f"overlay{index}"
+        filter_parts.append(
+            f"[{index}:a:0]volume={volume:.4f},"
+            f"adelay={delay_ms}:all=1[{label}]"
+        )
+        mix_labels.append(f"[{label}]")
+
+    mixed_label = "mixed"
+    filter_parts.append(
+        "".join(mix_labels)
+        + f"amix=inputs={len(mix_labels)}:"
+        "duration=first:dropout_transition=0:"
+        "normalize=0"
+        + f"[{mixed_label}]"
+    )
+    return filter_parts, mixed_label
+
+
+def measure_creative_mastering_inputs(
+    concat_file: Path,
+    audio_overlays: Optional[list[tuple[Path, float, float]]] = None,
+) -> dict[str, float]:
+    overlays = audio_overlays or []
+    command = _creative_audio_input_command(
+        concat_file,
+        overlays,
+    )
+    measure_filter = _creative_loudnorm_measure_filter()
+
+    if not overlays:
+        command.extend([
+            "-map", "0:a:0",
+            "-vn",
+            "-af", measure_filter,
+            "-f", "null",
+            "-",
+        ])
+    else:
+        filter_parts, mixed_label = _creative_audio_mix_filter_parts(
+            overlays,
+        )
+        filter_parts.append(
+            f"[{mixed_label}]{measure_filter}[analysis]"
+        )
+        command.extend([
+            "-filter_complex",
+            ";".join(filter_parts),
+            "-map",
+            "[analysis]",
+            "-vn",
+            "-f",
+            "null",
+            "-",
+        ])
+
+    result = run_command(
+        command,
+        "MEASURE CREATIVE MASTER FIRST PASS",
+    )
+    return _parse_creative_loudnorm_measurement(
+        result.stderr,
+    )
+
+
+def measure_audio_file_loudness(
+    input_path: Path,
+) -> dict[str, float]:
+    result = run_command(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-nostats",
+            "-i",
+            str(input_path),
+            "-map",
+            "0:a:0",
+            "-vn",
+            "-af",
+            _creative_loudnorm_measure_filter(),
+            "-f",
+            "null",
+            "-",
+        ],
+        "MEASURE AUDIO FILE LOUDNESS",
+    )
+    return _parse_creative_loudnorm_measurement(
+        result.stderr,
+    )
+
+
+def remaster_video_audio_two_pass(
+    input_path: Path,
+    output_path: Path,
+) -> tuple[dict[str, float], dict[str, float]]:
+    first_pass = measure_audio_file_loudness(
+        input_path,
+    )
+    run_command(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-nostats",
+            "-i",
+            str(input_path),
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0",
+            "-c:v",
+            "copy",
+            "-af",
+            _creative_loudnorm_second_pass_filter(first_pass),
+            *_creative_audio_encode_args(),
+            "-movflags",
+            "+faststart",
+            str(output_path),
+        ],
+        "TWO PASS AUDIO MASTERING PREVIEW",
+    )
+    if not output_path.is_file() or output_path.stat().st_size <= 0:
+        raise HTTPException(
+            status_code=500,
+            detail="Two-pass mastering preview was not created",
+        )
+    second_pass = measure_audio_file_loudness(
+        output_path,
+    )
+    return first_pass, second_pass
+
+
 def _video_filter_with_optional_ass(
     framing: str,
     caption_file: Optional[Path] = None,
@@ -3042,27 +3282,22 @@ def finalize_creative_video(
     audio_overlays: Optional[list[tuple[Path, float, float]]] = None,
 ) -> None:
     # All scenes share one 1080x1920 H.264/AAC contract. Video is copied;
-    # only the final audio is decoded/mixed/mastered/re-encoded.
-    loudnorm = (
-        f"loudnorm=I={CREATIVE_MASTER_LUFS:.1f}:"
-        f"TP={CREATIVE_MASTER_TRUE_PEAK_DBTP:.1f}:"
-        f"LRA={CREATIVE_MASTER_LRA:.1f}:"
-        "linear=false"
-    )
-
+    # only the final audio is decoded/mixed/mastered/re-encoded. Mastering is
+    # measured first, then rendered from the same source/mix with the exact
+    # first-pass values so integrated loudness is not guessed from a blind
+    # single-pass loudnorm invocation.
     overlays = audio_overlays or []
-    command = [
-        "ffmpeg", "-y",
-        "-f", "concat",
-        "-safe", "0",
-        "-i", str(concat_file),
-    ]
-
-    for overlay_path, _, _ in overlays:
-        command.extend([
-            "-i",
-            str(overlay_path),
-        ])
+    first_pass = measure_creative_mastering_inputs(
+        concat_file,
+        overlays,
+    )
+    loudnorm = _creative_loudnorm_second_pass_filter(
+        first_pass,
+    )
+    command = _creative_audio_input_command(
+        concat_file,
+        overlays,
+    )
 
     if not overlays:
         command.extend([
@@ -3076,35 +3311,12 @@ def finalize_creative_video(
         ])
         run_command(
             command,
-            "FINALIZE CREATIVE VIDEO",
+            "FINALIZE CREATIVE VIDEO TWO PASS MASTER",
         )
         return
 
-    filter_parts = ["[0:a:0]volume=1.0[base]"]
-    mix_labels = ["[base]"]
-
-    for index, (_, delay_seconds, volume) in enumerate(
+    filter_parts, mixed_label = _creative_audio_mix_filter_parts(
         overlays,
-        start=1,
-    ):
-        delay_ms = max(
-            0,
-            int(round(delay_seconds * 1000.0)),
-        )
-        label = f"overlay{index}"
-        filter_parts.append(
-            f"[{index}:a:0]volume={volume:.4f},"
-            f"adelay={delay_ms}:all=1[{label}]"
-        )
-        mix_labels.append(f"[{label}]")
-
-    mixed_label = "mixed"
-    filter_parts.append(
-        "".join(mix_labels)
-        + f"amix=inputs={len(mix_labels)}:"
-        "duration=first:dropout_transition=0:"
-        "normalize=0"
-        + f"[{mixed_label}]"
     )
     filter_parts.append(
         f"[{mixed_label}]{loudnorm}[master]"
@@ -3123,7 +3335,7 @@ def finalize_creative_video(
 
     run_command(
         command,
-        "FINALIZE CREATIVE VIDEO WITH AUDIO DESIGN",
+        "FINALIZE CREATIVE VIDEO WITH TWO PASS AUDIO DESIGN MASTER",
     )
 
 
