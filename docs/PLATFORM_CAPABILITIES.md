@@ -1029,3 +1029,28 @@ the existing control-agent/media-worker/media-bridge gates, and deployed SHA
 Do not weaken a stronger engagement edit merely to keep episode timestamps
 monotonic. Non-linear editorial order is supported; accidental overlap and
 invalid scene ranges remain rejected/normalized.
+
+
+### Shot-edit framing precedence — 2026-10-07
+
+For creative anime rendering, `videoShotEdits` take precedence over a scene's
+fallback `visual.framing` in both `PLAY_SOURCE` and
+`NARRATION_OVER_SOURCE`.
+
+Current behavior:
+- when shot edits exist, the media worker renders the shot-aware 3:4 portrait
+  foreground over the blurred 9:16 background;
+- `focusX` controls the precise horizontal crop center;
+- `PAN_LEFT` / `PAN_RIGHT` animate that portrait crop around the detected
+  subject;
+- scene-level `PORTRAIT_LEFT/CENTER/RIGHT` or `FIT_BLUR` is consulted only
+  when no shot edits exist for that scene.
+
+Operational implication:
+- do not assume setting a scene to `FIT_BLUR` will preserve the full source
+  composition if cached/generated `videoShotEdits` are also present;
+- if a future shot genuinely requires full-source/FIT_BLUR composition, either
+  suppress/override shot edits for that scene or add an explicit wide-safe
+  shot-edit mode before rendering;
+- this is not a blocker for source94 Stage 17: direct proxy-frame review found
+  all selected scenes readable with the current portrait-first shot edits.
