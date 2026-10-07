@@ -46,7 +46,7 @@ public class RenderedShortArtifactService {
     public void queueForCompletedJob(MediaProcessingJob job) {
         if (job == null
                 || job.getId() == null
-                || job.getJobType() != MediaProcessingJobType.CREATIVE_RENDER
+                || !isReviewableJobType(job.getJobType())
                 || job.getStatus() != MediaProcessingJobStatus.COMPLETED
                 || job.getOutputFilePath() == null
                 || job.getOutputFilePath().isBlank()) {
@@ -66,8 +66,47 @@ public class RenderedShortArtifactService {
     }
 
     @Transactional
+    public RenderedShortAccessResponse ensureGeneratedVideoAccess(
+            String outputFileName,
+            Integer durationSeconds
+    ) {
+        Path localFile = resolveLocalVideoPath(outputFileName);
+        String normalizedOutputPath =
+                "generated/videos/" + localFile.getFileName();
+
+        MediaProcessingJob job = mediaJobRepository
+                .findFirstByOutputFilePathAndJobTypeOrderByCreatedAtDesc(
+                        normalizedOutputPath,
+                        MediaProcessingJobType.REVIEW_ARTIFACT
+                )
+                .orElse(null);
+
+        if (job == null) {
+            Instant now = Instant.now();
+            job = new MediaProcessingJob();
+            job.setJobType(MediaProcessingJobType.REVIEW_ARTIFACT);
+            job.setStatus(MediaProcessingJobStatus.COMPLETED);
+            job.setRetryCount(0);
+            job.setQueuedAt(now);
+            job.setStartedAt(now);
+            job.setCompletedAt(now);
+            job.setOutputFilePath(normalizedOutputPath);
+            job.setDurationSeconds(durationSeconds);
+            job.setRenderRevision(sha256(localFile));
+            job = mediaJobRepository.saveAndFlush(job);
+        } else if (durationSeconds != null
+                && !durationSeconds.equals(job.getDurationSeconds())) {
+            job.setDurationSeconds(durationSeconds);
+            job = mediaJobRepository.saveAndFlush(job);
+        }
+
+        queueForCompletedJob(job);
+        return ensureAccess(job.getId());
+    }
+
+    @Transactional
     public RenderedShortAccessResponse ensureAccess(Long mediaJobId) {
-        MediaProcessingJob job = requiredCompletedCreativeJob(mediaJobId);
+        MediaProcessingJob job = requiredCompletedReviewableJob(mediaJobId);
         queueForCompletedJob(job);
 
         RenderedShortArtifact artifact =
@@ -102,7 +141,7 @@ public class RenderedShortArtifactService {
 
     @Transactional(readOnly = true)
     public RenderedShortAccessResponse getAccess(Long mediaJobId) {
-        requiredCompletedCreativeJob(mediaJobId);
+        requiredCompletedReviewableJob(mediaJobId);
 
         RenderedShortArtifact artifact =
                 artifactRepository.findByMediaJobId(mediaJobId)
@@ -138,7 +177,7 @@ public class RenderedShortArtifactService {
 
         try {
             MediaProcessingJob job =
-                    requiredCompletedCreativeJob(artifact.getMediaJobId());
+                    requiredCompletedReviewableJob(artifact.getMediaJobId());
             Path localFile = resolveLocalVideo(job);
             RenderedShortStorage storage =
                     storageFor(artifact.getProvider());
@@ -324,7 +363,7 @@ public class RenderedShortArtifactService {
 
         try {
             MediaProcessingJob job =
-                    requiredCompletedCreativeJob(artifact.getMediaJobId());
+                    requiredCompletedReviewableJob(artifact.getMediaJobId());
             expireRemoteCopy(artifact, job);
         } catch (R2OperationLimitExceededException exception) {
             // The operation-budget service already emits the cost-safety
@@ -485,7 +524,12 @@ public class RenderedShortArtifactService {
         return boundedRetentionHours(properties.r2RetentionHours());
     }
 
-    private MediaProcessingJob requiredCompletedCreativeJob(
+    private boolean isReviewableJobType(MediaProcessingJobType jobType) {
+        return jobType == MediaProcessingJobType.CREATIVE_RENDER
+                || jobType == MediaProcessingJobType.REVIEW_ARTIFACT;
+    }
+
+    private MediaProcessingJob requiredCompletedReviewableJob(
             Long mediaJobId
     ) {
         MediaProcessingJob job =
@@ -497,9 +541,10 @@ public class RenderedShortArtifactService {
                                 )
                         );
 
-        if (job.getJobType() != MediaProcessingJobType.CREATIVE_RENDER) {
+        if (!isReviewableJobType(job.getJobType())) {
             throw new IllegalArgumentException(
-                    "Rendered Short access is only supported for creative renders"
+                    "Rendered Short access is only supported for creative renders "
+                            + "and explicit review artifacts"
             );
         }
         if (job.getStatus() != MediaProcessingJobStatus.COMPLETED) {
@@ -518,6 +563,16 @@ public class RenderedShortArtifactService {
     }
 
     private Path resolveLocalVideo(MediaProcessingJob job) {
+        return resolveLocalVideoPath(job.getOutputFilePath());
+    }
+
+    private Path resolveLocalVideoPath(String outputPath) {
+        if (outputPath == null || outputPath.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Rendered review output file name is required"
+            );
+        }
+
         Path root = Path.of(
                 defaultIfBlank(
                         properties.localVideoRoot(),
@@ -525,14 +580,11 @@ public class RenderedShortArtifactService {
                 )
         ).toAbsolutePath().normalize();
 
-        String outputPath = job.getOutputFilePath()
-                .replace('\\', '/')
-                .trim();
-
-        String fileName = Path.of(outputPath).getFileName().toString();
+        String normalized = outputPath.replace('\\', '/').trim();
+        String fileName = Path.of(normalized).getFileName().toString();
         if (!fileName.toLowerCase(Locale.ROOT).endsWith(".mp4")) {
-            throw new IllegalStateException(
-                    "Rendered Short output is not an MP4"
+            throw new IllegalArgumentException(
+                    "Rendered review output must be an MP4"
             );
         }
 
@@ -541,8 +593,8 @@ public class RenderedShortArtifactService {
                 .normalize();
 
         if (!resolved.startsWith(root)) {
-            throw new IllegalStateException(
-                    "Rendered Short output escapes approved video root"
+            throw new IllegalArgumentException(
+                    "Rendered review output escapes approved video root"
             );
         }
         if (!Files.isRegularFile(resolved)) {
