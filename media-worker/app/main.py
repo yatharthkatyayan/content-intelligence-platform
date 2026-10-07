@@ -121,6 +121,12 @@ CREATIVE_MASTER_TRUE_PEAK_DBTP = float(
     os.getenv("CREATIVE_MASTER_TRUE_PEAK_DBTP", "-1.5")
 )
 CREATIVE_MASTER_LRA = float(os.getenv("CREATIVE_MASTER_LRA", "11.0"))
+# AAC can overshoot the PCM true-peak ceiling after encode. Keep a small
+# codec headroom margin internally so the measured encoded MP4 lands near the
+# public CREATIVE_MASTER_TRUE_PEAK_DBTP target instead of above it.
+CREATIVE_MASTER_CODEC_HEADROOM_DB = float(
+    os.getenv("CREATIVE_MASTER_CODEC_HEADROOM_DB", "0.5")
+)
 
 PLATFORM_NOTIFICATION_URL = os.getenv(
     "PLATFORM_NOTIFICATION_URL",
@@ -2775,10 +2781,17 @@ def _creative_audio_encode_args() -> List[str]:
     ]
 
 
+def _creative_loudnorm_true_peak_target() -> float:
+    return (
+        CREATIVE_MASTER_TRUE_PEAK_DBTP
+        - max(0.0, CREATIVE_MASTER_CODEC_HEADROOM_DB)
+    )
+
+
 def _creative_loudnorm_measure_filter() -> str:
     return (
         f"loudnorm=I={CREATIVE_MASTER_LUFS:.1f}:"
-        f"TP={CREATIVE_MASTER_TRUE_PEAK_DBTP:.1f}:"
+        f"TP={_creative_loudnorm_true_peak_target():.1f}:"
         f"LRA={CREATIVE_MASTER_LRA:.1f}:"
         "print_format=json"
     )
@@ -2834,7 +2847,7 @@ def _creative_loudnorm_second_pass_filter(
     # dynamically containing those peaks.
     return (
         f"loudnorm=I={CREATIVE_MASTER_LUFS:.1f}:"
-        f"TP={CREATIVE_MASTER_TRUE_PEAK_DBTP:.1f}:"
+        f"TP={_creative_loudnorm_true_peak_target():.1f}:"
         f"LRA={CREATIVE_MASTER_LRA:.1f}:"
         f"measured_I={measurement['input_i']:.3f}:"
         f"measured_TP={measurement['input_tp']:.3f}:"
