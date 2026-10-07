@@ -1420,3 +1420,48 @@ media job #30:
 
 This validates the full stale-remote-to-current-master repair path without a new
 creative render and without relaxing any R2 cost/retention guard.
+
+
+### Creative picture grading — DEPLOYED — 2026-10-08
+
+`CreativeRenderRequest` now accepts:
+
+`pictureGrade`
+
+Supported values:
+- `NONE`;
+- `PREMIUM_SDR_LIGHT`;
+- `PREMIUM_SDR_CINEMATIC`;
+- `PREMIUM_SDR_RICH`.
+
+Behavior:
+- deterministic source-picture grading;
+- applied before vertical framing/composition;
+- applied before ASS source-dialogue / creator-caption burn;
+- moving `PLAY_SOURCE` and `NARRATION_OVER_SOURCE` paths are supported;
+- unknown values fail closed with HTTP 400;
+- output keeps the existing BT.709 / TV-range encode contract;
+- no auto exposure, auto white-balance, frame-adaptive contrast or fake HDR.
+
+Current source94 bounded winner:
+`PREMIUM_SDR_RICH`.
+
+Current deployed SHA:
+`e5a04bd1a9a4314bf0f86cc75cb9210465e2fb31`.
+
+Relevant implementation lineage:
+- named grade profiles:
+  `cf9aef302f44f239daf3b8165f4cda292bcbbf04`;
+- grade propagation before captions:
+  `40a1cf65a68d6f8110421d29f3d89a7417641184`;
+- focused tests:
+  `469554c591a8c5fb4365ed3b4884a4c59eccfdc7`;
+- local updater grading gate:
+  `d5c5a54ba5bde74446338ae82276ff4ef82e2551`;
+- rich profile:
+  `80bdfd335bfa41545e056017ee2630c0d17ca18a`;
+- rich profile test:
+  `b47f0cd004150f5083e52116ef07354fcab0cfc5`.
+
+This capability is currently validated on the bounded source94 Phase 5B test.
+It is not yet the default production grade for every Short.
