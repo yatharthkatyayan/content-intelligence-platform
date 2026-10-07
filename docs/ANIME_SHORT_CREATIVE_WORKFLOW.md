@@ -726,3 +726,22 @@ Rules:
 
 This capability was aligned in the Java final-plan validator and deployed at
 `4670bd1123413b24e3b5f6116bc3bd4003e8bb58`.
+
+
+## Shot-edit precedence rule — 2026-10-07
+
+Shot-aware framing is not merely advisory in the current renderer.
+
+When `videoShotEdits` are supplied for a moving anime scene, the media worker
+uses those edits instead of the scene-level framing fallback. `focusX` and
+shot motion therefore own the actual portrait crop for that interval.
+
+Creative consequence:
+- inspect the generated/cached shot edits as part of Stage 17;
+- an explicit `FIT_BLUR` scene value will not override existing shot edits;
+- when a composition truly cannot survive a 3:4 portrait crop, treat that as a
+  deliberate renderer/editorial requirement: suppress/override the shot edits
+  or implement wide-safe shot-edit support rather than silently assuming the
+  scene framing will win;
+- if the portrait treatment preserves the required subjects/action, prefer it
+  and keep FIT_BLUR as the last-resort fallback.
