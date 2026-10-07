@@ -1110,7 +1110,21 @@ class CreativeRendererTest(unittest.TestCase):
 
 
     def test_final_creative_video_mixes_delayed_audio_overlays(self):
-        with patch.object(main, "run_command") as run_mock:
+        measurement = {
+            "input_i": -16.28,
+            "input_tp": -1.17,
+            "input_lra": 6.90,
+            "input_thresh": -26.91,
+            "target_offset": 0.02,
+        }
+        with (
+            patch.object(
+                main,
+                "measure_creative_mastering_inputs",
+                return_value=measurement,
+            ) as measure_mock,
+            patch.object(main, "run_command") as run_mock,
+        ):
             finalize_creative_video(
                 Path("concat.txt"),
                 Path("final.mp4"),
@@ -1120,6 +1134,7 @@ class CreativeRendererTest(unittest.TestCase):
                 ],
             )
 
+        measure_mock.assert_called_once()
         command = run_mock.call_args.args[0]
         command_text = " ".join(str(part) for part in command)
 
@@ -1128,17 +1143,39 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("adelay=2500:all=1", command_text)
         self.assertIn("amix=inputs=3", command_text)
         self.assertIn("loudnorm=I=-14.0", command_text)
+        self.assertIn("measured_I=-16.280", command_text)
+        self.assertIn("measured_TP=-1.170", command_text)
+        self.assertIn("offset=0.020", command_text)
+        self.assertIn("linear=false", command_text)
         self.assertEqual("copy", command[command.index("-c:v") + 1])
         self.assertNotIn("-af", command)
 
 
-    def test_final_creative_video_preserves_video_and_masters_audio(self):
-        with patch.object(main, "run_command") as run_mock:
+    def test_final_creative_video_preserves_video_and_uses_measured_master(self):
+        measurement = {
+            "input_i": -16.28,
+            "input_tp": -1.17,
+            "input_lra": 6.90,
+            "input_thresh": -26.91,
+            "target_offset": 0.02,
+        }
+        with (
+            patch.object(
+                main,
+                "measure_creative_mastering_inputs",
+                return_value=measurement,
+            ) as measure_mock,
+            patch.object(main, "run_command") as run_mock,
+        ):
             finalize_creative_video(
                 Path("concat.txt"),
                 Path("final.mp4"),
             )
 
+        measure_mock.assert_called_once_with(
+            Path("concat.txt"),
+            [],
+        )
         command = run_mock.call_args.args[0]
         self.assertEqual("concat", command[command.index("-f") + 1])
         self.assertEqual("copy", command[command.index("-c:v") + 1])
@@ -1147,8 +1184,41 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("loudnorm=I=-14.0", audio_filter)
         self.assertIn("TP=-1.5", audio_filter)
         self.assertIn("LRA=11.0", audio_filter)
+        self.assertIn("measured_I=-16.280", audio_filter)
+        self.assertIn("measured_TP=-1.170", audio_filter)
+        self.assertIn("measured_LRA=6.900", audio_filter)
+        self.assertIn("measured_thresh=-26.910", audio_filter)
+        self.assertIn("offset=0.020", audio_filter)
         self.assertIn("linear=false", audio_filter)
         self.assertIn("192k", command)
+
+    def test_loudnorm_first_pass_json_builds_second_pass_filter(self):
+        stderr = """
+[Parsed_loudnorm_0 @ 000000] {
+    "input_i" : "-16.28",
+    "input_tp" : "-1.17",
+    "input_lra" : "6.90",
+    "input_thresh" : "-26.91",
+    "output_i" : "-13.98",
+    "output_tp" : "-1.50",
+    "output_lra" : "5.80",
+    "output_thresh" : "-24.61",
+    "normalization_type" : "dynamic",
+    "target_offset" : "-0.02"
+}
+"""
+        measurement = main._parse_creative_loudnorm_measurement(stderr)
+        audio_filter = main._creative_loudnorm_second_pass_filter(measurement)
+
+        self.assertEqual(-16.28, measurement["input_i"])
+        self.assertEqual(-1.17, measurement["input_tp"])
+        self.assertEqual(6.90, measurement["input_lra"])
+        self.assertEqual(-26.91, measurement["input_thresh"])
+        self.assertEqual(-0.02, measurement["target_offset"])
+        self.assertIn("measured_I=-16.280", audio_filter)
+        self.assertIn("measured_TP=-1.170", audio_filter)
+        self.assertIn("offset=-0.020", audio_filter)
+        self.assertIn("linear=false", audio_filter)
 
     def test_end_scene_accepts_explicit_freeze_timestamp(self):
         scene = CreativeScene(
