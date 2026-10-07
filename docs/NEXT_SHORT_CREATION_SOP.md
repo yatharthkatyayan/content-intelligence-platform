@@ -103,17 +103,34 @@ Use different evidence sources for their proper purpose:
 
 ### Step 1 — Synchronize with current repository state
 
-Check the newest commit on feature/engagement-bait-cross-episode-render, recent
-code changes and the current canonical docs before production decisions.
+Check the newest commit on the active project branch and use the lightweight
+startup routing in `docs/AGENT_BOOTSTRAP.md`.
 
-At minimum reconcile AGENTS.md, PROJECT_CONTEXT.md, PLATFORM_CAPABILITIES.md,
-PROJECT_CONTINUITY.md, FUTURE_SCOPE.md, SHORT_IDEA_BACKLOG.md,
-CURRENT_ANIME_SHORTS_STATE.md, ANIME_SHORT_CREATIVE_WORKFLOW.md,
-ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md and this SOP.
+For a continuation of an existing Short-production cycle, read the exact active
+run ledger under `docs/short-production-runs/` first and resume from its
+durable next stage.
 
-Do not rely on an older chat's capability map when code/docs changed.
+For a genuinely new next-Short cycle, the focused creative startup set is:
+- `docs/NEXT_SHORT_CREATION_SOP.md` (this file);
+- `docs/CURRENT_ANIME_SHORTS_STATE.md`;
+- `docs/SHORT_IDEA_BACKLOG.md`;
+- `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`.
 
-Exit condition: current platform rules and capabilities are understood.
+Load other documents only when the current stage requires them. Examples:
+`PLATFORM_CAPABILITIES.md` for platform/control operations,
+`ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md` for caption work,
+`PLATFORM_NOTIFICATIONS.md` before sending Telegram, and
+`FUTURE_SCOPE.md` when future scope actually changes.
+
+`PROJECT_CONTEXT.md`, `FUTURE_CHAT_HANDOFF.md` and other chronological
+history remain available as deep references but are not required merely to
+start/resume a Short.
+
+Do not rely on an older chat's capability map when the relevant code/docs
+changed; inspect the focused current source of truth instead.
+
+Exit condition: the active run boundary and the current stage's required
+platform/creative rules are understood without preloading unrelated history.
 
 ### Step 2 — Check runtime readiness
 
