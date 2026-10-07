@@ -716,6 +716,22 @@ Do not rerender without a specific improvement hypothesis.
 
 Exit condition: the Short meets the current production-quality bar.
 
+### Planned mandatory final visual-finishing gate
+
+The accepted future production direction is documented in
+`docs/FINAL_VISUAL_FINISHING_PIPELINE.md`.
+
+Once that profile is implemented and validated, **every generated Short must pass
+the final visual-finishing stage before Step 26 artifact finalization**. The
+finish should create a distinct authoritative final master, normally targeting
+2160x3840 4K-class delivery when the validated profile calls for it, while
+preserving editorial timing, native frame rate, BT.709 SDR and the accepted
+audio master.
+
+Until the source94 benchmark and implementation are accepted, do not pretend
+this gate is live. The current 1080x1920 production baseline remains the active
+renderer contract.
+
 ### Step 26 — Finalize the Short and notify the user
 
 Final deliverable:
