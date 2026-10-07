@@ -409,6 +409,103 @@ deterministic polish evaluation:
 This pass changes only visual presentation decisions. It must not rewrite the
 story, source-dialogue wording, verified timings or narration thesis.
 
+## Concrete implementation plan from current code
+
+### 1. Add a versioned render-quality profile
+
+Extend Java and Python `CreativeRenderRequest` with a backward-compatible
+`qualityProfile`.
+
+Initial values:
+- `STANDARD_1080_V1` — current behavior;
+- `ANIME_CLEAN_4K_V1` — experimental final-quality profile.
+
+Null/missing remains `STANDARD_1080_V1` for old persisted requests. Include
+`qualityProfile` in Java `creativeRenderRevision(...)` so an otherwise
+identical 4K render becomes a distinct persisted revision.
+
+### 2. Make the render canvas resolution-aware
+
+Replace hardcoded 1080x1920 values in video composition and captions with a
+resolved profile/canvas.
+
+For `ANIME_CLEAN_4K_V1`:
+- canvas: 2160x3840;
+- existing 3:4 portrait foreground target: 2160x2880;
+- blur radii, caption positions, margins, outlines and fonts scale from the
+  current 1080 baseline;
+- frame rate remains the original request/native anime frame rate.
+
+Production should render from original source pixels at the final canvas rather
+than enlarge the already-compressed 1080 final MP4.
+
+### 3. Add subject-scale controls and stable camera motion
+
+Current `VideoShotEdit` only moves a fixed 3:4 crop horizontally. Add bounded
+optional `focusY` and `zoomScale` values so a single important subject can
+receive a safe punch-in.
+
+Application invariants:
+- clamp crop to source bounds;
+- preserve portrait aspect ratio;
+- use smooth easing for pans/zooms;
+- suppress near-identical crop changes with hysteresis/thresholding;
+- do not animate wide/multi-subject shots merely to create movement;
+- do not use optical-flow/frame interpolation as a jitter fix.
+
+### 4. Apply picture finishing before ASS captions
+
+Refactor the visual filter path to:
+
+`source crop/scale -> optional cleanup/detail filter -> picture -> ASS captions`.
+
+The local FFmpeg build exposes `cas`, `deband`, `gradfun`, `unsharp`,
+`zscale` and `libplacebo`. Benchmark a lightweight deterministic path first,
+starting with high-quality scaling plus mild CAS/detail recovery and optional
+deband only where gradients actually need it.
+
+Do not sharpen already-burned caption glyphs in the final production design.
+
+### 5. Keep the existing audio master independent
+
+Visual finishing must preserve the accepted audio design/timing. The existing
+measured two-pass audio mastering remains authoritative and should not be
+resped/resampled because of a 4K visual profile.
+
+### 6. Separate preview/benchmark from final delivery
+
+Before normal production uses cheap previews and premium final renders, add an
+explicit render purpose such as:
+- `EDITORIAL_PREVIEW`;
+- `QUALITY_BENCHMARK`;
+- `FINAL_DELIVERY`.
+
+Existing persisted requests default to FINAL_DELIVERY. Only FINAL_DELIVERY should
+become the authoritative R2/phone/publication artifact once this split is live.
+
+### 7. Start with a bounded benchmark path
+
+Before changing normal production rendering, create short source94 comparison
+ranges from the accepted MP4:
+- plain high-quality x2 scale;
+- x2 + mild CAS/detail recovery;
+- x2 + optional deband where useful;
+- later an anime-aware SR candidate if runtime support is practical.
+
+This selects parameters cheaply before a full 86.959-second render.
+
+### 8. Production integration after the benchmark
+
+After a winning profile is accepted:
+- render final delivery from original source assets at the final target canvas;
+- preserve the accepted 1080 render as a local comparison/base artifact;
+- persist quality profile/profile fingerprint in the render identity;
+- make final artifact/R2 identity point only at the final-quality file;
+- reuse existing CREATIVE_RENDER revision/idempotency semantics rather than
+  creating a second queue architecture;
+- cache reusable inputs/intermediates so retries do not repeat unrelated
+  preprocessing or AI work.
+
 ## Enhancement benchmark candidates
 
 The first source94 comparison should use identical story/timing/audio and vary
