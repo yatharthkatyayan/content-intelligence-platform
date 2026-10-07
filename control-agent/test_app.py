@@ -524,6 +524,29 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_review_frames_accepts_finish_benchmark_artifact_type(self):
+        call = app.command_to_call(
+            "review.frames",
+            {
+                "artifactType": "FINISH_BENCHMARK",
+                "artifactId": "run-1/cas018/hook.mp4",
+                "startTimeSeconds": 0.0,
+                "endTimeSeconds": 2.0,
+                "maxSamples": 2,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/review/frames"
+            )
+        )
+        self.assertEqual(
+            "FINISH_BENCHMARK",
+            call.body["artifactType"],
+        )
+
     def test_review_audio_transcript_maps_to_analysis_proxy_audio_endpoint(self):
         call = app.command_to_call(
             "review.audio-transcript",
