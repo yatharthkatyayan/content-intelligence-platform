@@ -20,12 +20,12 @@ public class MediaJobNotificationPoller {
             MediaJobNotificationDispatcher dispatcher,
             @Qualifier("notificationDeliveryExecutor")
             TaskExecutor deliveryExecutor,
-            @Value("${content.media.notifications.dispatch-threads:4}")
+            @Value("${content.media.notifications.dispatch-threads:1}")
             int dispatchThreads
     ) {
         this.dispatcher = dispatcher;
         this.deliveryExecutor = deliveryExecutor;
-        this.dispatchThreads = Math.max(2, dispatchThreads);
+        this.dispatchThreads = Math.max(1, dispatchThreads);
     }
 
     @Scheduled(
