@@ -439,45 +439,38 @@ and existing platform functionality.
 
 
 
-## Mandatory future-scope checkpoint
+## Task-routed future-scope checkpoint
 
-`docs/FUTURE_SCOPE.md` is a required project-control document.
+`docs/FUTURE_SCOPE.md` remains the canonical backlog for accepted/deferred
+future work, but it is **not a universal startup or end-of-turn read**.
 
-Every Content Platform chat/session must:
+Read/update it when the current task creates, changes, activates, defers,
+completes, rejects or materially depends on future scope. Agents may also
+consult it when they suspect an implementation may already be planned/deferred.
 
-1. read `docs/FUTURE_SCOPE.md` during startup before substantive planning;
-2. check it before implementing something that may already be planned/deferred;
-3. update it in the same work session whenever the user accepts, changes,
-   defers, activates, completes or rejects meaningful future scope;
-4. review it again before declaring substantive work complete and reconcile
-   statuses/next steps with what actually changed.
-
-Do not leave accepted future work, deferred decisions, experiments or quality
-gates only in chat history.
-
-A task is not complete if it materially changes future scope and
-`docs/FUTURE_SCOPE.md` was not reconciled.
+Do not leave accepted future work only in chat history, but do not load the
+entire future backlog for unrelated operational/caption/render work.
 
 ## Mandatory project continuity
 
-Repository context is part of the deliverable.
+Repository durability is part of the deliverable.
 
 Every meaningful project change or discovery must be persisted in the
-repository before the work is considered complete. This includes decisions,
-architecture, implemented capabilities, removed capabilities, validation
-results, failed approaches and lessons, render-quality findings, operational
-changes, blockers, experiments and changed next steps.
+appropriate durable repository location before the work is considered complete.
+This includes decisions, architecture, capabilities, validation results, failed
+approaches/lessons, quality findings, operational changes, blockers,
+experiments and changed next steps.
 
-Update the relevant canonical documents during the same work session. At
-minimum keep `docs/PROJECT_CONTEXT.md` current enough that a new chat can
-understand the current project state without asking the user to repeat history.
+Prefer the **smallest focused canonical document or active ledger** that future
+agents will naturally consult for that task. Do not append every update to
+`docs/PROJECT_CONTEXT.md` merely because it exists; that file is now a
+deep-history/reference document and may be updated when broader historical
+context is genuinely useful.
 
-Follow `docs/PROJECT_CONTINUITY.md` for the full continuity contract.
+Follow `docs/AGENT_BOOTSTRAP.md` for startup routing and
+`docs/PROJECT_CONTINUITY.md` for the full durability contract.
 
 Do not rely on chat memory as the only record of important project information.
-Before declaring substantial work done, verify that a fresh chat could discover
-what changed, why it changed, what is validated, and what should happen next
-from the repository alone.
 
 ## Local deployment access
 
