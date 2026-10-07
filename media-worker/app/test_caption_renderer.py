@@ -80,6 +80,42 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertIn(",140,140,0,1", rendered)
 
 
+    def test_4k_caption_canvas_scales_geometry_and_typography(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "captions-4k.ass"
+            write_caption_ass(
+                caption_text="Native four K captions",
+                duration_seconds=2.0,
+                caption_style="EMPHASIS",
+                phrase_timing=False,
+                output_path=output_path,
+                canvas_width=2160,
+                canvas_height=3840,
+            )
+            rendered = output_path.read_text(encoding="utf-8")
+            self.assertIn("PlayResX: 2160", rendered)
+            self.assertIn("PlayResY: 3840", rendered)
+            self.assertIn("\\pos(1080,2200)", rendered)
+            self.assertIn(",280,280,0,1", rendered)
+
+
+    def test_4k_source_dialogue_scales_lower_third_geometry(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "source-dialogue-4k.ass"
+            write_source_dialogue_ass(
+                [CaptionCue("We are the strongest.", 0.0, 1.5)],
+                output_path,
+                preserve_timing=True,
+                canvas_width=2160,
+                canvas_height=3840,
+            )
+            rendered = output_path.read_text(encoding="utf-8")
+            self.assertIn("PlayResX: 2160", rendered)
+            self.assertIn("PlayResY: 3840", rendered)
+            self.assertIn("\\pos(1080,2840)", rendered)
+            self.assertIn(",220,220,0,1", rendered)
+
+
     def test_long_merged_impact_caption_wraps_inside_safe_width(self):
         style = _CAPTION_STYLES["IMPACT"]
         wrapped = _wrap_caption_lines(
