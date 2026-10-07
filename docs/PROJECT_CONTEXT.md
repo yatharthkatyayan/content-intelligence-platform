@@ -3487,3 +3487,37 @@ Source94 Pass 2 phase 6 notification is terminally delivered:
 
 This phase is intentionally paused at the requested boundary. Resume only from
 index 965 after explicit user continuation.
+
+
+### Source94 next-Short caption verification — Pass 2 phase 7 (2026-10-07)
+
+The active next-Short run remains in SOP Stage 11 for JJK S03E04 /
+sourceContentId 94.
+
+Pass 2 phase 7 is durably complete:
+- immutable indexes reviewed this phase: **965-1128**;
+- cumulative Pass-2 coverage: **0-1128 / 1877 words (60.15%)**;
+- next immutable index: **1129**;
+- timing authority remains WHISPER_X / distil-large-v3;
+- cumulative unresolved Pass-2 ambiguity spans: **8**;
+- cumulative confirmed Pass-2 correction spans: **22**.
+
+Important decisions:
+- reconfirm duplicate removal in `This goes beyond just pacts.`;
+- reconfirm `Jiu-Jutsu` -> `Jujutsu` at index 1010;
+- promote indexes 1079-1082 to ambiguity because supporting English-dub /
+  subtitle streams disagree on the leading wording before `I get it!`;
+- independently reconfirm the large missing grief sequence inside the
+  726.846s-768.618s timing gap: `Big sister?`, repeated `Mai!` /
+  `Wake up!` calls, then `The cursed spirits were exorcised? What? My body
+  remembers.`;
+- preserve immutable timing authority and do not fabricate per-word timestamps
+  inside that missing-dialogue gap.
+
+Actual proxy frames from #1168/#1170 were re-consumed for the matching 649-774s
+scene range. Fresh Dailymotion English-audio and ForeverDreaming / SubtitleCat
+context checks were used as supporting lexical evidence. Direct model-consumable
+audio remains unavailable and was not claimed.
+
+Resume only from immutable word index **1129** after the next explicit user
+continuation.
