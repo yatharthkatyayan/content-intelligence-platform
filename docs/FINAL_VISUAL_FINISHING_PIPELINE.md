@@ -1785,3 +1785,164 @@ force a production color grade.
 
 After a winner is selected at 1080, apply that same grade logic in the native-4K
 pipeline before captions and final encode.
+
+
+## Phase 5B color-grading result — G3 RICH wins bounded test — 2026-10-08
+
+The bounded source94 visual-retention scene now has a validated picture-grade
+comparison on the already-accepted Phase 5A C composition.
+
+### Grade implementation
+
+CreativeRenderRequest now supports:
+
+`pictureGrade`
+
+Accepted deterministic profiles:
+
+- `NONE`;
+- `PREMIUM_SDR_LIGHT`;
+- `PREMIUM_SDR_CINEMATIC`;
+- `PREMIUM_SDR_RICH`.
+
+The grade is applied to the anime/source picture **before framing/composition and
+before ASS caption burn**. Caption colors therefore remain authoritative and are
+not recolored by the picture grade.
+
+Current deterministic filters:
+
+`PREMIUM_SDR_LIGHT`
+- luma curve: 0/0, 0.18/0.15, 0.50/0.52, 0.82/0.86, 1/1;
+- saturation: 1.055.
+
+`PREMIUM_SDR_CINEMATIC`
+- luma curve: 0/0, 0.18/0.13, 0.50/0.525, 0.82/0.885, 1/1;
+- saturation: 1.085.
+
+`PREMIUM_SDR_RICH`
+- luma curve: 0/0, 0.18/0.11, 0.50/0.535, 0.82/0.900, 1/1;
+- saturation: 1.110.
+
+All profiles preserve the existing SDR BT.709 / TV-range encode contract and do
+not introduce frame-adaptive grading, fake HDR, synthetic frame-rate conversion
+or automatic white-balance behavior.
+
+### Bounded artifacts
+
+G0 control:
+- `source94-phase5a-C-visual-retention-got-v1-1080.mp4`;
+- 33.709s;
+- 1080x1920;
+- 24000/1001;
+- 17,393,034 bytes;
+- fingerprint:
+  `a577a0c745a1194bca54f9c98370642c19a8389fed28910336a64e784ffda12e`.
+
+G1 light:
+- `source94-phase5b-G1-premium-sdr-light-1080.mp4`;
+- 33.709s;
+- 1080x1920;
+- 24000/1001;
+- 19,817,032 bytes;
+- fingerprint:
+  `5912f26cb46ed30df804651794625e97a9284af96b058262dd62a58d6429bd5a`.
+
+G2 cinematic:
+- `source94-phase5b-G2-premium-sdr-cinematic-1080.mp4`;
+- 33.709s;
+- 1080x1920;
+- 24000/1001;
+- 20,607,514 bytes;
+- fingerprint:
+  `0cab8063c5148ba4ae952808dbe7ccace80acba4c138b11b6fa2bfd8bf0e4364`.
+
+G3 rich:
+- `source94-phase5b-G3-premium-sdr-rich-1080.mp4`;
+- 33.709s;
+- 1080x1920;
+- 24000/1001;
+- 21,178,862 bytes;
+- fingerprint:
+  `cf1682eeefd35d14bc9c7c032e5e2603423633aac3668bb9ae278910a44a8e33`.
+
+### Visual review result
+
+Matched real generated frames were inspected at identical timestamps.
+
+At ~7.1s (Mai portrait):
+- G1 is only a small change over G0;
+- G2 adds useful depth/color density;
+- G3 gives the strongest subject/background separation and richer clothing/hair
+  color while preserving facial line work.
+
+At ~10.6s (central dialogue portrait / darker interior):
+- G3 deepens the warm interior and increases face/uniform separation without
+  visibly losing the anime facial line structure or white-uniform detail.
+
+At ~21.6s (smoke/impact):
+- G2/G3 increase tonal separation in the beige smoke structure;
+- G3 remains readable and does not visibly crush the black debris marks.
+
+At ~29.1s (extreme eye):
+- G3 gives the iris more density and the sclera/background more contrast while
+  preserving the eye line art.
+
+At ~32.6s (two-character debris action):
+- G3 gives the brown debris/wall and clothing stronger separation while both
+  fighters/action geography remain readable.
+
+The higher-detail Maki-surrounded frame exceeded the GitHub comment-payload
+comfort limit during review, but the grading filter is deterministic/global
+rather than adaptive. No frame-to-frame automatic exposure/contrast behavior
+exists, so that transport limit does not introduce a temporal-grade uncertainty.
+
+### Phase 5B decision
+
+**PASS — `PREMIUM_SDR_RICH` is the current bounded winner.**
+
+Why:
+- G1 is too subtle to justify a dedicated production profile;
+- G2 is clearly better than control;
+- G3 provides the strongest visual-retention gain in the tested portrait,
+  impact, eye-detail, dark-dialogue and action frames without an obvious
+  line-art or readability failure.
+
+G3 is still bounded/experimental. Do **not** apply it to the full source94 Short
+yet.
+
+The next visual-retention work should continue on this same ~33.7s test artifact
+and focus on:
+1. controlled punch-ins / zoom scale;
+2. eased camera movement;
+3. focusY / vertical subject positioning;
+4. stable subject tracking with hysteresis;
+5. native 4K composition/captions;
+6. CAS/detail finishing;
+7. temporary whole-file review access so the user can watch the complete
+   variants directly.
+
+Only after those improvements plateau should the winning stack be considered for
+the full Short.
+
+### Deployment/recovery note
+
+The first Phase 5B deployment attempt was interrupted by an updater-log
+concurrency race while a status read and the old updater both accessed
+`updater.log`.
+
+Fix:
+- updater log writes now open with read/write sharing;
+- commit:
+  `69a67349ce76e3fda7fca2693191487c81a63921`.
+
+Current deployed head:
+`e5a04bd1a9a4314bf0f86cc75cb9210465e2fb31`.
+
+The local updater gate again passed:
+- 96 Spring tests;
+- 0 failures/errors;
+- focused media-worker grading tests;
+- media-worker notification/review tests;
+- media-bridge tests;
+- healthy deployed stack.
+
