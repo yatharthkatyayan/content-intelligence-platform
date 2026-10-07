@@ -3438,6 +3438,11 @@ Direct model-consumable audio remains unavailable and was not claimed. The
 durable Pass-2 ledger is
 `docs/transcript-verification/source-94-pass2-ledger.json`.
 
-Do not advance beyond SOP Stage 11. After the required ACTION_REQUIRED phase
-notification is delivered, resume only from immutable word index **627** after
-explicit user continuation.
+Do not advance beyond SOP Stage 11. The required ACTION_REQUIRED phase
+notification is now confirmed delivered:
+- control issue: **#1210**;
+- Spring event: **#410**;
+- terminal delivery check: **#1211**;
+- provider/outbox status: **DELIVERED** on attempt 1.
+
+Resume only from immutable word index **627** after explicit user continuation.
