@@ -381,7 +381,6 @@ public class AnimeMomentHookFinalEditorialPlanService {
         Set<Integer> orders = new HashSet<>();
         boolean hasSourceAudio = false;
         boolean hasNarration = false;
-        double previousChronologySeconds = storyStart - RANGE_EPSILON_SECONDS;
         double plannedDurationSeconds = 0.0;
 
         for (int expectedOrder = 0; expectedOrder < scenes.size(); expectedOrder++) {
@@ -424,8 +423,6 @@ public class AnimeMomentHookFinalEditorialPlanService {
                         "sourceEndTimeSeconds"
                 );
                 validateRangeInsideStory(scene.order(), start, end, storyStart, storyEnd);
-                requireChronological(scene.order(), start, previousChronologySeconds);
-                previousChronologySeconds = end;
 
                 if (end - start < 0.35) {
                     throw new IllegalArgumentException(
@@ -485,8 +482,6 @@ public class AnimeMomentHookFinalEditorialPlanService {
                         "sourceEndTimeSeconds"
                 );
                 validateRangeInsideStory(scene.order(), start, end, storyStart, storyEnd);
-                requireChronological(scene.order(), start, previousChronologySeconds);
-                previousChronologySeconds = end;
 
                 double selectedSeconds = end - start;
                 if (selectedSeconds + RANGE_EPSILON_SECONDS < durationSeconds) {
@@ -513,8 +508,7 @@ public class AnimeMomentHookFinalEditorialPlanService {
                                     + scene.order()
                     );
                 }
-                requireChronological(scene.order(), frameTime, previousChronologySeconds);
-                previousChronologySeconds = frameTime;
+
             }
 
             plannedDurationSeconds += durationSeconds;
@@ -990,18 +984,6 @@ public class AnimeMomentHookFinalEditorialPlanService {
                 || end > storyEnd + RANGE_EPSILON_SECONDS) {
             throw new IllegalArgumentException(
                     "Final editorial source range escapes revised story range. order=" + order
-            );
-        }
-    }
-
-    private void requireChronological(
-            int order,
-            double currentStart,
-            double previousChronologySeconds
-    ) {
-        if (currentStart + RANGE_EPSILON_SECONDS < previousChronologySeconds) {
-            throw new IllegalArgumentException(
-                    "Final editorial scenes must remain chronological. order=" + order
             );
         }
     }
