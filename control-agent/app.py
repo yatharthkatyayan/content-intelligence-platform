@@ -1593,9 +1593,10 @@ def required_review_artifact_type(
     if artifact_type not in {
         "ANALYSIS_PROXY",
         "GENERATED_VIDEO",
+        "FINISH_BENCHMARK",
     }:
         raise ValueError(
-            "artifactType must be ANALYSIS_PROXY or GENERATED_VIDEO"
+            "artifactType must be ANALYSIS_PROXY, GENERATED_VIDEO, or FINISH_BENCHMARK"
         )
     return artifact_type
 
