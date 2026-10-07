@@ -80,6 +80,29 @@ class ReviewArtifactTests(unittest.TestCase):
                         "../escape.mp4",
                     )
 
+    def test_finish_master_resolution_is_confined_to_finish_master_root(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            master = root / "source94-4k-cas018.mp4"
+            master.write_bytes(b"master")
+
+            with patch.object(
+                review_artifacts,
+                "FINISH_MASTER_ROOT",
+                root,
+            ):
+                resolved = review_artifacts.resolve_review_artifact(
+                    "FINISH_MASTER",
+                    master.name,
+                )
+                self.assertEqual(master, resolved)
+
+                with self.assertRaises(HTTPException):
+                    review_artifacts.resolve_review_artifact(
+                        "FINISH_MASTER",
+                        "../escape.mp4",
+                    )
+
     def test_analysis_proxy_rejects_non_proxy_file_name(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
