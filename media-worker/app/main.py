@@ -128,6 +128,45 @@ CREATIVE_MASTER_CODEC_HEADROOM_DB = float(
     os.getenv("CREATIVE_MASTER_CODEC_HEADROOM_DB", "0.5")
 )
 
+# Bounded post-render visual-finishing benchmark. This is intentionally
+# separate from the production creative-render contract until the profile is
+# visually accepted on representative source94 ranges.
+VISUAL_FINISH_BENCHMARK_WIDTH = 2160
+VISUAL_FINISH_BENCHMARK_HEIGHT = 3840
+VISUAL_FINISH_BENCHMARK_CRF = int(
+    os.getenv("VISUAL_FINISH_BENCHMARK_CRF", "15")
+)
+VISUAL_FINISH_BENCHMARK_PRESET = os.getenv(
+    "VISUAL_FINISH_BENCHMARK_PRESET",
+    "veryfast",
+).strip()
+VISUAL_FINISH_BENCHMARK_MAX_RANGE_SECONDS = 12.0
+VISUAL_FINISH_BENCHMARK_MAX_TOTAL_SECONDS = 60.0
+VISUAL_FINISH_BENCHMARK_FILTERS = {
+    "lanczos": (
+        f"scale={VISUAL_FINISH_BENCHMARK_WIDTH}:"
+        f"{VISUAL_FINISH_BENCHMARK_HEIGHT}:flags=lanczos,"
+        "format=yuv420p"
+    ),
+    "cas018": (
+        f"scale={VISUAL_FINISH_BENCHMARK_WIDTH}:"
+        f"{VISUAL_FINISH_BENCHMARK_HEIGHT}:flags=lanczos,"
+        "cas=strength=0.18,format=yuv420p"
+    ),
+    "cas028": (
+        f"scale={VISUAL_FINISH_BENCHMARK_WIDTH}:"
+        f"{VISUAL_FINISH_BENCHMARK_HEIGHT}:flags=lanczos,"
+        "cas=strength=0.28,format=yuv420p"
+    ),
+    "deband_cas018": (
+        f"scale={VISUAL_FINISH_BENCHMARK_WIDTH}:"
+        f"{VISUAL_FINISH_BENCHMARK_HEIGHT}:flags=lanczos,"
+        "deband=1thr=0.012:2thr=0.012:3thr=0.012:"
+        "range=8:blur=true,"
+        "cas=strength=0.18,format=yuv420p"
+    ),
+}
+
 PLATFORM_NOTIFICATION_URL = os.getenv(
     "PLATFORM_NOTIFICATION_URL",
     "",
@@ -166,6 +205,7 @@ SILENT_NOTIFICATION_TASK_TYPES = {
     "REVIEW_ARTIFACT_SHOTS",
     "VISUAL_CONTEXT",
     "SHOT_ANALYSIS",
+    "VISUAL_FINISH_BENCHMARK",
     "SUBTITLE_TRANSCRIPT",
     "WHISPERX_CACHE_KEY",
     "WHISPERX_WINDOW",
@@ -322,6 +362,45 @@ class CreativeRenderRequest(BaseModel):
 class CreativeRenderResponse(BaseModel):
     filePath: str
     durationSeconds: int
+
+
+class VisualFinishBenchmarkRange(BaseModel):
+    label: str = Field(min_length=1, max_length=48)
+    startTimeSeconds: float = Field(ge=0)
+    endTimeSeconds: float = Field(gt=0)
+
+
+class VisualFinishBenchmarkRequest(BaseModel):
+    inputName: str
+    ranges: List[VisualFinishBenchmarkRange] = Field(
+        min_length=1,
+        max_length=8,
+    )
+    candidates: List[str] = Field(
+        default_factory=lambda: [
+            "lanczos",
+            "cas018",
+            "cas028",
+            "deband_cas018",
+        ],
+        min_length=1,
+        max_length=4,
+    )
+
+
+class VisualFinishBenchmarkClip(BaseModel):
+    candidate: str
+    label: str
+    filePath: str
+    durationSeconds: float
+    sizeBytes: int
+
+
+class VisualFinishBenchmarkResponse(BaseModel):
+    inputName: str
+    width: int
+    height: int
+    clips: List[VisualFinishBenchmarkClip]
 
 
 # ============================================================
@@ -1122,6 +1201,111 @@ def validate_output_name(
             status_code=400,
             detail="Invalid output name"
         )
+
+
+def resolve_visual_finish_benchmark_input(
+    input_name: str
+) -> Path:
+    validate_output_name(input_name)
+
+    video_root = VIDEO_DIR.resolve()
+    resolved = (video_root / input_name).resolve()
+
+    try:
+        resolved.relative_to(video_root)
+    except ValueError as exception:
+        raise HTTPException(
+            status_code=400,
+            detail="Visual finish benchmark input escapes VIDEO_DIR",
+        ) from exception
+
+    if not resolved.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Visual finish benchmark input was not found",
+        )
+
+    return resolved
+
+
+def validate_visual_finish_benchmark_request(
+    request: VisualFinishBenchmarkRequest,
+    source_duration_seconds: float,
+) -> None:
+    total_duration = 0.0
+
+    unknown_candidates = [
+        candidate
+        for candidate in request.candidates
+        if candidate not in VISUAL_FINISH_BENCHMARK_FILTERS
+    ]
+    if unknown_candidates:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Unsupported visual finish candidate(s): "
+                + ", ".join(unknown_candidates)
+            ),
+        )
+
+    for clip_range in request.ranges:
+        if clip_range.endTimeSeconds <= clip_range.startTimeSeconds:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Visual finish range {clip_range.label} "
+                    "must have endTimeSeconds > startTimeSeconds"
+                ),
+            )
+
+        duration = (
+            clip_range.endTimeSeconds
+            - clip_range.startTimeSeconds
+        )
+        if duration > VISUAL_FINISH_BENCHMARK_MAX_RANGE_SECONDS:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Visual finish range {clip_range.label} exceeds "
+                    f"{VISUAL_FINISH_BENCHMARK_MAX_RANGE_SECONDS:.0f}s"
+                ),
+            )
+
+        if clip_range.endTimeSeconds > source_duration_seconds + 0.05:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Visual finish range {clip_range.label} exceeds "
+                    "the source duration"
+                ),
+            )
+
+        total_duration += duration
+
+    if total_duration > VISUAL_FINISH_BENCHMARK_MAX_TOTAL_SECONDS:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Combined visual finish benchmark duration exceeds "
+                f"{VISUAL_FINISH_BENCHMARK_MAX_TOTAL_SECONDS:.0f}s"
+            ),
+        )
+
+
+def visual_finish_benchmark_label(value: str) -> str:
+    normalized = re.sub(
+        r"[^A-Za-z0-9_-]+",
+        "-",
+        (value or "").strip(),
+    ).strip("-_")
+
+    if not normalized:
+        raise HTTPException(
+            status_code=400,
+            detail="Visual finish benchmark label is empty after sanitization",
+        )
+
+    return normalized[:48]
 
 
 def resolve_local_episode(
@@ -6009,6 +6193,162 @@ def assemble(
             work_dir,
             ignore_errors=True
         )
+
+
+# ============================================================
+# Bounded final-visual-finishing benchmark endpoint
+# ============================================================
+
+@app.post(
+    "/api/v1/media/visual-finish-benchmark",
+    response_model=VisualFinishBenchmarkResponse,
+)
+def visual_finish_benchmark(
+    request: VisualFinishBenchmarkRequest = Body(...)
+):
+    task_type = "VISUAL_FINISH_BENCHMARK"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        source=request.inputName,
+        rangeCount=len(request.ranges),
+        candidates=request.candidates,
+    )
+
+    try:
+        source = resolve_visual_finish_benchmark_input(
+            request.inputName
+        )
+        source_duration = get_audio_duration(source)
+        validate_visual_finish_benchmark_request(
+            request,
+            source_duration,
+        )
+
+        benchmark_root = (
+            MEDIA_ROOT
+            / "finish-benchmarks"
+            / (
+                f"{source.stem}-"
+                f"{uuid.uuid4().hex[:10]}"
+            )
+        )
+        benchmark_root.mkdir(
+            parents=True,
+            exist_ok=False,
+        )
+
+        clips: List[VisualFinishBenchmarkClip] = []
+
+        for candidate in request.candidates:
+            candidate_dir = benchmark_root / candidate
+            candidate_dir.mkdir(
+                parents=True,
+                exist_ok=True,
+            )
+            video_filter = VISUAL_FINISH_BENCHMARK_FILTERS[
+                candidate
+            ]
+
+            for clip_range in request.ranges:
+                label = visual_finish_benchmark_label(
+                    clip_range.label
+                )
+                duration = (
+                    clip_range.endTimeSeconds
+                    - clip_range.startTimeSeconds
+                )
+                output_path = (
+                    candidate_dir
+                    / f"{label}.mp4"
+                )
+
+                run_command(
+                    [
+                        "ffmpeg",
+                        "-y",
+                        "-hide_banner",
+                        "-loglevel",
+                        "error",
+                        "-ss",
+                        f"{clip_range.startTimeSeconds:.6f}",
+                        "-t",
+                        f"{duration:.6f}",
+                        "-i",
+                        str(source),
+                        "-map",
+                        "0:v:0",
+                        "-an",
+                        "-vf",
+                        video_filter,
+                        "-c:v",
+                        "libx264",
+                        "-preset",
+                        VISUAL_FINISH_BENCHMARK_PRESET,
+                        "-crf",
+                        str(VISUAL_FINISH_BENCHMARK_CRF),
+                        "-pix_fmt",
+                        "yuv420p",
+                        "-color_primaries",
+                        "bt709",
+                        "-color_trc",
+                        "bt709",
+                        "-colorspace",
+                        "bt709",
+                        "-color_range",
+                        "tv",
+                        "-movflags",
+                        "+faststart",
+                        str(output_path),
+                    ],
+                    (
+                        "VISUAL FINISH BENCHMARK "
+                        f"{candidate} {label}"
+                    ),
+                )
+
+                clips.append(
+                    VisualFinishBenchmarkClip(
+                        candidate=candidate,
+                        label=label,
+                        filePath=str(
+                            output_path.relative_to(
+                                MEDIA_ROOT
+                            )
+                        ).replace("\\", "/"),
+                        durationSeconds=duration,
+                        sizeBytes=output_path.stat().st_size,
+                    )
+                )
+
+        response = VisualFinishBenchmarkResponse(
+            inputName=request.inputName,
+            width=VISUAL_FINISH_BENCHMARK_WIDTH,
+            height=VISUAL_FINISH_BENCHMARK_HEIGHT,
+            clips=clips,
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            inputName=request.inputName,
+            rangeCount=len(request.ranges),
+            candidateCount=len(request.candidates),
+            clipCount=len(clips),
+            resolution=(
+                f"{VISUAL_FINISH_BENCHMARK_WIDTH}x"
+                f"{VISUAL_FINISH_BENCHMARK_HEIGHT}"
+            ),
+        )
+        return response
+
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
 
 
 # ============================================================
