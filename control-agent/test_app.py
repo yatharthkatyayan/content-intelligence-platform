@@ -595,6 +595,33 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_generated_video_access_ensure_maps_to_guarded_admin_api(self):
+        call = app.command_to_call(
+            "media.generated-video-access-ensure",
+            {
+                "outputFileName": "phase5d.mp4",
+                "durationSeconds": 34,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/admin/anime/generated-videos/rendered-access"
+            )
+        )
+        self.assertEqual(
+            {
+                "outputFileName": "phase5d.mp4",
+                "durationSeconds": 34,
+            },
+            call.body,
+        )
+        self.assertIn(
+            "media.generated-video-access-ensure",
+            app.MUTATING_ACTIONS,
+        )
+
     def test_media_rendered_access_maps_to_admin_api(self):
         call = app.command_to_call(
             "media.rendered-access",
