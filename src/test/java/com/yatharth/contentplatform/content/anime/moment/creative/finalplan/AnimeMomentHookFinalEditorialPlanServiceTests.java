@@ -54,10 +54,21 @@ class AnimeMomentHookFinalEditorialPlanServiceTests {
     }
 
     @Test
-    void rejectsFinalPlanThatReordersSourceChronology() {
+    void acceptsIntentionalFlashbackSourceOrdering() {
         Fixture fixture = fixture();
 
-        AnimeMomentHookFinalEditorialPlanSubmission invalid =
+        when(fixture.repository.findBySourceContentIdAndSourceFingerprintAndContextFingerprintAndCandidateKeyAndFinalPlanVersionAndModel(
+                86L,
+                "source-fingerprint",
+                "context-fingerprint",
+                "candidate-1",
+                AnimeMomentHookFinalEditorialPlanService.FINAL_PLAN_VERSION,
+                "gpt-5.6-sol"
+        )).thenReturn(Optional.empty());
+        when(fixture.repository.saveAndFlush(any(AnimeMomentHookFinalEditorialPlan.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        AnimeMomentHookFinalEditorialPlanSubmission flashback =
                 new AnimeMomentHookFinalEditorialPlanSubmission(
                         "source-fingerprint",
                         "context-fingerprint",
@@ -66,16 +77,19 @@ class AnimeMomentHookFinalEditorialPlanServiceTests {
                         90.0,
                         160.0,
                         "story",
-                        "revision",
+                        "Intentional non-linear editorial order",
                         List.of(
                                 scene(0, "SOURCE_AUDIO", 120.0, 125.0, null, null, null),
-                                scene(1, "NARRATION_OVER_SOURCE", 110.0, 115.0, null, 5, "Backwards")
+                                scene(1, "NARRATION_OVER_SOURCE", 110.0, 115.0, null, 5, "Flashback")
                         )
                 );
 
-        assertThatThrownBy(() -> fixture.service.submit(86L, invalid))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("chronological");
+        AnimeMomentHookFinalEditorialPlanResponse response =
+                fixture.service.submit(86L, flashback);
+
+        assertThat(response.plan().scenes()).hasSize(2);
+        assertThat(response.plan().scenes().get(1).sourceStartTimeSeconds())
+                .isEqualTo(110.0);
     }
 
     private Fixture fixture() {
