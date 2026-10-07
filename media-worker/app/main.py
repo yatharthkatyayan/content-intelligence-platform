@@ -7182,10 +7182,33 @@ def render_creative(
             detail="outputFrameRate must be 30 or 24000/1001"
         )
 
+    render_profile = (request.renderProfile or "STANDARD_1080").strip().upper()
+    render_profile_settings = _creative_render_profile_settings(render_profile)
+
     sorted_scenes = sorted(
         request.scenes,
         key=lambda scene: scene.order
     )
+
+    if render_profile == "PREMIUM_4K_CAS018":
+        unsupported_4k_scene = next(
+            (
+                scene
+                for scene in sorted_scenes
+                if scene.type not in {"PLAY_SOURCE", "NARRATION_OVER_SOURCE"}
+            ),
+            None,
+        )
+        if unsupported_4k_scene is not None:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "PREMIUM_4K_CAS018 is currently bounded to moving "
+                    "PLAY_SOURCE/NARRATION_OVER_SOURCE scenes; "
+                    f"scene {unsupported_4k_scene.order} is "
+                    f"{unsupported_4k_scene.type}"
+                ),
+            )
 
     sorted_scenes = normalize_source_intervals(
         sorted_scenes,
@@ -7232,6 +7255,9 @@ def render_creative(
         requiresVideoSource=requires_video_source,
         outputFrameRate=request.outputFrameRate,
         narrationPlaybackRate=request.narrationPlaybackRate,
+        renderProfile=render_profile,
+        outputWidth=int(render_profile_settings["width"]),
+        outputHeight=int(render_profile_settings["height"]),
     )
 
     job_id = str(uuid.uuid4())
@@ -7363,6 +7389,7 @@ def render_creative(
                     scene_aligned_source_dialogue_words,
                     request.videoShotEdits,
                     request.pictureGrade,
+                    render_profile,
                 )
 
                 if (
@@ -7458,6 +7485,7 @@ def render_creative(
                     request.narrationVoice,
                     request.videoShotEdits,
                     request.pictureGrade,
+                    render_profile,
                 )
 
                 if (
@@ -7566,6 +7594,9 @@ def render_creative(
             "FINALIZE_VIDEO",
             outputName=request.outputName,
             renderedSceneCount=len(rendered_scene_paths),
+            renderProfile=render_profile,
+            outputWidth=int(render_profile_settings["width"]),
+            outputHeight=int(render_profile_settings["height"]),
         )
         audio_overlays = prepare_audio_overlays(
             request.audioDesign,
