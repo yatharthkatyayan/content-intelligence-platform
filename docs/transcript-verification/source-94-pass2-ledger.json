@@ -16,7 +16,16 @@
     "status": "ACTIVE",
     "owner": "current-next-short-production-run",
     "runLedger": "docs/short-production-runs/2026-10-07-next-short-001.md",
-    "basis": "User explicitly authorized Pass 2 to start after Pass 1 reached 1877/1877 reviewed words."
+    "basis": "User explicitly authorized Pass 2 to start after Pass 1 reached 1877/1877 reviewed words.",
+    "lastContinuation": {
+      "resumedAt": "2026-10-07",
+      "previousChat": "Continue Short Generation #5",
+      "previousChatBlockedControlIssue": 1228,
+      "resumePass": 2,
+      "resumeWordIndex": 1617,
+      "nextPhase": "PASS_2_CHUNK_11",
+      "note": "New normal chat took over after original chat #5 timed out. Review will start at exact immutable index 1617; no overlap or already-reviewed words."
+    }
   },
   "reviewedThroughWordIndex": 1616,
   "reviewedWordCount": 1617,
