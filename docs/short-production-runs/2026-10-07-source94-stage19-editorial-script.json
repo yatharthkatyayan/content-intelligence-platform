@@ -1,0 +1,174 @@
+{
+  "sourceFingerprint": "ac921b35bf2b24e897274678458b9a1a3b487857c668b0ebbe43f40043accc54",
+  "contextFingerprint": "73e42199f61229ba7e6c6a3a12ef5d91b9e1b14856ffc0d64815234a5b75e061",
+  "candidateKey": "maki-three-verdicts",
+  "title": "Maki's massacre needs three verdicts, not one",
+  "openingStrategy": "Receipt-first moral trial: final CreativePlan will cold-open non-linearly on Ogi's attack, then flash back to the murder-plan proof.",
+  "spoilerPolicy": "Spoilers through the full Zenin-clan sequence. Do not announce source payoffs before the anime receipt lands.",
+  "targetShortSeconds": 85,
+  "beats": [
+    {
+      "order": 0,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": null,
+      "beforeAnchorKey": "murder-plan",
+      "narrationText": "People call this the Zenin massacre. But one verdict skips the key question: who attacked who?",
+      "storyPurpose": "Open the moral-trial premise before the chronological evidence package."
+    },
+    {
+      "order": 1,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "murder-plan",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Prove the planned killing."
+    },
+    {
+      "order": 2,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "ogi-authorship",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Prove Ogi authored the plan."
+    },
+    {
+      "order": 3,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "ogi-authorship",
+      "beforeAnchorKey": "mai-request",
+      "narrationText": "Ogi planned Maki, Mai and Megumi's deaths, trapped Maki with cursed spirits, then attacked her. If any kill here looks like immediate self-defense, it's this one.",
+      "storyPurpose": "Verdict one: Ogi is the clearest immediate-lethal-threat case."
+    },
+    {
+      "order": 4,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "mai-request",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Let Mai's final request land in her own voice."
+    },
+    {
+      "order": 5,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "mai-request",
+      "beforeAnchorKey": "ogi-attack",
+      "narrationText": "Mai's last request explains the crash-out. It doesn't excuse every choice after.",
+      "storyPurpose": "Separate motive/explanation from blanket absolution."
+    },
+    {
+      "order": 6,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "ogi-attack",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Direct lethal attack receipt."
+    },
+    {
+      "order": 7,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "ogi-attack",
+      "beforeAnchorKey": "kukuru-capture",
+      "narrationText": "Verdict two gets messier. Kukuru must capture Maki, not execute her.",
+      "storyPurpose": "Introduce verdict two and correct capture-versus-execute wording."
+    },
+    {
+      "order": 8,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "kukuru-capture",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Prove the Kukuru capture order."
+    },
+    {
+      "order": 9,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "naoya-intent",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Prove Naoya's separate kill intent."
+    },
+    {
+      "order": 10,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "naoya-intent",
+      "beforeAnchorKey": "naoya-toji",
+      "narrationText": "They surround her armed. The Hei attack. Naoya says he'll finish her himself. These are active fights.",
+      "storyPurpose": "Frame Kukuru/Hei/Naoya as active armed conflict without falsely saying everyone was sent to kill her."
+    },
+    {
+      "order": 11,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "naoya-toji",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Set up Naoya's Toji pride."
+    },
+    {
+      "order": 12,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "naoya-toji",
+      "beforeAnchorKey": "projection-read",
+      "narrationText": "Then Naoya gatekeeps Toji like the spot belongs to him.",
+      "storyPurpose": "Compact Naoya roast before the reversal."
+    },
+    {
+      "order": 13,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "projection-read",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Maki solves the 24-motion rule."
+    },
+    {
+      "order": 14,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "naoya-payoff",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Deliver the verbal payoff after Naoya's defeat."
+    },
+    {
+      "order": 15,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "naoya-payoff",
+      "beforeAnchorKey": "mother-line",
+      "narrationText": "Verdict three is where “all self-defense” starts leaking. Once Naoya is beaten, the story leaves battle for family aftermath. The immediate-attacker context has changed.",
+      "storyPurpose": "Verdict three: explicitly mark the changed aftermath context."
+    },
+    {
+      "order": 16,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "mother-line",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Use the last caption-safe mother confrontation receipt."
+    },
+    {
+      "order": 17,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "mother-line",
+      "beforeAnchorKey": null,
+      "narrationText": "So where's your line: self-defense, retaliation, or revenge?",
+      "storyPurpose": "End on the audience's moral boundary rather than a canon ruling."
+    }
+  ],
+  "closingStrategy": "Ask where the viewer's line changes among self-defense, retaliation and revenge."
+}
