@@ -1846,7 +1846,19 @@
     "nextWordIndex": 965,
     "note": "Pass 2 chunk 6 completed after the user's explicit request to continue to the next phase. The review is durably checkpointed; send and reconcile the required phase notification before any later chunk.",
     "notification": {
-      "status": "NOT_SENT_YET"
+      "controlIssue": 1213,
+      "statusControlIssue": 1214,
+      "idempotencyKey": "source94-pass2-phase6-complete-20261007-v1",
+      "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "eventId": 412,
+      "enqueueStatus": "PENDING",
+      "providerStatus": "DELIVERED",
+      "deliveryAttemptCount": 1,
+      "lastDeliveryError": null,
+      "createdAt": "2026-10-07T07:19:42.954198Z",
+      "deliveredAt": "2026-10-07T07:19:44.122110Z",
+      "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
     }
   }
 }
