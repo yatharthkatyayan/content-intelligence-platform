@@ -569,8 +569,14 @@
     "nextWordIndex": 301,
     "note": "Pass 2 chunk 2 completed after explicit user continuation. Canonical docs and the required phase notification must be checkpointed before any later chunk.",
     "notification": {
-      "status": "PENDING_CREATION",
-      "kind": "ACTION_REQUIRED"
+      "controlIssue": 1206,
+      "idempotencyKey": "source94-pass2-phase2-complete-20261007-v1",
+      "kind": "ACTION_REQUIRED",
+      "status": "ACCEPTED_PENDING",
+      "httpStatus": 202,
+      "eventId": 407,
+      "providerStatus": "PENDING",
+      "note": "The control issue completed successfully and Spring accepted notification event #407. Do not claim Telegram provider delivery until outbox/provider state reports DELIVERED."
     }
   }
 }
