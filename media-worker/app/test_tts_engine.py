@@ -15,6 +15,13 @@ class TtsEngineCleanupTest(unittest.TestCase):
         tts_engine.KokoroTtsEngine._pipeline.cache_clear()
         tts_engine.get_tts_engine.cache_clear()
 
+    def test_kokoro_default_voice_matches_production_baseline(self):
+        with patch.dict("os.environ", {}, clear=True):
+            engine = tts_engine.KokoroTtsEngine()
+
+        self.assertEqual("am_michael", engine.voice)
+        self.assertEqual(1.0, engine.speed)
+
     def test_kokoro_per_call_voice_override_is_used(self):
         import numpy as np
 
