@@ -945,3 +945,117 @@ Recovery boundary for this incident:
 - after the control lane is responsive, deploy this branch through the normal
   updater and verify the backlog with `notification.status`, then send one
   real smoke notification and confirm its event reaches `DELIVERED`.
+
+## Verified Telegram recovery outcome — 2026-10-07
+
+The notification incident above has now been validated end-to-end on the live
+local stack.
+
+### What was actually broken
+
+The strongest confirmed failure was in the **control plane**, not a proven
+Telegram provider backlog:
+
+- several `[CONTROL]` issues stopped progressing;
+- restarting only `content-platform-control-agent` did not restore GitHub
+  polling;
+- a fresh local-only/non-priority control probe also remained untouched, proving
+  the running control-agent process was not consuming control issues at all;
+- because control issues could not finish, ChatGPT could no longer observe the
+  final outbox/provider state and an accepted `PENDING` notification could look
+  as though it were stuck indefinitely.
+
+After recovery, the notification database showed no pending provider backlog.
+
+### Recovery path that worked
+
+When the control agent is too unhealthy to consume its own
+`control-agent.update` request, use the already-installed one-shot updater
+directly from PowerShell:
+
+```powershell
+$root = Join-Path $env:LOCALAPPDATA "ContentPlatform\Updater"
+$config = Get-Content (Join-Path $root "config.json") -Raw | ConvertFrom-Json
+
+@{
+    requestedAtEpoch = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    requestedRef     = [string]$config.branch
+    reason           = "Recover Content Platform control plane"
+} | ConvertTo-Json | Set-Content `
+    -LiteralPath (Join-Path $root "update-request.json") `
+    -Encoding UTF8
+
+powershell -ExecutionPolicy Bypass -File "$root\run-control-agent-update-once.ps1"
+```
+
+This is an emergency fallback for a dead/non-polling control agent. Normal
+updates should still use `control-agent.update` while the work-session listener
+is healthy.
+
+The one-shot updater uses the isolated deployment clone, normal unit-test/build
+gates, stable/rollback images and health checks. PostgreSQL/outbox state remains
+persistent across the deployment. Do not restart PostgreSQL merely to recover
+the control agent.
+
+### Live validation result
+
+The one-shot recovery deployed platform SHA:
+
+`0734cb4f7a64c2275dfdd87c7a4a40e131fa8cbc`
+
+Deployment validation reported:
+
+- 94 tests run;
+- 0 failures;
+- 0 errors;
+- Spring API, control agent, media worker and PostgreSQL all running after
+  replacement;
+- updater state returned `IDLE` with no pending update request.
+
+Immediately after deployment, `notification.status` returned:
+
+- notifications enabled: true;
+- provider: `telegram`;
+- bot token configured: true;
+- chat ID configured: true;
+- PENDING: 0;
+- RETRY: 0;
+- FAILED: 0;
+- DELIVERED: 405;
+- no oldest-undelivered event;
+- no latest delivery problem.
+
+This proves there was no remaining Telegram outbox backlog after recovery.
+
+### Previously uncertain event 397
+
+Event 397, which had originally only been observable as Spring
+`HTTP 202 / PENDING`, is now confirmed as:
+
+- title: `✅ Telegram notification upgrade live`;
+- status: `DELIVERED`;
+- attempts: 1;
+- created: 2026-10-06T21:43:08.452768Z;
+- delivered: 2026-10-06T21:43:10.168175Z;
+- no delivery error.
+
+So the earlier uncertainty around event 397 was an observability/control-lane
+problem, not an actual stuck Telegram delivery.
+
+### Fresh end-to-end smoke event 406
+
+A new post-recovery `notification.send` produced outbox event 406. The control
+action first returned the expected durable acceptance state
+`HTTP 202 / PENDING`. A follow-up `notification.event` then confirmed:
+
+- title: `✅ Telegram notifications healthy`;
+- status: `DELIVERED`;
+- attempts: 1;
+- created: 2026-10-07T06:15:15.562737Z;
+- delivered: 2026-10-07T06:15:18.884331Z;
+- no retry time;
+- no delivery error.
+
+Operationally, this is the required proof pattern for important notifications:
+persist first, then independently confirm `DELIVERED` when final delivery
+matters.
