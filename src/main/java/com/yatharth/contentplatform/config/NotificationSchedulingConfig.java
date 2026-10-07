@@ -22,10 +22,10 @@ public class NotificationSchedulingConfig {
 
     @Bean(name = "notificationDeliveryExecutor")
     public ThreadPoolTaskExecutor notificationDeliveryExecutor(
-            @Value("${content.media.notifications.dispatch-threads:4}")
+            @Value("${content.media.notifications.dispatch-threads:1}")
             int dispatchThreads
     ) {
-        int workerCount = Math.max(2, dispatchThreads);
+        int workerCount = Math.max(1, dispatchThreads);
 
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
         executor.setCorePoolSize(workerCount);
