@@ -3697,6 +3697,34 @@ def remaster_video_audio_two_pass(
     return first_pass, second_pass
 
 
+def _apply_creative_finish_and_caption(
+    filter_graph: str,
+    source_label: str,
+    caption_file: Optional[Path],
+    render_profile: str,
+) -> tuple[str, str]:
+    profile = _creative_render_profile_settings(render_profile)
+    current_label = source_label
+    finish_filter = profile["finishFilter"]
+
+    if finish_filter is not None:
+        filter_graph += (
+            f";{current_label}{finish_filter}[finished]"
+        )
+        current_label = "[finished]"
+
+    if caption_file is not None:
+        escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
+        filter_graph += (
+            f";{current_label}ass="
+            + f"filename='{escaped_caption_path}'"
+            + "[captioned]"
+        )
+        current_label = "[captioned]"
+
+    return filter_graph, current_label
+
+
 def _video_filter_with_optional_ass(
     framing: str,
     caption_file: Optional[Path] = None,
@@ -3706,6 +3734,7 @@ def _video_filter_with_optional_ass(
     focus_x: Optional[float] = None,
     focus_y: Optional[float] = None,
     zoom_scale: Optional[float] = None,
+    render_profile: str = "STANDARD_1080",
 ) -> tuple[str, str]:
     filter_graph = _vertical_video_filter(
         framing,
@@ -3715,17 +3744,13 @@ def _video_filter_with_optional_ass(
         focus_x=focus_x,
         focus_y=focus_y,
         zoom_scale=zoom_scale,
+        render_profile=render_profile,
     )
-    if caption_file is None:
-        return filter_graph, "[video]"
-
-    escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
-    return (
-        filter_graph
-        + ";[video]ass="
-        + f"filename='{escaped_caption_path}'"
-        + "[captioned]",
-        "[captioned]",
+    return _apply_creative_finish_and_caption(
+        filter_graph,
+        "[video]",
+        caption_file,
+        render_profile,
     )
 
 
@@ -3736,6 +3761,7 @@ def _write_caption_track(
     phrase_timing: bool,
     output_path: Path,
     timing_audio_path: Optional[Path] = None,
+    render_profile: str = "STANDARD_1080",
 ) -> Optional[Path]:
     if not caption_text or not caption_text.strip():
         return None
@@ -3746,6 +3772,7 @@ def _write_caption_track(
         )
 
     try:
+        profile = _creative_render_profile_settings(render_profile)
         write_caption_ass(
             caption_text=caption_text,
             duration_seconds=caption_duration_seconds,
@@ -3753,6 +3780,8 @@ def _write_caption_track(
             phrase_timing=phrase_timing,
             output_path=output_path,
             timing_audio_path=timing_audio_path,
+            canvas_width=int(profile["width"]),
+            canvas_height=int(profile["height"]),
         )
     except ValueError as exception:
         raise HTTPException(
@@ -4357,6 +4386,7 @@ def _write_scene_caption_track(
     output_path: Path,
     audio_duration: float,
     timing_audio_path: Path,
+    render_profile: str = "STANDARD_1080",
 ) -> Optional[Path]:
     """Write narration captions using exact beat timing when available."""
     if scene.narrationBeats:
@@ -4367,10 +4397,13 @@ def _write_scene_caption_track(
         )
         if not cues:
             return None
+        profile = _creative_render_profile_settings(render_profile)
         write_caption_ass_cues(
             cues,
             scene.captionStyle or "NORMAL",
             output_path,
+            canvas_width=int(profile["width"]),
+            canvas_height=int(profile["height"]),
         )
         return output_path
 
@@ -4381,6 +4414,7 @@ def _write_scene_caption_track(
         True,
         output_path,
         timing_audio_path,
+        render_profile,
     )
 
 
@@ -4454,6 +4488,7 @@ def render_play_source_scene(
     aligned_source_dialogue_words: Optional[List[SourceDialogueWord]] = None,
     video_shot_edits: Optional[List[VideoShotEdit]] = None,
     picture_grade: str = "NONE",
+    render_profile: str = "STANDARD_1080",
 ) -> None:
 
     if (
@@ -4506,10 +4541,13 @@ def render_play_source_scene(
     caption_file: Optional[Path] = None
     if scene_dialogue_cues:
         candidate_caption_file = work_dir / f"play-{scene.order}-dialogue.ass"
+        profile = _creative_render_profile_settings(render_profile)
         written_cues = write_source_dialogue_ass(
             scene_dialogue_cues,
             candidate_caption_file,
-            preserve_timing=preserve_aligned_timing
+            preserve_timing=preserve_aligned_timing,
+            canvas_width=int(profile["width"]),
+            canvas_height=int(profile["height"]),
         )
         if written_cues:
             caption_file = candidate_caption_file
@@ -4521,16 +4559,14 @@ def render_play_source_scene(
             duration,
             scene_edits,
             picture_grade=picture_grade,
+            render_profile=render_profile,
         )
-        video_map = "[video]"
-        if caption_file is not None:
-            escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
-            filter_graph += (
-                ";[video]ass="
-                f"filename='{escaped_caption_path}'"
-                "[captioned]"
-            )
-            video_map = "[captioned]"
+        filter_graph, video_map = _apply_creative_finish_and_caption(
+            filter_graph,
+            "[video]",
+            caption_file,
+            render_profile,
+        )
     else:
         filter_graph, video_map = _video_filter_with_optional_ass(
             resolve_video_framing(scene, video_framing_policy),
@@ -4557,6 +4593,7 @@ def render_play_source_scene(
                 if scene.visual is not None and scene.visual.type == "VIDEO"
                 else None
             ),
+            render_profile=render_profile,
         )
 
     run_command(
@@ -4569,7 +4606,7 @@ def render_play_source_scene(
             "-map", video_map,
             "-map", "0:a:0?",
             "-r", output_frame_rate,
-            *_creative_video_encode_args(),
+            *_creative_video_encode_args(render_profile),
             *_creative_audio_encode_args(),
             "-movflags", "+faststart",
             str(output_path),
@@ -4920,6 +4957,7 @@ def render_narration_over_source_scene(
     narration_voice: Optional[str] = None,
     video_shot_edits: Optional[List[VideoShotEdit]] = None,
     picture_grade: str = "NONE",
+    render_profile: str = "STANDARD_1080",
 ) -> None:
     if not scene.voiceoverText or not scene.captionText:
         raise HTTPException(
@@ -4974,6 +5012,7 @@ def render_narration_over_source_scene(
         work_dir / f"narration-source-{scene.order}.ass",
         audio_duration,
         voice_path,
+        render_profile,
     )
     framing = resolve_video_framing(scene, video_framing_policy)
     motion = (
@@ -5015,6 +5054,7 @@ def render_narration_over_source_scene(
                     if scene.visual is not None and scene.visual.type == "VIDEO"
                     else None
                 ),
+                render_profile=render_profile,
             )
         hold_seconds = max(0.0, audio_duration - available_visual_duration)
         filter_graph = (
@@ -5022,32 +5062,26 @@ def render_narration_over_source_scene(
             + ";[video]tpad=stop_mode=clone:stop_duration="
             + f"{hold_seconds:.6f}[held]"
         )
-        video_map = "[held]"
-
-        if caption_file is not None:
-            escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
-            filter_graph += (
-                ";[held]ass="
-                + f"filename='{escaped_caption_path}'"
-                + "[captioned]"
-            )
-            video_map = "[captioned]"
+        filter_graph, video_map = _apply_creative_finish_and_caption(
+            filter_graph,
+            "[held]",
+            caption_file,
+            render_profile,
+        )
     elif scene_edits:
         filter_graph = _vertical_video_filter_with_shot_edits(
             scene.sourceStartTimeSeconds,
             audio_duration,
             scene_edits,
             picture_grade=picture_grade,
+            render_profile=render_profile,
         )
-        video_map = "[video]"
-        if caption_file is not None:
-            escaped_caption_path = escape_ffmpeg_filter_path(caption_file)
-            filter_graph += (
-                ";[video]ass="
-                + f"filename='{escaped_caption_path}'"
-                + "[captioned]"
-            )
-            video_map = "[captioned]"
+        filter_graph, video_map = _apply_creative_finish_and_caption(
+            filter_graph,
+            "[video]",
+            caption_file,
+            render_profile,
+        )
     else:
         filter_graph, video_map = _video_filter_with_optional_ass(
             framing,
@@ -5070,6 +5104,7 @@ def render_narration_over_source_scene(
                 if scene.visual is not None and scene.visual.type == "VIDEO"
                 else None
             ),
+            render_profile=render_profile,
         )
 
     # Render the source crop, generated narration and burned-in caption in a
@@ -5092,7 +5127,7 @@ def render_narration_over_source_scene(
         "-map", video_map,
         "-map", "1:a:0",
         "-r", output_frame_rate,
-        *_creative_video_encode_args(),
+        *_creative_video_encode_args(render_profile),
         *_creative_audio_encode_args(),
         "-movflags", "+faststart",
         str(output_path),
