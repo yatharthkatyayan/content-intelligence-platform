@@ -452,9 +452,25 @@ First benchmark target:
 - evaluate representative ranges first, then run the full Short only with the
   winning profile.
 
-The user's previously attached high-quality reference Short remains the visual
-calibration target. It is not needed for architectural design, but should be
-reattached before final enhancement/sharpness/color parameters are accepted.
+The user has now reattached both the GOT and JJK reference Shorts.
+
+Reference clarification:
+- the attached JJK file is only 720-class/square and low bitrate because of the
+  downloader;
+- the user reports the original JJK Short's visible quality is approximately as
+  strong as the GOT reference and has very little visible jitter;
+- do not tune production toward artifacts, softness or cadence introduced by the
+  downloaded JJK copy;
+- use the GOT copy as the stronger downloaded spatial-quality calibration and
+  the JJK copy for anime editing/detail/motion-language calibration;
+- low jitter should come from stable crop/reframe motion at native anime FPS,
+  not fake 60-fps interpolation.
+
+Reference inspection also showed the current source94 Short's perceived-quality
+gap is not simply bitrate: its normalized bitrate density is roughly similar to
+the GOT download while representative frames remain materially softer.
+Production work must address source-aware scaling, subject occupancy, sharpness
+and edit rhythm rather than merely increasing output bitrate.
 
 Detailed design:
 `docs/FINAL_VISUAL_FINISHING_PIPELINE.md`.
