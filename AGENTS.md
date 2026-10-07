@@ -59,6 +59,12 @@ style now that the platform supports a 4000-visible-character message budget.
 Treat notification content quality as part of the feature/task acceptance
 criteria.
 
+For caption validation, bounded phase checkpoints remain mandatory, but they
+are not approval gates when the user has already authorized automatic
+continuation. In that mode, checkpoint each phase, send a rich INFO notification,
+and continue automatically. Stop for ACTION_REQUIRED/APPROVAL_REQUIRED only on a
+real blocker/decision/approval need or a timeout-safety handoff.
+
 After every numbered stage in `docs/NEXT_SHORT_CREATION_SOP.md`, checkpoint the
 stage durably before advancing. Maintain a per-run ledger under
 `docs/short-production-runs/` and update the specialized canonical documents
