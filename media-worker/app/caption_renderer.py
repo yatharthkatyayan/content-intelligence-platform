@@ -516,10 +516,32 @@ def build_speech_aware_caption_cues(
     return cues
 
 
+def _caption_canvas_scale(
+    canvas_width: int,
+    canvas_height: int,
+) -> float:
+    if canvas_width <= 0 or canvas_height <= 0:
+        raise ValueError("Caption canvas dimensions must be positive")
+
+    scale_x = float(canvas_width) / float(CANVAS_WIDTH)
+    scale_y = float(canvas_height) / float(CANVAS_HEIGHT)
+    if abs(scale_x - scale_y) > 1e-6:
+        raise ValueError(
+            "Caption canvas must preserve the 9:16 baseline aspect ratio"
+        )
+    return scale_x
+
+
+def _scaled_caption_metric(value: float, scale: float) -> int:
+    return max(1, int(round(float(value) * scale)))
+
+
 def write_caption_ass_cues(
     cues: list[CaptionCue],
     caption_style: str,
     output_path: Path,
+    canvas_width: int = CANVAS_WIDTH,
+    canvas_height: int = CANVAS_HEIGHT,
 ) -> list[CaptionCue]:
     """Write already-timed narration cues without re-inferring timing."""
     if not cues:
@@ -533,13 +555,35 @@ def write_caption_ass_cues(
         cues,
         caption_style,
     )
+    canvas_scale = _caption_canvas_scale(
+        canvas_width,
+        canvas_height,
+    )
+    scaled_font_size = _scaled_caption_metric(
+        render_font_size,
+        canvas_scale,
+    )
+    scaled_outline = _scaled_caption_metric(
+        style.outline_size,
+        canvas_scale,
+    )
+    scaled_shadow = _scaled_caption_metric(
+        style.shadow_size,
+        canvas_scale,
+    )
+    scaled_safe_margin = _scaled_caption_metric(
+        CAPTION_SAFE_MARGIN_X,
+        canvas_scale,
+    )
+    scaled_position_x = int(round(CAPTION_POSITION_X * canvas_scale))
+    scaled_position_y = int(round(CAPTION_POSITION_Y * canvas_scale))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
         "[Script Info]",
         "ScriptType: v4.00+",
-        f"PlayResX: {CANVAS_WIDTH}",
-        f"PlayResY: {CANVAS_HEIGHT}",
+        f"PlayResX: {canvas_width}",
+        f"PlayResY: {canvas_height}",
         "WrapStyle: 2",
         "ScaledBorderAndShadow: yes",
         "YCbCr Matrix: TV.709",
@@ -553,10 +597,10 @@ def write_caption_ass_cues(
         ),
         (
             f"Style: Primary,{style.font_name},"
-            f"{render_font_size},{style.primary_colour},"
+            f"{scaled_font_size},{style.primary_colour},"
             "&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,"
-            f"{style.outline_size},{style.shadow_size},5,"
-            f"{CAPTION_SAFE_MARGIN_X},{CAPTION_SAFE_MARGIN_X},0,1"
+            f"{scaled_outline},{scaled_shadow},5,"
+            f"{scaled_safe_margin},{scaled_safe_margin},0,1"
         ),
         "",
         "[Events]",
@@ -576,7 +620,7 @@ def write_caption_ass_cues(
         )
         positioned_text = (
             "{\\an5"
-            f"\\pos({CAPTION_POSITION_X},{CAPTION_POSITION_Y})"
+            f"\\pos({scaled_position_x},{scaled_position_y})"
             "}"
             f"{display_text}"
         )
@@ -602,6 +646,8 @@ def write_caption_ass(
     phrase_timing: bool,
     output_path: Path,
     timing_audio_path: Path | None = None,
+    canvas_width: int = CANVAS_WIDTH,
+    canvas_height: int = CANVAS_HEIGHT,
 ) -> list[CaptionCue]:
     if phrase_timing and timing_audio_path is not None:
         cues = build_speech_aware_caption_cues(
@@ -632,6 +678,8 @@ def write_caption_ass(
         cues,
         caption_style,
         output_path,
+        canvas_width=canvas_width,
+        canvas_height=canvas_height,
     )
 
 
@@ -693,6 +741,8 @@ def write_source_dialogue_ass(
     cues: list[CaptionCue],
     output_path: Path,
     preserve_timing: bool = False,
+    canvas_width: int = CANVAS_WIDTH,
+    canvas_height: int = CANVAS_HEIGHT,
 ) -> list[CaptionCue]:
     """Write lower-third phrase captions for dubbed source dialogue.
 
@@ -743,12 +793,29 @@ def write_source_dialogue_ass(
     if not normalized_cues:
         return []
 
+    canvas_scale = _caption_canvas_scale(
+        canvas_width,
+        canvas_height,
+    )
+    scaled_font_size = _scaled_caption_metric(
+        SOURCE_DIALOGUE_FONT_SIZE,
+        canvas_scale,
+    )
+    scaled_outline = _scaled_caption_metric(4, canvas_scale)
+    scaled_shadow = _scaled_caption_metric(1, canvas_scale)
+    scaled_safe_margin = _scaled_caption_metric(
+        SOURCE_DIALOGUE_SAFE_MARGIN_X,
+        canvas_scale,
+    )
+    scaled_position_x = int(round(SOURCE_DIALOGUE_POSITION_X * canvas_scale))
+    scaled_position_y = int(round(SOURCE_DIALOGUE_POSITION_Y * canvas_scale))
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
         "[Script Info]",
         "ScriptType: v4.00+",
-        f"PlayResX: {CANVAS_WIDTH}",
-        f"PlayResY: {CANVAS_HEIGHT}",
+        f"PlayResX: {canvas_width}",
+        f"PlayResY: {canvas_height}",
         "WrapStyle: 2",
         "ScaledBorderAndShadow: yes",
         "YCbCr Matrix: TV.709",
@@ -762,10 +829,10 @@ def write_source_dialogue_ass(
         ),
         (
             "Style: SourceDialogue,DejaVu Sans,"
-            f"{SOURCE_DIALOGUE_FONT_SIZE},&H00FFFFFF,"
+            f"{scaled_font_size},&H00FFFFFF,"
             "&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,"
-            "4,1,5,"
-            f"{SOURCE_DIALOGUE_SAFE_MARGIN_X},{SOURCE_DIALOGUE_SAFE_MARGIN_X},0,1"
+            f"{scaled_outline},{scaled_shadow},5,"
+            f"{scaled_safe_margin},{scaled_safe_margin},0,1"
         ),
         "",
         "[Events]",
@@ -781,7 +848,7 @@ def write_source_dialogue_ass(
         display_text = _escape_ass_text(display_text, preserve_line_break=True)
         positioned_text = (
             "{\\an5"
-            f"\\pos({SOURCE_DIALOGUE_POSITION_X},{SOURCE_DIALOGUE_POSITION_Y})"
+            f"\\pos({scaled_position_x},{scaled_position_y})"
             "}"
             f"{display_text}"
         )
