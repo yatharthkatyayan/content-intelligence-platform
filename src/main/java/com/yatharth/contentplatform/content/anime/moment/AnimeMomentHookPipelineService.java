@@ -2,6 +2,7 @@ package com.yatharth.contentplatform.content.anime.moment;
 
 import com.yatharth.contentplatform.ai.AiImageInput;
 import com.yatharth.contentplatform.content.anime.moment.editorial.AnimeMomentHookEditorialMaterializer;
+import com.yatharth.contentplatform.content.anime.moment.editorial.AnimeMomentHookEditorialSegmentService;
 import com.yatharth.contentplatform.content.anime.moment.editorial.AnimeMomentHookEditorialPackageSubmission;
 import com.yatharth.contentplatform.content.anime.moment.script.AnimeMomentHookScript;
 import com.yatharth.contentplatform.content.anime.moment.script.AnimeMomentHookScriptWriter;
@@ -109,6 +110,8 @@ public class AnimeMomentHookPipelineService {
     private final AnimeMomentHookEditorialScriptMaterializer editorialScriptMaterializer;
 
     private final AnimeMomentHookFinalEditorialPlanService finalEditorialPlanService;
+
+    private final AnimeMomentHookEditorialSegmentService editorialSegmentService;
 
     public AnimeMomentHookPlanResponse createPlan(
             Long sourceContentId
@@ -729,10 +732,20 @@ public class AnimeMomentHookPipelineService {
     private List<SourceSegment> loadEpisodeSegments(
             Long sourceContentId
     ) {
-        List<SourceSegment> episodeSegments =
-                sourceSegmentationService.segment(
-                        sourceContentId
-                );
+        List<SourceSegment> episodeSegments;
+
+        if (editorialMaterializer.usesExternalEditorial()) {
+            SourceContent sourceContent = getSourceContent(sourceContentId);
+            episodeSegments =
+                    editorialSegmentService.ensureVerifiedDialogueSegments(
+                            sourceContent
+                    );
+        } else {
+            episodeSegments =
+                    sourceSegmentationService.segment(
+                            sourceContentId
+                    );
+        }
 
         if (episodeSegments.isEmpty()) {
             throw new IllegalStateException(
