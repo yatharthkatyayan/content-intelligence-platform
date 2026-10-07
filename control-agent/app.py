@@ -58,6 +58,10 @@ REQUEST_TIMEOUT_SECONDS = max(
     5,
     int(os.getenv("CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS", "1800")),
 )
+PRIORITY_REQUEST_TIMEOUT_SECONDS = max(
+    2,
+    int(os.getenv("CONTENT_CONTROL_PRIORITY_REQUEST_TIMEOUT_SECONDS", "10")),
+)
 STATE_DB = Path(
     os.getenv(
         "CONTENT_CONTROL_STATE_DB",
@@ -129,6 +133,8 @@ PRIORITY_SIDE_CHANNEL_ACTIONS = (
         "control-agent.update",
         "control-agent.update-status",
         "control-agent.listener-status",
+        "notification.status",
+        "notification.event",
         "gridshare.instance.stop",
         "gridshare.instance.status",
         "gridshare.worker.bootstrap-status",
@@ -239,7 +245,11 @@ def github_request(
     try:
         with urlopen(
             request,
-            timeout=REQUEST_TIMEOUT_SECONDS,
+            timeout=(
+                timeout_seconds
+                if timeout_seconds is not None
+                else REQUEST_TIMEOUT_SECONDS
+            ),
         ) as response:
             raw = response.read()
             if not raw:
@@ -259,7 +269,10 @@ def github_request(
         ) from exception
 
 
-def endpoint_request(call: HttpCall) -> Any:
+def endpoint_request(
+    call: HttpCall,
+    timeout_seconds: int | None = None,
+) -> Any:
     data = None
     headers = {"Accept": "application/json"}
     if call.body is not None:
@@ -335,7 +348,8 @@ def _send_platform_notification(
                         "/api/v1/notifications/events"
                     ),
                     payload,
-                )
+                ),
+                timeout_seconds=PRIORITY_REQUEST_TIMEOUT_SECONDS,
             )
             return
         except Exception as exception:
@@ -3535,7 +3549,14 @@ def execute_action(
         f"action={action} "
         f"method={call.method} url={call.url}"
     )
-    return endpoint_request(call)
+    return endpoint_request(
+        call,
+        timeout_seconds=(
+            PRIORITY_REQUEST_TIMEOUT_SECONDS
+            if action in PRIORITY_SIDE_CHANNEL_ACTIONS
+            else None
+        ),
+    )
 
 
 def command_to_call(
@@ -4089,6 +4110,26 @@ def command_to_call(
                 "/moment-hook-final-editorial-plans"
             ),
             payload,
+        )
+
+    if action == "notification.status":
+        return HttpCall(
+            "GET",
+            (
+                f"{SPRING_BASE_URL}"
+                "/api/v1/notifications/status"
+            ),
+        )
+
+    if action == "notification.event":
+        event_id = required_int(args, "eventId")
+        return HttpCall(
+            "GET",
+            (
+                f"{SPRING_BASE_URL}"
+                "/api/v1/notifications/events/"
+                f"{event_id}"
+            ),
         )
 
     if action == "notification.send":
