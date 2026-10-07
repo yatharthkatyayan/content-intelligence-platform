@@ -2118,3 +2118,62 @@ Next highest-value work:
 
 Only after the bounded 4K stack is visually accepted should any of these
 changes be promoted to the full Short.
+
+## Phase 5D — native 4K bounded finishing implementation — 2026-10-08
+
+Phase 5D keeps the accepted source94 Phase 5C editorial content unchanged and
+changes only the technical render profile.
+
+Bounded request:
+`docs/short-production-runs/2026-10-08-source94-phase5d-native4k-render.json`
+
+Target artifact:
+`source94-phase5d-E-g3-eased-native4k-cas018.mp4`
+
+The request preserves:
+- the same eight source94 scenes;
+- the same scene/source timestamps;
+- the same story, narration, source audio and captions;
+- `PREMIUM_SDR_RICH`;
+- the Phase 5C selective smoothstep PUSH_IN values;
+- the intentional static/wide group/action scenes.
+
+The additive render profile `PREMIUM_4K_CAS018` adds:
+- native 2160x3840 final composition directly from source;
+- resolution-aware ASS PlayRes/typography/outline/shadow/margins/positions;
+- CAS 0.18 at the final picture canvas **before** caption burn;
+- BT.709 / TV-range / yuv420p output;
+- an x264 CRF 17 local profile.
+
+The first native-4K render attempt, control issue #1769, failed during the first
+scene after only about 2.8 seconds of encoded output at roughly 0.03x realtime.
+The captured stderr contained no filter/codec syntax failure. The original 4K
+x264 `medium` profile was therefore treated as too aggressive for the local
+8 GB machine.
+
+The bounded profile was revised to:
+- x264 `veryfast`;
+- CRF 17 unchanged;
+- two x264 encoder threads;
+- FFmpeg return-code reporting on failure.
+
+This deliberately reduces encoder complexity/memory pressure rather than
+reducing source or canvas resolution.
+
+The same phase also adds guarded whole-file review support for direct generated
+comparison artifacts through `REVIEW_ARTIFACT` media jobs. This reuses the
+existing private R2 access/retention/fingerprint/budget/cleanup machinery rather
+than assigning production creative-render identity to bounded experiments.
+
+Deployment notes:
+- the first redeploy was correctly blocked by a documentation capability test
+  because the new control action had not yet been documented;
+- the capability/R2/access docs were updated;
+- the corrected updater gate passed **97 Spring tests, 0 failures/errors** plus
+  control-agent, media-worker and media-bridge gates;
+- deployed Phase 5D implementation SHA:
+  `188f705c856e025d80251e63588e91207c267f25`.
+
+The bounded native-4K retry is control issue #1788. Do not promote this profile
+to the full source94 Short until that artifact is rendered and visually
+validated against Phase 5C.
