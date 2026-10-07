@@ -1,6 +1,6 @@
 # Future Chat Handoff
 
-Updated: 2026-10-05
+Updated: 2026-10-07
 
 ## Purpose
 
@@ -21,6 +21,7 @@ context before asking the user to repeat information or re-running discovery:
 
 - `docs/PROJECT_CONTEXT.md`;
 - `docs/PLATFORM_CAPABILITIES.md`;
+- `docs/PLATFORM_NOTIFICATIONS.md` whenever the chat may send Telegram notifications;
 - `docs/SHORT_IDEA_BACKLOG.md` for creative work;
 - `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` for anime production;
 - this file.
@@ -37,6 +38,38 @@ a later cleanup pass. A new chat may begin after any message.
 
 If the turn adds no reusable project information, no repository write is
 required, but the durability check still is.
+
+## Mandatory Telegram readability invariant for every chat
+
+Every Content Platform chat/session that may send a Telegram notification must
+read `docs/PLATFORM_NOTIFICATIONS.md` before its first send and must follow its
+**Mandatory readable Telegram authoring rule for every chat**.
+
+This is part of the startup/operating contract, not optional presentation
+guidance.
+
+Before every `notification.send` call, the chat must inspect the exact
+user-facing text and rewrite it when necessary. In particular:
+
+- always provide a concrete title and useful body for chat-authored messages;
+- identify the affected episode/source/job/Short in human-readable terms;
+- use paragraph spacing and short sentences/bullets rather than dense text;
+- translate technical failures into plain English instead of forwarding raw
+  JSON, logs, stack traces or control responses;
+- state exact progress when relevant;
+- state the exact user action for `ACTION_REQUIRED` /
+  `APPROVAL_REQUIRED`;
+- do not send title-only, ID-only, `done`, `continue`, or other cryptic
+  machine-style notifications;
+- run the six-question pre-send readability self-check defined in
+  `docs/PLATFORM_NOTIFICATIONS.md`.
+
+A notification that violates this format must be rewritten before it is sent,
+even if the underlying event is urgent. Urgency changes priority, not
+readability.
+
+Future agents/chats must preserve this rule when modifying notification code or
+workflow documentation.
 
 ## Manual deployment-listener invariant
 
