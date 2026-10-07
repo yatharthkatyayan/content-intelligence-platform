@@ -27,7 +27,7 @@ from .whisperx_transcriber import source_fingerprint, transcribe_aligned
 
 router = APIRouter()
 
-ArtifactType = Literal["ANALYSIS_PROXY", "GENERATED_VIDEO", "FINISH_BENCHMARK"]
+ArtifactType = Literal["ANALYSIS_PROXY", "GENERATED_VIDEO", "FINISH_BENCHMARK", "FINISH_MASTER"]
 
 ANALYSIS_PROXY_ROOT = Path(
     os.getenv("ANALYSIS_PROXY_ROOT", "/app/analysis-proxy")
@@ -39,6 +39,10 @@ GENERATED_VIDEO_ROOT = (
 FINISH_BENCHMARK_ROOT = (
     Path(os.getenv("MEDIA_ROOT", "/app/generated")).resolve()
     / "finish-benchmarks"
+).resolve()
+FINISH_MASTER_ROOT = (
+    Path(os.getenv("MEDIA_ROOT", "/app/generated")).resolve()
+    / "finish-masters"
 ).resolve()
 REVIEW_AUDIO_CACHE_ROOT = Path(
     os.getenv(
@@ -228,6 +232,8 @@ def _artifact_root(artifact_type: ArtifactType) -> Path:
         return GENERATED_VIDEO_ROOT
     if artifact_type == "FINISH_BENCHMARK":
         return FINISH_BENCHMARK_ROOT
+    if artifact_type == "FINISH_MASTER":
+        return FINISH_MASTER_ROOT
     raise HTTPException(
         status_code=400,
         detail=f"Unsupported review artifact type: {artifact_type}",
