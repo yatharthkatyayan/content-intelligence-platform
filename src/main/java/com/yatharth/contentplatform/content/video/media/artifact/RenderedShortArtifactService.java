@@ -13,13 +13,18 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.YearMonth;
 import java.time.ZoneOffset;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -78,16 +83,18 @@ public class RenderedShortArtifactService {
             expireRemoteCopy(artifact, job);
         }
 
+        if (artifact.getStatus() == RenderedShortArtifactStatus.AVAILABLE) {
+            Path localFile = resolveLocalVideo(job);
+            if (!artifactMatchesLocalFile(artifact, localFile)) {
+                requeueFromAuthoritativeLocalFile(artifact);
+            }
+        }
+
         if (artifact.getStatus() == RenderedShortArtifactStatus.LOCAL_ONLY) {
             // Local storage is authoritative. Re-upload only after confirming
             // the durable local rendered file still exists.
             resolveLocalVideo(job);
-            artifact.setStatus(RenderedShortArtifactStatus.PENDING);
-            artifact.setAttemptCount(0);
-            artifact.setNextAttemptAt(null);
-            artifact.setLastError(null);
-            artifact.setUploadedAt(null);
-            artifactRepository.save(artifact);
+            requeueFromAuthoritativeLocalFile(artifact);
         }
 
         return response(artifact);
@@ -196,7 +203,10 @@ public class RenderedShortArtifactService {
                             new PlatformNotificationRequest(
                                     PlatformNotificationKind.ARTIFACT_READY,
                                     "content-api",
-                                    "rendered-short-" + job.getId(),
+                                    "rendered-short-"
+                                            + job.getId()
+                                            + "-"
+                                            + uploaded.artifactFingerprint(),
                                     "RENDERED_SHORT_ACCESS",
                                     "COMPLETED",
                                     "🎬 Short ready",
@@ -542,6 +552,67 @@ public class RenderedShortArtifactService {
         }
 
         return resolved;
+    }
+
+    private void requeueFromAuthoritativeLocalFile(
+            RenderedShortArtifact artifact
+    ) {
+        artifact.setStatus(RenderedShortArtifactStatus.PENDING);
+        artifact.setAttemptCount(0);
+        artifact.setNextAttemptAt(null);
+        artifact.setLastError(null);
+        artifact.setUploadedAt(null);
+        artifact.setSizeBytes(null);
+        artifact.setArtifactFingerprint(null);
+        artifactRepository.save(artifact);
+    }
+
+    private boolean artifactMatchesLocalFile(
+            RenderedShortArtifact artifact,
+            Path localFile
+    ) {
+        final long localSize;
+        try {
+            localSize = Files.size(localFile);
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "Unable to read authoritative rendered Short size",
+                    exception
+            );
+        }
+
+        if (artifact.getSizeBytes() == null
+                || artifact.getSizeBytes().longValue() != localSize) {
+            return false;
+        }
+
+        String remoteFingerprint = artifact.getArtifactFingerprint();
+        if (remoteFingerprint == null || remoteFingerprint.isBlank()) {
+            return false;
+        }
+
+        return remoteFingerprint.equalsIgnoreCase(sha256(localFile));
+    }
+
+    private String sha256(Path path) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            try (InputStream input = Files.newInputStream(path)) {
+                byte[] buffer = new byte[1024 * 1024];
+                int read;
+                while ((read = input.read(buffer)) >= 0) {
+                    if (read > 0) {
+                        digest.update(buffer, 0, read);
+                    }
+                }
+            }
+            return HexFormat.of().formatHex(digest.digest());
+        } catch (NoSuchAlgorithmException | IOException exception) {
+            throw new IllegalStateException(
+                    "Failed to fingerprint authoritative rendered Short",
+                    exception
+            );
+        }
     }
 
     private RenderedShortStorage storageFor(String provider) {
