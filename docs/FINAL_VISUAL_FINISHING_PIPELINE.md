@@ -1134,3 +1134,199 @@ Recovery implementation:
   `29a200640d31856c93b1a6c1809463f3201e24aa`.
 
 This recovery patch must pass deployment before Phase 4 can be called complete.
+
+
+## Phase 4 full-length source94 finishing validation — COMPLETE — 2026-10-08
+
+Phase 4 is complete. The accepted deterministic finishing profile was exercised
+over the entire source94 Short and the resulting isolated master passed the
+technical quality gate.
+
+### Authoritative control input
+
+The input remained the accepted job #30 1080 master:
+
+`content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4`
+
+Input SHA-256:
+
+`28e30272f806ea3a36f42e6bb089170ce228de0896701ef9d20d956225a65b2d`
+
+The input/job #30 file was not overwritten or mutated.
+
+### Phase 4 comparison master
+
+Output:
+
+`finish-masters/content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b-4k-cas018-phase4.mp4`
+
+Profile:
+- 2160x3840;
+- Lanczos x2;
+- CAS strength 0.18;
+- libx264;
+- CRF 15;
+- veryfast;
+- yuv420p;
+- BT.709 / TV range;
+- native 24000/1001 cadence;
+- accepted AAC audio stream copied without re-encoding.
+
+Final output SHA-256:
+
+`acf2058100d1bfb95ea3541f349992b32aa24ed2b4e7782a9bcdac8e0f1f29ef`
+
+Review-artifact fingerprint:
+
+`0845817ef7630c2e31917bc9add01f6e912ae51c2485a6687ac2b6282c4257b7`
+
+Validated metadata:
+- duration: **86.959s** — exactly the accepted source94 duration;
+- resolution: **2160x3840**;
+- frame rate: **24000/1001**;
+- audio present: **yes**;
+- size: **197,026,883 bytes** (~187.90 MiB);
+- source accepted master size: 35,698,219 bytes (~34.04 MiB);
+- size ratio: ~**5.52x**;
+- size increase: ~**451.9%**;
+- average total file bitrate: ~**18.13 Mb/s**.
+
+The large size is a benchmark/mastering-quality result, not yet the final
+production delivery target. Encoder/preset/CRF optimization remains required
+before this profile becomes the default for every Short.
+
+### Audio preservation
+
+Final Phase 4 loudness review returned exactly the accepted source94 values:
+
+- integrated loudness: **-14.51 LUFS**;
+- true peak: **-1.72 dBTP**;
+- loudness range: **5.8 LU**;
+- threshold: **-25.12 LUFS**.
+
+This matches the accepted source94 master because Phase 4 uses `-c:a copy`.
+No audio remaster, respeed, resample or lossy second-generation AAC encode was
+introduced.
+
+### Full-timeline visual QA
+
+Real FINISH_MASTER frames were consumed from the generated full master at:
+- hook;
+- proof/verdict-one material;
+- late verdict material;
+- ending.
+
+They preserve:
+- caption integrity;
+- expected composition;
+- expected black/color behavior;
+- conservative line/detail recovery;
+- no obvious new halo/ringing defect in the consumed frames.
+
+The high-detail action-frame control response exceeded the known GitHub
+control-comment payload/parser comfort zone. This was a transport limitation,
+not a media failure. The same action region and CAS 0.18 behavior had already
+passed direct Phase 2/3 bounded visual inspection.
+
+Technical conclusion:
+- CAS 0.18 remains an acceptable conservative current-machine finish;
+- the gain is real but not transformational when applied to an already-compressed
+  1080 master;
+- this validates the filter behavior, not the final production architecture.
+
+### Runtime and recovery result
+
+The first full encode control issue #1570 began processing at approximately
+18:53:13Z and returned its post-encode failure at approximately 18:57:49Z:
+about **4m36s end-to-end control wall time** for the first complete 86.959s 4K
+pass plus failed post-encode finalization.
+
+The media artifact itself was already complete and valid. The first failure was
+therefore correctly treated as a post-encode control/finalization problem rather
+than a reason to waste another full 4K encode.
+
+Recovery hardening now:
+- validates the immutable input SHA;
+- recognizes an existing isolated finish master;
+- validates duration, native frame rate, 2160x3840 resolution and audio;
+- hashes the existing output;
+- returns `reusedExisting=true`;
+- never silently overwrites or re-encodes an existing valid finish master;
+- retries transient post-encode probe/hash settling.
+
+A second bug was found after recovery deployment: the route supplied
+`elapsedSeconds` to `complete_media_task()` even though the task helper already
+generates that field. This caused a post-validation TypeError only; the media
+remained valid.
+
+Fixes:
+- recovery implementation:
+  `5f25a10f7f2d1f989ad200cfc6952da1b5cf94ab`;
+- recovery tests:
+  `29a200640d31856c93b1a6c1809463f3201e24aa`;
+- safe finalization error detail:
+  `a09c66f8d08ad6b0c827af21e159d17df30bd61d`;
+- duplicate elapsedSeconds fix:
+  `62e75f8ba8221c8f84b74bf162ff448739471413`;
+- completion-metadata regression test:
+  `05cf6d476535a8dafd4f909b267934dd6f6e8954`.
+
+Final deployed SHA:
+
+`05cf6d476535a8dafd4f909b267934dd6f6e8954`
+
+The normal local updater gate passed again:
+- **96 Spring tests**;
+- **0 failures**;
+- **0 errors**;
+- control-agent tests;
+- media-worker notification/review/visual-finishing tests;
+- media-bridge tests;
+- healthy deployed stack.
+
+Final recovery control issue #1599 returned HTTP 200 in **1.247s** with
+`reusedExisting=true` and the exact output SHA-256 above. This proves the
+expensive 4K work is not repeated after a post-encode control failure.
+
+Final repeat QA:
+- loudness issue #1601: PASS;
+- metadata issue #1602: PASS;
+- an earlier metadata attempt #1600 failed only because the control-agent
+  GitHub-comment transport received a transient connection-refused error.
+
+### Phase 4 acceptance
+
+**PASS as a technical finishing experiment.**
+
+Do not yet promote this file into the authoritative rendered-Short/R2/publication
+identity. It remains an isolated local comparison master.
+
+Do not change the existing 8.0 viewer score solely because the raster is now 4K.
+The existing editorial weaknesses are still present because Phase 4 intentionally
+did not alter cuts, subject scale, crop tracking, captions, story or runtime.
+
+### Phase 5 direction
+
+The next work should turn the successful experiment into reusable production
+architecture rather than repeatedly post-upscaling completed 1080 MP4s.
+
+Phase 5 should:
+1. add safe temporary user/review access for FINISH_MASTER when a full-file A/B
+   is needed without making it authoritative;
+2. introduce a versioned final-quality profile such as `ANIME_CLEAN_4K_V1`
+   into the normal creative-render identity;
+3. render the final delivery from the locked CreativePlan and original source
+   assets at the final target canvas where practical;
+4. make captions resolution-aware/native at 2160x3840 instead of relying on
+   enlarged 1080 glyphs;
+5. keep accepted audio mastering independent and preserve it through final mux;
+6. persist base-master versus finished-master identity and make retries resume
+   from the latest valid expensive stage;
+7. integrate the separate editorial-polish layer: subject occupancy/punch-ins,
+   stable crop/reframe motion with hysteresis/easing, and repair of
+   low-information static stretches;
+8. benchmark encoder settings so the ~188 MiB Phase 4 experiment is not adopted
+   blindly as the normal delivery footprint;
+9. only after a production-path source94 render passes viewer QA should final
+   artifact/R2/publication identity switch to the new finished master.
+
