@@ -2177,3 +2177,53 @@ Deployment notes:
 The bounded native-4K retry is control issue #1788. Do not promote this profile
 to the full source94 Short until that artifact is rendered and visually
 validated against Phase 5C.
+
+
+## Phase 5E — expanded 1080 color-grade search — ACTIVE — 2026-10-08
+
+User review of the first graded source94 variants is strongly positive: the
+graded versions show a large perceived-quality improvement. For the next
+bounded experiment, **1080x1920 is an acceptable production target** if the
+picture treatment is strong; native 4K is no longer a prerequisite for moving
+forward.
+
+The completed Phase 5D artifact is:
+`source94-phase5d-E-g3-eased-native4k-cas018.mp4`
+
+Validated metadata:
+- 33.709s;
+- 2160x3840;
+- 24000/1001;
+- audio present;
+- 102,444,492 bytes;
+- review fingerprint:
+  `17729d98962688bb4ff0f6b3e1c1d7cf3ec32455f53353f703ca517f1f0aa25a`.
+
+Matched 4K/1080 generated frames at 8.267s, 10.531s, 21.855s, 28.966s and
+32.447s show that the 4K path is clean: no caption-scale regression, framing
+change, obvious black crush, line-art damage or CAS halo failure. At normal
+preview scale the 4K improvement is materially smaller than the file-size and
+render-cost increase, so 4K remains an optional premium delivery path rather
+than the default target for the current quality search.
+
+The next controlled search keeps the accepted Phase 5C composition/camera stack
+at 1080 and varies only picture grading. In addition to G3
+`PREMIUM_SDR_RICH`, the bounded palette now includes:
+- `PREMIUM_SDR_BOLD` — stronger neutral contrast/color density;
+- `PREMIUM_SDR_DEEP` — deeper dramatic shadows with controlled highlights;
+- `PREMIUM_SDR_VIVID` — higher chroma/color density with a milder tonal curve;
+- `PREMIUM_SDR_COOL_DRAMA` — subtle cooler-shadow / warmer-highlight bias;
+- `PREMIUM_SDR_WARM_DRAMA` — subtle warm dramatic bias;
+- `PREMIUM_SDR_MAX_RICH` — deliberately strong upper-bound candidate to find
+  the point where grading stops helping.
+
+All profiles remain deterministic BT.709 SDR and run **before caption burn**.
+The purpose of the MAX_RICH candidate is not to force maximum saturation into
+production; it is to establish the useful grading ceiling through direct A/B
+review.
+
+Production promotion rule:
+choose the grade that maximizes perceived richness/visual retention while still
+preserving skin/face readability, white clothing, anime line art, shadow
+detail, highlight separation and caption colors. Stronger grading is preferred
+when those invariants remain intact.
