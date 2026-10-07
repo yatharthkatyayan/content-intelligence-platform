@@ -1266,3 +1266,30 @@ camera motion.
 
 Detailed plan:
 `docs/FINAL_VISUAL_FINISHING_PIPELINE.md`.
+
+
+## Source94 finishing Phase 2 — deterministic benchmark complete — 2026-10-07
+
+Source94's accepted final master was benchmarked on five representative 2-second
+ranges at 2160x3840 without changing story/timing/audio.
+
+Result:
+- plain Lanczos remains the control;
+- **Lanczos + CAS 0.18 is the preferred deterministic baseline**;
+- CAS 0.28 produces only a small additional edge gain for higher halo/ringing
+  risk;
+- global debanding is rejected as a default because it adds cost/file size and
+  can smooth useful anime texture;
+- temporal-delta checks did not show added jitter from CAS itself.
+
+Production implication:
+- keep anime at native FPS;
+- solve the remaining low-jitter target through crop/reframe stability;
+- use deband only when a particular gradient proves it needs it;
+- do not perform a full source94 4K render yet.
+
+Active-branch repository code now contains a bounded
+`/api/v1/media/visual-finish-benchmark` endpoint with safety caps and focused
+tests, but it is **not deployed yet**.
+
+See `docs/FINAL_VISUAL_FINISHING_PIPELINE.md` for the measured Phase 2 result.
