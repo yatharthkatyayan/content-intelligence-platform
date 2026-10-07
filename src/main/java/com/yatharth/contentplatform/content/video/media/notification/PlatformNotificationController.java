@@ -34,4 +34,16 @@ public class PlatformNotificationController {
                 )
         );
     }
+
+    @GetMapping("/status")
+    public ResponseEntity<PlatformNotificationStatusResponse> status() {
+        return ResponseEntity.ok(outboxService.status());
+    }
+
+    @GetMapping("/events/{eventId}")
+    public ResponseEntity<PlatformNotificationEventStatusResponse> eventStatus(
+            @PathVariable long eventId
+    ) {
+        return ResponseEntity.ok(outboxService.eventStatus(eventId));
+    }
 }
