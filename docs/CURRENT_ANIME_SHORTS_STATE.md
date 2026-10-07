@@ -1080,3 +1080,34 @@ Current decision:
   mastering (prefer measured/two-pass normalization) and then perform at most
   one additional source94 revision if needed.
 
+
+
+## Source94 Stage25 final mastering accepted — 2026-10-07
+
+The Maki three-verdict Short has passed Stage 25 and is ready for finalization.
+
+Authoritative artifact:
+- media job **#30**, COMPLETED, retryCount=0, error=null;
+- `content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4`;
+- fingerprint:
+  `3a2b4f79c4cd492b33fbd0fc5255d6bd40bd5da2ba8dad4626a92094d754761e`;
+- 86.959s, 1080x1920, 24000/1001, 35,698,219 bytes, audio present.
+
+Exact final loudness:
+- **-14.51 LUFS integrated**;
+- **5.8 LU LRA**;
+- **-1.72 dBTP true peak**;
+- **-25.12 LUFS threshold**.
+
+This passes the working approximately -14 LUFS / -1.5 dBTP production
+baseline. Measured two-pass mastering with AAC codec headroom is accepted.
+
+Real-frame QA across the full timeline also passed. The exact 18.0s frame still
+renders **VERDICT ONE:** and no new material framing/caption/freeze defect was
+found.
+
+Stage 25 is closed. Current SOP stage is **26 — Finalize the Short and notify
+the user**. Do not spend another source94 creative rerender without new evidence.
+
+Detailed checkpoint:
+`docs/short-production-runs/2026-10-07-source94-stage25-phase4.md`.
