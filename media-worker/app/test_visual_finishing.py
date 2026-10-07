@@ -158,7 +158,10 @@ class VisualFinishMasterTests(unittest.TestCase):
                     "start_media_task",
                     return_value=("task-1", 1.0),
                 ),
-                patch.object(main, "complete_media_task"),
+                patch.object(
+                    main,
+                    "complete_media_task",
+                ) as complete_media_task,
                 patch.object(main, "fail_media_task"),
                 patch.object(main, "run_command") as run_command,
             ):
@@ -172,6 +175,10 @@ class VisualFinishMasterTests(unittest.TestCase):
                 )
 
         run_command.assert_not_called()
+        complete_media_task.assert_called_once()
+        completion_kwargs = complete_media_task.call_args.kwargs
+        self.assertNotIn("elapsedSeconds", completion_kwargs)
+        self.assertTrue(completion_kwargs["reusedExisting"])
         self.assertTrue(response.reusedExisting)
         self.assertEqual(2160, response.width)
         self.assertEqual(3840, response.height)
