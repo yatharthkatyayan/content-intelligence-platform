@@ -127,29 +127,34 @@ repository.
 
 ## End-of-work rule
 
-Before declaring a substantial project task complete, the future-scope review
-is mandatory. Read `docs/FUTURE_SCOPE.md` again and update it if the session
-added, completed, deferred, superseded or reprioritized future work.
+Before declaring a substantial project task complete, perform a **routing-based
+durability check**. Do not automatically reread every canonical document.
 
-For creative discovery/ideation work, the idea-backlog review is also mandatory.
-Read `docs/SHORT_IDEA_BACKLOG.md` again and make sure every materially
-considered idea and its current status is preserved before declaring the
-session complete.
+Read/update `docs/FUTURE_SCOPE.md` only when the work added, completed,
+deferred, superseded, rejected or reprioritized future work.
+
+For creative discovery/ideation work, reconcile
+`docs/SHORT_IDEA_BACKLOG.md`. For active production, reconcile the active run
+ledger. For capability changes, reconcile `docs/PLATFORM_CAPABILITIES.md`.
+For other work, update the smallest focused canonical document that naturally
+owns the new durable knowledge.
 
 Then ask:
 
-- Did the code change?
-- Did the architecture change?
-- Did the creative baseline change?
+- Did the code or architecture change?
+- Did a current workflow/capability change?
 - Did we learn something from a render/test/failure?
-- Did the current next step change?
-- Did the operational workflow change?
-- Did future scope change, and is `docs/FUTURE_SCOPE.md` updated?
-- Did we add/remove/discover a capability or important endpoint?
-- Is `docs/PLATFORM_CAPABILITIES.md` still accurate?
-- Would a fresh chat know what just happened?
+- Did the current next step or blocker change?
+- Did future scope change?
+- Did a creative idea/status change?
+- Would a fresh chat following `docs/AGENT_BOOTSTRAP.md` and the relevant
+  focused ledger/document discover what just changed?
 
-If any answer is yes, update the repository context first.
+If yes, update the appropriate focused repository state before replying.
+
+`docs/PROJECT_CONTEXT.md` is no longer a mandatory sink for every project
+change. Use it for broader historical/contextual synthesis when useful; prefer
+focused current-state documents and ledgers for routine durability.
 
 ## Staleness rule
 
