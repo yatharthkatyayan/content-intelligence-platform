@@ -883,3 +883,212 @@ Phase 3 should:
    justify production complexity.
 
 Do **not** render the full 86.959-second Short in 4K yet.
+
+
+## Phase 3 deployed runtime validation — COMPLETE — 2026-10-08
+
+Phase 3 moved the bounded finishing benchmark from prototype evidence into the
+real deployed Content Platform path and then checked whether anime-aware neural
+super-resolution is safe enough to add on the current laptop.
+
+### Deployment validation
+
+The benchmark endpoint/control action was deployed through the normal local
+updater gate.
+
+First Phase 3 deployed SHA:
+`f209b269d17f48d2c2d5ded726c9869c34d12579`.
+
+Updater evidence:
+- 96 Spring tests;
+- 0 failures;
+- 0 errors;
+- control-agent candidate tests passed;
+- media-worker notification/review tests passed;
+- media-bridge tests passed;
+- deployed API, control agent, media worker and PostgreSQL were healthy.
+
+No GitHub-hosted Actions were used.
+
+### Real platform benchmark
+
+Control issue **#1549** called:
+
+`media.visual-finish-benchmark`
+
+against the accepted source94 master using the same five representative
+two-second windows and only the two deterministic finalists:
+- `lanczos`;
+- `cas018`.
+
+The runtime produced 10 real 2160x3840 H.264 clips beneath:
+
+`finish-benchmarks/content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b-f262f56262/`
+
+Lanczos total size across the five clips:
+**14,637,523 bytes**.
+
+CAS 0.18 total size across the five clips:
+**21,941,677 bytes**.
+
+CAS 0.18 size increase at the same benchmark encode:
+**+49.90% total**.
+
+Per-window increases:
+- hook: +36.70%;
+- proof: +94.87%;
+- action: +43.09%;
+- late: +67.22%;
+- end: +40.01%.
+
+Interpretation:
+- CAS materially increases high-frequency information and therefore encoder
+  cost;
+- the final production CRF/preset/codec decision matters and must not blindly
+  reuse the benchmark encode;
+- sharper filtering is not free even when the filter itself is computationally
+  lightweight.
+
+### Runtime review bridge
+
+The first benchmark outputs lived under an isolated nested benchmark root that
+the existing generated-video review resolver could not safely inspect.
+
+Phase 3 added a first-class review artifact type:
+
+`FINISH_BENCHMARK`
+
+with safe nested relative paths confined beneath
+`MEDIA_ROOT/finish-benchmarks`.
+
+Repository commits:
+- benchmark review root/type:
+  `617fad58bcf8751e109c014624089a4af0f4c6d3`;
+- control-agent review artifact support:
+  `9b4d5ca91a7cdee50ad2c8d350bf3ea8c8b5665d`;
+- root/path escape test:
+  `bd81fa305b0cbf28ddd502aa16c952b732608214`;
+- control review-frame test:
+  `7ad42d0ba9a6ee9832d1b4e69ed239410efab79e`.
+
+The follow-up local updater deployment completed at:
+
+`7ad42d0ba9a6ee9832d1b4e69ed239410efab79e`
+
+with the same 96/96 Spring gate and healthy runtime stack.
+
+### Direct inspection of deployed benchmark frames
+
+Real JPEG frames returned by the deployed `review.frames` path were consumed
+for:
+- Lanczos hook — issue #1553;
+- CAS 0.18 hook — issue #1554;
+- Lanczos proof — issue #1555;
+- CAS 0.18 proof — issue #1556.
+
+Observed result:
+- CAS 0.18 provides a modest but visible improvement in character/line-edge
+  definition over plain Lanczos;
+- creator/source caption glyphs remain clean in the inspected frames;
+- no new obvious white halo/ringing defect was seen at the inspected hook/proof
+  frames;
+- dark material did not show an obvious new crushed-black/color-shift defect;
+- the improvement is evolutionary rather than transformative, which is expected
+  because both candidates start from the already-compressed 1080 master.
+
+A deployed CAS 0.18 action clip was independently checked with
+`review.metadata` through issue #1559:
+- 2160x3840;
+- 24000/1001;
+- 2.002 seconds;
+- audio absent by benchmark design;
+- size 6,004,029 bytes;
+- artifact fingerprint:
+  `de3560c9ae7b40f20294bc443a632075d3064da19ccf57694eeba033244d365a`.
+
+Large high-detail 4K frame payloads can exceed the GitHub control-comment
+transport/parser comfort zone. This is a review transport limitation, not a
+video-generation failure. The hook/proof runtime frames plus the Phase 2 direct
+action-frame inspection provide sufficient evidence for the deterministic
+decision.
+
+### Anime-aware SR feasibility on the current laptop
+
+Phase 3 did **not** run Real-ESRGAN or Anime4K locally.
+
+That is an intentional current-machine NO-GO, not an untested assumption that
+neural SR is inferior.
+
+Current runtime facts:
+- laptop RAM: 8 GB;
+- Docker allocation: approximately 4 GB;
+- normal media-worker image installs CPU-only PyTorch;
+- no production Vulkan/Anime4K runtime is currently installed;
+- previous heavy-overlap testing has produced real `Cannot allocate memory`
+  failures;
+- platform policy already requires one serialized heavy media lane.
+
+Forcing Real-ESRGAN CPU inference into the current Docker worker would add
+another memory-intensive model path and likely make full-video 4K finishing
+impractically slow. Adding Anime4K would require a new Vulkan/runtime dependency
+that is absent today.
+
+Decision:
+- **do not add neural/anime-aware SR to the current local production worker**;
+- do not spend a paid cloud GPU merely to satisfy this benchmark;
+- reconsider anime-aware SR on materially stronger local hardware or during a
+  separately approved GPU experiment;
+- CAS 0.18 remains the accepted current-machine deterministic winner.
+
+No paid/cloud GPU was launched in Phase 3.
+
+### Phase 3 winner
+
+For the current hardware and current source94 experiment:
+
+`Lanczos x2 -> CAS 0.18`
+
+is the accepted technical finishing profile to take into the first full-length
+derived source94 test.
+
+This does **not** make “upscale the completed 1080 MP4” the final production
+architecture. It only chooses the finishing behavior for the controlled
+full-length validation.
+
+The intended eventual production path remains:
+- locked CreativePlan;
+- original source assets;
+- final-resolution composition;
+- stable subject-aware editorial reframing;
+- conservative CAS-style finishing;
+- native final-resolution captions;
+- accepted audio master;
+- final encode.
+
+### Next phase
+
+Phase 4 should create exactly one separate full-length derived source94 finish:
+- input remains immutable job #30;
+- output is a new non-authoritative comparison artifact;
+- 2160x3840;
+- native 24000/1001;
+- Lanczos x2 + CAS 0.18;
+- accepted source94 audio preserved/muxed without changing editorial timing;
+- no overwrite of job #30;
+- no R2/publication promotion until the result passes QA.
+
+Phase 4 validation must compare:
+- duration/timestamp equality;
+- frame-rate/color contract;
+- final audio identity/loudness;
+- representative full-timeline frames;
+- file size and wall time;
+- caption integrity;
+- any visible halos/shimmer;
+- perceived improvement versus the 1080 control and the supplied reference
+  quality target.
+
+The editorial-polish work (subject scale, crop/reframe stability, static-beat
+compression) remains a separate required layer and is **not** considered solved
+by CAS/upscaling.
+
