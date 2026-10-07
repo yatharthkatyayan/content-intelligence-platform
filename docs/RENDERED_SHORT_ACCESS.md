@@ -455,3 +455,42 @@ exists. It does not block current production or review of the currently present
 GENERATED_VIDEO artifacts. Per the all-blockers policy, control issue #1104
 queued a separate INFO notification for that condition.
 
+
+
+## AVAILABLE artifact identity reconciliation — 2026-10-07
+
+Stage 26 of the source94 Maki Short exposed a stale-cache edge case: media job
+#30 had an `AVAILABLE` R2 object for the pre-mastering render while the
+authoritative local MP4 at the same completed job/output path had since been
+re-mastered in place.
+
+The local-first contract now explicitly covers this case:
+
+- `media.rendered-access-ensure` does not trust `AVAILABLE` merely because a
+  remote object exists;
+- for an AVAILABLE artifact, it resolves the authoritative local completed MP4
+  and compares the persisted R2 artifact size and SHA-256 identity with that
+  local file;
+- a size or fingerprint mismatch requeues the artifact as `PENDING`, clears
+  the stale persisted size/fingerprint/upload timestamp, and withholds a signed
+  review URL until the guarded uploader refreshes the existing private object;
+- the normal R2 storage/operation budget guards remain in force and the object
+  continues to use the same private key;
+- a matching AVAILABLE artifact remains AVAILABLE and is not re-uploaded;
+- artifact-ready notification identity includes the artifact fingerprint, so a
+  genuinely revised master can emit one fresh `🎬 Short ready` event while a
+  later rehydration of unchanged bytes remains deduplicated.
+
+This reconciliation is intentionally performed by the mutating ensure path.
+`media.rendered-access` remains a read-only snapshot and may reveal a stale
+remote identity, which is useful diagnostic evidence but must not be treated as
+finalization when the authoritative local render changed after the original
+upload.
+
+The source94 incident that motivated this rule had:
+- stale R2: 35,695,399 bytes /
+  `ee90a047cc83e6386d42140784686183fc647350d2e500c108c246c60ee3d710`;
+- authoritative local final: 35,698,219 bytes /
+  `3a2b4f79c4cd492b33fbd0fc5255d6bd40bd5da2ba8dad4626a92094d754761e`.
+
+Do not finalize or publish a Short from a stale remote cache identity.
