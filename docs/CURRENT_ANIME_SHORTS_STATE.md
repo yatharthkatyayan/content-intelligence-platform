@@ -1022,3 +1022,46 @@ Next action: **Stage 25** should make one deliberate revision that fixes the
 caption renderer at the cause, restores Verdict-one coherence, tightens the
 static post-hook proof, and reconciles final loudness before a single rerender
 and complete re-review.
+
+
+## Source94 Stage25 revision render in flight — 2026-10-07
+
+The first Maki three-verdict render (job #29) is not being reused as final.
+Stage25 has now fixed the material QA causes and queued exactly one revision.
+
+Reusable renderer changes:
+- oversized ordinary hyphenated creator-caption tokens now wrap across safe
+  lines instead of being ellipsized as though they were pathological ASR
+  strings; pathological oversized tokens still retain display-only truncation;
+- final creative mastering now explicitly forces FFmpeg `loudnorm`
+  `linear=false` while retaining the -14 LUFS / -1.5 dBTP / LRA 11 target.
+
+Deployment:
+- runtime SHA `40a0bf7de37920d43c9dff112997bdc5f4e6dd02`;
+- 94 Spring tests passed with zero failures/errors/skips;
+- control-agent/media-worker/media-bridge focused gates passed.
+
+Source94 editorial revision:
+- explicit “Verdict one” restored;
+- static council proof compressed to the decisive named-kill clause plus
+  “Ogi came up with this plan”;
+- one deliberate mid-utterance flashback start is explicitly marked
+  `intentionalPartialStart=true` rather than weakening the global source-audio
+  boundary guard;
+- Verdict-three creator narration shortened;
+- final plan target is 80s;
+- deterministic materialized CreativePlan is 18 scenes / ~76s estimated.
+
+Revision render:
+- media job **#30**;
+- render revision
+  `f4ff7a1b48c55287900218e67f1cfd26b50de595d190f66d24e3e5c7138a94ac`;
+- output
+  `content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4`;
+- latest checked state: **PROCESSING**, retryCount=0, error=null;
+- source94 has exactly historical completed job #29 plus this one active
+  revision job #30.
+
+Do not enqueue another source94 render while job #30 is active. The next QA must
+test the revision itself for caption wrapping, Verdict-one coherence, tighter
+post-hook pacing, actual runtime and measured loudness before Stage25 can close.
