@@ -1696,3 +1696,32 @@ Phase status: **PASS**.
 Full source94 remains untouched. Next bounded work is native 4K
 composition/captions + CAS/detail finishing + guarded whole-file comparison
 access.
+
+## Active Phase 5D — native 4K bounded finishing — 2026-10-08
+
+The current source94 visual-retention stack remains:
+1. selective GOT-style composition;
+2. `PREMIUM_SDR_RICH`;
+3. selective smoothstep PUSH_IN camera motion.
+
+Phase 5D is testing only the technical finishing layer on the same 33.709s
+bounded sequence:
+- native 2160x3840 composition from source;
+- native-resolution ASS captions;
+- CAS 0.18 after picture composition/grade and before caption burn;
+- BT.709 SDR output;
+- x264 CRF 17 with a local-machine-safe `veryfast` / two-thread profile.
+
+The first 4K attempt using x264 `medium` failed early under local resource
+pressure. The bounded encoder was corrected without lowering output resolution
+or source detail.
+
+The corrected implementation and generated-video guarded review-access path are
+deployed at:
+`188f705c856e025d80251e63588e91207c267f25`.
+
+Control issue #1788 is the bounded native-4K retry.
+
+The **full source94 Short remains untouched**. Do not promote the 4K profile or
+apply the finishing stack to the full Short until the bounded artifact is
+rendered, matched against Phase 5C and approved for visual quality.
