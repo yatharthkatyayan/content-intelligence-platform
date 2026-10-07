@@ -119,7 +119,11 @@ CREATIVE_NVENC_TUNE = os.getenv("CREATIVE_NVENC_TUNE", "hq").strip()
 CREATIVE_NVENC_CQ = os.getenv("CREATIVE_NVENC_CQ", "18").strip()
 CREATIVE_PREMIUM_4K_VIDEO_PRESET = os.getenv(
     "CREATIVE_PREMIUM_4K_VIDEO_PRESET",
-    "medium",
+    "veryfast",
+).strip()
+CREATIVE_PREMIUM_4K_X264_THREADS = os.getenv(
+    "CREATIVE_PREMIUM_4K_X264_THREADS",
+    "2",
 ).strip()
 CREATIVE_PREMIUM_4K_VIDEO_CRF = os.getenv(
     "CREATIVE_PREMIUM_4K_VIDEO_CRF",
@@ -226,6 +230,7 @@ CREATIVE_RENDER_PROFILES = {
         "finishFilter": None,
         "x264Preset": CREATIVE_VIDEO_PRESET,
         "x264Crf": CREATIVE_VIDEO_CRF,
+        "x264Threads": None,
         "nvencCq": CREATIVE_NVENC_CQ,
     },
     "PREMIUM_4K_CAS018": {
@@ -234,6 +239,7 @@ CREATIVE_RENDER_PROFILES = {
         "finishFilter": "cas=strength=0.18,format=yuv420p",
         "x264Preset": CREATIVE_PREMIUM_4K_VIDEO_PRESET,
         "x264Crf": CREATIVE_PREMIUM_4K_VIDEO_CRF,
+        "x264Threads": CREATIVE_PREMIUM_4K_X264_THREADS,
         "nvencCq": CREATIVE_PREMIUM_4K_NVENC_CQ,
     },
 }
@@ -1248,6 +1254,7 @@ def run_command(
             status_code=500,
             detail={
                 "message": "Media processing command failed",
+                "returnCode": exception.returncode,
                 "stderr": exception.stderr[-4000:]
             }
         )
@@ -3420,10 +3427,19 @@ def _creative_video_encode_args(
     ]
 
     if CREATIVE_VIDEO_ENCODER == "libx264":
-        return [
+        encoder_args = [
             "-c:v", "libx264",
             "-preset", str(profile["x264Preset"]),
             "-crf", str(profile["x264Crf"]),
+        ]
+        x264_threads = profile.get("x264Threads")
+        if x264_threads:
+            encoder_args.extend([
+                "-threads",
+                str(x264_threads),
+            ])
+        return [
+            *encoder_args,
             *common,
         ]
 
