@@ -369,6 +369,42 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("0.82/0.885", graph)
         self.assertIn("eq=saturation=1.085", graph)
 
+    def test_expanded_picture_grades_include_stronger_and_mood_variants(self):
+        bold = _vertical_video_filter(
+            "COVER_CROP",
+            picture_grade="PREMIUM_SDR_BOLD",
+        )
+        deep = _vertical_video_filter(
+            "COVER_CROP",
+            picture_grade="PREMIUM_SDR_DEEP",
+        )
+        vivid = _vertical_video_filter(
+            "COVER_CROP",
+            picture_grade="PREMIUM_SDR_VIVID",
+        )
+        cool = _vertical_video_filter(
+            "COVER_CROP",
+            picture_grade="PREMIUM_SDR_COOL_DRAMA",
+        )
+        warm = _vertical_video_filter(
+            "COVER_CROP",
+            picture_grade="PREMIUM_SDR_WARM_DRAMA",
+        )
+        max_rich = _vertical_video_filter(
+            "COVER_CROP",
+            picture_grade="PREMIUM_SDR_MAX_RICH",
+        )
+
+        self.assertIn("saturation=1.165", bold)
+        self.assertIn("0.16/0.065", deep)
+        self.assertIn("saturation=1.220", vivid)
+        self.assertIn("colorbalance=", cool)
+        self.assertIn("bs=0.025", cool)
+        self.assertIn("colorbalance=", warm)
+        self.assertIn("rs=0.020", warm)
+        self.assertIn("saturation=1.260", max_rich)
+
+
     def test_picture_grade_rejects_unknown_profile(self):
         with self.assertRaises(HTTPException):
             _vertical_video_filter(
