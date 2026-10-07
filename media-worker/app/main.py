@@ -442,6 +442,7 @@ class VisualFinishMasterResponse(BaseModel):
     frameRate: str
     audioPresent: bool
     elapsedSeconds: float
+    reusedExisting: bool = False
 
 
 # ============================================================
@@ -1254,6 +1255,7 @@ def file_sha256(path: Path) -> str:
 
 def resolve_visual_finish_master_output(
     output_name: str,
+    allow_existing: bool = False,
 ) -> Path:
     validate_output_name(output_name)
 
@@ -1269,7 +1271,7 @@ def resolve_visual_finish_master_output(
             detail="Visual finish master output escapes FINISH_MASTER_DIR",
         ) from exception
 
-    if resolved.exists():
+    if resolved.exists() and not allow_existing:
         raise HTTPException(
             status_code=409,
             detail="Visual finish master output already exists",
@@ -1304,6 +1306,153 @@ def validate_visual_finish_master_request(
             status_code=400,
             detail="expectedInputSha256 must be a 64-character SHA-256 hex value",
         )
+
+
+def stable_file_sha256(
+    path: Path,
+    attempts: int = 6,
+    delay_seconds: float = 0.5,
+) -> str:
+    last_error: Optional[Exception] = None
+    for attempt in range(1, attempts + 1):
+        try:
+            return file_sha256(path)
+        except OSError as exception:
+            last_error = exception
+            if attempt < attempts:
+                time.sleep(delay_seconds)
+
+    assert last_error is not None
+    raise last_error
+
+
+def stable_probe_local_episode(
+    path: Path,
+    attempts: int = 6,
+    delay_seconds: float = 0.5,
+) -> dict:
+    last_error: Optional[Exception] = None
+    for attempt in range(1, attempts + 1):
+        try:
+            return probe_local_episode(path)
+        except Exception as exception:
+            last_error = exception
+            if attempt < attempts:
+                time.sleep(delay_seconds)
+
+    assert last_error is not None
+    raise last_error
+
+
+def build_visual_finish_master_response(
+    request: VisualFinishMasterRequest,
+    source_probe: dict,
+    output_path: Path,
+    input_sha256: str,
+    wall_started_at: float,
+    reused_existing: bool,
+) -> VisualFinishMasterResponse:
+    output_probe = stable_probe_local_episode(output_path)
+    output_streams = output_probe.get("streams") or []
+    output_video = next(
+        (
+            stream
+            for stream in output_streams
+            if stream.get("codec_type") == "video"
+        ),
+        None,
+    )
+    output_audio_present = any(
+        stream.get("codec_type") == "audio"
+        for stream in output_streams
+    )
+    if output_video is None:
+        raise HTTPException(
+            status_code=500,
+            detail="Visual finish master output contains no video stream",
+        )
+    if not output_audio_present:
+        raise HTTPException(
+            status_code=500,
+            detail="Visual finish master output lost the audio stream",
+        )
+
+    duration = float(
+        (output_probe.get("format") or {}).get("duration") or 0.0
+    )
+    source_duration = float(
+        (source_probe.get("format") or {}).get("duration") or 0.0
+    )
+    if duration <= 0:
+        raise HTTPException(
+            status_code=500,
+            detail="Visual finish master output duration is unavailable",
+        )
+    if source_duration > 0 and abs(duration - source_duration) > 0.05:
+        raise HTTPException(
+            status_code=500,
+            detail=(
+                "Visual finish master duration differs from the source "
+                f"({duration:.3f}s vs {source_duration:.3f}s)"
+            ),
+        )
+
+    source_video = next(
+        (
+            stream
+            for stream in (source_probe.get("streams") or [])
+            if stream.get("codec_type") == "video"
+        ),
+        None,
+    )
+    source_frame_rate = (
+        str(source_video.get("r_frame_rate") or "")
+        if source_video is not None
+        else ""
+    )
+    output_frame_rate = str(output_video.get("r_frame_rate") or "")
+    if source_frame_rate and output_frame_rate != source_frame_rate:
+        raise HTTPException(
+            status_code=500,
+            detail=(
+                "Visual finish master frame rate differs from the source "
+                f"({output_frame_rate} vs {source_frame_rate})"
+            ),
+        )
+
+    width = int(output_video.get("width") or 0)
+    height = int(output_video.get("height") or 0)
+    if (
+        width != VISUAL_FINISH_BENCHMARK_WIDTH
+        or height != VISUAL_FINISH_BENCHMARK_HEIGHT
+    ):
+        raise HTTPException(
+            status_code=500,
+            detail=(
+                "Visual finish master resolution is unexpected: "
+                f"{width}x{height}"
+            ),
+        )
+
+    elapsed = round(time.monotonic() - wall_started_at, 3)
+    return VisualFinishMasterResponse(
+        inputName=request.inputName,
+        outputName=request.outputName,
+        profile=request.profile,
+        filePath=str(
+            output_path.relative_to(MEDIA_ROOT)
+        ).replace("\\", "/"),
+        inputSha256=input_sha256,
+        outputSha256=stable_file_sha256(output_path),
+        durationSeconds=round(duration, 3),
+        sizeBytes=output_path.stat().st_size,
+        width=width,
+        height=height,
+        frameRate=output_frame_rate,
+        audioPresent=output_audio_present,
+        elapsedSeconds=elapsed,
+        reusedExisting=reused_existing,
+    )
 
 
 def resolve_visual_finish_benchmark_input(
@@ -6513,8 +6662,34 @@ def visual_finish_master(
             )
 
         output_path = resolve_visual_finish_master_output(
-            request.outputName
+            request.outputName,
+            allow_existing=True,
         )
+
+        if output_path.exists():
+            response = build_visual_finish_master_response(
+                request,
+                source_probe,
+                output_path,
+                input_sha256,
+                wall_started_at,
+                reused_existing=True,
+            )
+            complete_media_task(
+                task_id,
+                task_type,
+                task_started_at,
+                inputName=request.inputName,
+                outputName=request.outputName,
+                profile=request.profile,
+                resolution=f"{response.width}x{response.height}",
+                durationSeconds=response.durationSeconds,
+                sizeBytes=response.sizeBytes,
+                elapsedSeconds=response.elapsedSeconds,
+                reusedExisting=True,
+            )
+            return response
+
         video_filter = VISUAL_FINISH_BENCHMARK_FILTERS[
             request.profile
         ]
@@ -6564,57 +6739,13 @@ def visual_finish_master(
             ),
         )
 
-        output_probe = probe_local_episode(output_path)
-        output_streams = output_probe.get("streams") or []
-        output_video = next(
-            (
-                stream
-                for stream in output_streams
-                if stream.get("codec_type") == "video"
-            ),
-            None,
-        )
-        output_audio_present = any(
-            stream.get("codec_type") == "audio"
-            for stream in output_streams
-        )
-        if output_video is None:
-            raise HTTPException(
-                status_code=500,
-                detail="Visual finish master output contains no video stream",
-            )
-        if not output_audio_present:
-            raise HTTPException(
-                status_code=500,
-                detail="Visual finish master output lost the audio stream",
-            )
-
-        duration = float(
-            (output_probe.get("format") or {}).get("duration") or 0.0
-        )
-        if duration <= 0:
-            raise HTTPException(
-                status_code=500,
-                detail="Visual finish master output duration is unavailable",
-            )
-
-        elapsed = round(time.monotonic() - wall_started_at, 3)
-        response = VisualFinishMasterResponse(
-            inputName=request.inputName,
-            outputName=request.outputName,
-            profile=request.profile,
-            filePath=str(
-                output_path.relative_to(MEDIA_ROOT)
-            ).replace("\\", "/"),
-            inputSha256=input_sha256,
-            outputSha256=file_sha256(output_path),
-            durationSeconds=round(duration, 3),
-            sizeBytes=output_path.stat().st_size,
-            width=int(output_video.get("width") or 0),
-            height=int(output_video.get("height") or 0),
-            frameRate=str(output_video.get("r_frame_rate") or ""),
-            audioPresent=output_audio_present,
-            elapsedSeconds=elapsed,
+        response = build_visual_finish_master_response(
+            request,
+            source_probe,
+            output_path,
+            input_sha256,
+            wall_started_at,
+            reused_existing=False,
         )
         complete_media_task(
             task_id,
@@ -6626,7 +6757,8 @@ def visual_finish_master(
             resolution=f"{response.width}x{response.height}",
             durationSeconds=response.durationSeconds,
             sizeBytes=response.sizeBytes,
-            elapsedSeconds=elapsed,
+            elapsedSeconds=response.elapsedSeconds,
+            reusedExisting=response.reusedExisting,
         )
         return response
 
