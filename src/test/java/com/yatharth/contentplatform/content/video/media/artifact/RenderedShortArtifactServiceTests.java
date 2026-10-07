@@ -61,6 +61,75 @@ class RenderedShortArtifactServiceTests {
     }
 
     @Test
+    void generatedVideoCanRegisterAsReviewArtifactWithoutProductionIdentity()
+            throws Exception {
+        Path videoRoot = Files.createDirectories(tempDir.resolve("videos"));
+        Files.write(
+                videoRoot.resolve("phase5d.mp4"),
+                new byte[]{1, 2, 3, 4}
+        );
+
+        RenderedShortArtifactRepository artifactRepository =
+                mock(RenderedShortArtifactRepository.class);
+        MediaProcessingJobRepository mediaJobRepository =
+                mock(MediaProcessingJobRepository.class);
+
+        MediaProcessingJob[] savedJob = new MediaProcessingJob[1];
+        when(mediaJobRepository
+                .findFirstByOutputFilePathAndJobTypeOrderByCreatedAtDesc(
+                        "generated/videos/phase5d.mp4",
+                        MediaProcessingJobType.REVIEW_ARTIFACT
+                ))
+                .thenReturn(Optional.empty());
+        when(mediaJobRepository.saveAndFlush(any(MediaProcessingJob.class)))
+                .thenAnswer(invocation -> {
+                    MediaProcessingJob job = invocation.getArgument(0);
+                    job.setId(42L);
+                    savedJob[0] = job;
+                    return job;
+                });
+        when(mediaJobRepository.findById(42L))
+                .thenAnswer(invocation -> Optional.of(savedJob[0]));
+
+        RenderedShortArtifact artifact = new RenderedShortArtifact();
+        artifact.setMediaJobId(42L);
+        artifact.setProvider("r2");
+        artifact.setStatus(RenderedShortArtifactStatus.PENDING);
+        artifact.setAttemptCount(0);
+
+        when(artifactRepository.findByMediaJobId(42L))
+                .thenReturn(
+                        Optional.empty(),
+                        Optional.of(artifact),
+                        Optional.of(artifact)
+                );
+
+        RenderedShortArtifactService service =
+                new RenderedShortArtifactService(
+                        artifactRepository,
+                        mediaJobRepository,
+                        properties(true),
+                        List.of(mockStorage()),
+                        mock(MediaJobNotificationOutboxService.class)
+                );
+
+        RenderedShortAccessResponse response =
+                service.ensureGeneratedVideoAccess("phase5d.mp4", 34);
+
+        assertThat(response.mediaJobId()).isEqualTo(42L);
+        assertThat(response.status())
+                .isEqualTo(RenderedShortArtifactStatus.PENDING);
+        assertThat(savedJob[0].getJobType())
+                .isEqualTo(MediaProcessingJobType.REVIEW_ARTIFACT);
+        assertThat(savedJob[0].getStatus())
+                .isEqualTo(MediaProcessingJobStatus.COMPLETED);
+        assertThat(savedJob[0].getOutputFilePath())
+                .isEqualTo("generated/videos/phase5d.mp4");
+        assertThat(savedJob[0].getDurationSeconds()).isEqualTo(34);
+        assertThat(savedJob[0].getRenderRevision()).hasSize(64);
+    }
+
+    @Test
     void syncUploadsPendingArtifactAndMarksAvailable() throws Exception {
         Path videoRoot = Files.createDirectories(
                 tempDir.resolve("videos")
