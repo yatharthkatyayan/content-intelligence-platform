@@ -934,3 +934,36 @@ Critical downstream caption rule:
 - this preserves the source-dialogue caption hard quality gate without blocking episode understanding.
 
 Do not repeat source94 caption Pass 1, Pass 2, or final verification. Continue from Episode Intelligence.
+
+
+### Source94 Episode Intelligence READY — 2026-10-07
+
+The active next Short remains **“Maki's massacre needs three verdicts, not one”** from JJK S03E04 / sourceContentId 94.
+
+Current production state:
+- transcript verification: `READY`, 1,877 / 1,877 words, 0 ambiguous spans;
+- Episode Intelligence: complete;
+- workflow: `READY`;
+- stage: `PREPROCESSING_COMPLETED`;
+- `intelligenceCompletedAt=2026-10-07T09:39:17.255598Z`;
+- exact source inspection/script/final plan/rendering have **not** started.
+
+Episode Intelligence output:
+- **9** story beats;
+- **6** candidate stories;
+- **13** source-audio-safe protected moments;
+- selected/top candidate score: **0.98** for the three-verdict thesis.
+
+The three-verdict structure is now durable:
+1. **attempted murder / direct self-defense** — the clan plots to kill Megumi, Maki and Mai; Ogi authors the plan and directly tries to kill his daughters;
+2. **active armed combat** — Kukuru/Hei units hunt, surround and attack Maki after Ogi's death;
+3. **revenge / future-threat edge cases** — later family/Naoya aftermath is materially harder to defend as immediate self-defense and is the intended comment-driving complication.
+
+Important platform correction completed during this stage:
+- `episode.editorial-context` initially failed because it followed the media worker's current Groq transcription config instead of the READY verification's timing-authoritative WHISPER_X config;
+- deployed fix SHA: `7554fa9ce652661e6686bfc83ff63a8641a61f21`;
+- the fixed context now reports WHISPER_X / distil-large-v3, authoritative config `b8cb96e8ecf432bf68fd734355c54c18e35308cdc6aa6b64c07dada6035707df`, 1,877 words and 379 cached video edits.
+
+Keep the existing `SOURCE_AUDIO-caption-unsafe` ranges as hard constraints. They may support story understanding and muted narration-over-source visuals, but must not become `PLAY_SOURCE` / original-audio scenes until supplemental trustworthy alignment exists.
+
+Next active SOP stage: **Stage 13 — inspect actual source evidence before writing the final script**. Episode Intelligence is navigation/reference only; the next phase must directly inspect source frames/shots and verify the opening receipt, proof/contradiction moments, reactions, escalation and payoff before script lock.
