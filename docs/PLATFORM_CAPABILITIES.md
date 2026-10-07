@@ -317,11 +317,25 @@ notification path rather than relying on active chat monitoring.
 
 - `moment.plan`
 - `moment.materialized-candidates`
+- `moment.editorial-package.get`
+  - reads the current external-GPT Moment Hook candidate/story package.
+- `moment.editorial-package.submit`
+  - persists the external-GPT candidate/story package required before scripts/final plans;
+  - accepts `args.payload` or `args.repoFile` + optional `ref` for large submissions.
+- `moment.editorial-script.get`
+  - reads the current external-GPT script for one `candidateKey`.
+- `moment.editorial-script.submit`
+  - persists one external-GPT candidate script;
+  - accepts `args.payload` or `args.repoFile` + optional `ref`.
 - `moment.jobs`
 - `moment.queue`
 - `moment.queue-all`
 - `moment.final-plan.get`
+- `moment.final-plan.preview`
+  - deterministically materializes the persisted final plan into the executable story/script/CreativePlan without rendering.
 - `moment.final-plan.submit`
+  - persists the authoritative GPT final editorial plan;
+  - accepts `args.payload` or `args.repoFile` + optional `ref`.
 
 ### Media/render jobs
 
