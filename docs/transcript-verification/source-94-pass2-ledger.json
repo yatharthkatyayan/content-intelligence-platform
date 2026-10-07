@@ -18,9 +18,9 @@
     "runLedger": "docs/short-production-runs/2026-10-07-next-short-001.md",
     "basis": "User explicitly authorized Pass 2 to start after Pass 1 reached 1877/1877 reviewed words."
   },
-  "reviewedThroughWordIndex": 1286,
-  "reviewedWordCount": 1287,
-  "reviewedPercent": 68.57,
+  "reviewedThroughWordIndex": 1453,
+  "reviewedWordCount": 1454,
+  "reviewedPercent": 77.46,
   "reviewedWordIndexes": [
     0,
     1,
@@ -1308,7 +1308,174 @@
     1283,
     1284,
     1285,
-    1286
+    1286,
+    1287,
+    1288,
+    1289,
+    1290,
+    1291,
+    1292,
+    1293,
+    1294,
+    1295,
+    1296,
+    1297,
+    1298,
+    1299,
+    1300,
+    1301,
+    1302,
+    1303,
+    1304,
+    1305,
+    1306,
+    1307,
+    1308,
+    1309,
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318,
+    1319,
+    1320,
+    1321,
+    1322,
+    1323,
+    1324,
+    1325,
+    1326,
+    1327,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335,
+    1336,
+    1337,
+    1338,
+    1339,
+    1340,
+    1341,
+    1342,
+    1343,
+    1344,
+    1345,
+    1346,
+    1347,
+    1348,
+    1349,
+    1350,
+    1351,
+    1352,
+    1353,
+    1354,
+    1355,
+    1356,
+    1357,
+    1358,
+    1359,
+    1360,
+    1361,
+    1362,
+    1363,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1369,
+    1370,
+    1371,
+    1372,
+    1373,
+    1374,
+    1375,
+    1376,
+    1377,
+    1378,
+    1379,
+    1380,
+    1381,
+    1382,
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390,
+    1391,
+    1392,
+    1393,
+    1394,
+    1395,
+    1396,
+    1397,
+    1398,
+    1399,
+    1400,
+    1401,
+    1402,
+    1403,
+    1404,
+    1405,
+    1406,
+    1407,
+    1408,
+    1409,
+    1410,
+    1411,
+    1412,
+    1413,
+    1414,
+    1415,
+    1416,
+    1417,
+    1418,
+    1419,
+    1420,
+    1421,
+    1422,
+    1423,
+    1424,
+    1425,
+    1426,
+    1427,
+    1428,
+    1429,
+    1430,
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438,
+    1439,
+    1440,
+    1441,
+    1442,
+    1443,
+    1444,
+    1445,
+    1446,
+    1447,
+    1448,
+    1449,
+    1450,
+    1451,
+    1452,
+    1453
   ],
   "evidence": {
     "directModelAudioAvailable": false,
@@ -1521,7 +1688,72 @@
         "role": "Canonical names and unit terminology only",
         "note": "Freshly checked Jinichi Zenin, singular Kukuru Unit and Hei terminology. Canonical references were not used as timing or exact dub-dialogue authority."
       }
-    ]
+    ],
+    "reusedProxyVisualReviewPhase9": {
+      "controlIssues": [
+        1176,
+        1177,
+        1178,
+        1179
+      ],
+      "rangeSeconds": [
+        870,
+        1240
+      ],
+      "sampleTimesSeconds": [
+        871.165,
+        880.38,
+        886.406,
+        888.951,
+        890.16,
+        896.541,
+        1049.382,
+        1085.313,
+        1113.008,
+        1117.095,
+        1125.249,
+        1137.741,
+        1164.142,
+        1195.006,
+        1208.165,
+        1226.934,
+        1235.776
+      ],
+      "note": "Selected actual stored JPEG frames from the source94 870-1240s analysis-proxy review windows were re-consumed during Pass 2 phase 9. They corroborate the Kukuru/Hei fight progression, Mai-memory intercuts, Chojuro/Hei combat, the transcription-sparse Jinichi/Ranta sequence, and the post-fight Naoya/Maki exchange. Visuals are context evidence only and do not replace lexical authority."
+    },
+    "externalContextPhase9": [
+      {
+        "source": "ForeverDreaming transcript — JJK S03E04 Perfect Preparation",
+        "role": "Fresh independent transcript/context evidence",
+        "note": "Freshly rechecked the phase-9 sequence. It corroborates the cursed-tool/Kukuru setup, 'Surround her', Mai-memory lines, 'Hey, how's it coming along?', Hei terminology, Jujutsu High's, the Chojuro question, 'She's fast!', the cursed-energy guard line, the missing Jinichi/Ranta/Toji dialogue block, Jinichi naming and the Naoya/Maki exchange."
+      },
+      {
+        "source": "SubtitleCat English subtitles — JJK S03E04 Perfect Preparation",
+        "role": "Fresh independent subtitle/context evidence",
+        "note": "Freshly rechecked the same sequence. It independently corroborates the phase structure and proper names/terms while differing on some exact dub phrasing. It also confirms an unanchored fight command between Maki's second apology and the Mai promise, but renders that command differently from ForeverDreaming."
+      },
+      {
+        "source": "Previously captured Dailymotion English-audio transcript evidence from Pass 1 phase 9",
+        "role": "Recorded supporting English-dub lexical evidence; not direct model listening",
+        "note": "Current web search did not rediscover the Dailymotion transcript page, so the previously captured English-audio evidence was reused only as recorded supporting evidence. It remains stronger for several dub-specific wording choices than subtitle translation, but it is not treated as fresh direct audio."
+      }
+    ],
+    "timingGapPhase9": {
+      "previousWordIndex": 1420,
+      "previousWordEndTimeSeconds": 1124.904,
+      "nextWordIndex": 1421,
+      "nextWordStartTimeSeconds": 1206.694,
+      "gapSeconds": 81.79,
+      "note": "Pass 2 independently reconfirms real dialogue and combat inside this 81.79-second baseline timing gap from fresh transcript/subtitle evidence plus actual proxy frames. Exact English-dub wording differs across supporting sources and no immutable WhisperX word anchors exist inside the gap. Keep the boundary unresolved and do not fabricate per-word timestamps."
+    },
+    "shortUnanchoredCommandGapPhase9": {
+      "previousWordIndex": 1338,
+      "previousWordEndTimeSeconds": 892.386,
+      "nextWordIndex": 1339,
+      "nextWordStartTimeSeconds": 893.57,
+      "gapSeconds": 1.184,
+      "note": "Pass 2 newly identifies a short unanchored fight-command gap before index 1339. ForeverDreaming has 'Get her!' while SubtitleCat has 'Surround her!'. Both place a command between the second apology and Mai's promise. Without direct model-consumable audio or a baseline timing anchor, keep the boundary ambiguous instead of inserting timed words."
+    }
   },
   "decisions": [
     {
@@ -2449,55 +2681,364 @@
       "endWordIndex": 1286,
       "status": "PASS2_VERIFIED_UNCHANGED",
       "reason": "Every immutable word index 1274-1286 was explicitly re-reviewed. WhisperX and the strongest supporting English-audio transcript agree on 'What are you going to do? I wonder what I plan to do.' ForeverDreaming/SubtitleCat use a tense variant ('wanted to do'), so Pass 2 retains the audio-derived baseline."
+    },
+    {
+      "startWordIndex": 1287,
+      "endWordIndex": 1318,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1287-1318 was explicitly re-reviewed. Fresh transcript/subtitle evidence corroborates the two unidentified cursed tools, Maki's prior Kukuru membership before Jujutsu High, 'Why couldn't you just stay at the bottom with me, Maki?' and 'You were right.' No lexical or timing change is justified."
+    },
+    {
+      "startWordIndex": 1319,
+      "endWordIndex": 1319,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Surrather."
+      ],
+      "verifiedWords": [
+        "Surround",
+        "her!"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms the shouted order 'Surround her!'. Both fresh supporting transcript sources identify that command at this point. Preserve immutable timing/index 1319 and repair the malformed lexical token only; do not infer timing for any additional overlapping/background repetition."
+    },
+    {
+      "startWordIndex": 1320,
+      "endWordIndex": 1338,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1320-1338 was explicitly re-reviewed. The staying-at-the-bottom reflection and two apology lines are supported by the immutable transcript plus recorded English-dub evidence. Some subtitle/context variants add 'Mai' after the second apology, but that subtitle-only addition is not enough to override the audio-derived baseline without direct listening."
+    },
+    {
+      "startWordIndex": 1339,
+      "endWordIndex": 1339,
+      "status": "PASS2_AMBIGUOUS",
+      "baselineWords": [
+        "Just"
+      ],
+      "candidateVerifiedWords": [
+        "Get",
+        "her!",
+        "Just"
+      ],
+      "alternateCandidateWords": [
+        "Surround",
+        "her!",
+        "Just"
+      ],
+      "reason": "Pass 2 newly identifies a real unanchored fight command in the 1.184-second gap after index 1338 and before baseline index 1339 'Just'. ForeverDreaming renders 'Get her!' while SubtitleCat renders 'Surround her!'. Both confirm speech in the gap but disagree on exact wording. With no immutable WhisperX word anchor and no direct model-consumable audio, preserve index 1339 timing and leave the omitted command unresolved."
+    },
+    {
+      "startWordIndex": 1340,
+      "endWordIndex": 1351,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1340-1351 was explicitly re-reviewed. 'promise me one thing', 'Please, destroy everything' and 'All of it, you hear?' remain supported as the English-dub baseline; subtitle variants such as 'Destroy it all' are not substituted."
+    },
+    {
+      "startWordIndex": 1352,
+      "endWordIndex": 1355,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Is",
+        "it",
+        "coming",
+        "along?"
+      ],
+      "verifiedWords": [
+        "Hey,",
+        "how's",
+        "it",
+        "coming",
+        "along?"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms 'Hey, how's it coming along?'. The baseline leading token has near-zero confidence, and fresh independent transcript/subtitle evidence contains the full greeting. Restore lexical content over the existing timing span without inventing per-word timestamps."
+    },
+    {
+      "startWordIndex": 1356,
+      "endWordIndex": 1361,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1356-1361 was explicitly re-reviewed. Keep the short 'Huh?' reaction because its absence or translation as another reaction in supporting subtitles is insufficient to delete a moderately confident anchored utterance. 'She went for the jackpot.' remains supported."
+    },
+    {
+      "startWordIndex": 1362,
+      "endWordIndex": 1365,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "This",
+        "is",
+        "Chojuro's",
+        "technique."
+      ],
+      "verifiedWords": [
+        "That's",
+        "Chojuro's",
+        "technique."
+      ],
+      "confidence": 0.98,
+      "reason": "Pass 2 preserves the recorded English-dub reading 'That's Chojuro's technique.' over the low-confidence 'This is' baseline. Fresh subtitle/context evidence independently confirms the Chojuro technique reference, although subtitle wording is shorter. Preserve the immutable timing span."
+    },
+    {
+      "startWordIndex": 1366,
+      "endWordIndex": 1369,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "The",
+        "hay",
+        "are",
+        "here."
+      ],
+      "verifiedWords": [
+        "The",
+        "Hei",
+        "are",
+        "here."
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms the Zenin unit name 'Hei'. Fresh supporting transcripts explicitly use Hei. Preserve immutable timing and correct the homophone only."
+    },
+    {
+      "startWordIndex": 1370,
+      "endWordIndex": 1371,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "The",
+        "hay."
+      ],
+      "verifiedWords": [
+        "The",
+        "Hei."
+      ],
+      "confidence": 0.99,
+      "reason": "The repeated Zenin unit name is independently reconfirmed as 'The Hei.' Preserve immutable timing."
+    },
+    {
+      "startWordIndex": 1372,
+      "endWordIndex": 1387,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1372-1387 was explicitly re-reviewed. The description of the Hei as those whose abilities are recognized as semi-grade one or higher is corroborated by fresh supporting evidence."
+    },
+    {
+      "startWordIndex": 1388,
+      "endWordIndex": 1388,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "High"
+      ],
+      "verifiedWords": [
+        "High's"
+      ],
+      "confidence": 0.99,
+      "reason": "Fresh independent transcript/subtitle evidence gives 'Jujutsu High's standards'. Preserve immutable timing/index 1388 and restore the possessive."
+    },
+    {
+      "startWordIndex": 1389,
+      "endWordIndex": 1396,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1389-1396 was explicitly re-reviewed. 'the Zenin clan's strongest collection of sorcerers' remains supported."
+    },
+    {
+      "startWordIndex": 1397,
+      "endWordIndex": 1403,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "She's",
+        "still",
+        "moving",
+        "after",
+        "taking",
+        "Chojuro's",
+        "attack."
+      ],
+      "verifiedWords": [
+        "How",
+        "is",
+        "she",
+        "still",
+        "moving",
+        "after",
+        "taking",
+        "Chojuro's",
+        "attack?"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms the question 'How is she still moving after taking Chojuro's attack?' Fresh transcript/subtitle evidence agrees on the interrogative structure. Restore the omitted opening over the existing timing span without fabricating new anchors."
+    },
+    {
+      "startWordIndex": 1404,
+      "endWordIndex": 1405,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "She's",
+        "passed,"
+      ],
+      "verifiedWords": [
+        "She's",
+        "fast!"
+      ],
+      "confidence": 0.99,
+      "reason": "Fresh independent transcript/subtitle evidence clearly supports 'She's fast!' in the speed-reaction beat. Preserve immutable timing."
+    },
+    {
+      "startWordIndex": 1406,
+      "endWordIndex": 1410,
+      "status": "PASS2_AMBIGUOUS",
+      "baselineWords": [
+        "easily",
+        "broke",
+        "through",
+        "my",
+        "guard."
+      ],
+      "candidateVerifiedWords": [
+        "She",
+        "easily",
+        "broke",
+        "through",
+        "my",
+        "guard",
+        "of",
+        "cursed",
+        "energy!"
+      ],
+      "alternateCandidateWords": [
+        "easily",
+        "broke",
+        "through",
+        "my",
+        "guard."
+      ],
+      "reason": "Pass 2 independently preserves this span as unresolved. Fresh supporting transcripts agree on the guard-break meaning but disagree with the recorded English-audio evidence on whether the line includes leading 'She' and trailing 'of cursed energy'. Without direct model-consumable audio, do not force subtitle-only words into the timing span."
+    },
+    {
+      "startWordIndex": 1411,
+      "endWordIndex": 1420,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1411-1420 was explicitly re-reviewed. 'I don't believe it. Is she really the same Maki?' remains consistent with the scene and supporting evidence."
+    },
+    {
+      "startWordIndex": 1421,
+      "endWordIndex": 1421,
+      "status": "PASS2_AMBIGUOUS",
+      "baselineWords": [
+        "You"
+      ],
+      "candidateVerifiedWords": [
+        "Jinichi!",
+        "Keep",
+        "holding",
+        "her",
+        "there,",
+        "Ranta!",
+        "I...",
+        "I",
+        "can't",
+        "keep",
+        "holding",
+        "her!",
+        "Forget",
+        "about",
+        "me,",
+        "Jinichi!",
+        "The",
+        "current",
+        "Zenin",
+        "clan",
+        "only",
+        "exists",
+        "thanks",
+        "to",
+        "the",
+        "whim",
+        "of",
+        "Toji!",
+        "You",
+        "must",
+        "have",
+        "realized",
+        "it",
+        "by",
+        "now.",
+        "Maki's",
+        "become",
+        "the",
+        "same",
+        "as",
+        "that",
+        "man.",
+        "Do",
+        "it.",
+        "Here",
+        "and",
+        "now.",
+        "Kill",
+        "her!",
+        "You"
+      ],
+      "reason": "Pass 2 independently reconfirms a real dialogue block in the 81.79-second gap before index 1421. Fresh ForeverDreaming/SubtitleCat evidence and actual proxy frames agree on the Jinichi/Ranta/Toji exchange and kill order, but exact English wording differs across sources and no immutable WhisperX word anchors exist inside the gap. Keep the boundary unresolved; do not fabricate per-word timing."
+    },
+    {
+      "startWordIndex": 1422,
+      "endWordIndex": 1423,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Explicitly re-reviewed. Together with the next corrected proper name, these words continue the anchored line 'You did it, Jinichi.'"
+    },
+    {
+      "startWordIndex": 1424,
+      "endWordIndex": 1424,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Genichi."
+      ],
+      "verifiedWords": [
+        "Jinichi."
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms Jinichi Zenin from fresh transcript/subtitle evidence. Preserve immutable timing/index 1424 and correct the proper name only."
+    },
+    {
+      "startWordIndex": 1425,
+      "endWordIndex": 1453,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 1425-1453 was explicitly re-reviewed. The recorded English-dub evidence supports 'You were able to kill her', Naoya's fuller 'How cruel of you? Have you no heart left inside of you, Maki?' wording, and Maki's 'I don't. She took whatever heart I had with her.' Fresh subtitle/context versions are shorter translations and are not used to overwrite the audio-derived baseline."
     }
   ],
   "qualityChecks": {
     "contiguousCoverage": true,
     "expectedStartWordIndex": 0,
-    "expectedEndWordIndex": 1286,
-    "reviewedIndexCount": 1287,
+    "expectedEndWordIndex": 1453,
+    "reviewedIndexCount": 1454,
     "gapCount": 0,
     "overlapCount": 0,
     "explicitWordByWordReview": true,
     "guessedAmbiguityCount": 0,
-    "unresolvedPass2AmbiguityCount": 9,
-    "confirmedPass2CorrectionCount": 25
+    "unresolvedPass2AmbiguityCount": 12,
+    "confirmedPass2CorrectionCount": 34
   },
   "invariants": [
-    "Every baseline index 0-1286 was explicitly considered during Pass 2; compact decision ranges are storage compression only.",
+    "Every baseline index 0-1453 was explicitly considered during Pass 2; compact decision ranges are storage compression only.",
     "WhisperX word indexes/order/timestamps remain immutable timing authority.",
     "Pass-1 decisions were treated as hypotheses to re-check, not copied as automatic Pass-2 acceptance.",
     "Supporting subtitles/transcripts remain lexical/context evidence only and do not replace English-dub timing authority.",
-    "Indexes 0, 320, 490-491, 589, 663-665, 870-879, 894-897, 1079-1082 and 1161 remain unresolved rather than guessed.",
+    "Indexes 0, 320, 490-491, 589, 663-665, 870-879, 894-897, 1079-1082, 1161, the boundary before 1339, 1406-1410 and the boundary at 1421 remain unresolved rather than guessed.",
     "Pass 2 explicitly rejects Pass 1's proposed insertion of 'the Unit' at 1241-1256 because both WhisperX and the supporting English-audio transcript omit those words; subtitle wording alone is insufficient to add them.",
+    "Pass 2 newly records the 1.184-second unanchored fight command before index 1339; exact wording remains unresolved ('Get her!' versus 'Surround her!').",
+    "The 81.79-second 1420->1421 timing gap remains a timing-safety blocker for source-dialogue captions even though the omitted scene dialogue is contextually confirmed.",
     "Confirmed omitted lexical content is restored only over existing authoritative timing spans; no new per-word timestamps are fabricated.",
     "Final READY submission remains forbidden until Pass 2 covers all 1877 indexes and all unresolved ambiguities/timing-gap blockers are reconciled."
   ],
   "checkpoint": {
     "completedAt": "2026-10-07",
-    "phase": "PASS_2_CHUNK_8",
-    "reviewedRange": "1129-1286",
-    "cumulativeReviewedRange": "0-1286",
+    "phase": "PASS_2_CHUNK_9",
+    "reviewedRange": "1287-1453",
+    "cumulativeReviewedRange": "0-1453",
     "reviewedTimeRangeSeconds": [
-      774.444,
-      869.68
+      870,
+      1236.568
     ],
-    "nextWordIndex": 1287,
-    "note": "Pass 2 chunk 8 completed after explicit user continuation. The review is durably checkpointed; send and reconcile the required ACTION_REQUIRED timeout-safe phase notification before later work.",
+    "nextWordIndex": 1454,
+    "note": "Pass 2 chunk 9 completed after explicit user continuation. The review is durably checkpointed; send and reconcile the required ACTION_REQUIRED timeout-safe phase notification before later work.",
     "notification": {
-      "controlIssue": 1220,
-      "statusControlIssue": 1221,
-      "idempotencyKey": "source94-pass2-phase8-complete-20261007-v1",
-      "kind": "ACTION_REQUIRED",
-      "httpStatus": 202,
-      "eventId": 417,
-      "enqueueStatus": "PENDING",
-      "providerStatus": "DELIVERED",
-      "deliveryAttemptCount": 1,
-      "lastDeliveryError": null,
-      "createdAt": "2026-10-07T07:44:52.981492Z",
-      "deliveredAt": "2026-10-07T07:44:55.899579Z",
-      "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
+      "status": "NOT_SENT_YET"
     }
   }
 }
