@@ -659,7 +659,7 @@ Prefer the corresponding control-agent action when one exists. Direct endpoint
 use is mainly for local implementation/testing or when adding a deliberately
 allowlisted control action.
 
-### Visual finishing benchmark — repository-only, pending runtime deployment
+### Visual finishing benchmark — DEPLOYED and runtime-validated
 
 Active-branch code now exposes:
 
@@ -701,7 +701,7 @@ Repository commits:
 
 
 
-Control usage after deployment:
+Control usage:
 
 `media.visual-finish-benchmark`
 
@@ -720,8 +720,57 @@ with `args.payload` shaped like:
 This control action is mutating because it creates benchmark artifacts, but the
 underlying media-worker task remains phone-silent by policy.
 
-**Do not call this runtime capability yet.** It is repository-complete for the
-current phase but has not gone through the local updater/deployment gate.
+Runtime validation:
+- first deployed benchmark/control SHA:
+  `f209b269d17f48d2c2d5ded726c9869c34d12579`;
+- local updater gate passed **96 Spring tests, 0 failures/errors**, plus the
+  control-agent/media-worker component gates;
+- control issue **#1549** successfully rendered 10 real 2160x3840 source94
+  benchmark clips through `media.visual-finish-benchmark`;
+- the runtime result reproduced the Phase 2 deterministic preference for
+  `cas018` over plain Lanczos.
+
+### Finish-benchmark review artifacts
+
+The deployed review path also supports:
+
+- artifact type: `FINISH_BENCHMARK`;
+- `review.metadata`;
+- `review.frames`.
+
+Unlike normal GENERATED_VIDEO IDs, FINISH_BENCHMARK IDs may be a nested
+**relative** path beneath `MEDIA_ROOT/finish-benchmarks`, for example:
+
+`content-94-...-f262f56262/cas018/hook.mp4`
+
+The resolver rejects absolute paths and any `..` escape before confirming the
+resolved file remains under the approved benchmark root.
+
+Repository commits:
+- benchmark review root/type:
+  `617fad58bcf8751e109c014624089a4af0f4c6d3`;
+- control-agent artifact-type support:
+  `9b4d5ca91a7cdee50ad2c8d350bf3ea8c8b5665d`;
+- path-confinement test:
+  `bd81fa305b0cbf28ddd502aa16c952b732608214`;
+- control review-frame test:
+  `7ad42d0ba9a6ee9832d1b4e69ed239410efab79e`.
+
+Review-bridge deployed SHA:
+`7ad42d0ba9a6ee9832d1b4e69ed239410efab79e`.
+
+Local updater again passed **96 Spring tests, 0 failures/errors**, the media
+worker/control-agent gates, and healthy stack deployment.
+
+Live validation:
+- `review.frames` successfully returned real JPEG frames for source94 Lanczos
+  and CAS 0.18 benchmark clips through control issues #1553-#1556;
+- `review.metadata` on the CAS 0.18 action clip through issue #1559 returned
+  2160x3840, 24000/1001, 2.002s, no audio, and fingerprint
+  `de3560c9ae7b40f20294bc443a632075d3064da19ccf57694eeba033244d365a`.
+
+The benchmark artifacts are visual-only test material and must never be treated
+as publication-ready or authoritative rendered Shorts.
 
 ### Creative narration baseline — 2026-10-07
 
