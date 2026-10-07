@@ -902,3 +902,35 @@ Important rule for continuation:
 - do not mark READY until the remaining ambiguity count can truthfully reach zero.
 
 Detailed evidence and the exact nine reconciled outcomes are preserved in `docs/transcript-verification/source-94-pass2-ledger.json` and the active run ledger `docs/short-production-runs/2026-10-07-next-short-001.md`.
+
+### Source94 transcript verification READY — 2026-10-07
+
+JJK S03E04 / sourceContentId 94 has completed the mandatory caption-validation gate.
+
+Final persisted verification:
+- status: `READY`;
+- readyForProduction: `true`;
+- wordCount: **1877**;
+- spanCount: **123**;
+- correctedSpanCount: **52**;
+- suppressedSpanCount: **2**;
+- ambiguousSpanCount: **0**;
+- verified transcript fingerprint: `50454f61734270e8e140bf611504def4772af9461a3bd64129dc7a77266c160e`;
+- final submission: control issue **#1263**;
+- required readback: control issue **#1264**;
+- both submit and readback agree on READY/0 ambiguities.
+
+Workflow status after verification:
+- `WAITING_FOR_INTELLIGENCE`;
+- stage: `EPISODE_INTELLIGENCE`;
+- `transcriptVerifiedAt=2026-10-07T09:16:48.788290Z`;
+- Episode Intelligence is the next active production phase.
+
+Critical downstream caption rule:
+- READY verifies the complete immutable baseline transcript but does not make historically unanchored speech magically word-timed;
+- source94's Pass-2 ledger now contains explicit `SOURCE_AUDIO-caption-unsafe` ranges for sparse/omitted dialogue and overlap windows;
+- `PLAY_SOURCE` / original `SOURCE_AUDIO` must not be selected across those ranges until supplemental aligned gap words exist;
+- footage from those ranges may be used with original source audio muted (for example narration-over-source) or avoided;
+- this preserves the source-dialogue caption hard quality gate without blocking episode understanding.
+
+Do not repeat source94 caption Pass 1, Pass 2, or final verification. Continue from Episode Intelligence.
