@@ -1092,3 +1092,45 @@ The editorial-polish work (subject scale, crop/reframe stability, static-beat
 compression) remains a separate required layer and is **not** considered solved
 by CAS/upscaling.
 
+
+
+### Phase 4 first full-master attempt: valid media, post-encode control failure — 2026-10-08
+
+The first full-length source94 CAS 0.18 pass produced a valid isolated 4K media
+artifact but the HTTP action returned 500 after the encode.
+
+Validated artifact:
+- 2160x3840;
+- 24000/1001;
+- 86.959s exactly;
+- audio present;
+- 197,026,883 bytes;
+- accepted loudness unchanged exactly at -14.51 LUFS / -1.72 dBTP /
+  5.8 LU LRA / -25.12 LUFS threshold.
+
+Representative hook/proof/late/end frames were consumed from the actual
+FINISH_MASTER artifact and pass visual inspection for caption integrity,
+expected composition, color/black behavior and conservative CAS detail
+recovery. The high-detail action frame hit the known GitHub comment payload
+transport ceiling; Phase 2/3 had already validated that same action range under
+the same filter.
+
+Therefore do **not** rerun the expensive 4K encode merely because the first
+control response failed.
+
+Recovery contract:
+- revalidate the immutable source SHA first;
+- if an isolated finish master already exists, validate its duration, native
+  frame rate, 2160x3840 resolution and audio presence;
+- hash it;
+- return it as `reusedExisting=true`;
+- never overwrite it automatically;
+- post-encode probe/hash gets bounded retries for transient host/bind-mount
+  settling.
+
+Recovery implementation:
+- `5f25a10f7f2d1f989ad200cfc6952da1b5cf94ab`;
+- focused tests:
+  `29a200640d31856c93b1a6c1809463f3201e24aa`.
+
+This recovery patch must pass deployment before Phase 4 can be called complete.
