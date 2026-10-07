@@ -415,6 +415,50 @@ Current constraints:
 Do not expand R2 to raw source episodes or another copyrighted artifact class
 without explicit user approval.
 
+## Final 4K visual finishing pipeline
+
+Status: **IN_PROGRESS — design activated on 2026-10-07; implementation not started**
+
+The previously discussed high-quality final visual pass is now active planned
+work and must not be lost as an informal chat-only idea.
+
+Goal: every generated Short should eventually pass through one standard
+post-creative visual finishing stage before it is considered production-final.
+
+Accepted direction:
+- retain the current accepted creative/story render as a local base master;
+- create a distinct finished master rather than overwriting the base;
+- target **2160x3840** vertical 4K-class delivery when the benchmark proves a
+  real quality benefit;
+- preserve native anime frame rate (normally 24000/1001), BT.709 SDR, scene
+  timing and the accepted audio master;
+- benchmark plain high-quality 2x scaling against conservative anime cleanup /
+  sharpening and at least one anime-aware super-resolution candidate;
+- do not use fake 60-fps interpolation, aggressive denoise, automatic
+  saturation/contrast boosts or AI detail hallucination as a default;
+- protect caption quality; the preferred production architecture is to apply
+  picture enhancement before a final-resolution caption burn rather than
+  sharpening already-burned glyphs;
+- make finishing a persisted/retryable part of normal render completion once
+  validated so a finish retry reuses the valid base master rather than
+  rerendering the entire CreativePlan;
+- final R2/phone/publication identity must point to the finished master.
+
+First benchmark target:
+- source94 / JJK S03E04;
+- accepted media job #30;
+- 86.959s 1080x1920 final;
+- compare immutable derived variants without modifying job #30;
+- evaluate representative ranges first, then run the full Short only with the
+  winning profile.
+
+The user's previously attached high-quality reference Short remains the visual
+calibration target. It is not needed for architectural design, but should be
+reattached before final enhancement/sharpness/color parameters are accepted.
+
+Detailed design:
+`docs/FINAL_VISUAL_FINISHING_PIPELINE.md`.
+
 ## Automatic review bundle
 
 Status: PLANNED
