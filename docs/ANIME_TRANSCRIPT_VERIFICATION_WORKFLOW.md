@@ -1137,3 +1137,26 @@ The actual stored proxy JPEG frames from the 102-170s review window were re-cons
 Durable Pass-2 ledger: `docs/transcript-verification/source-94-pass2-ledger.json`.
 
 Next immutable index: **141**. READY remains forbidden until Pass 2 covers all 1877 indexes and remaining ambiguity is resolved or otherwise handled according to the verification contract.
+
+
+### Source 94 phased review checkpoint — Pass 2 chunk 2
+
+Source94 / JJK S03E04 Pass 2 now covers immutable WhisperX indexes **0-300**: **301 / 1877 words (16.04%)**.
+
+Chunk 2 explicitly re-reviewed every baseline index 141-300. Pass 2 remains an independent second review rather than a mechanical copy of Pass 1.
+
+Pass-2 findings:
+- 145 `Zenning` -> `Zenin` reconfirmed;
+- 149-152 reconfirm omitted `in` in `it was in Naobito's will`, preserving the existing timing span;
+- 153-271 reconfirmed unchanged;
+- 272 `Sotaru` -> `Satoru` reconfirmed;
+- 273-284 reconfirmed unchanged;
+- 285-300 reconfirm removal of the zero-confidence inserted `No` and overlapping malformed `Zenian`, yielding `Does it even matter what the members of the Zenin clan think about it?`.
+
+Actual stored proxy JPEG frames from the 169-219s source window were re-consumed in this Pass-2 chat and support scene/speaker continuity only. Dailymotion remains the strongest supporting dub-wording evidence; ForeverDreaming/SubtitleCat remain supporting context/canonical-name evidence. Direct model-consumable audio remains unavailable and was not claimed.
+
+Pass-2 cumulative unresolved ambiguity spans: **1**. Confirmed Pass-2 correction spans: **5**.
+
+Durable Pass-2 ledger: `docs/transcript-verification/source-94-pass2-ledger.json`.
+
+Next immutable index: **301**. READY remains forbidden until Pass 2 covers all 1877 indexes and the remaining ambiguity/timing-gap issues are reconciled under the final verification contract.
