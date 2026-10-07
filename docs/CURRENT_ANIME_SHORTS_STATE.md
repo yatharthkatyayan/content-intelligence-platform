@@ -1754,3 +1754,26 @@ camera behavior, test multiple stronger neutral and mood-biased grades, then
 select the best grade before touching the full source94 Short.
 
 The full source94 Short remains untouched.
+
+
+## Phase 5E grading shortlist — 2026-10-08
+
+The expanded 1080 grading test is complete. All six new variants rendered from
+the same accepted source94 bounded timeline.
+
+Current shortlist for user motion review:
+- G4 BOLD — balanced punch / current engineering favorite;
+- G6 VIVID — stronger color-density alternative;
+- G9 MAX_RICH — intentional upper-bound visual-pop candidate.
+
+G5 DEEP is valid but darker/redundant with G4. G7 COOL_DRAMA and G8 WARM_DRAMA
+shift authored hues too aggressively on inspected scenes and are not recommended
+for promotion.
+
+The native 4K artifact also completed successfully and is clean, but it is
+102,444,492 bytes for the same 33.709s sequence versus roughly 22-24 MB for the
+1080 candidates. 1080 is therefore the preferred current iteration canvas.
+
+The private generated-video whole-file access endpoint currently returns HTTP
+500 for REVIEW_ARTIFACT registration. This does not affect local renders or
+frame QA. The full source94 Short remains untouched.
