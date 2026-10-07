@@ -2314,6 +2314,83 @@ class ContentControlAgentTest(unittest.TestCase):
         )
         self.assertEqual("large-v3", call.body["verificationModel"])
 
+    def test_external_editorial_persistence_actions_map_to_whitelisted_endpoints(self):
+        package_payload = {
+            "sourceFingerprint": "source-fingerprint",
+            "contextFingerprint": "context-fingerprint",
+            "candidates": [{"candidateKey": "candidate-1"}],
+        }
+        package_get = app.command_to_call(
+            "moment.editorial-package.get",
+            {"sourceContentId": 94},
+        )
+        package_submit = app.command_to_call(
+            "moment.editorial-package.submit",
+            {
+                "sourceContentId": 94,
+                "payload": package_payload,
+            },
+        )
+
+        self.assertEqual("GET", package_get.method)
+        self.assertTrue(
+            package_get.url.endswith(
+                "/api/v1/anime-source-content/94/moment-hook-candidates"
+            )
+        )
+        self.assertEqual("POST", package_submit.method)
+        self.assertEqual(package_payload, package_submit.body)
+        self.assertIn(
+            "moment.editorial-package.submit",
+            app.MUTATING_ACTIONS,
+        )
+
+        script_payload = {
+            "candidateKey": "candidate-1",
+            "title": "title",
+        }
+        script_get = app.command_to_call(
+            "moment.editorial-script.get",
+            {
+                "sourceContentId": 94,
+                "candidateKey": "candidate-1",
+            },
+        )
+        script_submit = app.command_to_call(
+            "moment.editorial-script.submit",
+            {
+                "sourceContentId": 94,
+                "payload": script_payload,
+            },
+        )
+
+        self.assertEqual("GET", script_get.method)
+        self.assertTrue(
+            script_get.url.endswith(
+                "/api/v1/anime-source-content/94/moment-hook-scripts/candidate-1"
+            )
+        )
+        self.assertEqual("POST", script_submit.method)
+        self.assertEqual(script_payload, script_submit.body)
+        self.assertIn(
+            "moment.editorial-script.submit",
+            app.MUTATING_ACTIONS,
+        )
+
+        preview = app.command_to_call(
+            "moment.final-plan.preview",
+            {
+                "sourceContentId": 94,
+                "candidateKey": "candidate-1",
+            },
+        )
+        self.assertEqual("GET", preview.method)
+        self.assertTrue(
+            preview.url.endswith(
+                "/api/v1/anime-source-content/94/moment-hook/final-editorial-plan-preview/candidate-1"
+            )
+        )
+
     def test_unknown_action_is_rejected(self):
         with self.assertRaises(ValueError):
             app.command_to_call(
