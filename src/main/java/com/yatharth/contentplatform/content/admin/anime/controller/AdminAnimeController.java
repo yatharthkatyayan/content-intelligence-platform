@@ -4,6 +4,7 @@ import com.yatharth.contentplatform.content.admin.anime.dto.AdminAnimeEpisodeDet
 import com.yatharth.contentplatform.content.admin.anime.dto.AdminAnimeEpisodeSummaryResponse;
 import com.yatharth.contentplatform.content.admin.anime.dto.AdminAnimeEpisodeState;
 import com.yatharth.contentplatform.content.admin.anime.dto.AdminAnimeOverviewResponse;
+import com.yatharth.contentplatform.content.admin.anime.dto.AdminGeneratedVideoReviewRequest;
 import com.yatharth.contentplatform.content.admin.anime.service.AdminAnimeService;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobResponse;
 import com.yatharth.contentplatform.content.video.media.MediaProcessingJobStatus;
@@ -16,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -61,6 +63,18 @@ public class AdminAnimeController {
     ) {
         return ResponseEntity.ok(
                 adminAnimeService.getCreativeMediaJobs(status, sourceContentId)
+        );
+    }
+
+    @PostMapping("/generated-videos/rendered-access")
+    public ResponseEntity<RenderedShortAccessResponse> ensureGeneratedVideoAccess(
+            @RequestBody AdminGeneratedVideoReviewRequest request
+    ) {
+        return ResponseEntity.ok(
+                adminAnimeService.ensureGeneratedVideoAccess(
+                        request.outputFileName(),
+                        request.durationSeconds()
+                )
         );
     }
 
