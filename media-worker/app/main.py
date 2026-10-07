@@ -217,6 +217,32 @@ PICTURE_GRADE_FILTERS = {
         "curves=all='0/0 0.18/0.11 0.50/0.535 0.82/0.900 1/1',"
         "eq=saturation=1.110"
     ),
+    "PREMIUM_SDR_BOLD": (
+        "curves=all='0/0 0.18/0.085 0.50/0.550 0.82/0.920 1/1',"
+        "eq=contrast=1.025:saturation=1.165"
+    ),
+    "PREMIUM_SDR_DEEP": (
+        "curves=all='0/0 0.16/0.065 0.42/0.445 0.72/0.790 0.90/0.950 1/1',"
+        "eq=contrast=1.035:saturation=1.135"
+    ),
+    "PREMIUM_SDR_VIVID": (
+        "curves=all='0/0 0.18/0.105 0.50/0.545 0.82/0.905 1/1',"
+        "eq=contrast=1.015:saturation=1.220"
+    ),
+    "PREMIUM_SDR_COOL_DRAMA": (
+        "curves=all='0/0 0.18/0.095 0.50/0.545 0.82/0.910 1/1',"
+        "eq=contrast=1.020:saturation=1.150,"
+        "colorbalance=rs=-0.015:bs=0.025:rh=0.020:bh=-0.012:pl=1"
+    ),
+    "PREMIUM_SDR_WARM_DRAMA": (
+        "curves=all='0/0 0.18/0.095 0.50/0.545 0.82/0.910 1/1',"
+        "eq=contrast=1.020:saturation=1.150,"
+        "colorbalance=rs=0.020:bs=-0.012:rh=0.030:bh=-0.018:pl=1"
+    ),
+    "PREMIUM_SDR_MAX_RICH": (
+        "curves=all='0/0 0.18/0.070 0.50/0.560 0.82/0.930 1/1',"
+        "eq=contrast=1.035:saturation=1.260"
+    ),
 }
 
 # Named creative-render profiles keep the legacy 1080 contract unchanged while
