@@ -322,6 +322,35 @@ notification path rather than relying on active chat monitoring.
   - maps to `GET /api/v1/source-content/{sourceContentId}/segments` and does not
     re-segment or mutate the episode.
 
+External anime editorial planning now self-heals stale/sparse planning segments
+before candidate, final-plan and render-request materialization:
+
+- when `content.anime.intelligence.provider=EXTERNAL`, the Moment Hook pipeline
+  derives dialogue-rich planning `SourceSegment` rows from the current READY
+  verified transcript's **effective text** and immutable aligned timings;
+- this replaces/repairs older ingest-era segment sets that may contain only
+  embedded subtitle/title-card text and therefore cannot cover the GPT-selected
+  dialogue anchors;
+- verified corrections are honored while empty/suppressed effective transcript
+  words are omitted from the derived planning text;
+- the repair is deterministic/local and reuses the existing transcript-segment
+  materializer; it does not run a new ASR pass;
+- `source.segments` remains read-only, but after this self-heal it may show the
+  newly materialized dialogue-rich rows because those are now the persisted
+  planning segments;
+- a moving `NARRATION_OVER_SOURCE` scene may legitimately have no dialogue
+  `segmentIds` when its selected visual window is action-only. Explicit
+  source start/end timestamps remain authoritative for rendering; absence of a
+  dialogue segment ID is not by itself an error.
+
+Live source94 validation on 2026-10-07 repaired the old sparse title/subtitle
+rows into **190 dialogue-rich segments** (IDs 7927–8116). The persisted
+`maki-three-verdicts` final plan then passed both
+`moment.final-plan.preview` and full `moment.plan` materialization as an
+**18-scene / 85-second** executable plan. The action-only Hei visual scene at
+1059.600–1066.600s intentionally retained explicit video timing with no
+dialogue segment IDs.
+
 ### Anime Moment Hook / editorial workflow
 
 - `moment.plan`
