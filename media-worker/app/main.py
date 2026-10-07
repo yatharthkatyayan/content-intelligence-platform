@@ -197,6 +197,10 @@ PICTURE_GRADE_FILTERS = {
         "curves=all='0/0 0.18/0.13 0.50/0.525 0.82/0.885 1/1',"
         "eq=saturation=1.085"
     ),
+    "PREMIUM_SDR_RICH": (
+        "curves=all='0/0 0.18/0.11 0.50/0.535 0.82/0.900 1/1',"
+        "eq=saturation=1.110"
+    ),
 }
 
 
