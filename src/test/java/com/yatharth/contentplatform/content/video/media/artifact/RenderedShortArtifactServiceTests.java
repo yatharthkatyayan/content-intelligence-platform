@@ -144,6 +144,8 @@ class RenderedShortArtifactServiceTests {
                 notificationCaptor.getValue();
         assertThat(notification.notificationKind())
                 .isEqualTo(PlatformNotificationKind.ARTIFACT_READY);
+        assertThat(notification.taskId())
+                .isEqualTo("rendered-short-28-abc123");
         assertThat(notification.actionLabel())
                 .isEqualTo("▶️ Watch Short");
         assertThat(notification.actionUrl())
@@ -420,6 +422,123 @@ class RenderedShortArtifactServiceTests {
         assertThat(artifact.getAttemptCount()).isZero();
         assertThat(artifact.getUploadedAt()).isNull();
         assertThat(response.reviewUrl()).isNull();
+    }
+
+    @Test
+    void availableArtifactWithStaleFingerprintIsRequeuedFromLocalMaster()
+            throws Exception {
+        Path videoRoot = Files.createDirectories(
+                tempDir.resolve("videos")
+        );
+        Files.write(
+                videoRoot.resolve("short.mp4"),
+                new byte[]{1, 2, 3, 4}
+        );
+
+        RenderedShortArtifactRepository artifactRepository =
+                mock(RenderedShortArtifactRepository.class);
+        MediaProcessingJobRepository mediaJobRepository =
+                mock(MediaProcessingJobRepository.class);
+        RenderedShortStorage storage = mockStorage();
+
+        MediaProcessingJob job = completedJob();
+        job.setOutputFilePath("generated/videos/short.mp4");
+
+        RenderedShortArtifact artifact = availableArtifact();
+        artifact.setSizeBytes(4L);
+        artifact.setArtifactFingerprint("stale-fingerprint");
+        artifact.setUploadedAt(Instant.now());
+
+        when(mediaJobRepository.findById(28L))
+                .thenReturn(Optional.of(job));
+        when(artifactRepository.findByMediaJobId(28L))
+                .thenReturn(Optional.of(artifact));
+
+        RenderedShortArtifactService service =
+                new RenderedShortArtifactService(
+                        artifactRepository,
+                        mediaJobRepository,
+                        properties(true),
+                        List.of(storage),
+                        mock(MediaJobNotificationOutboxService.class)
+                );
+
+        RenderedShortAccessResponse response = service.ensureAccess(28L);
+
+        assertThat(response.status())
+                .isEqualTo(RenderedShortArtifactStatus.PENDING);
+        assertThat(artifact.getStatus())
+                .isEqualTo(RenderedShortArtifactStatus.PENDING);
+        assertThat(artifact.getSizeBytes()).isNull();
+        assertThat(artifact.getArtifactFingerprint()).isNull();
+        assertThat(artifact.getUploadedAt()).isNull();
+        assertThat(response.reviewUrl()).isNull();
+        verify(storage, never()).presignGet(
+                anyString(),
+                anyString(),
+                any(Duration.class)
+        );
+    }
+
+    @Test
+    void matchingAvailableArtifactRemainsAvailableOnEnsureAccess()
+            throws Exception {
+        Path videoRoot = Files.createDirectories(
+                tempDir.resolve("videos")
+        );
+        Files.write(
+                videoRoot.resolve("short.mp4"),
+                new byte[]{1, 2, 3, 4}
+        );
+
+        RenderedShortArtifactRepository artifactRepository =
+                mock(RenderedShortArtifactRepository.class);
+        MediaProcessingJobRepository mediaJobRepository =
+                mock(MediaProcessingJobRepository.class);
+        RenderedShortStorage storage = mockStorage();
+
+        MediaProcessingJob job = completedJob();
+        job.setOutputFilePath("generated/videos/short.mp4");
+
+        RenderedShortArtifact artifact = availableArtifact();
+        artifact.setSizeBytes(4L);
+        artifact.setArtifactFingerprint(
+                "9f64a747e1b97f131fabb6b447296c9b6f0201e79fb3c5356e6c77e89b6a806a"
+        );
+        artifact.setUploadedAt(Instant.now());
+
+        when(mediaJobRepository.findById(28L))
+                .thenReturn(Optional.of(job));
+        when(artifactRepository.findByMediaJobId(28L))
+                .thenReturn(Optional.of(artifact));
+        when(storage.presignGet(
+                eq("content-platform-shorts"),
+                eq("rendered-shorts/media-job-28/short.mp4"),
+                any(Duration.class)
+        )).thenReturn(
+                URI.create("https://example.test/current-short")
+        );
+
+        RenderedShortArtifactService service =
+                new RenderedShortArtifactService(
+                        artifactRepository,
+                        mediaJobRepository,
+                        properties(true),
+                        List.of(storage),
+                        mock(MediaJobNotificationOutboxService.class)
+                );
+
+        RenderedShortAccessResponse response = service.ensureAccess(28L);
+
+        assertThat(response.status())
+                .isEqualTo(RenderedShortArtifactStatus.AVAILABLE);
+        assertThat(response.artifactFingerprint())
+                .isEqualTo(
+                        "9f64a747e1b97f131fabb6b447296c9b6f0201e79fb3c5356e6c77e89b6a806a"
+                );
+        assertThat(response.reviewUrl())
+                .isEqualTo("https://example.test/current-short");
+        verify(artifactRepository, never()).save(artifact);
     }
 
     @Test
