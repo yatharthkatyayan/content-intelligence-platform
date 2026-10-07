@@ -1492,3 +1492,55 @@ Current production implication:
 Control issue #1636 attempted `youtube.analytics.reach` without a required
 `videoId` and failed locally with `videoId is required`; this did not affect
 the successful sync or persisted per-video reach metrics above.
+
+
+## YouTube Studio/realtime reconciliation — 2026-10-08
+
+A second fresh `youtube.analytics.sync(backfill=false)` was run through
+control issue #1665 after the user reported that YouTube Studio showed materially
+better results than the earlier project summary.
+
+The platform is receiving the newer numbers. The mismatch came from reading the
+lagging deep-Analytics summary as if it were the current total for the newest
+Short. The same sync also stores near-real-time YouTube Data API
+`videos.list(statistics)` snapshots, and those are the correct current source
+for views/likes/comments while deep Analytics is still processing.
+
+Fresh realtime snapshots captured around 2026-10-07 20:07Z:
+
+- **Toji Spent 47 Hours Nerfing Gojo Before the 1v1**:
+  1,326 realtime views, 48 likes, 1 comment.
+  The deep-Analytics summary still showed only 888 views, 30 likes and
+  0 comments. Its deep daily rows currently stop at 2026-10-05, so the newest
+  traffic has not yet propagated into the processed Analytics totals.
+- **Gojo's Mission Had a Second Threat**:
+  1,386 realtime views, 53 likes, 1 comment versus 1,385 deep-Analytics views.
+- **Why This Hallway Never Ends in Jujutsu Kaisen**:
+  1,346 realtime views, 53 likes, 2 comments versus 1,344 deep-Analytics views.
+
+Current realtime/public-style totals across the three Shorts:
+- **4,058 views**;
+- **154 likes**;
+- **4 comments**.
+
+The previously reported 3,617 views / 136 likes / 3 comments are processed
+deep-Analytics totals, not the best available current totals. The realtime total
+is 441 views higher (+12.2%), almost entirely because the newest Toji Short is
+still materially ahead of its processed Analytics rows.
+
+Interpretation rule going forward:
+- for **current views/likes/comments**, use the newest realtime snapshot;
+- for **engaged views, watch minutes, AVD, average percentage viewed, shares,
+  subscriber gains/losses, traffic sources and retention**, use deep Analytics
+  but label it as processed/lagging when it is newer than the latest populated
+  daily rows;
+- never conclude that a recent Short has zero comments/subscribers or weak
+  engagement solely from a lagging deep-Analytics snapshot when realtime or
+  Studio evidence is newer;
+- for recent uploads, report both current realtime totals and processed
+  performance metrics side-by-side until deep Analytics catches up.
+
+This correction supersedes the earlier same-day inference that Toji had only
+888 current views / 30 likes / 0 comments. Its current realtime signal is
+materially stronger, while subscriber/share conversion remains unknown at the
+same freshness because those fields are only available from processed Analytics.
