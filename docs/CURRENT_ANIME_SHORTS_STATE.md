@@ -1384,3 +1384,26 @@ stability, fragmented creator-caption phrasing or late static pacing.
 Next active finishing work is production integration of a versioned final-quality
 profile plus the separate editorial-polish layer. See
 `docs/FINAL_VISUAL_FINISHING_PIPELINE.md`.
+
+
+## GOT-like finish target clarified — 2026-10-08
+
+The target after the successful source94 Phase 4 4K experiment is now explicitly
+**GOT-like perceived crispness/polish**, not simply a larger raster.
+
+Do not make 4320x7680/8K delivery the next default. The GOT reference download
+looks materially crisper at only 720x1280, proving the remaining gap is dominated
+by source detail, subject occupancy, source-aware restoration/scaling, native
+final-resolution captions, temporal framing stability and final encode quality.
+
+Preferred next experiment:
+- re-render from original episode/source assets at 2160x3840;
+- native 4K captions;
+- stable subject-aware crop/reframe;
+- CAS 0.18 baseline;
+- benchmark one anime-aware restoration candidate before compositing;
+- optionally test 8K supersampling only on bounded ranges and downsample to 4K
+  if it measurably improves edge quality.
+
+Success is judged by perceived reference quality at 4K, not by nominal 8K
+dimensions.
