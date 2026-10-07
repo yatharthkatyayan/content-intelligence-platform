@@ -428,4 +428,85 @@ class AnimeEpisodeEditorialContextServiceTests {
         assertThat(after).isNotEqualTo(before);
     }
 
+
+    @Test
+    void readyVerificationConfigWinsWhenCurrentMediaWorkerTranscriptionConfigChanges() {
+        SourceContentRepository sourceContentRepository = mock(SourceContentRepository.class);
+        LocalAnimeMediaClient mediaClient = mock(LocalAnimeMediaClient.class);
+        AnimeDubTranscriptPersistenceService transcriptPersistenceService =
+                mock(AnimeDubTranscriptPersistenceService.class);
+        AnimeDubTranscriptCorrectionService correctionService =
+                mock(AnimeDubTranscriptCorrectionService.class);
+        AnimeDubTranscriptVerificationService verificationService =
+                mock(AnimeDubTranscriptVerificationService.class);
+        AnimeEpisodeVideoAnalysisService videoAnalysisService =
+                mock(AnimeEpisodeVideoAnalysisService.class);
+
+        AnimeEpisodeEditorialContextService service =
+                new AnimeEpisodeEditorialContextService(
+                        sourceContentRepository,
+                        mediaClient,
+                        transcriptPersistenceService,
+                        correctionService,
+                        verificationService,
+                        videoAnalysisService
+                );
+
+        SourceContent sourceContent = new SourceContent();
+        sourceContent.setId(86L);
+        sourceContent.setTitle("Episode 1");
+        sourceContent.setDescription("Test episode");
+        sourceContent.setUrl("local-media:///episode.mkv");
+
+        when(sourceContentRepository.findById(86L)).thenReturn(Optional.of(sourceContent));
+        when(mediaClient.inspect("episode.mkv")).thenReturn(new LocalAnimeMediaClient.Inspection(
+                "episode.mkv", 1440.0, 1920, 1080, "24000/1001",
+                "source-fingerprint", "current-groq-config", List.of()
+        ));
+
+        AnimeDubTranscriptVerificationResponse readyVerification =
+                new AnimeDubTranscriptVerificationResponse(
+                        86L, "source-fingerprint", "verified-whisper-config", "raw-fingerprint",
+                        "anime-dub-transcript-verification-v2", "gpt-5.6-sol",
+                        AnimeDubTranscriptVerificationStatus.READY, true,
+                        1, 1, 0, 0, 0,
+                        "verified-fingerprint", "hello",
+                        List.of(new AnimeDubTranscriptVerificationResponse.VerifiedSpan(
+                                0, 0, 0, 1.0, 1.3,
+                                AnimeDubTranscriptVerificationSpanStatus.VERIFIED_UNCHANGED,
+                                0.99, null,
+                                List.of(new AnimeDubTranscriptVerificationResponse.WhisperWord(
+                                        0, "hello", 1.0, 1.3, 0.99
+                                )),
+                                List.of("hello")
+                        ))
+                );
+        when(verificationService.getReady(86L)).thenReturn(readyVerification);
+        when(verificationService.findReady(86L)).thenReturn(Optional.of(readyVerification));
+
+        when(transcriptPersistenceService.findCovering(
+                86L, "source-fingerprint", "verified-whisper-config", 0.0, 1440.0
+        )).thenReturn(Optional.of(new AnimeDubTranscriptSnapshot(
+                86L, "source-fingerprint", "verified-whisper-config", 0.0, 1440.0, 1,
+                "en", "WHISPER_X", "distil-large-v3", "hello",
+                List.of(new SourceDialogueWord(0, "hello", 1.0, 1.3, 0.99))
+        )));
+        when(correctionService.findAll(
+                86L, "source-fingerprint", "verified-whisper-config"
+        )).thenReturn(List.of());
+        when(videoAnalysisService.findCachedEpisodeAnalysis(
+                sourceContent, "source-fingerprint"
+        )).thenReturn(new AnimeEpisodeVideoAnalysisService.EpisodeAnalysisSnapshot(
+                "source-fingerprint", "anime-shot-v1", 1440.0, 60, 0, List.of()
+        ));
+
+        AnimeEpisodeEditorialContextResponse response = service.get(86L);
+
+        assertThat(response.transcriptionConfigFingerprint())
+                .isEqualTo("verified-whisper-config");
+        assertThat(response.transcript().engine()).isEqualTo("WHISPER_X");
+        assertThat(response.transcript().effectiveText()).isEqualTo("hello");
+    }
+
+
 }
