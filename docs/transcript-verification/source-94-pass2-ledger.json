@@ -4081,8 +4081,19 @@
     "nextAction": "PASS_2_RECONCILIATION_AND_FINAL_SUBMISSION",
     "note": "Pass 2 is complete across all 1877 immutable baseline indexes. Final phase suppresses ending-theme/credits ASR and the early misaligned preview duplicate, reconfirms the timing-safe preview/Itadori correction, and leaves two tail wording spans unresolved rather than guessing. Stage 11 cannot advance to READY until all unresolved ambiguity/timing-gap blockers are reconciled and the complete verification is submitted/read back.",
     "notification": {
-      "status": "NOT_SENT_YET",
-      "note": "The required detailed ACTION_REQUIRED phase notification will be sent after this durable checkpoint and reconciled into the ledger."
+      "controlIssue": 1237,
+      "statusControlIssue": 1239,
+      "idempotencyKey": "source94-pass2-phase12-complete-20261007-v1",
+      "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "eventId": 427,
+      "enqueueStatus": "PENDING",
+      "providerStatus": "DELIVERED",
+      "deliveryAttemptCount": 1,
+      "lastDeliveryError": null,
+      "createdAt": "2026-10-07T08:49:36.999254Z",
+      "deliveredAt": "2026-10-07T08:49:39.501110Z",
+      "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
     }
   }
 }
