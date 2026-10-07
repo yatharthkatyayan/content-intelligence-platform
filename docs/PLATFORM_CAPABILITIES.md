@@ -1503,3 +1503,62 @@ Repository lineage:
   `1d9af4972ea4d6e46f66b68373e3a4277f3278a1`;
 - deployed validation/request SHA:
   `9da2117a2a5a95a342ba741756501941d117fbca`.
+
+## Native-4K bounded creative render and generated-video watch access — 2026-10-08
+
+The media-worker creative-render request has an additive `renderProfile`
+contract. Existing callers default to `STANDARD_1080` and keep the established
+1080x1920 behavior unchanged.
+
+The bounded technical-quality profile is:
+
+- `PREMIUM_4K_CAS018`;
+- native final canvas: **2160x3840**;
+- source video is composed directly to the 4K canvas rather than rendering a
+  1080 master and upscaling it afterward;
+- current source94 winner `PREMIUM_SDR_RICH` remains picture-only and is
+  applied before captions;
+- CAS detail finishing uses `cas=strength=0.18` at the final picture canvas;
+- CAS runs **before ASS caption burn**, so caption glyphs/colors are not
+  sharpened or recolored;
+- ASS PlayRes, font size, outline, shadow, safe margins and positions scale from
+  the existing 1080x1920 authoring coordinates to the final canvas;
+- the bounded local x264 profile uses CRF 17, `veryfast`, and two encoder
+  threads to keep native 4K viable on the local 8 GB machine;
+- FFmpeg failures expose the process return code in addition to the stderr tail.
+
+For safety, `PREMIUM_4K_CAS018` currently fails closed unless every scene is a
+moving `PLAY_SOURCE` or `NARRATION_OVER_SOURCE` scene. The Java production
+CreativeRenderRequest/CreativeVisual path has not been promoted to this profile
+yet; the full source94 Short therefore remains on the accepted production
+contract until bounded validation is complete.
+
+### Guarded whole-file access for bounded generated-video experiments
+
+Control action:
+
+`media.generated-video-access-ensure`
+
+Required argument:
+
+`outputFileName`
+
+Optional argument:
+
+`durationSeconds`
+
+The action registers an explicitly selected local
+`generated/videos/<name>.mp4` as a completed `REVIEW_ARTIFACT` media job and
+then reuses the existing rendered-short access subsystem.
+
+Important invariants:
+- the local generated MP4 remains authoritative;
+- only an existing MP4 under the approved generated-video root is accepted;
+- review artifacts are not production `CREATIVE_RENDER` jobs and do not gain
+  source/candidate/publication identity;
+- private R2 storage, SHA-256 reconciliation, signed URLs, operation budgets,
+  storage caps, retry behavior and remote cleanup remain the same as normal
+  rendered-short review access;
+- remote retention remains bounded by the existing 72-hour absolute maximum;
+- this capability exists only to let a human watch bounded comparison renders
+  without promoting them into the production pipeline.
