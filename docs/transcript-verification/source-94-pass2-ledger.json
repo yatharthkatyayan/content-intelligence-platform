@@ -3,7 +3,7 @@
   "sourceContentId": 94,
   "sourceTitle": "Jujutsu Kaisen Season 3 - Episode 4 - Perfect Preparation",
   "pass": 2,
-  "status": "PASS_2_COMPLETE_RECONCILIATION_PHASE_2_FINAL_SUBMISSION_PENDING",
+  "status": "PASS_2_COMPLETE_RECONCILED_AND_VERIFIED_READY",
   "authoritativeTranscript": {
     "engine": "WHISPER_X",
     "modelName": "distil-large-v3",
@@ -4070,7 +4070,7 @@
   ],
   "checkpoint": {
     "completedAt": "2026-10-07",
-    "phase": "PASS_2_RECONCILIATION_PHASE_2_FINAL_SUBMISSION_PENDING",
+    "phase": "PASS_2_RECONCILIATION_PHASE_2_COMPLETE_READY",
     "reviewedRange": "1784-1876",
     "cumulativeReviewedRange": "0-1876",
     "reviewedTimeRangeSeconds": [
@@ -4078,7 +4078,7 @@
       1683.062
     ],
     "nextWordIndex": null,
-    "nextAction": "READ_BACK_FINAL_VERIFICATION_THEN_ENFORCE_SOURCE_AUDIO_CAPTION_UNSAFE_RANGES_BEFORE_EPISODE_INTELLIGENCE_OR_RENDER",
+    "nextAction": "EPISODE_INTELLIGENCE_WITH_SOURCE_AUDIO_CAPTION_UNSAFE_RANGES_ENFORCED",
     "note": "Pass 2 is complete across all 1877 immutable baseline indexes. Final phase suppresses ending-theme/credits ASR and the early misaligned preview duplicate, reconfirms the timing-safe preview/Itadori correction, and leaves two tail wording spans unresolved rather than guessing. Stage 11 cannot advance to READY until all unresolved ambiguity/timing-gap blockers are reconciled and the complete verification is submitted/read back.",
     "notification": {
       "controlIssue": 1237,
@@ -4100,7 +4100,7 @@
     "reviewedPercent": 100,
     "unresolvedAmbiguityCount": 0,
     "resolvedDuringReconciliation": 15,
-    "doNotRepeat": "Both complete 1,877-word passes are finished. Do not restart or repeat word-by-word verification."
+    "doNotRepeat": "Both complete 1,877-word passes and final verification are complete. Do not restart caption validation."
   },
   "reconciliation": {
     "phase": 2,
@@ -4264,10 +4264,11 @@
     ],
     "remaining": [],
     "readiness": {
-      "stage": "CAPTION_VALIDATION",
-      "ready": false,
+      "stage": "EPISODE_INTELLIGENCE",
+      "ready": true,
       "finalVerificationSubmitted": true,
-      "reason": "Zero-ambiguity payload has been sent to the live verifier and is awaiting result/readback. SOURCE_AUDIO caption-unsafe ranges remain a separate downstream planning constraint."
+      "finalVerificationReadBack": true,
+      "reason": "Persisted verification readback is READY with 0 ambiguous spans. Workflow advanced to WAITING_FOR_INTELLIGENCE. SOURCE_AUDIO caption-unsafe ranges remain a separate downstream planning constraint."
     },
     "phase2": {
       "recordedDate": "2026-10-07",
@@ -4396,15 +4397,25 @@
         "repoFile": "docs/transcript-verification/source-94-final-verification-submission.json",
         "controlIssue": 1263,
         "idempotencyKey": "source94-final-transcript-verification-20261007-v1",
+        "httpStatus": 200,
+        "status": "READY",
+        "readyForProduction": true,
         "submittedSpanCount": 123,
         "submittedWordCount": 1877,
         "submittedAmbiguousSpanCount": 0,
-        "status": "PROCESSING"
+        "correctedSpanCount": 52,
+        "suppressedSpanCount": 2,
+        "verifiedTranscriptFingerprint": "50454f61734270e8e140bf611504def4772af9461a3bd64129dc7a77266c160e",
+        "model": "gpt-5.6-sol",
+        "readbackControlIssue": 1264,
+        "readbackStatus": "READY",
+        "readbackReadyForProduction": true,
+        "readbackAmbiguousSpanCount": 0
       },
       "reviewAudioTranscriptDiagnostic": {
         "controlIssue": 1262,
-        "status": "PROCESSING_AT_CHECKPOINT",
-        "note": "The historical local review.audio-transcript path was retried on the 316-324s window but had not returned by this phase checkpoint. The final submission does not claim that result."
+        "status": "FAILED",
+        "error": "review.audio-transcript returned HTTP 500 Internal Server Error; this diagnostic was not used as evidence for READY."
       }
     }
   }
