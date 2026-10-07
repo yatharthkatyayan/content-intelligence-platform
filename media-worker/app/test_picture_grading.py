@@ -49,6 +49,15 @@ class PictureGradingTest(unittest.TestCase):
         self.assertIn("0.82/0.885", graph)
         self.assertIn("eq=saturation=1.085", graph)
 
+    def test_rich_grade_is_stronger_than_cinematic(self):
+        graph = main._vertical_video_filter(
+            "COVER_CROP",
+            picture_grade="PREMIUM_SDR_RICH",
+        )
+        self.assertIn("0.18/0.11", graph)
+        self.assertIn("0.82/0.900", graph)
+        self.assertIn("eq=saturation=1.110", graph)
+
     def test_unknown_grade_is_rejected(self):
         with self.assertRaises(HTTPException):
             main._vertical_video_filter(
