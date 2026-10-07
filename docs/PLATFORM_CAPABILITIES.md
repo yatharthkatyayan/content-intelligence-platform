@@ -1,6 +1,6 @@
 # Platform Capabilities and Control Index
 
-Updated: 2026-10-05
+Updated: 2026-10-07
 
 This is the canonical operational capability index for the Content Platform.
 
