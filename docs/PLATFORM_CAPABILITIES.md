@@ -1465,3 +1465,41 @@ Relevant implementation lineage:
 
 This capability is currently validated on the bounded source94 Phase 5B test.
 It is not yet the default production grade for every Short.
+
+
+### Bounded VIDEO focus/zoom camera motion — DEPLOYED — 2026-10-08
+
+The media-worker creative-render request now supports optional VIDEO
+`CreativeVisual` fields:
+
+- `focusX`: normalized 0.0–1.0;
+- `focusY`: normalized 0.0–1.0;
+- `zoomScale`: 1.0–1.15.
+
+For VIDEO `COVER_CROP`, supported motion now also includes:
+- `PUSH_IN`;
+- `PULL_OUT`.
+
+Behavior:
+- motion uses deterministic smoothstep easing;
+- focus is fixed for the scene rather than recomputed each frame;
+- captions are still burned after picture grade/framing;
+- native source frame rate is preserved;
+- PUSH_IN/PULL_OUT requires COVER_CROP and zoomScale > 1.0;
+- PORTRAIT wide/context shots keep the existing safe behavior.
+
+This capability is currently validated through the bounded source94 Phase 5C
+experiment. The Java production CreativeVisual record has **not yet** been
+expanded with these fields; normal Java-authored production plans therefore do
+not emit them yet. This is intentional until the bounded visual language is
+fully accepted.
+
+Repository lineage:
+- implementation:
+  `b215be862444008ed55f25338fc54978af2110cc`;
+- focused tests:
+  `813103c209baa0ec448b2f6cb674a71f13213362`;
+- updater gate:
+  `1d9af4972ea4d6e46f66b68373e3a4277f3278a1`;
+- deployed validation/request SHA:
+  `9da2117a2a5a95a342ba741756501941d117fbca`.
