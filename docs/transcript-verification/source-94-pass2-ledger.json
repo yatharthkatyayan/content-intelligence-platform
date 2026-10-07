@@ -18,9 +18,9 @@
     "runLedger": "docs/short-production-runs/2026-10-07-next-short-001.md",
     "basis": "User explicitly authorized Pass 2 to start after Pass 1 reached 1877/1877 reviewed words."
   },
-  "reviewedThroughWordIndex": 460,
-  "reviewedWordCount": 461,
-  "reviewedPercent": 24.56,
+  "reviewedThroughWordIndex": 626,
+  "reviewedWordCount": 627,
+  "reviewedPercent": 33.4,
   "reviewedWordIndexes": [
     0,
     1,
@@ -482,7 +482,173 @@
     457,
     458,
     459,
-    460
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560,
+    561,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626
   ],
   "evidence": {
     "directModelAudioAvailable": false,
@@ -551,7 +717,32 @@
         316
       ],
       "note": "Selected actual stored JPEG frames from the source94 219-316s review windows were re-consumed during Pass 2 phase 3. They corroborate the Maki/Megumi conversation, corridor/vault transition, and later Zenin meeting continuity, but remain visual/context evidence only and are not lexical authority."
-    }
+    },
+    "reusedProxyVisualReviewPhase4": {
+      "controlIssue": 1149,
+      "rangeSeconds": [
+        316,
+        401
+      ],
+      "note": "Selected actual stored JPEG frames from the source94 316-401s review window were re-consumed during Pass 2 phase 4. They corroborate the Zenin meeting-to-vault/Ogi scene transition and character continuity, but are not lexical authority."
+    },
+    "externalContextPhase4": [
+      {
+        "source": "Dailymotion English-audio transcript — Jujutsu Kaisen S03E04 Perfect Preparation",
+        "role": "Strongest supporting English-dub lexical evidence",
+        "note": "Rechecked the 05:12-06:27 portion covering the worse-position line, Satoru Gojo sealing/power-balance discussion, headquarters notices, execution plan, Ogi exchange, empty cursed-tool room, and Naobito question."
+      },
+      {
+        "source": "SubtitleCat English subtitle mirror — Jujutsu Kaisen S03E04 Perfect Preparation",
+        "role": "Independent supporting subtitle/context evidence only",
+        "note": "Rechecked the same scene sequence and canonical Satoru/Naobito/clans wording. It supports 'we would fall behind' and paraphrases the emptied-room line without naming the noun."
+      },
+      {
+        "source": "ForeverDreaming Jujutsu Kaisen S03E04 transcript",
+        "role": "Independent supporting subtitle/context evidence only",
+        "note": "Rechecked the same Zenin discussion and Ogi/Naobito context; not timing authority."
+      }
+    ]
   },
   "decisions": [
     {
@@ -786,55 +977,258 @@
       "endWordIndex": 460,
       "status": "PASS2_VERIFIED_UNCHANGED",
       "reason": "Every immutable word index 440-460 was explicitly re-reviewed. The line about Fushiguro's other alliances and being friendly with Noritoshi, the next head of the Kamo clan, is corroborated by English-dub/context evidence."
+    },
+    {
+      "startWordIndex": 461,
+      "endWordIndex": 478,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 461-478 was explicitly re-reviewed. English-dub/context evidence corroborates the end of the Kamo-clan sentence, the warning that eliminating Fushiguro without cause would put the Zenin clan in a worse spot, and the transition into 'With ...'. No lexical or timing change is justified."
+    },
+    {
+      "startWordIndex": 479,
+      "endWordIndex": 479,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Soturu"
+      ],
+      "verifiedWords": [
+        "Satoru"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms the canonical character name Satoru Gojo. The English-dub transcript explicitly supports Satoru. Preserve immutable timing/index 479 and correct spelling only."
+    },
+    {
+      "startWordIndex": 480,
+      "endWordIndex": 487,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 480-487 was explicitly re-reviewed. 'Gojo sealed away, and the power balance between' is supported by the English-dub/context evidence."
+    },
+    {
+      "startWordIndex": 488,
+      "endWordIndex": 488,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "clan"
+      ],
+      "verifiedWords": [
+        "clans"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms plural 'clans' in the phrase about the power balance between clans shifting. Both English-dub and independent subtitle/context evidence support the plural. Preserve timing/index 488."
+    },
+    {
+      "startWordIndex": 489,
+      "endWordIndex": 489,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Immutable index 489 'shifting' was explicitly re-reviewed and remains corroborated."
+    },
+    {
+      "startWordIndex": 490,
+      "endWordIndex": 491,
+      "status": "PASS2_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "we",
+        "would",
+        "fall",
+        "behind."
+      ],
+      "alternateCandidateWords": [
+        "will",
+        "fall."
+      ],
+      "reason": "Pass 2 preserves this unresolved span. Subtitle/context evidence renders the complete sense as 'we would fall behind', while the English-audio transcript truncates the dub around 'will fall-' and immutable WhisperX has near-zero-confidence 'will fall'. Direct model-consumable audio remains unavailable, so exact dub wording cannot be forced safely."
+    },
+    {
+      "startWordIndex": 492,
+      "endWordIndex": 504,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 492-504 was explicitly re-reviewed. WhisperX's combined wording is compatible with the supporting streams: subtitle/context supports the opening 'I get all that' while English-dub evidence supports the 'but what I don't ... why do it now?' continuation. No stronger evidence justifies changing the baseline."
+    },
+    {
+      "startWordIndex": 505,
+      "endWordIndex": 515,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "You",
+        "haven't",
+        "I've",
+        "read",
+        "the",
+        "notices",
+        "from",
+        "headquarters",
+        "yet,",
+        "have",
+        "you?"
+      ],
+      "verifiedWords": [
+        "You",
+        "haven't",
+        "read",
+        "the",
+        "notices",
+        "from",
+        "headquarters",
+        "yet,",
+        "have",
+        "you?"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms that index 507 'I've' is an overlapping low-confidence insertion. English-dub evidence gives 'You haven't read the notices from headquarters yet, have you?' Preserve the authoritative 505-515 timing span and remove only the spurious lexical token."
+    },
+    {
+      "startWordIndex": 516,
+      "endWordIndex": 528,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 516-528 was explicitly re-reviewed. English-dub evidence corroborates 'We can make use of that. Label them as traitors plotting to release'."
+    },
+    {
+      "startWordIndex": 529,
+      "endWordIndex": 529,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Saturu"
+      ],
+      "verifiedWords": [
+        "Satoru"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms Satoru Gojo. Preserve immutable timing/index 529 and correct spelling only."
+    },
+    {
+      "startWordIndex": 530,
+      "endWordIndex": 552,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 530-552 was explicitly re-reviewed. The execution-plan dialogue naming Megumi, Maki and Mai, plus the believability exchange and 'Afterwards' transition, are corroborated by the English-dub transcript."
+    },
+    {
+      "startWordIndex": 553,
+      "endWordIndex": 553,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "to"
+      ],
+      "verifiedWords": [
+        "the"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms 'Afterwards, the trust that headquarters places in us will grow firmer.' English-dub evidence directly supports 'the'. Preserve timing/index 553."
+    },
+    {
+      "startWordIndex": 554,
+      "endWordIndex": 588,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 554-588 was explicitly re-reviewed. The trust/Ogi-plan dialogue and 'There are no cursed tools here, Maki. We emptied our...' lead-in remain supported by the English-dub transcript and scene context."
+    },
+    {
+      "startWordIndex": 589,
+      "endWordIndex": 589,
+      "status": "PASS2_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "vault"
+      ],
+      "alternateCandidateWords": [
+        "fault"
+      ],
+      "reason": "Pass 2 preserves the unresolved noun. Immutable WhisperX and the supporting English-audio ASR both render 'fault', while scene semantics strongly suggest the cursed-tool vault and independent subtitle evidence paraphrases the line as 'We emptied it out' without the noun. Without direct model-consumable audio, do not guess between the phonetic alternatives."
+    },
+    {
+      "startWordIndex": 590,
+      "endWordIndex": 601,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "Every immutable word index 590-601 was explicitly re-reviewed. English-dub evidence corroborates 'in anticipation of your intentions. Why did you come here? You idiot.'"
+    },
+    {
+      "startWordIndex": 602,
+      "endWordIndex": 626,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Do",
+        "you",
+        "know",
+        "I",
+        "don't",
+        "know",
+        "why",
+        "they",
+        "named",
+        "my",
+        "older",
+        "brother",
+        "now",
+        "Naubito",
+        "be",
+        "told.",
+        "the",
+        "previous",
+        "head",
+        "of",
+        "the",
+        "clan",
+        "instead",
+        "of",
+        "me?"
+      ],
+      "verifiedWords": [
+        "Do",
+        "you",
+        "know",
+        "why",
+        "they",
+        "named",
+        "my",
+        "older",
+        "brother",
+        "Naobito",
+        "the",
+        "previous",
+        "head",
+        "of",
+        "the",
+        "clan",
+        "instead",
+        "of",
+        "me?"
+      ],
+      "confidence": 0.99,
+      "reason": "Pass 2 independently reconfirms the complete English-dub question asking why Ogi's older brother Naobito was named the previous clan head instead of him. WhisperX contains overlapping zero/near-zero-confidence insertions and a Naobito misspelling. Preserve the immutable 602-626 timing span while repairing only the lexical sequence."
     }
   ],
   "qualityChecks": {
     "contiguousCoverage": true,
     "expectedStartWordIndex": 0,
-    "expectedEndWordIndex": 460,
-    "reviewedIndexCount": 461,
+    "expectedEndWordIndex": 626,
+    "reviewedIndexCount": 627,
     "gapCount": 0,
     "overlapCount": 0,
     "explicitWordByWordReview": true,
     "guessedAmbiguityCount": 0,
-    "unresolvedPass2AmbiguityCount": 2,
-    "confirmedPass2CorrectionCount": 8
+    "unresolvedPass2AmbiguityCount": 4,
+    "confirmedPass2CorrectionCount": 14
   },
   "invariants": [
-    "Every baseline index 0-460 was explicitly considered during Pass 2; compact decision ranges are storage compression only.",
+    "Every baseline index 0-626 was explicitly considered during Pass 2; compact decision ranges are storage compression only.",
     "WhisperX word indexes/order/timestamps remain immutable timing authority.",
     "Pass-1 decisions were treated as hypotheses to re-check, not copied as automatic Pass-2 acceptance.",
     "Supporting subtitles/transcripts remain lexical/context evidence only and do not replace English-dub timing authority.",
-    "Index 0 remains unresolved; no timing-free leading 'Well,' is inserted.",
-    "Index 320 remains unresolved because English-audio/context evidence conflicts on whether the zero-confidence leading 'It' is spoken.",
+    "Indexes 0, 320, 490-491 and 589 remain unresolved rather than guessed.",
     "Final READY submission remains forbidden until Pass 2 covers all 1877 indexes and all unresolved ambiguities are reconciled.",
-    "Pass-2 chunk 3 independently reconfirmed Mai/Megumi repairs and found a new correction at index 439: 'dilly-dally?' -> 'dilly-dallying?'."
+    "Pass-2 chunk 4 independently reconfirmed the Satoru/clans/notices/trust/Naobito repairs across indexes 461-626."
   ],
   "checkpoint": {
     "completedAt": "2026-10-07",
-    "phase": "PASS_2_CHUNK_3",
-    "reviewedRange": "301-460",
-    "cumulativeReviewedRange": "0-460",
+    "phase": "PASS_2_CHUNK_4",
+    "reviewedRange": "461-626",
+    "cumulativeReviewedRange": "0-626",
     "reviewedTimeRangeSeconds": [
-      219.432,
-      311.315
+      311.355,
+      386.728
     ],
-    "nextWordIndex": 461,
-    "note": "Pass 2 chunk 3 completed after explicit user continuation. The phase review is durably checkpointed; the required ACTION_REQUIRED notification must be sent and reconciled before any later chunk.",
+    "nextWordIndex": 627,
+    "note": "Pass 2 chunk 4 completed after explicit user continuation. The phase review is durably checkpointed; the required ACTION_REQUIRED notification must be sent and reconciled before any later chunk.",
     "notification": {
-      "controlIssue": 1208,
-      "statusControlIssue": 1209,
-      "idempotencyKey": "source94-pass2-phase3-complete-20261007-v1",
-      "kind": "ACTION_REQUIRED",
-      "httpStatus": 202,
-      "eventId": 409,
-      "enqueueStatus": "PENDING",
-      "providerStatus": "DELIVERED",
-      "deliveryAttemptCount": 1,
-      "lastDeliveryError": null,
-      "createdAt": "2026-10-07T06:55:06.531263Z",
-      "deliveredAt": "2026-10-07T06:55:08.077730Z",
-      "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
+      "status": "NOT_SENT_YET",
+      "note": "Phase checkpoint written before notification dispatch per the caption-validation SOP."
     }
   }
 }
