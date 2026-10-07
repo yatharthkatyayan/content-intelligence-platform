@@ -3624,3 +3624,41 @@ Source94 Pass 2 phase 9 notification is terminally delivered:
 - next immutable Pass-2 word index remains **1454**.
 
 Resume only from index 1454 on the next continuation.
+
+
+### Source94 next-Short caption verification — Pass 2 phase 10 (2026-10-07)
+
+The active next-Short run remains in SOP Stage 11 for JJK S03E04 /
+sourceContentId 94.
+
+Pass 2 phase 10 is durably complete:
+- immutable indexes reviewed this phase: **1454-1616**;
+- cumulative Pass-2 coverage: **0-1616 / 1877 words (86.15%)**;
+- next immutable index: **1617**;
+- timing authority remains WHISPER_X / distil-large-v3;
+- cumulative unresolved Pass-2 ambiguity spans: **13**;
+- cumulative confirmed Pass-2 correction spans: **41**.
+
+Important decisions:
+- reconfirm `Zip... Zenning` -> `Zenin`;
+- reconfirm the collapsed count at index 1512 as
+  `Three, four, five, nine, ten, eleven. You!`;
+- reconfirm `Satu` -> `Satoru`;
+- reconfirm the Naoya boast and canonical `Projection Sorcery`;
+- keep the English-dub Projection Sorcery explanation instead of inserting
+  subtitle-only qualifiers/interleaved counting;
+- reconfirm `Force is wait time speed.` ->
+  `Force is weight times speed.`;
+- newly preserve a second English-dub `The one to stand among them is me!`
+  occurrence as timing-unsafe omitted dialogue in the **10.908s** WhisperX gap
+  from 1321.038s to 1331.946s before index 1599. Fresh Dailymotion English-audio
+  evidence lists the boast twice; no per-word timing was fabricated for the
+  second occurrence.
+
+Actual proxy frames from #1184/#1185 were re-consumed for the matching
+1237-1340s sequence. Fresh Dailymotion English-audio, ForeverDreaming and
+SubtitleCat evidence was checked. Direct model-consumable audio remains
+unavailable and was not claimed.
+
+Resume only from immutable word index **1617** after the next explicit user
+continuation.
