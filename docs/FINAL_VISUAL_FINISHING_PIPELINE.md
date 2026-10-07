@@ -766,3 +766,120 @@ Do not lock these before evidence:
 4. compare representative ranges first;
 5. run the full 86.959s Short only with the selected winner;
 6. after acceptance, integrate the finish stage into every generated Short.
+
+
+## Phase 2 deterministic source94 benchmark — COMPLETE — 2026-10-07
+
+The exact accepted source94 master was used as the immutable control:
+- SHA-256:
+  `28e30272f806ea3a36f42e6bb089170ce228de0896701ef9d20d956225a65b2d`;
+- 1080x1920;
+- 24000/1001;
+- BT.709 / TV range.
+
+Five 2-second representative windows were selected:
+- **hook:** 1.0-3.0s;
+- **proof:** 16.0-18.0s;
+- **action:** 43.0-45.0s;
+- **late:** 75.0-77.0s;
+- **end:** 83.0-85.0s.
+
+The deterministic 4K candidates were rendered at:
+- 2160x3840;
+- source frame rate preserved at 24000/1001;
+- BT.709 / TV range preserved;
+- yuv420p;
+- libx264;
+- benchmark encode: veryfast / CRF 15;
+- audio disabled intentionally for visual isolation.
+
+Validated candidates:
+1. plain Lanczos x2;
+2. Lanczos + CAS 0.18;
+3. Lanczos + CAS 0.28;
+4. Lanczos + light deband + CAS 0.18.
+
+### Measured result
+
+Across representative midpoint frames, normalized edge/acutance measurement
+showed the following mean change relative to plain Lanczos:
+
+- CAS 0.18: **+8.68%**;
+- CAS 0.28: **+9.36%**;
+- deband + CAS 0.18: **+8.42%**.
+
+This metric is not a perceptual quality score, but it agrees with direct frame
+inspection:
+- CAS 0.18 visibly improves hair, face and anime-line definition over plain
+  Lanczos;
+- CAS 0.28 adds only a small extra edge increase beyond CAS 0.18 and therefore
+  has a worse benefit/ringing-risk tradeoff;
+- global debanding does not improve line definition beyond CAS 0.18 and visibly
+  smooths texture in some material, so it should not be part of the default
+  profile.
+
+Temporal frame-delta measurements on the same two-second windows were nearly
+unchanged between Lanczos, CAS 0.18 and CAS 0.28. This is consistent with the
+filters being frame-local and did not expose added finishing-induced jitter in
+these samples.
+
+The remaining visible jitter target is therefore primarily an **editorial crop /
+reframe stability** problem, not a reason to increase frame rate or use a
+temporal interpolation filter.
+
+### Deterministic Phase 2 decision
+
+**Preferred deterministic baseline:**
+
+`Lanczos x2 -> CAS strength 0.18`
+
+Keep:
+- CAS 0.18 as the lead deterministic final-finishing candidate;
+- plain Lanczos as the control;
+- CAS 0.28 only as an upper-bound comparison, not the preferred default.
+
+Change:
+- remove global debanding from the default profile;
+- keep debanding available only when a specific flat-gradient scene proves it
+  needs correction.
+
+Do not interpret this result as proof that upscaling the completed 1080 MP4 is
+the final production architecture. Phase 2 intentionally tests an already
+finished master cheaply. Production remains targeted at direct final-resolution
+rendering from the original source/CreativePlan once the finish profile is
+accepted.
+
+### Repository implementation
+
+A bounded benchmark endpoint has been added on the active branch:
+
+`POST /api/v1/media/visual-finish-benchmark`
+
+Repository commits:
+- endpoint + safety bounds:
+  `539d597c81f9a67c2819e61a6b646cc3787cdf58`;
+- focused guard tests:
+  `43df8572adb38f5898f073ab0240302f54a9d026`.
+
+The endpoint:
+- restricts input to generated videos beneath VIDEO_DIR;
+- caps one range at 12s and combined source duration at 60s;
+- writes outputs outside the authoritative generated-video directory;
+- is phone-silent;
+- exposes the four deterministic comparison candidates.
+
+**Deployment state:** repository-only. Do not claim this endpoint is live until
+the local updater gate has built/tested/deployed it.
+
+### Next phase
+
+Phase 3 should:
+1. run the repository implementation through the normal local updater/test gate;
+2. use the deployed bounded endpoint on source94 so the real platform path
+   matches this prototype evidence;
+3. inspect 100% crops and motion for Lanczos versus CAS 0.18;
+4. add one anime-aware SR candidate only after checking local runtime feasibility;
+5. decide whether the neural/anime-aware candidate beats CAS 0.18 enough to
+   justify production complexity.
+
+Do **not** render the full 86.959-second Short in 4K yet.
