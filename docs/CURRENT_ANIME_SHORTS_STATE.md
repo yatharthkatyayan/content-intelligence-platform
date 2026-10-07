@@ -1407,3 +1407,33 @@ Preferred next experiment:
 
 Success is judged by perceived reference quality at 4K, not by nominal 8K
 dimensions.
+
+
+## Active Phase 5A — 29.339s visual-retention / GOT-style test — 2026-10-08
+
+The active visual-quality experiment is now locked to source94 final-plan
+**scenes 5–12**, totaling **29.339 seconds**.
+
+Reason:
+- it contains faces, emotional close material, source dialogue, creator
+  captions, smoke/impact, extreme-eye detail and multi-character action;
+- it maps approximately to 32–62s of the accepted final Short;
+- it is long enough to expose real composition/motion problems but small enough
+  to iterate cheaply.
+
+The primary goal is **visual retention**:
+> even when story interest is only moderate, the composition and finish should
+> remain visually rewarding enough to help keep the viewer watching.
+
+Required comparison:
+- A: current 1080 baseline from original source scenes;
+- B: clean 4K control with unchanged editorial framing;
+- C: `VISUAL_RETENTION_GOT_V1` with stronger subject occupancy, deliberate
+  portrait framing, stable reframes, premium local detail/contrast and native
+  final-resolution caption treatment.
+
+Do not use fake 60 fps or blind 8K enlargement. Do not alter story/timing/audio
+to make C look better.
+
+See `docs/FINAL_VISUAL_FINISHING_PIPELINE.md` for the exact scene table and
+rubric.
