@@ -3446,3 +3446,33 @@ notification is now confirmed delivered:
 - provider/outbox status: **DELIVERED** on attempt 1.
 
 Resume only from immutable word index **627** after explicit user continuation.
+
+
+### Source94 next-Short caption verification — Pass 2 phase 6 (2026-10-07)
+
+The active next-Short run remains in SOP Stage 11 for JJK S03E04 /
+sourceContentId 94.
+
+Pass 2 phase 6 is durably complete:
+- immutable indexes reviewed this phase: **802-964**;
+- cumulative Pass-2 coverage: **0-964 / 1877 words (51.41%)**;
+- next immutable index: **965**;
+- timing authority remains WHISPER_X / distil-large-v3;
+- cumulative unresolved Pass-2 ambiguity spans: **7**;
+- cumulative confirmed Pass-2 correction spans: **19**.
+
+Notable decisions:
+- preserve 870-879 as ambiguous rather than inventing missing connective wording;
+- reconfirm `soul` -> `sole` at 884;
+- preserve 894-897 as ambiguous because the missing dialogue is confirmed but
+  supporting sources disagree on whether `really` is spoken;
+- reconfirm the omitted Maki response in 943-945;
+- reconfirm `Jiu-Jutsu` -> `Jujutsu` at 963.
+
+Actual proxy frames from control issue #1158 were re-consumed for the matching
+483-647s scene range. Fresh Dailymotion English-audio plus ForeverDreaming /
+SubtitleCat context checks were used as supporting lexical evidence. Direct
+model-consumable audio remains unavailable and was not claimed.
+
+Resume only from immutable word index **965** after the next explicit user
+continuation.
