@@ -772,22 +772,24 @@ Live validation:
 The benchmark artifacts are visual-only test material and must never be treated
 as publication-ready or authoritative rendered Shorts.
 
-### Full-length visual finish master — Phase 4 repository implementation
+### Full-length visual finish master — DEPLOYED and runtime-validated
 
-Active-branch code now exposes:
+The platform exposes:
 
 - control action: `media.visual-finish-master`;
 - media-worker endpoint: `POST /api/v1/media/visual-finish-master`;
 - review artifact type: `FINISH_MASTER`.
 
 Purpose:
-- create exactly one isolated full-length 2160x3840 comparison master from an
-  already accepted generated Short;
+- create one isolated full-length 2160x3840 comparison master from an already
+  accepted generated Short;
 - leave the authoritative `MEDIA_ROOT/videos` file untouched;
 - preserve the accepted audio stream by FFmpeg stream copy rather than
   re-encoding it;
-- preserve native source cadence while applying the accepted deterministic
-  finishing profile.
+- preserve native source cadence while applying an accepted deterministic
+  finishing profile;
+- recover/reuse a valid expensive finish master after a post-encode control
+  failure instead of blindly rendering it again.
 
 Request contract:
 
@@ -803,25 +805,31 @@ Request contract:
 Safety/invariants:
 - input is confined to the authoritative generated-video directory;
 - output is confined to `MEDIA_ROOT/finish-masters`;
-- output must not already exist and may not reuse the input name;
-- the caller must supply the exact expected SHA-256 and the worker fails closed
-  on mismatch before FFmpeg runs;
+- output name may not reuse the input name;
+- caller must supply the exact expected input SHA-256 and the worker fails
+  closed on mismatch before any FFmpeg render/reuse decision;
 - accepted profiles are only `lanczos` and `cas018`; experimental
   `cas028` / global-deband profiles are rejected;
 - current Phase 4 profile uses 2160x3840 Lanczos + CAS 0.18, libx264,
   CRF 15, veryfast, yuv420p, BT.709 / TV range;
 - audio uses `-c:a copy`;
-- output is a non-authoritative comparison artifact and is not uploaded to R2
-  or publication storage by this action;
-- the internal media task is phone-silent; the explicit phase-complete
-  notification remains the user-facing event.
+- a missing output is rendered once;
+- an **existing** output is never blindly overwritten: it is accepted only
+  after the input SHA still matches and the existing output passes duration,
+  source-frame-rate, 2160x3840-resolution and audio-presence validation, then
+  the output is hashed and returned with `reusedExisting=true`;
+- post-encode probe/hash has bounded retry for transient bind-mount settling;
+- output remains a non-authoritative comparison artifact and this action does
+  not promote it to R2/publication storage;
+- the internal media task is phone-silent; explicit phase notifications remain
+  the user-facing checkpoint.
 
 Review:
 - `review.metadata`, `review.frames`, and `review.loudness` accept
   `artifactType=FINISH_MASTER`;
 - FINISH_MASTER IDs are flat file names under the isolated finish-master root.
 
-Repository commits:
+Repository implementation lineage:
 - media-worker full-master endpoint:
   `2faa3ae981b842515eff0c06230f2db6a73ccf67`;
 - finish-master review root:
@@ -830,16 +838,46 @@ Repository commits:
   `1cd21cd5c38d437f231a47355977bbc0d9ffd25e`;
 - endpoint tests:
   `9a12d3a9ddbc0ea795246079b97ed5f8aa74765e`;
-- local updater gate now runs the visual-finishing tests:
+- updater visual-finishing test gate:
   `be4266a0f5337438f669fc9173664b7f51e11f32`;
 - review path test:
   `771c6f11e84a6bdd22b5020a7821a35f3c061705`;
-- control/review action tests:
-  `823b1ec46552f2b1f977f1b9e25c0f44d69c6151`.
+- control/review tests:
+  `823b1ec46552f2b1f977f1b9e25c0f44d69c6151`;
+- existing-output recovery:
+  `5f25a10f7f2d1f989ad200cfc6952da1b5cf94ab`;
+- recovery tests:
+  `29a200640d31856c93b1a6c1809463f3201e24aa`;
+- safe post-finalization error detail:
+  `a09c66f8d08ad6b0c827af21e159d17df30bd61d`;
+- duplicate task elapsedSeconds fix:
+  `62e75f8ba8221c8f84b74bf162ff448739471413`;
+- completion metadata regression test:
+  `05cf6d476535a8dafd4f909b267934dd6f6e8954`.
 
-**Deployment state:** repository-complete, pending the normal local
-updater/test/deploy gate. Do not invoke this action until the deployed SHA
-contains the Phase 4 implementation.
+Runtime validation:
+- final deployed SHA:
+  `05cf6d476535a8dafd4f909b267934dd6f6e8954`;
+- local updater gate passed **96 Spring tests with 0 failures/errors** plus
+  control-agent, media-worker visual-finishing/review, and media-bridge tests;
+- source94 full 4K comparison master:
+  `content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b-4k-cas018-phase4.mp4`;
+- output SHA-256:
+  `acf2058100d1bfb95ea3541f349992b32aa24ed2b4e7782a9bcdac8e0f1f29ef`;
+- review fingerprint:
+  `0845817ef7630c2e31917bc9add01f6e912ae51c2485a6687ac2b6282c4257b7`;
+- metadata: 2160x3840, 24000/1001, 86.959s, audio present,
+  197,026,883 bytes;
+- loudness: -14.51 LUFS / -1.72 dBTP / 5.8 LU LRA / -25.12 LUFS
+  threshold;
+- final recovery issue #1599 returned HTTP 200 in 1.247s with
+  `reusedExisting=true`, proving the valid expensive master was not re-encoded;
+- final metadata #1602 and loudness #1601 both passed.
+
+This is a **comparison/validation capability**, not yet the normal final-delivery
+pipeline. Do not point rendered-access, R2 or publication identity at
+FINISH_MASTER until the versioned production-quality render path has been
+implemented and accepted.
 
 ### Creative narration baseline — 2026-10-07
 
