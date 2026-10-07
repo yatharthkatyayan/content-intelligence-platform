@@ -970,3 +970,55 @@ Important platform correction completed during this stage:
 Keep the existing `SOURCE_AUDIO-caption-unsafe` ranges as hard constraints. They may support story understanding and muted narration-over-source visuals, but must not become `PLAY_SOURCE` / original-audio scenes until supplemental trustworthy alignment exists.
 
 Next active SOP stage: **Stage 13 — inspect actual source evidence before writing the final script**. Episode Intelligence is navigation/reference only; the next phase must directly inspect source frames/shots and verify the opening receipt, proof/contradiction moments, reactions, escalation and payoff before script lock.
+
+
+## Source94 / Maki three-verdict rendered QA — 2026-10-07
+
+Active run:
+- `docs/short-production-runs/2026-10-07-next-short-001.md`;
+- media job **#29**;
+- artifact:
+  `content-94-moment-hook-candidate-0-maki-thr-r9b11e32f.mp4`;
+- exact duration: **94.782s**;
+- 1080x1920 at 24000/1001.
+
+Stage 24 directly reviewed the attached finished render and has **not** accepted
+it as final.
+
+Current passes:
+- immediate Ogi source receipt/hook is visually strong;
+- portrait framing keeps the important subjects/actions readable in the reviewed
+  full-timeline evidence;
+- white source captions and orange creator captions are generally safe/readable;
+- Naoya reversal/payoff and the final
+  “self-defense, retaliation, or revenge?” prompt land clearly;
+- no material long freeze or multi-second dead-air defect was found.
+
+Current material revision items:
+1. creator narration token `immediate-attacker` is visibly truncated to
+   `IMMEDIATE-ATT…` around 84s;
+   `media-worker/app/caption_renderer.py` currently sends any oversized
+   single token through `_truncate_to_width`, so a normal hyphenated compound
+   is incorrectly treated like pathological one-token ASR text;
+2. Stage-18 narration trimming removed the explicit **“Verdict one”** label,
+   while the render still says “Verdict two” and “Verdict three”;
+3. the approximately 12–23s council/authorship proof block is factually useful
+   but visually static immediately after the hook and should be tightened in
+   light of the channel's known early-retention weakness;
+4. final integrated loudness measures **-16.2 LUFS** with approximately
+   **-1.3 dBFS** peak, versus the accepted production baseline around
+   **-14 LUFS / -1.5 dBTP**.
+
+The actual 94.782s runtime is roughly 9.9s above the pre-render 84.86s estimate.
+No long freeze/silence explains that difference, so Stage 25 should recover time
+only through editorially justified tightening rather than arbitrary trimming.
+
+Direct subjective finished-mix listening remains unavailable in the active
+ChatGPT tool surface even with the MP4 attachment. Objective audio/container
+analysis is possible, but Kokoro naturalness, source/narration balance and
+perceptual A/V synchronization must not be claimed as heard/certified.
+
+Next action: **Stage 25** should make one deliberate revision that fixes the
+caption renderer at the cause, restores Verdict-one coherence, tightens the
+static post-hook proof, and reconciles final loudness before a single rerender
+and complete re-review.
