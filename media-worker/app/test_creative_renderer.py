@@ -317,6 +317,9 @@ class CreativeRendererTest(unittest.TestCase):
                 str(profile["x264Crf"]),
                 args[args.index("-crf") + 1],
             )
+            self.assertEqual("veryfast", str(profile["x264Preset"]))
+            self.assertEqual("2", str(profile["x264Threads"]))
+            self.assertEqual("2", args[args.index("-threads") + 1])
         else:
             self.assertEqual(
                 str(profile["nvencCq"]),
