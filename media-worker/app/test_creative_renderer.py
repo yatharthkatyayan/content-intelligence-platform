@@ -250,6 +250,80 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertEqual("The other faction", cues[0].text)
         self.assertEqual("uses money.", cues[1].text)
 
+    def test_render_profile_defaults_to_standard_1080(self):
+        request = CreativeRenderRequest(
+            sourceUrl="https://www.youtube.com/watch?v=episode",
+            scenes=[
+                CreativeScene(
+                    order=1,
+                    type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=1.0,
+                    sourceEndTimeSeconds=2.0,
+                )
+            ],
+            outputName="render-profile-default.mp4",
+        )
+
+        self.assertEqual("STANDARD_1080", request.renderProfile)
+
+
+    def test_premium_4k_filter_renders_native_canvas_and_cas_before_caption(self):
+        graph, video_map = main._video_filter_with_optional_ass(
+            "COVER_CROP",
+            Path("caption.ass"),
+            motion="PUSH_IN",
+            duration_seconds=2.0,
+            picture_grade="PREMIUM_SDR_RICH",
+            focus_x=0.5,
+            focus_y=0.46,
+            zoom_scale=1.045,
+            render_profile="PREMIUM_4K_CAS018",
+        )
+
+        self.assertEqual("[captioned]", video_map)
+        self.assertIn("max(2160/iw,3840/ih)", graph)
+        self.assertIn("crop=2160:3840", graph)
+        self.assertIn("cas=strength=0.18", graph)
+        self.assertIn("ass=filename=", graph)
+        self.assertLess(
+            graph.index("cas=strength=0.18"),
+            graph.index("ass=filename="),
+        )
+
+
+    def test_premium_4k_portrait_filter_uses_4k_background_and_foreground(self):
+        graph = _vertical_video_filter(
+            "PORTRAIT_CENTER",
+            picture_grade="PREMIUM_SDR_RICH",
+            render_profile="PREMIUM_4K_CAS018",
+        )
+
+        self.assertIn("scale=2160:3840", graph)
+        self.assertIn("crop=2160:3840", graph)
+        self.assertIn("scale=2160:2880", graph)
+        self.assertIn("boxblur=50:10", graph)
+
+
+    def test_premium_4k_encoder_profile_is_quality_first_and_footprint_aware(self):
+        args = _creative_video_encode_args("PREMIUM_4K_CAS018")
+        profile = main.CREATIVE_RENDER_PROFILES["PREMIUM_4K_CAS018"]
+
+        if main.CREATIVE_VIDEO_ENCODER == "libx264":
+            self.assertEqual(
+                str(profile["x264Preset"]),
+                args[args.index("-preset") + 1],
+            )
+            self.assertEqual(
+                str(profile["x264Crf"]),
+                args[args.index("-crf") + 1],
+            )
+        else:
+            self.assertEqual(
+                str(profile["nvencCq"]),
+                args[args.index("-cq") + 1],
+            )
+
+
     def test_picture_grade_defaults_to_none(self):
         request = CreativeRenderRequest(
             sourceUrl="https://www.youtube.com/watch?v=episode",
