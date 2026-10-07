@@ -171,6 +171,8 @@ MUTATING_ACTIONS = {
     "episode.intelligence.submit",
     "episode.creative",
     "moment.plan",
+    "moment.editorial-package.submit",
+    "moment.editorial-script.submit",
     "moment.queue",
     "moment.queue-all",
     "moment.final-plan.submit",
@@ -4030,6 +4032,62 @@ def command_to_call(
     if action == "episode.creative":
         return HttpCall("POST", f"{source_base}/creative")
 
+    if action == "moment.editorial-package.get":
+        return HttpCall(
+            "GET",
+            f"{source_base}/moment-hook-candidates",
+        )
+    if action == "moment.editorial-package.submit":
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            repo_path = args.get("repoFile")
+            if repo_path:
+                payload = repo_file_json(
+                    str(repo_path),
+                    args.get("ref"),
+                )
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "moment.editorial-package.submit requires "
+                "args.payload or args.repoFile"
+            )
+        return HttpCall(
+            "POST",
+            f"{source_base}/moment-hook-candidates",
+            payload,
+        )
+    if action == "moment.editorial-script.get":
+        candidate_key = quote(
+            required_text(args, "candidateKey"),
+            safe="",
+        )
+        return HttpCall(
+            "GET",
+            (
+                f"{source_base}"
+                "/moment-hook-scripts/"
+                f"{candidate_key}"
+            ),
+        )
+    if action == "moment.editorial-script.submit":
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            repo_path = args.get("repoFile")
+            if repo_path:
+                payload = repo_file_json(
+                    str(repo_path),
+                    args.get("ref"),
+                )
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "moment.editorial-script.submit requires "
+                "args.payload or args.repoFile"
+            )
+        return HttpCall(
+            "POST",
+            f"{source_base}/moment-hook-scripts",
+            payload,
+        )
     if action == "moment.plan":
         return HttpCall(
             "POST",
@@ -4086,6 +4144,19 @@ def command_to_call(
             (
                 f"{source_base}"
                 "/moment-hook-final-editorial-plans/"
+                f"{candidate_key}"
+            ),
+        )
+    if action == "moment.final-plan.preview":
+        candidate_key = quote(
+            required_text(args, "candidateKey"),
+            safe="",
+        )
+        return HttpCall(
+            "GET",
+            (
+                f"{source_base}"
+                "/moment-hook/final-editorial-plan-preview/"
                 f"{candidate_key}"
             ),
         )
