@@ -56,6 +56,30 @@ class ReviewArtifactTests(unittest.TestCase):
                         "../escape.mp4",
                     )
 
+    def test_finish_benchmark_resolution_allows_nested_relative_path(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir).resolve()
+            clip = root / "run-1" / "cas018" / "hook.mp4"
+            clip.parent.mkdir(parents=True)
+            clip.write_bytes(b"benchmark")
+
+            with patch.object(
+                review_artifacts,
+                "FINISH_BENCHMARK_ROOT",
+                root,
+            ):
+                resolved = review_artifacts.resolve_review_artifact(
+                    "FINISH_BENCHMARK",
+                    "run-1/cas018/hook.mp4",
+                )
+                self.assertEqual(clip, resolved)
+
+                with self.assertRaises(HTTPException):
+                    review_artifacts.resolve_review_artifact(
+                        "FINISH_BENCHMARK",
+                        "../escape.mp4",
+                    )
+
     def test_analysis_proxy_rejects_non_proxy_file_name(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
