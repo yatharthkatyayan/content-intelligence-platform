@@ -271,6 +271,28 @@ class CaptionRendererTest(unittest.TestCase):
             self.assertAlmostEqual(2.875, cues[0].end_seconds, places=6)
             self.assertEqual("I never said it", cues[0].text)
 
+    def test_wide_hyphenated_creator_token_wraps_without_ellipsis(self):
+        style = _CAPTION_STYLES["EMPHASIS"]
+        wrapped = _wrap_caption_lines(
+            "IMMEDIATE-ATTACKER",
+            style.font_size,
+            font_path=style.font_path,
+        )
+
+        lines = wrapped.split(r"\N")
+        self.assertEqual(["IMMEDIATE-", "ATTACKER"], lines)
+        self.assertNotIn("…", wrapped)
+        self.assertTrue(
+            all(
+                measure_text_width(
+                    line,
+                    style.font_size,
+                    style.font_path,
+                ) <= CAPTION_MAX_WIDTH
+                for line in lines
+            )
+        )
+
     def test_source_dialogue_long_single_token_is_visually_truncated_to_safe_width(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             output_path = Path(temp_dir) / "long-token.ass"
