@@ -766,3 +766,25 @@ Creative final mastering also explicitly uses FFmpeg loudnorm dynamic mode
 (`linear=false`) at the existing approximately -14 LUFS / -1.5 dBTP target.
 Treat rendered loudness as an empirical QA measurement rather than assuming the
 configured target was achieved.
+
+
+## Rendered-master loudness must be measured — 2026-10-07
+
+A configured loudnorm target is not proof that the final Short actually reaches
+that loudness. Source94 job #30 was mastered with the configured approximately
+-14 LUFS / -1.5 dBTP target and explicit dynamic `linear=false`, yet the exact
+finished artifact measured **-16.28 LUFS / -1.17 dBTP**.
+
+Use the deployed read-only control action `review.loudness` on the exact
+GENERATED_VIDEO artifact during final QA. It returns integrated LUFS, loudness
+range, true peak and threshold from local FFmpeg analysis without changing the
+file.
+
+Workflow rule:
+- do not mark mastering accepted from FFmpeg command configuration alone;
+- measure the finished artifact;
+- if measured loudness materially misses the accepted baseline, treat it as a
+  mastering defect;
+- prefer a measured/two-pass or otherwise deterministic peak-aware mastering
+  method over repeated blind single-pass parameter changes;
+- prove the mastering method before spending another full creative render.
