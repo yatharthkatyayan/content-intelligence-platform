@@ -81,6 +81,16 @@ class ReviewArtifactListResponse(BaseModel):
     artifacts: list[ReviewArtifactMetadata]
 
 
+class ReviewLoudnessResponse(BaseModel):
+    artifactType: ArtifactType
+    artifactId: str
+    artifactFingerprint: str
+    integratedLufs: float
+    loudnessRangeLu: float
+    truePeakDbtp: float
+    thresholdLufs: float
+
+
 class ReviewFramesRequest(ReviewArtifactRef):
     startTimeSeconds: float = Field(ge=0)
     endTimeSeconds: float = Field(gt=0)
@@ -547,6 +557,108 @@ def review_artifact_metadata(
             artifactId=request.artifactId,
             sizeBytes=response.sizeBytes,
             durationSeconds=response.durationSeconds,
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            exception,
+        )
+        raise
+
+
+def _parse_loudnorm_analysis(stderr_text: str) -> dict[str, float]:
+    text = stderr_text or ""
+    end = text.rfind("}")
+    start = text.rfind("{", 0, end + 1)
+    if start < 0 or end <= start:
+        raise HTTPException(
+            status_code=500,
+            detail="FFmpeg loudnorm analysis did not return JSON",
+        )
+
+    try:
+        payload = json.loads(text[start : end + 1])
+        return {
+            "integratedLufs": float(payload["input_i"]),
+            "loudnessRangeLu": float(payload["input_lra"]),
+            "truePeakDbtp": float(payload["input_tp"]),
+            "thresholdLufs": float(payload["input_thresh"]),
+        }
+    except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exception:
+        raise HTTPException(
+            status_code=500,
+            detail="FFmpeg loudnorm analysis returned invalid metrics",
+        ) from exception
+
+
+@router.post(
+    "/api/v1/media/review/loudness",
+    response_model=ReviewLoudnessResponse,
+)
+def review_artifact_loudness(
+    request: ReviewArtifactRef,
+):
+    task_type = "REVIEW_ARTIFACT_LOUDNESS"
+    task_id, task_started_at = start_media_task(
+        task_type,
+        artifactType=request.artifactType,
+        artifactId=request.artifactId,
+    )
+
+    try:
+        path = resolve_review_artifact(
+            request.artifactType,
+            request.artifactId,
+        )
+        metadata = _metadata_for(
+            request.artifactType,
+            request.artifactId,
+            path,
+        )
+        if not metadata.audioPresent:
+            raise HTTPException(
+                status_code=422,
+                detail="Review artifact contains no audio stream",
+            )
+
+        result = run_command(
+            [
+                "ffmpeg",
+                "-hide_banner",
+                "-nostats",
+                "-i",
+                str(path),
+                "-map",
+                "0:a:0",
+                "-vn",
+                "-af",
+                "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                "-f",
+                "null",
+                "-",
+            ],
+            "MEASURE REVIEW ARTIFACT LOUDNESS",
+        )
+        metrics = _parse_loudnorm_analysis(result.stderr)
+
+        response = ReviewLoudnessResponse(
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            artifactFingerprint=metadata.artifactFingerprint,
+            **metrics,
+        )
+        complete_media_task(
+            task_id,
+            task_type,
+            task_started_at,
+            artifactType=request.artifactType,
+            artifactId=request.artifactId,
+            artifactFingerprint=metadata.artifactFingerprint,
+            integratedLufs=response.integratedLufs,
+            truePeakDbtp=response.truePeakDbtp,
         )
         return response
     except Exception as exception:
