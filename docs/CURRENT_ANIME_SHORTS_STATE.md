@@ -1,6 +1,6 @@
 # Current Anime Shorts State
 
-Updated: 2026-10-05
+Updated: 2026-10-08
 
 This document is the current source of truth for anime Short creative direction.
 When older notes conflict with this document, follow this document.
@@ -1437,3 +1437,58 @@ to make C look better.
 
 See `docs/FINAL_VISUAL_FINISHING_PIPELINE.md` for the exact scene table and
 rubric.
+
+
+## YouTube performance refresh — 2026-10-08
+
+A fresh read-only `youtube.analytics.sync(backfill=false)` completed through
+control issue #1634 for **Anime Moment Lab**. The sync discovered all 3
+published Shorts, upserted 17 daily rows, inserted fresh deep-Analytics and
+near-real-time snapshots for all 3 videos, stored 300 retention points and 22
+traffic-source rows, and completed with no per-video failures. The Reporting API
+reach job is `UP_TO_DATE`.
+
+Fresh 30-day deep-Analytics comparison from control issue #1635:
+
+- **Toji Spent 47 Hours Nerfing Gojo Before the 1v1** — 581 engaged views /
+  888 Analytics views, 369 watch minutes, 36.89s AVD, 36.62% average viewed,
+  30 Analytics likes, 0 comments, 0 shares, 0 subscribers gained, 405 thumbnail
+  impressions at 3.70% CTR.
+- **Gojo's Mission Had a Second Threat** — 765 engaged views / 1,385 Analytics
+  views, 375 watch minutes, 28.04s AVD, 34.82% average viewed, 53 Analytics
+  likes, 1 comment, 0 shares, 1 subscriber gained, 333 thumbnail impressions at
+  3.30% CTR.
+- **Why This Hallway Never Ends in Jujutsu Kaisen** — 891 engaged views / 1,344
+  Analytics views, 500 watch minutes, 32.94s AVD, 37.68% average viewed, 53
+  Analytics likes, 2 comments, 2 shares, 4 subscribers gained, 172 thumbnail
+  impressions at 10.47% CTR.
+
+Aggregate across the 3 Shorts:
+- 2,237 engaged views / 3,617 Analytics views;
+- 1,244 estimated watch minutes;
+- weighted AVD about 32.03s;
+- weighted average viewed about 36.32%;
+- 136 Analytics likes, 3 comments, 2 shares;
+- 5 subscribers gained, 0 lost;
+- 910 thumbnail impressions at about 4.84% weighted CTR.
+
+Versus the preceding 2026-10-07 snapshot (3,581 views / 2,218 engaged views),
+the channel added only 36 Analytics views and 19 engaged views while comments,
+shares and subscriber gains remained flat. The important signal therefore has
+not changed: **Hallway remains the best conversion/engagement proof**, with the
+best average-viewed percentage, all current shares, most comments/subscribers,
+and a materially stronger reach CTR. Toji remains useful evidence that higher
+raw AVD alone does not create discussion or subscriber conversion.
+
+Current production implication:
+- keep the faster source receipt / payoff target in the opening;
+- retain a coherent explanatory/argument body rather than optimizing only for
+  spectacle or raw watch seconds;
+- prefer debatable evidence-backed theses that create a reason to comment;
+- treat Hallway's conversion profile as the stronger model to beat while using
+  Toji's watch-time behavior as a secondary pacing signal;
+- do not overfit the sample: there are still only three published Shorts.
+
+Control issue #1636 attempted `youtube.analytics.reach` without a required
+`videoId` and failed locally with `videoId is required`; this did not affect
+the successful sync or persisted per-video reach metrics above.
