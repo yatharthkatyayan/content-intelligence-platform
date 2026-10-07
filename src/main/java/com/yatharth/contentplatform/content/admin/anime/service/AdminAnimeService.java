@@ -163,6 +163,17 @@ public class AdminAnimeService {
     }
 
     @Transactional
+    public RenderedShortAccessResponse ensureGeneratedVideoAccess(
+            String outputFileName,
+            Integer durationSeconds
+    ) {
+        return renderedShortArtifactService.ensureGeneratedVideoAccess(
+                outputFileName,
+                durationSeconds
+        );
+    }
+
+    @Transactional
     public RenderedShortAccessResponse ensureRenderedShortAccess(
             Long mediaJobId
     ) {
