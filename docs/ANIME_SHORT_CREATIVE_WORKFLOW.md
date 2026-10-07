@@ -703,3 +703,26 @@ The preferred mix is:
 **interesting idea + strong hook + original commentary/roast + source receipts +
 character reactions + story progression + payoff + comment-worthy ending +
 production-quality visual/audio execution.**
+
+
+### Non-linear receipt ordering is allowed — 2026-10-07
+
+Editorial output order does not have to mirror episode timestamp order.
+
+A Short may cold-open on a later payoff/attack and then cut back to an earlier
+setup or proof receipt when that produces a stronger hook and clearer argument.
+This is an intentional **flashback/replay**, not a source-timeline error.
+
+Rules:
+- scene `order` remains the authoritative output order;
+- every selected source range still needs real source evidence and, for
+  SOURCE_AUDIO, complete verified utterance boundaries;
+- never create a rewind merely to add motion or repeat material without
+  editorial purpose;
+- the media worker already preserves intentional rewind/replay while trimming
+  accidental forward overlap;
+- Stage 16 should choose the strongest story order first, then ground each beat
+  to exact source media rather than forcing chronological episode order.
+
+This capability was aligned in the Java final-plan validator and deployed at
+`4670bd1123413b24e3b5f6116bc3bd4003e8bb58`.
