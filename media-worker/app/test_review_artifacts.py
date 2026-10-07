@@ -227,6 +227,94 @@ class ReviewArtifactTests(unittest.TestCase):
 
         self.assertEqual(422, context.exception.status_code)
 
+    def test_review_mastering_preview_uses_two_pass_remaster_and_returns_metrics(self):
+        metadata = review_artifacts.ReviewArtifactMetadata(
+            artifactType="GENERATED_VIDEO",
+            artifactId="final-short.mp4",
+            artifactFingerprint="abc123",
+            sizeBytes=1234,
+            durationSeconds=87.0,
+            width=1080,
+            height=1920,
+            frameRate="24000/1001",
+            audioPresent=True,
+        )
+        input_metrics = {
+            "input_i": -16.28,
+            "input_tp": -1.17,
+            "input_lra": 6.90,
+            "input_thresh": -26.91,
+            "target_offset": -0.02,
+        }
+        output_metrics = {
+            "input_i": -14.03,
+            "input_tp": -1.42,
+            "input_lra": 5.80,
+            "input_thresh": -24.60,
+            "target_offset": 0.01,
+        }
+
+        with (
+            patch.object(
+                review_artifacts,
+                "resolve_review_artifact",
+                return_value=Path("/tmp/final-short.mp4"),
+            ),
+            patch.object(
+                review_artifacts,
+                "_metadata_for",
+                return_value=metadata,
+            ),
+            patch.object(
+                review_artifacts,
+                "remaster_video_audio_two_pass",
+                return_value=(input_metrics, output_metrics),
+            ) as remaster_mock,
+            patch.object(
+                review_artifacts.tempfile,
+                "mkdtemp",
+                return_value="/tmp/review-mastering-test",
+            ),
+            patch.object(
+                review_artifacts,
+                "start_media_task",
+                return_value=("task-1", 1.0),
+            ),
+            patch.object(review_artifacts, "complete_media_task"),
+            patch.object(review_artifacts.shutil, "rmtree"),
+        ):
+            response = review_artifacts.review_artifact_mastering_preview(
+                review_artifacts.ReviewArtifactRef(
+                    artifactType="GENERATED_VIDEO",
+                    artifactId="final-short.mp4",
+                )
+            )
+
+        remaster_mock.assert_called_once()
+        self.assertEqual(-16.28, response.inputIntegratedLufs)
+        self.assertEqual(-1.17, response.inputTruePeakDbtp)
+        self.assertEqual(-14.03, response.outputIntegratedLufs)
+        self.assertEqual(-1.42, response.outputTruePeakDbtp)
+
+    def test_review_mastering_preview_rejects_analysis_proxy(self):
+        with (
+            patch.object(
+                review_artifacts,
+                "start_media_task",
+                return_value=("task-1", 1.0),
+            ),
+            patch.object(review_artifacts, "fail_media_task"),
+        ):
+            with self.assertRaises(HTTPException) as context:
+                review_artifacts.review_artifact_mastering_preview(
+                    review_artifacts.ReviewArtifactRef(
+                        artifactType="ANALYSIS_PROXY",
+                        artifactId="anime-analysis-test.mp4",
+                    )
+                )
+
+        self.assertEqual(400, context.exception.status_code)
+
     def test_review_frames_include_artifact_identity_and_exact_timestamps(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
