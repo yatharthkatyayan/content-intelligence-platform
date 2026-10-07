@@ -27,6 +27,11 @@ public interface MediaProcessingJobRepository
             MediaProcessingJobType jobType
     );
 
+    Optional<MediaProcessingJob> findFirstByOutputFilePathAndJobTypeOrderByCreatedAtDesc(
+            String outputFilePath,
+            MediaProcessingJobType jobType
+    );
+
     List<MediaProcessingJob> findBySourceContentIdAndJobTypeOrderByCandidateIndexAsc(
             Long sourceContentId,
             MediaProcessingJobType jobType
