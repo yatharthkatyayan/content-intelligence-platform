@@ -569,3 +569,30 @@ the `content-platform-control-agent` container terminates that local SCP
 process. Persisted idempotency state prevents blind replay; queued status/stop/
 update commands can then drain. Do not restart the media worker solely to
 recover the control agent.
+
+## Notification diagnostics and priority timeout
+
+The priority control lane includes:
+- `notification.send`;
+- `notification.status`;
+- `notification.event`;
+- notification test/status operations;
+- updater/listener status;
+- emergency GPU status/stop operations.
+
+Remote HTTP calls on this lane use
+`CONTENT_CONTROL_PRIORITY_REQUEST_TIMEOUT_SECONDS` (default 10 seconds).
+Long media requests continue to use `CONTENT_CONTROL_REQUEST_TIMEOUT_SECONDS`
+(default 1800 seconds).
+
+Examples:
+
+```json
+{"version":1,"action":"notification.status","args":{}}
+```
+
+```json
+{"version":1,"action":"notification.event","args":{"eventId":397}}
+```
+
+These diagnostics never return `TELEGRAM_BOT_TOKEN` or the raw chat ID.
