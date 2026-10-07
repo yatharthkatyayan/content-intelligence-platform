@@ -3,7 +3,7 @@
   "sourceContentId": 94,
   "sourceTitle": "Jujutsu Kaisen Season 3 - Episode 4 - Perfect Preparation",
   "pass": 2,
-  "status": "PASS_2_COMPLETE_RECONCILIATION_REQUIRED",
+  "status": "PASS_2_COMPLETE_RECONCILIATION_PHASE_1_COMPLETE_REVIEW_REQUIRED",
   "authoritativeTranscript": {
     "engine": "WHISPER_X",
     "modelName": "distil-large-v3",
@@ -4070,7 +4070,7 @@
   ],
   "checkpoint": {
     "completedAt": "2026-10-07",
-    "phase": "PASS_2_CHUNK_12_FINAL",
+    "phase": "PASS_2_RECONCILIATION_PHASE_1_COMPLETE",
     "reviewedRange": "1784-1876",
     "cumulativeReviewedRange": "0-1876",
     "reviewedTimeRangeSeconds": [
@@ -4078,7 +4078,7 @@
       1683.062
     ],
     "nextWordIndex": null,
-    "nextAction": "PASS_2_RECONCILIATION_AND_FINAL_SUBMISSION",
+    "nextAction": "TARGETED_RECONCILIATION_OF_6_REMAINING_AUDIO_OR_TIMING_BLOCKERS_THEN_FINAL_VERIFICATION_SUBMISSION",
     "note": "Pass 2 is complete across all 1877 immutable baseline indexes. Final phase suppresses ending-theme/credits ASR and the early misaligned preview duplicate, reconfirms the timing-safe preview/Itadori correction, and leaves two tail wording spans unresolved rather than guessing. Stage 11 cannot advance to READY until all unresolved ambiguity/timing-gap blockers are reconciled and the complete verification is submitted/read back.",
     "notification": {
       "controlIssue": 1237,
@@ -4094,6 +4094,209 @@
       "createdAt": "2026-10-07T08:49:36.999254Z",
       "deliveredAt": "2026-10-07T08:49:39.501110Z",
       "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
+    },
+    "reviewedThroughWordIndex": 1876,
+    "reviewedWordCount": 1877,
+    "reviewedPercent": 100,
+    "unresolvedAmbiguityCount": 6,
+    "resolvedDuringReconciliation": 9,
+    "doNotRepeat": "Both complete 1,877-word passes are finished. Do not restart or repeat word-by-word verification."
+  },
+  "reconciliation": {
+    "phase": 1,
+    "recordedDate": "2026-10-07",
+    "purpose": "Resolve the 15 Pass-2 ambiguity/timing-gap findings without repeating the completed 1,877-word review.",
+    "evidenceMethod": [
+      "Used the exact local English-dub S03E04 source file and bounded local-media.dub-transcript-window diagnostics through GROQ_WHISPER / whisper-large-v3.",
+      "Used existing immutable WhisperX timings as the only authoritative timing anchors.",
+      "Used previously collected Dailymotion English-audio transcript plus ForeverDreaming/SubtitleCat wording only as supporting lexical/context evidence.",
+      "No direct model-consumable audio was available in ChatGPT, so no claim of direct listening is made."
+    ],
+    "controlIssues": {
+      "broadWindows": [
+        1245,
+        1246,
+        1247,
+        1248,
+        1249,
+        1250,
+        1251,
+        1252
+      ],
+      "microWindows": [
+        1253,
+        1254,
+        1255,
+        1256,
+        1257
+      ]
+    },
+    "resolvedAmbiguityCount": 9,
+    "remainingAmbiguityCount": 6,
+    "resolved": [
+      {
+        "startWordIndex": 0,
+        "endWordIndex": 0,
+        "outcome": "VERIFIED_CORRECTED",
+        "verifiedWords": [
+          "Well,",
+          "look"
+        ],
+        "confidence": 0.98,
+        "reason": "Local English-dub Groq window #1245 independently begins 'Well, look who it is', matching the prior English-audio transcript. The immutable index 0 timing remains authoritative."
+      },
+      {
+        "startWordIndex": 320,
+        "endWordIndex": 320,
+        "outcome": "VERIFIED_UNCHANGED",
+        "verifiedWords": [
+          "It"
+        ],
+        "confidence": 0.95,
+        "reason": "Local English-dub Groq window #1245 independently resolves the line as 'It can't be me yet.' The zero-confidence WhisperX token is therefore retained rather than omitted."
+      },
+      {
+        "startWordIndex": 589,
+        "endWordIndex": 589,
+        "outcome": "VERIFIED_CORRECTED",
+        "verifiedWords": [
+          "vault"
+        ],
+        "confidence": 0.98,
+        "reason": "Local English-dub Groq window #1246 independently hears 'We emptied our vault in anticipation of your intentions', matching scene semantics and resolving WhisperX 'fault'."
+      },
+      {
+        "startWordIndex": 894,
+        "endWordIndex": 897,
+        "outcome": "VERIFIED_CORRECTED",
+        "verifiedWords": [
+          "I",
+          "always",
+          "figured",
+          "it",
+          "would",
+          "come",
+          "to",
+          "this",
+          "one",
+          "day.",
+          "This",
+          "really",
+          "sucks.",
+          "You"
+        ],
+        "confidence": 0.97,
+        "reason": "Local English-dub Groq window #1247 independently confirms the missing dub dialogue 'I always figured it would come to this one day. This really sucks.' before the anchored 'You'."
+      },
+      {
+        "startWordIndex": 1079,
+        "endWordIndex": 1082,
+        "outcome": "VERIFIED_UNCHANGED",
+        "verifiedWords": [
+          "Okay,",
+          "I",
+          "get",
+          "it!"
+        ],
+        "confidence": 0.93,
+        "reason": "Local English-dub Groq window #1248 independently returns 'Okay, I get it!', matching the immutable WhisperX wording. Supporting text sources disagree on optional leading wording, so the audio-window agreement with WhisperX is retained."
+      },
+      {
+        "startWordIndex": 1406,
+        "endWordIndex": 1410,
+        "outcome": "VERIFIED_UNCHANGED",
+        "verifiedWords": [
+          "easily",
+          "broke",
+          "through",
+          "my",
+          "guard."
+        ],
+        "confidence": 0.95,
+        "reason": "Local English-dub Groq window #1250 separates the prior sentence ('She's fast.') and then returns 'Easily broke through my guard.' It does not support adding subtitle-only leading/trailing words to this span."
+      },
+      {
+        "startWordIndex": 1599,
+        "endWordIndex": 1599,
+        "outcome": "VERIFIED_UNCHANGED",
+        "verifiedWords": [
+          "I"
+        ],
+        "confidence": 0.98,
+        "reason": "Local English-dub Groq window #1251 shows the first boast ending by about 1322.74s followed by silence until the anchored 'I' around 1331.8s. The previously suspected second boast is not present and is treated as supporting-transcript duplication rather than omitted dialogue."
+      },
+      {
+        "startWordIndex": 1860,
+        "endWordIndex": 1865,
+        "outcome": "VERIFIED_CORRECTED",
+        "verifiedWords": [
+          "I",
+          "love",
+          "it",
+          "when",
+          "you're",
+          "hot,",
+          "Kin-chan."
+        ],
+        "confidence": 0.95,
+        "reason": "Local English-dub Groq window #1252 independently detects an extra addressed name after 'hot' (misrecognized as 'King'), while two supporting transcript sources agree on the canonical address 'Kin-chan'."
+      },
+      {
+        "startWordIndex": 1866,
+        "endWordIndex": 1876,
+        "outcome": "VERIFIED_UNCHANGED",
+        "verifiedWords": [
+          "Are",
+          "you",
+          "saying",
+          "you",
+          "want",
+          "to",
+          "get",
+          "high",
+          "on",
+          "my",
+          "passion?"
+        ],
+        "confidence": 0.98,
+        "reason": "Local English-dub Groq window #1252 independently returns the full WhisperX lead-in 'Are you saying you want to get high on my passion?'; the shorter subtitle form is not used to delete aligned dub words."
+      }
+    ],
+    "remaining": [
+      {
+        "startWordIndex": 490,
+        "endWordIndex": 491,
+        "blocker": "Exact dub tail after 'power balance between clans shifting' remains unresolved. WhisperX has near-zero-confidence 'will fall', the broad Groq window omits it, the micro Groq window hears only an incomplete 'with...', Dailymotion ASR renders 'will fall-', and subtitle sources render 'we would fall behind'."
+      },
+      {
+        "startWordIndex": 663,
+        "endWordIndex": 665,
+        "blocker": "Overlapping sword-break dialogue remains unresolved. WhisperX and bounded Groq support 'Broke his blade', while subtitle/context sources also contain Maki's overlapping 'I know I broke ... his blade'. Exact overlapping dub wording cannot be certified from the current model-consumable evidence."
+      },
+      {
+        "startWordIndex": 870,
+        "endWordIndex": 879,
+        "blocker": "Both WhisperX and bounded Groq preserve the malformed dub-ASR clause around 'your power is ordinary ... every single one of us already has', while subtitle sources provide a coherent paraphrase. Exact spoken connective/wording is still uncertain."
+      },
+      {
+        "startWordIndex": 1161,
+        "endWordIndex": 1161,
+        "blocker": "Bounded Groq confirms omitted cut-off speech after 'Come' but renders 'Come, you fel-' while subtitle evidence renders 'Come at me, fail—'. Exact lexical form remains uncertain."
+      },
+      {
+        "boundaryBeforeWordIndex": 1339,
+        "blocker": "A real overlapping fight command is present around 892.2-893.2s, but evidence conflicts: micro Groq hears 'Shut up!', Dailymotion ASR renders a different fragment, and subtitle sources render 'Get her!' / 'Surround her!'. No safe exact wording can be forced."
+      },
+      {
+        "boundaryBeforeWordIndex": 1421,
+        "blocker": "The roughly 81.79-second WhisperX gap contains real Jinichi/Ranta/Toji dialogue. Local Groq confirms the block but mangles names/terms; supporting subtitles establish the scene meaning, while no immutable WhisperX word anchors exist inside the gap. Exact production wording/timing cannot be certified safely under the current verification contract."
+      }
+    ],
+    "readiness": {
+      "stage": "CAPTION_VALIDATION",
+      "ready": false,
+      "finalVerificationSubmitted": false,
+      "reason": "Six ambiguity/timing blockers remain and current ChatGPT transport still does not expose proxy audio as model-consumable audio. Do not fabricate certainty or submit READY."
     }
   }
 }
