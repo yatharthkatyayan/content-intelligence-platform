@@ -3454,7 +3454,19 @@
     "nextWordIndex": 1617,
     "note": "Pass 2 chunk 10 completed after explicit user continuation. Fresh English-audio evidence exposed an additional repeated-boast timing gap that is now preserved as unresolved. The review is durably checkpointed; send and reconcile the required ACTION_REQUIRED phase notification before later work.",
     "notification": {
-      "status": "NOT_SENT_YET"
+      "controlIssue": 1226,
+      "statusControlIssue": 1227,
+      "idempotencyKey": "source94-pass2-phase10-complete-20261007-v1",
+      "kind": "ACTION_REQUIRED",
+      "httpStatus": 202,
+      "eventId": 421,
+      "enqueueStatus": "PENDING",
+      "providerStatus": "DELIVERED",
+      "deliveryAttemptCount": 1,
+      "lastDeliveryError": null,
+      "createdAt": "2026-10-07T08:06:39.240551Z",
+      "deliveredAt": "2026-10-07T08:06:41.741310Z",
+      "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
     }
   }
 }
