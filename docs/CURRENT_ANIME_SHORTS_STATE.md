@@ -1151,3 +1151,43 @@ Live finalization:
 
 Do not rerender source94 again without new evidence. YouTube publication has not
 been attempted and remains a separate explicit human-approval/write-scope gate.
+
+
+## Source94 post-final viewer score — 2026-10-07
+
+A separate viewer-oriented assessment was completed against the actual final
+source94 MP4 after generation/finalization.
+
+Canonical score record:
+- `docs/GENERATED_SHORT_SCORES.md`.
+
+Current pre-publication Viewer Score:
+- **8.0 / 10** (weighted raw score 7.97).
+
+Main strengths:
+- immediate violent/action receipt has real scroll-stop power;
+- three-verdict structure creates a memorable argument spine;
+- source-vs-creator caption treatment is easy to distinguish;
+- middle action/escalation is visually strong;
+- final “self-defense, retaliation, or revenge?” choice is a genuine comment
+  trigger rather than a generic CTA.
+
+Main viewer-retention opportunities:
+- explicit thesis arrives later than ideal after the source-action cold open;
+- the approximately 12-24s council/Ogi proof stretch remains the largest early
+  retention risk because the information advances faster than the visuals;
+- creator captions sometimes refresh in fragments smaller than natural semantic
+  phrases;
+- repeated safe blurred-fill/portrait treatment can feel visually templated;
+- the final verdict lead-in becomes visually static again;
+- the 86.959s runtime is defensible, but the same complete argument may fit
+  roughly 70-78s if low-information proof/aftermath seconds are compressed.
+
+Do not interpret this viewer score as an audio-listening certification. Objective
+mastering passes, but this ChatGPT surface still cannot directly audition the
+finished MP4 mix by ear.
+
+Do not rerender source94 automatically from this score alone. The user has
+explicitly said they have additional desired improvements; treat those as the
+next source of revision requirements before deciding whether another render is
+worthwhile.
