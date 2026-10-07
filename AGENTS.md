@@ -1,28 +1,28 @@
 # Content Platform Agent Instructions
 
-For all Content Platform work, read these files before planning, changing or
-rendering content:
+## Lightweight startup policy
 
-1. `docs/PROJECT_CONTEXT.md`
-2. `docs/PLATFORM_CAPABILITIES.md`
-3. `docs/PROJECT_CONTINUITY.md`
-4. `docs/FUTURE_CHAT_HANDOFF.md`
-5. `docs/FUTURE_SCOPE.md`
-6. `docs/SHORT_IDEA_BACKLOG.md`
-7. `docs/CURRENT_ANIME_SHORTS_STATE.md`
-8. `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`
-9. `docs/ENGAGEMENT_BAIT_BASELINE.md`
-10. `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`
-11. `docs/NEXT_SHORT_CREATION_SOP.md`
+For every new Content Platform chat/session, read:
 
-Treat `docs/PROJECT_CONTEXT.md` as the new-chat handoff entry point,
-`docs/PLATFORM_CAPABILITIES.md` as the canonical operational/tool index, and
-`docs/CURRENT_ANIME_SHORTS_STATE.md` as the current anime creative source of
-truth when older notes conflict with them.
+1. `AGENTS.md`
+2. `docs/AGENT_BOOTSTRAP.md`
 
-Before asking the user to perform a manual operational step, check
-`docs/PLATFORM_CAPABILITIES.md` for an existing platform/control capability.
+Do **not** preload the old broad set of canonical/history documents on every
+chat. `docs/AGENT_BOOTSTRAP.md` defines which focused documents become
+required for the actual task and which lower-priority/history documents are
+optional references.
 
+This is a context-efficiency policy, not a deletion/deprecation policy. All
+existing durable project knowledge remains available in the repository, and an
+agent may read any optional document when it materially improves the work.
+
+Treat the connected GitHub repository/current active branch as source of truth.
+For continuation work, prefer the exact active run/source/pass ledger plus the
+focused document for the current stage over re-reading chronological history.
+
+Before asking the user to perform a manual operational step, read the relevant
+parts of `docs/PLATFORM_CAPABILITIES.md` and check whether the platform already
+exposes an operator/control action.
 
 ## Recurring next-Short command
 
