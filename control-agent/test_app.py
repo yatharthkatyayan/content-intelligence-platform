@@ -547,6 +547,24 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body["artifactType"],
         )
 
+    def test_review_frames_accepts_finish_master_artifact_type(self):
+        call = app.command_to_call(
+            "review.frames",
+            {
+                "artifactType": "FINISH_MASTER",
+                "artifactId": "source94-4k-cas018.mp4",
+                "startTimeSeconds": 0.0,
+                "endTimeSeconds": 5.0,
+                "maxSamples": 2,
+            },
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertEqual(
+            "FINISH_MASTER",
+            call.body["artifactType"],
+        )
+
     def test_review_audio_transcript_maps_to_analysis_proxy_audio_endpoint(self):
         call = app.command_to_call(
             "review.audio-transcript",
@@ -2585,6 +2603,38 @@ class ContentControlAgentTest(unittest.TestCase):
             "media.visual-finish-benchmark",
             app.MUTATING_ACTIONS,
         )
+
+    def test_visual_finish_master_maps_to_media_worker(self):
+        payload = {
+            "inputName": "source94.mp4",
+            "outputName": "source94-4k-cas018.mp4",
+            "profile": "cas018",
+            "expectedInputSha256": "a" * 64,
+        }
+
+        call = app.command_to_call(
+            "media.visual-finish-master",
+            {"payload": payload},
+        )
+
+        self.assertEqual("POST", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/media/visual-finish-master"
+            )
+        )
+        self.assertEqual(payload, call.body)
+        self.assertIn(
+            "media.visual-finish-master",
+            app.MUTATING_ACTIONS,
+        )
+
+    def test_visual_finish_master_requires_payload_object(self):
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "media.visual-finish-master",
+                {"payload": []},
+            )
 
     def test_visual_finish_benchmark_requires_payload_object(self):
         with self.assertRaises(ValueError):
