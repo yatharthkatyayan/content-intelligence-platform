@@ -1664,3 +1664,35 @@ composition/captions and final detail/encode finishing.
 
 Current deployed head:
 `e5a04bd1a9a4314bf0f86cc75cb9210465e2fb31`.
+
+
+## Phase 5C eased camera PASS — 2026-10-08
+
+The bounded source94 visual-retention stack now has a third accepted layer.
+
+Current best bounded stack:
+1. `VISUAL_RETENTION_GOT_V1` selective full-canvas composition;
+2. `PREMIUM_SDR_RICH` picture grade;
+3. selective smoothstep PUSH_IN camera motion.
+
+New test artifact:
+`source94-phase5c-D-g3-eased-camera-1080.mp4`
+
+Metadata:
+- 33.709s;
+- 1080x1920;
+- 24000/1001;
+- 22,348,525 bytes;
+- fingerprint:
+  `af0c2aac4880f2c6afbf86716b7c842362a43f46af0bf3ccf60d9c166bbc2388`.
+
+Matched G3/D inspection showed useful additional subject presence on the Mai
+portrait, central dialogue speaker and extreme-eye detail. Smoke/impact uses a
+smaller motion amplitude and remains readable. Maki-surrounded and
+two-character debris/action shots remain static/wide-safe.
+
+Phase status: **PASS**.
+
+Full source94 remains untouched. Next bounded work is native 4K
+composition/captions + CAS/detail finishing + guarded whole-file comparison
+access.
