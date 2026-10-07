@@ -1421,3 +1421,123 @@ Judge the candidates against the GOT/JJK references on:
 
 The success criterion is **GOT-like perceived polish at 4K delivery**, not the
 largest output dimensions.
+
+
+## Phase 5A — bounded visual-retention / GOT-style scene test — ACTIVE — 2026-10-08
+
+The next quality milestone is intentionally **not** another whole-Short or
+whole-episode render.
+
+User goal:
+> even when the underlying story beat is only moderately interesting, the anime
+> shot should remain visually capturing enough that composition/finish itself
+> helps retain the viewer.
+
+This makes **visual retention** a first-class target alongside story retention.
+
+### Locked source94 test slice
+
+Use the existing authoritative source94 / `maki-three-verdicts` final-plan
+**scenes 5–12 inclusive**.
+
+These scenes total **29.339 seconds**, giving an approximately 30-second test
+without cutting any source-audio utterance or narration beat in half.
+
+| Plan scene | Type | Original source window | Planned duration | Test purpose |
+| ---: | --- | --- | ---: | --- |
+| 5 | SOURCE_AUDIO | 719.660–722.642 | 2.982s | Mai final request / emotional close material |
+| 6 | NARRATION_OVER_SOURCE | 723.182–728.182 | 5.000s | Maki/Mai aftermath / portrait subject emphasis |
+| 7 | SOURCE_AUDIO | 845.443–846.824 | 1.381s | capture-order dialogue / speaker framing |
+| 8 | SOURCE_AUDIO | 853.409–856.203 | 2.794s | Naoya threat / face emphasis |
+| 9 | NARRATION_OVER_SOURCE | 894.353–899.353 | 5.000s | armed Kukuru surround / multi-subject composition |
+| 10 | NARRATION_OVER_SOURCE | 1059.600–1066.600 | 7.000s | Hei attack / high-motion framing stress test |
+| 11 | NARRATION_OVER_SOURCE | 1266.016–1270.016 | 4.000s | Naoya setup / premium portrait treatment |
+| 12 | SOURCE_AUDIO | 1279.703–1280.885 | 1.182s | “Ain’t no Toji!” close/punch-in payoff |
+
+The corresponding accepted final-Short window is approximately **32–62
+seconds**, confirmed by direct final-video frame inspection:
+- ~32s: Maki portrait / creator caption;
+- ~38s: source-dialogue speaker portrait;
+- ~50s: impact/smoke action;
+- ~56s: extreme-eye detail;
+- ~62s: active Maki/Naoya fight composition.
+
+This is a stronger test than an arbitrary contiguous episode range because it
+contains:
+- face close-ups;
+- emotional material;
+- original source dialogue;
+- creator narration/captions;
+- dark/warm interiors;
+- smoke/impact detail;
+- extreme close detail;
+- multi-character action;
+- large framing changes.
+
+### Three required comparison variants
+
+**A — CURRENT_BASELINE_1080**
+- same eight locked scenes;
+- original source assets;
+- current renderer/framing/caption behavior;
+- 1080x1920;
+- native 24000/1001;
+- existing narration/source-audio design.
+
+**B — CLEAN_4K_CONTROL**
+- identical story/timing/framing to A;
+- 2160x3840 target;
+- native final-resolution composition/captions where implemented;
+- Lanczos/CAS 0.18 remains the deterministic finishing control;
+- no GOT-style editorial reframing.
+
+**C — VISUAL_RETENTION_GOT_V1**
+- identical story, dialogue, narration and semantic scene order;
+- direct-from-source 2160x3840 render;
+- deliberately stronger portrait composition;
+- subject occupancy increased when one person is clearly dominant;
+- reaction/action shots reframed around the semantic focal subject;
+- multi-character action preserved with shot splitting or controlled
+  pan/reframe rather than blind crop;
+- stable/eased crop motion with no detector-driven jitter;
+- premium local contrast/detail separation without fake HDR or global
+  saturation boost;
+- native-resolution caption treatment;
+- no fake 60 fps.
+
+Optional neural restoration remains a **fourth** candidate only if Variant C
+still lacks source detail. It is not required to prove the visual-language
+concept.
+
+### Visual-retention acceptance rubric
+
+Score each version independently on 0–10 for:
+1. immediate visual pull;
+2. subject dominance / useful screen occupancy;
+3. eye guidance / visual hierarchy;
+4. perceived sharpness and premium finish;
+5. dark/gradient readability;
+6. motion/crop stability;
+7. caption integration;
+8. **watchability without relying on story interest**.
+
+The last metric is the primary Phase 5A decision criterion.
+
+A successful C variant should make the viewer feel that simply watching the
+frames/motion is rewarding, even if they are not yet emotionally invested in
+the argument.
+
+### Non-goals
+
+This test does not:
+- rewrite the Short;
+- change the thesis;
+- change the verified transcript;
+- change source timing;
+- require a full 86.959-second rerender;
+- require 8K delivery;
+- require a paid GPU.
+
+If the 30-second C variant materially beats A/B, then the corresponding
+composition/framing/finishing rules become candidates for normal production
+integration.
