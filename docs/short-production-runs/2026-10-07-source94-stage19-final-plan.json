@@ -1,0 +1,1262 @@
+{
+  "sourceFingerprint": "ac921b35bf2b24e897274678458b9a1a3b487857c668b0ebbe43f40043accc54",
+  "contextFingerprint": "73e42199f61229ba7e6c6a3a12ef5d91b9e1b14856ffc0d64815234a5b75e061",
+  "candidateKey": "maki-three-verdicts",
+  "targetShortSeconds": 85,
+  "storyStartSeconds": 328.681,
+  "storyEndSeconds": 1496.326,
+  "editorialSummary": "A non-linear receipt-first moral trial: cold-open on Ogi's direct attack, flash back to the murder conspiracy, distinguish active armed combat from later aftermath, use Naoya's 24-frame reversal as the kinetic payoff, then ask where self-defense becomes retaliation or revenge.",
+  "revisionReason": "Stages 13–18 directly inspected source evidence and locked a stronger non-linear edit than the chronological package/script baseline. The final plan intentionally opens on Ogi's kinetic attack before flashing back to the earlier murder-plan proof, preserves the capture-versus-kill distinction, corrects the Hei visual window, and keeps unsafe aftermath dialogue muted.",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 785.394,
+      "sourceEndTimeSeconds": 790.078,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Kinetic cold open: Ogi directly threatens and attacks Maki.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1144,
+          "originalText": "This",
+          "verifiedText": "This",
+          "startTimeSeconds": 785.394,
+          "endTimeSeconds": 785.574,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1145,
+          "originalText": "time",
+          "verifiedText": "time",
+          "startTimeSeconds": 785.614,
+          "endTimeSeconds": 785.834,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1146,
+          "originalText": "I'll",
+          "verifiedText": "I'll",
+          "startTimeSeconds": 785.894,
+          "endTimeSeconds": 786.034,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1147,
+          "originalText": "burn",
+          "verifiedText": "burn",
+          "startTimeSeconds": 786.094,
+          "endTimeSeconds": 786.355,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1148,
+          "originalText": "you",
+          "verifiedText": "you",
+          "startTimeSeconds": 786.395,
+          "endTimeSeconds": 786.595,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1149,
+          "originalText": "down,",
+          "verifiedText": "down,",
+          "startTimeSeconds": 786.655,
+          "endTimeSeconds": 787.075,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1150,
+          "originalText": "right",
+          "verifiedText": "right",
+          "startTimeSeconds": 787.236,
+          "endTimeSeconds": 787.436,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1151,
+          "originalText": "to",
+          "verifiedText": "to",
+          "startTimeSeconds": 787.456,
+          "endTimeSeconds": 787.576,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1152,
+          "originalText": "the",
+          "verifiedText": "the",
+          "startTimeSeconds": 787.616,
+          "endTimeSeconds": 787.716,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1153,
+          "originalText": "marrow",
+          "verifiedText": "marrow",
+          "startTimeSeconds": 787.776,
+          "endTimeSeconds": 788.116,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1154,
+          "originalText": "of",
+          "verifiedText": "of",
+          "startTimeSeconds": 788.156,
+          "endTimeSeconds": 788.236,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1155,
+          "originalText": "your",
+          "verifiedText": "your",
+          "startTimeSeconds": 788.256,
+          "endTimeSeconds": 788.437,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1156,
+          "originalText": "bones",
+          "verifiedText": "bones",
+          "startTimeSeconds": 788.537,
+          "endTimeSeconds": 788.897,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1157,
+          "originalText": "with",
+          "verifiedText": "with",
+          "startTimeSeconds": 788.937,
+          "endTimeSeconds": 789.097,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1158,
+          "originalText": "my",
+          "verifiedText": "my",
+          "startTimeSeconds": 789.137,
+          "endTimeSeconds": 789.277,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1159,
+          "originalText": "own",
+          "verifiedText": "own",
+          "startTimeSeconds": 789.398,
+          "endTimeSeconds": 789.518,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1160,
+          "originalText": "hands!",
+          "verifiedText": "hands!",
+          "startTimeSeconds": 789.618,
+          "endTimeSeconds": 790.078,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 790.832,
+      "sourceEndTimeSeconds": 796.832,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 6,
+      "narrationText": "People call this the Zenin massacre. But one verdict skips the key question: who attacked who?",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "State the three-verdict trial premise over continuing Ogi fight footage.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": []
+    },
+    {
+      "order": 2,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 328.681,
+      "sourceEndTimeSeconds": 335.144,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Intentional flashback: prove the planned killing.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 522,
+          "originalText": "Label",
+          "verifiedText": "Label",
+          "startTimeSeconds": 328.681,
+          "endTimeSeconds": 328.961,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 523,
+          "originalText": "them",
+          "verifiedText": "them",
+          "startTimeSeconds": 328.981,
+          "endTimeSeconds": 329.101,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 524,
+          "originalText": "as",
+          "verifiedText": "as",
+          "startTimeSeconds": 329.16,
+          "endTimeSeconds": 329.26,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 525,
+          "originalText": "traitors",
+          "verifiedText": "traitors",
+          "startTimeSeconds": 329.341,
+          "endTimeSeconds": 329.721,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 526,
+          "originalText": "plotting",
+          "verifiedText": "plotting",
+          "startTimeSeconds": 329.781,
+          "endTimeSeconds": 330.081,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 527,
+          "originalText": "to",
+          "verifiedText": "to",
+          "startTimeSeconds": 330.101,
+          "endTimeSeconds": 330.201,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 528,
+          "originalText": "release",
+          "verifiedText": "release",
+          "startTimeSeconds": 330.241,
+          "endTimeSeconds": 330.562,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 529,
+          "originalText": "Saturu",
+          "verifiedText": "Satoru",
+          "startTimeSeconds": 330.602,
+          "endTimeSeconds": 331.082,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Pass 2 independently reconfirms Satoru Gojo. Preserve immutable timing/index 529 and correct spelling only."
+        },
+        {
+          "wordIndex": 530,
+          "originalText": "Gojo,",
+          "verifiedText": "Gojo,",
+          "startTimeSeconds": 331.122,
+          "endTimeSeconds": 331.542,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 531,
+          "originalText": "and",
+          "verifiedText": "and",
+          "startTimeSeconds": 331.782,
+          "endTimeSeconds": 331.882,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 532,
+          "originalText": "then",
+          "verifiedText": "then",
+          "startTimeSeconds": 331.962,
+          "endTimeSeconds": 332.163,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 533,
+          "originalText": "Megumi,",
+          "verifiedText": "Megumi,",
+          "startTimeSeconds": 332.223,
+          "endTimeSeconds": 332.723,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 534,
+          "originalText": "Maki,",
+          "verifiedText": "Maki,",
+          "startTimeSeconds": 333.143,
+          "endTimeSeconds": 333.623,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 535,
+          "originalText": "and",
+          "verifiedText": "and",
+          "startTimeSeconds": 333.884,
+          "endTimeSeconds": 333.984,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 536,
+          "originalText": "Mai",
+          "verifiedText": "Mai",
+          "startTimeSeconds": 334.104,
+          "endTimeSeconds": 334.384,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 537,
+          "originalText": "can",
+          "verifiedText": "can",
+          "startTimeSeconds": 334.444,
+          "endTimeSeconds": 334.584,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 538,
+          "originalText": "be",
+          "verifiedText": "be",
+          "startTimeSeconds": 334.624,
+          "endTimeSeconds": 334.744,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 539,
+          "originalText": "killed.",
+          "verifiedText": "killed.",
+          "startTimeSeconds": 334.804,
+          "endTimeSeconds": 335.144,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 345.65,
+      "sourceEndTimeSeconds": 349.773,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Prove Ogi authored the plan.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 563,
+          "originalText": "And",
+          "verifiedText": "And",
+          "startTimeSeconds": 345.65,
+          "endTimeSeconds": 345.73,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 564,
+          "originalText": "is",
+          "verifiedText": "is",
+          "startTimeSeconds": 345.81,
+          "endTimeSeconds": 345.89,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 565,
+          "originalText": "old",
+          "verifiedText": "old",
+          "startTimeSeconds": 345.97,
+          "endTimeSeconds": 346.11,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 566,
+          "originalText": "man",
+          "verifiedText": "man",
+          "startTimeSeconds": 346.17,
+          "endTimeSeconds": 346.411,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 567,
+          "originalText": "Ogi",
+          "verifiedText": "Ogi",
+          "startTimeSeconds": 346.551,
+          "endTimeSeconds": 346.751,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 568,
+          "originalText": "okay",
+          "verifiedText": "okay",
+          "startTimeSeconds": 346.811,
+          "endTimeSeconds": 347.071,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 569,
+          "originalText": "with",
+          "verifiedText": "with",
+          "startTimeSeconds": 347.111,
+          "endTimeSeconds": 347.251,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 570,
+          "originalText": "all",
+          "verifiedText": "all",
+          "startTimeSeconds": 347.331,
+          "endTimeSeconds": 347.471,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 571,
+          "originalText": "of",
+          "verifiedText": "of",
+          "startTimeSeconds": 347.491,
+          "endTimeSeconds": 347.531,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 572,
+          "originalText": "this?",
+          "verifiedText": "this?",
+          "startTimeSeconds": 347.591,
+          "endTimeSeconds": 347.791,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 573,
+          "originalText": "Ogi",
+          "verifiedText": "Ogi",
+          "startTimeSeconds": 348.272,
+          "endTimeSeconds": 348.532,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 574,
+          "originalText": "came",
+          "verifiedText": "came",
+          "startTimeSeconds": 348.572,
+          "endTimeSeconds": 348.752,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 575,
+          "originalText": "up",
+          "verifiedText": "up",
+          "startTimeSeconds": 348.832,
+          "endTimeSeconds": 348.912,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 576,
+          "originalText": "with",
+          "verifiedText": "with",
+          "startTimeSeconds": 348.952,
+          "endTimeSeconds": 349.092,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 577,
+          "originalText": "this",
+          "verifiedText": "this",
+          "startTimeSeconds": 349.132,
+          "endTimeSeconds": 349.292,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 578,
+          "originalText": "plan.",
+          "verifiedText": "plan.",
+          "startTimeSeconds": 349.392,
+          "endTimeSeconds": 349.773,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 491.074,
+      "sourceEndTimeSeconds": 502.074,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 11,
+      "narrationText": "Ogi planned Maki, Mai and Megumi's deaths, trapped Maki with cursed spirits, then attacked her. If any kill here looks like immediate self-defense, it's this one.",
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Verdict one over punishment-room/wounded-Maki proof.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": []
+    },
+    {
+      "order": 5,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 719.66,
+      "sourceEndTimeSeconds": 722.642,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Let Mai's final request breathe.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1114,
+          "originalText": "Please...",
+          "verifiedText": "Please...",
+          "startTimeSeconds": 719.66,
+          "endTimeSeconds": 720.12,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1115,
+          "originalText": "destroy",
+          "verifiedText": "destroy",
+          "startTimeSeconds": 721.662,
+          "endTimeSeconds": 722.142,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1116,
+          "originalText": "everything.",
+          "verifiedText": "everything.",
+          "startTimeSeconds": 722.202,
+          "endTimeSeconds": 722.642,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 723.182,
+      "sourceEndTimeSeconds": 728.182,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 5,
+      "narrationText": "Mai's last request explains the crash-out. It doesn't excuse every choice after.",
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Separate Mai's request from blanket absolution.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": []
+    },
+    {
+      "order": 7,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 845.443,
+      "sourceEndTimeSeconds": 846.824,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Prove the Kukuru capture order.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1203,
+          "originalText": "Capture",
+          "verifiedText": "Capture",
+          "startTimeSeconds": 845.443,
+          "endTimeSeconds": 845.763,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1204,
+          "originalText": "her",
+          "verifiedText": "her",
+          "startTimeSeconds": 845.803,
+          "endTimeSeconds": 845.883,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1205,
+          "originalText": "before",
+          "verifiedText": "before",
+          "startTimeSeconds": 845.923,
+          "endTimeSeconds": 846.183,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1206,
+          "originalText": "I",
+          "verifiedText": "I",
+          "startTimeSeconds": 846.244,
+          "endTimeSeconds": 846.304,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1207,
+          "originalText": "get",
+          "verifiedText": "get",
+          "startTimeSeconds": 846.364,
+          "endTimeSeconds": 846.544,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1208,
+          "originalText": "there.",
+          "verifiedText": "there.",
+          "startTimeSeconds": 846.584,
+          "endTimeSeconds": 846.824,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 853.409,
+      "sourceEndTimeSeconds": 856.203,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Prove Naoya's separate intent to finish Maki.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1229,
+          "originalText": "Oh,",
+          "verifiedText": "Oh,",
+          "startTimeSeconds": 853.409,
+          "endTimeSeconds": 853.549,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1230,
+          "originalText": "don't",
+          "verifiedText": "don't",
+          "startTimeSeconds": 853.749,
+          "endTimeSeconds": 853.949,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1231,
+          "originalText": "kill",
+          "verifiedText": "kill",
+          "startTimeSeconds": 853.969,
+          "endTimeSeconds": 854.15,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1232,
+          "originalText": "her",
+          "verifiedText": "her",
+          "startTimeSeconds": 854.17,
+          "endTimeSeconds": 854.29,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1233,
+          "originalText": "yet.",
+          "verifiedText": "yet.",
+          "startTimeSeconds": 854.33,
+          "endTimeSeconds": 854.55,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1234,
+          "originalText": "I'll",
+          "verifiedText": "I'll",
+          "startTimeSeconds": 855.022,
+          "endTimeSeconds": 855.182,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1235,
+          "originalText": "finish",
+          "verifiedText": "finish",
+          "startTimeSeconds": 855.222,
+          "endTimeSeconds": 855.483,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1236,
+          "originalText": "her",
+          "verifiedText": "her",
+          "startTimeSeconds": 855.523,
+          "endTimeSeconds": 855.623,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1237,
+          "originalText": "myself.",
+          "verifiedText": "myself.",
+          "startTimeSeconds": 855.663,
+          "endTimeSeconds": 856.203,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 894.353,
+      "sourceEndTimeSeconds": 899.353,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 5,
+      "narrationText": "Verdict two gets messier. Kukuru must capture Maki, not execute her.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Show armed Kukuru surround while preserving capture-versus-execute nuance.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": []
+    },
+    {
+      "order": 10,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1059.6,
+      "sourceEndTimeSeconds": 1066.6,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 7,
+      "narrationText": "They surround her armed. The Hei attack. Naoya says he'll finish her himself. These are active fights.",
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Show the actual Hei/Chojuro attack escalation.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": []
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1266.016,
+      "sourceEndTimeSeconds": 1270.016,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 4,
+      "narrationText": "Then Naoya gatekeeps Toji like the spot belongs to him.",
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Set up Naoya's Toji gatekeeping without spoiling the payoff.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": []
+    },
+    {
+      "order": 12,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1279.703,
+      "sourceEndTimeSeconds": 1280.885,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Naoya dismisses Maki as no Toji.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1514,
+          "originalText": "Ain't",
+          "verifiedText": "Ain't",
+          "startTimeSeconds": 1279.703,
+          "endTimeSeconds": 1279.844,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1515,
+          "originalText": "no",
+          "verifiedText": "no",
+          "startTimeSeconds": 1279.964,
+          "endTimeSeconds": 1280.224,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1516,
+          "originalText": "Toji!",
+          "verifiedText": "Toji!",
+          "startTimeSeconds": 1280.304,
+          "endTimeSeconds": 1280.885,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1404.65,
+      "sourceEndTimeSeconds": 1406.877,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Maki identifies Projection Sorcery's 24-motion rule.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1715,
+          "originalText": "You",
+          "verifiedText": "You",
+          "startTimeSeconds": 1404.65,
+          "endTimeSeconds": 1404.75,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1716,
+          "originalText": "were",
+          "verifiedText": "were",
+          "startTimeSeconds": 1404.79,
+          "endTimeSeconds": 1404.911,
+          "confidence": 0.99,
+          "display": false,
+          "reason": "Pass 2 independently reconfirms the English-dub line 'You are creating 24 motions per second.' from the fresh Dailymotion transcript. WhisperX contains overlapping alternatives 'were are'; remove only the duplicate alternative and preserve immutable timing/index identity. Subtitle translations use past tense but are not stronger dub-wording evidence."
+        },
+        {
+          "wordIndex": 1717,
+          "originalText": "are",
+          "verifiedText": "are",
+          "startTimeSeconds": 1404.835,
+          "endTimeSeconds": 1404.935,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1718,
+          "originalText": "creating",
+          "verifiedText": "creating",
+          "startTimeSeconds": 1404.971,
+          "endTimeSeconds": 1405.351,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1719,
+          "originalText": "24",
+          "verifiedText": "24",
+          "startTimeSeconds": 1405.516,
+          "endTimeSeconds": 1405.676,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1720,
+          "originalText": "motions",
+          "verifiedText": "motions",
+          "startTimeSeconds": 1405.912,
+          "endTimeSeconds": 1406.253,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1721,
+          "originalText": "per",
+          "verifiedText": "per",
+          "startTimeSeconds": 1406.313,
+          "endTimeSeconds": 1406.453,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1722,
+          "originalText": "second.",
+          "verifiedText": "second.",
+          "startTimeSeconds": 1406.517,
+          "endTimeSeconds": 1406.877,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1441.058,
+      "sourceEndTimeSeconds": 1444.059,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_RIGHT",
+      "storyPurpose": "Deliver Maki's 'repeat that?' payoff after defeating Naoya.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1734,
+          "originalText": "Sorry.",
+          "verifiedText": "Sorry.",
+          "startTimeSeconds": 1441.058,
+          "endTimeSeconds": 1441.458,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1735,
+          "originalText": "Can",
+          "verifiedText": "Can",
+          "startTimeSeconds": 1442.919,
+          "endTimeSeconds": 1443.079,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1736,
+          "originalText": "you",
+          "verifiedText": "you",
+          "startTimeSeconds": 1443.119,
+          "endTimeSeconds": 1443.239,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1737,
+          "originalText": "repeat",
+          "verifiedText": "repeat",
+          "startTimeSeconds": 1443.299,
+          "endTimeSeconds": 1443.699,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1738,
+          "originalText": "that?",
+          "verifiedText": "that?",
+          "startTimeSeconds": 1443.779,
+          "endTimeSeconds": 1444.059,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1445.946,
+      "sourceEndTimeSeconds": 1456.946,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 11,
+      "narrationText": "Verdict three is where “all self-defense” starts leaking. Once Naoya is beaten, the story leaves battle for family aftermath. The immediate-attacker context has changed.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Transition from defeated Naoya into the visibly different family aftermath.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": []
+    },
+    {
+      "order": 16,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1468.46,
+      "sourceEndTimeSeconds": 1471.483,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Use the last caption-safe mother confrontation receipt.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1755,
+          "originalText": "If",
+          "verifiedText": "If",
+          "startTimeSeconds": 1468.46,
+          "endTimeSeconds": 1468.52,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1756,
+          "originalText": "that's",
+          "verifiedText": "that's",
+          "startTimeSeconds": 1468.56,
+          "endTimeSeconds": 1468.76,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1757,
+          "originalText": "the",
+          "verifiedText": "the",
+          "startTimeSeconds": 1468.78,
+          "endTimeSeconds": 1468.86,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1758,
+          "originalText": "way",
+          "verifiedText": "way",
+          "startTimeSeconds": 1468.9,
+          "endTimeSeconds": 1469.001,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1759,
+          "originalText": "you",
+          "verifiedText": "you",
+          "startTimeSeconds": 1469.021,
+          "endTimeSeconds": 1469.141,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1760,
+          "originalText": "feel,",
+          "verifiedText": "feel,",
+          "startTimeSeconds": 1469.181,
+          "endTimeSeconds": 1469.421,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1761,
+          "originalText": "why",
+          "verifiedText": "why",
+          "startTimeSeconds": 1470.522,
+          "endTimeSeconds": 1470.662,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1762,
+          "originalText": "tell",
+          "verifiedText": "tell",
+          "startTimeSeconds": 1470.702,
+          "endTimeSeconds": 1470.862,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1763,
+          "originalText": "me",
+          "verifiedText": "me",
+          "startTimeSeconds": 1470.882,
+          "endTimeSeconds": 1470.982,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1764,
+          "originalText": "to",
+          "verifiedText": "to",
+          "startTimeSeconds": 1471.002,
+          "endTimeSeconds": 1471.082,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1765,
+          "originalText": "come",
+          "verifiedText": "come",
+          "startTimeSeconds": 1471.102,
+          "endTimeSeconds": 1471.242,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1766,
+          "originalText": "back?",
+          "verifiedText": "back?",
+          "startTimeSeconds": 1471.283,
+          "endTimeSeconds": 1471.483,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1492.326,
+      "sourceEndTimeSeconds": 1496.326,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 4,
+      "narrationText": "So where's your line: self-defense, retaliation, or revenge?",
+      "captionStyle": "QUESTION",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Wounded-Naoya/family aftermath under the final moral-line question; source audio muted.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": []
+    }
+  ]
+}
