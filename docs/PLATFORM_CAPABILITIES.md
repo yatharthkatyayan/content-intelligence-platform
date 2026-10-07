@@ -1135,3 +1135,24 @@ Operational implication:
   shot-edit mode before rendering;
 - this is not a blocker for source94 Stage 17: direct proxy-frame review found
   all selected scenes readable with the current portrait-first shot edits.
+
+
+### Rendered-access master identity reconciliation — 2026-10-07
+
+`media.rendered-access-ensure` is also the authoritative reconciliation action
+when an artifact is already `AVAILABLE`.
+
+It now verifies that the stored remote artifact size and SHA-256 fingerprint
+still match the authoritative local completed MP4. If the local master was
+revised in place after the original R2 upload, ensure-access changes the
+artifact to `PENDING` so the existing guarded R2 sync overwrites the stale
+private object. No stale signed URL is returned during that reconciliation.
+
+A matching AVAILABLE artifact is left untouched. Artifact-ready notification
+deduplication is keyed by media job plus artifact fingerprint, allowing a
+genuinely revised master to produce a new ready/watch event without producing
+duplicate ready messages when identical bytes are merely rehydrated after
+normal R2 expiry.
+
+This preserves all existing local-first retention, private-bucket and R2
+storage/operation cost guards.
