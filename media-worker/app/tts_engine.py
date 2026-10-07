@@ -56,7 +56,7 @@ class KokoroTtsEngine:
 
     def __init__(self) -> None:
         self.lang_code = os.getenv("KOKORO_LANG_CODE", "a")
-        self.voice = os.getenv("KOKORO_VOICE", "af_heart")
+        self.voice = os.getenv("KOKORO_VOICE", "am_michael")
         self.speed = float(os.getenv("KOKORO_SPEED", "1.0"))
 
     @staticmethod
