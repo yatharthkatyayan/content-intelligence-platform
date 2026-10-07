@@ -1,19 +1,21 @@
 # Content Platform Future Scope
 
-Updated: 2026-10-05
+Updated: 2026-10-07
 
 This is the canonical backlog for future Content Platform capabilities and
 ideas that are intentionally not part of the immediate task.
 
 All future-scope items must be recorded here (or in a linked focused document)
-when they are identified. New chats/agents must read this file before planning
-substantial work so they know what is already intended and do not lose or
-silently reinvent future plans.
+when they are identified.
 
-This file is also a mandatory end-of-work checkpoint. Before substantive work
-is declared complete, future scope must be reconciled here whenever the session
-accepted, changed, activated, deferred, completed or rejected meaningful future
-work.
+This file is **task-routed, not a universal new-chat preload**. Read it when the
+current task creates, changes, activates, defers, completes, rejects or
+materially depends on future scope, or when checking whether proposed work was
+already intentionally planned/deferred.
+
+Before substantive work is declared complete, reconcile this file whenever the
+session actually changed meaningful future work. Unrelated caption, render,
+status and operational turns do not need to load the full future backlog.
 
 ## Status meanings
 
