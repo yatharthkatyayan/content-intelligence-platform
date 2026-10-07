@@ -1,0 +1,269 @@
+# Generated Short Viewer Scores
+
+Updated: 2026-10-07
+
+## Purpose
+
+This is the canonical pre-publication viewer-score ledger for finished generated
+Shorts.
+
+Use it after a rendered Short has reached final QA and the actual final MP4 has
+been reviewed. The purpose is to answer a different question from technical QA:
+
+> If this appeared in a viewer's Shorts feed, how strong is the actual viewing
+> experience and how likely is it to hold attention, communicate the idea and
+> earn a reaction?
+
+This score is **not** a substitute for real YouTube performance. After
+publication, retention, average percentage viewed, engaged views, comments,
+shares and subscriber conversion remain the stronger evidence.
+
+Do not inflate scores merely because a Short is technically correct or because
+the production pipeline worked.
+
+## Scoring model
+
+Score each dimension from 0-10.
+
+| Dimension | Weight | What it means |
+| --- | ---: | --- |
+| Scroll-stop / first seconds | 15% | Would the opening interrupt scrolling immediately? |
+| Premise clarity | 10% | Does the viewer understand what the Short is arguing quickly? |
+| Story / argument coherence | 15% | Does each beat logically build toward the payoff? |
+| Pacing / retention | 20% | Are there avoidable slow, repetitive or low-information stretches? |
+| Visual presentation / framing | 10% | Are subjects clear, compositions readable and visuals varied enough? |
+| Caption readability / information flow | 10% | Can text be absorbed naturally without fighting the image? |
+| Payoff / ending / comment trigger | 10% | Does the ending reward the watch and create a real response impulse? |
+| Originality / transformative value | 10% | Does the Short add a meaningful creator angle instead of feeling like a clip repost? |
+
+Weighted total is the primary **Viewer Score / 10**.
+
+Interpretation:
+- **9.0-10.0** — exceptional / highly competitive viewer experience;
+- **8.0-8.9** — strong and publishable, with limited meaningful weaknesses;
+- **7.0-7.9** — solid concept/output but visible retention or presentation risk;
+- **6.0-6.9** — watchable but needs material improvement before being treated as a strong benchmark;
+- **below 6.0** — major viewer-facing weaknesses.
+
+### Audio honesty rule
+
+When the active ChatGPT surface cannot directly audition the rendered audio,
+do not pretend to score voice naturalness, source/narration balance or
+perceptual synchronization by ear.
+
+In that case:
+- score the visual/editorial viewer experience from the actual rendered MP4;
+- record objective loudness/technical audio measurements separately;
+- mark subjective audio as not directly auditioned;
+- revise the score later if direct listening or real viewer data changes the
+  assessment.
+
+## Score summary
+
+| Date | Short | Source | Viewer score | Status |
+| --- | --- | --- | ---: | --- |
+| 2026-10-07 | Maki's massacre needs three verdicts, not one | JJK S03E04 / source94 | **8.0 / 10** | Final generated; not yet published |
+
+---
+
+## 2026-10-07 — Maki's massacre needs three verdicts, not one
+
+### Artifact identity
+
+- source: JJK S03E04 / sourceContentId **94**;
+- media job: **#30**;
+- artifact:
+  `content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4`;
+- duration: **86.959s**;
+- format: **1080x1920**, 24000/1001;
+- final size: **35,698,219 bytes**;
+- MP4 content SHA-256:
+  `28e30272f806ea3a36f42e6bb089170ce228de0896701ef9d20d956225a65b2d`;
+- objective final loudness: **-14.51 LUFS integrated**, **-1.72 dBTP**,
+  **5.8 LU LRA**.
+
+### Viewer score
+
+**8.0 / 10**
+
+This is a strong, genuinely publishable Short from a viewer/editorial
+perspective, but it is not yet an elite retention edit. The biggest remaining
+opportunity is to remove or visually re-engineer low-information stretches
+without weakening the three-verdict argument.
+
+### Dimension scores
+
+| Dimension | Score | Viewer-facing assessment |
+| --- | ---: | --- |
+| Scroll-stop / first seconds | **8.5** | Opens immediately on violent, high-contrast Ogi action rather than exposition. Strong visual interruption. |
+| Premise clarity | **7.5** | The moral-trial premise is strong, but the explicit creator thesis arrives only after several seconds of source action. The viewer sees something intense before fully knowing what the Short is asking. |
+| Story / argument coherence | **8.4** | The three-verdict structure gives the Short a real spine and makes a complicated morality discussion easy to organize. |
+| Pacing / retention | **6.8** | Main weakness. Several proof/explanation stretches hold visually similar material for too long, especially early and again near the final verdict. |
+| Visual presentation / framing | **8.0** | Subjects remain readable and portrait treatment generally works. The blurred-fill composition is safe and consistent, but sometimes feels templated and leaves large low-information areas. |
+| Caption readability / information flow | **8.2** | White source captions vs orange creator captions create a useful semantic distinction and text is generally safe/readable. Some creator lines are split into many short sequential fragments, which can make the viewer reconstruct the sentence instead of absorbing one natural phrase. |
+| Payoff / ending / comment trigger | **8.6** | The final “self-defense, retaliation, or revenge?” framing is a real choice, not a generic “what do you think?” CTA. It naturally invites disagreement. |
+| Originality / transformative value | **8.4** | The count-by-count moral trial clearly transforms the source into an argument rather than merely reposting a fight scene. |
+
+Weighted score: **7.97 / 10**, recorded as **8.0 / 10**.
+
+### What works from a viewer POV
+
+**The opening has genuine stopping power.**
+The Short starts with Ogi attacking rather than with an explanation card. Even
+before the thesis is fully stated, the motion, weapon, facial damage and blue
+energy create immediate visual stakes.
+
+**The central format is easy to remember.**
+“Three verdicts” is a much better viewer framework than one continuous lore
+explanation. Verdict One / Two / Three creates progress and gives the viewer a
+reason to keep checking how the argument changes.
+
+**The middle has good visual escalation.**
+The Short moves from attempted murder/proof into Mai/Maki consequence, armed
+Zenin combat and the Naoya sequence. The strongest action-heavy middle section
+feels much closer to native anime-Short pacing than the early proof block.
+
+**The source/creator visual language is clear.**
+White source dialogue and orange creator commentary make it immediately obvious
+whether the anime or the creator is speaking. Preserve this distinction.
+
+**The ending is conceptually strong.**
+The final question is specific enough to produce disagreement. A viewer can
+answer one of three categories and argue why. That is better engagement design
+than asking for generic comments.
+
+### Viewer-facing weaknesses / improvement opportunities
+
+#### 1. The thesis lands later than the visuals
+
+The opening action is strong enough to hold attention temporarily, but the
+viewer does not get the full creator premise instantly. The creator thesis begins
+after several seconds of source dialogue/action.
+
+A stronger version would preserve the violent cold open while making the
+argument legible within roughly the first 1-3 seconds, for example through a
+very short creator text/narration overlay or faster transition into the
+“one massacre, three verdicts” premise.
+
+Do not replace the action opening with exposition. Improve **clarity speed**, not
+by removing the receipt.
+
+#### 2. The approximately 12-24s proof section is still the biggest retention risk
+
+Dense viewer-frame review shows a long stretch built around the council/Ogi
+proof and then a largely repeated Ogi standing composition while creator
+captions advance.
+
+The information is useful, but the picture changes much less than the ideas do.
+For a scrolling viewer, this can feel like the Short temporarily stopped
+editing.
+
+Future improvement options:
+- compress the proof even further;
+- intercut the council/Ogi evidence with a second relevant visual receipt;
+- use meaningful reaction/weapon/trap imagery while narration continues;
+- use a deliberate crop/push/reframe only when it adds information rather than
+  cosmetic motion.
+
+This is currently the single highest-value edit improvement.
+
+#### 3. Some creator caption chunking is too fragmented
+
+The orange captions are readable, but several sentences are delivered as many
+small successive fragments. That makes the viewer repeatedly wait for the next
+piece of the sentence.
+
+Prefer semantic phrase chunks that can be understood at a glance. The target is
+not larger caption blocks; it is **complete thought units** with fewer
+unnecessary text refreshes.
+
+#### 4. The safe portrait template is visually consistent but sometimes too safe
+
+The 9:16 composition successfully protects faces/actions, which is more
+important than aggressive cropping. However, repeated blurred top/bottom fill
+plus a centered portrait foreground can become visually predictable.
+
+For future Shorts, keep the safe framing fallback but increase intentional
+shot-to-shot composition changes:
+- true full-frame portrait crop when the subject safely fills the source;
+- tighter reaction closeups;
+- two-subject framing where conflict matters;
+- brief full-source/FIT_BLUR when composition itself matters;
+- subject-aware reframe/pan only when it follows action.
+
+The goal is visual rhythm, not random movement.
+
+#### 5. The final verdict section becomes visually static again
+
+The last stretch contains strong argument/payoff material but spends multiple
+beats on Maki standing in similar hallway/room compositions before the final
+Naoya/ending images.
+
+The final question lands well, but the build into it could feel more urgent with
+one more high-information visual turn or a shorter lead-in.
+
+#### 6. Runtime is defensible but still long for the information density
+
+At **86.959s**, the Short earns more of its runtime than the earlier revision,
+but viewer pacing suggests the same thesis could probably survive around
+**70-78 seconds** if low-information proof/aftermath stretches were compressed.
+
+This is not a rule that every future Short must be shorter. The principle is:
+
+> Preserve the complete argument, but do not spend seconds merely because the
+> source scene has them.
+
+### What should not be “fixed” away
+
+Do **not** sacrifice these strengths while tightening:
+- immediate source action at the start;
+- the three-verdict structure;
+- the distinction between anime dialogue and creator commentary;
+- source receipts that prove the argument;
+- the Naoya reversal/payoff;
+- the specific final moral-choice question;
+- safe subject retention merely to force more aggressive portrait crops.
+
+### Audio assessment boundary
+
+The final technical master passes the current objective production baseline:
+- -14.51 LUFS integrated;
+- -1.72 dBTP;
+- 5.8 LU LRA.
+
+However, the current ChatGPT surface does not provide direct subjective
+listening of this final MP4. Therefore this score does **not** claim that Kokoro
+naturalness, perceptual source/narration balance, music/SFX feel or exact
+lip/audio synchronization have been auditioned by ear.
+
+If later direct listening or real viewer data reveals a material audio weakness,
+this score should be revised rather than defended.
+
+### Current improvement priority
+
+Highest-value viewer improvements, in order:
+
+1. **Reduce/re-engineer the early static proof block.**
+2. **Make the thesis explicit sooner without losing the action cold open.**
+3. **Use more natural semantic creator-caption chunks.**
+4. **Add intentional visual-composition variety where the edit currently feels templated.**
+5. **Tighten the late Verdict Three lead-in if the same argument can land with fewer seconds.**
+
+Estimated upside if those are solved without damaging coherence:
+**approximately 8.5-8.8 / 10 pre-publication viewer quality**.
+
+### Post-publication evidence
+
+Not yet available.
+
+When published, append:
+- viewed vs swiped away / Shorts reach signals when available;
+- average view duration;
+- average percentage viewed;
+- key retention drop points;
+- likes;
+- comments;
+- shares;
+- subscriber conversion;
+- whether the three-verdict CTA actually produced argument/discussion;
+- which pre-publication viewer-score assumptions were confirmed or disproved.
