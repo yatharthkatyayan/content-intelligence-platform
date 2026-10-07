@@ -57,29 +57,39 @@ public class AnimeEpisodeEditorialContextService {
                 relativePath(sourceContent.getUrl())
         );
 
+        // Production/editorial use requires a READY verification for the complete
+        // immutable timing-authoritative transcript. The media worker's current
+        // transcription provider/config can change after preprocessing (for example
+        // WHISPER_X -> GROQ_WHISPER), so editorial lookup must follow the persisted
+        // READY verification identity instead of today's media-worker config.
+        verificationService.getReady(sourceContentId);
+        Optional<AnimeDubTranscriptVerificationResponse> readyVerification =
+                verificationService.findReady(sourceContentId);
+
+        String authoritativeTranscriptConfigFingerprint = readyVerification
+                .map(AnimeDubTranscriptVerificationResponse::configFingerprint)
+                .filter(value -> value != null && !value.isBlank())
+                .orElse(inspection.transcriptionConfigFingerprint());
+
         AnimeDubTranscriptSnapshot transcript = transcriptPersistenceService
                 .findCovering(
                         sourceContentId,
                         inspection.sourceFingerprint(),
-                        inspection.transcriptionConfigFingerprint(),
+                        authoritativeTranscriptConfigFingerprint,
                         0.0,
                         inspection.durationSeconds()
                 )
                 .orElseThrow(() -> new IllegalStateException(
-                        "Full-episode WhisperX transcript is not ready for sourceContentId="
+                        "Full-episode verified WhisperX transcript is not ready for sourceContentId="
                                 + sourceContentId
+                                + ", configFingerprint="
+                                + authoritativeTranscriptConfigFingerprint
                 ));
-
-        // Production/editorial use requires a READY verification for the complete
-        // immutable WhisperX transcript. Subtitle/CC tracks are never authoritative
-        // replacements for dubbed wording, and legacy correction overlays alone are
-        // no longer sufficient to unlock production.
-        verificationService.getReady(sourceContentId);
 
         List<AnimeDubTranscriptWordCorrection> corrections = correctionService.findAll(
                 sourceContentId,
                 inspection.sourceFingerprint(),
-                inspection.transcriptionConfigFingerprint()
+                authoritativeTranscriptConfigFingerprint
         );
 
         Map<WordTimingKey, AnimeDubTranscriptWordCorrection> correctionsByTiming =
@@ -94,8 +104,6 @@ public class AnimeEpisodeEditorialContextService {
             );
         }
 
-        Optional<AnimeDubTranscriptVerificationResponse> readyVerification =
-                verificationService.findReady(sourceContentId);
         Map<Integer, VerificationWordOverlay> verificationByWordIndex =
                 readyVerification
                         .map(this::materializeVerificationOverlay)
@@ -140,7 +148,7 @@ public class AnimeEpisodeEditorialContextService {
         String contextFingerprint = buildContextFingerprint(
                 sourceContentId,
                 inspection.sourceFingerprint(),
-                inspection.transcriptionConfigFingerprint(),
+                authoritativeTranscriptConfigFingerprint,
                 inspection.durationSeconds(),
                 readyVerification
                         .map(AnimeDubTranscriptVerificationResponse::verifiedTranscriptFingerprint)
@@ -157,7 +165,7 @@ public class AnimeEpisodeEditorialContextService {
                 sourceContent.getDescription(),
                 sourceContent.getUrl(),
                 inspection.sourceFingerprint(),
-                inspection.transcriptionConfigFingerprint(),
+                authoritativeTranscriptConfigFingerprint,
                 inspection.durationSeconds(),
                 new AnimeEpisodeEditorialContextResponse.Transcript(
                         transcript.language(),
