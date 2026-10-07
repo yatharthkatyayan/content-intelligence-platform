@@ -1293,3 +1293,41 @@ Active-branch repository code now contains a bounded
 tests, but it is **not deployed yet**.
 
 See `docs/FINAL_VISUAL_FINISHING_PIPELINE.md` for the measured Phase 2 result.
+
+
+## Source94 finishing Phase 3 — deployed runtime validation complete — 2026-10-08
+
+The bounded 4K visual-finishing benchmark is now deployed and validated through
+the real platform control path.
+
+Runtime validation:
+- first benchmark deployment SHA:
+  `f209b269d17f48d2c2d5ded726c9869c34d12579`;
+- benchmark review bridge deployment SHA:
+  `7ad42d0ba9a6ee9832d1b4e69ed239410efab79e`;
+- both updater runs passed 96 Spring tests with zero failures/errors plus the
+  relevant component gates;
+- issue #1549 rendered 10 real 2160x3840 source94 comparison clips;
+- issues #1553-#1556 returned real deployed Lanczos/CAS frames for visual
+  inspection;
+- issue #1559 verified a CAS action clip at 2160x3840 / 24000/1001.
+
+Current-machine winner remains:
+**Lanczos x2 + CAS 0.18**.
+
+CAS 0.18 increased the five benchmark clips from 14,637,523 bytes total to
+21,941,677 bytes total at the same CRF/preset, a **49.90%** increase. Final
+encoding therefore requires deliberate tuning.
+
+Anime-aware neural SR is deferred on this laptop:
+- normal media-worker is CPU-only PyTorch;
+- no Anime4K/Vulkan production runtime is installed;
+- Docker has only ~4 GB and already has real OOM history under heavy overlap.
+
+No paid GPU was launched. Real-ESRGAN/Anime4K may be revisited on stronger
+hardware or under a separately approved GPU experiment.
+
+Next finishing phase: one full-length derived source94 2160x3840 CAS 0.18
+comparison master, preserving the accepted audio/timing and leaving job #30
+untouched. Production-wide 4K integration and editorial crop/jitter polish are
+still subsequent work.
