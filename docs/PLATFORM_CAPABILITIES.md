@@ -1156,3 +1156,32 @@ normal R2 expiry.
 
 This preserves all existing local-first retention, private-bucket and R2
 storage/operation cost guards.
+
+
+#### Live source94 reconciliation proof — 2026-10-07
+
+The AVAILABLE-identity reconciliation was validated end to end against source94
+media job #30:
+
+- local updater deployment request #1525 completed through the normal local
+  build/test/rollback gate;
+- deployed runtime SHA:
+  `ab72dfbb5ed4a767a1f76dca4e16cf74b0891b45`;
+- Spring gate: **96 tests, 0 failures, 0 errors, 0 skipped**, with the existing
+  control-agent, media-worker notification/review and media-bridge gates also
+  passing;
+- control issue #1531 called `media.rendered-access-ensure` against the stale
+  AVAILABLE pre-mastering object and received `PENDING` with no signed review
+  URL, proving stale access was suppressed before replacement;
+- after guarded R2 sync, control issue #1535 returned `AVAILABLE`,
+  **35,698,219 bytes**, content SHA-256
+  `28e30272f806ea3a36f42e6bb089170ce228de0896701ef9d20d956225a65b2d`;
+- the current final MP4 attachment independently hashes to the same SHA-256;
+- control issue #1536 reran ensure-access and left the matching artifact
+  AVAILABLE, proving unchanged bytes are not requeued;
+- the resulting ARTIFACT_READY event **#532**, titled `🎬 Short ready`, was
+  confirmed **DELIVERED** on attempt 1 with no delivery error by control issue
+  #1537.
+
+This validates the full stale-remote-to-current-master repair path without a new
+creative render and without relaxing any R2 cost/retention guard.
