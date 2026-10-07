@@ -2314,6 +2314,23 @@ class ContentControlAgentTest(unittest.TestCase):
         )
         self.assertEqual("large-v3", call.body["verificationModel"])
 
+    def test_source_segments_maps_to_read_only_source_endpoint(self):
+        call = app.command_to_call(
+            "source.segments",
+            {"sourceContentId": 94},
+        )
+
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/source-content/94/segments"
+            )
+        )
+        self.assertNotIn(
+            "source.segments",
+            app.MUTATING_ACTIONS,
+        )
+
     def test_external_editorial_persistence_actions_map_to_whitelisted_endpoints(self):
         package_payload = {
             "sourceFingerprint": "source-fingerprint",
