@@ -3,7 +3,7 @@
   "sourceContentId": 94,
   "sourceTitle": "Jujutsu Kaisen Season 3 - Episode 4 - Perfect Preparation",
   "pass": 2,
-  "status": "IN_PROGRESS",
+  "status": "PASS_2_COMPLETE_RECONCILIATION_REQUIRED",
   "authoritativeTranscript": {
     "engine": "WHISPER_X",
     "modelName": "distil-large-v3",
@@ -19,17 +19,16 @@
     "basis": "User explicitly authorized Pass 2 to start after Pass 1 reached 1877/1877 reviewed words.",
     "lastContinuation": {
       "resumedAt": "2026-10-07",
-      "previousChat": "Continue Short Generation #5",
-      "previousChatBlockedControlIssue": 1228,
+      "previousPhase": "PASS_2_CHUNK_11",
       "resumePass": 2,
-      "resumeWordIndex": 1617,
-      "nextPhase": "PASS_2_CHUNK_11",
-      "note": "New normal chat took over after original chat #5 timed out. Review will start at exact immutable index 1617; no overlap or already-reviewed words."
+      "resumeWordIndex": 1784,
+      "completedPhase": "PASS_2_CHUNK_12_FINAL",
+      "note": "User explicitly continued the next Short-generation phase. Review resumed exactly at immutable index 1784 and completed the second full pass without repeating earlier indexes or moving WhisperX timing."
     }
   },
-  "reviewedThroughWordIndex": 1783,
-  "reviewedWordCount": 1784,
-  "reviewedPercent": 95.05,
+  "reviewedThroughWordIndex": 1876,
+  "reviewedWordCount": 1877,
+  "reviewedPercent": 100,
   "reviewedWordIndexes": [
     0,
     1,
@@ -1814,7 +1813,100 @@
     1780,
     1781,
     1782,
-    1783
+    1783,
+    1784,
+    1785,
+    1786,
+    1787,
+    1788,
+    1789,
+    1790,
+    1791,
+    1792,
+    1793,
+    1794,
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800,
+    1801,
+    1802,
+    1803,
+    1804,
+    1805,
+    1806,
+    1807,
+    1808,
+    1809,
+    1810,
+    1811,
+    1812,
+    1813,
+    1814,
+    1815,
+    1816,
+    1817,
+    1818,
+    1819,
+    1820,
+    1821,
+    1822,
+    1823,
+    1824,
+    1825,
+    1826,
+    1827,
+    1828,
+    1829,
+    1830,
+    1831,
+    1832,
+    1833,
+    1834,
+    1835,
+    1836,
+    1837,
+    1838,
+    1839,
+    1840,
+    1841,
+    1842,
+    1843,
+    1844,
+    1845,
+    1846,
+    1847,
+    1848,
+    1849,
+    1850,
+    1851,
+    1852,
+    1853,
+    1854,
+    1855,
+    1856,
+    1857,
+    1858,
+    1859,
+    1860,
+    1861,
+    1862,
+    1863,
+    1864,
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872,
+    1873,
+    1874,
+    1875,
+    1876
   ],
   "evidence": {
     "directModelAudioAvailable": false,
@@ -2193,6 +2285,70 @@
         1519.603
       ],
       "note": "Fresh English-audio evidence reconfirms omitted spoken lines inside sparse immutable timing coverage in the ending confrontation. The lexical sequence is restored over the existing broad authoritative span, as already supported by the verification contract; no per-word timestamps are invented for omitted words and these restored words must not be treated as independently timing-safe caption anchors."
+    },
+    "verificationContextControlIssuePhase12": 1235,
+    "reusedProxyVisualReviewPhase12": {
+      "controlIssue": 1236,
+      "rangeSeconds": [
+        1575,
+        1685.077
+      ],
+      "sampleTimesSeconds": [
+        1592.612,
+        1615.593,
+        1656.467,
+        1665.101,
+        1669.063,
+        1671.753,
+        1673.401,
+        1678.218,
+        1680.721
+      ],
+      "note": "Fresh stored JPEG frames were consumed during Pass 2 phase 12. Frames through 1669.063s remain ending/credits imagery; preview imagery is visibly underway by 1671.753s. This independently confirms that early preview-like ASR at 1657.153-1671.018s is not timing-safe dialogue at its stored timestamps."
+    },
+    "externalContextPhase12": [
+      {
+        "source": "ForeverDreaming transcript — JJK S03E04 Perfect Preparation",
+        "role": "Fresh independent transcript/context evidence",
+        "note": "Freshly rechecked the closing epilogue and preview sequence. It supports the post-fight epilogue text, then the preview order: fight-club exchange, Itadori line, Kin-chan line and passion line. It is supporting wording/context only, not timing authority."
+      },
+      {
+        "source": "SubtitleCat English subtitle track — JJK S03E04 Perfect Preparation",
+        "role": "Fresh independent subtitle/context evidence",
+        "note": "Freshly rechecked the same closing and preview sequence. It independently supports Itadori spelling and the shorter final preview wording, but subtitle/CC wording is not used to override dub-aligned WhisperX when the exact spoken form remains unresolved."
+      },
+      {
+        "source": "Fresh immutable verification context — control issue #1235",
+        "role": "Authoritative persisted aligned-transcript context",
+        "note": "Reconfirmed source/config/raw transcript fingerprints, WHISPER_X distil-large-v3 timing authority, analysis proxy identity and total wordCount=1877 before the final Pass-2 block was decided."
+      }
+    ],
+    "timingGapPhase12Closing": {
+      "previousWordIndex": 1783,
+      "previousWordEndTimeSeconds": 1519.603,
+      "nextWordIndex": 1784,
+      "nextWordStartTimeSeconds": 1587.538,
+      "gapSeconds": 67.935,
+      "note": "Real English-dub epilogue speech exists inside this gap according to independent transcript/context evidence, but no immutable WhisperX word anchors exist there. Preserve the epilogue as story/context evidence only; do not fabricate per-word caption timing."
+    },
+    "previewAlignmentPhase12": {
+      "earlyMisalignedRange": {
+        "startWordIndex": 1814,
+        "endWordIndex": 1840,
+        "startTimeSeconds": 1657.153,
+        "endTimeSeconds": 1671.018
+      },
+      "timingSafePreviewRange": {
+        "startWordIndex": 1841,
+        "endWordIndex": 1876,
+        "startTimeSeconds": 1674.074,
+        "endTimeSeconds": 1683.062
+      },
+      "visualBoundaryEvidenceSeconds": [
+        1669.063,
+        1671.753
+      ],
+      "note": "Fresh proxy frames show credits at 1669.063s and preview visuals by 1671.753s. The 1814-1840 English-looking tokens duplicate/resemble the later preview while still sitting on credits and are suppressed as misaligned/hallucinated ASR rather than promoted to source-dialogue captions."
     }
   },
   "decisions": [
@@ -3784,22 +3940,117 @@
       ],
       "confidence": 0.99,
       "reason": "Pass 2 independently reconfirms the omitted English-dub ending sequence. Fresh Dailymotion English-audio evidence timestamps the mother's repeated 'No' reaction, wounded Naoya's 'Stupid bitch didn't end me. Pathetic! Are you kidding me? I can't focus my cursed energy! Damn gutter trash!' and 'I'm glad I gave birth to you.' ForeverDreaming/SubtitleCat independently corroborate the same scene/order, though their translation/dub-caption wording differs on a few adaptation words. Preserve the existing 1773-1783 authoritative timing span and restore lexical content without inventing per-word timestamps inside the gaps."
+    },
+    {
+      "startWordIndex": 1784,
+      "endWordIndex": 1813,
+      "status": "PASS2_SUPPRESSED_NON_SPEECH",
+      "reason": "Second-pass review independently confirms this baseline range is ending-theme/credits ASR garbage rather than timing-safe English source dialogue. Fresh proxy frames at 1592.612s, 1615.593s and 1656.467s show the ending/credits sequence, and the tokens are heavily garbled. Suppress the baseline words without inventing replacement timing. The separate 67.935s pre-range gap contains real epilogue speech but has no immutable word anchors."
+    },
+    {
+      "startWordIndex": 1814,
+      "endWordIndex": 1840,
+      "status": "PASS2_SUPPRESSED_NON_SPEECH",
+      "reason": "The English-looking fight-club/preview fragments are stored at 1657.153-1671.018s while fresh proxy frames through 1669.063s still show credits; actual preview imagery begins around 1671.3s and the same preview wording is re-anchored later from index 1841. Treat this early copy as misaligned/hallucinated ASR over the ending sequence, not valid dialogue at these timestamps."
+    },
+    {
+      "startWordIndex": 1841,
+      "endWordIndex": 1851,
+      "status": "PASS2_VERIFIED_UNCHANGED",
+      "reason": "The true preview is underway by this range. WhisperX 'You don't talk about the fight club. I can't get close.' is independently supported by fresh ForeverDreaming/SubtitleCat context and visually aligned with the preview section. No timing or wording change."
+    },
+    {
+      "startWordIndex": 1852,
+      "endWordIndex": 1859,
+      "status": "PASS2_VERIFIED_CORRECTED",
+      "originalWords": [
+        "It",
+        "Adori,",
+        "you",
+        "snoop",
+        "around",
+        "from",
+        "the",
+        "inside."
+      ],
+      "verifiedWords": [
+        "Itadori,",
+        "you",
+        "snoop",
+        "around",
+        "from",
+        "the",
+        "inside."
+      ],
+      "confidence": 0.99,
+      "reason": "Second pass independently reconfirms the canonical name and preview line 'Itadori, you snoop around from the inside.' Fresh ForeverDreaming, SubtitleCat and an independent indexed quote source agree on Itadori. Preserve the existing immutable timing span and correct only the lexical split name."
+    },
+    {
+      "startWordIndex": 1860,
+      "endWordIndex": 1865,
+      "status": "PASS2_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "I",
+        "love",
+        "it",
+        "when",
+        "you're",
+        "hot."
+      ],
+      "alternateCandidateWords": [
+        "I",
+        "love",
+        "it",
+        "when",
+        "you're",
+        "hot,",
+        "Kin-chan."
+      ],
+      "reason": "WhisperX aligns 'I love it when you're hot.' while fresh ForeverDreaming/SubtitleCat include the additional address 'Kin-chan'. Direct model-consumable proxy audio is still unavailable, and subtitle/CC wording cannot be used to invent an omitted timed address. Keep the exact dub wording unresolved."
+    },
+    {
+      "startWordIndex": 1866,
+      "endWordIndex": 1876,
+      "status": "PASS2_AMBIGUOUS",
+      "candidateVerifiedWords": [
+        "Are",
+        "you",
+        "saying",
+        "you",
+        "want",
+        "to",
+        "get",
+        "high",
+        "on",
+        "my",
+        "passion?"
+      ],
+      "alternateCandidateWords": [
+        "Want",
+        "to",
+        "get",
+        "high",
+        "on",
+        "my",
+        "passion?"
+      ],
+      "reason": "WhisperX contains the longer lead-in while fresh ForeverDreaming/SubtitleCat support the shorter preview line. Without direct model-consumable audio, neither supporting text source is sufficient to delete the aligned lead-in. Keep the exact dub wording unresolved rather than guessing."
     }
   ],
   "qualityChecks": {
     "contiguousCoverage": true,
     "expectedStartWordIndex": 0,
-    "expectedEndWordIndex": 1783,
-    "reviewedIndexCount": 1784,
+    "expectedEndWordIndex": 1876,
+    "reviewedIndexCount": 1877,
     "gapCount": 0,
     "overlapCount": 0,
     "explicitWordByWordReview": true,
     "guessedAmbiguityCount": 0,
-    "unresolvedPass2AmbiguityCount": 13,
-    "confirmedPass2CorrectionCount": 45
+    "unresolvedPass2AmbiguityCount": 15,
+    "confirmedPass2CorrectionCount": 46,
+    "suppressedPass2NonSpeechOrMisalignedSpanCount": 2
   },
   "invariants": [
-    "Every baseline index 0-1783 was explicitly considered during Pass 2; compact decision ranges are storage compression only.",
     "WhisperX word indexes/order/timestamps remain immutable timing authority.",
     "Pass-1 decisions were treated as hypotheses to re-check, not copied as automatic Pass-2 acceptance.",
     "Supporting subtitles/transcripts remain lexical/context evidence only and do not replace English-dub timing authority.",
@@ -3810,33 +4061,28 @@
     "Pass 2 newly records a second English-dub 'The one to stand among them is me!' occurrence in the 10.908-second 1598->1599 timing gap; no per-word timing is fabricated.",
     "Confirmed omitted lexical content is restored only over existing authoritative timing spans; no new per-word timestamps are fabricated.",
     "The 1773-1783 ending restoration is lexical over a sparse authoritative timing span; omitted words receive no fabricated per-word timestamps and are not independently timing-safe caption anchors.",
-    "Final READY submission remains forbidden until Pass 2 covers all 1877 indexes and all unresolved ambiguities/timing-gap blockers are reconciled."
+    "Every baseline index 0-1876 was explicitly considered during Pass 2; compact decision ranges are storage compression only.",
+    "Indexes 1784-1813 are suppressed ending-theme/credits ASR garbage; the real epilogue in the preceding 67.935-second gap remains untimed and must not receive fabricated word anchors.",
+    "Indexes 1814-1840 are suppressed as an early misaligned/hallucinated duplicate of preview-like content while the stored proxy is still in the ending/credits sequence.",
+    "The actual preview begins visually around 1671.3s; indexes 1841-1859 are timing-safe enough for the verified preview lines, including lexical correction It Adori -> Itadori.",
+    "Indexes 1860-1865 and 1866-1876 remain unresolved because WhisperX and supporting CC/transcripts disagree on the exact English-dub wording and direct model-consumable audio is unavailable.",
+    "Pass 2 now covers all 1877 baseline indexes. READY submission remains forbidden until the 15 unresolved ambiguity spans and timing-gap blockers are reconciled under the final verification contract."
   ],
   "checkpoint": {
     "completedAt": "2026-10-07",
-    "phase": "PASS_2_CHUNK_11",
-    "reviewedRange": "1617-1783",
-    "cumulativeReviewedRange": "0-1783",
+    "phase": "PASS_2_CHUNK_12_FINAL",
+    "reviewedRange": "1784-1876",
+    "cumulativeReviewedRange": "0-1876",
     "reviewedTimeRangeSeconds": [
-      1357.298,
-      1519.603
+      1587.538,
+      1683.062
     ],
-    "nextWordIndex": 1784,
-    "note": "Pass 2 chunk 11 completed after explicit user continuation. The fight mechanics, Naobito reference, 24-motions wording and omitted mother/Naoya ending sequence were independently rechecked with fresh English-audio plus independent transcript/context evidence and re-consumed proxy frames. No timing/index identity was changed. Checkpoint the run ledger and send/reconcile the required ACTION_REQUIRED phase notification before later work.",
+    "nextWordIndex": null,
+    "nextAction": "PASS_2_RECONCILIATION_AND_FINAL_SUBMISSION",
+    "note": "Pass 2 is complete across all 1877 immutable baseline indexes. Final phase suppresses ending-theme/credits ASR and the early misaligned preview duplicate, reconfirms the timing-safe preview/Itadori correction, and leaves two tail wording spans unresolved rather than guessing. Stage 11 cannot advance to READY until all unresolved ambiguity/timing-gap blockers are reconciled and the complete verification is submitted/read back.",
     "notification": {
-      "controlIssue": 1232,
-      "statusControlIssue": 1233,
-      "idempotencyKey": "source94-pass2-phase11-complete-20261007-v1",
-      "kind": "ACTION_REQUIRED",
-      "httpStatus": 202,
-      "eventId": 425,
-      "enqueueStatus": "PENDING",
-      "providerStatus": "DELIVERED",
-      "deliveryAttemptCount": 1,
-      "lastDeliveryError": null,
-      "createdAt": "2026-10-07T08:36:44.527456Z",
-      "deliveredAt": "2026-10-07T08:36:45.629688Z",
-      "note": "Spring initially accepted the outbox event as PENDING; notification.event subsequently confirmed terminal Telegram delivery."
+      "status": "NOT_SENT_YET",
+      "note": "The required detailed ACTION_REQUIRED phase notification will be sent after this durable checkpoint and reconciled into the ledger."
     }
   }
 }
