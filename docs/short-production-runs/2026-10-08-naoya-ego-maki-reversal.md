@@ -73,3 +73,10 @@ Chosen **trial AB (roast hook + compact emotional stakes + earned fight reversal
 - Queued revised render through persistent `moment.queue` with `forceReplan=true`, control **#1895** HTTP 200: media job **#36** QUEUED, output `content-94-moment-hook-candidate-1-naoya-eg-r90e980ca.mp4`. The original failed-QA MP4 #35 remains as a separate comparison, and old serious verdict master #30 untouched.
 
 **Next phase:** monitor #36 without duplicate queue; inspect actual frames at early 5–20s and final ~50–60s, objectively check loudness and source dialogue/caption coverage, complete AI QA ledger and only then consider unlisted upload. Never mark #35 publish-ready.
+
+## 2026-10-08 phased handoff — ACTION REQUIRED
+
+- Control #1896 returned revised creative-render media job **#36 PROCESSING** at 2026-10-08 10:13 UTC; **do not submit duplicate jobs**.
+- Human-friendly Telegram control issue **#1897** created ACTION_REQUIRED notification event **#585**; issue **#1898** verified **DELIVERED**, one attempt, 2026-10-08 10:14:52 UTC.
+- Phase boundary is safe while background job finishes. Next chat/request **"continue Naoya roast QA phase"** should check job #36 directly, then review the *actual revised MP4*, including missing caption spans, measured objective audio, G9 grade, first 20 seconds, final 50–65 seconds and the no-black fix. If material defects remain, revise the authoritative plan and re-render. Keep the original serious #30 and v1 failed #35 untouched.
+- Until actual QA PASS, **NO YouTube upload or public publication**, even though user authorized a future unlisted upload after the existing AI QA gate.
