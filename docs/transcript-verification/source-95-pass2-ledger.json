@@ -2009,8 +2009,12 @@
           1380.5,
           1396
         ],
-        "status": "PROCESSING_AS_OF_CHECKPOINT",
-        "model": "small.en"
+        "status": "HTTP200",
+        "model": "small.en",
+        "wordCount": 28,
+        "recoveredThroughSeconds": 1393.69,
+        "lowConfidenceWordCount": 0,
+        "notes": "Independently real source-window audio timings for 'Until then ... I'm not criticizing you.' Last short 'See you later' ~1395.7-1396.94 remains separate original source CC and older partial medium.en #2185 evidence; no endless retranscription."
       }
     ]
   },
@@ -3580,11 +3584,13 @@
         2180,
         2184,
         2185,
-        2219
+        2219,
+        2261,
+        2262,
+        2264
       ],
-      "pendingAdditionalOriginalDubIssue": 2261,
       "wordTimingStatus": "MASSIVE_EPILOGUE_SOURCE_AUDIO_CAPTION_UNSAFE",
-      "reason": "Critical genuine source-dub spoken EPILOGUE ~1353.81–1396.94s independently re-reviewed sentence by sentence against attached original English dub CC #2080: techniques not stripped for 19 days, farewell, Yuji recruiting Higuruma, Higuruma confessing killing judge/prosecutor, intent possibly to turn himself in, self-hatred and final apology/goodbye. Raw baseline instead repeats a stale rule phrase at1381–1385s and lacks ~40 seconds of real speech. Already run source-matched local CPU #2175 (1353.0–1365.3s) independently recovered 30 timed words; #2180/#2184/#2185/#2219 diagnosed parts but rejected some short words. Additional bounded original-dub diagnostic #2261 1364.5–1379.5s submitted, not assumed completed. Restore lexically from exact SOURCE English-dub CC; DO NOT move the original 12 raw word timestamps or treat full 1353–1397s as native-caption safe. Per-shot timed original source capture remains QA-gated."
+      "reason": "Critical genuine source-dub spoken EPILOGUE ~1353.81–1396.94s independently re-reviewed sentence by sentence against attached original English dub CC #2080: techniques not stripped for 19 days, farewell, Yuji recruiting Higuruma, Higuruma confessing killing judge/prosecutor, intent possibly to turn himself in, self-hatred and final apology/goodbye. Raw baseline instead repeats a stale rule phrase at1381–1385s and lacks ~40 seconds of real speech. Already run source-matched local CPU #2175 (1353.0–1365.3s) independently recovered 30 timed words; #2180/#2184/#2185/#2219 diagnosed parts but rejected some short words. Additional bounded original-dub diagnostic #2261 1364.5–1379.5s submitted, not assumed completed. Restore lexically from exact SOURCE English-dub CC; DO NOT move the original 12 raw word timestamps or treat full 1353–1397s as native-caption safe. Per-shot timed original source capture remains QA-gated. Final bounded serial diagnostics: #2261 recovered 35 aligned words through1378.478s; #2262 scored nine through1380.688s but omitted later speech; shifted original-audio retry #2264 independently recovered 28 further scored words through1393.69s matching original CC. Last few-second farewell is supported by original dub CC #2080 + earlier #2185 partial ASR and remains source-caption unsafe unless specifically timed. No raw baseline timing rewrite."
     },
     {
       "startWordIndex": 1896,
@@ -3785,6 +3791,6 @@
     "reviewedCount": 1925,
     "reviewedPercent": 100,
     "nextWordIndex": null,
-    "notes": "Independent 193-word final Pass2: restored Higuruma genuine post-credits new rule and 1353–1397 emotional epilogue lexically; suppressed raw fake closing song and early ghost duplicate rule; original-acoustic diagnostics #2175/#2183 and issue#2261 scoped epilogue attempt; resolved Takaba phonetic wife/Wi-Fi based on original dub CC plus independent canonical pun context; repaired then/and, a/as, Kogane, Huh, Hand and say. Explicit full 0–1924 coverage without raw fingerprint changes. Opening song 0–2 previous ambiguity awaits separate final reconciliation; Spring READY and render NOT submitted. Final pre-submission schema audit found two genuine unsupported 0/0.001 confidence ASR phantom words at raw216 and479: reclassified from empty corrected to SUPPRESSED_NON_SPEECH to satisfy Java submission contract; index/time unchanged. Final cross-check versus actual Java validation: two prior lexical decisions index1017 confidence0.86 ('curse' vs cursed) and index1204 confidence0.87 ('could' vs can) do not meet Spring REQUIRED >=0.90 verification confidence. Do not silently inflate; independently reconcile/obtain new evidence before READY. Original opening-theme Pass2 ambiguity0-2 likewise requires adjudication. New source-window #2261 succeeded35 words; #2262 HTTP200 but recovered only9 words through1380.688s, not proof later spoken passage is absent; serial shifted retry #2264 pending. All baseline indexes/time/fingerprints unchanged. No READY submission."
+    "notes": "Independent 193-word final Pass2: restored Higuruma genuine post-credits new rule and 1353–1397 emotional epilogue lexically; suppressed raw fake closing song and early ghost duplicate rule; original-acoustic diagnostics #2175/#2183 and issue#2261 scoped epilogue attempt; resolved Takaba phonetic wife/Wi-Fi based on original dub CC plus independent canonical pun context; repaired then/and, a/as, Kogane, Huh, Hand and say. Explicit full 0–1924 coverage without raw fingerprint changes. Opening song 0–2 previous ambiguity awaits separate final reconciliation; Spring READY and render NOT submitted. Final pre-submission schema audit found two genuine unsupported 0/0.001 confidence ASR phantom words at raw216 and479: reclassified from empty corrected to SUPPRESSED_NON_SPEECH to satisfy Java submission contract; index/time unchanged. Final cross-check versus actual Java validation: two prior lexical decisions index1017 confidence0.86 ('curse' vs cursed) and index1204 confidence0.87 ('could' vs can) do not meet Spring REQUIRED >=0.90 verification confidence. Do not silently inflate; independently reconcile/obtain new evidence before READY. Original opening-theme Pass2 ambiguity0-2 likewise requires adjudication. New source-window #2261 succeeded35 words; #2262 HTTP200 but recovered only9 words through1380.688s, not proof later spoken passage is absent; serial shifted retry #2264 pending. All baseline indexes/time/fingerprints unchanged. No READY submission. Local epilogue #2264 successfully completed HTTP200 with 28 independent scored words and no <0.45 score; do not rerun long passage. Remaining ending line short and manual CC-supported. New opening visual check #2265 requested before final ambiguity adjudication."
   }
 }
