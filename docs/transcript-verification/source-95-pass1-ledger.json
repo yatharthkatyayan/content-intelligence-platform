@@ -1202,6 +1202,91 @@
         "deliveryAttemptCount": 1,
         "deliveredAt": "2026-10-08T19:38:50.332174Z"
       }
+    },
+    "phase10d": {
+      "status": "SEVEN_BOUNDED_SOURCE_AUDIO_WINDOWS_SUBMITTED",
+      "sourceContentId": 95,
+      "model": "medium.en",
+      "engine": "WHISPER_X",
+      "sourceAudioStreamIndex": 1,
+      "sourceCcStreamIndex": 3,
+      "originalRawWords": 1925,
+      "originalWindows": 52,
+      "previewOnlyIssue": 2191,
+      "controls": [
+        {
+          "issue": 2195,
+          "range": [
+            151.3,
+            154.7
+          ],
+          "target": "Huh?/Oh!",
+          "cueEndSlackSeconds": 0.35
+        },
+        {
+          "issue": 2196,
+          "range": [
+            204.3,
+            205.98
+          ],
+          "target": "That badge.",
+          "cueEndSlackSeconds": 0.2
+        },
+        {
+          "issue": 2197,
+          "range": [
+            400.4,
+            405.2
+          ],
+          "target": "but this excuse is most relatable; Let's hope",
+          "cueEndSlackSeconds": 0.4
+        },
+        {
+          "issue": 2198,
+          "range": [
+            789.4,
+            791.4
+          ],
+          "target": "You're incredible",
+          "cueEndSlackSeconds": 0.2
+        },
+        {
+          "issue": 2199,
+          "range": [
+            899.1,
+            901.25
+          ],
+          "target": "Higuruma",
+          "cueEndSlackSeconds": 0.3
+        },
+        {
+          "issue": 2200,
+          "range": [
+            1203.8,
+            1205.3
+          ],
+          "target": "Hmm?",
+          "cueEndSlackSeconds": 0.15
+        },
+        {
+          "issue": 2201,
+          "range": [
+            1347.9,
+            1349.35
+          ],
+          "target": "Huh?",
+          "cueEndSlackSeconds": 0.2
+        }
+      ],
+      "pass1Approved": 0,
+      "pass2Approved": 0,
+      "imported": false,
+      "remainingQualityGate": [
+        "low score you/days",
+        "wife versus Wi-Fi lexical ambiguity",
+        "full old/new conflict-free transcript coverage",
+        "two complete verification passes"
+      ]
     }
   },
   "repairCandidates": [
@@ -1270,8 +1355,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10C_COMPLETE_COMPOSITE_PREVIEW2009_NO_IMPORT",
-    "next": "Phase10D: original-dub local CPU short-word evidence for 7 cue positions 151/153/204/789/899/1203/1348 plus sparse 400.567 cue, reconcile low-score you/days, wife/Wi-Fi lexical ambiguity, complete staged court/epilogue missing-word reconciliation. Only then approve a genuinely complete revised authoritative raw version for two independent full-episode word-by-word passes.",
-    "notes": "2009 words is preview-only technical proposal #2191, NOT imported; original Spring raw=1925 words, 52 checkpoints, two caption passes each 0; no paid GPU/video/upload. Telegram #667 DELIVERED through #2193."
+    "phase": "PHASE10D_LOCAL_SOURCE_DUB_SHORT_CUES_SUBMITTED",
+    "next": "Read terminal #2195-#2201, stage only verified source audio word evidence, address genuine residual gaps/low-score terms, and build reviewable complete versioned repair before Pass1 and Pass2.",
+    "notes": "Original source95 1925-word raw transcript and 52 cached windows untouched; 2009-word #2191 preview NOT imported; no paid GPU/render."
   }
 }
