@@ -4499,9 +4499,17 @@ def command_to_call(
         )
 
     if action == "youtube.auth-url":
+        publication = args.get("publication", False)
+        if not isinstance(publication, bool):
+            raise ValueError(
+                "youtube.auth-url publication must be boolean"
+            )
         return HttpCall(
             "GET",
-            f"{SPRING_BASE_URL}/api/v1/youtube/oauth/start",
+            (
+                f"{SPRING_BASE_URL}/api/v1/youtube/oauth/start"
+                + ("?publication=true" if publication else "")
+            ),
         )
 
     if action == "youtube.auth-revoke":
