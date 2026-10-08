@@ -1463,7 +1463,7 @@
       }
     },
     "phase10e": {
-      "status": "RECONCILIATION_COMPLETE_AND_THREE_CONTEXTUAL_PROBES_QUEUED",
+      "status": "PHASE10E_COMPLETE_THREE_INCOMPLETE_SOURCE_AUDIO_CONTEXT_CHECKS_STAGED_ONLY",
       "verifiedStageReadbacks": [
         {
           "issue": 2210,
@@ -1548,7 +1548,7 @@
           "target": "grave sentence five previously rejected words",
           "status": "HTTP_200_PARTIAL_18_OF_25_SCORED_7_REJECTED",
           "stageIssue": 2220,
-          "stageStatus": "REQUESTED_NOT_CONFIRMED",
+          "stageStatus": "STAGED_CONFIRMED_NONMUTATING",
           "rejected": [
             "But",
             "the",
@@ -1569,7 +1569,7 @@
           "target": "You're incredible in neighboring dub context",
           "status": "HTTP_200_PARTIAL_7_OF_11_SCORED_4_REJECTED",
           "stageIssue": 2221,
-          "stageStatus": "REQUESTED_NOT_CONFIRMED",
+          "stageStatus": "STAGED_CONFIRMED_NONMUTATING",
           "rejected": [
             "You're",
             "It's",
@@ -1585,22 +1585,55 @@
           ],
           "cueEndSlackSeconds": 0.65,
           "target": "19 days and adjacent Higuruma speech",
-          "status": "QUEUED_OR_PROCESSING"
+          "status": "HTTP_200_PARTIAL_17_OF_18_SCORED_1_REJECTED",
+          "stageIssue": 2222,
+          "stageStatus": "STAGED_CONFIRMED_NONMUTATING",
+          "rejected": [
+            "days."
+          ]
         }
       ],
       "remaining": [
-        "Await #2217–#2219 terminal and inspect scores/rejected tokens before any stage",
-        "Resolve late you at 1362.9 and 1395.8, 1405–1417 wife vs Wi-Fi from original-dub evidence",
-        "Review raw word duplicate overlap at 232.77s and all staged/baseline window overlaps",
-        "Build comprehensive, conflict-free versioned preview/import only after true source timing is defensible",
-        "After import, Pass1 and independent Pass2 entire episode; no missing/AMBIGUOUS words"
+        "Phase10F: investigate alternative independently scored, source-audio acoustic/lexical alignment for persistently rejected short/function words rather than repeating the same medium.en setting; do not weaken >=0.45 gate.",
+        "Reconcile late you at 1362.9 and 1395.8; rapid epilogue wife versus original CC Wi-Fi spelling from actual dub.",
+        "Audit duplicate overlap at 232.77s (raw word indexes 265/266) and all staged/raw multi-window conflicts.",
+        "Only then build one comprehensive versioned, safely replayable, fully supported revised transcript; obtain raw fingerprint and begin Pass1 and independently Pass2 over each word.",
+        "No render/YouTube upload/publication before model QA >=8.5 overall, >=8 hook, >=8 pacing and zero critical defects."
       ],
       "invariant": "ALL SOURCE REPAIRS LOCAL CPU ONLY; original 1925 raw words/52 window checkpoints unchanged, read-only #2191 2009 proposal not import approved; caption passes remain zero.",
       "additionalFindings": [
         "Contextual 360.55–367.55s medium.en with full neighboring cues still rejected 7 words, including then/I/own/grave; acoustic gate did not recover full target despite 18 scored words.",
         "Contextual 789.45–794.6s medium.en with adjacent source line still rejected You're/It's/I'm/fighting; its 7 accepted words include full unbreakable doll phrase, but not the original short cue opener.",
         "Staging issues #2220/#2221 are partial-evidence only; never treat stage acceptance as cue completeness."
-      ]
+      ],
+      "stageSummary": {
+        "controls": [
+          2220,
+          2221,
+          2222
+        ],
+        "statuses": [
+          "STAGED",
+          "STAGED",
+          "STAGED"
+        ],
+        "nonMutating": true,
+        "acceptedScoredWordRecords": 42,
+        "notApprovedMissing": [
+          "then",
+          "I",
+          "own",
+          "grave",
+          "You're",
+          "It's",
+          "I'm",
+          "fighting",
+          "days"
+        ],
+        "rawImportedVersionUnchanged": true,
+        "captionPass1WordCount": 0,
+        "captionPass2WordCount": 0
+      }
     }
   },
   "repairCandidates": [
@@ -1669,8 +1702,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10E_CONTEXT_DIAGNOSTICS_RUNNING_NO_IMPORT",
-    "next": "Read terminal #2217–#2219. Stage only >=0.45 genuinely source-timed medium.en words with matching fingerprints; failed words remain unresolved. Then inspect late you / days / Wi-Fi, dedupe full baseline and staged word timings before one guarded revised transcript import; two whole-episode independent word passes later.",
-    "notes": "Confirmed #2210/#2211/#2212/#2214 STAGED; #2209 small.en You're score 0.006 is unusable. Audit of raw 1925 words versus 427 CC cues: 61 raw-only unanchored speech-like cues, 38 sparse long cues, one >50ms overlapping duplicate deadlier at indices 265-266; staged windows not counted. No GPU/render/upload/Pass1/Pass2. Phase10E diagnostics #2217 and #2218 both returned HTTP200 PARTIAL; #2219 pending. Nonmutating stage controls #2220/#2221 requested, pending confirmation."
+    "phase": "PHASE10E_COMPLETE_THREE_PARTIAL_STAGED_GENUINE_AUDIO_NOT_IMPORT_APPROVED",
+    "next": "ACTION_REQUIRED continuation: Phase10F. Decide and implement/reuse a better source-audio lexical-timing recovery method for remaining short/final dialogue; review last late you/days/You're and Wi-Fi/wife, de-duplicate source words and construct a comprehensive immutable versioned import before beginning the two complete word-verification passes.",
+    "notes": "#2217=18/25 scored, rejected 7; #2218=7/11 scored rejected 4 incl You're; #2219=17/18 scored rejected days. Stage issues #2220/#2221/#2222 ALL HTTP200 STAGED NONMUTATING. Baseline Spring 1925 words/52 windows and #2191 PREVIEW_ONLY_2009 remain unmodified; 0 Pass1/0 Pass2; no render/upload/paid GPU."
   }
 }
