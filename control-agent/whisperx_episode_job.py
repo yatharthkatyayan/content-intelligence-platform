@@ -169,9 +169,11 @@ def pause_episode(args: dict[str, Any], root: Path) -> dict[str, Any]:
     source_id, _, _, _, _, _ = _windows(args, root)
     with _JOB_LOCK:
         pair = _ACTIVE.get(source_id)
-        if not pair or not pair[0].is_alive():
-            return {"status": "NOT_RUNNING", "sourceContentId": source_id,
-                    "job": job_status(args, root)}
-        pair[1].set()
+        running = bool(pair and pair[0].is_alive())
+        if running:
+            pair[1].set()
+    if not running:
+        return {"status": "NOT_RUNNING", "sourceContentId": source_id,
+                "job": job_status(args, root)}
     return {"status": "PAUSE_REQUESTED", "sourceContentId": source_id,
             "message": "Current local inference window finishes before pause"}
