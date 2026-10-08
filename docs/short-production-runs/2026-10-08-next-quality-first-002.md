@@ -1,7 +1,7 @@
 # Next Quality-First Short 002 — Yuji Convicts Himself (Source 95)
 
 Date: 2026-10-08
-Run status: **ACTIVE — full 1,925-word WHISPER_X baseline AVAILABLE; correction-first caption Pass 1 IN PROGRESS (0–738 / 1,925 reviewed). Full Pass2 / render / upload NOT STARTED.**
+Run status: **ACTIVE — complete 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925 / 1,925 reviewed, 44 correction spans, 2 non-speech suppressions, 4 Pass1 ambiguities); Pass 2 NOT STARTED; no G9 render or upload.**
 Repository branch: `feature/engagement-bait-cross-episode-render`
 
 ## SOP 1–4: Current state and channel evidence
@@ -566,3 +566,22 @@ Now **739 / 1,925 immutable baseline words (38.39%)** explicitly reviewed, next 
 **No new ASR retries, no raw transcript import, no two-pass short-circuit, no paid GPU, no creative video render or upload.** The source95 word-by-word ledger is authoritative; continue **Pass1 index739**, then a fully independent Pass2 (0–1924), evidence reconciliation and Spring READY readback. Source-dialogue caption timing safety remains a separate downstream QA condition.
 
 **Source95 Pass1 739-word milestone Telegram verified:** control #2228 enqueued INFO event #700; independent notification.event readback #2229 returned DELIVERED on first attempt at `2026-10-08T20:23:08.073891Z`, no delivery error. No further user action required simply to progress Pass1; next indexed boundary is 739.
+
+
+## 2026-10-09 — FULL PASS 1 COMPLETE, LOCAL SMALL-WINDOW AUDIO RECOVERY VALIDATED
+
+**Durable acceptance checkpoint:** original source95 `WHISPER_X medium.en` raw transcript 1,925 words/52 window checkpoints, original source fingerprint `32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438`, baseline raw fingerprint `033298871410c555c6ac2449a020e35c5b5893b326f3352bedcb79b50c28aadc` unchanged. ChatGPT's source-specific Pass1 ledger explicitly inspected **every immutable original baseline word index 0–1924 once** against the original source's 427 English-dub CC cues, existing original-dub local WhisperX evidence and canonical series/scene context. Programmatic continuity check before ledger commit: **0 gaps, 0 overlaps, 1,925 indexes covered**.
+
+**Pass1 outcome:** **44 verified-corrected spans**, **2 audio-nonspeech/early misaligned suppression spans** (ending song and prematurely duplicated transfer-rule dialogue), **4 provisional AMBIGUOUS spans** held for independent Pass2 (opening-theme stray `you/Thank/you`; isolated `He's` at gavel/music boundary; prematurely timed narrator bio around ~540s; `Wi-Fi` vs `wife` rapid dubbed comedy caption near 1413s). Unchanged source-backed words explicitly reviewed across the other spans. **Pass1=100% does not mean Spring READY; Pass2 has not begun, and all four ambiguities require independent evidence/reconciliation.**
+
+**Important Pass1 corrections, not limited to:**
+- Canonical name cleanup: repeated `Judgment/Judge Mann` → `Judgeman`, `Igaruma` → `Higuruma`, `Kugane` → `Kogane`, plus `Jujitsu` → `jujutsu`.
+- Dub word fixes: `packs` → `pacts`; `exercised` → `exorcised`; `I'll trip me up` → `he'll trip me up`; `not as might` → `not his might`; `a Sukuna` → `as Sukuna`; `core trials` → `court trials`; `and over your points` → `Hand over your points`, `said` → `say`, `I'm back where we started` → `We're back where we started?`.
+- Duplicate/filler removed only **lexically**: overlapping raw `deadlier` at indices265/266 represented once in verified text, rare unsupported low-confidence words checked against source-original CC and removed where supported. Do **not** delete/change original raw timestamps.
+- Entire important missed **lexical source dialogue restored** using original episode CC + existing real local audio evidence, without inventing per-word timing: Yuji's three courtroom-response possibilities ~345–376s; Higuruma security footage/ATM photograph ~400–430s; the full original Article39/non compos mentis reasoning ~1113–1129s; omitted original Higuruma praise ~789–793s; Yuji's full confession and `Guilty! Confiscation! Death penalty!` ~881–895s; Kogane point transfer rule ~1319–1326s; and the long Higuruma–Yuji emotional exchange ~1353–1397s.
+- Credits-music ASR hallucination ~1274–1301s (`this is first time I've been to Japan` and early transfer-rule duplication) suppressed; no soundtrack lyrics fabricated as English dub. Real rule-transfer words restored at actual scene anchor ~1325s.
+- **SOURCE_AUDIO_CAPTION_UNSAFE** timing zones are tracked independently in the source-specific pass ledger; a lexical restore does NOT make each inserted word precisely time-aligned. Native sound captions for such footage need separately validated scoped word timestamps, or the CreativePlan must use accurate story VO over source-muted video/avoid unsafe footage. Selected emotional payoff near Yuji's confession is mandatory to review carefully before any video is QA-approved.
+
+**Local-only targeted rescue initiated as user requested:** original-dub `small.en` isolated CPU diagnostic #2230 for 347–361s returned HTTP200, 46 source-aligned word records (first clipped-edge `If` score 0.0; remaining genuine word scores mostly >=0.45); source-dub #2232 at 406–420s returned HTTP200, 31 timed records with no score below 0.45. Both corroborate the original English-dub CC and recover many actual word timestamps, unlike the original 30s+ dropout. This is **separate verified timing evidence** to be audited if selected for source-audio scenes, not automatic promotion to the current authoritative 1,925-index baseline. Complementary short original-dub CPU probes **#2233 (360–375.8s), #2234 (419.2–431.5s), #2235 (541–555s)** were submitted read-only to finish both big holes and diagnose source-biography misalignment. Check terminal controls before claiming their success. No paid GPU, no full-episode repeat, no raw version import.
+
+**Next exit gate:** independent complete second pass starts index **0** with own ledger; genuinely reconcile the four Pass1 ambiguities, verify original CC/locally timed audio where necessary, explicitly account for ALL 1,925 baseline indexes again and only then build a complete zero-ambiguous Spring verification submission and verify `READY` readback. No render, upload or publication before editorial, technical and final model QA.
