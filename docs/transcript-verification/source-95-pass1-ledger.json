@@ -135,7 +135,7 @@
       },
       "queuedCourtroomReasoningProbe": 2099,
       "confessionBoundaryProbeCompleted": 2098,
-      "courtroomReasoningProbeProcessing": 2099
+      "courtroomReasoningProbeTerminal": 2099
     },
     "confessionBoundaryProbe": {
       "issue": 2098,
@@ -153,6 +153,43 @@
         876.906
       ],
       "verdict": "Fresh early-boundary local WHISPER_X recognized accusation/date only and missed subsequent confession; cannot treat absence as proof of silence. Existing 877–878.5s baseline confession is misaligned against English CC and other focused 883–885.9s alignment. Unsafe to merge without additional source-boundary investigation."
+    },
+    "courtroomReasoningProbe": {
+      "issue": 2099,
+      "status": "COMPLETED",
+      "windowSeconds": [
+        344,
+        372
+      ],
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "wordCount": 5,
+      "rawText": "No! Yes! Yes! Yes! Yes!",
+      "audioTimeSpan": [
+        344.002,
+        346.524
+      ],
+      "assessment": "Misrecognized/collapsed source speech despite original dub CC containing monologue 346–374s. This is a genuine ASR coverage issue, not a successful courtroom reasoning recovery. Do not blindly import the five repeated words as trusted scene dialogue."
+    },
+    "forcedAlignmentNextDirection": {
+      "codeLocation": "media-worker/app/whisperx_transcriber.py",
+      "existingFunction": "whisperx.align(result.get('segments', []),align_model,align_metadata,audio,config.device,interpolate_method='nearest',return_char_alignments=False,print_progress=False)",
+      "modelStrategy": "Skip unreliable ASR recognition in focused affected regions; use candidate actual-English-dub CC cue text (embedded stream 3) as alignment segments, run WhisperX forced alignment against the original source audio using isolated local CPU process, validate real word timing/scores vs CC and dub. Never treat CC timestamp as authority or accept absent alignment.",
+      "targetWindows": [
+        [
+          344,
+          372
+        ],
+        [
+          403,
+          430
+        ],
+        [
+          1354,
+          1397
+        ]
+      ],
+      "state": "DESIGN_ONLY_NOT_IMPLEMENTED"
     }
   },
   "repairCandidates": [
@@ -221,7 +258,7 @@
   ],
   "checkpoint": {
     "date": "2026-10-08",
-    "phase": "PHASE6_SCOPED_IMPORT_VALIDATED_CONFESSION_BOUNDARY_PENDING",
-    "next": "Inspect #2099 344–372s terminal local CPU result, stage successful diagnostic, and run a new narrowly bounded trial around 880–887s if needed to recover Yuji's Yeah/remaining confession with accurate timing. No full-episode import until remaining critical dialogue coverage repaired."
+    "phase": "PHASE6_TARGETED_ASR_LIMITATION_DISCOVERED_NEXT_CC_GUIDED_FORCED_ALIGNMENT",
+    "next": "Implement isolated local CPU WhisperX CC-guided forced alignment endpoint for scoped original dub windows using existing whisperx.align code; avoid rerunning medium.en ASR repeatedly where recognition collapses. Validate alignment score/time, source fingerprint and speaker dialogue then stage as new version, finish all gap repairs, conduct two actual word-by-word passes."
   }
 }
