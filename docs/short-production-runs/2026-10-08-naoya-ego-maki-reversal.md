@@ -149,3 +149,14 @@ User clarified that unlisted YouTube upload can be turned on after each existing
 ## User notification handoff — 2026-10-08
 
 Rich Telegram notification was issued as ACTION_REQUIRED for the **unlisted, final-metadata, AI-QA-passed** YouTube review copy. Control issue **#1946** created outbox event **#590**; control issue **#1947** verified **DELIVERED** in one attempt on 2026-10-08 10:56:27 UTC. Notification contains official YouTube watch URL, score, measured audio/video metadata, Content ID review step, and explicit user-owned manual PUBLIC toggle. No further platform `publication.approve`, duplicate upload, or release automation authorized.
+
+## 2026-10-08 — recommended user-controlled U.S. publishing slot
+
+User asked for **one exact time** to schedule the already-uploaded/unlisted **Naoya roast+Mai payoff** Short to maximize initial U.S. views. **Recommend Saturday 2026-10-10 04:30 IST (Asia/Kolkata), corresponding to Friday 2026-10-09 19:00 EDT (America/New_York) and Friday 2026-10-09 16:00 PDT (America/Los_Angeles).** This deliberately targets a Friday U.S. afternoon/evening overlap. The user alone schedules/makes PUBLIC in YouTube Studio; the agent must not call `publication.approve`, reschedule, or upload a duplicate. Link: https://www.youtube.com/watch?v=B2XHz2aLbdE.
+
+Evidence and limits:
+- Buffer's July 24, 2026 analysis of approximately 1.8 million YouTube videos ranked **Friday 16:00, 18:00 and 19:00** as leading overall Shorts posting slots; 19:00 U.S. Eastern offers good late-afternoon Pacific overlap. Source: https://buffer.com/resources/best-time-to-post-on-youtube/.
+- Official YouTube Help `When your viewers are on YouTube` reports audience activity across YouTube for the previous 28 days and is the stronger *channel-specific* scheduling reference when populated: https://support.google.com/youtube/answer/9314416?hl=en.
+- Official YouTube Help says publish timing can help **early** viewership but is **not known to determine long-term performance**: https://support.google.com/youtube/answer/141805.
+- Live control requests #1949 and #1950 returned channel 30-day summary (3 actual public videos + 1 uploaded unlisted review; approximately 3,617 aggregate views, 2,237 engaged views, 36.32% processed average view percentage). Existing analytics endpoints do **not** provide an owner-verified hour-by-hour / U.S. geography heatmap; **do not claim Friday 19:00 ET is proven optimal for Anime Moment Lab**. The video's current unlisted Analytics #1951 has no reach data. Once public, compare first 48h/7d engaged views, stayed to watch, U.S. demographics, AVD/APV, retention; keep publishing date/time in experiment notes.
+- YouTube Studio scheduling should use the **selected time zone**; do not accidentally schedule Friday 04:30 in India or Saturday 19:00 in U.S. Eastern. If Studio has its own specific heatmap contradicting the generic trial, use the actual channel data for next variants.
