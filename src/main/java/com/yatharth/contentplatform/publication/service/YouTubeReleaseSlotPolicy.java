@@ -88,8 +88,9 @@ public final class YouTubeReleaseSlotPolicy {
                 if (eastern.getHour() < 11 || eastern.getHour() > 22) {
                     continue;
                 }
+                Instant slot = at;
                 if (occupied.stream().anyMatch(x ->
-                        Math.abs(Duration.between(x, at).toMinutes())
+                        Math.abs(Duration.between(x, slot).toMinutes())
                                 < MIN_INTERVAL_HOURS * 60L)) {
                     continue;
                 }
