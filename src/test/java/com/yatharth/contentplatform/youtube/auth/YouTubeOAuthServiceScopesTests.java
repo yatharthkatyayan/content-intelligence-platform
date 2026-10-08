@@ -19,6 +19,23 @@ class YouTubeOAuthServiceScopesTests {
                 );
     }
     @Test
+    void oauthStateAcceptsOnlyCurrentNonFutureNonExpiredRequests() {
+        java.time.Instant now = java.time.Instant.parse("2026-10-08T09:00:00Z");
+        assertThat(YouTubeOAuthService.isAuthorizationStateCurrent(
+                now.minusSeconds(100), now
+        )).isTrue();
+        assertThat(YouTubeOAuthService.isAuthorizationStateCurrent(
+                now.minusSeconds(900), now
+        )).isFalse();
+        assertThat(YouTubeOAuthService.isAuthorizationStateCurrent(
+                now.plusSeconds(1), now
+        )).isFalse();
+        assertThat(YouTubeOAuthService.isAuthorizationStateCurrent(
+                null, now
+        )).isFalse();
+    }
+
+    @Test
     void publishingScopesAreAvailableOnlyWithExplicitOptIn() {
         assertThat(YouTubeOAuthService.requestedScopes(true))
                 .containsExactlyInAnyOrder(
