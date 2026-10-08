@@ -1812,3 +1812,40 @@ override only when necessary. Non-anime inputs are not yet validated for G9.
 
 No source94 full-Short re-render, publication, deployment or code change
 was initiated by this decision.
+
+
+## YouTube audience/tone stage — data refreshed, brainstorm pending — 2026-10-08
+
+The user requested a new **YouTube-first audience/angle/tone stage** before
+script locking and rendering. This explicitly separates a fandom discussion
+seed (e.g. a Reddit Maki verdict argument) from a YouTube-winning creative
+delivery. Sarcasm, Naoya character roast, Maki past-treatment/payoff,
+cross-episode Zenin/Toji callbacks, and serious/sardonic verdict are candidate
+approaches **to brainstorm, not yet approved scripts**.
+
+Fresh platform sync/control issues **#1824-#1829** (around 2026-10-08 08:25
+UTC) updated three published Anime Moment Lab Shorts. Latest Data API view /
+like / comment snapshots:
+- Toji `bp08AgKPoNo`: **1,328 / 48 / 1**;
+- Gojo mission `ZsEcOi1BtXw`: **1,387 / 53 / 1**;
+- Hallway `KAUMgqDCJAA`: **1,348 / 53 / 2**.
+Combined latest: **4,063 views, 154 likes, 4 comments**.
+Deep processed 30-day rollup (lagged on Toji): **2,237 engaged views,
+3,617 views, 1,244 watch minutes, 5 subscribers gained, 2 shares**.
+Hallway generated 4/5 processed new subscribers and both shares, and its
+average-viewed percentage remains strongest at ~37.68%. The three videos
+show marked retention declines after the first ~5-20% of runtime. This
+justifies testing earlier story clarity, character personality and visible
+payoff; it does NOT prove that sarcasm or a Naoya roast will work.
+Toji returned a partial upstream Analytics 500 on #1824 but its latest
+realtime snapshots and older processed metrics remain readable. Do not
+present deep Toji totals as the latest Studio/public figures.
+
+Durable research/stage contract:
+`docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`.
+
+**CURRENT CREATIVE GATE:** user brainstorm/choose Maki YouTube angle and tone.
+**Do not** queue/render/publish/restart source94 until that discussion has
+approved the concept; preserve the completed 86.959s source94 three-verdict
+master and downstream selected 1080 G9 grade. No code/runtime stage has yet
+been implemented for this newly documented pre-script gate.
