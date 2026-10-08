@@ -254,5 +254,76 @@ class WhisperXTranscriberTest(unittest.TestCase):
         self.assertEqual("Nozarashi", payload["result"]["words"][0]["text"])
 
 
+    def test_cc_forced_alignment_does_not_load_asr_and_rejects_unscored_words(self):
+        from app.whisperx_transcriber import _force_align_caption_cues_in_process
+        config = WhisperXRuntimeConfig(
+            model="medium.en", language="en", device="cpu",
+            compute_type="int8", batch_size=1, vad_method="silero",
+            config_version="v1", model_dir=None,
+        )
+        fake_whisperx = types.ModuleType("whisperx")
+        fake_whisperx.load_audio = lambda path: [0.0] * (16000 * 5)
+        observed = {}
+        def fake_align(segments, model, metadata, audio, device, **kwargs):
+            observed["segments"] = segments
+            observed["device"] = device
+            return {"word_segments": [
+                {"word": "Guilty!", "start": 1.1, "end": 1.7, "score": .91},
+                {"word": "low", "start": 2.1, "end": 2.3, "score": .18},
+                {"word": "unscored", "start": 2.4, "end": 2.6},
+                {"word": "penalty!", "start": 3.3, "end": 3.8, "score": .88},
+            ]}
+        fake_whisperx.align = fake_align
+        with patch.dict(sys.modules, {"whisperx": fake_whisperx}), patch(
+            "app.whisperx_transcriber.resolve_runtime_config", return_value=config
+        ), patch(
+            "app.whisperx_transcriber._load_alignment_model",
+            return_value=("alignment_model", {}),
+        ), patch(
+            "app.whisperx_transcriber._load_asr_model",
+            side_effect=AssertionError("ASR model must never load for CC alignment"),
+        ):
+            result = _force_align_caption_cues_in_process(
+                Path("/tmp/dub.wav"),
+                [{"start": 1, "end": 3.9, "text": "Guilty! Death penalty!"}],
+                "en",
+            )
+        self.assertEqual("cpu", observed["device"])
+        self.assertEqual(1, len(observed["segments"]))
+        self.assertEqual(["Guilty!", "penalty!"],
+                         [x["text"] for x in result["words"]])
+        self.assertEqual(2, result["rejectedWordCount"])
+        self.assertTrue(result["reviewRequired"])
+        self.assertEqual("CC_GUIDED_FORCED_ALIGNMENT", result["alignmentMethod"])
+
+    def test_cc_alignment_subprocess_uses_source_cues_not_asr_payload(self):
+        from app.whisperx_transcriber import force_align_caption_cues
+        with tempfile.TemporaryDirectory() as folder:
+            audio = Path(folder) / "dub.wav"
+            audio.write_bytes(b"test")
+            def fake_run(command, **kwargs):
+                request = json.loads(Path(command[-2]).read_text("utf-8"))
+                self.assertEqual("cc_forced_alignment", request["mode"])
+                self.assertEqual("Guilty!", request["cues"][0]["text"])
+                Path(command[-1]).write_text(json.dumps({
+                    "ok": True, "result": {"words": [
+                        {"wordIndex": 0, "text": "Guilty!",
+                         "startTimeSeconds": .2, "endTimeSeconds": .8,
+                         "confidence": .9}],
+                        "rejectedWordCount": 0, "rejectedWords": [],
+                        "alignmentMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+                    },
+                }), encoding="utf-8")
+                return subprocess.CompletedProcess(command, 0)
+            with patch(
+                "app.whisperx_transcriber.subprocess.run", side_effect=fake_run
+            ):
+                result = force_align_caption_cues(
+                    audio, [{"start": 0.0, "end": 1.0, "text": "Guilty!"}],
+                )
+            self.assertEqual("Guilty!", result["words"][0]["text"])
+
+
+
 if __name__ == "__main__":
     unittest.main()
