@@ -22,6 +22,7 @@ from urllib.request import Request, urlopen
 
 from whisperx_recovery import recover_window, recovery_status, import_recovery
 from whisperx_episode_job import start_episode, job_status, pause_episode
+from whisperx_scoped_repair import stage_window_result, preview_repair, import_repair
 
 
 GITHUB_API_BASE = os.getenv("CONTENT_CONTROL_GITHUB_API_BASE", "https://api.github.com").rstrip("/")
@@ -172,6 +173,8 @@ MUTATING_ACTIONS = {
     "episode.preprocess-batch",
     "episode.transcript-preprocess",
     "local-media.whisperx-recovery-episode-start",
+    "local-media.whisperx-scoped-repair-stage",
+    "local-media.whisperx-scoped-repair-import",
     "local-media.whisperx-recovery-episode-pause",
     "local-media.dub-transcript-full",
     "episode.transcript-verification.submit",
@@ -3568,6 +3571,56 @@ def execute_action(
             payload = pause_episode(args, STATE_DB.parent)
         else:
             payload = job_status(args, STATE_DB.parent)
+        return {"httpStatus": 200, "body": payload}
+
+    if action in {
+        "local-media.whisperx-scoped-repair-stage",
+        "local-media.whisperx-scoped-repair-preview",
+        "local-media.whisperx-scoped-repair-import",
+    }:
+        def scoped_request(method: str, url: str, body: dict[str, Any] | None):
+            return endpoint_request(HttpCall(method, url, body))
+
+        if action == "local-media.whisperx-scoped-repair-stage":
+            evidence_issue = required_int(args, "controlEvidenceIssue")
+            github_comments = github_request(
+                "GET",
+                f"/repos/{GITHUB_REPOSITORY}/issues/{evidence_issue}/comments",
+            )
+            if not isinstance(github_comments, list):
+                raise ValueError("Could not read original successful diagnostic issue")
+            diagnostic = None
+            for comment in github_comments:
+                body = str(comment.get("body") or "")
+                if not body.startswith("### CONTENT CONTROL RESULT\\n"):
+                    continue
+                if "```json\\n" not in body:
+                    continue
+                candidate = json.loads(
+                    body.split("```json\\n", 1)[1].split("\\n```", 1)[0]
+                )
+                if candidate.get("action") != "local-media.dub-transcript-window":
+                    continue
+                result = candidate.get("result") or {}
+                if result.get("httpStatus") != 200:
+                    continue
+                diagnostic = result.get("body")
+                break
+            if not isinstance(diagnostic, dict):
+                raise ValueError("Original diagnostic issue has no successful local WhisperX result")
+            scoped_args = dict(args)
+            scoped_args["windowResult"] = diagnostic
+            payload = stage_window_result(
+                scoped_args, STATE_DB.parent, MEDIA_WORKER_BASE_URL, scoped_request,
+            )
+        elif action == "local-media.whisperx-scoped-repair-preview":
+            payload = preview_repair(
+                args, STATE_DB.parent, SPRING_BASE_URL, scoped_request,
+            )
+        else:
+            payload = import_repair(
+                args, STATE_DB.parent, SPRING_BASE_URL, scoped_request,
+            )
         return {"httpStatus": 200, "body": payload}
 
     if action == "control-agent.update":
