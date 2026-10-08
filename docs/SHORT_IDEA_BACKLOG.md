@@ -1297,3 +1297,66 @@ Creative hypothesis carried forward to real performance testing:
 
 The strong alternates from the same discovery pass remain preserved for future
 cycles; completing this Short does not implicitly select or discard them.
+
+
+## YouTube-first Maki angle research — 2026-10-08
+
+Status of this discovery pass: **RESEARCHING / USER BRAINSTORM PENDING**.
+These are variants of source94's completed, unpublished three-verdict Short,
+not three new queue approvals. The serious three-verdict version remains
+complete/unpublished and is a potential experimental control.
+
+Primary evidence: refreshed owned-channel YouTube sync/control issues
+#1824-#1829, summarized in `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`.
+The Hallway Short has strongest observed subscriber/share conversion of the
+small three-Short dataset, but **none of these Shorts tests sarcasm or
+roast delivery**, so format success cannot be inferred.
+
+### Naoya wrote a check his ego could not cash — character roast
+
+- Status: **RESEARCHING**.
+- Anime / arc: JJK S03E04, sourceContentId 94.
+- Hook / thesis: Naoya's contempt/Toji gatekeeping builds dramatic irony
+  as Maki's real performance supplies the payoff.
+- YouTube hypothesis: immediate character personality + comedic reversal +
+  visibly satisfying humiliation may make the first proof/payoff easier to
+  understand than a moral-court lecture.
+- Evidence: verified Naoya boast, Maki combat, Projection Sorcery reversal,
+  decisive reaction/payoff, sourced narration only.
+- Risk: don't invent direct quotes, suggest his misogyny is admirable,
+  insult real people, or sacrifice continuity/scene context for memes.
+- Required sources: existing verified S03E04 transcript/proxy/master.
+- Next: brainstorm precise comedic boundaries and beat selection with user
+  before script/pipeline restart.
+
+### Maki's clan treated her like a mistake; now look at them — cross-episode payoff
+
+- Status: **RESEARCHING**.
+- Anime / arc: prior Maki treatment + S03E04 payoff.
+- Hook / thesis: connect demonstrated prior contempt/exclusion to the later
+  outcome rather than solely asking who deserved which verdict.
+- YouTube hypothesis: humiliation-to-vindication emotional reversal with
+  unmistakable 1-3s opening/payoff creates a relatable story even for a
+  non-Reddit Shorts viewer.
+- Required sources: verify exact earlier episode scenes, availability and
+  transcript/proxy coverage before specifying source timings.
+- Risk: don't imply Mai or all Zenin behaved identically, falsify chronology,
+  or overcompress a nuanced story.
+- Next: user brainstorming; source audit only if angle chosen.
+
+### The Zenin clan repeated its Toji mistake with Maki — sardonic callback
+
+- Status: **RESEARCHING** (variant of previously logged Zenin/Toji warning idea).
+- Anime / arc: Toji/family-history arc + Maki S03E04.
+- Hook / thesis: two generations' contempt contrasted with consequences;
+  narration can mock the clan's inability to learn rather than litigate guilt.
+- YouTube hypothesis: familiar character recognition + episodic payoff may
+  drive rewatch, fan recognition and comments.
+- Required sources: cross-episode verified video and dialogue; exact direct
+  parallel must be checked rather than assumed.
+- Risk: spoiler policy, causal overclaim, costs of extra exposition.
+- Next: user brainstorm; do not queue now.
+
+The exact shortlist, detailed evidence grading, alternative of a *sardonic
+three-verdict* control, and all live YouTube metrics are in
+`docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`.
