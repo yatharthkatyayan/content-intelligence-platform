@@ -894,3 +894,9 @@ For every **anime/local-media** Short, the approved **default and first-choice g
 **Request discipline:** keep `"pictureGrade": "PREMIUM_SDR_MAX_RICH"` explicit in every generated anime render JSON anyway, for reproducibility across services and workers. Grade the **source picture before composition and ASS caption burn**, leaving orange/white caption styling pristine. This is the accepted SDR BT.709 grade, not HDR, and does not imply any mandated 4K upscale. Standard 1080×1920 remains the normal validated output. The final QA stage must explicitly verify G9 on the actual request/artifact and flag mismatches for re-render rather than silently downgrading visual finish.
 
 G9 baseline: `docs/short-production-runs/2026-10-08-source94-phase5e-g9-max-rich-render.json`.
+
+## Daily Short publishing target — 2026-10-08
+
+The user has set a new **daily production target: at least one Short per day** for US-audience growth. Run the SOP to maintain a rolling bank of distinct original anime Shorts that pass the existing AI QA stage (>=8.5 overall, >=8 hook, >=8 pacing, zero critical defects) and approved G9 grade. Do **not** weaken review, upload a failed Short, force duplicates, or auto-publish to hit the daily quota. The user manually schedules public releases from QA-approved unlisted YouTube review copies, and the platform must not call `publication.approve`.
+
+Every production ledger should track source/job/video, current QA verdict, readiness for unlisted upload, user-owned PUBLIC date/time in IST and US Eastern/Pacific, and post-publication retention/results when available. For future scheduling questions, distinguish **today in India** from **today in the US** and prioritize an explicit same-day IST constraint. For the first Naoya experiment the user requested Thursday Oct 8, 2026 at **23:30 IST (14:00 EDT, 11:00 PDT)** as the same-day recommendation, superseding an earlier Friday-US-prime/Saturday-IST recommendation.
