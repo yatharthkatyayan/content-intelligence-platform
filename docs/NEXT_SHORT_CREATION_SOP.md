@@ -1,6 +1,6 @@
 # Next Short Creation SOP
 
-Updated: 2026-10-06
+Updated: 2026-10-09
 
 ## Purpose
 
@@ -332,6 +332,10 @@ render/detail authority.
 Exit condition: each required source reaches CAPTION_VALIDATION or later.
 
 ### Bounded long-gap re-transcription during caption verification — 2026-10-09
+
+**Latest explicit order of operations (2026-10-09):** Identify an authentic long/shifted dialogue gap (~8+ seconds, important full omitted utterance, or several original English-dub CC cues). Before manually inserting all missing words, use existing cached real-audio diagnostics or issue a **short local-CPU `local-media.dub-transcript-window`** call in overlapping ~10–16s pieces (1–3s overlap) for the gap, verifying completed output and persisting source/model/seconds/results. Recover the majority of genuine word-level source timing when possible. Then manually correct the **smaller residual omitted, garbled or misaligned words** from the source English-dub CC plus credible original audio/context. After at most one materially different unsuccessful window retry, proceed with evidence-based lexical overlay and `SOURCE_AUDIO_CAPTION_UNSAFE` for residual unanchored native source captions; do not endlessly reprocess or treat a failed model as evidence of silence. Neither these local window timings nor CC cue times silently overwrite the fingerprinted whole-episode baseline. This instruction overrides older prohibitions on *all* focused ASR as second opinion; redundant full-episode ASR remains forbidden. Original footage/transcript processing and paid GPU prohibition unchanged.
+
+
 
 When the full-episode aligned transcript has **long gaps in real original English-dub dialogue**, prefer **one focused local re-transcription attempt in short ~10–16s overlapping windows per relevant region** (and reuse already staged genuine aligned evidence) rather than either treating the entire gap as permanently uncaptionable or repeating the whole episode preprocessing. Use `local-media.dub-transcript-window` with `localWhisperxOnly:true` on the original source; choose model based on locally viable source evidence and explicitly preserve model provenance. Compare the actual window words/times against the episode's own English-dub CC and surrounding story. Keep isolated low-scored/ASR-rejected short words for manual contextual correction in the two independent complete verification passes, not as a new unbounded ASR blocker.
 
