@@ -97,6 +97,11 @@ public class YouTubeOAuthController {
         }
     }
 
+    @GetMapping("/oauth/granted-scopes")
+    public Map<String, Object> grantedScopes() {
+        return youTubeOAuthService.getAuthorizedScopeStatus();
+    }
+
     @GetMapping("/auth/test")
     public Map<String, Object> testAuthentication() {
         List<Map<String, String>> channels = ownedChannels();
