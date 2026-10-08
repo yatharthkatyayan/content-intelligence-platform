@@ -1451,6 +1451,36 @@ class ContentControlAgentTest(unittest.TestCase):
         )
         self.assertEqual(payload, call.body)
 
+    def test_publication_review_metadata_maps_to_snippet_only(self):
+        payload = {
+            "title": "Naoya Thought Maki Was No Toji",
+            "description": "Anime Moment Lab review.",
+            "tags": ["JJK", "Maki Zenin"],
+            "publishAt": None,
+        }
+        call = app.command_to_call(
+            "publication.review-metadata",
+            {"publicationId": 20, "payload": payload},
+        )
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith(
+            "/api/v1/publications/20/review-metadata"
+        ))
+        self.assertEqual(payload, call.body)
+
+    def test_publication_review_metadata_rejects_scheduling(self):
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "publication.review-metadata",
+                {
+                    "publicationId": 20,
+                    "payload": {
+                        "title": "Bad",
+                        "publishAt": "2026-10-09T12:00:00Z",
+                    },
+                },
+            )
+
     def test_publication_approve_maps_to_spring(self):
         call = app.command_to_call(
             "publication.approve",
