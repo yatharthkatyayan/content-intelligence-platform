@@ -80,3 +80,11 @@ Chosen **trial AB (roast hook + compact emotional stakes + earned fight reversal
 - Human-friendly Telegram control issue **#1897** created ACTION_REQUIRED notification event **#585**; issue **#1898** verified **DELIVERED**, one attempt, 2026-10-08 10:14:52 UTC.
 - Phase boundary is safe while background job finishes. Next chat/request **"continue Naoya roast QA phase"** should check job #36 directly, then review the *actual revised MP4*, including missing caption spans, measured objective audio, G9 grade, first 20 seconds, final 50–65 seconds and the no-black fix. If material defects remain, revise the authoritative plan and re-render. Keep the original serious #30 and v1 failed #35 untouched.
 - Until actual QA PASS, **NO YouTube upload or public publication**, even though user authorized a future unlisted upload after the existing AI QA gate.
+
+## Continuation QA checkpoint — job #36 completed (2026-10-08)
+
+- Rechecked active GitHub branch and run history before resuming; original control #30 and failed v1 #35 remain separate.
+- Control issue **#1900** confirmed corrected media job **#36 COMPLETED** at **2026-10-08 10:17:26 UTC**, output `content-94-moment-hook-candidate-1-naoya-eg-r90e980ca.mp4`. Its revision is `90e980cab37a9f675848355a6b4dfc36bfa127c3d3a9652e715c45547220abc9`, no retries reported.
+- Control **#1901** `review.metadata` returned HTTP 200 for this **actual revised MP4**: **60.062 seconds**, **1080×1920**, **24000/1001 fps**, 42,701,790 bytes, **audioPresent=true**, SHA256 `7a68fecb7f57143757ad2f8c2e5f3e1b0a8324be17e12b2485c8200818720353`.
+- Control **#1902** `review.loudness` returned **-14.43 LUFS integrated**, **-1.78 dBTP true peak**, **3.4 LU loudness range**. These satisfy normal objective audio mastering targets; subjective audio listening remains unverified.
+- New actual-MP4 frame reviews were requested for early/middle/final windows and dense final black-transition investigation, control issues **#1903–#1906**. Their visual results and the complete mandatory AI viewer score remain pending; do not call this QA PASS before inspecting them. No YouTube upload/publication authorized until QA PASS.
