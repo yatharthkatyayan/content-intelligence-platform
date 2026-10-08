@@ -845,3 +845,38 @@ FINAL means:
 
 Publication is not part of the definition of a generated final Short while
 YouTube write capability remains intentionally disabled.
+
+
+## New separate YouTube audience/tone strategy gate — 2026-10-08
+
+**Accepted creative process change:** between the research/idea-selection
+stages and the final script/storyline lock, run the distinct
+`YOUTUBE_AUDIENCE_TONE_STRATEGY` editorial gate described in
+`docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`.
+
+This gate must research **YouTube audience response**, not copy-paste a high
+comment-count argument from Reddit/X. Refresh/read owned-channel retention,
+Shorts-feed traffic, engaged views, watch time, current public views/likes,
+comments, shares and subscriber conversion, with freshness clearly labeled.
+Gather relevant comparable public YouTube hooks/Shorts/comment evidence where
+available, then use Reddit/memes as *idea inputs*, not proof of YouTube
+performance. Stage outputs are hook/tone variants with honest evidence and
+risk labels, payoff visuals, source/cross-episode requirements, metric
+hypotheses and an explicit selected tone before script lock.
+
+Treat comic sarcasm, fictional-character roast/hypocrisy, emotional payoff,
+cross-episode contrast, curious mystery and serious interpretation as possible
+stylistic strategies. The stage should invent and rank YouTube-specific
+presentations rather than defaulting to the dominant other-platform argument.
+Keep facts/episode chronology authoritative; no fabricated direct dialogue.
+
+For the **current Maki source94 revision only**, the user explicitly requested
+a brainstorming checkpoint before choosing a tone and rerendering/restarting
+the editorial pipeline. Respect this hold even though normal new-Short
+selection can be autonomous. Do **not** touch the completed video until the
+Maki brainstorming approves the revised creative direction.
+
+This is a process-stage contract, **not** a claim that a Java enum/service,
+database record or auto-default has been implemented. Implement operational
+persistence/orchestration in a later authorized coding phase if necessary,
+without skipping this manual Maki creative checkpoint.
