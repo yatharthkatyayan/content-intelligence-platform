@@ -20,11 +20,18 @@
     "JJK season 3"
   ],
   "categoryId": "24",
-  "releaseStatus": "AI_QA_PASS_AWAITING_UNLISTED_UPLOAD",
+  "releaseStatus": "YOUTUBE_UNLISTED_READY_FOR_USER_PUBLICATION",
   "score": {
     "overall": 8.5,
     "hook": 8.3,
     "pacing": 8.2
   },
-  "rightsCaveat": "Transformative creator commentary does not guarantee freedom from Content ID claims; user reviews any restrictions before making public."
+  "rightsCaveat": "Transformative creator commentary does not guarantee freedom from Content ID claims; user reviews any restrictions before making public.",
+  "youtubeVideoId": "B2XHz2aLbdE",
+  "youtubeReviewUrl": "https://www.youtube.com/watch?v=B2XHz2aLbdE",
+  "publicationId": 20,
+  "metadataAppliedToYouTubeAt": "2026-10-08T10:54:58Z",
+  "metadataAppliedVia": "publication.review-metadata (YouTube videos.update part=snippet only)",
+  "privacyStatus": "unlisted",
+  "publicationApproval": "NOT_APPROVED_USER_MANUAL_PUBLICATION_ONLY"
 }
