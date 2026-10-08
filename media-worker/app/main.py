@@ -634,33 +634,6 @@ class LocalEpisodeDubTranscriptWindowRequest(LocalEpisodeDubTranscriptRequest):
 
 
 
-class LocalDubForcedAlignmentWindowRequest(LocalEpisodeRequest):
-    startTimeSeconds: float = Field(ge=0)
-    endTimeSeconds: float = Field(gt=0)
-    subtitleStreamIndex: int = Field(ge=0)
-    audioStreamIndex: Optional[int] = Field(default=None, ge=0)
-    language: str = "en"
-
-    @model_validator(mode="after")
-    def validate_review_only_window(self):
-        if self.language != "en":
-            raise ValueError("CC-guided alignment only supports English dub")
-        if not 0 < self.endTimeSeconds - self.startTimeSeconds <= 30.0:
-            raise ValueError("Local CC-guided forced alignment is bounded to 30s")
-        return self
-
-
-class LocalDubForcedAlignmentResponse(LocalEpisodeDubTranscriptResponse):
-    alignmentMethod: str
-    sourceCaptionStreamIndex: int
-    cueCount: int
-    skippedCues: List[dict] = Field(default_factory=list)
-    candidateWordEstimate: int
-    rejectedWordCount: int
-    rejectedWords: List[dict] = Field(default_factory=list)
-    reviewRequired: bool = True
-
-
 class LocalMediaTrack(BaseModel):
     index: int
     type: str
@@ -726,6 +699,33 @@ class LocalEpisodeDubTranscriptResponse(BaseModel):
     model: str
     text: str
     words: List[AlignedDubWord]
+
+class LocalDubForcedAlignmentWindowRequest(LocalEpisodeRequest):
+    startTimeSeconds: float = Field(ge=0)
+    endTimeSeconds: float = Field(gt=0)
+    subtitleStreamIndex: int = Field(ge=0)
+    audioStreamIndex: Optional[int] = Field(default=None, ge=0)
+    language: str = "en"
+
+    @model_validator(mode="after")
+    def validate_review_only_window(self):
+        if self.language != "en":
+            raise ValueError("CC-guided alignment only supports English dub")
+        if not 0 < self.endTimeSeconds - self.startTimeSeconds <= 30.0:
+            raise ValueError("Local CC-guided forced alignment is bounded to 30s")
+        return self
+
+
+class LocalDubForcedAlignmentResponse(LocalEpisodeDubTranscriptResponse):
+    alignmentMethod: str
+    sourceCaptionStreamIndex: int
+    cueCount: int
+    skippedCues: List[dict] = Field(default_factory=list)
+    candidateWordEstimate: int
+    rejectedWordCount: int
+    rejectedWords: List[dict] = Field(default_factory=list)
+    reviewRequired: bool = True
+
 
 GROQ_FULL_EPISODE_OVERLAP_SECONDS = float(
     os.getenv("GROQ_FULL_EPISODE_OVERLAP_SECONDS", "6.0")
