@@ -1384,3 +1384,47 @@ User accepts **multiple distinct variants** rather than locking a single angle b
 First new experiment **Naoya ego roast + compact Mai/Maki emotional reversal** is now **PERSISTED/RENDERING** as `naoya-ego-maki-reversal` (source94, candidate 1, media job **#35**, started processing according to issue #1881). This is NOT the old three-verdict serious essay and must be scored independently for actual rendered first-seconds clarity, mid-retention pacing and overall >=8.5 before unlisted upload. Explicit G9 `PREMIUM_SDR_MAX_RICH` is the locked anime picture grade in the renderer and SOP.
 
 The portfolio is **not exhausted**: a pure Naoya roast, actual earlier-episode Maki maltreatment contrast, and Zenin/Toji echo stay unqueued as genuinely different narrative tests. We do not yet have real YouTube retention evidence for any of the new tones. After PASS, user allows unlisted upload but **will make it public manually**. Run ledger: `docs/short-production-runs/2026-10-08-naoya-ego-maki-reversal.md`.
+
+## 2026-10-09 — Source95 Yuji/Higuruma verified YouTube tone portfolio (overrides old preprocessed-state notes)
+
+**Active source95 S03E09 status:** workflow32 **READY/PREPROCESSING_COMPLETED**; source-attached original English dub, 1,925-word full-episode two-pass corrected WHISPER_X verification and Episode Intelligence READY. Historical source95 entries above claiming missing WhisperX/failed preprocessing are superseded by the newest [active source95 run](short-production-runs/2026-10-08-next-quality-first-002.md). Do not repeat preprocessing.
+
+**Owned data:** newly refreshed channel reports [#2288](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2288)–[#2295](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2295), 2026-10-08 22:15 UTC. Three mature published Shorts have meaningful early decline; Hallway has strongest deep subscriber/share conversion and 37.66% viewed. The fourth Naoya unlisted upload has only four real-time views and no mature retention; there is no evidence yet that the roast tone wins on YouTube. Full comparison at [source95 YouTube strategy checkpoint](short-production-runs/2026-10-09-source95-step14a-youtube-tone-plan.md). External JJK subreddit interest in Yuji self-guilt is a topic signal, NOT owned YouTube success.
+
+### A — Yuji asked for a retrial... then confessed to mass murder
+
+- Status: **SELECTED / READY_TO_SCRIPT** (Step14A complete, Step15 next).
+- Scope: **single-episode**, JJK S03E09 source95.
+- Hook/thesis: "Yuji asked for a retrial… then pleaded guilty to MASS MURDER." Brief dry courtroom absurdity becomes a dramatic look at a boy who cannot stop blaming himself for what Sukuna did while controlling him.
+- Retention hypothesis: immediate confession + seconds-later guilty/death-penalty Judgeman image provides a visible contradiction; delayed legal evidence + Yuji's continued pain creates a meaningful middle/end. This is an **editorial test**, not a measured retention forecast.
+- Source evidence: original English-dub CC #2080 plus 61 real proxy frames #2283/#2284; confession at ~882.9s, Judgeman violent fast closeups ~889–895s, glowing sword frame ~982.19s, Higuruma inquiry/reveal 1071–1150s, Yuji reaction 1152–1158s.
+- Tone: plain English, one self-defeating ironic observation up front, then empathetic/serious payoff. Avoid source paraphrase presented as original quotation; original speech timing unsafe in identified spans until selected-cut review.
+- Legal factual guard: Higuruma's innocence declaration is NOT a shown Judgeman acquittal; Sukuna's involuntary control does NOT make the confession a freely chosen admission that Yuji himself killed. Higuruma's 100-point promise is not a shown 100-point transfer.
+- Dependencies: **none for Step15 script**. Step16 must solve selected native audio caption timing/visual framing and G9 before render; local-only hardware.
+- Next: Step15 fully authored fact-checked original narrator + source-dialogue story and meaningful final line, then Step16 exact source windows and caption-safe QA.
+
+### B — The lawyer whose defendant believed the accusation
+
+- Status: **EXPERIMENT / future independent Short**.
+- Scope: JJK S03E09, Higuruma POV and moral crisis, potentially including actual epilogue.
+- Thesis: Higuruma faces a confession that collides with his available Sukuna evidence and his reasons for practicing law; he eventually withdraws his killing power.
+- YouTube hypothesis: distinct lawyer-centered personal/reaction arc may trade weaker initial swipe for stronger completion and comments about justice. Not simply a new voiceover atop A's footage.
+- Required source: existing verified source95 footage; new selected-shot proof and exact post-credits 1342–1397s source-audio safety if covered.
+- Risk: no unsupported "he knew all along and framed Yuji"; do not say "Judgeman acquitted".
+- Next: develop only after independent A result and if separate full story earns its own video.
+
+### C — Shibuya broke Yuji before the courtroom did
+
+- Status: **DEFERRED (cross-episode emotional experiment)**.
+- Scope: JJK S02E17 Shibuya aftermath and S03E09 confrontation, source95 + separately verified original Shibuya episode.
+- Thesis: current Yuji confession is the visible consequence of Shibuya guilt, structured chronologically as an emotional cross-episode argument.
+- YouTube hypothesis: actual earlier suffering/aftermath receipts could earn more mid-video emotional interest than a legal explanation, but can slow first-3s clarity.
+- Dependencies: verify/downloaded source and full caption/proxy readiness of selected prior episode before assigning source IDs/timecodes. No new GPU assumed or authorized.
+- Next: hold, source-audit independently if promoted.
+
+### D — Pure 'worst lawyer alive' courtroom meme
+
+- Status: **REJECTED as standalone upload**.
+- Reason: near-duplicate of selected A's opening, flattens Yuji's grief, weaker emotional pay-off, and would confuse insult/humor with original criticism. Only a short dry opening observation is retained in A; no separate render.
+
+**Global release rules:** no measured YouTube advantage from a chosen tone yet, no spammy near-duplicates, no daily quota that overrules quality, existing model-owned final MP4 QA >=8.5 overall / >=8 hook / >=8 pacing and zero critical defects; unlisted after passed QA, never auto PUBLIC; eventual anime visual grade G9 PREMIUM_SDR_MAX_RICH; current no-paid-GPU restriction.
