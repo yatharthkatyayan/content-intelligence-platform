@@ -1633,6 +1633,16 @@
         "rawImportedVersionUnchanged": true,
         "captionPass1WordCount": 0,
         "captionPass2WordCount": 0
+      },
+      "telegram": {
+        "notificationIssue": 2223,
+        "eventId": 696,
+        "verificationIssue": 2224,
+        "deliveryStatus": "DELIVERED",
+        "deliveryAttemptCount": 1,
+        "deliveredAt": "2026-10-08T20:08:11.059500Z",
+        "kind": "ACTION_REQUIRED",
+        "next": "Continue with Phase10F"
       }
     }
   },
