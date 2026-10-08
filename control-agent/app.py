@@ -183,6 +183,7 @@ MUTATING_ACTIONS = {
     "media.render-repo-file",
     "publication.prepare",
     "publication.review-metadata",
+    "publication.schedule-review",
     "publication.approve",
     "publication.retry",
     "publication.create-media-job",
@@ -4702,6 +4703,28 @@ def command_to_call(
             "POST",
             f"{publication_base}/{publication_id}/review-metadata",
             payload,
+        )
+
+    if action == "publication.schedule-review":
+        publication_id = required_int(args, "publicationId")
+        media_job_id = required_int(args, "mediaJobId")
+        youtube_video_id = required_text(args, "youtubeVideoId")
+        publish_at = required_text(args, "publishAt")
+        return HttpCall(
+            "POST",
+            f"{publication_base}/{publication_id}/schedule-review",
+            {
+                "mediaJobId": media_job_id,
+                "youtubeVideoId": youtube_video_id,
+                "publishAt": publish_at,
+            },
+        )
+
+    if action == "publication.youtube-schedule":
+        publication_id = required_int(args, "publicationId")
+        return HttpCall(
+            "GET",
+            f"{publication_base}/{publication_id}/youtube-schedule",
         )
 
     if action == "publication.approve":
