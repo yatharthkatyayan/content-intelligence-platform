@@ -134,6 +134,80 @@ public class YouTubePublicationService {
         }
     }
 
+    /**
+     * Update only the YouTube snippet of an already-uploaded review video.
+     * Video status/visibility is never included in videos.update(part=snippet),
+     * and both pre/post inspections must remain non-public.
+     */
+    public void updateUnlistedReviewMetadata(
+            String youtubeVideoId,
+            String title,
+            String description,
+            List<String> tags
+    ) {
+        if (youtubeVideoId == null || youtubeVideoId.isBlank()) {
+            throw new IllegalArgumentException("YouTube video ID is required");
+        }
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Review title is required");
+        }
+
+        try {
+            String beforePrivacy = getPrivacyStatus(youtubeVideoId);
+            requireNonPublicReviewVisibility(beforePrivacy);
+
+            YouTube youtube = youTubeOAuthService.getYouTubeClient();
+            var response = youtube.videos()
+                    .list(List.of("snippet"))
+                    .setId(List.of(youtubeVideoId))
+                    .execute();
+            if (response.getItems() == null || response.getItems().isEmpty()) {
+                throw new IllegalStateException(
+                        "YouTube video not found: " + youtubeVideoId
+                );
+            }
+
+            Video video = response.getItems().getFirst();
+            VideoSnippet snippet = video.getSnippet();
+            if (snippet == null) {
+                snippet = new VideoSnippet();
+                video.setSnippet(snippet);
+            }
+            snippet.setTitle(title.trim());
+            snippet.setDescription(description == null ? "" : description.trim());
+            snippet.setTags(tags == null ? List.of() : tags);
+            snippet.setCategoryId(CATEGORY_ENTERTAINMENT);
+
+            // Do not include "status": the platform cannot make it public here.
+            Video updated = youtube.videos()
+                    .update(List.of("snippet"), video)
+                    .execute();
+            if (updated == null || updated.getId() == null) {
+                throw new IllegalStateException(
+                        "Unlisted YouTube metadata update returned no video"
+                );
+            }
+            requireNonPublicReviewVisibility(getPrivacyStatus(youtubeVideoId));
+
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Unable to update unlisted review metadata: "
+                            + rootMessage(exception),
+                    exception
+            );
+        }
+    }
+
+    static void requireNonPublicReviewVisibility(String privacyStatus) {
+        if (!"unlisted".equalsIgnoreCase(privacyStatus)
+                && !"private".equalsIgnoreCase(privacyStatus)) {
+            throw new IllegalStateException(
+                    "Review metadata can only be changed while the YouTube "
+                            + "video is unlisted or private"
+            );
+        }
+    }
+
     public FinalizeResult finalizePublication(
             PublicationFinalizeWork work
     ) {
