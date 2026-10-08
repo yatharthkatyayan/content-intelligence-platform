@@ -1967,7 +1967,52 @@
       2235
     ],
     "directAudioModelConsumable": false,
-    "readOnlyDiagnosticsDoNotMutateBaseline": true
+    "readOnlyDiagnosticsDoNotMutateBaseline": true,
+    "pass2ClosingSourceRecovery": [
+      {
+        "issue": 2175,
+        "range": [
+          1353,
+          1365.3
+        ],
+        "status": "HTTP200_ALREADY_REUSED",
+        "wordCount": 30,
+        "model": "small.en"
+      },
+      {
+        "issue": 2261,
+        "range": [
+          1364.5,
+          1379.5
+        ],
+        "status": "HTTP200",
+        "wordCount": 35,
+        "model": "small.en",
+        "lowConfidenceWords": [
+          "that"
+        ]
+      },
+      {
+        "issue": 2262,
+        "range": [
+          1378,
+          1393
+        ],
+        "status": "HTTP200_PARTIAL_SPEECH_DROPOUT",
+        "wordCount": 9,
+        "model": "small.en",
+        "recoveredThroughSeconds": 1380.688
+      },
+      {
+        "issue": 2264,
+        "range": [
+          1380.5,
+          1396
+        ],
+        "status": "PROCESSING_AS_OF_CHECKPOINT",
+        "model": "small.en"
+      }
+    ]
   },
   "decisions": [
     {
@@ -3718,7 +3763,19 @@
     ],
     "openingThemeAmbiguityNeedsFinalReview": true,
     "submissionContractEmptyCorrections": 0,
-    "suppressionSchemaNormalized": true
+    "suppressionSchemaNormalized": true,
+    "javaMinimumReadySpanConfidence": 0.9,
+    "lexicalReconciliationPendingWordIndexes": [
+      1017,
+      1204
+    ],
+    "openingThemeAmbiguityPendingWordIndexes": [
+      0,
+      1,
+      2
+    ],
+    "finalSubmissionSchemaReviewed": true,
+    "allRawOriginalWordsCrossCheckedWithIssue2070": true
   },
   "checkpoint": {
     "date": "2026-10-09",
@@ -3728,6 +3785,6 @@
     "reviewedCount": 1925,
     "reviewedPercent": 100,
     "nextWordIndex": null,
-    "notes": "Independent 193-word final Pass2: restored Higuruma genuine post-credits new rule and 1353–1397 emotional epilogue lexically; suppressed raw fake closing song and early ghost duplicate rule; original-acoustic diagnostics #2175/#2183 and issue#2261 scoped epilogue attempt; resolved Takaba phonetic wife/Wi-Fi based on original dub CC plus independent canonical pun context; repaired then/and, a/as, Kogane, Huh, Hand and say. Explicit full 0–1924 coverage without raw fingerprint changes. Opening song 0–2 previous ambiguity awaits separate final reconciliation; Spring READY and render NOT submitted. Final pre-submission schema audit found two genuine unsupported 0/0.001 confidence ASR phantom words at raw216 and479: reclassified from empty corrected to SUPPRESSED_NON_SPEECH to satisfy Java submission contract; index/time unchanged."
+    "notes": "Independent 193-word final Pass2: restored Higuruma genuine post-credits new rule and 1353–1397 emotional epilogue lexically; suppressed raw fake closing song and early ghost duplicate rule; original-acoustic diagnostics #2175/#2183 and issue#2261 scoped epilogue attempt; resolved Takaba phonetic wife/Wi-Fi based on original dub CC plus independent canonical pun context; repaired then/and, a/as, Kogane, Huh, Hand and say. Explicit full 0–1924 coverage without raw fingerprint changes. Opening song 0–2 previous ambiguity awaits separate final reconciliation; Spring READY and render NOT submitted. Final pre-submission schema audit found two genuine unsupported 0/0.001 confidence ASR phantom words at raw216 and479: reclassified from empty corrected to SUPPRESSED_NON_SPEECH to satisfy Java submission contract; index/time unchanged. Final cross-check versus actual Java validation: two prior lexical decisions index1017 confidence0.86 ('curse' vs cursed) and index1204 confidence0.87 ('could' vs can) do not meet Spring REQUIRED >=0.90 verification confidence. Do not silently inflate; independently reconcile/obtain new evidence before READY. Original opening-theme Pass2 ambiguity0-2 likewise requires adjudication. New source-window #2261 succeeded35 words; #2262 HTTP200 but recovered only9 words through1380.688s, not proof later spoken passage is absent; serial shifted retry #2264 pending. All baseline indexes/time/fingerprints unchanged. No READY submission."
   }
 }
