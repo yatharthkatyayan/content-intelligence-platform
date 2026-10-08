@@ -5,6 +5,7 @@ import com.yatharth.contentplatform.publication.dto.PublicationReviewScheduleReq
 import com.yatharth.contentplatform.publication.dto.PublicationResponse;
 import com.yatharth.contentplatform.publication.entity.Publication;
 import com.yatharth.contentplatform.publication.service.PublicationService;
+import com.yatharth.contentplatform.publication.service.YouTubeReleasePlanningService;
 import com.yatharth.contentplatform.publication.service.PublicationReviewMetadataService;
 import com.yatharth.contentplatform.publication.service.PublicationReviewSchedulingService;
 import jakarta.validation.Valid;
@@ -19,6 +20,7 @@ import java.util.List;
 public class PublicationController {
 
     private final PublicationService publicationService;
+    private final YouTubeReleasePlanningService youTubeReleasePlanningService;
     private final PublicationReviewMetadataService publicationReviewMetadataService;
     private final PublicationReviewSchedulingService publicationReviewSchedulingService;
 
@@ -40,6 +42,17 @@ public class PublicationController {
                 publicationService.createForMediaJob(mediaJobId);
 
         return PublicationResponse.from(publication);
+    }
+
+    /**
+     * Fresh watchtime-by-country planning only; never mutates a video.
+     */
+    @GetMapping("/scheduling/recommendations")
+    public java.util.Map<String, Object> schedulingRecommendations(
+            @RequestParam(defaultValue = "28") int days,
+            @RequestParam(defaultValue = "3") int count
+    ) {
+        return youTubeReleasePlanningService.recommend(days, count);
     }
 
     @GetMapping("/queue/unlisted")
