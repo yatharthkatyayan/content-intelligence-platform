@@ -1,7 +1,7 @@
 # Next Quality-First Short 002 — Yuji Convicts Himself (Source 95)
 
 Date: 2026-10-08
-Run status: **ACTIVE — complete 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925 / 1,925 reviewed, 44 correction spans, 2 non-speech suppressions, 4 Pass1 ambiguities); Pass 2 NOT STARTED; no G9 render or upload.**
+Run status: **ACTIVE — full 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925/1,925, 44 corrected spans, 2 suppression spans, 4 ambiguities); independent Pass 2 IN PROGRESS (192/1,925 words reviewed). No G9 render or upload.**
 Repository branch: `feature/engagement-bait-cross-episode-render`
 
 ## SOP 1–4: Current state and channel evidence
@@ -585,3 +585,21 @@ Now **739 / 1,925 immutable baseline words (38.39%)** explicitly reviewed, next 
 **Local-only targeted rescue initiated as user requested:** original-dub `small.en` isolated CPU diagnostic #2230 for 347–361s returned HTTP200, 46 source-aligned word records (first clipped-edge `If` score 0.0; remaining genuine word scores mostly >=0.45); source-dub #2232 at 406–420s returned HTTP200, 31 timed records with no score below 0.45. Both corroborate the original English-dub CC and recover many actual word timestamps, unlike the original 30s+ dropout. This is **separate verified timing evidence** to be audited if selected for source-audio scenes, not automatic promotion to the current authoritative 1,925-index baseline. Complementary short original-dub CPU probes **#2233 (360–375.8s), #2234 (419.2–431.5s), #2235 (541–555s)** were submitted read-only to finish both big holes and diagnose source-biography misalignment. Check terminal controls before claiming their success. No paid GPU, no full-episode repeat, no raw version import.
 
 **Next exit gate:** independent complete second pass starts index **0** with own ledger; genuinely reconcile the four Pass1 ambiguities, verify original CC/locally timed audio where necessary, explicitly account for ALL 1,925 baseline indexes again and only then build a complete zero-ambiguous Spring verification submission and verify `READY` readback. No render, upload or publication before editorial, technical and final model QA.
+
+### Targeted local gap recovery — final diagnostic readbacks and independent Pass2 start (2026-10-09)
+
+All five **original English dub, isolated local CPU `WHISPER_X small.en`** short-window diagnostics are now terminal HTTP200. **These are review-only and the original raw 1,925-word baseline remains unchanged**:
+
+| Original source audio window | Control issue | Genuine timed records | Outcome |
+| --- | --- | ---: | --- |
+| 347–361s (Yuji options opening) | #2230 | 46 | Recovered nearly full original CC sequence; first clipped `If` scored 0.0, so not authenticated as precise word timestamp |
+| 360–375.8s (Yuji options remainder) | #2233 | 1 | Returned only `Yes!` across a long dialogue section: failed acoustic recovery, **DO NOT pretend complete** or blindly retry repeatedly |
+| 406–420s (Higuruma evidence first) | #2232 | 31 | Source-aligned words with all scores >=0.45; corroborate camera/ATM original English CC |
+| 419.2–431.5s (Higuruma evidence second) | #2234 | 23 | Further timed evidence, but model misrecognized `Yuji Itadori` as `UGE Tadori`; correct lexical name with episode context |
+| 541–555s (original Yuji/gavel dialogue) | #2235 | 18 | Recovered clear original dub words including `Something's wrong... You're pretty tough... Because I can't control my cursed energy` with all scores >=0.45 |
+
+**Total 119 diagnostic word records** across five windows. Records are **not all unique** because windows overlap and independent original-dub alignment sometimes diverges; do not claim 119 additional immutable transcript words. The actual source95 Pass1 effective-word corrections already preserve semantic story content, while authentic small-window word times remain independent evidence until a selected native source-audio caption region is explicitly checked. This validates the user-requested strategy: first short localized transcription for genuine large gaps, then source/dub/online-context manual correction of the remaining few words. Crucially the middle gap at 360–375.8s failed locally; this must not restart an endless acoustic retry cycle or force incorrect source captions.
+
+**Independent Pass2 now started:** repository file `docs/transcript-verification/source-95-pass2-ledger.json` records **192 / 1,925 words (9.97%)** independently re-reviewed, indices **0–191**, no gaps/overlaps, 4 independently re-confirmed canonical `Judgeman` corrections and opening-theme indices 0–2 carried as deliberate ambiguity for final acoustic/music contextual reconciliation. Next word index **192**. An independent Pass2 does **not** automatically copy Pass1 verdicts.
+
+**Verified notification:** source95 Pass1 complete INFO `notification.send` #2236 returned event **#702** HTTP202/PENDING, and independent `notification.event` #2237 later returned **DELIVERED**, first attempt at `2026-10-08T20:36:13.392591Z` UTC, no errors. No user approval required for continuing caption verification. Nothing has been rendered, uploaded or declared Spring READY.
