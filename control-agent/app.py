@@ -3650,6 +3650,22 @@ def command_to_call(
             },
         )
 
+    if action == "local-media.subtitle-transcript":
+        # Read-only supporting English CC evidence from the existing worker
+        # subtitle extractor; NEVER timing authority for dub WhisperX words.
+        relative_path = required_text(args, "relativePath")
+        stream_index = args.get("subtitleStreamIndex")
+        if stream_index is None:
+            raise ValueError("subtitleStreamIndex is required")
+        if type(stream_index) is not int or stream_index < 0:
+            raise ValueError("subtitleStreamIndex must be a nonnegative integer")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/local-episode/transcript",
+            {"relativePath": relative_path,
+             "subtitleStreamIndex": stream_index},
+        )
+
     if action == "local-media.dub-transcript-full":
         relative_path = required_text(
             args,
