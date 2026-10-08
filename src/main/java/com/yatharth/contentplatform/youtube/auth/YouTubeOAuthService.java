@@ -35,14 +35,32 @@ public class YouTubeOAuthService {
     private static final GsonFactory JSON_FACTORY =
             GsonFactory.getDefaultInstance();
 
-    private static final List<String> SCOPES =
+    private static final List<String> READ_ONLY_SCOPES =
             List.of(
                     "https://www.googleapis.com/auth/youtube.readonly",
                     "https://www.googleapis.com/auth/yt-analytics.readonly"
             );
 
+    /*
+     * Publishing scopes are opt-in and independent from the actual upload/
+     * publication write gate. Enabling OAuth scopes alone cannot upload or
+     * publish a video.
+     */
+    static List<String> requestedScopes(boolean publicationScopesEnabled) {
+        if (!publicationScopesEnabled) {
+            return READ_ONLY_SCOPES;
+        }
+
+        return List.of(
+                "https://www.googleapis.com/auth/youtube.readonly",
+                "https://www.googleapis.com/auth/yt-analytics.readonly",
+                "https://www.googleapis.com/auth/youtube.upload",
+                "https://www.googleapis.com/auth/youtube.force-ssl"
+        );
+    }
+
     static List<String> requestedScopes() {
-        return SCOPES;
+        return requestedScopes(false);
     }
 
     private static final String LEGACY_CREDENTIALS_RESOURCE =
@@ -68,6 +86,9 @@ public class YouTubeOAuthService {
                     + "http://localhost:8080/api/v1/youtube/oauth/callback}"
     )
     private String redirectUri;
+
+    @Value("${youtube.oauth.publication-scopes-enabled:false}")
+    private boolean publicationScopesEnabled;
 
     public YouTube getYouTubeClient() {
         try {
@@ -307,7 +328,7 @@ public class YouTubeOAuthService {
                 httpTransport,
                 JSON_FACTORY,
                 clientSecrets,
-                SCOPES
+                requestedScopes(publicationScopesEnabled)
         )
                 .setDataStoreFactory(
                         new FileDataStoreFactory(
