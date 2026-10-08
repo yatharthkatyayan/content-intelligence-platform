@@ -1204,7 +1204,7 @@
       }
     },
     "phase10d": {
-      "status": "SOURCE_ORPHAN_WORDS_RECOVERED_6_OR_7_PENDING_AND_LEXICAL_QUERIES_QUEUED",
+      "status": "PHASE10D_ALL_7_PREVIOUSLY_ORPHANED_CUES_NOW_HAVE_ACOUSTIC_EVIDENCE_STAGE_AND_LEXICAL_CHECKS_PENDING",
       "sourceContentId": 95,
       "model": "medium.en",
       "engine": "WHISPER_X",
@@ -1290,99 +1290,107 @@
       "results": [
         {
           "issue": 2195,
-          "status": "AUDIO_SCORED_TWO_WORDS",
-          "words": [
-            {
-              "text": "Huh?",
-              "range": [
-                151.649,
-                151.911
-              ],
-              "confidence": 0.57
-            },
-            {
-              "text": "Oh!",
-              "range": [
-                153.79,
-                153.972
-              ],
-              "confidence": 0.61
-            }
+          "range": [
+            151.3,
+            154.7
           ],
-          "rejected": [],
+          "status": "TWO_WORDS_ZERO_REJECTED",
+          "wordCount": 2,
           "stageIssue": 2202,
-          "stageStatus": "PENDING"
+          "stageStatus": "STAGED",
+          "words": [
+            "Huh 151.649-151.911 0.570",
+            "Oh 153.790-153.972 0.610"
+          ]
         },
         {
           "issue": 2196,
-          "status": "AUDIO_SCORED_TWO_WORDS",
-          "words": [
-            {
-              "text": "That",
-              "range": [
-                204.967,
-                205.129
-              ],
-              "confidence": 0.842
-            },
-            {
-              "text": "badge.",
-              "range": [
-                205.169,
-                205.453
-              ],
-              "confidence": 0.905
-            }
+          "range": [
+            204.3,
+            205.98
           ],
-          "rejected": [],
+          "status": "TWO_WORDS_ZERO_REJECTED",
+          "wordCount": 2,
           "stageIssue": 2204,
-          "stageStatus": "PENDING"
+          "stageStatus": "STAGED",
+          "words": [
+            "That 204.967-205.129 0.842",
+            "badge 205.169-205.453 0.905"
+          ]
         },
         {
           "issue": 2197,
-          "status": "NINE_OUT_OF_NINE_AUDIO_SCORED",
-          "words": 9,
-          "rejected": [],
-          "content": "but this excuse is the most relatable. Let's hope.",
+          "range": [
+            400.4,
+            405.2
+          ],
+          "status": "NINE_WORDS_ZERO_REJECTED",
+          "wordCount": 9,
           "stageIssue": 2207,
-          "stageStatus": "PENDING"
+          "stageStatus": "PENDING",
+          "words": [
+            "but this excuse is the most relatable. Let's hope."
+          ]
         },
         {
           "issue": 2198,
-          "status": "INCOMPLETE_AUDIO_ONE_SCORED_ONE_REJECTED",
-          "words": [
-            {
-              "text": "incredible!",
-              "range": [
-                790.17,
-                790.717
-              ],
-              "confidence": 0.667
-            }
+          "range": [
+            789.4,
+            791.4
           ],
+          "status": "INCOMPLETE_YOURE_REJECTED",
+          "wordCount": 1,
           "rejected": [
             "You're"
           ],
           "stageIssue": 2208,
           "stageStatus": "PENDING",
-          "independentDiagnosticIssue": 2209
+          "independentOriginalAudioIssue": 2209,
+          "words": [
+            "incredible 790.170-790.717 0.667"
+          ]
         },
         {
           "issue": 2199,
-          "status": "AUDIO_SCORED_HIGURUMA_NAME",
-          "words": [
-            {
-              "text": "Higuruma.",
-              "range": [
-                899.701,
-                900.566
-              ],
-              "confidence": 0.86
-            }
+          "range": [
+            899.1,
+            901.25
           ],
-          "rejected": [],
+          "status": "ONE_WORD_ZERO_REJECTED",
+          "wordCount": 1,
           "stageIssue": 2210,
-          "stageStatus": "PENDING"
+          "stageStatus": "PENDING",
+          "words": [
+            "Higuruma 899.701-900.566 0.860"
+          ]
+        },
+        {
+          "issue": 2200,
+          "range": [
+            1203.8,
+            1205.3
+          ],
+          "status": "ONE_WORD_BORDERLINE_CONFIDENCE",
+          "wordCount": 1,
+          "stageIssue": 2211,
+          "stageStatus": "PENDING",
+          "words": [
+            "Hmm 1204.234-1204.456 0.455"
+          ]
+        },
+        {
+          "issue": 2201,
+          "range": [
+            1347.9,
+            1349.35
+          ],
+          "status": "ONE_WORD_ZERO_REJECTED",
+          "wordCount": 1,
+          "stageIssue": 2212,
+          "stageStatus": "PENDING",
+          "words": [
+            "Huh 1348.199-1348.483 0.634"
+          ]
         }
       ],
       "extraLexicalControls": [
@@ -1402,6 +1410,15 @@
           ],
           "target": "I regret it!"
         }
+      ],
+      "acousticOriginalZeroEvidenceCuesRemaining": 0,
+      "originalZeroEvidenceCues": 7,
+      "fullyAcousticallyScoredCues": 6,
+      "partiallyScoredCues": 1,
+      "pendingFurtherChecks": [
+        2205,
+        2206,
+        2209
       ]
     }
   },
@@ -1471,8 +1488,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10D_FIVE_DIAGNOSTIC_RESULTS_READ_OTHER_CUES_PROCESSING",
-    "next": "Read terminal controls #2200, #2201, #2205, #2206, #2209 and original evidence stage #2202/#2204/#2207/#2208/#2210. Preserve rejected You're as ambiguity. If score/lexical quality sufficient, stage and add separate bounded repair overlay; DO NOT import partial transcript or start caption passes.",
-    "notes": "No paid GPU, Spring baseline 1925 words and 52 caches unchanged, 2009 preview read-only, 0 reviewed words each pass."
+    "phase": "PHASE10D_CORE_7_SHORT_CUE_SOURCE_AUDIO_TRIAGE_COMPLETE",
+    "next": "Read terminal stage #2207/#2208/#2210/#2211/#2212 and bounded lexical original-audio controls #2205/#2206/#2209. Keep 'You're incredible' incomplete pending truthful phonetic source proof. Reconcile remaining full-episode source words including rapid closing wife/Wi-Fi, 1355 days and short you, and code-backed immutable versioned transcript preview; two mandatory complete independent word-by-word passes still follow.",
+    "notes": "7/7 formerly zero-evidence cues now at least partially scored, only 6/7 fully scored; full episode raw=1925+52 cached windows and #2191 preview=2009 not imported, 0/0 captions; local CPU/no paid GPU."
   }
 }
