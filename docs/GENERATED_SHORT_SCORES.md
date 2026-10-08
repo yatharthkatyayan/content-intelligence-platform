@@ -269,3 +269,14 @@ When published, append:
 - subscriber conversion;
 - whether the three-verdict CTA actually produced argument/discussion;
 - which pre-publication viewer-score assumptions were confirmed or disproved.
+
+---
+
+## 2026-10-08 — Naoya ego roast + Mai stakes experiment, first render
+
+- Source: JJK S03E04 / source94.
+- Distinct new candidate: `naoya-ego-maki-reversal`, index 1, job #35.
+- Output: `content-94-moment-hook-candidate-1-naoya-eg-r6f8a5886.mp4`, 65.271s at 1080x1920, audio present (artifact inspection control #1888).
+- Source render picture grade: approved G9 `PREMIUM_SDR_MAX_RICH`, automatically selected by the deployed `local-media:` anime media-worker default.
+- **Release verdict: FAIL / DO NOT UPLOAD.** Real rendered-video frames #1889–#1891 reveal a **fully black frame at 56.265s**, directly before the ending/payoff, and a visually low-information distant beach hold around 15.62s. Strong eye/action hook and punch/Naoya reaction do not override a material black-screen pacing defect. No speculative full numeric viewer score, or subjective audio quality claim, until the complete corrected MP4 can be reviewed.
+- QA-driven **v2** authoritative plan and script are persisted; candidate #1 rerender media job **#36** queued, output name `content-94-moment-hook-candidate-1-naoya-eg-r90e980ca.mp4`. Reassess v2 independently against mandatory >=8.5 overall / >=8 hook / >=8 pacing, zero critical defects. User controls public release and permits unlisted upload only **after** this PASS.
