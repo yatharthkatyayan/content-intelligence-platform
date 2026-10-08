@@ -434,7 +434,7 @@
       ]
     },
     "phase10": {
-      "status": "PHASE10B_COMPLETE_FIVE_WINDOWS_STAGED_BUT_TRANSCRIPT_NOT_IMPORTED",
+      "status": "PHASE10B_TERMINAL_92_STAGE_RECORDS_TELEGRAM_DELIVERED",
       "analysis": {
         "sourceCCIssues": 2080,
         "rawBaselineIssue": 2070,
@@ -847,7 +847,15 @@
           "nonMutating": true
         }
       ],
-      "totalStagedEvidenceWordRecords": 92
+      "totalStagedEvidenceWordRecords": 92,
+      "notification10b": {
+        "controlIssue": 2170,
+        "eventId": 650,
+        "deliveryVerificationIssue": 2171,
+        "deliveryStatus": "DELIVERED",
+        "deliveryAttemptCount": 1,
+        "deliveredAt": "2026-10-08T19:16:49.278102Z"
+      }
     }
   },
   "repairCandidates": [
@@ -918,6 +926,6 @@
     "date": "2026-10-09",
     "phase": "PHASE10B_COMPLETE_FIVE_WINDOWS_STAGED_SPRING_RAW_UNCHANGED",
     "next": "Phase10C: safely include acoustically confirmed small.en 'can't' with explicit provenance, repair 13 rejected closing dialogue tokens and remaining court/epilogue gaps, resolve mis-timed raw narrator words and dedupe overlaps, then comprehensive versioned transcript preview/import and finally both mandatory full-episode word-by-word passes.",
-    "notes": "Local deployed 66e9084d111319fcf31eb4f5d913b2c971363303 116 Spring tests passed; 92 staged provisional audio-scored records from 5 disjoint windows, NOT approved caption words; raw Spring still 1925+52 caches, Pass1=0 Pass2=0; no paid GPU/render/upload."
+    "notes": "Local deployed 66e9084d111319fcf31eb4f5d913b2c971363303 116 Spring tests passed; 92 staged provisional audio-scored records from 5 disjoint windows, NOT approved caption words; raw Spring still 1925+52 caches, Pass1=0 Pass2=0; no paid GPU/render/upload. Phase10B Telegram #650 DELIVERED via issue #2171."
   }
 }
