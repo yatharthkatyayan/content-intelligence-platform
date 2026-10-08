@@ -3592,12 +3592,12 @@ def execute_action(
             diagnostic = None
             for comment in github_comments:
                 body = str(comment.get("body") or "")
-                if not body.startswith("### CONTENT CONTROL RESULT\\n"):
+                if not body.startswith("### CONTENT CONTROL RESULT\n"):
                     continue
-                if "```json\\n" not in body:
+                if "```json\n" not in body:
                     continue
                 candidate = json.loads(
-                    body.split("```json\\n", 1)[1].split("\\n```", 1)[0]
+                    body.split("```json\n", 1)[1].split("\n```", 1)[0]
                 )
                 if candidate.get("action") != "local-media.dub-transcript-window":
                     continue
