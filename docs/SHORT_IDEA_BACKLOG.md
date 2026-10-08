@@ -1360,3 +1360,15 @@ roast delivery**, so format success cannot be inferred.
 The exact shortlist, detailed evidence grading, alternative of a *sardonic
 three-verdict* control, and all live YouTube metrics are in
 `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`.
+
+
+## Maki YouTube-first retention ranking — 2026-10-08 (proposed; not selected/queued)
+
+Target audience: US is reported by the user as the channel's largest geography; use accessible American-English timing and humor, **not** an assumed measured national tone preference. Three existing published Shorts do not test sarcasm. The early retention declines and Hallway's comparatively stronger subscriber/share response suggest testing clear instant contradiction **plus** earned story payoff.
+
+1. **PRIORITY 1 FOR BRAINSTORM (NOT LOCKED): Naoya ego roast + Maki mistreatment/vindication mini-arc (A+B hybrid).** Give viewers the antagonist and ironic conflict in the first 1–2 seconds, deliver Naoya/Toji-arrogance receipts immediately, insert only a compact verified prior-treatment/Mai contrast, escalate with Naoya's on-screen technique and defeat, and preserve Maki's *"Sorry. Can you repeat that?"* source-audio payoff. Hypothesis: best balance of reduced first-10s abandonment and meaningful watched seconds. Needs verified earlier-scene availability, story/footage audit and new script lock after discussion. Status: **PROPOSED / RESEARCHING / HUMAN BRAINSTORM PENDING**.
+2. **PRIORITY 2 CONTROL / CONSTRAINED VARIANT: Naoya roast alone.** Highest standalone hypothesis for the instant stop-scroll and early retention, but might repeat one joke and underperform at 30–60s. Status: **RESEARCHING / potential controlled tone variant**.
+3. **PRIORITY 3 SUSTAINED-ARC VARIANT: Maki's past versus present without roast.** Potentially strongest engaged AVD/emotional conversion *conditional on* overcoming its opening-setup cost; reserve as longer-story comparison and a source of 1–2 mini-arc receipts in priority 1. Status: **RESEARCHING / variant, not rejected**.
+4. **PRIORITY 4 DEFER: Zenin clan learned nothing from Toji.** Potentially funny recognition moment for informed fans, but too much family-history setup and cross-episode switching may increase early swipes for cold Shorts-feed viewers. Use at most a brief verified callback in the hybrid; keep as separate experiment later. Status: **DEFERRED as lead / not rejected**.
+
+Initial *planning* runtime for hybrid ~50–65s only if story justifies it; current 86.959s three-verdict Short and G9 finish remain preserved. No uploaded comparison has demonstrated an AVD/retention lift. Do not confuse engaged AVD with retention percentage or US geography with validated US taste. Direct test metrics: stayed-to-watch, 1–3s and 5/10/20% retention, engaged AVD, APV, completion, shares and subscriber conversion. See canonical strategy document for the provisional beat plan and evidence caveats. **No rerender/requeue/publication until angle is explicitly locked.**
