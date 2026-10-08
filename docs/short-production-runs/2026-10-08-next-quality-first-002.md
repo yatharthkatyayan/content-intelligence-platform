@@ -1,7 +1,7 @@
 # Next Quality-First Short 002 — Yuji Convicts Himself (Source 95)
 
 Date: 2026-10-08
-Run status: **ACTIVE — full 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925/1,925, 44 corrected spans, 2 suppression spans, 4 ambiguities); independent Pass 2 IN PROGRESS (569/1,925 reviewed through raw index 568, 29.56%). No G9 render or upload.**
+Run status: **ACTIVE — full 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925/1,925, 44 corrected spans, 2 suppression spans, 4 ambiguities); independent Pass 2 IN PROGRESS (739/1,925 reviewed through raw index 738, 38.39%). No G9 render or upload.**
 Repository branch: `feature/engagement-bait-cross-episode-render`
 
 ## SOP 1–4: Current state and channel evidence
@@ -632,3 +632,18 @@ Independent caption-verification Pass 2 has durably reviewed and checkpointed **
 **Next phase after user continuation:** begin Pass2 at original index **569**, compare each word against original English dubbed CC and existing credible original audio/context, preserve timing/index invariants, maintain cumulative coverage. Do not restart earlier chunks or turn CC timestamps into invented word anchors.
 
 **Pass2 chunk 3 Telegram delivery verified:** [control #2240](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2240) created notification event **#704** (HTTP 202/PENDING); independent [notification.event readback #2241](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2241) confirms **DELIVERED** on first attempt at **2026-10-08T20:53:09.917656Z**, no delivery error. User handoff for next chunk starts at original word index 569; no additional Pass2 chunk auto-started.
+
+
+## 2026-10-09 — PASS 2 CHUNK 4 COMPLETE (569–738)
+
+**Independent source95 full-episode Pass2 completed original immutable WHISPER_X indexes 569–738 (170 individually checked words).** Cumulative independent Pass2 **739/1,925 = 38.39%**, contiguous 0–738, next index **739**. All original word indexes/timing anchors and source/config/raw transcript fingerprint remain unchanged; there was no WhisperX transcript revision. The authoritative detailed decisions and per-range evidence are saved in `docs/transcript-verification/source-95-pass2-ledger.json`, commit `248b7a9dbb9a0012a3f6f4369c5e4e3ec52e7bfb`. The persisted gap/overlap audit passed (739 reviewed indexes, 0 gaps, 0 overlaps).
+
+**Evidence examined:** persisted whole-source raw word/timing context [#2070](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2070), original source-attached English dub closed-caption stream [#2080](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2080) (427 cues), prior genuine original-audio source alignment controls [#2197](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2197), [#2113](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2113), and [#2159](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2159). These are recorded original-dub timing evidence, **not a claim that the ChatGPT model directly consumed/heard dub audio**.
+
+**Main correction:** only sparse raw words 583–587 survive between approximately 400.8 and 430.3 seconds. Pass2 independently reconstructed **64 lexical words** from 12 original source-attached dubbed CC cues covering Yuji's extenuating-circumstances excuse and hope, Higuruma's evidence introduction, antique-shop surveillance, the ATM photo, and Yuji Itadori face/build resemblance. Real scoped original-dub acoustic alignment confirms 'but this excuse is the most relatable. Let's hope' (#2197, 9 scored words / 0 rejected); #2113 supports many later words, and #2159 explicitly scores 'The store has an ATM' including actual scored ATM timing. Some spoken words are still not independently source-word-timed. Therefore treat **400.567–430.429s as SOURCE_AUDIO_CAPTION_UNSAFE** in the unchanged 1,925-word baseline; use a separately accepted selected-shot alignment or creator narration over muted relevant footage, never spread the 64 words over five original source indexes. The 64-word correction is lexical only.
+
+**Other reviewed material:** original 569–582 matches Yuji choosing option two; original 588–738 independently matched Higuruma's ATM-photo rebuttal, toilet-paper line, underage pachinko entry, criminal trespassing/Article130 reasoning, Yuji's protest, legal separation of parlors and ATMs, and 'All you needed…'. Low-confidence raw 'he' at index590 matches the original dubbed CC and was correctly preserved. The unfinished utterance at index738 is completed by subsequent baseline words; resume at 739 rather than prematurely declaring an incomplete natural speech cut.
+
+**Gates:** opening-theme raw 0–2 remains an unresolved independent Pass2 ambiguity for final reconciliation; native source-caption timing-unsafe regions remain tracked separately. No new local ASR, paid GPU, media job, video render, upload, verification READY submission or publication. The production quality-first and G9 finishing requirements remain in force for the eventual video.
+
+**Next continuation:** independent Pass2 at original raw index **739**. Record all words in a new contiguous bounded phase; do not redo already reviewed ranges or silently promote source CC cue timestamps to word anchors.
