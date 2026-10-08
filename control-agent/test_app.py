@@ -2890,5 +2890,37 @@ class ContentControlAgentTest(unittest.TestCase):
                 )
 
 
+    def test_source_cc_forced_alignment_requires_bounded_explicit_stream(self):
+        args = {
+            "relativePath": "JJK/S03E09.mkv",
+            "startTimeSeconds": 345.0,
+            "endTimeSeconds": 375.0,
+            "subtitleStreamIndex": 3,
+            "audioStreamIndex": 1,
+            "language": "en",
+        }
+        call = app.command_to_call("local-media.dub-cc-forced-align-window", args)
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith(
+            "/api/v1/media/local-episode/dub-transcript/cc-forced-align-window"
+        ))
+        self.assertEqual(args, call.body)
+        for change in (
+            {"endTimeSeconds": 376.0},
+            {"startTimeSeconds": -1},
+            {"endTimeSeconds": 345},
+            {"subtitleStreamIndex": None},
+            {"subtitleStreamIndex": "3"},
+            {"subtitleStreamIndex": 2.2},
+            {"audioStreamIndex": -1},
+            {"language": "ja"},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                app.command_to_call(
+                    "local-media.dub-cc-forced-align-window",
+                    {**args, **change},
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
