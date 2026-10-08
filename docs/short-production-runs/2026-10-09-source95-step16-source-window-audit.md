@@ -1,0 +1,56 @@
+# Source95 — SOP Step16 selected-source window and native-audio safety audit
+
+Source **Jujutsu Kaisen S03E09**, sourceContentId **95**, workflow **32**, original English-dub local MKV.
+Created: 2026-10-09 (+05:30). Active production run: [Yuji guilt Short 002](2026-10-08-next-quality-first-002.md).
+Upstream **Step15 locked script**: [JSON](2026-10-09-source95-step15-locked-script.json) / [readable script](2026-10-09-source95-step15-script-lock.md). Do not rewrite verified lexical overlay or rerun whole episode.
+
+## Phase 16A: source-audio identity, native word recoveries, tentative clip windows
+
+**Identity:** local original dub `[Yameii] Jujutsu Kaisen - S03E09 [English Dub] [CR WEB-DL 1080p H264 AAC] [BA885113].mkv`; original English-dub audio stream **1** and original English closed captions stream **3**. Original source SHA-256 `32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438`, independently matched by completed local WhisperX results. Proxy `anime-analysis-32a4517f76de5ec4-7c80c32d4d.mp4`; recorded proxy fingerprint `4ebc9a21e31fd8a45ce1fba3b0d9b05b8e53f2b624d9f23b9156fd4d0219aeec`. Full episode verified two-pass fingerprint `71041cc0a73275476e37fdf982bc08b9f7fd6233c9d2994bbccf624697dfba04`, final lexical state READY. These are **different provenance layers**: full-episode verification remains unchanged and does **not** license using misaligned old raw word clocks for source-caption rendering.
+
+### Authentic, independently provenance-checked selected dub word timing
+
+**Clip02 Yuji confession:** [new original-dub local CC-guided acoustic alignment #2300](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2300), HTTP200, WhisperX original dubbed audio + embedded CC, source SHA verified, exact audio window **881.3–886.7s**, `cueEndSlackSeconds=0.6`, **11 true scored/timed words**, **0 skipped cues**, one rejected/unscored word `deny` (never silently promote this model's missing word). Precise notable native clocks:
+- `Yeah.` **882.144–882.387** (score .674).
+- `I` 883.062–883.143, `killed` 883.163–883.424, `all` 883.504–883.645, `of` 883.665–883.705, `them.` **883.766–883.866** (model scores .762/.807/.821/.794/.909).
+- `I'm` **884.773–884.913**, `not` 884.934–885.075, `going` 885.115–885.336, `to` 885.377–885.457, `it.` **885.779–885.860** (scores .695/.855/.874/.826/.609).
+- **Missing `deny` is NOT guessed:** independent earlier actual source-WHISPER_X `medium.en` original audio diagnostic [#2081](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2081) recovered `deny` **885.487–885.787** at score **.917**, `I'm` 884.786–884.926 at .864 and `it.` 885.827–885.887 at .995. Thus two separate real source-audio diagnostics agree on the confession timeline and the exact lexical quote from [original CC #2080](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2080). Existing earlier transcript-window diagnostic `Yeah,` at **878.02–878.52** is **incorrect time**, superseded by original CC-guided acoustic `Yeah.` ~**882.144–882.387**; do not reintroduce the 878s error by naive stitching.
+- **PROVISIONAL selected original source run 881.72–886.12 seconds** around actual Yuji line, including natural dialogue tail. This is an editorial candidate clip requiring on-media A/V edge verification before finalization; don't copy subtitle cue edges or claim final renderer word-caption authority.
+
+**Clip03 Judgeman death verdict:** previously completed local CC-audio forced alignment [#2128](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2128) verified original source SHA, original dub audio1 CC3; source-actual timing `Guilty!` **889.337–890.200** (.655), `Confiscation!` **890.946–892.218** (.756), `Death` **892.885–893.308** (.854), `penalty!` **893.530–894.234** (.681). This accurately fixes independent local raw-model hallucinations **`Beauty!` / `Confestation!`** in [#2086](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2086) through embedded original-dub CC + genuine audio-guided alignment, *not* false claim WhisperX naturally spelled those words right. Original source CC 889.10–895.60 gives broader subtitle timing, but acoustic words stop by ~894.234; preserve reaction/shot timing naturally. **PROVISIONAL selected source run ~888.92–895.86s**; final end may be adjusted based on reaction shot / scene cut.
+
+### Other protected source-language moments — source CC verified, new selected acoustic review pending
+
+These candidate windows use the authentic original dubbed source CC and directly inspected source shots; **they are not yet claimed native-word-caption safe**. The first, extra narrative text is creator narration with original audio muted, not an invented dubbed quote.
+
+| Step15 beat | Verified original line | Original English-dub CC source range | Candidate source-audio run (provisional, **not executable**) | Source visual/semantic evidence | Status |
+| --- | --- | --- | --- | --- | --- |
+| 08 Higuruma question | “Why did you admit your guilt?” | 1072.989–1075.073 | **1072.68–1075.28** | Tight intense original Higuruma frame 1071.883; shot near 1072.488–1075.283 | Native word-level local check **queued** [#2302](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2302) |
+| 10 Sukuna clue | “Sukuna! You didn't kill them!” | 1087.67–1090.71 | **1087.47–1090.95** | Anime source intercuts vivid action, reaction, flashbacks 1075–1103s; **do not claim talking-face lip-sync at every frame** | Local word-level check **queued** [#2302](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2302) |
+| 12 Innocence declaration | “And so, you're innocent. You've committed no crime.” | 1143.48–1150.32 | **1143.26–1150.52** | Higuruma reclining/reaction, 1145.29 Higuruma and 1138.97 Yuji source frames; preserve 2.4s dramatic gap between assertions unless a motivated split makes sense | Follow-on **source-native word timing** still needed |
+| 14 Yuji remorse | “Regardless of all that, it's still my fault. Because I was too weak to stop him.” | 1152.36–1158.07 | **1152.20–1158.26** | Actual Yuji confession/grief frame 1154.612s, subject center, emotional payoff protected | Follow-on **source-native word timing** still needed |
+
+Frame and shot evidence [Step13 #2283](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2283) and [#2284](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2284). [Targeted selected six-unit original proxy review.shots #2301](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2301) was queued as separate **read-only** local source shot metadata; do not claim complete without actual result.
+
+### Narration footage / story-order mapping (no dialogue overlap)
+
+- **Beat00 hook 3.5s:** creator original VO only on original source footage with source audio muted; use **courtroom or Judgeman staging** before the source Yuji 881.8–885.9 confession when it prevents a duplicated 3.5s moving-confession replay. Initial Step15 Yuji-face still alternative is permissible as a deliberate hold, **not** an accidental low-information repeated original shot. Exact chosen visual focus/hold deferred to Step17.
+- **Beat04/05 courtroom background context:** actual native courtroom establishing footage around **841.257s** (Yuji/Higuruma at rail), **864.218s** (Yuji holding rail) and **872.976s** (Judgeman); VO explains why court is retried. Avoid claiming original moving dialogue on a VO shot. Any revisited episode time is an intentional editorial flashback, not erroneous double-cut source content.
+- **Beat06 sword narration:** original Higuruma **glowing Executioner's Sword ~982.190s** plus actual anime fight/reaction source, not a random stock image. Full-source audible story around963–976s describes the stakes; narration should be newly authored and source-muted.
+- **Beat07/09 evidence escalation:** real Higuruma facial reaction around1071.883s, actual fights around1076–1103s and meaningful flashback intercuts. Source voice must not accidentally bleed beneath generated Kokoro narration; preserve face/action information through non-blind subject-aware framing later.
+- **Beat11 legal reasoning:** use exact existing narration words over semantically relevant muted original source from1116–1143s. **Do not use the original 1116–1128s Article39 speech as falsely aligned source-caption audio.**
+- **Beat13/15 reaction/ending:** Yuji actual face/hand gesture ~1154.612 and later Higuruma posture around1161–1173s; after native Yuji speech ends, close with original creator VO + matched orange captions, no point-transfer invention, generic black screen or invented scene.
+
+### Crucial editor constraints
+
+1. **Six SOURCE_AUDIO regions** selected in a 15-beat locked story; each requires native source-word timing and natural audio/clip/caption boundaries. Acoustic provenance is an independent per-shot evidence layer and **cannot silently replace 1,925 immutable full-episode WhisperX raw indexes or final verified words**; Step18/19 must establish that the actual renderer can consume the trustworthy selected word timings, or source-mute/creator-VO affected clip after reasonable bounded local repair and story review.
+2. The original source speaker/scene quote is authentic even if the media worker cut may have dialogue mid-shot; future inspection must verify no chopped words, no mid-thought starts/ends and no repeated echo/rewind jitter. Avoid visually/aurally mismatched Higuruma voice over unmotivated unrelated shots.
+3. Restore quality with **local-worker-only** short native-dub diagnostics; no paid/cloud GPU, no whole-episode WhisperX redo and no reinitialization of READY verification. Do not abuse selected-acoustic evidence as proof that `source-native` captions are render-ready if the CreativePlan/renderer cannot actually use it.
+4. Maintain non-linear flashback/reveal structure from Step15, <=180s hard duration, G9 `PREMIUM_SDR_MAX_RICH` final visual finish and actual MP4 AI QA >=8.5 overall, >=8 hook, >=8 pacing, zero critical defects.
+5. The full **Step16 exit gate remains OPEN** until all selected source runs are checked, original word timing for all preserved source audio is safe or intentionally replaced, shot metadata and window choices verified, and scene time bounds resolved. This ledger marks **Phase16A progress**, not Step16 COMPLETE / FinalPlan PASS.
+
+## Phase16A checkpoint / next bounded action
+
+- Confirm queued shot map #2301 and local Higuruma selected audio alignment #2302; read actual results and revise these provisional boundaries on evidence, including any missing/rejected words.
+- Then run one bounded serial CPU source-dub forced-alignment for **1142.8–1159s** to verify innocence/remorse dialogue; repair only irreparable short words with earlier original-dub evidence or choose truthful creator audio after demonstrated quality limits. The original uninterrupted source audio remains preferred where accurate.
+- Commit final selected timeline/scenes and exact source start/end, natural shot edges, audio mode and caption-safety map only **after** result. Next Step17 handles crop/reframe positions.
