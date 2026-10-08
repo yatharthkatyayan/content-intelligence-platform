@@ -1451,6 +1451,24 @@ class ContentControlAgentTest(unittest.TestCase):
         )
         self.assertEqual(payload, call.body)
 
+    def test_publication_scheduling_recommendations_map_to_read_only_api(self):
+        call = app.command_to_call(
+            "publication.scheduling-recommendations",
+            {"days": 28, "count": 3},
+        )
+        self.assertEqual("GET", call.method)
+        self.assertTrue(call.url.endswith(
+            "/api/v1/publications/scheduling/recommendations?days=28&count=3"
+        ))
+        self.assertIsNone(call.body)
+
+    def test_publication_scheduling_recommendations_reject_invalid_count(self):
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "publication.scheduling-recommendations",
+                {"days": 28, "count": 5},
+            )
+
     def test_publication_review_metadata_maps_to_snippet_only(self):
         payload = {
             "title": "Naoya Thought Maki Was No Toji",
