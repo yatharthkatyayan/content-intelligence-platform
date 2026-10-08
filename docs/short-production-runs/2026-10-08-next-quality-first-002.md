@@ -72,3 +72,10 @@ Local updater control **#2033** verified deployed SHA **`efdc1f506dcd0d5492b9b73
 Control **#2034** executed new read-only `local-media.dub-transcript-cache-key` and returned HTTP 200: actual worker provider is **`groq`**, `fullEpisodePreferred=true`, source95 fingerprint `32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438`, provider config fingerprint `eded6e12d1bbed116aa576310a8c04d49f44412d0ec63134e53bd329b07aeb3f`. This definitively explains why the unmodified global full-episode transcription route would not create the required WHISPER_X baseline. Do NOT repeat it blindly.
 
 A 14-second diagnostic at original episode **1073–1087s** using **`localWhisperxOnly=true`** and model **`medium.en`** was requested via control **#2035**. This bypasses the global provider without changing existing cache identity or touching unrelated stages. It is a *diagnostic-only* attempt, not proof of successful transcription or caption verification until result arrives.
+
+## 2026-10-08 — local-only Phase 1 handoff
+
+- Local worker 14-second medium.en WhisperX diagnostic **#2035** is still **PROCESSING** at the last control check; it must not be treated as transcription success or as a finished full-episode cache. Do not start a duplicate heavy CPU task while it remains active.
+- **No paid GPU** remains an explicit user-wide instruction, also now in `AGENTS.md` highest-priority execution restrictions.
+- Telegram ACTION_REQUIRED notification issue **#2036**, event **#595**, verified **DELIVERED** through issue **#2037** at 2026-10-08 15:26:22 UTC, one attempt. User can ask `continue source95 local WhisperX recovery` to check diagnostic and proceed with safe local full-episode processing.
+- In the meantime do not upload or publish any source95 Short, assume Groq is authoritative, claim 2-pass verification, or erase already completed episode proxy/video work.
