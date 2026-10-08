@@ -248,6 +248,70 @@
       "skippedWindowEdgeCues": 2,
       "status": "PROVISIONAL_EVIDENCE_NOT_PASS1_APPROVED",
       "qualityNote": "Actual acoustic alignment scores >=0.45, but several critical nouns omitted; must verify completeness and recover rejected terms before full-versioned import."
+    },
+    "epiloguePhase8": {
+      "status": "STAGED_NOT_VERIFIED",
+      "sourceId": 95,
+      "originalDubStream": 1,
+      "originalCCStream": 3,
+      "windows": [
+        {
+          "issue": 2118,
+          "stageIssue": 2120,
+          "start": 1352,
+          "end": 1382,
+          "scoredWords": 62,
+          "rejectedWords": [
+            "to",
+            "worry",
+            "days.",
+            "What",
+            "you",
+            "I"
+          ],
+          "partialEdgeCues": 2
+        },
+        {
+          "issue": 2119,
+          "stageIssue": 2121,
+          "start": 1368,
+          "end": 1398,
+          "scoredWords": 58,
+          "rejectedWords": [
+            "are",
+            "you"
+          ],
+          "partialEdgeCues": 0
+        }
+      ],
+      "overlapAudit": {
+        "rangeSeconds": [
+          1368,
+          1382
+        ],
+        "matchedWords": 27,
+        "maxMatchedStartTimeDriftSeconds": 0.02,
+        "notes": "Observed complementary acoustic candidates: 'are' near 1371.9s in 2118; 'I' near 1374.44s in 2119. Requires audited original-baseline-boundary splice, lexical verification and further gap repair. Counts are overlapping, not unique."
+      },
+      "focusedFollowUps": [
+        {
+          "issue": 2123,
+          "window": [
+            342,
+            354
+          ],
+          "status": "REQUESTED"
+        },
+        {
+          "issue": 2124,
+          "window": [
+            410,
+            426
+          ],
+          "status": "REQUESTED"
+        }
+      ],
+      "approvalStatus": "ZERO_WORDS_REVIEWED_NO_REVISED_IMPORT"
     }
   },
   "repairCandidates": [
