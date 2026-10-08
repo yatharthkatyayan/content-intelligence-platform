@@ -3609,7 +3609,17 @@
             347,
             361
           ],
-          "region": "Yuji courtroom option gap"
+          "engine": "WHISPER_X",
+          "model": "small.en",
+          "status": "HTTP200",
+          "wordCount": 46,
+          "lowConfidence": [
+            {
+              "text": "If",
+              "confidence": 0
+            }
+          ],
+          "note": "Original dub 46 timed words; most source-aligned, leading clipped-boundary If not secure. Align only valid source times to CC/candidate, no source raw import."
         },
         {
           "issue": 2232,
@@ -3617,12 +3627,62 @@
             406,
             420
           ],
-          "region": "Higuruma camera ATM gap"
+          "engine": "WHISPER_X",
+          "model": "small.en",
+          "status": "HTTP200",
+          "wordCount": 31,
+          "lowConfidenceWordCount": 0,
+          "note": "Original-dub camera/security-ATM 31 time-anchored words with all scores>=.45, supports existing original CC."
+        },
+        {
+          "issue": 2233,
+          "window": [
+            360,
+            375.8
+          ],
+          "engine": "WHISPER_X",
+          "model": "small.en",
+          "status": "HTTP200_ONLY_ONE_WORD_NOT_SUFFICIENT",
+          "wordCount": 1,
+          "recognizedText": "Yes!",
+          "note": "Audio scene long but ASR yielded only Yes! — poor/possibly spurious, do not accept as a complete transcript or endlessly rerun this same model."
+        },
+        {
+          "issue": 2234,
+          "window": [
+            419.2,
+            431.5
+          ],
+          "engine": "WHISPER_X",
+          "model": "small.en",
+          "status": "HTTP200",
+          "wordCount": 23,
+          "lowConfidenceWordCount": 0,
+          "recognizedLexicalDefect": "UGE Tadori",
+          "correctCanonical": "Yuji Itadori",
+          "note": "Genuine original audio word timings further support security evidence; contextual CC resolves phonetic canonical name."
+        },
+        {
+          "issue": 2235,
+          "window": [
+            541,
+            555
+          ],
+          "engine": "WHISPER_X",
+          "model": "small.en",
+          "status": "HTTP200",
+          "wordCount": 18,
+          "lowConfidenceWordCount": 0,
+          "recognizedText": "Something's wrong. You're pretty tough. At least I still have that. Because I can't control my cursed energy.",
+          "note": "18 word timings recovered from shifted gavel/narrator raw baseline; original English CC and canon corroborate. Actual original-source auto-captions still need native selected-range overlap/coverage audit before allowed."
         }
       ],
-      "status": "SUBMITTED_AWAITING_TERMINAL_RESULTS",
+      "status": "ALL_FIVE_DIAGNOSTICS_TERMINAL_REVIEW_ONLY_PASS2_MAY_USE_RESULTS",
       "sourceFingerprint": "32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438",
-      "sourceAudioDubStreamIndex": 1
+      "sourceAudioDubStreamIndex": 1,
+      "outcome": "SHORT_SPLIT_ASR_IMPROVES_LARGE_GAPS_BUT_NOT_ALL_WINDOWS; MANUAL_SOURCE_CC_PLUS_CONTEXT_MUST_REMAIN; NO RAW DB MUTATION",
+      "totalWordRecords": 119,
+      "useInPass2": true
     }
   },
   "repairCandidates": [
