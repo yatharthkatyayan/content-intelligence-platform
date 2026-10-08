@@ -3615,6 +3615,14 @@ def command_to_call(
             payload,
         )
 
+    if action == "local-media.dub-transcript-cache-key":
+        relative_path = required_text(args, "relativePath")
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/local-episode/dub-transcript/cache-key",
+            {"relativePath": relative_path},
+        )
+
     if action == "local-media.dub-transcript-window":
         relative_path = required_text(
             args,
@@ -3640,18 +3648,33 @@ def command_to_call(
         language = str(
             args.get("language") or "en"
         ).strip()
+        local_whisperx_only = args.get("localWhisperxOnly", False)
+        if not isinstance(local_whisperx_only, bool):
+            raise ValueError("localWhisperxOnly must be a boolean")
+        model_override = args.get("modelOverride")
+        if local_whisperx_only:
+            if end_time - start_time > 30.0:
+                raise ValueError("Local CPU WhisperX probe must be <=30 seconds")
+            if model_override not in (None, "small.en", "medium.en", "large-v3"):
+                raise ValueError("Unsupported local WhisperX diagnostic model")
+        elif model_override is not None:
+            raise ValueError("modelOverride requires localWhisperxOnly=true")
+        payload = {
+            "relativePath": relative_path,
+            "language": language,
+            "startTimeSeconds": start_time,
+            "endTimeSeconds": end_time,
+        }
+        if local_whisperx_only:
+            payload["localWhisperxOnly"] = True
+            payload["modelOverride"] = model_override or "medium.en"
         return HttpCall(
             "POST",
             (
                 f"{MEDIA_WORKER_BASE_URL}"
                 "/api/v1/media/local-episode/dub-transcript/window"
             ),
-            {
-                "relativePath": relative_path,
-                "language": language,
-                "startTimeSeconds": start_time,
-                "endTimeSeconds": end_time,
-            },
+            payload,
         )
 
     if action == "local-media.visual-context":
