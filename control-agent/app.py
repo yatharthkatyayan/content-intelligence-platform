@@ -4492,6 +4492,12 @@ def command_to_call(
             f"{SPRING_BASE_URL}/api/v1/youtube/auth/test",
         )
 
+    if action == "youtube.auth-scopes":
+        return HttpCall(
+            "GET",
+            f"{SPRING_BASE_URL}/api/v1/youtube/oauth/granted-scopes",
+        )
+
     if action == "youtube.channels":
         return HttpCall(
             "GET",
