@@ -693,7 +693,7 @@ Classify defects as creative/editorial, source-selection, framing, caption,
 audio or renderer/technical.
 
 After the final rendered version is accepted, record a pre-publication
-viewer-oriented score in `docs/GENERATED_SHORT_SCORES.md`. Keep this distinct
+viewer-oriented score in `docs/GENERATED_SHORT_SCORES.md`. **Mandatory AI QA release gate (2026-10-08): overall >=8.5/10, hook >=8.0/10, pacing/retention >=8.0/10 and no critical technical/editorial defects.** These are model-led release criteria in this dedicated review, not a new Spring/database approval gate. Any fail needs a creative/technical revision and rescore before upload; release still requires separate user approval. Keep this distinct
 from technical PASS/FAIL: score scroll-stop strength, premise clarity,
 story/argument coherence, pacing/retention, visual presentation, caption
 information flow, payoff/comment trigger and transformative originality. If
