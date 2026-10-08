@@ -858,7 +858,7 @@
       }
     },
     "phase10c": {
-      "status": "FIFTEEN_REGION_NONOVERLAP_MODEL_AUDITED_SERVER_PREVIEW_PENDING",
+      "status": "PHASE10C_COMPLETE_PREVIEW2009_NOT_IMPORTED_SEVEN_SHORT_CUES_PLUS_UNCERTAINTIES",
       "sourceContentId": 95,
       "referenceRawFingerprint": "033298871410c555c6ac2449a020e35c5b5893b326f3352bedcb79b50c28aadc",
       "controls": [
@@ -1042,6 +1042,157 @@
           }
         ],
         "warning": "Only model-side projected selection simulation, NOT a server approved preview/import and NOT real two-pass captions."
+      },
+      "finalStages": [
+        {
+          "stageIssue": 2176,
+          "sourceIssue": 2173,
+          "words": 7,
+          "status": "STAGED"
+        },
+        {
+          "stageIssue": 2182,
+          "sourceIssue": 2177,
+          "words": 27,
+          "status": "STAGED"
+        },
+        {
+          "stageIssue": 2186,
+          "sourceIssue": 2178,
+          "words": 23,
+          "status": "STAGED"
+        },
+        {
+          "stageIssue": 2188,
+          "sourceIssue": 2179,
+          "words": 8,
+          "status": "STAGED"
+        },
+        {
+          "stageIssue": 2190,
+          "sourceIssue": 2183,
+          "words": 17,
+          "status": "STAGED"
+        }
+      ],
+      "serverPreview15": {
+        "issue": 2191,
+        "status": "PREVIEW_ONLY_NOT_IMPORTED",
+        "original": 1925,
+        "removed": 45,
+        "added": 129,
+        "proposed": 2009,
+        "regionCount": 15,
+        "previewFingerprint": "8597dd04e9c8c9c51e0c318e63e9d585d639a39f336096f5197b931e16ecc5c8",
+        "imported": false,
+        "captionVerified": false
+      },
+      "failedMissingWordRetests": [
+        {
+          "issue": 2180,
+          "range": [
+            1353.6,
+            1358.9
+          ],
+          "aligned": 15,
+          "rejected": [
+            "days"
+          ]
+        },
+        {
+          "issue": 2189,
+          "range": [
+            1355.5,
+            1359.25
+          ],
+          "aligned": 7,
+          "rejected": [
+            "days"
+          ],
+          "alternateSource": "small.en issue2175 days@1357.926-1358.226 confidence0.847"
+        },
+        {
+          "issue": 2184,
+          "range": [
+            1361.9,
+            1364.45
+          ],
+          "target": "What are you planning to do now?",
+          "rejectedConfidence": {
+            "you": 0,
+            "are": 0.332
+          }
+        },
+        {
+          "issue": 2185,
+          "range": [
+            1394.95,
+            1397.45
+          ],
+          "target": "See you later",
+          "lowConfidenceYou": 0.048
+        }
+      ],
+      "acousticEvidencePresenceAudit": {
+        "status": "SUPPORTING_EVIDENCE_TRIAGE_ONLY_NOT_PASS1",
+        "originalCueCount": 427,
+        "sourceDiagnosticIssues": [
+          2111,
+          2113,
+          2118,
+          2119,
+          2158,
+          2159,
+          2161,
+          2162,
+          2163,
+          2173,
+          2177,
+          2178,
+          2179,
+          2183,
+          2098,
+          2128,
+          2081,
+          2087
+        ],
+        "zeroEvidenceShortCues": [
+          {
+            "start": 151.568,
+            "text": "Huh?"
+          },
+          {
+            "start": 153.528,
+            "text": "Oh!"
+          },
+          {
+            "start": 204.663,
+            "text": "That badge."
+          },
+          {
+            "start": 789.664,
+            "text": "You're incredible!"
+          },
+          {
+            "start": 899.399,
+            "text": "Higuruma."
+          },
+          {
+            "start": 1203.953,
+            "text": "Hmm?"
+          },
+          {
+            "start": 1348.097,
+            "text": "Huh?"
+          }
+        ],
+        "sparselySupportedLongCue": {
+          "start": 400.567,
+          "text": "but this excuse is the most relatable.",
+          "observed": 1,
+          "estimatedTokens": 7
+        },
+        "warning": "Per cue presence does NOT prove all its words scored or spelled correctly; duplicates, confidence and source/CC differences remain unresolved."
       }
     }
   },
@@ -1111,8 +1262,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10C_SOURCE_TIMING_AUDIT_15_SELECTIONS_PROPOSED",
-    "next": "Read #2191 server read-only 15-region preview result and #2190 stage; validate pending #2184/#2185/#2186/#2188/#2189. Next focus bounded repairs on three specific clusters 349-374, 400-429, 1353-1394. Only complete audio reconstruction may precede two full-caption passes.",
-    "notes": "Projected 2009 after 15 selections is NOT imported/verified. Original 1925, 52 caches, Pass1=0 Pass2=0."
+    "phase": "PHASE10C_COMPLETE_COMPOSITE_PREVIEW2009_NO_IMPORT",
+    "next": "Phase10D: original-dub local CPU short-word evidence for 7 cue positions 151/153/204/789/899/1203/1348 plus sparse 400.567 cue, reconcile low-score you/days, wife/Wi-Fi lexical ambiguity, complete staged court/epilogue missing-word reconciliation. Only then approve a genuinely complete revised authoritative raw version for two independent full-episode word-by-word passes.",
+    "notes": "2009 words is preview-only technical proposal #2191, NOT imported; original Spring raw=1925 words, 52 checkpoints, two caption passes each 0; no paid GPU/video/upload."
   }
 }
