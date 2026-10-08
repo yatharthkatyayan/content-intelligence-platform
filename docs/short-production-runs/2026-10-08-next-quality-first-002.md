@@ -1,7 +1,7 @@
 # Next Quality-First Short 002 — Yuji Convicts Himself (Source 95)
 
 Date: 2026-10-08
-Run status: **ACTIVE — full 1,925-word WHISPER_X baseline AVAILABLE; correction-first caption Pass 1 IN PROGRESS (0–103 / 1,925 reviewed). Full Pass2 / render / upload NOT STARTED.**
+Run status: **ACTIVE — full 1,925-word WHISPER_X baseline AVAILABLE; correction-first caption Pass 1 IN PROGRESS (0–568 / 1,925 reviewed). Full Pass2 / render / upload NOT STARTED.**
 Repository branch: `feature/engagement-bait-cross-episode-render`
 
 ## SOP 1–4: Current state and channel evidence
@@ -539,3 +539,17 @@ User explicitly corrected the Phase10E/10F direction: **WhisperX will not recove
 - Source-CC `Huh?` and `Oh!` reaction cues at ~151.568–154.529s have valid separately staged acoustic evidence but are absent from the unchanged baseline; record that time as **provisional SOURCE_AUDIO_CAPTION_UNSAFE** for naive baseline source-dialogue caption renderer. This does **not** stop linguistic Pass1 review.
 
 Next: continue beginning-to-end Pass1 from **index 104**, then independent Pass2 from 0. Audit actual original English-dub context and source-caption-unsafe ranges; after all ambiguity is evidence-reconciled, submit verified span payload and confirm runtime READY. Only then script/plan/render G9 and perform >=8.5/10 viewer QA. No paid GPU, new full-episode ASR, render or upload.
+
+
+### Correction-first continuation: Pass1 chunks 2–5 complete (2026-10-09)
+
+The new source95 pass1 ledger is authoritative and preserves **five contiguous** completed phases, immutable word indexes **0–568 inclusive**, **569 / 1,925 reviewed (29.56%)**, next word **569**. Original CC evidence remains original source subtitle stream3 via #2080; aligned baseline original `WHISPER_X medium.en` from #2070 remains 1,925 words. No new preprocessing job, no alternate raw version, no timestamp fabrication or paid GPU.
+
+- **Chunk 2 (104–224):** Correct `Judge Mann` → `Judgeman` twice (indexes 140–141, 190–191), remove isolated zero-confidence unsupported `but` lexically across authentic 216–224 phrase. Original `That badge.` at ~204.7–205.8 absent from raw index sequence; preserve scored evidence #2196/#2204 but flag caption-safe gating separately.
+- **Chunk 3 (225–342):** De-duplicate raw simultaneous `deadlier.` word indexes 265–266, each real baseline anchor preserved but effective phrase shown once; correct `packs` → `pacts` at word331 from the actual original English dub closed captions.
+- **Chunk 4 (343–465):** Correct two more canonical `Judge Mann` occurrences to `Judgeman` at indexes 375–376 and 460–461, corroborated by the episode's own English-dub CC. All other words of courtroom directions and rights specifically checked.
+- **Chunk 5 (466–568):** **Major missing dialogue fixed lexically without a new ASR run.** Original raw 525–527 had only the stray `that?` and late `basically screwed` with an almost 28-second internal omission. The *original source-attached English-dub CC* and previously genuine local acoustic source checks (#2111/#2158/#2179/#2205/#2206/#2217) support Yuji's three options, denial, the uncertainty about the evidence, the `grave` metaphor and `I regret it!`. The complete 94-word original-source CC phrase is recorded as a **VERIFIED_CORRECTED lexical overlay across the three original anchor indexes**, explicitly **not** 94 per-word measured timestamps. This follows source94's proven late-dialogue lexical restoration pattern. Also restore `But what if` before `confessing lightens my sentence` across original index528–531 and adjust `then` → `And` index559 using CC/context.
+- **Caption timing safety:** `345.44–376.21s` and the missing prefix `376.251–376.89s` are documented as `SOURCE_AUDIO_CAPTION_UNSAFE` in the source-specific ledger. Their phrasing is useful for episode intelligence/script/story, but **do not** claim individual word timing or run word-timed native source dialogue captions here until a clip-specific validated alignment exists. Preserve all original voiced source artifacts; use source-muted visuals and original creator narration if the Short needs this context but the captions cannot be made safe.
+- **Review discipline:** index0–2 still carries a bounded, explainable Pass1 ambiguity about stray pre-93s opening-theme words, explicitly set for independent Pass2 instead of pretending it was solved. Pass2 remains 0 and final READY is **not claimed**. Other undecided words are recorded with actual evidence and revisited, not used to pause every phase.
+
+**Next stage:** full Pass1 resumes from **immutable index569** (post-courtroom-option argument). After all 1,925 baseline words are genuinely reviewed, independently review every word again in Pass2; reconcile all remaining lexical ambiguity and caption-unsafe intervals as a separate creative/editing gate, then submit/confirm Spring READY. G9 creative rendering remains forbidden before required QA prerequisites.
