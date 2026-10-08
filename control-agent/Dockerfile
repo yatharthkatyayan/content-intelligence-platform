@@ -9,7 +9,9 @@ RUN apt-get update \
 WORKDIR /app
 
 COPY app.py /app/app.py
+COPY whisperx_recovery.py /app/whisperx_recovery.py
 COPY test_app.py /app/test_app.py
+COPY test_whisperx_recovery.py /app/test_whisperx_recovery.py
 
 RUN mkdir -p \
     /app/state \
