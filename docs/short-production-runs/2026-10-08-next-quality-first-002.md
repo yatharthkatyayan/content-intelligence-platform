@@ -1,7 +1,7 @@
 # Next Quality-First Short 002 — Yuji Convicts Himself (Source 95)
 
 Date: 2026-10-08
-Run status: **ACTIVE — source/video editorial discovery started; mandatory WHISPER_X transcript baseline BLOCKED. NO final script, render or upload.**
+Run status: **ACTIVE — full 1,925-word WHISPER_X baseline AVAILABLE; correction-first caption Pass 1 IN PROGRESS (0–103 / 1,925 reviewed). Full Pass2 / render / upload NOT STARTED.**
 Repository branch: `feature/engagement-bait-cross-episode-render`
 
 ## SOP 1–4: Current state and channel evidence
@@ -520,3 +520,22 @@ All stages #2220/#2221/#2222 are **confirmed nonmutating**. They preserve 42 acc
 **Phase 10E safe stop / Phase 10F next:** investigate an alternate reliable *local CPU original-audio* lexical/alignment mechanism for persistently weak short words, with true per-word timing and independent evidence. Reconcile `you` at ~1363s and ~1396s, the original fast `wife`/CC `Wi-Fi` disagreement at ~1413s, and the raw duplicate “deadlier” word indexes 265/266 around 232.77s. Audit all original+staged coverage for overlaps and remaining missing words. Only after that can one fully supported revised WHISPER_X transcript be versioned/imported, followed by two **complete independent beginning-to-end word-by-word validation passes**. Phase10E still leaves Pass1 **0**, Pass2 **0**, the original Spring **1,925-word / 52-window** raw baseline unchanged, #2191 2,009-word partial preview **not imported**, and the selected Yuji Short **not rendered or published**. Local worker only, **no paid GPU**. The source95 pass ledger documents all exact control IDs, lexical blockers, and terminal states.
 
 **Phase10E phone handoff verified:** `notification.send` control **#2223** accepted rich `ACTION_REQUIRED` event **#696**. Independent `notification.event` readback **#2224** returned `DELIVERED` on the first attempt at `2026-10-08T20:08:11.059500Z`, zero error. The user was notified that Phase10E finished, that short words remain unverified, and that the next requested continuation is Phase10F. No media operation is being claimed complete beyond the three terminal review diagnostics and three nonmutating staging calls.
+
+
+## 2026-10-09 — User-confirmed correction-first two-pass override; source95 Pass1 started
+
+User explicitly corrected the Phase10E/10F direction: **WhisperX will not recover every spoken word reliably, and full-episode two-pass caption verification exists precisely to repair missing, wrong or garbled words using original English-dub CC, online sources and contextual human/model editorial judgment.** Repeated failures to score the same short function words must **not** block entering Pass1. Current 1,925-word original source95 `WHISPER_X medium.en` full-episode baseline is successfully imported, with matching original source fingerprint and available proxy/video preprocessing; no new raw baseline import is necessary merely to correct lexemes.
+
+**Verified, accepted precedent:** source94/JJK S03E04 completed Pass1 and independent Pass2 over **1,877 / 1,877** baseline indexes. Its final 123-span submission contained 52 corrected spans, including corrections with **omitted extra lexical words** within genuine existing baseline anchor spans; 2 misleading theme/preview spans were suppressed. The Spring verification submission #1263 and independent readback #1264 returned READY, zero ambiguities. Significant truly unanchored source dialogue was separately marked `SOURCE_AUDIO_CAPTION_UNSAFE`; production could still proceed using accurate narration over muted original video, with native-audio captions excluded in those exact ranges. This is a settled operational pattern, not a new unvalidated shortcut.
+
+**Supersedes Phase10E's earlier instruction** that source95 cannot enter Pass1 until all low-score words (`You're`, `days`, `grave`, `you`) or every CC cue are perfectly forced-aligned. Keep #2191's provisional 2,009-word revised preview **unimported** and all real scored staged evidence intact. The source95 verification must operate on the stable **1,925 indexed raw baseline**; only future *editorially essential* original-audio sections may trigger a bounded new local alignment if their native-source captions cannot otherwise be safely supported. No invented word-level timestamps or blind subtitle replacement. Source-cue text absent from the raw timing sequence gets flagged `SOURCE_AUDIO_CAPTION_UNSAFE` and handled appropriately in the CreativePlan.
+
+**Pass1 chunk 1 is durably complete**, source95 ledgers now mark indices **0–103 reviewed (104/1,925; 5.40%)**, next index **104**:
+
+- Indices **3–44**, **46–87**, **90–103** explicitly compared with original source-attached English-dub CC control #2080 and full episode context and accepted unchanged. This includes multiple low WhisperX confidence short words correctly corroborated by the dub CC.
+- Word **45** original `Judgment.` corrected to canonical **`Judgeman,`**, supported by original CC at 129s.
+- Words **88–89** original `Judge Mann` corrected to canonical **`Judgeman`**, supported by original CC at 160s.
+- Early low-confidence word indexes **0–2** (`you / Thank / you` at ~20–39s) recorded `PASS1_AMBIGUOUS`, likely opening-theme non-dialogue: CC describes opening-theme music and no original English dialogue cue occurs before ~93.6s. Review independently in Pass2 for possible `SUPPRESSED_NON_SPEECH` without inventing dub speech.
+- Source-CC `Huh?` and `Oh!` reaction cues at ~151.568–154.529s have valid separately staged acoustic evidence but are absent from the unchanged baseline; record that time as **provisional SOURCE_AUDIO_CAPTION_UNSAFE** for naive baseline source-dialogue caption renderer. This does **not** stop linguistic Pass1 review.
+
+Next: continue beginning-to-end Pass1 from **index 104**, then independent Pass2 from 0. Audit actual original English-dub context and source-caption-unsafe ranges; after all ambiguity is evidence-reconciled, submit verified span payload and confirm runtime READY. Only then script/plan/render G9 and perform >=8.5/10 viewer QA. No paid GPU, new full-episode ASR, render or upload.
