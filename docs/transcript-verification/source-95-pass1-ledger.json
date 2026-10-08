@@ -250,7 +250,7 @@
       "qualityNote": "Actual acoustic alignment scores >=0.45, but several critical nouns omitted; must verify completeness and recover rejected terms before full-versioned import."
     },
     "epiloguePhase8": {
-      "status": "STAGED_NOT_VERIFIED",
+      "status": "EVIDENCE_STAGED_GAPS_UNRESOLVED",
       "sourceId": 95,
       "originalDubStream": 1,
       "originalCCStream": 3,
@@ -300,7 +300,15 @@
             342,
             354
           ],
-          "status": "REQUESTED"
+          "status": "COMPLETE_UNRESOLVED",
+          "alignedWords": 24,
+          "rejectedWords": [
+            "prove",
+            "I",
+            "entered"
+          ],
+          "partialEdgeCues": 2,
+          "staged": false
         },
         {
           "issue": 2124,
@@ -308,7 +316,16 @@
             410,
             426
           ],
-          "status": "REQUESTED"
+          "status": "COMPLETE_UNRESOLVED",
+          "alignedWords": 24,
+          "rejectedWords": [
+            "is",
+            "footage,",
+            "near",
+            "ATM"
+          ],
+          "partialEdgeCues": 1,
+          "staged": false
         }
       ],
       "approvalStatus": "ZERO_WORDS_REVIEWED_NO_REVISED_IMPORT"
