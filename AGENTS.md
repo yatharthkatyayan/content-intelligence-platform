@@ -630,7 +630,7 @@ Current machine constraints are explicit:
 Until a controlled benchmark proves otherwise:
 - run only one heavy media/ML operation at a time;
 - do not overlap local WhisperX and creative rendering;
-- do not add another local ASR/model process for review;
+- do not launch a second concurrent ASR/model process or a new ASR service merely as a redundant caption-review opinion; sequential, bounded diagnostic **long-gap recovery** through the existing local media worker is explicitly permitted and required where real source dialogue was omitted, per the 2026-10-09 correction rule;
 - treat lightweight review reads/audio delivery separately from heavy video
   decode/transcode/analysis;
 - render should take heavy-lane priority over background preprocessing at safe
