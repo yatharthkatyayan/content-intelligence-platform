@@ -1359,7 +1359,7 @@
           "status": "ONE_WORD_ZERO_REJECTED",
           "wordCount": 1,
           "stageIssue": 2210,
-          "stageStatus": "PENDING",
+          "stageStatus": "STAGED_CONFIRMED_HTTP_200_NONMUTATING",
           "words": [
             "Higuruma 899.701-900.566 0.860"
           ]
@@ -1373,7 +1373,7 @@
           "status": "ONE_WORD_BORDERLINE_CONFIDENCE",
           "wordCount": 1,
           "stageIssue": 2211,
-          "stageStatus": "PENDING",
+          "stageStatus": "STAGED_CONFIRMED_HTTP_200_NONMUTATING",
           "words": [
             "Hmm 1204.234-1204.456 0.455"
           ]
@@ -1387,7 +1387,7 @@
           "status": "ONE_WORD_ZERO_REJECTED",
           "wordCount": 1,
           "stageIssue": 2212,
-          "stageStatus": "PENDING",
+          "stageStatus": "STAGED_CONFIRMED_HTTP_200_NONMUTATING",
           "words": [
             "Huh 1348.199-1348.483 0.634"
           ]
@@ -1446,18 +1446,14 @@
           ],
           "rejected": [],
           "stageIssue": 2214,
-          "stageStatus": "PENDING"
+          "stageStatus": "STAGED_CONFIRMED_HTTP_200_NONMUTATING"
         }
       ],
       "acousticOriginalZeroEvidenceCuesRemaining": 0,
       "originalZeroEvidenceCues": 7,
       "fullyAcousticallyScoredCues": 6,
       "partiallyScoredCues": 1,
-      "pendingFurtherChecks": [
-        2205,
-        2206,
-        2209
-      ],
+      "pendingFurtherChecks": [],
       "telegram": {
         "sourceIssue": 2213,
         "eventId": 688,
@@ -1465,6 +1461,122 @@
         "status": "DELIVERED",
         "deliveredAt": "2026-10-08T19:56:23.708878Z"
       }
+    },
+    "phase10e": {
+      "status": "RECONCILIATION_COMPLETE_AND_THREE_CONTEXTUAL_PROBES_QUEUED",
+      "verifiedStageReadbacks": [
+        {
+          "issue": 2210,
+          "evidenceIssue": 2199,
+          "wordCount": 1,
+          "status": "STAGED"
+        },
+        {
+          "issue": 2211,
+          "evidenceIssue": 2200,
+          "wordCount": 1,
+          "status": "STAGED"
+        },
+        {
+          "issue": 2212,
+          "evidenceIssue": 2201,
+          "wordCount": 1,
+          "status": "STAGED"
+        },
+        {
+          "issue": 2214,
+          "evidenceIssue": 2206,
+          "wordCount": 3,
+          "status": "STAGED"
+        }
+      ],
+      "independentSmallEnYoure": {
+        "issue": 2209,
+        "status": "INCOMPLETE_NOT_APPROVED",
+        "source": "original English dub stream 1",
+        "model": "small.en",
+        "word": "You're",
+        "start": 789.914,
+        "end": 790.037,
+        "confidence": 0.006,
+        "followingWord": "incredible",
+        "followingConfidence": 0.463,
+        "mediumEnIssue": 2198,
+        "mediumEnRejected": [
+          "You're"
+        ],
+        "interpretation": "Two independent model paths fail to confidently anchor opening word; do not invent timing."
+      },
+      "originalBaselineCoverageAudit": {
+        "baselineContextIssue": 2070,
+        "originalCcIssue": 2080,
+        "rawWords": 1925,
+        "originalCcCues": 427,
+        "rawSpeechCuesWithNoIntersectingTimedWord": 61,
+        "rawSpeechCuesWithUnderTwoIntersectingWordsForFivePlusTokenCc": 38,
+        "rawWordInvalidTimeRanges": 0,
+        "rawWordBackwardStartTimes": 0,
+        "rawWordOverlapsOver50Milliseconds": 1,
+        "rawOverlapDuplicate": {
+          "wordIndexes": [
+            265,
+            266
+          ],
+          "originalText": "deadlier.",
+          "ranges": [
+            [
+              232.766,
+              233.327
+            ],
+            [
+              232.774,
+              233.214
+            ]
+          ]
+        },
+        "scope": "RAW_1925_WORD_BASELINE_ONLY_NOT_STAGED_ORIGINAL_AUDIO_COMPOSITE",
+        "interpretation": "Read-only completeness triage; many gaps are covered by separately STAGED scored evidence, but no repaired revised transcript has been imported."
+      },
+      "queuedOriginalDubContextProbes": [
+        {
+          "issue": 2217,
+          "window": [
+            360.55,
+            367.55
+          ],
+          "cueEndSlackSeconds": 0.45,
+          "target": "grave sentence five previously rejected words",
+          "status": "QUEUED_OR_PROCESSING"
+        },
+        {
+          "issue": 2218,
+          "window": [
+            789.45,
+            794.6
+          ],
+          "cueEndSlackSeconds": 0.35,
+          "target": "You're incredible in neighboring dub context",
+          "status": "QUEUED_OR_PROCESSING"
+        },
+        {
+          "issue": 2219,
+          "window": [
+            1353.55,
+            1361.35
+          ],
+          "cueEndSlackSeconds": 0.65,
+          "target": "19 days and adjacent Higuruma speech",
+          "status": "QUEUED_OR_PROCESSING"
+        }
+      ],
+      "remaining": [
+        "Await #2217–#2219 terminal and inspect scores/rejected tokens before any stage",
+        "Resolve late you at 1362.9 and 1395.8, 1405–1417 wife vs Wi-Fi from original-dub evidence",
+        "Review raw word duplicate overlap at 232.77s and all staged/baseline window overlaps",
+        "Build comprehensive, conflict-free versioned preview/import only after true source timing is defensible",
+        "After import, Pass1 and independent Pass2 entire episode; no missing/AMBIGUOUS words"
+      ],
+      "invariant": "ALL SOURCE REPAIRS LOCAL CPU ONLY; original 1925 raw words/52 window checkpoints unchanged, read-only #2191 2009 proposal not import approved; caption passes remain zero."
     }
   },
   "repairCandidates": [
@@ -1533,8 +1645,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10D_CLOSED_AT_SAFE_ORIGINAL_DUB_CHECKPOINT",
-    "next": "Phase10E: verify stage controls #2210/#2211/#2212/#2214 and independent small.en #2209. Preserve unscored 'You're', original-dub 'you/days', grave line, final wife/Wi-Fi ambiguity; audit whole-episode source-word coverage/dedup, construct comprehensive immutable new transcript before Pass1 then full independent Pass2.",
-    "notes": "7/7 formerly empty acoustic cues now at least partially anchored; 6 complete/1 incomplete; 'I regret it!' 3/3 newly scored. Spring baseline unchanged 1925 words/52 windows; #2191 read-only 2009 preview; Pass1=0 Pass2=0, no render/publish or paid GPU. Telegram #688 DELIVERED via #2215."
+    "phase": "PHASE10E_CONTEXT_DIAGNOSTICS_RUNNING_NO_IMPORT",
+    "next": "Read terminal #2217–#2219. Stage only >=0.45 genuinely source-timed medium.en words with matching fingerprints; failed words remain unresolved. Then inspect late you / days / Wi-Fi, dedupe full baseline and staged word timings before one guarded revised transcript import; two whole-episode independent word passes later.",
+    "notes": "Confirmed #2210/#2211/#2212/#2214 STAGED; #2209 small.en You're score 0.006 is unusable. Audit of raw 1925 words versus 427 CC cues: 61 raw-only unanchored speech-like cues, 38 sparse long cues, one >50ms overlapping duplicate deadlier at indices 265-266; staged windows not counted. No GPU/render/upload/Pass1/Pass2."
   }
 }
