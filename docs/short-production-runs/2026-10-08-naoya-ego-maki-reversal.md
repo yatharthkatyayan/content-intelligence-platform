@@ -1,0 +1,50 @@
+# Source94 — YouTube Roast-First Maki Short — 2026-10-08
+
+Status: **RENDER QUEUED — NOT YET QA-PASSED OR UPLOADED**
+
+## User authorization and accepted working standards
+
+- User explicitly approved integrating YouTube-first hook/roast/tone strategy as a mandatory new SOP gate and creating the new experimental Maki Short.
+- User permits **multiple substantively different Shorts**, with retention comparisons after public viewer data exists. The old three-verdict source94 media job **#30** and 86.959-second MP4 remain untouched and unpublished.
+- User can manually make uploaded videos public. This authorizes **uploading unlisted after passing AI QA**, not public/scheduled finalization by the platform. `YOUTUBE_PUBLICATION_WRITE_ENABLED` remains OFF pending safe future activation; do not upload a failed QA candidate.
+- **Hard AI QA threshold:** overall >=8.5/10, first-seconds hook >=8.0, pacing/retention >=8.0, zero critical editorial/audio/technical defects. Gate enforced by existing agent-operated rendered video QA, **not** new database code.
+- **Mandatory G9:** premium SDR grade `PREMIUM_SDR_MAX_RICH` from the accepted source94 grading tests. Worker now defaults missing pictureGrade to G9 for `local-media:` anime requests and honors explicit exceptions, with source picture processing **before ASS caption burn**. Non-anime/IMAGE defaults remain unchanged. Local updater deployed commit `8f03ab948974d324080828df810ed4c5bb3a825e` and normal updater gates completed (issue **#1878**). Authoritative future anime JSON should still specify G9 explicitly.
+
+## Source and baseline
+
+- Source: **Jujutsu Kaisen S03E04**, sourceContentId **94**, authoritative source fingerprint `ac921b35bf2b24e897274678458b9a1a3b487857c668b0ebbe43f40043accc54`.
+- Episode workflow **#9**, status `READY/PREPROCESSING_COMPLETED`, verified transcript and Episode Intelligence complete; confirmed live issue #1868.
+- Existing mature 3-verdict edit: completed job #30 `content-94-moment-hook-candidate-0-maki-thr-rf4ff7a1b.mp4`, 86.959s, prior viewer score 8.0 overall / pacing 6.8. **Do not overwrite it.**
+- Analytics refresh control #1866 succeeded for 3 published existing Shorts, but one YouTube individual video returned transient 500; treat partial data carefully and do not claim new tone has proven superior.
+
+## New Stage 14A — Audience/Tone Strategy decision
+
+Chosen **trial AB (roast hook + compact emotional stakes + earned fight reversal)**, distinct from Reddit-style three-verdict morality trial:
+- viewer sees Naoya condescending, with his real Toji insult in the opening;
+- **Mai's final request and clan attempted killing** quickly establish Maki's anger, not a long childhood recap;
+- escalation shows armed clan confrontation and fight action;
+- Naoya overconfident in speed/technique; Maki solves Projection Sorcery;
+- preserve her verified `Sorry. Can you repeat that?` original-source payoff, followed by concise roast tag.
+- First test uses only **verified source94 assets** rather than inventing unverified cross-episode old-treatment footage. A dedicated past-versus-present cross-episode Short stays in backlog as a separate experiment after actual media checks.
+- Editorial performance aim: immediate clarity and receipt, remove 5–20s dull exposition, ~60s visual and speech pacing. Predictions are hypotheses, **not measured YouTube retention**.
+
+## Authoritative package/script/plan checkpoint
+
+1. `docs/short-production-runs/2026-10-08-source94-naoya-roast-editorial-package.json`: appends `naoya-ego-maki-reversal` to the existing package; **keeps `maki-three-verdicts` intact**. Submitted by control #1874 HTTP 200.
+2. `docs/short-production-runs/2026-10-08-source94-naoya-roast-editorial-script.json`: 11 beats, verified source anchors and short creator roast. Submitted by control #1875 HTTP 200.
+3. `docs/short-production-runs/2026-10-08-source94-naoya-roast-final-plan.json`: 13 ordered scenes, ~60.186 seconds planned, original-aligned authoritative dialogue words for five source-audio scenes. Includes instant Naoya condescension, Toji dismissive receipt, Mai flashback, clan combat, 24-motion reveal, original Maki comeback. Submitted by control #1876 HTTP 200; **preview #1877 HTTP 200** materialized `creativePlan.scenes=13`.
+4. The standard persistent `moment.queue` action succeeded, control **#1879**, candidate index **1**, key **`naoya-ego-maki-reversal`**, media job **#35**, status **QUEUED**, output `content-94-moment-hook-candidate-1-naoya-eg-r6f8a5886.mp4`; original media job #30 remains independent.
+
+## Next existing SOP stages — active
+
+- Stage 22: poll `media.job` **#35** and verify exactly one render. Do not requeue unnecessarily.
+- Stage 23: inspect real result via `review.metadata`, `review.frames`, audio objective checks and artifact link. Verify the worker actually applied **G9** to source footage; no invented audio listening.
+- Stage 24: complete AI viewer score with hook/pacing threshold. Any failure -> revision, not upload.
+- If QA PASS, activate writer safely and stage an **unlisted** YouTube review copy. User will make video public. Confirm upload privacy is unlisted/private and correct Anime Moment Lab channel before telling user to publish.
+- No public YouTube publication by the agent, and no assertion the Cloud API project passed public-upload audit.
+
+## Other retention portfolio variants (not queued)
+
+- Pure Naoya roast: lean sarcasm with less Mai context, separate narrative/editorial product.
+- Maki past vs present: genuinely separate earlier-episode mistreatment footage with verified source proof, emotional payoff.
+- Zenin/Toji clan-history callback: lore-heavy angle requiring fresh evidence and stronger first-three-second hook.
