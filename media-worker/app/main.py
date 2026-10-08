@@ -47,7 +47,9 @@ from .speech_timing import (
 from .whisperx_transcriber import (
     transcribe_aligned as local_whisperx_transcribe_aligned,
     transcription_config_fingerprint as local_whisperx_config_fingerprint,
+    force_align_caption_cues as local_whisperx_force_align_caption_cues,
 )
+from .cc_alignment_cues import select_caption_candidate_segments
 
 from .dub_transcriber import (
     is_empty_timed_words_error,
@@ -629,6 +631,34 @@ class LocalEpisodeDubTranscriptWindowRequest(LocalEpisodeDubTranscriptRequest):
         elif self.modelOverride is not None:
             raise ValueError("modelOverride requires localWhisperxOnly=true")
         return self
+
+
+
+class LocalDubForcedAlignmentWindowRequest(LocalEpisodeRequest):
+    startTimeSeconds: float = Field(ge=0)
+    endTimeSeconds: float = Field(gt=0)
+    subtitleStreamIndex: int = Field(ge=0)
+    audioStreamIndex: Optional[int] = Field(default=None, ge=0)
+    language: str = "en"
+
+    @model_validator(mode="after")
+    def validate_review_only_window(self):
+        if self.language != "en":
+            raise ValueError("CC-guided alignment only supports English dub")
+        if not 0 < self.endTimeSeconds - self.startTimeSeconds <= 30.0:
+            raise ValueError("Local CC-guided forced alignment is bounded to 30s")
+        return self
+
+
+class LocalDubForcedAlignmentResponse(LocalEpisodeDubTranscriptResponse):
+    alignmentMethod: str
+    sourceCaptionStreamIndex: int
+    cueCount: int
+    skippedCues: List[dict] = Field(default_factory=list)
+    candidateWordEstimate: int
+    rejectedWordCount: int
+    rejectedWords: List[dict] = Field(default_factory=list)
+    reviewRequired: bool = True
 
 
 class LocalMediaTrack(BaseModel):
@@ -6269,6 +6299,112 @@ def extract_local_episode_dub_transcript_window(
         raise
     finally:
         shutil.rmtree(work_dir, ignore_errors=True)
+
+
+@app.post(
+    "/api/v1/media/local-episode/dub-transcript/cc-forced-align-window",
+    response_model=LocalDubForcedAlignmentResponse,
+)
+def forced_align_local_dub_cc_window(
+    request: LocalDubForcedAlignmentWindowRequest = Body(...)
+):
+    """Review-only real-audio timings for *source-attached* CC candidate words."""
+    task_type = "DUB_CC_FORCED_ALIGNMENT_WINDOW"
+    task_id, started_at = start_media_task(
+        task_type, source=request.relativePath,
+        startTimeSeconds=request.startTimeSeconds,
+        endTimeSeconds=request.endTimeSeconds,
+        subtitleStreamIndex=request.subtitleStreamIndex,
+    )
+    work_dir = None
+    try:
+        path = resolve_local_episode(request.relativePath)
+        probe = probe_local_episode(path)
+        audio_stream = select_english_audio_stream(probe, request.audioStreamIndex)
+        subtitle_stream = select_english_subtitle_stream(probe, request.subtitleStreamIndex)
+        title = str((subtitle_stream.get("tags") or {}).get("title") or "").lower()
+        language = str((subtitle_stream.get("tags") or {}).get("language") or "").lower()
+        if (language not in {"en", "eng", "english"}
+                or not any(x in title for x in ("closed caption", "caption", "dialogue"))):
+            raise HTTPException(status_code=400, detail="Select an original English dialogue/CC track, not signs or forced lyrics")
+        duration = float(probe.get("format", {}).get("duration") or 0.0)
+        start = round(float(request.startTimeSeconds), 3)
+        end = round(min(duration, float(request.endTimeSeconds)), 3)
+        if end <= start or end - start > 30.0:
+            raise HTTPException(status_code=400, detail="Invalid local forced-alignment audio range")
+        work_dir = Path(tempfile.mkdtemp(
+            prefix="dub-cc-force-align-", dir=str(SOURCE_DIR),
+        ))
+        captions_path = work_dir / "source.srt"
+        run_command([
+            "ffmpeg", "-y", "-v", "error", "-i", str(path),
+            "-map", f"0:{subtitle_stream['index']}",
+            "-c:s", "srt", str(captions_path),
+        ], "READ ORIGINAL ENGLISH DUB CLOSED CAPTIONS FOR AUDIO REVIEW")
+        cues = parse_srt_cues(captions_path.read_text(encoding="utf-8-sig"))
+        selected, skipped = select_caption_candidate_segments(cues, start, end)
+        if not selected:
+            raise HTTPException(
+                status_code=422,
+                detail="No complete original English CC dialogue cues in this source window",
+            )
+        audio_path = work_dir / "dub.wav"
+        run_command([
+            "ffmpeg", "-y", "-v", "error",
+            "-ss", f"{start:.3f}", "-i", str(path),
+            "-t", f"{end - start:.3f}",
+            "-map", f"0:{audio_stream['index']}",
+            "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le",
+            str(audio_path),
+        ], "EXTRACT REAL LOCAL ENGLISH DUB AUDIO FOR CC-GUIDED ALIGNMENT")
+        media_task_progress(
+            task_id, task_type, "REAL_AUDIO_CC_FORCED_ALIGNMENT",
+            selectedCueCount=len(selected),
+            startTimeSeconds=start, endTimeSeconds=end,
+        )
+        alignment = local_whisperx_force_align_caption_cues(audio_path, selected)
+        scored_words = [
+            AlignedDubWord(
+                wordIndex=i,
+                text=w["text"],
+                startTimeSeconds=round(start + w["startTimeSeconds"], 3),
+                endTimeSeconds=round(start + w["endTimeSeconds"], 3),
+                confidence=w["confidence"],
+            ) for i, w in enumerate(alignment["words"])
+        ]
+        candidate_words = sum(len(segment["text"].split()) for segment in selected)
+        response = LocalDubForcedAlignmentResponse(
+            relativePath=request.relativePath,
+            sourceFingerprint=source_fingerprint(path),
+            transcriptionConfigFingerprint=hashlib.sha256((
+                "source-cc-whisperx-audio-forced-alignment-v1|"
+                + local_whisperx_config_fingerprint()
+                + f"|ccStream={subtitle_stream['index']}|audioStream={audio_stream['index']}"
+            ).encode("utf-8")).hexdigest(),
+            windowStartTimeSeconds=start, windowEndTimeSeconds=end,
+            audioStreamIndex=audio_stream["index"],
+            sourceCaptionStreamIndex=subtitle_stream["index"],
+            language="en", engine="WHISPER_X", model="medium.en",
+            alignmentMethod="CC_GUIDED_FORCED_ALIGNMENT",
+            cueCount=len(selected), skippedCues=skipped[:50],
+            candidateWordEstimate=candidate_words,
+            rejectedWordCount=alignment["rejectedWordCount"],
+            rejectedWords=alignment["rejectedWords"],
+            reviewRequired=True,
+            text=" ".join(w.text for w in scored_words),
+            words=scored_words,
+        )
+        complete_media_task(
+            task_id, task_type, started_at, wordCount=len(scored_words),
+            cueCount=len(selected), rejectedWords=response.rejectedWordCount,
+        )
+        return response
+    except Exception as exception:
+        fail_media_task(task_id, task_type, started_at, exception)
+        raise
+    finally:
+        if work_dir is not None:
+            shutil.rmtree(work_dir, ignore_errors=True)
 
 
 @app.post(
