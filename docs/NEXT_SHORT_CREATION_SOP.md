@@ -331,6 +331,12 @@ render/detail authority.
 
 Exit condition: each required source reaches CAPTION_VALIDATION or later.
 
+### Caption pass correction-first clarification (2026-10-09)
+
+**User-confirmed override for Step 11 and source95 Phase10E:** Whole-episode aligned `WHISPER_X` index/timing baseline is a **starting prerequisite**, not a required word-perfect transcript. Once that baseline is already imported and proxy/video processing is complete, proceed with ChatGPT Pass1 and independent Pass2. If repeated scoped acoustic attempts fail to detect or align a short/omitted word, use actual source-attached English-dub CC, trusted external English-dub transcripts and canon/scene context to correct the **lexical verifiedWords overlay** with appropriately documented confidence, as in the previously accepted source94 1,877-word verification. Do not loop on `medium.en` until all source CC tokens exceed an arbitrary acoustic threshold, nor require rebuilding the immutable raw transcript for a **wording-only** correction.
+
+Correction spans may contain omitted words absent from WhisperX, provided they can be justified by context/English-dub evidence and retain genuine existing baseline timing anchors. **Never invent individual word timestamps** or claim perfect audio synchronization of an expanded phrase. Entire unanchored dialogue intervals go into a `SOURCE_AUDIO_CAPTION_UNSAFE` register, not an indefinite caption-pass blocker. Those precise ranges are prohibited from word-captioned `PLAY_SOURCE` until specifically aligned; story-first narration over contextually correct muted footage, or omission/restructure, is allowed when the full edit remains truthful and strong. Only independently necessary selected clips warrant another bounded acoustic repair; keep all successfully staged diagnostics as evidence. Two complete passes, zero final lexical ambiguity, READY runtime readback and final MP4 QA remain mandatory. The source94 `source-94-pass2-ledger.json`, `source-94-final-verification-submission.json` and its unsafe-range reconciliation are the accepted implementation precedent.
+
 ### Step 11 — Complete full-episode caption verification where required
 
 A source cannot enter normal production unless full-episode transcript
