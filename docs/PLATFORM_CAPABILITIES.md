@@ -599,11 +599,14 @@ when YouTube generates downloadable reports.
 
 - `YOUTUBE_PUBLICATION_OAUTH_ENABLED=false` (default): requests **only** `youtube.readonly` and `yt-analytics.readonly`, as before.
 - `YOUTUBE_PUBLICATION_OAUTH_ENABLED=true` (operator-controlled local environment setting, **not yet activated**): the authorization URL additionally requests `youtube.upload` and `youtube.force-ssl`. A new browser OAuth consent is needed; the existing read-only grant must not be assumed to expand by itself. This setting by itself **never** enables uploads.
+- **OAuth phase 2 explicit consent (2026-10-08):** `youtube.auth-url` now accepts `args.publication=true` to return an URL with publishing scopes for a single intentional browser consent **without changing the default read-only flag**. Spring `GET /api/v1/youtube/oauth/start?publication=true` and `/oauth/authorize?publication=true` provide the equivalent route. OAuth callbacks must include an expiring, one-use cryptographic `state` and a fresh offline refresh token. `include_granted_scopes=true` requests incremental Google consent. The callback preserves the previous stored grant if no refresh token is returned. This must be validated in local updater and then by the user via Google browser.
+- **Verified current read-only connection:** control issues #1840/#1841 returned HTTP 200 with exactly one owned channel, **Anime Moment Lab** ID `UCTRpUFj2JlOaEmprYFjaylw`. This does not prove newly granted upload scopes.
+- Google public-upload API project audit remains to be checked. YouTube privacy/update flow is only available after a separately user-authorized upload and with independent `YOUTUBE_PUBLICATION_WRITE_ENABLED=true`.
 - `YOUTUBE_PUBLICATION_WRITE_ENABLED=false` continues as the separate upload/publication write gate, left **off**.
 - Existing `publication.*` actions and workers are unchanged, including human approval before public/scheduled finalization.
 - Repository code + focused scope tests committed; **no compile/deploy/live OAuth or upload validation has been claimed** at this checkpoint.
 - User explicitly chose existing dedicated **AI QA** as the release-score gate: >=8.5 overall, >=8 hook, >=8 pacing, no critical defects. Record PASS in `docs/GENERATED_SHORT_SCORES.md` before initiating any upload. **Do not build a redundant Java/database quality-score gate.** See `docs/YOUTUBE_PUBLICATION_READINESS.md` for full process, channel and audit prerequisites.
-- Do not flip either switch or upload a review copy yet. Google APIs for unverified projects can force new uploads private and block public visibility until audit.
+- The user explicitly requested continuing OAuth consent, **not uploading**; it is now appropriate to generate the opt-in publishing-scope link. Do not flip the writer flag or upload a review copy yet. Google API projects may be private-only until audit.
 
 
 Publication code remains in the repository for later use, but writes are
