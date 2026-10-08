@@ -434,7 +434,7 @@
       ]
     },
     "phase10": {
-      "status": "DEPLOYED_116_TESTS_PASS_MEDIUM_EN_RELAXED_PROBES_SUBMITTED",
+      "status": "DEPLOYED_MEDIUM_EN_PROOF_CUE_RECOVERED_OTHER_CHECKS_PENDING",
       "analysis": {
         "sourceCCIssues": 2080,
         "rawBaselineIssue": 2070,
@@ -680,6 +680,74 @@
           ],
           "note": "New rule / number of points words absent at true source time but spurious ASR at 1381-1385"
         }
+      ],
+      "liveMediumEnResults": [
+        {
+          "issue": 2158,
+          "range": [
+            345.9,
+            349
+          ],
+          "slack": 0.9,
+          "words": 8,
+          "rejected": 0,
+          "status": "HTTP_200_SCORED_ORIGINAL_DUB",
+          "authenticRecovered": [
+            {
+              "text": "prove",
+              "range": [
+                348.072,
+                348.254
+              ],
+              "confidence": 0.774
+            },
+            {
+              "text": "I",
+              "range": [
+                348.314,
+                348.375
+              ],
+              "confidence": 0.706
+            },
+            {
+              "text": "entered",
+              "range": [
+                348.415,
+                348.597
+              ],
+              "confidence": 0.749
+            }
+          ],
+          "independentComparisonIssue": 2142,
+          "stageIssue": 2164,
+          "stageStatus": "QUEUED_FOR_READBACK"
+        }
+      ],
+      "additionalOriginalDubControls": [
+        {
+          "issue": 2161,
+          "range": [
+            543,
+            570
+          ],
+          "reason": "misplaced narration and missing spoken line"
+        },
+        {
+          "issue": 2162,
+          "range": [
+            1318,
+            1331
+          ],
+          "reason": "rule-change dialogue"
+        },
+        {
+          "issue": 2163,
+          "range": [
+            1403,
+            1418
+          ],
+          "reason": "missing final epilogue captions"
+        }
       ]
     }
   },
@@ -749,8 +817,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10B_DEPLOYED_PROBES_PROCESSING",
-    "next": "Read #2158/#2159 true original-dub medium.en score-gated cue-end slack results and audit word timing. Then original source audio recover 544–568, 1319–1327, 1405–1409 and earlier known gaps prior to complete revised import and both word-by-word passes.",
-    "notes": "Healthy deployed 66e9084d111319fcf31eb4f5d913b2c971363303; 116 Spring tests pass; original baseline unchanged 1925 words, 52 caches, 0/0 caption pass."
+    "phase": "PHASE10B_YUJI_MEDIUM_EN_8_OF_8_RECOVERED",
+    "next": "Read result #2159 ATM and #2161/#2162/#2163 original dub; verify nonmutating stage #2164; stage only scoring-proven complete windows. Then audit remaining critical gaps and whole-episode transcript before Pass1/Pass2.",
+    "notes": "Spring original 1,925 words +52 caches unchanged; 0 reviewed words each pass; no import/render."
   }
 }
