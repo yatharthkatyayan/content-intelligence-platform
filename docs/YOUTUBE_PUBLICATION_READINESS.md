@@ -165,3 +165,13 @@ To avoid blind assumptions about granted scopes, the branch now exposes a token-
 ## OAuth-success Telegram receipt — 2026-10-08
 
 Phase completion INFO Telegram notification was requested via control issue **#1863** (outbox event **#575**). Control issue **#1864** verified actual **DELIVERED** state at **2026-10-08 09:48:30 UTC**, not merely PENDING. No further OAuth action required; publication still separately gated.
+
+## 2026-10-08 — updated upload decision and new source94 candidate
+
+**User's latest authorization supersedes earlier public-API-audit upload blocker:** The platform is permitted to **upload videos only after the existing AI QA passes**, and the user will **manually make them public** in YouTube Studio. We do NOT require proving the Google API project can programmatically change the privacy status to PUBLIC merely to stage an unlisted/private upload. Google may still restrict API uploads to PRIVATE; treat verified upload state accordingly and notify the user if an UNLISTED request becomes PRIVATE. Never use `publication.approve` to make a video public/scheduled on the user's behalf without fresh explicit approval.
+
+**Existing dedicated model QA is authoritative**; a final MP4 must achieve >=8.5/10 overall, >=8/10 early-hook and >=8/10 pacing/retention, with no critical technical, audio, caption or editorial defects. The editor/model, not new Spring/database code, must score the *actual rendered artifact*. If it fails, revise it; no upload.
+
+**G9 implementation verified:** Media-worker request pre-validation defaults absent grade on local anime sources `local-media:` to the selected `PREMIUM_SDR_MAX_RICH` G9. Explicit grade overrides remain allowed only with review evidence; image-only/other sources stay legacy ungraded. Full source-picture grade occurs before caption burn. Renderer source: `media-worker/app/main.py`; tests: `media-worker/app/test_picture_grading.py`. Local updater control #1878 confirmed successful stack deployment SHA `8f03ab948974d324080828df810ed4c5bb3a825e` (normal gates passed). New anime render requests must also say G9 explicitly when authored manually.
+
+**Production started:** First distinct Naoya roast-plus-Mai-payoff Short is candidate `naoya-ego-maki-reversal` for sourceContentId **94**, candidate index **1**. Editorial package #1874, script #1875, final plan #1876 and preview #1877 each returned HTTP 200. Control #1879 queued **media job #35**; control #1881 verified PROCESSING. Full step-by-step run ledger: `docs/short-production-runs/2026-10-08-naoya-ego-maki-reversal.md`. Preserve original candidate 0/media job #30. No publication/YouTube upload initiated.
