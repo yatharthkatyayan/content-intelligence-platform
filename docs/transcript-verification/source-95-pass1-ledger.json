@@ -329,6 +329,109 @@
         }
       ],
       "approvalStatus": "ZERO_WORDS_REVIEWED_NO_REVISED_IMPORT"
+    },
+    "phase9": {
+      "status": "NONMUTATING_PREVIEW_COMPLETE_NOT_IMPORTED",
+      "wordByWordStandard": "Every stabilized full-episode word exactly once in Pass1 and again independently in Pass2; no unverified audio timing; zero AMBIGUOUS for READY; submit only after complete coverage",
+      "currentTranscript": {
+        "count": 1925,
+        "rawFingerprint": "033298871410c555c6ac2449a020e35c5b5893b326f3352bedcb79b50c28aadc",
+        "importedRevision": false,
+        "pass1Reviewed": 0,
+        "pass2Reviewed": 0
+      },
+      "controls": {
+        "acousticConfessionVerdict": 2128,
+        "stageAcoustic": 2130,
+        "stageAccusation": 2131,
+        "firstPreviewFailedSafe": 2132,
+        "correctedPreview": 2133
+      },
+      "audioEvidence": {
+        "confessionYeah": [
+          882.166,
+          882.432
+        ],
+        "falseEarlyIndexes": [
+          1308,
+          1316
+        ],
+        "falseEarlyRange": [
+          877.038,
+          878.539
+        ],
+        "verdictWords": [
+          "Guilty!",
+          "Confiscation!",
+          "Death penalty!"
+        ],
+        "rejectedCandidates": [
+          "I'm",
+          "it."
+        ],
+        "recoveredFromPriorAsrEvidence": 2081
+      },
+      "preview": {
+        "status": "PREVIEW_ONLY_NOT_IMPORTED",
+        "original": 1925,
+        "removed": 14,
+        "added": 21,
+        "proposed": 1932,
+        "previewFingerprint": "da0206f52a1808ea51b76b68432265c34227ba3fc931b4e794f101a687ccf3d4",
+        "proposedConfigFingerprint": "497940646267c538ace2dec0aadbfc2be2564531b652557e9d1c6b19f76c28ae",
+        "replacements": [
+          {
+            "sourceIssue": 2098,
+            "window": [
+              875,
+              887
+            ],
+            "range": [
+              875,
+              878.85
+            ]
+          },
+          {
+            "sourceIssue": 2128,
+            "window": [
+              877,
+              899
+            ],
+            "range": [
+              881.9,
+              882.85
+            ]
+          },
+          {
+            "sourceIssue": 2081,
+            "window": [
+              878,
+              900
+            ],
+            "range": [
+              883,
+              886.1
+            ]
+          },
+          {
+            "sourceIssue": 2128,
+            "window": [
+              877,
+              899
+            ],
+            "range": [
+              888.8,
+              895
+            ]
+          }
+        ]
+      },
+      "remaining": [
+        "Original-CC word-local acoustic evidence for Yuji reasoning and Higuruma ATM scene",
+        "Epilogue overlapping-window rejection audit",
+        "Full-episode CC/ASR omissions beyond current critical scenes",
+        "Verified complete source-timed revision before Pass1"
+      ]
     }
   },
   "repairCandidates": [
@@ -396,9 +499,9 @@
     "After a stabilized raw baseline, explicitly review every word in two complete independent contextual passes before READY."
   ],
   "checkpoint": {
-    "date": "2026-10-08",
-    "phase": "PHASE7_COMPLETED_TWO_SCENE_ORIGINAL_DUB_CC_ALIGNMENTS_STAGED",
-    "next": "Recover original dubbed epilogue 1352–1398 in two overlapping <=30s source CC forced-alignment requests. Then shift/narrow first two windows to recover 16 rejected tokens and 4 boundary-spanning cues. Audit confession boundary and stage all verified windows; only then preview/import a versioned full transcript and start true Pass1/Pass2.",
-    "notes": "Current base 1925 unchanged, approved Pass1 0/1925, Pass2 0; two new stage controls 2112 and 2114 succeeded."
+    "date": "2026-10-09",
+    "phase": "PHASE9_NONMUTATING_CONFESSION_PREVIEW_COMPLETE",
+    "next": "Improve local word-level acoustic QA for repeatedly rejected CC candidates, reconcile epilogue and whole-episode gaps, then import a complete fingerprinted transcript. Only then begin Pass1 word 0 and an independent full Pass2.",
+    "notes": "Live guarded preview #2133 proposes 1932 words but original Spring WHISPER_X remains 1925; no caption approvals."
   }
 }
