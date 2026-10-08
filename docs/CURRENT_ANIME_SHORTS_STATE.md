@@ -1,6 +1,11 @@
 # Current Anime Shorts State
 
 
+### Newer Step16A terminal result — source95 `did` now actually aligned
+
+**Supersedes older #2306 pending statements below:** original-English-dub local `WHISPER_X medium.en` [#2306](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2306) finished HTTP200, all six Higuruma-question words correctly source-matched; genuine acoustic `did` **1073.514–1073.656s** (confidence .584). The only unconfident selected-word time is Yuji last `him`: authentic source CC and separate acoustic medium.en propose **1157.692–1157.773s** but score only **.354**; do not mislabel it as a high-scoring native word. Selected source audio/scene mapping still needs **Step16B** and eventual renderer native caption ingestion QA. Proof and precise word score provenance [Step16A ledger](short-production-runs/2026-10-09-source95-step16-source-window-audit.md); Phase16A Telegram event733 separately DELIVERED. No full episode rerun, render or upload.
+
+
 ### Step16A last-word postcheck (supersedes provisional #2305-pending note below)
 
 **Local acoustic #2305 finished HTTP200:** final Yuji `him.` is truly proposed by an independent original English-dub `WHISPER_X medium.en` word-alignment at **1157.692–1157.773**, but scored **only .354**, lower than the .45 word confidence used by the CC-audio gate. It is **LOW-CONFIDENCE supporting acoustic evidence**, not a high-score source-word timing PASS. Original English CC independently confirms lexical word `him`; avoid invented clock, preserve truthful phrase-level presentation if needed. **Other residual `did`** in Higuruma `Why did you admit your guilt?` remains rejected by source-CC forced align #2302; one original-audio local `medium.en` narrow test [#2306](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2306) at1072.6–1075.5s was queued, result **not yet terminal at this status read**. Do not start new full-episode processing or render. Exact next **Step16B** reads #2306 and resolves remaining native clip/caption mapping into a deterministic selected-scene plan.
