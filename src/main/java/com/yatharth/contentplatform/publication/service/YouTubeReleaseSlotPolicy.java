@@ -138,7 +138,9 @@ public final class YouTubeReleaseSlotPolicy {
             value += region.watchMinutes() / total * fit;
         }
         double waitHours = Duration.between(now, candidate).toMinutes() / 60.0;
-        return value - 0.025 * waitHours;
+        // Do not let an unbounded delay penalty select low-activity morning
+        // instead of a much stronger evening on the next US day.
+        return value - 0.012 * Math.min(waitHours, 24.0);
     }
 
     public static List<AudienceRegion> audienceRegions(
