@@ -120,6 +120,7 @@ Read these **only when the current task touches the corresponding area**.
 | --- | --- |
 | Continue an active Short-production run | active `docs/short-production-runs/*.md`; `docs/NEXT_SHORT_CREATION_SOP.md`; then only the focused docs required by the current stage |
 | New Short ideation/selection | `docs/SHORT_IDEA_BACKLOG.md`; `docs/CURRENT_ANIME_SHORTS_STATE.md`; `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`; `docs/NEXT_SHORT_CREATION_SOP.md` |
+| YouTube-first idea/angle/tone research or existing Short tonal rewrite | `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`; `docs/CURRENT_ANIME_SHORTS_STATE.md`; `docs/SHORT_IDEA_BACKLOG.md`; current source-specific run ledger; relevant YouTube analytics capability section |
 | Caption validation / transcript correction | `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`; exact `docs/transcript-verification/*ledger*` for the source/pass |
 | Telegram notification work or any chat-authored send | `docs/PLATFORM_NOTIFICATIONS.md` |
 | Platform operation / control action / before asking for a manual operation | `docs/PLATFORM_CAPABILITIES.md` |
