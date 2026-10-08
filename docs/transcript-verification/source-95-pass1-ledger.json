@@ -219,15 +219,35 @@
         "parlor",
         "I'm"
       ],
-      "qualityNote": "Real FFmpeg original dub + English CTC aligner; 0.45 per-word score cutoff. Significant recovery over #2099 five-word ASR collapse, but 11 missing/low-scored words and edge cues remain; do not import as complete or use subtitle cue-level timing as word timing."
+      "qualityNote": "Real FFmpeg original dub + English CTC aligner; 0.45 per-word score cutoff. Significant recovery over #2099 five-word ASR collapse, but 11 missing/low-scored words and edge cues remain; do not import as complete or use subtitle cue-level timing as word timing.",
+      "stageControlIssue": 2112,
+      "stageStatus": "STAGED_AUTHENTICATED_EVIDENCE_ONLY"
     },
     "higurumaEvidenceForcedAlignment": {
       "issue": 2113,
+      "stageControlIssue": 2114,
+      "stageStatus": "STAGED_AUTHENTICATED_EVIDENCE_ONLY",
       "windowSeconds": [
         402,
         432
       ],
-      "status": "QUEUED_PROCESSING_RESULT_NOT_CONFIRMED"
+      "method": "CC_GUIDED_FORCED_ALIGNMENT",
+      "originalAudioStream": 1,
+      "sourceEnglishCaptionStream": 3,
+      "cueCount": 11,
+      "candidateWordEstimate": 57,
+      "scoredAlignedWords": 52,
+      "rejectedWordCount": 5,
+      "rejectedWordExamples": [
+        "Let's",
+        "is",
+        "footage,",
+        "near",
+        "ATM"
+      ],
+      "skippedWindowEdgeCues": 2,
+      "status": "PROVISIONAL_EVIDENCE_NOT_PASS1_APPROVED",
+      "qualityNote": "Actual acoustic alignment scores >=0.45, but several critical nouns omitted; must verify completeness and recover rejected terms before full-versioned import."
     }
   },
   "repairCandidates": [
@@ -296,7 +316,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-08",
-    "phase": "PHASE7_FIRST_ORIGINAL_DUB_CC_FORCED_ALIGNMENT_SUCCEEDED_PARTIAL",
-    "next": "Confirm stage #2112 and original-dub forced-align #2113. Audit 80 scored words/11 rejected + 2 edge cues for 345-375s; shift or narrow windows for rejected phrases and preserve full original source alignment. Continue other missing 1354–1397s epilogue and confession boundary before a separately fingerprinted all-region preview/import; then two passes."
+    "phase": "PHASE7_COMPLETED_TWO_SCENE_ORIGINAL_DUB_CC_ALIGNMENTS_STAGED",
+    "next": "Recover original dubbed epilogue 1352–1398 in two overlapping <=30s source CC forced-alignment requests. Then shift/narrow first two windows to recover 16 rejected tokens and 4 boundary-spanning cues. Audit confession boundary and stage all verified windows; only then preview/import a versioned full transcript and start true Pass1/Pass2.",
+    "notes": "Current base 1925 unchanged, approved Pass1 0/1925, Pass2 0; two new stage controls 2112 and 2114 succeeded."
   }
 }
