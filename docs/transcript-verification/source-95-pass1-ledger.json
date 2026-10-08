@@ -434,7 +434,7 @@
       ]
     },
     "phase10": {
-      "status": "DEPLOYED_TWO_MISSING_DIALOGUE_CUES_FULLY_ACOUSTICALLY_RECOVERED_MORE_GAPS_QUEUED",
+      "status": "MEDIUM_EN_PROOF_ATM_INTRO_STAGED_ADDITIONAL_GAPS_PARTIAL",
       "analysis": {
         "sourceCCIssues": 2080,
         "rawBaselineIssue": 2070,
@@ -720,7 +720,7 @@
           ],
           "independentComparisonIssue": 2142,
           "stageIssue": 2164,
-          "stageStatus": "QUEUED_FOR_READBACK"
+          "stageStatus": "STAGED"
         },
         {
           "issue": 2159,
@@ -744,7 +744,7 @@
           ],
           "independentComparisonIssue": 2143,
           "stageIssue": 2165,
-          "stageStatus": "QUEUED_FOR_READBACK"
+          "stageStatus": "STAGED"
         }
       ],
       "additionalOriginalDubControls": [
@@ -754,7 +754,14 @@
             543,
             570
           ],
-          "reason": "misplaced narration and missing spoken line"
+          "wordCount": 26,
+          "rejected": [
+            "can't"
+          ],
+          "status": "HTTP_200_PROVISIONAL_SCORED_EVIDENCE",
+          "stageIssue": 2166,
+          "stageStatus": "STAGED",
+          "note": "Law narrator was incorrectly timed near 543-548 in original raw; genuine words at 562-569"
         },
         {
           "issue": 2162,
@@ -762,7 +769,14 @@
             1318,
             1331
           ],
-          "reason": "rule-change dialogue"
+          "wordCount": 22,
+          "rejected": [
+            "points\""
+          ],
+          "status": "HTTP_200_PROVISIONAL_SCORED_EVIDENCE",
+          "stageIssue": 2168,
+          "stageStatus": "PENDING_READBACK",
+          "note": "Rule change and point transfer words actually scored at 1320-1326"
         },
         {
           "issue": 2163,
@@ -770,9 +784,25 @@
             1403,
             1418
           ],
-          "reason": "missing final epilogue captions"
+          "wordCount": 31,
+          "rejectedCount": 13,
+          "status": "HTTP_200_PARTIAL_SCORED_EVIDENCE",
+          "stageIssue": 2169,
+          "stageStatus": "PENDING_READBACK",
+          "note": "13 unresolved words; not safe to treat whole passage as complete"
         }
-      ]
+      ],
+      "isolatedUnresolvedWordControl": {
+        "issue": 2167,
+        "range": [
+          550.9,
+          554.1
+        ],
+        "engine": "WHISPER_X",
+        "model": "small.en",
+        "target": "can't",
+        "status": "PENDING_TERMINAL"
+      }
     }
   },
   "repairCandidates": [
@@ -841,8 +871,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10B_MEDIUM_EN_YUJI_AND_ATM_FULL_CUE_RECOVERY",
-    "next": "Read terminal controls #2161/#2162/#2163 and nonmutating evidence stages #2164/#2165. Review low-score/rejected words, stage only source-matched authentic word times. Continue broad original CC/ASR reconciliation, then complete preview/import and full Pass1/2.",
-    "notes": "Validated code deployed SHA 66e9084d111319fcf31eb4f5d913b2c971363303; original raw 1925 words unchanged, 52 cached windows, Pass1=0/Pass2=0."
+    "phase": "PHASE10B_ORIGINAL_AUDIO_GAPS_STAGED_PARTIALLY",
+    "next": "Verify #2167 local small.en negation and #2168/#2169 stage readbacks; then isolated further repair for 13 rejected closing words, score-gated old narrator timing cleanup, verify all source CC overlap gaps and final whole-episode versioned preview. Only then begin Pass 1 and full Pass 2.",
+    "notes": "Two source critical cue-end cases fully recovered and staged. Others provisional. Original Spring=1925 raw words, 52 caches, Pass1=0/Pass2=0, no render."
   }
 }
