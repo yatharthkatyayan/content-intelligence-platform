@@ -24,6 +24,19 @@ This is mandatory preprocessing. It is not a clip-level caption cleanup step.
 
 **Release gate unchanged:** full Pass1 and independent full Pass2, exactly every immutable baseline index once per pass, no unresolved `AMBIGUOUS` in the final Spring submission, complete accepted source fingerprints, and a real `READY` readback. A completed two-pass baseline review does not certify per-word source audio caption timing in explicitly unsafe segments, and the finished Short still needs independent model QA.
 
+## Source95 long-gap rule: short overlapping local re-transcription, then manual lexical Pass review (2026-10-09)
+
+User direction: when the full-episode `WHISPER_X` transcript has an actual **long missing or badly shifted passage**, use the **already deployed** `local-media.dub-transcript-window` action with `localWhisperxOnly:true`, the original source `relativePath`, and 10–16-second **bounded original-dub audio windows** (with a small overlap between neighboring windows). Use existing cached/staged window evidence first. The purpose is to turn a ~25–45-second hole into smaller real-audio aligned pieces; manually correct the remaining omitted, garbled or low-score words using the episode's actual English-dub CC, context, independent dub evidence and, where meaningful, trustworthy online sources during ChatGPT Pass1 and independent Pass2. **Do not** rerun the entire episode; **do not** repeatedly retry identical tiny words after an independent diagnostic fails.
+
+This is **selective evidence recovery, not a demand for perfect transcription before Pass1**. The original 1,925-word baseline may remain stable while Pass1 and Pass2 cover all its immutable indexes. A read-only `small.en` or alternative diagnostic has its **own original-source/config/model provenance**, and recovered genuine aligned words are review evidence, not an automatic replacement of `medium.en` raw timestamps. An actual new authoritative raw import would change the word count/fingerprint and require repeat independent full verification; do so only for a separately approved comprehensive repair, **not** merely to correct individual lexical words.
+
+Separate two acceptance dimensions:
+
+1. **Lexical:** use source original-dub CC/canon/context plus real audio evidence to choose the correct text in `verifiedWords` overlays; any remaining genuinely ambiguous wording stays `AMBIGUOUS` for Pass2.
+2. **Temporal/native-caption:** do not invent per-word source timestamps, including when dozens of correct words are restored over a tiny raw baseline span. Treat those clips as `SOURCE_AUDIO_CAPTION_UNSAFE` until specifically measured original-dub timing is available for the chosen spoken lines; alternatively use source-muted visual footage with original creator voiceover or omit a nonessential excerpt. Do not allow source captions to claim frame-accurate phrase timing just because cue-level text is known.
+
+**Real bounded pilot, source95:** #2230 (347–361s, local `small.en`, HTTP200, 46 original-audio timed words; first cut-off `If` had score 0, most others strong), #2232 (406–420s, 31 original-audio timed words, zero scores below .45) improved two long dialogue gaps; the complementary #2233 (360–375.8s) independently **failed to recover the long target**, returning only `Yes!` and must not be promoted as full dialogue. #2234 (419.2–431.5s) recovered 23 further timed words but misrecognized canonical Yuji Itadori; fix that lexical name during Pass review. These are **not** a mandate to endlessly rerun #2233. Bounded local-only/CPU/no paid GPU. Existing genuine staged forced-alignment evidence and original dub CC remain useful.
+
 ## Preferred direct-audio evidence path and approved fallback
 
 Caption validation must not begin until the persisted episode workflow has all
