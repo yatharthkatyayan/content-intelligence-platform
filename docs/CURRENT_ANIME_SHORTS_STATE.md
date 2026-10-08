@@ -1777,3 +1777,38 @@ The native 4K artifact also completed successfully and is clean, but it is
 The private generated-video whole-file access endpoint currently returns HTTP
 500 for REVIEW_ARTIFACT registration. This does not affect local renders or
 frame QA. The full source94 Short remains untouched.
+
+
+## Locked visual-grade decision — 2026-10-08
+
+The user selected **G9 `PREMIUM_SDR_MAX_RICH`** from the source94 Phase 5E
+comparison as the **default starting grade for future anime Shorts**. The
+G4/G6 alternatives are retained as fallbacks, not co-winners. Use 1080x1920
+as the normal/current target; 4K is an optional premium path. Preserve the
+accepted shot-aware `VISUAL_RETENTION_GOT_V1` composition plus selective eased
+camera movement.
+
+Grading may be scheduled **after the editorial Short is complete**. For highest
+quality, final assembly should apply G9 to the video picture **before** burning
+ASS captions, then encode. The user's observation was that captions appeared
+little affected by grading; nevertheless, late post-processing of an already
+caption-burned MP4 would also affect the caption pixels and entail an extra
+encode. Use that only for quick experiments unless demonstrated equivalent
+through matched QA. Existing media-worker behavior (picture grade before ASS
+captions) is the preferred path.
+
+Renderer selector: `pictureGrade: "PREMIUM_SDR_MAX_RICH"`.
+Accepted bounded reference:
+`generated/videos/source94-phase5e-G9-max-rich-1080.mp4`
+(33.709s; 1080x1920; fingerprint
+`44dd68580d6e87b73885699e02bfef094f1c0e343d5ae5a133bc8c50e0cfecde`).
+
+**Policy versus runtime:** G9 is an implemented explicit render option and now
+the documented future anime default; global automatic production defaults
+have **not** been changed by this docs-only update. Future production requests
+must pass the option (or later update and verify the request-building default).
+Review shadow/highlight/color/caption readability for each new episode and
+override only when necessary. Non-anime inputs are not yet validated for G9.
+
+No source94 full-Short re-render, publication, deployment or code change
+was initiated by this decision.
