@@ -564,3 +564,5 @@ Now **739 / 1,925 immutable baseline words (38.39%)** explicitly reviewed, next 
 - Original baseline word indexes **588–738** individually matched original CC/canonical context for Higuruma's photo rebuttal, criminal trespass and Article 130 explanation, and the reply about separate legal ATM entities; retained unchanged.
 
 **No new ASR retries, no raw transcript import, no two-pass short-circuit, no paid GPU, no creative video render or upload.** The source95 word-by-word ledger is authoritative; continue **Pass1 index739**, then a fully independent Pass2 (0–1924), evidence reconciliation and Spring READY readback. Source-dialogue caption timing safety remains a separate downstream QA condition.
+
+**Source95 Pass1 739-word milestone Telegram verified:** control #2228 enqueued INFO event #700; independent notification.event readback #2229 returned DELIVERED on first attempt at `2026-10-08T20:23:08.073891Z`, no delivery error. No further user action required simply to progress Pass1; next indexed boundary is 739.
