@@ -3,10 +3,115 @@
   "sourceContentId": 95,
   "sourceTitle": "Jujutsu Kaisen Season 3 Episode 9",
   "pass": 1,
-  "status": "PENDING_SCOPED_WHISPERX_AUDIO_REPAIR",
-  "reviewedThroughWordIndex": -1,
-  "reviewedWordCount": 0,
-  "reviewedWordIndexes": [],
+  "status": "PASS_1_IN_PROGRESS_CONTEXTUAL_CORRECTION_FIRST",
+  "reviewedThroughWordIndex": 103,
+  "reviewedWordCount": 104,
+  "reviewedWordIndexes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103
+  ],
   "authoritativeTranscript": {
     "engine": "WHISPER_X",
     "model": "medium.en",
@@ -1644,6 +1749,25 @@
         "kind": "ACTION_REQUIRED",
         "next": "Continue with Phase10F"
       }
+    },
+    "correctionFirstOverride": {
+      "recordedDate": "2026-10-09",
+      "reason": "User clarifies that the purpose of two-pass caption review is to manually repair ASR omissions/mishearings, not to insist on 100% acoustic success before verification. Source94 completed 1,877-word two-pass validation and READY after evidence-based lexical corrections; caption-unsafe missing-timing zones handled separately.",
+      "originalBaselineIssue": 2070,
+      "originalCcIssue": 2080,
+      "source94Reference": "docs/transcript-verification/source-94-pass2-ledger.json",
+      "source94Submission": "docs/transcript-verification/source-94-final-verification-submission.json",
+      "originalTranscriptCount": 1925,
+      "pass1StartAllowed": true,
+      "stagedEvidencePreserved": true,
+      "scopedNewImportRequiredBeforePass1": false,
+      "lexicalManualOverlayAllowed": true,
+      "caveats": [
+        "Never fabricate individual word timestamps; original baseline anchors remain immutable",
+        "Use original source CC and other dub/context evidence but never blind substitute CC",
+        "Keep regions of real speech without timed anchors SOURCE_AUDIO_CAPTION_UNSAFE for downstream source dialogue scenes",
+        "Two complete independent word passes, zero final ambiguity, runtime READY readback and finished Short QA remain required"
+      ]
     }
   },
   "repairCandidates": [
@@ -1712,8 +1836,102 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10E_COMPLETE_THREE_PARTIAL_STAGED_GENUINE_AUDIO_NOT_IMPORT_APPROVED",
-    "next": "ACTION_REQUIRED continuation: Phase10F. Decide and implement/reuse a better source-audio lexical-timing recovery method for remaining short/final dialogue; review last late you/days/You're and Wi-Fi/wife, de-duplicate source words and construct a comprehensive immutable versioned import before beginning the two complete word-verification passes.",
-    "notes": "#2217=18/25 scored, rejected 7; #2218=7/11 scored rejected 4 incl You're; #2219=17/18 scored rejected days. Stage issues #2220/#2221/#2222 ALL HTTP200 STAGED NONMUTATING. Baseline Spring 1925 words/52 windows and #2191 PREVIEW_ONLY_2009 remain unmodified; 0 Pass1/0 Pass2; no render/upload/paid GPU."
+    "phase": "PASS_1_CHUNK_1_COMPLETED_CONTEXTUAL_CORRECTION_FIRST",
+    "reviewedRange": "0-103",
+    "reviewedThroughWordIndex": 103,
+    "reviewedWordCount": 104,
+    "reviewedPercent": 5.4,
+    "nextWordIndex": 104,
+    "next": "Review every original baseline word 104 onward against original source attached CC/context, continue in bounded phases. Recheck 0-2 opening-theme hypothesis independently in Pass2. Do not restart full ASR or import partial scoped revision. Record missing audio-word anchors as caption-unsafe rather than lexical review blocker.",
+    "notes": "Source95 Pass1 first phase genuinely reviewed raw 104 index entries from control #2070 against 427 original CC cues #2080. Corrections Judgment->Judgeman idx45 and Judge Mann->Judgeman idx88-89. Ambiguous intro indices0-2 due opening theme ASR vs no visible CC speech. No new transcript import, no Pass2, no render/upload. Existing #2191 preview unimported."
+  },
+  "reviewedPercent": 5.4,
+  "ownership": {
+    "status": "ACTIVE_THIS_CHAT_PASS_1_STARTED",
+    "owner": "ChatGPT Content Platform continuation",
+    "runLedger": "docs/short-production-runs/2026-10-08-next-quality-first-002.md",
+    "note": "Correction-first source94 precedent supersedes pre-Pass1 all-ASR-rejections-recovered gate. Review is on authoritative WHISPER_X full 1925-word baseline; no raw import performed."
+  },
+  "decisions": [
+    {
+      "startWordIndex": 0,
+      "endWordIndex": 2,
+      "status": "PASS1_AMBIGUOUS",
+      "originalWords": [
+        "you",
+        "Thank",
+        "you."
+      ],
+      "candidateVerifiedWords": [],
+      "reason": "Raw early isolated tokens at 20.295s and 39.04–39.32s have WhisperX confidence 0 / 0.269 / 0.013 while source-attached CC labels only opening theme song at the start and contains no spoken English dialogue cue before the 93.635s Domain Expansion. Likely opening-music ASR noise, but direct model-consumable audio unavailable; revisit visual/song classification independently in Pass2 instead of claiming lexical accuracy or inventing dub speech."
+    },
+    {
+      "startWordIndex": 3,
+      "endWordIndex": 44,
+      "status": "PASS1_VERIFIED_UNCHANGED",
+      "reason": "Every word index 3–44 explicitly compared, in order, against actual original-source English-dub CC control #2080 and surrounding domain/trial story context: Domain Expansion/Deadly Sentencing, Yuji realizing it is a domain, preventing the technique, ban on violence, both fighters and harmful-remarks exception. CC corroborates the lexical words despite some individual WhisperX low confidences. Raw immutable timestamps/indexes retained."
+    },
+    {
+      "startWordIndex": 45,
+      "endWordIndex": 45,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Judgment."
+      ],
+      "verifiedWords": [
+        "Judgeman,"
+      ],
+      "confidence": 0.99,
+      "reason": "At 129.37–130.07s, raw WHISPER_X wrote 'Judgment.' but source-attached original dub English closed-caption cue 129.088–130.213s (#2080) explicitly reads 'Judgeman,'; canonical JJK Higuruma shikigami name independently supports Judgeman. Lexical overlay only; unchanged word-index/timing."
+    },
+    {
+      "startWordIndex": 46,
+      "endWordIndex": 87,
+      "status": "PASS1_VERIFIED_UNCHANGED",
+      "reason": "Every word index 46–87 explicitly compared with actual original English CC and courtroom context: 'please begin', Yuji Itadori's accusation, July 16, 2017, Maji Vegas pachinko parlor in Sendai City, Miyagi, under age 18 and 'Within this domain'. Low-confidence 'defendant', 'under', 'of' are supported by CC; do not rerun ASR solely because of low numeric confidence. Recorded separately: real Huh/Oh reactions at 151.568–154.529s are absent from raw word baseline; staged aligned source evidence exists, but no raw per-word anchor and source-audio-caption safety is separately flagged."
+    },
+    {
+      "startWordIndex": 88,
+      "endWordIndex": 89,
+      "status": "PASS1_VERIFIED_CORRECTED",
+      "originalWords": [
+        "Judge",
+        "Mann"
+      ],
+      "verifiedWords": [
+        "Judgeman"
+      ],
+      "confidence": 0.99,
+      "reason": "WhisperX splits the canonical shikigami name at 160.06–160.50s. Actual source original English CC 159.785–161.369s (#2080) says 'Judgeman knows all who've entered'; contextual canonical JJK spelling corroborates. Collapse to one verified lexical name over the existing two baseline anchored tokens, no fabricated per-word times."
+    },
+    {
+      "startWordIndex": 90,
+      "endWordIndex": 103,
+      "status": "PASS1_VERIFIED_UNCHANGED",
+      "reason": "Explicit review of each index 90–103 against source English CC control #2080: 'knows all who've entered and everything they've done. But don't worry yourself too much.' Original wording matches and time anchors are unchanged."
+    }
+  ],
+  "captionSafety": {
+    "status": "IN_PROGRESS_SEPARATE_FROM_LEXICAL_PASS",
+    "sourceAudioCaptionUnsafeRanges": [
+      {
+        "startTimeSeconds": 151.568,
+        "endTimeSeconds": 154.529,
+        "reason": "Original CC contains two audible/reaction spoken words Huh/Oh absent from original 1,925-word baseline. Valid staged #2195/#2202 has original audio-timed evidence but is not imported into immutable baseline; do not derive source captions from CC cue bounds. If chosen for source-audio scenes, use explicitly verified external clip caption timing or voiceover/mute fallback.",
+        "status": "PROVISIONAL_UNANCHORED_BASELINE"
+      }
+    ],
+    "futureGaps": "Document each real unanchored spoken region as Pass1 progresses; full final safety audit required before QA."
+  },
+  "qualityChecks": {
+    "contiguousCoverageSoFar": true,
+    "expectedNextWordIndex": 104,
+    "reviewedIndexCount": 104,
+    "reviewedPercent": 5.4,
+    "duplicateWordReview": "raw indexes 265/266 deadlier duplicate to address when encountered",
+    "currentPass1AmbiguousSpanCount": 1,
+    "currentPass1CorrectedSpanCount": 2,
+    "sourceAudioCaptionSafetySeparate": true,
+    "actualDirectModelAudioAvailable": false
   }
 }
