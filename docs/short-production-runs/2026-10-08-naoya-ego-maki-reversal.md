@@ -127,3 +127,11 @@ Next safe step: deploy with local updater gate, verify actual worker scoped beha
 - Same exact QA-passed media job **#36** and final MP4 SHA256 `7a68fecb7f57143757ad2f8c2e5f3e1b0a8324be17e12b2485c8200818720353`. No public/scheduled finalization was invoked; user will manually publish only after reviewing video and any Content ID restrictions.
 - Now **deactivate the temporary selected job #36 permit** by reverting `src/main/resources/application.properties` fallback from 36 to 0 and deploying once more, including the additional review-only guard tests. Do not request another video upload or create a duplicate publication.
 - A transient control GET #1925 saw `RemoteDisconnected` during active upload; subsequent GET #1926 succeeded with YouTube ID. This is not an upload failure.
+
+## 2026-10-08 — safe upload and closing review-only permit
+
+Control #1934 confirmed publication **#20** has completed YouTube processing as **YOUTUBE_UNLISTED**, video ID **`B2XHz2aLbdE`**, reviewer link **https://www.youtube.com/watch?v=B2XHz2aLbdE**, `privacyStatus=unlisted` with no publication approval/schedule/public timestamps. #1935 confirmed one unlisted entry. #1936 validated healthy deployment `bc6a3f2c8757e8e1193baeb8de7d1efec41181a6` with `YOUTUBE_REVIEW_UPLOAD_MEDIA_JOB_ID` defaulted back to **0**, `YOUTUBE_PUBLICATION_WRITE_ENABLED=false`; upload window safely closed.
+
+User clarified that unlisted YouTube upload can be turned on after each existing AI QA PASS, and that **the user** will change it to PUBLIC in YouTube Studio. We will use per-media-job review permits, not broad public/scheduled writes. No duplicate #36 upload should be requested.
+
+**Next completion task:** the initial YouTube metadata is the placeholder review title. Apply original metadata from `docs/short-production-runs/2026-10-08-source94-naoya-roast-youtube-metadata.json` via new `publication.review-metadata` operation *after it is deployed/tested*, and confirm publication stays unlisted. The action edits YouTube snippet only and cannot publish. After that, send the user the reviewer link and title ready for their manual release, with rights/Content ID caveat. No real public viewer-retention data exists yet.
