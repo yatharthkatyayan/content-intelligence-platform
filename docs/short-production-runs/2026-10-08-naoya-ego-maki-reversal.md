@@ -56,3 +56,20 @@ Chosen **trial AB (roast hook + compact emotional stakes + earned fight reversal
 - Control **#1885** showed **1427.343s** as a visually intense impact shot of Naoya's face, but **1430.339s is a black transition frame**. This is a potential **QA-blocking black hold near the final Maki payoff**. Do **not** assume the current first render passes QA. Inspect the final actual video near that scene; if black hold is present, revise the source window **1425.0–1431.0s** to an earlier complete action span or replace that narration scene with another verified moving action/reaction while preserving narrator timing. Rescore after rerender, no upload unless resolved.
 - Do not make static claims based on noisy ASR. Source-audio anchor word verification came from the already validated source94 editorial plan.
 
+
+## Stage 22–25 — initial render completed, AI visual QA failed, focused revision queued
+
+**Render v1:** control #1887 confirms media job **#35** COMPLETED successfully at 2026-10-08 10:07:54 UTC, output `content-94-moment-hook-candidate-1-naoya-eg-r6f8a5886.mp4`. Review metadata control **#1888** verifies **65.271 seconds**, **1080x1920**, **24000/1001**, 43,009,050 bytes, audio present, SHA256 `d0b3b96c90632f6a6cb87c5a826a0b2b658823cbe7d292659a0cf4d3c01bdf4e`.
+
+**Actual source/frame QA:** controls #1889 (0–18s), #1890 (20–43s), #1891 (43–64s) returned actual JPEG bytes from the rendered MP4 and were visually inspected. Positive evidence: first-second extreme eye/action imagery; Mai request and visible caption contrast; contextually matched clan / Maki visual receipts; Naoya action, facial fear/impact and Maki final portrait. Captions are generally visible and centrally placed, and full frame is vertical SDR. **Critical defect confirmed:** output video frame at **56.265s** is **entirely black**, from source black transition near 1430s, during the final pre-payoff narration. Additionally, output around 15.62s showed a low-information distant seashore wide shot after Mai's wish, threatening the early retention goal. This is **AI QA FAIL**, withhold any YouTube upload. Do not invent a full numeric viewer score or subjective audio-listening verdict before final complete review.
+
+**Focused v2 revision, preserving all source audio anchors and original master:**
+- `docs/short-production-runs/2026-10-08-source94-naoya-roast-editorial-script-v2.json`, persisted with control **#1892** HTTP 202;
+- `docs/short-production-runs/2026-10-08-source94-naoya-roast-final-plan-v2.json`, persisted with control **#1893** HTTP 202;
+- v2 preview **#1894** HTTP 200, 13 scenes;
+- **replace early static Mai beach narration** by a shorter four-second `785.394–789.394` Ogi lethal attack clip, original dialogue muted, over narrative “The clan wanted Maki dead. Mai paid the price. Naoya? Still talking.” The Mai SOURCE_AUDIO request still precedes this scene and retains verified original audio;
+- **shorten black-transition risk** from source `1425.0–1431.0` six seconds to `1425.0–1429.0` four seconds; narration shortened to “He judged her against Toji. He missed what Maki could do.”;
+- other scene windows/payoff same; accepted G9 retained automatically by deployed local-anime renderer.
+- Queued revised render through persistent `moment.queue` with `forceReplan=true`, control **#1895** HTTP 200: media job **#36** QUEUED, output `content-94-moment-hook-candidate-1-naoya-eg-r90e980ca.mp4`. The original failed-QA MP4 #35 remains as a separate comparison, and old serious verdict master #30 untouched.
+
+**Next phase:** monitor #36 without duplicate queue; inspect actual frames at early 5–20s and final ~50–60s, objectively check loudness and source dialogue/caption coverage, complete AI QA ledger and only then consider unlisted upload. Never mark #35 publish-ready.
