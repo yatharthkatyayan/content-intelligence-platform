@@ -161,3 +161,7 @@ To avoid blind assumptions about granted scopes, the branch now exposes a token-
 - **No token values were exposed** to the operator bridge or committed documentation. There is no need to ask the user to repeat OAuth unless a future grant expires/is revoked.
 - **Important separate constraints:** `YOUTUBE_PUBLICATION_WRITE_ENABLED` is still OFF by default; do not upload or publish without an explicit upcoming media/publication action and mandatory AI QA score: >=8.5 overall, >=8 hook, >=8 pacing, zero critical defects. Per-video public release still needs specific user approval. Google API project **public-upload verification/audit eligibility** is not confirmed merely by OAuth; investigate separately before promising immediate public publishing.
 - Status: **OAUTH COMPLETE / PUBLICATION WRITES DISABLED / QUALITY & VIDEO APPROVAL STILL REQUIRED**.
+
+## OAuth-success Telegram receipt — 2026-10-08
+
+Phase completion INFO Telegram notification was requested via control issue **#1863** (outbox event **#575**). Control issue **#1864** verified actual **DELIVERED** state at **2026-10-08 09:48:30 UTC**, not merely PENDING. No further OAuth action required; publication still separately gated.
