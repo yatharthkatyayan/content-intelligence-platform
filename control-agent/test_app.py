@@ -1269,6 +1269,43 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_episode_transcript_window_cache_is_bounded_and_idempotent(self):
+        call = app.command_to_call(
+            "episode.transcript-window-cache",
+            {
+                "sourceContentId": 95,
+                "startTimeSeconds": 870.0,
+                "endTimeSeconds": 900.0,
+            },
+        )
+        self.assertEqual("POST", call.method)
+        self.assertIn(
+            "/api/v1/anime-source-content/95/dub-transcript/cache?",
+            call.url,
+        )
+        self.assertIn("startTimeSeconds=870.0", call.url)
+        self.assertIn("endTimeSeconds=900.0", call.url)
+
+    def test_episode_transcript_window_cache_rejects_bad_ranges(self):
+        for start, end in [
+            (-1, 4),
+            (3, 3),
+            (4, 2),
+            (0, 181),
+            ("nan", 10),
+            (0, "inf"),
+        ]:
+            with self.subTest(start=start, end=end):
+                with self.assertRaises(ValueError):
+                    app.command_to_call(
+                        "episode.transcript-window-cache",
+                        {
+                            "sourceContentId": 95,
+                            "startTimeSeconds": start,
+                            "endTimeSeconds": end,
+                        },
+                    )
+
     def test_episode_transcript_preprocess_maps_to_spring(self):
         call = app.command_to_call(
             "episode.transcript-preprocess",
