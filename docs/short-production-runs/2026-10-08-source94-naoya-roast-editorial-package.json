@@ -1,0 +1,234 @@
+{
+  "sourceFingerprint": "ac921b35bf2b24e897274678458b9a1a3b487857c668b0ebbe43f40043accc54",
+  "contextFingerprint": "73e42199f61229ba7e6c6a3a12ef5d91b9e1b14856ffc0d64815234a5b75e061",
+  "candidates": [
+    {
+      "candidateKey": "maki-three-verdicts",
+      "title": "Maki's massacre needs three verdicts, not one",
+      "hook": "Calling Maki's whole Zenin rampage one clean massacre skips who was attacking whom.",
+      "storyStartSeconds": 328.681,
+      "storyEndSeconds": 1471.483,
+      "storySummary": "Treat the Zenin rampage as three materially different moral cases: leadership/Ogi plan Maki's death and Ogi directly attacks; armed clan units capture/fight her; then the story moves into a later family aftermath where immediate self-defense is harder to use as a blanket explanation.",
+      "editorialAngle": "Receipt-first trial format. Let the anime prove each factual premise, then use concise creator commentary to distinguish planned killing, active combat and changed aftermath context.",
+      "whyThisWorks": "It creates defensible disagreement without relying on false canon claims, has multiple strong original-audio receipts, a kinetic Ogi cold open, an emotional Mai reset, a Naoya pride-to-humiliation payoff and a comment-driving moral line at the end.",
+      "targetShortSeconds": 90,
+      "anchors": [
+        {
+          "anchorKey": "murder-plan",
+          "role": "REVEAL",
+          "startTimeSeconds": 328.681,
+          "endTimeSeconds": 335.144,
+          "description": "Zenin leadership plans to label Megumi, Maki and Mai traitors so they can be killed.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "ogi-authorship",
+          "role": "REVEAL",
+          "startTimeSeconds": 345.65,
+          "endTimeSeconds": 349.773,
+          "description": "Dialogue explicitly establishes that Ogi came up with the plan.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "mai-request",
+          "role": "REVEAL",
+          "startTimeSeconds": 719.66,
+          "endTimeSeconds": 722.642,
+          "description": "Mai's final request: destroy everything.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "ogi-attack",
+          "role": "ACTION",
+          "startTimeSeconds": 785.394,
+          "endTimeSeconds": 790.078,
+          "description": "Ogi directly threatens to burn Maki to the marrow and attacks.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "kukuru-capture",
+          "role": "SETUP",
+          "startTimeSeconds": 845.443,
+          "endTimeSeconds": 846.824,
+          "description": "Kukuru are ordered to capture Maki before Naoya arrives.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "naoya-intent",
+          "role": "REVEAL",
+          "startTimeSeconds": 853.409,
+          "endTimeSeconds": 856.203,
+          "description": "Naoya says not to kill Maki yet because he intends to finish her himself.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "naoya-toji",
+          "role": "REACTION",
+          "startTimeSeconds": 1279.703,
+          "endTimeSeconds": 1280.885,
+          "description": "Naoya dismisses Maki as no Toji.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "projection-read",
+          "role": "REVERSAL",
+          "startTimeSeconds": 1404.65,
+          "endTimeSeconds": 1406.877,
+          "description": "Maki identifies Projection Sorcery's 24 motions per second.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "naoya-payoff",
+          "role": "PAYOFF",
+          "startTimeSeconds": 1441.058,
+          "endTimeSeconds": 1444.059,
+          "description": "Maki's 'Sorry. Can you repeat that?' payoff after defeating Naoya.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "mother-line",
+          "role": "REACTION",
+          "startTimeSeconds": 1468.46,
+          "endTimeSeconds": 1471.483,
+          "description": "Maki asks her mother why she told her to come back.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        }
+      ],
+      "compressibleSections": [
+        {
+          "afterAnchorKey": "ogi-authorship",
+          "beforeAnchorKey": "mai-request",
+          "storyPurpose": "Explain verdict one and Ogi's direct lethal setup."
+        },
+        {
+          "afterAnchorKey": "mai-request",
+          "beforeAnchorKey": "ogi-attack",
+          "storyPurpose": "Separate Mai's final request from blanket moral absolution."
+        },
+        {
+          "afterAnchorKey": "ogi-attack",
+          "beforeAnchorKey": "kukuru-capture",
+          "storyPurpose": "Introduce verdict two and the capture-versus-execution distinction."
+        },
+        {
+          "afterAnchorKey": "naoya-intent",
+          "beforeAnchorKey": "naoya-toji",
+          "storyPurpose": "Summarize the armed Kukuru/Hei escalation and active-fight context."
+        },
+        {
+          "afterAnchorKey": "naoya-toji",
+          "beforeAnchorKey": "projection-read",
+          "storyPurpose": "Roast Naoya's Toji gatekeeping without spoiling the later reversal."
+        },
+        {
+          "afterAnchorKey": "naoya-payoff",
+          "beforeAnchorKey": "mother-line",
+          "storyPurpose": "Mark the transition from battle into changed family-aftermath context."
+        }
+      ],
+      "protectedAnchorKeys": [
+        "murder-plan",
+        "ogi-authorship",
+        "mai-request",
+        "ogi-attack",
+        "kukuru-capture",
+        "naoya-intent",
+        "naoya-toji",
+        "projection-read",
+        "naoya-payoff",
+        "mother-line"
+      ]
+    },
+    {
+      "candidateKey": "naoya-ego-maki-reversal",
+      "title": "Naoya Really Thought Maki Needed a Toji Lecture",
+      "hook": "Naoya worshipped Toji and still managed to underestimate the girl standing right in front of him.",
+      "storyStartSeconds": 719.66,
+      "storyEndSeconds": 1454.946,
+      "storySummary": "Dry Naoya ego roast with a compact Mai/Maki grief receipt, clan hostility, Naoya's Toji gatekeeping, Maki solving his technique, and his own words returning as the punchline. Short must show real conflict and reversal rather than rehash the earlier three-verdict morality essay.",
+      "editorialAngle": "US YouTube Shorts first-seconds roast into a coherent emotional/visual escalation. Naoya's condescension is the joke, but Maki's progress is the story; Naoya's Toji comparison and Maki's actual comeback are original-source receipts.",
+      "whyThisWorks": "Distinct from three-verdict serious control: easy-to-understand character hypocrisy, instantly recognizable rival/Toji comparison, compact Mai stakes, precise visual escalation and withheld Maki comeback. Hypothesis seeks stronger first 5–20 seconds and more retained viewing; still untested.",
+      "targetShortSeconds": 75,
+      "anchors": [
+        {
+          "anchorKey": "mai-request",
+          "role": "REVEAL",
+          "startTimeSeconds": 719.66,
+          "endTimeSeconds": 722.642,
+          "description": "Mai's final request: destroy everything.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "naoya-intent",
+          "role": "REVEAL",
+          "startTimeSeconds": 853.409,
+          "endTimeSeconds": 856.203,
+          "description": "Naoya says not to kill Maki yet because he intends to finish her himself.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "naoya-toji",
+          "role": "REACTION",
+          "startTimeSeconds": 1279.703,
+          "endTimeSeconds": 1280.885,
+          "description": "Naoya dismisses Maki as no Toji.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "projection-read",
+          "role": "REVERSAL",
+          "startTimeSeconds": 1404.65,
+          "endTimeSeconds": 1406.877,
+          "description": "Maki identifies Projection Sorcery's 24 motions per second.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "naoya-payoff",
+          "role": "PAYOFF",
+          "startTimeSeconds": 1441.058,
+          "endTimeSeconds": 1444.059,
+          "description": "Maki's 'Sorry. Can you repeat that?' payoff after defeating Naoya.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        }
+      ],
+      "compressibleSections": [],
+      "protectedAnchorKeys": [
+        "mai-request",
+        "naoya-intent",
+        "naoya-toji",
+        "projection-read",
+        "naoya-payoff"
+      ]
+    }
+  ]
+}
