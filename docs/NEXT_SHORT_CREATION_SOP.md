@@ -753,9 +753,7 @@ Final deliverable:
 At this point the anime Short is generated and final for the current production
 cycle.
 
-YouTube publication is a separate gate. Publication writes are currently
-disabled; do not enable write scopes or upload automatically. Human approval
-remains authoritative when publication is restored.
+YouTube publication is a distinct post-render gate. **2026-10-08 user authorization:** after the existing AI QA stage records a passing final-artifact score (>=8.5 overall, >=8 hook, >=8 pacing/retention, zero critical defects), the agent **may upload an unlisted/private review copy** to Anime Moment Lab and verify the video ID, channel and privacy. The user alone will **manually make the video public**; agents must never invoke public/scheduled finalization without a new explicit instruction. Publishing OAuth scopes are already verified, but runtime publication writes are currently OFF and must be safely enabled only after quality has been checked. Do not confuse OAuth readiness or a creative render with an upload authorization for a failed QA artifact.
 
 **2026-10-08 release-preparation update:** see `docs/YOUTUBE_PUBLICATION_READINESS.md` for independent opt-in OAuth scopes, the still-disabled write flag, prepublication quality/retention-**prediction** scoring (distinct from postpublication YouTube retention), missing per-artifact persisted gate, channel/audit checks and the user-approved multi-variant testing program. No automatic upload of merely COMPLETED media jobs; after a real quality approval and publication authorization, preserve explicit metadata/publication approval for each variant. This note does not change the disabled runtime behavior.
 
