@@ -1,0 +1,581 @@
+{
+  "episodeSummary": "The episode opens with Higuruma trapping Yuji Itadori in Deadly Sentencing, a no-violence courtroom domain that tries Yuji for visiting a pachinko parlor as a minor. Yuji's messy defense loses, Judgeman declares him guilty, and Confiscation strips his already limited cursed-energy control; he survives Higuruma's overwhelming gavel combat through physical resilience. Desperate, Yuji invokes his right to a retrial, which unexpectedly charges him with the Shibuya mass killing performed by Sukuna while using his body. Yuji admits the killings and receives a death sentence; Higuruma gains the Executioner's Sword. Their subsequent confrontation reveals Higuruma's evidence actually identified Sukuna as responsible, and he uses the Japanese diminished-responsibility principle to establish Yuji's legal innocence. Yuji nonetheless assumes moral responsibility for being too weak to stop Sukuna, which moves the disillusioned lawyer. Higuruma releases his technique, gives Yuji 100 points, creates the rule allowing Culling Game point transfers, and admits killing a judge and prosecutor; he considers turning himself in rather than joining Yuji. The English dubbed episode ends with a brief unrelated Megumi/Reggie/Takaba montage.",
+  "storyBeats": [
+    {
+      "startTimeSeconds": 93.63,
+      "endTimeSeconds": 135.25,
+      "type": "SETUP",
+      "summary": "Higuruma activates Deadly Sentencing and removes physical violence from a court where Judgeman will judge Yuji.",
+      "importanceScore": 0.89
+    },
+    {
+      "startTimeSeconds": 135.25,
+      "endTimeSeconds": 200.2,
+      "type": "ACCUSATION",
+      "summary": "Yuji's absurd initial criminal allegation: he visited a pachinko parlor underage; evidence remains sealed until arguments.",
+      "importanceScore": 0.8
+    },
+    {
+      "startTimeSeconds": 200.2,
+      "endTimeSeconds": 320.8,
+      "type": "RULES",
+      "summary": "Narrated domain theory and courtroom defense options establish how Higuruma can force a verdict without fighting.",
+      "importanceScore": 0.67
+    },
+    {
+      "startTimeSeconds": 320.8,
+      "endTimeSeconds": 405.4,
+      "type": "MISTAKE",
+      "summary": "Yuji weighs risks and chooses the bathroom excuse, admitting entry and setting himself up for a trap.",
+      "importanceScore": 0.85
+    },
+    {
+      "startTimeSeconds": 405.4,
+      "endTimeSeconds": 505.5,
+      "type": "REVERSAL",
+      "summary": "The ATM security photo and trespass rules defeat Yuji's excuse; Higuruma reveals he could have denied the parlor identity.",
+      "importanceScore": 0.88
+    },
+    {
+      "startTimeSeconds": 505.5,
+      "endTimeSeconds": 562,
+      "type": "CONSEQUENCE",
+      "summary": "Guilty/Confiscation and the gavel weapon change the courtroom into a dangerous brawl.",
+      "importanceScore": 0.86
+    },
+    {
+      "startTimeSeconds": 562,
+      "endTimeSeconds": 638.9,
+      "type": "CHARACTER_CONTEXT",
+      "summary": "Higuruma's tragic rise from exceptional lawyer to Grade-One-equivalent sorcerer in 12 days; his violent Culling Game history.",
+      "importanceScore": 0.72
+    },
+    {
+      "startTimeSeconds": 638.9,
+      "endTimeSeconds": 812,
+      "type": "ESCALATION",
+      "summary": "Yuji cannot control cursed energy after Confiscation yet keeps fighting; he searches for a legal counterplay.",
+      "importanceScore": 0.86
+    },
+    {
+      "startTimeSeconds": 812,
+      "endTimeSeconds": 868.8,
+      "type": "TURNING_POINT",
+      "summary": "Yuji demands a retrial; he gets a second hearing because he did not confess to the first charge.",
+      "importanceScore": 0.95
+    },
+    {
+      "startTimeSeconds": 868.8,
+      "endTimeSeconds": 900,
+      "type": "SHOCK",
+      "summary": "New charge of Shibuya mass murder; Yuji admits he killed them; Judgeman pronounces Guilty, Confiscation, Death Penalty.",
+      "importanceScore": 1
+    },
+    {
+      "startTimeSeconds": 900,
+      "endTimeSeconds": 975,
+      "type": "PAST_AND_STAKES",
+      "summary": "Flashback to Higuruma refusing to become a judge; the Executioner's Sword confers absolute lethal stakes.",
+      "importanceScore": 0.89
+    },
+    {
+      "startTimeSeconds": 975,
+      "endTimeSeconds": 1116,
+      "type": "CONFRONTATION",
+      "summary": "Higuruma's grief and disillusionment collide with Yuji's apparent confession; he asks why Yuji took responsibility despite the real evidence.",
+      "importanceScore": 0.92
+    },
+    {
+      "startTimeSeconds": 1116,
+      "endTimeSeconds": 1163.6,
+      "type": "REVEAL",
+      "summary": "Penal Code Article 39 and involuntary control establish Yuji's legal innocence, but Yuji still blames himself for not stopping Sukuna.",
+      "importanceScore": 1
+    },
+    {
+      "startTimeSeconds": 1163.6,
+      "endTimeSeconds": 1229.23,
+      "type": "EMOTIONAL_PAYOFF",
+      "summary": "Higuruma drops his technique, gives points, asks whether Yuji has killed of his own will, and hears a morally difficult answer.",
+      "importanceScore": 0.91
+    },
+    {
+      "startTimeSeconds": 1229.23,
+      "endTimeSeconds": 1319.82,
+      "type": "CLOSING_THEME",
+      "summary": "Ending-theme music interval; raw ASR contains hallucinated early speech and should not be treated as dubbed plot narration.",
+      "importanceScore": 0.05
+    },
+    {
+      "startTimeSeconds": 1319.82,
+      "endTimeSeconds": 1398,
+      "type": "MORAL_RESOLUTION",
+      "summary": "Higuruma adds the Culling Game transfer rule, grants one point to Yuji, refuses to simply join him, and considers confessing his own killings.",
+      "importanceScore": 0.94
+    },
+    {
+      "startTimeSeconds": 1405.65,
+      "endTimeSeconds": 1417,
+      "type": "TAG",
+      "summary": "Brief separate rapid-fire Megumi/Reggie/Takaba montage; includes Wi-Fi/wife joke and point demand.",
+      "importanceScore": 0.35
+    }
+  ],
+  "candidateStories": [
+    {
+      "title": "Yuji Pleaded Guilty to Sukuna's Massacre—and the Judge Proved Him Innocent",
+      "startTimeSeconds": 807,
+      "endTimeSeconds": 1189.24,
+      "storySummary": "Yuji exploits the second-trial loophole only to face a devastating mass-murder indictment. Even though Sukuna used his body, he confesses and takes a death sentence. Higuruma confronts him, produces Judgeman's Sukuna evidence and Article 39 innocence reasoning; Yuji insists responsibility remains his because he failed to stop Sukuna. Higuruma disarms and gives him the points. This is the primary complete self-contained Yuji innocence/guilt paradox Short; use a narrator to explain events not fully playable in the final duration.",
+      "hookPotential": "The viewer expects the death verdict to be the twist; the actual twist is that Yuji's accuser had evidence proving his innocence. Hook can challenge Higuruma or Yuji without spoiling the reveal immediately.",
+      "candidateScore": 0.98,
+      "sourceAnchors": [
+        {
+          "startTimeSeconds": 812,
+          "endTimeSeconds": 826.8,
+          "role": "SETUP",
+          "description": "Yuji realizes the domain can be challenged and calls for a retrial.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 868.8,
+          "endTimeSeconds": 876.75,
+          "role": "REVEAL",
+          "description": "The second hearing unexpectedly charges Yuji with Shibuya mass murder.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 881.84,
+          "endTimeSeconds": 885.6,
+          "role": "REVERSAL",
+          "description": "Yuji confesses 'I killed all of them' rather than contesting Sukuna's actions.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 889.1,
+          "endTimeSeconds": 894.1,
+          "role": "PAYOFF",
+          "description": "Judgeman calls Guilty, Confiscation, Death penalty; timing is previously repaired, must separately validate actual source captions.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 963.03,
+          "endTimeSeconds": 974.9,
+          "role": "ACTION",
+          "description": "Executioner's Sword appears; a single cut is fatal (visual frame around 982s corroborates sword, exact reveal shot needs reinspection).",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1070.99,
+          "endTimeSeconds": 1094,
+          "role": "REVEAL",
+          "description": "Higuruma asks why Yuji admitted guilt and reveals the evidence was Sukuna, not Yuji.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1116.2,
+          "endTimeSeconds": 1127.55,
+          "role": "EXPLANATION",
+          "description": "Article 39 lack-of-control clause; recovered from real local CPU audio, original full-episode word clocks unsafe.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1129.2,
+          "endTimeSeconds": 1151,
+          "role": "PAYOFF",
+          "description": "Sukuna was controlling the body; Higuruma says Yuji committed no crime.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1152.36,
+          "endTimeSeconds": 1158.1,
+          "role": "REACTION",
+          "description": "Yuji refuses moral absolution: he was too weak to stop Sukuna.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1162.08,
+          "endTimeSeconds": 1189.24,
+          "role": "PAYOFF",
+          "description": "Higuruma drops his technique, reconsiders his path and gives Yuji 100 points.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        }
+      ]
+    },
+    {
+      "title": "A Lawyer Put Yuji on Trial for a Bathroom Excuse—and Stole His Cursed Energy",
+      "startTimeSeconds": 93.63,
+      "endTimeSeconds": 749,
+      "storySummary": "Higuruma creates a no-violence courtroom domain, then puts Yuji on trial for entering a pachinko parlor as a minor. Yuji tries the bathroom explanation, but Higuruma's evidence and the trespass laws defeat the excuse. A Guilty verdict triggers Confiscation and the fight proves the punishment catastrophic: Yuji loses the ability to use cursed energy while Higuruma attacks with a versatile gavel. End on Yuji surviving through raw physical strength; a clear beginning, courtroom trap, and physical consequence.",
+      "hookPotential": "From juvenile pachinko to cursed-energy confiscation: an absurd first charge becomes a life-or-death trap. Suitable lighter sarcastic/roast treatment about the 'bathroom defense' with no invented dialogue.",
+      "candidateScore": 0.88,
+      "sourceAnchors": [
+        {
+          "startTimeSeconds": 93.63,
+          "endTimeSeconds": 115.9,
+          "role": "SETUP",
+          "description": "Deadly Sentencing domain forbids violence and sets the court stage.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 129.09,
+          "endTimeSeconds": 151.2,
+          "role": "REVEAL",
+          "description": "Judgeman and pachinko accusation; source original audio sets surprisingly petty charge.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 281.4,
+          "endTimeSeconds": 309.8,
+          "role": "EXPLANATION",
+          "description": "Court rules and options: silence, confession, denial, even false statements.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 376.25,
+          "endTimeSeconds": 394.65,
+          "role": "REVERSAL",
+          "description": "Yuji makes the bathroom excuse while admitting entry.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 405.4,
+          "endTimeSeconds": 449.9,
+          "role": "PAYOFF",
+          "description": "ATM image and trespassing prosecution puncture his argument.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 475,
+          "endTimeSeconds": 500.5,
+          "role": "EXPLANATION",
+          "description": "Higuruma reveals a simple defense Yuji missed; comedy/irony payoff.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 507.7,
+          "endTimeSeconds": 512.6,
+          "role": "REVEAL",
+          "description": "Guilty and Confiscation; native word-safety check for original gavel segment.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 528.8,
+          "endTimeSeconds": 541.2,
+          "role": "ACTION",
+          "description": "Gavel combat; wide source frames/red-lit fights require deliberate portrait framing.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 677.2,
+          "endTimeSeconds": 704,
+          "role": "PAYOFF",
+          "description": "The punishment blocked Yuji's cursed energy control, not just a normal technique.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        }
+      ]
+    },
+    {
+      "title": "Higuruma Became a Grade-One-Level Sorcerer in Just Twelve Days",
+      "startTimeSeconds": 540,
+      "endTimeSeconds": 797,
+      "storySummary": "A lawyer turned cursed-technique user rises astonishingly fast: the narration details his perfect-exam intellect, instinctive domain/barrier learning and Grade-One-equivalent power within 12 days. Meanwhile Yuji, stripped of cursed energy, survives the cursed gavel assault with extraordinary physicality. The arc contrasts two monsters with very different kinds of strength and ends on Higuruma acknowledging Yuji as an unbreakable doll. Avoid claiming Higuruma literally held an official Grade One rank.",
+      "hookPotential": "A disillusioned attorney speed-ran sorcery while Yuji fought him with no cursed energy. Best as capability/power-scaling contrast with original gameplay visuals and restrained slang.",
+      "candidateScore": 0.82,
+      "sourceAnchors": [
+        {
+          "startTimeSeconds": 563,
+          "endTimeSeconds": 600.5,
+          "role": "SETUP",
+          "description": "Flashback/background: Higuruma excels in law before awakening as a sorcerer.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 606.2,
+          "endTimeSeconds": 628.5,
+          "role": "REVEAL",
+          "description": "Within 12 days Higuruma learns barriers and reaches Grade-One-equivalent might.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 632,
+          "endTimeSeconds": 639,
+          "role": "EXPLANATION",
+          "description": "He survives Culling Game combat and defeats more than 20 attackers.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 677.2,
+          "endTimeSeconds": 703.8,
+          "role": "REVERSAL",
+          "description": "Confiscation leaves Yuji without cursed energy control.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 705.3,
+          "endTimeSeconds": 745.5,
+          "role": "ACTION",
+          "description": "Yuji survives against the gavel while Higuruma recognizes raw physical skill.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 788.9,
+          "endTimeSeconds": 793.4,
+          "role": "PAYOFF",
+          "description": "Higuruma calls Yuji an unbreakable doll; original shorter source speech requires selected-clip word safety.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        }
+      ]
+    },
+    {
+      "title": "The Judge Who Threatened to Execute Yuji Decided to Turn Himself In",
+      "startTimeSeconds": 899.3,
+      "endTimeSeconds": 1398,
+      "storySummary": "Higuruma's flashback reveals his rejection of a judgeship and his bitterness toward human weakness. Armed with an Executioner's Sword after Yuji's Shibuya confession, he instead hears Yuji accept blame for what Sukuna did. Higuruma proves Yuji legally innocent, lowers his technique and gives him points; his own guilt comes due when he admits killing the judge and prosecutor and says he may turn himself in. This is a distinct Higuruma character-turn Short, not a simple Yuji recap.",
+      "hookPotential": "A killer lawyer who had the death sentence available chooses to help the accused and face his own crimes instead. Ideal moral-roast with empathetic ending, not caricature or false redemption.",
+      "candidateScore": 0.92,
+      "sourceAnchors": [
+        {
+          "startTimeSeconds": 923.92,
+          "endTimeSeconds": 934.95,
+          "role": "SETUP",
+          "description": "Higuruma's former career/suggestion to become a judge.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 963,
+          "endTimeSeconds": 973.9,
+          "role": "ACTION",
+          "description": "Executioner's Sword stakes: Higuruma can kill with one cut.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 975,
+          "endTimeSeconds": 1016,
+          "role": "EMOTIONAL",
+          "description": "Higuruma explains why empathy and human weakness exhausted him.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1033.5,
+          "endTimeSeconds": 1068.85,
+          "role": "REVERSAL",
+          "description": "In earlier conversation he declined becoming a judge but cherished human imperfection.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1071,
+          "endTimeSeconds": 1094,
+          "role": "REVEAL",
+          "description": "His evidence named Sukuna, undermining Yuji's confession.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1129.2,
+          "endTimeSeconds": 1158.1,
+          "role": "PAYOFF",
+          "description": "Higuruma finds Yuji innocent, but Yuji feels morally responsible.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1162.08,
+          "endTimeSeconds": 1189.24,
+          "role": "REACTION",
+          "description": "Technique released and he offers Yuji 100 points.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1319.82,
+          "endTimeSeconds": 1341.06,
+          "role": "ACTION",
+          "description": "Higuruma makes the Culling Game transfer rule; scene is post-credits and baseline dialogue starts late.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1342.51,
+          "endTimeSeconds": 1358.7,
+          "role": "PAYOFF",
+          "description": "He transfers one point and explains the 19-day technique penalty relief.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1369.54,
+          "endTimeSeconds": 1396.95,
+          "role": "CLIFFHANGER",
+          "description": "Higuruma acknowledges he killed judge and prosecutor, contemplates turning himself in, and says goodbye; separate local audio diagnostics cover many but not all true word times.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        }
+      ]
+    }
+  ],
+  "protectedMoments": [
+    {
+      "startTimeSeconds": 93.63,
+      "endTimeSeconds": 96.75,
+      "type": "DIALOGUE_REVEAL",
+      "description": "Deadly Sentencing domain invocation.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 129.09,
+      "endTimeSeconds": 151.2,
+      "type": "DIALOGUE_REVEAL",
+      "description": "Judgeman's unusually minor pachinko charge against Yuji.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 383.84,
+      "endTimeSeconds": 389.85,
+      "type": "EMOTIONAL_BEAT",
+      "description": "Yuji's embarrassing bathroom excuse; original performance drives comedy.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 507.75,
+      "endTimeSeconds": 512.6,
+      "type": "REVERSAL",
+      "description": "First verdict Guilty and Confiscation.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 677.2,
+      "endTimeSeconds": 697,
+      "type": "REVERSAL",
+      "description": "Confiscation removed Yuji's control of cursed energy.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 822.2,
+      "endTimeSeconds": 826.6,
+      "type": "DIALOGUE_REVEAL",
+      "description": "Yuji demands a retrial.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 868.83,
+      "endTimeSeconds": 875.45,
+      "type": "REVERSAL",
+      "description": "Mass-murder Shibuya charge replaces pachinko charge.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 881.84,
+      "endTimeSeconds": 885.65,
+      "type": "DIALOGUE_REVEAL",
+      "description": "Yuji accepts all the Shibuya killing blame; real source word clocks previously defective.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 889.1,
+      "endTimeSeconds": 894.2,
+      "type": "ACTION_PAYOFF",
+      "description": "Guilty, Confiscation, Death Penalty, restored from local audio; source-caption timing requires dedicated QA.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 963,
+      "endTimeSeconds": 973.9,
+      "type": "NAMED_ATTACK",
+      "description": "Executioner's Sword automatic death consequence (not a spell incantation).",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1071,
+      "endTimeSeconds": 1094,
+      "type": "DIALOGUE_REVEAL",
+      "description": "Higuruma confronts Yuji with Sukuna evidence.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1116.2,
+      "endTimeSeconds": 1127.55,
+      "type": "DIALOGUE_REVEAL",
+      "description": "Article 39 diminished-responsibility legal explanation; actual original local audio diagnostic exists, raw baseline timing unsafe.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1143.45,
+      "endTimeSeconds": 1150.4,
+      "type": "REVERSAL",
+      "description": "Higuruma declares Yuji innocent and crime-free.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1152.36,
+      "endTimeSeconds": 1158.1,
+      "type": "EMOTIONAL_BEAT",
+      "description": "Yuji still blames himself for being too weak.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1184.56,
+      "endTimeSeconds": 1189.24,
+      "type": "EMOTIONAL_BEAT",
+      "description": "Higuruma gives Yuji 100 points.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1205.24,
+      "endTimeSeconds": 1228.02,
+      "type": "EMOTIONAL_BEAT",
+      "description": "Higuruma asks if Yuji killed voluntarily, then whether it felt awful.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1319.82,
+      "endTimeSeconds": 1341.05,
+      "type": "REVERSAL",
+      "description": "Kogane adds points-transfer rule; early part of original full-ASR anchor missing.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1353.81,
+      "endTimeSeconds": 1358.7,
+      "type": "DIALOGUE_REVEAL",
+      "description": "Higuruma says 19 days safe from lost techniques; genuine audio recovered in local windows.",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1369.54,
+      "endTimeSeconds": 1396.95,
+      "type": "CLIFFHANGER",
+      "description": "Higuruma admits killing the judge/prosecutor, considers self-surrender and leaves.",
+      "preserveSourceAudio": true
+    }
+  ]
+}
