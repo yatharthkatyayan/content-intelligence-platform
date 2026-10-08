@@ -98,3 +98,13 @@ Chosen **trial AB (roast hook + compact emotional stakes + earned fight reversal
 - First 20s gained energetic Ogi fight shots in place of long seashore still, addressing v1's identified primary retention defect. At ~19–24s there remains a slightly slow but relevant Maki/clan framing; current pacing score 8.2 reflects that noncritical risk. Maintain measured quality and do not force more editing without new evidence.
 - **Stage 25** focused creative iteration now complete: v1 job #35 rejected, v2 job #36 passes prepublication AI QA, old three-verdict #30 remains intact.
 - **Next**: account/channel/queue-readiness read-only probes, then create strictly unlisted review upload ONLY if runtime publication write switch is safely enabled and no unforeseen existing queue jobs would upload without QA. User alone controls public visibility; do not call publication.approve. User may first watch private R2 preview through `media.rendered-access` (#1909 verified status AVAILABLE). Retain copyright/content-ID cautions.
+
+## Upload safety integration — 2026-10-08
+
+AI QA passed and recorded in `docs/GENERATED_SHORT_SCORES.md`. Read-only checks: control #1912 found zero unlisted queue entries; #1913 verified upload and manage OAuth scopes; #1914 verified Anime Moment Lab `UCTRpUFj2JlOaEmprYFjaylw`. Private R2 review copy status `AVAILABLE`, control #1909. The user's explicit upload permission is **unlisted/private only; they will change to PUBLIC themselves**.
+
+Initial `publication.create-media-job(36)` control #1915 failed HTTP **500** because the existing full publication write flag is OFF; therefore **no upload occurred**. Mandatory blocker Telegram INFO event **#589** was enqueued via #1916 (verify delivery separately).
+
+A scoped fail-closed `ReviewOnlyUploadPolicy` now permits a single user-approved/AI-QA-passed media job #36 through existing upload worker while full global writes and public/scheduled finalization remain OFF. New Java/config/tests committed directly to active GitHub branch; **not deployed/tested until updater confirms**. Temporary `application.properties` fallback select ID 36 must be changed back to zero and redeployed after review-upload completion/failure. Final YouTube Studio title, description, hashtags and tags are saved in `docs/short-production-runs/2026-10-08-source94-naoya-roast-youtube-metadata.json`.
+
+Next safe step: deploy with local updater gate, verify actual worker scoped behavior, create upload record with **new idempotency key** (the old #1915 key is cached failed), poll YouTube processing and inspect actual privacy, revert allowlist. Do not invoke platform's public/scheduled approval path.
