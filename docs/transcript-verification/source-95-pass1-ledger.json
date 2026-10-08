@@ -858,7 +858,7 @@
       }
     },
     "phase10c": {
-      "status": "SAME_MODEL_NEGATION_STAGE_CONFIRMED_NEW_NARRATOR_PENAL_CODE_YUJI_FIXES_SCORE_VALIDATED",
+      "status": "FIFTEEN_REGION_NONOVERLAP_MODEL_AUDITED_SERVER_PREVIEW_PENDING",
       "sourceContentId": 95,
       "referenceRawFingerprint": "033298871410c555c6ac2449a020e35c5b5893b326f3352bedcb79b50c28aadc",
       "controls": [
@@ -990,8 +990,59 @@
           "issue": 2181,
           "mode": "PREVIEW_ONLY_NOT_IMPORTED",
           "purpose": "Auditable technical composite 7 selections; NOT final approved coverage"
+        },
+        {
+          "issue": 2183,
+          "status": "HTTP_200_17_SCORED_ZERO_REJECTED",
+          "range": [
+            1405.5,
+            1410.2
+          ],
+          "stageIssue": 2190,
+          "stageStatus": "PENDING_READBACK",
+          "authenticWords": [
+            "soon 1407.179-1407.420 score 0.962",
+            "choosing 1408.839-1409.203 score 0.922"
+          ]
         }
-      ]
+      ],
+      "technicalProspectiveAudit": {
+        "status": "MODEL_COMPUTED_NOT_SPRING_IMPORTED",
+        "previewControlIssue": 2191,
+        "selectedRegions": 15,
+        "originalRawWords": 1925,
+        "proposedOldWordsRemoved": 45,
+        "prospectivePatchedWords": 2009,
+        "existingWordBoundaryCuts": 0,
+        "replacementOverlaps": 0,
+        "sourceCues": 427,
+        "lowCoverageDialogueLikeCues": 29,
+        "nonSpeechLabelsFlagged": 2,
+        "remainingClusters": [
+          {
+            "range": [
+              349.7,
+              374.4
+            ],
+            "topic": "Yuji options courtroom reasoning"
+          },
+          {
+            "range": [
+              400.6,
+              429
+            ],
+            "topic": "Higuruma security footage/ATM evidence"
+          },
+          {
+            "range": [
+              1353.8,
+              1394
+            ],
+            "topic": "Higuruma and Yuji closing exchange"
+          }
+        ],
+        "warning": "Only model-side projected selection simulation, NOT a server approved preview/import and NOT real two-pass captions."
+      }
     }
   },
   "repairCandidates": [
@@ -1060,8 +1111,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10C_BOUNDED_RECOVERIES_ACTIVE_PENDING_SCOPED_STAGES_AND_COMPOSITE_PREVIEW",
-    "next": "Verify stage readbacks #2182/#2186/#2188 and terminal original-audio probes #2180/#2183/#2184/#2185, composite read-only preview #2181. Then prepare broader conflict-free staged transcript correction, not import yet; preserve two-pass QA gate.",
-    "notes": "New true source dialogue evidence staged/queued; authoritative raw remains 1925 words, 52 caches, Pass1=0 Pass2=0; no paid GPU/render."
+    "phase": "PHASE10C_SOURCE_TIMING_AUDIT_15_SELECTIONS_PROPOSED",
+    "next": "Read #2191 server read-only 15-region preview result and #2190 stage; validate pending #2184/#2185/#2186/#2188/#2189. Next focus bounded repairs on three specific clusters 349-374, 400-429, 1353-1394. Only complete audio reconstruction may precede two full-caption passes.",
+    "notes": "Projected 2009 after 15 selections is NOT imported/verified. Original 1925, 52 caches, Pass1=0 Pass2=0."
   }
 }
