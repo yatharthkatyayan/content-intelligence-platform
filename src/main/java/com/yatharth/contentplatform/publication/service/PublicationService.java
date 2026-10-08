@@ -545,6 +545,41 @@ public class PublicationService {
         );
     }
 
+    /**
+     * Persist only the exact schedule confirmed by YouTube for an explicitly
+     * selected uploaded review video. Does not enqueue global finalization.
+     */
+    @Transactional
+    public PublicationResponse markUserScheduledReview(
+            Long publicationId,
+            Long expectedMediaJobId,
+            String expectedYoutubeVideoId,
+            Instant publishAt
+    ) {
+        Publication publication = getRequired(publicationId);
+        if (publication.getStatus() != PublicationStatus.READY_FOR_PUBLISHING
+                || publication.getMediaJob() == null
+                || !expectedMediaJobId.equals(publication.getMediaJob().getId())
+                || !expectedYoutubeVideoId.equals(publication.getYoutubeVideoId())
+                || publication.getApprovedAt() != null
+                || publication.getPublishedAt() != null
+                || publication.getScheduledAt() != null) {
+            throw new IllegalStateException(
+                    "Only the exact ready review publication can be scheduled"
+            );
+        }
+        Instant now = Instant.now();
+        publication.setProposedPublishAt(publishAt);
+        publication.setPrivacyStatus("private");
+        publication.setStatus(PublicationStatus.SCHEDULED);
+        publication.setApprovedAt(now);
+        publication.setScheduledAt(now);
+        publication.setNextAttemptAt(null);
+        publication.setErrorMessage(null);
+        publication.setRetryCount(0);
+        return PublicationResponse.from(publicationRepository.save(publication));
+    }
+
     @Transactional
     public void markScheduledPublished(Long publicationId) {
         Publication publication = getRequired(publicationId);
