@@ -4653,6 +4653,20 @@ def command_to_call(
 
     publication_base = f"{SPRING_BASE_URL}/api/v1/publications"
 
+    if action == "publication.scheduling-recommendations":
+        days = required_int(args, "days") if "days" in args else 28
+        count = required_int(args, "count") if "count" in args else 3
+        if days < 7 or days > 90 or count < 1 or count > 3:
+            raise ValueError(
+                "publication.scheduling-recommendations requires days 7-90 "
+                "and count 1-3"
+            )
+        return HttpCall(
+            "GET",
+            f"{publication_base}/scheduling/recommendations"
+            f"?days={days}&count={count}",
+        )
+
     if action == "publication.queue":
         return HttpCall(
             "GET",
