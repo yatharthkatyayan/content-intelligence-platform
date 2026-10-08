@@ -848,3 +848,27 @@ The target is **controlled visual momentum**.
 The first dedicated proof is the source94 Phase 5A 29.339-second
 `VISUAL_RETENTION_GOT_V1` comparison documented in
 `docs/FINAL_VISUAL_FINISHING_PIPELINE.md`.
+
+
+## New YouTube-first angle and tone strategy stage — 2026-10-08
+
+**Before Step 3 (lock script/storyline), after idea discovery/selection**, run
+the separate research-driven audience/tone decision documented in
+`docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`. This stage compares creative
+delivery modes (sarcasm, fictional character roast/hypocrisy, cross-episode
+emotional payoff, comedic reversal, moral analysis) against **our own current
+YouTube audience evidence** and accessible YouTube examples. Reddit debates
+remain inspiration rather than target-platform success evidence.
+
+Require a hook and instant proof, a coherent escalation/payoff, the tonal
+narrator policy, verified source receipts including cross-episode needs,
+spoiler boundaries, creative risks and a metric hypothesis. Select/lock the
+angle/tone before constructing exact scene windows: a weak story premise
+cannot be rescued only by color grading or funny lines.
+
+For the existing Maki S03E04 source94 version, the user has **not** selected
+the new tone yet. Brainstorm first; only then consider rerunning the relevant
+editorial pipeline stages and rendering a versioned comparison. Preserve the
+current 86.959s source94 artifact and accepted 1080 G9 finishing policy.
+This addition is a documented pre-script creative gate, not a newly
+implemented application enum/service.
