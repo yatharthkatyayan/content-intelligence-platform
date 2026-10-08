@@ -4,6 +4,7 @@ import com.yatharth.contentplatform.publication.dto.PublicationPrepareRequest;
 import com.yatharth.contentplatform.publication.dto.PublicationResponse;
 import com.yatharth.contentplatform.publication.entity.Publication;
 import com.yatharth.contentplatform.publication.service.PublicationService;
+import com.yatharth.contentplatform.publication.service.PublicationReviewMetadataService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,7 @@ import java.util.List;
 public class PublicationController {
 
     private final PublicationService publicationService;
+    private final PublicationReviewMetadataService publicationReviewMetadataService;
 
     @PostMapping("/videos/{videoId}")
     public PublicationResponse createVideoPublication(
@@ -48,6 +50,17 @@ public class PublicationController {
             @Valid @RequestBody PublicationPrepareRequest request
     ) {
         return publicationService.prepareForPublishing(
+                publicationId,
+                request
+        );
+    }
+
+    @PostMapping("/{publicationId}/review-metadata")
+    public PublicationResponse applyReviewMetadata(
+            @PathVariable Long publicationId,
+            @Valid @RequestBody PublicationPrepareRequest request
+    ) {
+        return publicationReviewMetadataService.applyToUnlisted(
                 publicationId,
                 request
         );
