@@ -2070,13 +2070,13 @@
     {
       "startWordIndex": 216,
       "endWordIndex": 216,
-      "status": "PASS2_VERIFIED_CORRECTED",
+      "status": "PASS2_SUPPRESSED_NON_SPEECH",
       "originalWords": [
         "but"
       ],
       "verifiedWords": [],
       "confidence": 0.94,
-      "reason": "Original raw index 216 at 214.028–214.089s has acoustic confidence 0.001. The two original-dub CC cues #2080 at 211.712–213.797 and 213.839–216.591 read 'Higuruma is a modern sorcerer. This domain is like what Tengen talked about', not an intervening 'but'. Independently classify isolated phantom connective for lexical suppression only; original time anchor/index remains immutable. No direct model audio listening claimed."
+      "reason": "Original raw index 216 at 214.028–214.089s has acoustic confidence 0.001. The two original-dub CC cues #2080 at 211.712–213.797 and 213.839–216.591 read 'Higuruma is a modern sorcerer. This domain is like what Tengen talked about', not an intervening 'but'. Independently classify isolated phantom connective for lexical suppression only; original time anchor/index remains immutable. No direct model audio listening claimed. Final submission-contract normalization: empty verifiedWords is valid only under SUPPRESSED_NON_SPEECH; same independently reviewed phantom ASR lexical exclusion, not a reclassification of actual dialogue."
     },
     {
       "startWordIndex": 217,
@@ -2166,13 +2166,13 @@
     {
       "startWordIndex": 479,
       "endWordIndex": 479,
-      "status": "PASS2_VERIFIED_CORRECTED",
+      "status": "PASS2_SUPPRESSED_NON_SPEECH",
       "originalWords": [
         "I"
       ],
       "verifiedWords": [],
       "confidence": 0.94,
-      "reason": "New independently identified unsupported micro-token: raw #2070 index479 is an 'I' at 328.204–328.224s, duration 0.020s and WhisperX score exactly 0.0, falling at the end of 'played some games' and before 'think'. Attached dubbed CC #2080 328.66–330.12s begins next thought 'Think I even won some' with no leading 'I'; real 'I' remains raw index481 at 329.144–329.184s. Lexically suppress only unsupported first I; keep both immutable anchors, avoid double-I on screen; direct listening unavailable."
+      "reason": "New independently identified unsupported micro-token: raw #2070 index479 is an 'I' at 328.204–328.224s, duration 0.020s and WhisperX score exactly 0.0, falling at the end of 'played some games' and before 'think'. Attached dubbed CC #2080 328.66–330.12s begins next thought 'Think I even won some' with no leading 'I'; real 'I' remains raw index481 at 329.144–329.184s. Lexically suppress only unsupported first I; keep both immutable anchors, avoid double-I on screen; direct listening unavailable. Final submission-contract normalization: empty verifiedWords is valid only under SUPPRESSED_NON_SPEECH; same independently reviewed phantom ASR lexical exclusion, not a reclassification of actual dialogue."
     },
     {
       "startWordIndex": 480,
@@ -3716,7 +3716,9 @@
       1405.65,
       1410.03
     ],
-    "openingThemeAmbiguityNeedsFinalReview": true
+    "openingThemeAmbiguityNeedsFinalReview": true,
+    "submissionContractEmptyCorrections": 0,
+    "suppressionSchemaNormalized": true
   },
   "checkpoint": {
     "date": "2026-10-09",
@@ -3726,6 +3728,6 @@
     "reviewedCount": 1925,
     "reviewedPercent": 100,
     "nextWordIndex": null,
-    "notes": "Independent 193-word final Pass2: restored Higuruma genuine post-credits new rule and 1353–1397 emotional epilogue lexically; suppressed raw fake closing song and early ghost duplicate rule; original-acoustic diagnostics #2175/#2183 and issue#2261 scoped epilogue attempt; resolved Takaba phonetic wife/Wi-Fi based on original dub CC plus independent canonical pun context; repaired then/and, a/as, Kogane, Huh, Hand and say. Explicit full 0–1924 coverage without raw fingerprint changes. Opening song 0–2 previous ambiguity awaits separate final reconciliation; Spring READY and render NOT submitted."
+    "notes": "Independent 193-word final Pass2: restored Higuruma genuine post-credits new rule and 1353–1397 emotional epilogue lexically; suppressed raw fake closing song and early ghost duplicate rule; original-acoustic diagnostics #2175/#2183 and issue#2261 scoped epilogue attempt; resolved Takaba phonetic wife/Wi-Fi based on original dub CC plus independent canonical pun context; repaired then/and, a/as, Kogane, Huh, Hand and say. Explicit full 0–1924 coverage without raw fingerprint changes. Opening song 0–2 previous ambiguity awaits separate final reconciliation; Spring READY and render NOT submitted. Final pre-submission schema audit found two genuine unsupported 0/0.001 confidence ASR phantom words at raw216 and479: reclassified from empty corrected to SUPPRESSED_NON_SPEECH to satisfy Java submission contract; index/time unchanged."
   }
 }
