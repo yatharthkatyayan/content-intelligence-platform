@@ -1577,3 +1577,11 @@ Important invariants:
 - remote retention remains bounded by the existing 72-hour absolute maximum;
 - this capability exists only to let a human watch bounded comparison renders
   without promoting them into the production pipeline.
+
+### Actual OAuth grant scope diagnostic — 2026-10-08
+
+- Spring: `GET /api/v1/youtube/oauth/granted-scopes`.
+- ChatGPT control: **`youtube.auth-scopes`**, empty `args`, read-only.
+- The server introspects the **actual stored Google access token** over HTTPS using tokeninfo POST; returns `grantedScopes`, `uploadScopeGranted`, `manageScopeGranted`, `publishingScopesGranted`, and `authorized`. Never returns the token or refresh token. Scope list is not proof of successful YouTube API public visibility; the Cloud API project's audit/visibility status remains a separate prerequisite.
+- User confirmed browser consent completion; live `youtube.auth-test`/#1854 and `youtube.channels`/#1855 showed exactly Anime Moment Lab `UCTRpUFj2JlOaEmprYFjaylw`. Diagnostic code is newly committed; do not claim live `youtube.auth-scopes` until deployed/tested.
+- Upload worker remains OFF and the AI QA release gate is existing editorial workflow only.
