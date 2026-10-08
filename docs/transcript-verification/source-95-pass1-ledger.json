@@ -434,7 +434,7 @@
       ]
     },
     "phase10": {
-      "status": "CUE_END_SLACK_CODE_COMMITTED_AWAITING_DEPLOY_AND_MICRO_ASR",
+      "status": "PHASE10A_CHECKPOINTED_MICRO_ASR_PENDING_CODE_NOT_DEPLOYED",
       "analysis": {
         "sourceCCIssues": 2080,
         "rawBaselineIssue": 2070,
@@ -597,6 +597,14 @@
         ],
         "status": "COMMITTED_NOT_DEPLOYED",
         "note": "Opt in to additional trailing original-dub acoustic search where CC words extend past cue end; no guessed time, still requires audio alignment and two-pass caption review."
+      },
+      "notification": {
+        "controlIssue": 2144,
+        "eventId": 637,
+        "verificationIssue": 2146,
+        "deliveryStatus": "DELIVERED",
+        "deliveryAttemptCount": 1,
+        "deliveredAt": "2026-10-08T18:58:05.309384Z"
       }
     }
   },
@@ -666,8 +674,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10_STRICT_CUE_RESULTS_AND_RELAXED_IMPL_PENDING_LOCAL_DEPLOY",
-    "next": "Wait for bounded small.en diagnostics #2142/#2143 to finish, deploy feature branch through local updater and verify tests, then run opt-in cueEndSlackSeconds=0.9 exact-cue diagnostics for Yuji and ATM; keep original base untouched.",
-    "notes": "Pass1/Pass2 still zero; 1,925 raw words and 52 original caches unchanged, 1,932-word preview remains nonmutating."
+    "phase": "PHASE10A_SAFE_HANDOFF_TELEGRAM_DELIVERED",
+    "next": "Check terminal controls #2142 and #2143. Deploy local updater after diagnostic work clears, read back health/SHA/test gates, then run opt-in cueEndSlackSeconds<=1.25 micro windows and evaluate authentic acoustic scores against unresolved words. Do not import until full coverage.",
+    "notes": "No paid GPU, no renderer/publish, Pass 1 and 2 remain zero; original 1925-word version and 52 caches intact; Phase9 1932-word preview remains nonmutating."
   }
 }
