@@ -1546,7 +1546,18 @@
           ],
           "cueEndSlackSeconds": 0.45,
           "target": "grave sentence five previously rejected words",
-          "status": "QUEUED_OR_PROCESSING"
+          "status": "HTTP_200_PARTIAL_18_OF_25_SCORED_7_REJECTED",
+          "stageIssue": 2220,
+          "stageStatus": "REQUESTED_NOT_CONFIRMED",
+          "rejected": [
+            "But",
+            "the",
+            "a",
+            "then",
+            "I",
+            "own",
+            "grave"
+          ]
         },
         {
           "issue": 2218,
@@ -1556,7 +1567,15 @@
           ],
           "cueEndSlackSeconds": 0.35,
           "target": "You're incredible in neighboring dub context",
-          "status": "QUEUED_OR_PROCESSING"
+          "status": "HTTP_200_PARTIAL_7_OF_11_SCORED_4_REJECTED",
+          "stageIssue": 2221,
+          "stageStatus": "REQUESTED_NOT_CONFIRMED",
+          "rejected": [
+            "You're",
+            "It's",
+            "I'm",
+            "fighting"
+          ]
         },
         {
           "issue": 2219,
@@ -1576,7 +1595,12 @@
         "Build comprehensive, conflict-free versioned preview/import only after true source timing is defensible",
         "After import, Pass1 and independent Pass2 entire episode; no missing/AMBIGUOUS words"
       ],
-      "invariant": "ALL SOURCE REPAIRS LOCAL CPU ONLY; original 1925 raw words/52 window checkpoints unchanged, read-only #2191 2009 proposal not import approved; caption passes remain zero."
+      "invariant": "ALL SOURCE REPAIRS LOCAL CPU ONLY; original 1925 raw words/52 window checkpoints unchanged, read-only #2191 2009 proposal not import approved; caption passes remain zero.",
+      "additionalFindings": [
+        "Contextual 360.55–367.55s medium.en with full neighboring cues still rejected 7 words, including then/I/own/grave; acoustic gate did not recover full target despite 18 scored words.",
+        "Contextual 789.45–794.6s medium.en with adjacent source line still rejected You're/It's/I'm/fighting; its 7 accepted words include full unbreakable doll phrase, but not the original short cue opener.",
+        "Staging issues #2220/#2221 are partial-evidence only; never treat stage acceptance as cue completeness."
+      ]
     }
   },
   "repairCandidates": [
@@ -1647,6 +1671,6 @@
     "date": "2026-10-09",
     "phase": "PHASE10E_CONTEXT_DIAGNOSTICS_RUNNING_NO_IMPORT",
     "next": "Read terminal #2217–#2219. Stage only >=0.45 genuinely source-timed medium.en words with matching fingerprints; failed words remain unresolved. Then inspect late you / days / Wi-Fi, dedupe full baseline and staged word timings before one guarded revised transcript import; two whole-episode independent word passes later.",
-    "notes": "Confirmed #2210/#2211/#2212/#2214 STAGED; #2209 small.en You're score 0.006 is unusable. Audit of raw 1925 words versus 427 CC cues: 61 raw-only unanchored speech-like cues, 38 sparse long cues, one >50ms overlapping duplicate deadlier at indices 265-266; staged windows not counted. No GPU/render/upload/Pass1/Pass2."
+    "notes": "Confirmed #2210/#2211/#2212/#2214 STAGED; #2209 small.en You're score 0.006 is unusable. Audit of raw 1925 words versus 427 CC cues: 61 raw-only unanchored speech-like cues, 38 sparse long cues, one >50ms overlapping duplicate deadlier at indices 265-266; staged windows not counted. No GPU/render/upload/Pass1/Pass2. Phase10E diagnostics #2217 and #2218 both returned HTTP200 PARTIAL; #2219 pending. Nonmutating stage controls #2220/#2221 requested, pending confirmation."
   }
 }
