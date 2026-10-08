@@ -16,6 +16,31 @@ from app import main  # noqa: E402
 
 class LocalEpisodeTest(unittest.TestCase):
 
+    def test_local_whisperx_probe_request_rejects_overlong_or_unvalidated_model(self):
+        request = main.LocalEpisodeDubTranscriptWindowRequest(
+            relativePath="JJK/S03E09.mkv",
+            startTimeSeconds=1070.0,
+            endTimeSeconds=1085.0,
+            localWhisperxOnly=True,
+            modelOverride="medium.en",
+        )
+        self.assertTrue(request.localWhisperxOnly)
+        self.assertEqual("medium.en", request.modelOverride)
+        with self.assertRaises(ValueError):
+            main.LocalEpisodeDubTranscriptWindowRequest(
+                relativePath="JJK/S03E09.mkv",
+                startTimeSeconds=1070.0,
+                endTimeSeconds=1110.0,
+                localWhisperxOnly=True,
+            )
+        with self.assertRaises(ValueError):
+            main.LocalEpisodeDubTranscriptWindowRequest(
+                relativePath="JJK/S03E09.mkv",
+                startTimeSeconds=1070.0,
+                endTimeSeconds=1080.0,
+                modelOverride="medium.en",
+            )
+
     def test_resolve_local_episode_rejects_path_escape(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             original_root = main.LOCAL_MEDIA_ROOT
