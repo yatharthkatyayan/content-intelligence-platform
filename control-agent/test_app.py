@@ -1311,6 +1311,25 @@ class ContentControlAgentTest(unittest.TestCase):
             )
         )
 
+    def test_youtube_publication_auth_url_is_explicit(self):
+        call = app.command_to_call(
+            "youtube.auth-url",
+            {"publication": True},
+        )
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith(
+                "/api/v1/youtube/oauth/start?publication=true"
+            )
+        )
+
+    def test_youtube_publication_auth_url_rejects_non_boolean(self):
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "youtube.auth-url",
+                {"publication": "true"},
+            )
+
     def test_youtube_auth_revoke_maps_to_spring(self):
         call = app.command_to_call(
             "youtube.auth-revoke",
