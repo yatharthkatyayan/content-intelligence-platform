@@ -1672,3 +1672,9 @@ To allow a single whole-episode operation while retaining the current Groq confi
 - A single active episode local CPU job is allowed at a time. No GPU, provider config change, mass reprocessing of already good video/anime-analysis assets or automatic render.
 
 These new actions require the local updater deployment/validation after the code commit. The previous one-window actions remain for selective re-ASR and individual verification. A terminal milestone goes through the isolated notification outbox; intermediate windows are deliberately silent. For caption errors, use the existing scoped `episode.transcript-window-cache` only when its current provider is verified as suitable, or the local-specific window recovery action when Groq remains globally active. Do not rewrite WhisperX word timing through purely lexical corrections.
+
+## Original English dub embedded CC supporting-evidence control — 2026-10-08
+
+`local-media.subtitle-transcript` forwards to the **already-existing** media-worker `POST /api/v1/media/local-episode/transcript` and accepts `args.relativePath` (exact local file) plus `args.subtitleStreamIndex` (required nonnegative integer). This returns subtitle cues with original time ranges; it is read-only media extraction, does not launch ASR, and **never overrides immutable aligned WHISPER_X word timing**. Source95 / JJK S03E09 inspection control #2008 identifies **stream index 3** as `English Closed Captions [CR]` (SubRip); index 2 is merely `English Signs [CR]` (ASS). Explicitly use index 3 for dialogue supporting evidence to improve lexical Pass 1/2 and to identify uncertain ASR passages. Compare English CC against *English dub*, not as a blind copy: CC may omit, paraphrase or mistime some speech.
+
+Code: `control-agent/app.py`; tests: `control-agent/test_app.py`. Newly committed action requires successful local updater/deployment validation before live use.
