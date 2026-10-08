@@ -28,7 +28,7 @@ New preparatory change:
 - `src/main/java/com/yatharth/contentplatform/youtube/auth/YouTubeOAuthService.java` can conditionally request `youtube.upload` and `youtube.force-ssl` alongside existing read-only scopes, **only** when explicit `youtube.oauth.publication-scopes-enabled=true`.
 - `src/main/resources/application.properties`: `YOUTUBE_PUBLICATION_OAUTH_ENABLED=false` by default. Independent switch `YOUTUBE_PUBLICATION_WRITE_ENABLED=false` still controls live writes.
 - `src/test/java/com/yatharth/contentplatform/youtube/auth/YouTubeOAuthServiceScopesTests.java`: check that scopes stay read-only by default and the opt-in adds exactly the two required scopes.
-- Code changes have been committed, but **local compile/deployment/runtime OAuth verification are not yet claimed**. Do not confuse a GitHub commit with a deployed service.
+- **Validation update (2026-10-08, control issue #1834):** the Windows local updater compiled the new OAuth scope code and passed **98 focused Spring tests / 0 failures / 0 errors**, including **2 YouTubeOAuthServiceScopesTests**. Update request issue **#1832** was accepted. Later status issue **#1836** confirmed image build and local stack deployment *started* at 14:30:25 local, targeting branch commit `418b3487e7cb`; final healthy deployed SHA still needs a terminal check. OAuth browser consent/public uploading have **not** been tested and remain OFF. Do not confuse a GitHub commit or a deploy-in-progress log with a healthy deployed service.
 
 ## Two different score gates — important distinction
 
