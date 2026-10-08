@@ -1,7 +1,7 @@
 # Next Quality-First Short 002 — Yuji Convicts Himself (Source 95)
 
 Date: 2026-10-08
-Run status: **ACTIVE — full 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925/1,925, 44 corrected spans, 2 suppression spans, 4 ambiguities); independent Pass 2 IN PROGRESS (931/1,925 reviewed through raw index 930, 48.36%). No G9 render or upload.**
+Run status: **ACTIVE — full 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925/1,925, 44 corrected spans, 2 suppression spans, 4 ambiguities); independent Pass 2 IN PROGRESS (1,155/1,925 reviewed through raw index 1,154, 60.00%). No G9 render or upload.**
 Repository branch: `feature/engagement-bait-cross-episode-render`
 
 ## SOP 1–4: Current state and channel evidence
@@ -680,3 +680,16 @@ All three diagnostic calls used original source fingerprint `32a4517f76de5ec4f89
 
 
 **Pass2 chunk 5 Telegram handoff verified:** [notification.send #2248](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2248) generated persisted **event #707** (HTTP202 initially PENDING). Independent [notification.event readback #2249](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2249) confirmed **DELIVERED** on first attempt **2026-10-08T21:10:31.783094Z**, lastDeliveryError null. The message requested explicit user continuation at original raw word index **931**. The preceding phase and three window results are durably saved; no next caption chunk was auto-started.
+
+
+## 2026-10-09 — PASS 2 CHUNK 6 COMPLETE (raw indexes 931–1154)
+
+**Independent Pass2 phase 6 completed 224 source95 original whole-episode WHISPER_X medium.en baseline words at immutable indexes 931–1154**, cumulative **1,155/1,925 (60.00%)**. Every reviewed original index from 0–1154 is covered exactly once in the Pass2 ledger; zero gaps/overlaps, next index **1155**. Canonical decision details: `docs/transcript-verification/source-95-pass2-ledger.json` committed at `eecf2ab3aac83964f75226f80ce9193ba775f35f`. The original complete source and configuration fingerprints, raw transcript fingerprint, 1,925 words, indexes and word timestamps are unchanged.
+
+**Evidence:** exact persisted original English-dub whole-episode WhisperX word/timing context #2070 and independently cross-referenced **source-attached** English dub CC #2080, including complete narrator backstory, 12-day rise to Grade One, cursed spirit exorcism, dialogue after the extended fight and Confiscation's consequences. This pass did not claim direct model-consumable original audio. Original CC source narration under review: about **613.25–742.20s**.
+
+**Corrections (all lexical over real immutable original anchors):** original index974 `exercised` -> `exorcised` (the English-dub captions explicitly refer to Higuruma exorcising cursed spirits); original indexes993–999 `Lost the ability to control cursed energy?` -> `You lost the ability to control cursed energy?` (original CC has unanchored first `You`, not a fabricated per-word time, narrowly flag that leading source word unsafe for native captions); original word1017 `cursed` -> dubbed CC `curse` in `one's curse technique` (small morphological discrepancy, source-CC-backed, confidence 0.86; no claim that the model listened to a final /d/); original word1084 `as` -> `his` in `not his might as a sorcerer`. Raw low-confidence `who` index985, `he` index1068, and `they` index1104 remain corroborated by source CC rather than being spuriously suppressed.
+
+**Long-gap inspection in this phase:** raw transition index992 (ends about639s) -> index993 (begins about677.6s) spans an approximately **38-second action/fight interval**. The actual original English dub CC cues #2080 from639.389 to677.218s include a panting cue around648.398–650.442s, **not original spoken narrative dialogue**. The long-gap retranscription policy is conditional on credible missing/misaligned **spoken** material, not every long interval without speech. Therefore, no new heavy local ASR was initiated for this battle stretch; retain the original visual/action passage. If selected source moments later reveal speech, perform bounded local CPU source-window recovery under the established procedure. This phase does not undo successfully recovered long speech gaps from Pass2 phases3–5.
+
+**Remaining gates:** 770 baseline indexes (1155–1924) await independent Pass2 verification; opening-music indexes0–2 still provisionally ambiguous, and source-caption timing-unsafe regions remain separate until selected-shot resolution. No Spring READY submission, final original-episode rendering, quality approval, paid GPU, or YouTube publication. Resume full independent Pass2 exactly at raw index **1155** on explicit next user continuation, then checkpoint and notify.
