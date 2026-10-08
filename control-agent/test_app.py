@@ -2867,5 +2867,28 @@ class ContentControlAgentTest(unittest.TestCase):
         )
 
 
+    def test_local_media_subtitle_transcript_is_bounded_to_selected_stream(self):
+        call = app.command_to_call(
+            "local-media.subtitle-transcript",
+            {"relativePath": "episode.mkv", "subtitleStreamIndex": 3},
+        )
+        self.assertEqual("POST", call.method)
+        self.assertEqual(
+            app.MEDIA_WORKER_BASE_URL + "/api/v1/media/local-episode/transcript",
+            call.url,
+        )
+        self.assertEqual(
+            {"relativePath": "episode.mkv", "subtitleStreamIndex": 3},
+            call.body,
+        )
+        for invalid in (-1, "3", 1.5, None, True):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                app.command_to_call(
+                    "local-media.subtitle-transcript",
+                    {"relativePath": "episode.mkv",
+                     "subtitleStreamIndex": invalid},
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
