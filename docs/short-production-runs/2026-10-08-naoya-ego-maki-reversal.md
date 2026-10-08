@@ -48,3 +48,11 @@ Chosen **trial AB (roast hook + compact emotional stakes + earned fight reversal
 - Pure Naoya roast: lean sarcasm with less Mai context, separate narrative/editorial product.
 - Maki past vs present: genuinely separate earlier-episode mistreatment footage with verified source proof, emotional payoff.
 - Zenin/Toji clan-history callback: lore-heavy angle requiring fresh evidence and stronger first-three-second hook.
+
+## Actual episode frame inspection before rendered QA
+
+- Control **#1883** fetched three real original analysis-proxy frames at **1284.705, 1287.661, 1289.455s**. They show Naoya/Maki kinetic confrontation, running and large moving destruction; **FIT_BLUR preserves important wide composition**.
+- Control **#1884** yielded actual frames at **1408.725 and 1411.306s**: fast close-range punch/reaction featuring Naoya and Maki, with a strong real face-reaction shot; use subject-safe portrait treatment.
+- Control **#1885** showed **1427.343s** as a visually intense impact shot of Naoya's face, but **1430.339s is a black transition frame**. This is a potential **QA-blocking black hold near the final Maki payoff**. Do **not** assume the current first render passes QA. Inspect the final actual video near that scene; if black hold is present, revise the source window **1425.0–1431.0s** to an earlier complete action span or replace that narration scene with another verified moving action/reaction while preserving narrator timing. Rescore after rerender, no upload unless resolved.
+- Do not make static claims based on noisy ASR. Source-audio anchor word verification came from the already validated source94 editorial plan.
+
