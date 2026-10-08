@@ -14,20 +14,20 @@ Status: **PHASE 1 PREPARED IN REPOSITORY — NOT PUBLISH-READY / NO UPLOAD AUTHO
 
 ## Phase 1 code audit and preparatory change — 2026-10-08
 
-The active source of truth is branch \`feature/engagement-bait-cross-episode-render\` (default \`main\` is stale).
+The active source of truth is branch `feature/engagement-bait-cross-episode-render` (default `main` is stale).
 
 Existing backend already implements:
-- \`publication.create-media-job\` / \`PublicationService.createForMediaJob\` and \`publication.createForVideo\` equivalent: completion/PUBLISH_READY -> PENDING_UPLOAD;
-- scheduled \`PublicationQueueProcessor\` performing resumable API upload as an **unlisted review copy**, polling YouTube processing, requiring explicit metadata preparation + approval before public/scheduled finalization;
+- `publication.create-media-job` / `PublicationService.createForMediaJob` and `publication.createForVideo` equivalent: completion/PUBLISH_READY -> PENDING_UPLOAD;
+- scheduled `PublicationQueueProcessor` performing resumable API upload as an **unlisted review copy**, polling YouTube processing, requiring explicit metadata preparation + approval before public/scheduled finalization;
 - statuses PENDING_UPLOAD, UPLOADING, YOUTUBE_PROCESSING, YOUTUBE_UNLISTED, READY_FOR_PUBLISHING, APPROVED, FINALIZING, SCHEDULED, PUBLISHED and FAILED;
 - read-only YouTube channel auth + automatically refreshed analytics;
-- \`content.publication.youtube-write-enabled=false\` by default, guarding queue creation/approval/retry and the worker;
-- \`docs/GENERATED_SHORT_SCORES.md\`, which currently records Maki source94 as **8.0/10** with **pacing/retention 6.8/10**, and explicitly states that scores are editorial predictions, **not real viewer retention**.
+- `content.publication.youtube-write-enabled=false` by default, guarding queue creation/approval/retry and the worker;
+- `docs/GENERATED_SHORT_SCORES.md`, which currently records Maki source94 as **8.0/10** with **pacing/retention 6.8/10**, and explicitly states that scores are editorial predictions, **not real viewer retention**.
 
 New preparatory change:
-- \`src/main/java/com/yatharth/contentplatform/youtube/auth/YouTubeOAuthService.java\` can conditionally request \`youtube.upload\` and \`youtube.force-ssl\` alongside existing read-only scopes, **only** when explicit \`youtube.oauth.publication-scopes-enabled=true\`.
-- \`src/main/resources/application.properties\`: \`YOUTUBE_PUBLICATION_OAUTH_ENABLED=false\` by default. Independent switch \`YOUTUBE_PUBLICATION_WRITE_ENABLED=false\` still controls live writes.
-- \`src/test/java/com/yatharth/contentplatform/youtube/auth/YouTubeOAuthServiceScopesTests.java\`: check that scopes stay read-only by default and the opt-in adds exactly the two required scopes.
+- `src/main/java/com/yatharth/contentplatform/youtube/auth/YouTubeOAuthService.java` can conditionally request `youtube.upload` and `youtube.force-ssl` alongside existing read-only scopes, **only** when explicit `youtube.oauth.publication-scopes-enabled=true`.
+- `src/main/resources/application.properties`: `YOUTUBE_PUBLICATION_OAUTH_ENABLED=false` by default. Independent switch `YOUTUBE_PUBLICATION_WRITE_ENABLED=false` still controls live writes.
+- `src/test/java/com/yatharth/contentplatform/youtube/auth/YouTubeOAuthServiceScopesTests.java`: check that scopes stay read-only by default and the opt-in adds exactly the two required scopes.
 - Code changes have been committed, but **local compile/deployment/runtime OAuth verification are not yet claimed**. Do not confuse a GitHub commit with a deployed service.
 
 ## Two different score gates — important distinction
@@ -40,21 +40,21 @@ New preparatory change:
 5. objective audio integrated loudness, true peak, narration and dialogue/caption sync; subjective listening explicitly marked **UNVERIFIED** when audio transport is not perceptually accessible;
 6. no black/silent holds, frozen mislabeled source footage, deceptive quoted dialogue or spoiler/context errors;
 7. transformative original commentary and copyright/Content ID/ownership risk checks;
-8. \`docs/GENERATED_SHORT_SCORES.md\` weighted viewer score and dimension-level score, plus a clear PASS / REVISE recommendation.
+8. `docs/GENERATED_SHORT_SCORES.md` weighted viewer score and dimension-level score, plus a clear PASS / REVISE recommendation.
 
 **Working suggested benchmark, not yet code-enforced or human-locked:** >=8.5/10 overall **and** >=8/10 on both first-seconds hook and pacing/retention, no critical technical, caption, copyright or source-audio defect. The user may revise the threshold. Maki's existing 8.0 overall/6.8 pacing fails this *proposed* strong-retention benchmark, so do not auto-publish that existing cut.
 
-**POST-PUBLICATION:** real \`stayed to watch\` (swipe resistance), engaged views, AVD (of engaged view sessions), average percentage viewed, video-level audience retention/watch ratio, completion, shares, subscribers gained/engaged views and, where available, United States audience split. YouTube generally processes video-level retention after 1–2 days. Never describe editorial prepublication scores as observed audience retention.
+**POST-PUBLICATION:** real `stayed to watch` (swipe resistance), engaged views, AVD (of engaged view sessions), average percentage viewed, video-level audience retention/watch ratio, completion, shares, subscribers gained/engaged views and, where available, United States audience split. YouTube generally processes video-level retention after 1–2 days. Never describe editorial prepublication scores as observed audience retention.
 
 ## Prerequisites before enabling live publishing
 
 1. Finish focused local updater test/deploy gate for the opt-in OAuth code and check deployed SHA; no GitHub-hosted Actions without explicit approval.
-2. Establish authorized destination channel is **Anime Moment Lab**, channel ID \`UCTRpUFj2JlOaEmprYFjaylw\`, and validate the account/Brand Account selected by Google OAuth. A Google account may expose multiple identities.
-3. Confirm the user accepts publication-capable scopes. Set \`YOUTUBE_PUBLICATION_OAUTH_ENABLED=true\` in **local runtime configuration only** and request fresh OAuth consent via existing \`youtube.auth-url\` / browser OAuth endpoint. Do not commit access or refresh tokens; do not revoke the existing read-only token without careful authorization handoff.
-4. Verify \`videos.insert\` support and Google Cloud API project **public-upload audit status**. Google notes unverified API projects created after 2020-07-28 may be forced to **private only**. A successful private/unlisted preview does **not** prove public finalization can succeed.
+2. Establish authorized destination channel is **Anime Moment Lab**, channel ID `UCTRpUFj2JlOaEmprYFjaylw`, and validate the account/Brand Account selected by Google OAuth. A Google account may expose multiple identities.
+3. Confirm the user accepts publication-capable scopes. Set `YOUTUBE_PUBLICATION_OAUTH_ENABLED=true` in **local runtime configuration only** and request fresh OAuth consent via existing `youtube.auth-url` / browser OAuth endpoint. Do not commit access or refresh tokens; do not revoke the existing read-only token without careful authorization handoff.
+4. Verify `videos.insert` support and Google Cloud API project **public-upload audit status**. Google notes unverified API projects created after 2020-07-28 may be forced to **private only**. A successful private/unlisted preview does **not** prove public finalization can succeed.
 5. Confirm quota, local MP4 file path access for the Spring publication worker, published file/metadata ownership, Content ID risk, and scheduled/private/public transition. Anime edits require substantive transformation, and even transformative edits can be claimed/blocked by rights holders.
-6. Add/verify a **persisted, per-artifact quality approval gate** before allowing a completed job to enter \`PENDING_UPLOAD\`; currently quality scores live in Markdown and are not automatically enforced by \`PublicationService\`. Do **not** treat enabling the global write flag as a substitute for per-artifact gate enforcement.
-7. Only then enable \`YOUTUBE_PUBLICATION_WRITE_ENABLED=true\` locally, while retaining explicit individual publication approval for transition from review copy to public/scheduled.
+6. Add/verify a **persisted, per-artifact quality approval gate** before allowing a completed job to enter `PENDING_UPLOAD`; currently quality scores live in Markdown and are not automatically enforced by `PublicationService`. Do **not** treat enabling the global write flag as a substitute for per-artifact gate enforcement.
+7. Only then enable `YOUTUBE_PUBLICATION_WRITE_ENABLED=true` locally, while retaining explicit individual publication approval for transition from review copy to public/scheduled.
 8. Perform a narrowly scoped test with explicit user authorization and no surprise public upload, confirm YouTube channel, privacy status, video processing, and the final approval path.
 
 **Safety:** Until all applicable prerequisites pass, do not turn on either OAuth publishing scopes or the upload worker. An uploaded review copy is still a YouTube upload (even if marked private/unlisted) and needs explicit authorization.
@@ -70,7 +70,7 @@ Initial Maki portfolio (each requires source and review evidence):
 
 Avoid pushing near-duplicates of the same fight with only cosmetic title/narration changes. Each uploaded experiment needs a distinct thesis, script/storyline and meaningfully different narrative/visual experience. Space uploads rather than flooding viewers; compare like runtimes, successive publication windows, initial US engagement, traffic mix and sample size. Treat platform audience mixes and time-of-day as confounders; this is a sequential field experiment, not a perfect randomized A/B test.
 
-Use data rather than a guessed winner to decide the next tone: if A improves stayed-to-watch but AB materially improves AVD/APV and subscribers, prioritize AB; if A wins across both, scale roast-first; if B wins late retention/shares, give emotional arc more budget. Preserve all results to \`docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md\` and the backlog after every completed trial.
+Use data rather than a guessed winner to decide the next tone: if A improves stayed-to-watch but AB materially improves AVD/APV and subscribers, prioritize AB; if A wins across both, scale roast-first; if B wins late retention/shares, give emotional arc more budget. Preserve all results to `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md` and the backlog after every completed trial.
 
 ## External references
 
