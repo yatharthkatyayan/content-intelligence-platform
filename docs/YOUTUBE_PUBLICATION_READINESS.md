@@ -146,3 +146,18 @@ To avoid blind assumptions about granted scopes, the branch now exposes a token-
 - Continue using `youtube.auth-test` and `youtube.channels` for destination identity and `youtube.auth-scopes` for **actual Google-granted permission**. The user need not repeat OAuth unless diagnostic reports a missing scope.
 
 **No upload or publication was initiated.** `YOUTUBE_PUBLICATION_WRITE_ENABLED=false` remains the default/fail-closed setting, and model-led QA in the dedicated stage remains mandatory: >=8.5 overall, >=8 hook, >=8 pacing/retention and zero critical defects.
+
+## OAuth final verified scope grant — 2026-10-08
+
+**PUBLISHING OAUTH SUCCESSFULLY COMPLETED (no upload authorized).**
+
+- User completed local Google browser consent. Existing channel/identity was verified after consent via control issue **#1854** `youtube.auth-test` HTTP 200 and **#1855** `youtube.channels` HTTP 200, each returning exactly `Anime Moment Lab`, channel ID `UCTRpUFj2JlOaEmprYFjaylw`.
+- Installed safe scope-inspection action `youtube.auth-scopes` and Spring `/api/v1/youtube/oauth/granted-scopes`. Deployment control **#1861** confirmed local healthy SHA **`a42be62aa3ae345754aaa871b48bd2afac287e89`** and **100 Spring tests PASS / 0 failures/errors**, including all four focused OAuth scope tests. This also passed the local updater's normal control/media gates.
+- **LIVE GRANT EVIDENCE:** control issue **#1862** returned HTTP **200** from `youtube.auth-scopes`, with `authorized=true`, `uploadScopeGranted=true`, `manageScopeGranted=true`, `publishingScopesGranted=true`, and the *actual* token grant scopes:
+  - `https://www.googleapis.com/auth/youtube.readonly`
+  - `https://www.googleapis.com/auth/yt-analytics.readonly`
+  - `https://www.googleapis.com/auth/youtube.upload`
+  - `https://www.googleapis.com/auth/youtube.force-ssl`
+- **No token values were exposed** to the operator bridge or committed documentation. There is no need to ask the user to repeat OAuth unless a future grant expires/is revoked.
+- **Important separate constraints:** `YOUTUBE_PUBLICATION_WRITE_ENABLED` is still OFF by default; do not upload or publish without an explicit upcoming media/publication action and mandatory AI QA score: >=8.5 overall, >=8 hook, >=8 pacing, zero critical defects. Per-video public release still needs specific user approval. Google API project **public-upload verification/audit eligibility** is not confirmed merely by OAuth; investigate separately before promising immediate public publishing.
+- Status: **OAUTH COMPLETE / PUBLICATION WRITES DISABLED / QUALITY & VIDEO APPROVAL STILL REQUIRED**.
