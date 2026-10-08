@@ -1,0 +1,111 @@
+{
+  "sourceFingerprint": "ac921b35bf2b24e897274678458b9a1a3b487857c668b0ebbe43f40043accc54",
+  "contextFingerprint": "73e42199f61229ba7e6c6a3a12ef5d91b9e1b14856ffc0d64815234a5b75e061",
+  "candidateKey": "naoya-ego-maki-reversal",
+  "title": "Naoya Really Thought Maki Needed a Toji Lecture",
+  "openingStrategy": "Dry, rapid American-English Naoya roast over existing verified Naoya footage. Show Naoya's Toji insult inside the first ~10 seconds, then hard flashback to Mai for emotional grounding and resume escalating fighting footage. Final source comeback withheld until the last quarter.",
+  "spoilerPolicy": "JJK S03E04 full Zenin showdown and Mai final request; no unsupported claims and no source-dialogue paraphrase sold as a quote.",
+  "targetShortSeconds": 72,
+  "beats": [
+    {
+      "order": 0,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": null,
+      "beforeAnchorKey": "mai-request",
+      "narrationText": "Naoya really thought Maki was beneath him. The man worshipped Toji and somehow missed every warning sign.",
+      "storyPurpose": "Instant villain-underestimate premise with no lengthy anime exposition"
+    },
+    {
+      "order": 1,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "mai-request",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Hold Mai's verified last request as real emotional stakes"
+    },
+    {
+      "order": 2,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "mai-request",
+      "beforeAnchorKey": "naoya-intent",
+      "narrationText": "The clan wanted Maki dead. Mai paid the price. Naoya? Still talking.",
+      "storyPurpose": "After Mai's authentic request, drive immediate Ogi attack visual instead of a long distant seashore hold"
+    },
+    {
+      "order": 3,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "naoya-intent",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Use Naoya's real intent to finish Maki himself"
+    },
+    {
+      "order": 4,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "naoya-intent",
+      "beforeAnchorKey": "naoya-toji",
+      "narrationText": "His plan was to let the entire clan go after her, then stroll in like the final boss. Incredible leadership, man.",
+      "storyPurpose": "Escalate hypocrisy over actual fighting footage, not repeated talking-head shots"
+    },
+    {
+      "order": 5,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "naoya-toji",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Naoya's direct Toji insult/rejection, decisive roast receipt"
+    },
+    {
+      "order": 6,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "naoya-toji",
+      "beforeAnchorKey": "projection-read",
+      "narrationText": "He had the speed. He had the technique. She was counting every move, while he was counting on her to panic.",
+      "storyPurpose": "Build strategic reversal without spoiling the final knockout"
+    },
+    {
+      "order": 7,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "projection-read",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Maki identifies 24 motions/frames per second; prove ability"
+    },
+    {
+      "order": 8,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "projection-read",
+      "beforeAnchorKey": "naoya-payoff",
+      "narrationText": "And when she decoded his technique, that ego stopped looking so impressive.",
+      "storyPurpose": "Withhold the actual comeuppance until the original line"
+    },
+    {
+      "order": 9,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "naoya-payoff",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Let Maki's actual repeat-that line land uninterrupted"
+    },
+    {
+      "order": 10,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "naoya-payoff",
+      "beforeAnchorKey": null,
+      "narrationText": "Naoya wanted the family legend. Maki gave him the sequel.",
+      "storyPurpose": "Small original tag tying Toji and Maki while keeping protagonist's win central"
+    }
+  ],
+  "closingStrategy": "Play Maki's verified original 'Sorry. Can you repeat that?' line clean; short sharp Toji sequel tag, no detached generic CTA. Distinct roast-first test, 55-70sec expected only when actual TTS/renderer fit succeeds. Revised v2 shortens low-information middle and requires no black pre-payoff freeze."
+}
