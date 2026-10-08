@@ -858,7 +858,7 @@
       }
     },
     "phase10c": {
-      "status": "CRITICAL_NEGATION_MEDIUM_EN_STAGED_7_WORDS_OTHER_WAVEFORM_EVIDENCE_PERSISTED",
+      "status": "SAME_MODEL_NEGATION_STAGE_CONFIRMED_NEW_NARRATOR_PENAL_CODE_YUJI_FIXES_SCORE_VALIDATED",
       "sourceContentId": 95,
       "referenceRawFingerprint": "033298871410c555c6ac2449a020e35c5b5893b326f3352bedcb79b50c28aadc",
       "controls": [
@@ -948,7 +948,11 @@
             533.8,
             549
           ],
-          "purpose": "Remove mis-timed original narrator words via authentic earlier Yuji reactions"
+          "purpose": "Remove mis-timed original narrator words via authentic earlier Yuji reactions",
+          "status": "HTTP_200_27_SCORED_5_REJECTED",
+          "safeLateCue": "Wait, something's wrong; You're pretty tough; At least I still have that",
+          "stageIssue": 2182,
+          "stageStatus": "PENDING"
         },
         {
           "issue": 2178,
@@ -956,7 +960,12 @@
             1113.2,
             1129
           ],
-          "purpose": "Penal Code Article 39 lexical repair"
+          "purpose": "Penal Code Article 39 lexical repair",
+          "status": "HTTP_200_23_SCORED_1_REJECTED_CLAUSE",
+          "correctLexical": "non compos mentis",
+          "corroboratingSameModelIssue": 2087,
+          "stageIssue": 2186,
+          "stageStatus": "PENDING"
         },
         {
           "issue": 2179,
@@ -964,7 +973,10 @@
             345,
             349
           ],
-          "purpose": "Clean pre-346 stray original word from Yuji reasoning"
+          "purpose": "Clean pre-346 stray original word from Yuji reasoning",
+          "status": "HTTP_200_8_SCORED_ZERO_REJECTED",
+          "stageIssue": 2188,
+          "stageStatus": "PENDING"
         },
         {
           "issue": 2180,
@@ -1048,8 +1060,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10C_NEGATION_STAGED_PENDING_COMPOSITE_AND_BOUNDED_GAP_RESULTS",
-    "next": "Read terminal issues #2177/#2178/#2179/#2180/#2181; stage only authentic complete source candidates. For 1404-1417 review wife/Wi-Fi and other low-score originals, do not guess. Audit whole episode all cues before import and two full word-by-word passes.",
-    "notes": "Local CPU only. Full Spring baseline still 1925 WHISPER_X words/52 caches, Pass1 0 Pass2 0, no render."
+    "phase": "PHASE10C_BOUNDED_RECOVERIES_ACTIVE_PENDING_SCOPED_STAGES_AND_COMPOSITE_PREVIEW",
+    "next": "Verify stage readbacks #2182/#2186/#2188 and terminal original-audio probes #2180/#2183/#2184/#2185, composite read-only preview #2181. Then prepare broader conflict-free staged transcript correction, not import yet; preserve two-pass QA gate.",
+    "notes": "New true source dialogue evidence staged/queued; authoritative raw remains 1925 words, 52 caches, Pass1=0 Pass2=0; no paid GPU/render."
   }
 }
