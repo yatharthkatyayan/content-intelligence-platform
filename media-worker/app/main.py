@@ -706,9 +706,12 @@ class LocalDubForcedAlignmentWindowRequest(LocalEpisodeRequest):
     subtitleStreamIndex: int = Field(ge=0)
     audioStreamIndex: Optional[int] = Field(default=None, ge=0)
     language: str = "en"
+    cueEndSlackSeconds: float = Field(default=0.0, ge=0.0, le=1.25)
 
     @model_validator(mode="after")
     def validate_review_only_window(self):
+        if not math.isfinite(self.cueEndSlackSeconds):
+            raise ValueError("Cue-end slack must be finite")
         if self.language != "en":
             raise ValueError("CC-guided alignment only supports English dub")
         if not 0 < self.endTimeSeconds - self.startTimeSeconds <= 30.0:
@@ -718,6 +721,7 @@ class LocalDubForcedAlignmentWindowRequest(LocalEpisodeRequest):
 
 class LocalDubForcedAlignmentResponse(LocalEpisodeDubTranscriptResponse):
     alignmentMethod: str
+    cueEndSlackSeconds: float = 0.0
     sourceCaptionStreamIndex: int
     cueCount: int
     skippedCues: List[dict] = Field(default_factory=list)
@@ -6342,7 +6346,9 @@ def forced_align_local_dub_cc_window(
             "-c:s", "srt", str(captions_path),
         ], "READ ORIGINAL ENGLISH DUB CLOSED CAPTIONS FOR AUDIO REVIEW")
         cues = parse_srt_cues(captions_path.read_text(encoding="utf-8-sig"))
-        selected, skipped = select_caption_candidate_segments(cues, start, end)
+        selected, skipped = select_caption_candidate_segments(
+            cues, start, end, cue_end_slack_seconds=request.cueEndSlackSeconds,
+        )
         if not selected:
             raise HTTPException(
                 status_code=422,
@@ -6380,12 +6386,15 @@ def forced_align_local_dub_cc_window(
                 "source-cc-whisperx-audio-forced-alignment-v1|"
                 + local_whisperx_config_fingerprint()
                 + f"|ccStream={subtitle_stream['index']}|audioStream={audio_stream['index']}"
+                + (f"|cueEndSlack={request.cueEndSlackSeconds:.3f}"
+                   if request.cueEndSlackSeconds > 0 else "")
             ).encode("utf-8")).hexdigest(),
             windowStartTimeSeconds=start, windowEndTimeSeconds=end,
             audioStreamIndex=audio_stream["index"],
             sourceCaptionStreamIndex=subtitle_stream["index"],
             language="en", engine="WHISPER_X", model="medium.en",
             alignmentMethod="CC_GUIDED_FORCED_ALIGNMENT",
+            cueEndSlackSeconds=request.cueEndSlackSeconds,
             cueCount=len(selected), skippedCues=skipped[:50],
             candidateWordEstimate=candidate_words,
             rejectedWordCount=alignment["rejectedWordCount"],
