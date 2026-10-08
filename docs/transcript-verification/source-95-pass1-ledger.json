@@ -434,7 +434,7 @@
       ]
     },
     "phase10": {
-      "status": "INDEPENDENT_SMALL_EN_DIAGNOSTIC_COMPLETE_AWAITING_LOCAL_UPDATER_AND_MEDIUM_EN_SLACK_REVIEW",
+      "status": "DEPLOYED_116_TESTS_PASS_MEDIUM_EN_RELAXED_PROBES_SUBMITTED",
       "analysis": {
         "sourceCCIssues": 2080,
         "rawBaselineIssue": 2070,
@@ -630,8 +630,20 @@
           "media-worker/app/test_cc_alignment_cues.py",
           "control-agent/test_app.py"
         ],
-        "status": "COMMITTED_NOT_DEPLOYED",
-        "note": "Opt in to additional trailing original-dub acoustic search where CC words extend past cue end; no guessed time, still requires audio alignment and two-pass caption review."
+        "status": "LIVE_UPDATER_TESTS_AND_HEALTH_PASS",
+        "note": "Opt in to additional trailing original-dub acoustic search where CC words extend past cue end; no guessed time, still requires audio alignment and two-pass caption review.",
+        "deployedSha": "66e9084d111319fcf31eb4f5d913b2c971363303",
+        "updateControl": 2149,
+        "terminalStatusControl": 2157,
+        "springTests": {
+          "passed": 116,
+          "failed": 0
+        },
+        "standards": "Media/control/bridge test gates and healthy local Docker stack validated",
+        "diagnosticIssues": [
+          2158,
+          2159
+        ]
       },
       "notification": {
         "controlIssue": 2144,
@@ -645,7 +657,30 @@
         "listenerStatus": 2147,
         "updaterStatus": 2148,
         "results": "PENDING"
-      }
+      },
+      "newGaps": [
+        {
+          "range": [
+            544,
+            568
+          ],
+          "note": "Narrator Law apprenticeship / Iwate original CC 562-568, misplaced raw words near 543-548 plus missing lines at 551"
+        },
+        {
+          "range": [
+            1319,
+            1326.6
+          ],
+          "note": "Kogane rule declaration and transfer-of-points sentence mostly absent"
+        },
+        {
+          "range": [
+            1405.6,
+            1409
+          ],
+          "note": "New rule / number of points words absent at true source time but spurious ASR at 1381-1385"
+        }
+      ]
     }
   },
   "repairCandidates": [
@@ -714,8 +749,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10B_ACOUSTIC_DIAGNOSTICS_COMPLETE",
-    "next": "Verify predeploy control issues #2147/#2148. Trigger normal local updater, verify all gates and exact deployed SHA; then retest medium.en cueEndSlackSeconds=0.9 source 95 original-dub windows and audit rejected tokens.",
-    "notes": "small.en diagnosis recovered source audio-timed prove/I/entered/ATM but is NOT full authority. Spring unchanged 1925 words, 52 caches, pass1/2 0."
+    "phase": "PHASE10B_DEPLOYED_PROBES_PROCESSING",
+    "next": "Read #2158/#2159 true original-dub medium.en score-gated cue-end slack results and audit word timing. Then original source audio recover 544–568, 1319–1327, 1405–1409 and earlier known gaps prior to complete revised import and both word-by-word passes.",
+    "notes": "Healthy deployed 66e9084d111319fcf31eb4f5d913b2c971363303; 116 Spring tests pass; original baseline unchanged 1925 words, 52 caches, 0/0 caption pass."
   }
 }
