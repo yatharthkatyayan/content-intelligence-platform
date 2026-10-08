@@ -1,7 +1,7 @@
 # Next Quality-First Short 002 — Yuji Convicts Himself (Source 95)
 
 Date: 2026-10-08
-Run status: **ACTIVE — full 1,925-word WHISPER_X baseline AVAILABLE; correction-first caption Pass 1 IN PROGRESS (0–568 / 1,925 reviewed). Full Pass2 / render / upload NOT STARTED.**
+Run status: **ACTIVE — full 1,925-word WHISPER_X baseline AVAILABLE; correction-first caption Pass 1 IN PROGRESS (0–738 / 1,925 reviewed). Full Pass2 / render / upload NOT STARTED.**
 Repository branch: `feature/engagement-bait-cross-episode-render`
 
 ## SOP 1–4: Current state and channel evidence
@@ -553,3 +553,14 @@ The new source95 pass1 ledger is authoritative and preserves **five contiguous**
 - **Review discipline:** index0–2 still carries a bounded, explainable Pass1 ambiguity about stray pre-93s opening-theme words, explicitly set for independent Pass2 instead of pretending it was solved. Pass2 remains 0 and final READY is **not claimed**. Other undecided words are recorded with actual evidence and revisited, not used to pause every phase.
 
 **Next stage:** full Pass1 resumes from **immutable index569** (post-courtroom-option argument). After all 1,925 baseline words are genuinely reviewed, independently review every word again in Pass2; reconcile all remaining lexical ambiguity and caption-unsafe intervals as a separate creative/editing gate, then submit/confirm Spring READY. G9 creative rendering remains forbidden before required QA prerequisites.
+
+
+### Pass1 chunk 6 — Higuruma's missing courtroom-evidence dialogue restored lexically
+
+Now **739 / 1,925 immutable baseline words (38.39%)** explicitly reviewed, next word **739**. The original 1,925-word `WHISPER_X medium.en` baseline still has its original source/config fingerprint and timestamps. The source95 pass1 ledger contains actual contiguous reviewed ranges and corrected/unchanged decisions.
+
+- Original indexes **569–582**, Yuji accepting option two and wondering about extenuating circumstances, corroborate the episode's original English-dub CC and remain unchanged.
+- Original indexes **583–587** cover a second major ~30s ASR omission. From original source-attached dub CC #2080 plus already acquired original-dub acoustic evidence #2113/#2159/#2197/#2207, the model has restored **64 lexical words** covering Yuji's `most relatable` excuse, Higuruma's evidence introduction, the security camera, ATM and matching Yuji photo. **This is a lexical overlay**, not 64 newly measured word timestamps, and the region **400.567–430.4s** is `SOURCE_AUDIO_CAPTION_UNSAFE` unless an independently validated selected-clip alignment is available.
+- Original baseline word indexes **588–738** individually matched original CC/canonical context for Higuruma's photo rebuttal, criminal trespass and Article 130 explanation, and the reply about separate legal ATM entities; retained unchanged.
+
+**No new ASR retries, no raw transcript import, no two-pass short-circuit, no paid GPU, no creative video render or upload.** The source95 word-by-word ledger is authoritative; continue **Pass1 index739**, then a fully independent Pass2 (0–1924), evidence reconciliation and Spring READY readback. Source-dialogue caption timing safety remains a separate downstream QA condition.
