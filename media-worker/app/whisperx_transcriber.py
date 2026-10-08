@@ -359,6 +359,120 @@ def transcribe_aligned(
         return _transcript_from_payload(payload["result"])
 
 
+def force_align_caption_cues(
+    audio_path: Path,
+    cues: list[dict[str, Any]],
+    language: str = "en",
+) -> dict[str, Any]:
+    """Align source-CC candidate words to real dub audio without running ASR.
+
+    Explicit review-only, score-gated, <=30s CPU audio. The WhisperX English
+    alignment model is the *only* model loaded in the ephemeral child.
+    Missing/low-scored candidate words are reported, never fabricated.
+    """
+    audio_path = Path(audio_path).resolve()
+    if not audio_path.is_file():
+        raise FileNotFoundError("Local dub audio file does not exist")
+    if language != "en" or not isinstance(cues, list) or not 1 <= len(cues) <= 50:
+        raise ValueError("English forced alignment requires 1..50 source cues")
+    with tempfile.TemporaryDirectory(prefix="whisperx-cc-align-") as folder:
+        temp = Path(folder)
+        req = temp / "request.json"
+        result = temp / "result.json"
+        req.write_text(json.dumps({
+            "mode": "cc_forced_alignment",
+            "audioPath": str(audio_path),
+            "language": "en",
+            "cues": cues,
+        }, ensure_ascii=False), encoding="utf-8")
+        proc = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve()),
+             _SUBPROCESS_MODE, str(req), str(result)],
+            stdin=subprocess.DEVNULL, timeout=_subprocess_timeout_seconds(),
+            check=False,
+        )
+        payload = _read_subprocess_payload(result)
+        if proc.returncode or not payload.get("ok"):
+            error = payload.get("error") or {}
+            raise RuntimeError(str(error.get("message") or "CC alignment subprocess failed"))
+        return payload["result"]
+
+
+def _force_align_caption_cues_in_process(
+    audio_path: Path, cues: list[dict[str, Any]], language: str,
+) -> dict[str, Any]:
+    """Align CC hint segments to actual waveform, dropping unscored words.
+
+    The original captions are only lexical/time hints. Scored WhisperX
+    alignment is independent evidence, not acoustic proof of every word.
+    """
+    import math
+    import whisperx
+
+    if language != "en" or not 1 <= len(cues) <= 50:
+        raise ValueError("English-only 1..50 cues required")
+    config = resolve_runtime_config("en")
+    if config.device != "cpu":
+        # The user's source95 recovery path is strictly CPU-only.
+        raise RuntimeError("Local CC forced alignment is CPU-only")
+    audio = whisperx.load_audio(str(audio_path))
+    audio_length = len(audio) / 16000.0
+    if audio_length <= 0 or audio_length > 30.15:
+        raise ValueError("Forced-alignment audio window must be <=30 seconds")
+    segments: list[dict[str, Any]] = []
+    last_start = -1.0
+    for cue in cues:
+        start = float(cue["start"])
+        end = float(cue["end"])
+        content = str(cue["text"]).strip()
+        if (not math.isfinite(start) or not math.isfinite(end)
+                or start < 0 or end <= start
+                or end > audio_length + 0.15
+                or start < last_start or not content):
+            raise ValueError("Invalid or unsorted source cue timing")
+        segments.append({"start": start, "end": min(end, audio_length),
+                         "text": content})
+        last_start = start
+    with _inference_lock:
+        with _model_lock:
+            model, metadata = _load_alignment_model("en", "cpu", config.model_dir)
+        aligned = whisperx.align(
+            segments, model, metadata, audio, "cpu",
+            interpolate_method="nearest", return_char_alignments=False,
+            print_progress=False,
+        )
+    accepted = []
+    rejected = []
+    for raw in aligned.get("word_segments") or []:
+        word = str(raw.get("word") or "").strip()
+        start, end, score = raw.get("start"), raw.get("end"), raw.get("score")
+        if not word:
+            continue
+        if (start is None or end is None or score is None
+                or not all(math.isfinite(float(v)) for v in (start, end, score))
+                or float(end) <= float(start)
+                or float(start) < 0
+                or float(end) > audio_length + 0.15
+                or float(score) < 0.45):
+            rejected.append({"word": word, "reason": "unscored_or_low_score"})
+            continue
+        accepted.append({
+            "wordIndex": len(accepted), "text": word,
+            "startTimeSeconds": round(float(start), 3),
+            "endTimeSeconds": round(float(end), 3),
+            "confidence": round(float(score), 4),
+        })
+    if not accepted:
+        raise RuntimeError("CC forced alignment returned no sufficiently scored timed words")
+    return {
+        "words": accepted, "rejectedWordCount": len(rejected),
+        "rejectedWords": rejected[:80], "alignedCandidateWordCount": len(accepted),
+        "cueCount": len(cues), "alignmentMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+        "model": "medium.en", "language": "en",
+        "reviewRequired": True,
+    }
+
+
 def _subprocess_timeout_seconds() -> int:
     raw = os.getenv(
         "WHISPERX_SUBPROCESS_TIMEOUT_SECONDS",
@@ -441,16 +555,20 @@ def _subprocess_main(request_path: Path, result_path: Path) -> int:
         language = request.get("language")
         model_override = request.get("modelOverride")
 
-        result = _transcribe_aligned_in_process(
-            audio_path,
-            language,
-            model_override,
-        )
+        if request.get("mode") == "cc_forced_alignment":
+            result_payload = _force_align_caption_cues_in_process(
+                audio_path, request["cues"], language,
+            )
+        else:
+            result = _transcribe_aligned_in_process(
+                audio_path, language, model_override,
+            )
+            result_payload = _transcript_to_payload(result)
         _write_json_atomic(
             result_path,
             {
                 "ok": True,
-                "result": _transcript_to_payload(result),
+                "result": result_payload,
             },
         )
         return 0
