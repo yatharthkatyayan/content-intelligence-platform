@@ -21,25 +21,30 @@ public class YouTubeOAuthController {
     private final YouTubeOAuthService youTubeOAuthService;
 
     @GetMapping("/oauth/start")
-    public Map<String, String> startAuthorization() {
+    public Map<String, String> startAuthorization(
+            @RequestParam(defaultValue = "false") boolean publication
+    ) {
         return Map.of(
                 "authorizationUrl",
-                youTubeOAuthService.createAuthorizationUrl()
+                youTubeOAuthService.createAuthorizationUrl(publication)
         );
     }
 
     @GetMapping("/oauth/authorize")
-    public RedirectView authorizeInBrowser() {
+    public RedirectView authorizeInBrowser(
+            @RequestParam(defaultValue = "false") boolean publication
+    ) {
         return new RedirectView(
-                youTubeOAuthService.createAuthorizationUrl()
+                youTubeOAuthService.createAuthorizationUrl(publication)
         );
     }
 
     @GetMapping("/oauth/callback")
     public String completeAuthorization(
-            @RequestParam String code
+            @RequestParam String code,
+            @RequestParam String state
     ) {
-        youTubeOAuthService.authorize(code);
+        youTubeOAuthService.authorize(code, state);
 
         return "YouTube authorization completed. "
                 + "You can close this tab and return to Content Platform.";
@@ -55,7 +60,7 @@ public class YouTubeOAuthController {
                 revoked,
                 "message",
                 revoked
-                        ? "Stored YouTube OAuth grant revoked. Re-authorize with the read-only scopes."
+                        ? "Stored YouTube OAuth grant revoked. Re-authorize with the requested scopes."
                         : "No stored YouTube OAuth credential was present."
         );
     }
