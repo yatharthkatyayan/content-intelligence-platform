@@ -424,3 +424,18 @@ Both independent CPU-only `local-media.dub-transcript-window` diagnostic control
 **Exact next Phase 10D recovery priorities:** 1) original-dub local targeted audio windows covering the seven isolated short cues plus ~400.567–402.819s and any remaining under-covered words in the already staged 345–375s/402–432s/1352–1398s clusters; 2) reconcile the short `you` and `days` acoustic scores with honest model provenance instead of guessed timestamps; 3) source-audio lexical QA around `wife`/CC `Wi-Fi` and rapid ending; 4) only when every important source utterance has defensible original-audio timing and no contradictions, build an updated comprehensive **versioned** full raw transcript proposal/import, then perform mandatory **two independent complete beginning-to-end word-by-word passes** with zero unresolved AMBIGUOUS. Quality-first, no paid GPU or hurry for Short quantity.
 
 **Phase 10C rich Telegram handoff confirmed:** `notification.send` control **#2192** returned event **#667** PENDING (not taken as delivered); independent `notification.event` control **#2193** returned **DELIVERED**, first attempt, at `2026-10-08T19:38:50.332174Z`, no error. Final Phase10C checkpoint is safe and complete. Next user `continue` starts bounded Phase10D original-audio checks for seven orphaned short cues and 400.567s, plus unresolved low-confidence and lexical timing; do NOT import `#2191`'s incomplete 2,009-word preview or declare Pass1/Pass2 READY.
+
+
+## 2026-10-09 — Phase 10D begun: missing short original-dub cues, no baseline import
+
+- Read mandatory AGENTS/agent bootstrap, the active source95 run/word-pass ledger, canonical two-independent-pass validation workflow, local media-only operator capabilities and Telegram policy on the latest active `feature/engagement-bait-cross-episode-render` branch. No hosted Actions, no cloud/paid GPU, no default-Groq routing.
+- Reconstructed 7 exact missing short-dialogue original English-CC cue positions against original Spring 1,925-word `WHISPER_X` context #2070 and the original 427 CC cues #2080; selected **seven total original audio diagnostic windows** (first covers two adjacent short cues). Each is `local-media.dub-cc-forced-align-window`, English *dub track 1*, original CC *track 3*, local CPU medium.en, candidate words require >=0.45 acoustic confidence and real timestamp; `cueEndSlackSeconds` stays bounded at 0.15–0.4, never treated as word timing:
+  - **#2195** 151.3–154.7s original reactions `Huh?` and `Oh!` (2 cues);
+  - **#2196** 204.3–205.98s `That badge.`;
+  - **#2197** 400.4–405.2s the under-supported 7-word `but this excuse is the most relatable.` plus `Let's hope.`;
+  - **#2198** 789.4–791.4s `You're incredible!`;
+  - **#2199** 899.1–901.25s `Higuruma.`;
+  - **#2200** 1203.8–1205.3s `Hmm?`;
+  - **#2201** 1347.9–1349.35s `Huh?`.
+- Controls were accepted for processing, **no results were assumed or imported** at phase start. Strict analysis must inspect each control's terminal result/rejected words and stage only authentic source-scored evidence with matching SHA, original audio stream, wording and valid full-window constraints. Failed/empty/low confidence cannot become caption-pass approvals; separate noisy vocalizations from genuine dialogue. Corrected transcript import remains withheld until other known medium.en short-word errors (`you`, `days`), fast-closing `wife`/source CC `Wi-Fi` lexical uncertainty, and whole-episode duplicates/temporally shifted ASR words are addressed.
+- The earlier 15-region guarded preview **#2191** remains `PREVIEW_ONLY_NOT_IMPORTED`, with 45 old words proposed removed and 129 replacement records proposed added (1,925→2,009), no update to the immutable Spring raw source, no new transcript Pass1/Pass2 and no G9 render.
