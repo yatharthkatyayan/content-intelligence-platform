@@ -1,0 +1,52 @@
+# Next Quality-First Short 002 — Yuji Convicts Himself (Source 95)
+
+Date: 2026-10-08
+Run status: **ACTIVE — source/video editorial discovery started; mandatory WHISPER_X transcript baseline BLOCKED. NO final script, render or upload.**
+Repository branch: `feature/engagement-bait-cross-episode-render`
+
+## SOP 1–4: Current state and channel evidence
+
+- Mandatory bootstrap and current active production/docs read; current GitHub branch checked. Existing Naoya source94 Short #36 is completed and separately uploaded/scheduled per its dedicated ledger; **do not duplicate or disturb that publication**.
+- Latest owned analytics from control **#1999**: 3 previously published Shorts have average percentage viewed around 34.82%, 36.62%, 37.68% respectively; newly prepared Naoya upload currently showed **zero measured public views**, so no inference of roast effectiveness. Channel feedback currently supports better first seconds and an earned story payoff, not a proven universal tone.
+- Distinct new topic preferred over another Maki/Naoya re-edit: JJK Season 3 Episode 9 trial **Yuji accepts guilt for the Shibuya massacre although Higuruma's evidence points to Sukuna controlling his body**. Emotional contradiction plus striking stylized courtroom visuals offer better creative distinctness than repeating the previous Short.
+- External fandom idea discovery: 2026-03-05 anime-only episode discussion https://www.reddit.com/r/JuJutsuKaisen/comments/1rlmy92/jujutsu_kaisen_season_3_episode_9_anime_only/ discusses Yuji's irrational guilt and Higuruma's system; https://www.reddit.com/r/JuJutsuKaisen/comments/1rlvrpo/one_small_detail_from_todays_episode_s3e9/ highlights Higuruma's discomfort. YouTube non-Short reaction evidence: https://www.youtube.com/watch?v=RCpZ6RubsiM and https://www.youtube.com/watch?v=smBvXtNl-lQ (reaction video interest, **not evidence of Shorts retention**). The working tone and audience-fit scores remain **hypotheses**, not analytics predictions.
+
+## SOP 5–6: Source inventory and verification constraints
+
+- Local library control **#2000** found all twelve JJK S03E01–S03E12 English dubbed files. This next Short specifically uses `[Yameii] Jujutsu Kaisen - S03E09 [English Dub] [CR WEB-DL 1080p H264 AAC] [BA885113].mkv`; inspected via control **#2008**, 1420.01sec, 1920×1080, 24000/1001, English AAC audio stream index 1, subtitle streams include English signs and English closed captions.
+- SourceContentId **95** / workflow **#32**; video and proxy stages completed, existing analysis proxy `anime-analysis-32a4517f76de5ec4-7c80c32d4d.mp4`, source fingerprint `32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438`. Source status controls **#2001/#2007** report **FAILED at CAPTION_VALIDATION**, retries 8, precise prerequisite error: *Timing-authoritative full-episode transcript is not ready; requiredEngine=WHISPER_X*. Existing audio/video preprocessing timestamps are complete; there is no reason to trash them.
+- Controls **#2005/#2006** reported HTTP 500 on transcript verification and verification-context. Root visible cause is missing full episode authoritative WHISPER_X transcript; **do not treat these generic 500s as permission to fabricate caption verification**.
+- Source segments #2012 list 259 cached text segments spanning the episode, useful **only for locating story windows**. They have evident lexical errors (e.g., `Judge Mann`, `non-compost mentis`); **do not use this text as validated dub captions or authoritative word times**.
+- Local media worker supports a diagnostic **window-based transcript** API and Java service already has a `getOrCreateWindow(start,end)` cache method. However the currently configured provider may be Groq; neither this window nor a Groq full-episode row counts as authoritative WHISPER_X. The current standard `episode.transcript-preprocess` accepts **chunkSeconds** and **overlapSeconds**, not a targeted source-time range, and current config can reuse Groq. Carefully inspect engine/config before running costly duplicate full-episode ASR.
+- GridShare runtime inventory control **#2013** showed **no running GPU**; two prior instances stopped/errored. Any new paid GPU must have explicit approval with rate and stop plan before launch. Local CPU WhisperX dependencies exist in worker Dockerfile, but the 8GB host and whole 24-min episode are a safety/cost trade-off requiring a bounded execution plan.
+- Telegram INFO notification **#593** requested via #2009 to surface the S03E09 WhisperX blocker; verify delivered state before phase close.
+
+## SOP 7–8: Mandatory creative breadth (provisional; not source-verified final dialogue)
+
+A. **SELECTED WORKING ANGLE — “Yuji Was Innocent. He Still Pleaded Guilty.”** A self-incrimination tragedy, not a cheap character roast. Contrast an instant confession / imminent death penalty against the evidence that Sukuna had control and Yuji could not prevent it. End on Yuji's emotional conviction rather than generic moral court jargon.
+
+B. **“Higuruma Built a Perfect Court. It Still Condemned the Wrong Man.”** Distinct system-versus-human-inconsistency angle emphasizing Higuruma's professional crisis and choice to release his technique. More setup-heavy; stronger as an alternate only if verified source footage supplies immediate visual explanation.
+
+C. **“Who actually caused Shibuya? Sukuna vs. Megumi vs. Yuji.”** Cross-season causal courtroom experiment needing source87 S02E17 actual caption verification and multiple chapter-source receipts, presently more complex and more likely to oversimplify blame. Preserve as alternate; do not force into A's runtime.
+
+**Provisional source windows inferred from existing nonauthoritative cache only (all require real WhisperX + picture/audio proof):**
+- ~869–894s: renewed accusation against Yuji, brief self-admission and penalty.
+- ~1071–1094s: Higuruma challenges confession and indicates evidence identifying Sukuna instead of Yuji.
+- ~1116–1158s: legal inability to control Sukuna, Yuji takes moral blame anyway; psychological payoff.
+- ~1162–1183s: Higuruma reacts, releases technique, rethinks his path.
+
+**Opening-first retention hypothesis:** a half-second visual Higuruma/Judgeman response followed by a short, source-accurate line explaining “He confessed to a massacre he couldn't control.” Preserve the explicit Shibuya/Sukuna twist as a later reveal rather than spoil every receipt upfront. Aim for a tight ~60–85 seconds **only if the evidence earns the runtime**.
+
+**Tone choice:** emotionally sharp conversational American English, restrained and occasionally sardonic about courtroom procedure but **never roast Yuji's trauma**. Use first-person moral tension: court evidence versus survivor's guilt. Anime original speech drives the pivotal confession, correction and “my fault” lines when WhisperX verifies exact audio words and natural boundaries. No invented quotes. Use source94's selected G9 `PREMIUM_SDR_MAX_RICH` as starting anime grade, preserve captions before picture-grade effects, subject-safe shot framing, and only override if source95's red/white highlight detail clips.
+
+## SOP 9–13: Current recovery action and stop gate
+
+**Quality-first non-skipping rule:** This defect is **not a small corrupt scene**; a whole authoritative WhisperX baseline is missing. Do not isolate/voiceover the confession to evade full-episode transcript verification. Preserve complete proxy/video/Groq supporting cache, source frames, and subtitle metadata; investigate WhisperX processing/reimport with a bounded resource plan. Exact source ID, times and config must be validated and preserved. If a later specific gap appears, attempt timestamp-limited overlapping chunk recovery first; treat narration-over-source/omission as the last localized fallback only.
+
+**Next tasks:**
+1. Confirm #2014/#2015 high-density real proxy frames around Yuji's courtroom confession and innocence revelation. Additional broad frames #2010/#2011 confirm actual episode content, including stylized red and courtroom shot compositions; do not overclaim unseen visuals.
+2. Determine safe/local or explicitly approved cloud WhisperX plan for missing baseline **without rerunning correct analysis-proxy/video preprocessing or consuming another Groq full-episode transcription**. This may require a separate bounded phase.
+3. Once full authoritative transcript exists, run two explicit full-episode word-by-word verification passes; resolve every unsafe caption word/term and source-audio boundary. Then Episode Intelligence, story package, editor/script, scene plan, G9 render, actual-media QA >=8.5 overall / >=8 hook / >=8 pacing and zero critical defects.
+4. Never queue or upload a Short with unverified original dialogue merely to make 2–3/day. Daily throughput is now explicitly **secondary** to source accuracy/story/picture/audio quality.
+
+All previous source94 Shorts and user-authorized scheduling remain independent and unaffected.
