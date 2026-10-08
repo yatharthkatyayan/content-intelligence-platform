@@ -434,7 +434,7 @@
       ]
     },
     "phase10": {
-      "status": "SOURCE_CUE_ACOUSTIC_PROBES_QUEUED_NO_PASS1",
+      "status": "CUE_END_SLACK_CODE_COMMITTED_AWAITING_DEPLOY_AND_MICRO_ASR",
       "analysis": {
         "sourceCCIssues": 2080,
         "rawBaselineIssue": 2070,
@@ -495,7 +495,109 @@
       "originalBaselineIntact": true,
       "pass1Approved": 0,
       "pass2Approved": 0,
-      "unimportedPreviewIssue": 2133
+      "unimportedPreviewIssue": 2133,
+      "completedStrictCues": [
+        {
+          "issue": 2137,
+          "range": [
+            345.9,
+            348.5
+          ],
+          "timedWords": 5,
+          "rejected": [
+            "prove",
+            "I",
+            "entered"
+          ],
+          "result": "UNRESOLVED"
+        },
+        {
+          "issue": 2138,
+          "range": [
+            417.1,
+            418.8
+          ],
+          "timedWords": 4,
+          "rejected": [
+            "ATM"
+          ],
+          "result": "UNRESOLVED"
+        },
+        {
+          "issue": 2139,
+          "range": [
+            1353.65,
+            1358.85
+          ],
+          "timedWords": 13,
+          "rejected": [
+            "to",
+            "worry",
+            "days."
+          ],
+          "result": "UNRESOLVED"
+        },
+        {
+          "issue": 2140,
+          "range": [
+            1362.45,
+            1364.4
+          ],
+          "timedWords": 5,
+          "rejected": [
+            "What",
+            "you"
+          ],
+          "result": "UNRESOLVED"
+        },
+        {
+          "issue": 2141,
+          "range": [
+            1395.5,
+            1397.15
+          ],
+          "timedWords": 2,
+          "rejected": [
+            "you"
+          ],
+          "result": "UNRESOLVED"
+        }
+      ],
+      "independentLocalAsr": [
+        {
+          "issue": 2142,
+          "model": "small.en",
+          "time": [
+            345.75,
+            349.75
+          ],
+          "state": "PROCESSING_OR_PENDING"
+        },
+        {
+          "issue": 2143,
+          "model": "small.en",
+          "time": [
+            416.9,
+            419.3
+          ],
+          "state": "QUEUED_OR_PENDING"
+        }
+      ],
+      "newOption": {
+        "name": "cueEndSlackSeconds",
+        "defaultSeconds": 0,
+        "maxSeconds": 1.25,
+        "strictScoreMin": 0.45,
+        "files": [
+          "media-worker/app/cc_alignment_cues.py",
+          "media-worker/app/main.py",
+          "control-agent/app.py",
+          "media-worker/app/test_cc_alignment_cues.py",
+          "control-agent/test_app.py"
+        ],
+        "status": "COMMITTED_NOT_DEPLOYED",
+        "note": "Opt in to additional trailing original-dub acoustic search where CC words extend past cue end; no guessed time, still requires audio alignment and two-pass caption review."
+      }
     }
   },
   "repairCandidates": [
@@ -564,8 +666,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10_CUE_PROBES_DISPATCHED",
-    "next": "Read terminal outputs #2137-2141; stage successful source-audio evidence without treating CTC>=0.45 as lexical verification. Investigate extra CC-covered baseline gaps 551/562/1319/1405; audit full coverage and do not import until complete.",
-    "notes": "No ASR 24-minute rerun, no paid GPU, no Pass1/Pass2, 52 checkpoints retained."
+    "phase": "PHASE10_STRICT_CUE_RESULTS_AND_RELAXED_IMPL_PENDING_LOCAL_DEPLOY",
+    "next": "Wait for bounded small.en diagnostics #2142/#2143 to finish, deploy feature branch through local updater and verify tests, then run opt-in cueEndSlackSeconds=0.9 exact-cue diagnostics for Yuji and ATM; keep original base untouched.",
+    "notes": "Pass1/Pass2 still zero; 1,925 raw words and 52 original caches unchanged, 1,932-word preview remains nonmutating."
   }
 }
