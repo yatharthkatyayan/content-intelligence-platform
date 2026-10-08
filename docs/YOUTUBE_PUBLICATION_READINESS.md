@@ -93,3 +93,7 @@ Use data rather than a guessed winner to decide the next tone: if A improves sta
 - Control issue #1837 verified **deployed SHA `418b3487e7cbf0a8834fe4903a87f566debf2f78`**, updater `IDLE`, terminal updater log **"deployed platform stack ... successfully"** at 2026-10-08 14:31:12 local.
 - The deployment includes a selectable publication OAuth scope mechanism but the **default scope flag remains OFF**, publication write flag remains OFF, and no writable Google credential was granted.
 - Phase 1 is **COMPLETE / SAFE**, **not public-publishing-ready**. Await next phase: persisted per-artifact prepublication score/quality approval gate, then explicit browser consent and API project audit verification; no upload now.
+
+## Notification checkpoint — 2026-10-08
+
+Phase-1 ACTION_REQUIRED Telegram event **#573** was queued by control issue **#1838**. Control issue **#1839** verified **DELIVERED** at 2026-10-08 09:05:37 UTC (1 attempt, no delivery error). The user is asked to request continuation for Phase 2 (persisted per-video release/quality gate); this notification does not approve publishing.
