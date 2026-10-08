@@ -2921,6 +2921,28 @@ class ContentControlAgentTest(unittest.TestCase):
                     {**args, **change},
                 )
 
+    def test_bounded_cc_cue_end_slack_requires_explicit_opt_in(self):
+        args = {
+            "relativePath": "JJK/S03E09.mkv",
+            "startTimeSeconds": 345.9,
+            "endTimeSeconds": 349.4,
+            "subtitleStreamIndex": 3,
+            "audioStreamIndex": 1,
+            "language": "en",
+        }
+        default = app.command_to_call("local-media.dub-cc-forced-align-window", args)
+        self.assertNotIn("cueEndSlackSeconds", default.body)
+        relaxed = app.command_to_call(
+            "local-media.dub-cc-forced-align-window",
+            {**args, "cueEndSlackSeconds": 0.9},
+        )
+        self.assertEqual(0.9, relaxed.body["cueEndSlackSeconds"])
+        for invalid in (-0.01, 1.26, float("nan"), True, "0.9"):
+            with self.subTest(slack=invalid), self.assertRaises(ValueError):
+                app.command_to_call(
+                    "local-media.dub-cc-forced-align-window",
+                    {**args, "cueEndSlackSeconds": invalid},
+                )
 
 if __name__ == "__main__":
     unittest.main()
