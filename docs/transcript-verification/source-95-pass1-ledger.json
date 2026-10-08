@@ -434,7 +434,7 @@
       ]
     },
     "phase10": {
-      "status": "DEPLOYED_MEDIUM_EN_PROOF_CUE_RECOVERED_OTHER_CHECKS_PENDING",
+      "status": "DEPLOYED_TWO_MISSING_DIALOGUE_CUES_FULLY_ACOUSTICALLY_RECOVERED_MORE_GAPS_QUEUED",
       "analysis": {
         "sourceCCIssues": 2080,
         "rawBaselineIssue": 2070,
@@ -721,6 +721,30 @@
           "independentComparisonIssue": 2142,
           "stageIssue": 2164,
           "stageStatus": "QUEUED_FOR_READBACK"
+        },
+        {
+          "issue": 2159,
+          "range": [
+            417.1,
+            419.1
+          ],
+          "slack": 0.9,
+          "words": 5,
+          "rejected": 0,
+          "status": "HTTP_200_SCORED_ORIGINAL_DUB",
+          "authenticRecovered": [
+            {
+              "text": "ATM",
+              "range": [
+                418.256,
+                418.718
+              ],
+              "confidence": 0.863
+            }
+          ],
+          "independentComparisonIssue": 2143,
+          "stageIssue": 2165,
+          "stageStatus": "QUEUED_FOR_READBACK"
         }
       ],
       "additionalOriginalDubControls": [
@@ -817,8 +841,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10B_YUJI_MEDIUM_EN_8_OF_8_RECOVERED",
-    "next": "Read result #2159 ATM and #2161/#2162/#2163 original dub; verify nonmutating stage #2164; stage only scoring-proven complete windows. Then audit remaining critical gaps and whole-episode transcript before Pass1/Pass2.",
-    "notes": "Spring original 1,925 words +52 caches unchanged; 0 reviewed words each pass; no import/render."
+    "phase": "PHASE10B_MEDIUM_EN_YUJI_AND_ATM_FULL_CUE_RECOVERY",
+    "next": "Read terminal controls #2161/#2162/#2163 and nonmutating evidence stages #2164/#2165. Review low-score/rejected words, stage only source-matched authentic word times. Continue broad original CC/ASR reconciliation, then complete preview/import and full Pass1/2.",
+    "notes": "Validated code deployed SHA 66e9084d111319fcf31eb4f5d913b2c971363303; original raw 1925 words unchanged, 52 cached windows, Pass1=0/Pass2=0."
   }
 }
