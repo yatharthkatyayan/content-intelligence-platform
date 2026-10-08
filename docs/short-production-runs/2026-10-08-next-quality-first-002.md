@@ -1,7 +1,7 @@
 # Next Quality-First Short 002 — Yuji Convicts Himself (Source 95)
 
 Date: 2026-10-08
-Run status: **ACTIVE — full 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925/1,925, 44 corrected spans, 2 suppression spans, 4 ambiguities); independent Pass 2 IN PROGRESS (192/1,925 words reviewed). No G9 render or upload.**
+Run status: **ACTIVE — full 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925/1,925, 44 corrected spans, 2 suppression spans, 4 ambiguities); independent Pass 2 IN PROGRESS (375/1,925 reviewed through raw index 374). No G9 render or upload.**
 Repository branch: `feature/engagement-bait-cross-episode-render`
 
 ## SOP 1–4: Current state and channel evidence
@@ -603,3 +603,15 @@ All five **original English dub, isolated local CPU `WHISPER_X small.en`** short
 **Independent Pass2 now started:** repository file `docs/transcript-verification/source-95-pass2-ledger.json` records **192 / 1,925 words (9.97%)** independently re-reviewed, indices **0–191**, no gaps/overlaps, 4 independently re-confirmed canonical `Judgeman` corrections and opening-theme indices 0–2 carried as deliberate ambiguity for final acoustic/music contextual reconciliation. Next word index **192**. An independent Pass2 does **not** automatically copy Pass1 verdicts.
 
 **Verified notification:** source95 Pass1 complete INFO `notification.send` #2236 returned event **#702** HTTP202/PENDING, and independent `notification.event` #2237 later returned **DELIVERED**, first attempt at `2026-10-08T20:36:13.392591Z` UTC, no errors. No user approval required for continuing caption verification. Nothing has been rendered, uploaded or declared Spring READY.
+
+
+## 2026-10-09 — PASS 2 CHUNK 2 COMPLETE (192–374)
+
+Independent caption-verification Pass 2 has durably reviewed and checkpointed **183 additional immutable original WHISPER_X word indexes 192–374**, following previously accepted Pass2 indices 0–191. **Cumulative Pass 2: 375/1,925 words (19.48%); next index: 375.** All 375 original indexes are contiguous and nonduplicated. Ledger: `docs/transcript-verification/source-95-pass2-ledger.json`. Original full-source `WHISPER_X medium.en` fingerprints, order and per-word timestamps have **not** been modified.
+
+- Evidence: authenticated source95 original raw transcript #2070 and full attached original **English dubbed CC** (427 cues, local source stream 3) #2080, independently re-compared word by word (original dub audio itself is **not model-consumable** in this ChatGPT surface). Context at ~200.5–282.3s covers Yuji's judicial-domain explanation and Higuruma's trial statement.
+- Second-pass lexical corrections, independently supported by source CC / original aligned evidence: raw word **216** isolated ghost `but` (WhisperX confidence 0.001) suppressed lexically; duplicate overlapping `deadlier.` indexes **265–266** collapsed to one spoken lexical word; raw **331** `packs.` corrected to **`pacts.`**. All raw indexes/times preserved in the independent ledger.
+- The *genuine* source-English-dub line **“That badge.”** at ~204.663–205.789s is absent from the raw WHISPER_X baseline. It already has independently staged authentic local acoustic evidence (#2196/#2204) but no added immutable word indexes. Original-source caption coverage remains **SOURCE_AUDIO_CAPTION_UNSAFE** there until source-range-specific timing is verified or the scene uses creator narration over muted footage.
+- Unresolved Pass2 opening-theme/music words **0–2** remain flagged for final reconciliation; lexical correction-first does not waive the zero-ambiguity READY gate. This phase did **not** rerun ASR, import a versioned transcript, modify production jobs, render or upload.
+
+**Next authorized stage after phase handoff:** start independent Pass2 at **raw index 375**, recompare each baseline word with original CC and other admissible context, preserve raw time authority and record both verified lexical decisions and separately unsafe original-audio caption intervals. Do not launch paid GPUs or G9 render until both full passes and all subsequent quality gates pass.
