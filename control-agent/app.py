@@ -3780,6 +3780,14 @@ def command_to_call(
         }
         if audio_stream is not None:
             payload["audioStreamIndex"] = audio_stream
+        cue_end_slack = args.get("cueEndSlackSeconds", 0.0)
+        if (isinstance(cue_end_slack, bool)
+                or not isinstance(cue_end_slack, (int, float))
+                or not math.isfinite(float(cue_end_slack))
+                or not 0 <= float(cue_end_slack) <= 1.25):
+            raise ValueError("cueEndSlackSeconds must be a finite 0..1.25s number")
+        if cue_end_slack:
+            payload["cueEndSlackSeconds"] = float(cue_end_slack)
         return HttpCall(
             "POST",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/local-episode/dub-transcript/cc-forced-align-window",
