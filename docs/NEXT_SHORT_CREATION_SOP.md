@@ -747,6 +747,8 @@ YouTube publication is a separate gate. Publication writes are currently
 disabled; do not enable write scopes or upload automatically. Human approval
 remains authoritative when publication is restored.
 
+**2026-10-08 release-preparation update:** see `docs/YOUTUBE_PUBLICATION_READINESS.md` for independent opt-in OAuth scopes, the still-disabled write flag, prepublication quality/retention-**prediction** scoring (distinct from postpublication YouTube retention), missing per-artifact persisted gate, channel/audit checks and the user-approved multi-variant testing program. No automatic upload of merely COMPLETED media jobs; after a real quality approval and publication authorization, preserve explicit metadata/publication approval for each variant. This note does not change the disabled runtime behavior.
+
 ### Step 27 — Final cycle reconciliation before replying
 
 This is the final reconciliation, **not the first durability update**. The strict
