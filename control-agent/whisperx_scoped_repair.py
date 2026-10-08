@@ -133,14 +133,14 @@ def prepare_preview(
     folder = _repair_folder(root, settings)
     entries = []
     last_end = -1.0
+    if any(not isinstance(item, dict) for item in selections):
+        raise ValueError("Each replacement must be an object")
     for selection in sorted(selections, key=lambda z: z.get("replaceStartTimeSeconds", -1)):
-        if not isinstance(selection, dict):
-            raise ValueError("Each replacement must be an object")
         start = round(_number(selection.get("replaceStartTimeSeconds"), "replace start"), 3)
         end = round(_number(selection.get("replaceEndTimeSeconds"), "replace end"), 3)
         ws = round(_number(selection.get("windowStartTimeSeconds"), "window start"), 3)
         we = round(_number(selection.get("windowEndTimeSeconds"), "window end"), 3)
-        if (start < 0 or start <= last_end + EPSILON
+        if (start < 0 or start < last_end + EPSILON
                 or end <= start or end > duration + EPSILON
                 or start < ws or end > we or we - ws > 30.0):
             raise ValueError("Replacement ranges overlap, exceed diagnostic or episode bounds")
