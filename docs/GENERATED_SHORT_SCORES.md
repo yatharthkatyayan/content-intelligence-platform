@@ -38,6 +38,8 @@ Score each dimension from 0-10.
 
 Weighted total is the primary **Viewer Score / 10**.
 
+**User-approved AI release standard (2026-10-08, applies in the existing dedicated QA stage):** publication-candidate PASS requires **overall viewer score >=8.5/10**, **scroll-stop/hook >=8.0/10**, **pacing/retention >=8.0/10**, and **no critical technical/editorial/caption/audio defects**. Scores remain model-led predictions rather than measured audience retention. A video rated 8.0–8.4 may be strong creatively but **does not pass our publication gate**. The model must revisit or rerender failed candidates, document the exact reviewed artifact and technical limitations honestly, and withhold any upload request until this gate passes. This is an **AI agent / documentation workflow**, not a new database or automatic Spring score enforcement. User approval for YouTube public publication is separate.
+
 Interpretation:
 - **9.0-10.0** — exceptional / highly competitive viewer experience;
 - **8.0-8.9** — strong and publishable, with limited meaningful weaknesses;
