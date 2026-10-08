@@ -190,6 +190,44 @@
         ]
       ],
       "state": "DESIGN_ONLY_NOT_IMPLEMENTED"
+    },
+    "judicialMonologueForcedAlignment": {
+      "issue": 2111,
+      "method": "CC_GUIDED_FORCED_ALIGNMENT",
+      "originalAudioStream": 1,
+      "sourceEnglishCaptionStream": 3,
+      "windowSeconds": [
+        345,
+        375
+      ],
+      "cueCount": 12,
+      "candidateWordEstimate": 91,
+      "scoredAlignedWords": 80,
+      "rejectedWordCount": 11,
+      "skippedWindowEdgeCues": 2,
+      "status": "PROVISIONAL_EVIDENCE_NOT_PASS1_APPROVED",
+      "rejectedWordExamples": [
+        "prove",
+        "I",
+        "entered",
+        "But",
+        "then",
+        "I",
+        "own",
+        "grave",
+        "I",
+        "parlor",
+        "I'm"
+      ],
+      "qualityNote": "Real FFmpeg original dub + English CTC aligner; 0.45 per-word score cutoff. Significant recovery over #2099 five-word ASR collapse, but 11 missing/low-scored words and edge cues remain; do not import as complete or use subtitle cue-level timing as word timing."
+    },
+    "higurumaEvidenceForcedAlignment": {
+      "issue": 2113,
+      "windowSeconds": [
+        402,
+        432
+      ],
+      "status": "QUEUED_PROCESSING_RESULT_NOT_CONFIRMED"
     }
   },
   "repairCandidates": [
@@ -258,7 +296,7 @@
   ],
   "checkpoint": {
     "date": "2026-10-08",
-    "phase": "PHASE6_TARGETED_ASR_LIMITATION_DISCOVERED_NEXT_CC_GUIDED_FORCED_ALIGNMENT",
-    "next": "Implement isolated local CPU WhisperX CC-guided forced alignment endpoint for scoped original dub windows using existing whisperx.align code; avoid rerunning medium.en ASR repeatedly where recognition collapses. Validate alignment score/time, source fingerprint and speaker dialogue then stage as new version, finish all gap repairs, conduct two actual word-by-word passes."
+    "phase": "PHASE7_FIRST_ORIGINAL_DUB_CC_FORCED_ALIGNMENT_SUCCEEDED_PARTIAL",
+    "next": "Confirm stage #2112 and original-dub forced-align #2113. Audit 80 scored words/11 rejected + 2 edge cues for 345-375s; shift or narrow windows for rejected phrases and preserve full original source alignment. Continue other missing 1354–1397s epilogue and confession boundary before a separately fingerprinted all-region preview/import; then two passes."
   }
 }
