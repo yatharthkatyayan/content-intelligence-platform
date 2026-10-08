@@ -24,6 +24,12 @@ Before asking the user to perform a manual operational step, read the relevant
 parts of `docs/PLATFORM_CAPABILITIES.md` and check whether the platform already
 exposes an operator/control action.
 
+## Highest-priority quality-first Short rule — 2026-10-08
+
+**Latest user direction overrides all older 1/day or 2–3/day targets: one excellent, fully verified Short is more important than any production volume.** There is no binding daily output quota. Do not lower source accuracy, story completeness, portrait framing, source-dialogue captions, audio, pace or the existing AI QA gate to increase throughput. Model QA still requires overall >=8.5/10, hook >=8/10, pacing/retention >=8/10 and zero critical defects; these are minimum release conditions.
+
+When a selected episode/source **section** has a preprocessing error, identify its exact bounds and cause and **repair/reprocess that specific section before considering VO replacement or omission**. Reuse all valid caches, keep immutable WhisperX timings and full-episode word verification authoritative, validate the recovered footage/audio/captions against original source, and never claim unverified Groq timing is acceptable. After a good-faith bounded repair fails, use original, fact-checked voiceover over contextually correct visuals or omit only the irreparable local material if the full story and payoff remain strong. If the required whole-episode WhisperX baseline is missing, this is a broader prerequisite and cannot be waived by repairing just a scene. Do not misrepresent broad/stage-level preprocess calls as source-window retries. See the latest override in `docs/NEXT_SHORT_CREATION_SOP.md` and the new source95 run ledger.
+
 ## Recurring next-Short command
 
 When the user says "create the next Short" or gives an equivalent recurring anime-Short production instruction, follow `docs/NEXT_SHORT_CREATION_SOP.md` as the canonical ordered operating procedure.
