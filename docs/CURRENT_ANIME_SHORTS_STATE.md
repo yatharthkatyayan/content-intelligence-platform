@@ -1,6 +1,11 @@
 # Current Anime Shorts State
 
 
+### Step16A last-word postcheck (supersedes provisional #2305-pending note below)
+
+**Local acoustic #2305 finished HTTP200:** final Yuji `him.` is truly proposed by an independent original English-dub `WHISPER_X medium.en` word-alignment at **1157.692–1157.773**, but scored **only .354**, lower than the .45 word confidence used by the CC-audio gate. It is **LOW-CONFIDENCE supporting acoustic evidence**, not a high-score source-word timing PASS. Original English CC independently confirms lexical word `him`; avoid invented clock, preserve truthful phrase-level presentation if needed. **Other residual `did`** in Higuruma `Why did you admit your guilt?` remains rejected by source-CC forced align #2302; one original-audio local `medium.en` narrow test [#2306](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2306) at1072.6–1075.5s was queued, result **not yet terminal at this status read**. Do not start new full-episode processing or render. Exact next **Step16B** reads #2306 and resolves remaining native clip/caption mapping into a deterministic selected-scene plan.
+
+
 ## Source95 latest checkpoint — 2026-10-09, STEP16A native-audio/shot inspection complete
 
 **Current work:** JJK S03E09, source95, workflow32; Step15 locked 15-beat script is unmodified; Step16 **PHASE A** has now examined all six chosen source-audio moment candidates and their real footage via original source CC, separate original English-dub local CPU acoustic alignment and real proxy shot metadata. **This does NOT mean all six original-audio captions are renderer-ready or the whole Step16 is complete.**
