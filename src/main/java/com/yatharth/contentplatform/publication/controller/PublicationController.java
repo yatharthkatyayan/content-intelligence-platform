@@ -1,10 +1,12 @@
 package com.yatharth.contentplatform.publication.controller;
 
 import com.yatharth.contentplatform.publication.dto.PublicationPrepareRequest;
+import com.yatharth.contentplatform.publication.dto.PublicationReviewScheduleRequest;
 import com.yatharth.contentplatform.publication.dto.PublicationResponse;
 import com.yatharth.contentplatform.publication.entity.Publication;
 import com.yatharth.contentplatform.publication.service.PublicationService;
 import com.yatharth.contentplatform.publication.service.PublicationReviewMetadataService;
+import com.yatharth.contentplatform.publication.service.PublicationReviewSchedulingService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +20,7 @@ public class PublicationController {
 
     private final PublicationService publicationService;
     private final PublicationReviewMetadataService publicationReviewMetadataService;
+    private final PublicationReviewSchedulingService publicationReviewSchedulingService;
 
     @PostMapping("/videos/{videoId}")
     public PublicationResponse createVideoPublication(
@@ -64,6 +67,26 @@ public class PublicationController {
                 publicationId,
                 request
         );
+    }
+
+    @PostMapping("/{publicationId}/schedule-review")
+    public PublicationResponse scheduleApprovedReview(
+            @PathVariable Long publicationId,
+            @Valid @RequestBody PublicationReviewScheduleRequest request
+    ) {
+        return publicationReviewSchedulingService.schedule(
+                publicationId,
+                request.mediaJobId(),
+                request.youtubeVideoId(),
+                request.publishAt()
+        );
+    }
+
+    @GetMapping("/{publicationId}/youtube-schedule")
+    public java.util.Map<String, Object> youtubeSchedule(
+            @PathVariable Long publicationId
+    ) {
+        return publicationReviewSchedulingService.liveStatus(publicationId);
     }
 
     @PostMapping("/{publicationId}/approve")
