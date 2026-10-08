@@ -1,0 +1,492 @@
+{
+  "sourceFingerprint": "ac921b35bf2b24e897274678458b9a1a3b487857c668b0ebbe43f40043accc54",
+  "contextFingerprint": "73e42199f61229ba7e6c6a3a12ef5d91b9e1b14856ffc0d64815234a5b75e061",
+  "candidateKey": "naoya-ego-maki-reversal",
+  "targetShortSeconds": 64,
+  "storyStartSeconds": 719.66,
+  "storyEndSeconds": 1454.946,
+  "editorialSummary": "A distinct roast-first anime Moment Hook: Naoya's arrogant comparison opens, Mai's final request supplies high-stakes earned context, source proof shows the clan's threat and Naoya's arrogance, Maki decodes his trick, and the original 'repeat that' line supplies the climax. Portrait-safe G9-grade visual composition is mandatory in final renderer request, with 1080x1920 SDR.",
+  "revisionReason": "First experimental alternate to the serious three-verdict master, focused on Shorts-feed first-3s hook, 5–20s emotion/reversal, escalating meaningful action frames, original creator sarcasm and complete source dialogue. This is a working QA render hypothesis, not a predicted real retention measurement. QA pass 1 failed due confirmed fully black transition around output 56.265s (render #35) and visually sparse wide beach hold around 15.62s. V2 substitutes Ogi attacking Maki under short clan-context narration and trims pre-payoff window before black, preserving all 5 source-audio verified words/anchors.",
+  "scenes": [
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1266.016,
+      "sourceEndTimeSeconds": 1270.016,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 4,
+      "narrationText": "Naoya really looked at Maki and thought: easy win.",
+      "captionStyle": "QUESTION",
+      "framing": "COVER_CROP",
+      "storyPurpose": "Immediately establish the villain's underestimation with dominant face/eye shot",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "order": 0
+    },
+    {
+      "order": 1,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1279.703,
+      "sourceEndTimeSeconds": 1280.885,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Naoya's actual 'no Toji' insult; source audio remains clear",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1514,
+          "originalText": "Ain't",
+          "verifiedText": "Ain't",
+          "startTimeSeconds": 1279.703,
+          "endTimeSeconds": 1279.844,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1515,
+          "originalText": "no",
+          "verifiedText": "no",
+          "startTimeSeconds": 1279.964,
+          "endTimeSeconds": 1280.224,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1516,
+          "originalText": "Toji!",
+          "verifiedText": "Toji!",
+          "startTimeSeconds": 1280.304,
+          "endTimeSeconds": 1280.885,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 719.66,
+      "sourceEndTimeSeconds": 722.642,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "COVER_CROP",
+      "storyPurpose": "Flashback: Mai's verified final wish, reason behind Maki's anger",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1114,
+          "originalText": "Please...",
+          "verifiedText": "Please...",
+          "startTimeSeconds": 719.66,
+          "endTimeSeconds": 720.12,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1115,
+          "originalText": "destroy",
+          "verifiedText": "destroy",
+          "startTimeSeconds": 721.662,
+          "endTimeSeconds": 722.142,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1116,
+          "originalText": "everything.",
+          "verifiedText": "everything.",
+          "startTimeSeconds": 722.202,
+          "endTimeSeconds": 722.642,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 785.394,
+      "sourceEndTimeSeconds": 789.394,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 4,
+      "narrationText": "The clan wanted Maki dead. Mai paid the price. Naoya? Still talking.",
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Actual Ogi attack / near-killing supports clan-threat receipt with dynamic fast-moving footage instead of low-information distant seashore",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "order": 3
+    },
+    {
+      "order": 4,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 853.409,
+      "sourceEndTimeSeconds": 856.203,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "COVER_CROP",
+      "storyPurpose": "Naoya's actual intent to finish Maki himself",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1229,
+          "originalText": "Oh,",
+          "verifiedText": "Oh,",
+          "startTimeSeconds": 853.409,
+          "endTimeSeconds": 853.549,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1230,
+          "originalText": "don't",
+          "verifiedText": "don't",
+          "startTimeSeconds": 853.749,
+          "endTimeSeconds": 853.949,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1231,
+          "originalText": "kill",
+          "verifiedText": "kill",
+          "startTimeSeconds": 853.969,
+          "endTimeSeconds": 854.15,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1232,
+          "originalText": "her",
+          "verifiedText": "her",
+          "startTimeSeconds": 854.17,
+          "endTimeSeconds": 854.29,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1233,
+          "originalText": "yet.",
+          "verifiedText": "yet.",
+          "startTimeSeconds": 854.33,
+          "endTimeSeconds": 854.55,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1234,
+          "originalText": "I'll",
+          "verifiedText": "I'll",
+          "startTimeSeconds": 855.022,
+          "endTimeSeconds": 855.182,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1235,
+          "originalText": "finish",
+          "verifiedText": "finish",
+          "startTimeSeconds": 855.222,
+          "endTimeSeconds": 855.483,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1236,
+          "originalText": "her",
+          "verifiedText": "her",
+          "startTimeSeconds": 855.523,
+          "endTimeSeconds": 855.623,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1237,
+          "originalText": "myself.",
+          "verifiedText": "myself.",
+          "startTimeSeconds": 855.663,
+          "endTimeSeconds": 856.203,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 894.353,
+      "sourceEndTimeSeconds": 900.353,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 6,
+      "narrationText": "The whole clan goes after her, and he strolls in like the final boss. Brilliant leadership, man.",
+      "captionStyle": "EMPHASIS",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Armed Kukuru surrounding Maki, character roast with source visual receipts",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "order": 5
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1059.6,
+      "sourceEndTimeSeconds": 1066.6,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 7,
+      "narrationText": "She fights her way through the clan. Naoya sees that and decides to trust his ego even harder.",
+      "captionStyle": "EMPHASIS",
+      "framing": "COVER_CROP",
+      "storyPurpose": "Escalate visibly with genuine action/impact footage",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "order": 6
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1284,
+      "sourceEndTimeSeconds": 1291,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 7,
+      "narrationText": "He has the speed, the fancy technique, and the confidence. But Maki is already counting every move.",
+      "captionStyle": "EMPHASIS",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Set up meaningful mechanical reversal without preplaying the win",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "order": 7
+    },
+    {
+      "order": 8,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1404.65,
+      "sourceEndTimeSeconds": 1406.877,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Maki identifies Projection Sorcery's actual 24 motions/second",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1715,
+          "originalText": "You",
+          "verifiedText": "You",
+          "startTimeSeconds": 1404.65,
+          "endTimeSeconds": 1404.75,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1716,
+          "originalText": "were",
+          "verifiedText": "were",
+          "startTimeSeconds": 1404.79,
+          "endTimeSeconds": 1404.911,
+          "confidence": 0.99,
+          "display": false,
+          "reason": "Pass 2 independently reconfirms the English-dub line 'You are creating 24 motions per second.' from the fresh Dailymotion transcript. WhisperX contains overlapping alternatives 'were are'; remove only the duplicate alternative and preserve immutable timing/index identity. Subtitle translations use past tense but are not stronger dub-wording evidence."
+        },
+        {
+          "wordIndex": 1717,
+          "originalText": "are",
+          "verifiedText": "are",
+          "startTimeSeconds": 1404.835,
+          "endTimeSeconds": 1404.935,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1718,
+          "originalText": "creating",
+          "verifiedText": "creating",
+          "startTimeSeconds": 1404.971,
+          "endTimeSeconds": 1405.351,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1719,
+          "originalText": "24",
+          "verifiedText": "24",
+          "startTimeSeconds": 1405.516,
+          "endTimeSeconds": 1405.676,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1720,
+          "originalText": "motions",
+          "verifiedText": "motions",
+          "startTimeSeconds": 1405.912,
+          "endTimeSeconds": 1406.253,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1721,
+          "originalText": "per",
+          "verifiedText": "per",
+          "startTimeSeconds": 1406.313,
+          "endTimeSeconds": 1406.453,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1722,
+          "originalText": "second.",
+          "verifiedText": "second.",
+          "startTimeSeconds": 1406.517,
+          "endTimeSeconds": 1406.877,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1407,
+      "sourceEndTimeSeconds": 1413,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 6,
+      "narrationText": "She figured out his twenty-four-frame trick in the middle of the fight. That confidence is getting expensive.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Payoff setup over direct fight coverage, no static explanation frame",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "order": 9
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1425,
+      "sourceEndTimeSeconds": 1429,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 4,
+      "narrationText": "He judged her against Toji. He missed what Maki could do.",
+      "captionStyle": "EMPHASIS",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "End pre-payoff narration on animated Naoya impact before source black transition at ~1430; resume Maki's direct dialogue on next scene",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "order": 10
+    },
+    {
+      "order": 11,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1441.058,
+      "sourceEndTimeSeconds": 1444.059,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_RIGHT",
+      "storyPurpose": "Uninterrupted Maki 'Sorry. Can you repeat that?' source audio and portrait",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1734,
+          "originalText": "Sorry.",
+          "verifiedText": "Sorry.",
+          "startTimeSeconds": 1441.058,
+          "endTimeSeconds": 1441.458,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1735,
+          "originalText": "Can",
+          "verifiedText": "Can",
+          "startTimeSeconds": 1442.919,
+          "endTimeSeconds": 1443.079,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1736,
+          "originalText": "you",
+          "verifiedText": "you",
+          "startTimeSeconds": 1443.119,
+          "endTimeSeconds": 1443.239,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1737,
+          "originalText": "repeat",
+          "verifiedText": "repeat",
+          "startTimeSeconds": 1443.299,
+          "endTimeSeconds": 1443.699,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        },
+        {
+          "wordIndex": 1738,
+          "originalText": "that?",
+          "verifiedText": "that?",
+          "startTimeSeconds": 1443.779,
+          "endTimeSeconds": 1444.059,
+          "confidence": 0.99,
+          "display": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1445.946,
+      "sourceEndTimeSeconds": 1451.946,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 6,
+      "narrationText": "Naoya wanted a Toji comparison. Maki made him regret asking.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Short self-contained final character roast with consequence on screen",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "order": 12
+    }
+  ]
+}
