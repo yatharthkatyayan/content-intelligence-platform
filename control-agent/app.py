@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import shlex
 import shutil
@@ -4020,6 +4021,42 @@ def command_to_call(
 
     if action == "episode.preprocess":
         return HttpCall("POST", f"{source_base}/preprocess")
+    if action == "episode.transcript-window-cache":
+        # An existing Spring endpoint performs an idempotent, localized
+        # transcription-window cache/repair. The caller is responsible for
+        # verifying the returned engine is WHISPER_X before using it as
+        # caption timing authority; the configured worker may use Groq.
+        try:
+            start_time = float(args.get("startTimeSeconds"))
+            end_time = float(args.get("endTimeSeconds"))
+        except (TypeError, ValueError) as exception:
+            raise ValueError(
+                "episode.transcript-window-cache requires numeric "
+                "startTimeSeconds and endTimeSeconds"
+            ) from exception
+        if (
+            not math.isfinite(start_time)
+            or not math.isfinite(end_time)
+            or start_time < 0
+            or end_time <= start_time
+            or end_time - start_time > 180.0
+        ):
+            raise ValueError(
+                "transcript-window-cache requires a finite positive "
+                "window of at most 180 seconds"
+            )
+        return HttpCall(
+            "POST",
+            (
+                f"{source_base}/dub-transcript/cache?"
+                + urlencode(
+                    {
+                        "startTimeSeconds": start_time,
+                        "endTimeSeconds": end_time,
+                    }
+                )
+            ),
+        )
     if action == "episode.transcript-preprocess":
         payload = {}
         if args.get("chunkSeconds") is not None:
