@@ -39,6 +39,50 @@
       "alignedWords": 12,
       "spokenText": "Yeah, I killed all of them. I'm not going to deny it.",
       "result": "Confession recovered with source-original word times; the succeeding verdict/sentencing ~889–896s is still absent."
+    },
+    "sentencingProbe": {
+      "controlIssue": 2086,
+      "windowSeconds": [
+        887,
+        899
+      ],
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "words": 4,
+      "rawText": "Beauty! Confestation! Death penalty!",
+      "ccText": "Guilty! Confiscation! Death penalty!",
+      "alignmentTimesSeconds": [
+        [
+          889.358,
+          890.179
+        ],
+        [
+          890.94,
+          892.182
+        ],
+        [
+          892.883,
+          893.304
+        ],
+        [
+          893.504,
+          894.365
+        ]
+      ],
+      "state": "RECOVERED_TIMINGS_LEXICAL_CORRECTION_REQUIRED_NOT_MERGED"
+    },
+    "article39Probe": {
+      "controlIssue": 2087,
+      "windowSeconds": [
+        1114,
+        1130
+      ],
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "words": 25,
+      "rawText": "Penal code, Article 39, Clause 1. Being deprived of either sound judgment or control of one's actions qualifies as non compost mentis.",
+      "ccText": "Penal Code, Article 39, Clause One. Being deprived of either sound judgment or control of one's actions qualifies as non compos mentis.",
+      "state": "RECOVERED_TIMINGS_LEXICAL_CORRECTION_REQUIRED_NOT_MERGED"
     }
   },
   "repairCandidates": [
@@ -61,13 +105,17 @@
       "reason": "Yuji confession plus Guilty, Confiscation and Death Penalty absent from imported words",
       "probeControlIssue": 2081,
       "latestProbeIssue": 2081,
-      "probeResult": "12-word confession recovered; judgment / confiscation / death penalty still missing; retry narrower 887–899s in local CPU, then versioned merge."
+      "probeResult": "12-word confession recovered; judgment / confiscation / death penalty still missing; retry narrower 887–899s in local CPU, then versioned merge.",
+      "sentencingDiagnostic": 2086,
+      "diagnosticResult": "4 aligned words recovered but Beauty/Confestation lexically wrong; no merge yet."
     },
     {
       "startSeconds": 1110,
       "endSeconds": 1131,
       "priority": "CRITICAL",
-      "reason": "Article 39 diminished responsibility legal explanation and non compos mentis absent"
+      "reason": "Article 39 diminished responsibility legal explanation and non compos mentis absent",
+      "diagnosticIssue": 2087,
+      "diagnosticResult": "25 aligned words recovered for Article39; term non compost mentis needs lexical correction."
     },
     {
       "startSeconds": 1352,
@@ -103,7 +151,7 @@
   ],
   "checkpoint": {
     "date": "2026-10-08",
-    "phase": "PHASE5_SCOPED_REPAIR_CONFESSION_RECOVERED_VERDICT_MISSING",
-    "next": "Tighten 887–899s local ASR for sentencing; then scoped recovery of 340–379, 400–431, 1110–1131, 1352–1398 with versioned WHISPER_X baseline import and full transcript Pass1/Pass2. Do not attest any indices before baseline stabilized."
+    "phase": "PHASE6_TWO_CRITICAL_WINDOWS_TIMED_SCOPED_REPAIR_CODE_COMMITTED",
+    "next": "Deploy/test new scoped audit staging, stage genuine source diagnostic issues #2081, #2086, #2087 to isolated repair snapshots; scope other missing regions before versioned full-episode import; never approve Pass1 from missing words."
   }
 }
