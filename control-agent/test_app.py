@@ -1481,6 +1481,29 @@ class ContentControlAgentTest(unittest.TestCase):
                 },
             )
 
+    def test_review_schedule_uses_exact_publication_video_and_utc_time(self):
+        call = app.command_to_call(
+            "publication.schedule-review",
+            {
+                "publicationId": 20,
+                "mediaJobId": 36,
+                "youtubeVideoId": "B2XHz2aLbdE",
+                "publishAt": "2026-10-08T18:15:00Z",
+            },
+        )
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith("/api/v1/publications/20/schedule-review"))
+        self.assertEqual("B2XHz2aLbdE", call.body["youtubeVideoId"])
+        self.assertEqual("2026-10-08T18:15:00Z", call.body["publishAt"])
+
+    def test_read_youtube_scheduling_state(self):
+        call = app.command_to_call(
+            "publication.youtube-schedule",
+            {"publicationId": 20},
+        )
+        self.assertEqual("GET", call.method)
+        self.assertTrue(call.url.endswith("/api/v1/publications/20/youtube-schedule"))
+
     def test_publication_approve_maps_to_spring(self):
         call = app.command_to_call(
             "publication.approve",
