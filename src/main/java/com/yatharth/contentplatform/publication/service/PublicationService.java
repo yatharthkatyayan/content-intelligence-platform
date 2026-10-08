@@ -36,6 +36,9 @@ public class PublicationService {
     @Value("${content.publication.youtube-write-enabled:false}")
     private boolean youtubeWriteEnabled;
 
+    @Value("${content.publication.review-only-media-job-id:0}")
+    private long reviewOnlyMediaJobId;
+
     @Transactional
     public Publication createForVideo(Long videoId) {
         requireWriteEnabled();
@@ -70,7 +73,11 @@ public class PublicationService {
 
     @Transactional
     public Publication createForMediaJob(Long mediaJobId) {
-        requireWriteEnabled();
+        if (!youtubeWriteEnabled
+                && !ReviewOnlyUploadPolicy.permits(
+                        reviewOnlyMediaJobId, mediaJobId)) {
+            requireWriteEnabled();
+        }
         Publication existing =
                 publicationRepository.findByMediaJobId(mediaJobId)
                         .orElse(null);
@@ -287,11 +294,48 @@ public class PublicationService {
             return new PublicationUploadWork(
                     publication.getId(),
                     publication.resolveFilePath(),
-                    buildPlaceholderTitle(publication)
+                    buildPlaceholderTitle(publication),
+                    publication.getMediaJob() == null
+                            ? null
+                            : publication.getMediaJob().getId()
             );
         }
 
         return null;
+    }
+
+    /**
+     * Claims only the single media job explicitly authorized for a one-off
+     * unlisted review upload. The global publishing switch stays OFF.
+     */
+    @Transactional
+    public PublicationUploadWork claimReviewOnlyUpload(Long mediaJobId) {
+        if (!ReviewOnlyUploadPolicy.permits(
+                reviewOnlyMediaJobId, mediaJobId)) {
+            return null;
+        }
+
+        Publication publication = publicationRepository
+                .findByMediaJobId(mediaJobId)
+                .orElse(null);
+
+        if (publication == null
+                || publication.getStatus() != PublicationStatus.PENDING_UPLOAD
+                || !isDue(publication.getNextAttemptAt(), Instant.now())) {
+            return null;
+        }
+
+        publication.setStatus(PublicationStatus.UPLOADING);
+        publication.setLastAttemptAt(Instant.now());
+        publication.setErrorMessage(null);
+        publicationRepository.save(publication);
+
+        return new PublicationUploadWork(
+                publication.getId(),
+                publication.resolveFilePath(),
+                buildPlaceholderTitle(publication),
+                mediaJobId
+        );
     }
 
     @Transactional
