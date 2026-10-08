@@ -1330,6 +1330,13 @@ class ContentControlAgentTest(unittest.TestCase):
                 {"publication": "true"},
             )
 
+    def test_youtube_auth_scope_probe_returns_safe_spring_endpoint(self):
+        call = app.command_to_call("youtube.auth-scopes", {})
+        self.assertEqual("GET", call.method)
+        self.assertTrue(
+            call.url.endswith("/api/v1/youtube/oauth/granted-scopes")
+        )
+
     def test_youtube_auth_revoke_maps_to_spring(self):
         call = app.command_to_call(
             "youtube.auth-revoke",
