@@ -242,3 +242,15 @@ Primary YouTube measurements: **stayed to watch** (swipe-to-view), engaged views
 Owned-channel baseline in this file: three published Shorts, all with early retention decline; the Hallway Short has the highest processed average percentage viewed (37.68%) and leads known shares/subscriber conversion. This **motivates** fast clarity plus story payoff; it does not prove the hybrid is a winner. Confidence is **medium for conceptual choice / low for performance magnitude**.
 
 **Creative checkpoint:** present the ranking, select the exact Naoya roast/emotional-payback balance with the user, and only then authorize an editorial/source audit and eventual render. No pipeline restart, full-Short render, requeue, publish, deployment or code change performed for this analysis.
+
+## 2026-10-08 user update — select creative tone by REAL retention, allow multiple distinct uploads
+
+The user explicitly removed the restriction to one Maki concept/tone: the platform may develop **several meaningfully different Shorts**, then evaluate their actual YouTube retention after publication, rather than asking the user to lock a single roast vs serious tone up front. The ranking earlier in this file is a **hypothesis and production order**, not an exclusive winning concept or a human creative approval blocker.
+
+Suggested experiment portfolio, after publishing setup/quality gates: A=Naoya roast first, AB=roast with mini emotional backstory, B=past-versus-present vindication, and optional C=Zenin/Toji warning if enough unique creative substance. Retain the serious 86.959s three-verdict master as an **internal control** until it independently passes the same quality/retention-prediction gate; do not assert it has been audience-tested.
+
+Make each public upload a distinct original editorial product with a clearly different thesis and visual/story progression. Avoid mere minimal-revision near-duplicates and rapid flooding. Compare stayed-to-watch, early/middle retention curves, engaged AVD, percentage viewed and subs/shares, especially among US viewers where geography-specific data is available. Use per-video sample sizes and a consistent post-upload maturation window; compare similar-duration editions and note time-of-day and audience mix confounders.
+
+**User's latest priority order:** First set up **quality-gated YouTube publication**, requiring high-quality test plus a prepublication *predicted* audience-retention/editorial score. Real YouTube audience retention is measured only *after* an upload has public viewers; it cannot pass a pre-upload gate. See `docs/YOUTUBE_PUBLICATION_READINESS.md`. The Google OAuth publishing-scopes opt-in is now committed but defaults OFF; publication write gate remains OFF; no Short upload, publishing, render, schedule or requeue is authorized by this setup phase.
+
+**Supersedes** old “one Maki angle must be chosen by the user before proceeding” creative-lock language for routine future variant discovery; per-artifact release approval still remains mandatory.
