@@ -83,6 +83,58 @@
       "rawText": "Penal code, Article 39, Clause 1. Being deprived of either sound judgment or control of one's actions qualifies as non compost mentis.",
       "ccText": "Penal Code, Article 39, Clause One. Being deprived of either sound judgment or control of one's actions qualifies as non compos mentis.",
       "state": "RECOVERED_TIMINGS_LEXICAL_CORRECTION_REQUIRED_NOT_MERGED"
+    },
+    "scopedRepair": {
+      "deployedSha": "2f4f8d10c4ce41518af10456451fbce2a7fa41b3",
+      "tests": "Control agent tests and 116 Spring tests passed in updater #2092",
+      "staged": [
+        {
+          "issue": 2093,
+          "evidenceIssue": 2086,
+          "time": [
+            887,
+            899
+          ],
+          "words": 4
+        },
+        {
+          "issue": 2094,
+          "evidenceIssue": 2081,
+          "time": [
+            878,
+            900
+          ],
+          "words": 12
+        },
+        {
+          "issue": 2095,
+          "evidenceIssue": 2087,
+          "time": [
+            1114,
+            1130
+          ],
+          "words": 25
+        }
+      ],
+      "firstPreview": {
+        "issue": 2096,
+        "status": "REJECTED_OUT_OF_WINDOW",
+        "confessionEarlyMisalignedWordsSeconds": [
+          877.038,
+          878.539
+        ]
+      },
+      "secondPreview": {
+        "issue": 2097,
+        "status": "PREVIEW_ONLY_NOT_IMPORTED",
+        "removedOldWords": 1,
+        "addedAlignedWords": 26,
+        "proposedWordCount": 1950,
+        "previewFingerprint": "29460c3c45b85ce1a7fbc75e1e4ac04149f04220d608636e9ea678e2203680ec",
+        "partialOnly": true
+      },
+      "ongoingConfessionBoundaryProbe": 2098,
+      "queuedCourtroomReasoningProbe": 2099
     }
   },
   "repairCandidates": [
@@ -151,7 +203,7 @@
   ],
   "checkpoint": {
     "date": "2026-10-08",
-    "phase": "PHASE6_TWO_CRITICAL_WINDOWS_TIMED_SCOPED_REPAIR_CODE_COMMITTED",
-    "next": "Deploy/test new scoped audit staging, stage genuine source diagnostic issues #2081, #2086, #2087 to isolated repair snapshots; scope other missing regions before versioned full-episode import; never approve Pass1 from missing words."
+    "phase": "PHASE6_SCOPED_REPAIR_CODE_DEPLOYED_PROVENANCE_STAGE_AND_SAFE_PREVIEW",
+    "next": "Check terminal #2098 875–887s confession boundary, then #2099 344–372s Yuji reasoning. Stage and preview the focused windows only after complete local results; continue targeted missing-dialogue recovery 403–430, 1354–1397 before importing a versioned full-episode baseline. No word-index approvals or Pass 1 until raw baseline stable."
   }
 }
