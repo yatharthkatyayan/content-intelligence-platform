@@ -1,5 +1,11 @@
 # Current Anime Shorts State
 
+## Source95 latest production checkpoint — 2026-10-09, SOP STEP 13 COMPLETE
+
+**Jujutsu Kaisen S03E09 / source95 / workflow32:** source-audio/visual evidence for the **Yuji pleads guilty although Sukuna acted** Short was personally inspected using 61 new actual analysis-proxy frames and original English-dub source-attached CC. Dense controls [#2283](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2283) (838–946s, 21 samples) and [#2284](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2284) (1051–1194s, 40 samples) completed HTTP200. Step13 visual/factual source feasibility PASS; confirmed confession → guilty/death verdict → evidence names Sukuna → Article39 legal innocence → Yuji's continued moral responsibility. **Keep a verbal hundred-point offer distinct from confirmed transfer**, retain source-original-caption UNSAFE timing markers for ~881–895s and ~1116–1128s, and avoid full-width fight/flashback action cropping. Real frame sampling is not direct continuous listening, and selected original dialogue/shot window safety is still a later QA gate. Details: [Step13 evidence record](short-production-runs/2026-10-09-source95-step13-source-evidence.md) and [active run](short-production-runs/2026-10-08-next-quality-first-002.md).
+
+**Next unfinished SOP step is 14 (fact-check thesis and claims), then mandatory 14A (YouTube-first retention and tone).** No source95 script lock, media render or YouTube upload yet. Transcript verification, Episode Intelligence and local preprocessing remain READY and must not be redone. No paid compute.
+
 Updated: 2026-10-09
 
 This document is the current source of truth for anime Short creative direction.
