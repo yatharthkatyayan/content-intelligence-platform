@@ -1393,7 +1393,7 @@ The portfolio is **not exhausted**: a pure Naoya roast, actual earlier-episode M
 
 ### A — Yuji asked for a retrial... then confessed to mass murder
 
-- Status: **SELECTED / READY_TO_SCRIPT** (Step14A complete, Step15 next).
+- Status: **SELECTED — SCRIPT_LOCKED** (Step15 completed 2026-10-09; Step16 exact source/audio scene engineering next).
 - Scope: **single-episode**, JJK S03E09 source95.
 - Hook/thesis: "Yuji asked for a retrial… then pleaded guilty to MASS MURDER." Brief dry courtroom absurdity becomes a dramatic look at a boy who cannot stop blaming himself for what Sukuna did while controlling him.
 - Retention hypothesis: immediate confession + seconds-later guilty/death-penalty Judgeman image provides a visible contradiction; delayed legal evidence + Yuji's continued pain creates a meaningful middle/end. This is an **editorial test**, not a measured retention forecast.
@@ -1401,7 +1401,7 @@ The portfolio is **not exhausted**: a pure Naoya roast, actual earlier-episode M
 - Tone: plain English, one self-defeating ironic observation up front, then empathetic/serious payoff. Avoid source paraphrase presented as original quotation; original speech timing unsafe in identified spans until selected-cut review.
 - Legal factual guard: Higuruma's innocence declaration is NOT a shown Judgeman acquittal; Sukuna's involuntary control does NOT make the confession a freely chosen admission that Yuji himself killed. Higuruma's 100-point promise is not a shown 100-point transfer.
 - Dependencies: **none for Step15 script**. Step16 must solve selected native audio caption timing/visual framing and G9 before render; local-only hardware.
-- Next: Step15 fully authored fact-checked original narrator + source-dialogue story and meaningful final line, then Step16 exact source windows and caption-safe QA.
+- Next: Step16 precise selected original source windows and native-dialogue/caption alignment QA, then subject-aware framing and FinalPlan. Completed [source95 15-beat Step15 script](short-production-runs/2026-10-09-source95-step15-script-lock.md) ([machine-readable JSON](short-production-runs/2026-10-09-source95-step15-locked-script.json)): 139 creator narration words + 51 exact selected English-dub source dialogue words, ~77.1s editorial estimate. No rendering, upload, paid GPU or changed verified transcript.
 
 ### B — The lawyer whose defendant believed the accusation
 
