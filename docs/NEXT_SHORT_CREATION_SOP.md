@@ -888,3 +888,11 @@ This is a process-stage contract, **not** a claim that a Java enum/service,
 database record or auto-default has been implemented. Implement operational
 persistence/orchestration in a later authorized coding phase if necessary,
 without skipping this manual Maki creative checkpoint.
+
+## Mandatory G9 color grading gate — 2026-10-08 (user-reconfirmed)
+
+For every **anime/local-media** Short, the approved **default and first-choice grading is G9 `PREMIUM_SDR_MAX_RICH`**. The user chose this from the 2026-10-08 source94 G4–G9 matched comparison and reconfirmed it must be **embedded in the active pipeline**, not forgotten as an experiment note. The shared media-worker now defaults omitted `pictureGrade` on `sourceUrl=local-media:...` requests to G9; image-only/non-anime defaults remain unchanged, and explicit lighter grade overrides are allowed **only with QA evidence** of unsafe blacks, blown highlights, or distorted authored colors.
+
+**Request discipline:** keep `"pictureGrade": "PREMIUM_SDR_MAX_RICH"` explicit in every generated anime render JSON anyway, for reproducibility across services and workers. Grade the **source picture before composition and ASS caption burn**, leaving orange/white caption styling pristine. This is the accepted SDR BT.709 grade, not HDR, and does not imply any mandated 4K upscale. Standard 1080×1920 remains the normal validated output. The final QA stage must explicitly verify G9 on the actual request/artifact and flag mismatches for re-render rather than silently downgrading visual finish.
+
+G9 baseline: `docs/short-production-runs/2026-10-08-source94-phase5e-g9-max-rich-render.json`.
