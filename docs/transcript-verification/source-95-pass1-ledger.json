@@ -133,8 +133,26 @@
         "previewFingerprint": "29460c3c45b85ce1a7fbc75e1e4ac04149f04220d608636e9ea678e2203680ec",
         "partialOnly": true
       },
-      "ongoingConfessionBoundaryProbe": 2098,
-      "queuedCourtroomReasoningProbe": 2099
+      "queuedCourtroomReasoningProbe": 2099,
+      "confessionBoundaryProbeCompleted": 2098,
+      "courtroomReasoningProbeProcessing": 2099
+    },
+    "confessionBoundaryProbe": {
+      "issue": 2098,
+      "state": "COMPLETED",
+      "windowSeconds": [
+        875,
+        887
+      ],
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "words": 5,
+      "rawText": "of Halloween October 31st, 2018.",
+      "alignedTimeSeconds": [
+        875.102,
+        876.906
+      ],
+      "verdict": "Fresh early-boundary local WHISPER_X recognized accusation/date only and missed subsequent confession; cannot treat absence as proof of silence. Existing 877–878.5s baseline confession is misaligned against English CC and other focused 883–885.9s alignment. Unsafe to merge without additional source-boundary investigation."
     }
   },
   "repairCandidates": [
@@ -203,7 +221,7 @@
   ],
   "checkpoint": {
     "date": "2026-10-08",
-    "phase": "PHASE6_SCOPED_REPAIR_CODE_DEPLOYED_PROVENANCE_STAGE_AND_SAFE_PREVIEW",
-    "next": "Check terminal #2098 875–887s confession boundary, then #2099 344–372s Yuji reasoning. Stage and preview the focused windows only after complete local results; continue targeted missing-dialogue recovery 403–430, 1354–1397 before importing a versioned full-episode baseline. No word-index approvals or Pass 1 until raw baseline stable."
+    "phase": "PHASE6_SCOPED_IMPORT_VALIDATED_CONFESSION_BOUNDARY_PENDING",
+    "next": "Inspect #2099 344–372s terminal local CPU result, stage successful diagnostic, and run a new narrowly bounded trial around 880–887s if needed to recover Yuji's Yeah/remaining confession with accurate timing. No full-episode import until remaining critical dialogue coverage repaired."
   }
 }
