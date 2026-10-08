@@ -50,3 +50,11 @@ C. **“Who actually caused Shibuya? Sukuna vs. Megumi vs. Yuji.”** Cross-seas
 4. Never queue or upload a Short with unverified original dialogue merely to make 2–3/day. Daily throughput is now explicitly **secondary** to source accuracy/story/picture/audio quality.
 
 All previous source94 Shorts and user-authorized scheduling remain independent and unaffected.
+
+## 2026-10-08 20:26 IST — local-only mandate and live recovery checkpoint
+
+**User explicitly disallowed paid GPUs.** Proceed exclusively through the existing local media worker and local CPU-bound WhisperX for source95; no GridShare/paid GPU launch, queue or recommendation. User prioritizes quality over daily volume. In particular, no new render or uploaded video is warranted while source95's complete timing-authoritative `WHISPER_X` transcript is missing.
+
+Live control issue **#2023** reconfirmed workflow 32 / source95 `FAILED/CAPTION_VALIDATION`, 8 attempts, with `requiredEngine=WHISPER_X`; valid source95 analysis-proxy and video preprocessing remain intact. The existing `episode.transcript-window-cache` action is for *localized* failures **after** the full-episode baseline is present and does not cure this missing-baseline gate. An attempted `local-media.dub-transcript-cache-key` diagnostic through #2024 was not exposed by the existing operator bridge, so it failed **before** reaching the media worker. New local-only diagnostics should explicitly inspect current provider and prove a bounded local CPU WhisperX path before attempting any full-episode recovery. Preserve no duplicate paid tasks and no unchecked re-preprocess.
+
+Next meaningful execution stages: expose/check safe local worker provider diagnostic; verify local-only WhisperX on a bounded Yuji courtroom window; if viable, implement/use idempotent local full-episode transcript reconstruction without invalidating good cached frames/proxy, then two-pass lexical verification and AI creative editorial. Do not claim CPU memory or completion until measured. This is a safe **phase boundary** if workload becomes expensive.
