@@ -221,7 +221,28 @@
           "mustExperience": true
         }
       ],
-      "compressibleSections": [],
+      "compressibleSections": [
+        {
+          "afterAnchorKey": "mai-request",
+          "beforeAnchorKey": "naoya-intent",
+          "storyPurpose": "Compact Maki/Mai stakes and Naoya's contempt without long recap"
+        },
+        {
+          "afterAnchorKey": "naoya-intent",
+          "beforeAnchorKey": "naoya-toji",
+          "storyPurpose": "Show Naoya's arrogance and clan brutality over escalating action"
+        },
+        {
+          "afterAnchorKey": "naoya-toji",
+          "beforeAnchorKey": "projection-read",
+          "storyPurpose": "Naoya's speed versus Maki's observation, no prematurely shown knockout"
+        },
+        {
+          "afterAnchorKey": "projection-read",
+          "beforeAnchorKey": "naoya-payoff",
+          "storyPurpose": "Reveal she read the 24-motion trick before delivering original-line comeback"
+        }
+      ],
       "protectedAnchorKeys": [
         "mai-request",
         "naoya-intent",
