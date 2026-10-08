@@ -1,0 +1,93 @@
+{
+  "version": "source-95-pass1-ledger-v1",
+  "sourceContentId": 95,
+  "sourceTitle": "Jujutsu Kaisen Season 3 Episode 9",
+  "pass": 1,
+  "status": "PENDING_SCOPED_WHISPERX_AUDIO_REPAIR",
+  "reviewedThroughWordIndex": -1,
+  "reviewedWordCount": 0,
+  "reviewedWordIndexes": [],
+  "authoritativeTranscript": {
+    "engine": "WHISPER_X",
+    "model": "medium.en",
+    "wordCount": 1925,
+    "sourceFingerprint": "32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438",
+    "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+    "rawTranscriptFingerprint": "033298871410c555c6ac2449a020e35c5b5893b326f3352bedcb79b50c28aadc"
+  },
+  "analysisProxyArtifactId": "anime-analysis-32a4517f76de5ec4-7c80c32d4d.mp4",
+  "evidence": {
+    "whisperXContextControlIssue": 2070,
+    "englishDubCCControlIssue": 2080,
+    "englishDubCCStreamIndex": 3,
+    "englishCues": 427,
+    "missingTextComparison": "Preliminary 73 possible low-overlap cues include non-dialogue and false positives; review with focused original dub audio. CC supports lexical decisions, never dictates WhisperX time anchors.",
+    "voiceAudioDirectlyModelConsumable": false,
+    "asrLowConfidenceBelowPoint3": 52,
+    "asrZeroConfidence": 6,
+    "wholeEpisodeImported": true
+  },
+  "repairCandidates": [
+    {
+      "startSeconds": 340,
+      "endSeconds": 379,
+      "priority": "HIGH",
+      "reason": "Yuji first-trial evidence reasoning omitted across multiple English CC cues"
+    },
+    {
+      "startSeconds": 400,
+      "endSeconds": 431,
+      "priority": "HIGH",
+      "reason": "Higuruma evidence presentation omitted by initial full ASR"
+    },
+    {
+      "startSeconds": 878,
+      "endSeconds": 900,
+      "priority": "CRITICAL",
+      "reason": "Yuji confession plus Guilty, Confiscation and Death Penalty absent from imported words",
+      "probeControlIssue": 2081
+    },
+    {
+      "startSeconds": 1110,
+      "endSeconds": 1131,
+      "priority": "CRITICAL",
+      "reason": "Article 39 diminished responsibility legal explanation and non compos mentis absent"
+    },
+    {
+      "startSeconds": 1352,
+      "endSeconds": 1398,
+      "priority": "HIGH",
+      "reason": "Epilogue dialogue and Higuruma's next steps absent"
+    },
+    {
+      "startSeconds": 128,
+      "endSeconds": 132,
+      "priority": "LEXICAL",
+      "reason": "WhisperX Judgment. vs English dub CC Judgeman,"
+    },
+    {
+      "startSeconds": 158,
+      "endSeconds": 184,
+      "priority": "LEXICAL",
+      "reason": "WhisperX Judge Mann vs canonical and original English CC Judgeman"
+    },
+    {
+      "startSeconds": 0,
+      "endSeconds": 40,
+      "priority": "LOW",
+      "reason": "First 3 low-confidence ASR words overlap theme and uncertain early speech; don't assume genuine dialogue"
+    }
+  ],
+  "invariants": [
+    "Original local ASR checkpoints and the full 1925-word imported baseline remain immutable during investigation.",
+    "No words are marked reviewed before critical missing dialogue is safely repaired and a new authoritative transcript fingerprint is finalized.",
+    "Only a local CPU media worker may be used. No paid GPU, no blind CC substitution.",
+    "Any merged audio-scoped repair must preserve authentic WhisperX timing, create a new version/fingerprint, and invalidate any older review attestation.",
+    "After a stabilized raw baseline, explicitly review every word in two complete independent contextual passes before READY."
+  ],
+  "checkpoint": {
+    "date": "2026-10-08",
+    "phase": "PHASE5_CRITICAL_DIALOGUE_GAP_AUDIT",
+    "next": "Inspect 878–900s targeted local CPU WhisperX probe #2081, then repair/merge source-critical ASR sections without rerunning full episode; begin actual indexed Pass1 when repaired raw fingerprint is stable."
+  }
+}
