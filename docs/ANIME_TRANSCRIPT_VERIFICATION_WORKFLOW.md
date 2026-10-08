@@ -1,6 +1,6 @@
 # Anime Full-Episode Transcript Verification Workflow
 
-Updated: 2026-10-05
+Updated: 2026-10-09
 
 ## Purpose
 
@@ -9,6 +9,12 @@ READY full-episode transcript verification built on the immutable WhisperX
 transcript.
 
 This is mandatory preprocessing. It is not a clip-level caption cleanup step.
+
+## 2026-10-09 newest directive: long-gap re-transcription precedes manual short-gap cleanup
+
+When a whole-episode aligned transcript is **missing a long stretch of actual dubbed speech, or badly assigns later speech to earlier time** (operational trigger: roughly >=8 continuous seconds of spoken dialogue, one important complete omitted utterance, or multiple missing original-dub CC cues), **FIRST** inspect prior local `dub-transcript-window` staged results for that exact source/audio track and neighboring seconds. If not already adequately recovered, run **short 10–16s local CPU-only source-audio re-transcriptions with 1–3s overlapping edges**, serially via `local-media.dub-transcript-window` with `localWhisperxOnly:true` and appropriate local `modelOverride` (e.g. proven `small.en`). For a >16s passage, split it into multiple windows; verify each completed result and compare with source-attached original English-dub captions, not with fabricated alignment. Do not use a paid GPU or rerun the entire episode. If a bounded window makes no meaningful progress, at most one materially different targeted retry; **then repair the shorter residual words/phrases manually** using actual English-dub CC, accepted audio evidence, contextual reasoning and (when helpful) trustworthy online references. Mark lexical uncertainty explicitly.
+
+**Independent window timestamps are source-window diagnostic evidence, not an automatic rewrite of immutable whole-episode WhisperX word indexes/times.** The ChatGPT Pass1/Pass2 `verifiedWords` correction may restore entire actual utterances at existing genuine anchors; original-source word-caption use still requires enough **authentic independently verified word timing for that selected actual source interval**. Untimed leftovers are `SOURCE_AUDIO_CAPTION_UNSAFE` and must not appear as fake word-timed `PLAY_SOURCE` captions. One failed partial window must never be taken as acoustic silence or discarded genuine dialogue. Keep the review moving after the bounded recovery/fallback; do not get stuck trying to achieve perfect acoustic certainty before two-pass READY lexical reconciliation. Document diagnostic issue IDs, source fingerprint, model, exact seconds, recovered words versus residual missing words, and next pass index. This is the explicit user-approved long-gap exception to older generic prohibitions on running ASR as a second opinion.
 
 ## 2026-10-09 governing rule: finish two-pass correction instead of endless ASR repair
 
