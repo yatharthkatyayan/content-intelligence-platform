@@ -117,3 +117,13 @@ Next safe step: deploy with local updater gate, verify actual worker scoped beha
 - Blocker Telegram INFO **#589** was verified **DELIVERED** via control #1919, after the earlier fail-closed 500.
 - New reviewer-only policy safety checks now added to `YouTubeReadOnlyPublicationGuardTests.java`, plus pure policy tests, and appended to the local updater's explicit test whitelist `ops/control-agent-updater.ps1`. These post-deploy test refinements **must be validated in the next local update** when the permit is reverted.
 - Next: poll Publication #20 to YouTube ID or FAILED, verify backend processing/privacy, then **revert temporary `YOUTUBE_REVIEW_UPLOAD_MEDIA_JOB_ID` fallback to 0**, redeploy and validate new tests. Only user can make the upload public in YouTube Studio.
+
+## YouTube upload confirmed — 2026-10-08
+
+**Actual YouTube API upload succeeded; NEVER confuse with PUBLIC publication.**
+- Control #1926 queried **Publication #20** and returned HTTP 200, status **YOUTUBE_PROCESSING**, upload timestamp **2026-10-08 10:42:26 UTC**.
+- **YouTube video ID `B2XHz2aLbdE`**, URL: **https://www.youtube.com/watch?v=B2XHz2aLbdE**.
+- Publication initially stored `privacyStatus="unlisted"` from successful `videos.insert`; the account must still re-query actual YouTube privacy after YouTube finishes processing because Google may impose **PRIVATE** restriction for an unverified API project.
+- Same exact QA-passed media job **#36** and final MP4 SHA256 `7a68fecb7f57143757ad2f8c2e5f3e1b0a8324be17e12b2485c8200818720353`. No public/scheduled finalization was invoked; user will manually publish only after reviewing video and any Content ID restrictions.
+- Now **deactivate the temporary selected job #36 permit** by reverting `src/main/resources/application.properties` fallback from 36 to 0 and deploying once more, including the additional review-only guard tests. Do not request another video upload or create a duplicate publication.
+- A transient control GET #1925 saw `RemoteDisconnected` during active upload; subsequent GET #1926 succeeded with YouTube ID. This is not an upload failure.
