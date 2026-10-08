@@ -856,6 +856,43 @@
         "deliveryAttemptCount": 1,
         "deliveredAt": "2026-10-08T19:16:49.278102Z"
       }
+    },
+    "phase10c": {
+      "status": "THREE_BOUNDED_CPU_DIAGNOSTICS_DISPATCHED",
+      "sourceContentId": 95,
+      "referenceRawFingerprint": "033298871410c555c6ac2449a020e35c5b5893b326f3352bedcb79b50c28aadc",
+      "controls": [
+        {
+          "issue": 2173,
+          "range": [
+            550.9,
+            554.1
+          ],
+          "mode": "medium.en original CC audio forced alignment cueEndSlackSeconds=1.0",
+          "target": "critical negation can't"
+        },
+        {
+          "issue": 2174,
+          "range": [
+            1404,
+            1417.5
+          ],
+          "mode": "local small.en independent audio transcript",
+          "target": "13 epilogue rejects, Wi-Fi/wife"
+        },
+        {
+          "issue": 2175,
+          "range": [
+            1353,
+            1365.3
+          ],
+          "mode": "local small.en independent audio transcript",
+          "target": "to worry / days / what are you"
+        }
+      ],
+      "blocked": "Whole-medium.en revision, two caption passes and rendering until timing/provenance/coverage verified",
+      "pass1Reviewed": 0,
+      "pass2Reviewed": 0
     }
   },
   "repairCandidates": [
@@ -924,8 +961,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10B_COMPLETE_FIVE_WINDOWS_STAGED_SPRING_RAW_UNCHANGED",
-    "next": "Phase10C: safely include acoustically confirmed small.en 'can't' with explicit provenance, repair 13 rejected closing dialogue tokens and remaining court/epilogue gaps, resolve mis-timed raw narrator words and dedupe overlaps, then comprehensive versioned transcript preview/import and finally both mandatory full-episode word-by-word passes.",
-    "notes": "Local deployed 66e9084d111319fcf31eb4f5d913b2c971363303 116 Spring tests passed; 92 staged provisional audio-scored records from 5 disjoint windows, NOT approved caption words; raw Spring still 1925+52 caches, Pass1=0 Pass2=0; no paid GPU/render/upload. Phase10B Telegram #650 DELIVERED via issue #2171."
+    "phase": "PHASE10C_CPU_PROBES_RUNNING",
+    "next": "Read terminal issue outputs #2173/#2174/#2175, isolate acoustically verified words and decide safe model-specific provenance. Audit all 43 sparse CC cues, repair mis-timed original words with bounded scoped previews, and only after full episode coverage import a new baseline for two independent full word-by-word passes.",
+    "notes": "Original 1925 words + 52 cached source windows unchanged, 92 provisional evidence words staged in Phase10B; no paid GPU or render."
   }
 }
