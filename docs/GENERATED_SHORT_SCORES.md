@@ -327,3 +327,9 @@ Objective media audio presence and loudness/peak were confirmed, but this ChatGP
 ### Post-release study
 
 Only **after** the user makes the review copy public, track: stayed-to-watch vs swipe, first 1–3s and 5–20s retention, average engaged-view duration, average percentage viewed, US geography where available, shares, comments and new subscribers. Compare with the independent serious prior control and future pure-roast/past-vs-present Shorts using equivalent post-publish sampling windows. Do not call this first tone the proven YouTube winner yet.
+
+### Unlisted YouTube release checkpoint — 2026-10-08
+
+The QA-passed `naoya-ego-maki-reversal` v2 / media job **#36**, score **8.5 overall / 8.3 hook / 8.2 pacing**, is uploaded on YouTube under video **`B2XHz2aLbdE`** as **UNLISTED**. Publication #20 now has final title/description/tags applied via safe snippet-only API; no platform public/scheduled approval, and uploader permit reset OFF. [Watch the unlisted Short](https://www.youtube.com/watch?v=B2XHz2aLbdE).
+
+**No live YouTube retention evidence yet**; actual US viewer retention should be sampled only after user manually changes visibility to public, and only once sufficient public impressions and YouTube processing/reporting latency have accumulated. The user received the rich ACTION_REQUIRED Telegram event #590 confirming video readiness and manual Studio action. This does not revise prepublication score or imply copyright clearance.
