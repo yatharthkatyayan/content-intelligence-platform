@@ -1,6 +1,17 @@
 # Current Anime Shorts State
 
 
+## Source95 latest checkpoint — 2026-10-09, STEP16A native-audio/shot inspection complete
+
+**Current work:** JJK S03E09, source95, workflow32; Step15 locked 15-beat script is unmodified; Step16 **PHASE A** has now examined all six chosen source-audio moment candidates and their real footage via original source CC, separate original English-dub local CPU acoustic alignment and real proxy shot metadata. **This does NOT mean all six original-audio captions are renderer-ready or the whole Step16 is complete.**
+
+**Durable detailed proof:** [source95 Step16A exact source-window/word-timing/shot audit](short-production-runs/2026-10-09-source95-step16-source-window-audit.md), [active run checkpoint](short-production-runs/2026-10-08-next-quality-first-002.md). New local control results #2300/#2301/#2302/#2303 all HTTP200, source fingerprint matched. Yuji confession authenticated actual acoustic words + historical diagnostic `deny`, Judgeman verdict real native words cached #2128, full `Sukuna! You didn't kill them!` real acoustic proof, full Higuruma legal innocence audio aligned, Yuji genuine grief locally aligned except last `him`. The only **two** missing selected original word times are short original-dub **`did`** in Higuruma question (~1073s) and **`him`** in Yuji remorse (~1158s); original source attached CC verifies their lexical correctness. Do not fabricate timestamps or omit words to claim full coverage.
+
+**Native-media visual finding:** real source shot-map #2301 gives 22 source edits across chosen six regions. Yuji confession center focusX .4984; fast Judgeman masks and centered Yuji reaction; Higuruma's quoted question overlaps footwear cut, original `Sukuna!` flashback then Higuruma subject left, emotional final Yuji center. Treat auto focus values as proposals, refine actual image crops in Step17. Exact candidate source envelopes are **provisional** and not yet a submitted Render Creative Plan.
+
+**Next exact unfinished phase: STEP16B.** One scoped original source-audio medium.en query **#2305** 1154.9–1159.1s was queued to recover last `him` and remains pending at this checkpoint. Review it, attempt at most one justified independent local audio diagnostic for `did` (1072.8–1075.3s), reconcile both words and lock final six source clips / other narration visuals / natural A/V scene edges. Then Step17 shot-by-shot framing. **No paid GPU, no whole-episode ASR rerun or baseline import; all 1,925-word source95 verified lexical READY preserved.** No media render or upload; strict G9 and actual MP4 QA later.
+
+
 ## Current authoritative source95 production state — 2026-10-09, SOP Step15 SCRIPT LOCKED
 
 **JJK S03E09 / sourceContentId95 / workflow32** (Yuji guilt versus Higuruma innocence) has **completed Step15 fully authored locked story and script** on the active feature branch. [Human-readable locked script](short-production-runs/2026-10-09-source95-step15-script-lock.md) and [15-beat exact JSON script](short-production-runs/2026-10-09-source95-step15-locked-script.json) were both committed and fetched back. Script is **139 words creator narration + 51 source-original dubbed dialogue words**, 15 ordered beats, non-executable planned duration about77.1s; real measured audio and source clips not yet available.
