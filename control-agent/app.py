@@ -20,6 +20,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
+from whisperx_recovery import recover_window, recovery_status, import_recovery
+
 
 GITHUB_API_BASE = os.getenv("CONTENT_CONTROL_GITHUB_API_BASE", "https://api.github.com").rstrip("/")
 GITHUB_REPOSITORY = os.getenv(
@@ -3509,6 +3511,26 @@ def execute_action(
     action: str,
     args: dict[str, Any],
 ) -> Any:
+    if action in {
+        "local-media.whisperx-recovery-window",
+        "local-media.whisperx-recovery-status",
+        "local-media.whisperx-recovery-import",
+    }:
+        def recovery_request(method: str, url: str, body: dict[str, Any]) -> dict[str, Any]:
+            return endpoint_request(HttpCall(method, url, body))
+        if action == "local-media.whisperx-recovery-window":
+            payload = recover_window(
+                args, STATE_DB.parent, MEDIA_WORKER_BASE_URL, recovery_request,
+            )
+        elif action == "local-media.whisperx-recovery-status":
+            payload = recovery_status(args, STATE_DB.parent)
+        else:
+            payload = import_recovery(
+                args, STATE_DB.parent, MEDIA_WORKER_BASE_URL,
+                SPRING_BASE_URL, recovery_request,
+            )
+        return {"httpStatus": 200, "body": payload}
+
     if action == "control-agent.update":
         return {
             "httpStatus": 202,
