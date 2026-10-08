@@ -25,7 +25,21 @@
     "voiceAudioDirectlyModelConsumable": false,
     "asrLowConfidenceBelowPoint3": 52,
     "asrZeroConfidence": 6,
-    "wholeEpisodeImported": true
+    "wholeEpisodeImported": true,
+    "source95ConfessionRepairProbe": {
+      "controlIssue": 2081,
+      "state": "COMPLETED",
+      "httpStatus": 200,
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "windowSeconds": [
+        878,
+        900
+      ],
+      "alignedWords": 12,
+      "spokenText": "Yeah, I killed all of them. I'm not going to deny it.",
+      "result": "Confession recovered with source-original word times; the succeeding verdict/sentencing ~889–896s is still absent."
+    }
   },
   "repairCandidates": [
     {
@@ -45,7 +59,9 @@
       "endSeconds": 900,
       "priority": "CRITICAL",
       "reason": "Yuji confession plus Guilty, Confiscation and Death Penalty absent from imported words",
-      "probeControlIssue": 2081
+      "probeControlIssue": 2081,
+      "latestProbeIssue": 2081,
+      "probeResult": "12-word confession recovered; judgment / confiscation / death penalty still missing; retry narrower 887–899s in local CPU, then versioned merge."
     },
     {
       "startSeconds": 1110,
@@ -87,7 +103,7 @@
   ],
   "checkpoint": {
     "date": "2026-10-08",
-    "phase": "PHASE5_CRITICAL_DIALOGUE_GAP_AUDIT",
-    "next": "Inspect 878–900s targeted local CPU WhisperX probe #2081, then repair/merge source-critical ASR sections without rerunning full episode; begin actual indexed Pass1 when repaired raw fingerprint is stable."
+    "phase": "PHASE5_SCOPED_REPAIR_CONFESSION_RECOVERED_VERDICT_MISSING",
+    "next": "Tighten 887–899s local ASR for sentencing; then scoped recovery of 340–379, 400–431, 1110–1131, 1352–1398 with versioned WHISPER_X baseline import and full transcript Pass1/Pass2. Do not attest any indices before baseline stabilized."
   }
 }
