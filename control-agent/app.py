@@ -21,6 +21,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 from whisperx_recovery import recover_window, recovery_status, import_recovery
+from whisperx_episode_job import start_episode, job_status, pause_episode
 
 
 GITHUB_API_BASE = os.getenv("CONTENT_CONTROL_GITHUB_API_BASE", "https://api.github.com").rstrip("/")
@@ -136,6 +137,7 @@ PRIORITY_SIDE_CHANNEL_ACTIONS = (
         "control-agent.update",
         "control-agent.update-status",
         "control-agent.listener-status",
+        "local-media.whisperx-recovery-episode-job-status",
         "notification.status",
         "notification.event",
         "gridshare.instance.stop",
@@ -169,6 +171,8 @@ MUTATING_ACTIONS = {
     "episode.preprocess",
     "episode.preprocess-batch",
     "episode.transcript-preprocess",
+    "local-media.whisperx-recovery-episode-start",
+    "local-media.whisperx-recovery-episode-pause",
     "local-media.dub-transcript-full",
     "episode.transcript-verification.submit",
     "episode.analysis-proxy",
@@ -3515,20 +3519,55 @@ def execute_action(
         "local-media.whisperx-recovery-window",
         "local-media.whisperx-recovery-status",
         "local-media.whisperx-recovery-import",
+        "local-media.whisperx-recovery-episode-start",
+        "local-media.whisperx-recovery-episode-job-status",
+        "local-media.whisperx-recovery-episode-pause",
     }:
         def recovery_request(method: str, url: str, body: dict[str, Any]) -> dict[str, Any]:
             return endpoint_request(HttpCall(method, url, body))
+
+        def episode_finished(state: dict[str, Any]) -> None:
+            source_id = state["sourceContentId"]
+            complete = state["status"] == "TRANSCRIPT_IMPORTED_NEEDS_TWO_PASS_REVIEW"
+            post_platform_notification({
+                "notificationKind": "INFO",
+                "sourceSystem": "chatgpt-control-agent",
+                "title": (
+                    f"✅ S03E09 source {source_id} audio preprocessing complete"
+                    if complete else f"⚠️ Source {source_id} local WhisperX preprocessing stopped"
+                ),
+                "message": (
+                    "Full local WhisperX audio was imported. Next: two full word-by-word "
+                    "caption verification passes; video rendering remains gated."
+                    if complete else
+                    f"Status: {state['status']}\n"
+                    f"Last window: {state.get('lastWindow')}\n"
+                    f"Error: {state.get('error') or 'Pause or interruption'}\n"
+                    "All completed windows remain checkpointed for local-only resume."
+                ),
+                "metadata": {"sourceContentId": str(source_id)},
+            })
+
         if action == "local-media.whisperx-recovery-window":
             payload = recover_window(
                 args, STATE_DB.parent, MEDIA_WORKER_BASE_URL, recovery_request,
             )
         elif action == "local-media.whisperx-recovery-status":
             payload = recovery_status(args, STATE_DB.parent)
-        else:
+        elif action == "local-media.whisperx-recovery-import":
             payload = import_recovery(
                 args, STATE_DB.parent, MEDIA_WORKER_BASE_URL,
                 SPRING_BASE_URL, recovery_request,
             )
+        elif action == "local-media.whisperx-recovery-episode-start":
+            payload = start_episode(
+                args, STATE_DB.parent, MEDIA_WORKER_BASE_URL,
+                SPRING_BASE_URL, recovery_request, episode_finished,
+            )
+        elif action == "local-media.whisperx-recovery-episode-pause":
+            payload = pause_episode(args, STATE_DB.parent)
+        else:
+            payload = job_status(args, STATE_DB.parent)
         return {"httpStatus": 200, "body": payload}
 
     if action == "control-agent.update":
