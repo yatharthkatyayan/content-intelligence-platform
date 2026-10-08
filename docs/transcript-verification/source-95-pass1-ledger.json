@@ -1204,7 +1204,7 @@
       }
     },
     "phase10d": {
-      "status": "SEVEN_BOUNDED_SOURCE_AUDIO_WINDOWS_SUBMITTED",
+      "status": "SOURCE_ORPHAN_WORDS_RECOVERED_6_OR_7_PENDING_AND_LEXICAL_QUERIES_QUEUED",
       "sourceContentId": 95,
       "model": "medium.en",
       "engine": "WHISPER_X",
@@ -1286,6 +1286,122 @@
         "wife versus Wi-Fi lexical ambiguity",
         "full old/new conflict-free transcript coverage",
         "two complete verification passes"
+      ],
+      "results": [
+        {
+          "issue": 2195,
+          "status": "AUDIO_SCORED_TWO_WORDS",
+          "words": [
+            {
+              "text": "Huh?",
+              "range": [
+                151.649,
+                151.911
+              ],
+              "confidence": 0.57
+            },
+            {
+              "text": "Oh!",
+              "range": [
+                153.79,
+                153.972
+              ],
+              "confidence": 0.61
+            }
+          ],
+          "rejected": [],
+          "stageIssue": 2202,
+          "stageStatus": "PENDING"
+        },
+        {
+          "issue": 2196,
+          "status": "AUDIO_SCORED_TWO_WORDS",
+          "words": [
+            {
+              "text": "That",
+              "range": [
+                204.967,
+                205.129
+              ],
+              "confidence": 0.842
+            },
+            {
+              "text": "badge.",
+              "range": [
+                205.169,
+                205.453
+              ],
+              "confidence": 0.905
+            }
+          ],
+          "rejected": [],
+          "stageIssue": 2204,
+          "stageStatus": "PENDING"
+        },
+        {
+          "issue": 2197,
+          "status": "NINE_OUT_OF_NINE_AUDIO_SCORED",
+          "words": 9,
+          "rejected": [],
+          "content": "but this excuse is the most relatable. Let's hope.",
+          "stageIssue": 2207,
+          "stageStatus": "PENDING"
+        },
+        {
+          "issue": 2198,
+          "status": "INCOMPLETE_AUDIO_ONE_SCORED_ONE_REJECTED",
+          "words": [
+            {
+              "text": "incredible!",
+              "range": [
+                790.17,
+                790.717
+              ],
+              "confidence": 0.667
+            }
+          ],
+          "rejected": [
+            "You're"
+          ],
+          "stageIssue": 2208,
+          "stageStatus": "PENDING",
+          "independentDiagnosticIssue": 2209
+        },
+        {
+          "issue": 2199,
+          "status": "AUDIO_SCORED_HIGURUMA_NAME",
+          "words": [
+            {
+              "text": "Higuruma.",
+              "range": [
+                899.701,
+                900.566
+              ],
+              "confidence": 0.86
+            }
+          ],
+          "rejected": [],
+          "stageIssue": 2210,
+          "stageStatus": "PENDING"
+        }
+      ],
+      "extraLexicalControls": [
+        {
+          "issue": 2205,
+          "range": [
+            363.05,
+            365.02
+          ],
+          "target": "then I might be digging my own grave"
+        },
+        {
+          "issue": 2206,
+          "range": [
+            374.65,
+            376.22
+          ],
+          "target": "I regret it!"
+        }
       ]
     }
   },
@@ -1355,8 +1471,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10D_LOCAL_SOURCE_DUB_SHORT_CUES_SUBMITTED",
-    "next": "Read terminal #2195-#2201, stage only verified source audio word evidence, address genuine residual gaps/low-score terms, and build reviewable complete versioned repair before Pass1 and Pass2.",
-    "notes": "Original source95 1925-word raw transcript and 52 cached windows untouched; 2009-word #2191 preview NOT imported; no paid GPU/render."
+    "phase": "PHASE10D_FIVE_DIAGNOSTIC_RESULTS_READ_OTHER_CUES_PROCESSING",
+    "next": "Read terminal controls #2200, #2201, #2205, #2206, #2209 and original evidence stage #2202/#2204/#2207/#2208/#2210. Preserve rejected You're as ambiguity. If score/lexical quality sufficient, stage and add separate bounded repair overlay; DO NOT import partial transcript or start caption passes.",
+    "notes": "No paid GPU, Spring baseline 1925 words and 52 caches unchanged, 2009 preview read-only, 0 reviewed words each pass."
   }
 }
