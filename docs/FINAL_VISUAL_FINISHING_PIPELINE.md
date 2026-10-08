@@ -2303,3 +2303,65 @@ only**; the local MP4s, metadata and frame review are healthy.
 
 Do not rerender any grade because of this access failure. Fix/revalidate the
 review-artifact bridge separately if private remote watch links are required.
+
+
+## Phase 5E user decision — G9 locked for future anime Shorts — 2026-10-08
+
+**Decision: G9 `PREMIUM_SDR_MAX_RICH` is the selected, user-approved
+picture grade for the current anime Shorts finishing workflow and the default
+starting preset for future anime Shorts.** This supersedes the earlier G3
+bounded winner and the G4/G6/G9 review shortlist; the alternative grades remain
+available for controlled fallback or later comparisons.
+
+Approved visual finishing direction:
+- **1080x1920** is the normal/current delivery target. Native 4K remains
+  optional when a specific Short justifies its render/storage cost.
+- Preserve the accepted `VISUAL_RETENTION_GOT_V1` selective composition and
+  scene-specific smoothstep `PUSH_IN` treatment; do not zoom shots where
+  characters, choreography or wide/action context would be cropped.
+- Use `pictureGrade: "PREMIUM_SDR_MAX_RICH"` for the approved G9 grade.
+  Reference: `source94-phase5e-G9-max-rich-1080.mp4` (33.709s;
+  1080x1920; 24,298,267 bytes; fingerprint
+  `44dd68580d6e87b73885699e02bfef094f1c0e343d5ae5a133bc8c50e0cfecde`).
+- Prefer G9's visual punch while checking each new episode for crushed shadows,
+  clipped whites, faces/eyes, action readability, authored anime colors, and
+  yellow/white caption contrast. A shot-specific lighter grade or exemption is
+  allowed if G9 demonstrably damages that shot.
+- This decision is validated on **anime** source94 footage; do not silently
+  assume that the exact same grade is appropriate for unrelated image/news
+  pipelines without visual QA.
+
+### When to grade relative to Short completion and captions
+
+The user is comfortable **deciding/applying color grading after the creative
+Short is ready**, because caption colors appeared largely stable in the tests.
+That is an *editorial/production scheduling choice*, not a requirement to
+filter an already caption-burned MP4.
+
+**Preferred final-quality execution:** lock story, footage, cuts, framing,
+narration and caption content/timing first; then, in the final render,
+apply G9 to the **picture only** before burning ASS captions, followed by
+final output encoding. This preserves exact intentional caption colors and
+avoids grading the caption pixels while still letting grading be a late
+finishing decision:
+
+`approved edit/timeline -> composed picture + G9 -> caption burn -> final encode`
+
+The present media-worker grade-before-caption pipeline already supports this
+ordering. Post-grading an already rendered/caption-burned MP4 is permitted only
+as a quick experimental/convenience fallback; it also alters caption colors,
+adds a lossy encode, and should **not** become the normal best-quality path
+without a matched visual/caption QA proving equivalent or better results.
+There is no proven image-quality benefit to degrading captions post-burn.
+
+### Scope of this checkpoint
+
+This is a **documented production policy / preset selection**, not a new code
+default, deployment, publication, full-source94 render or existing-artifact
+replacement. G9 is implemented and selectable through the renderer's explicit
+`pictureGrade` field; future request-building/production orchestration must
+use that value to apply it consistently. If an automatic default is desired
+across all entry points, verify and implement that separately rather than
+claiming the documentation alone has changed runtime defaults.
+
+The full source94 Short and all earlier comparison artifacts remain unchanged.
