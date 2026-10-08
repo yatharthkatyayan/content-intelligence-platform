@@ -1,6 +1,7 @@
 """Bounded subtitle cue selection for review-only WhisperX forced alignment."""
 from __future__ import annotations
 import re
+import math
 
 
 def clean_dub_caption(value: str) -> str:
@@ -15,7 +16,14 @@ def clean_dub_caption(value: str) -> str:
     return value if re.search(r"[A-Za-z]", value) else ""
 
 
-def select_caption_candidate_segments(cues: list, start: float, end: float):
+def select_caption_candidate_segments(
+    cues: list, start: float, end: float, cue_end_slack_seconds: float = 0.0,
+):
+    # Source CC timestamps are search hints, not authoritative word timings.
+    # Fast-spoken words may extend past the cue's displayed end boundary.
+    if (not math.isfinite(float(cue_end_slack_seconds))
+            or not 0 <= float(cue_end_slack_seconds) <= 1.25):
+        raise ValueError("Cue-end slack must be finite and between 0 and 1.25 seconds")
     selected, skipped = [], []
     for cue in cues:
         a, b = float(cue.startTimeSeconds), float(cue.endTimeSeconds)
@@ -30,7 +38,7 @@ def select_caption_candidate_segments(cues: list, start: float, end: float):
             continue
         selected.append({
             "start": round(a - start, 3),
-            "end": round(b - start, 3),
+            "end": round(min(end, b + float(cue_end_slack_seconds)) - start, 3),
             "text": text,
         })
     if len(selected) > 50:
