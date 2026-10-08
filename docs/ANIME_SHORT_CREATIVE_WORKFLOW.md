@@ -866,9 +866,6 @@ spoiler boundaries, creative risks and a metric hypothesis. Select/lock the
 angle/tone before constructing exact scene windows: a weak story premise
 cannot be rescued only by color grading or funny lines.
 
-For the existing Maki S03E04 source94 version, the user has **not** selected
-the new tone yet. Brainstorm first; only then consider rerunning the relevant
-editorial pipeline stages and rendering a versioned comparison. Preserve the
-current 86.959s source94 artifact and accepted 1080 G9 finishing policy.
+For the current Maki S03E04 source94 revision, the user **has now authorized continuing** with the new YouTube-first tones/ideas and comparing multiple genuinely different uploads. Choose the most evidence-backed first test autonomously (roast-plus-earned-payoff favored as a **hypothesis**, not a proven retention winner). Preserve the prior 86.959s three-verdict master and its history. Every version requires first-3s explicit hook, receipts, earned escalation, complete original source dialogue, subject-safe dynamic framing, G9 as the tested baseline picture grade, and final existing AI QA >=8.5 overall / >=8 hook / >=8 pacing / zero critical defects. Mark actual retention as unmeasured until uploaded and viewed. Unlisted upload is user-authorized **after** QA PASS, while the user alone makes the video public.
 This addition is a documented pre-script creative gate, not a newly
 implemented application enum/service.
