@@ -432,6 +432,70 @@
         "Full-episode CC/ASR omissions beyond current critical scenes",
         "Verified complete source-timed revision before Pass1"
       ]
+    },
+    "phase10": {
+      "status": "SOURCE_CUE_ACOUSTIC_PROBES_QUEUED_NO_PASS1",
+      "analysis": {
+        "sourceCCIssues": 2080,
+        "rawBaselineIssue": 2070,
+        "originalCCCount": 427,
+        "originalWordCount": 1925,
+        "triageLowCoverageCues": 43,
+        "criterion": "Cues >=4 lexical tokens with intersecting aligned words in +/-0.12s window <32% of estimated CC tokens",
+        "warning": "Heuristic may flag false positives and already staged recovery; NOT verified actual missing words",
+        "additionalReviewWindows": [
+          551.3,
+          562.2,
+          1319.8,
+          1405.7
+        ]
+      },
+      "probes": [
+        {
+          "issue": 2137,
+          "range": [
+            345.9,
+            348.5
+          ],
+          "target": "prove I entered"
+        },
+        {
+          "issue": 2138,
+          "range": [
+            417.1,
+            418.8
+          ],
+          "target": "ATM"
+        },
+        {
+          "issue": 2139,
+          "range": [
+            1353.65,
+            1358.85
+          ],
+          "target": "to worry / days"
+        },
+        {
+          "issue": 2140,
+          "range": [
+            1362.45,
+            1364.4
+          ],
+          "target": "What are you"
+        },
+        {
+          "issue": 2141,
+          "range": [
+            1395.5,
+            1397.15
+          ],
+          "target": "See you later"
+        }
+      ],
+      "originalBaselineIntact": true,
+      "pass1Approved": 0,
+      "pass2Approved": 0,
+      "unimportedPreviewIssue": 2133
     }
   },
   "repairCandidates": [
@@ -500,8 +564,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE9_NONMUTATING_CONFESSION_PREVIEW_COMPLETE",
-    "next": "Improve local word-level acoustic QA for repeatedly rejected CC candidates, reconcile epilogue and whole-episode gaps, then import a complete fingerprinted transcript. Only then begin Pass1 word 0 and an independent full Pass2.",
-    "notes": "Live guarded preview #2133 proposes 1932 words but original Spring WHISPER_X remains 1925; no caption approvals."
+    "phase": "PHASE10_CUE_PROBES_DISPATCHED",
+    "next": "Read terminal outputs #2137-2141; stage successful source-audio evidence without treating CTC>=0.45 as lexical verification. Investigate extra CC-covered baseline gaps 551/562/1319/1405; audit full coverage and do not import until complete.",
+    "notes": "No ASR 24-minute rerun, no paid GPU, no Pass1/Pass2, 52 checkpoints retained."
   }
 }
