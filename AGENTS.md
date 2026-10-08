@@ -24,6 +24,10 @@ Before asking the user to perform a manual operational step, read the relevant
 parts of `docs/PLATFORM_CAPABILITIES.md` and check whether the platform already
 exposes an operator/control action.
 
+## Current infrastructure restriction — local media worker only (2026-10-08)
+
+**User explicitly forbids paid GPU.** Treat the existing local media worker as the execution location for creative rendering, video/audio preprocessing, bounded transcript-window repair and WhisperX inference. **Do not launch or suggest paid GridShare, cloud GPU, or paid ASR/inference to clear a production blocker** without a newer explicit user instruction reversing this restriction. Cloud services cannot be assumed available just because previous project docs discuss optional approval. Existing valid local processing caches are reused; local CPU/8GB limitations are managed with bounded serialized work and quality-first phase checkpoints. If local inference is infeasible, report the limitation via the normal Telegram path and pause rather than silently dropping a critical source segment or reclassifying unverified transcript text as safe.
+
 ## Highest-priority quality-first Short rule — 2026-10-08
 
 **Latest user direction overrides all older 1/day or 2–3/day targets: one excellent, fully verified Short is more important than any production volume.** There is no binding daily output quota. Do not lower source accuracy, story completeness, portrait framing, source-dialogue captions, audio, pace or the existing AI QA gate to increase throughput. Model QA still requires overall >=8.5/10, hook >=8/10, pacing/retention >=8/10 and zero critical defects; these are minimum release conditions.
