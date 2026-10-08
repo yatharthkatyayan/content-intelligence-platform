@@ -1193,6 +1193,14 @@
           "estimatedTokens": 7
         },
         "warning": "Per cue presence does NOT prove all its words scored or spelled correctly; duplicates, confidence and source/CC differences remain unresolved."
+      },
+      "terminalNotification": {
+        "controlIssue": 2192,
+        "eventId": 667,
+        "readbackIssue": 2193,
+        "deliveryStatus": "DELIVERED",
+        "deliveryAttemptCount": 1,
+        "deliveredAt": "2026-10-08T19:38:50.332174Z"
       }
     }
   },
@@ -1264,6 +1272,6 @@
     "date": "2026-10-09",
     "phase": "PHASE10C_COMPLETE_COMPOSITE_PREVIEW2009_NO_IMPORT",
     "next": "Phase10D: original-dub local CPU short-word evidence for 7 cue positions 151/153/204/789/899/1203/1348 plus sparse 400.567 cue, reconcile low-score you/days, wife/Wi-Fi lexical ambiguity, complete staged court/epilogue missing-word reconciliation. Only then approve a genuinely complete revised authoritative raw version for two independent full-episode word-by-word passes.",
-    "notes": "2009 words is preview-only technical proposal #2191, NOT imported; original Spring raw=1925 words, 52 checkpoints, two caption passes each 0; no paid GPU/video/upload."
+    "notes": "2009 words is preview-only technical proposal #2191, NOT imported; original Spring raw=1925 words, 52 checkpoints, two caption passes each 0; no paid GPU/video/upload. Telegram #667 DELIVERED through #2193."
   }
 }
