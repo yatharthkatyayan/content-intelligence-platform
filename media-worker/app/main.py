@@ -44,6 +44,11 @@ from .speech_timing import (
     concatenate_audio_with_pauses,
     trim_audio_to_speech,
 )
+from .whisperx_transcriber import (
+    transcribe_aligned as local_whisperx_transcribe_aligned,
+    transcription_config_fingerprint as local_whisperx_config_fingerprint,
+)
+
 from .dub_transcriber import (
     is_empty_timed_words_error,
     source_fingerprint,
@@ -609,6 +614,21 @@ class LocalEpisodeDubTranscriptRequest(LocalEpisodeRequest):
 class LocalEpisodeDubTranscriptWindowRequest(LocalEpisodeDubTranscriptRequest):
     startTimeSeconds: float = Field(ge=0)
     endTimeSeconds: float = Field(gt=0)
+    # Diagnostic-only, bypasses the globally configured Groq provider. This
+    # short CPU probe never persists a partial transcript as an episode baseline.
+    localWhisperxOnly: bool = False
+    modelOverride: Optional[str] = None
+
+    @model_validator(mode="after")
+    def validate_local_probe(self):
+        if self.localWhisperxOnly:
+            if not 0 < self.endTimeSeconds - self.startTimeSeconds <= 30.0:
+                raise ValueError("Local WhisperX CPU probe must be 0-30 seconds")
+            if self.modelOverride not in {None, "small.en", "medium.en", "large-v3"}:
+                raise ValueError("Unsupported local WhisperX diagnostic model")
+        elif self.modelOverride is not None:
+            raise ValueError("modelOverride requires localWhisperxOnly=true")
+        return self
 
 
 class LocalMediaTrack(BaseModel):
@@ -6154,9 +6174,17 @@ def extract_local_episode_dub_transcript_window(
             durationSeconds=duration,
         )
         try:
-            transcript = transcribe_aligned(
-                audio_path,
-                request.language or "en"
+            transcript = (
+                local_whisperx_transcribe_aligned(
+                    audio_path,
+                    request.language or "en",
+                    model_override=request.modelOverride or "medium.en",
+                )
+                if request.localWhisperxOnly
+                else transcribe_aligned(
+                    audio_path,
+                    request.language or "en"
+                )
             )
         except RuntimeError as exception:
             # A PLAY_SOURCE window can intentionally be action-only or silent.
@@ -6199,13 +6227,25 @@ def extract_local_episode_dub_transcript_window(
         response = LocalEpisodeDubTranscriptResponse(
             relativePath=request.relativePath,
             sourceFingerprint=source_fingerprint(episode_path),
-            transcriptionConfigFingerprint=transcription_config_fingerprint(),
+            transcriptionConfigFingerprint=(
+                hashlib.sha256((
+                    "local-whisperx-diagnostic-only:"
+                    + local_whisperx_config_fingerprint()
+                    + ":model="
+                    + (request.modelOverride or "medium.en")
+                ).encode("utf-8")).hexdigest()
+                if request.localWhisperxOnly
+                else transcription_config_fingerprint()
+            ),
             windowStartTimeSeconds=start_time,
             windowEndTimeSeconds=end_time,
             audioStreamIndex=audio_stream["index"],
             language=(transcript.language if transcript is not None else (request.language or "en")),
-            engine=transcription_engine(),
-            model=(transcript.model if transcript is not None else transcription_model()),
+            engine=("WHISPER_X" if request.localWhisperxOnly else transcription_engine()),
+            model=(transcript.model if transcript is not None else (
+                request.modelOverride or "medium.en" if request.localWhisperxOnly
+                else transcription_model()
+            )),
             text=(transcript.text if transcript is not None else ""),
             words=absolute_words
         )
