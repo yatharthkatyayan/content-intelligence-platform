@@ -2402,7 +2402,16 @@
         "Use original source CC and other dub/context evidence but never blind substitute CC",
         "Keep regions of real speech without timed anchors SOURCE_AUDIO_CAPTION_UNSAFE for downstream source dialogue scenes",
         "Two complete independent word passes, zero final ambiguity, runtime READY readback and finished Short QA remain required"
-      ]
+      ],
+      "milestoneNotification": {
+        "issue": 2228,
+        "eventId": 700,
+        "readbackIssue": 2229,
+        "status": "DELIVERED",
+        "attempts": 1,
+        "deliveredAt": "2026-10-08T20:23:08.073891Z",
+        "kind": "INFO"
+      }
     }
   },
   "repairCandidates": [
