@@ -24,6 +24,47 @@ class PictureGradingTest(unittest.TestCase):
         )
         self.assertEqual("NONE", request.pictureGrade)
 
+    def test_local_anime_defaults_to_approved_g9(self):
+        request = CreativeRenderRequest(
+            sourceUrl="local-media:///JJK-S03E04.mkv",
+            scenes=[
+                CreativeScene(
+                    order=0,
+                    type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=1.0,
+                    sourceEndTimeSeconds=2.0,
+                )
+            ],
+            outputName="maki-g9.mp4",
+        )
+        self.assertEqual("PREMIUM_SDR_MAX_RICH", request.pictureGrade)
+
+    def test_explicit_anime_grade_override_remains_authoritative(self):
+        request = CreativeRenderRequest(
+            sourceUrl="local-media:///JJK-S03E04.mkv",
+            scenes=[
+                CreativeScene(
+                    order=0,
+                    type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=1.0,
+                    sourceEndTimeSeconds=2.0,
+                )
+            ],
+            outputName="maki-lighter.mp4",
+            pictureGrade="PREMIUM_SDR_LIGHT",
+        )
+        self.assertEqual("PREMIUM_SDR_LIGHT", request.pictureGrade)
+
+    def test_approved_g9_is_burned_before_caption(self):
+        graph, output = main._video_filter_with_optional_ass(
+            "COVER_CROP",
+            Path("caption.ass"),
+            picture_grade="PREMIUM_SDR_MAX_RICH",
+        )
+        self.assertEqual("[captioned]", output)
+        self.assertIn("eq=contrast=1.035:saturation=1.260", graph)
+        self.assertLess(graph.index("eq=contrast="), graph.index("ass=filename="))
+
     def test_light_grade_is_before_caption_burn(self):
         graph, output = main._video_filter_with_optional_ass(
             "COVER_CROP",
