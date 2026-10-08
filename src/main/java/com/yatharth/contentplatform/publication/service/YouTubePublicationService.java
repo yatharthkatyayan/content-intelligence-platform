@@ -208,6 +208,118 @@ public class YouTubePublicationService {
         }
     }
 
+    /**
+     * A focused, user-authorized scheduling operation on an existing review
+     * video. Setting publishAt requires privacyStatus=private. Never use
+     * the global publish/finalization worker for this operation.
+     */
+    public ScheduledReviewState schedulePrivateReview(
+            String youtubeVideoId,
+            Instant publishAt
+    ) {
+        if (youtubeVideoId == null || youtubeVideoId.isBlank()
+                || publishAt == null
+                || !publishAt.isAfter(Instant.now().plusSeconds(600))) {
+            throw new IllegalArgumentException(
+                    "Scheduling requires a video ID and a future time "
+                            + "more than ten minutes away"
+            );
+        }
+        try {
+            YouTube youtube = youTubeOAuthService.getYouTubeClient();
+            var response = youtube.videos()
+                    .list(List.of("status"))
+                    .setId(List.of(youtubeVideoId))
+                    .execute();
+            if (response.getItems() == null
+                    || response.getItems().isEmpty()) {
+                throw new IllegalStateException(
+                        "YouTube review video not found"
+                );
+            }
+
+            Video video = response.getItems().getFirst();
+            var status = video.getStatus();
+            if (status == null
+                    || !"unlisted".equalsIgnoreCase(status.getPrivacyStatus())) {
+                throw new IllegalStateException(
+                        "Scheduling requires an existing unlisted review video"
+                );
+            }
+            if (status.getPublishAt() != null) {
+                throw new IllegalStateException(
+                        "YouTube video already has a publication schedule"
+                );
+            }
+
+            status.setPrivacyStatus("private");
+            status.setPublishAt(new DateTime(publishAt.toEpochMilli()));
+            video.setStatus(status);
+            youtube.videos()
+                    .update(List.of("status"), video)
+                    .execute();
+
+            ScheduledReviewState after = getScheduledReviewState(youtubeVideoId);
+            if (!"private".equalsIgnoreCase(after.privacyStatus())
+                    || !publishAt.equals(after.publishAt())) {
+                throw new IllegalStateException(
+                        "YouTube did not confirm the requested private "
+                                + "publishAt schedule"
+                );
+            }
+            return after;
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "YouTube review scheduling failed: "
+                            + rootMessage(exception),
+                    exception
+            );
+        }
+    }
+
+    public ScheduledReviewState getScheduledReviewState(
+            String youtubeVideoId
+    ) {
+        if (youtubeVideoId == null || youtubeVideoId.isBlank()) {
+            throw new IllegalArgumentException("YouTube video ID required");
+        }
+        try {
+            YouTube youtube = youTubeOAuthService.getYouTubeClient();
+            var response = youtube.videos()
+                    .list(List.of("status"))
+                    .setId(List.of(youtubeVideoId))
+                    .execute();
+            if (response.getItems() == null
+                    || response.getItems().isEmpty()) {
+                throw new IllegalStateException(
+                        "YouTube video not found"
+                );
+            }
+            var status = response.getItems().getFirst().getStatus();
+            Instant publishedAt = status.getPublishAt() == null
+                    ? null
+                    : Instant.ofEpochMilli(status.getPublishAt().getValue());
+            return new ScheduledReviewState(
+                    status.getPrivacyStatus(),
+                    publishedAt,
+                    status.getUploadStatus()
+            );
+        } catch (Exception exception) {
+            throw new IllegalStateException(
+                    "Unable to check YouTube review schedule: "
+                            + rootMessage(exception),
+                    exception
+            );
+        }
+    }
+
+    public record ScheduledReviewState(
+            String privacyStatus,
+            Instant publishAt,
+            String uploadStatus
+    ) {
+    }
+
     public FinalizeResult finalizePublication(
             PublicationFinalizeWork work
     ) {
