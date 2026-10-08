@@ -182,6 +182,7 @@ MUTATING_ACTIONS = {
     "media.visual-finish-master",
     "media.render-repo-file",
     "publication.prepare",
+    "publication.review-metadata",
     "publication.approve",
     "publication.retry",
     "publication.create-media-job",
@@ -4683,6 +4684,23 @@ def command_to_call(
                 f"{publication_base}/{publication_id}"
                 "/prepare"
             ),
+            payload,
+        )
+
+    if action == "publication.review-metadata":
+        publication_id = required_int(args, "publicationId")
+        payload = args.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError(
+                "publication.review-metadata requires args.payload"
+            )
+        if payload.get("publishAt") is not None:
+            raise ValueError(
+                "publication.review-metadata cannot set publishAt"
+            )
+        return HttpCall(
+            "POST",
+            f"{publication_base}/{publication_id}/review-metadata",
             payload,
         )
 
