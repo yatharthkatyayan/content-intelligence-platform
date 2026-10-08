@@ -440,6 +440,35 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_local_whisperx_cpu_probe_is_bounded_and_provider_explicit(self):
+        args = {
+            "relativePath": "JJK/S03E09.mkv",
+            "startTimeSeconds": 1070.0,
+            "endTimeSeconds": 1085.0,
+            "localWhisperxOnly": True,
+            "modelOverride": "medium.en",
+        }
+        call = app.command_to_call("local-media.dub-transcript-window", args)
+        self.assertTrue(call.body["localWhisperxOnly"])
+        self.assertEqual("medium.en", call.body["modelOverride"])
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "local-media.dub-transcript-window",
+                {**args, "endTimeSeconds": 1110.0},
+            )
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "local-media.dub-transcript-window",
+                {**args, "modelOverride": "large-v3-unsafe"},
+            )
+
+        key = app.command_to_call(
+            "local-media.dub-transcript-cache-key",
+            {"relativePath": "JJK/S03E09.mkv"},
+        )
+        self.assertEqual("POST", key.method)
+        self.assertTrue(key.url.endswith("/dub-transcript/cache-key"))
+
     def test_local_media_dub_transcript_window_maps_to_media_worker(self):
         call = app.command_to_call(
             "local-media.dub-transcript-window",
