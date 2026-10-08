@@ -452,6 +452,16 @@ If the hook overstates the source, rewrite it before scripting.
 Exit condition: viewers may disagree with the interpretation without the Short
 depending on a false premise.
 
+### Step 14A — YouTube audience/tone and retention strategy (mandatory)
+
+**New operating stage, accepted 2026-10-08** (before every final script lock, including alternate versions of one idea): invoke the procedure in `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`, using our freshest available real YouTube watch/retention evidence. Choose an **original YouTube-first tone/hook/visual-proof combination**, not merely Reddit's hottest controversy. Candidate tones: dry character roast, sardonic hypocrisy, emotionally earned vindication, family-history callback, serious interpretation. Write an explicit one-sentence retention thesis, target viewer, first ~3s picture+line, 3–12s source receipt, payoff withheld, tone behavior, 10–25s escalation, final emotional/comic return, source needs, validity risks and competing distinct uploads. Score early swipe resistance and middle/ending payoff separately; choose a first trial but keep materially different variants as experiments.
+
+**No one-tone lock is required**: the user authorizes multiple genuinely distinct Shorts, not a spam set of minor edits. Preserve each variation's scene/story originality, independent QA, metadata and YouTube performance tracking. Persist the chosen variant and alternates in the backlog and run ledger **before** script/final-plan edits. Cross-episode evidence must be proven, not assumed.
+
+The user's existing dedicated **model-operated** video QA stage enforces **viewer score >=8.5/10 overall; hook >=8/10; pacing/retention >=8/10; zero critical defects** on the final actual MP4. A poor score requires iterative revision; **do not add a separate Java/database scoring/approval gate**. The user explicitly permits **unlisted upload after QA PASS**, retaining their own control of moving videos to public; this supersedes a requirement for us to perform public finalization or a Google Cloud public-upload audit before uploading privately. Verify privacy is not public after upload. OAuth upload/management scopes have been confirmed; the runtime publication write switch must be enabled separately and safely before actual upload.
+
+Exit condition: selected tone/angle/retention hypothesis and independent alternatives recorded in canonical docs; source/payoff feasibility supported by evidence.
+
 ### Step 15 — Lock the story/script before exact timestamps
 
 Build the Short as a complete argument/story:
@@ -872,11 +882,7 @@ stylistic strategies. The stage should invent and rank YouTube-specific
 presentations rather than defaulting to the dominant other-platform argument.
 Keep facts/episode chronology authoritative; no fabricated direct dialogue.
 
-For the **current Maki source94 revision only**, the user explicitly requested
-a brainstorming checkpoint before choosing a tone and rerendering/restarting
-the editorial pipeline. Respect this hold even though normal new-Short
-selection can be autonomous. Do **not** touch the completed video until the
-Maki brainstorming approves the revised creative direction.
+**2026-10-08 override for source94:** the user explicitly authorized starting the new Maki Short using the newly ranked YouTube-targeted tone/ideas, and permits multiple separately judged variants. The previous brainstorm-only hold is released. Select and produce the best supported first variant, then test others after it reaches the QA/artifact milestone. Preserve the old serious three-verdict video as an untouched internal control. No upload until final AI QA PASS; unlisted uploads are acceptable after that, while only the user makes videos public.
 
 This is a process-stage contract, **not** a claim that a Java enum/service,
 database record or auto-default has been implemented. Implement operational
