@@ -190,3 +190,55 @@ delete, or overwrite the current completed 86.959s three-verdict artifact.
 Preserve completed source94 job #30/artifact and accepted G9
 `PREMIUM_SDR_MAX_RICH` as the downstream picture grade for the **eventual**
 new final render when the user authorizes proceeding.
+
+
+## 2026-10-08 decision support — US-first AVD and retention ranking (PROVISIONAL)
+
+**Question:** Of the three Maki approaches A (Naoya arrogance roast), B (Maki's past-versus-present vindication), and C (Zenin clan/Toji family-history callback), which should be developed first to maximize Shorts-feed initial engagement, retained viewing, and engaged average view duration while avoiding the current early decline? The user reports that US viewers are the channel's largest geography. This reported audience priority is an editorial requirement, **not** proof of a US-specific preference for any tone or proof that the reported geography was independently verified in this turn.
+
+**Decision hypothesis:** Prioritize a **Naoya hypocrisy/ego roast as the first-second packaging**, supported by **Maki's prior treatment -> earned comeback -> Naoya humiliation** as the story engine. This is *A + compact B*, not a full Reddit-style moral trial and not a pure one-joke roast. No creative lock until discussion/approval.
+
+### Qualitative comparison (not measured forecast)
+
+| Dimension | A: Naoya roast alone | B: past -> present alone | C: Zenin/Toji callback |
+| --- | --- | --- | --- |
+| Initial 1–3-second swipe resistance | Highest candidate: obvious antagonist + instant contradiction | Medium-high if cold-open payoff first; lower if childhood recap/setup first | Medium for broad feed; depends on Toji lore recognition |
+| Early 5–20% retention | Strong if boast and first visual contradiction arrive immediately; risk if same joke repeats | Strong only when chronology is compressed and Naoya/conflict appears early | Lower because family comparison may need setup and multiple timelines |
+| Engaged AVD / sustained middle | Medium unless escalating beyond one joke | Potentially highest **if** story earns payoff; also greatest risk from long setup | Medium, with niche lore and crossover jumps |
+| Final payoff / shares / future-channel identity | High embarrassment/reversal, risk of cheap one-note meme | High emotional vindication; Hallway's stronger sub/share conversion makes depth worth keeping as a hypothesis | High among context-rich fans; narrower cold-audience accessibility |
+| Verdict | **Best single first test** for early retention | Best component for sustained watch time | Reserve as a light one-line callback or later standalone experiment |
+
+**Combined A+B outranks any pure candidate as the working creative bet**, since it uses the instantly understandable roast to earn attention, then switches to a very short prior-treatment receipt before escalating to a real on-screen result. This is not an empirically measured prediction: only three channel Shorts are published, none tests sarcasm/roasts, and existing videos differ in multiple dimensions.
+
+### US-first adaptation — creative requirement, not cultural stereotype
+
+- Use clear conversational **American English** with dry, confident, specific sarcasm rather than heavy regional slang, Reddit jargon, profanity, or lengthy moral vocabulary.
+- Make the premise understandable to an English-speaking viewer who knows the characters but cannot recall the exact episode: **Naoya believed Maki was beneath him; the footage proves otherwise**. Require no knowledge of obscure clan genealogy for the first 5–10 seconds.
+- Character hypocrisy and a sharply timed reversal drive humor; mock Naoya's conduct, entitlement, arrogance and evidenced contempt, never misogyny as a positive identity and never groups of real viewers.
+- Original anime dialogue/visual reactions are the **receipts**; avoid overtalking iconic source-audio moments. Source G9 finishing stays locked.
+- Storyboard for captions readable on a US mobile phone with sound optional; no fixed upload-time/US algorithm claim without geography/time-of-day data.
+
+### Candidate beat map for discussion, NOT a locked plan
+
+Target **approximately 50–65 seconds to trial** if credible evidence/story permits; shorter or longer only when the actual source story earns that runtime. Current preserved three-verdict master is 86.959 seconds and is not an experimental result. The time windows below are creative budgets, not source-video timestamps or an approved render:
+
+1. **0–2s:** open on Naoya's arrogant demeanor and a sharp contradiction, e.g. *"Naoya picked the worst person to underestimate."* Provide immediate character/action picture; avoid a cold definition of Zenin hierarchy.
+2. **2–8s:** visible quick receipt of contempt or arrogant Toji comparison (use authenticated original source line if quoted).
+3. **8–16s:** *one or two* verified earlier-treatment / Mai/Maki receipts, subordinated to the current conflict. Do not create a long chronology recap.
+4. **16–30s:** Naoya overcommits; Maki reads or counters his technique. Preserve visual action and relevant source audio; raise the stakes rather than repeating insults.
+5. **30–48s:** fight reverses; use Naoya reaction, Maki's decisive footage and the real source payoff *"Sorry. Can you repeat that?"* at a narratively natural point rather than narrating over it.
+6. **48–~60s:** short irony tag or emotional resolution with an optional very light Toji callback if understandable without exposition; no detached question/CTA that dilutes the payoff.
+
+**Important:** Do not frontload the *complete* win in the hook: tease the imbalance and promise a reversal, then let viewers experience the strongest payoff later. Source alignment, character framing, factual checks, full-episode caption verification and original-audio scene boundaries remain mandatory. Cross-episode footage availability/rights and previous Maki treatment receipts must be audited before locking B clips; do not invent episode IDs/times.
+
+### Experimental design and success metrics
+
+Treat three controllable axes **independently**: idea/premise, narrative tone, and actual receipt footage/visual edit. First produce a coherent combined A+B concept, then compare against the preserved serious three-verdict Short *as an internal editorial baseline only*. An uploaded comparison would not isolate tone if length, visuals and story all change; avoid falsely attributing outcomes.
+
+For a later controlled test, hold premise, length band, first visual proof and footage quality as close as practicable between a dry-roast and a serious narrator version. For a separate idea test, compare A-only against A+B with matched delivery/editing.
+
+Primary YouTube measurements: **stayed to watch** (swipe-to-view), engaged views, first 1–3s and 5/10/20%-of-runtime retention, audience-watch-ratio at ~50%, engaged AVD and average percentage viewed, plus completion; secondary: shares, subscriber gains per engaged view and return viewers. Compare similar runtimes; never optimize raw AVD by lengthening a lower-retention video. Review US geography split and US-specific retention *only if available*; current country preference is user-reported.
+
+Owned-channel baseline in this file: three published Shorts, all with early retention decline; the Hallway Short has the highest processed average percentage viewed (37.68%) and leads known shares/subscriber conversion. This **motivates** fast clarity plus story payoff; it does not prove the hybrid is a winner. Confidence is **medium for conceptual choice / low for performance magnitude**.
+
+**Creative checkpoint:** present the ranking, select the exact Naoya roast/emotional-payback balance with the user, and only then authorize an editorial/source audit and eventual render. No pipeline restart, full-Short render, requeue, publish, deployment or code change performed for this analysis.
