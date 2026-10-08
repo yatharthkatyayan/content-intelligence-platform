@@ -1849,3 +1849,11 @@ Durable research/stage contract:
 approved the concept; preserve the completed 86.959s source94 three-verdict
 master and downstream selected 1080 G9 grade. No code/runtime stage has yet
 been implemented for this newly documented pre-script gate.
+
+## 2026-10-08 — multi-Short retention experiments + publication setup phase 1
+
+User decision: **do not require one winning Maki tone**. The platform may develop and later publish **multiple substantively different Shorts** to learn from actual retention. US is the user-reported leading viewer geography; verify geography metrics when possible. The lead creative hypotheses remain Naoya roast, roast+compact Maki vindication, emotional Maki past/present, optional Zenin/Toji family-history callback. Experimental uploads must not be near-duplicate clones.
+
+**Publication takes priority before restarting the Maki pipeline.** Existing OAuth is read-only and writer disabled; the branch now has an explicitly disabled, independent publishing OAuth scope flag `YOUTUBE_PUBLICATION_OAUTH_ENABLED` preparing upload and finalization scopes. This is code preparation, **not live authorisation or deployment**. `YOUTUBE_PUBLICATION_WRITE_ENABLED` is still OFF. The existing Markdown-only `GENERATED_SHORT_SCORES.md` is not an enforced per-artifact gate; the current 8.0/10 Maki master (pacing/retention 6.8) does not pass the *suggested*, not yet finalized high-retention candidate criterion (overall >=8.5, hook/pacing >=8, no critical defects). Real audience retention exists only after publication.
+
+Next publication setup phases: validate/deploy OAuth flag code using **local** gate, implement a persisted quality-approved per-artifact publication check, verify expected YouTube destination channel and Google API public-upload audit status, obtain user's browser OAuth consent once enabled, then authorized unlisted/private test and individual public approval. No upload/requeue/render was initiated. Full charter: `docs/YOUTUBE_PUBLICATION_READINESS.md`.
