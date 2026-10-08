@@ -1,7 +1,7 @@
 # Next Quality-First Short 002 — Yuji Convicts Himself (Source 95)
 
 Date: 2026-10-08
-Run status: **ACTIVE — full 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925/1,925, 44 corrected spans, 2 suppression spans, 4 ambiguities); independent Pass 2 IN PROGRESS (375/1,925 reviewed through raw index 374). No G9 render or upload.**
+Run status: **ACTIVE — full 1,925-word WHISPER_X baseline; Pass 1 COMPLETE (1,925/1,925, 44 corrected spans, 2 suppression spans, 4 ambiguities); independent Pass 2 IN PROGRESS (569/1,925 reviewed through raw index 568, 29.56%). No G9 render or upload.**
 Repository branch: `feature/engagement-bait-cross-episode-render`
 
 ## SOP 1–4: Current state and channel evidence
@@ -617,3 +617,16 @@ Independent caption-verification Pass 2 has durably reviewed and checkpointed **
 **Next authorized stage after phase handoff:** start independent Pass2 at **raw index 375**, recompare each baseline word with original CC and other admissible context, preserve raw time authority and record both verified lexical decisions and separately unsafe original-audio caption intervals. Do not launch paid GPUs or G9 render until both full passes and all subsequent quality gates pass.
 
 **Pass2 chunk 2 milestone notification independently verified:** `notification.send` control [#2238](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2238) persisted Telegram event **#703**; separate `notification.event` readback [#2239](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2239) confirmed **DELIVERED** first attempt at **2026-10-08T20:48:26.355681Z**, last error null. User requested to continue next independent Pass2 phase at immutable raw index 375.
+
+
+## 2026-10-09 — PASS 2 CHUNK 3 COMPLETE (375–568)
+
+**Independent ChatGPT Pass2 review completed for raw immutable source95 WHISPER_X words 375–568 (194 words); cumulative Pass2 569/1,925 (29.56%), reviewed-through index 568, next index 569.** All indexes 0–568 form a contiguous nonoverlapping verified-review range. The original 1,925-word source fingerprint, alignment/config fingerprints, word indexes, order and timestamps remain unmodified. Authoritative detailed decisions: `docs/transcript-verification/source-95-pass2-ledger.json` commit `5d42aa0e316ebed855abe4639c0bb7e80f1829d8`.
+
+**Source-backed lexical results:** raw `Judge Mann` at 375–376 and 460–461 independently normalized to `Judgeman`; initial raw `I` at index479 (~328.204s, WhisperX score 0.0; 0.020s) was identified as an unsupported duplicate before the real `Think I even won some` and suppressed; raw `then` at 559 corrected to dubbed `And`. Original source English CC #2080 supplied exact episode dialog; raw transcript #2070 retained the actual word-timing evidence. The `want to` versus `wanna` representation does not require inventing a word correction.
+
+**Critical long-gap reconciliation:** original WHISPER_X indexes525–527 hold only sparse/incorrect text across roughly 345.44–376.21s. Independently reconstructed **94 verified-context lexical words** from 13 original, source-attached English CC cues covering Yuji's three alternate courtroom responses, evidence uncertainties, and `I regret it!`. This is corroborated *partially* by existing original English-dub scoped timing probes #2111/#2158/#2230 and complete scored regret phrase #2206. The local 360–375.8s small.en retry #2233 returned only `Yes!` and cannot establish silence or precise timestamps for the other spoken words. Explicitly retain **SOURCE_AUDIO_CAPTION_UNSAFE** on ~345.44–376.21s. The missing `But what if` prefix at baseline 528–531 is likewise restored only lexically; no invented prefix word times. In any future native PLAY_SOURCE scene touching these spans, validate selected-range original-audio word timings or use relevant muted footage plus source-truthful original creator narration; do not auto-render all inserted words as timed source captions.
+
+**Independent scope boundary:** 194 additional indexed words examined; opening music/raw indexes0–2 still await final ambiguity reconciliation; native-caption safety of the isolated `That badge.` audio at 204–206s remains tracked. No 1,925-word raw import, full-ASR restart, new heavy job, paid GPU, G9 render, YouTube upload, or Spring READY submission was performed.
+
+**Next phase after user continuation:** begin Pass2 at original index **569**, compare each word against original English dubbed CC and existing credible original audio/context, preserve timing/index invariants, maintain cumulative coverage. Do not restart earlier chunks or turn CC timestamps into invented word anchors.
