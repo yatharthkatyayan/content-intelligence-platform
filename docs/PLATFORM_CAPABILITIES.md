@@ -602,7 +602,7 @@ when YouTube generates downloadable reports.
 - `YOUTUBE_PUBLICATION_WRITE_ENABLED=false` continues as the separate upload/publication write gate, left **off**.
 - Existing `publication.*` actions and workers are unchanged, including human approval before public/scheduled finalization.
 - Repository code + focused scope tests committed; **no compile/deploy/live OAuth or upload validation has been claimed** at this checkpoint.
-- A per-artifact, persisted quality/retention-prediction approval is still a missing runtime safety gate; the viewer-score ledger is Markdown only. See `docs/YOUTUBE_PUBLICATION_READINESS.md` for full gate, channel check, API audit constraint, test process and external next actions.
+- User explicitly chose existing dedicated **AI QA** as the release-score gate: >=8.5 overall, >=8 hook, >=8 pacing, no critical defects. Record PASS in `docs/GENERATED_SHORT_SCORES.md` before initiating any upload. **Do not build a redundant Java/database quality-score gate.** See `docs/YOUTUBE_PUBLICATION_READINESS.md` for full process, channel and audit prerequisites.
 - Do not flip either switch or upload a review copy yet. Google APIs for unverified projects can force new uploads private and block public visibility until audit.
 
 
