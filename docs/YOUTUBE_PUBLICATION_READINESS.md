@@ -132,3 +132,17 @@ After validated local updater deployment, request control `youtube.auth-url` wit
 - OAuth publishing-consent control URL request was blocked by tool safety checks, so no live generated Google URL or publishing-token claim. The **local interactive browser route** remains `http://localhost:8080/api/v1/youtube/oauth/authorize?publication=true`. User needs to open it on the Content Platform host PC, select Anime Moment Lab, review scopes and complete the local callback. If OAuth errors, obtain exact error only; never share code/token/secrets.
 - User ACTION_REQUIRED Telegram notification **#574** was enqueued by control #1851; control #1852 verified **DELIVERED** in one attempt at `2026-10-08T09:17:42.334258Z`.
 - Both publication flags remain disabled; no upload/render/queue/publication triggered. After user says `OAuth done`, verify the new grant/channel and then separately inspect API project public-upload eligibility before authorizing any upload.
+
+## 2026-10-08 post-consent verification — user reports completed browser authorization
+
+User explicitly replied **"done"** after opening the local publishing consent route. Treat this as the user's completion report, **not** proof of the scope list until the server verifies it.
+
+Read-only live checks through control issues **#1854** and **#1855** both returned HTTP 200. The only connected channel is **Anime Moment Lab**, ID **UCTRpUFj2JlOaEmprYFjaylw**. These calls do not prove write scopes.
+
+To avoid blind assumptions about granted scopes, the branch now exposes a token-free server-side diagnostic:
+- `src/main/java/com/yatharth/contentplatform/youtube/auth/YouTubeOAuthService.java`: `getAuthorizedScopeStatus()` introspects the current access token via Google's HTTPS tokeninfo POST with the token only in a private request body; the method returns **only** granted scope names and booleans for `youtube.upload` and `youtube.force-ssl`. Never return or log tokens. If remote inspection fails, report a sanitized failure and do not claim publishing access.
+- `src/main/java/com/yatharth/contentplatform/youtube/controller/YouTubeOAuthController.java`: `GET /api/v1/youtube/oauth/granted-scopes`.
+- `control-agent/app.py`: read-only `youtube.auth-scopes` action. Focused Java and Python tests for mapping/partial grants.
+- Continue using `youtube.auth-test` and `youtube.channels` for destination identity and `youtube.auth-scopes` for **actual Google-granted permission**. The user need not repeat OAuth unless diagnostic reports a missing scope.
+
+**No upload or publication was initiated.** `YOUTUBE_PUBLICATION_WRITE_ENABLED=false` remains the default/fail-closed setting, and model-led QA in the dedicated stage remains mandatory: >=8.5 overall, >=8 hook, >=8 pacing/retention and zero critical defects.
