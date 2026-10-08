@@ -1204,7 +1204,7 @@
       }
     },
     "phase10d": {
-      "status": "PHASE10D_ALL_7_PREVIOUSLY_ORPHANED_CUES_NOW_HAVE_ACOUSTIC_EVIDENCE_STAGE_AND_LEXICAL_CHECKS_PENDING",
+      "status": "PHASE10D_CORE_SEVEN_CUES_AUDIO_EVIDENCE_COMPLETE_REGRET_REPAIRED_TELEGRAM_DELIVERED_PENDING_STAGES",
       "sourceContentId": 95,
       "model": "medium.en",
       "engine": "WHISPER_X",
@@ -1327,7 +1327,7 @@
           "status": "NINE_WORDS_ZERO_REJECTED",
           "wordCount": 9,
           "stageIssue": 2207,
-          "stageStatus": "PENDING",
+          "stageStatus": "STAGED",
           "words": [
             "but this excuse is the most relatable. Let's hope."
           ]
@@ -1344,7 +1344,7 @@
             "You're"
           ],
           "stageIssue": 2208,
-          "stageStatus": "PENDING",
+          "stageStatus": "STAGED_PARTIAL_ONLY",
           "independentOriginalAudioIssue": 2209,
           "words": [
             "incredible 790.170-790.717 0.667"
@@ -1422,7 +1422,31 @@
             374.65,
             376.22
           ],
-          "target": "I regret it!"
+          "target": "I regret it!",
+          "status": "HTTP200_THREE_OUT_OF_THREE_ORIGINAL_AUDIO_WORDS",
+          "words": [
+            {
+              "text": "I",
+              "start": 375.397,
+              "end": 375.517,
+              "confidence": 0.795
+            },
+            {
+              "text": "regret",
+              "start": 375.578,
+              "end": 376.039,
+              "confidence": 0.845
+            },
+            {
+              "text": "it!",
+              "start": 376.12,
+              "end": 376.2,
+              "confidence": 0.831
+            }
+          ],
+          "rejected": [],
+          "stageIssue": 2214,
+          "stageStatus": "PENDING"
         }
       ],
       "acousticOriginalZeroEvidenceCuesRemaining": 0,
@@ -1433,7 +1457,14 @@
         2205,
         2206,
         2209
-      ]
+      ],
+      "telegram": {
+        "sourceIssue": 2213,
+        "eventId": 688,
+        "readbackIssue": 2215,
+        "status": "DELIVERED",
+        "deliveredAt": "2026-10-08T19:56:23.708878Z"
+      }
     }
   },
   "repairCandidates": [
@@ -1502,8 +1533,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10D_CORE_7_SHORT_CUE_SOURCE_AUDIO_TRIAGE_COMPLETE",
-    "next": "Read terminal stage #2207/#2208/#2210/#2211/#2212 and bounded lexical original-audio controls #2205/#2206/#2209. Keep 'You're incredible' incomplete pending truthful phonetic source proof. Reconcile remaining full-episode source words including rapid closing wife/Wi-Fi, 1355 days and short you, and code-backed immutable versioned transcript preview; two mandatory complete independent word-by-word passes still follow.",
-    "notes": "7/7 formerly zero-evidence cues now at least partially scored, only 6/7 fully scored; full episode raw=1925+52 cached windows and #2191 preview=2009 not imported, 0/0 captions; local CPU/no paid GPU. Probe #2205 grave sentence 5 rejected (not complete)."
+    "phase": "PHASE10D_CLOSED_AT_SAFE_ORIGINAL_DUB_CHECKPOINT",
+    "next": "Phase10E: verify stage controls #2210/#2211/#2212/#2214 and independent small.en #2209. Preserve unscored 'You're', original-dub 'you/days', grave line, final wife/Wi-Fi ambiguity; audit whole-episode source-word coverage/dedup, construct comprehensive immutable new transcript before Pass1 then full independent Pass2.",
+    "notes": "7/7 formerly empty acoustic cues now at least partially anchored; 6 complete/1 incomplete; 'I regret it!' 3/3 newly scored. Spring baseline unchanged 1925 words/52 windows; #2191 read-only 2009 preview; Pass1=0 Pass2=0, no render/publish or paid GPU. Telegram #688 DELIVERED via #2215."
   }
 }
