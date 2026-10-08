@@ -34,3 +34,13 @@ The standard `publication.approve` route and broad `YOUTUBE_PUBLICATION_WRITE_EN
 6. Rich Telegram success or blocker notification with actual target, YouTube ID, verification, and visibility, verify delivery. On Google audit/privacy rejection, stop and report; the user can schedule through YouTube Studio. Do not blindly retry a mutating request when outcome is uncertain. Check actual status first.
 
 **Checkpoint:** Code committed, first deploy/action result pending. Never claim the video is scheduled before the live API readback.
+
+## Completed real YouTube schedule — 2026-10-08
+
+**SCHEDULE VERIFIED.** Local deploy control #1963 confirmed SHA `978f332c2b946978ab5b99e97c0131363cb1c421`, **111 Spring tests PASS / zero failures**, with control/media build and deployment gates. Live Google preflight #1964 returned `B2XHz2aLbdE` UNLISTED, processed, `publishAt=null` and platform status READY_FOR_PUBLISHING. **Single** mutating control #1965 `publication.schedule-review` (idempotency key `schedule-naoya-20-20261008-1815z-once`) returned HTTP **200**, publication **#20** now **SCHEDULED**, `privacyStatus=private`, `proposedPublishAt=2026-10-08T18:15:00Z`, no `publishedAt`. Exact video ID **B2XHz2aLbdE** and media job **#36**; no duplicate upload or changes to other records.
+
+Crucially, independent live YouTube `publication.youtube-schedule` control **#1966** returned HTTP **200** with actual Google `privacyStatus=private`, `publishAt=2026-10-08T18:15:00Z`, `uploadStatus=processed` and platform status SCHEDULED. This confirms Google has accepted the timed release: **Thursday 2026-10-08 23:45 IST / 14:15 EDT / 11:15 PDT**.
+
+**Post-operation safety:** commit `9bb282642676ecaa7452107e29c46df5cbdcb633` reverted `src/main/resources/application.properties` `content.publication.review-schedule-media-job-id` fallback to **0**. Deploy and verify after this commit; `YOUTUBE_PUBLICATION_WRITE_ENABLED=false` remains unchanged, and the unlisted-upload permit stays 0. The scheduled publication is owned by YouTube after successful status/publishAt write; the periodic local processor only reconciles status after publication.
+
+**Important:** The video is **private until the scheduled time**; a user without channel owner permissions may not be able to open its previous unlisted link before then. We cannot assert that YouTube has actually made it PUBLIC *until after* 23:45 IST and a fresh live status read-back. The scheduling consent applies only to this one QA-approved Short. Real U.S. view/retention results will be recorded after public release. Google API unverified-audit policy may affect visibility: if privacy remains private after the target time, notify the user and request they complete publication through Studio.
