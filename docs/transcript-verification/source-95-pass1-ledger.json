@@ -434,7 +434,7 @@
       ]
     },
     "phase10": {
-      "status": "PHASE10A_CHECKPOINTED_MICRO_ASR_PENDING_CODE_NOT_DEPLOYED",
+      "status": "INDEPENDENT_SMALL_EN_DIAGNOSTIC_COMPLETE_AWAITING_LOCAL_UPDATER_AND_MEDIUM_EN_SLACK_REVIEW",
       "analysis": {
         "sourceCCIssues": 2080,
         "rawBaselineIssue": 2070,
@@ -567,20 +567,55 @@
         {
           "issue": 2142,
           "model": "small.en",
+          "engine": "WHISPER_X",
+          "status": "HTTP_200_COMPLETE_PROVISIONAL_EVIDENCE",
           "time": [
             345.75,
             349.75
           ],
-          "state": "PROCESSING_OR_PENDING"
+          "sourceOriginalDubAudioStream": 1,
+          "wordCount": 11,
+          "recovered": [
+            {
+              "text": "prove",
+              "start": 348.065,
+              "end": 348.246,
+              "confidence": 0.79
+            },
+            {
+              "text": "I",
+              "start": 348.306,
+              "end": 348.346,
+              "confidence": 0.988
+            },
+            {
+              "text": "entered",
+              "start": 348.406,
+              "end": 348.587,
+              "confidence": 0.885
+            }
+          ]
         },
         {
           "issue": 2143,
           "model": "small.en",
+          "engine": "WHISPER_X",
+          "status": "HTTP_200_COMPLETE_PROVISIONAL_EVIDENCE",
           "time": [
             416.9,
             419.3
           ],
-          "state": "QUEUED_OR_PENDING"
+          "sourceOriginalDubAudioStream": 1,
+          "wordCount": 7,
+          "recovered": [
+            {
+              "text": "ATM",
+              "start": 418.252,
+              "end": 418.776,
+              "confidence": 0.649
+            }
+          ],
+          "warning": "captures in output score 0.293 is low/noisy, NOT verified against CC 'captured'"
         }
       ],
       "newOption": {
@@ -605,6 +640,11 @@
         "deliveryStatus": "DELIVERED",
         "deliveryAttemptCount": 1,
         "deliveredAt": "2026-10-08T18:58:05.309384Z"
+      },
+      "predeploymentControls": {
+        "listenerStatus": 2147,
+        "updaterStatus": 2148,
+        "results": "PENDING"
       }
     }
   },
@@ -674,8 +714,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10A_SAFE_HANDOFF_TELEGRAM_DELIVERED",
-    "next": "Check terminal controls #2142 and #2143. Deploy local updater after diagnostic work clears, read back health/SHA/test gates, then run opt-in cueEndSlackSeconds<=1.25 micro windows and evaluate authentic acoustic scores against unresolved words. Do not import until full coverage.",
-    "notes": "No paid GPU, no renderer/publish, Pass 1 and 2 remain zero; original 1925-word version and 52 caches intact; Phase9 1932-word preview remains nonmutating."
+    "phase": "PHASE10B_ACOUSTIC_DIAGNOSTICS_COMPLETE",
+    "next": "Verify predeploy control issues #2147/#2148. Trigger normal local updater, verify all gates and exact deployed SHA; then retest medium.en cueEndSlackSeconds=0.9 source 95 original-dub windows and audit rejected tokens.",
+    "notes": "small.en diagnosis recovered source audio-timed prove/I/entered/ATM but is NOT full authority. Spring unchanged 1925 words, 52 caches, pass1/2 0."
   }
 }
