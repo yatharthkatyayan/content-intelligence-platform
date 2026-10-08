@@ -858,7 +858,7 @@
       }
     },
     "phase10c": {
-      "status": "THREE_BOUNDED_CPU_DIAGNOSTICS_DISPATCHED",
+      "status": "CRITICAL_NEGATION_MEDIUM_EN_STAGED_7_WORDS_OTHER_WAVEFORM_EVIDENCE_PERSISTED",
       "sourceContentId": 95,
       "referenceRawFingerprint": "033298871410c555c6ac2449a020e35c5b5893b326f3352bedcb79b50c28aadc",
       "controls": [
@@ -869,7 +869,17 @@
             554.1
           ],
           "mode": "medium.en original CC audio forced alignment cueEndSlackSeconds=1.0",
-          "target": "critical negation can't"
+          "target": "critical negation can't",
+          "status": "HTTP200_SEVEN_OF_SEVEN_TIMED",
+          "missingWord": {
+            "text": "can't",
+            "start": 551.944,
+            "end": 552.145,
+            "confidence": 0.499
+          },
+          "independentOriginalAudioIssue": 2167,
+          "stageIssue": 2176,
+          "stageStatus": "STAGED"
         },
         {
           "issue": 2174,
@@ -878,7 +888,16 @@
             1417.5
           ],
           "mode": "local small.en independent audio transcript",
-          "target": "13 epilogue rejects, Wi-Fi/wife"
+          "target": "13 epilogue rejects, Wi-Fi/wife",
+          "status": "HTTP200_FORTY_THREE_SCORED_SOME_LOW_CONFIDENCE",
+          "wordCount": 43,
+          "lexicalAmbiguity": "wife versus Wi-Fi; source audio acoustic confidence cannot prove intended written wording",
+          "lowConfidenceExamples": [
+            "of 0.052",
+            "I 0.004",
+            "you 0.073"
+          ],
+          "modelProvenance": "WHISPER_X small.en separate original-dub audio"
         },
         {
           "issue": 2175,
@@ -887,12 +906,80 @@
             1365.3
           ],
           "mode": "local small.en independent audio transcript",
-          "target": "to worry / days / what are you"
+          "target": "to worry / days / what are you",
+          "status": "HTTP200_THIRTY_TIMED_WORDS_MIXED_CONFIDENCE",
+          "wordCount": 30,
+          "evidence": {
+            "to": [
+              1355.401,
+              1355.461,
+              0.764
+            ],
+            "worry": [
+              1355.521,
+              1355.761,
+              0.926
+            ],
+            "days": [
+              1357.926,
+              1358.226,
+              0.847
+            ],
+            "what": [
+              1362.755,
+              1362.835,
+              0.998
+            ],
+            "you": [
+              1362.935,
+              1362.995,
+              0.007
+            ]
+          }
         }
       ],
       "blocked": "Whole-medium.en revision, two caption passes and rendering until timing/provenance/coverage verified",
       "pass1Reviewed": 0,
-      "pass2Reviewed": 0
+      "pass2Reviewed": 0,
+      "additionalRequested": [
+        {
+          "issue": 2177,
+          "range": [
+            533.8,
+            549
+          ],
+          "purpose": "Remove mis-timed original narrator words via authentic earlier Yuji reactions"
+        },
+        {
+          "issue": 2178,
+          "range": [
+            1113.2,
+            1129
+          ],
+          "purpose": "Penal Code Article 39 lexical repair"
+        },
+        {
+          "issue": 2179,
+          "range": [
+            345,
+            349
+          ],
+          "purpose": "Clean pre-346 stray original word from Yuji reasoning"
+        },
+        {
+          "issue": 2180,
+          "range": [
+            1353.6,
+            1358.9
+          ],
+          "purpose": "Original medium.en now score source-dub to worry / days"
+        },
+        {
+          "issue": 2181,
+          "mode": "PREVIEW_ONLY_NOT_IMPORTED",
+          "purpose": "Auditable technical composite 7 selections; NOT final approved coverage"
+        }
+      ]
     }
   },
   "repairCandidates": [
@@ -961,8 +1048,8 @@
   ],
   "checkpoint": {
     "date": "2026-10-09",
-    "phase": "PHASE10C_CPU_PROBES_RUNNING",
-    "next": "Read terminal issue outputs #2173/#2174/#2175, isolate acoustically verified words and decide safe model-specific provenance. Audit all 43 sparse CC cues, repair mis-timed original words with bounded scoped previews, and only after full episode coverage import a new baseline for two independent full word-by-word passes.",
-    "notes": "Original 1925 words + 52 cached source windows unchanged, 92 provisional evidence words staged in Phase10B; no paid GPU or render."
+    "phase": "PHASE10C_NEGATION_STAGED_PENDING_COMPOSITE_AND_BOUNDED_GAP_RESULTS",
+    "next": "Read terminal issues #2177/#2178/#2179/#2180/#2181; stage only authentic complete source candidates. For 1404-1417 review wife/Wi-Fi and other low-score originals, do not guess. Audit whole episode all cues before import and two full word-by-word passes.",
+    "notes": "Local CPU only. Full Spring baseline still 1925 WHISPER_X words/52 caches, Pass1 0 Pass2 0, no render."
   }
 }
