@@ -20,8 +20,13 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.SecureRandom;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class YouTubeOAuthService {
@@ -31,6 +36,27 @@ public class YouTubeOAuthService {
 
     private static final String USER_KEY =
             "youtube-user";
+
+    private static final Duration AUTH_STATE_TTL =
+            Duration.ofMinutes(15);
+
+    private static final int MAX_PENDING_AUTHORIZATIONS = 20;
+
+    private final SecureRandom authorizationRandom = new SecureRandom();
+
+    private final Map<String, PendingAuthorization> pendingAuthorizations =
+            new ConcurrentHashMap<>();
+
+    private record PendingAuthorization(
+            Instant createdAt,
+            boolean publicationScopes
+    ) {}
+
+    static boolean isAuthorizationStateCurrent(Instant createdAt, Instant now) {
+        return createdAt != null
+                && !createdAt.isAfter(now)
+                && now.isBefore(createdAt.plus(AUTH_STATE_TTL));
+    }
 
     private static final GsonFactory JSON_FACTORY =
             GsonFactory.getDefaultInstance();
@@ -257,19 +283,57 @@ public class YouTubeOAuthService {
         }
     }
 
-    public String createAuthorizationUrl() {
+    public synchronized String createAuthorizationUrl() {
+        return createAuthorizationUrl(false);
+    }
+
+    /**
+     * An explicit publishing consent request never changes the read-only
+     * default and never enables the independent publication write switch.
+     */
+    public synchronized String createAuthorizationUrl(
+            boolean requestPublicationScopes
+    ) {
         try {
             HttpTransport httpTransport =
                     GoogleNetHttpTransport.newTrustedTransport();
 
+            boolean usePublicationScopes =
+                    requestPublicationScopes || publicationScopesEnabled;
+
             GoogleAuthorizationCodeFlow flow =
-                    buildFlow(httpTransport);
+                    buildFlow(httpTransport, usePublicationScopes);
+
+            Instant now = Instant.now();
+            pendingAuthorizations.entrySet().removeIf(entry ->
+                    !isAuthorizationStateCurrent(
+                            entry.getValue().createdAt(), now
+                    )
+            );
+
+            if (pendingAuthorizations.size() >= MAX_PENDING_AUTHORIZATIONS) {
+                throw new IllegalStateException(
+                        "Too many pending YouTube authorization attempts"
+                );
+            }
+
+            byte[] nonce = new byte[32];
+            authorizationRandom.nextBytes(nonce);
+            String state = Base64.getUrlEncoder()
+                    .withoutPadding()
+                    .encodeToString(nonce);
+
+            pendingAuthorizations.put(
+                    state,
+                    new PendingAuthorization(now, usePublicationScopes)
+            );
 
             return flow.newAuthorizationUrl()
                     .setRedirectUri(redirectUri)
+                    .setState(state)
                     .set("prompt", "consent")
+                    .set("include_granted_scopes", "true")
                     .build();
-
         } catch (Exception exception) {
             throw new IllegalStateException(
                     "Failed to create YouTube OAuth authorization URL",
@@ -278,10 +342,26 @@ public class YouTubeOAuthService {
         }
     }
 
-    public void authorize(String code) {
+    public synchronized void authorize(String code, String state) {
         if (code == null || code.isBlank()) {
             throw new IllegalArgumentException(
                     "YouTube OAuth authorization code is required"
+            );
+        }
+        if (state == null || state.isBlank()) {
+            throw new IllegalArgumentException(
+                    "YouTube OAuth state is required"
+            );
+        }
+
+        PendingAuthorization pending = pendingAuthorizations.remove(state);
+        if (pending == null
+                || !isAuthorizationStateCurrent(
+                        pending.createdAt(), Instant.now()
+                )) {
+            throw new IllegalArgumentException(
+                    "Invalid, expired or already-used YouTube OAuth state; "
+                            + "start authorization again"
             );
         }
 
@@ -290,17 +370,23 @@ public class YouTubeOAuthService {
                     GoogleNetHttpTransport.newTrustedTransport();
 
             GoogleAuthorizationCodeFlow flow =
-                    buildFlow(httpTransport);
+                    buildFlow(httpTransport, pending.publicationScopes());
 
             GoogleTokenResponse tokenResponse =
                     flow.newTokenRequest(code.trim())
                             .setRedirectUri(redirectUri)
                             .execute();
 
-            flow.createAndStoreCredential(
-                    tokenResponse,
-                    USER_KEY
-            );
+            if (tokenResponse.getRefreshToken() == null
+                    || tokenResponse.getRefreshToken().isBlank()) {
+                throw new IllegalStateException(
+                        "Google did not return an offline refresh token; "
+                                + "the previous authorization is unchanged"
+                );
+            }
+
+            // Only replace the stored grant after the new offline token exists.
+            flow.createAndStoreCredential(tokenResponse, USER_KEY);
 
         } catch (Exception exception) {
             throw new IllegalStateException(
@@ -312,6 +398,13 @@ public class YouTubeOAuthService {
 
     private GoogleAuthorizationCodeFlow buildFlow(
             HttpTransport httpTransport
+    ) throws Exception {
+        return buildFlow(httpTransport, publicationScopesEnabled);
+    }
+
+    private GoogleAuthorizationCodeFlow buildFlow(
+            HttpTransport httpTransport,
+            boolean usePublicationScopes
     ) throws Exception {
 
         GoogleClientSecrets clientSecrets =
@@ -328,7 +421,7 @@ public class YouTubeOAuthService {
                 httpTransport,
                 JSON_FACTORY,
                 clientSecrets,
-                requestedScopes(publicationScopesEnabled)
+                requestedScopes(usePublicationScopes)
         )
                 .setDataStoreFactory(
                         new FileDataStoreFactory(
