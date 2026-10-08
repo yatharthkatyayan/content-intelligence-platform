@@ -19,16 +19,22 @@ public class PublicationQueueProcessor {
     @Value("${content.publication.youtube-write-enabled:false}")
     private boolean youtubeWriteEnabled;
 
+    @Value("${content.publication.review-only-media-job-id:0}")
+    private long reviewOnlyMediaJobId;
+
     @Scheduled(
             fixedDelayString =
                     "${content.publication.queue.poll-ms:5000}"
     )
     public void processQueue() {
-        if (!youtubeWriteEnabled) {
-            return;
+        if (youtubeWriteEnabled) {
+            processNextUpload();
+            processNextApprovedPublication();
+        } else if (reviewOnlyMediaJobId > 0) {
+            // Deliberately no processNextApprovedPublication() here.
+            // The user, not this worker, handles public visibility.
+            processReviewOnlyUpload();
         }
-        processNextUpload();
-        processNextApprovedPublication();
     }
 
     @Scheduled(
@@ -151,9 +157,18 @@ public class PublicationQueueProcessor {
     }
 
     private void processNextUpload() {
-        PublicationUploadWork work =
-                publicationService.claimNextUpload();
+        uploadClaimed(publicationService.claimNextUpload());
+    }
 
+    private void processReviewOnlyUpload() {
+        uploadClaimed(
+                publicationService.claimReviewOnlyUpload(
+                        reviewOnlyMediaJobId
+                )
+        );
+    }
+
+    private void uploadClaimed(PublicationUploadWork work) {
         if (work == null) {
             return;
         }
