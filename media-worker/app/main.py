@@ -17,7 +17,7 @@ from urllib.parse import unquote, urlparse
 from urllib.request import Request, urlopen
 
 from fastapi import Body, FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from .anime_shot_analyzer import analyze_shots, sample_visual_context
 from .groq_transcriber import (
@@ -441,6 +441,18 @@ class CreativeAudioDesign(BaseModel):
 
 
 class CreativeRenderRequest(BaseModel):
+    # G9 is the approved anime default, but never reinterpret deliberate
+    # explicit grade overrides or change image-only/non-anime jobs.
+    @model_validator(mode="before")
+    @classmethod
+    def default_approved_anime_grade(cls, raw):
+        if not isinstance(raw, dict) or "pictureGrade" in raw:
+            return raw
+        source = raw.get("sourceUrl")
+        if isinstance(source, str) and source.lower().startswith("local-media:"):
+            return {**raw, "pictureGrade": "PREMIUM_SDR_MAX_RICH"}
+        return raw
+
     sourceUrl: Optional[str] = None
 
     scenes: List[CreativeScene] = Field(
