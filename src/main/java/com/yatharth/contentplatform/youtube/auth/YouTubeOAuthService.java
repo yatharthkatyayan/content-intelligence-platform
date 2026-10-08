@@ -4,6 +4,8 @@ import com.google.api.client.auth.oauth2.Credential;
 import com.google.api.client.googleapis.auth.oauth2.GoogleAuthorizationCodeFlow;
 import com.google.api.client.googleapis.auth.oauth2.GoogleClientSecrets;
 import com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport;
 import com.google.api.client.http.HttpRequestInitializer;
 import com.google.api.client.http.HttpResponseException;
@@ -26,6 +28,8 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+import java.util.Arrays;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
@@ -152,6 +156,74 @@ public class YouTubeOAuthService {
                     exception
             );
         }
+    }
+
+    /**
+     * Performs a diagnostic-only HTTPS scope inspection. Access and refresh
+     * tokens are never returned to clients, logs or the control issue bridge.
+     * This does not upload or modify any YouTube video.
+     */
+    public Map<String, Object> getAuthorizedScopeStatus() {
+        String token = getAuthorizedAccessToken();
+        try {
+            HttpTransport transport =
+                    GoogleNetHttpTransport.newTrustedTransport();
+            var request = transport.createRequestFactory()
+                    .buildPostRequest(
+                            new GenericUrl(
+                                    "https://oauth2.googleapis.com/tokeninfo"
+                            ),
+                            new UrlEncodedContent(
+                                    Map.of("access_token", token)
+                            )
+                    );
+            request.setConnectTimeout(15_000);
+            request.setReadTimeout(15_000);
+
+            var response = request.execute();
+            try {
+                JsonNode result = new ObjectMapper()
+                        .readTree(response.getContent());
+                String scopeText = result.path("scope").asText("");
+                if (scopeText.isBlank()) {
+                    throw new IllegalStateException(
+                            "Google scope inspection returned no scopes"
+                    );
+                }
+                return summarizeGrantedScopes(
+                        Set.copyOf(
+                                Arrays.asList(scopeText.trim().split("\\s+"))
+                        )
+                );
+            } finally {
+                response.disconnect();
+            }
+        } catch (Exception exception) {
+            // Never include tokeninfo request URLs, token values, or raw
+            // Google response bodies in operator-visible error messages.
+            throw new IllegalStateException(
+                    "Unable to verify granted YouTube OAuth scopes "
+                            + "using Google's token inspection endpoint"
+            );
+        }
+    }
+
+    static Map<String, Object> summarizeGrantedScopes(
+            Set<String> scopes
+    ) {
+        boolean upload = scopes.contains(
+                "https://www.googleapis.com/auth/youtube.upload"
+        );
+        boolean manage = scopes.contains(
+                "https://www.googleapis.com/auth/youtube.force-ssl"
+        );
+        return Map.of(
+                "authorized", true,
+                "grantedScopes", scopes.stream().sorted().toList(),
+                "uploadScopeGranted", upload,
+                "manageScopeGranted", manage,
+                "publishingScopesGranted", upload && manage
+        );
     }
 
     public synchronized String getAuthorizedAccessToken() {
