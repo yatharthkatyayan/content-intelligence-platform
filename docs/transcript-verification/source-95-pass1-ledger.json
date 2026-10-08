@@ -1400,7 +1400,21 @@
             363.05,
             365.02
           ],
-          "target": "then I might be digging my own grave"
+          "target": "then I might be digging my own grave",
+          "status": "HTTP200_PARTIAL_THREE_SCORED_FIVE_REJECTED",
+          "scored": [
+            "be 364.050-364.151 0.580",
+            "digging 364.191-364.454 0.928",
+            "my 364.494-364.616 0.727"
+          ],
+          "rejected": [
+            "then",
+            "I",
+            "might",
+            "own",
+            "grave"
+          ],
+          "blocked": true
         },
         {
           "issue": 2206,
@@ -1490,6 +1504,6 @@
     "date": "2026-10-09",
     "phase": "PHASE10D_CORE_7_SHORT_CUE_SOURCE_AUDIO_TRIAGE_COMPLETE",
     "next": "Read terminal stage #2207/#2208/#2210/#2211/#2212 and bounded lexical original-audio controls #2205/#2206/#2209. Keep 'You're incredible' incomplete pending truthful phonetic source proof. Reconcile remaining full-episode source words including rapid closing wife/Wi-Fi, 1355 days and short you, and code-backed immutable versioned transcript preview; two mandatory complete independent word-by-word passes still follow.",
-    "notes": "7/7 formerly zero-evidence cues now at least partially scored, only 6/7 fully scored; full episode raw=1925+52 cached windows and #2191 preview=2009 not imported, 0/0 captions; local CPU/no paid GPU."
+    "notes": "7/7 formerly zero-evidence cues now at least partially scored, only 6/7 fully scored; full episode raw=1925+52 cached windows and #2191 preview=2009 not imported, 0/0 captions; local CPU/no paid GPU. Probe #2205 grave sentence 5 rejected (not complete)."
   }
 }
