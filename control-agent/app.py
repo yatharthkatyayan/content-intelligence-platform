@@ -3599,7 +3599,10 @@ def execute_action(
                 candidate = json.loads(
                     body.split("```json\n", 1)[1].split("\n```", 1)[0]
                 )
-                if candidate.get("action") != "local-media.dub-transcript-window":
+                if candidate.get("action") not in {
+                    "local-media.dub-transcript-window",
+                    "local-media.dub-cc-forced-align-window",
+                }:
                     continue
                 result = candidate.get("result") or {}
                 if result.get("httpStatus") != 200:
@@ -3751,6 +3754,36 @@ def command_to_call(
             "POST",
             f"{MEDIA_WORKER_BASE_URL}/api/v1/media/local-episode/dub-transcript/cache-key",
             {"relativePath": relative_path},
+        )
+
+    if action == "local-media.dub-cc-forced-align-window":
+        relative_path = required_text(args, "relativePath")
+        try:
+            start = float(args.get("startTimeSeconds"))
+            end = float(args.get("endTimeSeconds"))
+        except (ValueError, TypeError) as exc:
+            raise ValueError("CC forced-alignment window requires numeric bounds") from exc
+        if not math.isfinite(start) or not math.isfinite(end) or start < 0 or not 0 < end - start <= 30.0:
+            raise ValueError("CC forced-alignment window must be 0..30s")
+        stream = args.get("subtitleStreamIndex")
+        if type(stream) is not int or stream < 0:
+            raise ValueError("Explicit nonnegative original English CC subtitle stream required")
+        audio_stream = args.get("audioStreamIndex")
+        if audio_stream is not None and (type(audio_stream) is not int or audio_stream < 0):
+            raise ValueError("Explicit audio stream must be nonnegative")
+        if args.get("language", "en") != "en":
+            raise ValueError("Local CC alignment supports original English dub only")
+        payload = {
+            "relativePath": relative_path,
+            "startTimeSeconds": start, "endTimeSeconds": end,
+            "subtitleStreamIndex": stream, "language": "en",
+        }
+        if audio_stream is not None:
+            payload["audioStreamIndex"] = audio_stream
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/local-episode/dub-transcript/cc-forced-align-window",
+            payload,
         )
 
     if action == "local-media.dub-transcript-window":
