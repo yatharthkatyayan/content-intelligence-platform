@@ -1,7 +1,7 @@
 # YouTube Publication Readiness & Retention Experiments
 
 Created: 2026-10-08
-Status: **PHASE 1 PREPARED IN REPOSITORY — NOT PUBLISH-READY / NO UPLOAD AUTHORIZED**
+Status: **PHASE 2 OAUTH PUBLISHING CONSENT PREPARED — QA HUMAN/AI GATE MANDATORY; NO UPLOAD AUTHORIZED**
 
 ## User decisions captured
 
@@ -42,7 +42,7 @@ New preparatory change:
 7. transformative original commentary and copyright/Content ID/ownership risk checks;
 8. `docs/GENERATED_SHORT_SCORES.md` weighted viewer score and dimension-level score, plus a clear PASS / REVISE recommendation.
 
-**Working suggested benchmark, not yet code-enforced or human-locked:** >=8.5/10 overall **and** >=8/10 on both first-seconds hook and pacing/retention, no critical technical, caption, copyright or source-audio defect. The user may revise the threshold. Maki's existing 8.0 overall/6.8 pacing fails this *proposed* strong-retention benchmark, so do not auto-publish that existing cut.
+**USER-ACCEPTED, MANDATORY AI QA GATE (2026-10-08):** >=8.5/10 overall **and** >=8.0/10 for both first-seconds scroll-stop/hook and pacing/retention, plus no critical technical, caption, source-audio or editorial defects. **The model/agent must enforce these thresholds in the existing dedicated QA stage**, document every dimension and hard PASS/FAIL, and revise failed renders instead of queueing them. This is explicitly **not a request to implement a new database approval table or automatic per-artifact score validator**. The existing written QA ledger is authoritative for the editorial review. User retains separate explicit public publication approval. Existing Maki 8.0 overall / 6.8 pacing FAILS this criterion; no upload without rework/re-review. Copyright/Content ID and platform eligibility remain independent checks even for videos that pass editorial QA.
 
 **POST-PUBLICATION:** real `stayed to watch` (swipe resistance), engaged views, AVD (of engaged view sessions), average percentage viewed, video-level audience retention/watch ratio, completion, shares, subscribers gained/engaged views and, where available, United States audience split. YouTube generally processes video-level retention after 1–2 days. Never describe editorial prepublication scores as observed audience retention.
 
@@ -53,11 +53,11 @@ New preparatory change:
 3. Confirm the user accepts publication-capable scopes. Set `YOUTUBE_PUBLICATION_OAUTH_ENABLED=true` in **local runtime configuration only** and request fresh OAuth consent via existing `youtube.auth-url` / browser OAuth endpoint. Do not commit access or refresh tokens; do not revoke the existing read-only token without careful authorization handoff.
 4. Verify `videos.insert` support and Google Cloud API project **public-upload audit status**. Google notes unverified API projects created after 2020-07-28 may be forced to **private only**. A successful private/unlisted preview does **not** prove public finalization can succeed.
 5. Confirm quota, local MP4 file path access for the Spring publication worker, published file/metadata ownership, Content ID risk, and scheduled/private/public transition. Anime edits require substantive transformation, and even transformative edits can be claimed/blocked by rights holders.
-6. Add/verify a **persisted, per-artifact quality approval gate** before allowing a completed job to enter `PENDING_UPLOAD`; currently quality scores live in Markdown and are not automatically enforced by `PublicationService`. Do **not** treat enabling the global write flag as a substitute for per-artifact gate enforcement.
+6. **AI-operated QA, no new persistence schema**: before the agent invokes `publication.create-media-job`, it MUST review the exact final MP4 in the existing dedicated QA stage, record a scored PASS with overall >=8.5, hook >=8.0, pacing >=8.0, and no critical defects in `docs/GENERATED_SHORT_SCORES.md` (plus the source production ledger). This is the user's explicit decision against an additional application-level score gate. The publication worker still has a global OFF switch; do not enable writes as a shortcut to skipping review. Preserve separate per-publication user approval for public/scheduled release.
 7. Only then enable `YOUTUBE_PUBLICATION_WRITE_ENABLED=true` locally, while retaining explicit individual publication approval for transition from review copy to public/scheduled.
 8. Perform a narrowly scoped test with explicit user authorization and no surprise public upload, confirm YouTube channel, privacy status, video processing, and the final approval path.
 
-**Safety:** Until all applicable prerequisites pass, do not turn on either OAuth publishing scopes or the upload worker. An uploaded review copy is still a YouTube upload (even if marked private/unlisted) and needs explicit authorization.
+**Safety:** User now explicitly authorized **continuing YouTube OAuth scope consent**, but did **not** authorize any video upload, publishing write enablement, or public release. It is acceptable to request a publishing-scope OAuth consent link with a dedicated opt-in endpoint while keeping the upload worker disabled. Even private/unlisted uploads require separate authorization.
 
 ## Experimental production and publishing plan
 
@@ -82,7 +82,7 @@ Use data rather than a guessed winner to decide the next tone: if A improves sta
 
 ## Exact next safe step
 
-**ACTION REQUIRED BEFORE PUBLIC UPLOAD:** First validate/ deploy the prepared scope-switch code, then implement and test per-artifact quality authorization (currently documentation only). Confirm the Google Cloud project's public-upload eligibility and request appropriate browser OAuth consent from the user. Keep the writer OFF while doing this. Proceed with editorial test Shorts only after the user approves the next production iteration. No publication, upload, pipeline restart or render occurred in this phase.
+**ACTION REQUIRED BEFORE PUBLIC UPLOAD:** Verify the dedicated publish-consent OAuth flow and user/browser grant for Anime Moment Lab; confirm Google Cloud API project audit/public visibility eligibility and quality-copyright review. The existing model-run QA gate is mandatory and no additional code/database score guard is required. Keep writer OFF until an explicitly approved upload stage. No video upload or public release has been authorized.
 
 ## Phase 1 terminal runtime checkpoint — 2026-10-08
 
@@ -92,8 +92,25 @@ Use data rather than a guessed winner to decide the next tone: if A improves sta
 - Local updater compiled and ran **98 Spring tests with 0 failures/errors/skips**, including the **two new OAuth scope tests**. Control-agent tests and media-worker/media-bridge gates completed en route to deployment.
 - Control issue #1837 verified **deployed SHA `418b3487e7cbf0a8834fe4903a87f566debf2f78`**, updater `IDLE`, terminal updater log **"deployed platform stack ... successfully"** at 2026-10-08 14:31:12 local.
 - The deployment includes a selectable publication OAuth scope mechanism but the **default scope flag remains OFF**, publication write flag remains OFF, and no writable Google credential was granted.
-- Phase 1 is **COMPLETE / SAFE**, **not public-publishing-ready**. Await next phase: persisted per-artifact prepublication score/quality approval gate, then explicit browser consent and API project audit verification; no upload now.
+- Phase 1 is **COMPLETE / SAFE**, **not public-publishing-ready**. User subsequently directed the **existing AI QA stage**, not new DB services, to apply the confirmed viewer-score gate. Next is deliberate publishing OAuth browser consent, project audit verification and future separately approved uploads.
 
 ## Notification checkpoint — 2026-10-08
 
 Phase-1 ACTION_REQUIRED Telegram event **#573** was queued by control issue **#1838**. Control issue **#1839** verified **DELIVERED** at 2026-10-08 09:05:37 UTC (1 attempt, no delivery error). The user is asked to request continuation for Phase 2 (persisted per-video release/quality gate); this notification does not approve publishing.
+
+## OAuth Phase 2 scope-consent flow — 2026-10-08
+
+**User request:** continue YouTube OAuth while keeping user-run AI QA as the content release gate.
+
+New code on active branch:
+- `src/main/java/com/yatharth/contentplatform/youtube/auth/YouTubeOAuthService.java`: explicit `createAuthorizationUrl(true)` for publisher scopes without globally enabling any publication flags. The authorization URL uses strong random one-time `state` valid for 15 minutes; callback validates and consumes it, requests `include_granted_scopes=true`, `access_type=offline`, explicit consent, and refuses to replace the existing read-only credential if Google does not supply a refresh token.
+- `src/main/java/com/yatharth/contentplatform/youtube/controller/YouTubeOAuthController.java`: `GET /api/v1/youtube/oauth/start?publication=true`, `GET /api/v1/youtube/oauth/authorize?publication=true`, callback requires both code/state.
+- `control-agent/app.py`: `youtube.auth-url` now accepts optional `{"publication":true}` to generate that link without enabling the worker.
+- Focused Java/Python tests added for state expiry and explicit request validation.
+- `YOUTUBE_PUBLICATION_OAUTH_ENABLED=false` and `YOUTUBE_PUBLICATION_WRITE_ENABLED=false` remain the runtime defaults; no upload triggered.
+
+After validated local updater deployment, request control `youtube.auth-url` with `publication=true`; user must open the resulting Google consent URL *in their own browser* and select Anime Moment Lab. The callback remains on the local Content Platform server and must store the grant; verify `youtube.auth-test` and `youtube.channels` after completion, plus token scope proof when available. Never paste OAuth authorization codes, refresh tokens or client secrets into chat or GitHub.
+
+**Security considerations:** authorization state is stored in memory; a server restart before consent callback invalidates the link and requires requesting a new one. The code only makes requested access available if Google grants it; the independent write flag stays OFF. An API-project audit may be needed to permit public visibility for videos uploaded through the API.
+
+**No QA backend implementation** is needed; the existing dedicated QA stage and ledger enforce the threshold. Do not mistake an overall >=8.5 prediction for actual observed retention.
