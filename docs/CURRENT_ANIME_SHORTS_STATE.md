@@ -5,6 +5,12 @@ Updated: 2026-10-08
 This document is the current source of truth for anime Short creative direction.
 When older notes conflict with this document, follow this document.
 
+## Current active Short caption status — 2026-10-09 (supersedes older source95 snapshot)
+
+JJK S03E09/sourceContentId 95, selected “Yuji Was Innocent. He Still Pleaded Guilty.”, has a **complete imported 1,925-word authoritative WHISPER_X medium.en baseline**; its analysis proxy/video preprocessing were already complete. Older below-2026-10-07 notes claiming that the baseline is absent are historic and no longer describe the current state. Under the newly clarified correction-first rule, ChatGPT is conducting full-episode **Pass1 (739/1925 = 38.39% reviewed; next word index739)**, followed by a full independent Pass2 and a runtime READY submission. The exact ledger is `docs/transcript-verification/source-95-pass1-ledger.json`, with production context in `docs/short-production-runs/2026-10-08-next-quality-first-002.md`.
+
+Source94 was the validated pattern: both independent passes over 1,877 words; 52 corrected lexical spans, including source-backed omitted words restored over existing real baseline timing anchors; source-caption unsafe regions separated from lexical READY; actual Spring final verification READY. Source95's long 345–376s Yuji internal courtroom speech and 400–430s Higuruma ATM evidence are **lexically restored** in Pass1 from original source English CC and prior real audio-check evidence, while their incomplete per-word baseline timing is explicitly flagged `SOURCE_AUDIO_CAPTION_UNSAFE`. Do not rerun the whole-episode ASR, insist on every isolated word independently scoring above the acoustic threshold, silently invent individual timing, or represent these flagged regions as native-dialogue caption-safe. All original source 95 staged acoustic evidence and 1,925 baseline timings remain intact; the 2,009-word read-only preview has **not** been imported. No S03E09 Short rendered or published yet. Local media worker only, no paid GPU. Continue Pass1 from 739, then Pass2, controlled submission/readback and full video QA.
+
 ## Required production workflow
 
 All future anime Short work must follow
