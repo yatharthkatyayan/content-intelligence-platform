@@ -194,3 +194,9 @@ Rather than globally enabling all uploads and automatic public/scheduled finaliz
 The intended API flow is: deploy + passing tests -> call `publication.create-media-job` for 36 with a NEW idempotency key -> existing worker uploads only that job as **unlisted** -> poll `publication.get` until processed -> verify actual `privacyStatus` (Google may force **private** if API project audit is restricted) -> revert allowlist config 0 and deploy -> send user YouTube Studio review link/ID and safe publication metadata. **Never invoke `publication.approve` or `finalizePublication`**, even after metadata is prepared, unless user later explicitly changes authorization. Do not assert YouTube upload success until YouTube ID and privacy are returned.
 
 Metadata candidate: `docs/short-production-runs/2026-10-08-source94-naoya-roast-youtube-metadata.json`.
+
+## First actual unlisted YouTube review upload — 2026-10-08
+
+After QA PASSED and scoped one-job review-only deployment, the platform created **publication #20** for **mediaJob #36** via #1923 (HTTP 200). The worker made a real YouTube `videos.insert` call. Live GET #1926 returned **YouTube video `B2XHz2aLbdE`**, URL **https://www.youtube.com/watch?v=B2XHz2aLbdE**, `YOUTUBE_PROCESSING`, no error, at **2026-10-08T10:42:26Z**. The publication's initial privacy was **unlisted**, but actual privacy must be read back after YouTube processing; API-project audit may force PRIVATE.
+
+**Immediate post-upload safety step:** revert temporary `YOUTUBE_REVIEW_UPLOAD_MEDIA_JOB_ID` fallback to **0** while preserving `YOUTUBE_PUBLICATION_WRITE_ENABLED=false`, then redeploy and verify tests. Google OAuth publishing permission remains stored, but no further uploads will be permitted without a deliberately selected future media job. **Never issue platform public/scheduled `publication.approve`**; the user owns the manual visibility change.
