@@ -31,6 +31,29 @@ class CaptionCandidateTest(unittest.TestCase):
         self.assertEqual([{"start": 2.0, "end": 4.0, "text": "some spoken words"}], result)
         self.assertNotIn("wordStartTimeSeconds", result[0])
 
+    def test_opt_in_cue_end_slack_expands_acoustic_search_only(self):
+        cues = [
+            SimpleNamespace(startTimeSeconds=346.096, endTimeSeconds=348.347,
+                            text="[YUJI] One, if that evidence doesn't prove I entered"),
+            SimpleNamespace(startTimeSeconds=348.389, endTimeSeconds=349.641,
+                            text="the pachinko parlor"),
+        ]
+        strict, _ = select_caption_candidate_segments(cues, 345.9, 349.0)
+        relaxed, skipped = select_caption_candidate_segments(
+            cues, 345.9, 349.0, cue_end_slack_seconds=0.9,
+        )
+        self.assertEqual(1, len(strict))
+        self.assertEqual(1, len(relaxed))
+        self.assertAlmostEqual(348.347 - 345.9, strict[0]["end"])
+        self.assertEqual(3.1, relaxed[0]["end"])  # Never beyond audio clip.
+        self.assertEqual(strict[0]["start"], relaxed[0]["start"])
+        self.assertEqual(strict[0]["text"], relaxed[0]["text"])
+        self.assertEqual("partial_window_cue", skipped[0]["reason"])
+        for bad in (-0.01, 1.26, float("nan")):
+            with self.subTest(slack=bad), self.assertRaises(ValueError):
+                select_caption_candidate_segments(
+                    cues, 345.9, 349.0, cue_end_slack_seconds=bad,
+                )
 
 if __name__ == "__main__":
     unittest.main()
