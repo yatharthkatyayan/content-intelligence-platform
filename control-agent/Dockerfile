@@ -10,8 +10,10 @@ WORKDIR /app
 
 COPY app.py /app/app.py
 COPY whisperx_recovery.py /app/whisperx_recovery.py
+COPY whisperx_episode_job.py /app/whisperx_episode_job.py
 COPY test_app.py /app/test_app.py
 COPY test_whisperx_recovery.py /app/test_whisperx_recovery.py
+COPY test_whisperx_episode_job.py /app/test_whisperx_episode_job.py
 
 RUN mkdir -p \
     /app/state \
