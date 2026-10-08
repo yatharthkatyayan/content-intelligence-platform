@@ -145,3 +145,7 @@ User clarified that unlisted YouTube upload can be turned on after each existing
 - Global writer is OFF (`YOUTUBE_PUBLICATION_WRITE_ENABLED=false`), single-job permit fallback is OFF (`YOUTUBE_REVIEW_UPLOAD_MEDIA_JOB_ID:0`). The user owns the final **YouTube Studio visibility change to PUBLIC**, after looking for Content ID/copyright restrictions. Do not call platform `publication.approve` automatically.
 - Stage 24 AI QA preupload score **8.5 overall / 8.3 hook / 8.2 pacing**. **No actual public audience retention data yet.** After the user makes it public, refresh YouTube Analytics and compare US 0–3s, 5–20s retention, stayed-to-watch, AVD/APV, shares, subscribers against the independent serious and future tone variants.
 - Review metadata JSON is authoritative: `docs/short-production-runs/2026-10-08-source94-naoya-roast-youtube-metadata.json`. No further rendering or uploader action is needed for this artifact.
+
+## User notification handoff — 2026-10-08
+
+Rich Telegram notification was issued as ACTION_REQUIRED for the **unlisted, final-metadata, AI-QA-passed** YouTube review copy. Control issue **#1946** created outbox event **#590**; control issue **#1947** verified **DELIVERED** in one attempt on 2026-10-08 10:56:27 UTC. Notification contains official YouTube watch URL, score, measured audio/video metadata, Content ID review step, and explicit user-owned manual PUBLIC toggle. No further platform `publication.approve`, duplicate upload, or release automation authorized.
