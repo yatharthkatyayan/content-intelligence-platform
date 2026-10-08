@@ -27,10 +27,20 @@ public class YouTubePublicationService {
     @Value("${content.publication.youtube-write-enabled:false}")
     private boolean youtubeWriteEnabled;
 
+    @Value("${content.publication.review-only-media-job-id:0}")
+    private long reviewOnlyMediaJobId;
+
     public UnlistedUploadResult uploadUnlisted(
             PublicationUploadWork work
     ) {
-        requireWriteEnabled();
+        if (work == null) {
+            throw new IllegalArgumentException("Upload work is required");
+        }
+        if (!youtubeWriteEnabled
+                && !ReviewOnlyUploadPolicy.permits(
+                        reviewOnlyMediaJobId, work.mediaJobId())) {
+            requireWriteEnabled();
+        }
         Path videoPath =
                 Path.of(work.filePath())
                         .toAbsolutePath()
