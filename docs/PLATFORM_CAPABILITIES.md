@@ -1,6 +1,6 @@
 # Platform Capabilities and Control Index
 
-Updated: 2026-10-07
+Updated: 2026-10-09
 
 This is the canonical operational capability index for the Content Platform.
 
@@ -1623,6 +1623,10 @@ The user explicitly authorized direct scheduling of publication #20 / media-job 
 **Final release-planning iteration validated:** deploy `a8457014f5998feb6ef63c2767b9d32d38adcab3` in control #1994, **116 Spring tests PASS**, and live geo recommendation control **#1995** HTTP 200. The planner selected eligible future slots Thu Oct 8 18:00 and 21:00 EDT (Fri 03:30 and 06:30 IST), plus Fri Oct 9 21:00 EDT (Sat 06:30 IST), always avoiding the existing Maki 18:15Z schedule by >=3h. None of these slots is a new YouTube schedule yet. A bounded time-wait penalty avoids ranking poorer next-day U.S. midday above the better Friday evening, while keeping the first-next high-fit opportunity within 72h. Agent checks before any new QA-passed upload.
 
 A standing **hourly ChatGPT condition watch**, `Shorts Release Scheduler`, was enabled on 2026-10-08. It checks repo QA ledgers, excludes previously scheduled videos and only uses one-job guarded upload/scheduling; it also checks for overdue Google PRIVATE videos and notifies through Telegram on failures. It is an AI/operator step rather than a persisted Java automatic QA approval gate. The code does **not** itself synthesize or QA 2–3 new Shorts daily.
+
+## Long-gap original-dub repair usage — 2026-10-09
+
+**No new endpoint is required**: for an authentic multi-second transcription omission or timing shift during the two-pass full-episode caption workflow, the deployed existing control action `local-media.dub-transcript-window` already supports opt-in local CPU WhisperX with `localWhisperxOnly:true`, explicit `modelOverride` (e.g. `small.en`), the original media-worker `relativePath`, and source-local `startTimeSeconds`/`endTimeSeconds`. Send the authenticated JSON control request through an existing `[CONTROL]` issue, wait for `CONTENT CONTROL RESULT` and HTTP 200, then inspect actual returned `sourceFingerprint`, `audioStreamIndex`, `engine`, `model`, `text`, and source-aligned `words`. For long gaps split into **10–16-second windows overlapping 1–3 seconds**, using already cached/staged diagnostics when possible, processing one CPU-heavy window at a time on the 8GB laptop. A failed/incomplete local diagnostic is not evidence of no dialogue. After bounded retranscription, repair only leftover small missing phrases manually using original English-dub CC and contextual proof. The result is read-only independent evidence: it **must not** silently replace the immutable 1,925-word episode baseline or create synthetic subtitle word times. If no adequate word timing was recovered, the chosen native-audio portion remains `SOURCE_AUDIO_CAPTION_UNSAFE`. Canonical full workflow: `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`; production SOP `docs/NEXT_SHORT_CREATION_SOP.md`.
 
 ## Bounded transcript-window preprocessing repair — 2026-10-08
 
