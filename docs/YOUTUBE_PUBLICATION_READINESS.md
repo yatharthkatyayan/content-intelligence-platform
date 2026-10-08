@@ -83,3 +83,13 @@ Use data rather than a guessed winner to decide the next tone: if A improves sta
 ## Exact next safe step
 
 **ACTION REQUIRED BEFORE PUBLIC UPLOAD:** First validate/ deploy the prepared scope-switch code, then implement and test per-artifact quality authorization (currently documentation only). Confirm the Google Cloud project's public-upload eligibility and request appropriate browser OAuth consent from the user. Keep the writer OFF while doing this. Proceed with editorial test Shorts only after the user approves the next production iteration. No publication, upload, pipeline restart or render occurred in this phase.
+
+## Phase 1 terminal runtime checkpoint — 2026-10-08
+
+- Control issue #1830 confirmed updater listener `LISTENING`.
+- Control issue #1831 confirmed prior deployment `6d53563cd3f138cf8371645eaf585c979d3dfe4b`, idle.
+- Control issue #1832 accepted `control-agent.update` (idempotency key `youtube-publication-oauth-prep-phase1-20261008`) targeting the active branch.
+- Local updater compiled and ran **98 Spring tests with 0 failures/errors/skips**, including the **two new OAuth scope tests**. Control-agent tests and media-worker/media-bridge gates completed en route to deployment.
+- Control issue #1837 verified **deployed SHA `418b3487e7cbf0a8834fe4903a87f566debf2f78`**, updater `IDLE`, terminal updater log **"deployed platform stack ... successfully"** at 2026-10-08 14:31:12 local.
+- The deployment includes a selectable publication OAuth scope mechanism but the **default scope flag remains OFF**, publication write flag remains OFF, and no writable Google credential was granted.
+- Phase 1 is **COMPLETE / SAFE**, **not public-publishing-ready**. Await next phase: persisted per-artifact prepublication score/quality approval gate, then explicit browser consent and API project audit verification; no upload now.
