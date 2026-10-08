@@ -652,6 +652,7 @@ Invoke-Checked "docker" @(
     "app.test_creative_renderer",
     "app.test_task_notifications",
     "app.test_whisperx_transcriber",
+    "app.test_cc_alignment_cues",
     "app.test_groq_transcriber",
     "app.test_local_episode"
 )
