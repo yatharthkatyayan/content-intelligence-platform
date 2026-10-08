@@ -174,3 +174,9 @@ User request on Thursday October 8: select today's U.S.-oriented publishing slot
 The one-per-day goal cannot bypass the existing model QA threshold: 8.5 overall, 8.0 hook, 8.0 pacing, no critical defects. Distinct creative concepts are required, not near-duplicates. The current Naoya video ID `B2XHz2aLbdE` is already fully prepared as unlisted with final metadata; the user owns all public/scheduled visibility changes. Do not reupload or issue platform publication approval.
 
 Sources: https://buffer.com/resources/best-time-to-post-on-youtube/ and https://support.google.com/youtube/answer/9314416?hl=en.
+
+## 2026-10-08 user-authorized scheduling completed
+
+**The user expressly asked ChatGPT to schedule this exact Short, superseding their earlier personal-scheduling intent for this release only.** Current authoritative operator ledger: `docs/short-production-runs/2026-10-08-source94-youtube-direct-schedule.md`.
+
+Publication #20, video **B2XHz2aLbdE**, mediaJob **#36** was successfully scheduled for **Thursday 2026-10-08 23:45 IST / 2026-10-08T18:15:00Z** via the new narrowly scoped direct scheduling action. Actual Google GET #1966 verified private/publishAt; second Google GET #1974 independently confirmed the exact private/publishAt after the scheduling permit was disabled and redeployed. Deployment #1973 SHA `22254388353d5b5e424b989d89424b168026808b`, 111 tests passed. Temporary allowlist reset to 0 and global writer remains OFF. Telegram event #591 DELIVERED. **No manual publish action is needed to trigger the planned release**, though it remains necessary to verify actual PUBLIC status *after* the target time. Prior “user manual release only” instructions remain the default for all other videos and are overridden only for this explicitly scheduled video.
