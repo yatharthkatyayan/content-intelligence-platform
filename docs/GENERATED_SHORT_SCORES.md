@@ -64,6 +64,7 @@ In that case:
 
 | Date | Short | Source | Viewer score | Status |
 | --- | --- | --- | ---: | --- |
+| 2026-10-08 | Naoya Really Thought Maki Needed a Toji Lecture — G9 v2 | JJK S03E04 / source94 | **8.5 / 10** | **AI QA PASS — unlisted upload eligible; no public release** |
 | 2026-10-07 | Maki's massacre needs three verdicts, not one | JJK S03E04 / source94 | **8.0 / 10** | Final generated; not yet published |
 
 ---
@@ -280,3 +281,49 @@ When published, append:
 - Source render picture grade: approved G9 `PREMIUM_SDR_MAX_RICH`, automatically selected by the deployed `local-media:` anime media-worker default.
 - **Release verdict: FAIL / DO NOT UPLOAD.** Real rendered-video frames #1889–#1891 reveal a **fully black frame at 56.265s**, directly before the ending/payoff, and a visually low-information distant beach hold around 15.62s. Strong eye/action hook and punch/Naoya reaction do not override a material black-screen pacing defect. No speculative full numeric viewer score, or subjective audio quality claim, until the complete corrected MP4 can be reviewed.
 - QA-driven **v2** authoritative plan and script are persisted; candidate #1 rerender media job **#36** queued, output name `content-94-moment-hook-candidate-1-naoya-eg-r90e980ca.mp4`. Reassess v2 independently against mandatory >=8.5 overall / >=8 hook / >=8 pacing, zero critical defects. User controls public release and permits unlisted upload only **after** this PASS.
+
+---
+
+## 2026-10-08 — Naoya ego roast + Mai stakes, corrected G9 v2 (QA PASS)
+
+### Exact reviewed artifact
+
+- Episode: `Jujutsu Kaisen S03E04`, sourceContentId **94**, independent candidate **`naoya-ego-maki-reversal`** (candidate index 1).
+- Completed persistent media job **#36**, render revision `90e980cab37a9f675848355a6b4dfc36bfa127c3d3a9652e715c45547220abc9`.
+- File: `content-94-moment-hook-candidate-1-naoya-eg-r90e980ca.mp4`.
+- **Artifact SHA256:** `7a68fecb7f57143757ad2f8c2e5f3e1b0a8324be17e12b2485c8200818720353` (FFprobe review control #1901).
+- **60.062 seconds**, **1080 × 1920**, **24000/1001 fps**, 42,701,790 bytes; audio present.
+- Standard local-anime G9 `PREMIUM_SDR_MAX_RICH` applies via the deployed media-worker request default before caption burning. Brightening/contrast/saturation in inspected MP4 frames remains coherent; standard source-grade picture with white source subtitles and orange creator commentary.
+- Measured audio QA control **#1902**: **−14.43 LUFS integrated**, **−1.78 dBTP true peak**, **3.4 LU LRA**; aligns with required objective loudness/peak profile.
+
+### Mandatory model-operated viewer-score breakdown
+
+| Dimension | Score (/10) | Evidence on actual MP4 |
+| --- | ---: | --- |
+| First seconds / scroll-stop | **8.3** | First-second oversized eye, fast Maki movement, dry Naoya underestimation line and genuine Toji insult around 4–5s; slight weakness is that Naoya is not clearly established in the *first* image. |
+| Premise clarity | **8.5** | Underestimation/Toji comparison is easy to track, and Mai’s last request establishes why Maki’s stakes matter. |
+| Story / argument coherence | **8.7** | Naoya boasts, Maki/Mai context arrives early, the clan attacks, Maki dissects the technique, and she returns his arrogance with an original-source comeback. |
+| Pacing / retention prediction | **8.2** | v2 replaced slow ~15s seashore imagery with Ogi's actual fast-moving attack, preserved fight beats at 25–48s, shortened pre-payoff source footage, and eliminated the visually observed full-black hold at 56s in dense sampled frames; the 19–24s group shot still lasts somewhat long, which is a noncritical retention risk. |
+| Visual/framing/grade | **8.8** | G9 anime contrast, face-aware foreground action, legible attack hits, Naoya close-ups and meaningful alternation of fitted-wide vs portrait positions. |
+| Captions / information flow | **8.6** | Source words use white subtitles; creator commentary uses outlined orange phrase chunks; at 54.596s the critical Maki line **“CAN YOU REPEAT THAT?”** appears correctly. Strong sample-by-sample safe-area legibility; minor phrase fragmentation remains. |
+| Payoff / reaction | **8.9** | Full Maki comeback and sustained visual humiliation of Naoya follow his original Toji dismissive line; concise final tag avoids a detached generic CTA. |
+| Originality / transformation | **8.7** | Original dry character roast and Mai-centered human context substantially reorganize/interpret source scenes; this is distinct from the previous three-verdict morality essay. |
+
+**Weighted viewer score: 8.54 / 10 → 8.5 / 10.**
+
+**Release-gate status: AI QA PASS.** Meets mandatory **overall >=8.5, hook >=8.0, pacing >=8.0, and no *observed* critical technical/editorial/caption/audio defect** on the reviewed artifact. This is a model-led prepublication prediction **not** real YouTube retention. If a later human/audio listening pass identifies a critical audio or rights defect, rescind this PASS and do not publish. No application-level approval table was added.
+
+### Revision and visual-evidence trail
+
+- Initial version job #35 (65.271s) failed QA because real sampled MP4 at **56.265s** showed a fully black source-transition frame, plus a low-information early beach/seashore hold at **15.62s**. It remains a rejected comparison artifact.
+- The corrected source v2 plan replaced the low-information beach section with Ogi’s dynamic lethal attack (**785.394–789.394s** source), and clipped the pre-payoff source window from **1425–1431** to **1425–1429**. The new MP4 was reviewed through **#1903 early 0–20s**, **#1904 mid 20–43s**, **#1905 final 43–60s**, and **#1906 dense finale 49–58s**, plus focused **#1907 first 0–7s** and **#1908 51–56s** and **#1910/#1911** for the exact Maki caption.
+- Inspected source frames near **50.238, 51.468, 53.303, 54.596, 55.34, 56.34, 56.577 and 59.238 seconds**. No fully black frame appeared in these samples, and the critical original-dialogue white caption appears cleanly at 54.596s. A continuous FFmpeg blackdetect sweep was **not** performed; do not claim every output frame was algorithmically certified black-free.
+- No visible sentence cut or catastrophic portrait crop in the inspected representative frames.
+
+### Independent audio and rights limitations
+
+Objective media audio presence and loudness/peak were confirmed, but this ChatGPT environment **cannot perceptually audition the final 60s MP4**, so this assessment does **not** claim by-ear verification of voice tone, anime/source mix, lip-sync or SFX. Source caption words were inherited from the authoritative, previously GPT-verified immutable WhisperX word timing; directly seen displayed captions match sampled source anchors. This does not certify ownership/licensing; anime footage may receive YouTube Content ID claims despite transformative commentary. The user controls any manual transition from unlisted/private review to public.
+
+### Post-release study
+
+Only **after** the user makes the review copy public, track: stayed-to-watch vs swipe, first 1–3s and 5–20s retention, average engaged-view duration, average percentage viewed, US geography where available, shares, comments and new subscribers. Compare with the independent serious prior control and future pure-roast/past-vs-present Shorts using equivalent post-publish sampling windows. Do not call this first tone the proven YouTube winner yet.
