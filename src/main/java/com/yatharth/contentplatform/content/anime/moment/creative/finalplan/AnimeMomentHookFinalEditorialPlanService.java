@@ -437,7 +437,7 @@ public class AnimeMomentHookFinalEditorialPlanService {
                 }
                 validateSourceDialogueVerification(
                         scene,
-                        context.transcript().words()
+                        context
                 );
                 plannedDurationSeconds += end - start;
                 continue;
@@ -542,8 +542,10 @@ public class AnimeMomentHookFinalEditorialPlanService {
 
     private void validateSourceDialogueVerification(
             AnimeMomentHookFinalEditorialPlanSubmission.Scene scene,
-            List<AnimeEpisodeEditorialContextResponse.Word> transcriptWords
+            AnimeEpisodeEditorialContextResponse context
     ) {
+        List<AnimeEpisodeEditorialContextResponse.Word> transcriptWords =
+                context.transcript().words();
         List<AnimeEpisodeEditorialContextResponse.Word> expected = overlappingWords(
                 transcriptWords,
                 scene.sourceStartTimeSeconds(),
@@ -556,6 +558,17 @@ public class AnimeMomentHookFinalEditorialPlanService {
                         : scene.sourceDialogueWords();
 
         if (expected.isEmpty()) {
+            // The episode's immutable WhisperX index can omit a genuine dubbed
+            // utterance. Never fabricate global word indexes to compensate.
+            // Only an exact shipped, independently reviewed original-audio
+            // evidence manifest can supply captions for such a source clip.
+            if (ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                    context.sourceContentId(),
+                    context.sourceFingerprint(),
+                    scene
+            )) {
+                return;
+            }
             if (!supplied.isEmpty()) {
                 throw new IllegalArgumentException(
                         "SOURCE_AUDIO scene supplies caption words but WhisperX has no words in the scene. order="
