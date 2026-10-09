@@ -99,6 +99,15 @@ class ReviewAudioTimingGap(BaseModel):
     gapSeconds: float
 
 
+class ReviewAudioPacketDurationOutlier(BaseModel):
+    packetIndex: int
+    ptsSeconds: float | None
+    packetDurationSeconds: float
+    expectedFrameDurationSeconds: float
+    excessDurationSeconds: float
+    decodedFrameSamples: int | None = None
+
+
 class ReviewAudioPacketTimingResponse(BaseModel):
     artifactType: ArtifactType
     artifactId: str
@@ -117,6 +126,10 @@ class ReviewAudioPacketTimingResponse(BaseModel):
     firstDecodedPtsSeconds: float | None
     lastDecodedEndSeconds: float | None
     packetDurationSumSeconds: float
+    expectedAacPacketDurationSeconds: float | None
+    durationOutlierCount: int
+    durationOutlierTotalExcessSeconds: float
+    topDurationOutliers: list[ReviewAudioPacketDurationOutlier]
     positiveGapCount: int
     negativeOverlapCount: int
     totalPositiveGapSeconds: float
@@ -736,6 +749,39 @@ def _summarize_audio_packet_timing(
         for packet in packets
     ]
     packet_duration_sum = sum(packet_durations)
+    # AAC-LC usually encodes 1024 decoded PCM samples per access unit;
+    # compare each packet with the *actual* decoded frame sample count when
+    # available. This is only an accounting diagnostic, never a trim target.
+    expected_aac_duration = 1024 / sample_rate if codec == "aac" else None
+    duration_outliers: list[ReviewAudioPacketDurationOutlier] = []
+    duration_outlier_excess = 0.0
+    if expected_aac_duration is not None:
+        for index, packet in enumerate(packets):
+            actual = _optional_probe_float(packet.get("duration_time"))
+            if actual is None:
+                continue
+            # Decimal FFprobe output can differ by several microseconds.
+            excess = actual - expected_aac_duration
+            if abs(excess) <= 0.0001:
+                continue
+            duration_outlier_excess += excess
+            frame_samples = (
+                max(0, int(frames[index].get("nb_samples") or 0))
+                if index < len(frames) else None
+            )
+            duration_outliers.append(ReviewAudioPacketDurationOutlier(
+                packetIndex=index,
+                ptsSeconds=_optional_probe_float(packet.get("pts_time")),
+                packetDurationSeconds=round(actual, 6),
+                expectedFrameDurationSeconds=round(expected_aac_duration, 6),
+                excessDurationSeconds=round(excess, 6),
+                decodedFrameSamples=frame_samples,
+            ))
+    top_duration_outliers = sorted(
+        duration_outliers,
+        key=lambda value: abs(value.excessDurationSeconds),
+        reverse=True,
+    )[:12]
     gaps: list[ReviewAudioTimingGap] = []
     positive_count = 0
     negative_count = 0
@@ -806,6 +852,10 @@ def _summarize_audio_packet_timing(
             if last_decoded is not None else None
         ),
         packetDurationSumSeconds=packet_duration_sum,
+        expectedAacPacketDurationSeconds=expected_aac_duration,
+        durationOutlierCount=len(duration_outliers),
+        durationOutlierTotalExcessSeconds=duration_outlier_excess,
+        topDurationOutliers=top_duration_outliers,
         positiveGapCount=positive_count,
         negativeOverlapCount=negative_count,
         totalPositiveGapSeconds=total_positive,
