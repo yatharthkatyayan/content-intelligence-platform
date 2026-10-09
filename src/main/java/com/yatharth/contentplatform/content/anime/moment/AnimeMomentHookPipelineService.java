@@ -1523,6 +1523,46 @@ public class AnimeMomentHookPipelineService {
         );
     }
 
+    private CreativeRenderRequest withVideoReactionInserts(
+            CreativeRenderRequest request,
+            List<AnimeMomentHookFinalEditorialPlanSubmission.Scene> planned
+    ) {
+        List<SourceVideoReactionInsert> inserts = new ArrayList<>();
+        for (AnimeMomentHookFinalEditorialPlanSubmission.Scene scene : planned) {
+            var edit = scene.videoReactionInsert();
+            if (edit == null) {
+                continue;
+            }
+            CreativeScene materialized = request.scenes().stream()
+                    .filter(item -> item.order() == scene.order())
+                    .findFirst()
+                    .orElseThrow(() -> new IllegalStateException(
+                            "Final reaction source scene is missing after materialization"));
+            if (!"SOURCE_AUDIO".equalsIgnoreCase(scene.type())
+                    || !"PLAY_SOURCE".equals(materialized.type())
+                    || materialized.sourceStartTimeSeconds() == null
+                    || materialized.sourceEndTimeSeconds() == null
+                    || edit.destinationStartTimeSeconds() < materialized.sourceStartTimeSeconds()
+                    || edit.destinationEndTimeSeconds() > materialized.sourceEndTimeSeconds() + 1e-6) {
+                throw new IllegalStateException(
+                        "Final reaction insert violates materialized original-audio bounds");
+            }
+            inserts.add(new SourceVideoReactionInsert(
+                    scene.order(), edit.destinationStartTimeSeconds(),
+                    edit.destinationEndTimeSeconds(),
+                    edit.visualSourceStartTimeSeconds(), edit.framing()));
+        }
+        if (inserts.size() > 1) {
+            throw new IllegalStateException("Only one source reaction insert per Short is supported");
+        }
+        return new CreativeRenderRequest(
+                request.sourceUrl(), request.scenes(), request.outputName(),
+                request.imageFramingPolicy(), request.videoFramingPolicy(),
+                request.outputFrameRate(), request.narrationPlaybackRate(),
+                request.sourceDialogueWords(), request.videoShotEdits(),
+                inserts.isEmpty() ? null : List.copyOf(inserts));
+    }
+
     private List<AiImageInput> loadVisualContextImages(
             SourceContent sourceContent,
             List<SourceSegment> selectedSegments
