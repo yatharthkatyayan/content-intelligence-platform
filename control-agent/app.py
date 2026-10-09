@@ -185,6 +185,7 @@ MUTATING_ACTIONS = {
     "moment.editorial-package.submit",
     "moment.editorial-script.submit",
     "moment.queue",
+    "moment.retry",
     "moment.queue-all",
     "moment.final-plan.submit",
     "media.render",
@@ -4426,6 +4427,14 @@ def command_to_call(
                 f"{source_base}/moment-hook/queue/"
                 f"{candidate_key}?{query}"
             ),
+        )
+    if action == "moment.retry":
+        media_job_id = required_int(args, "mediaJobId")
+        if media_job_id <= 0:
+            raise ValueError("moment.retry requires a positive mediaJobId")
+        return HttpCall(
+            "POST",
+            f"{source_base}/moment-hook/jobs/{media_job_id}/retry",
         )
     if action == "moment.queue-all":
         return HttpCall(
