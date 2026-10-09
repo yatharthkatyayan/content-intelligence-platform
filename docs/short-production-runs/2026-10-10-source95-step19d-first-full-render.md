@@ -21,3 +21,9 @@ Candidate: `source95-yuji-guilt-paradox` — **Yuji Was Innocent. He Still Plead
 - Final AI release bar: **overall >=8.5/10, hook >=8, pacing/retention >=8 and zero critical editorial/technical defects** on the actual MP4. Final quality judgment and upload/publication are **NOT** passed/authorized by this checkpoint.
 
 **Current status: Step19D full render PROCESSING, complete-MP4 QA OPEN.** Reuse job37 on continuation.
+
+## Terminal phone delivery and subsequent live readback
+
+- Rich Step19D render-start ACTION_REQUIRED notification [#2800](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2800) was outbox-accepted HTTP202 event **880**. Independent event readback [#2801](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2801) returned HTTP200 **DELIVERED**, one attempt, `lastDeliveryError=null`, provider delivered **2026-10-09T18:51:15.071162Z**. User message says reply `continue` to inspect job37 and run full rendered audiovisual/model QA. This is a phase handoff, **not** a render-complete claim.
+- Fresh read-only job37 status [#2802](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2802) independently returned HTTP200 **PROCESSING**, no completedAt/outputFilePath/error, retryCount0. This overrides any assumption that the video finished merely because phone delivery succeeded.
+- Do not issue a second queue request. Next continuation starts at one `media.job` status poll for **37** and full actual MP4 QA on confirmed completion; keep publication/paid GPU untouched.
