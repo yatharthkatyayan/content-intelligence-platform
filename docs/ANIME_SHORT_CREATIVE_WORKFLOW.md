@@ -768,6 +768,13 @@ FinalPlan/source-audio visual reaction edits now have an optional **Java typed**
 Do not promote the complete Short until manual GPT-authored per-shot portrait focus, wide-safe intervals and G9 grading survive Java production request generation. Direct worker preview quality does **not** establish that all GPT editorial decisions survive the persistent Java queue.
 
 ## Renderer QA rule: preserve semantic creator-caption tokens — 2026-10-07
+## Step18 original dub → Kokoro → original dub bounded climax proof (2026-10-09)
+
+On source95 JJK S03E09 the shared local creative renderer demonstrated a **real 17.747-second three-scene** climax render containing genuine Higuruma English dub (`SOURCE_AUDIO`, native word indexes1690–1697 at1.0x) → exact Kokoro creator narration over muted genuine new source visual (`NARRATION_OVER_SOURCE`) → genuine Yuji remorse original actor (native indexes1698–1713 at1.0x). ASS phrase captions change from WHITE original quote `YOU'VE COMMITTED NO CRIME.` to ORANGE creator `THAT SHOULD BE`/ `YUJI'S ANSWER.`, then WHITE Yuji `IT'S STILL MY FAULT.`/ `WEAK TO STOP HIM.`; exact output frames independently inspected #2747/#2750/#2757/#2760. Actor audio source PTS never sped up or replaced, G9 remained on, measured final 17.706667s decoded AAC and −14.61LUFS/−1.87dBTP, zero packet gaps/overlaps. Original low-confidence final source word `him.` remains truthfully indexed and timed; no user transcription mutation.
+
+Planning invariant: **Kokoro measured generated speech duration controls moving-source creator scene duration**, regardless of integer `durationSeconds` five-second source budget; Stage18 source95 sword original t973–978 produced **4.776s** actual output and still showed complete Higuruma face+blade in a final t4.532 image sample. Ensure final footage/caption transitions are evaluated at the *actual rendered clock*, not assumed source-budget end. This is a bounded local-render proof, **not** a complete 80s Short/subjective audio listen; no media source outside original episode, and release still requires complete audio/word caption/original actor/visual edit QA in Stage19. Detailed [source95 Step18 ledger](short-production-runs/2026-10-09-source95-step18-native-creator-audio-caption-qa.md).
+
+
 
 Rendered-output QA found that the generic safe-width fallback could ellipsize an
 ordinary hyphenated creator word (`immediate-attacker` ->
