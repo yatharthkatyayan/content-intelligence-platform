@@ -13,8 +13,23 @@ public record CreativeRenderRequest(
         String outputFrameRate,
         Double narrationPlaybackRate,
         List<SourceDialogueWord> sourceDialogueWords,
-        List<VideoShotEdit> videoShotEdits
+        List<VideoShotEdit> videoShotEdits,
+        List<SourceVideoReactionInsert> videoReactionInserts
 ) {
+    // Existing callers and older persisted jobs do not carry this optional
+    // visual-only edit; preserve their original render contract.
+    public CreativeRenderRequest(
+            String sourceUrl, List<CreativeScene> scenes, String outputName,
+            String imageFramingPolicy, String videoFramingPolicy,
+            String outputFrameRate, Double narrationPlaybackRate,
+            List<SourceDialogueWord> sourceDialogueWords,
+            List<VideoShotEdit> videoShotEdits
+    ) {
+        this(sourceUrl, scenes, outputName, imageFramingPolicy,
+                videoFramingPolicy, outputFrameRate, narrationPlaybackRate,
+                sourceDialogueWords, videoShotEdits, null);
+    }
+
     public CreativeRenderRequest(
             String sourceUrl,
             List<CreativeScene> scenes,
