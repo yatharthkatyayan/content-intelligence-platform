@@ -41,7 +41,7 @@ class AnimeMomentHookReactionTransportTests {
         var clip = new CreativeScene(3, "NARRATION_OVER_SOURCE", 5, List.of(),
                 null, "FINAL_NARRATION_3", "And in this courtroom, a death sentence becomes an actual weapon.",
                 "And in this courtroom, a death sentence becomes an actual weapon.",
-                false, "NORMAL").withResolvedSourceTiming(973.0, 977.85, null);
+                false, "NORMAL").withResolvedSourceTiming(973.0, 978.0, null);
         var base = new CreativeRenderRequest("local-media:///episode.mkv",
                 List.of(clip), "short.mp4", "FIT_BLUR", "SCENE",
                 "24000/1001", 1.25, null, null, null,
@@ -52,9 +52,9 @@ class AnimeMomentHookReactionTransportTests {
                 new AnimeMomentHookFinalEditorialPlanSubmission.ManualShotEdit(
                         975.4, 976.6, "PORTRAIT_LEFT", 0.30, "STATIC"),
                 new AnimeMomentHookFinalEditorialPlanSubmission.ManualShotEdit(
-                        976.6, 977.85, "PORTRAIT_CENTER", 0.52, "STATIC"));
+                        976.6, 978.0, "PORTRAIT_CENTER", 0.52, "STATIC"));
         var scene = new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
-                3, "NARRATION_OVER_SOURCE", 973.0, 977.85, null, 5,
+                3, "NARRATION_OVER_SOURCE", 973.0, 978.0, null, 5,
                 "And in this courtroom, a death sentence becomes an actual weapon.",
                 "NORMAL", "PORTRAIT_CENTER", "real glowing sword",
                 false, false, List.of(), null, manual);
@@ -70,7 +70,7 @@ class AnimeMomentHookReactionTransportTests {
         assertThat(mapped.scenes()).containsExactly(clip);
 
         var missingLast = new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
-                3, "NARRATION_OVER_SOURCE", 973.0, 977.85, null, 5,
+                3, "NARRATION_OVER_SOURCE", 973.0, 978.0, null, 5,
                 "And in this courtroom, a death sentence becomes an actual weapon.",
                 "NORMAL", "PORTRAIT_CENTER", "unsafe incomplete crop",
                 false, false, List.of(), null, manual.subList(0, 2));
