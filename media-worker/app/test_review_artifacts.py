@@ -242,6 +242,8 @@ class ReviewArtifactTests(unittest.TestCase):
                          side_effect=[
                              SimpleNamespace(stdout=__import__("json").dumps(packets)),
                              SimpleNamespace(stdout=__import__("json").dumps(frames)),
+                             SimpleNamespace(stderr="[Parsed_volumedetect_0] mean_volume: -41.2 dB"),
+                             SimpleNamespace(stderr="[Parsed_volumedetect_0] mean_volume: -17.0 dB"),
                          ]) as runner,
         ):
             result = review_artifacts.review_audio_packet_timing(
@@ -249,7 +251,14 @@ class ReviewArtifactTests(unittest.TestCase):
                     artifactType="GENERATED_VIDEO", artifactId="scene.mp4",
                 )
             )
-        self.assertEqual(2, runner.call_count)
+        self.assertEqual(4, runner.call_count)
+        self.assertAlmostEqual(-41.2, result.tailWindowMeanDb)
+        self.assertAlmostEqual(-17.0, result.precedingWindowMeanDb)
+        self.assertEqual(False, result.tailWindowSilent)
+        self.assertEqual(1, result.positiveGapCount)
+        self.assertEqual(0, result.negativeOverlapCount)
+        self.assertAlmostEqual(4.224, result.totalPositiveGapSeconds, places=6)
+        self.assertEqual(1, result.topPacketGaps[0].packetIndex)
         self.assertEqual("aac", result.codecName)
         self.assertEqual(48000, result.sampleRate)
         self.assertEqual(1024, result.encoderSkipSamples)
@@ -257,6 +266,57 @@ class ReviewArtifactTests(unittest.TestCase):
         self.assertEqual(1504, result.decodedSampleCount)
         self.assertAlmostEqual(1504 / 48000, result.decodedSampleDurationSeconds)
         self.assertAlmostEqual(4.245333, result.lastPacketEndSeconds, places=5)
+
+    def test_audio_packet_gap_detection_reports_splice_and_overlap(self):
+        metadata = review_artifacts.ReviewArtifactMetadata(
+            artifactType="GENERATED_VIDEO", artifactId="gap.mp4",
+            artifactFingerprint="sha", sizeBytes=10, durationSeconds=5.0,
+            width=1080, height=1920, frameRate="24000/1001",
+            audioPresent=True,
+        )
+        packets = {
+            "streams": [{"codec_name": "aac", "sample_rate": "48000"}],
+            "packets": [
+                {"pts_time": "0.000", "duration_time": "0.021333"},
+                {"pts_time": "0.021333", "duration_time": "0.021333"},
+                {"pts_time": "0.120", "duration_time": "0.021333"},
+                {"pts_time": "0.135", "duration_time": "0.021333"},
+            ],
+        }
+        frames = {"frames": [
+            {"pts_time": "0.0", "nb_samples": 1024},
+            {"pts_time": "0.021333", "nb_samples": 1024},
+        ]}
+        value = review_artifacts._summarize_audio_packet_timing(
+            metadata, packets, frames,
+        )
+        self.assertEqual(1, value.positiveGapCount)
+        self.assertEqual(1, value.negativeOverlapCount)
+        self.assertAlmostEqual(0.077334, value.totalPositiveGapSeconds, places=5)
+        self.assertAlmostEqual(0.006333, value.totalNegativeOverlapSeconds, places=5)
+        self.assertEqual(2, value.topPacketGaps[0].packetIndex)
+        self.assertAlmostEqual(0.077334, value.topPacketGaps[0].gapSeconds, places=5)
+
+    def test_audio_tail_energy_parse_rejects_missing_and_recognizes_silence(self):
+        with patch.object(
+            review_artifacts, "run_command",
+            return_value=SimpleNamespace(
+                stderr="[Parsed_volumedetect_0] mean_volume: -inf dB"
+            ),
+        ):
+            value, is_silent = review_artifacts._read_tail_mean_volume_db(
+                Path("/approved/gap.mp4"), 4.7, 0.2,
+            )
+        self.assertIsNone(value)
+        self.assertTrue(is_silent)
+        with patch.object(
+            review_artifacts, "run_command",
+            return_value=SimpleNamespace(stderr="FFmpeg filter did not run"),
+        ):
+            with self.assertRaises(HTTPException):
+                review_artifacts._read_tail_mean_volume_db(
+                    Path("/approved/gap.mp4"), 4.7, 0.2,
+                )
 
     def test_audio_packet_timing_rejects_unapproved_and_long_artifacts(self):
         with self.assertRaises(HTTPException):
