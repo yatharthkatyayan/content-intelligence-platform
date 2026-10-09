@@ -57,6 +57,6 @@ class MediaProcessingJobNotificationWiringTests {
                 job,
                 MediaProcessingJobStatus.PROCESSING
         );
-        verify(renderedArtifact).queueForCompletedJob(job);
+        verify(renderedArtifact).queueForCommittedJob(job);
     }
 }
