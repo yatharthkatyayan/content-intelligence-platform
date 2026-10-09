@@ -1539,7 +1539,7 @@ public class AnimeMomentHookPipelineService {
                 continue;
             }
             CreativeScene materialized = request.scenes().stream()
-                    .filter(item -> item.order() == scene.order())
+                    .filter(item -> java.util.Objects.equals(item.order(), scene.order()))
                     .findFirst()
                     .orElseThrow(() -> new IllegalStateException(
                             "Final reaction source scene is missing after materialization"));
