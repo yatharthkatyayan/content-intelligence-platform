@@ -554,6 +554,52 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("iw*0.330000", expression)
         self.assertIn("*0.18", expression)
 
+    def test_mixed_wide_and_portrait_shot_edits_keep_source_scene_continuous(self):
+        edits = [
+            VideoShotEdit(
+                sceneOrder=6,
+                startTimeSeconds=1061.2,
+                endTimeSeconds=1063.271,
+                framing="FIT_BLUR",
+                motion="STATIC",
+            ),
+            VideoShotEdit(
+                sceneOrder=6,
+                startTimeSeconds=1063.271,
+                endTimeSeconds=1065.2,
+                framing="PORTRAIT_RIGHT",
+                motion="STATIC",
+                focusX=0.616,
+            ),
+        ]
+        graph = main._vertical_video_filter_with_shot_edits(
+            1061.2,
+            4.0,
+            edits,
+            picture_grade="PREMIUM_SDR_MAX_RICH",
+        )
+        self.assertIn("split=3[bg][fit][fg]", graph)
+        self.assertIn("force_original_aspect_ratio=decrease", graph)
+        self.assertIn("between(t,0.000000,2.071000)", graph)
+        self.assertIn("enable='not(min(1,", graph)
+        self.assertIn("iw*0.616000", graph)
+        self.assertIn("format=yuv420p[video]", graph)
+
+    def test_portrait_only_shot_edits_retain_existing_graph(self):
+        edit = VideoShotEdit(
+            sceneOrder=8,
+            startTimeSeconds=1077.118,
+            endTimeSeconds=1078.578,
+            framing="PORTRAIT_CENTER",
+            motion="STATIC",
+            focusX=0.5,
+        )
+        graph = main._vertical_video_filter_with_shot_edits(
+            1075.3, 6.0, [edit],
+        )
+        self.assertIn("split=2[bg][fg]", graph)
+        self.assertNotIn("[widebase]", graph)
+
     def test_narration_over_source_applies_shot_edit_focus(self):
         scene = CreativeScene(
             order=4,
