@@ -26,7 +26,7 @@
       "text": "And",
       "startTimeSeconds": 1143.79,
       "endTimeSeconds": 1143.89,
-      "confidence": 0.9,
+      "confidence": 0.867,
       "verified": true
     },
     {
@@ -42,7 +42,7 @@
       "text": "you're",
       "startTimeSeconds": 1145.371,
       "endTimeSeconds": 1145.631,
-      "confidence": 0.9,
+      "confidence": 0.687,
       "verified": true
     },
     {
@@ -50,7 +50,7 @@
       "text": "innocent.",
       "startTimeSeconds": 1145.651,
       "endTimeSeconds": 1146.111,
-      "confidence": 0.9,
+      "confidence": 0.794,
       "verified": true
     },
     {
@@ -58,7 +58,7 @@
       "text": "You've",
       "startTimeSeconds": 1148.834,
       "endTimeSeconds": 1149.034,
-      "confidence": 0.9,
+      "confidence": 0.805,
       "verified": true
     },
     {
@@ -74,7 +74,7 @@
       "text": "no",
       "startTimeSeconds": 1149.474,
       "endTimeSeconds": 1149.634,
-      "confidence": 0.9,
+      "confidence": 0.752,
       "verified": true
     },
     {
@@ -82,7 +82,7 @@
       "text": "crime.",
       "startTimeSeconds": 1149.754,
       "endTimeSeconds": 1150.055,
-      "confidence": 0.9,
+      "confidence": 0.858,
       "verified": true
     }
   ],
