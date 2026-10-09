@@ -477,6 +477,7 @@ class CreativeRenderRequest(BaseModel):
     pictureGrade: str = "NONE"
     renderProfile: str = "STANDARD_1080"
     diagnoseAudioHandoff: bool = False
+    experimentFinalMasterSampleClock: bool = False
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -4207,6 +4208,8 @@ def finalize_creative_video(
     concat_file: Path,
     output_path: Path,
     audio_overlays: Optional[list[tuple[Path, float, float]]] = None,
+    *,
+    experiment_final_master_sample_clock: bool = False,
 ) -> None:
     # All scenes share one 1080x1920 H.264/AAC contract. Video is copied;
     # only the final audio is decoded/mixed/mastered/re-encoded. Mastering is
@@ -4227,11 +4230,19 @@ def finalize_creative_video(
     )
 
     if not overlays:
+        # The experimental mode is deliberately confined to the FINAL master,
+        # after loudnorm's dynamic resampling. Never change source scene
+        # decoding, source actor tempo, caption timing or video PTS.
+        final_audio_filter = (
+            loudnorm + ",aresample=48000:async=0,asetpts=N/SR/TB"
+            if experiment_final_master_sample_clock
+            else loudnorm
+        )
         command.extend([
             "-map", "0:v:0",
             "-map", "0:a:0",
             "-c:v", "copy",
-            "-af", loudnorm,
+            "-af", final_audio_filter,
             *_creative_audio_encode_args(),
             "-movflags", "+faststart",
             str(output_path),
@@ -7598,6 +7609,18 @@ def render_creative(
         caption_verified_request=request,
     )
 
+    if request.experimentFinalMasterSampleClock and (
+        not request.diagnoseAudioHandoff
+        or request.audioDesign is not None
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Final-master sample-clock A/B requires handoff diagnostics "
+                "and no audio overlays"
+            ),
+        )
+
     if request.diagnoseAudioHandoff and (
         len(sorted_scenes) > 4
         or any(scene.type != "PLAY_SOURCE" for scene in sorted_scenes)
@@ -8021,6 +8044,9 @@ def render_creative(
             concat_file,
             output_file,
             audio_overlays,
+            experiment_final_master_sample_clock=(
+                request.experimentFinalMasterSampleClock
+            ),
         )
 
         if handoff_diagnostics is not None:
