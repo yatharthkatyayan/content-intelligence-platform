@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "source95-step17d-gpt-shot-decisions-v1",
+  "sourceContentId": 95,
+  "workflowId": 32,
+  "sourceFingerprint": "32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438",
+  "state": "EDITORIAL_DECISIONS_GROUNDED_NOT_EXECUTABLE_FINALPLAN",
+  "isExecutableFinalPlan": false,
+  "originalScriptBeatCount": 15,
+  "anticipatedMaterializedSceneCount": 16,
+  "note": "GPT-approved visual changes by original beat key; when splitting original beat3 into two contiguous render scene orders, remap all downstream indexes and source dialogue caption indexes before FinalPlan submit. No hallucinated source timing or extra native words.",
+  "preserve": {
+    "originalDubPlaybackRate": 1,
+    "originalTranscriptIndexes": 1925,
+    "approvedSupplementalNativeWords": 16,
+    "pictureGrade": "PREMIUM_SDR_MAX_RICH",
+    "renderProfile": "STANDARD_1080",
+    "outputFrameRate": "24000/1001",
+    "sourceAudioCaptions": "original corrected WhisperX verified word anchors",
+    "publication": "NOT_AUTHORIZED"
+  },
+  "visualDecisions": [
+    {
+      "beat": 3,
+      "key": "dry-verdict-reaction",
+      "decision": "SPLIT_ORIGINAL_NARRATION_AT_SENTENCE",
+      "subscenes": [
+        {
+          "sourceStartTimeSeconds": 895.93,
+          "sourceEndTimeSeconds": 900.5,
+          "narrationText": "That is one way to lose a retrial.",
+          "framing": "PORTRAIT_CENTER",
+          "focusX": 0.5,
+          "qa": "Yuji reaction black source 900.566–902.568 excluded"
+        },
+        {
+          "sourceStartTimeSeconds": 973,
+          "sourceEndTimeSeconds": 977.85,
+          "narrationText": "And in this courtroom, a death sentence becomes an actual weapon.",
+          "framing": "SOURCE_SHOT_AWARE",
+          "sourceFocusEdits": [
+            {
+              "startTimeSeconds": 973,
+              "endTimeSeconds": 975.4,
+              "focusX": 0.72,
+              "framing": "PORTRAIT_RIGHT"
+            },
+            {
+              "startTimeSeconds": 975.4,
+              "endTimeSeconds": 976.6,
+              "focusX": 0.3,
+              "framing": "PORTRAIT_LEFT"
+            },
+            {
+              "startTimeSeconds": 976.6,
+              "endTimeSeconds": 977.85,
+              "focusX": 0.52,
+              "framing": "PORTRAIT_CENTER"
+            }
+          ],
+          "qa": "v3 2686/2689 4.776s genuine glowing sword, centered final face+blade; corridor rejected"
+        }
+      ]
+    },
+    {
+      "beat": 6,
+      "key": "question-setup",
+      "decision": "PRESERVE_ONE_VOICEOVER_USE_WIDE_PORTRAIT_SHOT_EDITS",
+      "sourceStartTimeSeconds": 1061.2,
+      "sourceEndTimeSeconds": 1065.2,
+      "edits": [
+        {
+          "startTimeSeconds": 1061.2,
+          "endTimeSeconds": 1063.271,
+          "framing": "FIT_BLUR"
+        },
+        {
+          "startTimeSeconds": 1063.271,
+          "endTimeSeconds": 1065.2,
+          "framing": "PORTRAIT_RIGHT",
+          "focusX": 0.616
+        }
+      ],
+      "qa": "source95 Step17B local 25.838s demonstration"
+    },
+    {
+      "beat": 8,
+      "key": "higuruma-evidence-setup",
+      "decision": "PRESERVE_ONE_VOICEOVER_USE_MULTIPLE_SAFE_SHOT_EDITS",
+      "sourceStartTimeSeconds": 1075.3,
+      "sourceEndTimeSeconds": 1081.3,
+      "edits": [
+        {
+          "startTimeSeconds": 1075.3,
+          "endTimeSeconds": 1077.118,
+          "framing": "FIT_BLUR"
+        },
+        {
+          "startTimeSeconds": 1077.118,
+          "endTimeSeconds": 1078.578,
+          "framing": "PORTRAIT_CENTER",
+          "focusX": 0.5
+        },
+        {
+          "startTimeSeconds": 1078.578,
+          "endTimeSeconds": 1081.3,
+          "framing": "FIT_BLUR"
+        }
+      ],
+      "qa": "Step17B actual rendered mixed shot examples"
+    },
+    {
+      "beat": 11,
+      "key": "higuruma-innocent",
+      "decision": "ORIGINAL_ACTOR_AUDIO_1X_AND_VIDEO_ONLY_YUJI_REACTION",
+      "sourceStartTimeSeconds": 1143.49,
+      "sourceEndTimeSeconds": 1150.4,
+      "sourceWordIndexRange": [
+        1690,
+        1697
+      ],
+      "videoReactionInsert": {
+        "destinationStartTimeSeconds": 1146.228,
+        "destinationEndTimeSeconds": 1150.4,
+        "visualSourceStartTimeSeconds": 1138,
+        "framing": "PORTRAIT_CENTER"
+      },
+      "qa": "real 6.945s video 2672, source AAC 331776 samples/6.912s, no packet gaps 2675, correct caption under Yuji 2676"
+    },
+    {
+      "beat": 12,
+      "key": "yuji-remorse-lead",
+      "decision": "REPLACE_EXACT_DUPLICATED_SOURCE_WINDOW_WITH_DISTINCT_EMOTIONAL_SHOT",
+      "oldSourceStartTimeSeconds": 1137.8,
+      "oldSourceEndTimeSeconds": 1141.8,
+      "sourceStartTimeSeconds": 1158.3,
+      "sourceEndTimeSeconds": 1163.35,
+      "narrationText": "That should be his way out of the blame. But listen to Yuji's answer.",
+      "framing": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "qa": "real 4.901s preview 2694; 2698 distinct hand-to-chest Yuji then Higuruma; 2706 final frame Higuruma with correct caption. No literal overlap with scene11 visual source1138–1142.172"
+    },
+    {
+      "beat": 14,
+      "key": "final-guilt-paradox",
+      "decision": "CORRECT_ENDING_SUBJECT_YUJI",
+      "sourceStartTimeSeconds": 1163.5,
+      "sourceEndTimeSeconds": 1168.5,
+      "framing": "PORTRAIT_CENTER",
+      "focusX": 0.52,
+      "qa": "actual Yuji subject frame and local preview 2647, do not call subject Higuruma"
+    }
+  ],
+  "blockingBeforeFullRender": [
+    "Java final-plan propagation of explicitly authored per-shot framing currently unproven. Do not rely on cached auto videoShotEdits for these decisions.",
+    "Java creative render request does not yet include typed G9 pictureGrade, unlike all tested worker previews. Add/validate before final media queue.",
+    "Full 16-scene assembled 9:16 short must be checked for audio words, face crops, pacing, unintended repeated shots, original audio 1.0x and 8.5/8.0 quality gate."
+  ]
+}
