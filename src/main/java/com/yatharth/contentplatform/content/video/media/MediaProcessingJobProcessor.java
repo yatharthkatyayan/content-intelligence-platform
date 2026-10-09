@@ -62,6 +62,24 @@ public class MediaProcessingJobProcessor {
         processStandardAssembly(mediaJob);
     }
 
+    private boolean isRevisionBoundCreativeOutput(
+            MediaProcessingJob job,
+            CreativeRenderRequest request
+    ) {
+        if (job == null || job.getRenderRevision() == null
+                || !job.getRenderRevision().matches("[0-9a-f]{64}")) {
+            return false;
+        }
+        if (request == null) {
+            return job.getCreativeRenderRequestJson() != null;
+        }
+        String outputName = request.outputName();
+        return outputName != null
+                && outputName.endsWith(
+                        "-r" + job.getRenderRevision().substring(0, 8) + ".mp4"
+                );
+    }
+
     private void processCreativeRender(
             MediaProcessingJob mediaJob
     ) {
@@ -88,8 +106,18 @@ public class MediaProcessingJobProcessor {
                     request.outputName()
             );
 
-            MediaWorkerResponse result =
-                    mediaWorkerClient.renderCreative(request);
+            // The output name is tied to the full persisted render revision.
+            // After a failed worker acknowledgement, probe the already-rendered
+            // complete MP4 before re-encoding the entire same Short.
+            MediaWorkerResponse result = null;
+            if (isRevisionBoundCreativeOutput(mediaJob, request)
+                    && mediaJob.getRetryCount() != null
+                    && mediaJob.getRetryCount() > 0) {
+                result = mediaWorkerClient.inspectExistingCreativeRender(request);
+            }
+            if (result == null) {
+                result = mediaWorkerClient.renderCreative(request);
+            }
 
             mediaProcessingJobService.complete(
                     mediaJobId,
@@ -125,6 +153,38 @@ public class MediaProcessingJobProcessor {
                     errorMessage,
                     exception
             );
+
+            // A remote exception can occur after the worker finalized the MP4
+            // but before the HTTP acknowledgement or DB transition arrived.
+            // Only reconcile a complete, inspected, render-revision-bound output.
+            // Never interpret mere file existence as render success.
+            if (isRevisionBoundCreativeOutput(mediaJob, null)) {
+                try {
+                    CreativeRenderRequest original =
+                            mediaProcessingJobService.deserializeCreativeRenderRequest(mediaJob);
+                    if (isRevisionBoundCreativeOutput(mediaJob, original)) {
+                        MediaWorkerResponse recovered =
+                                mediaWorkerClient.inspectExistingCreativeRender(original);
+                        if (recovered != null) {
+                            mediaProcessingJobService.complete(
+                                    mediaJobId, recovered.filePath(), recovered.durationSeconds()
+                            );
+                            log.info(
+                                    "[MEDIA WORKER] Creative render completion reconciled "
+                                            + "after a lost/failed acknowledgement. mediaJobId={}",
+                                    mediaJobId
+                            );
+                            return;
+                        }
+                    }
+                } catch (Exception recoveryException) {
+                    log.warn(
+                            "[MEDIA WORKER] Creative completion reconciliation failed. "
+                                    + "mediaJobId={}, error={}",
+                            mediaJobId, recoveryException.toString()
+                    );
+                }
+            }
 
             boolean retryable = !(exception instanceof MediaWorkerHttpException httpException)
                     || httpException.isRetryable();
