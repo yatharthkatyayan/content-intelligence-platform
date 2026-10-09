@@ -5897,12 +5897,15 @@ def initial_source_timestamp(
 def normalize_source_intervals(
     scenes: List[CreativeScene],
     default_source_url: Optional[str] = None,
+    caption_verified_request: Optional[CreativeRenderRequest] = None,
 ) -> List[CreativeScene]:
-    """Pad source ranges and remove accidental overlap within each source.
+    """Normalize source ranges without padding precisely verified dialogue.
 
-    Cross-episode Shorts can jump from a late timestamp in one episode to an
-    early timestamp in another. Overlap tracking must therefore be scoped to
-    the resolved scene source rather than the whole output timeline.
+    Legacy/unverified source shots retain small safety handles. A PLAY_SOURCE
+    clip carrying genuine verified, source-aligned words keeps its exact,
+    editorially chosen bounds only if no overlapping verified word crosses a
+    clip edge. Otherwise pad as before to protect natural spoken boundaries.
+    Overlap tracking remains scoped per episode for cross-source Shorts.
     """
 
     normalized: List[CreativeScene] = []
@@ -5927,8 +5930,33 @@ def normalize_source_intervals(
             source_reference
         )
 
-        padded_start = max(0.0, start - SOURCE_BOUNDARY_PADDING_SECONDS)
-        padded_end = end + SOURCE_BOUNDARY_PADDING_SECONDS
+        source_words = (
+            source_dialogue_words_for_source(
+                caption_verified_request, source_reference
+            )
+            if caption_verified_request is not None
+            and scene.type == "PLAY_SOURCE"
+            else None
+        )
+        overlapping_words = [
+            word for word in (source_words or [])
+            if word.endTimeSeconds > start and word.startTimeSeconds < end
+        ]
+        exact_verified_dialogue_window = bool(overlapping_words) and all(
+            word.verified
+            and word.text.strip()
+            and word.startTimeSeconds >= start
+            and word.endTimeSeconds <= end
+            for word in overlapping_words
+        )
+        # The old universal +/-0.20s padding silently lengthened source95's
+        # tightly verified confession and verdict by 0.80s across two clips.
+        # Keep that protection for legacy and partially aligned source speech.
+        if exact_verified_dialogue_window:
+            padded_start, padded_end = start, end
+        else:
+            padded_start = max(0.0, start - SOURCE_BOUNDARY_PADDING_SECONDS)
+            padded_end = end + SOURCE_BOUNDARY_PADDING_SECONDS
 
         # Preserve an intentional flashback/replay, but trim a forward source
         # interval that would otherwise repeat the prior clip's tail.
@@ -7493,6 +7521,7 @@ def render_creative(
     sorted_scenes = normalize_source_intervals(
         sorted_scenes,
         request.sourceUrl,
+        caption_verified_request=request,
     )
 
     for scene in sorted_scenes:
