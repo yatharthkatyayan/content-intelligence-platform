@@ -1324,6 +1324,11 @@ class CreativeRendererTest(unittest.TestCase):
             "atrim=start=3.000000:duration=7.000000,asetpts=PTS-STARTPTS",
             command[command.index("-af") + 1],
         )
+        # Bound PLAY_SOURCE to the last source-video frame, not AAC tail packets.
+        self.assertIn("-shortest", command)
+        self.assertLess(command.index("-shortest"), command.index("-movflags"))
+        self.assertNotIn("atempo", " ".join(command))
+
 
     def test_narration_over_source_is_one_pass_video_encode(self):
         import tempfile
