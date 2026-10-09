@@ -441,6 +441,8 @@ Focused test scope: `AnimeMomentHookReactionTransportTests` verifies exact sourc
 
 **Not final-output signoff:** previously tested real media worker preview #2686/#2689 proves sword shot framing and #2645/#2647 proves FIT_BLUR/portrait switching and G9, but source95 full Java FinalPlan has not been submitted; no complete 16-scene/roughly 79s Short exists. Exact Java NARRATION_OVER_SOURCE integer `durationSeconds` can require an approved shot ending at t978.000 versus previously tested t977.850; resample last shot before final plan. Stage18 audio/caption checks and Stage19 full render/QA remain mandatory. See `docs/short-production-runs/2026-10-09-source95-step17e-production-parity.md`.
 
+**Step17E acceptance update:** local [#2732](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2732) 138 focused Spring tests PASS and [#2735](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2735) healthy deployed SHA `10f4a1c36fb9560ba4c943f53c02b9d1e2e7ebef` (API, media worker, control agent up, PostgreSQL healthy). Actual original source frame @977.935 [#2736](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2736) preserves the full Higuruma face and sword through the Java-approved 5-second `973–978.000` shot boundary; [source95 shot preset draft](short-production-runs/2026-10-09-source95-step17e-authoritative-shot-preset-draft.json). These certify production-request parity and source framing **not** a fully rendered Short.
+
 ### Media/render jobs
 
 - `media.jobs`
