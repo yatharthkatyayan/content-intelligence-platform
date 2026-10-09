@@ -1,0 +1,194 @@
+package com.yatharth.contentplatform.content.anime.moment.creative.finalplan;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.Test;
+
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class ApprovedSupplementalSourceCaptionRegistryTests {
+
+    private static final String RESOURCE =
+            "/anime/approved-supplemental-source-words/source95-20261009.json";
+
+    private ApprovedSupplementalSourceCaptionRegistry.Manifest manifest() throws Exception {
+        try (InputStream in = getClass().getResourceAsStream(RESOURCE)) {
+            assertThat(in).isNotNull();
+            return new ObjectMapper().readValue(
+                    in,
+                    ApprovedSupplementalSourceCaptionRegistry.Manifest.class
+            );
+        }
+    }
+
+    private List<AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord> words(
+            ApprovedSupplementalSourceCaptionRegistry.Clip clip
+    ) {
+        return clip.words().stream()
+                .map(w -> new AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                        w.wordIndex(),
+                        w.originalText(),
+                        w.verifiedText(),
+                        w.startTimeSeconds(),
+                        w.endTimeSeconds(),
+                        w.lexicalVerificationConfidence(),
+                        true,
+                        "Review evidence: original dubbed CC and local acoustic source issue "
+                                + w.sourceDiagnosticIssue()
+                ))
+                .toList();
+    }
+
+    private AnimeMomentHookFinalEditorialPlanSubmission.Scene scene(
+            ApprovedSupplementalSourceCaptionRegistry.Clip clip,
+            List<AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord> words
+    ) {
+        return new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                1,
+                "SOURCE_AUDIO",
+                clip.sourceStartTimeSeconds(),
+                clip.sourceEndTimeSeconds(),
+                null,
+                null,
+                null,
+                "NORMAL",
+                "FIT_BLUR",
+                "Original-dub confession and verdict",
+                false,
+                false,
+                words
+        );
+    }
+
+    @Test
+    void acceptsExactlyTwoSourceBoundOriginalAudioClips() throws Exception {
+        var approved = manifest();
+        assertThat(approved.clips()).hasSize(2);
+        assertThat(approved.clips().getFirst().words()).hasSize(12);
+        assertThat(approved.clips().getLast().words()).hasSize(4);
+        for (var clip : approved.clips()) {
+            assertThat(ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                    approved.sourceContentId(),
+                    approved.sourceFingerprint(),
+                    scene(clip, words(clip))
+            )).isTrue();
+        }
+    }
+
+    @Test
+    void refusesWrongEpisodeAndSourceFingerprint() throws Exception {
+        var approved = manifest();
+        var clip = approved.clips().getFirst();
+        var scene = scene(clip, words(clip));
+        assertThat(ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                86L, approved.sourceFingerprint(), scene
+        )).isFalse();
+        assertThat(ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                95L, "not-the-original-media-sha", scene
+        )).isFalse();
+    }
+
+    @Test
+    void missingCaptionsFailClosed() throws Exception {
+        var approved = manifest();
+        var clip = approved.clips().getFirst();
+        assertThatThrownBy(() -> ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                approved.sourceContentId(), approved.sourceFingerprint(), scene(clip, List.of())
+        )).isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("requires all verified words");
+    }
+
+    @Test
+    void rejectsTamperedWordsAndInventedTiming() throws Exception {
+        var approved = manifest();
+        var clip = approved.clips().getFirst();
+        var tokens = new ArrayList<>(words(clip));
+        var first = tokens.getFirst();
+
+        tokens.set(0, new AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                first.wordIndex(), first.originalText(), "NOT_YUJI",
+                first.startTimeSeconds(), first.endTimeSeconds(),
+                0.99, true, "Unapproved change"
+        ));
+        assertThatThrownBy(() -> ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                95L, approved.sourceFingerprint(), scene(clip, tokens)
+        )).isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Unapproved supplemental");
+
+        tokens.set(0, new AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                first.wordIndex(), first.originalText(), first.verifiedText(),
+                first.startTimeSeconds() + 0.08, first.endTimeSeconds(),
+                0.99, true, "Invented local word time"
+        ));
+        assertThatThrownBy(() -> ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                95L, approved.sourceFingerprint(), scene(clip, tokens)
+        )).isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Unapproved supplemental");
+    }
+
+    @Test
+    void rejectLowLexicalConfidenceAndHiddenApprovedSourceWord() throws Exception {
+        var approved = manifest();
+        var clip = approved.clips().getLast();
+        var list = new ArrayList<>(words(clip));
+        var word = list.getFirst();
+        list.set(0, new AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                word.wordIndex(), word.originalText(), word.verifiedText(),
+                word.startTimeSeconds(), word.endTimeSeconds(), 0.89, true, "Low confidence"
+        ));
+        assertThatThrownBy(() -> ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                95L, approved.sourceFingerprint(), scene(clip, list)
+        )).isInstanceOf(IllegalArgumentException.class);
+
+        list.set(0, new AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord(
+                word.wordIndex(), word.originalText(), word.verifiedText(),
+                word.startTimeSeconds(), word.endTimeSeconds(), 0.99, false, "Hide verdict"
+        ));
+        assertThatThrownBy(() -> ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                95L, approved.sourceFingerprint(), scene(clip, list)
+        )).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void rejectsClipBoundaryShiftToSilentlyDropSpeech() throws Exception {
+        var approved = manifest();
+        var clip = approved.clips().getFirst();
+        var attempted = scene(clip, words(clip));
+        var shifted = new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                attempted.order(), attempted.type(),
+                attempted.sourceStartTimeSeconds() + 0.4,
+                attempted.sourceEndTimeSeconds(), attempted.sourceFrameTimeSeconds(),
+                attempted.durationSeconds(), attempted.narrationText(),
+                attempted.captionStyle(), attempted.framing(), attempted.storyPurpose(),
+                attempted.intentionalPartialStart(), attempted.intentionalPartialEnd(),
+                attempted.sourceDialogueWords()
+        );
+        assertThatThrownBy(() -> ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                95L, approved.sourceFingerprint(), shifted
+        )).isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("must exactly match");
+    }
+
+    @Test
+    void unrelatedSceneHasNoImplicitOverride() throws Exception {
+        var approved = manifest();
+        var selected = approved.clips().getFirst();
+        var other = new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                7, "SOURCE_AUDIO", 1072.7, 1075.25, null, null, null,
+                "NORMAL", "FIT_BLUR", "Question", false, false, List.of()
+        );
+        assertThat(ApprovedSupplementalSourceCaptionRegistry.verifyIfApproved(
+                95L, approved.sourceFingerprint(), other
+        )).isFalse();
+        assertThat(ApprovedSupplementalSourceCaptionRegistry.isApprovedEvidenceFor(
+                approved.sourceContentId(),
+                approved.sourceFingerprint(),
+                selected.sourceStartTimeSeconds(),
+                selected.sourceEndTimeSeconds()
+        )).isTrue();
+    }
+}
