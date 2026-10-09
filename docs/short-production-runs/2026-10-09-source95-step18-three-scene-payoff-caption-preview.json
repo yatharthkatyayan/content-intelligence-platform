@@ -1,0 +1,283 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E09%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5BBA885113%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 6.91,
+      "sourceStartTimeSeconds": 1143.49,
+      "sourceEndTimeSeconds": 1150.4,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 5,
+      "voiceoverText": "That should be his way out of the blame. But listen to Yuji's answer.",
+      "captionText": "That should be his way out of the blame. But listen to Yuji's answer.",
+      "captionStyle": "EMPHASIS",
+      "sourceStartTimeSeconds": 1158.3,
+      "sourceEndTimeSeconds": 1163.35,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 5.9,
+      "sourceStartTimeSeconds": 1152.25,
+      "sourceEndTimeSeconds": 1158.15,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.51
+      }
+    }
+  ],
+  "outputName": "source95-step18-native-kokoro-native-three-scene-payoff-v1.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 1690,
+      "text": "And",
+      "startTimeSeconds": 1143.79,
+      "endTimeSeconds": 1143.89,
+      "confidence": 0.867,
+      "verified": true
+    },
+    {
+      "wordIndex": 1691,
+      "text": "so,",
+      "startTimeSeconds": 1144.01,
+      "endTimeSeconds": 1144.25,
+      "confidence": 0.948,
+      "verified": true
+    },
+    {
+      "wordIndex": 1692,
+      "text": "you're",
+      "startTimeSeconds": 1145.371,
+      "endTimeSeconds": 1145.631,
+      "confidence": 0.687,
+      "verified": true
+    },
+    {
+      "wordIndex": 1693,
+      "text": "innocent.",
+      "startTimeSeconds": 1145.651,
+      "endTimeSeconds": 1146.111,
+      "confidence": 0.794,
+      "verified": true
+    },
+    {
+      "wordIndex": 1694,
+      "text": "You've",
+      "startTimeSeconds": 1148.834,
+      "endTimeSeconds": 1149.034,
+      "confidence": 0.805,
+      "verified": true
+    },
+    {
+      "wordIndex": 1695,
+      "text": "committed",
+      "startTimeSeconds": 1149.074,
+      "endTimeSeconds": 1149.414,
+      "confidence": 0.938,
+      "verified": true
+    },
+    {
+      "wordIndex": 1696,
+      "text": "no",
+      "startTimeSeconds": 1149.474,
+      "endTimeSeconds": 1149.634,
+      "confidence": 0.752,
+      "verified": true
+    },
+    {
+      "wordIndex": 1697,
+      "text": "crime.",
+      "startTimeSeconds": 1149.754,
+      "endTimeSeconds": 1150.055,
+      "confidence": 0.858,
+      "verified": true
+    },
+    {
+      "wordIndex": 1698,
+      "text": "Regardless",
+      "startTimeSeconds": 1152.657,
+      "endTimeSeconds": 1153.177,
+      "confidence": 0.816,
+      "verified": true
+    },
+    {
+      "wordIndex": 1699,
+      "text": "of",
+      "startTimeSeconds": 1153.217,
+      "endTimeSeconds": 1153.277,
+      "confidence": 0.75,
+      "verified": true
+    },
+    {
+      "wordIndex": 1700,
+      "text": "all",
+      "startTimeSeconds": 1153.337,
+      "endTimeSeconds": 1153.457,
+      "confidence": 0.81,
+      "verified": true
+    },
+    {
+      "wordIndex": 1701,
+      "text": "that,",
+      "startTimeSeconds": 1153.497,
+      "endTimeSeconds": 1153.658,
+      "confidence": 0.9,
+      "verified": true
+    },
+    {
+      "wordIndex": 1702,
+      "text": "it's",
+      "startTimeSeconds": 1154.078,
+      "endTimeSeconds": 1154.218,
+      "confidence": 0.777,
+      "verified": true
+    },
+    {
+      "wordIndex": 1703,
+      "text": "still",
+      "startTimeSeconds": 1154.258,
+      "endTimeSeconds": 1154.478,
+      "confidence": 0.657,
+      "verified": true
+    },
+    {
+      "wordIndex": 1704,
+      "text": "my",
+      "startTimeSeconds": 1154.498,
+      "endTimeSeconds": 1154.618,
+      "confidence": 0.974,
+      "verified": true
+    },
+    {
+      "wordIndex": 1705,
+      "text": "fault.",
+      "startTimeSeconds": 1154.678,
+      "endTimeSeconds": 1154.959,
+      "confidence": 0.905,
+      "verified": true
+    },
+    {
+      "wordIndex": 1706,
+      "text": "Because",
+      "startTimeSeconds": 1156.18,
+      "endTimeSeconds": 1156.44,
+      "confidence": 0.885,
+      "verified": true
+    },
+    {
+      "wordIndex": 1707,
+      "text": "I",
+      "startTimeSeconds": 1156.48,
+      "endTimeSeconds": 1156.54,
+      "confidence": 0.658,
+      "verified": true
+    },
+    {
+      "wordIndex": 1708,
+      "text": "was",
+      "startTimeSeconds": 1156.58,
+      "endTimeSeconds": 1156.7,
+      "confidence": 0.782,
+      "verified": true
+    },
+    {
+      "wordIndex": 1709,
+      "text": "too",
+      "startTimeSeconds": 1156.76,
+      "endTimeSeconds": 1156.92,
+      "confidence": 0.846,
+      "verified": true
+    },
+    {
+      "wordIndex": 1710,
+      "text": "weak",
+      "startTimeSeconds": 1156.962,
+      "endTimeSeconds": 1157.183,
+      "confidence": 0.943,
+      "verified": true
+    },
+    {
+      "wordIndex": 1711,
+      "text": "to",
+      "startTimeSeconds": 1157.223,
+      "endTimeSeconds": 1157.343,
+      "confidence": 0.808,
+      "verified": true
+    },
+    {
+      "wordIndex": 1712,
+      "text": "stop",
+      "startTimeSeconds": 1157.363,
+      "endTimeSeconds": 1157.643,
+      "confidence": 0.805,
+      "verified": true
+    },
+    {
+      "wordIndex": 1713,
+      "text": "him.",
+      "startTimeSeconds": 1157.763,
+      "endTimeSeconds": 1157.843,
+      "confidence": 0.475,
+      "verified": true
+    }
+  ],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1143.49,
+      "endTimeSeconds": 1144.352,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.52
+    },
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1144.352,
+      "endTimeSeconds": 1146.228,
+      "framing": "PORTRAIT_RIGHT",
+      "motion": "STATIC",
+      "focusX": 0.615
+    },
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1146.228,
+      "endTimeSeconds": 1150.4,
+      "framing": "FIT_BLUR",
+      "motion": "STATIC"
+    }
+  ],
+  "pictureGrade": "PREMIUM_SDR_MAX_RICH",
+  "renderProfile": "STANDARD_1080",
+  "videoReactionInserts": [
+    {
+      "sceneOrder": 0,
+      "destinationStartTimeSeconds": 1146.228,
+      "destinationEndTimeSeconds": 1150.4,
+      "visualSourceStartTimeSeconds": 1138,
+      "framing": "PORTRAIT_CENTER"
+    }
+  ]
+}
