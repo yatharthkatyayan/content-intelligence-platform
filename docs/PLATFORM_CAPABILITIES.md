@@ -390,6 +390,7 @@ dialogue segment IDs.
 - `moment.editorial-script.submit`
   - persists one external-GPT candidate script;
   - accepts `args.payload` or `args.repoFile` + optional `ref`.
+  - live source95 Step19B validated chronological multiple separate NARRATION beats (up to 8) inside one explicitly declared compressible section while preserving original source-anchor dialog; one opening/closing narration per placement, unique required source audio anchors, and no backward chronology remain enforced. Source95 package/script POST/GET #2774/#2783/#2784 passed on locally deployed a9e8e44e0dfe with 138 selected Spring tests, no failures. Regression in `AnimeMomentHookEditorialScriptServiceTests.java` committed but not confirmed part of the selected suite; see `short-production-runs/2026-10-09-source95-step19b-live-editorial-fetch.md`.
 - `moment.jobs`
 - `moment.queue`
 - `moment.queue-all`
