@@ -231,6 +231,36 @@ class MediaProcessingJobServiceTests {
     }
 
     @Test
+    void originalDubVisualInsertChangesPersistedRenderRevisionAndRoundTrips() throws Exception {
+        MediaProcessingJobService service = new MediaProcessingJobService(
+                mock(MediaProcessingJobRepository.class),
+                mock(ContentProductionJobRepository.class),
+                mock(SourceContentRepository.class),
+                new MediaRetryProperties(3, 10),
+                new ObjectMapper(),
+                mock(MediaJobNotificationOutboxService.class),
+                mock(RenderedShortArtifactService.class)
+        );
+        CreativeRenderRequest original = request("same.mp4");
+        var insert = new com.yatharth.contentplatform.content.moment.render.SourceVideoReactionInsert(
+                0, 12.0, 14.0, 9.0, "PORTRAIT_CENTER");
+        CreativeRenderRequest reaction = new CreativeRenderRequest(
+                original.sourceUrl(), original.scenes(), "same.mp4",
+                original.imageFramingPolicy(), original.videoFramingPolicy(),
+                original.outputFrameRate(), original.narrationPlaybackRate(),
+                original.sourceDialogueWords(), original.videoShotEdits(),
+                List.of(insert));
+        assertThat(service.creativeRenderRevision(original))
+                .isNotEqualTo(service.creativeRenderRevision(reaction));
+        var objectMapper = new ObjectMapper();
+        CreativeRenderRequest roundTrip = objectMapper.readValue(
+                objectMapper.writeValueAsString(reaction),
+                CreativeRenderRequest.class);
+        assertThat(roundTrip.videoReactionInserts())
+                .containsExactly(insert);
+    }
+
+    @Test
     void currentCreativeJobsKeepOnlyLatestRevisionPerCandidate() {
         MediaProcessingJobRepository repository = mock(MediaProcessingJobRepository.class);
         MediaProcessingJobService service = new MediaProcessingJobService(
