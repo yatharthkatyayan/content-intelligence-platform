@@ -297,6 +297,57 @@ class ReviewArtifactTests(unittest.TestCase):
         self.assertEqual(2, value.topPacketGaps[0].packetIndex)
         self.assertAlmostEqual(0.077334, value.topPacketGaps[0].gapSeconds, places=5)
 
+    def test_aac_packet_duration_outliers_localize_abnormal_metadata(self):
+        metadata = review_artifacts.ReviewArtifactMetadata(
+            artifactType="GENERATED_VIDEO", artifactId="aac.mp4",
+            artifactFingerprint="known", sizeBytes=10, durationSeconds=1.0,
+            width=1080, height=1920, frameRate="24000/1001",
+            audioPresent=True,
+        )
+        packet_probe = {
+            "streams": [{"codec_name": "aac", "sample_rate": "48000"}],
+            "packets": [
+                {"pts_time": "0.000000", "duration_time": "0.021333"},
+                {"pts_time": "0.021333", "duration_time": "0.053333"},
+                {"pts_time": "0.074666", "duration_time": "0.021334"},
+            ],
+        }
+        frames_probe = {"frames": [
+            {"best_effort_timestamp_time": "0.000000", "nb_samples": 1024},
+            {"best_effort_timestamp_time": "0.021333", "nb_samples": 1024},
+            {"best_effort_timestamp_time": "0.074666", "nb_samples": 1024},
+        ]}
+        value = review_artifacts._summarize_audio_packet_timing(
+            metadata, packet_probe, frames_probe
+        )
+        self.assertAlmostEqual(1024 / 48000, value.expectedAacPacketDurationSeconds)
+        self.assertEqual(1, value.durationOutlierCount)
+        self.assertAlmostEqual(0.032, value.durationOutlierTotalExcessSeconds, places=5)
+        self.assertEqual(1, value.topDurationOutliers[0].packetIndex)
+        self.assertAlmostEqual(0.053333, value.topDurationOutliers[0].packetDurationSeconds)
+        self.assertEqual(1024, value.topDurationOutliers[0].decodedFrameSamples)
+        self.assertEqual(0, value.positiveGapCount)
+        self.assertEqual(0, value.negativeOverlapCount)
+        self.assertEqual(3 * 1024, value.decodedSampleCount)
+
+    def test_normal_aac_packet_durations_have_no_outliers(self):
+        metadata = review_artifacts.ReviewArtifactMetadata(
+            artifactType="GENERATED_VIDEO", artifactId="regular.mp4",
+            artifactFingerprint="known", sizeBytes=10, durationSeconds=1,
+            width=1080, height=1920, frameRate="24000/1001", audioPresent=True,
+        )
+        result = review_artifacts._summarize_audio_packet_timing(
+            metadata,
+            {"streams": [{"codec_name": "aac", "sample_rate": "48000"}],
+             "packets": [
+                 {"pts_time": "0", "duration_time": "0.021333"},
+                 {"pts_time": "0.021333", "duration_time": "0.021334"},
+             ]},
+            {"frames": [{"nb_samples": 1024}, {"nb_samples": 1024}]},
+        )
+        self.assertEqual(0, result.durationOutlierCount)
+        self.assertEqual([], result.topDurationOutliers)
+
     def test_audio_tail_energy_parse_rejects_missing_and_recognizes_silence(self):
         with patch.object(
             review_artifacts, "run_command",
