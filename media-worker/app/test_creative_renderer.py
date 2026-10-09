@@ -658,6 +658,107 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertEqual(9.8, scenes[0].sourceStartTimeSeconds)
         self.assertEqual(14.2, scenes[1].sourceStartTimeSeconds)
 
+    def test_verified_source_dialogue_keeps_exact_source_clip_edges(self):
+        source = "local-media:///source95.mkv"
+        scenes = [
+            CreativeScene(
+                order=0, type="PLAY_SOURCE",
+                sourceStartTimeSeconds=881.750,
+                sourceEndTimeSeconds=885.930,
+            ),
+            CreativeScene(
+                order=1, type="PLAY_SOURCE",
+                sourceStartTimeSeconds=888.805,
+                sourceEndTimeSeconds=895.930,
+            ),
+        ]
+        request = CreativeRenderRequest(
+            sourceUrl=source,
+            scenes=scenes,
+            outputName="source95-source-clock-test.mp4",
+            sourceDialogueWords=[
+                SourceDialogueWord(
+                    wordIndex=0, text="Yeah.",
+                    startTimeSeconds=882.144,
+                    endTimeSeconds=882.387,
+                    verified=True,
+                ),
+                SourceDialogueWord(
+                    wordIndex=1, text="Guilty!",
+                    startTimeSeconds=889.337,
+                    endTimeSeconds=890.200,
+                    verified=True,
+                ),
+            ],
+        )
+        normalized = normalize_source_intervals(
+            scenes, source, caption_verified_request=request,
+        )
+
+        self.assertEqual(881.750, normalized[0].sourceStartTimeSeconds)
+        self.assertEqual(885.930, normalized[0].sourceEndTimeSeconds)
+        self.assertEqual(888.805, normalized[1].sourceStartTimeSeconds)
+        self.assertEqual(895.930, normalized[1].sourceEndTimeSeconds)
+        self.assertAlmostEqual(
+            11.305,
+            sum(s.sourceEndTimeSeconds - s.sourceStartTimeSeconds
+                for s in normalized),
+        )
+
+    def test_unverified_or_edge_crossing_words_retain_speech_padding(self):
+        source = "local-media:///source95.mkv"
+        scene = CreativeScene(
+            order=0, type="PLAY_SOURCE",
+            sourceStartTimeSeconds=100.0,
+            sourceEndTimeSeconds=104.0,
+        )
+        for word_start, word_end, verified in (
+            (101.0, 101.3, False),
+            (103.9, 104.2, True),
+        ):
+            request = CreativeRenderRequest(
+                sourceUrl=source, scenes=[scene], outputName="legacy.mp4",
+                sourceDialogueWords=[
+                    SourceDialogueWord(
+                        wordIndex=0, text="Careful",
+                        startTimeSeconds=word_start,
+                        endTimeSeconds=word_end,
+                        verified=verified,
+                    ),
+                ],
+            )
+            normalized = normalize_source_intervals(
+                [scene], source, caption_verified_request=request,
+            )
+            self.assertAlmostEqual(99.8, normalized[0].sourceStartTimeSeconds)
+            self.assertAlmostEqual(104.2, normalized[0].sourceEndTimeSeconds)
+
+    def test_verified_words_do_not_disable_narration_source_padding(self):
+        source = "local-media:///source95.mkv"
+        scene = CreativeScene(
+            order=0, type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=100.0,
+            sourceEndTimeSeconds=104.0,
+            voiceoverText="The court has spoken.",
+            captionText="The court has spoken.",
+        )
+        request = CreativeRenderRequest(
+            sourceUrl=source, scenes=[scene], outputName="narration.mp4",
+            sourceDialogueWords=[
+                SourceDialogueWord(
+                    wordIndex=0, text="Somebody",
+                    startTimeSeconds=101.0,
+                    endTimeSeconds=101.5,
+                    verified=True,
+                ),
+            ],
+        )
+        normalized = normalize_source_intervals(
+            [scene], source, caption_verified_request=request,
+        )
+        self.assertAlmostEqual(99.8, normalized[0].sourceStartTimeSeconds)
+        self.assertAlmostEqual(104.2, normalized[0].sourceEndTimeSeconds)
+
     def test_narration_over_source_is_moving_and_receives_overlap_normalization(self):
         scenes = normalize_source_intervals([
             CreativeScene(
