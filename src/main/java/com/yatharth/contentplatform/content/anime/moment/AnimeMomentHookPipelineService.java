@@ -1038,10 +1038,17 @@ public class AnimeMomentHookPipelineService {
                         )
                 );
 
+        CreativeRenderRequest reactionReadyRenderRequest = externalEditorialPlan
+                ? withVideoReactionInserts(
+                        shotAwareRenderRequest,
+                        persistedFinalPlan.plan().scenes()
+                )
+                : shotAwareRenderRequest;
+
         CreativeRenderRequest namedRenderRequest =
                 withAnimeMomentHookOutputName(
                         sourceContentId,
-                        shotAwareRenderRequest
+                        reactionReadyRenderRequest
                 );
 
         CreativeRenderRequest animeRenderRequest =
