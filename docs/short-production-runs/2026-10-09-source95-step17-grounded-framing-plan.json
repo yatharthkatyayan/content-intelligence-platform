@@ -667,5 +667,13 @@
     2301,
     2309
   ],
-  "nextGate": "STEP17B: source-safe portrait vs wide shot-split preview under existing local worker; verify black-gap removal and authentic source captions; then materialize 15-beat plan with measured narration and source A/V checks. No full Short or publication yet."
+  "nextGate": "STEP17B: source-safe portrait vs wide shot-split preview under existing local worker; verify black-gap removal and authentic source captions; then materialize 15-beat plan with measured narration and source A/V checks. No full Short or publication yet.",
+  "phaseHandoff": {
+    "kind": "ACTION_REQUIRED",
+    "messageEventId": 815,
+    "deliveryStatus": "DELIVERED",
+    "deliveryControlIssue": 2618,
+    "deliveryTimeUtc": "2026-10-09T11:30:12.266637Z",
+    "nextPhase": "STEP17B_SOURCE_SAFE_VISUAL_SPLIT_PREVIEW"
+  }
 }
