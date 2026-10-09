@@ -3812,6 +3812,7 @@ def _apply_creative_finish_and_caption(
     caption_file: Optional[Path],
     render_profile: str,
     source_clip_duration_seconds: Optional[float] = None,
+    source_clip_start_offset_seconds: float = 0.0,
 ) -> tuple[str, str]:
     profile = _creative_render_profile_settings(render_profile)
     current_label = source_label
@@ -3824,8 +3825,11 @@ def _apply_creative_finish_and_caption(
     if source_clip_duration_seconds is not None:
         if not 0.0 < source_clip_duration_seconds:
             raise ValueError("Source clip trim requires positive duration")
+        if not 0.0 <= source_clip_start_offset_seconds:
+            raise ValueError("Source clip trim start offset cannot be negative")
         filter_graph += (
-            f";{current_label}trim=duration={source_clip_duration_seconds:.6f},"
+            f";{current_label}trim=start={source_clip_start_offset_seconds:.6f}:"
+            f"duration={source_clip_duration_seconds:.6f},"
             "setpts=PTS-STARTPTS[normalized-source]"
         )
         current_label = "[normalized-source]"
@@ -3859,6 +3863,7 @@ def _video_filter_with_optional_ass(
     zoom_scale: Optional[float] = None,
     render_profile: str = "STANDARD_1080",
     source_clip_duration_seconds: Optional[float] = None,
+    source_clip_start_offset_seconds: float = 0.0,
 ) -> tuple[str, str]:
     filter_graph = _vertical_video_filter(
         framing,
@@ -3876,6 +3881,7 @@ def _video_filter_with_optional_ass(
         caption_file,
         render_profile,
         source_clip_duration_seconds=source_clip_duration_seconds,
+        source_clip_start_offset_seconds=source_clip_start_offset_seconds,
     )
 
 
@@ -4648,6 +4654,13 @@ def render_play_source_scene(
             detail="PLAY_SOURCE requires a positive source window"
         )
 
+    # Decode at most three extra seconds from the original indexed source;
+    # precisely trim this short lead-in *inside* the audio/video filtergraphs.
+    # Applying an additional output-side -ss after a trim filter would trim
+    # twice and can truncate speech and source captions.
+    input_seek_seconds = max(0.0, scene.sourceStartTimeSeconds - 3.0)
+    precise_start_offset = scene.sourceStartTimeSeconds - input_seek_seconds
+
     if aligned_source_dialogue_words is not None:
         scene_dialogue_cues = aligned_source_dialogue_cues_for_scene(
             aligned_source_dialogue_words,
@@ -4692,6 +4705,7 @@ def render_play_source_scene(
             caption_file,
             render_profile,
             source_clip_duration_seconds=duration,
+            source_clip_start_offset_seconds=precise_start_offset,
         )
     else:
         filter_graph, video_map = _video_filter_with_optional_ass(
@@ -4721,28 +4735,24 @@ def render_play_source_scene(
             ),
             render_profile=render_profile,
             source_clip_duration_seconds=duration,
+            source_clip_start_offset_seconds=precise_start_offset,
         )
 
-    # Seek close to the desired original dialogue window using the input
-    # index, then perform a short output-side accurate decode/trim. Some
-    # dubbed MKVs seek to a prior keyframe and leave ~0.5s of decoded
-    # pre-roll when only input -ss is used; that made source scenes longer
-    # than their selected windows and delayed otherwise correct ASS words.
-    # Decoding a bounded 3-second lead-in avoids scanning the whole episode.
-    input_seek_seconds = max(0.0, scene.sourceStartTimeSeconds - 3.0)
-    accurate_seek_seconds = scene.sourceStartTimeSeconds - input_seek_seconds
-
+    # Video/audio trim filters own the subclip boundaries; do NOT apply a
+    # second output -ss after those filters.
     run_command(
         [
             "ffmpeg", "-y",
             "-ss", f"{input_seek_seconds:.6f}",
             "-i", str(source_file),
-            "-ss", f"{accurate_seek_seconds:.6f}",
             "-t", f"{duration:.6f}",
             "-filter_complex", filter_graph,
             "-map", video_map,
             "-map", "0:a:0?",
-            "-af", f"atrim=duration={duration:.6f},asetpts=PTS-STARTPTS",
+            "-af", (
+                f"atrim=start={precise_start_offset:.6f}:duration={duration:.6f},"
+                "asetpts=PTS-STARTPTS"
+            ),
             "-r", output_frame_rate,
             *_creative_video_encode_args(render_profile),
             *_creative_audio_encode_args(),
