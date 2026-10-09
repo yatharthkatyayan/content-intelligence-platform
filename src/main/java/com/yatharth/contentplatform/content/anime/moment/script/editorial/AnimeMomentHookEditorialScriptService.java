@@ -29,6 +29,7 @@ public class AnimeMomentHookEditorialScriptService {
 
     private static final int MAX_TARGET_SHORT_SECONDS = 180;
     private static final int MAX_BEATS = 80;
+    private static final int MAX_NARRATION_BEATS_PER_GAP = 8;
     private static final int MAX_TEXT_LENGTH = 4000;
     private static final Pattern MACHINE_KEY_PATTERN = Pattern.compile(
             "[a-z0-9][a-z0-9._-]{0,119}"
@@ -244,6 +245,7 @@ public class AnimeMomentHookEditorialScriptService {
         Set<Integer> orders = new HashSet<>();
         Set<String> sourceAudioAnchorKeys = new HashSet<>();
         Set<String> narrationPlacements = new HashSet<>();
+        Map<String, Integer> gapNarrationCounts = new HashMap<>();
         int previousLogicalPosition = -1;
 
         List<AnimeMomentHookEditorialScriptSubmission.Beat> sorted = new ArrayList<>(beats);
@@ -296,7 +298,8 @@ public class AnimeMomentHookEditorialScriptService {
                         anchors,
                         anchorIndexes,
                         compressiblePairs,
-                        narrationPlacements
+                        narrationPlacements,
+                        gapNarrationCounts
                 );
             } else {
                 throw new IllegalArgumentException(
@@ -367,7 +370,8 @@ public class AnimeMomentHookEditorialScriptService {
             List<AnimeMomentHookEditorialPackageSubmission.Anchor> anchors,
             Map<String, Integer> anchorIndexes,
             Set<String> compressiblePairs,
-            Set<String> narrationPlacements
+            Set<String> narrationPlacements,
+            Map<String, Integer> gapNarrationCounts
     ) {
         requireBlank(beat.anchorKey(), "anchorKey", NARRATION);
         requiredText(beat.narrationText(), "narrationText");
@@ -444,9 +448,20 @@ public class AnimeMomentHookEditorialScriptService {
             placementKey = pair;
         }
 
-        if (!narrationPlacements.add(placementKey)) {
+        if (after != null && before != null) {
+            // Multiple distinct, ordered narration beats can compress one declared gap.
+            // Keep the existing chronological-position check and bound scene proliferation.
+            int gapBeatCount = gapNarrationCounts.merge(placementKey, 1, Integer::sum);
+            if (gapBeatCount > MAX_NARRATION_BEATS_PER_GAP) {
+                throw new IllegalArgumentException(
+                        "Too many NARRATION beats in one compressible gap. candidateKey="
+                                + candidate.candidateKey()
+                                + ", placement=" + placementKey
+                );
+            }
+        } else if (!narrationPlacements.add(placementKey)) {
             throw new IllegalArgumentException(
-                    "Only one NARRATION beat is allowed per chronological placement. candidateKey="
+                    "Only one opening or closing NARRATION beat is allowed. candidateKey="
                             + candidate.candidateKey()
                             + ", placement=" + placementKey
             );
