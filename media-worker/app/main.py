@@ -1781,7 +1781,8 @@ def probe_local_episode(
             "-show_entries",
             (
                 "format=duration:"
-                "stream=index,codec_type,codec_name,width,height,r_frame_rate:"
+                "stream=index,codec_type,codec_name,width,height,r_frame_rate,"
+                "start_time,duration,start_pts,duration_ts,nb_frames:"
                 "stream_tags=language,title"
             ),
             "-of",
