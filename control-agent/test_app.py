@@ -951,6 +951,26 @@ class ContentControlAgentTest(unittest.TestCase):
             call.body,
         )
 
+    def test_review_audio_packet_timing_only_allows_generated_video(self):
+        call = app.command_to_call(
+            "review.audio-packet-timing",
+            {
+                "artifactType": "GENERATED_VIDEO",
+                "artifactId": "source95-exact-scene0.mp4",
+            },
+        )
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith("/api/v1/media/review/audio-packet-timing"))
+        self.assertEqual(
+            {"artifactType": "GENERATED_VIDEO", "artifactId": "source95-exact-scene0.mp4"},
+            call.body,
+        )
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "review.audio-packet-timing",
+                {"artifactType": "ANALYSIS_PROXY", "artifactId": "anime-analysis-a.mp4"},
+            )
+
     def test_review_loudness_maps_to_media_worker(self):
         call = app.command_to_call(
             "review.loudness",
