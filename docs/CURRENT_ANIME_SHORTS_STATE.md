@@ -1,5 +1,12 @@
 # Current Anime Shorts State
 
+## Latest source95 checkpoint — Step17D PASSED, Step17E NEXT (2026-10-09)
+
+Source95 JJK S03E09/workflow32, “Yuji Was Innocent. He Still Pleaded Guilty.” The local original English-dub visual reaction editing support is now typed and validated from persisted Java FinalPlan Scene through `CreativeRenderRequest`, queue naming/serialization/revision and worker, without changing the immutable 1,925 words, 16 prior supplemental source words, real original dubbed playback1.0× or caption timings. Local updater [#2720](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2720): **SHA `77eadcfe1c367d73eeaa201568f6b05f388e758e` deployed healthy, 134 Spring tests PASS (zero failures/errors/skips)**, local media worker/control-agent/API Up, PostgreSQL healthy. Step17D distinct remorse bridge real preview4.901s `source95-step17d-remorse-transition-higuruma-v1-1080.mp4` from unused `1158.3–1163.35` real source frames; [#2698](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2698)/[#2706](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2706) show distinct Yuji hand-to-chest -> reflective Higuruma under correct creator caption. Prior literal 1137.8–1141.8 repeated Yuji-source overlap eliminated.
+
+**Stage17 entire Short NOT YET approved:** GPT manual per-shot portrait focusX/split decisions for sword/other action scenes and the G9 `PREMIUM_SDR_MAX_RICH` picture grade currently lack proven typed Java transport, even though both worked on direct media worker preview. Next Step17E/18 must verify or implement these, then review planned 16 rendered scenes (15 editorial story beats; beat3 split) before approved FinalPlan/full Short. No paid GPU, no GitHub-hosted workflows, no final render, YouTube upload or publication. See [Step17D evidence](short-production-runs/2026-10-09-source95-step17d-creative-transport-and-duplicate-qa.md) and [visual overlays](short-production-runs/2026-10-09-source95-step17d-grounded-visual-decisions.json).
+
+
 
 ## Active source95 Step17D — original-audio reaction in Java, distinct remorse bridge (2026-10-09)
 
