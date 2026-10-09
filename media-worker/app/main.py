@@ -4751,9 +4751,7 @@ def render_play_source_scene(
             "-map", "0:a:0?",
             "-af", (
                 f"atrim=start={precise_start_offset:.6f}:duration={duration:.6f},"
-                # Rebase timestamps from decoded sample count, not source
-                # packet duration metadata. Audio samples stay at native 1.0x.
-                "asetpts=N/SR/TB"
+                "asetpts=PTS-STARTPTS"
             ),
             "-r", output_frame_rate,
             *_creative_video_encode_args(render_profile),
