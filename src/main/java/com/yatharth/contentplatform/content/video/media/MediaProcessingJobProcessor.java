@@ -111,9 +111,10 @@ public class MediaProcessingJobProcessor {
             // After a failed worker acknowledgement, probe the already-rendered
             // complete MP4 before re-encoding the entire same Short.
             MediaWorkerResponse result = null;
-            if (isRevisionBoundCreativeOutput(mediaJob, request)
-                    && mediaJob.getRetryCount() != null
-                    && mediaJob.getRetryCount() > 0) {
+            if (isRevisionBoundCreativeOutput(mediaJob, request)) {
+                // Also covers an explicitly requeued FAILED job whose retry
+                // counter has been reset. A matching revision filename and a
+                // successful full stream probe are both mandatory.
                 result = mediaWorkerClient.inspectExistingCreativeRender(request);
             }
             if (result == null) {
