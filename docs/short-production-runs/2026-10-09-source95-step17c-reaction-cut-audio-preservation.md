@@ -1,0 +1,43 @@
+# Source95 Step17C — original dub visual-only reaction proof
+
+Date: 2026-10-09
+Active branch: `feature/engagement-bait-cross-episode-render`
+Anime: Jujutsu Kaisen S03E09 English dub, sourceContentId95 / workflow32
+Story: Yuji Was Innocent. He Still Pleaded Guilty.
+
+**Phase status: original-audio visual replacement path VALIDATED in bounded local render; remaining whole-Short Step17 source-shot QA is NOT COMPLETE.** This is NOT the full Short / YouTube approval.
+
+## Immutable invariants
+
+- Episode video source SHA-256 `32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438`, original audio only at 1.0x.
+- 1,925 two-pass verified whole-episode words remain authoritative. Existing 16 supplemental original-dub aligned words retained unchanged; no re-transcription.
+- Higuruma test line `And so, you're innocent. You've committed no crime.` uses original WHISPER_X native indexes **1690–1697** and exact confirmed word clocks (1143.790–1150.055); confidence never increased artificially.
+- Approved G9 `PREMIUM_SDR_MAX_RICH`, 1080×1920 at 24000/1001, caption track applied AFTER compositing. No paid GPU, hosted GitHub Actions, complete final-plan render, publication, YouTube privacy change or paid service.
+
+## Code and operational verification
+
+- `media-worker/app/main.py`: Pydantic `SourceVideoReactionInsert`, optional `CreativeRenderRequest.videoReactionInserts` (max one for now), fail-closed PLAY_SOURCE scene/interval/framing validation, original-source second muted moving picture decoded independently, source-absolute insert timing converted to local FFmpeg clocks. `PLAY_SOURCE` original audio is mapped exclusively from input 0 and trimmed once with `atrim`, maintaining 1.0× native actor audio with original PTS/caption timing. Source picture-grade and caption treatment are unchanged.
+- `media-worker/app/test_creative_renderer.py`: regression tests for original actor stream mapping, source clipping and caption burn after image composite, reaction offset clock and rejected out-of-bounds/unapproved frames.
+- Local updater [#2662](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2662) requested deployment and healthy terminal [#2671](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2671) confirmed deployed SHA **`b126e9cb2cc73afcc19d91998f16a9851d886641`**, Spring 130 tests PASS, media-worker creative tests, media-bridge and control tests finished without rollback; API/control/media worker UP/Postgres healthy.
+
+## Actual bounded native original-audio comparison
+
+| Evidence | Result |
+| --- | --- |
+| Render control [#2672](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2672) | HTTP200, output `generated/videos/source95-step17c-higuruma-innocence-original-audio-yuji-reaction-v1-1080.mp4` |
+| Payload | [Actual test request](2026-10-09-source95-step17c-native-yuji-reaction-visual-only.json) |
+| Metadata [#2673](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2673) | fingerprint `2710013bc618a0bc5023abd127a1e8f7c5a42da2ba3ffe081dc10a1f631dc9f5`; 1080×1920, 24000/1001, **6.945s MP4, 6.923583s video, 6.912s audio**, exactly the duration of the prior original-audio no-insert control #2651 |
+| AAC sample/packet clock [#2675](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2675) | codec AAC48k, **331776 decoded samples = 6.912s**, zero duration outliers, zero gaps, zero overlaps, first decoded PTS0, last decoded end6.912s, unchanged relative to the same native scene without visual insert (#2653) |
+| Real output frames [#2674](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2674) | original t0.417 frame shows source Yuji with white `AND SO,`; t1.773 shows Higuruma close; t4.776 after source shot transition contains larger attentive Yuji rather than previous nearly-black overhead |
+| Final caption [#2676](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2676) | original 6.05s rendered frame shows Yuji with **white `YOU'VE COMMITTED NO CRIME.`**, correct word track survives picture replacement |
+| Difference from Step17B source control | Original base after1146.228 was nearly black distant overhead; new moving Yuji reaction uses actual source `1138.0–1142.172` VIDEO over output source `1146.228–1150.4`; Higuruma's genuine English dub and captions stay fixed |
+
+**Result:** Actual moving reaction insert/actor audio/captions/packet clock capability PROVEN without fabricated words or native speech replacement. This is visual and technical source evidence, not a claim ChatGPT listened to the whole audio waveform, and it does NOT certify a complete original episode Short. Renderer request property is worker-side; normal persisted Java FinalPlan materialization must be checked in the next phase before promoting this insert to full production.
+
+## Remaining Step17 decisions
+
+1. **Sword beat3**: [source-prep manifest](2026-10-09-source95-step17c-weapon-wide-before-closeup-preview.json) chooses authentic source973.0–977.85 wide sword fight under exactly the existing narration. This intentionally ends before source 978.019 Higuruma glowing sword closeup, reserved for locked beat5 source979–984, avoiding repetitive footage. Pending render [#2677](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2677) still PROCESSING at this checkpoint; do not duplicate.
+2. Review actual weapon v3 MP4 and verify original scene timing against final voiceover duration, no hard-black, distracting portrait crops or missing requested sword visibility.
+3. Java final-plan transport and authoritative 15-beat creative-plan scene arrangement remain to be checked; no unintended step17B demo scene/corridor may enter final.
+4. Then Step18 (caption/narration/audio intent), Step19 (authoritative FinalPlan), full pre-render QA and quality-first score gate overall>=8.5, hook/pacing>=8.0, zero critical defects. Publication approval unchanged.
+
