@@ -242,6 +242,8 @@ class MediaProcessingJobServiceTests {
                 mock(RenderedShortArtifactService.class)
         );
         CreativeRenderRequest original = request("same.mp4");
+        assertThat(new ObjectMapper().writeValueAsString(original))
+                .doesNotContain("videoReactionInserts");
         var insert = new com.yatharth.contentplatform.content.moment.render.SourceVideoReactionInsert(
                 0, 12.0, 14.0, 9.0, "PORTRAIT_CENTER");
         CreativeRenderRequest reaction = new CreativeRenderRequest(
