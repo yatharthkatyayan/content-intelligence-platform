@@ -1029,13 +1029,17 @@ public class AnimeMomentHookPipelineService {
                         )
                 );
 
-        CreativeRenderRequest shotAwareRenderRequest =
-                withVideoShotEdits(
+        // The external final editorial plan is authoritative: never silently
+        // replace approved FIT_BLUR or precise focusX with cached shot analysis.
+        // Legacy/nonexternal preparation retains its existing automatic analysis.
+        CreativeRenderRequest shotAwareRenderRequest = externalEditorialPlan
+                ? withFinalEditorialShotEdits(
                         captionReadyRenderRequest,
-                        analyzeVideoShots(
-                                sourceContent,
-                                refinedScenes
-                        )
+                        persistedFinalPlan.plan().scenes()
+                )
+                : withVideoShotEdits(
+                        captionReadyRenderRequest,
+                        analyzeVideoShots(sourceContent, refinedScenes)
                 );
 
         CreativeRenderRequest reactionReadyRenderRequest = externalEditorialPlan
