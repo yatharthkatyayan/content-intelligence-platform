@@ -1611,6 +1611,54 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("linear=false", audio_filter)
         self.assertIn("192k", command)
 
+    def test_final_master_sample_clock_is_opt_in_and_does_not_trim_audio(self):
+        measurement = {
+            "input_i": -16.28, "input_tp": -1.17, "input_lra": 6.90,
+            "input_thresh": -26.91, "target_offset": 0.02,
+        }
+        with (
+            patch.object(
+                main, "measure_creative_mastering_inputs",
+                return_value=measurement,
+            ),
+            patch.object(main, "run_command") as run_mock,
+        ):
+            finalize_creative_video(
+                Path("concat.txt"),
+                Path("output.mp4"),
+                experiment_final_master_sample_clock=True,
+            )
+        args = run_mock.call_args.args[0]
+        audio_filter = args[args.index("-af") + 1]
+        self.assertIn("loudnorm=", audio_filter)
+        self.assertTrue(audio_filter.endswith(
+            ",aresample=48000:async=0,asetpts=N/SR/TB"
+        ))
+        self.assertEqual("copy", args[args.index("-c:v") + 1])
+        self.assertNotIn("-shortest", args)
+        self.assertNotIn("atempo", " ".join(args))
+        self.assertNotIn("atrim", " ".join(args))
+        self.assertNotIn("-t", args)
+
+    def test_final_master_sample_clock_default_remains_original_loudnorm(self):
+        measurement = {
+            "input_i": -16.28, "input_tp": -1.17, "input_lra": 6.90,
+            "input_thresh": -26.91, "target_offset": 0.02,
+        }
+        with (
+            patch.object(
+                main, "measure_creative_mastering_inputs",
+                return_value=measurement,
+            ),
+            patch.object(main, "run_command") as run_mock,
+        ):
+            finalize_creative_video(Path("concat.txt"), Path("normal.mp4"))
+        audio_filter = run_mock.call_args.args[0][
+            run_mock.call_args.args[0].index("-af") + 1
+        ]
+        self.assertNotIn("aresample=48000:async=0", audio_filter)
+        self.assertNotIn("asetpts=N/SR/TB", audio_filter)
+
     def test_loudnorm_true_peak_reserves_codec_headroom(self):
         with (
             patch.object(main, "CREATIVE_MASTER_TRUE_PEAK_DBTP", -1.5),
