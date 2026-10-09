@@ -615,7 +615,8 @@ public class MediaProcessingJobService {
                 renderRequest.outputFrameRate(),
                 renderRequest.narrationPlaybackRate(),
                 renderRequest.sourceDialogueWords(),
-                renderRequest.videoShotEdits()
+                renderRequest.videoShotEdits(),
+                renderRequest.videoReactionInserts()
         );
 
         String material = serializeCreativeRenderRequest(fingerprintRequest);
