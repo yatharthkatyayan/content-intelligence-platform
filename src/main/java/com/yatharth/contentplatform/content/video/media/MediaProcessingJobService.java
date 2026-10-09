@@ -10,9 +10,12 @@ import com.yatharth.contentplatform.content.video.media.artifact.RenderedShortAr
 import com.yatharth.contentplatform.exception.ResourceNotFoundException;
 import com.yatharth.contentplatform.source.repository.SourceContentRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -26,6 +29,7 @@ import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class MediaProcessingJobService {
 
     private final MediaProcessingJobRepository mediaProcessingJobRepository;
@@ -202,7 +206,36 @@ public class MediaProcessingJobService {
 
         MediaProcessingJob completed =
                 saveAndNotify(job, previousStatus, false);
-        renderedShortArtifactService.queueForCompletedJob(completed);
+
+        // Artifact access/R2 queueing is downstream of media completion.
+        // It MUST NOT roll back the completed DB status and cause the same
+        // expensive FFmpeg render to run again.
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(
+                    new TransactionSynchronization() {
+                        @Override
+                        public void afterCommit() {
+                            queueRenderedAccessBestEffort(completed);
+                        }
+                    }
+            );
+        } else {
+            // Used by isolated unit callers without a Spring transaction.
+            queueRenderedAccessBestEffort(completed);
+        }
+    }
+
+    private void queueRenderedAccessBestEffort(MediaProcessingJob completed) {
+        try {
+            renderedShortArtifactService.queueForCompletedJob(completed);
+        } catch (Exception exception) {
+            log.error(
+                    "Media job {} is already COMPLETED, but rendered access "
+                            + "registration failed independently. "
+                            + "Do not retry the render; repair artifact registration.",
+                    completed.getId(), exception
+            );
+        }
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
