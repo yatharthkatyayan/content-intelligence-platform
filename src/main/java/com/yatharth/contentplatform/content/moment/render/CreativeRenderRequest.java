@@ -16,8 +16,26 @@ public record CreativeRenderRequest(
         List<SourceDialogueWord> sourceDialogueWords,
         List<VideoShotEdit> videoShotEdits,
         @JsonInclude(JsonInclude.Include.NON_NULL)
-        List<SourceVideoReactionInsert> videoReactionInserts
+        List<SourceVideoReactionInsert> videoReactionInserts,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        String pictureGrade,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        String renderProfile
 ) {
+    /** Previous Step17D canonical constructor; legacy JSON remains unchanged. */
+    public CreativeRenderRequest(
+            String sourceUrl, List<CreativeScene> scenes, String outputName,
+            String imageFramingPolicy, String videoFramingPolicy,
+            String outputFrameRate, Double narrationPlaybackRate,
+            List<SourceDialogueWord> sourceDialogueWords,
+            List<VideoShotEdit> videoShotEdits,
+            List<SourceVideoReactionInsert> videoReactionInserts
+    ) {
+        this(sourceUrl, scenes, outputName, imageFramingPolicy,
+                videoFramingPolicy, outputFrameRate, narrationPlaybackRate,
+                sourceDialogueWords, videoShotEdits, videoReactionInserts, null, null);
+    }
+
     // Existing callers and older persisted jobs do not carry this optional
     // visual-only edit; preserve their original render contract.
     public CreativeRenderRequest(
