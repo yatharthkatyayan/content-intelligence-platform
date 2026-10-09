@@ -1,0 +1,104 @@
+{
+  "sourceFingerprint": "32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438",
+  "contextFingerprint": "b80cd92bea8d481a850f1dacfc784228c8d970bea2e1998c0bc9ce01c6158da0",
+  "candidates": [
+    {
+      "candidateKey": "source95-yuji-guilt-paradox",
+      "title": "Yuji Was Innocent. He Still Pleaded Guilty.",
+      "hook": "Yuji demanded a retrial. Then pleaded guilty to mass murder.",
+      "storyStartSeconds": 841.1,
+      "storyEndSeconds": 1168.5,
+      "storySummary": "Yuji's retrial over the Shibuya massacre produces his own confession and Judgeman's death sentence. Higuruma later reveals Sukuna controlled Yuji's body and argues Yuji is innocent, but Yuji still carries the blame.",
+      "editorialAngle": "A paradox of legal innocence and survivor guilt; preserve Yuji's actual confession, the verdict, Higuruma's evidence, and Yuji's closing remorse.",
+      "whyThisWorks": "The audience immediately sees a self-incriminating confession, escalating sword stakes, and a delayed exculpatory reveal, with a genuine emotional payoff rather than an artificial controversy.",
+      "targetShortSeconds": 78,
+      "anchors": [
+        {
+          "anchorKey": "yuji-confession",
+          "role": "SETUP",
+          "startTimeSeconds": 881.75,
+          "endTimeSeconds": 885.93,
+          "description": "Yuji admits responsibility for the massacre during the retrial.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "judgeman-death-penalty",
+          "role": "REVERSAL",
+          "startTimeSeconds": 888.805,
+          "endTimeSeconds": 895.93,
+          "description": "Judgeman pronounces Guilty, Confiscation, Death penalty.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "higuruma-why-confess",
+          "role": "REVEAL",
+          "startTimeSeconds": 1072.7,
+          "endTimeSeconds": 1075.25,
+          "description": "Higuruma asks why Yuji confessed.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "higuruma-sukuna-reveal",
+          "role": "REVEAL",
+          "startTimeSeconds": 1087.75,
+          "endTimeSeconds": 1090.6,
+          "description": "Higuruma identifies Sukuna rather than Yuji as responsible.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "higuruma-innocent",
+          "role": "EXPLANATION",
+          "startTimeSeconds": 1143.49,
+          "endTimeSeconds": 1150.4,
+          "description": "Higuruma argues Yuji is innocent and committed no crime.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "yuji-still-my-fault",
+          "role": "PAYOFF",
+          "startTimeSeconds": 1152.25,
+          "endTimeSeconds": 1158.15,
+          "description": "Yuji refuses relief, declaring it is still his fault because he was too weak to stop Sukuna.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        }
+      ],
+      "compressibleSections": [
+        {
+          "afterAnchorKey": "judgeman-death-penalty",
+          "beforeAnchorKey": "higuruma-why-confess",
+          "storyPurpose": "Compress retrial stakes and the Executioner's Sword fight into source-grounded narrator context."
+        },
+        {
+          "afterAnchorKey": "higuruma-why-confess",
+          "beforeAnchorKey": "higuruma-sukuna-reveal",
+          "storyPurpose": "Bridge why the confession conflicts with Higuruma's evidence."
+        },
+        {
+          "afterAnchorKey": "higuruma-sukuna-reveal",
+          "beforeAnchorKey": "higuruma-innocent",
+          "storyPurpose": "Compress Article 39 reasoning without inventing a formal acquittal."
+        }
+      ],
+      "protectedAnchorKeys": [
+        "yuji-confession",
+        "judgeman-death-penalty",
+        "higuruma-why-confess",
+        "higuruma-sukuna-reveal",
+        "higuruma-innocent",
+        "yuji-still-my-fault"
+      ]
+    }
+  ]
+}
