@@ -1,5 +1,10 @@
 # Current Anime Shorts State
 
+## Source95 next checkpoint — Step17B candidate wide-safe render path (2026-10-09)
+
+Step17A source-shot QA is complete; Step16D audio+native word-caption technical gate remains PASSED. For source95 JJK S03E09 workflow32, **Step17B engineering candidate has been committed but NOT yet verified/deployed/render-QA-approved**. Media worker `main.py` commit `127ca450` adds per-shot mixed `FIT_BLUR`/portrait overlay switching for genuinely wide fight shots without splitting/muting original narration; regression tests `e7179ce`. Read-only original proxy [#2623](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2623) confirms non-black corridor shots @904.64 and907.135s beyond old 900.566–902.568 black segment. Five-scene **NON-FINAL** test manifest `docs/short-production-runs/2026-10-09-source95-step17b-corridor-wide-portrait-preview.json` explores black-free beat3 split, wide/portrait beat6/8 and corrected closing Yuji beat14, preserving all locked narration text, 1.0x native source for the eventual six SOURCE_AUDIO beats, G9, source95 1,925 verified baseline+16 supplemental words. Local updater #2625 requested; its HTTP202 acceptance is not deployment or QA success. Exact [Step17B ledger](short-production-runs/2026-10-09-source95-step17b-mixed-framing-preview.md). **Next:** verify healthy latest deployment SHA and focused regressions; only then bounded local preview render plus real shots/PTS/voiceover-duration QA; independent beat11 native-source dialogue wide-framing gate still pending. Do not submit FinalPlan, full ~79s Short, paid GPU or YouTube.
+
+
 
 ## Source95 current checkpoint — 2026-10-09 Step17A visual audit
 
