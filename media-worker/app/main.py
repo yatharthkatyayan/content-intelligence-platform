@@ -4705,12 +4705,22 @@ def render_play_source_scene(
             render_profile=render_profile,
         )
 
+    # Seek close to the desired original dialogue window using the input
+    # index, then perform a short output-side accurate decode/trim. Some
+    # dubbed MKVs seek to a prior keyframe and leave ~0.5s of decoded
+    # pre-roll when only input -ss is used; that made source scenes longer
+    # than their selected windows and delayed otherwise correct ASS words.
+    # Decoding a bounded 3-second lead-in avoids scanning the whole episode.
+    input_seek_seconds = max(0.0, scene.sourceStartTimeSeconds - 3.0)
+    accurate_seek_seconds = scene.sourceStartTimeSeconds - input_seek_seconds
+
     run_command(
         [
             "ffmpeg", "-y",
-            "-ss", str(scene.sourceStartTimeSeconds),
+            "-ss", f"{input_seek_seconds:.6f}",
             "-i", str(source_file),
-            "-t", str(duration),
+            "-ss", f"{accurate_seek_seconds:.6f}",
+            "-t", f"{duration:.6f}",
             "-filter_complex", filter_graph,
             "-map", video_map,
             "-map", "0:a:0?",
