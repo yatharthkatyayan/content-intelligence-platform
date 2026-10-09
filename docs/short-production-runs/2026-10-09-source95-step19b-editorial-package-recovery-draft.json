@@ -89,6 +89,11 @@
           "afterAnchorKey": "higuruma-sukuna-reveal",
           "beforeAnchorKey": "higuruma-innocent",
           "storyPurpose": "Compress Article 39 reasoning without inventing a formal acquittal."
+        },
+        {
+          "afterAnchorKey": "higuruma-innocent",
+          "beforeAnchorKey": "yuji-still-my-fault",
+          "storyPurpose": "Bridge Higuruma's declaration to Yuji's genuine refusal to accept innocence with distinct reaction visuals and no source dialogue overlap."
         }
       ],
       "protectedAnchorKeys": [
