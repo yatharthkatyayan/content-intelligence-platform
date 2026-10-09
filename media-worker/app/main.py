@@ -4849,6 +4849,7 @@ def render_play_source_scene(
     video_shot_edits: Optional[List[VideoShotEdit]] = None,
     picture_grade: str = "NONE",
     render_profile: str = "STANDARD_1080",
+    video_reaction_inserts: Optional[List[SourceVideoReactionInsert]] = None,
 ) -> None:
 
     if (
@@ -4920,7 +4921,56 @@ def render_play_source_scene(
             caption_file = candidate_caption_file
 
     scene_edits = _scene_shot_edits(video_shot_edits, scene.order)
-    if scene_edits:
+    scene_inserts = [
+        item for item in (video_reaction_inserts or [])
+        if item.sceneOrder == scene.order
+    ]
+    if len(scene_inserts) > 1:
+        raise HTTPException(
+            status_code=400,
+            detail="Only one original-source reaction insert per scene is supported",
+        )
+    reaction = scene_inserts[0] if scene_inserts else None
+    if reaction is not None:
+        insert_duration = _validate_original_audio_reaction_insert(
+            scene, reaction,
+        )
+        if scene_edits:
+            uncaptioned = _vertical_video_filter_with_shot_edits(
+                scene.sourceStartTimeSeconds,
+                duration,
+                scene_edits,
+                picture_grade=picture_grade,
+                render_profile=render_profile,
+            )
+        else:
+            uncaptioned = _vertical_video_filter(
+                resolve_video_framing(scene, video_framing_policy),
+                motion=(
+                    scene.visual.motion
+                    if scene.visual is not None and scene.visual.type == "VIDEO"
+                    else "STATIC"
+                ),
+                duration_seconds=duration,
+                picture_grade=picture_grade,
+                render_profile=render_profile,
+            )
+        filter_graph = _source_reaction_video_graph(
+            uncaptioned,
+            precise_start_offset=precise_start_offset,
+            clip_duration=duration,
+            insert=reaction,
+            clip_start=scene.sourceStartTimeSeconds,
+            picture_grade=picture_grade,
+            render_profile=render_profile,
+        )
+        filter_graph, video_map = _apply_creative_finish_and_caption(
+            filter_graph,
+            "[reaction-composite]",
+            caption_file,
+            render_profile,
+        )
+    elif scene_edits:
         filter_graph = _vertical_video_filter_with_shot_edits(
             scene.sourceStartTimeSeconds,
             duration,
@@ -4969,27 +5019,40 @@ def render_play_source_scene(
 
     # Video/audio trim filters own the subclip boundaries; do NOT apply a
     # second output -ss after those filters.
-    run_command(
-        [
-            "ffmpeg", "-y",
-            "-ss", f"{input_seek_seconds:.6f}",
+    input_command = [
+        "ffmpeg", "-y",
+        "-ss", f"{input_seek_seconds:.6f}",
+        "-i", str(source_file),
+    ]
+    if reaction is not None:
+        # An independent muted VIDEO input from the same authoritative source.
+        # Map original actor audio ONLY from input 0 below.
+        input_command.extend([
+            "-ss", f"{reaction.visualSourceStartTimeSeconds:.6f}",
+            "-t", f"{insert_duration:.6f}",
             "-i", str(source_file),
-            "-t", f"{duration:.6f}",
-            "-filter_complex", filter_graph,
-            "-map", video_map,
-            "-map", "0:a:0?",
-            "-af", (
-                f"atrim=start={precise_start_offset:.6f}:duration={duration:.6f},"
-                "asetpts=PTS-STARTPTS"
-            ),
-            "-r", output_frame_rate,
-            *_creative_video_encode_args(render_profile),
-            *_creative_audio_encode_args(),
-            "-movflags", "+faststart",
-            str(output_path),
-        ],
+        ])
+    input_command.extend([
+        "-t", f"{duration:.6f}",
+        "-filter_complex", filter_graph,
+        "-map", video_map,
+        "-map", "0:a:0?",
+        "-af", (
+            f"atrim=start={precise_start_offset:.6f}:duration={duration:.6f},"
+            "asetpts=PTS-STARTPTS"
+        ),
+        "-r", output_frame_rate,
+        *_creative_video_encode_args(render_profile),
+        *_creative_audio_encode_args(),
+        "-movflags", "+faststart",
+        str(output_path),
+    ])
+    run_command(
+        input_command,
         (
-            "CREATE PLAY_SOURCE SCENE WITH DIALOGUE CAPTIONS"
+            "CREATE ORIGINAL DUB SCENE WITH VISUAL REACTION INSERT"
+            if reaction is not None
+            else "CREATE PLAY_SOURCE SCENE WITH DIALOGUE CAPTIONS"
             if caption_file is not None
             else "CREATE PLAY_SOURCE SCENE"
         ),
