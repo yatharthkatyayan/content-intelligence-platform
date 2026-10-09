@@ -36,8 +36,23 @@ public record AnimeMomentHookFinalEditorialPlanSubmission(
             Boolean intentionalPartialStart,
             Boolean intentionalPartialEnd,
             List<VerifiedSourceWord> sourceDialogueWords,
-            SourceReactionInsert videoReactionInsert
+            SourceReactionInsert videoReactionInsert,
+            List<ManualShotEdit> videoShotEdits
     ) {
+        /** The Step17D external reaction-scene wire format remains valid. */
+        public Scene(
+                Integer order, String type, Double sourceStartTimeSeconds,
+                Double sourceEndTimeSeconds, Double sourceFrameTimeSeconds,
+                Integer durationSeconds, String narrationText, String captionStyle,
+                String framing, String storyPurpose, Boolean intentionalPartialStart,
+                Boolean intentionalPartialEnd, List<VerifiedSourceWord> sourceDialogueWords,
+                SourceReactionInsert videoReactionInsert
+        ) {
+            this(order, type, sourceStartTimeSeconds, sourceEndTimeSeconds,
+                    sourceFrameTimeSeconds, durationSeconds, narrationText,
+                    captionStyle, framing, storyPurpose, intentionalPartialStart,
+                    intentionalPartialEnd, sourceDialogueWords, videoReactionInsert, null);
+        }
         /** Existing persisted submission and callers remain compatible. */
         public Scene(
                 Integer order, String type, Double sourceStartTimeSeconds,
@@ -49,7 +64,7 @@ public record AnimeMomentHookFinalEditorialPlanSubmission(
             this(order, type, sourceStartTimeSeconds, sourceEndTimeSeconds,
                     sourceFrameTimeSeconds, durationSeconds, narrationText,
                     captionStyle, framing, storyPurpose, intentionalPartialStart,
-                    intentionalPartialEnd, sourceDialogueWords, null);
+                    intentionalPartialEnd, sourceDialogueWords, null, null);
         }
         /** Backward-compatible constructor for legacy tests/debug code. */
         public Scene(
@@ -78,9 +93,24 @@ public record AnimeMomentHookFinalEditorialPlanSubmission(
                     false,
                     false,
                     List.of(),
+                    null,
                     null
             );
         }
+    }
+
+    /**
+     * Exact approved source-absolute framing interval from the episode.
+     * Full coverage of its moving source scene is required if supplied.
+     * Focus is source-width-normalized, not a pixel value.
+     */
+    public record ManualShotEdit(
+            Double startTimeSeconds,
+            Double endTimeSeconds,
+            String framing,
+            Double focusX,
+            String motion
+    ) {
     }
 
     /**
