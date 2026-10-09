@@ -41,3 +41,17 @@ Candidate implementation commits:
 - **NEXT:** after #2625 updater is demonstrably deployed healthy with Spring + media-worker/control-agent gates, use `media.render-repo-file` on the above manifest, read `review.metadata` plus dense `review.frames` at precise wide->portrait transitions, test black-frame absence and actual Kokoro voiceover/scene duration, check `review.loudness`, then decide whether final shot/crop refinements are necessary. Only after actual render QA promote into executable Step17 plan; source actor speech scene11 and full-Short quality gate remain separate.
 
 All meaningful continuation evidence must be appended here and to the active source95 run ledger. Do not label Step17B complete from tests or mere queued controls.
+
+
+## 2026-10-09 Step17B operational blocker — local updater listener STOPPED (phase handoff)
+
+**No new renderer deployed or real preview rendered.** The source95 black-free/shot-aware five-scene test and worker code/tests are committed and remain safe in the active GitHub branch, but local deployment is **BLOCKED** by stopped Windows updater listener.
+
+- Updater request [#2625](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2625) returned HTTP202 `UPDATE_REQUESTED` for feature branch, but subsequent [#2629](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2629) reported `UPDATE_PENDING` with OLD deployed SHA `d7f4897c9f70aedadc1915cc9567c7626367a257`. Historical log-tail 130 Spring PASS belongs to **previous** deployed code, NOT this Step17B patch.
+- Crucial independent [#2630](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2630) returned HTTP200 `control-agent.listener-status=STOPPED`, `heartbeat=null`. **Do not blindly submit another updater request, render using the old worker, or claim new test success.**
+- Local operator action required to restart existing listener on Windows:
+  `powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\ContentPlatform\Updater\start-control-agent-update-listener.ps1"`
+  Then check listener and `control-agent.update-status`; let existing pending request process, verify terminal deployed SHA is a descendant of `127ca450` and e7179ce, focused Spring/media-worker/control-agent gates, container health. If the pending file did not resume, diagnose before sending an explicitly new update (no duplicate assumptions).
+- Rich ACTION_REQUIRED Telegram [#2631](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2631) created event **820**; independent [#2632](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2632) verified HTTP200 **DELIVERED** on first attempt, at **2026-10-09 12:00:10 UTC**, no error. User received explicit restart instruction, source/status and next continuation.
+- **Next after user restarts listener and says continue:** verify local terminal deployment, run the already-staged [Step17B render manifest](2026-10-09-source95-step17b-corridor-wide-portrait-preview.json), inspect actual rendered frames at scene3 & beat6/8 wide/portrait boundaries and audio/caption durations, ensure no black image or subject crop; then finish original-audio scene11 safely. **Step17 still OPEN.** No full 79.515s Short, paid GPU, YouTube publication or new caption timing claims.
+
