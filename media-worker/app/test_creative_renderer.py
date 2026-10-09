@@ -1501,6 +1501,15 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("linear=false", command_text)
         self.assertEqual("copy", command[command.index("-c:v") + 1])
         self.assertNotIn("-af", command)
+        # The mixed audio-design branch must receive exactly the same
+        # source95-validated final 48kHz sample clock as the ordinary path.
+        self.assertIn(
+            "aresample=48000:async=0,asetpts=N/SR/TB[master]",
+            command_text,
+        )
+        self.assertNotIn("atempo", command_text)
+        self.assertNotIn("-shortest", command)
+        self.assertNotIn("atrim", command_text)
 
 
     def test_creative_audio_handoff_locates_scene_concat_master_packet_outliers(self):
@@ -1609,9 +1618,35 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("measured_thresh=-26.910", audio_filter)
         self.assertIn("offset=0.020", audio_filter)
         self.assertIn("linear=false", audio_filter)
+        self.assertTrue(
+            audio_filter.endswith(",aresample=48000:async=0,asetpts=N/SR/TB")
+        )
+        self.assertNotIn("atempo", " ".join(command))
+        self.assertNotIn("-shortest", command)
+        self.assertNotIn("atrim", audio_filter)
+        self.assertEqual("copy", command[command.index("-c:v") + 1])
         self.assertIn("192k", command)
 
-    def test_final_master_sample_clock_is_opt_in_and_does_not_trim_audio(self):
+    def test_final_master_sample_clock_is_production_default_for_all_scenes(self):
+        """No opt-in flag or 4-scene ceiling applies to production mastering."""
+        request = CreativeRenderRequest(
+            sourceUrl="local-media:episode.mp4",
+            scenes=[
+                CreativeScene(
+                    order=i, type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=i * 10.0,
+                    sourceEndTimeSeconds=i * 10.0 + 1.0,
+                ) for i in range(15)
+            ],
+            outputName="production-15-scenes.mp4",
+        )
+        self.assertFalse(request.diagnoseAudioHandoff)
+        self.assertNotIn(
+            "experimentFinalMasterSampleClock",
+            type(request).model_fields,
+        )
+
+    def test_final_master_clock_filter_does_not_change_mastering_measurement(self):
         measurement = {
             "input_i": -16.28, "input_tp": -1.17, "input_lra": 6.90,
             "input_thresh": -26.91, "target_offset": 0.02,
@@ -1620,44 +1655,20 @@ class CreativeRendererTest(unittest.TestCase):
             patch.object(
                 main, "measure_creative_mastering_inputs",
                 return_value=measurement,
-            ),
+            ) as measured,
             patch.object(main, "run_command") as run_mock,
         ):
-            finalize_creative_video(
-                Path("concat.txt"),
-                Path("output.mp4"),
-                experiment_final_master_sample_clock=True,
-            )
-        args = run_mock.call_args.args[0]
-        audio_filter = args[args.index("-af") + 1]
-        self.assertIn("loudnorm=", audio_filter)
+            finalize_creative_video(Path("concat.txt"), Path("final.mp4"))
+        measured.assert_called_once_with(Path("concat.txt"), [])
+        command = run_mock.call_args.args[0]
+        audio_filter = command[command.index("-af") + 1]
+        self.assertIn("measured_I=-16.280", audio_filter)
+        self.assertIn("linear=false", audio_filter)
         self.assertTrue(audio_filter.endswith(
             ",aresample=48000:async=0,asetpts=N/SR/TB"
         ))
-        self.assertEqual("copy", args[args.index("-c:v") + 1])
-        self.assertNotIn("-shortest", args)
-        self.assertNotIn("atempo", " ".join(args))
-        self.assertNotIn("atrim", " ".join(args))
-        self.assertNotIn("-t", args)
-
-    def test_final_master_sample_clock_default_remains_original_loudnorm(self):
-        measurement = {
-            "input_i": -16.28, "input_tp": -1.17, "input_lra": 6.90,
-            "input_thresh": -26.91, "target_offset": 0.02,
-        }
-        with (
-            patch.object(
-                main, "measure_creative_mastering_inputs",
-                return_value=measurement,
-            ),
-            patch.object(main, "run_command") as run_mock,
-        ):
-            finalize_creative_video(Path("concat.txt"), Path("normal.mp4"))
-        audio_filter = run_mock.call_args.args[0][
-            run_mock.call_args.args[0].index("-af") + 1
-        ]
-        self.assertNotIn("aresample=48000:async=0", audio_filter)
-        self.assertNotIn("asetpts=N/SR/TB", audio_filter)
+        self.assertNotIn("-t", command)
+        self.assertNotIn("-shortest", command)
 
     def test_loudnorm_true_peak_reserves_codec_headroom(self):
         with (
