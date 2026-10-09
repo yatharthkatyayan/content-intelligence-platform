@@ -1,0 +1,147 @@
+{
+  "sourceFingerprint": "32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438",
+  "contextFingerprint": "b80cd92bea8d481a850f1dacfc784228c8d970bea2e1998c0bc9ce01c6158da0",
+  "candidateKey": "source95-yuji-guilt-paradox",
+  "title": "Yuji Was Innocent. He Still Pleaded Guilty.",
+  "openingStrategy": "Immediate Yuji confession image and original source line, then real Judgeman verdict before any exposition; one dry joke then source-grounded context and blade stakes",
+  "spoilerPolicy": "Reveal actual death sentence immediately, withhold Higuruma's Sukuna exculpatory evidence and Yuji's moral-guilt statement until earned middle and final third",
+  "targetShortSeconds": 78,
+  "beats": [
+    {
+      "order": 0,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": null,
+      "beforeAnchorKey": "yuji-confession",
+      "narrationText": "Yuji demanded a retrial. Then pleaded guilty to mass murder.",
+      "storyPurpose": "An immediate one-sentence contradiction over authentic Yuji confession image before source audio"
+    },
+    {
+      "order": 1,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "yuji-confession",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Let Yuji confess in his own source English-dub voice with stunned centered face"
+    },
+    {
+      "order": 2,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "judgeman-death-penalty",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Sudden canon sentence with progressive mask extreme close-ups and immediate death stakes"
+    },
+    {
+      "order": 3,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "judgeman-death-penalty",
+      "beforeAnchorKey": "higuruma-why-confess",
+      "narrationText": "That is one way to lose a retrial. And in this courtroom, a death sentence becomes an actual weapon.",
+      "storyPurpose": "One dry irony line then concrete stakes; do not continue mocking Yuji"
+    },
+    {
+      "order": 4,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "judgeman-death-penalty",
+      "beforeAnchorKey": "higuruma-why-confess",
+      "narrationText": "Higuruma's technique puts opponents on trial. Yuji forced a second hearing, only to face the Shibuya massacre instead.",
+      "storyPurpose": "Self-contained why retrial happened; avoid lengthy pachinko first trial"
+    },
+    {
+      "order": 5,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "judgeman-death-penalty",
+      "beforeAnchorKey": "higuruma-why-confess",
+      "narrationText": "Now Higuruma holds the Executioner's Sword. One clean hit, and Yuji's dead.",
+      "storyPurpose": "Explain real life-or-death penalty and visually escalate to actual sword"
+    },
+    {
+      "order": 6,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "judgeman-death-penalty",
+      "beforeAnchorKey": "higuruma-why-confess",
+      "narrationText": "But when the fight keeps going, the lawyer asks a question nobody expects.",
+      "storyPurpose": "Pivot from physical risk to apparently contradictory courtroom evidence"
+    },
+    {
+      "order": 7,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "higuruma-why-confess",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Higuruma's authentic source question reframes the confession"
+    },
+    {
+      "order": 8,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "higuruma-why-confess",
+      "beforeAnchorKey": "higuruma-sukuna-reveal",
+      "narrationText": "Turns out Higuruma already saw evidence Yuji didn't. And the answer isn't in Yuji's confession.",
+      "storyPurpose": "Give new information and withhold name until original-reveal footage"
+    },
+    {
+      "order": 9,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "higuruma-sukuna-reveal",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Reveal who actually controlled the body, with real Higuruma/Yuji visual context"
+    },
+    {
+      "order": 10,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "higuruma-sukuna-reveal",
+      "beforeAnchorKey": "higuruma-innocent",
+      "narrationText": "Sukuna took control of Yuji's body. Yuji never chose that. Citing Article 39, Higuruma argues he can't be blamed for actions he couldn't control.",
+      "storyPurpose": "Only Higuruma's in-episode legal interpretation, no universal law/acquittal claim; place over semantically matched source"
+    },
+    {
+      "order": 11,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "higuruma-innocent",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Let Higuruma pronounce Yuji's legal innocence (NOT a formal Judgeman overturned verdict)"
+    },
+    {
+      "order": 12,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "higuruma-innocent",
+      "beforeAnchorKey": "yuji-still-my-fault",
+      "narrationText": "That should be his way out of the blame. But listen to Yuji's answer.",
+      "storyPurpose": "Minimal transition that makes the real Yuji response the emotional climax, not an exposition dump"
+    },
+    {
+      "order": 13,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "yuji-still-my-fault",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Essential payoff: let genuine character grief land without narrator overlap or joke"
+    },
+    {
+      "order": 14,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "yuji-still-my-fault",
+      "beforeAnchorKey": null,
+      "narrationText": "Higuruma could make the case for Yuji's innocence. He couldn't make Yuji believe it.",
+      "storyPurpose": "Original emotional argument and clean ending without detached engagement-bait CTA"
+    }
+  ],
+  "closingStrategy": "End on Yuji's real remorse, followed by a short original creator sentence contrasting legal innocence with self-judgment; no mechanical subscribe/comment CTA"
+}
