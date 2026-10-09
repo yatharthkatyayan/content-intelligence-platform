@@ -35,8 +35,22 @@ public record AnimeMomentHookFinalEditorialPlanSubmission(
             String storyPurpose,
             Boolean intentionalPartialStart,
             Boolean intentionalPartialEnd,
-            List<VerifiedSourceWord> sourceDialogueWords
+            List<VerifiedSourceWord> sourceDialogueWords,
+            SourceReactionInsert videoReactionInsert
     ) {
+        /** Existing persisted submission and callers remain compatible. */
+        public Scene(
+                Integer order, String type, Double sourceStartTimeSeconds,
+                Double sourceEndTimeSeconds, Double sourceFrameTimeSeconds,
+                Integer durationSeconds, String narrationText, String captionStyle,
+                String framing, String storyPurpose, Boolean intentionalPartialStart,
+                Boolean intentionalPartialEnd, List<VerifiedSourceWord> sourceDialogueWords
+        ) {
+            this(order, type, sourceStartTimeSeconds, sourceEndTimeSeconds,
+                    sourceFrameTimeSeconds, durationSeconds, narrationText,
+                    captionStyle, framing, storyPurpose, intentionalPartialStart,
+                    intentionalPartialEnd, sourceDialogueWords, null);
+        }
         /** Backward-compatible constructor for legacy tests/debug code. */
         public Scene(
                 Integer order,
@@ -63,9 +77,22 @@ public record AnimeMomentHookFinalEditorialPlanSubmission(
                     storyPurpose,
                     false,
                     false,
-                    List.of()
+                    List.of(),
+                    null
             );
         }
+    }
+
+    /**
+     * Additional moving picture from this exact episode, without replacing the
+     * original SOURCE_AUDIO clip's audio/word clocks.
+     */
+    public record SourceReactionInsert(
+            Double destinationStartTimeSeconds,
+            Double destinationEndTimeSeconds,
+            Double visualSourceStartTimeSeconds,
+            String framing
+    ) {
     }
 
     /**
