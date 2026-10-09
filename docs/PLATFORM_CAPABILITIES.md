@@ -1743,3 +1743,6 @@ Files: `media-worker/app/cc_alignment_cues.py`, `media-worker/app/main.py`, `con
 
 
 **AAC outlier measurement live-validated 2026-10-09:** `review.audio-packet-timing` reports AAC packet-duration anomalies relative to 1024/sampleRate. Local health SHA d964a90697aee98d0bf10d7f9bdb2b10360d2460; live source95 artifacts #2487–#2489 confirmed outliers in packet durations without media mutation. The sample-clock renderer A/B was rejected and reverted; see source95 Step16D ledger.
+
+
+**Opt-in creative AAC handoff diagnostic candidate (2026-10-09):** Media-worker `CreativeRenderRequest.diagnoseAudioHandoff`, default `false`, bounded to at most four PLAY_SOURCE scenes and <=30 seconds of selected source. When true, creative render response includes read-only FFprobe AAC packet summaries of each temporary scene encode, the concat demuxer, and final master, for diagnosing native-dub packet-duration anomalies. No renderer audio/picture behavior change. Pending local updater/test/render validation; not a regular production default. See active source95 Step16D run ledger.
