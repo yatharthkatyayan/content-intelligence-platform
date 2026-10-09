@@ -1528,7 +1528,7 @@ public class AnimeMomentHookPipelineService {
         );
     }
 
-    private CreativeRenderRequest withVideoReactionInserts(
+    static CreativeRenderRequest withVideoReactionInserts(
             CreativeRenderRequest request,
             List<AnimeMomentHookFinalEditorialPlanSubmission.Scene> planned
     ) {
