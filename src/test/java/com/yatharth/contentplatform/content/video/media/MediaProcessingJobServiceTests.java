@@ -263,6 +263,35 @@ class MediaProcessingJobServiceTests {
     }
 
     @Test
+    void explicitApprovedG9GradeSurvivesJsonAndChangesOnlyNewAnimeRevision() throws Exception {
+        var service = new MediaProcessingJobService(
+                mock(MediaProcessingJobRepository.class),
+                mock(ContentProductionJobRepository.class),
+                mock(SourceContentRepository.class),
+                new MediaRetryProperties(3, 10),
+                new ObjectMapper(),
+                mock(MediaJobNotificationOutboxService.class),
+                mock(RenderedShortArtifactService.class));
+        var legacy = request("legacy.mp4");
+        var graded = new CreativeRenderRequest(
+                legacy.sourceUrl(), legacy.scenes(), "graded.mp4",
+                legacy.imageFramingPolicy(), legacy.videoFramingPolicy(),
+                legacy.outputFrameRate(), legacy.narrationPlaybackRate(),
+                legacy.sourceDialogueWords(), legacy.videoShotEdits(),
+                legacy.videoReactionInserts(), "PREMIUM_SDR_MAX_RICH", "STANDARD_1080");
+        assertThat(new ObjectMapper().writeValueAsString(legacy))
+                .doesNotContain("pictureGrade", "renderProfile");
+        String json = new ObjectMapper().writeValueAsString(graded);
+        assertThat(json).contains("\\"pictureGrade\\":\\"PREMIUM_SDR_MAX_RICH\\"");
+        assertThat(json).contains("\\"renderProfile\\":\\"STANDARD_1080\\"");
+        var roundTrip = new ObjectMapper().readValue(json, CreativeRenderRequest.class);
+        assertThat(roundTrip.pictureGrade()).isEqualTo("PREMIUM_SDR_MAX_RICH");
+        assertThat(roundTrip.renderProfile()).isEqualTo("STANDARD_1080");
+        assertThat(service.creativeRenderRevision(legacy))
+                .isNotEqualTo(service.creativeRenderRevision(graded));
+    }
+
+    @Test
     void currentCreativeJobsKeepOnlyLatestRevisionPerCandidate() {
         MediaProcessingJobRepository repository = mock(MediaProcessingJobRepository.class);
         MediaProcessingJobService service = new MediaProcessingJobService(
