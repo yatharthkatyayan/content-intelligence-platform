@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import math
 import os
 import shutil
 import tempfile
@@ -83,6 +84,12 @@ class ReviewArtifactMetadata(BaseModel):
     height: int
     frameRate: str
     audioPresent: bool
+    # Diagnostic video/audio PTS fields (read-only). These must not be confused
+    # with accurate scene trim durations when streams begin after t=0.
+    videoStreamStartSeconds: float | None = None
+    videoStreamDurationSeconds: float | None = None
+    audioStreamStartSeconds: float | None = None
+    audioStreamDurationSeconds: float | None = None
 
 
 class ReviewArtifactListResponse(BaseModel):
@@ -346,6 +353,20 @@ def _metadata_for(
             detail="Review artifact duration is unavailable",
         )
 
+    audio = next(
+        (stream for stream in streams if stream.get("codec_type") == "audio"),
+        None,
+    )
+
+    def _stream_seconds(stream: dict | None, field: str) -> float | None:
+        if not stream or stream.get(field) in (None, "N/A"):
+            return None
+        try:
+            parsed = float(stream[field])
+            return parsed if math.isfinite(parsed) else None
+        except (ValueError, TypeError, OverflowError):
+            return None
+
     return ReviewArtifactMetadata(
         artifactType=artifact_type,
         artifactId=artifact_id,
@@ -355,10 +376,11 @@ def _metadata_for(
         width=int(video.get("width") or 0),
         height=int(video.get("height") or 0),
         frameRate=str(video.get("r_frame_rate") or ""),
-        audioPresent=any(
-            stream.get("codec_type") == "audio"
-            for stream in streams
-        ),
+        audioPresent=audio is not None,
+        videoStreamStartSeconds=_stream_seconds(video, "start_time"),
+        videoStreamDurationSeconds=_stream_seconds(video, "duration"),
+        audioStreamStartSeconds=_stream_seconds(audio, "start_time"),
+        audioStreamDurationSeconds=_stream_seconds(audio, "duration"),
     )
 
 
