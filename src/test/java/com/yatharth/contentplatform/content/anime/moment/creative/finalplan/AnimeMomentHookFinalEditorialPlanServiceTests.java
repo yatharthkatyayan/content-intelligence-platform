@@ -168,6 +168,51 @@ class AnimeMomentHookFinalEditorialPlanServiceTests {
                 .hasMessageContaining("requires SOURCE_AUDIO");
     }
 
+    @Test
+    void validatesApprovedFullCoverageMixedWideAndPortraitFrames() {
+        Fixture fixture = fixture();
+        var original = submission();
+        var source = original.scenes().get(0);
+        var approved = List.of(
+                new AnimeMomentHookFinalEditorialPlanSubmission.ManualShotEdit(
+                        95.0, 98.0, "FIT_BLUR", null, "STATIC"),
+                new AnimeMomentHookFinalEditorialPlanSubmission.ManualShotEdit(
+                        98.0, 105.0, "PORTRAIT_RIGHT", 0.72, "STATIC"));
+        var scene = new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                0, source.type(), 95.0, 105.0, null, null, null,
+                "NORMAL", "FIT_BLUR", "approved two-shot",
+                false, false, List.of(), null, approved);
+        var accepted = new AnimeMomentHookFinalEditorialPlanSubmission(
+                original.sourceFingerprint(), original.contextFingerprint(),
+                original.candidateKey(), original.targetShortSeconds(),
+                original.storyStartSeconds(), original.storyEndSeconds(),
+                original.editorialSummary(), original.revisionReason(),
+                List.of(scene, original.scenes().get(1), original.scenes().get(2)));
+        when(fixture.repository.findBySourceContentIdAndSourceFingerprintAndContextFingerprintAndCandidateKeyAndFinalPlanVersionAndModel(
+                86L, "source-fingerprint", "context-fingerprint", "candidate-1",
+                AnimeMomentHookFinalEditorialPlanService.FINAL_PLAN_VERSION,
+                "gpt-5.6-sol")).thenReturn(Optional.empty());
+        when(fixture.repository.saveAndFlush(any(AnimeMomentHookFinalEditorialPlan.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+        assertThat(fixture.service.submit(86L, accepted).plan()
+                .scenes().get(0).videoShotEdits()).containsExactlyElementsOf(approved);
+
+        var incomplete = new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                0, "SOURCE_AUDIO", 95.0, 105.0, null, null, null,
+                "NORMAL", "FIT_BLUR", "incomplete", false, false, List.of(),
+                null, approved.subList(0, 1));
+        var invalid = new AnimeMomentHookFinalEditorialPlanSubmission(
+                original.sourceFingerprint(), original.contextFingerprint(),
+                original.candidateKey(), original.targetShortSeconds(),
+                original.storyStartSeconds(), original.storyEndSeconds(),
+                original.editorialSummary(), original.revisionReason(),
+                List.of(incomplete, original.scenes().get(1), original.scenes().get(2)));
+        org.assertj.core.api.Assertions.assertThatThrownBy(
+                () -> fixture.service.submit(86L, invalid))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("entire moving scene");
+    }
+
     private Fixture fixture() {
         AnimeMomentHookFinalEditorialPlanRepository repository =
                 mock(AnimeMomentHookFinalEditorialPlanRepository.class);
