@@ -1,0 +1,137 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E09%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5BBA885113%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 4.57,
+      "voiceoverText": "That is one way to lose a retrial.",
+      "captionText": "That is one way to lose a retrial.",
+      "captionStyle": "EMPHASIS",
+      "sourceStartTimeSeconds": 895.93,
+      "sourceEndTimeSeconds": 900.5,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 6.382,
+      "voiceoverText": "And in this courtroom, a death sentence becomes an actual weapon.",
+      "captionText": "And in this courtroom, a death sentence becomes an actual weapon.",
+      "captionStyle": "EMPHASIS",
+      "sourceStartTimeSeconds": 902.568,
+      "sourceEndTimeSeconds": 908.95,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 4,
+      "voiceoverText": "But when the fight keeps going, the lawyer asks a question nobody expects.",
+      "captionText": "But when the fight keeps going, the lawyer asks a question nobody expects.",
+      "captionStyle": "EMPHASIS",
+      "sourceStartTimeSeconds": 1061.2,
+      "sourceEndTimeSeconds": 1065.2,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 6,
+      "voiceoverText": "Turns out Higuruma already saw evidence Yuji didn't. And the answer isn't in Yuji's confession.",
+      "captionText": "Turns out Higuruma already saw evidence Yuji didn't. And the answer isn't in Yuji's confession.",
+      "captionStyle": "EMPHASIS",
+      "sourceStartTimeSeconds": 1075.3,
+      "sourceEndTimeSeconds": 1081.3,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 5,
+      "voiceoverText": "Higuruma could make the case for Yuji's innocence. He couldn't make Yuji believe it.",
+      "captionText": "Higuruma could make the case for Yuji's innocence. He couldn't make Yuji believe it.",
+      "captionStyle": "EMPHASIS",
+      "sourceStartTimeSeconds": 1163.5,
+      "sourceEndTimeSeconds": 1168.5,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.52
+      }
+    }
+  ],
+  "outputName": "source95-step17b-corridor-wide-portrait-preview-v1-1080.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1,
+  "sourceDialogueWords": [],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 1061.2,
+      "endTimeSeconds": 1063.271,
+      "framing": "FIT_BLUR",
+      "motion": "STATIC"
+    },
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 1063.271,
+      "endTimeSeconds": 1065.2,
+      "framing": "PORTRAIT_RIGHT",
+      "motion": "STATIC",
+      "focusX": 0.616
+    },
+    {
+      "sceneOrder": 3,
+      "startTimeSeconds": 1075.3,
+      "endTimeSeconds": 1077.118,
+      "framing": "FIT_BLUR",
+      "motion": "STATIC"
+    },
+    {
+      "sceneOrder": 3,
+      "startTimeSeconds": 1077.118,
+      "endTimeSeconds": 1078.578,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 3,
+      "startTimeSeconds": 1078.578,
+      "endTimeSeconds": 1081.3,
+      "framing": "FIT_BLUR",
+      "motion": "STATIC"
+    }
+  ],
+  "pictureGrade": "PREMIUM_SDR_MAX_RICH",
+  "renderProfile": "STANDARD_1080"
+}
