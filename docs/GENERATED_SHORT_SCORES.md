@@ -1,6 +1,6 @@
 # Generated Short Viewer Scores
 
-Updated: 2026-10-07
+Updated: 2026-10-10
 
 ## Purpose
 
@@ -64,6 +64,7 @@ In that case:
 
 | Date | Short | Source | Viewer score | Status |
 | --- | --- | --- | ---: | --- |
+| 2026-10-10 | Yuji Was Innocent. He Still Pleaded Guilty. — G9 job39 | JJK S03E09 / source95 | **8.6 / 10** | **AI QA PASS — unlisted review eligible; public release not authorized** |
 | 2026-10-08 | Naoya Really Thought Maki Needed a Toji Lecture — G9 v2 | JJK S03E04 / source94 | **8.5 / 10** | **AI QA PASS — unlisted upload eligible; no public release** |
 | 2026-10-07 | Maki's massacre needs three verdicts, not one | JJK S03E04 / source94 | **8.0 / 10** | Final generated; not yet published |
 
@@ -333,3 +334,43 @@ Only **after** the user makes the review copy public, track: stayed-to-watch vs 
 The QA-passed `naoya-ego-maki-reversal` v2 / media job **#36**, score **8.5 overall / 8.3 hook / 8.2 pacing**, is uploaded on YouTube under video **`B2XHz2aLbdE`** as **UNLISTED**. Publication #20 now has final title/description/tags applied via safe snippet-only API; no platform public/scheduled approval, and uploader permit reset OFF. [Watch the unlisted Short](https://www.youtube.com/watch?v=B2XHz2aLbdE).
 
 **No live YouTube retention evidence yet**; actual US viewer retention should be sampled only after user manually changes visibility to public, and only once sufficient public impressions and YouTube processing/reporting latency have accumulated. The user received the rich ACTION_REQUIRED Telegram event #590 confirming video readiness and manual Studio action. This does not revise prepublication score or imply copyright clearance.
+
+---
+
+## 2026-10-10 — Yuji Was Innocent. He Still Pleaded Guilty. — final G9 job39
+
+### Exact final master
+
+- Jujutsu Kaisen Season 3 Episode 9; sourceContentId **95**, workflow **32**, candidate `source95-yuji-guilt-paradox`.
+- Completed local media job **39**; revision `2168dc0fa33ea2c0da01844d73cce50b24d8bfada3f9d1972f611e872433fb1a`.
+- `content-95-moment-hook-candidate-0-source95-r2168dc0f.mp4`, **91.988s**, 1080×1920, 24000/1001 fps; **33,576,222 bytes**.
+- Independently computed final-file SHA-256 `ac376b717f32d81b0eabec76075c8fc71472327ce2584c957b478616c3484df9`, exact match to R2 file content SHA from `media.rendered-access` #2930; separate platform `review.metadata` fingerprint is not a SHA equivalence comparator.
+- Measured loudness −14.73 LUFS / −1.49 dBTP / 5.4 LU LRA; full-video/audio FFmpeg decode had zero errors.
+- Video is a 16-scene original transformation: six original English-dub source-audio anchors (natural original playback **1.0×**, semantic WhisperX timing and approved supplemental original-dub caption words) plus ten Kokoro original-narration/video scenes. Preserves agreed G9 `PREMIUM_SDR_MAX_RICH` visual treatment.
+
+### Final model-led prepublication viewer scores
+
+| Dimension | Score / 10 | Evidence / uncertainty |
+| --- | ---: | --- |
+| Scroll-stop / first seconds | **8.7** | Opening Yuji demand-versus-murder confession contradiction immediately establishes a strong hook; Judgeman `GUILTY!` / `DEATH PENALTY!` gives stakes |
+| Premise clarity | **8.8** | Yuji’s contradictory self-accusation versus the evidence proving he could not control Sukuna is self-contained |
+| Story / argument coherence | **8.8** | Trial → confession → execution sword → evidentiary challenge → separate legal innocence → emotional self-blame |
+| Pacing / retention | **8.1** | Strong main visual change and genuine dub interruptions, but source-shot still holds near69–75s/81–85s and dark source wides20–23/28–32/49s are noncritical retention risks |
+| Visual presentation / framing | **8.5** | Clear sword focus, revised bright relevant Sukuna explanation, preserved Yuji reactions, 9:16 G9 treatment; some source-cinematography dark shots/highlights |
+| Captions / information flow | **8.7** | White verified original dubbed dialogue separate from orange creator explanation; confession through `DENY IT`, legal `YOU'RE INNOCENT`, grief `IT'S STILL MY FAULT` visible on actual MP4 |
+| Payoff / comment trigger | **8.8** | Higuruma declares Yuji innocent, but Yuji still feels responsible; strong natural moral tension without forced like/subscribe instruction |
+| Originality / transformation | **8.8** | Original legal-versus-moral-guilt explanatory thesis, selectively edited source dialogue and matching animated receipts—not a simple excerpt |
+
+**Weighted viewer score: 8.605 / 10 → 8.6 / 10.**
+
+**AI QA status: PASS for unlisted/private review staging eligibility.** Minimum release standards: overall≥8.5, hook≥8.0, pacing≥8.0, zero known critical technical/editorial/caption/audio defects. This is a judgment of expected viewer experience, **not actual YouTube Analytics or a public/scheduled YouTube-release authorization**. Copyright/Content ID claims and real audience retention remain unresolved external risks.
+
+**Source of human audio signoff:** the user listened to the exact job39 MP4 after Step19J requested listening to 5–15,44–56,68–75,80–86s and responded **“audio sounds good.”** This is explicit user-reported subjective sound satisfaction, not a claim the ChatGPT model itself heard the waveform or independently checked micro-lip-sync. The model independently checked full video frame samples, displayed source/dialogue caption phrases, file identity, audio decode and loudness as documented in [Step19K](short-production-runs/2026-10-10-source95-step19k-audio-signoff-and-final-viewer-qa.md).
+
+### Concrete risks and future learnings
+
+- **Previously fixed**: job37 false FAILED/render retry despite completed file; job38 removed near-black central narration visuals; job39 extended its moving picture from 10 to12s so the observed 67.380→68.297s freeze-tail no longer repeats. Preserve revision-suffixed job artifacts and idempotent completion reconciliation.
+- **Nonblocking**: ~2 seconds of low-information dark courtroom imagery just before sword portrait (20–23s), dark Judgeman eye tableau28–32s, Higuruma legal reveal/Juji emotional still holds ~69–75 and ~81–85s. Do not “repair” original anime held cels without playback-level evidence a particular hold lowers retention.
+- **YouTube hypothesis**: opening confession versus innocence should earn better narrative curiosity and comments than undirected pure recap. Check actual stayed-to-watch, average viewed percentage, first10s abandonment and moral-discussion comment quality once public. A score predicts, not guarantees, audience response.
+- **Publication guard**: no automatic public status, schedule, broad publication approval, G9/actor speed change or fourth render. The existing standing SOP permits only tightly guarded **unlisted review upload** of the exact QA-passed job39 artifact. User controls visibility to public.
+
