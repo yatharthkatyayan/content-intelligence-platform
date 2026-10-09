@@ -1,6 +1,10 @@
 # Current Anime Shorts State
 
+## Active source95 checkpoint — Step17B renderer proven, Step17C editorial QA NEXT (2026-10-09)
 
+JJK S03E09 source95 workflow32 `Yuji Was Innocent. He Still Pleaded Guilty.`: local updater recovered and deployed mixed full-source/portrait shot-edit support on `feature/engagement-bait-cross-episode-render` SHA `9f9d19341635543678c83b2ab3013306f4d26205` (#2644), with 130 Spring tests and worker/bridge checks passed. **Step17B scoped technical proof complete, overall Step17 framing NOT accepted.** Real 25.838-second five-narration-scene MP4 #2645 frames #2647 demonstrate functional sharp/wide shot switching, removal of former actual black-source selection, readable orange captions and corrected centered Yuji, measured loudness −14.46 LUFS/−1.64 dBTP. Additional original-actor English-dub clip #2649 at6.945s maintains full source audio 1.0x and eight genuine immutable WhisperX indexed caption words1690–1697, with AAC6.912s and zero packet gaps/anomalies (#2653), real caption images including `YOU'VE COMMITTED NO CRIME` (#2657). No full Short/rendered FinalPlan/publish.
+
+**Remaining blockers:** corridor footage is semantically mismatched for the `actual weapon` narrator line; independent 4.776s true weapon visual A/B #2654/#2656 proves better sword depiction but starts too early, narration ends before iconic sword close-up. Original innocence scene overhead source t1146.228–1150.40 remains very dark/tiny despite wide-preserving framing, harming visual retention. **Next Step17C** grounded weapon source shift and genuine visual-only reaction insertion preserving continuous original 1.0x source dialogue/native captions, then complete 15-beat framing and Step18/19. No paid GPU/hosted Actions/YouTube action. [Precise scoped ledger](short-production-runs/2026-10-09-source95-step17b-mixed-framing-preview.md).
 
 ## 2026-10-09 Step17B operational blocker — local updater listener STOPPED (phase handoff)
 
