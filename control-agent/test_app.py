@@ -2714,6 +2714,22 @@ class ContentControlAgentTest(unittest.TestCase):
             )
         )
 
+    def test_moment_retry_uses_only_existing_scoped_job_endpoint(self):
+        call = app.command_to_call(
+            "moment.retry",
+            {"sourceContentId": 95, "mediaJobId": 37},
+        )
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith(
+            "/api/v1/anime-source-content/95/moment-hook/jobs/37/retry"
+        ))
+        self.assertIn("moment.retry", app.MUTATING_ACTIONS)
+        with self.assertRaises(ValueError):
+            app.command_to_call(
+                "moment.retry",
+                {"sourceContentId": 95, "mediaJobId": 0},
+            )
+
     def test_unknown_action_is_rejected(self):
         with self.assertRaises(ValueError):
             app.command_to_call(
