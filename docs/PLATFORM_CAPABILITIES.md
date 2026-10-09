@@ -1746,3 +1746,6 @@ Files: `media-worker/app/cc_alignment_cues.py`, `media-worker/app/main.py`, `con
 
 
 **Opt-in creative AAC handoff diagnostic candidate (2026-10-09):** Media-worker `CreativeRenderRequest.diagnoseAudioHandoff`, default `false`, bounded to at most four PLAY_SOURCE scenes and <=30 seconds of selected source. When true, creative render response includes read-only FFprobe AAC packet summaries of each temporary scene encode, the concat demuxer, and final master, for diagnosing native-dub packet-duration anomalies. No renderer audio/picture behavior change. Pending local updater/test/render validation; not a regular production default. See active source95 Step16D run ledger.
+
+
+**Experimental final-master-only AAC clock A/B (candidate, 2026-10-09):** `CreativeRenderRequest.experimentFinalMasterSampleClock` defaults false and is permitted only with `diagnoseAudioHandoff=true`, no overlays; appends `aresample=48000:async=0,asetpts=N/SR/TB` after final dynamic loudnorm for a bounded native PLAY_SOURCE test. No source audio/visual changes, no trims or atempo; not enabled in production default. Local updater and measured short A/B required before acceptance. See source95 Step16D technical ledger.
