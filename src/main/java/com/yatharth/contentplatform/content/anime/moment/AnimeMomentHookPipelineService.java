@@ -1523,7 +1523,8 @@ public class AnimeMomentHookPipelineService {
                 request.outputFrameRate(),
                 request.narrationPlaybackRate(),
                 request.sourceDialogueWords(),
-                edits
+                edits,
+                request.videoReactionInserts()
         );
     }
 
