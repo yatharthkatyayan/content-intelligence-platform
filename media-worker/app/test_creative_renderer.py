@@ -1201,8 +1201,13 @@ class CreativeRendererTest(unittest.TestCase):
 
         self.assertEqual(1, run_mock.call_count)
         command = run_mock.call_args.args[0]
-        self.assertIn("-ss", command)
-        self.assertIn("100.0", command)
+        seek_positions = [i for i, item in enumerate(command) if item == "-ss"]
+        self.assertEqual(2, len(seek_positions))
+        self.assertEqual("97.000000", command[seek_positions[0] + 1])
+        self.assertEqual("3.000000", command[seek_positions[1] + 1])
+        self.assertLess(seek_positions[0], command.index("-i"))
+        self.assertGreater(seek_positions[1], command.index("-i"))
+        self.assertEqual("7.000000", command[command.index("-t") + 1])
         self.assertIn("-crf", command)
         self.assertIn("18", command)
         self.assertIn("-filter_complex", command)
