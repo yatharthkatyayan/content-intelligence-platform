@@ -648,6 +648,21 @@ Use media.job, media.jobs and the existing notification outbox/Telegram path.
 Do not enqueue a duplicate render because the first is slow. GitHub Actions are
 not a runtime/render mechanism.
 
+**Completed MP4 but media job still retrying:** treat this as a render/completion
+state-integrity incident, not justification to render a duplicate. Confirm the
+exact source/candidate job `media.job` and its persisted revision, independently
+probe the deterministic `GENERATED_VIDEO` output with `review.metadata` /
+`review.artifacts`, and compare SHA/duration/codecs/frame rate/audio. A valid
+local video is not itself a COMPLETED DB job or a passed viewer QA. The
+revision-bound creative retry reconciliation (when deployed and tested) may
+recover only a strongly validated matching MP4 using the *same persisted job*;
+do not accept bare file existence or unrelated stale outputs. Render success
+must commit independently of optional rendered-artifact/R2 registration
+failures. Before deploying the fix, check current media.job: **do not restart
+the local worker while a real render attempt remains PROCESSING**. Preserve
+previous error/log evidence where available instead of guessing its cause.
+See source95 job37 2026-10-10 investigation.
+
 The desired phone outcome is one actionable Short-ready message when private
 access is available, or a terminal failure message when action is required.
 
