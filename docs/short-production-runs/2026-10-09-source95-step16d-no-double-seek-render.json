@@ -1,0 +1,204 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E09%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5BBA885113%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 5,
+      "segmentIds": [],
+      "sourceSegmentId": null,
+      "scriptTextRef": "NONE",
+      "voiceoverText": null,
+      "captionText": null,
+      "blurBackground": false,
+      "captionStyle": "NORMAL",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 881.75,
+      "sourceEndTimeSeconds": 885.93,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomScale": 1
+      }
+    },
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 8,
+      "segmentIds": [],
+      "sourceSegmentId": null,
+      "scriptTextRef": "NONE",
+      "voiceoverText": null,
+      "captionText": null,
+      "blurBackground": false,
+      "captionStyle": "NORMAL",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 888.805,
+      "sourceEndTimeSeconds": 895.93,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomScale": 1
+      }
+    }
+  ],
+  "outputName": "source95-step16d-once-precisely-trimmed-source-1080.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 0,
+      "text": "Yeah.",
+      "startTimeSeconds": 882.144,
+      "endTimeSeconds": 882.387,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 1,
+      "text": "I",
+      "startTimeSeconds": 883.062,
+      "endTimeSeconds": 883.143,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 2,
+      "text": "killed",
+      "startTimeSeconds": 883.163,
+      "endTimeSeconds": 883.424,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 3,
+      "text": "all",
+      "startTimeSeconds": 883.504,
+      "endTimeSeconds": 883.645,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 4,
+      "text": "of",
+      "startTimeSeconds": 883.665,
+      "endTimeSeconds": 883.705,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 5,
+      "text": "them.",
+      "startTimeSeconds": 883.766,
+      "endTimeSeconds": 883.866,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 6,
+      "text": "I'm",
+      "startTimeSeconds": 884.786,
+      "endTimeSeconds": 884.926,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 7,
+      "text": "not",
+      "startTimeSeconds": 884.934,
+      "endTimeSeconds": 885.075,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 8,
+      "text": "going",
+      "startTimeSeconds": 885.115,
+      "endTimeSeconds": 885.336,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 9,
+      "text": "to",
+      "startTimeSeconds": 885.367,
+      "endTimeSeconds": 885.427,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 10,
+      "text": "deny",
+      "startTimeSeconds": 885.487,
+      "endTimeSeconds": 885.787,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 11,
+      "text": "it.",
+      "startTimeSeconds": 885.827,
+      "endTimeSeconds": 885.887,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 12,
+      "text": "Guilty!",
+      "startTimeSeconds": 889.337,
+      "endTimeSeconds": 890.2,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 13,
+      "text": "Confiscation!",
+      "startTimeSeconds": 890.946,
+      "endTimeSeconds": 892.218,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 14,
+      "text": "Death",
+      "startTimeSeconds": 892.885,
+      "endTimeSeconds": 893.308,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 15,
+      "text": "penalty!",
+      "startTimeSeconds": 893.53,
+      "endTimeSeconds": 894.234,
+      "confidence": 0.99,
+      "verified": true
+    }
+  ],
+  "videoShotEdits": [],
+  "pictureGrade": "PREMIUM_SDR_MAX_RICH"
+}
