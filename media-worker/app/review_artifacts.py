@@ -833,7 +833,7 @@ def _read_tail_mean_volume_db(
     )
     import re
     matches = re.findall(
-        r"mean_volume:\\s*(-?inf|-?[0-9]+(?:\\.[0-9]+)?)\\s*dB",
+        r"mean_volume:\s*(-?inf|-?[0-9]+(?:\.[0-9]+)?)\s*dB",
         result.stderr or "",
         flags=re.IGNORECASE,
     )
