@@ -439,6 +439,36 @@ class MediaProcessingJobServiceTests {
         assertThat(resumed.getNextAttemptAt()).isNull();
     }
 
+    @Test
+    void completedRenderMustNotRetryWhenArtifactRegistrationFails() {
+        MediaProcessingJobRepository repository = mock(MediaProcessingJobRepository.class);
+        RenderedShortArtifactService artifactService = mock(RenderedShortArtifactService.class);
+        MediaProcessingJob job = new MediaProcessingJob();
+        job.setId(37L);
+        job.setJobType(MediaProcessingJobType.CREATIVE_RENDER);
+        job.setStatus(MediaProcessingJobStatus.PROCESSING);
+        job.setRetryCount(2);
+        when(repository.findById(37L)).thenReturn(Optional.of(job));
+        when(repository.save(job)).thenReturn(job);
+        org.mockito.Mockito.doThrow(new IllegalStateException("R2 artifact registration failed"))
+                .when(artifactService).queueForCommittedJob(job);
+
+        MediaProcessingJobService service = new MediaProcessingJobService(
+                repository, mock(ContentProductionJobRepository.class),
+                mock(SourceContentRepository.class), new MediaRetryProperties(3, 10),
+                new ObjectMapper(), mock(MediaJobNotificationOutboxService.class),
+                artifactService
+        );
+
+        service.complete(37L, "generated/videos/source95.mp4", 92);
+
+        assertThat(job.getStatus()).isEqualTo(MediaProcessingJobStatus.COMPLETED);
+        assertThat(job.getOutputFilePath()).isEqualTo("generated/videos/source95.mp4");
+        assertThat(job.getDurationSeconds()).isEqualTo(92);
+        assertThat(job.getCompletedAt()).isNotNull();
+        verify(artifactService).queueForCommittedJob(job);
+    }
+
     private MediaProcessingJob creativeJob(
             Long id,
             String candidateKey,
