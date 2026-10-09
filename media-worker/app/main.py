@@ -3811,10 +3811,24 @@ def _apply_creative_finish_and_caption(
     source_label: str,
     caption_file: Optional[Path],
     render_profile: str,
+    source_clip_duration_seconds: Optional[float] = None,
 ) -> tuple[str, str]:
     profile = _creative_render_profile_settings(render_profile)
     current_label = source_label
     finish_filter = profile["finishFilter"]
+
+    # Preserve the source scene's exact chosen duration and give ASS subtitles
+    # a true zero-based presentation clock. Output -t alone is insufficient on
+    # MKVs where the demuxer's seek preroll can extend encoded stream lengths.
+    # Restrict this filter to PLAY_SOURCE callers; narration remains unchanged.
+    if source_clip_duration_seconds is not None:
+        if not 0.0 < source_clip_duration_seconds:
+            raise ValueError("Source clip trim requires positive duration")
+        filter_graph += (
+            f";{current_label}trim=duration={source_clip_duration_seconds:.6f},"
+            "setpts=PTS-STARTPTS[normalized-source]"
+        )
+        current_label = "[normalized-source]"
 
     if finish_filter is not None:
         filter_graph += (
@@ -3844,6 +3858,7 @@ def _video_filter_with_optional_ass(
     focus_y: Optional[float] = None,
     zoom_scale: Optional[float] = None,
     render_profile: str = "STANDARD_1080",
+    source_clip_duration_seconds: Optional[float] = None,
 ) -> tuple[str, str]:
     filter_graph = _vertical_video_filter(
         framing,
@@ -3860,6 +3875,7 @@ def _video_filter_with_optional_ass(
         "[video]",
         caption_file,
         render_profile,
+        source_clip_duration_seconds=source_clip_duration_seconds,
     )
 
 
@@ -4675,6 +4691,7 @@ def render_play_source_scene(
             "[video]",
             caption_file,
             render_profile,
+            source_clip_duration_seconds=duration,
         )
     else:
         filter_graph, video_map = _video_filter_with_optional_ass(
@@ -4703,6 +4720,7 @@ def render_play_source_scene(
                 else None
             ),
             render_profile=render_profile,
+            source_clip_duration_seconds=duration,
         )
 
     # Seek close to the desired original dialogue window using the input
@@ -4724,6 +4742,7 @@ def render_play_source_scene(
             "-filter_complex", filter_graph,
             "-map", video_map,
             "-map", "0:a:0?",
+            "-af", f"atrim=duration={duration:.6f},asetpts=PTS-STARTPTS",
             "-r", output_frame_rate,
             *_creative_video_encode_args(render_profile),
             *_creative_audio_encode_args(),
