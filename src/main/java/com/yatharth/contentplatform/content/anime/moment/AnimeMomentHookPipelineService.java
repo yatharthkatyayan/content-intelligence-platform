@@ -1542,6 +1542,63 @@ public class AnimeMomentHookPipelineService {
         );
     }
 
+    static CreativeRenderRequest withFinalEditorialShotEdits(
+            CreativeRenderRequest request,
+            List<AnimeMomentHookFinalEditorialPlanSubmission.Scene> planned
+    ) {
+        List<VideoShotEdit> approved = new ArrayList<>();
+        for (var planScene : planned) {
+            var edits = planScene.videoShotEdits();
+            if (edits == null || edits.isEmpty()) {
+                // Without manually approved edits the per-scene framing wins.
+                // Source shot detectors must not overwrite deliberate wide-safe intent.
+                continue;
+            }
+            CreativeScene actual = request.scenes().stream()
+                    .filter(item -> java.util.Objects.equals(item.order(), planScene.order()))
+                    .findFirst()
+                    .orElseThrow(() -> new IllegalStateException(
+                            "Approved shot edit scene disappeared during materialization"));
+            if (!"PLAY_SOURCE".equals(actual.type())
+                    && !"NARRATION_OVER_SOURCE".equals(actual.type())) {
+                throw new IllegalStateException(
+                        "Approved moving source shot edit no longer has moving source");
+            }
+            if (actual.sourceStartTimeSeconds() == null
+                    || actual.sourceEndTimeSeconds() == null) {
+                throw new IllegalStateException(
+                        "Approved source edits require materialized source timestamps");
+            }
+            double clock = actual.sourceStartTimeSeconds();
+            for (var edit : edits) {
+                if (edit == null || edit.startTimeSeconds() == null
+                        || edit.endTimeSeconds() == null
+                        || Math.abs(edit.startTimeSeconds() - clock) > 0.001
+                        || edit.endTimeSeconds() <= clock + 0.02
+                        || edit.endTimeSeconds() > actual.sourceEndTimeSeconds() + 0.001) {
+                    throw new IllegalStateException(
+                            "Approved source shot edits no longer partition the materialized scene");
+                }
+                approved.add(new VideoShotEdit(
+                        planScene.order(), edit.startTimeSeconds(), edit.endTimeSeconds(),
+                        edit.framing(), "STATIC", null, edit.focusX(), null));
+                clock = edit.endTimeSeconds();
+            }
+            if (Math.abs(clock - actual.sourceEndTimeSeconds()) > 0.001) {
+                throw new IllegalStateException(
+                        "Approved shot edits must cover the entire materialized source scene");
+            }
+        }
+        return new CreativeRenderRequest(
+                request.sourceUrl(), request.scenes(), request.outputName(),
+                request.imageFramingPolicy(), request.videoFramingPolicy(),
+                request.outputFrameRate(), request.narrationPlaybackRate(),
+                request.sourceDialogueWords(),
+                approved.isEmpty() ? null : List.copyOf(approved),
+                request.videoReactionInserts(),
+                request.pictureGrade(), request.renderProfile());
+    }
+
     static CreativeRenderRequest withVideoReactionInserts(
             CreativeRenderRequest request,
             List<AnimeMomentHookFinalEditorialPlanSubmission.Scene> planned
