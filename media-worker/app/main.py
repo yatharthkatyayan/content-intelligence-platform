@@ -4739,7 +4739,11 @@ def render_play_source_scene(
         )
 
     # Video/audio trim filters own the subclip boundaries; do NOT apply a
-    # second output -ss after those filters.
+    # second output -ss after those filters. The source H.264 frame sequence
+    # is the visual boundary: stop scene muxing when it ends rather than let
+    # AAC encoder tail packets extend a native-dub scene past the last frame.
+    # Bounded experiment: verify with original source media before accepting.
+
     run_command(
         [
             "ffmpeg", "-y",
@@ -4756,6 +4760,7 @@ def render_play_source_scene(
             "-r", output_frame_rate,
             *_creative_video_encode_args(render_profile),
             *_creative_audio_encode_args(),
+            "-shortest",
             "-movflags", "+faststart",
             str(output_path),
         ],
