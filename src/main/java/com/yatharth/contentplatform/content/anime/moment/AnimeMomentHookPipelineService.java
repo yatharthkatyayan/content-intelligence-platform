@@ -1575,7 +1575,8 @@ public class AnimeMomentHookPipelineService {
                 request.imageFramingPolicy(), request.videoFramingPolicy(),
                 request.outputFrameRate(), request.narrationPlaybackRate(),
                 request.sourceDialogueWords(), request.videoShotEdits(),
-                inserts.isEmpty() ? null : List.copyOf(inserts));
+                inserts.isEmpty() ? null : List.copyOf(inserts),
+                request.pictureGrade(), request.renderProfile());
     }
 
     private List<AiImageInput> loadVisualContextImages(
