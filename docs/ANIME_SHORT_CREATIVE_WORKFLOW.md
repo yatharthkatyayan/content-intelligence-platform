@@ -759,6 +759,14 @@ When source dialogue should remain intact but the original on-screen shot become
 
 Current limitation: **the Java source-specific final-plan transport may not yet serialize this worker-only property**. Persisted FinalPlan rendering must fail closed/receive explicit tested transport; do not infer that a standalone `media.render-repo-file` JSON probe establishes app queue capability. More exact trace in `docs/short-production-runs/2026-10-09-source95-step17c-reaction-cut-audio-preservation.md`.
 
+## Step17D source-grounded continuity and persistent original-audio reaction transport (2026-10-09)
+
+Do not judge reused footage merely from character identity or a thumbnail. Compare **source-absolute timestamps** and actual body/gesture/shot frames. For source95, the initial planned beat12 `1137.8–1141.8` materially repeated beat11's authentic moving Yuji reaction video `1138.0–1142.172`; replace its picture with distinct `1158.3–1163.35` Yuji hand-to-chest/Higuruma reflective source footage. A real 4.901s local render and detailed output frame checks proved correct creator captions and no literal overlap. It remains the AI editor's responsibility to judge emotional chronology and later whole-timeline repeated subjects.
+
+FinalPlan/source-audio visual reaction edits now have an optional **Java typed** `Scene.videoReactionInsert` transport into the persisted render job and worker's `videoReactionInserts` list, guarded to one same-episode 0.2–6s insert over a validated SOURCE_AUDIO clip. Actor source audio and immutable verified native caption clocks never change; no invented subtitle alignment. Read `docs/short-production-runs/2026-10-09-source95-step17d-creative-transport-and-duplicate-qa.md` before reuse.
+
+Do not promote the complete Short until manual GPT-authored per-shot portrait focus, wide-safe intervals and G9 grading survive Java production request generation. Direct worker preview quality does **not** establish that all GPT editorial decisions survive the persistent Java queue.
+
 ## Renderer QA rule: preserve semantic creator-caption tokens — 2026-10-07
 
 Rendered-output QA found that the generic safe-width fallback could ellipsize an
