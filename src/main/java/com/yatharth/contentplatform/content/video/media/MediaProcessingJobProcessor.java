@@ -84,6 +84,7 @@ public class MediaProcessingJobProcessor {
             MediaProcessingJob mediaJob
     ) {
         Long mediaJobId = mediaJob.getId();
+        boolean completedByRecovery = false;
 
         /*
          * Rendering participates in the media retry lifecycle.
@@ -174,7 +175,7 @@ public class MediaProcessingJobProcessor {
                                             + "after a lost/failed acknowledgement. mediaJobId={}",
                                     mediaJobId
                             );
-                            return;
+                            completedByRecovery = true;
                         }
                     }
                 } catch (Exception recoveryException) {
@@ -186,6 +187,7 @@ public class MediaProcessingJobProcessor {
                 }
             }
 
+            if (!completedByRecovery) {
             boolean retryable = !(exception instanceof MediaWorkerHttpException httpException)
                     || httpException.isRetryable();
 
@@ -228,7 +230,8 @@ public class MediaProcessingJobProcessor {
                 );
             }
 
-            return;
+                return;
+            }
         }
 
         /*
