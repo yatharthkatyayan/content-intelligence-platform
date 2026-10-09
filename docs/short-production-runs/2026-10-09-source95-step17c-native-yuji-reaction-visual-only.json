@@ -1,0 +1,125 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E09%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5BBA885113%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 6.91,
+      "sourceStartTimeSeconds": 1143.49,
+      "sourceEndTimeSeconds": 1150.4,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    }
+  ],
+  "outputName": "source95-step17c-higuruma-innocence-original-audio-yuji-reaction-v1-1080.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 1690,
+      "text": "And",
+      "startTimeSeconds": 1143.79,
+      "endTimeSeconds": 1143.89,
+      "confidence": 0.867,
+      "verified": true
+    },
+    {
+      "wordIndex": 1691,
+      "text": "so,",
+      "startTimeSeconds": 1144.01,
+      "endTimeSeconds": 1144.25,
+      "confidence": 0.948,
+      "verified": true
+    },
+    {
+      "wordIndex": 1692,
+      "text": "you're",
+      "startTimeSeconds": 1145.371,
+      "endTimeSeconds": 1145.631,
+      "confidence": 0.687,
+      "verified": true
+    },
+    {
+      "wordIndex": 1693,
+      "text": "innocent.",
+      "startTimeSeconds": 1145.651,
+      "endTimeSeconds": 1146.111,
+      "confidence": 0.794,
+      "verified": true
+    },
+    {
+      "wordIndex": 1694,
+      "text": "You've",
+      "startTimeSeconds": 1148.834,
+      "endTimeSeconds": 1149.034,
+      "confidence": 0.805,
+      "verified": true
+    },
+    {
+      "wordIndex": 1695,
+      "text": "committed",
+      "startTimeSeconds": 1149.074,
+      "endTimeSeconds": 1149.414,
+      "confidence": 0.938,
+      "verified": true
+    },
+    {
+      "wordIndex": 1696,
+      "text": "no",
+      "startTimeSeconds": 1149.474,
+      "endTimeSeconds": 1149.634,
+      "confidence": 0.752,
+      "verified": true
+    },
+    {
+      "wordIndex": 1697,
+      "text": "crime.",
+      "startTimeSeconds": 1149.754,
+      "endTimeSeconds": 1150.055,
+      "confidence": 0.858,
+      "verified": true
+    }
+  ],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1143.49,
+      "endTimeSeconds": 1144.352,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.52
+    },
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1144.352,
+      "endTimeSeconds": 1146.228,
+      "framing": "PORTRAIT_RIGHT",
+      "motion": "STATIC",
+      "focusX": 0.615
+    },
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1146.228,
+      "endTimeSeconds": 1150.4,
+      "framing": "FIT_BLUR",
+      "motion": "STATIC"
+    }
+  ],
+  "pictureGrade": "PREMIUM_SDR_MAX_RICH",
+  "renderProfile": "STANDARD_1080",
+  "videoReactionInserts": [
+    {
+      "sceneOrder": 0,
+      "destinationStartTimeSeconds": 1146.228,
+      "destinationEndTimeSeconds": 1150.4,
+      "visualSourceStartTimeSeconds": 1138,
+      "framing": "PORTRAIT_CENTER"
+    }
+  ]
+}
