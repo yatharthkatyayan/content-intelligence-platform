@@ -65,6 +65,16 @@ public class RenderedShortArtifactService {
         artifactRepository.save(artifact);
     }
 
+    /**
+     * Called after the media-job transaction has COMMITTED. A separate
+     * transaction is required: otherwise JPA writes from an afterCommit
+     * callback can reuse the completed transaction without another commit.
+     */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void queueForCommittedJob(MediaProcessingJob job) {
+        queueForCompletedJob(job);
+    }
+
     @Transactional
     public RenderedShortAccessResponse ensureGeneratedVideoAccess(
             String outputFileName,
