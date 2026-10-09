@@ -476,6 +476,7 @@ class CreativeRenderRequest(BaseModel):
     audioDesign: Optional[CreativeAudioDesign] = None
     pictureGrade: str = "NONE"
     renderProfile: str = "STANDARD_1080"
+    diagnoseAudioHandoff: bool = False
 
     # None preserves legacy subtitle-track fallback for older callers.
     # Java supplies explicit aligned words when source-dialogue captions are enabled.
@@ -491,6 +492,7 @@ class CreativeRenderRequest(BaseModel):
 class CreativeRenderResponse(BaseModel):
     filePath: str
     durationSeconds: int
+    audioHandoffDiagnostics: Optional[dict] = None
 
 
 class VisualFinishBenchmarkRange(BaseModel):
@@ -4129,6 +4131,78 @@ def prepare_audio_overlays(
     return overlays
 
 
+def _probe_creative_audio_handoff_stage(
+    path: Path,
+    *,
+    concat_input: bool = False,
+) -> dict:
+    """Bounded read-only AAC packet metadata, before temporary clips vanish."""
+    command = ["ffprobe", "-v", "error"]
+    if concat_input:
+        command.extend(["-f", "concat", "-safe", "0"])
+    command.extend([
+        "-select_streams", "a:0", "-show_streams", "-show_packets",
+        "-show_entries",
+        "stream=codec_name,sample_rate,start_time,duration:"
+        "packet=pts_time,duration_time",
+        "-of", "json", str(path),
+    ])
+    result = run_command(command, "DIAGNOSE CREATIVE AAC HANDOFF")
+    try:
+        probe = json.loads(result.stdout)
+    except (ValueError, TypeError) as exception:
+        raise HTTPException(
+            status_code=502, detail="Invalid creative AAC handoff diagnostic"
+        ) from exception
+    streams = probe.get("streams") or []
+    audio = streams[0] if streams else {}
+    packets = probe.get("packets") or []
+    sample_rate = int(audio.get("sample_rate") or 0)
+    if audio.get("codec_name") != "aac" or sample_rate <= 0 or not packets:
+        raise HTTPException(
+            status_code=422, detail="AAC handoff diagnostic requires AAC audio"
+        )
+    expected = 1024.0 / sample_rate
+    anomalies: list[dict] = []
+    duration_sum = 0.0
+    for index, packet in enumerate(packets):
+        try:
+            duration = float(packet["duration_time"])
+            pts = float(packet["pts_time"])
+        except (KeyError, TypeError, ValueError) as exception:
+            raise HTTPException(
+                status_code=422, detail="Incomplete creative AAC packet timing"
+            ) from exception
+        duration_sum += duration
+        if abs(duration - expected) > 0.0001:
+            anomalies.append({
+                "index": index,
+                "ptsSeconds": round(pts, 6),
+                "durationSeconds": round(duration, 6),
+                "excessSeconds": round(duration - expected, 6),
+            })
+    first_pts = float(packets[0]["pts_time"])
+    last = packets[-1]
+    last_end = float(last["pts_time"]) + float(last["duration_time"])
+    return {
+        "codec": "aac",
+        "sampleRate": sample_rate,
+        "packetCount": len(packets),
+        "expectedPacketDurationSeconds": round(expected, 9),
+        "packetDurationSumSeconds": round(duration_sum, 6),
+        "firstPtsSeconds": round(first_pts, 6),
+        "lastPacketEndSeconds": round(last_end, 6),
+        "outlierCount": len(anomalies),
+        "outlierExcessTotalSeconds": round(
+            sum(item["excessSeconds"] for item in anomalies), 6
+        ),
+        "largestDurationOutliers": sorted(
+            anomalies, key=lambda item: abs(item["excessSeconds"]),
+            reverse=True,
+        )[:6],
+    }
+
+
 def finalize_creative_video(
     concat_file: Path,
     output_path: Path,
@@ -7524,6 +7598,20 @@ def render_creative(
         caption_verified_request=request,
     )
 
+    if request.diagnoseAudioHandoff and (
+        len(sorted_scenes) > 4
+        or any(scene.type != "PLAY_SOURCE" for scene in sorted_scenes)
+        or sum(
+            (scene.sourceEndTimeSeconds or 0)
+            - (scene.sourceStartTimeSeconds or 0)
+            for scene in sorted_scenes
+        ) > 30
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Audio handoff diagnostics require <=4 PLAY_SOURCE scenes totaling <=30 seconds",
+        )
+
     for scene in sorted_scenes:
         validate_creative_scene(scene)
 
@@ -7914,11 +8002,31 @@ def render_creative(
             work_dir,
         )
 
+        handoff_diagnostics = None
+        if request.diagnoseAudioHandoff:
+            handoff_diagnostics = {
+                "sceneEncodes": [
+                    {
+                        "sceneOrder": sorted_scenes[i].order,
+                        **_probe_creative_audio_handoff_stage(path),
+                    }
+                    for i, path in enumerate(rendered_scene_paths)
+                ],
+                "concatInput": _probe_creative_audio_handoff_stage(
+                    concat_file, concat_input=True,
+                ),
+            }
+
         finalize_creative_video(
             concat_file,
             output_file,
             audio_overlays,
         )
+
+        if handoff_diagnostics is not None:
+            handoff_diagnostics["finalMaster"] = (
+                _probe_creative_audio_handoff_stage(output_file)
+            )
 
         duration_seconds = get_duration(
             output_file
@@ -7929,7 +8037,8 @@ def render_creative(
                 f"generated/videos/"
                 f"{request.outputName}"
             ),
-            durationSeconds=duration_seconds
+            durationSeconds=duration_seconds,
+            audioHandoffDiagnostics=handoff_diagnostics,
         )
         complete_media_task(
             task_id,
