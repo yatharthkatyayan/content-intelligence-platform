@@ -747,6 +747,12 @@ Creative consequence:
   and keep FIT_BLUR as the last-resort fallback.
 
 
+## Step17B renderer capability — mixed wide-safe and portrait shot edits (2026-10-09)
+
+**Supersedes the older statement above that per-shot wide-safe support must still be implemented.** The deployed media-worker SHA `9f9d19341635543678c83b2ab3013306f4d26205` (source `media-worker/app/main.py`) supports `videoShotEdits` with explicit `framing=FIT_BLUR` on some source-absolute shot intervals and `PORTRAIT_CENTER/RIGHT/LEFT` plus a grounded focusX on others **inside one unchanged moving-video scene**. It maps source-absolute edit intervals to scene-relative overlay-enable windows; original dialogue or narration audio remains uninterrupted. Portrait-only edits keep the old graph. Local updater 130 Spring tests, worker incl. creative-renderer regression and bridge gates PASS. The capability has live real-source proof in source95 narration render #2645 (25.838s) and original English dub + indexed native caption render #2649 (6.945s), with independent source-rendered frame QA #2647/#2652/#2657 and AAC packet QA #2653.
+
+**Do not assume scene-level FIT_BLUR wins over supplied edits**: when shot edits exist, mark every intended wide-safe interval explicitly in the edit list, or omit edits altogether for a scene that must stay FIT_BLUR throughout. **Wide-safe does not inherently mean engagement-safe.** The original source95 Higuruma innocence scene1150s contains near-black overhead composition with a tiny central actor; preserving the complete source frame and unchanged audio avoids destructive crops but still failed editorial visual-retention QA. The next correct design is a grounded reaction/visual-only insert while preserving authentic source audio and verified caption clock, not automated brightness/crop or abandoning the dub. See `docs/short-production-runs/2026-10-09-source95-step17b-mixed-framing-preview.md`.
+
 ## Renderer QA rule: preserve semantic creator-caption tokens — 2026-10-07
 
 Rendered-output QA found that the generic safe-width fallback could ellipsize an
