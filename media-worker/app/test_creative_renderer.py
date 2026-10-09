@@ -1202,25 +1202,25 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertEqual(1, run_mock.call_count)
         command = run_mock.call_args.args[0]
         seek_positions = [i for i, item in enumerate(command) if item == "-ss"]
-        self.assertEqual(2, len(seek_positions))
+        self.assertEqual(1, len(seek_positions))
         self.assertEqual("97.000000", command[seek_positions[0] + 1])
-        self.assertEqual("3.000000", command[seek_positions[1] + 1])
         self.assertLess(seek_positions[0], command.index("-i"))
-        self.assertGreater(seek_positions[1], command.index("-i"))
+        # A second output -ss would discard the decoded lead-in TWICE.
+        self.assertNotIn("-ss", command[command.index("-i") + 2:])
         self.assertEqual("7.000000", command[command.index("-t") + 1])
         self.assertIn("-crf", command)
         self.assertIn("18", command)
         self.assertIn("-filter_complex", command)
         filter_graph = command[command.index("-filter_complex") + 1]
         self.assertIn("boxblur", filter_graph)
-        self.assertIn("trim=duration=7.000000,setpts=PTS-STARTPTS", filter_graph)
+        self.assertIn("trim=start=3.000000:duration=7.000000,setpts=PTS-STARTPTS", filter_graph)
         self.assertIn("ass=filename=", filter_graph)
         self.assertLess(
-            filter_graph.index("trim=duration=7.000000"),
+            filter_graph.index("trim=start=3.000000:duration=7.000000"),
             filter_graph.index("ass=filename="),
         )
         self.assertEqual(
-            "atrim=duration=7.000000,asetpts=PTS-STARTPTS",
+            "atrim=start=3.000000:duration=7.000000,asetpts=PTS-STARTPTS",
             command[command.index("-af") + 1],
         )
 
