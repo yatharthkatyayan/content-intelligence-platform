@@ -183,7 +183,7 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - `control-agent/app.py` allowlists action `review.audio-packet-timing` to worker `POST /api/v1/media/review/audio-packet-timing`;
   - `media-worker/app/review_artifacts.py` uses bounded FFprobe audio packets and decoded frames to return sample rate, codec, packet count, packet start/end timestamps, FFmpeg Skip Samples/discard-padding metadata, decoded frame count, valid sample sum/derived duration and first/last decoded PTS;
   - does **not** change source bytes, run transcription, encode or prove words were heard; container duration must never be equated to decoded sound duration without measurements;
-  - created for source95 Step16D native-dub audio-tail diagnosis. **Code is a candidate until local updater tests/deployment and real packet results PASS**. Tests in `control-agent/test_app.py` and `media-worker/app/test_review_artifacts.py`.
+  - originally deployed/live validated for source95 in controls #2452–#2455, local Spring130 tests + media/control/bridge checks. An extension (candidate until independently deployed) reports top signed packet-PTS discontinuities (vs preceding packet end), positive/negative gap totals and bounded mean dB of the final two 200ms audio windows through read-only FFmpeg `volumedetect`. This is energy, not word-recognition or listening-based audio QA. Tests in `control-agent/test_app.py` and `media-worker/app/test_review_artifacts.py`.
 - `review.loudness`
   - performs read-only FFmpeg loudnorm analysis on an approved local review
     artifact and reports measured input integrated LUFS, loudness range,
