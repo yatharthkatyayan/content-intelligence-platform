@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "source95-original-audio-selective-caption-evidence-v1",
+  "status": "GROUNDED_AUDIT_ONLY_NOT_PRODUCTION_AUTHORIZED",
+  "sourceContentId": 95,
+  "sourceFingerprint": "32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438",
+  "verifiedTranscriptFingerprint": "71041cc0a73275476e37fdf982bc08b9f7fd6233c9d2994bbccf624697dfba04",
+  "sourceAudioStreamIndex": 1,
+  "sourceEnglishCCStreamIndex": 3,
+  "authoritativeEpisodeBaselineRule": "No mutation of full episode baseline; selected word evidence from genuine independent local WhisperX or CC-guided original-audio acoustic inference. Source window token index is local and NOT persisted global WhisperX wordIndex. Java needs vetted supplemental mechanism before render.",
+  "originalEnglishDubQuoteReference": "original embedded CC #2080",
+  "clips": [
+    {
+      "sceneOrder": 1,
+      "sourceWindowStart": 881.75,
+      "sourceWindowEnd": 885.93,
+      "wholeEpisodeBaselineWordCount": 0,
+      "quote": "Yeah. I killed all of them. I'm not going to deny it.",
+      "words": [
+        {
+          "relativeTokenOrder": 0,
+          "text": "Yeah.",
+          "startTimeSeconds": 882.144,
+          "endTimeSeconds": 882.387,
+          "acousticScore": 0.674,
+          "evidenceControlIssue": 2300,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 0
+        },
+        {
+          "relativeTokenOrder": 1,
+          "text": "I",
+          "startTimeSeconds": 883.062,
+          "endTimeSeconds": 883.143,
+          "acousticScore": 0.762,
+          "evidenceControlIssue": 2300,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 1
+        },
+        {
+          "relativeTokenOrder": 2,
+          "text": "killed",
+          "startTimeSeconds": 883.163,
+          "endTimeSeconds": 883.424,
+          "acousticScore": 0.807,
+          "evidenceControlIssue": 2300,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 2
+        },
+        {
+          "relativeTokenOrder": 3,
+          "text": "all",
+          "startTimeSeconds": 883.504,
+          "endTimeSeconds": 883.645,
+          "acousticScore": 0.821,
+          "evidenceControlIssue": 2300,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 3
+        },
+        {
+          "relativeTokenOrder": 4,
+          "text": "of",
+          "startTimeSeconds": 883.665,
+          "endTimeSeconds": 883.705,
+          "acousticScore": 0.794,
+          "evidenceControlIssue": 2300,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 4
+        },
+        {
+          "relativeTokenOrder": 5,
+          "text": "them.",
+          "startTimeSeconds": 883.766,
+          "endTimeSeconds": 883.866,
+          "acousticScore": 0.909,
+          "evidenceControlIssue": 2300,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 5
+        },
+        {
+          "relativeTokenOrder": 6,
+          "text": "I'm",
+          "startTimeSeconds": 884.786,
+          "endTimeSeconds": 884.926,
+          "acousticScore": 0.864,
+          "evidenceControlIssue": 2081,
+          "acousticMethod": "LOCAL_WHISPER_X_MEDIUM_EN",
+          "sourceWindowIndex": 6
+        },
+        {
+          "relativeTokenOrder": 7,
+          "text": "not",
+          "startTimeSeconds": 884.934,
+          "endTimeSeconds": 885.075,
+          "acousticScore": 0.855,
+          "evidenceControlIssue": 2300,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 7
+        },
+        {
+          "relativeTokenOrder": 8,
+          "text": "going",
+          "startTimeSeconds": 885.115,
+          "endTimeSeconds": 885.336,
+          "acousticScore": 0.874,
+          "evidenceControlIssue": 2300,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 8
+        },
+        {
+          "relativeTokenOrder": 9,
+          "text": "to",
+          "startTimeSeconds": 885.367,
+          "endTimeSeconds": 885.427,
+          "acousticScore": 0.953,
+          "evidenceControlIssue": 2081,
+          "acousticMethod": "LOCAL_WHISPER_X_MEDIUM_EN",
+          "sourceWindowIndex": 9
+        },
+        {
+          "relativeTokenOrder": 10,
+          "text": "deny",
+          "startTimeSeconds": 885.487,
+          "endTimeSeconds": 885.787,
+          "acousticScore": 0.917,
+          "evidenceControlIssue": 2081,
+          "acousticMethod": "LOCAL_WHISPER_X_MEDIUM_EN",
+          "sourceWindowIndex": 10
+        },
+        {
+          "relativeTokenOrder": 11,
+          "text": "it.",
+          "startTimeSeconds": 885.827,
+          "endTimeSeconds": 885.887,
+          "acousticScore": 0.995,
+          "evidenceControlIssue": 2081,
+          "acousticMethod": "LOCAL_WHISPER_X_MEDIUM_EN",
+          "sourceWindowIndex": 11
+        }
+      ],
+      "disclosure": "The raw prior local window mis-timed Yeah at ~878; use 2300 for Yeah, 2081 for deny/I'm/to/it. No interpolation."
+    },
+    {
+      "sceneOrder": 2,
+      "sourceWindowStart": 888.805,
+      "sourceWindowEnd": 895.93,
+      "wholeEpisodeBaselineWordCount": 0,
+      "quote": "Guilty! Confiscation! Death penalty!",
+      "words": [
+        {
+          "relativeTokenOrder": 0,
+          "text": "Guilty!",
+          "startTimeSeconds": 889.337,
+          "endTimeSeconds": 890.2,
+          "acousticScore": 0.655,
+          "evidenceControlIssue": 2128,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 10
+        },
+        {
+          "relativeTokenOrder": 1,
+          "text": "Confiscation!",
+          "startTimeSeconds": 890.946,
+          "endTimeSeconds": 892.218,
+          "acousticScore": 0.756,
+          "evidenceControlIssue": 2128,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 11
+        },
+        {
+          "relativeTokenOrder": 2,
+          "text": "Death",
+          "startTimeSeconds": 892.885,
+          "endTimeSeconds": 893.308,
+          "acousticScore": 0.854,
+          "evidenceControlIssue": 2128,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 12
+        },
+        {
+          "relativeTokenOrder": 3,
+          "text": "penalty!",
+          "startTimeSeconds": 893.53,
+          "endTimeSeconds": 894.234,
+          "acousticScore": 0.681,
+          "evidenceControlIssue": 2128,
+          "acousticMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+          "sourceWindowIndex": 13
+        }
+      ],
+      "disclosure": "Earlier plain ASR mislabeled Guilty and Confiscation as Beauty and Confestation; correct via source-dub CC and independently actual waveform CC-guided alignment."
+    }
+  ],
+  "renderIngressStatus": "BLOCKED_CURRENT_JAVA_FINALPLAN_REJECTS_SUPPLEMENTAL_SOURCE_WORDS_WHEN_NO_BASELINE_WORDS",
+  "requiredNextStage": "Step16C - strict vetted supplemental caption word persistence/validation and Java media-word propagation plus local tests, no paid GPU"
+}
