@@ -423,6 +423,17 @@ class VideoShotEdit(BaseModel):
     confidence: Optional[float] = None
 
 
+class SourceVideoReactionInsert(BaseModel):
+    # Only the VIDEO of a PLAY_SOURCE scene is replaced over this interval.
+    # The original source AUDIO and immutable dialogue captions remain tied
+    # to the original scene timeline without any retiming or split.
+    sceneOrder: int = Field(ge=0)
+    destinationStartTimeSeconds: float = Field(ge=0)
+    destinationEndTimeSeconds: float = Field(gt=0)
+    visualSourceStartTimeSeconds: float = Field(ge=0)
+    framing: str = "PORTRAIT_CENTER"
+
+
 class BackgroundBedConfig(BaseModel):
     type: str = "ROAST_BED"
     source: Optional[str] = None
@@ -487,6 +498,10 @@ class CreativeRenderRequest(BaseModel):
         dict[str, List[SourceDialogueWord]]
     ] = None
     videoShotEdits: Optional[List[VideoShotEdit]] = None
+    # Bounded one-off source-visual reaction cut over continuous native audio.
+    videoReactionInserts: Optional[List[SourceVideoReactionInsert]] = Field(
+        default=None, max_length=1,
+    )
 
 
 class CreativeRenderResponse(BaseModel):
