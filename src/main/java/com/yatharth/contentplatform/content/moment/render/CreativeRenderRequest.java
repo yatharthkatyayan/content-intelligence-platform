@@ -1,6 +1,7 @@
 package com.yatharth.contentplatform.content.moment.render;
 
 import com.yatharth.contentplatform.content.moment.creative.CreativeScene;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.util.List;
 
@@ -14,6 +15,7 @@ public record CreativeRenderRequest(
         Double narrationPlaybackRate,
         List<SourceDialogueWord> sourceDialogueWords,
         List<VideoShotEdit> videoShotEdits,
+        @JsonInclude(JsonInclude.Include.NON_NULL)
         List<SourceVideoReactionInsert> videoReactionInserts
 ) {
     // Existing callers and older persisted jobs do not carry this optional
