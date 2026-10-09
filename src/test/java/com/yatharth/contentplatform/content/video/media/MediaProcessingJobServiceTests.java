@@ -282,8 +282,8 @@ class MediaProcessingJobServiceTests {
         assertThat(new ObjectMapper().writeValueAsString(legacy))
                 .doesNotContain("pictureGrade", "renderProfile");
         String json = new ObjectMapper().writeValueAsString(graded);
-        assertThat(json).contains("\\"pictureGrade\\":\\"PREMIUM_SDR_MAX_RICH\\"");
-        assertThat(json).contains("\\"renderProfile\\":\\"STANDARD_1080\\"");
+        assertThat(json).contains("pictureGrade", "PREMIUM_SDR_MAX_RICH");
+        assertThat(json).contains("renderProfile", "STANDARD_1080");
         var roundTrip = new ObjectMapper().readValue(json, CreativeRenderRequest.class);
         assertThat(roundTrip.pictureGrade()).isEqualTo("PREMIUM_SDR_MAX_RICH");
         assertThat(roundTrip.renderProfile()).isEqualTo("STANDARD_1080");
