@@ -3484,6 +3484,46 @@ def _vertical_video_filter_with_shot_edits(
         duration_seconds,
         edits,
     )
+    # In mixed-action scenes a portrait edit must not crop away the other
+    # fighter/weapon/room. Keep the original full frame on FIT_BLUR intervals
+    # while preserving the same uninterrupted video and narration timeline.
+    # All edit clocks are source-absolute; FFmpeg overlay clocks are scene-local.
+    wide_intervals = []
+    for edit in edits:
+        if edit.framing != "FIT_BLUR":
+            continue
+        rel_start = max(
+            0.0, edit.startTimeSeconds - scene_start_time_seconds
+        )
+        rel_end = min(
+            duration_seconds,
+            edit.endTimeSeconds - scene_start_time_seconds,
+        )
+        if rel_end > rel_start:
+            wide_intervals.append(
+                f"between(t,{rel_start:.6f},{rel_end:.6f})"
+            )
+    if wide_intervals:
+        wide_enabled = "+".join(wide_intervals)
+        return (
+            grade_prefix
+            + source_label
+            + "split=3[bg][fit][fg];"
+            "[bg]"
+            + f"scale={output_width}:{output_height}:force_original_aspect_ratio=increase,"
+            + f"crop={output_width}:{output_height},"
+            + f"boxblur={blur_radius}:10[background];"
+            "[fit]"
+            + f"scale={output_width}:{output_height}:force_original_aspect_ratio=decrease,"
+            + "setsar=1[wide];"
+            "[fg]"
+            + f"crop='{crop_width}':'ih':'max(0,min(iw-{crop_width},{crop_x}))':0,"
+            + f"scale={output_width}:{portrait_height},setsar=1[portrait];"
+            "[background][wide]overlay=(W-w)/2:(H-h)/2[widebase];"
+            "[widebase][portrait]overlay=(W-w)/2:(H-h)/2:"
+            + f"enable='not(min(1,{wide_enabled}))',"
+            + "setsar=1,format=yuv420p[video]"
+        )
     return (
         grade_prefix
         + source_label
