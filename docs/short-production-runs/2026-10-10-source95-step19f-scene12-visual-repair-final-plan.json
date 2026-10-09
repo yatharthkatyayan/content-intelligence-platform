@@ -1,0 +1,915 @@
+{
+  "sourceFingerprint": "32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438",
+  "contextFingerprint": "b80cd92bea8d481a850f1dacfc784228c8d970bea2e1998c0bc9ce01c6158da0",
+  "candidateKey": "source95-yuji-guilt-paradox",
+  "targetShortSeconds": 80,
+  "storyStartSeconds": 841.1,
+  "storyEndSeconds": 1168.5,
+  "editorialSummary": "Yuji's self-accusation earns an original Judgeman death sentence; Higuruma's evidence instead clears Yuji personally, but Yuji cannot forgive himself. Preserve authentic English-dub character dialogue and measured original creator commentary; visually guided source imagery compresses the intervening trial and fight.",
+  "revisionReason": "Step19F: targeted visual-only repair after 32 actual frames from full 91.988s job37 showed near-black scene12 during Sukuna/Article39 explanation. Replace ONLY narrator scene order11 moving video from 1127.3–1135.3 with immediately post-original-Sukuna-reveal shot-aware 1090.715–1100.715 Yuji/Higuruma fight, lengthen planned visual window from8 to10s to better cover unchanged measured Kokoro narration, keep all 16 scenes and every native source dialogue word/time/actor1.0x, G9 finishing, original creator narration/captions and approved reaction insert unchanged. Source image identity proven in source95 analysis proxy controls #2875/#2876; existing original MP4 job37 remains archived.",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 863,
+      "sourceEndTimeSeconds": 867,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 4,
+      "narrationText": "Yuji demanded a retrial. Then pleaded guilty to mass murder.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "An immediate one-sentence contradiction over authentic Yuji confession image before source audio",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    },
+    {
+      "order": 1,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 881.75,
+      "sourceEndTimeSeconds": 885.93,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Let Yuji confess in his own source English-dub voice with stunned centered face",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 0,
+          "originalText": "Yeah.",
+          "verifiedText": "Yeah.",
+          "startTimeSeconds": 882.144,
+          "endTimeSeconds": 882.387,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.674; lexical verification separate; control #2300."
+        },
+        {
+          "wordIndex": 1,
+          "originalText": "I",
+          "verifiedText": "I",
+          "startTimeSeconds": 883.062,
+          "endTimeSeconds": 883.143,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.762; lexical verification separate; control #2300."
+        },
+        {
+          "wordIndex": 2,
+          "originalText": "killed",
+          "verifiedText": "killed",
+          "startTimeSeconds": 883.163,
+          "endTimeSeconds": 883.424,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.807; lexical verification separate; control #2300."
+        },
+        {
+          "wordIndex": 3,
+          "originalText": "all",
+          "verifiedText": "all",
+          "startTimeSeconds": 883.504,
+          "endTimeSeconds": 883.645,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.821; lexical verification separate; control #2300."
+        },
+        {
+          "wordIndex": 4,
+          "originalText": "of",
+          "verifiedText": "of",
+          "startTimeSeconds": 883.665,
+          "endTimeSeconds": 883.705,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.794; lexical verification separate; control #2300."
+        },
+        {
+          "wordIndex": 5,
+          "originalText": "them.",
+          "verifiedText": "them.",
+          "startTimeSeconds": 883.766,
+          "endTimeSeconds": 883.866,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.909; lexical verification separate; control #2300."
+        },
+        {
+          "wordIndex": 6,
+          "originalText": "I'm",
+          "verifiedText": "I'm",
+          "startTimeSeconds": 884.786,
+          "endTimeSeconds": 884.926,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.864; lexical verification separate; control #2081."
+        },
+        {
+          "wordIndex": 7,
+          "originalText": "not",
+          "verifiedText": "not",
+          "startTimeSeconds": 884.934,
+          "endTimeSeconds": 885.075,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.855; lexical verification separate; control #2300."
+        },
+        {
+          "wordIndex": 8,
+          "originalText": "going",
+          "verifiedText": "going",
+          "startTimeSeconds": 885.115,
+          "endTimeSeconds": 885.336,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.874; lexical verification separate; control #2300."
+        },
+        {
+          "wordIndex": 9,
+          "originalText": "to",
+          "verifiedText": "to",
+          "startTimeSeconds": 885.367,
+          "endTimeSeconds": 885.427,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.953; lexical verification separate; control #2081."
+        },
+        {
+          "wordIndex": 10,
+          "originalText": "deny",
+          "verifiedText": "deny",
+          "startTimeSeconds": 885.487,
+          "endTimeSeconds": 885.787,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.917; lexical verification separate; control #2081."
+        },
+        {
+          "wordIndex": 11,
+          "originalText": "it.",
+          "verifiedText": "it.",
+          "startTimeSeconds": 885.827,
+          "endTimeSeconds": 885.887,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.995; lexical verification separate; control #2081."
+        }
+      ],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    },
+    {
+      "order": 2,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 888.805,
+      "sourceEndTimeSeconds": 895.93,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Sudden canon sentence with progressive mask extreme close-ups and immediate death stakes",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 0,
+          "originalText": "Guilty!",
+          "verifiedText": "Guilty!",
+          "startTimeSeconds": 889.337,
+          "endTimeSeconds": 890.2,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.655; lexical verification separate; control #2128."
+        },
+        {
+          "wordIndex": 1,
+          "originalText": "Confiscation!",
+          "verifiedText": "Confiscation!",
+          "startTimeSeconds": 890.946,
+          "endTimeSeconds": 892.218,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.756; lexical verification separate; control #2128."
+        },
+        {
+          "wordIndex": 2,
+          "originalText": "Death",
+          "verifiedText": "Death",
+          "startTimeSeconds": 892.885,
+          "endTimeSeconds": 893.308,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.854; lexical verification separate; control #2128."
+        },
+        {
+          "wordIndex": 3,
+          "originalText": "penalty!",
+          "verifiedText": "penalty!",
+          "startTimeSeconds": 893.53,
+          "endTimeSeconds": 894.234,
+          "confidence": 0.99,
+          "display": true,
+          "reason": "Source95 approved supplemental original-dub word: acousticScore=0.681; lexical verification separate; control #2128."
+        }
+      ],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 895.93,
+      "sourceEndTimeSeconds": 900.5,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 4,
+      "narrationText": "That is one way to lose a retrial.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "One dry irony line then concrete stakes; do not continue mocking Yuji First sentence of approved original beat3; no black source frames.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 973,
+      "sourceEndTimeSeconds": 978,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 5,
+      "narrationText": "And in this courtroom, a death sentence becomes an actual weapon.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "One dry irony line then concrete stakes; do not continue mocking Yuji Second sentence of approved original beat3; reaction-to-Executioner's-Sword real source shot.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 973,
+          "endTimeSeconds": 975.4,
+          "framing": "PORTRAIT_RIGHT",
+          "focusX": 0.72,
+          "motion": "STATIC"
+        },
+        {
+          "startTimeSeconds": 975.4,
+          "endTimeSeconds": 976.6,
+          "framing": "PORTRAIT_LEFT",
+          "focusX": 0.3,
+          "motion": "STATIC"
+        },
+        {
+          "startTimeSeconds": 976.6,
+          "endTimeSeconds": 978,
+          "framing": "PORTRAIT_CENTER",
+          "focusX": 0.52,
+          "motion": "STATIC"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 841.1,
+      "sourceEndTimeSeconds": 848.1,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 7,
+      "narrationText": "Higuruma's technique puts opponents on trial. Yuji forced a second hearing, only to face the Shibuya massacre instead.",
+      "captionStyle": "EMPHASIS",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Self-contained why retrial happened; avoid lengthy pachinko first trial",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 979,
+      "sourceEndTimeSeconds": 984,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 5,
+      "narrationText": "Now Higuruma holds the Executioner's Sword. One clean hit, and Yuji's dead.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Explain real life-or-death penalty and visually escalate to actual sword",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    },
+    {
+      "order": 7,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1061.2,
+      "sourceEndTimeSeconds": 1065.2,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 4,
+      "narrationText": "But when the fight keeps going, the lawyer asks a question nobody expects.",
+      "captionStyle": "EMPHASIS",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Pivot from physical risk to apparently contradictory courtroom evidence",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1061.2,
+          "endTimeSeconds": 1063.271,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        },
+        {
+          "startTimeSeconds": 1063.271,
+          "endTimeSeconds": 1065.2,
+          "framing": "PORTRAIT_RIGHT",
+          "focusX": 0.616,
+          "motion": "STATIC"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1072.7,
+      "sourceEndTimeSeconds": 1075.25,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Higuruma's authentic source question reframes the confession",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1606,
+          "originalText": "why",
+          "verifiedText": "why",
+          "startTimeSeconds": 1073.275,
+          "endTimeSeconds": 1073.475,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1607,
+          "originalText": "did",
+          "verifiedText": "did",
+          "startTimeSeconds": 1073.515,
+          "endTimeSeconds": 1073.636,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1608,
+          "originalText": "you",
+          "verifiedText": "you",
+          "startTimeSeconds": 1073.656,
+          "endTimeSeconds": 1073.796,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1609,
+          "originalText": "admit",
+          "verifiedText": "admit",
+          "startTimeSeconds": 1073.816,
+          "endTimeSeconds": 1074.156,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1610,
+          "originalText": "your",
+          "verifiedText": "your",
+          "startTimeSeconds": 1074.196,
+          "endTimeSeconds": 1074.416,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1611,
+          "originalText": "guilt?",
+          "verifiedText": "guilt?",
+          "startTimeSeconds": 1074.476,
+          "endTimeSeconds": 1074.857,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        }
+      ],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1075.3,
+      "sourceEndTimeSeconds": 1081.3,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 6,
+      "narrationText": "Turns out Higuruma already saw evidence Yuji didn't. And the answer isn't in Yuji's confession.",
+      "captionStyle": "EMPHASIS",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Give new information and withhold name until original-reveal footage",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1075.3,
+          "endTimeSeconds": 1077.118,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        },
+        {
+          "startTimeSeconds": 1077.118,
+          "endTimeSeconds": 1078.578,
+          "framing": "PORTRAIT_CENTER",
+          "focusX": 0.5,
+          "motion": "STATIC"
+        },
+        {
+          "startTimeSeconds": 1078.578,
+          "endTimeSeconds": 1081.3,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1087.75,
+      "sourceEndTimeSeconds": 1090.6,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Reveal who actually controlled the body, with real Higuruma/Yuji visual context",
+      "intentionalPartialStart": true,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1648,
+          "originalText": "Sukuna.",
+          "verifiedText": "Sukuna.",
+          "startTimeSeconds": 1088.01,
+          "endTimeSeconds": 1088.55,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1649,
+          "originalText": "You",
+          "verifiedText": "You",
+          "startTimeSeconds": 1089.251,
+          "endTimeSeconds": 1089.511,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1650,
+          "originalText": "didn't",
+          "verifiedText": "didn't",
+          "startTimeSeconds": 1089.551,
+          "endTimeSeconds": 1089.832,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1651,
+          "originalText": "kill",
+          "verifiedText": "kill",
+          "startTimeSeconds": 1089.852,
+          "endTimeSeconds": 1090.112,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1652,
+          "originalText": "them.",
+          "verifiedText": "them.",
+          "startTimeSeconds": 1090.152,
+          "endTimeSeconds": 1090.332,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        }
+      ],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    },
+    {
+      "order": 11,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1090.715,
+      "sourceEndTimeSeconds": 1100.715,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 10,
+      "narrationText": "Sukuna took control of Yuji's body. Yuji never chose that. Citing Article 39, Higuruma argues he can't be blamed for actions he couldn't control.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Step19F visual-only repair: directly continue the source Sukuna exoneration reveal into Yuji's reaction and Higuruma sword fight; two grounded portrait close-up regions alternating with wide source action, while identical Kokoro narration explains Yuji's lack of choice and Higuruma's Article39 logic; no literal Sukuna-possession reenactment claim.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1090.715,
+          "endTimeSeconds": 1092.633,
+          "framing": "PORTRAIT_CENTER",
+          "focusX": 0.5,
+          "motion": "STATIC"
+        },
+        {
+          "startTimeSeconds": 1092.633,
+          "endTimeSeconds": 1095.177,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        },
+        {
+          "startTimeSeconds": 1095.177,
+          "endTimeSeconds": 1099.223,
+          "framing": "PORTRAIT_CENTER",
+          "focusX": 0.55,
+          "motion": "STATIC"
+        },
+        {
+          "startTimeSeconds": 1099.223,
+          "endTimeSeconds": 1100.715,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1143.49,
+      "sourceEndTimeSeconds": 1150.4,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Let Higuruma pronounce Yuji's legal innocence (NOT a formal Judgeman overturned verdict)",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1690,
+          "originalText": "And",
+          "verifiedText": "And",
+          "startTimeSeconds": 1143.79,
+          "endTimeSeconds": 1143.89,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1691,
+          "originalText": "so,",
+          "verifiedText": "so,",
+          "startTimeSeconds": 1144.01,
+          "endTimeSeconds": 1144.25,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1692,
+          "originalText": "you're",
+          "verifiedText": "you're",
+          "startTimeSeconds": 1145.371,
+          "endTimeSeconds": 1145.631,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1693,
+          "originalText": "innocent.",
+          "verifiedText": "innocent.",
+          "startTimeSeconds": 1145.651,
+          "endTimeSeconds": 1146.111,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1694,
+          "originalText": "You've",
+          "verifiedText": "You've",
+          "startTimeSeconds": 1148.834,
+          "endTimeSeconds": 1149.034,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1695,
+          "originalText": "committed",
+          "verifiedText": "committed",
+          "startTimeSeconds": 1149.074,
+          "endTimeSeconds": 1149.414,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1696,
+          "originalText": "no",
+          "verifiedText": "no",
+          "startTimeSeconds": 1149.474,
+          "endTimeSeconds": 1149.634,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1697,
+          "originalText": "crime.",
+          "verifiedText": "crime.",
+          "startTimeSeconds": 1149.754,
+          "endTimeSeconds": 1150.055,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        }
+      ],
+      "videoReactionInsert": {
+        "destinationStartTimeSeconds": 1146.228,
+        "destinationEndTimeSeconds": 1150.4,
+        "visualSourceStartTimeSeconds": 1138,
+        "framing": "PORTRAIT_CENTER"
+      },
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1143.49,
+          "endTimeSeconds": 1144.352,
+          "framing": "PORTRAIT_CENTER",
+          "focusX": 0.52,
+          "motion": "STATIC"
+        },
+        {
+          "startTimeSeconds": 1144.352,
+          "endTimeSeconds": 1146.228,
+          "framing": "PORTRAIT_RIGHT",
+          "focusX": 0.615,
+          "motion": "STATIC"
+        },
+        {
+          "startTimeSeconds": 1146.228,
+          "endTimeSeconds": 1150.4,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1158.3,
+      "sourceEndTimeSeconds": 1163.35,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 5,
+      "narrationText": "That should be his way out of the blame. But listen to Yuji's answer.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Minimal transition that makes the real Yuji response the emotional climax, not an exposition dump",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    },
+    {
+      "order": 14,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1152.25,
+      "sourceEndTimeSeconds": 1158.15,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": null,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Essential payoff: let genuine character grief land without narrator overlap or joke",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1698,
+          "originalText": "Regardless",
+          "verifiedText": "Regardless",
+          "startTimeSeconds": 1152.657,
+          "endTimeSeconds": 1153.177,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1699,
+          "originalText": "of",
+          "verifiedText": "of",
+          "startTimeSeconds": 1153.217,
+          "endTimeSeconds": 1153.277,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1700,
+          "originalText": "all",
+          "verifiedText": "all",
+          "startTimeSeconds": 1153.337,
+          "endTimeSeconds": 1153.457,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1701,
+          "originalText": "that,",
+          "verifiedText": "that,",
+          "startTimeSeconds": 1153.497,
+          "endTimeSeconds": 1153.658,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1702,
+          "originalText": "it's",
+          "verifiedText": "it's",
+          "startTimeSeconds": 1154.078,
+          "endTimeSeconds": 1154.218,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1703,
+          "originalText": "still",
+          "verifiedText": "still",
+          "startTimeSeconds": 1154.258,
+          "endTimeSeconds": 1154.478,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1704,
+          "originalText": "my",
+          "verifiedText": "my",
+          "startTimeSeconds": 1154.498,
+          "endTimeSeconds": 1154.618,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1705,
+          "originalText": "fault.",
+          "verifiedText": "fault.",
+          "startTimeSeconds": 1154.678,
+          "endTimeSeconds": 1154.959,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1706,
+          "originalText": "Because",
+          "verifiedText": "Because",
+          "startTimeSeconds": 1156.18,
+          "endTimeSeconds": 1156.44,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1707,
+          "originalText": "I",
+          "verifiedText": "I",
+          "startTimeSeconds": 1156.48,
+          "endTimeSeconds": 1156.54,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1708,
+          "originalText": "was",
+          "verifiedText": "was",
+          "startTimeSeconds": 1156.58,
+          "endTimeSeconds": 1156.7,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1709,
+          "originalText": "too",
+          "verifiedText": "too",
+          "startTimeSeconds": 1156.76,
+          "endTimeSeconds": 1156.92,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1710,
+          "originalText": "weak",
+          "verifiedText": "weak",
+          "startTimeSeconds": 1156.962,
+          "endTimeSeconds": 1157.183,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1711,
+          "originalText": "to",
+          "verifiedText": "to",
+          "startTimeSeconds": 1157.223,
+          "endTimeSeconds": 1157.343,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1712,
+          "originalText": "stop",
+          "verifiedText": "stop",
+          "startTimeSeconds": 1157.363,
+          "endTimeSeconds": 1157.643,
+          "confidence": 0.95,
+          "display": true,
+          "reason": "Lexical confirmation from prior completed two-pass caption review and source-context QA; distinct from raw WhisperX confidence."
+        },
+        {
+          "wordIndex": 1713,
+          "originalText": "him.",
+          "verifiedText": "him.",
+          "startTimeSeconds": 1157.763,
+          "endTimeSeconds": 1157.843,
+          "confidence": 0.9,
+          "display": true,
+          "reason": "Lexical cross-check using original dubbed CC and prior Step18 final-white-caption QA; raw ASR confidence remains 0.475, no timing alteration."
+        }
+      ],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    },
+    {
+      "order": 15,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1163.5,
+      "sourceEndTimeSeconds": 1168.5,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 5,
+      "narrationText": "Higuruma could make the case for Yuji's innocence. He couldn't make Yuji believe it.",
+      "captionStyle": "EMPHASIS",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Original emotional argument and clean ending without detached engagement-bait CTA",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": null
+    }
+  ]
+}
