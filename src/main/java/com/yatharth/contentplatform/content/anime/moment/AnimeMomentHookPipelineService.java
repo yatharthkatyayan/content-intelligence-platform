@@ -1452,7 +1452,9 @@ public class AnimeMomentHookPipelineService {
                 request.narrationPlaybackRate(),
                 request.sourceDialogueWords(),
                 request.videoShotEdits(),
-                request.videoReactionInserts()
+                request.videoReactionInserts(),
+                request.pictureGrade(),
+                request.renderProfile()
         );
     }
 
@@ -1470,7 +1472,9 @@ public class AnimeMomentHookPipelineService {
                 narrationPlaybackRate,
                 request.sourceDialogueWords(),
                 request.videoShotEdits(),
-                request.videoReactionInserts()
+                request.videoReactionInserts(),
+                request.pictureGrade(),
+                request.renderProfile()
         );
     }
 
@@ -1488,7 +1492,9 @@ public class AnimeMomentHookPipelineService {
                 request.narrationPlaybackRate(),
                 request.sourceDialogueWords(),
                 request.videoShotEdits(),
-                request.videoReactionInserts()
+                request.videoReactionInserts(),
+                request.pictureGrade(),
+                request.renderProfile()
         );
     }
 
@@ -1506,7 +1512,9 @@ public class AnimeMomentHookPipelineService {
                 request.narrationPlaybackRate(),
                 words,
                 request.videoShotEdits(),
-                request.videoReactionInserts()
+                request.videoReactionInserts(),
+                request.pictureGrade(),
+                request.renderProfile()
         );
     }
 
@@ -1524,7 +1532,9 @@ public class AnimeMomentHookPipelineService {
                 request.narrationPlaybackRate(),
                 request.sourceDialogueWords(),
                 edits,
-                request.videoReactionInserts()
+                request.videoReactionInserts(),
+                request.pictureGrade(),
+                request.renderProfile()
         );
     }
 
