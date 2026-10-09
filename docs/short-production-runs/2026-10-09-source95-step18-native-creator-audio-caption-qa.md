@@ -1,0 +1,28 @@
+# Source95 Step18 — measured original dub / Kokoro caption and handoff QA
+
+**Date:** 2026-10-09
+**Branch:** `feature/engagement-bait-cross-episode-render`
+**Source:** JJK Season 3 Episode 9, sourceContentId95 / workflow32
+**Video:** Yuji Was Innocent. He Still Pleaded Guilty.
+**State:** Step18 **IN PROGRESS**. Do not treat a staged diagnostic as a successful render. No Stage19 FinalPlan, full Short, YouTube upload or publication.
+
+## Starting state
+
+Step17E healthy local SHA `10f4a1c36fb9560ba4c943f53c02b9d1e2e7ebef` with 138 focused Spring tests PASS. The Java EXTERNAL GPT final plan carries scene source-absolute GPT-approved shot edits (mixed FIT_BLUR, portrait focusX), explicit G9 `PREMIUM_SDR_MAX_RICH` and `STANDARD_1080` into persisted media requests without cached shot overrides. Original English-dub playback1.0x and authoritative 1,925 indexed two-pass verified WhisperX words +16 prior approved authentic supplementary words remain immutable. Current 15-beat script plans 16 render scenes (beat3 split), but that executable FinalPlan is not submitted.
+
+The worker's `media-worker/app/main.py::render_narration_over_source_scene` uses **actual measured post-TTS Kokoro audio duration as the scene output duration**. Java authoring `durationSeconds=5` merely bounds the selected original footage; source video is displayed until narration audio ends (or freezes last available frame only if the audio runs longer by >50ms). A five-second selected source interval **does not imply five seconds of visible rendered footage**. Java's `AnimeMomentHookPipelineService.MOMENT_HOOK_NARRATION_PLAYBACK_RATE` is **1.0**; Kokoro production narrator accepted voice `am_michael` remains configured as such. Existing original actor `PLAY_SOURCE` separately uses source audio at1.0x and exact verified source-caption clocks. Orange creator narration captions derive from the TTS duration; white original source captions derive from verified native words.
+
+## Bounded Step18 local render requests — not final plan
+
+1. `docs/short-production-runs/2026-10-09-source95-step18-kokoro-sword-five-second-preview.json`: single real original glowing-sword video source **973.0–978.0** (Java integer5s), full-source absolute portrait edits 973–975.4 Yuji focus.72 / 975.4–976.6 sword focus.30 / 976.6–978.0 Higuruma full face/sword focus.52. Narration and caption are locked: `And in this courtroom, a death sentence becomes an actual weapon.` Kokoro1.0, G9, source muted, orange caption. Previous **distinct 4.85s selected-source** v3 worker proof measured final MP4 **4.776s** and showed Higuruma at output4.268s. Independent source t977.935 frame #2736 is safe but may not actually appear if narration ends before it. Request [#2740](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2740) in progress; no second duplicate launch.
+2. `docs/short-production-runs/2026-10-09-source95-step18-native-to-kokoro-bridge-preview.json`: two source95 original English-dub / creator-VO scenes: (a) real Higuruma `1143.49–1150.4` original actor `And so, you're innocent. You've committed no crime.`, original aligned indexes **1690–1697** / genuine source audio uninterrupted1.0x and authorized genuine muted video-only Yuji reaction source1138 under later speech; (b) distinct original muted Yuji-hand-to-chest/Higuruma shots `1158.3–1163.35` and locked Kokoro `That should be his way out of the blame. But listen to Yuji's answer.` at1.0x. Its narrative shape intentionally tees up Yuji's real forthcoming source quote but does not replace or re-time it. Read-only QA needs to inspect original white captions at ~6.0s, orange captions just after original/source scene boundary, sound length, zero AAC packet discontinuities/gaps and final LUFS true peak. Request [#2741](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2741) pending/processing; do not assert pass.
+
+## Stage18 decision gates
+
+- The working native original Higuruma-only control #2672/#2675 is 6.945s MP4, **6.912s decoded AAC**, 331,776 samples @48kHz, zero AAC timing gaps; original white caption `YOU'VE COMMITTED NO CRIME.` shown over source-grounded Yuji reaction #2676. Comparison target for new composite.
+- Accept creator VO only where `voiceoverText == captionText`, Kokoro preset/voice and actual duration are consistent, orange text has no crop/blink, visual source interval does not pass important reveal after the caption ends or leave a major silent hold; author and measure phrases per final rendered media rather than planned integers.
+- Accept original source speech only with approved verifiable word list and native source PTS (no new ASR/CC timing invention), original audio at1.0x, no original/creator dialogue collisions at concat boundary, white captions legible and visible through the late line.
+- Accept final mixed audio only after measured decoded audio duration/gaps, true peak and integrated LUFS (mastering acceptance `review.loudness`); do not infer listening from FFprobe. Read-only sampled video output frames are needed for real visual caption QA.
+- No music/SFX added for this sensitive moral/injustice climax without concrete editorial reason; avoid competing with grief and direct character dialogue. Final release AI QA overall≥8.5, opening/retention pacing≥8 each and zero critical defects.
+
+**Next:** after both bounded renders complete, issue `review.metadata`, `review.frames`, `review.audio-packet-timing`, `review.loudness` for the exact generated artifacts, compare source dialogue/creator-caption boundary and last sword frame; record measurable PASS/FAIL, update this ledger and relevant current state before Stage19.
