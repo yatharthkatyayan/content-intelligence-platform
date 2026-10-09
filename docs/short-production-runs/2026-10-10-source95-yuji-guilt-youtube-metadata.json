@@ -21,7 +21,7 @@
     "JJK season 3"
   ],
   "categoryId": "24",
-  "releaseStatus": "QA_PASS_UNLISTED_REVIEW_DRAFT_NOT_UPLOADED",
+  "releaseStatus": "QA_PASS_UNLISTED_REVIEW_UPLOAD_DEFERRED_REGISTRY_DEPLOYMENT_ERROR",
   "score": {
     "overall": 8.6,
     "hook": 8.7,
@@ -31,5 +31,6 @@
   "youtubeVideoId": null,
   "publicationId": null,
   "privacyStatus": null,
-  "publicationApproval": "NOT_APPROVED_FOR_PUBLIC_OR_SCHEDULED_RELEASE"
+  "publicationApproval": "NOT_APPROVED_FOR_PUBLIC_OR_SCHEDULED_RELEASE",
+  "deploymentBlocker": "2026-10-10 Docker Hub base-image OAuth token HTTP504, then HTTP500. Local updater never verified the source95 job39-only permit; GitHub permit restored to 0. Do not assume review upload occurred."
 }
