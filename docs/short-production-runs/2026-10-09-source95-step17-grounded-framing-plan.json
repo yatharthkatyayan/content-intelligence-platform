@@ -1,0 +1,671 @@
+{
+  "schemaVersion": "source95-step17-grounded-shot-framing-v1",
+  "state": "STEP17_PHASE_A_REAL_SOURCE_VISUAL_AUDIT_DONE_SHOT_SPLITS_PENDING",
+  "isExecutableFinalPlan": false,
+  "sourceContentId": 95,
+  "workflowId": 32,
+  "sourceFingerprint": "32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438",
+  "verifiedTranscriptFingerprint": "71041cc0a73275476e37fdf982bc08b9f7fd6233c9d2994bbccf624697dfba04",
+  "analysisProxyId": "anime-analysis-32a4517f76de5ec4-7c80c32d4d.mp4",
+  "lockedSceneRoutingFile": "docs/short-production-runs/2026-10-09-source95-step16b-selected-scene-routing.json",
+  "lockedScriptFile": "docs/short-production-runs/2026-10-09-source95-step15-locked-script.json",
+  "originalScenesCount": 15,
+  "estimatedOriginalSeconds": 79.515,
+  "pictureGrade": "PREMIUM_SDR_MAX_RICH",
+  "sourceActorPlaybackRate": 1,
+  "renderProfile": "STANDARD_1080",
+  "videoFramingPolicy": "SCENE",
+  "videoShotEditsScope": "CANDIDATE_ONLY_DO_NOT_SEND_UNVALIDATED_AS_FINAL",
+  "rules": [
+    "Every focusX is SOURCE-NORMALIZED and shot edits have absolute episode timestamps.",
+    "Existing media-worker shot edits always override scene visual.framing, including FIT_BLUR: omit edits for intentional wide-safe fallback.",
+    "Shot edit portrait crop uses 3:4 foreground inside 9:16 blurred background, not a full-height 9:16 crop.",
+    "Only use read-only ANALYSIS_PROXY for visual identity; do not invent audio timing or alter source 1.0x.",
+    "Do not convert original SOURCE_AUDIO to creator-VO merely to avoid portrait/reaction defects.",
+    "Do not render current 15-scene plan unmodified: beat3 contains black source frames.",
+    "Finalize all source beat splits only after actual Kokoro phrase duration and original-audio/caption-safety checks."
+  ],
+  "observedCriticalDefects": [
+    {
+      "order": 3,
+      "kind": "BLACK_SOURCE_FOOTAGE",
+      "observedTimes": [
+        900.783,
+        901.645,
+        902.283
+      ],
+      "impact": "Planned 895.930–902.930 narration would show about 2s of hard black; source cut/map identifies 900.566–902.568 transition.",
+      "requiredFix": "Split/replace source-only visual, retaining same original narration story; candidate live footage 895.930–900.500 Yuji and 902.568–905.000 Higuruma corridor, only after phrase-level TTS alignment and semantic fit"
+    },
+    {
+      "order": 14,
+      "kind": "WRONG_SUBJECT_IN_PLANNING_METADATA",
+      "observedTimes": [
+        1163.725,
+        1165.52,
+        1167.832
+      ],
+      "impact": "Routing expects Higuruma reaction but actual source is Yuji sorrow close-up",
+      "requiredFix": "Correct visual description and centered focus to Yuji, source time and narration unchanged"
+    },
+    {
+      "order": 6,
+      "kind": "CROSS_FRAME_ACTION",
+      "observedTimes": [
+        1062.04,
+        1064.233
+      ],
+      "impact": "Two distant fighters and glowing blade cannot both survive an insensitive right portrait crop",
+      "requiredFix": "Shot-aware split at shot boundary1063.271: first 1061.2–1063.271 wide safe, then1063.271–1065.2 Higuruma portrait right; alternatively retain whole-source FIT_BLUR until tested"
+    },
+    {
+      "order": 8,
+      "kind": "MIXED_ACTION_COMPOSITIONS",
+      "observedTimes": [
+        1076.43,
+        1077.431,
+        1078.946,
+        1079.533,
+        1081.435
+      ],
+      "impact": "One 3:4 crop across seven cuts may lose airborne figure or full arena context",
+      "requiredFix": "At natural boundaries 1077.118,1078.578,1080.83, split portrait detail and context-wide action while measuring TTS; never apply stale face detector shot map blindly"
+    }
+  ],
+  "intentionalWideSourceSafety": [
+    {
+      "order": 11,
+      "from": 1146.228,
+      "to": 1150.4,
+      "reason": "Overhead courtroom wide after Higuruma close-up; preserve atmosphere and authentic source dialogue; no sudden audio chops",
+      "fallback": "FIT_BLUR ENTIRE SCENE UNTIL NATIVE_AUDIO_SAFE_SUBSCENE_SPLIT"
+    },
+    {
+      "order": 7,
+      "from": 1072.7,
+      "to": 1075.25,
+      "reason": "True source Higuruma dialog plays across footwear shot, so absence of speaker face is editorial suspense not a mistake",
+      "fallback": "PORTRAIT_CENTER keep footwear/caption"
+    },
+    {
+      "order": 9,
+      "from": 1087.75,
+      "to": 1088.337,
+      "reason": "Bright sky is a deliberate in-episode transition to Higuruma reveal; preserve visual and native audio",
+      "fallback": "PORTRAIT_CENTER"
+    }
+  ],
+  "proposedEditorialSplitCandidates": [
+    {
+      "beatOrder": 3,
+      "priority": "BLOCKING",
+      "sourceSegments": [
+        {
+          "start": 895.93,
+          "end": 900.5,
+          "visual": "Yuji courtroom reaction, muted"
+        },
+        {
+          "start": 902.568,
+          "end": 905,
+          "visual": "Higuruma bright hallway, muted"
+        }
+      ],
+      "voiceoverRule": "Split existing approved commentary only at natural semantic punctuation; measure actual local Kokoro TTS before materializing two NARRATION_OVER_SOURCE subscenes; no blank visuals"
+    },
+    {
+      "beatOrder": 6,
+      "priority": "HIGH",
+      "sourceSegments": [
+        {
+          "start": 1061.2,
+          "end": 1063.271,
+          "visual": "two-person fight wide safe"
+        },
+        {
+          "start": 1063.271,
+          "end": 1065.2,
+          "visual": "Higuruma right closeup portrait"
+        }
+      ],
+      "voiceoverRule": "Use measured phrases of existing sentence without adding/removing words"
+    },
+    {
+      "beatOrder": 8,
+      "priority": "HIGH",
+      "suggestedBoundaries": [
+        1075.3,
+        1077.118,
+        1078.578,
+        1080.83,
+        1081.3
+      ],
+      "voiceoverRule": "Use exact original 6s montage chronological source, split by original natural shots for wide/portrait mix only if TTS semantic beats remain synchronized"
+    }
+  ],
+  "scenes": [
+    {
+      "order": 0,
+      "scriptBeatKey": "hook-confession",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "originalSourceStartTimeSeconds": 863,
+      "originalSourceEndTimeSeconds": 867,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.43,
+      "frameGroundedReason": "Yuji side profile and hand on court railing; preserve both head and hands; explicit source frame at 864.258",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 0,
+          "startTimeSeconds": 863,
+          "endTimeSeconds": 867,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.43
+        }
+      ]
+    },
+    {
+      "order": 1,
+      "scriptBeatKey": "yuji-confession",
+      "sceneType": "SOURCE_AUDIO",
+      "originalSourceStartTimeSeconds": 881.75,
+      "originalSourceEndTimeSeconds": 885.93,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.4984,
+      "frameGroundedReason": "Authentic centered Yuji confession in one shot; do not break native original audio",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 1,
+          "startTimeSeconds": 881.75,
+          "endTimeSeconds": 885.93,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.4984
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "scriptBeatKey": "judgeman-death-penalty",
+      "sceneType": "SOURCE_AUDIO",
+      "originalSourceStartTimeSeconds": 888.805,
+      "originalSourceEndTimeSeconds": 895.93,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "frameGroundedReason": "Original centered Judgeman masks four natural cuts and Yuji shock response at 894.310",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 2,
+          "startTimeSeconds": 888.805,
+          "endTimeSeconds": 890.807,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 2,
+          "startTimeSeconds": 890.807,
+          "endTimeSeconds": 891.808,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 2,
+          "startTimeSeconds": 891.808,
+          "endTimeSeconds": 892.809,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 2,
+          "startTimeSeconds": 892.809,
+          "endTimeSeconds": 894.31,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 2,
+          "startTimeSeconds": 894.31,
+          "endTimeSeconds": 895.93,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "scriptBeatKey": "dry-verdict-reaction",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "originalSourceStartTimeSeconds": 895.93,
+      "originalSourceEndTimeSeconds": 902.93,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "proposedFraming": "BLOCKED_NEEDS_SPLIT",
+      "focusX": 0.5,
+      "frameGroundedReason": "Current seven-second range includes black footage 900.566–902.568; two separated moving visual beats needed",
+      "geometryStatus": "REQUIRES_EDITORIAL_SPLIT_OR_BOUNDARY_REPAIR",
+      "shotEdits": []
+    },
+    {
+      "order": 4,
+      "scriptBeatKey": "retrial-context",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "originalSourceStartTimeSeconds": 841.1,
+      "originalSourceEndTimeSeconds": 848.1,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "frameGroundedReason": "At 842 both Higuruma and Yuji fit in central 3:4; at 845 and 846.8 ominous Judgeman beam and eyes centered",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 4,
+          "startTimeSeconds": 841.1,
+          "endTimeSeconds": 848.1,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "scriptBeatKey": "sword-stakes",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "originalSourceStartTimeSeconds": 979,
+      "originalSourceEndTimeSeconds": 984,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.5195,
+      "frameGroundedReason": "Glowing sword and Higuruma around 982.230, preserve blade and arm rather than face-only crop",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 5,
+          "startTimeSeconds": 979,
+          "endTimeSeconds": 984,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5195
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "scriptBeatKey": "question-setup",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "originalSourceStartTimeSeconds": 1061.2,
+      "originalSourceEndTimeSeconds": 1065.2,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "proposedFraming": "SPLIT_OR_FIT_BLUR",
+      "focusX": 0.6155,
+      "frameGroundedReason": "1062.040 wide flying fight has Yuji and Higuruma at opposing sides; 1064.233 closeup supports right portrait",
+      "geometryStatus": "REQUIRES_EDITORIAL_SPLIT_OR_BOUNDARY_REPAIR",
+      "shotEdits": []
+    },
+    {
+      "order": 7,
+      "scriptBeatKey": "higuruma-why-confess",
+      "sceneType": "SOURCE_AUDIO",
+      "originalSourceStartTimeSeconds": 1072.7,
+      "originalSourceEndTimeSeconds": 1075.25,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "frameGroundedReason": "Question source audio occurs over authentic centered footwear shot; do NOT replace with fake Higuruma talking head",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 7,
+          "startTimeSeconds": 1072.7,
+          "endTimeSeconds": 1075.25,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "scriptBeatKey": "higuruma-evidence-setup",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "originalSourceStartTimeSeconds": 1075.3,
+      "originalSourceEndTimeSeconds": 1081.3,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "proposedFraming": "SHOT_SPLIT_REQUIRED",
+      "focusX": 0.5,
+      "frameGroundedReason": "Fast source fights 1076.430, Higuruma close 1077.431, blue-room wide action1078.946–1079.533, side-profile1081.435; one static crop cannot optimize all",
+      "geometryStatus": "REQUIRES_EDITORIAL_SPLIT_OR_BOUNDARY_REPAIR",
+      "shotEdits": []
+    },
+    {
+      "order": 9,
+      "scriptBeatKey": "higuruma-sukuna-reveal",
+      "sceneType": "SOURCE_AUDIO",
+      "originalSourceStartTimeSeconds": 1087.75,
+      "originalSourceEndTimeSeconds": 1090.6,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.4337,
+      "frameGroundedReason": "Original sky at1087.940 is transitional; at1089.630 Higuruma face is on left; preserve native Sukuna line",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 9,
+          "startTimeSeconds": 1087.75,
+          "endTimeSeconds": 1088.337,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 9,
+          "startTimeSeconds": 1088.337,
+          "endTimeSeconds": 1090.6,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.4337
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "scriptBeatKey": "article39-explanation",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "originalSourceStartTimeSeconds": 1127.3,
+      "originalSourceEndTimeSeconds": 1135.3,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.52,
+      "frameGroundedReason": "Higuruma sprawled against scattered chairs at1130.525 then Yuji chest reaction from1133.591",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 10,
+          "startTimeSeconds": 1127.3,
+          "endTimeSeconds": 1133.591,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 10,
+          "startTimeSeconds": 1133.591,
+          "endTimeSeconds": 1135.3,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.52
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "scriptBeatKey": "higuruma-innocent",
+      "sceneType": "SOURCE_AUDIO",
+      "originalSourceStartTimeSeconds": 1143.49,
+      "originalSourceEndTimeSeconds": 1150.4,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "proposedFraming": "FIT_BLUR",
+      "frameGroundedReason": "Actual closeups until1146.228 and very distant overhead/courtroom through1150.4; whole-source priority until audio-safe shot split can be validated",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": []
+    },
+    {
+      "order": 12,
+      "scriptBeatKey": "yuji-remorse-lead",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "originalSourceStartTimeSeconds": 1137.8,
+      "originalSourceEndTimeSeconds": 1141.8,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.521,
+      "frameGroundedReason": "Yuji central reaction and torso at1137.8–1141.8, independent original evidence",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 12,
+          "startTimeSeconds": 1137.8,
+          "endTimeSeconds": 1141.8,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.521
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "scriptBeatKey": "yuji-still-my-fault",
+      "sceneType": "SOURCE_AUDIO",
+      "originalSourceStartTimeSeconds": 1152.25,
+      "originalSourceEndTimeSeconds": 1158.15,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.5087,
+      "frameGroundedReason": "Yuji bare-chested remorse t1154.633; preserve face and hand over sternum, 1.0x original performance",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 13,
+          "startTimeSeconds": 1152.25,
+          "endTimeSeconds": 1158.15,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.5087
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "scriptBeatKey": "final-guilt-paradox",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "originalSourceStartTimeSeconds": 1163.5,
+      "originalSourceEndTimeSeconds": 1168.5,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "proposedFraming": "PORTRAIT_CENTER",
+      "focusX": 0.52,
+      "frameGroundedReason": "Corrected identity: actual t1163.725,1165.520,1167.832 show centered Yuji, NOT Higuruma; close on his self-blame",
+      "geometryStatus": "VISUAL_REVIEW_PASS_FOR_CANDIDATE",
+      "shotEdits": [
+        {
+          "sceneOrder": 14,
+          "startTimeSeconds": 1163.5,
+          "endTimeSeconds": 1168.5,
+          "framing": "PORTRAIT_CENTER",
+          "motion": "STATIC",
+          "focusX": 0.52
+        }
+      ],
+      "correctedVisualSubject": "Yuji",
+      "supersedesSourceRoutingIntent": "Higuruma reflective reaction; source shot actually Yuji close-up"
+    }
+  ],
+  "videoShotEditsCandidate": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 863,
+      "endTimeSeconds": 867,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.43
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 881.75,
+      "endTimeSeconds": 885.93,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.4984
+    },
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 888.805,
+      "endTimeSeconds": 890.807,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 890.807,
+      "endTimeSeconds": 891.808,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 891.808,
+      "endTimeSeconds": 892.809,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 892.809,
+      "endTimeSeconds": 894.31,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 894.31,
+      "endTimeSeconds": 895.93,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 4,
+      "startTimeSeconds": 841.1,
+      "endTimeSeconds": 848.1,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 5,
+      "startTimeSeconds": 979,
+      "endTimeSeconds": 984,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5195
+    },
+    {
+      "sceneOrder": 7,
+      "startTimeSeconds": 1072.7,
+      "endTimeSeconds": 1075.25,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1087.75,
+      "endTimeSeconds": 1088.337,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 9,
+      "startTimeSeconds": 1088.337,
+      "endTimeSeconds": 1090.6,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.4337
+    },
+    {
+      "sceneOrder": 10,
+      "startTimeSeconds": 1127.3,
+      "endTimeSeconds": 1133.591,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 10,
+      "startTimeSeconds": 1133.591,
+      "endTimeSeconds": 1135.3,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.52
+    },
+    {
+      "sceneOrder": 12,
+      "startTimeSeconds": 1137.8,
+      "endTimeSeconds": 1141.8,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.521
+    },
+    {
+      "sceneOrder": 13,
+      "startTimeSeconds": 1152.25,
+      "endTimeSeconds": 1158.15,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.5087
+    },
+    {
+      "sceneOrder": 14,
+      "startTimeSeconds": 1163.5,
+      "endTimeSeconds": 1168.5,
+      "framing": "PORTRAIT_CENTER",
+      "motion": "STATIC",
+      "focusX": 0.52
+    }
+  ],
+  "reviewFrameIssues": [
+    2580,
+    2581,
+    2582,
+    2583,
+    2584,
+    2585,
+    2586,
+    2587,
+    2588,
+    2589,
+    2590,
+    2591,
+    2592,
+    2593,
+    2594,
+    2595,
+    2597,
+    2598,
+    2599,
+    2600,
+    2601,
+    2602,
+    2603,
+    2604,
+    2605,
+    2606,
+    2607,
+    2608,
+    2609,
+    2610,
+    2611,
+    2612,
+    2613,
+    2614,
+    2615
+  ],
+  "shotMapControlIssues": [
+    2301,
+    2309
+  ],
+  "nextGate": "STEP17B: source-safe portrait vs wide shot-split preview under existing local worker; verify black-gap removal and authentic source captions; then materialize 15-beat plan with measured narration and source A/V checks. No full Short or publication yet."
+}
