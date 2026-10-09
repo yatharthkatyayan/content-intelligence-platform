@@ -13,3 +13,11 @@ Step19B is **WAITING_FOR_CURRENT_EDITORIAL_PACKAGE**. Do not invent candidateKey
 Known validated scene edits and rules remain in `2026-10-09-source95-step19a-finalplan-preflight.md`, the canonical long run ledger, and Step17D/E/18 documents. Preserve actor1.0x, G9, six native original-dialogue moments, genuine source-word captions, 15-beat/16-scene ordering, no repeated footage, and future final quality overall>=8.5/hook+pacing>=8/zero critical defects.
 
 This is an execution checkpoint, **not Step19B completed**.
+
+## Terminal readback — blocker confirmed
+
+Subsequent same-issue readback of [#2765](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2765) returned **CONTENT CONTROL FAILED**, `RuntimeError`, with production endpoint `GET /api/v1/anime-source-content/95/moment-hook-candidates` returning **HTTP404** and exact message **`No current Moment Hook editorial package exists for sourceContentId=95`** on 2026-10-09T18:14:32.898352362Z. Earlier zero comments represented request-in-flight, **not** a successful package. This overrides the prior provisional WAITING status.
+
+**Current blocker:** `MISSING_PERSISTED_EDITORIAL_PACKAGE`. Do not request a script with an imagined candidateKey or submit the 16-scene FinalPlan to bypass source/candidate/script checks. Next investigate whether source95's current episode intelligence/editorial context was already exported elsewhere, use `moment.materialized-candidates`/candidate state read-only if appropriate, and reconstruct/submit a validated external GPT editorial **candidate package first** with source fingerprint and story receipts. Then submit/get script, assemble/preview validated FinalPlan, render locally once. Earlier caption and visual/audio proofs remain reusable, not invalidated. No new full video, external compute, publication or approval.
+
+This 404 is a persisted-state dependency, not evidence that the completed source95 narration/story visual research is invalid.
