@@ -207,6 +207,84 @@ class ReviewArtifactTests(unittest.TestCase):
         self.assertAlmostEqual(0.441, result.audioStreamStartSeconds)
         self.assertAlmostEqual(4.180, result.audioStreamDurationSeconds)
 
+    def test_audio_packet_timing_reports_decoded_samples_without_modifying_media(self):
+        metadata = review_artifacts.ReviewArtifactMetadata(
+            artifactType="GENERATED_VIDEO",
+            artifactId="scene.mp4",
+            artifactFingerprint="sha-proof",
+            sizeBytes=100,
+            durationSeconds=4.234,
+            width=1080,
+            height=1920,
+            frameRate="24000/1001",
+            audioPresent=True,
+        )
+        packets = {
+            "streams": [{"codec_name": "aac", "sample_rate": "48000"}],
+            "packets": [
+                {"pts_time": "-0.021333", "duration_time": "0.021333",
+                 "side_data_list": [{"side_data_type": "Skip Samples",
+                                     "skip_samples": 1024, "discard_padding": 0}]},
+                {"pts_time": "4.224", "duration_time": "0.021333",
+                 "side_data_list": [{"side_data_type": "Skip Samples",
+                                     "skip_samples": 0, "discard_padding": 512}]},
+            ],
+        }
+        frames = {"frames": [
+            {"best_effort_timestamp_time": "0.0", "nb_samples": 1024},
+            {"best_effort_timestamp_time": "0.021333", "nb_samples": 480},
+        ]}
+        with (
+            patch.object(review_artifacts, "resolve_review_artifact",
+                         return_value=Path("/approved/scene.mp4")),
+            patch.object(review_artifacts, "_metadata_for", return_value=metadata),
+            patch.object(review_artifacts, "run_command",
+                         side_effect=[
+                             SimpleNamespace(stdout=__import__("json").dumps(packets)),
+                             SimpleNamespace(stdout=__import__("json").dumps(frames)),
+                         ]) as runner,
+        ):
+            result = review_artifacts.review_audio_packet_timing(
+                review_artifacts.ReviewArtifactRef(
+                    artifactType="GENERATED_VIDEO", artifactId="scene.mp4",
+                )
+            )
+        self.assertEqual(2, runner.call_count)
+        self.assertEqual("aac", result.codecName)
+        self.assertEqual(48000, result.sampleRate)
+        self.assertEqual(1024, result.encoderSkipSamples)
+        self.assertEqual(512, result.encoderDiscardPaddingSamples)
+        self.assertEqual(1504, result.decodedSampleCount)
+        self.assertAlmostEqual(1504 / 48000, result.decodedSampleDurationSeconds)
+        self.assertAlmostEqual(4.245333, result.lastPacketEndSeconds, places=5)
+
+    def test_audio_packet_timing_rejects_unapproved_and_long_artifacts(self):
+        with self.assertRaises(HTTPException):
+            review_artifacts.review_audio_packet_timing(
+                review_artifacts.ReviewArtifactRef(
+                    artifactType="ANALYSIS_PROXY", artifactId="anime-analysis-test.mp4"
+                )
+            )
+        metadata = review_artifacts.ReviewArtifactMetadata(
+            artifactType="GENERATED_VIDEO", artifactId="long.mp4",
+            artifactFingerprint="fp", sizeBytes=100, durationSeconds=90.0,
+            width=1080, height=1920, frameRate="24000/1001",
+            audioPresent=True,
+        )
+        with (
+            patch.object(review_artifacts, "resolve_review_artifact",
+                         return_value=Path("/approved/long.mp4")),
+            patch.object(review_artifacts, "_metadata_for", return_value=metadata),
+            patch.object(review_artifacts, "run_command") as runner,
+        ):
+            with self.assertRaises(HTTPException):
+                review_artifacts.review_audio_packet_timing(
+                    review_artifacts.ReviewArtifactRef(
+                        artifactType="GENERATED_VIDEO", artifactId="long.mp4",
+                    )
+                )
+            runner.assert_not_called()
+
     def test_review_loudness_returns_ffmpeg_input_metrics(self):
         metadata = review_artifacts.ReviewArtifactMetadata(
             artifactType="GENERATED_VIDEO",
