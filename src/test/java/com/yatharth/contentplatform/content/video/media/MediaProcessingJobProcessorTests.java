@@ -80,6 +80,51 @@ class MediaProcessingJobProcessorTests {
         verifyNoInteractions(assemblyDataService, assemblyEngine);
     }
 
+    @Test
+    void retriedRevisionBoundCreativeJobReusesValidatedMP4WithoutRerender() {
+        MediaProcessingJobService jobService = mock(MediaProcessingJobService.class);
+        MediaWorkerClient worker = mock(MediaWorkerClient.class);
+        MediaProcessingJob job = new MediaProcessingJob();
+        job.setId(537L);
+        job.setJobType(MediaProcessingJobType.CREATIVE_RENDER);
+        job.setSourceContentId(95L);
+        job.setCandidateKey("source95-yuji-guilt-paradox");
+        job.setRetryCount(2);
+        job.setRenderRevision("b545c4f8" + "0".repeat(56));
+
+        CreativeRenderRequest original = request();
+        CreativeRenderRequest request = new CreativeRenderRequest(
+                original.sourceUrl(), original.scenes(),
+                "content-95-moment-hook-candidate-0-source95-rb545c4f8.mp4",
+                original.imageFramingPolicy(), original.videoFramingPolicy(),
+                original.outputFrameRate(), original.narrationPlaybackRate()
+        );
+        when(jobService.claimNext("media-worker-1")).thenReturn(job);
+        when(jobService.deserializeCreativeRenderRequest(job)).thenReturn(request);
+        when(worker.inspectExistingCreativeRender(request))
+                .thenReturn(new MediaWorkerResponse(
+                        "generated/videos/content-95-moment-hook-candidate-0-source95-rb545c4f8.mp4",
+                        92
+                ));
+
+        MediaProcessingJobProcessor processor = new MediaProcessingJobProcessor(
+                jobService, mock(MediaAssemblyDataService.class),
+                mock(FfmpegVideoAssemblyEngine.class), worker,
+                mock(VideoService.class), mock(VideoQualityService.class),
+                mock(PublicationService.class), mock(ProductionJobTrackingService.class),
+                mock(ProductionJobLogService.class), new MediaRetryProperties(3, 10)
+        );
+        processor.processNext();
+
+        verify(worker).inspectExistingCreativeRender(request);
+        verify(worker, never()).renderCreative(any());
+        verify(jobService).complete(
+                537L,
+                "generated/videos/content-95-moment-hook-candidate-0-source95-rb545c4f8.mp4",
+                92
+        );
+    }
+
     private CreativeRenderRequest request() {
         CreativeScene scene = new CreativeScene(
                 0,
