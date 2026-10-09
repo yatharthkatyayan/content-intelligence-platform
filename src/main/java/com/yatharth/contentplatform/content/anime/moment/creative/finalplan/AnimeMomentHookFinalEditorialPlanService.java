@@ -381,6 +381,7 @@ public class AnimeMomentHookFinalEditorialPlanService {
         Set<Integer> orders = new HashSet<>();
         boolean hasSourceAudio = false;
         boolean hasNarration = false;
+        int sourceReactionInsertCount = 0;
         double plannedDurationSeconds = 0.0;
 
         for (int expectedOrder = 0; expectedOrder < scenes.size(); expectedOrder++) {
@@ -439,11 +440,29 @@ public class AnimeMomentHookFinalEditorialPlanService {
                         scene,
                         context
                 );
+                if (scene.videoReactionInsert() != null) {
+                    sourceReactionInsertCount++;
+                    if (sourceReactionInsertCount > 1) {
+                        throw new IllegalArgumentException(
+                                "Final plan supports at most one source visual reaction insert"
+                        );
+                    }
+                    validateSourceReactionInsert(
+                            scene.videoReactionInsert(), start, end,
+                            storyStart, storyEnd, scene.order()
+                    );
+                }
                 plannedDurationSeconds += end - start;
                 continue;
             }
 
             hasNarration = true;
+            if (scene.videoReactionInsert() != null) {
+                throw new IllegalArgumentException(
+                        "Source visual reaction insert requires SOURCE_AUDIO. order="
+                                + scene.order()
+                );
+            }
             if (scene.sourceDialogueWords() != null && !scene.sourceDialogueWords().isEmpty()) {
                 throw new IllegalArgumentException(
                         "Narration scene cannot contain sourceDialogueWords. order="
@@ -536,6 +555,43 @@ public class AnimeMomentHookFinalEditorialPlanService {
                             + format(plannedDurationSeconds)
                             + ", target="
                             + targetShortSeconds
+            );
+        }
+    }
+
+    private void validateSourceReactionInsert(
+            AnimeMomentHookFinalEditorialPlanSubmission.SourceReactionInsert insert,
+            double sourceStart, double sourceEnd,
+            double storyStart, double storyEnd, int sceneOrder
+    ) {
+        double destinationStart = requireFiniteNonNegative(
+                insert.destinationStartTimeSeconds(), "reaction.destinationStartTimeSeconds"
+        );
+        double destinationEnd = requireFinitePositive(
+                insert.destinationEndTimeSeconds(), "reaction.destinationEndTimeSeconds"
+        );
+        double visualStart = requireFiniteNonNegative(
+                insert.visualSourceStartTimeSeconds(), "reaction.visualSourceStartTimeSeconds"
+        );
+        double duration = destinationEnd - destinationStart;
+        if (duration < 0.2 || duration > 6.0
+                || destinationStart < sourceStart
+                || destinationEnd > sourceEnd + 1e-6) {
+            throw new IllegalArgumentException(
+                    "SOURCE_AUDIO reaction insert must be 0.2–6s inside its exact source clip. order="
+                            + sceneOrder
+            );
+        }
+        if (visualStart < storyStart || visualStart + duration > storyEnd + 1e-6) {
+            throw new IllegalArgumentException(
+                    "SOURCE_AUDIO reaction visual must remain inside the validated original story. order="
+                            + sceneOrder
+            );
+        }
+        if (!"PORTRAIT_CENTER".equals(insert.framing())
+                && !"FIT_BLUR".equals(insert.framing())) {
+            throw new IllegalArgumentException(
+                    "SOURCE_AUDIO reaction framing must be PORTRAIT_CENTER or FIT_BLUR"
             );
         }
     }
