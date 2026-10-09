@@ -550,6 +550,8 @@ and never use crop to rescue semantically wrong footage.
 
 Exit condition: important faces/actions/reactions will remain visible.
 
+**Step17E production-quality checkpoint (2026-10-09):** EXTERNAL FinalPlan manual per-scene `videoShotEdits` specify full source-absolute interval coverage, portrait `focusX` and FIT_BLUR explicitly; Java respects these editorial settings over cached automatic shot analysis. The Java DB queue sends `pictureGrade=PREMIUM_SDR_MAX_RICH` and `renderProfile=STANDARD_1080` for local anime, retaining actor audio1.0x and immutable source-caption word clocks. Local updater [#2732](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2732) passed 138 focused Spring tests, deployed SHA `10f4a1c36fb9` healthy [#2735](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2735). The actual source95 frame t977.935 [#2736](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2736) validates a five-second 973–978 Higuruma sword source window; before full render compare Kokoro measured voiceover length (~4.776s in prior preview) with Java's integer duration. Shot-preset JSON is NOT an executable or approved full FinalPlan. See `docs/short-production-runs/2026-10-09-source95-step17e-production-parity.md`.
+
 ### Step 18 — Engineer captions, narration and audio intent
 
 Captions:
