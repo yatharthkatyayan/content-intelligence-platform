@@ -178,6 +178,12 @@ Content Platform. It is allowlisted and is not an arbitrary shell.
   - list approved review artifacts such as analysis proxies and generated
     videos.
 - `review.metadata`
+- `review.audio-packet-timing`
+  - read-only AAC/decoded-frame timing diagnostics on **only approved flat-name GENERATED_VIDEO clips <=30 seconds**, no raw file paths, commands or URLs;
+  - `control-agent/app.py` allowlists action `review.audio-packet-timing` to worker `POST /api/v1/media/review/audio-packet-timing`;
+  - `media-worker/app/review_artifacts.py` uses bounded FFprobe audio packets and decoded frames to return sample rate, codec, packet count, packet start/end timestamps, FFmpeg Skip Samples/discard-padding metadata, decoded frame count, valid sample sum/derived duration and first/last decoded PTS;
+  - does **not** change source bytes, run transcription, encode or prove words were heard; container duration must never be equated to decoded sound duration without measurements;
+  - created for source95 Step16D native-dub audio-tail diagnosis. **Code is a candidate until local updater tests/deployment and real packet results PASS**. Tests in `control-agent/test_app.py` and `media-worker/app/test_review_artifacts.py`.
 - `review.loudness`
   - performs read-only FFmpeg loudnorm analysis on an approved local review
     artifact and reports measured input integrated LUFS, loudness range,
