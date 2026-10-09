@@ -1321,12 +1321,14 @@ class CreativeRendererTest(unittest.TestCase):
             filter_graph.index("ass=filename="),
         )
         self.assertEqual(
-            "atrim=start=3.000000:duration=7.000000,asetpts=PTS-STARTPTS",
+            "atrim=start=3.000000:duration=7.000000,asetpts=N/SR/TB",
             command[command.index("-af") + 1],
         )
         # Native source actor audio must remain at its real speed.
         self.assertNotIn("-shortest", command)
         self.assertNotIn("atempo", " ".join(command))
+        self.assertNotIn("aresample", " ".join(command))
+        # Sample-clock PTS rebasing must not change source actor playback speed.
 
 
     def test_narration_over_source_is_one_pass_video_encode(self):
