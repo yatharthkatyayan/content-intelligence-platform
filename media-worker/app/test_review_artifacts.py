@@ -171,6 +171,42 @@ class ReviewArtifactTests(unittest.TestCase):
         self.assertTrue(artifact.audioPresent)
         self.assertTrue(artifact.artifactFingerprint)
 
+    def test_metadata_exposes_nonzero_video_and_audio_pts_offsets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            video = root / "isolated.mp4"
+            video.write_bytes(b"not-a-real-file")
+            probe = {
+                "format": {"duration": "4.621"},
+                "streams": [
+                    {
+                        "codec_type": "video",
+                        "width": 1080,
+                        "height": 1920,
+                        "r_frame_rate": "24000/1001",
+                        "start_time": "0.441",
+                        "duration": "4.180",
+                    },
+                    {
+                        "codec_type": "audio",
+                        "start_time": "0.441",
+                        "duration": "4.180",
+                    },
+                ],
+            }
+            with (
+                patch.object(review_artifacts, "GENERATED_VIDEO_ROOT", root),
+                patch.object(review_artifacts, "probe_local_episode", return_value=probe),
+            ):
+                result = review_artifacts._metadata_for(
+                    "GENERATED_VIDEO", video.name
+                )
+        self.assertEqual(4.621, result.durationSeconds)
+        self.assertAlmostEqual(0.441, result.videoStreamStartSeconds)
+        self.assertAlmostEqual(4.180, result.videoStreamDurationSeconds)
+        self.assertAlmostEqual(0.441, result.audioStreamStartSeconds)
+        self.assertAlmostEqual(4.180, result.audioStreamDurationSeconds)
+
     def test_review_loudness_returns_ffmpeg_input_metrics(self):
         metadata = review_artifacts.ReviewArtifactMetadata(
             artifactType="GENERATED_VIDEO",
