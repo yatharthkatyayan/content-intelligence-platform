@@ -25,6 +25,7 @@ from app.main import (  # noqa: E402
     CreativeVisual,
     NarrationBeat,
     VideoShotEdit,
+    SourceVideoReactionInsert,
     VisualFinishBenchmarkRequest,
     VisualFinishBenchmarkRange,
     VISUAL_FINISH_BENCHMARK_FILTERS,
@@ -642,6 +643,111 @@ class CreativeRendererTest(unittest.TestCase):
         command = run_mock.call_args.args[0]
         filter_graph = command[command.index("-filter_complex") + 1]
         self.assertIn("iw*0.810000", filter_graph)
+
+    def test_original_dub_reaction_insert_keeps_native_audio_and_caption_clock(self):
+        scene = CreativeScene(
+            order=0,
+            type="PLAY_SOURCE",
+            sourceStartTimeSeconds=1143.49,
+            sourceEndTimeSeconds=1150.40,
+            visual=CreativeVisual(type="VIDEO", framing="FIT_BLUR"),
+        )
+        insert = SourceVideoReactionInsert(
+            sceneOrder=0,
+            destinationStartTimeSeconds=1146.23,
+            destinationEndTimeSeconds=1150.40,
+            visualSourceStartTimeSeconds=1138.0,
+            framing="PORTRAIT_CENTER",
+        )
+        word = SourceDialogueWord(
+            wordIndex=1690,
+            text="And",
+            startTimeSeconds=1143.79,
+            endTimeSeconds=1143.89,
+            confidence=0.867,
+            verified=True,
+        )
+        with tempfile.TemporaryDirectory() as temp_dir:
+            work_dir = Path(temp_dir)
+            with (
+                patch.object(main, "run_command") as run_mock,
+                patch.object(
+                    main, "write_source_dialogue_ass", return_value=[word],
+                ),
+            ):
+                main.render_play_source_scene(
+                    Path("episode.mkv"),
+                    scene,
+                    work_dir / "scene.mp4",
+                    work_dir,
+                    video_framing_policy="SCENE",
+                    aligned_source_dialogue_words=[word],
+                    video_reaction_inserts=[insert],
+                    picture_grade="PREMIUM_SDR_MAX_RICH",
+                )
+        command = run_mock.call_args.args[0]
+        filter_graph = command[command.index("-filter_complex") + 1]
+        self.assertEqual(2, command.count("-i"))
+        self.assertEqual("0:a:0?", command[command.index("-af") - 1])
+        self.assertIn("atrim=start=3.000000:duration=6.910000", command[command.index("-af") + 1])
+        self.assertIn("setpts=PTS-STARTPTS[original-video-clock]", filter_graph)
+        self.assertIn("[1:v]", filter_graph)
+        self.assertIn("[reaction-composite]", filter_graph)
+        self.assertIn("between(t,2.740000,6.910000)", filter_graph)
+        self.assertIn("PTS-STARTPTS+(2.740000)/TB", filter_graph)
+        self.assertLess(
+            filter_graph.index("[reaction-composite]"),
+            filter_graph.index("ass=filename="),
+        )
+
+    def test_original_dub_reaction_insert_rejects_unsafe_windows(self):
+        scene = CreativeScene(
+            order=0,
+            type="PLAY_SOURCE",
+            sourceStartTimeSeconds=1143.49,
+            sourceEndTimeSeconds=1150.4,
+        )
+        for start, end, framing in [
+            (1146.2, 1151.0, "PORTRAIT_CENTER"),
+            (1143.0, 1145.0, "PORTRAIT_CENTER"),
+            (1146.2, 1146.25, "PORTRAIT_CENTER"),
+            (1146.2, 1149.0, "COVER_CROP"),
+        ]:
+            with self.subTest(start=start, end=end, framing=framing):
+                insert = SourceVideoReactionInsert(
+                    sceneOrder=0,
+                    destinationStartTimeSeconds=start,
+                    destinationEndTimeSeconds=end,
+                    visualSourceStartTimeSeconds=1138.0,
+                    framing=framing,
+                )
+                with self.assertRaises(HTTPException):
+                    main._validate_original_audio_reaction_insert(
+                        scene, insert,
+                    )
+
+    def test_original_dub_reaction_insert_does_not_change_other_scenes(self):
+        request = CreativeRenderRequest(
+            sourceUrl="local-media:///episode.mkv",
+            outputName="scene.mp4",
+            scenes=[
+                CreativeScene(
+                    order=0, type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=1143.49,
+                    sourceEndTimeSeconds=1150.4,
+                ),
+            ],
+            videoReactionInserts=[
+                SourceVideoReactionInsert(
+                    sceneOrder=0,
+                    destinationStartTimeSeconds=1146.23,
+                    destinationEndTimeSeconds=1150.4,
+                    visualSourceStartTimeSeconds=1138.0,
+                ),
+            ],
+        )
+        self.assertEqual(1, len(request.videoReactionInserts))
+        self.assertEqual("PORTRAIT_CENTER", request.videoReactionInserts[0].framing)
 
     def test_creative_video_encoder_defaults_to_libx264_contract(self):
         with patch.object(main, "CREATIVE_VIDEO_ENCODER", "libx264"):
