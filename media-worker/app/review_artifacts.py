@@ -770,7 +770,8 @@ def review_audio_packet_timing(request: ReviewArtifactRef):
             "ffprobe", "-v", "error", "-select_streams", "a:0",
             "-show_packets", "-show_streams",
             "-show_entries",
-            "stream=codec_name,sample_rate:packet=pts_time,duration_time,side_data_list",
+            "stream=codec_name,sample_rate:packet=pts_time,duration_time:"
+            "packet_side_data=side_data_type,skip_samples,discard_padding",
             "-of", "json", str(path),
         ],
         "READ BOUNDED SOURCE AUDIO PACKET TIMING",
