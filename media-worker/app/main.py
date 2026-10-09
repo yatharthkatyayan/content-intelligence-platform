@@ -4737,6 +4737,99 @@ def generate_scene_voiceover(
     )
 
 
+def _validate_original_audio_reaction_insert(
+    scene: CreativeScene,
+    insert: SourceVideoReactionInsert,
+) -> float:
+    if scene.type != "PLAY_SOURCE":
+        raise HTTPException(
+            status_code=400,
+            detail="videoReactionInserts are only supported on PLAY_SOURCE",
+        )
+    if (
+        scene.sourceStartTimeSeconds is None
+        or scene.sourceEndTimeSeconds is None
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Reaction insert requires a bounded source scene",
+        )
+    if insert.framing not in {"FIT_BLUR", "PORTRAIT_CENTER"}:
+        raise HTTPException(
+            status_code=400,
+            detail="Reaction insert only supports FIT_BLUR or PORTRAIT_CENTER",
+        )
+    clip_start = scene.sourceStartTimeSeconds
+    clip_end = scene.sourceEndTimeSeconds
+    start = insert.destinationStartTimeSeconds
+    end = insert.destinationEndTimeSeconds
+    duration = end - start
+    if (
+        duration < 0.2 or duration > 6.0
+        or start < clip_start
+        or end > clip_end + 1e-6
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Reaction insert must lie within the original source clip and last 0.2–6s",
+        )
+    if not (insert.visualSourceStartTimeSeconds >= 0):
+        raise HTTPException(
+            status_code=400,
+            detail="Reaction insert visual source clock cannot be negative",
+        )
+    return duration
+
+
+def _source_reaction_video_graph(
+    base_video_graph: str,
+    *,
+    precise_start_offset: float,
+    clip_duration: float,
+    insert: SourceVideoReactionInsert,
+    clip_start: float,
+    picture_grade: str,
+    render_profile: str,
+) -> str:
+    # Compose both moving images BEFORE final finishing/caption burn. Their
+    # display interval clocks are based on the unchanged native audio scene.
+    local_start = insert.destinationStartTimeSeconds - clip_start
+    local_end = insert.destinationEndTimeSeconds - clip_start
+    duration = local_end - local_start
+    reaction_graph = _vertical_video_filter(
+        insert.framing,
+        picture_grade=picture_grade,
+        render_profile=render_profile,
+    )
+    label_overrides = {
+        "[0:v]": "[1:v]",
+        "[graded_source]": "[reaction-graded]",
+        "[bg]": "[reaction-bg]",
+        "[fg]": "[reaction-fg]",
+        "[background]": "[reaction-background]",
+        "[foreground]": "[reaction-foreground]",
+        "[portrait]": "[reaction-portrait]",
+        "[video]": "[reaction-video]",
+    }
+    for original_label, updated_label in label_overrides.items():
+        reaction_graph = reaction_graph.replace(
+            original_label, updated_label,
+        )
+    return (
+        base_video_graph
+        + f";[video]trim=start={precise_start_offset:.6f}:"
+        + f"duration={clip_duration:.6f},"
+        + "setpts=PTS-STARTPTS[original-video-clock];"
+        + reaction_graph
+        + f";[reaction-video]trim=duration={duration:.6f},"
+        + f"setpts=PTS-STARTPTS+({local_start:.6f})/TB[reaction-timed];"
+        + "[original-video-clock][reaction-timed]"
+        + "overlay=shortest=0:repeatlast=0:eof_action=pass:"
+        + f"enable='between(t,{local_start:.6f},{local_end:.6f})'"
+        + "[reaction-composite]"
+    )
+
+
 # ============================================================
 # PLAY_SOURCE
 #
