@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "source95-step16b-scene-routing-v1",
+  "state": "SCENE_ROUTING_LOCKED_CAPTION_INTEGRATION_BLOCKED",
+  "isExecutableFinalPlan": false,
+  "planningOnly": true,
+  "sourceContentId": 95,
+  "workflowId": 32,
+  "episode": "Jujutsu Kaisen S03E09 English Dub",
+  "sourceFingerprint": "32a4517f76de5ec4f8990081e3e0b6bce36205cebab9479efe7617c097d5b438",
+  "contextFingerprint": "b80cd92bea8d481a850f1dacfc784228c8d970bea2e1998c0bc9ce01c6158da0",
+  "verifiedTranscriptFingerprint": "71041cc0a73275476e37fdf982bc08b9f7fd6233c9d2994bbccf624697dfba04",
+  "analysisProxyId": "anime-analysis-32a4517f76de5ec4-7c80c32d4d.mp4",
+  "lockedScriptFile": "docs/short-production-runs/2026-10-09-source95-step15-locked-script.json",
+  "targetShortSeconds": 80,
+  "maxShortSeconds": 180,
+  "estimatedMontageSeconds": 79.515,
+  "captionTransportBlocker": {
+    "issue": "Production final editorial plan validates and transports source caption words exclusively through exact existing full-episode WhisperX word indexes/timestamps; source 881.75–885.93 and 888.805–895.93 have zero corresponding baseline words (verified live #2273). New original-source local alignment yields 12+4 true words, but current Java validator rejects supplemental native words when baseline is empty and, with sourceDialogueWords empty, worker will not render them through its fallback.",
+    "affectedSceneOrders": [
+      1,
+      2
+    ],
+    "workRequired": "Add separate immutable source-fingerprinted selected-window caption evidence / validated sidecar lane to Java FinalPlan validator, source caption render pipeline and worker, preserving original episode word baseline and .90 lexical verification. Or another genuinely validated identical-quality existing integration, without treating CC cue times as word timestamps.",
+    "furtherConstraint": "scene13 final word him has low supplemental .354 acoustic confidence though original raw baseline word1713 spans1157.763–1157.843 and original dub CC confirms text; use phrase grouping over stop him with truthful verified immutable baseline times and actual final MP4 inspection; do not elevate .354 to high confidence"
+  },
+  "noPaidGpu": true,
+  "originalSourceAudioPlaybackRate": 1,
+  "pictureGradeLater": "PREMIUM_SDR_MAX_RICH",
+  "captionPolicy": "Native white source dialogue only after final ingestion gate; creator orange captions from measured Kokoro; no overlapping narration/source speech. All native source quotes exactly as Step15, including their natural gaps.",
+  "scenes": [
+    {
+      "order": 0,
+      "scriptBeatKey": "hook-confession",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 863,
+      "sourceEndTimeSeconds": 867,
+      "plannedNarrationSeconds": 4,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "captionTrack": "ORANGE_CREATOR_TTS_MEASURED",
+      "plannedSourceSeconds": 4,
+      "sourceVisualIntent": "Yuji in courtroom gripping the railing before he confesses",
+      "shotEvidence": [
+        "#2283 @864.218 actual Yuji profile gripping rail"
+      ],
+      "captionStatus": "CREATOR_NARRATION",
+      "step17FramingIntent": "subject portrait Yuji"
+    },
+    {
+      "order": 1,
+      "scriptBeatKey": "yuji-confession",
+      "sceneType": "SOURCE_AUDIO",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 881.75,
+      "sourceEndTimeSeconds": 885.93,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "captionTrack": "WHITE_VERIFIED_SOURCE_NATIVE_WORDS",
+      "plannedSourceSeconds": 4.18,
+      "sourceVisualIntent": "Uninterrupted centered Yuji original confession; cut at actual shot boundary 885.927",
+      "shotEvidence": [
+        "#2301 original single shot 879.504–885.927; focusX 0.4984",
+        "#2300 + #2081 12-word source-acoustic timing"
+      ],
+      "captionStatus": "BLOCKED_NO_EPISODE_WORDS",
+      "step17FramingIntent": "subject-centered portrait Yuji"
+    },
+    {
+      "order": 2,
+      "scriptBeatKey": "judgeman-death-penalty",
+      "sceneType": "SOURCE_AUDIO",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 888.805,
+      "sourceEndTimeSeconds": 895.93,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "captionTrack": "WHITE_VERIFIED_SOURCE_NATIVE_WORDS",
+      "plannedSourceSeconds": 7.125,
+      "sourceVisualIntent": "Four successive Judgeman mask cuts, followed by centered Yuji shock reaction",
+      "shotEvidence": [
+        "#2301 shot boundaries 888.805,890.807,891.808,892.809,894.310",
+        "#2128 true Guilty/Confiscation/Death Penalty audio word clocks"
+      ],
+      "captionStatus": "BLOCKED_NO_EPISODE_WORDS",
+      "step17FramingIntent": "center mask; then centered Yuji reaction"
+    },
+    {
+      "order": 3,
+      "scriptBeatKey": "dry-verdict-reaction",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 895.93,
+      "sourceEndTimeSeconds": 902.93,
+      "plannedNarrationSeconds": 7,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "captionTrack": "ORANGE_CREATOR_TTS_MEASURED",
+      "plannedSourceSeconds": 7,
+      "sourceVisualIntent": "Continue the same Judgeman-to-Yuji aftermath source without rewind; establish consequence",
+      "shotEvidence": [
+        "#2309 source closeups/subject cuts 895.900–897.563, 897.563–900.566, 900.566–902.568"
+      ],
+      "captionStatus": "CREATOR_NARRATION",
+      "step17FramingIntent": "Yuji centered then visual effect context"
+    },
+    {
+      "order": 4,
+      "scriptBeatKey": "retrial-context",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 841.1,
+      "sourceEndTimeSeconds": 848.1,
+      "plannedNarrationSeconds": 7,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "captionTrack": "ORANGE_CREATOR_TTS_MEASURED",
+      "plannedSourceSeconds": 7,
+      "sourceVisualIntent": "Earlier same-episode courtroom exchange establishing the trial and its participants",
+      "shotEvidence": [
+        "#2283 frame 841.257: Higuruma opposite Yuji over court railing",
+        "#2283 frame 848.827 looming Judgeman"
+      ],
+      "captionStatus": "CREATOR_NARRATION",
+      "step17FramingIntent": "two subjects in portrait-aware crop/pan"
+    },
+    {
+      "order": 5,
+      "scriptBeatKey": "sword-stakes",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 979,
+      "sourceEndTimeSeconds": 984,
+      "plannedNarrationSeconds": 5,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "captionTrack": "ORANGE_CREATOR_TTS_MEASURED",
+      "plannedSourceSeconds": 5,
+      "sourceVisualIntent": "Actual Higuruma glowing Executioner's Sword, preserving the original graphic",
+      "shotEvidence": [
+        "#2275 sampled 982.190 Higuruma center glowing sword",
+        "#2309 978.019–987.987 one subject center focusX .5195"
+      ],
+      "captionStatus": "CREATOR_NARRATION",
+      "step17FramingIntent": "protect blade and Higuruma, not blind face crop"
+    },
+    {
+      "order": 6,
+      "scriptBeatKey": "question-setup",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 1061.2,
+      "sourceEndTimeSeconds": 1065.2,
+      "plannedNarrationSeconds": 4,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "captionTrack": "ORANGE_CREATOR_TTS_MEASURED",
+      "plannedSourceSeconds": 4,
+      "sourceVisualIntent": "Tense Higuruma original source reaction before he questions Yuji",
+      "shotEvidence": [
+        "#2309 subject shot 1061.018–1063.271 focusX .6155, then 1063.271–1066.857 focusX .6159"
+      ],
+      "captionStatus": "CREATOR_NARRATION",
+      "step17FramingIntent": "right-weighted portrait focus Higuruma"
+    },
+    {
+      "order": 7,
+      "scriptBeatKey": "higuruma-why-confess",
+      "sceneType": "SOURCE_AUDIO",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 1072.7,
+      "sourceEndTimeSeconds": 1075.25,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "captionTrack": "WHITE_VERIFIED_SOURCE_NATIVE_WORDS",
+      "plannedSourceSeconds": 2.55,
+      "sourceVisualIntent": "Higuruma asks Why did you admit your guilt; offscreen/footwear cut is natural suspense, not talking face",
+      "shotEvidence": [
+        "#2301 1072.488–1075.783 feet shot",
+        "#2306 genuine 6/6 Higuruma question words"
+      ],
+      "captionStatus": "IMMUTABLE_BASELINE_MATCHES_ALL_WORDS",
+      "baselineWordIndexRange": [
+        1606,
+        1611
+      ],
+      "step17FramingIntent": "keep source footwear composition or intentional insert, no fake speaking face"
+    },
+    {
+      "order": 8,
+      "scriptBeatKey": "higuruma-evidence-setup",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 1075.3,
+      "sourceEndTimeSeconds": 1081.3,
+      "plannedNarrationSeconds": 6,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "captionTrack": "ORANGE_CREATOR_TTS_MEASURED",
+      "plannedSourceSeconds": 6,
+      "sourceVisualIntent": "Rapid original action and evidence/flashback intercuts; use as intentionally muted montage",
+      "shotEvidence": [
+        "#2309 seven rapid original cuts 1075.3–1081.956, final face focusX .4592"
+      ],
+      "captionStatus": "CREATOR_NARRATION",
+      "step17FramingIntent": "shot-split dynamic portrait and wide-action fallback"
+    },
+    {
+      "order": 9,
+      "scriptBeatKey": "higuruma-sukuna-reveal",
+      "sceneType": "SOURCE_AUDIO",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 1087.75,
+      "sourceEndTimeSeconds": 1090.6,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "captionTrack": "WHITE_VERIFIED_SOURCE_NATIVE_WORDS",
+      "plannedSourceSeconds": 2.85,
+      "sourceVisualIntent": "Bright flashback sky changes to Higuruma face as he shouts Sukuna and exonerates Yuji",
+      "shotEvidence": [
+        "#2301 1085.584–1088.337 bright sky; 1088.337–1090.798 Higuruma face focusX .4337",
+        "#2302 5/5 source-acoustic words"
+      ],
+      "captionStatus": "IMMUTABLE_BASELINE_MATCHES_ALL_WORDS",
+      "baselineWordIndexRange": [
+        1648,
+        1652
+      ],
+      "step17FramingIntent": "sky as deliberate scene transition; left-face portrait after 1088.337"
+    },
+    {
+      "order": 10,
+      "scriptBeatKey": "article39-explanation",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 1127.3,
+      "sourceEndTimeSeconds": 1135.3,
+      "plannedNarrationSeconds": 8,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "captionTrack": "ORANGE_CREATOR_TTS_MEASURED",
+      "plannedSourceSeconds": 8,
+      "sourceVisualIntent": "Higuruma slumped among broken chairs, then Yuji standing: visual support for control/innocence explanation",
+      "shotEvidence": [
+        "#2284 frame 1130.463 Higuruma collapsed 1127.335–1133.591",
+        "#2284 frame 1138.971 Yuji frontal follows 1133.591"
+      ],
+      "captionStatus": "CREATOR_NARRATION",
+      "step17FramingIntent": "Higuruma composition full body then medium Yuji; mindful dark background"
+    },
+    {
+      "order": 11,
+      "scriptBeatKey": "higuruma-innocent",
+      "sceneType": "SOURCE_AUDIO",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 1143.49,
+      "sourceEndTimeSeconds": 1150.4,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "captionTrack": "WHITE_VERIFIED_SOURCE_NATIVE_WORDS",
+      "plannedSourceSeconds": 6.91,
+      "sourceVisualIntent": "Higuruma says you're innocent and you've committed no crime, honoring speech pause and reaction",
+      "shotEvidence": [
+        "#2301 Yuji 1137.511–1144.352; Higuruma 1144.352–1146.228; no detected face 1146.228–1150.691",
+        "#2303 actual eight-word timings and real 2.7s pause"
+      ],
+      "captionStatus": "IMMUTABLE_BASELINE_MATCHES_ALL_WORDS",
+      "baselineWordIndexRange": [
+        1690,
+        1697
+      ],
+      "step17FramingIntent": "Higuruma right portrait during you're innocent; inspect later no-face shot before crop"
+    },
+    {
+      "order": 12,
+      "scriptBeatKey": "yuji-remorse-lead",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 1137.8,
+      "sourceEndTimeSeconds": 1141.8,
+      "plannedNarrationSeconds": 4,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "captionTrack": "ORANGE_CREATOR_TTS_MEASURED",
+      "plannedSourceSeconds": 4,
+      "sourceVisualIntent": "Purposeful reaction insert from Yuji listening to legal defense; no repeating original dialogue, source muted",
+      "shotEvidence": [
+        "#2301 1137.511–1144.352 continuous Yuji frontal centered focusX .521",
+        "#2284 frame 1138.971 Yuji"
+      ],
+      "captionStatus": "CREATOR_NARRATION",
+      "step17FramingIntent": "center Yuji portrait/controlled punch, editorial insert"
+    },
+    {
+      "order": 13,
+      "scriptBeatKey": "yuji-still-my-fault",
+      "sceneType": "SOURCE_AUDIO",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 1152.25,
+      "sourceEndTimeSeconds": 1158.15,
+      "sourceAudioMode": "PRESERVE_ORIGINAL_ENGLISH_DUB",
+      "captionTrack": "WHITE_VERIFIED_SOURCE_NATIVE_WORDS",
+      "plannedSourceSeconds": 5.9,
+      "sourceVisualIntent": "Uninterrupted Yuji emotional answer, one original centered shot",
+      "shotEvidence": [
+        "#2301 1151.500–1159.200 continuous centered Yuji focusX .5087",
+        "#2303 15/16 words strong acoustic evidence",
+        "#2305 low-scored supplemental him, original baseline index1713 native1157.763–1157.843"
+      ],
+      "captionStatus": "PHRASE_QA_LAST_WORD_LOW_ACOUSTIC",
+      "baselineWordIndexRange": [
+        1698,
+        1713
+      ],
+      "step17FramingIntent": "center Yuji, keep full hand/face and emotional gesture"
+    },
+    {
+      "order": 14,
+      "scriptBeatKey": "final-guilt-paradox",
+      "sceneType": "NARRATION_OVER_SOURCE",
+      "sourceContentId": 95,
+      "sourceStartTimeSeconds": 1163.5,
+      "sourceEndTimeSeconds": 1168.5,
+      "plannedNarrationSeconds": 5,
+      "sourceAudioMode": "MUTED_KOKORO_NARRATION",
+      "captionTrack": "ORANGE_CREATOR_TTS_MEASURED",
+      "plannedSourceSeconds": 5,
+      "sourceVisualIntent": "Higuruma's reflective post-trial reaction; close without black screen or point transfer",
+      "shotEvidence": [
+        "#2309 1163.496–1168.25 right subject focusX .6361"
+      ],
+      "captionStatus": "CREATOR_NARRATION",
+      "step17FramingIntent": "Higuruma right portrait reaction, finish on earned quiet"
+    }
+  ],
+  "QAStatus": {
+    "actualNativeTTSMeasured": false,
+    "sceneAudioNaturalBoundariesCertified": false,
+    "finalWordCaptionRendererIngressCertified": false,
+    "step17ShotFramingDone": false,
+    "renderCompleted": false,
+    "publishReady": false
+  }
+}
