@@ -1213,7 +1213,16 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("-filter_complex", command)
         filter_graph = command[command.index("-filter_complex") + 1]
         self.assertIn("boxblur", filter_graph)
+        self.assertIn("trim=duration=7.000000,setpts=PTS-STARTPTS", filter_graph)
         self.assertIn("ass=filename=", filter_graph)
+        self.assertLess(
+            filter_graph.index("trim=duration=7.000000"),
+            filter_graph.index("ass=filename="),
+        )
+        self.assertEqual(
+            "atrim=duration=7.000000,asetpts=PTS-STARTPTS",
+            command[command.index("-af") + 1],
+        )
 
     def test_narration_over_source_is_one_pass_video_encode(self):
         import tempfile
