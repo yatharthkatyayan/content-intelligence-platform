@@ -407,6 +407,14 @@ dialogue segment IDs.
 
 
 
+### Creative shot-aware wide/portrait renderer, local only (2026-10-09)
+
+Shared media-worker `CreativeRenderRequest.videoShotEdits` now accepts scene-local mixed framing **by source-absolute edit intervals**, using `framing=FIT_BLUR` to keep the full 16:9 source inside a blurred vertical background and portrait edits with `focusX` for strong single-subject shots. `videoShotEdits` override the scene's fallback framing, so provide explicit wide edits wherever necessary or omit shot edits for an intentionally all-wide source scene. No new control/API action is needed: `media.render-repo-file` loads validated JSON and `review.metadata`/`review.frames`/`review.audio-packet-timing`/`review.loudness` are the read-only QA tools.
+
+- Implemented in `media-worker/app/main.py` and `media-worker/app/test_creative_renderer.py`, deployed via local updater [#2644](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2644) at SHA `9f9d19341635543678c83b2ab3013306f4d26205`; 130 focused Spring tests, media-worker incl. creative renderer regression, control-agent and bridge tests PASS.
+- Source95 real original local renders: five-narration-scene preview [#2645](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2645), 25.838s at 1080x1920 with 14 real rendered samples and measured −14.46 LUFS/−1.64 dBTP; original actor/source-caption 6.91-second clip [#2649](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2649) with readback [#2651](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2651) and 0 AAC packet duration anomalies/gaps [#2653](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2653).
+- Proven **technical** capability only: source95 quality rejects nearly-black distant actor @1148s and a semantically mismatched bright corridor despite working mixed framing. Must separately approve the actual edit, no full production/publishing shortcuts. Specific checkpoint `docs/short-production-runs/2026-10-09-source95-step17b-mixed-framing-preview.md`.
+
 ### Media/render jobs
 
 - `media.jobs`
