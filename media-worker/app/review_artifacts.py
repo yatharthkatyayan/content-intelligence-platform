@@ -92,6 +92,27 @@ class ReviewArtifactMetadata(BaseModel):
     audioStreamDurationSeconds: float | None = None
 
 
+class ReviewAudioPacketTimingResponse(BaseModel):
+    artifactType: ArtifactType
+    artifactId: str
+    artifactFingerprint: str
+    codecName: str
+    sampleRate: int
+    packetCount: int
+    firstPacketPtsSeconds: float | None
+    lastPacketPtsSeconds: float | None
+    lastPacketEndSeconds: float | None
+    encoderSkipSamples: int
+    encoderDiscardPaddingSamples: int
+    decodedFrameCount: int
+    decodedSampleCount: int
+    decodedSampleDurationSeconds: float
+    firstDecodedPtsSeconds: float | None
+    lastDecodedEndSeconds: float | None
+    # Packet/container duration is not necessarily the number of valid,
+    # decoded audio samples. Neither value proves audible speech content.
+
+
 class ReviewArtifactListResponse(BaseModel):
     artifactType: ArtifactType
     artifacts: list[ReviewArtifactMetadata]
@@ -653,6 +674,122 @@ def _parse_loudnorm_analysis(stderr_text: str) -> dict[str, float]:
             status_code=500,
             detail="FFmpeg loudnorm analysis returned invalid metrics",
         ) from exception
+
+
+def _optional_probe_float(value: object) -> float | None:
+    try:
+        parsed = float(value)
+        return parsed if math.isfinite(parsed) else None
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def _summarize_audio_packet_timing(
+    metadata: ReviewArtifactMetadata,
+    packets_probe: dict,
+    frames_probe: dict,
+) -> ReviewAudioPacketTimingResponse:
+    streams = packets_probe.get("streams") or []
+    audio_stream = streams[0] if streams else {}
+    codec = str(audio_stream.get("codec_name") or "")
+    try:
+        sample_rate = int(audio_stream.get("sample_rate") or 0)
+    except (TypeError, ValueError):
+        sample_rate = 0
+    if not codec or sample_rate <= 0:
+        raise HTTPException(status_code=422, detail="Audio codec/sample rate unavailable")
+    packets = packets_probe.get("packets") or []
+    frames = frames_probe.get("frames") or []
+    if not packets or not frames:
+        raise HTTPException(status_code=422, detail="Audio packet/frame timing unavailable")
+
+    skip_samples = 0
+    discard_samples = 0
+    for packet in packets:
+        for side_data in packet.get("side_data_list") or []:
+            if side_data.get("side_data_type") == "Skip Samples":
+                skip_samples += max(0, int(side_data.get("skip_samples") or 0))
+                discard_samples += max(0, int(side_data.get("discard_padding") or 0))
+
+    first = packets[0]
+    last = packets[-1]
+    last_pts = _optional_probe_float(last.get("pts_time"))
+    last_duration = _optional_probe_float(last.get("duration_time"))
+    sample_count = sum(max(0, int(frame.get("nb_samples") or 0)) for frame in frames)
+    decoded_pts = [
+        _optional_probe_float(frame.get("best_effort_timestamp_time", frame.get("pts_time")))
+        for frame in frames
+    ]
+    first_decoded = next((value for value in decoded_pts if value is not None), None)
+    last_decoded = decoded_pts[-1] if decoded_pts else None
+    last_decoded_samples = max(0, int(frames[-1].get("nb_samples") or 0))
+    return ReviewAudioPacketTimingResponse(
+        artifactType=metadata.artifactType,
+        artifactId=metadata.artifactId,
+        artifactFingerprint=metadata.artifactFingerprint,
+        codecName=codec,
+        sampleRate=sample_rate,
+        packetCount=len(packets),
+        firstPacketPtsSeconds=_optional_probe_float(first.get("pts_time")),
+        lastPacketPtsSeconds=last_pts,
+        lastPacketEndSeconds=(
+            last_pts + last_duration
+            if last_pts is not None and last_duration is not None
+            else None
+        ),
+        encoderSkipSamples=skip_samples,
+        encoderDiscardPaddingSamples=discard_samples,
+        decodedFrameCount=len(frames),
+        decodedSampleCount=sample_count,
+        decodedSampleDurationSeconds=sample_count / sample_rate,
+        firstDecodedPtsSeconds=first_decoded,
+        lastDecodedEndSeconds=(
+            last_decoded + last_decoded_samples / sample_rate
+            if last_decoded is not None else None
+        ),
+    )
+
+
+@router.post(
+    "/api/v1/media/review/audio-packet-timing",
+    response_model=ReviewAudioPacketTimingResponse,
+)
+def review_audio_packet_timing(request: ReviewArtifactRef):
+    """Inspect tiny approved generated clips without re-encoding or decoding to disk."""
+    if request.artifactType != "GENERATED_VIDEO":
+        raise HTTPException(status_code=400, detail="Generated videos only")
+    path = resolve_review_artifact(request.artifactType, request.artifactId)
+    metadata = _metadata_for(request.artifactType, request.artifactId, path)
+    if not metadata.audioPresent or metadata.durationSeconds > 30:
+        raise HTTPException(
+            status_code=422,
+            detail="A <=30-second generated video with audio is required",
+        )
+    packet_result = run_command(
+        [
+            "ffprobe", "-v", "error", "-select_streams", "a:0",
+            "-show_packets", "-show_streams",
+            "-show_entries",
+            "stream=codec_name,sample_rate:packet=pts_time,duration_time,side_data_list",
+            "-of", "json", str(path),
+        ],
+        "READ BOUNDED SOURCE AUDIO PACKET TIMING",
+    )
+    frame_result = run_command(
+        [
+            "ffprobe", "-v", "error", "-select_streams", "a:0",
+            "-show_frames",
+            "-show_entries", "frame=pts_time,best_effort_timestamp_time,nb_samples",
+            "-of", "json", str(path),
+        ],
+        "READ BOUNDED SOURCE AUDIO DECODED SAMPLE TIMING",
+    )
+    try:
+        packet_probe = json.loads(packet_result.stdout)
+        frame_probe = json.loads(frame_result.stdout)
+    except (ValueError, TypeError) as exception:
+        raise HTTPException(status_code=502, detail="Invalid audio packet diagnostics") from exception
+    return _summarize_audio_packet_timing(metadata, packet_probe, frame_probe)
 
 
 @router.post(
