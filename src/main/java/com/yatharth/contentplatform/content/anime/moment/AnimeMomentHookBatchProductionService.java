@@ -547,7 +547,9 @@ public class AnimeMomentHookBatchProductionService {
                 request.narrationPlaybackRate(),
                 request.sourceDialogueWords(),
                 request.videoShotEdits(),
-                request.videoReactionInserts()
+                request.videoReactionInserts(),
+                request.pictureGrade(),
+                request.renderProfile()
         );
     }
 }
