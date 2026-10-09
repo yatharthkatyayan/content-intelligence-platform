@@ -87,7 +87,12 @@ public class CreativeRenderRequestFactory {
                 "FIT_BLUR",
                 localAnimeSource ? "SCENE" : "FIT_BLUR",
                 localAnimeSource ? "24000/1001" : "30",
-                localAnimeSource ? animeNarrationPlaybackRate : 1.0
+                localAnimeSource ? animeNarrationPlaybackRate : 1.0,
+                null,
+                null,
+                null,
+                localAnimeSource ? "PREMIUM_SDR_MAX_RICH" : null,
+                localAnimeSource ? "STANDARD_1080" : null
         );
     }
 
