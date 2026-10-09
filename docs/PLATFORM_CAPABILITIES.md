@@ -1740,3 +1740,6 @@ Files: `media-worker/app/cc_alignment_cues.py`, `media-worker/app/main.py`, `con
 
 
 **AAC packet duration outlier candidate 2026-10-09:** The existing allowlisted, generated-video-only, read-only `review.audio-packet-timing` action adds AAC packet-duration outlier statistics (>0.1 ms from 1024/sampleRate), largest packet indices/PTS and decoded frame sample counts. Not a new renderer capability or audio mutation. Pending local updater gate and actual source95 diagnostic verification (see Step16D run ledger).
+
+
+**AAC outlier measurement live-validated 2026-10-09:** `review.audio-packet-timing` reports AAC packet-duration anomalies relative to 1024/sampleRate. Local health SHA d964a90697aee98d0bf10d7f9bdb2b10360d2460; live source95 artifacts #2487–#2489 confirmed outliers in packet durations without media mutation. The sample-clock renderer A/B was rejected and reverted; see source95 Step16D ledger.
