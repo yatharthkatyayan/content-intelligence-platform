@@ -1503,6 +1503,73 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertNotIn("-af", command)
 
 
+    def test_creative_audio_handoff_locates_scene_concat_master_packet_outliers(self):
+        from types import SimpleNamespace
+        import json
+
+        probe = {
+            "streams": [{"codec_name": "aac", "sample_rate": "48000"}],
+            "packets": [
+                {"pts_time": "0.000000", "duration_time": "0.021333"},
+                {"pts_time": "0.021333", "duration_time": "0.070333"},
+                {"pts_time": "0.091666", "duration_time": "0.021334"},
+            ],
+        }
+        with patch.object(
+            main,
+            "run_command",
+            return_value=SimpleNamespace(stdout=json.dumps(probe), stderr=""),
+        ) as mocked:
+            result = main._probe_creative_audio_handoff_stage(
+                Path("creative-concat.txt"), concat_input=True,
+            )
+        command = mocked.call_args.args[0]
+        self.assertEqual("ffprobe", command[0])
+        self.assertLess(command.index("-f"), command.index("-show_packets"))
+        self.assertEqual("concat", command[command.index("-f") + 1])
+        self.assertEqual(48000, result["sampleRate"])
+        self.assertEqual(3, result["packetCount"])
+        self.assertEqual(1, result["outlierCount"])
+        self.assertEqual(1, result["largestDurationOutliers"][0]["index"])
+        self.assertAlmostEqual(
+            0.049,
+            result["outlierExcessTotalSeconds"],
+            places=5,
+        )
+        self.assertAlmostEqual(
+            0.113,
+            result["lastPacketEndSeconds"],
+            places=5,
+        )
+
+    def test_creative_audio_handoff_rejects_unreadable_packet_metadata(self):
+        from types import SimpleNamespace
+        import json
+
+        with patch.object(main, "run_command", return_value=SimpleNamespace(
+            stdout=json.dumps({
+                "streams": [{"codec_name": "aac", "sample_rate": "48000"}],
+                "packets": [{"pts_time": "0", "duration_time": None}],
+            }),
+            stderr="",
+        )):
+            with self.assertRaises(HTTPException):
+                main._probe_creative_audio_handoff_stage(Path("scene.mp4"))
+
+    def test_creative_audio_handoff_opt_in_is_off_by_default(self):
+        request = CreativeRenderRequest(
+            sourceUrl="local-media:episode.mp4",
+            scenes=[
+                CreativeScene(
+                    order=1, type="PLAY_SOURCE",
+                    sourceStartTimeSeconds=2.0,
+                    sourceEndTimeSeconds=3.0,
+                ),
+            ],
+            outputName="source-test.mp4",
+        )
+        self.assertFalse(request.diagnoseAudioHandoff)
+
     def test_final_creative_video_preserves_video_and_uses_measured_master(self):
         measurement = {
             "input_i": -16.28,
