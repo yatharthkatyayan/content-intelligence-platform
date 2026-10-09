@@ -227,7 +227,7 @@ public class MediaProcessingJobService {
 
     private void queueRenderedAccessBestEffort(MediaProcessingJob completed) {
         try {
-            renderedShortArtifactService.queueForCompletedJob(completed);
+            renderedShortArtifactService.queueForCommittedJob(completed);
         } catch (Exception exception) {
             log.error(
                     "Media job {} is already COMPLETED, but rendered access "
