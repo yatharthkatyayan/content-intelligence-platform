@@ -91,6 +91,83 @@ class AnimeMomentHookFinalEditorialPlanServiceTests {
                 .isEqualTo(110.0);
     }
 
+    @Test
+    void acceptsScopedOriginalAudioVisualReactionAndRejectsOutOfBounds() {
+        Fixture fixture = fixture();
+        AnimeMomentHookFinalEditorialPlanSubmission.SourceReactionInsert valid =
+                new AnimeMomentHookFinalEditorialPlanSubmission.SourceReactionInsert(
+                        100.0, 103.0, 110.0, "PORTRAIT_CENTER");
+
+        var original = submission();
+        var sourceScene = original.scenes().get(0);
+        var withReaction = new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                sourceScene.order(), sourceScene.type(),
+                sourceScene.sourceStartTimeSeconds(), sourceScene.sourceEndTimeSeconds(),
+                sourceScene.sourceFrameTimeSeconds(), sourceScene.durationSeconds(),
+                sourceScene.narrationText(), sourceScene.captionStyle(),
+                sourceScene.framing(), sourceScene.storyPurpose(),
+                sourceScene.intentionalPartialStart(), sourceScene.intentionalPartialEnd(),
+                sourceScene.sourceDialogueWords(), valid);
+        var validPlan = new AnimeMomentHookFinalEditorialPlanSubmission(
+                original.sourceFingerprint(), original.contextFingerprint(),
+                original.candidateKey(), original.targetShortSeconds(),
+                original.storyStartSeconds(), original.storyEndSeconds(),
+                original.editorialSummary(), original.revisionReason(),
+                List.of(withReaction, original.scenes().get(1), original.scenes().get(2)));
+
+        when(fixture.repository.findBySourceContentIdAndSourceFingerprintAndContextFingerprintAndCandidateKeyAndFinalPlanVersionAndModel(
+                86L, "source-fingerprint", "context-fingerprint",
+                "candidate-1", AnimeMomentHookFinalEditorialPlanService.FINAL_PLAN_VERSION,
+                "gpt-5.6-sol")).thenReturn(Optional.empty());
+        when(fixture.repository.saveAndFlush(any(AnimeMomentHookFinalEditorialPlan.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        assertThat(fixture.service.submit(86L, validPlan).plan()
+                .scenes().get(0).videoReactionInsert())
+                .isEqualTo(valid);
+
+        var invalid = new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                0, "SOURCE_AUDIO", 95.0, 105.0, null, null, null,
+                "NORMAL", "FIT_BLUR", "source",
+                false, false, List.of(),
+                new AnimeMomentHookFinalEditorialPlanSubmission.SourceReactionInsert(
+                        102.0, 106.0, 110.0, "PORTRAIT_CENTER"));
+        var invalidPlan = new AnimeMomentHookFinalEditorialPlanSubmission(
+                original.sourceFingerprint(), original.contextFingerprint(),
+                original.candidateKey(), original.targetShortSeconds(),
+                original.storyStartSeconds(), original.storyEndSeconds(),
+                original.editorialSummary(), original.revisionReason(),
+                List.of(invalid, original.scenes().get(1), original.scenes().get(2)));
+        org.assertj.core.api.Assertions.assertThatThrownBy(
+                () -> fixture.service.submit(86L, invalidPlan))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("inside its exact source clip");
+    }
+
+    @Test
+    void rejectsSourceReactionOnNarrationScene() {
+        Fixture fixture = fixture();
+        var original = submission();
+        var old = original.scenes().get(1);
+        var bad = new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
+                old.order(), old.type(), old.sourceStartTimeSeconds(),
+                old.sourceEndTimeSeconds(), old.sourceFrameTimeSeconds(),
+                old.durationSeconds(), old.narrationText(), old.captionStyle(),
+                old.framing(), old.storyPurpose(), false, false, List.of(),
+                new AnimeMomentHookFinalEditorialPlanSubmission.SourceReactionInsert(
+                        105.0, 107.0, 108.0, "FIT_BLUR"));
+        var invalid = new AnimeMomentHookFinalEditorialPlanSubmission(
+                original.sourceFingerprint(), original.contextFingerprint(),
+                original.candidateKey(), original.targetShortSeconds(),
+                original.storyStartSeconds(), original.storyEndSeconds(),
+                original.editorialSummary(), original.revisionReason(),
+                List.of(original.scenes().get(0), bad, original.scenes().get(2)));
+        org.assertj.core.api.Assertions.assertThatThrownBy(
+                () -> fixture.service.submit(86L, invalid))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("requires SOURCE_AUDIO");
+    }
+
     private Fixture fixture() {
         AnimeMomentHookFinalEditorialPlanRepository repository =
                 mock(AnimeMomentHookFinalEditorialPlanRepository.class);
