@@ -92,6 +92,13 @@ class ReviewArtifactMetadata(BaseModel):
     audioStreamDurationSeconds: float | None = None
 
 
+class ReviewAudioTimingGap(BaseModel):
+    packetIndex: int
+    previousEndSeconds: float
+    nextStartSeconds: float
+    gapSeconds: float
+
+
 class ReviewAudioPacketTimingResponse(BaseModel):
     artifactType: ArtifactType
     artifactId: str
@@ -109,6 +116,17 @@ class ReviewAudioPacketTimingResponse(BaseModel):
     decodedSampleDurationSeconds: float
     firstDecodedPtsSeconds: float | None
     lastDecodedEndSeconds: float | None
+    packetDurationSumSeconds: float
+    positiveGapCount: int
+    negativeOverlapCount: int
+    totalPositiveGapSeconds: float
+    totalNegativeOverlapSeconds: float
+    topPacketGaps: list[ReviewAudioTimingGap]
+    tailWindowStartSeconds: float | None = None
+    tailWindowEndSeconds: float | None = None
+    tailWindowMeanDb: float | None = None
+    precedingWindowMeanDb: float | None = None
+    tailWindowSilent: bool | None = None
     # Packet/container duration is not necessarily the number of valid,
     # decoded audio samples. Neither value proves audible speech content.
 
@@ -711,6 +729,46 @@ def _summarize_audio_packet_timing(
                 skip_samples += max(0, int(side_data.get("skip_samples") or 0))
                 discard_samples += max(0, int(side_data.get("discard_padding") or 0))
 
+    # Inspect packet PTS continuity rather than treating AAC packet count
+    # times frame duration as wall-clock duration.
+    packet_durations = [
+        _optional_probe_float(packet.get("duration_time")) or 0.0
+        for packet in packets
+    ]
+    packet_duration_sum = sum(packet_durations)
+    gaps: list[ReviewAudioTimingGap] = []
+    positive_count = 0
+    negative_count = 0
+    total_positive = 0.0
+    total_negative = 0.0
+    for index in range(1, len(packets)):
+        preceding_pts = _optional_probe_float(packets[index - 1].get("pts_time"))
+        next_pts = _optional_probe_float(packets[index].get("pts_time"))
+        if preceding_pts is None or next_pts is None:
+            continue
+        previous_end = preceding_pts + packet_durations[index - 1]
+        gap = next_pts - previous_end
+        # FFprobe's decimal timestamps are rounded to microseconds.
+        if abs(gap) <= 0.00001:
+            continue
+        if gap > 0:
+            positive_count += 1
+            total_positive += gap
+        else:
+            negative_count += 1
+            total_negative += -gap
+        gaps.append(ReviewAudioTimingGap(
+            packetIndex=index,
+            previousEndSeconds=round(previous_end, 6),
+            nextStartSeconds=round(next_pts, 6),
+            gapSeconds=round(gap, 6),
+        ))
+    top_gaps = sorted(
+        gaps,
+        key=lambda value: abs(value.gapSeconds),
+        reverse=True,
+    )[:8]
+
     first = packets[0]
     last = packets[-1]
     last_pts = _optional_probe_float(last.get("pts_time"))
@@ -747,7 +805,44 @@ def _summarize_audio_packet_timing(
             last_decoded + last_decoded_samples / sample_rate
             if last_decoded is not None else None
         ),
+        packetDurationSumSeconds=packet_duration_sum,
+        positiveGapCount=positive_count,
+        negativeOverlapCount=negative_count,
+        totalPositiveGapSeconds=total_positive,
+        totalNegativeOverlapSeconds=total_negative,
+        topPacketGaps=top_gaps,
     )
+
+
+def _read_tail_mean_volume_db(
+    path: Path,
+    start_seconds: float,
+    duration_seconds: float,
+) -> tuple[float | None, bool]:
+    # A bounded decode-only acoustic-energy measurement. This identifies
+    # silence/relative loudness, NOT lexical accuracy or audible phonemes.
+    result = run_command(
+        [
+            "ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
+            "-ss", f"{start_seconds:.6f}",
+            "-t", f"{duration_seconds:.6f}",
+            "-map", "0:a:0", "-vn", "-af", "volumedetect",
+            "-f", "null", "-",
+        ],
+        "INSPECT BOUNDED AAC TAIL ENERGY",
+    )
+    import re
+    matches = re.findall(
+        r"mean_volume:\\s*(-?inf|-?[0-9]+(?:\\.[0-9]+)?)\\s*dB",
+        result.stderr or "",
+        flags=re.IGNORECASE,
+    )
+    if not matches:
+        raise HTTPException(status_code=502, detail="AAC tail energy unavailable")
+    value = matches[-1].lower()
+    if value == "-inf":
+        return None, True
+    return float(value), False
 
 
 @router.post(
@@ -790,7 +885,25 @@ def review_audio_packet_timing(request: ReviewArtifactRef):
         frame_probe = json.loads(frame_result.stdout)
     except (ValueError, TypeError) as exception:
         raise HTTPException(status_code=502, detail="Invalid audio packet diagnostics") from exception
-    return _summarize_audio_packet_timing(metadata, packet_probe, frame_probe)
+    summary = _summarize_audio_packet_timing(metadata, packet_probe, frame_probe)
+    packet_end = summary.lastPacketEndSeconds
+    if packet_end is not None and packet_end > 0.4:
+        tail_end = min(metadata.durationSeconds, packet_end)
+        tail_start = tail_end - 0.2
+        previous_start = tail_start - 0.2
+        if previous_start >= 0:
+            tail_db, tail_silent = _read_tail_mean_volume_db(
+                path, tail_start, 0.2,
+            )
+            prior_db, _ = _read_tail_mean_volume_db(
+                path, previous_start, 0.2,
+            )
+            summary.tailWindowStartSeconds = round(tail_start, 6)
+            summary.tailWindowEndSeconds = round(tail_end, 6)
+            summary.tailWindowMeanDb = tail_db
+            summary.precedingWindowMeanDb = prior_db
+            summary.tailWindowSilent = tail_silent
+    return summary
 
 
 @router.post(
