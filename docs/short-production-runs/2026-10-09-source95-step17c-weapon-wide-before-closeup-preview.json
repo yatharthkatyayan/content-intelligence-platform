@@ -1,0 +1,31 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E09%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5BBA885113%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 4.85,
+      "voiceoverText": "And in this courtroom, a death sentence becomes an actual weapon.",
+      "captionText": "And in this courtroom, a death sentence becomes an actual weapon.",
+      "captionStyle": "EMPHASIS",
+      "sourceStartTimeSeconds": 973,
+      "sourceEndTimeSeconds": 977.85,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "FIT_BLUR",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    }
+  ],
+  "outputName": "source95-step17c-weapon-wide-before-closeup-v1-1080.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1,
+  "sourceDialogueWords": [],
+  "videoShotEdits": [],
+  "pictureGrade": "PREMIUM_SDR_MAX_RICH",
+  "renderProfile": "STANDARD_1080"
+}
