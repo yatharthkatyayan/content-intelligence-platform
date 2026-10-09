@@ -412,6 +412,7 @@ public class AnimeMomentHookFinalEditorialPlanService {
 
             validateFraming(scene.framing(), scene.order());
             validateCaptionStyle(scene.captionStyle(), scene.order());
+            validateManualShotEdits(scene, storyStart, storyEnd);
 
             if (SOURCE_AUDIO.equals(type)) {
                 hasSourceAudio = true;
@@ -556,6 +557,73 @@ public class AnimeMomentHookFinalEditorialPlanService {
                             + ", target="
                             + targetShortSeconds
             );
+        }
+    }
+
+    private void validateManualShotEdits(
+            AnimeMomentHookFinalEditorialPlanSubmission.Scene scene,
+            double storyStart, double storyEnd
+    ) {
+        var edits = scene.videoShotEdits();
+        if (edits == null || edits.isEmpty()) {
+            return;
+        }
+        if ("NARRATION_STATIC".equals(normalizedType(scene.type()))) {
+            throw new IllegalArgumentException(
+                    "Manual shot edits require moving source video. order=" + scene.order());
+        }
+        if (edits.size() > 24) {
+            throw new IllegalArgumentException("Too many manual shot edits. order=" + scene.order());
+        }
+        double sourceStart = requireFiniteNonNegative(
+                scene.sourceStartTimeSeconds(), "sourceStartTimeSeconds");
+        double sourceEnd = requireFinitePositive(
+                scene.sourceEndTimeSeconds(), "sourceEndTimeSeconds");
+        // The narration materializer clamps selected video to the requested
+        // duration. Approved edits must cover that actual executable interval.
+        double materializedEnd = "NARRATION_OVER_SOURCE".equals(normalizedType(scene.type()))
+                ? sourceStart + requirePositiveInt(scene.durationSeconds(), "durationSeconds")
+                : sourceEnd;
+        double position = sourceStart;
+        for (var edit : edits) {
+            if (edit == null) {
+                throw new IllegalArgumentException("Null approved shot edit. order=" + scene.order());
+            }
+            double start = requireFiniteNonNegative(edit.startTimeSeconds(), "shotEdit.start");
+            double end = requireFinitePositive(edit.endTimeSeconds(), "shotEdit.end");
+            if (Math.abs(start - position) > 0.001 || end <= start + 0.02
+                    || end > materializedEnd + 0.001
+                    || start < storyStart - RANGE_EPSILON_SECONDS
+                    || end > storyEnd + RANGE_EPSILON_SECONDS) {
+                throw new IllegalArgumentException(
+                        "Manual shot edits must partition the materialized source clip exactly. order="
+                                + scene.order());
+            }
+            String framing = value(edit.framing()).toUpperCase(Locale.ROOT);
+            if (!Set.of("FIT_BLUR", "PORTRAIT_LEFT", "PORTRAIT_CENTER",
+                    "PORTRAIT_RIGHT").contains(framing)) {
+                throw new IllegalArgumentException(
+                        "Unsupported manual shot edit framing. order=" + scene.order());
+            }
+            if (edit.motion() != null && !"STATIC".equals(edit.motion())) {
+                throw new IllegalArgumentException(
+                        "Only STATIC original-shot edits are approved. order=" + scene.order());
+            }
+            if ("FIT_BLUR".equals(framing)) {
+                if (edit.focusX() != null) {
+                    throw new IllegalArgumentException(
+                            "FIT_BLUR must not specify focusX. order=" + scene.order());
+                }
+            } else if (edit.focusX() == null || !Double.isFinite(edit.focusX())
+                    || edit.focusX() < 0 || edit.focusX() > 1) {
+                throw new IllegalArgumentException(
+                        "Manual portrait shot focusX must be 0..1. order=" + scene.order());
+            }
+            position = end;
+        }
+        if (Math.abs(position - materializedEnd) > 0.001) {
+            throw new IllegalArgumentException(
+                    "Manual shot edits must cover the entire moving scene. order=" + scene.order());
         }
     }
 
