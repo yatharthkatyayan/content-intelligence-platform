@@ -7833,6 +7833,16 @@ def render_creative(
     for scene in sorted_scenes:
         validate_creative_scene(scene)
 
+    scene_by_order = {scene.order: scene for scene in sorted_scenes}
+    for insert in request.videoReactionInserts or []:
+        target = scene_by_order.get(insert.sceneOrder)
+        if target is None:
+            raise HTTPException(
+                status_code=400,
+                detail="Reaction insert references a nonexistent scene",
+            )
+        _validate_original_audio_reaction_insert(target, insert)
+
     requires_video_source = any(
         scene_requires_video_source(scene)
         for scene in sorted_scenes
@@ -8005,6 +8015,7 @@ def render_creative(
                     request.videoShotEdits,
                     request.pictureGrade,
                     render_profile,
+                    request.videoReactionInserts,
                 )
 
                 if (
