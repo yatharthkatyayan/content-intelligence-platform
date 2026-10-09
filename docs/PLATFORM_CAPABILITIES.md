@@ -427,6 +427,8 @@ The Java final editorial Scene now optionally accepts `videoReactionInsert` on S
 
 Source code: `AnimeMomentHookFinalEditorialPlanSubmission.java`, `AnimeMomentHookFinalEditorialPlanService.java`, `AnimeMomentHookPipelineService.java`, `CreativeRenderRequest.java`, `SourceVideoReactionInsert.java`, `AnimeMomentHookBatchProductionService.java`, `MediaProcessingJobService.java`; new service/JSON/mapping regression tests. First deployment `f91b0743` passed 133 Spring tests; next revision with direct mapper test requires terminal deployment proof. See `docs/short-production-runs/2026-10-09-source95-step17d-creative-transport-and-duplicate-qa.md`.
 
+**Final gate accepted (2026-10-09):** Local control [#2717](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2717) returned **134 Spring tests PASS** (new mapper class explicitly on local `-Dtest` allowlist), zero failures/errors, plus worker/bridge/control checks; [#2720](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2720) confirmed deployed SHA `77eadcfe1c367d73eeaa201568f6b05f388e758e`, API/media-worker/control agent up and Postgres healthy. No final source95 plan has been submitted. Per-shot focus and G9 remain a separate pending transport scope.
+
 This does NOT yet prove manually authored per-shot videoShotEdits/focusX parity or typed G9 pictureGrade through Java queue; check these separately before full Short rendering.
 
 ### Media/render jobs
