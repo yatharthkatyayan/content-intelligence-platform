@@ -171,6 +171,64 @@ class AnimeMomentHookEditorialScriptServiceTests {
                 .hasMessageContaining("GPT-declared compressible section");
     }
 
+    @Test
+    void acceptsMultipleOrderedNarrationBeatsWithinOneDeclaredCompressibleGap() {
+        Fixture fixture = fixture(Optional.empty());
+        AnimeMomentHookEditorialScriptSubmission original = validScript();
+
+        List<AnimeMomentHookEditorialScriptSubmission.Beat> beats = List.of(
+                original.beats().get(0),
+                original.beats().get(1),
+                original.beats().get(2),
+                new AnimeMomentHookEditorialScriptSubmission.Beat(
+                        3,
+                        "NARRATION",
+                        null,
+                        "setup",
+                        "payoff",
+                        "A second visual explanation uses different source footage.",
+                        "Retain two separate editorial narration scenes inside this gap."
+                ),
+                new AnimeMomentHookEditorialScriptSubmission.Beat(
+                        4,
+                        "SOURCE_AUDIO",
+                        "payoff",
+                        null,
+                        null,
+                        null,
+                        "Keep the authentic payoff after both narration beats."
+                ),
+                new AnimeMomentHookEditorialScriptSubmission.Beat(
+                        5,
+                        "NARRATION",
+                        null,
+                        "payoff",
+                        null,
+                        "That single reversal changes what the entire confrontation means.",
+                        "End with the interpretation."
+                )
+        );
+
+        AnimeMomentHookEditorialScriptSubmission submission =
+                new AnimeMomentHookEditorialScriptSubmission(
+                        original.sourceFingerprint(),
+                        original.contextFingerprint(),
+                        original.candidateKey(),
+                        original.title(),
+                        original.openingStrategy(),
+                        original.spoilerPolicy(),
+                        original.targetShortSeconds(),
+                        beats,
+                        original.closingStrategy()
+                );
+
+        AnimeMomentHookEditorialScriptResponse result = fixture.service.submit(86L, submission);
+        assertThat(result.script().beats()).hasSize(6);
+        assertThat(result.script().beats().get(2).afterAnchorKey()).isEqualTo("setup");
+        assertThat(result.script().beats().get(3).afterAnchorKey()).isEqualTo("setup");
+        assertThat(result.script().beats().get(4).anchorKey()).isEqualTo("payoff");
+    }
+
     private Fixture fixture(Optional<AnimeMomentHookEditorialScript> existing) {
         AnimeMomentHookEditorialScriptRepository scriptRepository =
                 mock(AnimeMomentHookEditorialScriptRepository.class);
