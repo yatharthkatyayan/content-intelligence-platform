@@ -1,0 +1,77 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E09%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5BBA885113%5D.mkv",
+  "scenes": [
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 8,
+      "segmentIds": [],
+      "sourceSegmentId": null,
+      "scriptTextRef": "NONE",
+      "voiceoverText": null,
+      "captionText": null,
+      "blurBackground": false,
+      "captionStyle": "NORMAL",
+      "sourceStartWordIndex": null,
+      "sourceEndWordIndex": null,
+      "sourceStartWord": null,
+      "sourceEndWord": null,
+      "sourceStartTimeSeconds": 888.805,
+      "sourceEndTimeSeconds": 895.93,
+      "sourceText": null,
+      "freezeWordIndex": null,
+      "freezeWord": null,
+      "freezeTimeSeconds": null,
+      "visual": {
+        "type": "VIDEO",
+        "source": null,
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.5,
+        "focusY": 0.5,
+        "zoomScale": 1
+      }
+    }
+  ],
+  "outputName": "source95-step16d-trim-isolate-1-1080.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 12,
+      "text": "Guilty!",
+      "startTimeSeconds": 889.337,
+      "endTimeSeconds": 890.2,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 13,
+      "text": "Confiscation!",
+      "startTimeSeconds": 890.946,
+      "endTimeSeconds": 892.218,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 14,
+      "text": "Death",
+      "startTimeSeconds": 892.885,
+      "endTimeSeconds": 893.308,
+      "confidence": 0.99,
+      "verified": true
+    },
+    {
+      "wordIndex": 15,
+      "text": "penalty!",
+      "startTimeSeconds": 893.53,
+      "endTimeSeconds": 894.234,
+      "confidence": 0.99,
+      "verified": true
+    }
+  ],
+  "videoShotEdits": [],
+  "pictureGrade": "PREMIUM_SDR_MAX_RICH"
+}
