@@ -421,6 +421,14 @@ Shared media-worker `CreativeRenderRequest.videoShotEdits` now accepts scene-loc
 
 Actual source95 real [#2672](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2672) generated `source95-step17c-higuruma-innocence-original-audio-yuji-reaction-v1-1080.mp4`. Read-only metadata [#2673](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2673) shows 6.945s MP4 /6.912s audio, identical to the original-dub no-insert control; packet check [#2675](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2675) found **zero gaps/overlaps/outliers** and exactly 331776 decoded 48k samples, with original baseline word indexes1690–1697 unchanged. Actual review [#2674](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2674) shows the formerly black overhead replaced with authentic moving Yuji close, and late [#2676](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2676) verifies original white `YOU'VE COMMITTED NO CRIME.` appears over Yuji at t6.05s. This is a **worker render/request capability**, not yet evidence of Java authoritative FinalPlan transport or full perceived audio QA. The final-plan materializer must be checked/extended safely before using the worker-only property in persistent production. See [source95 Step17C ledger](short-production-runs/2026-10-09-source95-step17c-reaction-cut-audio-preservation.md).
 
+### Java FinalPlan visual-only original-dub insert transport (2026-10-09)
+
+The Java final editorial Scene now optionally accepts `videoReactionInsert` on SOURCE_AUDIO. Validated 0.2–6s single inserts are forwarded through materialization into `CreativeRenderRequest.videoReactionInserts`, then copied by candidate-specific queue naming, stored request JSON and idempotent render revision. The source remains the same episode; original dubbed audio/word timestamps remain unchanged. Java refuses out-of-source/story windows or narration inserts and rechecks post-refinement source bounds. Older Java constructors remain supported and absent optional inserts are omitted from JSON so legacy job revisions stay stable.
+
+Source code: `AnimeMomentHookFinalEditorialPlanSubmission.java`, `AnimeMomentHookFinalEditorialPlanService.java`, `AnimeMomentHookPipelineService.java`, `CreativeRenderRequest.java`, `SourceVideoReactionInsert.java`, `AnimeMomentHookBatchProductionService.java`, `MediaProcessingJobService.java`; new service/JSON/mapping regression tests. First deployment `f91b0743` passed 133 Spring tests; next revision with direct mapper test requires terminal deployment proof. See `docs/short-production-runs/2026-10-09-source95-step17d-creative-transport-and-duplicate-qa.md`.
+
+This does NOT yet prove manually authored per-shot videoShotEdits/focusX parity or typed G9 pictureGrade through Java queue; check these separately before full Short rendering.
+
 ### Media/render jobs
 
 - `media.jobs`
