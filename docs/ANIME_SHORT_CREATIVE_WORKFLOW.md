@@ -753,6 +753,12 @@ Creative consequence:
 
 **Do not assume scene-level FIT_BLUR wins over supplied edits**: when shot edits exist, mark every intended wide-safe interval explicitly in the edit list, or omit edits altogether for a scene that must stay FIT_BLUR throughout. **Wide-safe does not inherently mean engagement-safe.** The original source95 Higuruma innocence scene1150s contains near-black overhead composition with a tiny central actor; preserving the complete source frame and unchanged audio avoids destructive crops but still failed editorial visual-retention QA. The next correct design is a grounded reaction/visual-only insert while preserving authentic source audio and verified caption clock, not automated brightness/crop or abandoning the dub. See `docs/short-production-runs/2026-10-09-source95-step17b-mixed-framing-preview.md`.
 
+## Approved visual-only reaction cut under unchanged original dub (Step17C, 2026-10-09)
+
+When source dialogue should remain intact but the original on-screen shot becomes static/tiny/near-black, the **shared media worker** now supports a bounded same-source moving reaction insert under `videoReactionInserts`. The creator chooses an authentic source reaction passage and output time window; the worker independently decodes **video only** and composites it before original white ASS captions, never substituting actor AUDIO, never inventing word clocks, and never altering native 1.0× speech. The initial contract is one 0.2–6s PLAY_SOURCE insert per render request. It is tested with JJK source95 Higuruma's `You've committed no crime` delivered over a meaningful moving Yuji close while native PTS/words remain unchanged; real rendered screenshots and decoded original AAC confirm the proof. Source shot provenance, continuity, meaning and absence of artificial lip-sync are still creative decisions owned by ChatGPT, not renderer automation.
+
+Current limitation: **the Java source-specific final-plan transport may not yet serialize this worker-only property**. Persisted FinalPlan rendering must fail closed/receive explicit tested transport; do not infer that a standalone `media.render-repo-file` JSON probe establishes app queue capability. More exact trace in `docs/short-production-runs/2026-10-09-source95-step17c-reaction-cut-audio-preservation.md`.
+
 ## Renderer QA rule: preserve semantic creator-caption tokens — 2026-10-07
 
 Rendered-output QA found that the generic safe-width fallback could ellipsize an
