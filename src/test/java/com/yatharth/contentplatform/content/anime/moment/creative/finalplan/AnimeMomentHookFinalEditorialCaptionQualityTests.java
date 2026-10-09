@@ -190,6 +190,95 @@ class AnimeMomentHookFinalEditorialCaptionQualityTests {
                 .contains("count", "me", "in.");
     }
 
+    @Test
+    void finalPlanServiceAcceptsOnlyReviewedSource95WordsWhenEpisodeHasNone() throws Exception {
+        var resource = getClass().getResourceAsStream(
+                "/anime/approved-supplemental-source-words/source95-20261009.json"
+        );
+        assertThat(resource).isNotNull();
+        ApprovedSupplementalSourceCaptionRegistry.Manifest manifest;
+        try (resource) {
+            manifest = new ObjectMapper().readValue(
+                    resource,
+                    ApprovedSupplementalSourceCaptionRegistry.Manifest.class
+            );
+        }
+        var clip = manifest.clips().getFirst();
+        var words = clip.words().stream()
+                .map(w -> verified(
+                        w.wordIndex(),
+                        w.originalText(),
+                        w.verifiedText(),
+                        w.startTimeSeconds(),
+                        w.endTimeSeconds(),
+                        "Source95 approved local acoustic evidence #" + w.sourceDiagnosticIssue()
+                ))
+                .toList();
+
+        AnimeEpisodeEditorialContextResponse previous = context(List.of());
+        AnimeEpisodeEditorialContextResponse source95 =
+                new AnimeEpisodeEditorialContextResponse(
+                        previous.contextVersion(),
+                        previous.contextFingerprint(),
+                        95L,
+                        "Jujutsu Kaisen S03E09",
+                        previous.description(),
+                        previous.sourceUrl(),
+                        manifest.sourceFingerprint(),
+                        previous.transcriptionConfigFingerprint(),
+                        previous.episodeDurationSeconds(),
+                        previous.transcript(),
+                        previous.videoAnalysis()
+                );
+        Fixture fixture = fixture(source95);
+        when(fixture.repository.saveAndFlush(any(AnimeMomentHookFinalEditorialPlan.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        AnimeMomentHookFinalEditorialPlanSubmission source95Plan =
+                new AnimeMomentHookFinalEditorialPlanSubmission(
+                        manifest.sourceFingerprint(),
+                        "context-fingerprint",
+                        "candidate-1",
+                        80,
+                        800.0,
+                        1200.0,
+                        "Source95 original confession",
+                        "Approved original English audio",
+                        List.of(
+                                sourceScene(
+                                        0,
+                                        clip.sourceStartTimeSeconds(),
+                                        clip.sourceEndTimeSeconds(),
+                                        words
+                                ),
+                                narrationScene(1, 900.0, 903.0, "The trial continues.")
+                        )
+                );
+        var saved = fixture.service.submit(95L, source95Plan);
+        assertThat(saved.plan().scenes().getFirst().sourceDialogueWords())
+                .hasSize(12)
+                .extracting(AnimeMomentHookFinalEditorialPlanSubmission.VerifiedSourceWord::verifiedText)
+                .contains("Yeah.", "deny", "it.");
+
+        var unsafeWithoutSourceWords = new AnimeMomentHookFinalEditorialPlanSubmission(
+                manifest.sourceFingerprint(),
+                "context-fingerprint",
+                "candidate-1",
+                80,
+                800.0,
+                1200.0,
+                "Source95",
+                "Missing speech captions",
+                List.of(
+                        sourceScene(0, clip.sourceStartTimeSeconds(), clip.sourceEndTimeSeconds(), List.of()),
+                        narrationScene(1, 900.0, 903.0, "The trial continues.")
+                )
+        );
+        assertThatThrownBy(() -> fixture.service.submit(95L, unsafeWithoutSourceWords))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("requires all verified words");
+    }
+
     private Fixture fixture(AnimeEpisodeEditorialContextResponse context) {
         AnimeMomentHookFinalEditorialPlanRepository repository =
                 mock(AnimeMomentHookFinalEditorialPlanRepository.class);
@@ -211,9 +300,9 @@ class AnimeMomentHookFinalEditorialCaptionQualityTests {
         AnimeMomentHookEditorialPackageResponse editorialPackage = editorialPackage();
         AnimeMomentHookEditorialScriptResponse script = script();
 
-        when(contextService.get(86L)).thenReturn(context);
-        when(packageService.getCurrent(86L)).thenReturn(editorialPackage);
-        when(scriptService.getCurrent(86L, "candidate-1")).thenReturn(script);
+        when(contextService.get(context.sourceContentId())).thenReturn(context);
+        when(packageService.getCurrent(context.sourceContentId())).thenReturn(editorialPackage);
+        when(scriptService.getCurrent(context.sourceContentId(), "candidate-1")).thenReturn(script);
 
         ObjectMapper objectMapper = new ObjectMapper();
         AnimeMomentHookFinalEditorialPlanService service =
