@@ -1,0 +1,585 @@
+{
+  "schema": "source119-targeted-independent-correction-pass2-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "sourceTitle": "Jujutsu Kaisen S03E12 — Yuta Triple Domain",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "phase": 46,
+  "reviewDate": "2026-10-11",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalAudioStreamIndex": 1,
+  "rawOriginalWordCount": 1733,
+  "originalWhisperxCachedWindowsPreserved": 140,
+  "originalFullContextualPassesPreserved": true,
+  "reviewMethod": "Independent re-evaluation from exact raw Spring WhisperX + source-attached dubbed CC and context; source-first lexical verdicts recorded before ledger agreement comparisons. Prior proposals were visible in surrounding repository context, so strict answer-blinding is not claimed; no direct ChatGPT actor-audio listening. No newly generated audio/ASR.",
+  "originalRawIdentityVerification": {
+    "firstIndex": 0,
+    "lastIndex": 159,
+    "rawIndexesMatched": 160,
+    "againstOriginalContextualPass1": true,
+    "againstOriginalContextualPass2": true,
+    "indexTextStartEndConfidenceMismatches": 0,
+    "rawClockModificationCount": 0
+  },
+  "targetedIndependentPass2": {
+    "range": [
+      0,
+      159
+    ],
+    "reviewedTargetedFlaggedWordCount": 14,
+    "reviewedUnindexedGapCount": 1,
+    "correctionProposalsIndependentlySupported": 2,
+    "retainedTextFindings": 12,
+    "previousProposalsAgreed": 14,
+    "previousProposalsDisagreed": 0,
+    "additionalPositiveLexicalErrorsFound": 0,
+    "coverageIsOnlyFlaggedUnionAndNeighbors": true,
+    "nextRange": [
+      160,
+      319
+    ],
+    "pass2Complete": false,
+    "sourceWideCorrectionsApproved": false
+  },
+  "wordIssues": [
+    {
+      "issueId": "word-4",
+      "originalIndex": 4,
+      "rawOriginalText": "we'll",
+      "rawStartSeconds": 5.227,
+      "rawEndSeconds": 5.387,
+      "rawWhisperConfidence": 0.359,
+      "sourceDubCcCueIds": [
+        0
+      ],
+      "sourceDubCcText": [
+        "With supplies being limited, we'll need to add a rule allowing passage in and out of the colony."
+      ],
+      "originalNeighborWordIndexes": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "originalNeighborText": "being limited, we'll need to",
+      "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+      "independentlyProposedEffectiveText": "we'll",
+      "rationale": "CC0 repeats 'we'll need'; low WhisperX score alone is not evidence to change word.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-26",
+      "originalIndex": 26,
+      "rawOriginalText": "Dhruv,",
+      "rawStartSeconds": 11.69,
+      "rawEndSeconds": 12.071,
+      "rawWhisperConfidence": 0.707,
+      "sourceDubCcCueIds": [
+        1
+      ],
+      "sourceDubCcText": [
+        "But I can't afford to let players like Druve, who attack people indiscriminately, leave the barriers."
+      ],
+      "originalNeighborWordIndexes": [
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "originalNeighborText": "players like Dhruv, who attack",
+      "independentSourceFirstVerdict": "RETAIN_CANONICAL_SPELLING",
+      "independentlyProposedEffectiveText": "Dhruv,",
+      "rationale": "CC1 renders phonetic 'Druve'; original indexed Dhruv is the JJK character Dhruv Lakdawalla. A spelling reconciliation, not an acoustic distinction.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-34",
+      "originalIndex": 34,
+      "rawOriginalText": "I",
+      "rawStartSeconds": 16.873,
+      "rawEndSeconds": 16.913,
+      "rawWhisperConfidence": 0.497,
+      "sourceDubCcCueIds": [
+        2
+      ],
+      "sourceDubCcText": [
+        "I should wait until the players like him are eliminated from the other colonies first."
+      ],
+      "originalNeighborWordIndexes": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "originalNeighborText": "the barriers. I should wait",
+      "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+      "independentlyProposedEffectiveText": "I",
+      "rationale": "Beginning of the identical 'I should wait' clause in English dub CC2.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-42",
+      "originalIndex": 42,
+      "rawOriginalText": "are",
+      "rawStartSeconds": 18.634,
+      "rawEndSeconds": 18.714,
+      "rawWhisperConfidence": 0.391,
+      "sourceDubCcCueIds": [
+        2
+      ],
+      "sourceDubCcText": [
+        "I should wait until the players like him are eliminated from the other colonies first."
+      ],
+      "originalNeighborWordIndexes": [
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "originalNeighborText": "like him are eliminated from",
+      "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+      "independentlyProposedEffectiveText": "are",
+      "rationale": "Matches CC2 'players like him are eliminated' within the same complete utterance.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-52",
+      "originalIndex": 52,
+      "rawOriginalText": "is",
+      "rawStartSeconds": 23.296,
+      "rawEndSeconds": 23.377,
+      "rawWhisperConfidence": 0.369,
+      "sourceDubCcCueIds": [
+        3
+      ],
+      "sourceDubCcText": [
+        "Communication between colonies is a must."
+      ],
+      "originalNeighborWordIndexes": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "originalNeighborText": "between colonies is a must.",
+      "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+      "independentlyProposedEffectiveText": "is",
+      "rationale": "Matches CC3 'Communication between colonies is a must.'",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-55",
+      "originalIndex": 55,
+      "rawOriginalText": "There's",
+      "rawStartSeconds": 24.377,
+      "rawEndSeconds": 24.557,
+      "rawWhisperConfidence": 0.904,
+      "sourceDubCcCueIds": [
+        3,
+        4
+      ],
+      "sourceDubCcText": [
+        "Communication between colonies is a must.",
+        "There's the two rules Fushiguro proposed, a means of communication and passage in and out of the colonies."
+      ],
+      "originalNeighborWordIndexes": [
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "originalNeighborText": "a must. There's the two",
+      "independentSourceFirstVerdict": "RETAIN_COLLOQUIAL_DUB_TEXT",
+      "independentlyProposedEffectiveText": "There's",
+      "rationale": "Raw and original English-dub CC4 both explicitly use colloquial 'There's the two rules'; don't normalize the actor's dialogue grammar.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-67",
+      "originalIndex": 67,
+      "rawOriginalText": "in",
+      "rawStartSeconds": 28.519,
+      "rawEndSeconds": 28.579,
+      "rawWhisperConfidence": 0.338,
+      "sourceDubCcCueIds": [
+        4
+      ],
+      "sourceDubCcText": [
+        "There's the two rules Fushiguro proposed, a means of communication and passage in and out of the colonies."
+      ],
+      "originalNeighborWordIndexes": [
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "originalNeighborText": "and passage in and out",
+      "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+      "independentlyProposedEffectiveText": "in",
+      "rationale": "Matches CC4 'passage in and out of the colonies'.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-74",
+      "originalIndex": 74,
+      "rawOriginalText": "we'll",
+      "rawStartSeconds": 30.051,
+      "rawEndSeconds": 30.191,
+      "rawWhisperConfidence": 0.165,
+      "sourceDubCcCueIds": [
+        5
+      ],
+      "sourceDubCcText": [
+        "so we'll need four additional rules to get the situation under control."
+      ],
+      "originalNeighborWordIndexes": [
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "originalNeighborText": "colonies, so we'll need four",
+      "independentSourceFirstVerdict": "RETAIN_WITH_LOW_ASR_CONFIDENCE",
+      "independentlyProposedEffectiveText": "we'll",
+      "rationale": "WhisperX confidence 0.165; CC5 independently says 'so we'll need'; good contextual text support but no direct listening certification.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-78",
+      "originalIndex": 78,
+      "rawOriginalText": "wolves",
+      "rawStartSeconds": 31.231,
+      "rawEndSeconds": 31.471,
+      "rawWhisperConfidence": 0.452,
+      "sourceDubCcCueIds": [
+        5
+      ],
+      "sourceDubCcText": [
+        "so we'll need four additional rules to get the situation under control."
+      ],
+      "originalNeighborWordIndexes": [
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "originalNeighborText": "four additional wolves to get",
+      "independentSourceFirstVerdict": "PROPOSE_EVIDENCED_LEXICAL_CORRECTION",
+      "independentlyProposedEffectiveText": "rules",
+      "rationale": "Raw 'wolves' conflicts with CC5 'four additional rules' and prior CC4 'two rules'; the latter is about colony regulations, not animals. Retain original 31.231–31.471s word anchor, not a new time.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-80",
+      "originalIndex": 80,
+      "rawOriginalText": "get",
+      "rawStartSeconds": 31.611,
+      "rawEndSeconds": 31.751,
+      "rawWhisperConfidence": 0.496,
+      "sourceDubCcCueIds": [
+        5
+      ],
+      "sourceDubCcText": [
+        "so we'll need four additional rules to get the situation under control."
+      ],
+      "originalNeighborWordIndexes": [
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "originalNeighborText": "wolves to get the situation",
+      "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+      "independentlyProposedEffectiveText": "get",
+      "rationale": "CC5 says 'to get the situation under control.'",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-90",
+      "originalIndex": 90,
+      "rawOriginalText": "and",
+      "rawStartSeconds": 35.552,
+      "rawEndSeconds": 35.633,
+      "rawWhisperConfidence": 0.454,
+      "sourceDubCcCueIds": [
+        6
+      ],
+      "sourceDubCcText": [
+        "Everyone's still at their physical and emotional limit from Shibuya."
+      ],
+      "originalNeighborWordIndexes": [
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "originalNeighborText": "their physical and emotional limit",
+      "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+      "independentlyProposedEffectiveText": "and",
+      "rationale": "CC6 pairs 'physical and emotional limit'; independent contextual support.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-95",
+      "originalIndex": 95,
+      "rawOriginalText": "Kojo,",
+      "rawStartSeconds": 39.214,
+      "rawEndSeconds": 39.714,
+      "rawWhisperConfidence": 0.798,
+      "sourceDubCcCueIds": [
+        7
+      ],
+      "sourceDubCcText": [
+        "Kojo, I won't let you kill your best friend twice."
+      ],
+      "originalNeighborWordIndexes": [
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "originalNeighborText": "from Shibuya. Kojo, I won't",
+      "independentSourceFirstVerdict": "PROPOSE_CANONICAL_ORTHOGRAPHIC_CORRECTION",
+      "independentlyProposedEffectiveText": "Gojo,",
+      "rationale": "Raw + CC7 both spell 'Kojo', but the established character and best-friend-twice context identify Satoru Gojo. Orthography only; no claim of raw phoneme verification.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-140",
+      "originalIndex": 140,
+      "rawOriginalText": "you",
+      "rawStartSeconds": 63.155,
+      "rawEndSeconds": 63.235,
+      "rawWhisperConfidence": 0.076,
+      "sourceDubCcCueIds": [
+        12
+      ],
+      "sourceDubCcText": [
+        "Can you carry me?"
+      ],
+      "originalNeighborWordIndexes": [
+        138,
+        139,
+        140,
+        141,
+        142
+      ],
+      "originalNeighborText": "barrier. Can you carry me?",
+      "independentSourceFirstVerdict": "RETAIN_WITH_LOW_ASR_CONFIDENCE",
+      "independentlyProposedEffectiveText": "you",
+      "rationale": "WhisperX confidence 0.076; CC12 and complete raw clause 'Can you carry me?' match, but direct acoustic verification remains unavailable.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    },
+    {
+      "issueId": "word-152",
+      "originalIndex": 152,
+      "rawOriginalText": "a",
+      "rawStartSeconds": 67.379,
+      "rawEndSeconds": 67.419,
+      "rawWhisperConfidence": 0.483,
+      "sourceDubCcCueIds": [
+        14
+      ],
+      "sourceDubCcText": [
+        "Why don't we take a quick rest?"
+      ],
+      "originalNeighborWordIndexes": [
+        150,
+        151,
+        152,
+        153,
+        154
+      ],
+      "originalNeighborText": "we take a quick rest?",
+      "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+      "independentlyProposedEffectiveText": "a",
+      "rationale": "CC14 'take a quick rest?' matches original 'a' in raw original clause.",
+      "lexicalEvidence": [
+        "Spring original raw source119 context issue #3081",
+        "original attached English-dub CC source119 issue #3083",
+        "canonical source/story context when named"
+      ],
+      "pass1AgreementAfterIndependentSourceReview": "AGREES",
+      "sourceWordTimePreserved": true,
+      "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+      "directDubListeningPerformed": false,
+      "actorNativeWordTimingCertified": false,
+      "springCorrectionApplied": false
+    }
+  ],
+  "unindexedAudioPresenceIssues": [
+    {
+      "issueId": "unindexed-time-049.457-056.990",
+      "rawWordBeforeIndex": 116,
+      "rawWordAfterIndex": 117,
+      "rawWordBeforeEndSeconds": 49.457,
+      "rawWordAfterStartSeconds": 56.99,
+      "durationSeconds": 7.533,
+      "precedingDubCcCue": 9,
+      "followingDubCcCue": 10,
+      "independentFinding": "UNRESOLVED_AUDIO_PRESENCE_NO_CC_POSITIVE_SPEECH_EVIDENCE",
+      "rationale": "CC9 ends at50s; CC10 starts at56s. No indexed words or CC-specified intervening utterance. Neither silence nor missing speech can be proved without actual acoustic consumption. No words or word clocks may be fabricated.",
+      "sourceAudioCaptionUnsafeIfSelected": true,
+      "missingLexicalContentProven": false,
+      "pass1GapComparison": "AGREES_KEEP_UNRESOLVED",
+      "directAudioListeningPerformed": false
+    }
+  ],
+  "unresolvedGlobalSourceSpeechRisks": [
+    "Source119 late actor dialogue, original transcript gaps and overlapped/displaced clocks outside this batch are not closed by this lexical shard.",
+    "Even CC-matching low-confidence words do not become acoustically attested source-native captions.",
+    "The 49.457–56.990s word-free interval remains unproven silence if selected for native dialogue."
+  ],
+  "currentSpringVerification": "LAST_CONFIRMED_HTTP404_MISSING_RECORD_ISSUE_3224_NOT_READY",
+  "springSubmissionMade": false,
+  "nativeCaptionApproved": false,
+  "creatorVoiceoverQaDone": false,
+  "renderAuthorized": false,
+  "paidProcessingRun": false,
+  "youtubeWritePerformed": false,
+  "next": "Phase47 independently challenge targeted flags/omissions and utterance neighbors original indexes160–319 from immutable raw/source English dubbed CC and preexisting local acoustics; keep Pass1 comparisons secondary; only after full targeted pass and resolved disputed speech may create/approve effective correction overlay and obtain actual Spring READY/zero ambiguity."
+}
