@@ -802,6 +802,17 @@ Until the source94 benchmark and implementation are accepted, do not pretend
 this gate is live. The current 1080x1920 production baseline remains the active
 renderer contract.
 
+### Step 26A — Promote *only* the QA-approved master into generated/final (2026-10-10 user decision)
+
+**Folder contract:** every renderer job continues to write immutable/revision-suffixed versions under `generated/videos/` (including retries, failures, superseded renders). The manually publishable master lives under `generated/final/content-{sourceContentId}-moment-hook-candidate-{candidateIndex}-final.mp4`, accompanied by `.mp4.json` evidence manifest. Preserve the source MP4 in `videos/`; export a byte-identical copy only **after** Step24/25 model QA PASS, real file SHA verification, accepted media job/revision, overall>=8.5/hook>=8/pacing>=8 and no critical defects. **A successful FFmpeg or media-job COMPLETED is never sufficient for promotion.**
+
+**Implementation status 2026-10-10: code/test STAGED on feature branch, NOT YET DEPLOYED or executed:** `media-worker/app/final_short_promotion.py` via `POST /api/v1/media/final-short/promote` and idempotent control `media.final-short.promote` (requires `idempotencyKey`). Required control args: `sourceContentId`, `candidateIndex`, `mediaJobId`, `sourceFileName`, `expectedSha256`, `qaStatus:"PASS"`, `overallScore`, `hookScore`, `pacingScore`, `criticalDefects:false`, and `qaEvidencePath`. A later new revision supersedes existing current final only when caller additionally supplies `expectedExistingSha256` matching the old final; never silently overwrite a different version. Manifest records accepted original filename, job ID, score, SHA and ledger pointer; no public/platform status is inferred. `generated/final/` should contain the actual latest accepted revision for each source/candidate, not every preview.
+
+**Backfill after safe deployment:** source94 candidate1 accepted job36 `content-94-moment-hook-candidate-1-naoya-eg-r90e980ca.mp4` SHA `7a68fecb7f57143757ad2f8c2e5f3e1b0a8324be17e12b2485c8200818720353` -> `generated/final/content-94-moment-hook-candidate-1-final.mp4`. Source95 candidate0 accepted job39 `content-95-moment-hook-candidate-0-source95-r2168dc0f.mp4` SHA `ac376b717f32d81b0eabec76075c8fc71472327ce2584c957b478616c3484df9` -> `generated/final/content-95-moment-hook-candidate-0-final.mp4`. Maki original v1 job35 r6f8a5886 is **rejected** and never to be promoted.
+
+**Operational hold:** source119 whole-episode local CPU WhisperX is actively running. Do not restart/redeploy media worker/control stack just to activate the new export. The folder feature is not live and existing local final copies have **not** been verified/created by this chat; wait for safe ASR terminal state and deployment verification. If user needs to reupload Maki immediately, they may copy the exact SHA-verified approved render themselves, without waiting for API feature deployment. **All YouTube Studio upload/publication remains user-operated.**
+
+
 ### Step 26 — Finalize the Short and notify the user
 
 Final deliverable:
