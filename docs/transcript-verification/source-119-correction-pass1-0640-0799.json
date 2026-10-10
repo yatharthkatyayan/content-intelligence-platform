@@ -1,0 +1,23 @@
+{
+  "sourceContentId": 119,
+  "phase": 39,
+  "pass": "TARGETED_CORRECTION_PASS_1",
+  "range": [
+    640,
+    799
+  ],
+  "status": "PROVISIONAL_NOT_READY",
+  "rawWordsChecked": 160,
+  "flaggedWords": 45,
+  "unindexedTimingGaps": 10,
+  "proposals": {
+    "685": "Okkotsu!",
+    "701": "hand.",
+    "714": "I've",
+    "769": "cursed",
+    "792": "Okkotsu."
+  },
+  "nextRawIndex": 800,
+  "immutableRaw": true,
+  "springReady": false
+}
