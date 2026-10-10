@@ -64,7 +64,7 @@ In that case:
 
 | Date | Short | Source | Viewer score | Status |
 | --- | --- | --- | ---: | --- |
-| 2026-10-10 | Yuji Was Innocent. He Still Pleaded Guilty. — G9 job39 | JJK S03E09 / source95 | **8.6 / 10** | **AI QA PASS — unlisted review eligible; public release not authorized** |
+| 2026-10-10 | Yuji Was Innocent. He Still Pleaded Guilty. — G9 job39 | JJK S03E09 / source95 | **8.6 / 10** | **AI QA PASS — local final master; USER-ONLY YouTube Studio upload/publishing** |
 | 2026-10-08 | Naoya Really Thought Maki Needed a Toji Lecture — G9 v2 | JJK S03E04 / source94 | **8.5 / 10** | **AI QA PASS — unlisted upload eligible; no public release** |
 | 2026-10-07 | Maki's massacre needs three verdicts, not one | JJK S03E04 / source94 | **8.0 / 10** | Final generated; not yet published |
 
@@ -338,6 +338,9 @@ The QA-passed `naoya-ego-maki-reversal` v2 / media job **#36**, score **8.5 over
 ---
 
 ## 2026-10-10 — Yuji Was Innocent. He Still Pleaded Guilty. — final G9 job39
+
+**2026-10-10 latest user override:** Any historical note in this score ledger suggesting the assistant may stage an UNLISTED or PRIVATE review upload is **revoked**. The job39 score remains a model-led **8.6** prediction and the accepted MP4 stays local; the user, not ChatGPT or an operator/API workflow, will upload/modify/schedule/publish in YouTube Studio. Read-only analytics may calibrate this score later. No media or existing score rerender is required.
+
 
 ### Exact final master
 
