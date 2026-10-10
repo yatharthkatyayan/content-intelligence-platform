@@ -10,11 +10,11 @@
 
 **Agent MUST read** `AGENTS.md` newest P0, `docs/AGENT_BOOTSTRAP.md`, full `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md` newest P0, this SOP Step11/selected-audio QA sections, current run, original source/pass/gap ledgers and live Spring state. Older "two EXTRA correction passes" wording later in this file describes only source119 and is overridden as a future default.
 
-## 2026-10-11 P0 hard stop — two correction-resolution passes before Spring READY and all audio QA
+## 2026-10-11 SOURCE119-only historical extra correction passes — superseded for future episodes
 
 **User decision; MUST READ before Step11/Step12/Steps16–21, and on every resumed source119 Short chat.** Full-episode **direct model listening to every original dubbed word is DEFERRED** because the active ChatGPT media transport cannot currently perform it. Do not claim it happened. This is **not** permission to skip any other caption/audio step: use exact source-fingerprinted `WHISPER_X` word timing, original English-dub closed captions as non-authoritative corroboration, cached real locally aligned diagnostics, contextual cross-checks and available technical/selected-scene audio controls.
 
-**Mandatory Step11 exit checklist (all must PASS; otherwise remain in caption validation):**
+**Source119-only Step11 remediation checklist (all must PASS; future episodes use the two correction-integrated passes specified above):**
 - Whole original English-dub episode WhisperX imported; actual raw words/indexes/timestamps kept immutable; meaningful missing dialogue gaps scoped and repaired when possible using bounded existing local audio tools.
 - **Full original indexed Pass1 + independent full original Pass2 complete.** For source119 these two 1,733-word contextual passes are **already DONE; do NOT redo them wholesale**.
 - **Additional CORRECTION PASS 1** records a proposed resolved disposition for **every** flagged error, omission, short/long dropout, displaced/missing CC-backed speech, low-confidence mismatch, canonical name, phrase, overlap/held word and unsafe source-audio region. Include the **union** of issues in both baseline pass ledgers, not only corrections both passes agree on; compare actual source evidence. Do not silently drop unindexed dubbed speech.
