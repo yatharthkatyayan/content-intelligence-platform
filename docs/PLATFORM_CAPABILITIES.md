@@ -1,5 +1,16 @@
 # Platform Capabilities and Control Index
 
+## 2026-10-11 P0 caption verification runtime interpretation and audio QA
+
+**Operator must read `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`, `docs/NEXT_SHORT_CREATION_SOP.md` latest P0 notes and source-specific risk/pass ledgers before invoking audio/transcript verification or starting post-caption production.**
+
+**Capability distinction (no new endpoint claimed):** The platform can cache/import local source-fingerprinted full-episode `WHISPER_X` word timing, run **source-specific bounded** original-dub alignment/ASR diagnostics, read source CC as supporting evidence, inspect real source pictures, persist complete corrected verification via `episode.transcript-verification.submit`, and read runtime state via `episode.transcript-verification`. ChatGPT still cannot actually **hear every source word through current connector transport**, so the `DIRECT_FULL_DUB_LISTENING_DEFERRED` item is separately future scope; never present local ASR results, source text or image frames as direct human/model hearing.
+
+**Binding runtime gate:** original full indexed contextual Pass1 and independent Pass2 → **two additional independent correction-verification passes over the union of all flagged errors/omissions, including unindexed/unaligned dub** → explicit final resolution/approved effective correction overlay → complete verified Spring submission → **`READY` with zero lexical ambiguity on independent readback** → strict selected native-audio caption coverage, source clip/utterance boundaries, TTS/caption sync, no audio collisions, actual A/V PTS, final mastering and render QA. If genuine speech remains without actual aligned word timestamps, mark native `SOURCE_AUDIO_CAPTION_UNSAFE`, do not supply made-up captions, and do not call the problem solved without addressing lexical transcription separately. A missing Spring record is a hard stop.
+
+**Source119 last verified actual read [#3187](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3187): HTTP404/no final verification record**, despite completed contextual original1,733×2. No runtime status change in this documentation-only decision. Reuse 140 existing local14s/2s source119 caches and original word timestamps. See [current source119 audit](transcript-verification/source-119-two-pass-quality-audit-2026-10-11.md).
+
+
 ## 2026-10-10 audio stability — one whole-episode job with cached recovery
 
 **User's new governing rule:** Start/reuse **one logically whole-episode original-dub WHISPER_X CPU job** and finish the complete source-aligned baseline before manual caption correction. The supervised job may run internally as overlapping saved windows: that is one resilient episode operation rather than hundreds of chat-authored requests or one fragile large inference. If stopped, call read-only job status, identify exact missing interval, resume existing source-fingerprinted cached job with the same validated stream/model/windows/overlap, and check for real checkpoint advancement; don't retranscribe completed windows. Current source119 uses 14s windows/2s overlap and medium.en. Do not arbitrarily change to 30s/6s, another provider, or another engine.
