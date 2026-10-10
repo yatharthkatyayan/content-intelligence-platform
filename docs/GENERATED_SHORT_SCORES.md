@@ -7,6 +7,13 @@ Updated: 2026-10-10
 `generated/videos/` contains **all** render revisions. Only a named revision with completed/model-led QA **overall>=8.5, hook>=8, pacing>=8, zero known critical defects** and verified SHA can be exported into `generated/final/` for manual Studio upload, never simply because FFmpeg or media job completed. Accepted source94 Maki: **job36 r90e980ca, 60.062s, SHA 7a68fecb7f57143757ad2f8c2e5f3e1b0a8324be17e12b2485c8200818720353**; source94 job35 **r6f8a5886, 65.271s REJECTED** and must stay only under `generated/videos/`. Accepted source95 Yuji job39 r2168dc0f QA8.6 is also eligible after the mechanism deploys. Exported stable per-candidate final path and local manifest are described in SOP Step26A. **Feature implementation staged, not deployed yet; do not claim final exports physically exist.** No platform YouTube writes.
 
 
+## New prepublication color/finish QA — every Short earns its look (2026-10-10)
+
+**Supersedes the artistic assumption that all new anime Shorts must look like G9 source94.** Review the *actual* finished encoded Short and a representative spread of source/rendered frames for that Short's changing environments, characters, moving action, dark and bright sequences, FX and payoff where present. Prefer polished, natural-looking color, expressive but readable contrast, vibrant intentional composition, distinct visible subjects, protected highlights/shadows and coherent shot-to-shot color. Do not reward max darkness, crushed black, excessive saturation/one-color tint or an indiscriminately copied G9 grade. Scene/section-specific grades may improve quality **if technically supported and visually justified**, but inconsistent color pops and distracting cross-shot differences should be penalized. A neutral ungraded look is allowed to win.
+
+Model-led QA must explicitly state **which per-Short look was chosen**, whether representative frame comparisons and moving scene/transition checks were performed, what looked better/worse, and any remaining risk. Inspect caption colors and phone-safe legibility **after the grade-before-caption composition** and ensure no new flicker/banding/highlight loss or art-color damage. If visual polish is materially weak, revise before labeling PASS, even when numeric minimums are met. Existing 8.5 overall /8 hook /8 pacing and zero-critical-defect thresholds still apply. **Previous source94/source95 finished QA scores are historical and not invalidated retroactively.** Current renderer's local-anime default G9 is a **technical fallback, not a user-mandated editorial result**; section-specific grading is not yet implemented and must not be claimed active.
+
+
 ## Purpose
 
 This is the canonical pre-publication viewer-score ledger for finished generated
