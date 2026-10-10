@@ -10,7 +10,7 @@
   "originalWordCount": 1733,
   "originalAudioStreamIndex": 1,
   "originalWhisperxCachedWindows": 140,
-  "status": "INDEPENDENT_SOURCE_FIRST_REVIEW_COMPLETE_PASS1_COMPARISON_PENDING",
+  "status": "PHASE49_INDEPENDENT_PASS2_COMPARISON_COMPLETE_CORRECTIONS_NOT_APPROVED",
   "method": "Independent source-first lexical/clock review of Spring source119 original WhisperX #3081, original dubbed-English CC #3083, genuine source-matched original-dub aligned #3094/#3096; did not consult Correction Pass1 issue verdicts for initial decisions. Direct model listening unavailable and not claimed; strict answer-blinding from past history not claimed.",
   "originalIdentityCrossCheck": {
     "range": [
@@ -2080,5 +2080,113 @@
   "newASRStarted": false,
   "renderStarted": false,
   "springVerificationSubmitted": false,
-  "next": "Compare independently decided 42 cases and five gaps to original targeted Correction Pass1, preserve discrepancies. Next Phase50 original indexes640–799. Final Spring READY/zero ambiguity required before creative/render."
+  "next": "Phase50 original indexes640–799 targeted source119 independent correction Pass2, preserving full source raw and five gap risks. All discrepancies/new hints need both-pass adjudication before effective Spring import or creative render.",
+  "pass1ComparisonAfterSourceFirstEvidence": {
+    "priorPass1Path": "docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
+    "flaggedIndexCount": 42,
+    "identicalLexicalProposals": 40,
+    "disagreements": [
+      {
+        "index": 498,
+        "original": "Kudo,",
+        "pass1Proposal": null,
+        "pass2IndependentProposal": "Kuro,",
+        "verdict": "NEW_PASS2_PROVISIONAL_PROPOSAL",
+        "clockSafe": false,
+        "finalApproved": false
+      },
+      {
+        "index": 499,
+        "original": "Rushi,",
+        "pass1Proposal": null,
+        "pass2IndependentProposal": "Urushi,",
+        "verdict": "NEW_PASS2_PROVISIONAL_PROPOSAL",
+        "clockSafe": false,
+        "finalApproved": false
+      }
+    ],
+    "allPreviousEightOneToOneDraftEditsIndependentlySupported": true,
+    "allNewProposalsReopenBothPassesBeforeFinalApproval": true,
+    "noFinalOverlayApplied": true
+  },
+  "verifiedSourceAudioGapUnion": {
+    "sourceIntervals": [
+      [
+        471.786,
+        486.71
+      ],
+      [
+        494.03,
+        499.477
+      ],
+      [
+        502.804,
+        525.53
+      ],
+      [
+        563.15,
+        571.74
+      ],
+      [
+        575.885,
+        584.136
+      ]
+    ],
+    "allFiveMatchingPass1RiskRegions": true,
+    "realOriginalDubRecovered": [
+      [
+        502.323,
+        505.659
+      ],
+      [
+        510.395,
+        516.02
+      ],
+      [
+        517.777,
+        523.88
+      ]
+    ],
+    "displacementOriginalIndexes": [
+      542,
+      543,
+      544,
+      545,
+      546,
+      547,
+      548
+    ],
+    "overlapBoundaryNeedsNextIndex640": true,
+    "unknownWordFreeRegionsNotDeclaredSilence": true,
+    "originalEnglishDubDialogueWordTimeApproval": false
+  },
+  "phase49Outcome": {
+    "sourceOriginalIndexedRange": [
+      480,
+      639
+    ],
+    "originalIdentityVerifiedVsBothPriorPasses": 160,
+    "originalIdentityMismatches": 0,
+    "independentlyReviewedFlaggedOriginalIndexes": 42,
+    "matchingPreviousPass1Decisions": 40,
+    "newSecondPassCorrectionsRequiringPass1Rereview": [
+      498,
+      499
+    ],
+    "newNeighborUnresolvedRawIndex": 555,
+    "sourceWordFreeGapsAtLeast3s": 5,
+    "confirmedLongOmittedOrDisplacedSpeechRegion": [
+      502.804,
+      525.53
+    ],
+    "sourceOriginalAudioDiagnosticsReused": [
+      3094,
+      3096
+    ],
+    "directDubListeningPerformed": false,
+    "sourceOriginalRawWordOrTimestampChanges": 0,
+    "originalCachedMediaJobsChanged": 0,
+    "finalEffectiveCorrectionOverlaySubmitted": false,
+    "springReady": false
+  }
 }
