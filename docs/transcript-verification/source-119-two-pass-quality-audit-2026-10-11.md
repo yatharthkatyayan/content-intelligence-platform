@@ -1,5 +1,17 @@
 # Source119 independent two-pass transcript-quality audit — 2026-10-11 IST
 
+## 2026-10-11 binding user correction to this audit — action is two independent correction passes
+
+**The user's newer rule supersedes any previous plan to go directly from Phase33 proposal consolidation to Spring submission or Phase35 shot/audio edits.** Direct full-episode ChatGPT auditory checking is a **deferred future capability**; missing direct listening must not be falsely attested and is **not itself today's blocker**. The unresolved transcript correction work **IS** a present hard blocker. The two existing 1,733-index contextual word review passes are real/reusable, so don't repeat them wholesale. **Two NEW INDEPENDENT correction-reconciliation passes** must scrutinize every error, omission, name, disputable token, low-confidence mismatch, unindexed spoken section, flagged overlap/gap, and accompanying sentence context from the **union** of both existing passes and source gap audits:
+
+- **Correction Pass1:** exhaustively adjudicate each flagged item with original raw index or unindexed source interval, original source CC, prior actual source-matched local diagnostic results and defensible contextual/terminology evidence; record corrections/suppression/unchanged, unresolved lexical problem and true source-word-clock safety separately.
+- **Independent Correction Pass2:** re-open original raw/CC/evidence for every flagged item and neighboring speech, seek missed words, invalid name corrections, duplicated/omitted words, misgrouped phrases and unsafe timing, then reconcile pass disagreements; additional discovered issue goes through both passes. Provide final merged ledger with full flagged-issue coverage (no dropped problem).
+- **Only when every known lexical error/omission receives a supported resolution**, prepare and apply final corrected-word/suppression overlay and full **Spring source119 verification submission**; **independently read back `READY` and zero ambiguous spans**. If this cannot be achieved without unsupported wording, leave source119 BLOCKED; do not manufacture confidence or mark unresolved errors as verified.
+- Unanchored words remain forbidden as precise native `PLAY_SOURCE` subtitles until genuine timing exists; other selected source, actor-audio, creator-narration, TTS/caption, cut/sync, final audio mastering and actual MP4 QA are **independently strict AFTER READY**, not waived by deferred global model listening. No Step12 script/FinalPlan/render progression yet.
+
+**Current progress of the two NEW correction passes: NOT STARTED in this documentation turn.** Spring last confirmed 404/no verification record, not READY. All 140 original fingerprinted caches, original indexed 1,733 word clocks, existing full two contextual reviews and Phase34 visual storyboard preserved. Full governing detail: `AGENTS.md` latest P0, `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md` P0, `docs/NEXT_SHORT_CREATION_SOP.md` P0. This is policy/readiness documentation only, not the actual adjudication or runtime submission.
+
+
 **Verdict: INDEXED TWO-PASS CONTEXTUAL REVIEW COMPLETE; FULL EPISODE CAPTION VERIFICATION / READY INCOMPLETE.** This document answers the user's question whether original transcription and two caption passes were performed properly. Do not simplify the result to either “no pass happened” or “captions fully verified.”
 
 ## Verified repository and runtime basis
