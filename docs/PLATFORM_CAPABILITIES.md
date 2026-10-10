@@ -104,11 +104,13 @@ candidate stack before assigning the stable `:local` image tags. All hosted
 validation workflows are therefore `workflow_dispatch` only. See
 `docs/GITHUB_ACTIONS_POLICY.md`.
 
-## 2026-10-10 overlap policy versus REAL deployed behavior — no live migration
+## 2026-10-10 window-specific overlap mapping versus deployed local code
 
-**Currently implemented:** `control-agent/whisperx_episode_job.py` has hardcoded `OVERLAP_SECONDS=2.0`; its operator `local-media.whisperx-recovery-episode-start` exposes `windowDurationSeconds` (10–30s) but **does not expose an overlapSeconds parameter**. Current source119 JJK S03E12 is a valid active **14s/2s** original-English-dub `medium.en` job and must finish on this same checkpoint geometry. Existing Spring `episode.transcript-preprocess` supports `chunkSeconds/overlapSeconds` under the configured provider, and historic Groq provider whole-episode lossless chunking explicitly used **6s** overlap, but it is **not** the local WHISPER_X supervisor when global Groq is active.
+**Latest user rule for original English-dub WhisperX:** **14-second windows use 2-second overlap; 30-second windows use 6-second overlap.** This does not instruct every future job to use 6s. No overlap formula or default for other lengths has been authorized; follow the appropriate validated job/diagnostic-specific settings and read the transcription workflow.
 
-**User-approved future target, NOT CURRENT FUNCTIONALITY:** six seconds of overlapping original audio for **new** local WHISPER_X whole-episode jobs and bounded missing-dialogue reruns. Implement a guarded 6s default/configuration in the local supervisor in a later scoped change, validate windowDuration>overlap, midpoint ownership/stitching, source timestamp continuity, cache-fingerprint/config isolation, mixed-window resume, single-CPU safety and full-episode import with regression tests. Do not simply edit a constant and deploy while source119 is active; distinguish requested policy from deployed capability in subsequent run checks. The new future requirement is recorded in `docs/FUTURE_SCOPE.md`.
+**Actual local worker implementation (verified in active branch):** `control-agent/whisperx_episode_job.py` declares `OVERLAP_SECONDS = 2.0` and `WINDOW_SECONDS=30.0`; `windowDurationSeconds` supports 10–30, but there is **no overlapSeconds operator arg**. Thus 14s/2s is already supported and deployed for source119, whereas **30s/6s is NOT currently supported in this local supervisor**, even though generic Spring `episode.transcript-preprocess` has `chunkSeconds/overlapSeconds` and Groq lossless chunking historically used 6s. The worker's globally configured Groq provider is not an authoritative substitute for local WHISPER_X timestamps.
+
+**Future scoped engineering, not a live update:** implement/test window-dependent overlap (14→2, 30→6) with resume safety, deterministic midpoint window ownership, crossing-word precision, absolute timing, source/model/config identity, cached-interval compatibility and single-local-CPU protection. Do not blindly change global overlap to6. Avoid deployment/restart during source119's currently running 14s/2s `medium.en` job. See `docs/FUTURE_SCOPE.md` and `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`.
 
 ## Control-agent action catalog
 
