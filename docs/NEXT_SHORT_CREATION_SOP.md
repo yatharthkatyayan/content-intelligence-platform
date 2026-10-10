@@ -547,15 +547,6 @@ Do not let an old automatic candidate constrain a stronger cross-episode edit.
 
 Exit condition: every story beat is grounded to actual media.
 
-### Step 17G — Deliberate color-grade design per Short and scene (supersedes blanket G9)
-
-**2026-10-10 latest user policy: each Short deserves the best fitting polish, not a compulsory dark/gloomy or heavy G9 grade.** Study source frames and actual moving ranges for the selected opening, important characters/expressions, action, atmospheric transitions and payoff. Choose a **new visual finish tailored to that Short**, not a universal grading formula copied from the previous project. Grading may be natural/neutral, light, rich, vivid, G9 or another safe specifically validated treatment; stronger is not necessarily better. For different sections inside one Short, intentionally select different grades/strengths **if they make each section clearer/more beautiful**, balancing brightness, contrast, skin/hair/scene colors, readable shadows and protected highlights. The entire sequence must still feel visually cohesive. A nearly black/poorly composed source shot cannot be rescued by strong color boosts: prefer a better verified camera/shot/reaction treatment when possible.
-
-**Design evidence before locking:** document the Short-specific choice and any intended section map with source timestamps, side-by-side original/preview frames **and motion inspection** where available, explaining why this improves the viewing experience. During real Step24 complete-render QA, inspect actual output from distinct lighting/FX sections, transitions and phone-scale title/caption-safe regions; revise if dark, overly tinted, clipped, oversaturated, flat, artificial or inconsistent. Final editorial thresholds remain >=8.5 overall, >=8 hook/pacing and zero critical defects. No fixed number of grade presets, grading formula or shots per Short is imposed.
-
-**Technical truth:** deployed `CreativeRenderRequest.pictureGrade` is **one grade per render request**. Local anime still defaults missing profile to G9, so the authoritative request must explicitly carry the chosen profile to avoid accidental G9 in current workflow. An agent **must not fabricate per-shot grading support**; section-aware grade transport/application/QA is documented in `docs/FUTURE_SCOPE.md` for a later code/test/deployment phase. Until available, use the best confirmed whole-Short treatment and only separately validated compatible methods, not last-minute lossy post-caption grade changes. No audio/word-timing change, no bypass of caption verification and no forced deployment during source119 CPU WhisperX.
-
-
 ### Step 17 — Engineer framing shot by shot
 
 Prefer subject-aware portrait framing when the important subject/action remains
@@ -583,6 +574,15 @@ and never use crop to rescue semantically wrong footage.
 Exit condition: important faces/actions/reactions will remain visible.
 
 **Step17E production-quality checkpoint (2026-10-09):** EXTERNAL FinalPlan manual per-scene `videoShotEdits` specify full source-absolute interval coverage, portrait `focusX` and FIT_BLUR explicitly; Java respects these editorial settings over cached automatic shot analysis. The Java DB queue sends `pictureGrade=PREMIUM_SDR_MAX_RICH` and `renderProfile=STANDARD_1080` for local anime, retaining actor audio1.0x and immutable source-caption word clocks. Local updater [#2732](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2732) passed 138 focused Spring tests, deployed SHA `10f4a1c36fb9` healthy [#2735](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2735). The actual source95 frame t977.935 [#2736](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2736) validates a five-second 973–978 Higuruma sword source window; before full render compare Kokoro measured voiceover length (~4.776s in prior preview) with Java's integer duration. Shot-preset JSON is NOT an executable or approved full FinalPlan. See `docs/short-production-runs/2026-10-09-source95-step17e-production-parity.md`.
+
+### Step 17G — Deliberate color-grade design per Short and scene (supersedes blanket G9)
+
+**2026-10-10 latest user policy: each Short deserves the best fitting polish, not a compulsory dark/gloomy or heavy G9 grade.** Study source frames and actual moving ranges for the selected opening, important characters/expressions, action, atmospheric transitions and payoff. Choose a **new visual finish tailored to that Short**, not a universal grading formula copied from the previous project. Grading may be natural/neutral, light, rich, vivid, G9 or another safe specifically validated treatment; stronger is not necessarily better. For different sections inside one Short, intentionally select different grades/strengths **if they make each section clearer/more beautiful**, balancing brightness, contrast, skin/hair/scene colors, readable shadows and protected highlights. The entire sequence must still feel visually cohesive. A nearly black/poorly composed source shot cannot be rescued by strong color boosts: prefer a better verified camera/shot/reaction treatment when possible.
+
+**Design evidence before locking:** document the Short-specific choice and any intended section map with source timestamps, side-by-side original/preview frames **and motion inspection** where available, explaining why this improves the viewing experience. During real Step24 complete-render QA, inspect actual output from distinct lighting/FX sections, transitions and phone-scale title/caption-safe regions; revise if dark, overly tinted, clipped, oversaturated, flat, artificial or inconsistent. Final editorial thresholds remain >=8.5 overall, >=8 hook/pacing and zero critical defects. No fixed number of grade presets, grading formula or shots per Short is imposed.
+
+**Technical truth:** deployed `CreativeRenderRequest.pictureGrade` is **one grade per render request**. Local anime still defaults missing profile to G9, so the authoritative request must explicitly carry the chosen profile to avoid accidental G9 in current workflow. An agent **must not fabricate per-shot grading support**; section-aware grade transport/application/QA is documented in `docs/FUTURE_SCOPE.md` for a later code/test/deployment phase. Until available, use the best confirmed whole-Short treatment and only separately validated compatible methods, not last-minute lossy post-caption grade changes. No audio/word-timing change, no bypass of caption verification and no forced deployment during source119 CPU WhisperX.
+
 
 ### Step 18 — Engineer captions, narration and audio intent
 
@@ -986,13 +986,13 @@ database record or auto-default has been implemented. Implement operational
 persistence/orchestration in a later authorized coding phase if necessary,
 without skipping this manual Maki creative checkpoint.
 
-## Mandatory G9 color grading gate — 2026-10-08 (user-reconfirmed)
+## Historical source94 G9 lock — 2026-10-08, SUPERSEDED by 2026-10-10 per-Short grade policy
 
-For every **anime/local-media** Short, the approved **default and first-choice grading is G9 `PREMIUM_SDR_MAX_RICH`**. The user chose this from the 2026-10-08 source94 G4–G9 matched comparison and reconfirmed it must be **embedded in the active pipeline**, not forgotten as an experiment note. The shared media-worker now defaults omitted `pictureGrade` on `sourceUrl=local-media:...` requests to G9; image-only/non-anime defaults remain unchanged, and explicit lighter grade overrides are allowed **only with QA evidence** of unsafe blacks, blown highlights, or distorted authored colors.
+G9 `PREMIUM_SDR_MAX_RICH` was the user-selected benchmark for the original source94 project and remains a tested, supported profile; existing accepted Maki/Yuji artifacts and previously completed renders must not be rewritten solely because the later artistic rule changed.
 
-**Request discipline:** keep `"pictureGrade": "PREMIUM_SDR_MAX_RICH"` explicit in every generated anime render JSON anyway, for reproducibility across services and workers. Grade the **source picture before composition and ASS caption burn**, leaving orange/white caption styling pristine. This is the accepted SDR BT.709 grade, not HDR, and does not imply any mandated 4K upscale. Standard 1080×1920 remains the normal validated output. The final QA stage must explicitly verify G9 on the actual request/artifact and flag mismatches for re-render rather than silently downgrading visual finish.
+**CURRENT BINDING DIRECTION:** follow Step17G and the latest `AGENTS.md`: inspect each new Short's actual source/graded frames and choose **that Short's own** best look; no universal mandatory G9, no fixed formula and no forced dark/single-hue style. Per-scene grades may be aesthetically appropriate but require their own validated code/transport before agents can promise them. Existing runtime still defaults unspecified local-anime `pictureGrade` to G9: explicitly pass the supported chosen request-wide profile for now. Grading precedes caption burn and must not alter audio/timing.
 
-G9 baseline: `docs/short-production-runs/2026-10-08-source94-phase5e-g9-max-rich-render.json`.
+Historical source94 G9 benchmark file remains `docs/short-production-runs/2026-10-08-source94-phase5e-g9-max-rich-render.json`; this is **comparison evidence only**, not a required template for all future Shorts.
 
 ## HISTORICAL / REVOKED 2026-10-10 — Daily Short publishing target (2026-10-08)
 
@@ -1042,7 +1042,7 @@ The old `Shorts Release Scheduler` hourly automation is **disabled** and its sav
 
 An **existing** Spring cached source-window processing method is now operator-accessible as `episode.transcript-window-cache` with `{sourceContentId, startTimeSeconds, endTimeSeconds}`, bounded to **<=180 seconds** at the bridge. It can repair a specific transcript-window cache without repeating all unrelated windows, **provided the configured ASR engine is authoritative and cache identity is inspected**. Check `engine=WHISPER_X` when producing anime source-dialogue captions; do not use the action as a fake fix for an entire absent WhisperX transcript when the runtime provider is Groq. The original `episode.transcript-preprocess` remains a whole-episode operation with adjustable chunk/overlap (not source bounds). See `docs/PLATFORM_CAPABILITIES.md`.
 
-This is a recovery tool, **not** a waiver of full-episode caption validation, QA, or G9 grading.
+This is a recovery tool, **not** a waiver of full-episode caption validation, QA, or short-specific approved visual grading.
 
 ## Local-media-worker-only execution mandate — 2026-10-08 20:26 IST
 
@@ -1050,7 +1050,7 @@ This is a recovery tool, **not** a waiver of full-episode caption validation, QA
 
 The quality-first rule **outranks throughput**: accurate original-audio captions and full-episode authoritative WhisperX context remain necessary; never let source95's missing baseline become an excuse for unverified text, and do not throw away earlier valid source95 proxy/video caches. Verify the local worker's actual ASR provider and memory-safe model configuration before expensive work; prefer one small CPU WhisperX diagnostic first, then idempotent whole-source recovery if the local diagnostic validates.
 
-When a bounded section alone fails after a valid full-episode baseline is established, retry/reprocess that exact local section first, then use voiceover or omission only for proven-unrecoverable local material. G9 and per-video AI QA remain mandatory.
+When a bounded section alone fails after a valid full-episode baseline is established, retry/reprocess that exact local section first, then use voiceover or omission only for proven-unrecoverable local material. Per-Short deliberate visual grading and per-video AI QA remain mandatory.
 
 ## Whole-episode audio preprocessing and two-pass verification sequencing — 2026-10-08
 
