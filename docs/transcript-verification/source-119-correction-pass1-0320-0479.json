@@ -1,0 +1,558 @@
+{
+  "schema": "source119-targeted-correction-pass-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "pass": "TARGETED_CORRECTION_PASS_1",
+  "status": "PHASE37_0320_0479_FLAGS_REVIEWED_BLOCKERS_PRESERVED_NOT_SPRING_READY",
+  "provenance": {
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+    "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+    "sourceAudioStreamIndex": 1,
+    "authoritativeOriginalWhisperXWordCount": 1733,
+    "authoritativeSpringContextControl": 3081,
+    "dubCCSourceControl": 3083,
+    "originalFullIndexedPass1Complete": true,
+    "originalFullIndexedPass2Complete": true,
+    "originalCacheWindows": 140
+  },
+  "coverage": {
+    "originalWordIndicesReviewedInThisTargetedPhase": [
+      320,
+      479
+    ],
+    "inheritedEarlierFullWordReviews": true,
+    "all160RawWordsIdentityTextClockConfidenceMatchedOriginalSpringAndBothExistingPassLedgers": true,
+    "identityMismatchIndexes": [],
+    "flaggedWordIndexes": [
+      320,
+      321,
+      322,
+      378,
+      379,
+      380,
+      381,
+      382,
+      415,
+      458,
+      459,
+      469,
+      472,
+      478
+    ],
+    "flaggedUnionSize": 14,
+    "flaggedWordItemsAdjudicated": 14,
+    "distinctUnindexedOrTimingGapIssues": 3,
+    "totalFlaggedItemsIncludingGap": 17,
+    "proposedNewOneToOneLexicalReplacements": 0,
+    "confirmedCrossTimeDisplacedRawIndexes": [
+      320,
+      321,
+      379,
+      380,
+      381
+    ],
+    "nativeCaptionUnsafeIndexes": [
+      320,
+      321,
+      322,
+      378,
+      379,
+      380,
+      381,
+      382,
+      458,
+      459
+    ],
+    "nextOriginalWordIndex": 480
+  },
+  "reviewMethod": "Source-original raw indexed word identity, separate original two contextual passes, original English-dub CC and previously run real original-stream1 local WHISPER_X #3085/#3088/#3087/#3100. Direct ChatGPT dubbed-audio hearing deferred, no invented speech or clock.",
+  "wordIssues": [
+    {
+      "issueId": "word-320",
+      "originalIndex": 320,
+      "rawWord": "This",
+      "originalTimeSeconds": [
+        356.26,
+        358.604
+      ],
+      "originalWhisperConfidence": 0.66,
+      "originalCCCueIds": [
+        60,
+        61
+      ],
+      "priorPass1Verdict": "WORD_TIMING_UNSAFE",
+      "priorPass2Verdict": "PASS2_DISPLACED_RAW_WORD_CLOCK_SOURCE_AUDIO_UNSAFE",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "LEXICAL_CONTEXT_SUPPORTED_NATIVE_CLOCK_BLOCKED",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "ASR This356.260–358.604 stretches 2.344s and overlaps independently source-dub #3087 ongoing '...whenever they want' and 'So what's your reason...' at356–360s. CC62 begins 'This little brat' only around360s. Do not retime or publish native caption.",
+      "evidenceRefs": [
+        3081,
+        3083,
+        3087
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-321",
+      "originalIndex": 321,
+      "rawWord": "little",
+      "originalTimeSeconds": [
+        359.124,
+        361.187
+      ],
+      "originalWhisperConfidence": 0.588,
+      "originalCCCueIds": [
+        61,
+        62
+      ],
+      "priorPass1Verdict": "WORD_TIMING_UNSAFE",
+      "priorPass2Verdict": "PASS2_DISPLACED_RAW_WORD_CLOCK_SOURCE_AUDIO_UNSAFE",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "LEXICAL_CONTEXT_SUPPORTED_NATIVE_CLOCK_BLOCKED",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw little359.124–361.187 is a 2.063s unnatural hold, while #3087 source utterance '...actively seeking a fight?' reaches360s and CC62 says 'This little brat.' No genuine native word clock.",
+      "evidenceRefs": [
+        3081,
+        3083,
+        3087
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-322",
+      "originalIndex": 322,
+      "rawWord": "brat.",
+      "originalTimeSeconds": [
+        361.328,
+        361.788
+      ],
+      "originalWhisperConfidence": 0.867,
+      "originalCCCueIds": [
+        62
+      ],
+      "priorPass1Verdict": "PROVISIONAL_UNCHANGED",
+      "priorPass2Verdict": "PASS2_DISPLACED_RAW_WORD_CLOCK_SOURCE_AUDIO_UNSAFE",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "LEXICAL_CONTEXT_SUPPORTED_NATIVE_CLOCK_BLOCKED",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw brat.361.328–361.788 and CC62 'This little brat' match lexically; full three-word utterance unsafe because This/little raw timing misplaced.",
+      "evidenceRefs": [
+        3081,
+        3083,
+        3087
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-378",
+      "originalIndex": 378,
+      "rawWord": "a",
+      "originalTimeSeconds": [
+        380.979,
+        381.019
+      ],
+      "originalWhisperConfidence": 0.485,
+      "originalCCCueIds": [
+        67
+      ],
+      "priorPass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "priorPass2Verdict": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "LEXICAL_CONTEXT_SUPPORTED_SURROUNDING_OMISSIONS",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Original a380.979–381.019 with low-confidence .485 is supported by CC67 'toward a chance at a second life'; raw next 'friends or lovers' at381s is objectively displaced. CC suggests missing 'chance at a', but do not invent aligned clocks or replace this a blindly.",
+      "evidenceRefs": [
+        3081,
+        3083,
+        3100
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-379",
+      "originalIndex": 379,
+      "rawWord": "friends",
+      "originalTimeSeconds": [
+        381.067,
+        381.388
+      ],
+      "originalWhisperConfidence": 0.382,
+      "originalCCCueIds": [
+        67
+      ],
+      "priorPass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "priorPass2Verdict": "PASS2_CONTRADICTED_BY_SOURCE_ALIGNED_DIAGNOSTIC",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "BLOCKED_DISPLACED_RAW_WORD_CLOCK",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw friends381.067–381.388 contradicts genuine original English-dub stream1 #3100 'at a second life'381.194–382.417; source-matched #3100 locates authentic friends392.176–392.456, ~11.1s later. Do not infer different text with original raw clock.",
+      "evidenceRefs": [
+        3081,
+        3083,
+        3100
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-380",
+      "originalIndex": 380,
+      "rawWord": "or",
+      "originalTimeSeconds": [
+        381.448,
+        381.508
+      ],
+      "originalWhisperConfidence": 0.249,
+      "originalCCCueIds": [
+        67
+      ],
+      "priorPass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "priorPass2Verdict": "PASS2_CONTRADICTED_BY_SOURCE_ALIGNED_DIAGNOSTIC",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "BLOCKED_DISPLACED_RAW_WORD_CLOCK",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw or381.448–381.508 contradicts original English-dub #3100 second-life dialogue and genuine or392.536–392.617; original timing not safe.",
+      "evidenceRefs": [
+        3081,
+        3083,
+        3100
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-381",
+      "originalIndex": 381,
+      "rawWord": "lovers.",
+      "originalTimeSeconds": [
+        381.528,
+        381.708
+      ],
+      "originalWhisperConfidence": 0.378,
+      "originalCCCueIds": [
+        67
+      ],
+      "priorPass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "priorPass2Verdict": "PASS2_CONTRADICTED_BY_SOURCE_ALIGNED_DIAGNOSTIC",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "BLOCKED_DISPLACED_RAW_WORD_CLOCK",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw lovers.381.528–381.708 contradicted by source stream1 #3100 genuine lovers.392.677–393.037, nearly eleven seconds later; CC70 agrees with late location.",
+      "evidenceRefs": [
+        3081,
+        3083,
+        3100
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-382",
+      "originalIndex": 382,
+      "rawWord": "huh",
+      "originalTimeSeconds": [
+        395.306,
+        395.647
+      ],
+      "originalWhisperConfidence": 0.707,
+      "originalCCCueIds": [
+        71
+      ],
+      "priorPass1Verdict": "PROVISIONAL_UNCHANGED",
+      "priorPass2Verdict": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "RETAIN_CONTEXT_SUPPORTED_POST_GAP",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw huh395.306–395.647 matches original CC71 'Huh?' following missing Kenjaku/points/friends dialogue through393s (#3100). Retain only contextual wording, preserve missing source dialogue event.",
+      "evidenceRefs": [
+        3081,
+        3083,
+        3100
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-415",
+      "originalIndex": 415,
+      "rawWord": "caused",
+      "originalTimeSeconds": [
+        408.321,
+        408.542
+      ],
+      "originalWhisperConfidence": 0.384,
+      "originalCCCueIds": [
+        75
+      ],
+      "priorPass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "priorPass2Verdict": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "RETAIN_CC_CONTEXTUAL_LOW_CONFIDENCE",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw caused408.321–408.542 confidence.384, matched by CC75 'Your pain was caused thousands of years ago'; no evidence for lexical replacement; acoustic certification not claimed.",
+      "evidenceRefs": [
+        3081,
+        3083
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-458",
+      "originalIndex": 458,
+      "rawWord": "me?",
+      "originalTimeSeconds": [
+        423.417,
+        423.477
+      ],
+      "originalWhisperConfidence": 0.332,
+      "originalCCCueIds": [
+        79
+      ],
+      "priorPass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "priorPass2Verdict": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "RETAIN_CC_CONTEXTUAL_LOW_CONFIDENCE",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw me?423.417–423.477 confidence.332 supported by CC79 end 'bloodline understand me?'; ensuing23.017s original-word-free interval remains unverified source audio.",
+      "evidenceRefs": [
+        3081,
+        3083
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-459",
+      "originalIndex": 459,
+      "rawWord": "It",
+      "originalTimeSeconds": [
+        446.494,
+        446.614
+      ],
+      "originalWhisperConfidence": 0.684,
+      "originalCCCueIds": [
+        86
+      ],
+      "priorPass1Verdict": "PROVISIONAL_UNCHANGED",
+      "priorPass2Verdict": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "RETAIN_CC_CONTEXT_WITH_UNINDEXED_GAP",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw It446.494 begins after23.017s word-free gap (raw458 ends423.477); cue86 garbles 'Is she Gori? It came from that rooftop.' Retain raw 'It' context only; do not assert prior CC attack words acoustically matched.",
+      "evidenceRefs": [
+        3081,
+        3083
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-469",
+      "originalIndex": 469,
+      "rawWord": "with",
+      "originalTimeSeconds": [
+        451.8,
+        451.92
+      ],
+      "originalWhisperConfidence": 0.351,
+      "originalCCCueIds": [
+        88
+      ],
+      "priorPass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "priorPass2Verdict": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "RETAIN_CC_CONTEXTUAL_LOW_CONFIDENCE",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw with451.800–451.920 confidence.351 matches dub CC88 'Even with Rika protecting the stadium'; lexical contextual support only.",
+      "evidenceRefs": [
+        3081,
+        3083
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-472",
+      "originalIndex": 472,
+      "rawWord": "the",
+      "originalTimeSeconds": [
+        452.741,
+        452.801
+      ],
+      "originalWhisperConfidence": 0.002,
+      "originalCCCueIds": [
+        88
+      ],
+      "priorPass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "priorPass2Verdict": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "RETAIN_CC_CONTEXTUAL_VERY_LOW_CONFIDENCE",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw the452.741–452.801 confidence.002 matches CC88 'Rika protecting the stadium'; very low-confidence requires Pass2 challenge and strict selected actor audio QA, not auto-correction.",
+      "evidenceRefs": [
+        3081,
+        3083
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    },
+    {
+      "issueId": "word-478",
+      "originalIndex": 478,
+      "rawWord": "an",
+      "originalTimeSeconds": [
+        454.581,
+        454.621
+      ],
+      "originalWhisperConfidence": 0.095,
+      "originalCCCueIds": [
+        88
+      ],
+      "priorPass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "priorPass2Verdict": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "priorPass1CorrectionProposal": null,
+      "priorPass2CorrectionProposal": null,
+      "correctionPass1Verdict": "RETAIN_CC_CONTEXTUAL_VERY_LOW_CONFIDENCE",
+      "effectiveWordsProposed": null,
+      "evidenceExplanation": "Raw an454.581–454.621 confidence.095 matches CC88 'direct hit from an attack'; no direct actor audio verification.",
+      "evidenceRefs": [
+        3081,
+        3083
+      ],
+      "directDubWordListening": false,
+      "originalIndexTimeAndWordPreserved": true,
+      "requiresIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "nativeActorCaptionTimingApproved": false
+    }
+  ],
+  "unindexedAndMissingSpeechRegions": [
+    {
+      "issueId": "gap-319-320-323.086-356.260",
+      "beforeRawIndex": 319,
+      "afterRawIndex": 320,
+      "wordFreeSourceRangeSeconds": [
+        323.086,
+        356.26
+      ],
+      "durationSeconds": 33.174,
+      "kind": "CONFIRMED_GENUINE_ORIGINAL_SOURCE_SPEECH_RECOVERED_SEPARATELY",
+      "evidence": "CC51–61 and same-source stream1 #3085 ~322.5–331.254, #3088 ~332.270–344.526, #3087 ~345.714–360.000 show extensive genuine speech not represented in immutable global raw 320–479 around323–356; #3085 earlier overlap also conflicts index319 last word. Note recovered windows cross exact word-free endpoints, not a claim all 33.174s continuous speech.",
+      "sourceDiagnosticIssues": [
+        3085,
+        3088,
+        3087
+      ],
+      "disposition": "LEXICAL_EVIDENCE_EXISTS_BUT_GLOBAL_NATIVE_WORD_CAPTION_TIMING_ABSENT",
+      "originalRawTimingAltered": false,
+      "subtitleSourceSafe": false
+    },
+    {
+      "issueId": "gap-381-382-381.708-395.306",
+      "beforeRawIndex": 381,
+      "afterRawIndex": 382,
+      "wordFreeSourceRangeSeconds": [
+        381.708,
+        395.306
+      ],
+      "durationSeconds": 13.598,
+      "kind": "CONFIRMED_GENUINE_ORIGINAL_SOURCE_SPEECH_RECOVERED_SEPARATELY",
+      "evidence": "Same-source stream1 #3100 has ~36 independently source-timed words381.194–393.037, incl at a second life, Kenjaku set the stage, points and friends or lovers. Raw 379–381 misplaces friends or lovers at381s; CC67–70 matches recovered real chronology. Never treat 13.598s as silent or substitute CC cue clocks.",
+      "sourceDiagnosticIssues": [
+        3100
+      ],
+      "disposition": "LEXICAL_EVIDENCE_EXISTS_BUT_GLOBAL_NATIVE_WORD_CAPTION_TIMING_ABSENT",
+      "originalRawTimingAltered": false,
+      "subtitleSourceSafe": false
+    },
+    {
+      "issueId": "gap-458-459-423.477-446.494",
+      "beforeRawIndex": 458,
+      "afterRawIndex": 459,
+      "wordFreeSourceRangeSeconds": [
+        423.477,
+        446.494
+      ],
+      "durationSeconds": 23.017,
+      "kind": "ORIGINAL_CC_HINTS_ACTION_SHOUT_BUT_GARBLED",
+      "evidence": "CC80–86 contain 'Grenade Shit', repeated Grr, 'Granite blast', 'ball', 'Is she Gori?' while original index459 resumes only446.494 with 'It came from that rooftop'. Speech/action/noise mixture ambiguous; neither full silence nor precise Granite Blast dubbed word timings established. Do not create fake shout subtitle.",
+      "sourceDiagnosticIssues": [],
+      "disposition": "UNRESOLVED_AUDIO_COVERAGE_AND_LEXICAL_AMBIGUITY",
+      "originalRawTimingAltered": false,
+      "subtitleSourceSafe": false
+    }
+  ],
+  "hardBoundaries": {
+    "springReady": false,
+    "verificationSubmitted": false,
+    "correctionsAppliedToRuntime": false,
+    "independentTargetedCorrectionPass2Started": false,
+    "originalWordTextAndClocksUnmodified": true,
+    "whisperXCachesPreserved": true,
+    "stableAudioCodeUntouched": true,
+    "sourceVideoNotRendered": true,
+    "publishingUntouched": true,
+    "paidServicesNotUsed": true
+  },
+  "next": "Phase38 continue targeted Correction Pass1 ORIGINAL INDEX480-639, include missing Ishigori/hunger source evidence #3094/#3096 and name/attack lexical disagreements; do not rerun original two 1733-word passes or original whole-audio job. Then independent targeted Correction Pass2 for all flagged issues and regions, final evidence-based Spring submission/readback READY/zero ambiguity before any Short render."
+}
