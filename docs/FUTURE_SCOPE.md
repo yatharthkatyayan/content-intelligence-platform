@@ -17,6 +17,14 @@ Before substantive work is declared complete, reconcile this file whenever the
 session actually changed meaningful future work. Unrelated caption, render,
 status and operational turns do not need to load the full future backlog.
 
+## Accepted next audio-engineering task — six-second original-dub WhisperX overlap (2026-10-10)
+
+Status: **PLANNED / DEFERRED UNTIL CURRENT SOURCE119 SHORT CYCLE FINISHES**.
+
+The user requires **6.0s overlap between adjacent windows for FUTURE original-English-dub WHISPER_X whole-episode transcription and scoped long-gap recovery**, reusing the project's previous six-second Groq/Java segmentation convention. **Current code is not changed:** `control-agent/whisperx_episode_job.py` hardcodes `OVERLAP_SECONDS=2.0`; `windowDurationSeconds` alone is configurable. Source119/JJK S03E12 presently uses proven14s/2s cached segments and must remain unchanged until this Short cycle is completed. Do not interrupt active local CPU, migrate its checkpoints, requeue, or restart its transcript to apply 6s.
+
+Future implementation after the source119 cycle: parameterize/lock a default 6s overlap in the local CPU supervisor and scoped ASR policy; validate interval bounds `windowDurationSeconds > overlapSeconds`, true duplicated original audio, sequential source-absolute timestamps, deterministic midpoint ownership/deduplication, mixed cached-window resume, source/model/config fingerprint isolation and importer acceptance/rejection at join boundaries. Add regression tests for adjacent windows, speech straddling boundaries, missing/no-word windows, restart from first uncovered range, and completed immutable transcript reuse. Calculate CPU impact before selecting future window duration; 14s windows with6s overlap advance8s per chunk and should not be chosen blindly on an 8GB CPU host. Deploy only through normal local updater after live source119 finishes; no paid GPU or YouTube write.
+
 ## Status meanings
 
 - PLANNED — accepted future scope, not yet active
