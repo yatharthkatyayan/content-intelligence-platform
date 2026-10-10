@@ -1,0 +1,2265 @@
+{
+  "version": 1,
+  "sourceContentId": 119,
+  "pass": 2,
+  "status": "PASS_2_CHUNK_2_PROVISIONAL_CONTEXTUAL_REVIEW",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "priorPass2FirstIndex": 0,
+  "priorPass2LastIndex": 159,
+  "firstWordIndex": 160,
+  "lastWordIndex": 319,
+  "reviewedWordCount": 160,
+  "pass2CumulativeReviewed": 320,
+  "nextOriginalWordIndex": 320,
+  "originalWordClockModificationCount": 0,
+  "reviewMode": "Independent Pass2 reading of Spring original raw word index/text/time/confidence #3081 and original English-dub CC source cues #3083. No Pass1 hypothesis copied into verdicts; no direct audio heard. All corrections tentative and source-native captions in unsafe ranges excluded pending authentic audio evidence.",
+  "sourceRawIssue": 3081,
+  "sourceCCIssue": 3083,
+  "reviewedFromDirectAudio": false,
+  "candidateProposals": [
+    {
+      "index": 278,
+      "original": "exercise",
+      "proposed": "exorcise",
+      "type": "ORTHOGRAPHIC_LEXICAL_PROVISIONAL",
+      "reason": "Sorcerer intends to exorcise the cursed spirit, while English CC and original ASR both spell exercise; original audio not independently heard."
+    }
+  ],
+  "unresolved": [
+    {
+      "rangeSeconds": [
+        101,
+        104
+      ],
+      "originalIndexes": [
+        191,
+        194
+      ],
+      "reason": "Original Coach/is/it/real differs from longer cockroach question CC23"
+    },
+    {
+      "rangeSeconds": [
+        112,
+        117
+      ],
+      "originalIndexes": [
+        195,
+        199
+      ],
+      "reason": "Raw Duck differs from CC24 Rika; do not invent corrected phonetics/time"
+    },
+    {
+      "rangeSeconds": [
+        135,
+        137
+      ],
+      "originalIndexes": [
+        211,
+        212
+      ],
+      "reason": "Kurourushi-like name broken into inaccurate original split Kudo Arushi, no validated alignment"
+    },
+    {
+      "rangeSeconds": [
+        168,
+        171
+      ],
+      "originalIndexes": [
+        219,
+        220
+      ],
+      "reason": "CC29 contains unindexed I'm ahead of being watched"
+    },
+    {
+      "rangeSeconds": [
+        173,
+        180
+      ],
+      "originalIndexes": [
+        230,
+        243
+      ],
+      "reason": "Interleaved speakers, unreliable fragmented Kurourushi dialogue CC29–31"
+    },
+    {
+      "rangeSeconds": [
+        189,
+        195
+      ],
+      "originalIndexes": [
+        244,
+        252
+      ],
+      "reason": "Possible duplicated question and unknown noun after taste of; no source-verified correction"
+    },
+    {
+      "rangeSeconds": [
+        202,
+        211
+      ],
+      "originalIndexes": [
+        268,
+        288
+      ],
+      "reason": "Source uses split Kuro Rushi and exorcise/exercise orthographic ambiguity"
+    },
+    {
+      "rangeSeconds": [
+        210.114,
+        292.458
+      ],
+      "originalIndexes": [],
+      "reason": "82.344s raw no-word interval; CC35–45 badly fragmented, not proof of silence or reliable omitted dialogue"
+    },
+    {
+      "rangeSeconds": [
+        298.043,
+        305.573
+      ],
+      "originalIndexes": [
+        304
+      ],
+      "reason": "7.530s ASR word technique crosses subtitle cue/shot boundaries, native caption hold unsafe"
+    },
+    {
+      "rangeSeconds": [
+        319.55,
+        323.2
+      ],
+      "originalIndexes": [
+        310,
+        319
+      ],
+      "reason": "ASR wandering/wondering overlap and mismatch with CC50/51, no invented clocks"
+    }
+  ],
+  "words": [
+    {
+      "index": 160,
+      "original": "was",
+      "start": 70.156,
+      "end": 70.276,
+      "asrConfidence": 0.816,
+      "ccCueIds": [
+        15
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #160 against original English CC cue 15 (source timestamp 70.156–70.276s, raw confidence 0.816); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 161,
+      "original": "being",
+      "start": 70.336,
+      "end": 70.537,
+      "asrConfidence": 0.746,
+      "ccCueIds": [
+        15
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #161 against original English CC cue 15 (source timestamp 70.336–70.537s, raw confidence 0.746); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 162,
+      "original": "controlled",
+      "start": 70.557,
+      "end": 70.977,
+      "asrConfidence": 0.856,
+      "ccCueIds": [
+        15
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #162 against original English CC cue 15 (source timestamp 70.557–70.977s, raw confidence 0.856); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 163,
+      "original": "by",
+      "start": 71.017,
+      "end": 71.097,
+      "asrConfidence": 0.887,
+      "ccCueIds": [
+        15
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #163 against original English CC cue 15 (source timestamp 71.017–71.097s, raw confidence 0.887); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 164,
+      "original": "the",
+      "start": 71.137,
+      "end": 71.217,
+      "asrConfidence": 0.828,
+      "ccCueIds": [
+        15
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #164 against original English CC cue 15 (source timestamp 71.137–71.217s, raw confidence 0.828); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 165,
+      "original": "sorcerer",
+      "start": 71.277,
+      "end": 71.658,
+      "asrConfidence": 0.808,
+      "ccCueIds": [
+        15
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #165 against original English CC cue 15 (source timestamp 71.277–71.658s, raw confidence 0.808); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 166,
+      "original": "I",
+      "start": 71.698,
+      "end": 71.758,
+      "asrConfidence": 0.347,
+      "ccCueIds": [
+        15
+      ],
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #166 against original English CC cue 15 (source timestamp 71.698–71.758s, raw confidence 0.347); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 167,
+      "original": "just",
+      "start": 71.798,
+      "end": 71.938,
+      "asrConfidence": 0.904,
+      "ccCueIds": [
+        15,
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #167 against original English CC cues 15,16 (source timestamp 71.798–71.938s, raw confidence 0.904); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 168,
+      "original": "defeated.",
+      "start": 71.978,
+      "end": 72.379,
+      "asrConfidence": 0.928,
+      "ccCueIds": [
+        15,
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #168 against original English CC cues 15,16 (source timestamp 71.978–72.379s, raw confidence 0.928); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 169,
+      "original": "Any",
+      "start": 73,
+      "end": 73.18,
+      "asrConfidence": 0.892,
+      "ccCueIds": [
+        15,
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #169 against original English CC cues 15,16 (source timestamp 73.000–73.180s, raw confidence 0.892); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 170,
+      "original": "player",
+      "start": 73.26,
+      "end": 73.66,
+      "asrConfidence": 0.836,
+      "ccCueIds": [
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #170 against original English CC cue 16 (source timestamp 73.260–73.660s, raw confidence 0.836); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 171,
+      "original": "that",
+      "start": 73.7,
+      "end": 73.821,
+      "asrConfidence": 0.987,
+      "ccCueIds": [
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #171 against original English CC cue 16 (source timestamp 73.700–73.821s, raw confidence 0.987); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 172,
+      "original": "comes",
+      "start": 73.881,
+      "end": 74.121,
+      "asrConfidence": 0.862,
+      "ccCueIds": [
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #172 against original English CC cue 16 (source timestamp 73.881–74.121s, raw confidence 0.862); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 173,
+      "original": "along",
+      "start": 74.201,
+      "end": 74.521,
+      "asrConfidence": 0.844,
+      "ccCueIds": [
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #173 against original English CC cue 16 (source timestamp 74.201–74.521s, raw confidence 0.844); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 174,
+      "original": "will",
+      "start": 74.581,
+      "end": 74.722,
+      "asrConfidence": 0.707,
+      "ccCueIds": [
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #174 against original English CC cue 16 (source timestamp 74.581–74.722s, raw confidence 0.707); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 175,
+      "original": "be",
+      "start": 74.742,
+      "end": 74.842,
+      "asrConfidence": 0.763,
+      "ccCueIds": [
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #175 against original English CC cue 16 (source timestamp 74.742–74.842s, raw confidence 0.763); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 176,
+      "original": "pretty",
+      "start": 74.922,
+      "end": 75.202,
+      "asrConfidence": 0.949,
+      "ccCueIds": [
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #176 against original English CC cue 16 (source timestamp 74.922–75.202s, raw confidence 0.949); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 177,
+      "original": "hesitant",
+      "start": 75.302,
+      "end": 75.683,
+      "asrConfidence": 0.54,
+      "ccCueIds": [
+        16
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #177 against original English CC cue 16 (source timestamp 75.302–75.683s, raw confidence 0.54); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 178,
+      "original": "to...",
+      "start": 75.703,
+      "end": 75.903,
+      "asrConfidence": 0.618,
+      "ccCueIds": [
+        16,
+        17
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #178 against original English CC cues 16,17 (source timestamp 75.703–75.903s, raw confidence 0.618); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 179,
+      "original": "What's",
+      "start": 75.943,
+      "end": 76.123,
+      "asrConfidence": 0.201,
+      "ccCueIds": [
+        16,
+        17
+      ],
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #179 against original English CC cues 16,17 (source timestamp 75.943–76.123s, raw confidence 0.201); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 180,
+      "original": "that",
+      "start": 76.143,
+      "end": 76.283,
+      "asrConfidence": 0.213,
+      "ccCueIds": [
+        16,
+        17
+      ],
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #180 against original English CC cues 16,17 (source timestamp 76.143–76.283s, raw confidence 0.213); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 181,
+      "original": "sound?",
+      "start": 76.303,
+      "end": 76.704,
+      "asrConfidence": 0.953,
+      "ccCueIds": [
+        16,
+        17
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #181 against original English CC cues 16,17 (source timestamp 76.303–76.704s, raw confidence 0.953); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 182,
+      "original": "Quick,",
+      "start": 81.378,
+      "end": 81.759,
+      "asrConfidence": 0.755,
+      "ccCueIds": [
+        18
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #182 against original English CC cue 18 (source timestamp 81.378–81.759s, raw confidence 0.755); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 183,
+      "original": "get",
+      "start": 82.16,
+      "end": 82.28,
+      "asrConfidence": 0.847,
+      "ccCueIds": [
+        18
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #183 against original English CC cue 18 (source timestamp 82.160–82.280s, raw confidence 0.847); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 184,
+      "original": "into",
+      "start": 82.34,
+      "end": 82.54,
+      "asrConfidence": 0.862,
+      "ccCueIds": [
+        18
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #184 against original English CC cue 18 (source timestamp 82.340–82.540s, raw confidence 0.862); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 185,
+      "original": "the",
+      "start": 82.56,
+      "end": 82.641,
+      "asrConfidence": 0.814,
+      "ccCueIds": [
+        18
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #185 against original English CC cue 18 (source timestamp 82.560–82.641s, raw confidence 0.814); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 186,
+      "original": "stadium.",
+      "start": 82.701,
+      "end": 83.162,
+      "asrConfidence": 0.58,
+      "ccCueIds": [
+        18,
+        19
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #186 against original English CC cues 18,19 (source timestamp 82.701–83.162s, raw confidence 0.58); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 187,
+      "original": "Let's",
+      "start": 83.622,
+      "end": 83.803,
+      "asrConfidence": 0.533,
+      "ccCueIds": [
+        19
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #187 against original English CC cue 19 (source timestamp 83.622–83.803s, raw confidence 0.533); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 188,
+      "original": "go!",
+      "start": 83.843,
+      "end": 84.124,
+      "asrConfidence": 0.808,
+      "ccCueIds": [
+        19
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #188 against original English CC cue 19 (source timestamp 83.843–84.124s, raw confidence 0.808); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 189,
+      "original": "Hurry",
+      "start": 85.847,
+      "end": 86.148,
+      "asrConfidence": 0.697,
+      "ccCueIds": [
+        20
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #189 against original English CC cue 20 (source timestamp 85.847–86.148s, raw confidence 0.697); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 190,
+      "original": "up.",
+      "start": 86.228,
+      "end": 86.408,
+      "asrConfidence": 0.485,
+      "ccCueIds": [
+        20
+      ],
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #190 against original English CC cue 20 (source timestamp 86.228–86.408s, raw confidence 0.485); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 191,
+      "original": "Coach,",
+      "start": 102.754,
+      "end": 102.918,
+      "asrConfidence": 0.19,
+      "ccCueIds": [
+        23
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Coach, is it real?` conflicts with original English CC23 `Wait, are these cockroaches real?`; no acoustic confirmation of actual dub or missing words. Do not import either phrasing or assume reliable native caption clocks."
+    },
+    {
+      "index": 192,
+      "original": "is",
+      "start": 102.98,
+      "end": 103.062,
+      "asrConfidence": 0.498,
+      "ccCueIds": [
+        23
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `is` is part of `Coach, is it real?` inconsistent with CC23's longer cockroach question; no word insertion from cue clock."
+    },
+    {
+      "index": 193,
+      "original": "it",
+      "start": 103.103,
+      "end": 103.226,
+      "asrConfidence": 0.4,
+      "ccCueIds": [
+        23
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `it` is part of inconsistent 101–104s question; contextual review only."
+    },
+    {
+      "index": 194,
+      "original": "real?",
+      "start": 103.247,
+      "end": 103.555,
+      "asrConfidence": 0.502,
+      "ccCueIds": [
+        23
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `real?` matches the concept, not verified lexical sequence in CC23; leave original."
+    },
+    {
+      "index": 195,
+      "original": "Duck,",
+      "start": 112.598,
+      "end": 113.04,
+      "asrConfidence": 0.453,
+      "ccCueIds": [
+        24,
+        25
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Duck,` conflicts with same-episode CC24 `Rika, knock it down!` and likely scene context. Rika is a possible name hypothesis, but no direct original-dub acoustic match; do not apply."
+    },
+    {
+      "index": 196,
+      "original": "knock",
+      "start": 113.061,
+      "end": 113.282,
+      "asrConfidence": 0.733,
+      "ccCueIds": [
+        24,
+        25
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #196 against original English CC cues 24,25 (source timestamp 113.061–113.282s, raw confidence 0.733); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 197,
+      "original": "it",
+      "start": 113.362,
+      "end": 113.443,
+      "asrConfidence": 0.718,
+      "ccCueIds": [
+        24,
+        25
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #197 against original English CC cues 24,25 (source timestamp 113.362–113.443s, raw confidence 0.718); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 198,
+      "original": "down,",
+      "start": 113.503,
+      "end": 113.885,
+      "asrConfidence": 0.8,
+      "ccCueIds": [
+        24,
+        25
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #198 against original English CC cues 24,25 (source timestamp 113.503–113.885s, raw confidence 0.8); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 199,
+      "original": "hurry!",
+      "start": 113.986,
+      "end": 114.589,
+      "asrConfidence": 0.737,
+      "ccCueIds": [
+        24,
+        25
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #199 against original English CC cues 24,25 (source timestamp 113.986–114.589s, raw confidence 0.737); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 200,
+      "original": "Kogane,",
+      "start": 130.85,
+      "end": 131.45,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        26
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #200 against original English CC cue 26 (source timestamp 130.850–131.450s, raw confidence 0.885); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 201,
+      "original": "is",
+      "start": 132.011,
+      "end": 132.111,
+      "asrConfidence": 0.824,
+      "ccCueIds": [
+        26
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #201 against original English CC cue 26 (source timestamp 132.011–132.111s, raw confidence 0.824); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 202,
+      "original": "that",
+      "start": 132.211,
+      "end": 132.431,
+      "asrConfidence": 0.995,
+      "ccCueIds": [
+        26
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #202 against original English CC cue 26 (source timestamp 132.211–132.431s, raw confidence 0.995); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 203,
+      "original": "a",
+      "start": 132.611,
+      "end": 132.671,
+      "asrConfidence": 0.897,
+      "ccCueIds": [
+        26
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #203 against original English CC cue 26 (source timestamp 132.611–132.671s, raw confidence 0.897); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 204,
+      "original": "player?",
+      "start": 132.772,
+      "end": 133.312,
+      "asrConfidence": 0.911,
+      "ccCueIds": [
+        26,
+        27
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #204 against original English CC cues 26,27 (source timestamp 132.772–133.312s, raw confidence 0.911); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 205,
+      "original": "Yes,",
+      "start": 133.392,
+      "end": 133.632,
+      "asrConfidence": 0.74,
+      "ccCueIds": [
+        26,
+        27
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #205 against original English CC cues 26,27 (source timestamp 133.392–133.632s, raw confidence 0.74); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 206,
+      "original": "that",
+      "start": 134.253,
+      "end": 134.533,
+      "asrConfidence": 0.88,
+      "ccCueIds": [
+        27
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #206 against original English CC cue 27 (source timestamp 134.253–134.533s, raw confidence 0.88); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 207,
+      "original": "is",
+      "start": 134.693,
+      "end": 134.793,
+      "asrConfidence": 0.937,
+      "ccCueIds": [
+        27
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #207 against original English CC cue 27 (source timestamp 134.693–134.793s, raw confidence 0.937); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 208,
+      "original": "a",
+      "start": 134.873,
+      "end": 134.953,
+      "asrConfidence": 0.55,
+      "ccCueIds": [
+        27
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #208 against original English CC cue 27 (source timestamp 134.873–134.953s, raw confidence 0.55); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 209,
+      "original": "player",
+      "start": 134.993,
+      "end": 135.374,
+      "asrConfidence": 0.553,
+      "ccCueIds": [
+        27
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #209 against original English CC cue 27 (source timestamp 134.993–135.374s, raw confidence 0.553); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 210,
+      "original": "called",
+      "start": 135.414,
+      "end": 135.734,
+      "asrConfidence": 0.363,
+      "ccCueIds": [
+        27
+      ],
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #210 against original English CC cue 27 (source timestamp 135.414–135.734s, raw confidence 0.363); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 211,
+      "original": "Kudo",
+      "start": 135.814,
+      "end": 136.034,
+      "asrConfidence": 0.54,
+      "ccCueIds": [
+        27
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Kudo` with next word `Arushi.` versus CC27 `Kuro Arushi`; canonical character Kurourushi is a single name, but phonetics and split source-word clocks are not independently authenticated. Do not merge or relabel timing."
+    },
+    {
+      "index": 212,
+      "original": "Arushi.",
+      "start": 136.154,
+      "end": 136.975,
+      "asrConfidence": 0.626,
+      "ccCueIds": [
+        27
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Arushi.` represents second of two split tokens for Kurourushi-like name; CC27 itself phonetic. Leave original intact pending source sound."
+    },
+    {
+      "index": 213,
+      "original": "So",
+      "start": 138.236,
+      "end": 138.416,
+      "asrConfidence": 0.902,
+      "ccCueIds": [
+        28
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #213 against original English CC cue 28 (source timestamp 138.236–138.416s, raw confidence 0.902); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 214,
+      "original": "some",
+      "start": 138.496,
+      "end": 138.736,
+      "asrConfidence": 0.924,
+      "ccCueIds": [
+        28
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #214 against original English CC cue 28 (source timestamp 138.496–138.736s, raw confidence 0.924); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 215,
+      "original": "players",
+      "start": 138.816,
+      "end": 139.237,
+      "asrConfidence": 0.736,
+      "ccCueIds": [
+        28
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #215 against original English CC cue 28 (source timestamp 138.816–139.237s, raw confidence 0.736); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 216,
+      "original": "are",
+      "start": 139.317,
+      "end": 139.417,
+      "asrConfidence": 0.776,
+      "ccCueIds": [
+        28
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #216 against original English CC cue 28 (source timestamp 139.317–139.417s, raw confidence 0.776); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 217,
+      "original": "cursed",
+      "start": 139.477,
+      "end": 139.857,
+      "asrConfidence": 0.84,
+      "ccCueIds": [
+        28
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #217 against original English CC cue 28 (source timestamp 139.477–139.857s, raw confidence 0.84); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 218,
+      "original": "spirits.",
+      "start": 139.957,
+      "end": 140.538,
+      "asrConfidence": 0.894,
+      "ccCueIds": [
+        28
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #218 against original English CC cue 28 (source timestamp 139.957–140.538s, raw confidence 0.894); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 219,
+      "original": "being",
+      "start": 168.258,
+      "end": 168.539,
+      "asrConfidence": 0.88,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `being` starts at168.258s; CC29 begins `I'm being watched.` Raw baseline has no indexed `I'm` at this precise moment. Missing word cannot inherit `being` clock."
+    },
+    {
+      "index": 220,
+      "original": "watched",
+      "start": 168.619,
+      "end": 169.04,
+      "asrConfidence": 0.784,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `watched` follows `being` without indexed `I'm`; contextually supported, not full phrase coverage."
+    },
+    {
+      "index": 221,
+      "original": "likely",
+      "start": 170.142,
+      "end": 170.563,
+      "asrConfidence": 0.913,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #221 against original English CC cue 29 (source timestamp 170.142–170.563s, raw confidence 0.913); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 222,
+      "original": "it's",
+      "start": 170.663,
+      "end": 170.804,
+      "asrConfidence": 0.746,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #222 against original English CC cue 29 (source timestamp 170.663–170.804s, raw confidence 0.746); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 223,
+      "original": "the",
+      "start": 170.824,
+      "end": 170.904,
+      "asrConfidence": 0.869,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #223 against original English CC cue 29 (source timestamp 170.824–170.904s, raw confidence 0.869); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 224,
+      "original": "other",
+      "start": 170.944,
+      "end": 171.104,
+      "asrConfidence": 0.833,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #224 against original English CC cue 29 (source timestamp 170.944–171.104s, raw confidence 0.833); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 225,
+      "original": "two",
+      "start": 171.145,
+      "end": 171.305,
+      "asrConfidence": 0.663,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #225 against original English CC cue 29 (source timestamp 171.145–171.305s, raw confidence 0.663); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 226,
+      "original": "players",
+      "start": 171.365,
+      "end": 171.746,
+      "asrConfidence": 0.754,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #226 against original English CC cue 29 (source timestamp 171.365–171.746s, raw confidence 0.754); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 227,
+      "original": "with",
+      "start": 171.786,
+      "end": 171.926,
+      "asrConfidence": 0.868,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #227 against original English CC cue 29 (source timestamp 171.786–171.926s, raw confidence 0.868); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 228,
+      "original": "high",
+      "start": 171.946,
+      "end": 172.127,
+      "asrConfidence": 0.916,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #228 against original English CC cue 29 (source timestamp 171.946–172.127s, raw confidence 0.916); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 229,
+      "original": "points",
+      "start": 172.207,
+      "end": 172.528,
+      "asrConfidence": 0.798,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #229 against original English CC cue 29 (source timestamp 172.207–172.528s, raw confidence 0.798); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 230,
+      "original": "why",
+      "start": 173.349,
+      "end": 173.79,
+      "asrConfidence": 0.902,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #230 against original English CC cue 29 (source timestamp 173.349–173.790s, raw confidence 0.902); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 231,
+      "original": "do",
+      "start": 173.831,
+      "end": 173.971,
+      "asrConfidence": 0.756,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #231 against original English CC cue 29 (source timestamp 173.831–173.971s, raw confidence 0.756); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 232,
+      "original": "you",
+      "start": 174.031,
+      "end": 174.171,
+      "asrConfidence": 0.89,
+      "ccCueIds": [
+        29
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #232 against original English CC cue 29 (source timestamp 174.031–174.171s, raw confidence 0.89); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 233,
+      "original": "interfere",
+      "start": 174.332,
+      "end": 175.274,
+      "asrConfidence": 0.605,
+      "ccCueIds": [
+        29,
+        30
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `interfere` likely dialogue around CC29; cue is run-on and includes several speakers. No safe one-to-one word alignment from cue."
+    },
+    {
+      "index": 234,
+      "original": "Kuro",
+      "start": 175.554,
+      "end": 175.955,
+      "asrConfidence": 0.745,
+      "ccCueIds": [
+        29,
+        30
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `Kuro` split with next `Rushi`; character Kurourushi spelling may be intended, but do not combine clocks or assume original pronunciation."
+    },
+    {
+      "index": 235,
+      "original": "Rushi",
+      "start": 176.076,
+      "end": 176.477,
+      "asrConfidence": 0.812,
+      "ccCueIds": [
+        29,
+        30
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `Rushi` follows split `Kuro` and overlaps garbled CC29–30 speaker lines; no timed merge."
+    },
+    {
+      "index": 236,
+      "original": "is",
+      "start": 176.517,
+      "end": 176.597,
+      "asrConfidence": 0.616,
+      "ccCueIds": [
+        30
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #236 against original English CC cue 30 (source timestamp 176.517–176.597s, raw confidence 0.616); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 237,
+      "original": "a",
+      "start": 176.657,
+      "end": 176.677,
+      "asrConfidence": 0.997,
+      "ccCueIds": [
+        30
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #237 against original English CC cue 30 (source timestamp 176.657–176.677s, raw confidence 0.997); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 238,
+      "original": "cursed",
+      "start": 176.737,
+      "end": 177.058,
+      "asrConfidence": 0.824,
+      "ccCueIds": [
+        30
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #238 against original English CC cue 30 (source timestamp 176.737–177.058s, raw confidence 0.824); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 239,
+      "original": "ask",
+      "start": 177.062,
+      "end": 177.562,
+      "asrConfidence": 0.69,
+      "ccCueIds": [
+        30
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `ask` after `cursed` conflicts with CC30's `cursed spirit why do you kill us`; ASR/CC wording and omission unclear, no replacement."
+    },
+    {
+      "index": 240,
+      "original": "you",
+      "start": 177.823,
+      "end": 178.284,
+      "asrConfidence": 0.855,
+      "ccCueIds": [
+        30
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `you` follows `ask` amid unreliable overlapping CC30–31; speaker/word sequence uncertain."
+    },
+    {
+      "index": 241,
+      "original": "the",
+      "start": 178.384,
+      "end": 178.504,
+      "asrConfidence": 0.685,
+      "ccCueIds": [
+        30
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `the` follows `ask you` and unreliable CC30–31; no acoustic proof."
+    },
+    {
+      "index": 242,
+      "original": "same",
+      "start": 178.544,
+      "end": 178.824,
+      "asrConfidence": 0.485,
+      "ccCueIds": [
+        30
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `same` follows disputed `ask you the`; relevant CC31 has `same question`, but shifted source context possible."
+    },
+    {
+      "index": 243,
+      "original": "question.",
+      "start": 178.885,
+      "end": 179.445,
+      "asrConfidence": 0.482,
+      "ccCueIds": [
+        30
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `question.` may relate to CC31 `same question`, but preceding speech is fragmented and cannot use subtitle clocks."
+    },
+    {
+      "index": 244,
+      "original": "question,",
+      "start": 189.18,
+      "end": 189.62,
+      "asrConfidence": 0.899,
+      "ccCueIds": [
+        31
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `question,` after 9.7s gap appears duplicated with 243 `question.`; might be a cut or shifted ASR; don't suppress without original audio."
+    },
+    {
+      "index": 245,
+      "original": "but",
+      "start": 190.462,
+      "end": 190.682,
+      "asrConfidence": 0.837,
+      "ccCueIds": [
+        31,
+        32
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #245 against original English CC cues 31,32 (source timestamp 190.462–190.682s, raw confidence 0.837); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 246,
+      "original": "because",
+      "start": 191.423,
+      "end": 191.884,
+      "asrConfidence": 0.53,
+      "ccCueIds": [
+        32
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #246 against original English CC cue 32 (source timestamp 191.423–191.884s, raw confidence 0.53); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 247,
+      "original": "I",
+      "start": 192.064,
+      "end": 192.264,
+      "asrConfidence": 0.713,
+      "ccCueIds": [
+        32
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #247 against original English CC cue 32 (source timestamp 192.064–192.264s, raw confidence 0.713); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 248,
+      "original": "like",
+      "start": 192.384,
+      "end": 192.625,
+      "asrConfidence": 0.57,
+      "ccCueIds": [
+        32
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #248 against original English CC cue 32 (source timestamp 192.384–192.625s, raw confidence 0.57); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 249,
+      "original": "the",
+      "start": 192.685,
+      "end": 192.905,
+      "asrConfidence": 0.776,
+      "ccCueIds": [
+        32
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #249 against original English CC cue 32 (source timestamp 192.685–192.905s, raw confidence 0.776); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 250,
+      "original": "taste",
+      "start": 192.925,
+      "end": 193.186,
+      "asrConfidence": 0.478,
+      "ccCueIds": [
+        32
+      ],
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #250 against original English CC cue 32 (source timestamp 192.925–193.186s, raw confidence 0.478); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 251,
+      "original": "of",
+      "start": 193.406,
+      "end": 193.526,
+      "asrConfidence": 0.847,
+      "ccCueIds": [
+        32
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #251 against original English CC cue 32 (source timestamp 193.406–193.526s, raw confidence 0.847); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 252,
+      "original": "higher.",
+      "start": 193.546,
+      "end": 194.528,
+      "asrConfidence": 0.503,
+      "ccCueIds": [
+        32
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `higher.` completes `I like the taste of higher`; CC32 ends `taste of` and lacks reliable following noun. Semantics suspect; no safe proposal."
+    },
+    {
+      "index": 253,
+      "original": "I",
+      "start": 198.353,
+      "end": 198.394,
+      "asrConfidence": 0.919,
+      "ccCueIds": [
+        32,
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #253 against original English CC cues 32,33 (source timestamp 198.353–198.394s, raw confidence 0.919); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 254,
+      "original": "don't",
+      "start": 198.434,
+      "end": 198.554,
+      "asrConfidence": 0.903,
+      "ccCueIds": [
+        32,
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #254 against original English CC cues 32,33 (source timestamp 198.434–198.554s, raw confidence 0.903); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 255,
+      "original": "want",
+      "start": 198.594,
+      "end": 198.754,
+      "asrConfidence": 0.779,
+      "ccCueIds": [
+        32,
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #255 against original English CC cues 32,33 (source timestamp 198.594–198.754s, raw confidence 0.779); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 256,
+      "original": "those",
+      "start": 198.774,
+      "end": 198.934,
+      "asrConfidence": 0.813,
+      "ccCueIds": [
+        32,
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #256 against original English CC cues 32,33 (source timestamp 198.774–198.934s, raw confidence 0.813); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 257,
+      "original": "other",
+      "start": 198.994,
+      "end": 199.195,
+      "asrConfidence": 0.792,
+      "ccCueIds": [
+        32,
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #257 against original English CC cues 32,33 (source timestamp 198.994–199.195s, raw confidence 0.792); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 258,
+      "original": "two",
+      "start": 199.235,
+      "end": 199.415,
+      "asrConfidence": 0.974,
+      "ccCueIds": [
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #258 against original English CC cue 33 (source timestamp 199.235–199.415s, raw confidence 0.974); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 259,
+      "original": "players",
+      "start": 199.455,
+      "end": 199.816,
+      "asrConfidence": 0.562,
+      "ccCueIds": [
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #259 against original English CC cue 33 (source timestamp 199.455–199.816s, raw confidence 0.562); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 260,
+      "original": "to",
+      "start": 199.856,
+      "end": 199.996,
+      "asrConfidence": 0.822,
+      "ccCueIds": [
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #260 against original English CC cue 33 (source timestamp 199.856–199.996s, raw confidence 0.822); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 261,
+      "original": "know",
+      "start": 200.036,
+      "end": 200.196,
+      "asrConfidence": 0.896,
+      "ccCueIds": [
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #261 against original English CC cue 33 (source timestamp 200.036–200.196s, raw confidence 0.896); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 262,
+      "original": "I",
+      "start": 200.256,
+      "end": 200.316,
+      "asrConfidence": 0.598,
+      "ccCueIds": [
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #262 against original English CC cue 33 (source timestamp 200.256–200.316s, raw confidence 0.598); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 263,
+      "original": "can",
+      "start": 200.357,
+      "end": 200.497,
+      "asrConfidence": 0.978,
+      "ccCueIds": [
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #263 against original English CC cue 33 (source timestamp 200.357–200.497s, raw confidence 0.978); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 264,
+      "original": "use",
+      "start": 200.657,
+      "end": 200.797,
+      "asrConfidence": 0.954,
+      "ccCueIds": [
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #264 against original English CC cue 33 (source timestamp 200.657–200.797s, raw confidence 0.954); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 265,
+      "original": "reverse",
+      "start": 200.916,
+      "end": 201.276,
+      "asrConfidence": 0.687,
+      "ccCueIds": [
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #265 against original English CC cue 33 (source timestamp 200.916–201.276s, raw confidence 0.687); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 266,
+      "original": "curse",
+      "start": 201.337,
+      "end": 201.597,
+      "asrConfidence": 0.878,
+      "ccCueIds": [
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #266 against original English CC cue 33 (source timestamp 201.337–201.597s, raw confidence 0.878); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 267,
+      "original": "technique.",
+      "start": 201.657,
+      "end": 202.178,
+      "asrConfidence": 0.826,
+      "ccCueIds": [
+        33
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #267 against original English CC cue 33 (source timestamp 201.657–202.178s, raw confidence 0.826); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 268,
+      "original": "Rika's",
+      "start": 202.9,
+      "end": 203.28,
+      "asrConfidence": 0.63,
+      "ccCueIds": [
+        33,
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #268 against original English CC cues 33,34 (source timestamp 202.900–203.280s, raw confidence 0.63); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 269,
+      "original": "protecting",
+      "start": 203.34,
+      "end": 203.781,
+      "asrConfidence": 0.928,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #269 against original English CC cue 34 (source timestamp 203.340–203.781s, raw confidence 0.928); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 270,
+      "original": "everyone",
+      "start": 203.861,
+      "end": 204.202,
+      "asrConfidence": 0.879,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #270 against original English CC cue 34 (source timestamp 203.861–204.202s, raw confidence 0.879); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 271,
+      "original": "in",
+      "start": 204.242,
+      "end": 204.282,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #271 against original English CC cue 34 (source timestamp 204.242–204.282s, raw confidence 0.885); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 272,
+      "original": "the",
+      "start": 204.342,
+      "end": 204.423,
+      "asrConfidence": 0.531,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #272 against original English CC cue 34 (source timestamp 204.342–204.423s, raw confidence 0.531); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 273,
+      "original": "stadium,",
+      "start": 204.483,
+      "end": 204.944,
+      "asrConfidence": 0.658,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #273 against original English CC cue 34 (source timestamp 204.483–204.944s, raw confidence 0.658); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 274,
+      "original": "so",
+      "start": 205.384,
+      "end": 205.525,
+      "asrConfidence": 0.966,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #274 against original English CC cue 34 (source timestamp 205.384–205.525s, raw confidence 0.966); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 275,
+      "original": "I",
+      "start": 205.585,
+      "end": 205.625,
+      "asrConfidence": 0.917,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #275 against original English CC cue 34 (source timestamp 205.585–205.625s, raw confidence 0.917); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 276,
+      "original": "have",
+      "start": 205.665,
+      "end": 205.785,
+      "asrConfidence": 0.884,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #276 against original English CC cue 34 (source timestamp 205.665–205.785s, raw confidence 0.884); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 277,
+      "original": "to",
+      "start": 205.805,
+      "end": 205.925,
+      "asrConfidence": 0.58,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #277 against original English CC cue 34 (source timestamp 205.805–205.925s, raw confidence 0.58); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 278,
+      "original": "exercise",
+      "start": 206.046,
+      "end": 206.567,
+      "asrConfidence": 0.871,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_PROVISIONAL_ORTHOGRAPHY",
+      "proposed": "exorcise",
+      "note": "Original `exercise` where context is exorcising cursed spirit Kurourushi. `exorcise` is a contextual orthographic candidate; original CC34 also writes `exercise`, so spoken phonemes/actual lexical choice remain unverified."
+    },
+    {
+      "index": 279,
+      "original": "Kuro",
+      "start": 206.627,
+      "end": 206.967,
+      "asrConfidence": 0.838,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw first half `Kuro` of two-word character name; canonical Kurourushi one name. CC34 also splits Kuro Urushi; no merged clocks."
+    },
+    {
+      "index": 280,
+      "original": "Rushi",
+      "start": 207.028,
+      "end": 207.428,
+      "asrConfidence": 0.71,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw second half `Rushi` of the character name; spelling/segmentation unverified from actual English dub."
+    },
+    {
+      "index": 281,
+      "original": "without",
+      "start": 207.448,
+      "end": 207.749,
+      "asrConfidence": 0.781,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #281 against original English CC cue 34 (source timestamp 207.448–207.749s, raw confidence 0.781); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 282,
+      "original": "using",
+      "start": 207.909,
+      "end": 208.15,
+      "asrConfidence": 0.879,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #282 against original English CC cue 34 (source timestamp 207.909–208.150s, raw confidence 0.879); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 283,
+      "original": "Rika",
+      "start": 208.21,
+      "end": 208.53,
+      "asrConfidence": 0.81,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #283 against original English CC cue 34 (source timestamp 208.210–208.530s, raw confidence 0.81); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 284,
+      "original": "or",
+      "start": 208.711,
+      "end": 208.811,
+      "asrConfidence": 0.634,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #284 against original English CC cue 34 (source timestamp 208.711–208.811s, raw confidence 0.634); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 285,
+      "original": "my",
+      "start": 208.871,
+      "end": 208.991,
+      "asrConfidence": 0.834,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #285 against original English CC cue 34 (source timestamp 208.871–208.991s, raw confidence 0.834); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 286,
+      "original": "reverse",
+      "start": 209.052,
+      "end": 209.392,
+      "asrConfidence": 0.919,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #286 against original English CC cue 34 (source timestamp 209.052–209.392s, raw confidence 0.919); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 287,
+      "original": "curse",
+      "start": 209.432,
+      "end": 209.653,
+      "asrConfidence": 0.894,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #287 against original English CC cue 34 (source timestamp 209.432–209.653s, raw confidence 0.894); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 288,
+      "original": "technique.",
+      "start": 209.693,
+      "end": 210.114,
+      "asrConfidence": 0.519,
+      "ccCueIds": [
+        34
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #288 against original English CC cue 34 (source timestamp 209.693–210.114s, raw confidence 0.519); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 289,
+      "original": "I've",
+      "start": 292.458,
+      "end": 292.559,
+      "asrConfidence": 0.145,
+      "ccCueIds": [
+        45,
+        46
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `I've` at292.458s after 82.3s no indexed words. CC35–45 are highly fragmented; CC46 has `have gained ...`, not necessarily actual `I've` pronunciation."
+    },
+    {
+      "index": 290,
+      "original": "gained",
+      "start": 292.579,
+      "end": 292.82,
+      "asrConfidence": 0.779,
+      "ccCueIds": [
+        45,
+        46
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #290 against original English CC cues 45,46 (source timestamp 292.579–292.820s, raw confidence 0.779); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 291,
+      "original": "five",
+      "start": 292.92,
+      "end": 293.181,
+      "asrConfidence": 0.965,
+      "ccCueIds": [
+        45,
+        46
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #291 against original English CC cues 45,46 (source timestamp 292.920–293.181s, raw confidence 0.965); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 292,
+      "original": "points",
+      "start": 293.261,
+      "end": 293.563,
+      "asrConfidence": 0.78,
+      "ccCueIds": [
+        46
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #292 against original English CC cue 46 (source timestamp 293.261–293.563s, raw confidence 0.78); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 293,
+      "original": "for",
+      "start": 293.643,
+      "end": 293.803,
+      "asrConfidence": 0.581,
+      "ccCueIds": [
+        46
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #293 against original English CC cue 46 (source timestamp 293.643–293.803s, raw confidence 0.581); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 294,
+      "original": "a",
+      "start": 293.824,
+      "end": 293.864,
+      "asrConfidence": 0.411,
+      "ccCueIds": [
+        46,
+        47
+      ],
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #294 against original English CC cues 46,47 (source timestamp 293.824–293.864s, raw confidence 0.411); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 295,
+      "original": "kill.",
+      "start": 293.904,
+      "end": 294.165,
+      "asrConfidence": 0.782,
+      "ccCueIds": [
+        46,
+        47
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #295 against original English CC cues 46,47 (source timestamp 293.904–294.165s, raw confidence 0.782); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 296,
+      "original": "I",
+      "start": 294.647,
+      "end": 294.787,
+      "asrConfidence": 0.949,
+      "ccCueIds": [
+        46,
+        47
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #296 against original English CC cues 46,47 (source timestamp 294.647–294.787s, raw confidence 0.949); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 297,
+      "original": "see",
+      "start": 294.868,
+      "end": 295.068,
+      "asrConfidence": 0.981,
+      "ccCueIds": [
+        46,
+        47
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #297 against original English CC cues 46,47 (source timestamp 294.868–295.068s, raw confidence 0.981); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 298,
+      "original": "that",
+      "start": 295.109,
+      "end": 295.229,
+      "asrConfidence": 0.909,
+      "ccCueIds": [
+        46,
+        47
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #298 against original English CC cues 46,47 (source timestamp 295.109–295.229s, raw confidence 0.909); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 299,
+      "original": "you",
+      "start": 295.289,
+      "end": 295.41,
+      "asrConfidence": 0.991,
+      "ccCueIds": [
+        47
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #299 against original English CC cue 47 (source timestamp 295.289–295.410s, raw confidence 0.991); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 300,
+      "original": "can",
+      "start": 295.45,
+      "end": 295.611,
+      "asrConfidence": 0.905,
+      "ccCueIds": [
+        47
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #300 against original English CC cue 47 (source timestamp 295.450–295.611s, raw confidence 0.905); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 301,
+      "original": "use",
+      "start": 295.771,
+      "end": 296.052,
+      "asrConfidence": 0.654,
+      "ccCueIds": [
+        47
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #301 against original English CC cue 47 (source timestamp 295.771–296.052s, raw confidence 0.654); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 302,
+      "original": "Reverse",
+      "start": 297.302,
+      "end": 297.582,
+      "asrConfidence": 0.533,
+      "ccCueIds": [
+        47
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #302 against original English CC cue 47 (source timestamp 297.302–297.582s, raw confidence 0.533); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 303,
+      "original": "curse",
+      "start": 297.642,
+      "end": 297.963,
+      "asrConfidence": 0.603,
+      "ccCueIds": [
+        47
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #303 against original English CC cue 47 (source timestamp 297.642–297.963s, raw confidence 0.603); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 304,
+      "original": "technique.",
+      "start": 298.043,
+      "end": 305.573,
+      "asrConfidence": 0.758,
+      "ccCueIds": [
+        47
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `technique.` lasts7.530s (298.043–305.573), crossing end of cue47 (~299s) and into next cue48 (~306s). Word duration is not verified; exclude from source-native timed caption display."
+    },
+    {
+      "index": 305,
+      "original": "What",
+      "start": 306.715,
+      "end": 306.855,
+      "asrConfidence": 0.905,
+      "ccCueIds": [
+        48
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #305 against original English CC cue 48 (source timestamp 306.715–306.855s, raw confidence 0.905); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 306,
+      "original": "was",
+      "start": 306.895,
+      "end": 307.035,
+      "asrConfidence": 0.974,
+      "ccCueIds": [
+        48
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #306 against original English CC cue 48 (source timestamp 306.895–307.035s, raw confidence 0.974); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 307,
+      "original": "that?",
+      "start": 307.115,
+      "end": 307.355,
+      "asrConfidence": 0.975,
+      "ccCueIds": [
+        48
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #307 against original English CC cue 48 (source timestamp 307.115–307.355s, raw confidence 0.975); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 308,
+      "original": "A",
+      "start": 307.976,
+      "end": 308.036,
+      "asrConfidence": 0.702,
+      "ccCueIds": [
+        48
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #308 against original English CC cue 48 (source timestamp 307.976–308.036s, raw confidence 0.702); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 309,
+      "original": "strike?",
+      "start": 308.116,
+      "end": 308.577,
+      "asrConfidence": 0.902,
+      "ccCueIds": [
+        48
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #309 against original English CC cue 48 (source timestamp 308.116–308.577s, raw confidence 0.902); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 310,
+      "original": "My",
+      "start": 319.557,
+      "end": 319.717,
+      "asrConfidence": 0.883,
+      "ccCueIds": [
+        49,
+        50
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #310 against original English CC cues 49,50 (source timestamp 319.557–319.717s, raw confidence 0.883); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 311,
+      "original": "arm",
+      "start": 319.797,
+      "end": 319.937,
+      "asrConfidence": 0.831,
+      "ccCueIds": [
+        49,
+        50
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #311 against original English CC cues 49,50 (source timestamp 319.797–319.937s, raw confidence 0.831); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 312,
+      "original": "is",
+      "start": 319.977,
+      "end": 320.057,
+      "asrConfidence": 0.886,
+      "ccCueIds": [
+        49,
+        50
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #312 against original English CC cues 49,50 (source timestamp 319.977–320.057s, raw confidence 0.886); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 313,
+      "original": "back",
+      "start": 320.118,
+      "end": 320.278,
+      "asrConfidence": 1,
+      "ccCueIds": [
+        49,
+        50
+      ],
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Reviewed immutable WHISPER_X original word #313 against original English CC cues 49,50 (source timestamp 320.118–320.278s, raw confidence 1); subtitle is lexical context only. No direct audio listening or native-caption alignment certification."
+    },
+    {
+      "index": 314,
+      "original": "wondering",
+      "start": 320.302,
+      "end": 321.724,
+      "asrConfidence": 0.481,
+      "ccCueIds": [
+        50
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `wondering` at320.302–321.724 overlaps raw315 `to` and conflicts with original CC50 `is back to normal. I feel fine.`; subsequent CC51 `Her technique probably manipulates space` is a different thought. No acoustic word approval."
+    },
+    {
+      "index": 315,
+      "original": "to",
+      "start": 320.318,
+      "end": 320.398,
+      "asrConfidence": 0.998,
+      "ccCueIds": [
+        50
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `to` begins320.318s, overlapping preceding `wondering` start320.302; raw word ordering/timing cannot be accepted for source-native captions."
+    },
+    {
+      "index": 316,
+      "original": "normal",
+      "start": 320.458,
+      "end": 320.838,
+      "asrConfidence": 0.899,
+      "ccCueIds": [
+        50
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `normal` matches original CC50 but occurs after overlapping dubious `wondering`/`to`; keep raw time without inferring repairs."
+    },
+    {
+      "index": 317,
+      "original": "about",
+      "start": 321.744,
+      "end": 322.165,
+      "asrConfidence": 0.499,
+      "ccCueIds": [
+        50,
+        51
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `about` at321.744s diverges from original CC50 `I feel fine` and next CC51 `Her technique ...`; no confirmed source wording."
+    },
+    {
+      "index": 318,
+      "original": "my",
+      "start": 322.185,
+      "end": 322.605,
+      "asrConfidence": 0.597,
+      "ccCueIds": [
+        50,
+        51
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `my` after `about` diverges from CC50–51; contextual only, no insertion or deletion."
+    },
+    {
+      "index": 319,
+      "original": "technique?",
+      "start": 322.645,
+      "end": 323.086,
+      "asrConfidence": 0.898,
+      "ccCueIds": [
+        50,
+        51
+      ],
+      "review": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `technique?` by323.086s is near CC51's technique discussion but differs from cue text; lexical and boundary accuracy not established."
+    }
+  ],
+  "independentPass2Complete": false,
+  "springReady": false,
+  "phaseNextAction": "Continue independent original word Pass2 indexes320–479. Do not apply provisional lexical overlay, assert source-native caption READY, render, upload, schedule or publish."
+}
