@@ -1,5 +1,14 @@
 # Next Short Creation SOP
 
+## 2026-10-10 authoritative caption/audio order — complete once, recover large gaps, manually fix small gaps
+
+**User-required stable execution sequence:** One source-fingerprinted full-episode original-dub `WHISPER_X` local CPU preprocessing job with durable windows and automated reuse. Do not micromanage its hundreds of chunks in ChatGPT. On a recoverable failure, resume the **same** job with the exact working model/stream/overlap and its healthy caches intact; never reprocess the entire episode for a failed tail window. "Full audio processing in one go" is one **logical whole-source job**, not a single high-risk 28-minute inference call. Wait for full baseline import before any word-by-word passes.
+
+Then identify genuinely **long omitted/misaligned original-dub dialogue** against original English CC and actual audio; rerun only those large ranges with bounded overlapping local ASR until missing spans are small or meaningful no-progress evidence exists. **Manually correct remaining short words/phrases**, retaining the immutable raw baseline timestamps/indexes and confidence/evidence. Finish **two independent complete word-by-word verification passes**; require actual Spring `READY` prior to final source/audio captions and render.
+
+**Preserve proven working code:** Do not change local audio providers, WhisperX, Groq Free fallback, FFmpeg audio selection, timing alignment, window sizing/overlap, Kokoro, caption renderer or audio mastering in the name of marginal improvements. First diagnose a concrete repeatable defect and try the existing bounded cache-safe recovery workflow. Only modify the smallest necessary code surface if a reproducible blocker truly needs it; add regression tests for proven good output, isolate deployment until other active CPU jobs are safe, and document actual runtime evidence and rollback. Source119 uses **14s/2s `medium.en`** and must not be silently migrated to future proposed 30s/6s or a different model.
+
+
 ## 2026-10-10 CURRENT USER POLICY — no ChatGPT YouTube writes; iterative long-gap WhisperX recovery
 
 **All older 2026-10-08 upload/scheduling authorization is superseded.** ChatGPT, platform agents and automations must NOT upload ANY Short to YouTube (including private/unlisted), schedule/publish, alter YouTube visibility/metadata, or enable/redeploy any YouTube write permit. The user does ALL uploads and release management through YouTube Studio. Read-only analytics/availability, creative preparation, local quality checks and metadata *drafts* remain allowed. No QA PASS, automation or ordinary "continue" overrides this restriction; specifically do not retry the source95 job39 upload.
