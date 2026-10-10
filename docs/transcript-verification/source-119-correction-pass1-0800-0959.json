@@ -1,0 +1,3808 @@
+{
+  "schema": 1,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "phase": 40,
+  "pass": "SOURCE119_ONE_TIME_TARGETED_CORRECTION_PASS_1",
+  "status": "PROVISIONAL_UNRESOLVED_NOT_SPRING_READY",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "rawWordCount": 1733,
+  "range": [
+    800,
+    959
+  ],
+  "reviewed": 160,
+  "cumulativeTargetedPass1Scope": 960,
+  "nextOriginalWordIndex": 960,
+  "canonicalOriginalSourceIssue": 3081,
+  "originalEnglishDubCCIssue": 3083,
+  "priorContextualReviewPasses": [
+    1,
+    2
+  ],
+  "independentCorrectionPass2Started": false,
+  "acousticWordByWordListeningPerformed": false,
+  "originalIndexTimeConfidenceVerifiedAgainstAuthoritativeSpring": 160,
+  "immutableIdentityMismatches": 0,
+  "originalWordClockModifications": 0,
+  "rawBaselineModified": false,
+  "cachedWholeEpisode14s2sWindowsPreserved": 140,
+  "wordReview": [
+    {
+      "index": 800,
+      "raw": "is,",
+      "t": [
+        772.251,
+        772.451
+      ],
+      "confidence": 0.885,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 801,
+      "raw": "seeing",
+      "t": [
+        772.972,
+        773.252
+      ],
+      "confidence": 0.837,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 802,
+      "raw": "the",
+      "t": [
+        773.272,
+        773.392
+      ],
+      "confidence": 0.762,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 803,
+      "raw": "displays",
+      "t": [
+        773.412,
+        773.973
+      ],
+      "confidence": 0.954,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 804,
+      "raw": "empty",
+      "t": [
+        774.053,
+        774.334
+      ],
+      "confidence": 0.77,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 805,
+      "raw": "at",
+      "t": [
+        774.354,
+        774.414
+      ],
+      "confidence": 0.664,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 806,
+      "raw": "closing",
+      "t": [
+        774.474,
+        774.895
+      ],
+      "confidence": 0.874,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 807,
+      "raw": "time",
+      "t": [
+        774.955,
+        775.315
+      ],
+      "confidence": 0.801,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 808,
+      "raw": "is",
+      "t": [
+        775.696,
+        775.776
+      ],
+      "confidence": 0.448,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.448; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 809,
+      "raw": "always",
+      "t": [
+        775.936,
+        776.337
+      ],
+      "confidence": 0.843,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 810,
+      "raw": "disappointing.",
+      "t": [
+        776.457,
+        777.118
+      ],
+      "confidence": 0.798,
+      "cc": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 811,
+      "raw": "guess",
+      "t": [
+        778.528,
+        778.769
+      ],
+      "confidence": 0.392,
+      "cc": [
+        142
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": "Guess",
+      "pass2Proposed": null,
+      "decision": "PROPOSE_CAPITALIZATION",
+      "proposed": "Guess",
+      "notes": "Sentence start per CC142; low original confidence affects acoustic certainty, not orthography",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 812,
+      "raw": "it",
+      "t": [
+        778.789,
+        778.829
+      ],
+      "confidence": 0.87,
+      "cc": [
+        142
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 813,
+      "raw": "wasn't",
+      "t": [
+        778.909,
+        779.229
+      ],
+      "confidence": 0.759,
+      "cc": [
+        142
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 814,
+      "raw": "you",
+      "t": [
+        779.269,
+        779.91
+      ],
+      "confidence": 0.761,
+      "cc": [
+        142
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 815,
+      "raw": "I",
+      "t": [
+        785.976,
+        786.036
+      ],
+      "confidence": 0.805,
+      "cc": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 816,
+      "raw": "wanted",
+      "t": [
+        786.076,
+        786.396
+      ],
+      "confidence": 0.715,
+      "cc": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 817,
+      "raw": "to",
+      "t": [
+        786.436,
+        786.476
+      ],
+      "confidence": 0.994,
+      "cc": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 818,
+      "raw": "gain",
+      "t": [
+        786.516,
+        786.697
+      ],
+      "confidence": 0.376,
+      "cc": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.376; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 819,
+      "raw": "more",
+      "t": [
+        786.717,
+        786.877
+      ],
+      "confidence": 0.808,
+      "cc": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 820,
+      "raw": "distance",
+      "t": [
+        786.937,
+        787.337
+      ],
+      "confidence": 0.898,
+      "cc": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 821,
+      "raw": "from",
+      "t": [
+        787.357,
+        787.497
+      ],
+      "confidence": 0.704,
+      "cc": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 822,
+      "raw": "everyone",
+      "t": [
+        787.558,
+        787.878
+      ],
+      "confidence": 0.857,
+      "cc": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 823,
+      "raw": "in",
+      "t": [
+        787.898,
+        787.958
+      ],
+      "confidence": 0.748,
+      "cc": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 824,
+      "raw": "the",
+      "t": [
+        787.998,
+        788.078
+      ],
+      "confidence": 0.905,
+      "cc": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 825,
+      "raw": "stadium",
+      "t": [
+        788.138,
+        788.599
+      ],
+      "confidence": 0.87,
+      "cc": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 826,
+      "raw": "Keep",
+      "t": [
+        789.143,
+        789.363
+      ],
+      "confidence": 0.928,
+      "cc": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 827,
+      "raw": "them",
+      "t": [
+        789.403,
+        789.503
+      ],
+      "confidence": 0.922,
+      "cc": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 828,
+      "raw": "out",
+      "t": [
+        789.543,
+        789.643
+      ],
+      "confidence": 0.874,
+      "cc": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 829,
+      "raw": "of",
+      "t": [
+        789.683,
+        789.723
+      ],
+      "confidence": 0.999,
+      "cc": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 830,
+      "raw": "harm's",
+      "t": [
+        789.784,
+        790.084
+      ],
+      "confidence": 0.845,
+      "cc": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 831,
+      "raw": "way.",
+      "t": [
+        790.144,
+        790.404
+      ],
+      "confidence": 0.956,
+      "cc": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 832,
+      "raw": "Oh",
+      "t": [
+        791.165,
+        791.285
+      ],
+      "confidence": 0.681,
+      "cc": [
+        144,
+        145
+      ],
+      "ccLexicalMatch": false,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNRESOLVED_CC_OMISSION",
+      "proposed": null,
+      "notes": "Raw `Oh well.` is absent from CC145; cannot delete a plausible dubbed interjection",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 833,
+      "raw": "well.",
+      "t": [
+        791.345,
+        791.605
+      ],
+      "confidence": 0.941,
+      "cc": [
+        144,
+        145
+      ],
+      "ccLexicalMatch": false,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNRESOLVED_CC_OMISSION",
+      "proposed": null,
+      "notes": "Raw interjection missing from CC; retain immutable word",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 834,
+      "raw": "Come",
+      "t": [
+        796.71,
+        796.95
+      ],
+      "confidence": 0.895,
+      "cc": [
+        145
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "BOUNDARY_UNSAFE",
+      "proposed": null,
+      "notes": "5.105s gap since raw `well.` with no native acoustic boundary proof",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 835,
+      "raw": "to",
+      "t": [
+        797.01,
+        797.13
+      ],
+      "confidence": 0.823,
+      "cc": [
+        145
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 836,
+      "raw": "me,",
+      "t": [
+        797.19,
+        797.35
+      ],
+      "confidence": 0.948,
+      "cc": [
+        145
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 837,
+      "raw": "Rika.",
+      "t": [
+        797.79,
+        798.171
+      ],
+      "confidence": 0.912,
+      "cc": [
+        145
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 838,
+      "raw": "Give",
+      "t": [
+        799.432,
+        799.672
+      ],
+      "confidence": 0.936,
+      "cc": [
+        145,
+        146
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 839,
+      "raw": "me",
+      "t": [
+        799.732,
+        799.892
+      ],
+      "confidence": 0.929,
+      "cc": [
+        145,
+        146
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 840,
+      "raw": "everything!",
+      "t": [
+        800.012,
+        800.553
+      ],
+      "confidence": 0.877,
+      "cc": [
+        145,
+        146
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "OVERLAPPING_CLOCK_UNSAFE",
+      "proposed": null,
+      "notes": "Original ends800.553, index841 starts800.418; 135ms overlap",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 841,
+      "raw": "Is",
+      "t": [
+        800.418,
+        802.66
+      ],
+      "confidence": 0.871,
+      "cc": [
+        146
+      ],
+      "ccLexicalMatch": false,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNRESOLVED_TOKEN_MISMATCH",
+      "proposed": null,
+      "notes": "Raw `Is` spans 2.242s; CC147 `Has` is a conflicting, possibly garbled cue without trusted acoustic timing",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 842,
+      "raw": "Shikigami",
+      "t": [
+        803.68,
+        804.401
+      ],
+      "confidence": 0.646,
+      "cc": [
+        147
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNRESOLVED_TOKEN_MISMATCH",
+      "proposed": null,
+      "notes": "Question phrase `Is Shikigami...` vs CC `Has Shikigami...`; do not invent missing possessive/word clock",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 843,
+      "raw": "completely",
+      "t": [
+        804.441,
+        805.021
+      ],
+      "confidence": 0.616,
+      "cc": [
+        147
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 844,
+      "raw": "manifested?",
+      "t": [
+        805.061,
+        805.741
+      ],
+      "confidence": 0.936,
+      "cc": [
+        147
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 845,
+      "raw": "How",
+      "t": [
+        805.761,
+        806.342
+      ],
+      "confidence": 0.521,
+      "cc": [
+        147,
+        148
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 846,
+      "raw": "does",
+      "t": [
+        806.362,
+        806.482
+      ],
+      "confidence": 0.434,
+      "cc": [
+        147,
+        148
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.434; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 847,
+      "raw": "that",
+      "t": [
+        806.502,
+        806.782
+      ],
+      "confidence": 0.507,
+      "cc": [
+        147,
+        148
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 848,
+      "raw": "work?",
+      "t": [
+        806.822,
+        807.102
+      ],
+      "confidence": 0.861,
+      "cc": [
+        147,
+        148
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 849,
+      "raw": "Any",
+      "t": [
+        807.663,
+        807.883
+      ],
+      "confidence": 0.667,
+      "cc": [
+        148
+      ],
+      "ccLexicalMatch": false,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNRESOLVED_TOKEN_COUNT_MISMATCH",
+      "proposed": null,
+      "notes": "Raw `Any` vs CC148 `And he's`: two/one token mismatch. No forced word substitution/clock",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 850,
+      "raw": "swelling",
+      "t": [
+        807.983,
+        808.443
+      ],
+      "confidence": 0.643,
+      "cc": [
+        148
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Sentence `Any swelling with cursed energy again?` conflicts with CC148 actor phrasing, unsafe native text",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 851,
+      "raw": "with",
+      "t": [
+        808.483,
+        808.603
+      ],
+      "confidence": 0.833,
+      "cc": [
+        148
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 852,
+      "raw": "cursed",
+      "t": [
+        808.643,
+        808.923
+      ],
+      "confidence": 0.743,
+      "cc": [
+        148
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 853,
+      "raw": "energy",
+      "t": [
+        809.023,
+        809.464
+      ],
+      "confidence": 0.517,
+      "cc": [
+        148
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 854,
+      "raw": "again?",
+      "t": [
+        809.484,
+        809.684
+      ],
+      "confidence": 0.364,
+      "cc": [
+        148
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Raw again? low confidence and CC phrase disagree upstream",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 855,
+      "raw": "Which",
+      "t": [
+        811.065,
+        811.325
+      ],
+      "confidence": 0.408,
+      "cc": [
+        148,
+        149
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.408; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 856,
+      "raw": "would",
+      "t": [
+        811.345,
+        811.585
+      ],
+      "confidence": 0.425,
+      "cc": [
+        149
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.425; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 857,
+      "raw": "you",
+      "t": [
+        811.625,
+        811.785
+      ],
+      "confidence": 0.794,
+      "cc": [
+        149
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 858,
+      "raw": "like,",
+      "t": [
+        811.885,
+        812.185
+      ],
+      "confidence": 0.649,
+      "cc": [
+        149
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 859,
+      "raw": "Yuta?",
+      "t": [
+        812.505,
+        812.786
+      ],
+      "confidence": 0.646,
+      "cc": [
+        149
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 860,
+      "raw": "Thank",
+      "t": [
+        814.594,
+        814.754
+      ],
+      "confidence": 0.365,
+      "cc": [
+        150
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.365; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 861,
+      "raw": "you.",
+      "t": [
+        814.794,
+        814.934
+      ],
+      "confidence": 0.88,
+      "cc": [
+        150
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 862,
+      "raw": "I'll",
+      "t": [
+        815.815,
+        815.975
+      ],
+      "confidence": 0.859,
+      "cc": [
+        150,
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 863,
+      "raw": "take",
+      "t": [
+        815.995,
+        816.175
+      ],
+      "confidence": 0.715,
+      "cc": [
+        150,
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 864,
+      "raw": "that",
+      "t": [
+        816.215,
+        816.375
+      ],
+      "confidence": 0.845,
+      "cc": [
+        150,
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 865,
+      "raw": "one.",
+      "t": [
+        816.435,
+        816.535
+      ],
+      "confidence": 0.292,
+      "cc": [
+        150,
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.292; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 866,
+      "raw": "Rika",
+      "t": [
+        818.876,
+        819.276
+      ],
+      "confidence": 0.814,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "CC_INTERLEAVING_UNSAFE",
+      "proposed": null,
+      "notes": "CC151–153 narrator text interleaves `It`/`Use` and `And` into neighboring sentences; prioritize original raw phrase",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 867,
+      "raw": "is",
+      "t": [
+        819.417,
+        819.517
+      ],
+      "confidence": 0.85,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 868,
+      "raw": "the",
+      "t": [
+        819.577,
+        819.657
+      ],
+      "confidence": 0.992,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 869,
+      "raw": "stockpile",
+      "t": [
+        819.717,
+        820.277
+      ],
+      "confidence": 0.93,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 870,
+      "raw": "of",
+      "t": [
+        820.317,
+        820.357
+      ],
+      "confidence": 1,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 871,
+      "raw": "cursed",
+      "t": [
+        820.437,
+        820.757
+      ],
+      "confidence": 0.772,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 872,
+      "raw": "energy",
+      "t": [
+        820.857,
+        821.278
+      ],
+      "confidence": 0.802,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 873,
+      "raw": "and",
+      "t": [
+        821.458,
+        821.558
+      ],
+      "confidence": 0.757,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 874,
+      "raw": "the",
+      "t": [
+        821.598,
+        821.658
+      ],
+      "confidence": 0.998,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 875,
+      "raw": "externalization",
+      "t": [
+        821.818,
+        822.678
+      ],
+      "confidence": 0.923,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 876,
+      "raw": "of",
+      "t": [
+        822.698,
+        822.778
+      ],
+      "confidence": 0.691,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 877,
+      "raw": "Okotsu's",
+      "t": [
+        822.818,
+        823.359
+      ],
+      "confidence": 0.74,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": "Okkotsu's",
+      "pass2Proposed": "Okkotsu's",
+      "decision": "PROPOSE_CANONICAL_ORTHOGRAPHY",
+      "proposed": "Okkotsu's",
+      "notes": "Canonical Yuta Okkotsu spelling (proper name); original dub CC151 and ASR use Okotsu's. Not acoustic proof",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 878,
+      "raw": "technique.",
+      "t": [
+        823.399,
+        823.839
+      ],
+      "confidence": 0.851,
+      "cc": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 879,
+      "raw": "It",
+      "t": [
+        824.259,
+        824.339
+      ],
+      "confidence": 0.738,
+      "cc": [
+        151,
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 880,
+      "raw": "remained",
+      "t": [
+        824.379,
+        824.719
+      ],
+      "confidence": 0.868,
+      "cc": [
+        151,
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 881,
+      "raw": "with",
+      "t": [
+        824.759,
+        824.899
+      ],
+      "confidence": 0.808,
+      "cc": [
+        151,
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 882,
+      "raw": "him",
+      "t": [
+        824.939,
+        825.039
+      ],
+      "confidence": 0.949,
+      "cc": [
+        151,
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 883,
+      "raw": "after",
+      "t": [
+        825.115,
+        825.295
+      ],
+      "confidence": 0.918,
+      "cc": [
+        151,
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 884,
+      "raw": "Rika",
+      "t": [
+        825.355,
+        825.635
+      ],
+      "confidence": 0.843,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 885,
+      "raw": "Orimoto",
+      "t": [
+        825.715,
+        826.215
+      ],
+      "confidence": 0.875,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 886,
+      "raw": "passed",
+      "t": [
+        826.255,
+        826.535
+      ],
+      "confidence": 0.84,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 887,
+      "raw": "on.",
+      "t": [
+        826.655,
+        826.776
+      ],
+      "confidence": 0.987,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 888,
+      "raw": "While",
+      "t": [
+        827.656,
+        827.876
+      ],
+      "confidence": 0.894,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 889,
+      "raw": "connected",
+      "t": [
+        827.916,
+        828.337
+      ],
+      "confidence": 0.96,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 890,
+      "raw": "to",
+      "t": [
+        828.377,
+        828.457
+      ],
+      "confidence": 0.8,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 891,
+      "raw": "Rika",
+      "t": [
+        828.517,
+        828.817
+      ],
+      "confidence": 0.874,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 892,
+      "raw": "through",
+      "t": [
+        828.877,
+        829.097
+      ],
+      "confidence": 0.757,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 893,
+      "raw": "the",
+      "t": [
+        829.117,
+        829.177
+      ],
+      "confidence": 0.995,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 894,
+      "raw": "ring,",
+      "t": [
+        829.277,
+        829.537
+      ],
+      "confidence": 0.808,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 895,
+      "raw": "he",
+      "t": [
+        829.637,
+        829.737
+      ],
+      "confidence": 0.797,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 896,
+      "raw": "gains",
+      "t": [
+        829.777,
+        830.098
+      ],
+      "confidence": 0.674,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 897,
+      "raw": "the",
+      "t": [
+        830.138,
+        830.238
+      ],
+      "confidence": 0.644,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 898,
+      "raw": "following.",
+      "t": [
+        830.298,
+        830.698
+      ],
+      "confidence": 0.817,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "CC_INTERLEAVING_UNSAFE",
+      "proposed": null,
+      "notes": "CC152 puts `Use` adjacent `following` across two clauses; raw reading semantically coherent but not timed-certifiable",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 899,
+      "raw": "Use",
+      "t": [
+        831.318,
+        831.498
+      ],
+      "confidence": 0.808,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 900,
+      "raw": "of",
+      "t": [
+        831.538,
+        831.619
+      ],
+      "confidence": 0.67,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 901,
+      "raw": "his",
+      "t": [
+        831.659,
+        831.759
+      ],
+      "confidence": 0.815,
+      "cc": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 902,
+      "raw": "cursed",
+      "t": [
+        831.839,
+        832.119
+      ],
+      "confidence": 0.796,
+      "cc": [
+        152,
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 903,
+      "raw": "technique,",
+      "t": [
+        832.199,
+        832.679
+      ],
+      "confidence": 0.815,
+      "cc": [
+        152,
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 904,
+      "raw": "the",
+      "t": [
+        832.999,
+        833.079
+      ],
+      "confidence": 0.877,
+      "cc": [
+        152,
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "CC_INTERLEAVING_UNSAFE",
+      "proposed": null,
+      "notes": "CC152/153 duplicated/interleaved structure; do not reorder narrator words or clocks",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 905,
+      "raw": "complete",
+      "t": [
+        833.119,
+        833.48
+      ],
+      "confidence": 0.81,
+      "cc": [
+        152,
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 906,
+      "raw": "manifestation",
+      "t": [
+        833.54,
+        834.26
+      ],
+      "confidence": 0.843,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 907,
+      "raw": "of",
+      "t": [
+        834.3,
+        834.36
+      ],
+      "confidence": 0.957,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 908,
+      "raw": "Rika,",
+      "t": [
+        834.42,
+        834.76
+      ],
+      "confidence": 0.947,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 909,
+      "raw": "and",
+      "t": [
+        835.101,
+        835.181
+      ],
+      "confidence": 0.906,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 910,
+      "raw": "the",
+      "t": [
+        835.221,
+        835.301
+      ],
+      "confidence": 0.87,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 911,
+      "raw": "cursed",
+      "t": [
+        835.361,
+        835.661
+      ],
+      "confidence": 0.775,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 912,
+      "raw": "energy",
+      "t": [
+        835.781,
+        836.141
+      ],
+      "confidence": 0.765,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 913,
+      "raw": "supplied",
+      "t": [
+        836.201,
+        836.602
+      ],
+      "confidence": 0.815,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 914,
+      "raw": "by",
+      "t": [
+        836.622,
+        836.762
+      ],
+      "confidence": 0.674,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 915,
+      "raw": "Rika.",
+      "t": [
+        836.842,
+        837.122
+      ],
+      "confidence": 0.895,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "SUSPECT_DUPLICATE_WORD_UNSAFE",
+      "proposed": null,
+      "notes": "Two raw Rika. tokens index915/index916 overlap 836.842–837.122 with identical start; one CC Rika; suppression needs real alignment/dedup proof",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 916,
+      "raw": "Rika.",
+      "t": [
+        836.842,
+        837.163
+      ],
+      "confidence": 0.855,
+      "cc": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "SUSPECT_DUPLICATE_WORD_UNSAFE",
+      "proposed": null,
+      "notes": "Exact shared original start836.842 with raw915, large overlap; do not approve duplicate burn or delete raw token without proof",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 917,
+      "raw": "Yuta",
+      "t": [
+        838.483,
+        838.904
+      ],
+      "confidence": 0.806,
+      "cc": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 918,
+      "raw": "can",
+      "t": [
+        838.944,
+        839.084
+      ],
+      "confidence": 0.92,
+      "cc": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 919,
+      "raw": "remain",
+      "t": [
+        839.124,
+        839.424
+      ],
+      "confidence": 0.691,
+      "cc": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 920,
+      "raw": "connected",
+      "t": [
+        839.484,
+        839.864
+      ],
+      "confidence": 0.939,
+      "cc": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 921,
+      "raw": "to",
+      "t": [
+        839.904,
+        839.984
+      ],
+      "confidence": 0.576,
+      "cc": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 922,
+      "raw": "Rika",
+      "t": [
+        840.044,
+        840.385
+      ],
+      "confidence": 0.896,
+      "cc": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 923,
+      "raw": "for",
+      "t": [
+        840.665,
+        840.825
+      ],
+      "confidence": 0.754,
+      "cc": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 924,
+      "raw": "five",
+      "t": [
+        840.965,
+        841.365
+      ],
+      "confidence": 0.907,
+      "cc": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 925,
+      "raw": "minutes.",
+      "t": [
+        841.445,
+        841.805
+      ],
+      "confidence": 0.89,
+      "cc": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 926,
+      "raw": "Okay,",
+      "t": [
+        844.727,
+        845.027
+      ],
+      "confidence": 0.756,
+      "cc": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 927,
+      "raw": "let's",
+      "t": [
+        846.008,
+        846.228
+      ],
+      "confidence": 0.904,
+      "cc": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 928,
+      "raw": "go.",
+      "t": [
+        846.288,
+        846.488
+      ],
+      "confidence": 0.992,
+      "cc": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 929,
+      "raw": "Don't",
+      "t": [
+        848.169,
+        848.349
+      ],
+      "confidence": 0.856,
+      "cc": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 930,
+      "raw": "underestimate",
+      "t": [
+        848.429,
+        849.15
+      ],
+      "confidence": 0.654,
+      "cc": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 931,
+      "raw": "me.",
+      "t": [
+        849.183,
+        849.424
+      ],
+      "confidence": 0.868,
+      "cc": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 932,
+      "raw": "Don't",
+      "t": [
+        854.33,
+        854.591
+      ],
+      "confidence": 0.666,
+      "cc": [
+        156
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "BOUNDARY_UNSAFE",
+      "proposed": null,
+      "notes": "4.906s index gap before Don't move; CC156 original cue cannot establish actor word boundary",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 933,
+      "raw": "move.",
+      "t": [
+        854.651,
+        854.891
+      ],
+      "confidence": 0.618,
+      "cc": [
+        156,
+        157
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 934,
+      "raw": "Snake",
+      "t": [
+        856.093,
+        856.373
+      ],
+      "confidence": 0.33,
+      "cc": [
+        156,
+        157
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "LOW_CONFIDENCE_NAMED_TECHNIQUE",
+      "proposed": null,
+      "notes": "Snake eyes and fangs is a technique chant; source CC157 adds an implausible I, not source-word-clock evidence",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 935,
+      "raw": "eyes",
+      "t": [
+        856.493,
+        856.653
+      ],
+      "confidence": 0.502,
+      "cc": [
+        157
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 936,
+      "raw": "and",
+      "t": [
+        856.673,
+        856.814
+      ],
+      "confidence": 0.45,
+      "cc": [
+        157
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "LOW_CONFIDENCE_NAMED_TECHNIQUE",
+      "proposed": null,
+      "notes": "CC157 garbled `and I fangs`; raw and speech alignment still uncertain",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 937,
+      "raw": "fangs.",
+      "t": [
+        856.894,
+        857.274
+      ],
+      "confidence": 0.796,
+      "cc": [
+        157,
+        158
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 938,
+      "raw": "I",
+      "t": [
+        857.855,
+        857.955
+      ],
+      "confidence": 0.795,
+      "cc": [
+        157,
+        158
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 939,
+      "raw": "can't",
+      "t": [
+        858.015,
+        858.235
+      ],
+      "confidence": 0.373,
+      "cc": [
+        157,
+        158
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.373; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 940,
+      "raw": "move.",
+      "t": [
+        858.396,
+        858.876
+      ],
+      "confidence": 0.689,
+      "cc": [
+        158
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 941,
+      "raw": "You",
+      "t": [
+        865.569,
+        865.81
+      ],
+      "confidence": 0.731,
+      "cc": [
+        159
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNINDEXED_CC_PREFIX",
+      "proposed": null,
+      "notes": "CC159 says `Oh, man.` before indexed You; original unindexed speech cannot be accepted on CC timing",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 942,
+      "raw": "are",
+      "t": [
+        866.011,
+        866.151
+      ],
+      "confidence": 0.772,
+      "cc": [
+        159
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 943,
+      "raw": "super",
+      "t": [
+        866.171,
+        866.632
+      ],
+      "confidence": 0.564,
+      "cc": [
+        159
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 944,
+      "raw": "sweet,",
+      "t": [
+        866.673,
+        867.375
+      ],
+      "confidence": 0.544,
+      "cc": [
+        159,
+        160
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 945,
+      "raw": "huh?",
+      "t": [
+        867.997,
+        868.799
+      ],
+      "confidence": 0.793,
+      "cc": [
+        159,
+        160
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "CC_BOUNDARY_UNSAFE",
+      "proposed": null,
+      "notes": "CC160 Rika overlaps closing huh? CC cue not a word alignment",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 946,
+      "raw": "We",
+      "t": [
+        870.083,
+        870.183
+      ],
+      "confidence": 0.812,
+      "cc": [
+        160
+      ],
+      "ccLexicalMatch": false,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNRESOLVED_CC_MISMATCH",
+      "proposed": null,
+      "notes": "Raw We got it has no CC160 match (cue is `Rika.`); CC may omit overlapping dialogue",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 947,
+      "raw": "got",
+      "t": [
+        870.244,
+        870.344
+      ],
+      "confidence": 0.21,
+      "cc": [
+        160
+      ],
+      "ccLexicalMatch": false,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNRESOLVED_CC_MISMATCH",
+      "proposed": null,
+      "notes": "Raw got confidence0.210; no same-clock CC match; retain raw until source-supported correction",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 948,
+      "raw": "it.",
+      "t": [
+        871.066,
+        871.247
+      ],
+      "confidence": 0.423,
+      "cc": [
+        160,
+        161
+      ],
+      "ccLexicalMatch": false,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNRESOLVED_CC_MISMATCH",
+      "proposed": null,
+      "notes": "Raw it. confidence0.423, CC160/161 inconsistent with phrase",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 949,
+      "raw": "Great!",
+      "t": [
+        871.267,
+        871.728
+      ],
+      "confidence": 0.338,
+      "cc": [
+        161
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "CC161 Great. vs raw Great! punctuation difference; low confidence original0.338",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 950,
+      "raw": "Yeah!",
+      "t": [
+        871.808,
+        872.089
+      ],
+      "confidence": 0.514,
+      "cc": [
+        161
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 951,
+      "raw": "That",
+      "t": [
+        874.534,
+        877.54
+      ],
+      "confidence": 0.763,
+      "cc": [
+        162
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNINDEXED_CC_PREFIX_AND_HOLD",
+      "proposed": null,
+      "notes": "CC162 `Oh, no. That was`; missing Oh, no. in raw and `That` occupies 3.006 seconds",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 952,
+      "raw": "was",
+      "t": [
+        880.565,
+        881.066
+      ],
+      "confidence": 0.827,
+      "cc": [
+        162,
+        163
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "UNSAFE_GAP_IN_UTTERANCE",
+      "proposed": null,
+      "notes": "3.025-second raw gap from That to was; CC162 broad cue cannot repair actor clock",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 953,
+      "raw": "close.",
+      "t": [
+        881.186,
+        881.647
+      ],
+      "confidence": 0.83,
+      "cc": [
+        162,
+        163
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 954,
+      "raw": "You",
+      "t": [
+        881.947,
+        882.168
+      ],
+      "confidence": 0.514,
+      "cc": [
+        162,
+        163
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_SOURCE_INDEX_UNCHANGED",
+      "proposed": null,
+      "notes": "Both prior indexed reviews and available CC context support retention, without direct audio word-clock certification.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": false
+    },
+    {
+      "index": 955,
+      "raw": "can't",
+      "t": [
+        882.869,
+        883.129
+      ],
+      "confidence": 0.495,
+      "cc": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.495; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 956,
+      "raw": "get",
+      "t": [
+        883.55,
+        883.71
+      ],
+      "confidence": 0.476,
+      "cc": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.476; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 957,
+      "raw": "rid",
+      "t": [
+        883.77,
+        883.911
+      ],
+      "confidence": 0.382,
+      "cc": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.382; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 958,
+      "raw": "of",
+      "t": [
+        883.991,
+        884.311
+      ],
+      "confidence": 0.426,
+      "cc": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "notes": "Original ASR confidence 0.426; CC lexical agreement true, previous independent review PASS2_LOW_CONFIDENCE_CONTEXT_ONLY; no original spoken phoneme independently listened to.",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    },
+    {
+      "index": 959,
+      "raw": "me",
+      "t": [
+        884.351,
+        884.512
+      ],
+      "confidence": 0.583,
+      "cc": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "pass1Proposed": null,
+      "pass2Proposed": null,
+      "decision": "SENTENCE_CROSSES_BATCH",
+      "proposed": null,
+      "notes": "CC163 ends `that easy!`; raw index959 me stops884.512 and the continuation is outside phase40 scope",
+      "nativeCaptionsReady": false,
+      "independentCorrectionPass2Required": true
+    }
+  ],
+  "flaggedWordCount": 40,
+  "flaggedWordIndexes": [
+    808,
+    811,
+    818,
+    832,
+    833,
+    834,
+    840,
+    841,
+    842,
+    846,
+    849,
+    850,
+    854,
+    855,
+    856,
+    860,
+    865,
+    866,
+    877,
+    898,
+    904,
+    915,
+    916,
+    932,
+    934,
+    936,
+    939,
+    941,
+    945,
+    946,
+    947,
+    948,
+    949,
+    951,
+    952,
+    955,
+    956,
+    957,
+    958,
+    959
+  ],
+  "proposedUnapprovedEffectiveWordCorrections": [
+    {
+      "index": 811,
+      "raw": "guess",
+      "proposed": "Guess",
+      "t": [
+        778.528,
+        778.769
+      ],
+      "decision": "PROPOSE_CAPITALIZATION",
+      "approved": false
+    },
+    {
+      "index": 877,
+      "raw": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "t": [
+        822.818,
+        823.359
+      ],
+      "decision": "PROPOSE_CANONICAL_ORTHOGRAPHY",
+      "approved": false
+    }
+  ],
+  "ccCueRange": [
+    141,
+    163
+  ],
+  "originalDubCCContext": [
+    {
+      "cue": 141,
+      "seconds": [
+        769,
+        778
+      ],
+      "text": "No matter how high end the sweet shop is, seeing the displays empty at closing time is always disappointing."
+    },
+    {
+      "cue": 142,
+      "seconds": [
+        778,
+        782
+      ],
+      "text": "Guess it wasn't you."
+    },
+    {
+      "cue": 143,
+      "seconds": [
+        785,
+        790
+      ],
+      "text": "I wanted to gain more distance from everyone in the stadium."
+    },
+    {
+      "cue": 144,
+      "seconds": [
+        788,
+        792
+      ],
+      "text": "Keep them out of harm's way."
+    },
+    {
+      "cue": 145,
+      "seconds": [
+        791,
+        800
+      ],
+      "text": "Come to me, Rika."
+    },
+    {
+      "cue": 146,
+      "seconds": [
+        799,
+        801
+      ],
+      "text": "Give me everything!"
+    },
+    {
+      "cue": 147,
+      "seconds": [
+        803,
+        807
+      ],
+      "text": "Has Shikigami completely manifested?"
+    },
+    {
+      "cue": 148,
+      "seconds": [
+        806,
+        811
+      ],
+      "text": "How does that work? And he's swelling with cursed energy again."
+    },
+    {
+      "cue": 149,
+      "seconds": [
+        811,
+        814
+      ],
+      "text": "Which would you like, Yuta?"
+    },
+    {
+      "cue": 150,
+      "seconds": [
+        814,
+        818
+      ],
+      "text": "Thank you. I'll take that one."
+    },
+    {
+      "cue": 151,
+      "seconds": [
+        816,
+        825
+      ],
+      "text": "Rika is the stockpile of cursed energy and the externalization of Okotsu's It technique"
+    },
+    {
+      "cue": 152,
+      "seconds": [
+        824,
+        833
+      ],
+      "text": "remained with him after Rika Orimoto passed on While connected to Rika through the ring, he gains the Use following of his cursed"
+    },
+    {
+      "cue": 153,
+      "seconds": [
+        832,
+        838
+      ],
+      "text": "technique, the complete manifestation of And Rika the cursed energy supplied by Rika"
+    },
+    {
+      "cue": 154,
+      "seconds": [
+        838,
+        842
+      ],
+      "text": "Yuta can remain connected to Rika for five minutes"
+    },
+    {
+      "cue": 155,
+      "seconds": [
+        844,
+        850
+      ],
+      "text": "Okay, let's go Don't underestimate me."
+    },
+    {
+      "cue": 156,
+      "seconds": [
+        853,
+        856
+      ],
+      "text": "Don't move."
+    },
+    {
+      "cue": 157,
+      "seconds": [
+        855,
+        858
+      ],
+      "text": "Snake eyes and I fangs."
+    },
+    {
+      "cue": 158,
+      "seconds": [
+        857,
+        860
+      ],
+      "text": "can't move."
+    },
+    {
+      "cue": 159,
+      "seconds": [
+        864,
+        868
+      ],
+      "text": "Oh, man. You are super sweet, huh?"
+    },
+    {
+      "cue": 160,
+      "seconds": [
+        867,
+        871
+      ],
+      "text": "Rika."
+    },
+    {
+      "cue": 161,
+      "seconds": [
+        871,
+        873
+      ],
+      "text": "Great. Yeah."
+    },
+    {
+      "cue": 162,
+      "seconds": [
+        874,
+        882
+      ],
+      "text": "Oh, no. That was"
+    },
+    {
+      "cue": 163,
+      "seconds": [
+        881,
+        886
+      ],
+      "text": "close. You can't get rid of me that easy!"
+    }
+  ],
+  "wordFreeSourceGapsAtLeastThreeSeconds": [
+    {
+      "between": [
+        814,
+        815
+      ],
+      "seconds": [
+        779.91,
+        785.976
+      ],
+      "duration": 6.066,
+      "decision": "UNINDEXED_SOURCE_SPEECH_OR_PAUSE_UNDETERMINED",
+      "ccClue": "No definitive silence/direct aligned speech proof",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        833,
+        834
+      ],
+      "seconds": [
+        791.605,
+        796.71
+      ],
+      "duration": 5.105,
+      "decision": "UNINDEXED_SOURCE_SPEECH_OR_PAUSE_UNDETERMINED",
+      "ccClue": "Review co-timed and adjacent CC plus original-dub audio before actor captions",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        931,
+        932
+      ],
+      "seconds": [
+        849.424,
+        854.33
+      ],
+      "duration": 4.906,
+      "decision": "UNINDEXED_SOURCE_SPEECH_OR_PAUSE_UNDETERMINED",
+      "ccClue": "Review co-timed and adjacent CC plus original-dub audio before actor captions",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        940,
+        941
+      ],
+      "seconds": [
+        858.876,
+        865.569
+      ],
+      "duration": 6.693,
+      "decision": "UNINDEXED_SOURCE_SPEECH_OR_PAUSE_UNDETERMINED",
+      "ccClue": "Review co-timed and adjacent CC plus original-dub audio before actor captions",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        951,
+        952
+      ],
+      "seconds": [
+        877.54,
+        880.565
+      ],
+      "duration": 3.025,
+      "decision": "UNINDEXED_SOURCE_SPEECH_OR_PAUSE_UNDETERMINED",
+      "ccClue": "Review co-timed and adjacent CC plus original-dub audio before actor captions",
+      "nativeCaptionsReady": false
+    }
+  ],
+  "additionalUnindexedOrBatchBoundaryRisks": [
+    {
+      "seconds": [
+        863.5,
+        865.569
+      ],
+      "cc": [
+        159
+      ],
+      "risk": "Original dubbed cue includes Oh, man. not present among current indexed words; actual voice and timing unproved"
+    },
+    {
+      "seconds": [
+        874,
+        874.534
+      ],
+      "cc": [
+        162
+      ],
+      "risk": "CC introduces Oh, no. before raw That, without original aligned tokens"
+    },
+    {
+      "seconds": [
+        884.512,
+        886
+      ],
+      "cc": [
+        163
+      ],
+      "risk": "CC phrase that easy! continues beyond index959; review adjacent original indexes960+ before eventual caption approval"
+    }
+  ],
+  "unresolvedSourceCaptionSafetyFromIndependentOriginalPass2": [
+    {
+      "sourceRangeSeconds": [
+        791,
+        796.71
+      ],
+      "originalIndexes": [
+        832,
+        833,
+        834
+      ],
+      "reason": "Unmatched original raw `Oh well.` at791.165–791.605 before `Come to me, Rika` ~796.7, original CC145 broad791–800 lacks interjection; do not delete based on cue absence.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        800.012,
+        804.401
+      ],
+      "originalIndexes": [
+        840,
+        841,
+        842
+      ],
+      "reason": "Overlapping original raw840 everything (ends800.553) / raw841 Is (starts800.418 and ends802.660: 2.242s) vs CC146 Give me everything/CC147 Has Shikigami... Can't retime or insert Has from CC.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        807.5,
+        811.1
+      ],
+      "originalIndexes": [
+        849,
+        854
+      ],
+      "reason": "Original `Any swelling...` vs original CC148 `And he's swelling...` two-token lexical mismatch; no approved one-word substitution or invented CC timestamps.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        816,
+        838
+      ],
+      "originalIndexes": [
+        866,
+        916
+      ],
+      "reason": "Original narrator word sequence around Rika and Okkotsu is meaningful but English CC151–153 sentence/token ordering is garbled and interleaved; do not copy CC lexical timeline.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        836.842,
+        837.163
+      ],
+      "originalIndexes": [
+        915,
+        916
+      ],
+      "reason": "Two immutable Rika. raw indexes share exactly start836.842 with almost complete time overlap; CC153 supports only one evident Rika. Source word dedup needed before native captions; keep both original rows intact.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        855.9,
+        858.1
+      ],
+      "originalIndexes": [
+        934,
+        936
+      ],
+      "reason": "CC157 Snake eyes and I fangs is garbled; original Snake eyes and fangs, likely named ability, raw low confidence. No invented I clock.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        863.5,
+        865.8
+      ],
+      "originalIndexes": [
+        941
+      ],
+      "reason": "CC159 starts Oh, man. before raw941 You at865.569; global indexed words for CC-prefix absent. Needs actual original audible speech alignment if selected.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        869.8,
+        873.1
+      ],
+      "originalIndexes": [
+        946,
+        947,
+        948,
+        949,
+        950
+      ],
+      "reason": "Raw We got it. Great! Yeah! vs CC160 Rika and CC161 Great Yeah. Original first three words lack CC match; preserve clocks and exclude uncertified source-native captions.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        874,
+        881.1
+      ],
+      "originalIndexes": [
+        951,
+        952
+      ],
+      "reason": "Raw951 That lasts874.534–877.540 (3.006s), CC162 includes Oh, no. That was; word952 was does not start until880.565. Unindexed prefix and overlong hold. No automatic retiming.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        881.1,
+        886
+      ],
+      "originalIndexes": [
+        953,
+        959
+      ],
+      "reason": "CC163 close. You can't get rid of me that easy! continues beyond current word batch, do not truncate at index959 or infer missing tail from this boundary.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    }
+  ],
+  "openRisks": {
+    "lexical": "Raw Is/Has at841, Any/And he's at849, disconnected We got it at946-948, uncertain omitted CC words around Oh man/Oh no and indexes960+, low-confidence actor words still BLOCKED until independently corroborated.",
+    "timing": "Overlaps840/841 and915/916, possible duplicate Rika915/916, overlong Is841 and That951; no source-native clock fabrication.",
+    "sourceSpecificLongGaps": "Inherited phase33 long-gap/source119 remediation remains open. These five three-second-or-longer gaps within this batch are not declared silence.",
+    "scope": "All 160 raw indexes audited with both old context passes, authoritative source raw context and original dubbed CC. Every flagged concern and unindexed interval requires independent targeted Correction Pass2."
+  },
+  "finalOverlayApplied": false,
+  "springVerificationSubmitted": false,
+  "springReady": false,
+  "nativeSourceCaptionApproved": false,
+  "renderAuthorized": false,
+  "nextAction": "Phase41 targeted Correction Pass1 original indexes960–1119; complete through1732, then independent targeted Correction Pass2, reconcile every blocked issue, apply approved overlay and independently read back Spring READY with zero ambiguous spans before further stages."
+}
