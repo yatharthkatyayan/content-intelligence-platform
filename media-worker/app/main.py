@@ -8298,3 +8298,16 @@ def render_creative(
             ignore_errors=True
         )
 
+
+
+# ---------------------------------------------------------------------------
+# Publication-ready local export. Never called automatically when a render
+# completes: the model-led QA gate must first approve the exact revision.
+# ---------------------------------------------------------------------------
+from .final_short_promotion import PromoteFinalShortRequest, promote_final_short
+
+
+@app.post("/api/v1/media/final-short/promote")
+def promote_qa_approved_final_short(request: PromoteFinalShortRequest):
+    """Copy the approved source render into generated/final, never upload to YouTube."""
+    return promote_final_short(request, VIDEO_DIR, MEDIA_ROOT / "final")
