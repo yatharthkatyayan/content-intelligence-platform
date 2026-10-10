@@ -1473,3 +1473,11 @@ Canonical research, exact runtime/source inventory, alternate ranking and hard-g
 - **Reason:** weak first-3s clarity, two rights/source pools, unverified comparative premise, potential shallow powerscaling vs a much stronger single-source highlight. Avoid inventing rules.
 
 **Hard rules:** no other Maki/Naoya duplicate experiments while its tiny sample lacks Shorts-feed exposure explanation; avoid recycling source95 Yuji/Higuruma confession as an unrelated new Short; keep G9 `PREMIUM_SDR_MAX_RICH`, actor dialogue1.0×, measured TTS/source-video fit, source identity and word-timed captions honest. Minimum final AI QA >=8.5 overall/>=8 hook/>=8 pacing/zero critical defects, only after actual reviewed render. Avoid a 60-second arbitrary Shorts eligibility cap: 9:16 up to 3min qualifies, but never pad.
+
+
+### Selected S03E12 idea source binding update — 2026-10-10
+
+- `Three Domain Expansions. One Cockroach. Everyone's Plan Collapsed.` remains **SELECTED / LOCAL WHISPERX PREPROCESSING**, not script-locked or production-ready. Real existing DB source **119** and workflow **35**, English-dub S03E12 file; read-only cached proxy, audio/video and 298 original CC cues available, but episode status failed at caption validation for absent authoritative WHISPER_X.
+- User-authorized local CPU per-source resume started as [control #3005](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3005) `STARTED`; first independent status #3007 `RUNNING`/active without completed first window yet. Do not restart expensive caches, equate queued process with progress, or bypass source caption requirement.
+- First source-timed story clue: existing English CC scenes around **1102–1158s** show Domain Expansion declaration, Kurourushi entering the already conflicting barriers and collapse, with anime dubbed names mis-transcribed. Original source/WhisperX must validate facts and correct words before creative script and source captions.
+- Canonical [active run and next steps](short-production-runs/2026-10-10-source-next-yuta-domain-roach-quality-first-001.md). No YouTube writes or paid GPU.
