@@ -1,3 +1,14 @@
+## 2026-10-10 latest artistic grading decision — per-Short look, not a compulsory G9 formula
+
+**This supersedes the historical section `Locked visual grade in live workflow — G9 (2026-10-08)` and any older instructions to apply G9 to all anime footage.** Strong polished and visually inviting color matters more than maximum contrast/saturation. For **each Short**, examine its selected real frames/representative moving source sections before specifying `pictureGrade`, and deliberately select the best-fit visual character for *this* story's art, emotion, scene lighting and action. Consider original/neutral versus subtle balanced versus rich/bold/vivid/G9 where supported, without assuming maximum darkness or one signature cast is cinematic. Never blindly carry the prior Short's exact filter into the next. No predefined universal look or numerical formula is required.
+
+**Scene/section-dependent art direction is encouraged** if the actual Short crosses differently lit rooms, daylight action, flashbacks, smoke, bright Domain effects or climactic reaction beats. The AI may specify different treatments/strengths for coherent groups of shots, preserving intended atmosphere and continuity across cuts rather than using random shifts. Maintain vibrant/legible subjects, realistic intended anime palette, soft readable blacks, protected white highlights/FX, natural skin/hair/clothes, clear line art and readable captions. For already dark/near-black source sections, prefer a visually stronger authentic shot or motivated insert where feasible; grading cannot fix absence of picture detail. The picture should be color-adjusted **before** captions and final mastering; preserve source actor voice1.0x and timing.
+
+**Production gate:** record an individual per-Short grade rationale with examples of representative original and preview frames from materially distinct sections, rejected looks and final choice; after render inspect actual graded samples plus motion/scene transitions. Final model QA must reject over-dark, crushed, clipped, oversaturated, overprocessed, muddy or jarringly inconsistent footage even if score averages would pass. Allow more testing when it materially improves polish; never rush because of video-count goals.
+
+**Implementation truth:** `CreativeRenderRequest.pictureGrade` presently selects one supported **request-wide** grade. An explicit non-G9 profile can override the currently deployed local-anime G9 fallback, but truly per-section grade control/Java production transport is **future scoped and not deployed**. Do not advertise it as already operational, hack post-burn subtitle colors, or interrupt the current active source119 CPU transcript job to add it. See `docs/FUTURE_SCOPE.md` and `docs/FINAL_VISUAL_FINISHING_PIPELINE.md` for later implementation and shot-aware test instructions.
+
+
 # Anime Short Creative Production Workflow
 
 ## 2026-10-10 user publication and caption-repair overrides
