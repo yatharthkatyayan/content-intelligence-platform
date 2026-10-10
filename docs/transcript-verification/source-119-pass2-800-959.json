@@ -1,0 +1,2498 @@
+{
+  "version": 1,
+  "sourceContentId": 119,
+  "pass": 2,
+  "status": "PASS_2_CHUNK_6_PROVISIONAL_CONTEXTUAL_REVIEW",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "priorPass2CumulativeReviewed": 800,
+  "firstWordIndex": 800,
+  "lastWordIndex": 959,
+  "reviewedWordCount": 160,
+  "pass2CumulativeReviewed": 960,
+  "nextOriginalWordIndex": 960,
+  "originalWordClockModificationCount": 0,
+  "sourceWordsMutated": false,
+  "reviewMode": "Independent per-original-word Pass2 source119 raw indexed WHISPER_X #3081 vs original English-dub CC298 cues #3083; current ChatGPT session did not directly listen to original audio, Pass2 contextual decisions not acoustic certified.",
+  "sourceRawIssue": 3081,
+  "sourceCCIssue": 3083,
+  "reviewedFromDirectAudio": false,
+  "provisionalLexicalCorrections": [
+    {
+      "index": 877,
+      "original": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "type": "CANONICAL_CHARACTER_NAME_ORTHOGRAPHY",
+      "approval": "UNAPPROVED_CONTEXTUAL_ONLY"
+    }
+  ],
+  "unresolvedSourceCaptionSafety": [
+    {
+      "sourceRangeSeconds": [
+        791,
+        796.71
+      ],
+      "originalIndexes": [
+        832,
+        833,
+        834
+      ],
+      "reason": "Unmatched original raw `Oh well.` at791.165–791.605 before `Come to me, Rika` ~796.7, original CC145 broad791–800 lacks interjection; do not delete based on cue absence.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        800.012,
+        804.401
+      ],
+      "originalIndexes": [
+        840,
+        841,
+        842
+      ],
+      "reason": "Overlapping original raw840 everything (ends800.553) / raw841 Is (starts800.418 and ends802.660: 2.242s) vs CC146 Give me everything/CC147 Has Shikigami... Can't retime or insert Has from CC.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        807.5,
+        811.1
+      ],
+      "originalIndexes": [
+        849,
+        854
+      ],
+      "reason": "Original `Any swelling...` vs original CC148 `And he's swelling...` two-token lexical mismatch; no approved one-word substitution or invented CC timestamps.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        816,
+        838
+      ],
+      "originalIndexes": [
+        866,
+        916
+      ],
+      "reason": "Original narrator word sequence around Rika and Okkotsu is meaningful but English CC151–153 sentence/token ordering is garbled and interleaved; do not copy CC lexical timeline.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        836.842,
+        837.163
+      ],
+      "originalIndexes": [
+        915,
+        916
+      ],
+      "reason": "Two immutable Rika. raw indexes share exactly start836.842 with almost complete time overlap; CC153 supports only one evident Rika. Source word dedup needed before native captions; keep both original rows intact.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        855.9,
+        858.1
+      ],
+      "originalIndexes": [
+        934,
+        936
+      ],
+      "reason": "CC157 Snake eyes and I fangs is garbled; original Snake eyes and fangs, likely named ability, raw low confidence. No invented I clock.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        863.5,
+        865.8
+      ],
+      "originalIndexes": [
+        941
+      ],
+      "reason": "CC159 starts Oh, man. before raw941 You at865.569; global indexed words for CC-prefix absent. Needs actual original audible speech alignment if selected.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        869.8,
+        873.1
+      ],
+      "originalIndexes": [
+        946,
+        947,
+        948,
+        949,
+        950
+      ],
+      "reason": "Raw We got it. Great! Yeah! vs CC160 Rika and CC161 Great Yeah. Original first three words lack CC match; preserve clocks and exclude uncertified source-native captions.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        874,
+        881.1
+      ],
+      "originalIndexes": [
+        951,
+        952
+      ],
+      "reason": "Raw951 That lasts874.534–877.540 (3.006s), CC162 includes Oh, no. That was; word952 was does not start until880.565. Unindexed prefix and overlong hold. No automatic retiming.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        881.1,
+        886
+      ],
+      "originalIndexes": [
+        953,
+        959
+      ],
+      "reason": "CC163 close. You can't get rid of me that easy! continues beyond current word batch, do not truncate at index959 or infer missing tail from this boundary.",
+      "evidenceIssues": [
+        3081,
+        3083
+      ]
+    }
+  ],
+  "reviewedLowConfidenceOriginalIndexes": [
+    808,
+    811,
+    818,
+    846,
+    854,
+    855,
+    856,
+    860,
+    865,
+    934,
+    936,
+    939,
+    947,
+    948,
+    949,
+    955,
+    956,
+    957,
+    958
+  ],
+  "words": [
+    {
+      "index": 800,
+      "original": "is,",
+      "start": 772.251,
+      "end": 772.451,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #800 `is,` at 772.251–772.451s (WHISPER_X confidence 0.885) independently against source English-dub CC cue 141. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 801,
+      "original": "seeing",
+      "start": 772.972,
+      "end": 773.252,
+      "asrConfidence": 0.837,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #801 `seeing` at 772.972–773.252s (WHISPER_X confidence 0.837) independently against source English-dub CC cue 141. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 802,
+      "original": "the",
+      "start": 773.272,
+      "end": 773.392,
+      "asrConfidence": 0.762,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #802 `the` at 773.272–773.392s (WHISPER_X confidence 0.762) independently against source English-dub CC cue 141. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 803,
+      "original": "displays",
+      "start": 773.412,
+      "end": 773.973,
+      "asrConfidence": 0.954,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #803 `displays` at 773.412–773.973s (WHISPER_X confidence 0.954) independently against source English-dub CC cue 141. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 804,
+      "original": "empty",
+      "start": 774.053,
+      "end": 774.334,
+      "asrConfidence": 0.77,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #804 `empty` at 774.053–774.334s (WHISPER_X confidence 0.770) independently against source English-dub CC cue 141. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 805,
+      "original": "at",
+      "start": 774.354,
+      "end": 774.414,
+      "asrConfidence": 0.664,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #805 `at` at 774.354–774.414s (WHISPER_X confidence 0.664) independently against source English-dub CC cue 141. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 806,
+      "original": "closing",
+      "start": 774.474,
+      "end": 774.895,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #806 `closing` at 774.474–774.895s (WHISPER_X confidence 0.874) independently against source English-dub CC cue 141. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 807,
+      "original": "time",
+      "start": 774.955,
+      "end": 775.315,
+      "asrConfidence": 0.801,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #807 `time` at 774.955–775.315s (WHISPER_X confidence 0.801) independently against source English-dub CC cue 141. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 808,
+      "original": "is",
+      "start": 775.696,
+      "end": 775.776,
+      "asrConfidence": 0.448,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `is` at775.696s confidence0.448, CC141 includes `is always disappointing`; case/clock left original."
+    },
+    {
+      "index": 809,
+      "original": "always",
+      "start": 775.936,
+      "end": 776.337,
+      "asrConfidence": 0.843,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #809 `always` at 775.936–776.337s (WHISPER_X confidence 0.843) independently against source English-dub CC cue 141. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 810,
+      "original": "disappointing.",
+      "start": 776.457,
+      "end": 777.118,
+      "asrConfidence": 0.798,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #810 `disappointing.` at 776.457–777.118s (WHISPER_X confidence 0.798) independently against source English-dub CC cue 141. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 811,
+      "original": "guess",
+      "start": 778.528,
+      "end": 778.769,
+      "asrConfidence": 0.392,
+      "ccCueIds": [
+        142
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `guess` score0.392, CC142 `Guess it wasn't you` gives contextual lexical match, no firsthand audio listening."
+    },
+    {
+      "index": 812,
+      "original": "it",
+      "start": 778.789,
+      "end": 778.829,
+      "asrConfidence": 0.87,
+      "ccCueIds": [
+        142
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #812 `it` at 778.789–778.829s (WHISPER_X confidence 0.870) independently against source English-dub CC cue 142. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 813,
+      "original": "wasn't",
+      "start": 778.909,
+      "end": 779.229,
+      "asrConfidence": 0.759,
+      "ccCueIds": [
+        142
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #813 `wasn't` at 778.909–779.229s (WHISPER_X confidence 0.759) independently against source English-dub CC cue 142. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 814,
+      "original": "you",
+      "start": 779.269,
+      "end": 779.91,
+      "asrConfidence": 0.761,
+      "ccCueIds": [
+        142
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #814 `you` at 779.269–779.910s (WHISPER_X confidence 0.761) independently against source English-dub CC cue 142. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 815,
+      "original": "I",
+      "start": 785.976,
+      "end": 786.036,
+      "asrConfidence": 0.805,
+      "ccCueIds": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #815 `I` at 785.976–786.036s (WHISPER_X confidence 0.805) independently against source English-dub CC cue 143. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 816,
+      "original": "wanted",
+      "start": 786.076,
+      "end": 786.396,
+      "asrConfidence": 0.715,
+      "ccCueIds": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #816 `wanted` at 786.076–786.396s (WHISPER_X confidence 0.715) independently against source English-dub CC cue 143. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 817,
+      "original": "to",
+      "start": 786.436,
+      "end": 786.476,
+      "asrConfidence": 0.994,
+      "ccCueIds": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #817 `to` at 786.436–786.476s (WHISPER_X confidence 0.994) independently against source English-dub CC cue 143. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 818,
+      "original": "gain",
+      "start": 786.516,
+      "end": 786.697,
+      "asrConfidence": 0.376,
+      "ccCueIds": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `gain` score0.376, CC143 confirms phrase about distance from stadium. Low ASR confidence alone not safe deletion."
+    },
+    {
+      "index": 819,
+      "original": "more",
+      "start": 786.717,
+      "end": 786.877,
+      "asrConfidence": 0.808,
+      "ccCueIds": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #819 `more` at 786.717–786.877s (WHISPER_X confidence 0.808) independently against source English-dub CC cue 143. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 820,
+      "original": "distance",
+      "start": 786.937,
+      "end": 787.337,
+      "asrConfidence": 0.898,
+      "ccCueIds": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #820 `distance` at 786.937–787.337s (WHISPER_X confidence 0.898) independently against source English-dub CC cue 143. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 821,
+      "original": "from",
+      "start": 787.357,
+      "end": 787.497,
+      "asrConfidence": 0.704,
+      "ccCueIds": [
+        143
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #821 `from` at 787.357–787.497s (WHISPER_X confidence 0.704) independently against source English-dub CC cue 143. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 822,
+      "original": "everyone",
+      "start": 787.558,
+      "end": 787.878,
+      "asrConfidence": 0.857,
+      "ccCueIds": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #822 `everyone` at 787.558–787.878s (WHISPER_X confidence 0.857) independently against source English-dub CC cues 143,144. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 823,
+      "original": "in",
+      "start": 787.898,
+      "end": 787.958,
+      "asrConfidence": 0.748,
+      "ccCueIds": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #823 `in` at 787.898–787.958s (WHISPER_X confidence 0.748) independently against source English-dub CC cues 143,144. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 824,
+      "original": "the",
+      "start": 787.998,
+      "end": 788.078,
+      "asrConfidence": 0.905,
+      "ccCueIds": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #824 `the` at 787.998–788.078s (WHISPER_X confidence 0.905) independently against source English-dub CC cues 143,144. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 825,
+      "original": "stadium",
+      "start": 788.138,
+      "end": 788.599,
+      "asrConfidence": 0.87,
+      "ccCueIds": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #825 `stadium` at 788.138–788.599s (WHISPER_X confidence 0.870) independently against source English-dub CC cues 143,144. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 826,
+      "original": "Keep",
+      "start": 789.143,
+      "end": 789.363,
+      "asrConfidence": 0.928,
+      "ccCueIds": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #826 `Keep` at 789.143–789.363s (WHISPER_X confidence 0.928) independently against source English-dub CC cues 143,144. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 827,
+      "original": "them",
+      "start": 789.403,
+      "end": 789.503,
+      "asrConfidence": 0.922,
+      "ccCueIds": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #827 `them` at 789.403–789.503s (WHISPER_X confidence 0.922) independently against source English-dub CC cues 143,144. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 828,
+      "original": "out",
+      "start": 789.543,
+      "end": 789.643,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #828 `out` at 789.543–789.643s (WHISPER_X confidence 0.874) independently against source English-dub CC cues 143,144. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 829,
+      "original": "of",
+      "start": 789.683,
+      "end": 789.723,
+      "asrConfidence": 0.999,
+      "ccCueIds": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #829 `of` at 789.683–789.723s (WHISPER_X confidence 0.999) independently against source English-dub CC cues 143,144. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 830,
+      "original": "harm's",
+      "start": 789.784,
+      "end": 790.084,
+      "asrConfidence": 0.845,
+      "ccCueIds": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #830 `harm's` at 789.784–790.084s (WHISPER_X confidence 0.845) independently against source English-dub CC cues 143,144. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 831,
+      "original": "way.",
+      "start": 790.144,
+      "end": 790.404,
+      "asrConfidence": 0.956,
+      "ccCueIds": [
+        143,
+        144
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #831 `way.` at 790.144–790.404s (WHISPER_X confidence 0.956) independently against source English-dub CC cues 143,144. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 832,
+      "original": "Oh",
+      "start": 791.165,
+      "end": 791.285,
+      "asrConfidence": 0.681,
+      "ccCueIds": [
+        144,
+        145
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `Oh` at791.165 and `well.` raw833 form `Oh well.` after `Keep them out of harm's way`; original CC144–145 do not contain `Oh well.` Could be real audible dub interjection, ASR hallucination, or overlap. Neither erase nor certify."
+    },
+    {
+      "index": 833,
+      "original": "well.",
+      "start": 791.345,
+      "end": 791.605,
+      "asrConfidence": 0.941,
+      "ccCueIds": [
+        144,
+        145
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `well.` continues 832 `Oh well.` not in English CC144–145. Retain raw text/time without supported correction."
+    },
+    {
+      "index": 834,
+      "original": "Come",
+      "start": 796.71,
+      "end": 796.95,
+      "asrConfidence": 0.895,
+      "ccCueIds": [
+        145
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "CC145 cue `Come to me, Rika` starts ~791 while raw `Come` begins796.710 after uncorroborated `Oh well`; cue wide/timing cannot establish missing phonemes."
+    },
+    {
+      "index": 835,
+      "original": "to",
+      "start": 797.01,
+      "end": 797.13,
+      "asrConfidence": 0.823,
+      "ccCueIds": [
+        145
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #835 `to` at 797.010–797.130s (WHISPER_X confidence 0.823) independently against source English-dub CC cue 145. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 836,
+      "original": "me,",
+      "start": 797.19,
+      "end": 797.35,
+      "asrConfidence": 0.948,
+      "ccCueIds": [
+        145
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #836 `me,` at 797.190–797.350s (WHISPER_X confidence 0.948) independently against source English-dub CC cue 145. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 837,
+      "original": "Rika.",
+      "start": 797.79,
+      "end": 798.171,
+      "asrConfidence": 0.912,
+      "ccCueIds": [
+        145
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #837 `Rika.` at 797.790–798.171s (WHISPER_X confidence 0.912) independently against source English-dub CC cue 145. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 838,
+      "original": "Give",
+      "start": 799.432,
+      "end": 799.672,
+      "asrConfidence": 0.936,
+      "ccCueIds": [
+        145,
+        146
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #838 `Give` at 799.432–799.672s (WHISPER_X confidence 0.936) independently against source English-dub CC cues 145,146. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 839,
+      "original": "me",
+      "start": 799.732,
+      "end": 799.892,
+      "asrConfidence": 0.929,
+      "ccCueIds": [
+        145,
+        146
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #839 `me` at 799.732–799.892s (WHISPER_X confidence 0.929) independently against source English-dub CC cues 145,146. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 840,
+      "original": "everything!",
+      "start": 800.012,
+      "end": 800.553,
+      "asrConfidence": 0.877,
+      "ccCueIds": [
+        145,
+        146
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `everything!` at800.012–800.553s overlaps following raw841 `Is` at800.418–802.660 by 0.135s; CC146 finishes `Give me everything` around801. Avoid double-onset native captions."
+    },
+    {
+      "index": 841,
+      "original": "Is",
+      "start": 800.418,
+      "end": 802.66,
+      "asrConfidence": 0.871,
+      "ccCueIds": [
+        146
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Is` extends 800.418–802.660 **2.242 seconds**, overlaps raw840 while CC147 starts near803 with `Has Shikigami completely manifested?`. Do not change to `Has` at a made-up timestamp; source word duration is unsafe."
+    },
+    {
+      "index": 842,
+      "original": "Shikigami",
+      "start": 803.68,
+      "end": 804.401,
+      "asrConfidence": 0.646,
+      "ccCueIds": [
+        147
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Shikigami` begins803.680 matching CC147 conceptual text, but leading `Is` and missing `Has` create unreconciled source-cue grammar; no full phrase native caption certification."
+    },
+    {
+      "index": 843,
+      "original": "completely",
+      "start": 804.441,
+      "end": 805.021,
+      "asrConfidence": 0.616,
+      "ccCueIds": [
+        147
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #843 `completely` at 804.441–805.021s (WHISPER_X confidence 0.616) independently against source English-dub CC cue 147. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 844,
+      "original": "manifested?",
+      "start": 805.061,
+      "end": 805.741,
+      "asrConfidence": 0.936,
+      "ccCueIds": [
+        147
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #844 `manifested?` at 805.061–805.741s (WHISPER_X confidence 0.936) independently against source English-dub CC cue 147. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 845,
+      "original": "How",
+      "start": 805.761,
+      "end": 806.342,
+      "asrConfidence": 0.521,
+      "ccCueIds": [
+        147,
+        148
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Original `How` from805.761 before CC148 ~806 has `How does that work?` but CC147 overlaps, verify phrase transitions if selected."
+    },
+    {
+      "index": 846,
+      "original": "does",
+      "start": 806.362,
+      "end": 806.482,
+      "asrConfidence": 0.434,
+      "ccCueIds": [
+        147,
+        148
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `does` confidence0.434, source CC148 text agrees, no acoustic certainty."
+    },
+    {
+      "index": 847,
+      "original": "that",
+      "start": 806.502,
+      "end": 806.782,
+      "asrConfidence": 0.507,
+      "ccCueIds": [
+        147,
+        148
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #847 `that` at 806.502–806.782s (WHISPER_X confidence 0.507) independently against source English-dub CC cues 147,148. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 848,
+      "original": "work?",
+      "start": 806.822,
+      "end": 807.102,
+      "asrConfidence": 0.861,
+      "ccCueIds": [
+        147,
+        148
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #848 `work?` at 806.822–807.102s (WHISPER_X confidence 0.861) independently against source English-dub CC cues 147,148. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 849,
+      "original": "Any",
+      "start": 807.663,
+      "end": 807.883,
+      "asrConfidence": 0.667,
+      "ccCueIds": [
+        148
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Any` at807.663 in `Any swelling with cursed energy again?` differs from CC148 `And he's swelling ...`, requiring one-to-many token substitution plus possibly a speaker change. No unsupported `And` or `he's` raw clock may be invented."
+    },
+    {
+      "index": 850,
+      "original": "swelling",
+      "start": 807.983,
+      "end": 808.443,
+      "asrConfidence": 0.643,
+      "ccCueIds": [
+        148
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `swelling` and surrounding original raw849–854 combine into phrase discordant with cue148. Preserve ASR text until direct source evidence; not safe to claim native complete dialogue."
+    },
+    {
+      "index": 851,
+      "original": "with",
+      "start": 808.483,
+      "end": 808.603,
+      "asrConfidence": 0.833,
+      "ccCueIds": [
+        148
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #851 `with` at 808.483–808.603s (WHISPER_X confidence 0.833) independently against source English-dub CC cue 148. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 852,
+      "original": "cursed",
+      "start": 808.643,
+      "end": 808.923,
+      "asrConfidence": 0.743,
+      "ccCueIds": [
+        148
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #852 `cursed` at 808.643–808.923s (WHISPER_X confidence 0.743) independently against source English-dub CC cue 148. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 853,
+      "original": "energy",
+      "start": 809.023,
+      "end": 809.464,
+      "asrConfidence": 0.517,
+      "ccCueIds": [
+        148
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #853 `energy` at 809.023–809.464s (WHISPER_X confidence 0.517) independently against source English-dub CC cue 148. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 854,
+      "original": "again?",
+      "start": 809.484,
+      "end": 809.684,
+      "asrConfidence": 0.364,
+      "ccCueIds": [
+        148
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `again?` confidence0.364 and CC148 ends `again`; context only, no audio word-edge certification."
+    },
+    {
+      "index": 855,
+      "original": "Which",
+      "start": 811.065,
+      "end": 811.325,
+      "asrConfidence": 0.408,
+      "ccCueIds": [
+        148,
+        149
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `Which` raw811.065 confidence0.408, CC149 says `Which would you like, Yuta?`, supports text but not exact boundaries."
+    },
+    {
+      "index": 856,
+      "original": "would",
+      "start": 811.345,
+      "end": 811.585,
+      "asrConfidence": 0.425,
+      "ccCueIds": [
+        149
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `would` confidence0.425; English CC149 supports lexical phrase; raw unchanged."
+    },
+    {
+      "index": 857,
+      "original": "you",
+      "start": 811.625,
+      "end": 811.785,
+      "asrConfidence": 0.794,
+      "ccCueIds": [
+        149
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #857 `you` at 811.625–811.785s (WHISPER_X confidence 0.794) independently against source English-dub CC cue 149. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 858,
+      "original": "like,",
+      "start": 811.885,
+      "end": 812.185,
+      "asrConfidence": 0.649,
+      "ccCueIds": [
+        149
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #858 `like,` at 811.885–812.185s (WHISPER_X confidence 0.649) independently against source English-dub CC cue 149. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 859,
+      "original": "Yuta?",
+      "start": 812.505,
+      "end": 812.786,
+      "asrConfidence": 0.646,
+      "ccCueIds": [
+        149
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #859 `Yuta?` at 812.505–812.786s (WHISPER_X confidence 0.646) independently against source English-dub CC cue 149. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 860,
+      "original": "Thank",
+      "start": 814.594,
+      "end": 814.754,
+      "asrConfidence": 0.365,
+      "ccCueIds": [
+        150
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `Thank` confidence0.365, CC150 `Thank you` supports lexical string."
+    },
+    {
+      "index": 861,
+      "original": "you.",
+      "start": 814.794,
+      "end": 814.934,
+      "asrConfidence": 0.88,
+      "ccCueIds": [
+        150
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #861 `you.` at 814.794–814.934s (WHISPER_X confidence 0.880) independently against source English-dub CC cue 150. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 862,
+      "original": "I'll",
+      "start": 815.815,
+      "end": 815.975,
+      "asrConfidence": 0.859,
+      "ccCueIds": [
+        150,
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #862 `I'll` at 815.815–815.975s (WHISPER_X confidence 0.859) independently against source English-dub CC cues 150,151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 863,
+      "original": "take",
+      "start": 815.995,
+      "end": 816.175,
+      "asrConfidence": 0.715,
+      "ccCueIds": [
+        150,
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #863 `take` at 815.995–816.175s (WHISPER_X confidence 0.715) independently against source English-dub CC cues 150,151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 864,
+      "original": "that",
+      "start": 816.215,
+      "end": 816.375,
+      "asrConfidence": 0.845,
+      "ccCueIds": [
+        150,
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #864 `that` at 816.215–816.375s (WHISPER_X confidence 0.845) independently against source English-dub CC cues 150,151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 865,
+      "original": "one.",
+      "start": 816.435,
+      "end": 816.535,
+      "asrConfidence": 0.292,
+      "ccCueIds": [
+        150,
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `one.` original confidence0.292 but CC150 `I'll take that one`; retain contextual, direct audio not listened."
+    },
+    {
+      "index": 866,
+      "original": "Rika",
+      "start": 818.876,
+      "end": 819.276,
+      "asrConfidence": 0.814,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Source raw ‘Rika is the stockpile...’ narrator passage begins818.876, CC151–153 are concatenated/garbled due source cue layout. Do not borrow caption cue word order as raw word timing authority."
+    },
+    {
+      "index": 867,
+      "original": "is",
+      "start": 819.417,
+      "end": 819.517,
+      "asrConfidence": 0.85,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #867 `is` at 819.417–819.517s (WHISPER_X confidence 0.850) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 868,
+      "original": "the",
+      "start": 819.577,
+      "end": 819.657,
+      "asrConfidence": 0.992,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #868 `the` at 819.577–819.657s (WHISPER_X confidence 0.992) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 869,
+      "original": "stockpile",
+      "start": 819.717,
+      "end": 820.277,
+      "asrConfidence": 0.93,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #869 `stockpile` at 819.717–820.277s (WHISPER_X confidence 0.930) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 870,
+      "original": "of",
+      "start": 820.317,
+      "end": 820.357,
+      "asrConfidence": 1,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #870 `of` at 820.317–820.357s (WHISPER_X confidence 1.000) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 871,
+      "original": "cursed",
+      "start": 820.437,
+      "end": 820.757,
+      "asrConfidence": 0.772,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #871 `cursed` at 820.437–820.757s (WHISPER_X confidence 0.772) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 872,
+      "original": "energy",
+      "start": 820.857,
+      "end": 821.278,
+      "asrConfidence": 0.802,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #872 `energy` at 820.857–821.278s (WHISPER_X confidence 0.802) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 873,
+      "original": "and",
+      "start": 821.458,
+      "end": 821.558,
+      "asrConfidence": 0.757,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #873 `and` at 821.458–821.558s (WHISPER_X confidence 0.757) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 874,
+      "original": "the",
+      "start": 821.598,
+      "end": 821.658,
+      "asrConfidence": 0.998,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #874 `the` at 821.598–821.658s (WHISPER_X confidence 0.998) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 875,
+      "original": "externalization",
+      "start": 821.818,
+      "end": 822.678,
+      "asrConfidence": 0.923,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #875 `externalization` at 821.818–822.678s (WHISPER_X confidence 0.923) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 876,
+      "original": "of",
+      "start": 822.698,
+      "end": 822.778,
+      "asrConfidence": 0.691,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #876 `of` at 822.698–822.778s (WHISPER_X confidence 0.691) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 877,
+      "original": "Okotsu's",
+      "start": 822.818,
+      "end": 823.359,
+      "asrConfidence": 0.74,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_ORTHOGRAPHY_ONLY",
+      "proposed": "Okkotsu's",
+      "note": "Original `Okotsu's` inside `externalization of Okotsu's technique` should be canonical ‘Okkotsu's’ in JJK naming, same CC151 phonetic `Okotsu's`; provisional spelling-only overlay, no raw clock shift or acoustic claim."
+    },
+    {
+      "index": 878,
+      "original": "technique.",
+      "start": 823.399,
+      "end": 823.839,
+      "asrConfidence": 0.851,
+      "ccCueIds": [
+        151
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #878 `technique.` at 823.399–823.839s (WHISPER_X confidence 0.851) independently against source English-dub CC cue 151. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 879,
+      "original": "It",
+      "start": 824.259,
+      "end": 824.339,
+      "asrConfidence": 0.738,
+      "ccCueIds": [
+        151,
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #879 `It` at 824.259–824.339s (WHISPER_X confidence 0.738) independently against source English-dub CC cues 151,152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 880,
+      "original": "remained",
+      "start": 824.379,
+      "end": 824.719,
+      "asrConfidence": 0.868,
+      "ccCueIds": [
+        151,
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #880 `remained` at 824.379–824.719s (WHISPER_X confidence 0.868) independently against source English-dub CC cues 151,152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 881,
+      "original": "with",
+      "start": 824.759,
+      "end": 824.899,
+      "asrConfidence": 0.808,
+      "ccCueIds": [
+        151,
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #881 `with` at 824.759–824.899s (WHISPER_X confidence 0.808) independently against source English-dub CC cues 151,152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 882,
+      "original": "him",
+      "start": 824.939,
+      "end": 825.039,
+      "asrConfidence": 0.949,
+      "ccCueIds": [
+        151,
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #882 `him` at 824.939–825.039s (WHISPER_X confidence 0.949) independently against source English-dub CC cues 151,152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 883,
+      "original": "after",
+      "start": 825.115,
+      "end": 825.295,
+      "asrConfidence": 0.918,
+      "ccCueIds": [
+        151,
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #883 `after` at 825.115–825.295s (WHISPER_X confidence 0.918) independently against source English-dub CC cues 151,152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 884,
+      "original": "Rika",
+      "start": 825.355,
+      "end": 825.635,
+      "asrConfidence": 0.843,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #884 `Rika` at 825.355–825.635s (WHISPER_X confidence 0.843) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 885,
+      "original": "Orimoto",
+      "start": 825.715,
+      "end": 826.215,
+      "asrConfidence": 0.875,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #885 `Orimoto` at 825.715–826.215s (WHISPER_X confidence 0.875) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 886,
+      "original": "passed",
+      "start": 826.255,
+      "end": 826.535,
+      "asrConfidence": 0.84,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #886 `passed` at 826.255–826.535s (WHISPER_X confidence 0.840) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 887,
+      "original": "on.",
+      "start": 826.655,
+      "end": 826.776,
+      "asrConfidence": 0.987,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #887 `on.` at 826.655–826.776s (WHISPER_X confidence 0.987) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 888,
+      "original": "While",
+      "start": 827.656,
+      "end": 827.876,
+      "asrConfidence": 0.894,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #888 `While` at 827.656–827.876s (WHISPER_X confidence 0.894) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 889,
+      "original": "connected",
+      "start": 827.916,
+      "end": 828.337,
+      "asrConfidence": 0.96,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #889 `connected` at 827.916–828.337s (WHISPER_X confidence 0.960) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 890,
+      "original": "to",
+      "start": 828.377,
+      "end": 828.457,
+      "asrConfidence": 0.8,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #890 `to` at 828.377–828.457s (WHISPER_X confidence 0.800) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 891,
+      "original": "Rika",
+      "start": 828.517,
+      "end": 828.817,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #891 `Rika` at 828.517–828.817s (WHISPER_X confidence 0.874) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 892,
+      "original": "through",
+      "start": 828.877,
+      "end": 829.097,
+      "asrConfidence": 0.757,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #892 `through` at 828.877–829.097s (WHISPER_X confidence 0.757) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 893,
+      "original": "the",
+      "start": 829.117,
+      "end": 829.177,
+      "asrConfidence": 0.995,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #893 `the` at 829.117–829.177s (WHISPER_X confidence 0.995) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 894,
+      "original": "ring,",
+      "start": 829.277,
+      "end": 829.537,
+      "asrConfidence": 0.808,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #894 `ring,` at 829.277–829.537s (WHISPER_X confidence 0.808) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 895,
+      "original": "he",
+      "start": 829.637,
+      "end": 829.737,
+      "asrConfidence": 0.797,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #895 `he` at 829.637–829.737s (WHISPER_X confidence 0.797) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 896,
+      "original": "gains",
+      "start": 829.777,
+      "end": 830.098,
+      "asrConfidence": 0.674,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #896 `gains` at 829.777–830.098s (WHISPER_X confidence 0.674) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 897,
+      "original": "the",
+      "start": 830.138,
+      "end": 830.238,
+      "asrConfidence": 0.644,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #897 `the` at 830.138–830.238s (WHISPER_X confidence 0.644) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 898,
+      "original": "following.",
+      "start": 830.298,
+      "end": 830.698,
+      "asrConfidence": 0.817,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `following.` within narrator list `he gains the following` plus source CC152 garbled ‘gains the Use following’, raw ordered words plausibly clearer but not direct audio-certification."
+    },
+    {
+      "index": 899,
+      "original": "Use",
+      "start": 831.318,
+      "end": 831.498,
+      "asrConfidence": 0.808,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #899 `Use` at 831.318–831.498s (WHISPER_X confidence 0.808) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 900,
+      "original": "of",
+      "start": 831.538,
+      "end": 831.619,
+      "asrConfidence": 0.67,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #900 `of` at 831.538–831.619s (WHISPER_X confidence 0.670) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 901,
+      "original": "his",
+      "start": 831.659,
+      "end": 831.759,
+      "asrConfidence": 0.815,
+      "ccCueIds": [
+        152
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #901 `his` at 831.659–831.759s (WHISPER_X confidence 0.815) independently against source English-dub CC cue 152. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 902,
+      "original": "cursed",
+      "start": 831.839,
+      "end": 832.119,
+      "asrConfidence": 0.796,
+      "ccCueIds": [
+        152,
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #902 `cursed` at 831.839–832.119s (WHISPER_X confidence 0.796) independently against source English-dub CC cues 152,153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 903,
+      "original": "technique,",
+      "start": 832.199,
+      "end": 832.679,
+      "asrConfidence": 0.815,
+      "ccCueIds": [
+        152,
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #903 `technique,` at 832.199–832.679s (WHISPER_X confidence 0.815) independently against source English-dub CC cues 152,153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 904,
+      "original": "the",
+      "start": 832.999,
+      "end": 833.079,
+      "asrConfidence": 0.877,
+      "ccCueIds": [
+        152,
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "CC152/153 garbled narrator clause order ‘...use following ... technique...’ while raw consistent `Use of his cursed technique, complete manifestation of Rika, ...`; maintain reliable raw lexical text, do not reorganize clocks from CC."
+    },
+    {
+      "index": 905,
+      "original": "complete",
+      "start": 833.119,
+      "end": 833.48,
+      "asrConfidence": 0.81,
+      "ccCueIds": [
+        152,
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #905 `complete` at 833.119–833.480s (WHISPER_X confidence 0.810) independently against source English-dub CC cues 152,153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 906,
+      "original": "manifestation",
+      "start": 833.54,
+      "end": 834.26,
+      "asrConfidence": 0.843,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #906 `manifestation` at 833.540–834.260s (WHISPER_X confidence 0.843) independently against source English-dub CC cue 153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 907,
+      "original": "of",
+      "start": 834.3,
+      "end": 834.36,
+      "asrConfidence": 0.957,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #907 `of` at 834.300–834.360s (WHISPER_X confidence 0.957) independently against source English-dub CC cue 153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 908,
+      "original": "Rika,",
+      "start": 834.42,
+      "end": 834.76,
+      "asrConfidence": 0.947,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #908 `Rika,` at 834.420–834.760s (WHISPER_X confidence 0.947) independently against source English-dub CC cue 153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 909,
+      "original": "and",
+      "start": 835.101,
+      "end": 835.181,
+      "asrConfidence": 0.906,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #909 `and` at 835.101–835.181s (WHISPER_X confidence 0.906) independently against source English-dub CC cue 153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 910,
+      "original": "the",
+      "start": 835.221,
+      "end": 835.301,
+      "asrConfidence": 0.87,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #910 `the` at 835.221–835.301s (WHISPER_X confidence 0.870) independently against source English-dub CC cue 153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 911,
+      "original": "cursed",
+      "start": 835.361,
+      "end": 835.661,
+      "asrConfidence": 0.775,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #911 `cursed` at 835.361–835.661s (WHISPER_X confidence 0.775) independently against source English-dub CC cue 153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 912,
+      "original": "energy",
+      "start": 835.781,
+      "end": 836.141,
+      "asrConfidence": 0.765,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #912 `energy` at 835.781–836.141s (WHISPER_X confidence 0.765) independently against source English-dub CC cue 153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 913,
+      "original": "supplied",
+      "start": 836.201,
+      "end": 836.602,
+      "asrConfidence": 0.815,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #913 `supplied` at 836.201–836.602s (WHISPER_X confidence 0.815) independently against source English-dub CC cue 153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 914,
+      "original": "by",
+      "start": 836.622,
+      "end": 836.762,
+      "asrConfidence": 0.674,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #914 `by` at 836.622–836.762s (WHISPER_X confidence 0.674) independently against source English-dub CC cue 153. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 915,
+      "original": "Rika.",
+      "start": 836.842,
+      "end": 837.122,
+      "asrConfidence": 0.895,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw915 ‘Rika.’ 836.842–837.122 is SAME start as raw916 ‘Rika.’ 836.842–837.163. Both original indexes immutable; CC153 has only one apparent source `Rika`. Need acoustic dedup/overlap adjudication before any native duplicate caption."
+    },
+    {
+      "index": 916,
+      "original": "Rika.",
+      "start": 836.842,
+      "end": 837.163,
+      "asrConfidence": 0.855,
+      "ccCueIds": [
+        153
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Second global source indexed Rika at identical836.842 onset and overlapping raw915. Do not silently delete baseline or burn two identical simultaneous source words; quarantine downstream source captions at836.84–837.17."
+    },
+    {
+      "index": 917,
+      "original": "Yuta",
+      "start": 838.483,
+      "end": 838.904,
+      "asrConfidence": 0.806,
+      "ccCueIds": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #917 `Yuta` at 838.483–838.904s (WHISPER_X confidence 0.806) independently against source English-dub CC cue 154. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 918,
+      "original": "can",
+      "start": 838.944,
+      "end": 839.084,
+      "asrConfidence": 0.92,
+      "ccCueIds": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #918 `can` at 838.944–839.084s (WHISPER_X confidence 0.920) independently against source English-dub CC cue 154. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 919,
+      "original": "remain",
+      "start": 839.124,
+      "end": 839.424,
+      "asrConfidence": 0.691,
+      "ccCueIds": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #919 `remain` at 839.124–839.424s (WHISPER_X confidence 0.691) independently against source English-dub CC cue 154. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 920,
+      "original": "connected",
+      "start": 839.484,
+      "end": 839.864,
+      "asrConfidence": 0.939,
+      "ccCueIds": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #920 `connected` at 839.484–839.864s (WHISPER_X confidence 0.939) independently against source English-dub CC cue 154. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 921,
+      "original": "to",
+      "start": 839.904,
+      "end": 839.984,
+      "asrConfidence": 0.576,
+      "ccCueIds": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #921 `to` at 839.904–839.984s (WHISPER_X confidence 0.576) independently against source English-dub CC cue 154. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 922,
+      "original": "Rika",
+      "start": 840.044,
+      "end": 840.385,
+      "asrConfidence": 0.896,
+      "ccCueIds": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #922 `Rika` at 840.044–840.385s (WHISPER_X confidence 0.896) independently against source English-dub CC cue 154. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 923,
+      "original": "for",
+      "start": 840.665,
+      "end": 840.825,
+      "asrConfidence": 0.754,
+      "ccCueIds": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #923 `for` at 840.665–840.825s (WHISPER_X confidence 0.754) independently against source English-dub CC cue 154. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 924,
+      "original": "five",
+      "start": 840.965,
+      "end": 841.365,
+      "asrConfidence": 0.907,
+      "ccCueIds": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Original ‘five’ 840.965–841.365 and CC154 supports limited connection to Rika for five minutes; retain exact original."
+    },
+    {
+      "index": 925,
+      "original": "minutes.",
+      "start": 841.445,
+      "end": 841.805,
+      "asrConfidence": 0.89,
+      "ccCueIds": [
+        154
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #925 `minutes.` at 841.445–841.805s (WHISPER_X confidence 0.890) independently against source English-dub CC cue 154. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 926,
+      "original": "Okay,",
+      "start": 844.727,
+      "end": 845.027,
+      "asrConfidence": 0.756,
+      "ccCueIds": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #926 `Okay,` at 844.727–845.027s (WHISPER_X confidence 0.756) independently against source English-dub CC cue 155. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 927,
+      "original": "let's",
+      "start": 846.008,
+      "end": 846.228,
+      "asrConfidence": 0.904,
+      "ccCueIds": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #927 `let's` at 846.008–846.228s (WHISPER_X confidence 0.904) independently against source English-dub CC cue 155. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 928,
+      "original": "go.",
+      "start": 846.288,
+      "end": 846.488,
+      "asrConfidence": 0.992,
+      "ccCueIds": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #928 `go.` at 846.288–846.488s (WHISPER_X confidence 0.992) independently against source English-dub CC cue 155. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 929,
+      "original": "Don't",
+      "start": 848.169,
+      "end": 848.349,
+      "asrConfidence": 0.856,
+      "ccCueIds": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #929 `Don't` at 848.169–848.349s (WHISPER_X confidence 0.856) independently against source English-dub CC cue 155. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 930,
+      "original": "underestimate",
+      "start": 848.429,
+      "end": 849.15,
+      "asrConfidence": 0.654,
+      "ccCueIds": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #930 `underestimate` at 848.429–849.150s (WHISPER_X confidence 0.654) independently against source English-dub CC cue 155. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 931,
+      "original": "me.",
+      "start": 849.183,
+      "end": 849.424,
+      "asrConfidence": 0.868,
+      "ccCueIds": [
+        155
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #931 `me.` at 849.183–849.424s (WHISPER_X confidence 0.868) independently against source English-dub CC cue 155. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 932,
+      "original": "Don't",
+      "start": 854.33,
+      "end": 854.591,
+      "asrConfidence": 0.666,
+      "ccCueIds": [
+        156
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw ‘Don't’ 854.330–854.591 and CC156 853–856 lexically matches, CC155 includes separate ‘Don't underestimate me’ earlier. Do not conflate these two utterances."
+    },
+    {
+      "index": 933,
+      "original": "move.",
+      "start": 854.651,
+      "end": 854.891,
+      "asrConfidence": 0.618,
+      "ccCueIds": [
+        156,
+        157
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #933 `move.` at 854.651–854.891s (WHISPER_X confidence 0.618) independently against source English-dub CC cues 156,157. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 934,
+      "original": "Snake",
+      "start": 856.093,
+      "end": 856.373,
+      "asrConfidence": 0.33,
+      "ccCueIds": [
+        156,
+        157
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original ‘Snake’ confidence0.330, source CC157 `Snake eyes and I fangs` has obvious segmentation garbage, but named snake-eye curse seal plausible. Retain raw no synthetic wording/timing."
+    },
+    {
+      "index": 935,
+      "original": "eyes",
+      "start": 856.493,
+      "end": 856.653,
+      "asrConfidence": 0.502,
+      "ccCueIds": [
+        157
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #935 `eyes` at 856.493–856.653s (WHISPER_X confidence 0.502) independently against source English-dub CC cue 157. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 936,
+      "original": "and",
+      "start": 856.673,
+      "end": 856.814,
+      "asrConfidence": 0.45,
+      "ccCueIds": [
+        157
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original ‘and’ confidence0.450, CC157 has extra `I` before `fangs`; don't fill extra from cue without actual word clock."
+    },
+    {
+      "index": 937,
+      "original": "fangs.",
+      "start": 856.894,
+      "end": 857.274,
+      "asrConfidence": 0.796,
+      "ccCueIds": [
+        157,
+        158
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #937 `fangs.` at 856.894–857.274s (WHISPER_X confidence 0.796) independently against source English-dub CC cues 157,158. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 938,
+      "original": "I",
+      "start": 857.855,
+      "end": 857.955,
+      "asrConfidence": 0.795,
+      "ccCueIds": [
+        157,
+        158
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #938 `I` at 857.855–857.955s (WHISPER_X confidence 0.795) independently against source English-dub CC cues 157,158. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 939,
+      "original": "can't",
+      "start": 858.015,
+      "end": 858.235,
+      "asrConfidence": 0.373,
+      "ccCueIds": [
+        157,
+        158
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw ‘can't’ confidence0.373, CC158 says `can't move`, contextual support, no acoustic verification."
+    },
+    {
+      "index": 940,
+      "original": "move.",
+      "start": 858.396,
+      "end": 858.876,
+      "asrConfidence": 0.689,
+      "ccCueIds": [
+        158
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #940 `move.` at 858.396–858.876s (WHISPER_X confidence 0.689) independently against source English-dub CC cue 158. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 941,
+      "original": "You",
+      "start": 865.569,
+      "end": 865.81,
+      "asrConfidence": 0.731,
+      "ccCueIds": [
+        159
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `You` at865.569 begins beyond CC159 start864 `Oh, man.`; that original CC prefix has no global raw indexed words. May be omitted dialogue; do not assign CC time to a new global index."
+    },
+    {
+      "index": 942,
+      "original": "are",
+      "start": 866.011,
+      "end": 866.151,
+      "asrConfidence": 0.772,
+      "ccCueIds": [
+        159
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #942 `are` at 866.011–866.151s (WHISPER_X confidence 0.772) independently against source English-dub CC cue 159. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 943,
+      "original": "super",
+      "start": 866.171,
+      "end": 866.632,
+      "asrConfidence": 0.564,
+      "ccCueIds": [
+        159
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #943 `super` at 866.171–866.632s (WHISPER_X confidence 0.564) independently against source English-dub CC cue 159. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 944,
+      "original": "sweet,",
+      "start": 866.673,
+      "end": 867.375,
+      "asrConfidence": 0.544,
+      "ccCueIds": [
+        159,
+        160
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #944 `sweet,` at 866.673–867.375s (WHISPER_X confidence 0.544) independently against source English-dub CC cues 159,160. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 945,
+      "original": "huh?",
+      "start": 867.997,
+      "end": 868.799,
+      "asrConfidence": 0.793,
+      "ccCueIds": [
+        159,
+        160
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `huh?` at867.997–868.799 overlaps CC159's `huh?` and CC160 Rika; cue boundary/source dialogue needs verification."
+    },
+    {
+      "index": 946,
+      "original": "We",
+      "start": 870.083,
+      "end": 870.183,
+      "asrConfidence": 0.812,
+      "ccCueIds": [
+        160
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `We` 870.083 overlaps CC160 (867–871) one-word `Rika`, clear lexical and scene discordance; may be ASR overlap or missing speech. No direct phonetic authority, avoid normal caption rendering."
+    },
+    {
+      "index": 947,
+      "original": "got",
+      "start": 870.244,
+      "end": 870.344,
+      "asrConfidence": 0.21,
+      "ccCueIds": [
+        160
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `got` confidence0.210, with raw `We got it` at870–871 vs CC160 `Rika`. Source-native caption not safe."
+    },
+    {
+      "index": 948,
+      "original": "it.",
+      "start": 871.066,
+      "end": 871.247,
+      "asrConfidence": 0.423,
+      "ccCueIds": [
+        160,
+        161
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `it.` confidence0.423, CC160 says only `Rika` but may have overlapping speech; cannot replace entire phrase with one noun and keep three raw timings."
+    },
+    {
+      "index": 949,
+      "original": "Great!",
+      "start": 871.267,
+      "end": 871.728,
+      "asrConfidence": 0.338,
+      "ccCueIds": [
+        161
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Great!` confidence0.338 and CC161 `Great. Yeah.` support broad interjection but preceding raw `We got it` questionable."
+    },
+    {
+      "index": 950,
+      "original": "Yeah!",
+      "start": 871.808,
+      "end": 872.089,
+      "asrConfidence": 0.514,
+      "ccCueIds": [
+        161
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #950 `Yeah!` at 871.808–872.089s (WHISPER_X confidence 0.514) independently against source English-dub CC cue 161. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 951,
+      "original": "That",
+      "start": 874.534,
+      "end": 877.54,
+      "asrConfidence": 0.763,
+      "ccCueIds": [
+        162
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw ‘That’ at874.534–877.540 spans **3.006 seconds** while CC162 has ‘Oh, no. That was’, raw next word952 ‘was’ starts880.565 after >3s gap. Both missing prefix speech and held original index are unsafe."
+    },
+    {
+      "index": 952,
+      "original": "was",
+      "start": 880.565,
+      "end": 881.066,
+      "asrConfidence": 0.827,
+      "ccCueIds": [
+        162,
+        163
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_DIALOGUE_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw ‘was’ begins880.565 despite CC162 broad 874–882 wording; no exact original source word-time certification."
+    },
+    {
+      "index": 953,
+      "original": "close.",
+      "start": 881.186,
+      "end": 881.647,
+      "asrConfidence": 0.83,
+      "ccCueIds": [
+        162,
+        163
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #953 `close.` at 881.186–881.647s (WHISPER_X confidence 0.830) independently against source English-dub CC cues 162,163. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 954,
+      "original": "You",
+      "start": 881.947,
+      "end": 882.168,
+      "asrConfidence": 0.514,
+      "ccCueIds": [
+        162,
+        163
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Checked original immutable word #954 `You` at 881.947–882.168s (WHISPER_X confidence 0.514) independently against source English-dub CC cues 162,163. Co-timed cue contains the word orthographically, contextual only; no direct acoustic word-boundary certification. Original raw index/time unchanged."
+    },
+    {
+      "index": 955,
+      "original": "can't",
+      "start": 882.869,
+      "end": 883.129,
+      "asrConfidence": 0.495,
+      "ccCueIds": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `can't` confidence0.495 CC163 `You can't get rid of me that easy!`, lexical context corroboration."
+    },
+    {
+      "index": 956,
+      "original": "get",
+      "start": 883.55,
+      "end": 883.71,
+      "asrConfidence": 0.476,
+      "ccCueIds": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `get` confidence0.476, CC163 lexical match, not acoustic precise alignment."
+    },
+    {
+      "index": 957,
+      "original": "rid",
+      "start": 883.77,
+      "end": 883.911,
+      "asrConfidence": 0.382,
+      "ccCueIds": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `rid` confidence0.382, CC163 lexical match, keep raw."
+    },
+    {
+      "index": 958,
+      "original": "of",
+      "start": 883.991,
+      "end": 884.311,
+      "asrConfidence": 0.426,
+      "ccCueIds": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `of` confidence0.426, CC163 lexical match, keep raw."
+    },
+    {
+      "index": 959,
+      "original": "me",
+      "start": 884.351,
+      "end": 884.512,
+      "asrConfidence": 0.583,
+      "ccCueIds": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Raw `me` at884.351–884.512 continues original CC163 `that easy!` outside this batch; do not assume sentence ends at index959; next original index960 must carry through."
+    }
+  ],
+  "independentPass2Complete": false,
+  "springReady": false,
+  "nextAction": "Review independent Pass2 original raw indexes960–1119, preserve raw source clocks and late caption gaps; do not import or render."
+}
