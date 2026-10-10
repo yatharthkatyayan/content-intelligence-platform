@@ -26,6 +26,12 @@ surface it and discuss/test it when appropriate. Do not avoid suggesting a
 better creative or technical option merely because the current pipeline does
 not already support it.
 
+## 2026-10-10 confirmed separation of idea generation and audio authority; future 6s policy
+
+**Ideation is an upstream AI editorial decision, not a byproduct of whichever episode completed WhisperX first.** Start with owned YouTube retention/engaged-view evidence and specific creator improvement hypotheses, search available local episodes including unprocessed sources plus cross-platform audience arguments, explicitly attempt strong same-episode, cross-episode/season, defensible cross-anime and new-format candidates, persist *all* candidates and rejection/deferral reasons in `docs/SHORT_IDEA_BACKLOG.md`, then score and select the strongest source-grounded idea. The separate YouTube audience/tone gate occurs before script lock. Source-preprocessing cost and readiness are execution dependencies, not a reason to select a weaker idea.
+
+**Audio is independent and deterministic:** after selection, reuse persisted analysis proxy and video/shot caches, obtain one whole original-dub source-fingerprinted WHISPER_X aligned baseline, audit actual English-dub CC for missing long speech, repair supported timing locally, and complete independent all-word Pass1/Pass2 before allowing source-audio captioned creative plans/render. The user has reestablished **6s audio overlap for future local WhisperX full-source/chunk repair work** based on earlier six-second segmentation; the local supervisor remains 2s in code until a later tested change. **Leave the active source119 14s/2s run untouched.** Editorial narration/source receipts/framing proceed only from verified evidence; no forced early plan or paid GPU/YouTube write.
+
 ## Step 1 — Read the current codebase and build a capability map
 
 Before starting a significant new creative cycle, inspect the current source of
