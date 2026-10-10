@@ -2365,3 +2365,12 @@ across all entry points, verify and implement that separately rather than
 claiming the documentation alone has changed runtime defaults.
 
 The full source94 Short and all earlier comparison artifacts remain unchanged.
+
+
+## Future viewing-format benchmark — square/cinematic window in a 9:16 Short (2026-10-10)
+
+**Documentation only; DO NOT IMPLEMENT OR RENDER THIS PHASE YET.** Full rationale and user desktop reference image comparison: [`docs/FUTURE_SCOPE.md` § Square/wide-cinema composition for anime Shorts](FUTURE_SCOPE.md#squarewide-cinema-composition-for-anime-shorts--phone-first-controlled-experiment-2026-10-10). Actual video in screenshot A uses an approx. **1:1 player**, while our current Maki Short uses a tall **9:16 player**; no actual on-phone capture or measured audience metric was provided. Square is valid as a YouTube Short under current upload rules, but mobile player's exact surround, control collisions and apparent scale must be empirically tested.
+
+**Required future comparison:** 20–30s source-exact A/B/C local previews: existing 9:16 shot-aware 3:4 baseline; 9:16 full canvas containing a **shot-selective 1:1 cinematic action window** over intentionally treated background with portrait close-ups between wide action shots; optional true 1:1 output (and 4:5 intermediary) for real phone app evaluation. For 1920×1080 source, native 1:1 square crop retains ~56.25% horizontal source versus ~42.2% with the 3:4 shot-aware foreground, ~45% at 4:5, and ~31.6% at full 9:16 cover crop. Match scene order, original dub 1.0×, captions and actual G9/color/audio master to isolate framing. Keep critical characters/hands/attacks in frame, caption chunks sized/safely placed for mobile, no giant dead/black margins or permanent top banner that conflicts with Shorts UI. Do not confuse desktop players with the native mobile presentation. Judge both subjective phone viewing and actual later (user-managed) reach/retention data; no guarantee of increased views. Scene-specific AI editorial choice continues to own the creative decision, while deterministic renderer preserves geometry and exact caption/source timing.
+
+**No code, no media-worker restart, no production artifact change, no YouTube upload or Google API write in this request.** Current source119 CPU transcription stays untouched. Promote this design only after the prototype is explicitly undertaken and the phone-form-factor checks pass.
