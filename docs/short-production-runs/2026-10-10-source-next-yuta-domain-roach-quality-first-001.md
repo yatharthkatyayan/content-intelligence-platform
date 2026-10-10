@@ -1,5 +1,10 @@
 # Next Short production — Yuta's Triple Domain Gets Canceled by a Cockroach (Phase 1)
 
+## LATEST P0 — future caption passes must include corrections
+
+**Agent read-first checkpoint (2026-10-11):** Future episodes require **only TWO full-episode caption passes, each including correction** (Pass1 detects/fixes every indexed and genuine missing/unindexed spoken error; Pass2 independently rechecks all words, omissions and edits, fixes any missed issues and reconciles decisions). **No default third/fourth pass.** **Source119 is the ONE-TIME exception:** its two completed 1,733-index contextual reviews were insufficient to finalize corrections, so retain both and perform **two additional targeted correction passes** on the outstanding error/omission union; then approved overlay, full Spring submit and independently confirmed **READY** before any creative production. Direct global listening deferred; strict real selected audio/source-caption/TTS/mastering QA preserved. See the latest P0 rules in `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md` and `docs/NEXT_SHORT_CREATION_SOP.md`. Detailed user decision checkpoint appears at the end of this run ledger.
+
+
 Started **2026-10-10**, owner agent ChatGPT, branch `feature/engagement-bait-cross-episode-render`. This is the next **distinct** Short after source95 Yuji final job39 QA8.6 (awaiting **user-only manual YouTube Studio release**). **No Google/YouTube upload, schedule, update, publication permit or edit may be called. No paid GPU or GitHub Actions.** Stay local media worker and preserve source captions/actor1.0×/G9.
 
 ## Stage1 / repository state: COMPLETE
