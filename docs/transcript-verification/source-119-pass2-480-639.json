@@ -1,0 +1,2524 @@
+{
+  "version": 1,
+  "sourceContentId": 119,
+  "pass": 2,
+  "status": "PASS_2_CHUNK_4_PROVISIONAL_CONTEXTUAL_REVIEW",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "priorPass2CumulativeReviewed": 480,
+  "firstWordIndex": 480,
+  "lastWordIndex": 639,
+  "reviewedWordCount": 160,
+  "pass2CumulativeReviewed": 640,
+  "nextOriginalWordIndex": 640,
+  "originalWordClockModificationCount": 0,
+  "reviewMode": "Independent Pass2 contextual per-original-index review directly from original Spring raw WHISPER_X words #3081 plus English dubbed CC #3083, additionally cross-referenced earlier source-matched genuine audio ASR diagnostics #3094/#3096 for large missing/displaced dialogue only; not automatic Pass1 copy and not direct acoustic listening by ChatGPT.",
+  "sourceRawIssue": 3081,
+  "sourceCCIssue": 3083,
+  "sourceTimedAdditionalEvidenceIssues": [
+    3094,
+    3096
+  ],
+  "reviewedFromDirectAudio": false,
+  "provisionalLexicalCorrections": [
+    {
+      "index": 494,
+      "original": "up",
+      "proposed": "out",
+      "kind": "PROVISIONAL_CC_LEXICAL",
+      "evidence": "CC89 `take Ishigori out first` vs raw `up`; actual original dubbing not heard"
+    },
+    {
+      "index": 501,
+      "original": "Drew",
+      "proposed": "Dhruv",
+      "kind": "PROVISIONAL_CANONICAL_NAME",
+      "evidence": "Canonical name Dhruv Lakdawalla, original CC90 `Druve`; raw `Drew`"
+    },
+    {
+      "index": 517,
+      "original": "Okotsu.",
+      "proposed": "Okkotsu.",
+      "kind": "PROVISIONAL_CANONICAL_NAME",
+      "evidence": "Yuta Okkotsu name spelled phonetically as Okotsu in original CC91"
+    },
+    {
+      "index": 518,
+      "original": "Now.",
+      "proposed": "out.",
+      "kind": "PROVISIONAL_CC_LEXICAL",
+      "evidence": "CC91 completes `both him and Okotsu out`, raw `Now.` unconfirmed by direct audio"
+    },
+    {
+      "index": 531,
+      "original": "Okotsu",
+      "proposed": "Okkotsu",
+      "kind": "PROVISIONAL_CANONICAL_NAME",
+      "evidence": "Yuta Okkotsu canonical surname, original CC94 phonetically Okotsu"
+    },
+    {
+      "index": 598,
+      "original": "Okotsu.",
+      "proposed": "Okkotsu.",
+      "kind": "PROVISIONAL_CANONICAL_NAME",
+      "evidence": "Yuta Okkotsu canonical surname, original CC105 phonetically Okotsu"
+    },
+    {
+      "index": 633,
+      "original": "i",
+      "proposed": "I",
+      "kind": "PROVISIONAL_ORTHOGRAPHY",
+      "evidence": "CC112 begins `I think you know`"
+    },
+    {
+      "index": 637,
+      "original": "i'm",
+      "proposed": "I'm",
+      "kind": "PROVISIONAL_ORTHOGRAPHY",
+      "evidence": "CC113 begins `I'm unsatisfied because ...`"
+    }
+  ],
+  "unresolvedSourceCaptionSafety": [
+    {
+      "sourceRangeSeconds": [
+        458.9,
+        461.9
+      ],
+      "originalIndexes": [
+        494,
+        498,
+        499
+      ],
+      "reason": "CC89 out vs raw up, canonical Kurourushi as split Kudo Rushi CC90; no fabricated retiming/merged words",
+      "evidenceIssues": [
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        465.5,
+        468.5
+      ],
+      "originalIndexes": [
+        512,
+        513,
+        514,
+        517,
+        518
+      ],
+      "reason": "Low-confidence proposed phrasing I'll take both him and Okkotsu out, versus Now; candidate lexical only, no direct source listening",
+      "evidenceIssues": [
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        470.55,
+        473
+      ],
+      "originalIndexes": [
+        519,
+        520,
+        521,
+        522
+      ],
+      "reason": "Raw `Out. Red at last!` confidence low vs CC92 `Grenade blast!`, likely canonical `Granite Blast` but cannot map 4 indexed clocks to two words; original shout caption UNSAFE",
+      "evidenceIssues": [
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        483,
+        487
+      ],
+      "originalIndexes": [
+        523
+      ],
+      "reason": "CC93 includes preceding unindexed Come on, though raw starts Don't at486.71; no invented word timings",
+      "evidenceIssues": [
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        499,
+        525.6
+      ],
+      "originalIndexes": [
+        536,
+        548
+      ],
+      "reason": "Original source-aligned local diagnostic #3096 proves `everything around` and `Oh but that won't satisfy my hunger` near501–505; feast metaphor actually around510–523.9 not 501–502.8. Global raw542–548 words displaced with 22.7s no-word gap to549",
+      "evidenceIssues": [
+        3094,
+        3096
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        525,
+        529
+      ],
+      "originalIndexes": [
+        549,
+        558
+      ],
+      "reason": "Raw/CC101 awkward `was in completely lacking flavor`; lexical oddness retained, not guessed",
+      "evidenceIssues": [
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        549.7,
+        552.3
+      ],
+      "originalIndexes": [
+        607
+      ],
+      "reason": "Raw These spans2.323s, cannot assume native caption syllable hold or source word precision",
+      "evidenceIssues": [
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        557.9,
+        559.2
+      ],
+      "originalIndexes": [
+        619
+      ],
+      "reason": "Raw There lasts1.001s, not confirmed source phoneme hold",
+      "evidenceIssues": [
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        563.15,
+        571.8
+      ],
+      "originalIndexes": [],
+      "reason": "Raw no-word gap while CC110 garbled `Why am am I`; not proof silence or duplicate word",
+      "evidenceIssues": [
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        575.9,
+        584.2
+      ],
+      "originalIndexes": [],
+      "reason": "Between raw636 and637 a >8s gap; English CC112 574–577 and CC113 583–588 do not confirm speech throughout, no arbitrary inserted timestamps",
+      "evidenceIssues": [
+        3083
+      ]
+    }
+  ],
+  "reviewedLowConfidenceOriginalIndexes": [
+    483,
+    484,
+    486,
+    491,
+    494,
+    502,
+    512,
+    513,
+    514,
+    519,
+    520,
+    521,
+    522,
+    535,
+    547,
+    548,
+    576,
+    581,
+    609,
+    610,
+    617
+  ],
+  "words": [
+    {
+      "index": 480,
+      "original": "on",
+      "start": 455.042,
+      "end": 455.122,
+      "asrConfidence": 0.878,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 480 `on` at 455.042–455.122s (WHISPER_X confidence 0.878) against original dubbed CC cue(s) 88. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 481,
+      "original": "that",
+      "start": 455.182,
+      "end": 455.363,
+      "asrConfidence": 0.69,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 481 `that` at 455.182–455.363s (WHISPER_X confidence 0.690) against original dubbed CC cue(s) 88. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 482,
+      "original": "level",
+      "start": 455.403,
+      "end": 455.763,
+      "asrConfidence": 0.724,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 482 `level` at 455.403–455.763s (WHISPER_X confidence 0.724) against original dubbed CC cue(s) 88. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 483,
+      "original": "will",
+      "start": 456.204,
+      "end": 456.344,
+      "asrConfidence": 0.48,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "ASR `will` confidence0.480; CC88 supports continued attack consequence, not independently heard word edge."
+    },
+    {
+      "index": 484,
+      "original": "leave",
+      "start": 456.364,
+      "end": 456.484,
+      "asrConfidence": 0.127,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "ASR `leave` confidence0.127; CC88 matches phrase; very-low-confidence original word edge still not acoustically verified."
+    },
+    {
+      "index": 485,
+      "original": "several",
+      "start": 456.584,
+      "end": 456.905,
+      "asrConfidence": 0.95,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 485 `several` at 456.584–456.905s (WHISPER_X confidence 0.950) against original dubbed CC cue(s) 88. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 486,
+      "original": "people",
+      "start": 456.945,
+      "end": 457.265,
+      "asrConfidence": 0.452,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "ASR `people` confidence0.452; phrase consistent with CC88; no independent source hearing."
+    },
+    {
+      "index": 487,
+      "original": "dead.",
+      "start": 457.306,
+      "end": 457.566,
+      "asrConfidence": 0.974,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 487 `dead.` at 457.306–457.566s (WHISPER_X confidence 0.974) against original dubbed CC cue(s) 88. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 488,
+      "original": "So",
+      "start": 458.167,
+      "end": 458.307,
+      "asrConfidence": 0.868,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 488 `So` at 458.167–458.307s (WHISPER_X confidence 0.868) against original dubbed CC cue(s) 88,89. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 489,
+      "original": "I",
+      "start": 458.387,
+      "end": 458.427,
+      "asrConfidence": 0.989,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 489 `I` at 458.387–458.427s (WHISPER_X confidence 0.989) against original dubbed CC cue(s) 88,89. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 490,
+      "original": "have",
+      "start": 458.467,
+      "end": 458.628,
+      "asrConfidence": 0.7,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 490 `have` at 458.467–458.628s (WHISPER_X confidence 0.700) against original dubbed CC cue(s) 88,89. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 491,
+      "original": "to",
+      "start": 458.648,
+      "end": 458.688,
+      "asrConfidence": 0.376,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "ASR `to` confidence0.376; CC89 `have to take` gives lexical support, not audio-alignment approval."
+    },
+    {
+      "index": 492,
+      "original": "take",
+      "start": 458.748,
+      "end": 458.908,
+      "asrConfidence": 0.838,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 492 `take` at 458.748–458.908s (WHISPER_X confidence 0.838) against original dubbed CC cue(s) 88,89. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 493,
+      "original": "Ishigori",
+      "start": 458.968,
+      "end": 459.589,
+      "asrConfidence": 0.734,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 493 `Ishigori` at 458.968–459.589s (WHISPER_X confidence 0.734) against original dubbed CC cue(s) 88,89. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 494,
+      "original": "up",
+      "start": 459.649,
+      "end": 459.749,
+      "asrConfidence": 0.368,
+      "ccCueIds": [
+        89
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "proposed": "out",
+      "note": "Raw `up` at459.649–459.749s contradicts CC89 `take Ishigori out first`; proposed `out` is unapproved single-word lexical correction preserving original raw clock. No audio directly heard."
+    },
+    {
+      "index": 495,
+      "original": "first.",
+      "start": 459.849,
+      "end": 460.17,
+      "asrConfidence": 0.786,
+      "ccCueIds": [
+        89,
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 495 `first.` at 459.849–460.170s (WHISPER_X confidence 0.786) against original dubbed CC cue(s) 89,90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 496,
+      "original": "Now",
+      "start": 460.651,
+      "end": 460.791,
+      "asrConfidence": 0.987,
+      "ccCueIds": [
+        89,
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 496 `Now` at 460.651–460.791s (WHISPER_X confidence 0.987) against original dubbed CC cue(s) 89,90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 497,
+      "original": "that",
+      "start": 460.831,
+      "end": 460.931,
+      "asrConfidence": 0.851,
+      "ccCueIds": [
+        89,
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 497 `that` at 460.831–460.931s (WHISPER_X confidence 0.851) against original dubbed CC cue(s) 89,90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 498,
+      "original": "Kudo,",
+      "start": 460.991,
+      "end": 461.352,
+      "asrConfidence": 0.841,
+      "ccCueIds": [
+        89,
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `Kudo,` with raw499 `Rushi,` at461s is split Kurourushi-like name; original CC90 also transcribes `Kudo, Urushi,` phonetically. Canonical Kurourushi name cannot justify merging source timestamps."
+    },
+    {
+      "index": 499,
+      "original": "Rushi,",
+      "start": 461.432,
+      "end": 461.772,
+      "asrConfidence": 0.741,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `Rushi,` second split character-name token, CC90's `Urushi` and story context do not establish phonemes or a one-word timed merge."
+    },
+    {
+      "index": 500,
+      "original": "and",
+      "start": 461.813,
+      "end": 461.893,
+      "asrConfidence": 0.579,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 500 `and` at 461.813–461.893s (WHISPER_X confidence 0.579) against original dubbed CC cue(s) 90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 501,
+      "original": "Drew",
+      "start": 461.933,
+      "end": 462.193,
+      "asrConfidence": 0.554,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "proposed": "Dhruv",
+      "note": "Raw `Drew` at461.933–462.193s is canonical JJK participant Dhruv in original CC90 `Druve` and earlier episode context; unapproved orthographic `Dhruv` preserves source clock; no direct auditory spelling certification."
+    },
+    {
+      "index": 502,
+      "original": "are",
+      "start": 462.273,
+      "end": 462.353,
+      "asrConfidence": 0.29,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `are` low ASR confidence0.290, but CC90 includes `are gone`; retain contextually with uncertainty."
+    },
+    {
+      "index": 503,
+      "original": "gone,",
+      "start": 462.393,
+      "end": 462.774,
+      "asrConfidence": 0.822,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 503 `gone,` at 462.393–462.774s (WHISPER_X confidence 0.822) against original dubbed CC cue(s) 90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 504,
+      "original": "I",
+      "start": 463.095,
+      "end": 463.155,
+      "asrConfidence": 0.673,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 504 `I` at 463.095–463.155s (WHISPER_X confidence 0.673) against original dubbed CC cue(s) 90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 505,
+      "original": "have",
+      "start": 463.195,
+      "end": 463.315,
+      "asrConfidence": 0.87,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 505 `have` at 463.195–463.315s (WHISPER_X confidence 0.870) against original dubbed CC cue(s) 90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 506,
+      "original": "no",
+      "start": 463.355,
+      "end": 463.495,
+      "asrConfidence": 0.879,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 506 `no` at 463.355–463.495s (WHISPER_X confidence 0.879) against original dubbed CC cue(s) 90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 507,
+      "original": "reason",
+      "start": 463.555,
+      "end": 463.896,
+      "asrConfidence": 0.768,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 507 `reason` at 463.555–463.896s (WHISPER_X confidence 0.768) against original dubbed CC cue(s) 90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 508,
+      "original": "to",
+      "start": 463.936,
+      "end": 463.996,
+      "asrConfidence": 0.892,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 508 `to` at 463.936–463.996s (WHISPER_X confidence 0.892) against original dubbed CC cue(s) 90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 509,
+      "original": "let",
+      "start": 464.056,
+      "end": 464.216,
+      "asrConfidence": 0.888,
+      "ccCueIds": [
+        90
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 509 `let` at 464.056–464.216s (WHISPER_X confidence 0.888) against original dubbed CC cue(s) 90. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 510,
+      "original": "Ishigori",
+      "start": 464.276,
+      "end": 464.877,
+      "asrConfidence": 0.656,
+      "ccCueIds": [
+        90,
+        91
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Ishigori name matches CC90 character reference; original ASR time stays unchanged."
+    },
+    {
+      "index": 511,
+      "original": "free.",
+      "start": 465.156,
+      "end": 465.536,
+      "asrConfidence": 0.725,
+      "ccCueIds": [
+        90,
+        91
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 511 `free.` at 465.156–465.536s (WHISPER_X confidence 0.725) against original dubbed CC cue(s) 90,91. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 512,
+      "original": "I'll",
+      "start": 465.556,
+      "end": 466.037,
+      "asrConfidence": 0.368,
+      "ccCueIds": [
+        90,
+        91
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `I'll` confidence0.368 at465.556–466.037s, CC91 matches; keep provisional, no direct audio."
+    },
+    {
+      "index": 513,
+      "original": "take",
+      "start": 466.057,
+      "end": 466.217,
+      "asrConfidence": 0.446,
+      "ccCueIds": [
+        90,
+        91
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `take` confidence0.446, CC91 matches; retain provisional."
+    },
+    {
+      "index": 514,
+      "original": "both",
+      "start": 466.257,
+      "end": 466.418,
+      "asrConfidence": 0.411,
+      "ccCueIds": [
+        91
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `both` confidence0.411, CC91 matches; retain provisional."
+    },
+    {
+      "index": 515,
+      "original": "him",
+      "start": 466.478,
+      "end": 466.718,
+      "asrConfidence": 0.696,
+      "ccCueIds": [
+        91
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 515 `him` at 466.478–466.718s (WHISPER_X confidence 0.696) against original dubbed CC cue(s) 91. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 516,
+      "original": "and",
+      "start": 466.838,
+      "end": 466.978,
+      "asrConfidence": 0.827,
+      "ccCueIds": [
+        91
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 516 `and` at 466.838–466.978s (WHISPER_X confidence 0.827) against original dubbed CC cue(s) 91. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 517,
+      "original": "Okotsu.",
+      "start": 467.059,
+      "end": 467.68,
+      "asrConfidence": 0.604,
+      "ccCueIds": [
+        91
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "proposed": "Okkotsu.",
+      "note": "Raw `Okotsu.` → proposed canonical `Okkotsu.` based on Yuta Okkotsu surname; CC91 itself uses phonetic `Okotsu`, no acoustic identity proof. Keep timing unchanged."
+    },
+    {
+      "index": 518,
+      "original": "Now.",
+      "start": 467.72,
+      "end": 468.421,
+      "asrConfidence": 0.668,
+      "ccCueIds": [
+        91
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "proposed": "out.",
+      "note": "Raw `Now.` near467.720–468.421 after `both him and Okotsu`; CC91 ends `out.` at465–469. Proposal `out.` is a lexical hypothesis only; do not move clock or approve from subtitle alone."
+    },
+    {
+      "index": 519,
+      "original": "Out.",
+      "start": 470.604,
+      "end": 470.744,
+      "asrConfidence": 0.417,
+      "ccCueIds": [
+        92
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `Out.` at470.604–470.744s is NOT evidence for real `out` at468s: original CC92 around470–473 says `Grenade blast!` (likely garbled for named attack). WhisperX phrase `Out. Red at last!` low-confidence may be phonetic corruption and token-count mismatch. Source-native caption unsafe."
+    },
+    {
+      "index": 520,
+      "original": "Red",
+      "start": 470.804,
+      "end": 470.864,
+      "asrConfidence": 0.057,
+      "ccCueIds": [
+        92
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `Red` confidence0.057 part of improbable `Out. Red at last!`; CC92 `Grenade blast` is not a trusted word-aligned replacement; no automatic one-to-one rewrite."
+    },
+    {
+      "index": 521,
+      "original": "at",
+      "start": 470.964,
+      "end": 471.065,
+      "asrConfidence": 0.472,
+      "ccCueIds": [
+        92
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `at` confidence0.472; uncertain shout segmentation and original timing, no source-caption approval."
+    },
+    {
+      "index": 522,
+      "original": "last!",
+      "start": 471.165,
+      "end": 471.786,
+      "asrConfidence": 0.486,
+      "ccCueIds": [
+        92
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `last!` confidence0.486; likely phonetic corruption of attack name, but CC may also be garbled. Do not replace with Granite Blast without sound/timing evidence."
+    },
+    {
+      "index": 523,
+      "original": "Don't",
+      "start": 486.71,
+      "end": 486.892,
+      "asrConfidence": 0.686,
+      "ccCueIds": [
+        93
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `Don't` starts486.710s but CC93 begins483s with `Come on,` not indexed by baseline; same-source original speech omission possible, not timestamped. Hold 483–487s unsafe until verified."
+    },
+    {
+      "index": 524,
+      "original": "disappoint",
+      "start": 486.953,
+      "end": 487.56,
+      "asrConfidence": 0.951,
+      "ccCueIds": [
+        93
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 524 `disappoint` at 486.953–487.560s (WHISPER_X confidence 0.951) against original dubbed CC cue(s) 93. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 525,
+      "original": "me.",
+      "start": 487.641,
+      "end": 487.802,
+      "asrConfidence": 0.993,
+      "ccCueIds": [
+        93
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 525 `me.` at 487.641–487.802s (WHISPER_X confidence 0.993) against original dubbed CC cue(s) 93. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 526,
+      "original": "He's",
+      "start": 490.326,
+      "end": 490.546,
+      "asrConfidence": 0.76,
+      "ccCueIds": [
+        94
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 526 `He's` at 490.326–490.546s (WHISPER_X confidence 0.760) against original dubbed CC cue(s) 94. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 527,
+      "original": "gone.",
+      "start": 490.606,
+      "end": 491.007,
+      "asrConfidence": 0.781,
+      "ccCueIds": [
+        94
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 527 `gone.` at 490.606–491.007s (WHISPER_X confidence 0.781) against original dubbed CC cue(s) 94. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 528,
+      "original": "No,",
+      "start": 491.568,
+      "end": 491.768,
+      "asrConfidence": 0.92,
+      "ccCueIds": [
+        94
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 528 `No,` at 491.568–491.768s (WHISPER_X confidence 0.920) against original dubbed CC cue(s) 94. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 529,
+      "original": "that's",
+      "start": 492.228,
+      "end": 492.409,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        94
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 529 `that's` at 492.228–492.409s (WHISPER_X confidence 0.874) against original dubbed CC cue(s) 94. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 530,
+      "original": "where",
+      "start": 492.429,
+      "end": 492.609,
+      "asrConfidence": 0.772,
+      "ccCueIds": [
+        94
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 530 `where` at 492.429–492.609s (WHISPER_X confidence 0.772) against original dubbed CC cue(s) 94. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 531,
+      "original": "Okotsu",
+      "start": 492.629,
+      "end": 493.049,
+      "asrConfidence": 0.543,
+      "ccCueIds": [
+        94
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "proposed": "Okkotsu",
+      "note": "Raw `Okotsu` → canonical `Okkotsu` spelling proposal only; CC94 says `Okotsu` and sentence is ‘that's where Okotsu dug a hole earlier’. Raw clock unchanged."
+    },
+    {
+      "index": 532,
+      "original": "dug",
+      "start": 493.069,
+      "end": 493.229,
+      "asrConfidence": 0.746,
+      "ccCueIds": [
+        94
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 532 `dug` at 493.069–493.229s (WHISPER_X confidence 0.746) against original dubbed CC cue(s) 94. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 533,
+      "original": "a",
+      "start": 493.27,
+      "end": 493.31,
+      "asrConfidence": 0.954,
+      "ccCueIds": [
+        94
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 533 `a` at 493.270–493.310s (WHISPER_X confidence 0.954) against original dubbed CC cue(s) 94. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 534,
+      "original": "hole",
+      "start": 493.37,
+      "end": 493.69,
+      "asrConfidence": 0.672,
+      "ccCueIds": [
+        94
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 534 `hole` at 493.370–493.690s (WHISPER_X confidence 0.672) against original dubbed CC cue(s) 94. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 535,
+      "original": "earlier.",
+      "start": 493.71,
+      "end": 494.03,
+      "asrConfidence": 0.46,
+      "ccCueIds": [
+        94
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `earlier.` confidence0.460; CC94 phrase consistent but acoustic word boundary not independently confirmed."
+    },
+    {
+      "index": 536,
+      "original": "Can't",
+      "start": 499.477,
+      "end": 499.717,
+      "asrConfidence": 0.752,
+      "ccCueIds": [
+        95
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 536 `Can't` at 499.477–499.717s (WHISPER_X confidence 0.752) against original dubbed CC cue(s) 95. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 537,
+      "original": "you",
+      "start": 499.757,
+      "end": 499.877,
+      "asrConfidence": 0.888,
+      "ccCueIds": [
+        95
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 537 `you` at 499.757–499.877s (WHISPER_X confidence 0.888) against original dubbed CC cue(s) 95. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 538,
+      "original": "fight",
+      "start": 499.938,
+      "end": 500.138,
+      "asrConfidence": 0.809,
+      "ccCueIds": [
+        95
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 538 `fight` at 499.938–500.138s (WHISPER_X confidence 0.809) against original dubbed CC cue(s) 95. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 539,
+      "original": "without",
+      "start": 500.158,
+      "end": 500.418,
+      "asrConfidence": 0.781,
+      "ccCueIds": [
+        95
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "`without` at500.158–500.418 matches CC95, but independent local original dubbed #3096 recognized `Can't you fight blowing up ...`, dropping `without`; differences between reliable sources make deletion inappropriate."
+    },
+    {
+      "index": 540,
+      "original": "blowing",
+      "start": 500.458,
+      "end": 500.779,
+      "asrConfidence": 0.82,
+      "ccCueIds": [
+        95
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 540 `blowing` at 500.458–500.779s (WHISPER_X confidence 0.820) against original dubbed CC cue(s) 95. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 541,
+      "original": "up",
+      "start": 500.859,
+      "end": 500.919,
+      "asrConfidence": 1,
+      "ccCueIds": [
+        95
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 541 `up` at 500.859–500.919s (WHISPER_X confidence 1.000) against original dubbed CC cue(s) 95. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 542,
+      "original": "feast",
+      "start": 501.001,
+      "end": 501.182,
+      "asrConfidence": 0.603,
+      "ccCueIds": [
+        95
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `feast` at501.001–501.182s embedded after `blowing up`, although same-source #3096 places `everything around` at500.98–501.608 and feast dialogue around512s. Raw word is **displaced**, not native-caption safe."
+    },
+    {
+      "index": 543,
+      "original": "in",
+      "start": 501.202,
+      "end": 501.302,
+      "asrConfidence": 0.504,
+      "ccCueIds": [
+        95
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `in` at501.202–501.302s conflicts with #3096 `everything around`; source clock not reliable."
+    },
+    {
+      "index": 544,
+      "original": "front",
+      "start": 501.322,
+      "end": 501.642,
+      "asrConfidence": 0.595,
+      "ccCueIds": [
+        95
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `front` at501.322–501.642s conflicts with #3096 `everything around`; actual same phrase later ~512.9s. Do not shift raw words."
+    },
+    {
+      "index": 545,
+      "original": "of",
+      "start": 501.742,
+      "end": 501.823,
+      "asrConfidence": 0.672,
+      "ccCueIds": [
+        95
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `of` at501.742–501.823s conflicts with #3096 `Oh, but that won't satisfy my hunger` near502–505; do not keep raw timed caption."
+    },
+    {
+      "index": 546,
+      "original": "him",
+      "start": 502.283,
+      "end": 502.423,
+      "asrConfidence": 0.543,
+      "ccCueIds": [
+        95,
+        96
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `him` at502.283–502.423s conflicts with #3096 `Oh` at502.323–502.444; genuine feast later around513.3s."
+    },
+    {
+      "index": 547,
+      "original": "to",
+      "start": 502.484,
+      "end": 502.544,
+      "asrConfidence": 0.248,
+      "ccCueIds": [
+        95,
+        96
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `to` confidence0.248 at502.484–502.544, conflicts with #3096 `but`; no source-native caption."
+    },
+    {
+      "index": 548,
+      "original": "take",
+      "start": 502.564,
+      "end": 502.804,
+      "asrConfidence": 0.291,
+      "ccCueIds": [
+        95,
+        96
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `take` confidence0.291 at502.564–502.804, conflicts with #3096 `that`; genuine ‘take’ at513.9–514.14s. Missing next23s unindexed speech, preserve raw clocks."
+    },
+    {
+      "index": 549,
+      "original": "My",
+      "start": 525.53,
+      "end": 525.67,
+      "asrConfidence": 0.922,
+      "ccCueIds": [
+        101
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `My` begins525.530s after final raw548 end502.804; source-dub #3096/#3094 recovers actual spoken material through~523.88. Never label ~503–525s silent nor invent new global indexes."
+    },
+    {
+      "index": 550,
+      "original": "first",
+      "start": 525.71,
+      "end": 525.97,
+      "asrConfidence": 0.691,
+      "ccCueIds": [
+        101
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 550 `first` at 525.710–525.970s (WHISPER_X confidence 0.691) against original dubbed CC cue(s) 101. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 551,
+      "original": "run",
+      "start": 526.051,
+      "end": 526.251,
+      "asrConfidence": 0.829,
+      "ccCueIds": [
+        101
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 551 `run` at 526.051–526.251s (WHISPER_X confidence 0.829) against original dubbed CC cue(s) 101. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 552,
+      "original": "at",
+      "start": 526.291,
+      "end": 526.391,
+      "asrConfidence": 0.65,
+      "ccCueIds": [
+        101
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 552 `at` at 526.291–526.391s (WHISPER_X confidence 0.650) against original dubbed CC cue(s) 101. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 553,
+      "original": "life",
+      "start": 526.431,
+      "end": 526.751,
+      "asrConfidence": 0.678,
+      "ccCueIds": [
+        101
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Raw `life` at526.431–526.751s matches CC101. `My first run at life` phrase may be actual wording; earlier CC101 `My first run at life was in completely lacking flavor` garbled; do not change without acoustic proof."
+    },
+    {
+      "index": 554,
+      "original": "was",
+      "start": 526.871,
+      "end": 527.011,
+      "asrConfidence": 0.782,
+      "ccCueIds": [
+        101
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 554 `was` at 526.871–527.011s (WHISPER_X confidence 0.782) against original dubbed CC cue(s) 101. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 555,
+      "original": "in",
+      "start": 527.051,
+      "end": 527.111,
+      "asrConfidence": 0.754,
+      "ccCueIds": [
+        101
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 555 `in` at 527.051–527.111s (WHISPER_X confidence 0.754) against original dubbed CC cue(s) 101. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 556,
+      "original": "completely",
+      "start": 527.151,
+      "end": 527.712,
+      "asrConfidence": 0.877,
+      "ccCueIds": [
+        101
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `completely` within ‘was in completely lacking flavor’ grammatically odd; CC101 shares wording, which is not independent proof the dub actually speaks `in` or the phrase as written."
+    },
+    {
+      "index": 557,
+      "original": "lacking",
+      "start": 527.812,
+      "end": 528.212,
+      "asrConfidence": 0.867,
+      "ccCueIds": [
+        101
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 557 `lacking` at 527.812–528.212s (WHISPER_X confidence 0.867) against original dubbed CC cue(s) 101. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 558,
+      "original": "flavor.",
+      "start": 528.312,
+      "end": 528.793,
+      "asrConfidence": 0.846,
+      "ccCueIds": [
+        101
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 558 `flavor.` at 528.312–528.793s (WHISPER_X confidence 0.846) against original dubbed CC cue(s) 101. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 559,
+      "original": "Some",
+      "start": 529.573,
+      "end": 529.733,
+      "asrConfidence": 0.814,
+      "ccCueIds": [
+        101,
+        102
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 559 `Some` at 529.573–529.733s (WHISPER_X confidence 0.814) against original dubbed CC cue(s) 101,102. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 560,
+      "original": "of",
+      "start": 529.773,
+      "end": 529.834,
+      "asrConfidence": 0.786,
+      "ccCueIds": [
+        101,
+        102
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 560 `of` at 529.773–529.834s (WHISPER_X confidence 0.786) against original dubbed CC cue(s) 101,102. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 561,
+      "original": "the",
+      "start": 529.874,
+      "end": 529.954,
+      "asrConfidence": 0.849,
+      "ccCueIds": [
+        101,
+        102
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 561 `the` at 529.874–529.954s (WHISPER_X confidence 0.849) against original dubbed CC cue(s) 101,102. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 562,
+      "original": "guys",
+      "start": 529.994,
+      "end": 530.334,
+      "asrConfidence": 0.674,
+      "ccCueIds": [
+        101,
+        102
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 562 `guys` at 529.994–530.334s (WHISPER_X confidence 0.674) against original dubbed CC cue(s) 101,102. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 563,
+      "original": "I",
+      "start": 530.434,
+      "end": 530.534,
+      "asrConfidence": 0.74,
+      "ccCueIds": [
+        102
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 563 `I` at 530.434–530.534s (WHISPER_X confidence 0.740) against original dubbed CC cue(s) 102. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 564,
+      "original": "fought",
+      "start": 530.594,
+      "end": 530.854,
+      "asrConfidence": 0.847,
+      "ccCueIds": [
+        102
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 564 `fought` at 530.594–530.854s (WHISPER_X confidence 0.847) against original dubbed CC cue(s) 102. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 565,
+      "original": "had",
+      "start": 530.894,
+      "end": 531.034,
+      "asrConfidence": 0.862,
+      "ccCueIds": [
+        102
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 565 `had` at 530.894–531.034s (WHISPER_X confidence 0.862) against original dubbed CC cue(s) 102. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 566,
+      "original": "real",
+      "start": 531.155,
+      "end": 531.455,
+      "asrConfidence": 0.875,
+      "ccCueIds": [
+        102
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 566 `real` at 531.155–531.455s (WHISPER_X confidence 0.875) against original dubbed CC cue(s) 102. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 567,
+      "original": "backbone.",
+      "start": 531.655,
+      "end": 532.275,
+      "asrConfidence": 0.961,
+      "ccCueIds": [
+        102,
+        103
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 567 `backbone.` at 531.655–532.275s (WHISPER_X confidence 0.961) against original dubbed CC cue(s) 102,103. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 568,
+      "original": "I",
+      "start": 532.896,
+      "end": 532.976,
+      "asrConfidence": 0.989,
+      "ccCueIds": [
+        102,
+        103
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 568 `I` at 532.896–532.976s (WHISPER_X confidence 0.989) against original dubbed CC cue(s) 102,103. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 569,
+      "original": "even",
+      "start": 533.036,
+      "end": 533.196,
+      "asrConfidence": 0.729,
+      "ccCueIds": [
+        102,
+        103
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 569 `even` at 533.036–533.196s (WHISPER_X confidence 0.729) against original dubbed CC cue(s) 102,103. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 570,
+      "original": "met",
+      "start": 533.236,
+      "end": 533.376,
+      "asrConfidence": 0.697,
+      "ccCueIds": [
+        103
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 570 `met` at 533.236–533.376s (WHISPER_X confidence 0.697) against original dubbed CC cue(s) 103. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 571,
+      "original": "a",
+      "start": 533.416,
+      "end": 533.436,
+      "asrConfidence": 0.996,
+      "ccCueIds": [
+        103
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 571 `a` at 533.416–533.436s (WHISPER_X confidence 0.996) against original dubbed CC cue(s) 103. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 572,
+      "original": "nice",
+      "start": 533.496,
+      "end": 533.737,
+      "asrConfidence": 0.793,
+      "ccCueIds": [
+        103
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 572 `nice` at 533.496–533.737s (WHISPER_X confidence 0.793) against original dubbed CC cue(s) 103. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 573,
+      "original": "woman",
+      "start": 533.817,
+      "end": 534.097,
+      "asrConfidence": 0.847,
+      "ccCueIds": [
+        103,
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 573 `woman` at 533.817–534.097s (WHISPER_X confidence 0.847) against original dubbed CC cue(s) 103,104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 574,
+      "original": "too.",
+      "start": 534.157,
+      "end": 534.437,
+      "asrConfidence": 0.919,
+      "ccCueIds": [
+        103,
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 574 `too.` at 534.157–534.437s (WHISPER_X confidence 0.919) against original dubbed CC cue(s) 103,104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 575,
+      "original": "Frankly,",
+      "start": 535.258,
+      "end": 535.798,
+      "asrConfidence": 0.924,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 575 `Frankly,` at 535.258–535.798s (WHISPER_X confidence 0.924) against original dubbed CC cue(s) 104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 576,
+      "original": "it'd",
+      "start": 535.818,
+      "end": 535.898,
+      "asrConfidence": 0,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `it'd` ASR confidence0.000 but CC104 confirms `it'd` text near535–539; retain only contextual support, no timing approval."
+    },
+    {
+      "index": 577,
+      "original": "be",
+      "start": 536.199,
+      "end": 536.299,
+      "asrConfidence": 0.718,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 577 `be` at 536.199–536.299s (WHISPER_X confidence 0.718) against original dubbed CC cue(s) 104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 578,
+      "original": "hard",
+      "start": 536.319,
+      "end": 536.479,
+      "asrConfidence": 0.713,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 578 `hard` at 536.319–536.479s (WHISPER_X confidence 0.713) against original dubbed CC cue(s) 104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 579,
+      "original": "to",
+      "start": 536.499,
+      "end": 536.639,
+      "asrConfidence": 0.653,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 579 `to` at 536.499–536.639s (WHISPER_X confidence 0.653) against original dubbed CC cue(s) 104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 580,
+      "original": "say",
+      "start": 536.659,
+      "end": 536.859,
+      "asrConfidence": 0.838,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 580 `say` at 536.659–536.859s (WHISPER_X confidence 0.838) against original dubbed CC cue(s) 104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 581,
+      "original": "I",
+      "start": 536.899,
+      "end": 536.939,
+      "asrConfidence": 0.468,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `I` confidence0.468; CC104 has ‘I had’; not directly listened."
+    },
+    {
+      "index": 582,
+      "original": "had",
+      "start": 536.995,
+      "end": 537.135,
+      "asrConfidence": 0.894,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 582 `had` at 536.995–537.135s (WHISPER_X confidence 0.894) against original dubbed CC cue(s) 104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 583,
+      "original": "any",
+      "start": 537.215,
+      "end": 537.375,
+      "asrConfidence": 0.913,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 583 `any` at 537.215–537.375s (WHISPER_X confidence 0.913) against original dubbed CC cue(s) 104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 584,
+      "original": "regrets",
+      "start": 537.415,
+      "end": 537.795,
+      "asrConfidence": 0.86,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 584 `regrets` at 537.415–537.795s (WHISPER_X confidence 0.860) against original dubbed CC cue(s) 104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 585,
+      "original": "at",
+      "start": 537.855,
+      "end": 537.916,
+      "asrConfidence": 0.806,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 585 `at` at 537.855–537.916s (WHISPER_X confidence 0.806) against original dubbed CC cue(s) 104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 586,
+      "original": "all.",
+      "start": 538.116,
+      "end": 538.276,
+      "asrConfidence": 0.926,
+      "ccCueIds": [
+        104
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 586 `all.` at 538.116–538.276s (WHISPER_X confidence 0.926) against original dubbed CC cue(s) 104. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 587,
+      "original": "This",
+      "start": 541.138,
+      "end": 541.359,
+      "asrConfidence": 0.867,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 587 `This` at 541.138–541.359s (WHISPER_X confidence 0.867) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 588,
+      "original": "vague",
+      "start": 541.499,
+      "end": 541.859,
+      "asrConfidence": 0.739,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 588 `vague` at 541.499–541.859s (WHISPER_X confidence 0.739) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 589,
+      "original": "hunger",
+      "start": 541.959,
+      "end": 542.359,
+      "asrConfidence": 0.735,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 589 `hunger` at 541.959–542.359s (WHISPER_X confidence 0.735) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 590,
+      "original": "I",
+      "start": 542.459,
+      "end": 542.5,
+      "asrConfidence": 0.999,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 590 `I` at 542.459–542.500s (WHISPER_X confidence 0.999) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 591,
+      "original": "constantly",
+      "start": 542.6,
+      "end": 543.16,
+      "asrConfidence": 0.804,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 591 `constantly` at 542.600–543.160s (WHISPER_X confidence 0.804) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 592,
+      "original": "feel",
+      "start": 543.24,
+      "end": 543.52,
+      "asrConfidence": 0.842,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 592 `feel` at 543.240–543.520s (WHISPER_X confidence 0.842) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 593,
+      "original": "is",
+      "start": 543.6,
+      "end": 543.681,
+      "asrConfidence": 0.554,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 593 `is` at 543.600–543.681s (WHISPER_X confidence 0.554) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 594,
+      "original": "always",
+      "start": 543.741,
+      "end": 544.021,
+      "asrConfidence": 0.864,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 594 `always` at 543.741–544.021s (WHISPER_X confidence 0.864) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 595,
+      "original": "gnawing",
+      "start": 544.181,
+      "end": 544.621,
+      "asrConfidence": 0.608,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 595 `gnawing` at 544.181–544.621s (WHISPER_X confidence 0.608) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 596,
+      "original": "at",
+      "start": 544.681,
+      "end": 544.782,
+      "asrConfidence": 0.615,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 596 `at` at 544.681–544.782s (WHISPER_X confidence 0.615) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 597,
+      "original": "me,",
+      "start": 544.882,
+      "end": 545.062,
+      "asrConfidence": 0.981,
+      "ccCueIds": [
+        105
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 597 `me,` at 544.882–545.062s (WHISPER_X confidence 0.981) against original dubbed CC cue(s) 105. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 598,
+      "original": "Okotsu.",
+      "start": 545.322,
+      "end": 546.003,
+      "asrConfidence": 0.68,
+      "ccCueIds": [
+        105,
+        106
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "proposed": "Okkotsu.",
+      "note": "Raw `Okotsu.`→ canonical `Okkotsu.` spelling proposal; CC105 uses `Okotsu`, source phonetics not independently verified. Keep original index and time."
+    },
+    {
+      "index": 599,
+      "original": "Everyone's",
+      "start": 546.623,
+      "end": 547.084,
+      "asrConfidence": 0.776,
+      "ccCueIds": [
+        106
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 599 `Everyone's` at 546.623–547.084s (WHISPER_X confidence 0.776) against original dubbed CC cue(s) 106. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 600,
+      "original": "always",
+      "start": 547.144,
+      "end": 547.464,
+      "asrConfidence": 0.8,
+      "ccCueIds": [
+        106
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 600 `always` at 547.144–547.464s (WHISPER_X confidence 0.800) against original dubbed CC cue(s) 106. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 601,
+      "original": "wondering",
+      "start": 547.564,
+      "end": 547.944,
+      "asrConfidence": 0.913,
+      "ccCueIds": [
+        106
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 601 `wondering` at 547.564–547.944s (WHISPER_X confidence 0.913) against original dubbed CC cue(s) 106. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 602,
+      "original": "what",
+      "start": 547.984,
+      "end": 548.084,
+      "asrConfidence": 0.924,
+      "ccCueIds": [
+        106
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 602 `what` at 547.984–548.084s (WHISPER_X confidence 0.924) against original dubbed CC cue(s) 106. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 603,
+      "original": "I'm",
+      "start": 548.124,
+      "end": 548.245,
+      "asrConfidence": 0.64,
+      "ccCueIds": [
+        106
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 603 `I'm` at 548.124–548.245s (WHISPER_X confidence 0.640) against original dubbed CC cue(s) 106. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 604,
+      "original": "so",
+      "start": 548.325,
+      "end": 548.505,
+      "asrConfidence": 0.998,
+      "ccCueIds": [
+        106
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 604 `so` at 548.325–548.505s (WHISPER_X confidence 0.998) against original dubbed CC cue(s) 106. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 605,
+      "original": "unsatisfied",
+      "start": 548.585,
+      "end": 549.406,
+      "asrConfidence": 0.877,
+      "ccCueIds": [
+        106
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 605 `unsatisfied` at 548.585–549.406s (WHISPER_X confidence 0.877) against original dubbed CC cue(s) 106. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 606,
+      "original": "about?",
+      "start": 549.464,
+      "end": 549.785,
+      "asrConfidence": 0.9,
+      "ccCueIds": [
+        106
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 606 `about?` at 549.464–549.785s (WHISPER_X confidence 0.900) against original dubbed CC cue(s) 106. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 607,
+      "original": "These",
+      "start": 549.805,
+      "end": 552.128,
+      "asrConfidence": 0.786,
+      "ccCueIds": [
+        106,
+        107
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `These` lasts **2.323s** at549.805–552.128 while CC107 begins551s. Overlong source word may be displaced or ASR pause attachment; cannot burn exact word hold without source audit."
+    },
+    {
+      "index": 608,
+      "original": "cigarettes",
+      "start": 552.249,
+      "end": 552.809,
+      "asrConfidence": 0.86,
+      "ccCueIds": [
+        107
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 608 `cigarettes` at 552.249–552.809s (WHISPER_X confidence 0.860) against original dubbed CC cue(s) 107. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 609,
+      "original": "have",
+      "start": 553.31,
+      "end": 553.47,
+      "asrConfidence": 0.262,
+      "ccCueIds": [
+        107
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `have` confidence0.262; CC107 supports the wording; not proof of alignment."
+    },
+    {
+      "index": 610,
+      "original": "a",
+      "start": 553.49,
+      "end": 553.53,
+      "asrConfidence": 0.483,
+      "ccCueIds": [
+        107
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `a` confidence0.483; CC107 source text includes a, but very short low-confidence clock is contextual only."
+    },
+    {
+      "index": 611,
+      "original": "slightly",
+      "start": 553.631,
+      "end": 554.131,
+      "asrConfidence": 0.869,
+      "ccCueIds": [
+        107
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 611 `slightly` at 553.631–554.131s (WHISPER_X confidence 0.869) against original dubbed CC cue(s) 107. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 612,
+      "original": "sweet",
+      "start": 554.212,
+      "end": 554.472,
+      "asrConfidence": 0.971,
+      "ccCueIds": [
+        107
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 612 `sweet` at 554.212–554.472s (WHISPER_X confidence 0.971) against original dubbed CC cue(s) 107. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 613,
+      "original": "aftertaste.",
+      "start": 554.552,
+      "end": 555.193,
+      "asrConfidence": 0.877,
+      "ccCueIds": [
+        107
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 613 `aftertaste.` at 554.552–555.193s (WHISPER_X confidence 0.877) against original dubbed CC cue(s) 107. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 614,
+      "original": "You",
+      "start": 557.236,
+      "end": 557.336,
+      "asrConfidence": 0.952,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 614 `You` at 557.236–557.336s (WHISPER_X confidence 0.952) against original dubbed CC cue(s) 108. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 615,
+      "original": "know",
+      "start": 557.376,
+      "end": 557.517,
+      "asrConfidence": 0.802,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 615 `know` at 557.376–557.517s (WHISPER_X confidence 0.802) against original dubbed CC cue(s) 108. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 616,
+      "original": "what",
+      "start": 557.537,
+      "end": 557.677,
+      "asrConfidence": 0.839,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 616 `what` at 557.537–557.677s (WHISPER_X confidence 0.839) against original dubbed CC cue(s) 108. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 617,
+      "original": "it",
+      "start": 557.697,
+      "end": 557.737,
+      "asrConfidence": 0.498,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `it` confidence0.498; CC108 includes `it was`, context only."
+    },
+    {
+      "index": 618,
+      "original": "was?",
+      "start": 557.797,
+      "end": 558.077,
+      "asrConfidence": 0.896,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 618 `was?` at 557.797–558.077s (WHISPER_X confidence 0.896) against original dubbed CC cue(s) 108. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 619,
+      "original": "There",
+      "start": 558.098,
+      "end": 559.099,
+      "asrConfidence": 0.865,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `There` lasts1.001s at558.098–559.099, anomalous held word relative to adjacent phrase; keep original source clock but quarantine native hold until audio verified."
+    },
+    {
+      "index": 620,
+      "original": "was",
+      "start": 559.139,
+      "end": 559.279,
+      "asrConfidence": 0.56,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 620 `was` at 559.139–559.279s (WHISPER_X confidence 0.560) against original dubbed CC cue(s) 108. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 621,
+      "original": "no",
+      "start": 559.339,
+      "end": 559.48,
+      "asrConfidence": 0.888,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 621 `no` at 559.339–559.480s (WHISPER_X confidence 0.888) against original dubbed CC cue(s) 108. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 622,
+      "original": "dessert",
+      "start": 559.52,
+      "end": 560.061,
+      "asrConfidence": 0.886,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 622 `dessert` at 559.520–560.061s (WHISPER_X confidence 0.886) against original dubbed CC cue(s) 108. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 623,
+      "original": "in",
+      "start": 560.101,
+      "end": 560.181,
+      "asrConfidence": 0.692,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 623 `in` at 560.101–560.181s (WHISPER_X confidence 0.692) against original dubbed CC cue(s) 108. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 624,
+      "original": "my",
+      "start": 560.221,
+      "end": 560.361,
+      "asrConfidence": 0.938,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 624 `my` at 560.221–560.361s (WHISPER_X confidence 0.938) against original dubbed CC cue(s) 108. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 625,
+      "original": "life.",
+      "start": 560.421,
+      "end": 560.702,
+      "asrConfidence": 0.984,
+      "ccCueIds": [
+        108
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 625 `life.` at 560.421–560.702s (WHISPER_X confidence 0.984) against original dubbed CC cue(s) 108. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 626,
+      "original": "Here",
+      "start": 562.469,
+      "end": 562.649,
+      "asrConfidence": 0.747,
+      "ccCueIds": [
+        109
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 626 `Here` at 562.469–562.649s (WHISPER_X confidence 0.747) against original dubbed CC cue(s) 109. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 627,
+      "original": "it",
+      "start": 562.669,
+      "end": 562.749,
+      "asrConfidence": 0.81,
+      "ccCueIds": [
+        109
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 627 `it` at 562.669–562.749s (WHISPER_X confidence 0.810) against original dubbed CC cue(s) 109. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 628,
+      "original": "comes.",
+      "start": 562.809,
+      "end": 563.15,
+      "asrConfidence": 0.945,
+      "ccCueIds": [
+        109
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 628 `comes.` at 562.809–563.150s (WHISPER_X confidence 0.945) against original dubbed CC cue(s) 109. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 629,
+      "original": "Why",
+      "start": 571.74,
+      "end": 572.1,
+      "asrConfidence": 0.678,
+      "ccCueIds": [
+        110,
+        111
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "proposed": null,
+      "note": "Raw `Why` at571.740 begins after raw628 ending563.150, while CC110 (564–573) is garbled `Why am am I`; source gap not automatically silent, and lexical stutter not automatically adopted."
+    },
+    {
+      "index": 630,
+      "original": "am",
+      "start": 572.14,
+      "end": 572.22,
+      "asrConfidence": 0.731,
+      "ccCueIds": [
+        110,
+        111
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 630 `am` at 572.140–572.220s (WHISPER_X confidence 0.731) against original dubbed CC cue(s) 110,111. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 631,
+      "original": "I",
+      "start": 572.34,
+      "end": 572.401,
+      "asrConfidence": 0.646,
+      "ccCueIds": [
+        110,
+        111
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 631 `I` at 572.340–572.401s (WHISPER_X confidence 0.646) against original dubbed CC cue(s) 110,111. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 632,
+      "original": "unsatisfied?",
+      "start": 572.501,
+      "end": 573.462,
+      "asrConfidence": 0.836,
+      "ccCueIds": [
+        110,
+        111
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 632 `unsatisfied?` at 572.501–573.462s (WHISPER_X confidence 0.836) against original dubbed CC cue(s) 110,111. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 633,
+      "original": "i",
+      "start": 574.724,
+      "end": 574.804,
+      "asrConfidence": 0.996,
+      "ccCueIds": [
+        112
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "proposed": "I",
+      "note": "Original lower-case `i` at574.724–574.804; English CC112 reads sentence-initial `I think you know.`. Propose orthographic `I` only, no clock change."
+    },
+    {
+      "index": 634,
+      "original": "think",
+      "start": 574.964,
+      "end": 575.224,
+      "asrConfidence": 0.869,
+      "ccCueIds": [
+        112
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 634 `think` at 574.964–575.224s (WHISPER_X confidence 0.869) against original dubbed CC cue(s) 112. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 635,
+      "original": "you",
+      "start": 575.264,
+      "end": 575.465,
+      "asrConfidence": 0.94,
+      "ccCueIds": [
+        112
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 635 `you` at 575.264–575.465s (WHISPER_X confidence 0.940) against original dubbed CC cue(s) 112. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 636,
+      "original": "know",
+      "start": 575.565,
+      "end": 575.885,
+      "asrConfidence": 0.676,
+      "ccCueIds": [
+        112
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 636 `know` at 575.565–575.885s (WHISPER_X confidence 0.676) against original dubbed CC cue(s) 112. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 637,
+      "original": "i'm",
+      "start": 584.136,
+      "end": 584.277,
+      "asrConfidence": 0.599,
+      "ccCueIds": [
+        113
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "proposed": "I'm",
+      "note": "Original lower-case `i'm` at584.136–584.277; CC113 sentence-initial `I'm unsatisfied because ...` supports capitalization to `I'm`; source text beyond current index639 continues, so do not infer missing tail at phase boundary."
+    },
+    {
+      "index": 638,
+      "original": "unsatisfied",
+      "start": 584.337,
+      "end": 585.298,
+      "asrConfidence": 0.779,
+      "ccCueIds": [
+        113
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared immutable source119 word 638 `unsatisfied` at 584.337–585.298s (WHISPER_X confidence 0.779) against original dubbed CC cue(s) 113. Matching co-timed cue text is lexical corroboration, not authenticated original-dub per-word audio. Original raw clock stays unchanged."
+    },
+    {
+      "index": 639,
+      "original": "because",
+      "start": 585.744,
+      "end": 586.026,
+      "asrConfidence": 0.918,
+      "ccCueIds": [
+        113
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Raw `because` at585.744–586.026 is sentence continued at original raw640+, not a missing gap at chunk boundary."
+    }
+  ],
+  "independentPass2Complete": false,
+  "springReady": false,
+  "phaseNextAction": "Continue truly independent Pass2 original word indexes640–799; do not import provisional lexical correction or set READY; reconcile selected footage caption-safety first."
+}
