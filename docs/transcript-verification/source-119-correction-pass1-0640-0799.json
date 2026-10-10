@@ -957,5 +957,12 @@
       "risk": "Very low/near-zero ASR confidence; CC corroborates only text, not actual speech timing"
     }
   ],
-  "nextAction": "Phase40 original raw index800-959, then finish targeted Pass1, independent targeted Pass2, evidence-backed correction overlay, Spring READY readback; no render before gates."
+  "nextAction": "Phase40 original raw index800-959, then finish targeted Pass1, independent targeted Pass2, evidence-backed correction overlay, Spring READY readback; no render before gates.",
+  "authoritativeCheck": {
+    "control": 3081,
+    "rawAndBothPassesWordCountCompared": 160,
+    "identityAndClockConfidenceMismatches": 0,
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "rawFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f"
+  }
 }
