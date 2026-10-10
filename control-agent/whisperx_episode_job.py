@@ -20,12 +20,29 @@ from whisperx_recovery import (
 
 OVERLAP_SECONDS = 2.0
 WINDOW_SECONDS = 30.0
+MIN_WINDOW_SECONDS = 10.0
 _JOB_LOCK = threading.Lock()
 _ACTIVE: dict[int, tuple[threading.Thread, threading.Event]] = {}
 
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _window_duration(args: dict[str, Any]) -> float:
+    """Allow a source-specific shorter CPU window after an observed crash.
+
+    The default stays 30s for existing callers. A caller may explicitly
+    select 10–30s, preserving all source-fingerprinted persisted checkpoints
+    and the existing two-second overlap / authoritative word times.
+    """
+    value = args.get("windowDurationSeconds", WINDOW_SECONDS)
+    if type(value) is bool:
+        raise ValueError("windowDurationSeconds must be a number")
+    seconds = _number(value, "windowDurationSeconds")
+    if not MIN_WINDOW_SECONDS <= seconds <= WINDOW_SECONDS:
+        raise ValueError("windowDurationSeconds must be between 10 and 30 seconds")
+    return round(seconds, 3)
 
 
 def _path(args: dict[str, Any], root: Path) -> Path:
@@ -60,8 +77,10 @@ def _run(args: dict[str, Any], root: Path, media_url: str, spring_url: str,
          terminal_callback: Callable[[dict[str, Any]], None] | None) -> None:
     source_id, _, _, _, duration, _ = _windows(args, root)
     started = time.monotonic()
+    window_seconds = _window_duration(args)
     state: dict[str, Any] = {
         "status": "RUNNING", "sourceContentId": source_id,
+        "windowDurationSeconds": window_seconds,
         "startedAt": _now(), "updatedAt": _now(),
         "completedAt": None, "attemptedWindows": 0,
         "lastWindow": None, "error": None,
@@ -87,7 +106,7 @@ def _run(args: dict[str, Any], root: Path, media_url: str, spring_url: str,
             gap_start, gap_end = gaps[0]
             # Overlap the prior successful ASR window for safe word joins.
             start = round(max(0.0, gap_start - OVERLAP_SECONDS), 3)
-            end = round(min(duration, gap_end, start + WINDOW_SECONDS), 3)
+            end = round(min(duration, gap_end, start + window_seconds), 3)
             if end - start <= 0.0:
                 raise RuntimeError(f"Recovery cannot advance gap {gaps[0]}")
             window_args = {**args,
@@ -129,6 +148,7 @@ def start_episode(args: dict[str, Any], root: Path, media_url: str,
                   terminal_callback: Callable[[dict[str, Any]], None] | None = None
                   ) -> dict[str, Any]:
     source_id, _, _, _, duration, _ = _windows(args, root)
+    window_seconds = _window_duration(args)
     if duration > 4 * 3600:
         raise ValueError("Episode longer than 4 hours requires a separate review")
     with _JOB_LOCK:
@@ -151,12 +171,14 @@ def start_episode(args: dict[str, Any], root: Path, media_url: str,
             "status": "QUEUED", "sourceContentId": source_id,
             "startedAt": _now(), "updatedAt": _now(), "completedAt": None,
             "attemptedWindows": 0, "error": None,
+            "windowDurationSeconds": window_seconds,
         })
         _ACTIVE[source_id] = (worker, cancel)
         worker.start()
     return {"status": "STARTED", "sourceContentId": source_id,
             "engine": "WHISPER_X", "model": "medium.en",
             "episodeDurationSeconds": duration,
+            "windowDurationSeconds": window_seconds,
             "message": "Whole-episode local CPU transcription launched; follow job-status"}
 
 
