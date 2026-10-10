@@ -78,3 +78,21 @@ The user supplied an **actual YouTube Studio screenshot for the same video `B2XH
 - **Most evidence-supported interpretation now:** valid >60s Short; publicly available and processed, but **very low observed/reported Shorts-feed view contribution** relative to older Shorts, while the small 91.7% stayed-to-watch cohort and ~33s average indicate some viewers were willing to watch. Possible low feed testing/distribution, restricted availability, later analytics lag, or audience selection. This is **NOT PROOF of algorithmic suppression due to uploading via API**, and lack of feed views does not prove no feed showings.
 
 **Next non-mutating action:** exact same video `Analytics → Reach` screenshot revealing **Shown in feed** numerical count (if available), and `Content → Shorts → Restrictions` cell for this video. Avoid deletions, trims below60s, copy reuploads, or Google write/API use as "repair"; no evidence mandates such edits. Keep a mature same-age Shorts comparison as a follow-up when available.
+
+
+## Follow-up owner screenshot — actual per-video Reach tab, no claim reported (2026-10-10)
+
+Owner provided a **third genuine YouTube Studio screenshot** for `B2XHz2aLbdE`, this time **Analytics → Reach**, **scrolled part-way down** (so absence of upper metric cards does not prove they are absent from the whole report). The left sidebar still shows duration `1:01`. The actual **How viewers find this Short — Views, Since published** donut and rows show precisely:
+- Channel pages **41.2%** (~7 of realtime17)
+- YouTube search **41.2%** (~7)
+- Browse features **11.8%** (~2)
+- External **5.9%** (~1)
+- Direct or unknown **0.0%**
+- **Shorts Feed is not listed at all among the shown categories**, which account for the approximate total (100.1% rounding), corroborating owner's earlier Overview realtime split. Unlike the previous screenshot, this one is a **since-published** traffic-source view (still not a `Shown in feed` count).
+- **Bell notifications sent** panel: notification CTR `0%`, views from bell notifications `0`. This cannot plausibly explain absence of Shorts-feed traffic; bell delivery is not the Shorts swipe-feed distribution channel.
+- **YouTube search terms**: `Not enough traffic data to show this report`, expected with ~7 search-origin views, not a content restriction marker.
+- No numeric `Shown in feed` impression count or distinct `How many chose to view` exposure count appears in this *scrolled* Reach screenshot; the separately provided Engagement panel already says **91.7% Stayed/8.3% Swiped**, but sample remains minuscule.
+- The user **verbally confirms “no copyright for now”** and does not see a `Restrictions` column. Record as **owner-reported no visible copyright notice**, not a verified exhaustive absence of age, region, ContentID or internal eligibility restrictions. Do NOT repeatedly demand a missing column or assert a confirmed claim. The available generic `Claims` left menu is not a notice.
+- **Best grounded state:** video is PUBLIC, Shorts-classified (1:01 qualifies under 2024+ rules), uploader did not report any copyright concern; almost all measured views are from non-Shorts-feed surfaces; older three Shorts got ~93–94% feed views. **This is strongly consistent with very little *attributed Shorts-feed viewing***, while actual **`Shown in feed` count remains unknown**. Do not conflate feed *views* and feed *appearances*, nor conclude YouTube penalizes OAuth/API uploads. YouTube support defines [Shown in feed](https://support.google.com/youtube/answer/12942217?co=YOUTUBE._YTVideoType%3Dshorts&hl=en) explicitly as the number of times the Short appeared in the feed.
+- **One nonintrusive next evidence request**: scroll to **TOP** of per-video `Reach` for any `Shown in feed` card. If unavailable, go **YouTube Studio → Analytics → Content → Shorts** for the `Shown in feed` card or use its `See more/Advanced mode` filter for that particular video; do not assume all accounts expose exactly the same layout. Then compare *shown* with stayed/swiped and earlier videos at comparable publish age. Stop asking for a non-existent Restrictions column when owner has already checked and reported no visible copyright issue.
+- **No mutation** of Google/YouTube, video, scheduling or platform publishing. User's manual-only release rule stays in force.
