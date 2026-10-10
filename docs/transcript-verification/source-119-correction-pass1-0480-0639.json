@@ -1,0 +1,1405 @@
+{
+  "schema": "source119-targeted-correction-pass-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "pass": "TARGETED_CORRECTION_PASS_1",
+  "phase": 38,
+  "status": "PASS1_0480_0639_FLAGGED_DECISIONS_SAVED_UNRESOLVED_AUDIO_GATES_REMAIN",
+  "immutableSource": {
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+    "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+    "audioStreamIndex": 1,
+    "originalWordCount": 1733,
+    "originalCachedWholeAudioWindowCount": 140
+  },
+  "previousCheckpoint": "docs/transcript-verification/source-119-correction-pass1-0320-0479.json",
+  "evidenceMode": "Original raw source119 #3081, source English-dub CC #3083, two existing full indexed contextual pass ledgers; locally produced same-original-dub stream1 #3096 medium.en and #3094 small.en original word-aligned evidence; #3092 500–514 small.en conflicts with same original audio #3096, is not used as timing authority. Current ChatGPT did NOT directly listen to original audio.",
+  "coverage": {
+    "rawIndexedInterval": [
+      480,
+      639
+    ],
+    "reviewedAndComparedAll160OriginalWordIdentitiesBetweenPriorPass1Pass2": true,
+    "flaggedWordUnionIndices": [
+      483,
+      484,
+      486,
+      491,
+      494,
+      498,
+      499,
+      501,
+      502,
+      512,
+      513,
+      514,
+      517,
+      518,
+      519,
+      520,
+      521,
+      522,
+      523,
+      531,
+      535,
+      539,
+      542,
+      543,
+      544,
+      545,
+      546,
+      547,
+      548,
+      549,
+      556,
+      576,
+      581,
+      598,
+      607,
+      609,
+      610,
+      617,
+      619,
+      629,
+      633,
+      637
+    ],
+    "flaggedWordCount": 42,
+    "flaggedWordIssueMissing": 0,
+    "structuralGapCount": 5,
+    "issueCountTotal": 47,
+    "provisionalOneToOneEffectiveWordCorrections": [
+      {
+        "index": 494,
+        "from": "up",
+        "to": "out"
+      },
+      {
+        "index": 501,
+        "from": "Drew",
+        "to": "Dhruv"
+      },
+      {
+        "index": 517,
+        "from": "Okotsu.",
+        "to": "Okkotsu."
+      },
+      {
+        "index": 518,
+        "from": "Now.",
+        "to": "out."
+      },
+      {
+        "index": 531,
+        "from": "Okotsu",
+        "to": "Okkotsu"
+      },
+      {
+        "index": 598,
+        "from": "Okotsu.",
+        "to": "Okkotsu."
+      },
+      {
+        "index": 633,
+        "from": "i",
+        "to": "I"
+      },
+      {
+        "index": 637,
+        "from": "i'm",
+        "to": "I'm"
+      }
+    ],
+    "rawOriginalWordCountTarget": 1733,
+    "pass1RangeCoveredThroughRawIndex": 639,
+    "nextOriginalIndex": 640,
+    "extraIndependentCorrectionPass2Started": false
+  },
+  "wordIssues": [
+    {
+      "issueId": "word-483",
+      "originalWordIndex": 483,
+      "originalWhisperText": "will",
+      "originalStartTimeSeconds": 456.204,
+      "originalEndTimeSeconds": 456.344,
+      "originalWhisperConfidence": 0.48,
+      "ccCueIndices": [
+        88
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "will",
+      "evidenceNote": "Preserve original will (0.48 WhisperX confidence) since actual English-dub CC cue88 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-484",
+      "originalWordIndex": 484,
+      "originalWhisperText": "leave",
+      "originalStartTimeSeconds": 456.364,
+      "originalEndTimeSeconds": 456.484,
+      "originalWhisperConfidence": 0.127,
+      "ccCueIndices": [
+        88
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "leave",
+      "evidenceNote": "Preserve original leave (0.127 WhisperX confidence) since actual English-dub CC cue88 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics. Very low 0.127 model confidence does not alone make CC transcription authoritative.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-486",
+      "originalWordIndex": 486,
+      "originalWhisperText": "people",
+      "originalStartTimeSeconds": 456.945,
+      "originalEndTimeSeconds": 457.265,
+      "originalWhisperConfidence": 0.452,
+      "ccCueIndices": [
+        88
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "people",
+      "evidenceNote": "Preserve original people (0.452 WhisperX confidence) since actual English-dub CC cue88 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-491",
+      "originalWordIndex": 491,
+      "originalWhisperText": "to",
+      "originalStartTimeSeconds": 458.648,
+      "originalEndTimeSeconds": 458.688,
+      "originalWhisperConfidence": 0.376,
+      "ccCueIndices": [
+        88,
+        89
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "to",
+      "evidenceNote": "Preserve original to (0.376 WhisperX confidence) since actual English-dub CC cue89 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-494",
+      "originalWordIndex": 494,
+      "originalWhisperText": "up",
+      "originalStartTimeSeconds": 459.649,
+      "originalEndTimeSeconds": 459.749,
+      "originalWhisperConfidence": 0.368,
+      "ccCueIndices": [
+        89
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_CORRECTION",
+      "baselinePass2Verdict": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "baselinePass1Candidate": "out",
+      "baselinePass2Candidate": "out",
+      "status": "PROPOSE_LEXICAL_ORTHOGRAPHY_CORRECTION",
+      "effectiveWordProposal": "out",
+      "evidenceNote": "ASR up conflicts original CC89 'take Ishigori out first'; plausible simple phonetic substitution, low raw confidence0.368; do NOT claim direct audio listening.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-498",
+      "originalWordIndex": 498,
+      "originalWhisperText": "Kudo,",
+      "originalStartTimeSeconds": 460.991,
+      "originalEndTimeSeconds": 461.352,
+      "originalWhisperConfidence": 0.841,
+      "ccCueIndices": [
+        89,
+        90
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_CORRECTION",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": "Kuro,",
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_CANONICAL_NAME_SPLIT",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Raw Kudo, + index499 Rushi, versus original CC90 'Kudo, Urushi,' and canonical Kurourushi. Proposed Kuro, in old Pass1 is plausible but NOT independently confirmed as exact dubbed token/syllable. Can't silently merge two original word clocks or mark lexical discrepancy resolved.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-499",
+      "originalWordIndex": 499,
+      "originalWhisperText": "Rushi,",
+      "originalStartTimeSeconds": 461.432,
+      "originalEndTimeSeconds": 461.772,
+      "originalWhisperConfidence": 0.741,
+      "ccCueIndices": [
+        90
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_CORRECTION",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": "Urushi,",
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_CANONICAL_NAME_SPLIT",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Raw Rushi, is second component of phonetic/spliced Kurourushi; CC90 Urushi, and canonical Kurourushi cannot prove original split/pronunciation. No false sound verification or timing inference.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-501",
+      "originalWordIndex": 501,
+      "originalWhisperText": "Drew",
+      "originalStartTimeSeconds": 461.933,
+      "originalEndTimeSeconds": 462.193,
+      "originalWhisperConfidence": 0.554,
+      "ccCueIndices": [
+        90
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_CORRECTION",
+      "baselinePass2Verdict": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "baselinePass1Candidate": "Dhruv",
+      "baselinePass2Candidate": "Dhruv",
+      "status": "PROPOSE_LEXICAL_ORTHOGRAPHY_CORRECTION",
+      "effectiveWordProposal": "Dhruv",
+      "evidenceNote": "Raw Drew and CC90 Druve represent canon character Dhruv Lakdawalla; spelling only, not guaranteed audible orthography.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-502",
+      "originalWordIndex": 502,
+      "originalWhisperText": "are",
+      "originalStartTimeSeconds": 462.273,
+      "originalEndTimeSeconds": 462.353,
+      "originalWhisperConfidence": 0.29,
+      "ccCueIndices": [
+        90
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "are",
+      "evidenceNote": "Preserve original are (0.29 WhisperX confidence) since actual English-dub CC cue90 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-512",
+      "originalWordIndex": 512,
+      "originalWhisperText": "I'll",
+      "originalStartTimeSeconds": 465.556,
+      "originalEndTimeSeconds": 466.037,
+      "originalWhisperConfidence": 0.368,
+      "ccCueIndices": [
+        90,
+        91
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "I'll",
+      "evidenceNote": "Preserve original I'll (0.368 WhisperX confidence) since actual English-dub CC cue91 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-513",
+      "originalWordIndex": 513,
+      "originalWhisperText": "take",
+      "originalStartTimeSeconds": 466.057,
+      "originalEndTimeSeconds": 466.217,
+      "originalWhisperConfidence": 0.446,
+      "ccCueIndices": [
+        90,
+        91
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "take",
+      "evidenceNote": "Preserve original take (0.446 WhisperX confidence) since actual English-dub CC cue91 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-514",
+      "originalWordIndex": 514,
+      "originalWhisperText": "both",
+      "originalStartTimeSeconds": 466.257,
+      "originalEndTimeSeconds": 466.418,
+      "originalWhisperConfidence": 0.411,
+      "ccCueIndices": [
+        91
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "both",
+      "evidenceNote": "Preserve original both (0.411 WhisperX confidence) since actual English-dub CC cue91 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-517",
+      "originalWordIndex": 517,
+      "originalWhisperText": "Okotsu.",
+      "originalStartTimeSeconds": 467.059,
+      "originalEndTimeSeconds": 467.68,
+      "originalWhisperConfidence": 0.604,
+      "ccCueIndices": [
+        91
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_UNCHANGED",
+      "baselinePass2Verdict": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": "Okkotsu.",
+      "status": "PROPOSE_LEXICAL_ORTHOGRAPHY_CORRECTION",
+      "effectiveWordProposal": "Okkotsu.",
+      "evidenceNote": "Raw Okotsu. and CC91 Okotsu refer to canonical Yuta Okkotsu; orthographic correction only.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-518",
+      "originalWordIndex": 518,
+      "originalWhisperText": "Now.",
+      "originalStartTimeSeconds": 467.72,
+      "originalEndTimeSeconds": 468.421,
+      "originalWhisperConfidence": 0.668,
+      "ccCueIndices": [
+        91
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_CORRECTION",
+      "baselinePass2Verdict": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "baselinePass1Candidate": "out.",
+      "baselinePass2Candidate": "out.",
+      "status": "PROPOSE_LEXICAL_ORTHOGRAPHY_CORRECTION",
+      "effectiveWordProposal": "out.",
+      "evidenceNote": "Raw Now. after 'I'll take both him and Okotsu' conflicts CC91 '...Okkotsu out'; context strongly favors out, same raw word clock preserved as proposal.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-519",
+      "originalWordIndex": 519,
+      "originalWhisperText": "Out.",
+      "originalStartTimeSeconds": 470.604,
+      "originalEndTimeSeconds": 470.744,
+      "originalWhisperConfidence": 0.417,
+      "ccCueIndices": [
+        92
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_UNVERIFIED_ATTACK_NAME_AND_TOKEN_TIMING",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Global raw 'Out. Red at last!' occupies indexes519–522 at470.604–471.786; dub CC92 contains 'Grenade blast!' around470–473 (itself likely garbled relative to JJK Granite Blast). Index519 raw 'Out.' cannot safely be replaced by a fragment of the attack from CC cue times; establish actual actor pronunciation and word alignment before native captions.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-520",
+      "originalWordIndex": 520,
+      "originalWhisperText": "Red",
+      "originalStartTimeSeconds": 470.804,
+      "originalEndTimeSeconds": 470.864,
+      "originalWhisperConfidence": 0.057,
+      "ccCueIndices": [
+        92
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_UNVERIFIED_ATTACK_NAME_AND_TOKEN_TIMING",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Global raw 'Out. Red at last!' occupies indexes519–522 at470.604–471.786; dub CC92 contains 'Grenade blast!' around470–473 (itself likely garbled relative to JJK Granite Blast). Index520 raw 'Red' cannot safely be replaced by a fragment of the attack from CC cue times; establish actual actor pronunciation and word alignment before native captions.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-521",
+      "originalWordIndex": 521,
+      "originalWhisperText": "at",
+      "originalStartTimeSeconds": 470.964,
+      "originalEndTimeSeconds": 471.065,
+      "originalWhisperConfidence": 0.472,
+      "ccCueIndices": [
+        92
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_UNVERIFIED_ATTACK_NAME_AND_TOKEN_TIMING",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Global raw 'Out. Red at last!' occupies indexes519–522 at470.604–471.786; dub CC92 contains 'Grenade blast!' around470–473 (itself likely garbled relative to JJK Granite Blast). Index521 raw 'at' cannot safely be replaced by a fragment of the attack from CC cue times; establish actual actor pronunciation and word alignment before native captions.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-522",
+      "originalWordIndex": 522,
+      "originalWhisperText": "last!",
+      "originalStartTimeSeconds": 471.165,
+      "originalEndTimeSeconds": 471.786,
+      "originalWhisperConfidence": 0.486,
+      "ccCueIndices": [
+        92
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_UNVERIFIED_ATTACK_NAME_AND_TOKEN_TIMING",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Global raw 'Out. Red at last!' occupies indexes519–522 at470.604–471.786; dub CC92 contains 'Grenade blast!' around470–473 (itself likely garbled relative to JJK Granite Blast). Index522 raw 'last!' cannot safely be replaced by a fragment of the attack from CC cue times; establish actual actor pronunciation and word alignment before native captions.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-523",
+      "originalWordIndex": 523,
+      "originalWhisperText": "Don't",
+      "originalStartTimeSeconds": 486.71,
+      "originalEndTimeSeconds": 486.892,
+      "originalWhisperConfidence": 0.686,
+      "ccCueIndices": [
+        93
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_UNCHANGED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_MISSING_ORIGINAL_CUE_PREFIX",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Original raw Don't at486.710 begins after cue93 'Come on, don't disappoint me' starts483s. The CC 'Come on' before indexed Don't may be real omitted actor speech; no raw word clocks or acoustic proof, cannot declare it corrected.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-531",
+      "originalWordIndex": 531,
+      "originalWhisperText": "Okotsu",
+      "originalStartTimeSeconds": 492.629,
+      "originalEndTimeSeconds": 493.049,
+      "originalWhisperConfidence": 0.543,
+      "ccCueIndices": [
+        94
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_UNCHANGED",
+      "baselinePass2Verdict": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": "Okkotsu",
+      "status": "PROPOSE_LEXICAL_ORTHOGRAPHY_CORRECTION",
+      "effectiveWordProposal": "Okkotsu",
+      "evidenceNote": "Raw/CC94 Okotsu name corrected in writing to Yuta Okkotsu, no new timing.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-535",
+      "originalWordIndex": 535,
+      "originalWhisperText": "earlier.",
+      "originalStartTimeSeconds": 493.71,
+      "originalEndTimeSeconds": 494.03,
+      "originalWhisperConfidence": 0.46,
+      "ccCueIndices": [
+        94
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "earlier.",
+      "evidenceNote": "Preserve original earlier. (0.46 WhisperX confidence) since actual English-dub CC cue94 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-539",
+      "originalWordIndex": 539,
+      "originalWhisperText": "without",
+      "originalStartTimeSeconds": 500.158,
+      "originalEndTimeSeconds": 500.418,
+      "originalWhisperConfidence": 0.781,
+      "ccCueIndices": [
+        95
+      ],
+      "baselinePass1Verdict": "LEXICAL_AMBIGUOUS",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_SOURCE_DIAGNOSTIC_LEXICAL_CONFLICT",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Raw and CC95 include 'without' at500.158, but same-original-stream medium.en diagnostic #3096 says 'Can't you fight blowing up everything around', omitting 'without'. Different original ASR runs disagree, CC favors without. Cannot decide phonetic truth from differing ASR/CC alone or mark native-word clock approved.",
+      "evidenceIssueIds": [
+        3081,
+        3083,
+        3096
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-542",
+      "originalWordIndex": 542,
+      "originalWhisperText": "feast",
+      "originalStartTimeSeconds": 501.001,
+      "originalEndTimeSeconds": 501.182,
+      "originalWhisperConfidence": 0.603,
+      "ccCueIndices": [
+        95
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_CONFIRMED_DISPLACED_BASELINE_WORD",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Original raw index542 'feast' timed501.001–501.182 inside~501–503s is not trusted: same original dubbed stream1 medium.en #3096 at501s instead captures 'everything around' and 'Oh, but that won't satisfy ...', whereas real 'feast in front of him to take' occurs near~512.344–514.138s according to #3096 and independently #3094. Earlier small.en #3092 echoed the same misplaced text at501s; that output is contradicted by the stronger #3096 and independent late #3094. Keep original indexes/times unchanged; do not caption displaced words there or insert phantom time.",
+      "evidenceIssueIds": [
+        3081,
+        3083,
+        3092,
+        3094,
+        3096
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-543",
+      "originalWordIndex": 543,
+      "originalWhisperText": "in",
+      "originalStartTimeSeconds": 501.202,
+      "originalEndTimeSeconds": 501.302,
+      "originalWhisperConfidence": 0.504,
+      "ccCueIndices": [
+        95
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_CONFIRMED_DISPLACED_BASELINE_WORD",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Original raw index543 'in' timed501.202–501.302 inside~501–503s is not trusted: same original dubbed stream1 medium.en #3096 at501s instead captures 'everything around' and 'Oh, but that won't satisfy ...', whereas real 'feast in front of him to take' occurs near~512.344–514.138s according to #3096 and independently #3094. Earlier small.en #3092 echoed the same misplaced text at501s; that output is contradicted by the stronger #3096 and independent late #3094. Keep original indexes/times unchanged; do not caption displaced words there or insert phantom time.",
+      "evidenceIssueIds": [
+        3081,
+        3083,
+        3092,
+        3094,
+        3096
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-544",
+      "originalWordIndex": 544,
+      "originalWhisperText": "front",
+      "originalStartTimeSeconds": 501.322,
+      "originalEndTimeSeconds": 501.642,
+      "originalWhisperConfidence": 0.595,
+      "ccCueIndices": [
+        95
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_CONFIRMED_DISPLACED_BASELINE_WORD",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Original raw index544 'front' timed501.322–501.642 inside~501–503s is not trusted: same original dubbed stream1 medium.en #3096 at501s instead captures 'everything around' and 'Oh, but that won't satisfy ...', whereas real 'feast in front of him to take' occurs near~512.344–514.138s according to #3096 and independently #3094. Earlier small.en #3092 echoed the same misplaced text at501s; that output is contradicted by the stronger #3096 and independent late #3094. Keep original indexes/times unchanged; do not caption displaced words there or insert phantom time.",
+      "evidenceIssueIds": [
+        3081,
+        3083,
+        3092,
+        3094,
+        3096
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-545",
+      "originalWordIndex": 545,
+      "originalWhisperText": "of",
+      "originalStartTimeSeconds": 501.742,
+      "originalEndTimeSeconds": 501.823,
+      "originalWhisperConfidence": 0.672,
+      "ccCueIndices": [
+        95
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_CONFIRMED_DISPLACED_BASELINE_WORD",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Original raw index545 'of' timed501.742–501.823 inside~501–503s is not trusted: same original dubbed stream1 medium.en #3096 at501s instead captures 'everything around' and 'Oh, but that won't satisfy ...', whereas real 'feast in front of him to take' occurs near~512.344–514.138s according to #3096 and independently #3094. Earlier small.en #3092 echoed the same misplaced text at501s; that output is contradicted by the stronger #3096 and independent late #3094. Keep original indexes/times unchanged; do not caption displaced words there or insert phantom time.",
+      "evidenceIssueIds": [
+        3081,
+        3083,
+        3092,
+        3094,
+        3096
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-546",
+      "originalWordIndex": 546,
+      "originalWhisperText": "him",
+      "originalStartTimeSeconds": 502.283,
+      "originalEndTimeSeconds": 502.423,
+      "originalWhisperConfidence": 0.543,
+      "ccCueIndices": [
+        95,
+        96
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_CONFIRMED_DISPLACED_BASELINE_WORD",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Original raw index546 'him' timed502.283–502.423 inside~501–503s is not trusted: same original dubbed stream1 medium.en #3096 at501s instead captures 'everything around' and 'Oh, but that won't satisfy ...', whereas real 'feast in front of him to take' occurs near~512.344–514.138s according to #3096 and independently #3094. Earlier small.en #3092 echoed the same misplaced text at501s; that output is contradicted by the stronger #3096 and independent late #3094. Keep original indexes/times unchanged; do not caption displaced words there or insert phantom time.",
+      "evidenceIssueIds": [
+        3081,
+        3083,
+        3092,
+        3094,
+        3096
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-547",
+      "originalWordIndex": 547,
+      "originalWhisperText": "to",
+      "originalStartTimeSeconds": 502.484,
+      "originalEndTimeSeconds": 502.544,
+      "originalWhisperConfidence": 0.248,
+      "ccCueIndices": [
+        95,
+        96
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_CONFIRMED_DISPLACED_BASELINE_WORD",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Original raw index547 'to' timed502.484–502.544 inside~501–503s is not trusted: same original dubbed stream1 medium.en #3096 at501s instead captures 'everything around' and 'Oh, but that won't satisfy ...', whereas real 'feast in front of him to take' occurs near~512.344–514.138s according to #3096 and independently #3094. Earlier small.en #3092 echoed the same misplaced text at501s; that output is contradicted by the stronger #3096 and independent late #3094. Keep original indexes/times unchanged; do not caption displaced words there or insert phantom time.",
+      "evidenceIssueIds": [
+        3081,
+        3083,
+        3092,
+        3094,
+        3096
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-548",
+      "originalWordIndex": 548,
+      "originalWhisperText": "take",
+      "originalStartTimeSeconds": 502.564,
+      "originalEndTimeSeconds": 502.804,
+      "originalWhisperConfidence": 0.291,
+      "ccCueIndices": [
+        95,
+        96
+      ],
+      "baselinePass1Verdict": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "BLOCKED_CONFIRMED_DISPLACED_BASELINE_WORD",
+      "effectiveWordProposal": null,
+      "evidenceNote": "Original raw index548 'take' timed502.564–502.804 inside~501–503s is not trusted: same original dubbed stream1 medium.en #3096 at501s instead captures 'everything around' and 'Oh, but that won't satisfy ...', whereas real 'feast in front of him to take' occurs near~512.344–514.138s according to #3096 and independently #3094. Earlier small.en #3092 echoed the same misplaced text at501s; that output is contradicted by the stronger #3096 and independent late #3094. Keep original indexes/times unchanged; do not caption displaced words there or insert phantom time.",
+      "evidenceIssueIds": [
+        3081,
+        3083,
+        3092,
+        3094,
+        3096
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-549",
+      "originalWordIndex": 549,
+      "originalWhisperText": "My",
+      "originalStartTimeSeconds": 525.53,
+      "originalEndTimeSeconds": 525.67,
+      "originalWhisperConfidence": 0.922,
+      "ccCueIndices": [
+        101
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_UNCHANGED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_LEXICAL_WITH_CONFIRMED_PRECEDING_MISSING_SPEECH",
+      "effectiveWordProposal": "My",
+      "evidenceNote": "Raw My starts525.53s after22.726s raw word-free segment; scoped original-audio #3096/#3094 recovers several real spoken sentences through523.88s, including feast analogy. Word My is CC101 context-supported but preceding genuine omitted speech must be handled independently; do not call gap silent.",
+      "evidenceIssueIds": [
+        3081,
+        3083,
+        3094,
+        3096
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-556",
+      "originalWordIndex": 556,
+      "originalWhisperText": "completely",
+      "originalStartTimeSeconds": 527.151,
+      "originalEndTimeSeconds": 527.712,
+      "originalWhisperConfidence": 0.877,
+      "ccCueIndices": [
+        101
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_UNCHANGED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_SUSPECT_GRAMMAR_PENDING_SECOND_PASS",
+      "effectiveWordProposal": "completely",
+      "evidenceNote": "Raw 'My first run at life was in completely lacking flavor' matches equally garbled CC101. 'in completely' seems grammatically anomalous; don't rewrite authentic actor wording using generic grammar without other acoustic/text evidence. Mark for second independent check; lexical correctness unresolved.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-576",
+      "originalWordIndex": 576,
+      "originalWhisperText": "it'd",
+      "originalStartTimeSeconds": 535.818,
+      "originalEndTimeSeconds": 535.898,
+      "originalWhisperConfidence": 0,
+      "ccCueIndices": [
+        104
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "it'd",
+      "evidenceNote": "Preserve original it'd (0 WhisperX confidence) since actual English-dub CC cue104 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics. ASR confidence is exactly zero despite CC agreement; spelling alone cannot certify sound.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-581",
+      "originalWordIndex": 581,
+      "originalWhisperText": "I",
+      "originalStartTimeSeconds": 536.899,
+      "originalEndTimeSeconds": 536.939,
+      "originalWhisperConfidence": 0.468,
+      "ccCueIndices": [
+        104
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "I",
+      "evidenceNote": "Preserve original I (0.468 WhisperX confidence) since actual English-dub CC cue104 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-598",
+      "originalWordIndex": 598,
+      "originalWhisperText": "Okotsu.",
+      "originalStartTimeSeconds": 545.322,
+      "originalEndTimeSeconds": 546.003,
+      "originalWhisperConfidence": 0.68,
+      "ccCueIndices": [
+        105,
+        106
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_UNCHANGED",
+      "baselinePass2Verdict": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": "Okkotsu.",
+      "status": "PROPOSE_LEXICAL_ORTHOGRAPHY_CORRECTION",
+      "effectiveWordProposal": "Okkotsu.",
+      "evidenceNote": "Raw and CC105 Okotsu, canonical character name Okkotsu; one original word spelling normalization only.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-607",
+      "originalWordIndex": 607,
+      "originalWhisperText": "These",
+      "originalStartTimeSeconds": 549.805,
+      "originalEndTimeSeconds": 552.128,
+      "originalWhisperConfidence": 0.786,
+      "ccCueIndices": [
+        106,
+        107
+      ],
+      "baselinePass1Verdict": "WORD_TIMING_UNSAFE",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_TEXT_BLOCK_NATIVE_WORD_HOLD",
+      "effectiveWordProposal": "These",
+      "evidenceNote": "Raw These lasts 2.323s at549.805–552.128 even though source CC107 starts 'These cigarettes' near551s; native subtitle word hold cannot be approved by cue match. No guessed trim/move.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-609",
+      "originalWordIndex": 609,
+      "originalWhisperText": "have",
+      "originalStartTimeSeconds": 553.31,
+      "originalEndTimeSeconds": 553.47,
+      "originalWhisperConfidence": 0.262,
+      "ccCueIndices": [
+        107
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "have",
+      "evidenceNote": "Preserve original have (0.262 WhisperX confidence) since actual English-dub CC cue107 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics. Raw model confidence0.262; no true word boundary confirmation.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-610",
+      "originalWordIndex": 610,
+      "originalWhisperText": "a",
+      "originalStartTimeSeconds": 553.49,
+      "originalEndTimeSeconds": 553.53,
+      "originalWhisperConfidence": 0.483,
+      "ccCueIndices": [
+        107
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "a",
+      "evidenceNote": "Preserve original a (0.483 WhisperX confidence) since actual English-dub CC cue107 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-617",
+      "originalWordIndex": 617,
+      "originalWhisperText": "it",
+      "originalStartTimeSeconds": 557.697,
+      "originalEndTimeSeconds": 557.737,
+      "originalWhisperConfidence": 0.498,
+      "ccCueIndices": [
+        108
+      ],
+      "baselinePass1Verdict": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2Verdict": "PASS2_LOW_CONFIDENCE_CONTEXT_ONLY",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_CONTEXTUAL_NOT_ACOUSTICALLY_CERTIFIED",
+      "effectiveWordProposal": "it",
+      "evidenceNote": "Preserve original it (0.498 WhisperX confidence) since actual English-dub CC cue108 contains compatible context. No conflicting source-matched acoustic evidence in saved diagnostics.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-619",
+      "originalWordIndex": 619,
+      "originalWhisperText": "There",
+      "originalStartTimeSeconds": 558.098,
+      "originalEndTimeSeconds": 559.099,
+      "originalWhisperConfidence": 0.865,
+      "ccCueIndices": [
+        108
+      ],
+      "baselinePass1Verdict": "TIMING_REVIEW_REQUIRED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_TEXT_BLOCK_NATIVE_WORD_HOLD",
+      "effectiveWordProposal": "There",
+      "evidenceNote": "Raw There lasts 1.001s around558.098–559.099 and CC108 says 'There was no dessert in my life'; could be natural drawl but no hearing. Preserve original word timing, mark independent audio timing check.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-629",
+      "originalWordIndex": 629,
+      "originalWhisperText": "Why",
+      "originalStartTimeSeconds": 571.74,
+      "originalEndTimeSeconds": 572.1,
+      "originalWhisperConfidence": 0.678,
+      "ccCueIndices": [
+        110,
+        111
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_UNCHANGED",
+      "baselinePass2Verdict": "PASS2_NATIVE_CAPTION_SAFETY_UNRESOLVED",
+      "baselinePass1Candidate": null,
+      "baselinePass2Candidate": null,
+      "status": "RETAIN_TEXT_BLOCK_CC_STUTTER",
+      "effectiveWordProposal": "Why",
+      "evidenceNote": "Original raw 629–632 says 'Why am I unsatisfied?' but original CC110 repeats 'am am' and cue111 finishes 'unsatisfied?' Temporal gap563.15–571.74s and unreliable CC mean no invented duplicate word clock or false silence; native actor captions for gap remain unsafe.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-633",
+      "originalWordIndex": 633,
+      "originalWhisperText": "i",
+      "originalStartTimeSeconds": 574.724,
+      "originalEndTimeSeconds": 574.804,
+      "originalWhisperConfidence": 0.996,
+      "ccCueIndices": [
+        112
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_CORRECTION",
+      "baselinePass2Verdict": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "baselinePass1Candidate": "I",
+      "baselinePass2Candidate": "I",
+      "status": "PROPOSE_LEXICAL_ORTHOGRAPHY_CORRECTION",
+      "effectiveWordProposal": "I",
+      "evidenceNote": "Original i starts independent sentence 'I think you know', CC112 capitalizes I; casing only.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    },
+    {
+      "issueId": "word-637",
+      "originalWordIndex": 637,
+      "originalWhisperText": "i'm",
+      "originalStartTimeSeconds": 584.136,
+      "originalEndTimeSeconds": 584.277,
+      "originalWhisperConfidence": 0.599,
+      "ccCueIndices": [
+        113
+      ],
+      "baselinePass1Verdict": "PROVISIONAL_CORRECTION",
+      "baselinePass2Verdict": "PASS2_PROVISIONAL_LEXICAL_PROPOSAL",
+      "baselinePass1Candidate": "I'm",
+      "baselinePass2Candidate": "I'm",
+      "status": "PROPOSE_LEXICAL_ORTHOGRAPHY_CORRECTION",
+      "effectiveWordProposal": "I'm",
+      "evidenceNote": "Original i'm at 584s, CC113 capitalizes I'm, orthography only; word clock unchanged.",
+      "evidenceIssueIds": [
+        3081,
+        3083
+      ],
+      "sourceNativeWordTimingApproved": false,
+      "originalTextAndClockPreserved": true,
+      "independentTargetedCorrectionPass2Pending": true,
+      "springVerified": false,
+      "directOriginalAudioListening": false
+    }
+  ],
+  "unindexedOrTimeUnsafeSpeechRegions": [
+    {
+      "gapId": "gap-522-523",
+      "rawIndices": [
+        522,
+        523
+      ],
+      "sourceIntervalSeconds": [
+        471.786,
+        486.71
+      ],
+      "spanSeconds": 14.924,
+      "disposition": "POSSIBLE_CC_ONLY_ATTACK_AND_MISSING_SHORT_SPEECH",
+      "evidence": "CC92 attack around470–473, then CC93 Come on, don't disappoint me at483–489; original raw Don't only starts486.710. No authentic original timed attack/intro words in stored 1733-word baseline; do not copy garbled attack text and invent times.",
+      "sourceControls": [
+        3081,
+        3083
+      ],
+      "nativeCaptionSafe": false
+    },
+    {
+      "gapId": "gap-535-536",
+      "rawIndices": [
+        535,
+        536
+      ],
+      "sourceIntervalSeconds": [
+        494.03,
+        499.477
+      ],
+      "spanSeconds": 5.447,
+      "disposition": "NO_CONFIRMED_ADDITIONAL_LEXICAL_SPEECH",
+      "evidence": "CC94 ends494; CC95 begins499. Raw silence cannot be concluded from lack of words; actual #3096 original dub starts Can't you fight at499.492, matching downstream. Do not declare whole gap silent without acoustic proof.",
+      "sourceControls": [
+        3081,
+        3083,
+        3096
+      ],
+      "nativeCaptionSafe": false
+    },
+    {
+      "gapId": "gap-548-549",
+      "rawIndices": [
+        548,
+        549
+      ],
+      "sourceIntervalSeconds": [
+        502.804,
+        525.53
+      ],
+      "spanSeconds": 22.726,
+      "disposition": "CONFIRMED_GENUINE_SPEECH_SEPARATELY_ALIGNED_DISPLACED_GLOBAL",
+      "evidence": "Original English-dub #3096 covers Oh but that won't satisfy my hunger Okkotsu at502.323–505.659, Would you tell starving kid/feast near510.395–516s and question/correction through523.88s; independent #3094 ~511–525 likewise recovers feast discussion. Existing #3092 had erroneously placed feast at501s, conflict must not be hidden. No original aligned word index for the missing sentences, no arbitrary reindex.",
+      "sourceControls": [
+        3081,
+        3083,
+        3092,
+        3094,
+        3096
+      ],
+      "nativeCaptionSafe": false
+    },
+    {
+      "gapId": "gap-628-629",
+      "rawIndices": [
+        628,
+        629
+      ],
+      "sourceIntervalSeconds": [
+        563.15,
+        571.74
+      ],
+      "spanSeconds": 8.59,
+      "disposition": "CC_STUTTER_AND_MISSING_SOURCE_WORD_COVERAGE_UNCERTAIN",
+      "evidence": "CC110 at564–573 'Why am am I' duplicates am; real speaker's repetition not authenticated, raw 629–632 'Why am I unsatisfied?' starts571.74. No automatic added am or made-up source clock.",
+      "sourceControls": [
+        3081,
+        3083
+      ],
+      "nativeCaptionSafe": false
+    },
+    {
+      "gapId": "gap-636-637",
+      "rawIndices": [
+        636,
+        637
+      ],
+      "sourceIntervalSeconds": [
+        575.885,
+        584.136
+      ],
+      "spanSeconds": 8.251,
+      "disposition": "SOURCE_CC_CONTINUATION_DIFFERENCE_NEEDS_EVIDENCE",
+      "evidence": "Raw I think you know near574–575s, next 'i'm unsatisfied because' at584.136; original CC113 spans583–588. No positive recovered speech from575–583, do not assume continuous speech or silence. Next raw index640 begins later; check boundary in next batch.",
+      "sourceControls": [
+        3081,
+        3083
+      ],
+      "nativeCaptionSafe": false
+    }
+  ],
+  "safety": {
+    "originalWordTextIndexStartEndConfidenceNotMutated": true,
+    "originalCache140WindowsUnchanged": true,
+    "unprovenSpeechNeverCalledSilence": true,
+    "unindexedCCSpeechNeverAssignedInventedClock": true,
+    "notSpringSubmitted": true,
+    "springReady": false,
+    "notRenderReady": true,
+    "noPaidCompute": true,
+    "noAudioCodeChange": true,
+    "noVideoRender": true,
+    "noYouTubeWrites": true
+  },
+  "next": "Phase39 targeted Correction Pass1 ORIGINAL INDEX640–799. Reuse independent source Pass1/Pass2 and source CC; resolve all flag union without changing raw timing or redoing full episode. After end of targeted Pass1, independently targeted Correction Pass2 and final evidence-based Spring READY readback are mandatory before other Short stages."
+}
