@@ -87,7 +87,13 @@
       319
     ],
     "nextOriginalIndex": 320,
-    "allCorrectionsProvisional": true
+    "allCorrectionsProvisional": true,
+    "independentlyComparedFlaggedRawWordTextTimeConfidenceToAuthoritativeSpringIssue3081": true,
+    "authoritativeSpringIssue3081MismatchCount": 0,
+    "originalWordIndexCoverageInPriorPasses": [
+      160,
+      319
+    ]
   },
   "wordIssues": [
     {
