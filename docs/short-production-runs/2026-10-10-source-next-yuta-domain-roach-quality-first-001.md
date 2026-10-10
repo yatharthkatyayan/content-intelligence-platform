@@ -600,3 +600,6 @@ After persisting source119 original-index Pass1 words800–959 and all relevant 
 
 All discrepancies and seven additional native-caption unsafe ranges are preserved individually in the immutable-word Pass1 review artifact and long-gap audit. The **assistant did not hear/consume original episode audio** during this review; it is **PROVISIONAL_CONTEXTUAL_REVIEW_ONLY**, not final source-audio lexical or word-timing verification. No paid GPU/cloud/ASR, no stable audio/TTS code changes, media worker actions, new previews, renderer, YouTube/upload/schedule/publication, and no automatic Spring READY. Complete next index1120–1279, then every remaining original word, independent full Pass2, Spring READY and selected-clip caption-safe QA before creative render. User alone manages Studio releases.
 
+### Phase 17B — checkpoint notification delivered
+
+Telegram event979 sent by control #3137 has independent delivery confirmation in control #3138: HTTP200 DELIVERED on 2026-10-10T17:11:02.199576Z, one attempt, no error. ACTION REQUIRED: user may reply continue to review next original Pass1 index1120. No background task or YouTube action.
