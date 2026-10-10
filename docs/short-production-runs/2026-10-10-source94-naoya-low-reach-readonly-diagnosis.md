@@ -44,3 +44,7 @@ All control issues below were explicitly read-only and HTTP200 unless specified:
 ## Publication-policy boundary and learning loop
 
 **NO YouTube writes** by agents, forever under current user policy unless they explicitly revoke it later. Do not schedule/reupload via API or treat this diagnostic as a request to change the live Maki Short. Future video editing/prep/local QA/read-only Analytics continue; owner uploads via Studio. This specific Short's few views should be tracked as an unconfirmed *distribution anomaly*, not fed into story prompt as factual proof that emotional/moral-tone or Naoya roast never works. Once Studio feed-exposure and restrictions arrive, update this investigation with a verified root-cause **or remaining uncertainty** and use matched-publish-age comparisons for feedback.
+
+## Human action notification delivered
+
+Readable Telegram `ACTION_REQUIRED` control [#2978](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2978) queued event **939** with the exact Shorts Analytics `Shown in feed`/`How many chose to view`/traffic sources and Content `Restrictions` request. Independent `notification.event` [#2979](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/2979) returned HTTP200 **DELIVERED** first attempt at `2026-10-10T08:48:13.050757Z`, no delivery error. This is only a request for Studio evidence, **not a Google account mutation**. Follow-up must use that evidence to decide low distribution vs early swipes vs restriction, not assume a shadow ban or upload-method causality.
