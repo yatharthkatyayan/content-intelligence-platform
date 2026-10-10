@@ -1,5 +1,14 @@
 # Content Platform Future Scope
 
+## 2026-10-11 deferred: direct listening to every original dubbed word
+
+Status: **DEFERRED** until ChatGPT can actually consume source/analysis-proxy audio. Do not claim the current model heard and verified every spoken word. When that media capability is available, validate it using known source audio and reopen the full direct-audio checking stage deliberately.
+
+**Present mandatory checks remain in force:** two complete indexed contextual reviews, then two independent correction-adjudication passes of every identified word error and omission, evidence-supported final correction approval, actual Spring verification submission and independent READY/zero-ambiguity readback. Strict selected-scene native caption/timing, voiceover/TTS caption sync, utterance boundaries, audio mixing/mastering and final render QA are separate required gates. Missing spoken words or genuine lexical uncertainty cannot be called fixed just because all original index numbers were reviewed.
+
+For source119 reuse both existing 1,733-word contextual passes and 140 healthy cached WhisperX windows. Next: correction Pass 1, independent correction Pass 2, final verified overlay, Spring READY. See current P0 policies in AGENTS.md and docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md.
+
+
 Updated: 2026-10-07
 
 This is the canonical backlog for future Content Platform capabilities and
