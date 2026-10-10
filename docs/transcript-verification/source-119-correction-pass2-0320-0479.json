@@ -1,0 +1,936 @@
+{
+  "schema": "source119-targeted-independent-correction-pass2-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "phase": 48,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "authoritativeEngine": "WHISPER_X",
+  "sourceAudioStreamIndex": 1,
+  "originalCachedWindowCountPreserved": 140,
+  "originalWordCount": 1733,
+  "status": "INDEPENDENT_SOURCE_FIRST_REVIEW_PRE_PASS1_COMPARISON_NOT_READY",
+  "reviewMode": "Review from immutable authoritative source119 raw #3081, original English dub source CC #3083 and existing same-original-source aligned diagnostics #3085/#3088/#3087/#3100. Direct ChatGPT listening to dubbed audio unavailable. Previous correction Pass1 answers not used as support for these source-first verdicts; absolute blind exposure cannot be asserted.",
+  "identityVerification": {
+    "originalIndexRange": [
+      320,
+      479
+    ],
+    "comparedToHistoricalPass1": true,
+    "comparedToHistoricalPass2": true,
+    "wordIndexTextStartEndWhisperConfidenceMismatches": 0,
+    "rawClockMutations": 0
+  },
+  "coverage": {
+    "range": [
+      320,
+      479
+    ],
+    "originalIndexedWordsInspected": 160,
+    "flaggedOriginalIndexes": [
+      320,
+      321,
+      322,
+      378,
+      379,
+      380,
+      381,
+      382,
+      415,
+      458,
+      459,
+      469,
+      472,
+      478
+    ],
+    "flaggedCount": 14,
+    "unindexedRegionsFromPass1": 3,
+    "rawGapsAtLeastThreeSeconds": 3,
+    "discoveredOrthographicNeighborCandidates": [
+      346,
+      383,
+      385,
+      386,
+      400,
+      401,
+      402,
+      403
+    ],
+    "nextOriginalIndex": 480
+  },
+  "wordIssues": [
+    {
+      "issueId": "original-word-320",
+      "originalIndex": 320,
+      "immutableRawText": "This",
+      "immutableStartSeconds": 356.26,
+      "immutableEndSeconds": 358.604,
+      "immutableWhisperxConfidence": 0.66,
+      "neighboringOriginalWords": [
+        {
+          "index": 320,
+          "text": "This"
+        },
+        {
+          "index": 321,
+          "text": "little"
+        },
+        {
+          "index": 322,
+          "text": "brat."
+        }
+      ],
+      "originalDubCcCueIds": [
+        60,
+        61,
+        62
+      ],
+      "ccReadings": [
+        "But a strong person like you can claim points whenever they want.",
+        "So what's your reason for actively seeking a fight?",
+        "This little brat."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [
+        3087
+      ],
+      "sourceFirstDecision": "DISPLACED_CLOCK_NO_WORD_REPLACEMENT",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Source-dub #3087 aligns 'they want'356.258–356.739 and 'So what's your reason'357.799–358.599 on top of raw 'This'356.260–358.604 (2.344s hold); source CC62 places 'This little brat' only after ~360s. Cannot safely use its raw word clock.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-321",
+      "originalIndex": 321,
+      "immutableRawText": "little",
+      "immutableStartSeconds": 359.124,
+      "immutableEndSeconds": 361.187,
+      "immutableWhisperxConfidence": 0.588,
+      "neighboringOriginalWords": [
+        {
+          "index": 320,
+          "text": "This"
+        },
+        {
+          "index": 321,
+          "text": "little"
+        },
+        {
+          "index": 322,
+          "text": "brat."
+        },
+        {
+          "index": 323,
+          "text": "Seriously?"
+        }
+      ],
+      "originalDubCcCueIds": [
+        61,
+        62
+      ],
+      "ccReadings": [
+        "So what's your reason for actively seeking a fight?",
+        "This little brat."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [
+        3087
+      ],
+      "sourceFirstDecision": "DISPLACED_CLOCK_NO_WORD_REPLACEMENT",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'little'359.124–361.187 held 2.063s while real original English-dub #3087 'actively seeking a fight?' extends through360s; entire phrase requires source-speech boundary resolution.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-322",
+      "originalIndex": 322,
+      "immutableRawText": "brat.",
+      "immutableStartSeconds": 361.328,
+      "immutableEndSeconds": 361.788,
+      "immutableWhisperxConfidence": 0.867,
+      "neighboringOriginalWords": [
+        {
+          "index": 320,
+          "text": "This"
+        },
+        {
+          "index": 321,
+          "text": "little"
+        },
+        {
+          "index": 322,
+          "text": "brat."
+        },
+        {
+          "index": 323,
+          "text": "Seriously?"
+        },
+        {
+          "index": 324,
+          "text": "Are"
+        }
+      ],
+      "originalDubCcCueIds": [
+        62
+      ],
+      "ccReadings": [
+        "This little brat."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [
+        3087
+      ],
+      "sourceFirstDecision": "RETAIN_SPOKEN_WORD_CONTEXT_BUT_NATIVE_CAPTION_UNSAFE",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'brat.' aligns contextually with dub CC62 'This little brat.' but adjacent two original word anchors overlap prior independently aligned different utterance.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-378",
+      "originalIndex": 378,
+      "immutableRawText": "a",
+      "immutableStartSeconds": 380.979,
+      "immutableEndSeconds": 381.019,
+      "immutableWhisperxConfidence": 0.485,
+      "neighboringOriginalWords": [
+        {
+          "index": 376,
+          "text": "step"
+        },
+        {
+          "index": 377,
+          "text": "toward"
+        },
+        {
+          "index": 378,
+          "text": "a"
+        },
+        {
+          "index": 379,
+          "text": "friends"
+        },
+        {
+          "index": 380,
+          "text": "or"
+        }
+      ],
+      "originalDubCcCueIds": [
+        67
+      ],
+      "ccReadings": [
+        "I like to think of the culling game as the first step toward a chance at a second life."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [
+        3100
+      ],
+      "sourceFirstDecision": "RETAIN_UNCHANGED_WITH_OMISSION_CONTEXT",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'a' before ~381s may be part of CC67 'toward a chance at a second life', but genuine #3100 first speech at381.194 is 'at a second life', so earlier 'chance' remains unaligned. Do not invent clock or alter a without direct evidence.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-379",
+      "originalIndex": 379,
+      "immutableRawText": "friends",
+      "immutableStartSeconds": 381.067,
+      "immutableEndSeconds": 381.388,
+      "immutableWhisperxConfidence": 0.382,
+      "neighboringOriginalWords": [
+        {
+          "index": 377,
+          "text": "toward"
+        },
+        {
+          "index": 378,
+          "text": "a"
+        },
+        {
+          "index": 379,
+          "text": "friends"
+        },
+        {
+          "index": 380,
+          "text": "or"
+        },
+        {
+          "index": 381,
+          "text": "lovers."
+        }
+      ],
+      "originalDubCcCueIds": [
+        67,
+        70
+      ],
+      "ccReadings": [
+        "I like to think of the culling game as the first step toward a chance at a second life.",
+        "I wonder if someone like you has any friends or lovers."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [
+        3100
+      ],
+      "sourceFirstDecision": "CONFIRMED_SEVERE_ORIGINAL_WORD_DISPLACEMENT",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Original raw 'friends'381.067–381.388 overlaps acoustic #3100 'at a second life'381.194–382.417; genuine source-dub #3100 places 'friends'392.176–392.456, ~11s later. Never present raw caption at original clock.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-380",
+      "originalIndex": 380,
+      "immutableRawText": "or",
+      "immutableStartSeconds": 381.448,
+      "immutableEndSeconds": 381.508,
+      "immutableWhisperxConfidence": 0.249,
+      "neighboringOriginalWords": [
+        {
+          "index": 378,
+          "text": "a"
+        },
+        {
+          "index": 379,
+          "text": "friends"
+        },
+        {
+          "index": 380,
+          "text": "or"
+        },
+        {
+          "index": 381,
+          "text": "lovers."
+        },
+        {
+          "index": 382,
+          "text": "huh"
+        }
+      ],
+      "originalDubCcCueIds": [
+        67,
+        70
+      ],
+      "ccReadings": [
+        "I like to think of the culling game as the first step toward a chance at a second life.",
+        "I wonder if someone like you has any friends or lovers."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [
+        3100
+      ],
+      "sourceFirstDecision": "CONFIRMED_SEVERE_ORIGINAL_WORD_DISPLACEMENT",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'or'381.448–381.508 conflicts with real aligned 'a' near381.555; diagnostic #3100 aligns actual 'or'392.536–392.617.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-381",
+      "originalIndex": 381,
+      "immutableRawText": "lovers.",
+      "immutableStartSeconds": 381.528,
+      "immutableEndSeconds": 381.708,
+      "immutableWhisperxConfidence": 0.378,
+      "neighboringOriginalWords": [
+        {
+          "index": 379,
+          "text": "friends"
+        },
+        {
+          "index": 380,
+          "text": "or"
+        },
+        {
+          "index": 381,
+          "text": "lovers."
+        },
+        {
+          "index": 382,
+          "text": "huh"
+        },
+        {
+          "index": 383,
+          "text": "you"
+        }
+      ],
+      "originalDubCcCueIds": [
+        67,
+        70
+      ],
+      "ccReadings": [
+        "I like to think of the culling game as the first step toward a chance at a second life.",
+        "I wonder if someone like you has any friends or lovers."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [
+        3100
+      ],
+      "sourceFirstDecision": "CONFIRMED_SEVERE_ORIGINAL_WORD_DISPLACEMENT",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'lovers.'381.528–381.708 versus diagnostic source-dub #3100 true 'lovers.'392.677–393.037, time shifted ~11s. CC70 supports the late clause.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-382",
+      "originalIndex": 382,
+      "immutableRawText": "huh",
+      "immutableStartSeconds": 395.306,
+      "immutableEndSeconds": 395.647,
+      "immutableWhisperxConfidence": 0.707,
+      "neighboringOriginalWords": [
+        {
+          "index": 380,
+          "text": "or"
+        },
+        {
+          "index": 381,
+          "text": "lovers."
+        },
+        {
+          "index": 382,
+          "text": "huh"
+        },
+        {
+          "index": 383,
+          "text": "you"
+        },
+        {
+          "index": 384,
+          "text": "know"
+        }
+      ],
+      "originalDubCcCueIds": [
+        71
+      ],
+      "ccReadings": [
+        "Huh?"
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [
+        3100
+      ],
+      "sourceFirstDecision": "PROPOSE_PUNCTUATION_AND_CAPITALIZATION",
+      "independentTextOnlyProposal": "Huh?",
+      "evidenceReasoning": "Raw 'huh'395.306–395.647, CC71 independently reads 'Huh?' as stand-alone reply. Correct text-only case/question mark on unchanged original anchor, subject to old Pass1 new-scope review.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-415",
+      "originalIndex": 415,
+      "immutableRawText": "caused",
+      "immutableStartSeconds": 408.321,
+      "immutableEndSeconds": 408.542,
+      "immutableWhisperxConfidence": 0.384,
+      "neighboringOriginalWords": [
+        {
+          "index": 413,
+          "text": "pain"
+        },
+        {
+          "index": 414,
+          "text": "was"
+        },
+        {
+          "index": 415,
+          "text": "caused"
+        },
+        {
+          "index": 416,
+          "text": "thousands"
+        },
+        {
+          "index": 417,
+          "text": "of"
+        }
+      ],
+      "originalDubCcCueIds": [
+        75
+      ],
+      "ccReadings": [
+        "Your pain was caused thousands of years ago."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [],
+      "sourceFirstDecision": "RETAIN_CC_CONTEXT_LOW_CONFIDENCE",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'caused'0.384 conf at408.321–408.542; dub CC75 same 'Your pain was caused thousands of years ago.' No independent acoustic contradiction.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-458",
+      "originalIndex": 458,
+      "immutableRawText": "me?",
+      "immutableStartSeconds": 423.417,
+      "immutableEndSeconds": 423.477,
+      "immutableWhisperxConfidence": 0.332,
+      "neighboringOriginalWords": [
+        {
+          "index": 456,
+          "text": "bloodline"
+        },
+        {
+          "index": 457,
+          "text": "understand"
+        },
+        {
+          "index": 458,
+          "text": "me?"
+        },
+        {
+          "index": 459,
+          "text": "It"
+        },
+        {
+          "index": 460,
+          "text": "came"
+        }
+      ],
+      "originalDubCcCueIds": [
+        79
+      ],
+      "ccReadings": [
+        "How can anyone from your bloodline understand me?"
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [],
+      "sourceFirstDecision": "RETAIN_CONTEXT_UNANCHORED_NEXT_SPEECH",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'me?'0.332 conf at423.417–423.477 completes CC79 'bloodline understand me?' followed by a 23.017s indexed empty stretch containing garbled attack CC and possible voice/audio; retain lexical clue only.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-459",
+      "originalIndex": 459,
+      "immutableRawText": "It",
+      "immutableStartSeconds": 446.494,
+      "immutableEndSeconds": 446.614,
+      "immutableWhisperxConfidence": 0.684,
+      "neighboringOriginalWords": [
+        {
+          "index": 457,
+          "text": "understand"
+        },
+        {
+          "index": 458,
+          "text": "me?"
+        },
+        {
+          "index": 459,
+          "text": "It"
+        },
+        {
+          "index": 460,
+          "text": "came"
+        },
+        {
+          "index": 461,
+          "text": "from"
+        }
+      ],
+      "originalDubCcCueIds": [
+        86
+      ],
+      "ccReadings": [
+        "Is she Gori? It came from that rooftop."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [],
+      "sourceFirstDecision": "RETAIN_CONTEXT_UNVERIFIED_PRECEDING_GAP",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'It'446.494 starts after 23.017s word-free span; CC86 includes 'It came from that rooftop' mixed with garbled lead-in. Do not treat preceding CC80–85 as aligned.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-469",
+      "originalIndex": 469,
+      "immutableRawText": "with",
+      "immutableStartSeconds": 451.8,
+      "immutableEndSeconds": 451.92,
+      "immutableWhisperxConfidence": 0.351,
+      "neighboringOriginalWords": [
+        {
+          "index": 467,
+          "text": "comfort."
+        },
+        {
+          "index": 468,
+          "text": "Even"
+        },
+        {
+          "index": 469,
+          "text": "with"
+        },
+        {
+          "index": 470,
+          "text": "Rika"
+        },
+        {
+          "index": 471,
+          "text": "protecting"
+        }
+      ],
+      "originalDubCcCueIds": [
+        88
+      ],
+      "ccReadings": [
+        "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [],
+      "sourceFirstDecision": "RETAIN_CC_CONTEXT_LOW_CONFIDENCE",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'with'0.351 conf at451.800–451.920 matches CC88 'Even with Rika protecting the stadium'.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-472",
+      "originalIndex": 472,
+      "immutableRawText": "the",
+      "immutableStartSeconds": 452.741,
+      "immutableEndSeconds": 452.801,
+      "immutableWhisperxConfidence": 0.002,
+      "neighboringOriginalWords": [
+        {
+          "index": 470,
+          "text": "Rika"
+        },
+        {
+          "index": 471,
+          "text": "protecting"
+        },
+        {
+          "index": 472,
+          "text": "the"
+        },
+        {
+          "index": 473,
+          "text": "stadium."
+        },
+        {
+          "index": 474,
+          "text": "A"
+        }
+      ],
+      "originalDubCcCueIds": [
+        88
+      ],
+      "ccReadings": [
+        "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [],
+      "sourceFirstDecision": "RETAIN_CC_CONTEXT_NEEDS_ACOUSTIC_QA",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'the'0.002 conf at452.741–452.801 matches original CC88 textual phrase but cannot be asserted actor-audited from text alone.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "original-word-478",
+      "originalIndex": 478,
+      "immutableRawText": "an",
+      "immutableStartSeconds": 454.581,
+      "immutableEndSeconds": 454.621,
+      "immutableWhisperxConfidence": 0.095,
+      "neighboringOriginalWords": [
+        {
+          "index": 476,
+          "text": "hit"
+        },
+        {
+          "index": 477,
+          "text": "from"
+        },
+        {
+          "index": 478,
+          "text": "an"
+        },
+        {
+          "index": 479,
+          "text": "attack"
+        }
+      ],
+      "originalDubCcCueIds": [
+        88
+      ],
+      "ccReadings": [
+        "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead."
+      ],
+      "genuineOriginalDubAudioDiagnosticIssues": [],
+      "sourceFirstDecision": "RETAIN_CC_CONTEXT_NEEDS_ACOUSTIC_QA",
+      "independentTextOnlyProposal": null,
+      "evidenceReasoning": "Raw 'an'0.095 conf at454.581–454.621 matches CC88 'from an attack' but real actor-audio native timing remains unverified.",
+      "originalSourceClockMutated": false,
+      "modelDirectlyHeardOriginalDub": false,
+      "lexicalVerifiedFinal": false,
+      "sourceNativeCaptionApproved": false
+    }
+  ],
+  "sourceTimedMissingAndDisplacedSpeech": [
+    {
+      "regionSeconds": [
+        323.086,
+        356.26
+      ],
+      "sourceDiagnosticIssues": [
+        3085,
+        3088,
+        3087
+      ],
+      "status": "GENUINE_ORIGINAL_DUB_SPEECH_PRESENT_IN_RAW_INDEX_GAP",
+      "sourceBasedExamples": [
+        {
+          "at": [
+            322.502,
+            331.254
+          ],
+          "text": "Her technique probably manipulates space ... like a funhouse mirror.",
+          "issue": 3085
+        },
+        {
+          "at": [
+            332.27,
+            333.872
+          ],
+          "text": "You're wondering about my technique?",
+          "issue": 3088
+        },
+        {
+          "at": [
+            345.714,
+            360
+          ],
+          "text": "I have to ask ... actively seeking a fight?",
+          "issue": 3087
+        }
+      ],
+      "warning": "Acoustic probe clips cross word-free boundary; not every millisecond contains speech and no original indexed tokens may be shifted."
+    },
+    {
+      "regionSeconds": [
+        381.708,
+        395.306
+      ],
+      "sourceDiagnosticIssues": [
+        3100
+      ],
+      "status": "GENUINE_ORIGINAL_DUB_SPEECH_PRESENT_PLUS_DISPLACED_OLD_WORDS",
+      "sourceBasedExamples": [
+        {
+          "at": [
+            381.194,
+            382.417
+          ],
+          "text": "at a second life.",
+          "issue": 3100
+        },
+        {
+          "at": [
+            382.918,
+            389.931
+          ],
+          "text": "Keep in mind Kenjaku ... earn points ... prepare ourselves.",
+          "issue": 3100
+        },
+        {
+          "at": [
+            390.372,
+            393.037
+          ],
+          "text": "I wonder if someone like you has any friends or lovers.",
+          "issue": 3100
+        }
+      ],
+      "warning": "Original index379–381 raw times contradict actual source-time diagnostic. Never use incorrect raw clocks for captions."
+    },
+    {
+      "regionSeconds": [
+        423.477,
+        446.494
+      ],
+      "sourceDiagnosticIssues": [],
+      "status": "ORIGINAL_DUB_CC_FRAGMENTED_LEXICAL_AUDIO_UNRESOLVED",
+      "dubCcCueIds": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "ccRisks": [
+        "Grenade Shit",
+        "Grr!",
+        "Granite blast",
+        "ball.",
+        "Is she Gori?"
+      ],
+      "warning": "Original CC is not acoustic proof; no true aligned exact actor attack phrase. Never invent Granite Blast word times or treat a 23.017s raw gap as silence."
+    }
+  ],
+  "additionalAdjacentOriginalWordOrthographicCandidates": [
+    {
+      "originalIndex": 346,
+      "original": "people",
+      "proposed": "People",
+      "cue": 65,
+      "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+      "rationale": "CC65 starts 'People who lived out their lives...' immediately after prior raw sentence 'dead'; raw lower-case is sentence punctuation only."
+    },
+    {
+      "originalIndex": 383,
+      "original": "you",
+      "proposed": "You",
+      "cue": 72,
+      "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+      "rationale": "CC72 starts 'You know what?' after standalone Huh?; no source clock change."
+    },
+    {
+      "originalIndex": 385,
+      "original": "what",
+      "proposed": "what?",
+      "cue": 72,
+      "confidenceType": "CONTEXTUAL_QUESTION_PUNCTUATION",
+      "rationale": "CC72 marks 'You know what?' as interrogative; raw next 'until' follows a speaking pause."
+    },
+    {
+      "originalIndex": 386,
+      "original": "until",
+      "proposed": "Until",
+      "cue": 72,
+      "confidenceType": "CONTEXTUAL_NEW_SENTENCE_CAPITALIZATION",
+      "rationale": "Original CC72 has separate sentence 'Until recently, I didn't have any friends either.'"
+    },
+    {
+      "originalIndex": 400,
+      "original": "you",
+      "proposed": "you.",
+      "cue": 73,
+      "confidenceType": "CONTEXTUAL_SENTENCE_FINAL_PERIOD",
+      "rationale": "CC73 'Not that I feel sorry for you. This feeling.'"
+    },
+    {
+      "originalIndex": 401,
+      "original": "this",
+      "proposed": "This",
+      "cue": 73,
+      "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+      "rationale": "CC73 explicitly capitalizes next independent 'This feeling'"
+    },
+    {
+      "originalIndex": 402,
+      "original": "feeling",
+      "proposed": "feeling.",
+      "cue": 73,
+      "confidenceType": "CONTEXTUAL_SENTENCE_FINAL_PERIOD",
+      "rationale": "CC73 ends 'This feeling.' and CC74 begins 'It's like'"
+    },
+    {
+      "originalIndex": 403,
+      "original": "it's",
+      "proposed": "It's",
+      "cue": 74,
+      "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+      "rationale": "CC74 marks start of new sentence 'It's like ...'"
+    }
+  ],
+  "rawAdjacentWordFreeRegions": [
+    {
+      "precedingOriginalIndex": 319,
+      "followingOriginalIndex": 320,
+      "sourceSeconds": [
+        323.086,
+        356.26
+      ],
+      "durationSeconds": 33.174,
+      "matchingOriginalDubCcCues": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "verifiedSilence": false,
+      "actorSourceCaptionSafe": false
+    },
+    {
+      "precedingOriginalIndex": 381,
+      "followingOriginalIndex": 382,
+      "sourceSeconds": [
+        381.708,
+        395.306
+      ],
+      "durationSeconds": 13.598,
+      "matchingOriginalDubCcCues": [
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "verifiedSilence": false,
+      "actorSourceCaptionSafe": false
+    },
+    {
+      "precedingOriginalIndex": 458,
+      "followingOriginalIndex": 459,
+      "sourceSeconds": [
+        423.477,
+        446.494
+      ],
+      "durationSeconds": 23.017,
+      "matchingOriginalDubCcCues": [
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "verifiedSilence": false,
+      "actorSourceCaptionSafe": false
+    }
+  ],
+  "firstPassComparisonPerformed": false,
+  "finalEffectiveOverlayApproved": false,
+  "springVerifiedReady": false,
+  "sourceNativeCaptionApproved": false,
+  "noNewASR": true,
+  "noAudioCodeChanged": true,
+  "noPaidServices": true,
+  "noRender": true,
+  "noYoutubeWrite": true,
+  "next": "Compare independent original evidence to targeted Correction Pass1 shard320–479, audit missed neighboring lexical/omission risks, then persist independently reconciled Phase48. Continue independent Pass2 at index480 next. No final approval or Spring READY before all open issues fully closed."
+}
