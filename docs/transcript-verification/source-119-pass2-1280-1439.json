@@ -1,0 +1,2601 @@
+{
+  "version": 1,
+  "sourceContentId": 119,
+  "pass": 2,
+  "status": "PASS_2_CHUNK_9_PROVISIONAL_CONTEXTUAL_REVIEW",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "priorPass2CumulativeReviewed": 1280,
+  "firstWordIndex": 1280,
+  "lastWordIndex": 1439,
+  "reviewedWordCount": 160,
+  "pass2CumulativeReviewed": 1440,
+  "nextOriginalWordIndex": 1440,
+  "originalWordClockModificationCount": 0,
+  "sourceWordsMutated": false,
+  "reviewMode": "Independent, indexed second contextual assessment of 160 immutable original Spring WHISPER_X words using independently inspected original English dub CC source cues and original word/confidence/time context. Prior Pass1 consulted only for post-review discrepancy reconciliation; it was not automatically accepted. This chat did NOT directly listen to original anime audio; no phonetic or audio clock claims.",
+  "sourceRawIssue": 3081,
+  "sourceCCIssue": 3083,
+  "sourceMatchedAudioDiagnostics": [],
+  "reviewedFromDirectAudio": false,
+  "provisionalLexicalCorrections": [
+    {
+      "index": 1317,
+      "original": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "type": "CANONICAL_SURNAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1391,
+      "original": "Akotsu's",
+      "proposed": "Okkotsu's",
+      "type": "CANONICAL_SURNAME_ONLY_BUT_WORD_OVERLAP_UNSAFE",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1424,
+      "original": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "type": "CANONICAL_SURNAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1429,
+      "original": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "type": "CANONICAL_SURNAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    }
+  ],
+  "unresolvedSourceCaptionSafety": [
+    {
+      "timeSeconds": [
+        1240,
+        1246
+      ],
+      "rawIndexes": [
+        1275,
+        1283
+      ],
+      "why": "Earlier cue224 `maximum output is slightly inferior to So Ishigori's` has inconsistent proper-name lead-in; raw1280–1283 finish sentence. No missing `So` index/time may be inferred from dub CC.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1253.878,
+        1258.134
+      ],
+      "rawIndexes": [
+        1303,
+        1304
+      ],
+      "why": "4.256s global raw no-word gap between changed his mind and 400 years of longing; no attached CC text. Could be action/music, not certified silence.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1264.85,
+        1266.4
+      ],
+      "rawIndexes": [
+        1316,
+        1318
+      ],
+      "why": "Raw1317/CC228 `Okotsu's` canonical surname is Okkotsu; orthographic-only provisional, cannot alter original source clock.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1270.904,
+        1274.45
+      ],
+      "rawIndexes": [
+        1328,
+        1333
+      ],
+      "why": "Raw1329 `all` held2.363s overlaps CC229 finishing fighting and later CC230 `Alright, just this once` with separate raw1330 `right`. No safe subtitle timing or word merge.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1274.368,
+        1282.827
+      ],
+      "rawIndexes": [
+        1333,
+        1334
+      ],
+      "why": "8.459s global no-word interval before `Hmm!`; original dub cues absent here. Cannot assert silent speech from empty base word list.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1283.052,
+        1293.762
+      ],
+      "rawIndexes": [
+        1334,
+        1335
+      ],
+      "why": "10.71s global no-word interval between `Hmm!` and the garbled later utterance; source CC231–232 also has gap. Do not infer silent voice or source-caption safety.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1293.72,
+        1296.9
+      ],
+      "rawIndexes": [
+        1335,
+        1342
+      ],
+      "why": "Original `That was some seriously sweet star pecan soup!` versus CC232 `I was some seriously sweet star for Katsu!`; both yield incoherent lexical content. No invented spoken wording or word clocks.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1296.777,
+        1308.883
+      ],
+      "rawIndexes": [
+        1342,
+        1346
+      ],
+      "why": "Original missing all aligned words1296.777–1307.762 while CC233 starts1304 and has garbled `Aizou, aizou, okurade Yeah, attaboy`; raw1343–1345 `That a boy!` may reflect attaboy but segmentation and preceding spoken content unknown.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1320.865,
+        1322.768
+      ],
+      "rawIndexes": [
+        1364,
+        1364
+      ],
+      "why": "Raw1364 `weak` holds1.903s, beyond CC235 ending1322 into pre-CC236 gap; cannot assert duration all voiced before burn-in.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1327.7,
+        1330.45
+      ],
+      "rawIndexes": [
+        1377,
+        1384
+      ],
+      "why": "Dub CC236 `digest and recover your full strength`, but raw1378–1384 says `time to digest and your full strength`; `recover` lacks independent indexed word timing, raw1381 `and` confidence0.007; no subtitle-based insertion.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1331.913,
+        1335.836
+      ],
+      "rawIndexes": [
+        1385,
+        1389
+      ],
+      "why": "Raw `How endless. Granted for last!` vs dub CC237 `How am I going to end this? Credit for last!`; neither supplies reliable complete dub lexical sequence/clock. Entire utterance native-caption unsafe.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1340.659,
+        1342.064
+      ],
+      "rawIndexes": [
+        1390,
+        1393
+      ],
+      "why": "Raw1391 `Akotsu's` spans1340.862–1341.483 while raw1392 `a` sits inside at1340.879–1340.899 (0.604s overlap). CC238 has no additional `a`; no automatic suppression or word-clock merge. Canonical spelling-only option.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1348.833,
+        1350.315
+      ],
+      "rawIndexes": [
+        1397,
+        1400
+      ],
+      "why": "`He's using Uro's technique` original ASR confidences 0.248,0.322,0.384 on words1397–1399; CC239 corroborates lexical sequence but not phoneme-level trust.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1352.7,
+        1357.3
+      ],
+      "rawIndexes": [
+        1408,
+        1422
+      ],
+      "why": "CC240–241 broadly matches source interpretation but weak ASR confidence raw1408 `a`0.269, 1413 `I`0.063, 1420 `a`0.467, 1422 `technique`0.307 requires acoustic confirmation for selected clip.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1357.35,
+        1362.65
+      ],
+      "rawIndexes": [
+        1424,
+        1433
+      ],
+      "why": "Raw1424/1429 `Okotsu's` canonical Okkotsu spelling-only; CC243 `Okotsu's technique is But copy` splices the next `But` into previous cue. Source `copy` end at1361.837, new `But` at1362.477, do not combine unrelated sentences.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1363.9,
+        1364.4
+      ],
+      "rawIndexes": [
+        1438,
+        1440
+      ],
+      "why": "Original raw index1439 `on` continues into next raw1440 `it`; bounded review edge is not evidence of a missing word or full utterance stop.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    }
+  ],
+  "reviewedLowConfidenceOriginalIndexes": [
+    1330,
+    1334,
+    1335,
+    1336,
+    1351,
+    1355,
+    1368,
+    1381,
+    1389,
+    1391,
+    1392,
+    1397,
+    1398,
+    1399,
+    1408,
+    1413,
+    1420,
+    1422
+  ],
+  "reviewedCCLexicalDisagreementIndexes": [
+    1329,
+    1330,
+    1335,
+    1341,
+    1342,
+    1343,
+    1344,
+    1345,
+    1386,
+    1387,
+    1391,
+    1392
+  ],
+  "words": [
+    {
+      "index": 1280,
+      "original": "slightly",
+      "start": 1243.346,
+      "end": 1243.767,
+      "asrConfidence": 0.872,
+      "ccCueIds": [
+        224
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Start of Phase30 follows raw1279 `is` in continuous narrator phrase `is slightly inferior`; CC224 contains suspect extra `So` before Ishigori's, do not invent lead-in."
+    },
+    {
+      "index": 1281,
+      "original": "inferior",
+      "start": 1243.847,
+      "end": 1244.388,
+      "asrConfidence": 0.864,
+      "ccCueIds": [
+        224
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1281 `inferior` at1243.847–1244.388s (WHISPER_X confidence0.864) with co-timed source-attached English-dub CC 224. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1282,
+      "original": "to",
+      "start": 1244.448,
+      "end": 1244.528,
+      "asrConfidence": 0.716,
+      "ccCueIds": [
+        224
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1282 `to` at1244.448–1244.528s (WHISPER_X confidence0.716) with co-timed source-attached English-dub CC 224. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1283,
+      "original": "Ishigori's.",
+      "start": 1244.629,
+      "end": 1245.33,
+      "asrConfidence": 0.709,
+      "ccCueIds": [
+        224
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`Ishigori's.` vs CC224 `So Ishigori's` indicates possible misrecognized subtitle lead-in, not permission to insert `So` with artificial timing."
+    },
+    {
+      "index": 1284,
+      "original": "So",
+      "start": 1245.923,
+      "end": 1246.064,
+      "asrConfidence": 0.876,
+      "ccCueIds": [
+        224,
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1284 `So` at1245.923–1246.064s (WHISPER_X confidence0.876) with co-timed source-attached English-dub CC 224, 225. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1285,
+      "original": "he",
+      "start": 1246.104,
+      "end": 1246.184,
+      "asrConfidence": 0.954,
+      "ccCueIds": [
+        224,
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1285 `he` at1246.104–1246.184s (WHISPER_X confidence0.954) with co-timed source-attached English-dub CC 224, 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1286,
+      "original": "planned",
+      "start": 1246.244,
+      "end": 1246.545,
+      "asrConfidence": 0.877,
+      "ccCueIds": [
+        224,
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1286 `planned` at1246.244–1246.545s (WHISPER_X confidence0.877) with co-timed source-attached English-dub CC 224, 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1287,
+      "original": "to",
+      "start": 1246.585,
+      "end": 1246.685,
+      "asrConfidence": 0.833,
+      "ccCueIds": [
+        224,
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1287 `to` at1246.585–1246.685s (WHISPER_X confidence0.833) with co-timed source-attached English-dub CC 224, 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1288,
+      "original": "charge",
+      "start": 1246.765,
+      "end": 1247.166,
+      "asrConfidence": 0.976,
+      "ccCueIds": [
+        224,
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1288 `charge` at1246.765–1247.166s (WHISPER_X confidence0.976) with co-timed source-attached English-dub CC 224, 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1289,
+      "original": "and",
+      "start": 1247.246,
+      "end": 1247.346,
+      "asrConfidence": 0.794,
+      "ccCueIds": [
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1289 `and` at1247.246–1247.346s (WHISPER_X confidence0.794) with co-timed source-attached English-dub CC 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1290,
+      "original": "unleash",
+      "start": 1247.546,
+      "end": 1247.907,
+      "asrConfidence": 0.795,
+      "ccCueIds": [
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1290 `unleash` at1247.546–1247.907s (WHISPER_X confidence0.795) with co-timed source-attached English-dub CC 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1291,
+      "original": "his",
+      "start": 1247.927,
+      "end": 1248.047,
+      "asrConfidence": 0.738,
+      "ccCueIds": [
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1291 `his` at1247.927–1248.047s (WHISPER_X confidence0.738) with co-timed source-attached English-dub CC 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1292,
+      "original": "cursed",
+      "start": 1248.127,
+      "end": 1248.408,
+      "asrConfidence": 0.861,
+      "ccCueIds": [
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1292 `cursed` at1248.127–1248.408s (WHISPER_X confidence0.861) with co-timed source-attached English-dub CC 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1293,
+      "original": "energy",
+      "start": 1248.508,
+      "end": 1248.829,
+      "asrConfidence": 0.832,
+      "ccCueIds": [
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1293 `energy` at1248.508–1248.829s (WHISPER_X confidence0.832) with co-timed source-attached English-dub CC 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1294,
+      "original": "before",
+      "start": 1249.049,
+      "end": 1249.59,
+      "asrConfidence": 0.804,
+      "ccCueIds": [
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1294 `before` at1249.049–1249.59s (WHISPER_X confidence0.804) with co-timed source-attached English-dub CC 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1295,
+      "original": "Ishigori",
+      "start": 1249.75,
+      "end": 1250.291,
+      "asrConfidence": 0.898,
+      "ccCueIds": [
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1295 `Ishigori` at1249.75–1250.291s (WHISPER_X confidence0.898) with co-timed source-attached English-dub CC 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1296,
+      "original": "reached",
+      "start": 1250.372,
+      "end": 1250.672,
+      "asrConfidence": 0.742,
+      "ccCueIds": [
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1296 `reached` at1250.372–1250.672s (WHISPER_X confidence0.742) with co-timed source-attached English-dub CC 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1297,
+      "original": "maximum",
+      "start": 1250.752,
+      "end": 1251.253,
+      "asrConfidence": 0.988,
+      "ccCueIds": [
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1297 `maximum` at1250.752–1251.253s (WHISPER_X confidence0.988) with co-timed source-attached English-dub CC 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1298,
+      "original": "output.",
+      "start": 1251.393,
+      "end": 1251.794,
+      "asrConfidence": 0.63,
+      "ccCueIds": [
+        225
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1298 `output.` at1251.393–1251.794s (WHISPER_X confidence0.63) with co-timed source-attached English-dub CC 225. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1299,
+      "original": "But",
+      "start": 1252.455,
+      "end": 1252.596,
+      "asrConfidence": 0.954,
+      "ccCueIds": [
+        226
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1299 `But` at1252.455–1252.596s (WHISPER_X confidence0.954) with co-timed source-attached English-dub CC 226. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1300,
+      "original": "he",
+      "start": 1252.636,
+      "end": 1252.736,
+      "asrConfidence": 0.566,
+      "ccCueIds": [
+        226
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1300 `he` at1252.636–1252.736s (WHISPER_X confidence0.566) with co-timed source-attached English-dub CC 226. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1301,
+      "original": "changed",
+      "start": 1252.816,
+      "end": 1253.237,
+      "asrConfidence": 0.901,
+      "ccCueIds": [
+        226
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1301 `changed` at1252.816–1253.237s (WHISPER_X confidence0.901) with co-timed source-attached English-dub CC 226. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1302,
+      "original": "his",
+      "start": 1253.297,
+      "end": 1253.437,
+      "asrConfidence": 0.731,
+      "ccCueIds": [
+        226
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1302 `his` at1253.297–1253.437s (WHISPER_X confidence0.731) with co-timed source-attached English-dub CC 226. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1303,
+      "original": "mind.",
+      "start": 1253.517,
+      "end": 1253.878,
+      "asrConfidence": 0.959,
+      "ccCueIds": [
+        226
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`mind.` ends1253.878; next word1304 starts1258.134. 4.256s gap has no dub CC speech, but silence is unverified."
+    },
+    {
+      "index": 1304,
+      "original": "400",
+      "start": 1258.134,
+      "end": 1258.915,
+      "asrConfidence": 0.694,
+      "ccCueIds": [
+        227
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`400` begins narrator passage after 4.256s source global no-word interval. Raw and CC227 agree broadly, no missing times invented."
+    },
+    {
+      "index": 1305,
+      "original": "years",
+      "start": 1258.975,
+      "end": 1259.456,
+      "asrConfidence": 0.67,
+      "ccCueIds": [
+        227
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1305 `years` at1258.975–1259.456s (WHISPER_X confidence0.67) with co-timed source-attached English-dub CC 227. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1306,
+      "original": "of",
+      "start": 1259.536,
+      "end": 1259.597,
+      "asrConfidence": 0.75,
+      "ccCueIds": [
+        227
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1306 `of` at1259.536–1259.597s (WHISPER_X confidence0.75) with co-timed source-attached English-dub CC 227. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1307,
+      "original": "longing.",
+      "start": 1259.697,
+      "end": 1260.178,
+      "asrConfidence": 0.774,
+      "ccCueIds": [
+        227
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1307 `longing.` at1259.697–1260.178s (WHISPER_X confidence0.774) with co-timed source-attached English-dub CC 227. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1308,
+      "original": "The",
+      "start": 1261.079,
+      "end": 1261.199,
+      "asrConfidence": 0.852,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1308 `The` at1261.079–1261.199s (WHISPER_X confidence0.852) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1309,
+      "original": "intense",
+      "start": 1261.259,
+      "end": 1261.66,
+      "asrConfidence": 0.909,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1309 `intense` at1261.259–1261.66s (WHISPER_X confidence0.909) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1310,
+      "original": "gaze",
+      "start": 1261.76,
+      "end": 1262.221,
+      "asrConfidence": 0.834,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1310 `gaze` at1261.76–1262.221s (WHISPER_X confidence0.834) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1311,
+      "original": "full",
+      "start": 1262.421,
+      "end": 1262.782,
+      "asrConfidence": 0.875,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1311 `full` at1262.421–1262.782s (WHISPER_X confidence0.875) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1312,
+      "original": "of",
+      "start": 1262.862,
+      "end": 1262.922,
+      "asrConfidence": 0.752,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1312 `of` at1262.862–1262.922s (WHISPER_X confidence0.752) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1313,
+      "original": "that",
+      "start": 1262.962,
+      "end": 1263.102,
+      "asrConfidence": 0.939,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1313 `that` at1262.962–1263.102s (WHISPER_X confidence0.939) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1314,
+      "original": "hunger",
+      "start": 1263.183,
+      "end": 1263.583,
+      "asrConfidence": 0.8,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1314 `hunger` at1263.183–1263.583s (WHISPER_X confidence0.8) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1315,
+      "original": "melted",
+      "start": 1264.345,
+      "end": 1264.825,
+      "asrConfidence": 0.843,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1315 `melted` at1264.345–1264.825s (WHISPER_X confidence0.843) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1316,
+      "original": "Yuta",
+      "start": 1264.906,
+      "end": 1265.246,
+      "asrConfidence": 0.914,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1316 `Yuta` at1264.906–1265.246s (WHISPER_X confidence0.914) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1317,
+      "original": "Okotsu's",
+      "start": 1265.326,
+      "end": 1265.907,
+      "asrConfidence": 0.849,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "Okkotsu's",
+      "note": "Raw `Okotsu's`, English CC228 same simplified name; canonical Yuta Okkotsu orthography only, unapproved."
+    },
+    {
+      "index": 1318,
+      "original": "heart,",
+      "start": 1265.947,
+      "end": 1266.248,
+      "asrConfidence": 0.913,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1318 `heart,` at1265.947–1266.248s (WHISPER_X confidence0.913) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1319,
+      "original": "even",
+      "start": 1267.089,
+      "end": 1267.29,
+      "asrConfidence": 0.855,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1319 `even` at1267.089–1267.29s (WHISPER_X confidence0.855) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1320,
+      "original": "though",
+      "start": 1267.35,
+      "end": 1267.55,
+      "asrConfidence": 0.789,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1320 `though` at1267.35–1267.55s (WHISPER_X confidence0.789) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1321,
+      "original": "he",
+      "start": 1267.61,
+      "end": 1267.69,
+      "asrConfidence": 0.877,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1321 `he` at1267.61–1267.69s (WHISPER_X confidence0.877) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1322,
+      "original": "would",
+      "start": 1267.73,
+      "end": 1267.871,
+      "asrConfidence": 0.87,
+      "ccCueIds": [
+        228
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1322 `would` at1267.73–1267.871s (WHISPER_X confidence0.87) with co-timed source-attached English-dub CC 228. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1323,
+      "original": "likely",
+      "start": 1267.911,
+      "end": 1268.271,
+      "asrConfidence": 0.882,
+      "ccCueIds": [
+        228,
+        229
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1323 `likely` at1267.911–1268.271s (WHISPER_X confidence0.882) with co-timed source-attached English-dub CC 228, 229. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1324,
+      "original": "never",
+      "start": 1268.472,
+      "end": 1268.752,
+      "asrConfidence": 0.829,
+      "ccCueIds": [
+        228,
+        229
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1324 `never` at1268.472–1268.752s (WHISPER_X confidence0.829) with co-timed source-attached English-dub CC 228, 229. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1325,
+      "original": "find",
+      "start": 1268.861,
+      "end": 1269.161,
+      "asrConfidence": 0.75,
+      "ccCueIds": [
+        228,
+        229
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1325 `find` at1268.861–1269.161s (WHISPER_X confidence0.75) with co-timed source-attached English-dub CC 228, 229. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1326,
+      "original": "meaning",
+      "start": 1269.262,
+      "end": 1269.622,
+      "asrConfidence": 0.722,
+      "ccCueIds": [
+        229
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1326 `meaning` at1269.262–1269.622s (WHISPER_X confidence0.722) with co-timed source-attached English-dub CC 229. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1327,
+      "original": "in",
+      "start": 1270.223,
+      "end": 1270.323,
+      "asrConfidence": 0.895,
+      "ccCueIds": [
+        229
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1327 `in` at1270.223–1270.323s (WHISPER_X confidence0.895) with co-timed source-attached English-dub CC 229. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1328,
+      "original": "fighting",
+      "start": 1270.483,
+      "end": 1270.904,
+      "asrConfidence": 0.797,
+      "ccCueIds": [
+        229
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1328 `fighting` at1270.483–1270.904s (WHISPER_X confidence0.797) with co-timed source-attached English-dub CC 229. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1329,
+      "original": "all",
+      "start": 1270.924,
+      "end": 1273.287,
+      "asrConfidence": 0.829,
+      "ccCueIds": [
+        229,
+        230
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `all`1270.924–1273.287s (2.363s); CC229 ends1272 and CC230 `Alright` starts1273. Raw long hold and raw1330 `right` cannot be a certified on-screen word duration."
+    },
+    {
+      "index": 1330,
+      "original": "right",
+      "start": 1273.367,
+      "end": 1273.547,
+      "asrConfidence": 0.498,
+      "ccCueIds": [
+        230
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `right`1273.367–1273.547s confidence0.498, neighboring `all` forms CC230 `Alright`; merging/splitting raw token clocks unsupported."
+    },
+    {
+      "index": 1331,
+      "original": "just",
+      "start": 1273.627,
+      "end": 1273.827,
+      "asrConfidence": 0.828,
+      "ccCueIds": [
+        230
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1331 `just` at1273.627–1273.827s (WHISPER_X confidence0.828) with co-timed source-attached English-dub CC 230. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1332,
+      "original": "this",
+      "start": 1273.867,
+      "end": 1274.048,
+      "asrConfidence": 0.803,
+      "ccCueIds": [
+        230
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1332 `this` at1273.867–1274.048s (WHISPER_X confidence0.803) with co-timed source-attached English-dub CC 230. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1333,
+      "original": "once",
+      "start": 1274.208,
+      "end": 1274.368,
+      "asrConfidence": 0.962,
+      "ccCueIds": [
+        230
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1333 `once` at1274.208–1274.368s (WHISPER_X confidence0.962) with co-timed source-attached English-dub CC 230. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1334,
+      "original": "Hmm!",
+      "start": 1282.827,
+      "end": 1283.052,
+      "asrConfidence": 0.409,
+      "ccCueIds": [
+        231
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`Hmm!`1282.827–1283.052 confidence0.409 aligns lexically with CC231 `Hmm`, but previous original no-word gap8.459s is not proof of silent dialogue."
+    },
+    {
+      "index": 1335,
+      "original": "That",
+      "start": 1293.762,
+      "end": 1293.963,
+      "asrConfidence": 0.395,
+      "ccCueIds": [
+        232
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `That`1293.762 vs CC232 `I was ...`; source utterance `That was some seriously sweet star pecan soup!` is incoherent; avoid inferring alternate pronoun."
+    },
+    {
+      "index": 1336,
+      "original": "was",
+      "start": 1294.003,
+      "end": 1294.124,
+      "asrConfidence": 0.407,
+      "ccCueIds": [
+        232
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`was` original low ASR confidence0.407, CC232 includes word, but entire line's recognition unreconciled."
+    },
+    {
+      "index": 1337,
+      "original": "some",
+      "start": 1294.204,
+      "end": 1294.425,
+      "asrConfidence": 0.627,
+      "ccCueIds": [
+        232
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1337 `some` at1294.204–1294.425s (WHISPER_X confidence0.627) with co-timed source-attached English-dub CC 232. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1338,
+      "original": "seriously",
+      "start": 1294.546,
+      "end": 1295.149,
+      "asrConfidence": 0.881,
+      "ccCueIds": [
+        232
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1338 `seriously` at1294.546–1295.149s (WHISPER_X confidence0.881) with co-timed source-attached English-dub CC 232. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1339,
+      "original": "sweet",
+      "start": 1295.209,
+      "end": 1295.652,
+      "asrConfidence": 0.833,
+      "ccCueIds": [
+        232
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1339 `sweet` at1295.209–1295.652s (WHISPER_X confidence0.833) with co-timed source-attached English-dub CC 232. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1340,
+      "original": "star",
+      "start": 1295.672,
+      "end": 1295.973,
+      "asrConfidence": 0.511,
+      "ccCueIds": [
+        232
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `star` in phrase `sweet star pecan soup` vs garbled CC232 `sweet star for Katsu`; not verified source name/meaning."
+    },
+    {
+      "index": 1341,
+      "original": "pecan",
+      "start": 1296.014,
+      "end": 1296.456,
+      "asrConfidence": 0.656,
+      "ccCueIds": [
+        232
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `pecan` unsupported by CC232, unlikely meaningful phrase; do not invent replacement from context."
+    },
+    {
+      "index": 1342,
+      "original": "soup!",
+      "start": 1296.496,
+      "end": 1296.777,
+      "asrConfidence": 0.638,
+      "ccCueIds": [
+        232
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `soup!` no credible CC232 equivalent. Entire line native captions barred pending direct original audio."
+    },
+    {
+      "index": 1343,
+      "original": "That",
+      "start": 1307.762,
+      "end": 1308.323,
+      "asrConfidence": 0.818,
+      "ccCueIds": [
+        233
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `That` begins1307.762s, CC233 1304–1310 garbled chant/possibly non-English speech and `attaboy`; cannot assign prior dialogue timing to this word."
+    },
+    {
+      "index": 1344,
+      "original": "a",
+      "start": 1308.363,
+      "end": 1308.403,
+      "asrConfidence": 0.693,
+      "ccCueIds": [
+        233
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`a` 1308.363–1308.403 source token may form `attaboy` with adjacent raw `That` and `boy!`; no audio-confirmed splitting."
+    },
+    {
+      "index": 1345,
+      "original": "boy!",
+      "start": 1308.503,
+      "end": 1308.863,
+      "asrConfidence": 0.914,
+      "ccCueIds": [
+        233
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`boy!` from `That a boy!` could be attaboy as CC233, but one versus three tokens unsettled and potential earlier chant unanchored."
+    },
+    {
+      "index": 1346,
+      "original": "Let's",
+      "start": 1308.883,
+      "end": 1309.344,
+      "asrConfidence": 0.633,
+      "ccCueIds": [
+        233,
+        234
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1346 `Let's` at1308.883–1309.344s (WHISPER_X confidence0.633) with co-timed source-attached English-dub CC 233, 234. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1347,
+      "original": "keep",
+      "start": 1309.384,
+      "end": 1309.584,
+      "asrConfidence": 0.624,
+      "ccCueIds": [
+        233,
+        234
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1347 `keep` at1309.384–1309.584s (WHISPER_X confidence0.624) with co-timed source-attached English-dub CC 233, 234. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1348,
+      "original": "this",
+      "start": 1309.604,
+      "end": 1309.764,
+      "asrConfidence": 0.516,
+      "ccCueIds": [
+        233,
+        234
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1348 `this` at1309.604–1309.764s (WHISPER_X confidence0.516) with co-timed source-attached English-dub CC 233, 234. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1349,
+      "original": "dinner",
+      "start": 1309.844,
+      "end": 1310.124,
+      "asrConfidence": 0.521,
+      "ccCueIds": [
+        233,
+        234
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1349 `dinner` at1309.844–1310.124s (WHISPER_X confidence0.521) with co-timed source-attached English-dub CC 233, 234. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1350,
+      "original": "party",
+      "start": 1310.144,
+      "end": 1310.525,
+      "asrConfidence": 0.64,
+      "ccCueIds": [
+        234
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1350 `party` at1310.144–1310.525s (WHISPER_X confidence0.64) with co-timed source-attached English-dub CC 234. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1351,
+      "original": "going!",
+      "start": 1310.565,
+      "end": 1310.985,
+      "asrConfidence": 0.463,
+      "ccCueIds": [
+        234
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Raw `going!` ASR confidence0.463 matches source CC234 dinner party phrase, but neighboring CC233 is garbled."
+    },
+    {
+      "index": 1352,
+      "original": "That",
+      "start": 1314.888,
+      "end": 1315.068,
+      "asrConfidence": 0.604,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1352 `That` at1314.888–1315.068s (WHISPER_X confidence0.604) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1353,
+      "original": "big",
+      "start": 1315.168,
+      "end": 1315.429,
+      "asrConfidence": 0.644,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1353 `big` at1315.168–1315.429s (WHISPER_X confidence0.644) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1354,
+      "original": "thing",
+      "start": 1315.469,
+      "end": 1315.649,
+      "asrConfidence": 0.78,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1354 `thing` at1315.469–1315.649s (WHISPER_X confidence0.78) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1355,
+      "original": "can",
+      "start": 1315.669,
+      "end": 1315.809,
+      "asrConfidence": 0.459,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Raw `can` score0.459 contextually CC235 `can fire on its own`; no acoustic confirmation."
+    },
+    {
+      "index": 1356,
+      "original": "fire",
+      "start": 1315.889,
+      "end": 1316.229,
+      "asrConfidence": 0.679,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1356 `fire` at1315.889–1316.229s (WHISPER_X confidence0.679) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1357,
+      "original": "on",
+      "start": 1316.269,
+      "end": 1316.329,
+      "asrConfidence": 0.948,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1357 `on` at1316.269–1316.329s (WHISPER_X confidence0.948) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1358,
+      "original": "its",
+      "start": 1316.389,
+      "end": 1316.51,
+      "asrConfidence": 0.774,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1358 `its` at1316.389–1316.51s (WHISPER_X confidence0.774) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1359,
+      "original": "own?",
+      "start": 1316.63,
+      "end": 1316.79,
+      "asrConfidence": 0.956,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1359 `own?` at1316.63–1316.79s (WHISPER_X confidence0.956) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1360,
+      "original": "but",
+      "start": 1317.94,
+      "end": 1318.241,
+      "asrConfidence": 0.732,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1360 `but` at1317.94–1318.241s (WHISPER_X confidence0.732) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1361,
+      "original": "its",
+      "start": 1320.004,
+      "end": 1320.144,
+      "asrConfidence": 0.724,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1361 `its` at1320.004–1320.144s (WHISPER_X confidence0.724) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1362,
+      "original": "force",
+      "start": 1320.224,
+      "end": 1320.525,
+      "asrConfidence": 0.787,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1362 `force` at1320.224–1320.525s (WHISPER_X confidence0.787) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1363,
+      "original": "is",
+      "start": 1320.605,
+      "end": 1320.705,
+      "asrConfidence": 0.661,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1363 `is` at1320.605–1320.705s (WHISPER_X confidence0.661) with co-timed source-attached English-dub CC 235. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1364,
+      "original": "weak",
+      "start": 1320.865,
+      "end": 1322.768,
+      "asrConfidence": 0.77,
+      "ccCueIds": [
+        235
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `weak` spans1320.865–1322.768s (1.903s), raw CC235 ends1322. Native full-word held captions unsafe."
+    },
+    {
+      "index": 1365,
+      "original": "after",
+      "start": 1323.349,
+      "end": 1323.57,
+      "asrConfidence": 0.881,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1365 `after` at1323.349–1323.57s (WHISPER_X confidence0.881) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1366,
+      "original": "domain",
+      "start": 1323.61,
+      "end": 1324.01,
+      "asrConfidence": 0.769,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1366 `domain` at1323.61–1324.01s (WHISPER_X confidence0.769) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1367,
+      "original": "expansion",
+      "start": 1324.07,
+      "end": 1324.631,
+      "asrConfidence": 0.923,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1367 `expansion` at1324.07–1324.631s (WHISPER_X confidence0.923) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1368,
+      "original": "and",
+      "start": 1324.691,
+      "end": 1324.772,
+      "asrConfidence": 0.441,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Original `and` confidence0.441, co-timed CC236 match, not acoustic proof."
+    },
+    {
+      "index": 1369,
+      "original": "a",
+      "start": 1324.792,
+      "end": 1324.812,
+      "asrConfidence": 0.891,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1369 `a` at1324.792–1324.812s (WHISPER_X confidence0.891) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1370,
+      "original": "meal",
+      "start": 1324.892,
+      "end": 1325.192,
+      "asrConfidence": 0.948,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1370 `meal` at1324.892–1325.192s (WHISPER_X confidence0.948) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1371,
+      "original": "with",
+      "start": 1325.232,
+      "end": 1325.393,
+      "asrConfidence": 0.871,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1371 `with` at1325.232–1325.393s (WHISPER_X confidence0.871) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1372,
+      "original": "me",
+      "start": 1325.493,
+      "end": 1325.833,
+      "asrConfidence": 0.94,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1372 `me` at1325.493–1325.833s (WHISPER_X confidence0.94) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1373,
+      "original": "even",
+      "start": 1326.514,
+      "end": 1326.755,
+      "asrConfidence": 0.816,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1373 `even` at1326.514–1326.755s (WHISPER_X confidence0.816) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1374,
+      "original": "you",
+      "start": 1326.795,
+      "end": 1326.995,
+      "asrConfidence": 0.957,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1374 `you` at1326.795–1326.995s (WHISPER_X confidence0.957) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1375,
+      "original": "haven't",
+      "start": 1327.035,
+      "end": 1327.256,
+      "asrConfidence": 0.662,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1375 `haven't` at1327.035–1327.256s (WHISPER_X confidence0.662) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1376,
+      "original": "had",
+      "start": 1327.296,
+      "end": 1327.436,
+      "asrConfidence": 0.735,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1376 `had` at1327.296–1327.436s (WHISPER_X confidence0.735) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1377,
+      "original": "enough",
+      "start": 1327.496,
+      "end": 1327.736,
+      "asrConfidence": 0.922,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1377 `enough` at1327.496–1327.736s (WHISPER_X confidence0.922) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1378,
+      "original": "time",
+      "start": 1327.776,
+      "end": 1328.037,
+      "asrConfidence": 0.839,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1378 `time` at1327.776–1328.037s (WHISPER_X confidence0.839) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1379,
+      "original": "to",
+      "start": 1328.057,
+      "end": 1328.117,
+      "asrConfidence": 0.658,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1379 `to` at1328.057–1328.117s (WHISPER_X confidence0.658) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1380,
+      "original": "digest",
+      "start": 1328.177,
+      "end": 1328.618,
+      "asrConfidence": 0.501,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1380 `digest` at1328.177–1328.618s (WHISPER_X confidence0.501) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1381,
+      "original": "and",
+      "start": 1328.698,
+      "end": 1328.758,
+      "asrConfidence": 0.007,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "ASR `and`1328.698–1328.758 score0.007, CC236 explicitly says `and recover your`; raw lacks original timed `recover`. No fabricated per-word clock for recover; quarantine."
+    },
+    {
+      "index": 1382,
+      "original": "your",
+      "start": 1329.231,
+      "end": 1329.391,
+      "asrConfidence": 0.804,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`your` arrives1329.231 after low-confidence `and`; co-timed CC has `recover` in between, without a validated timed anchor."
+    },
+    {
+      "index": 1383,
+      "original": "full",
+      "start": 1329.431,
+      "end": 1329.731,
+      "asrConfidence": 0.829,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1383 `full` at1329.431–1329.731s (WHISPER_X confidence0.829) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1384,
+      "original": "strength.",
+      "start": 1329.791,
+      "end": 1330.412,
+      "asrConfidence": 0.81,
+      "ccCueIds": [
+        236
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1384 `strength.` at1329.791–1330.412s (WHISPER_X confidence0.81) with co-timed source-attached English-dub CC 236. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1385,
+      "original": "How",
+      "start": 1331.913,
+      "end": 1332.193,
+      "asrConfidence": 0.952,
+      "ccCueIds": [
+        237
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1385 `How` at1331.913–1332.193s (WHISPER_X confidence0.952) with co-timed source-attached English-dub CC 237. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1386,
+      "original": "endless.",
+      "start": 1332.313,
+      "end": 1332.793,
+      "asrConfidence": 0.521,
+      "ccCueIds": [
+        237
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `endless.` CC237 `How am I going to end this?`; raw phrase `How endless` semantically distorted; never substitute multiword CC at one raw word time."
+    },
+    {
+      "index": 1387,
+      "original": "Granted",
+      "start": 1333.594,
+      "end": 1334.334,
+      "asrConfidence": 0.713,
+      "ccCueIds": [
+        237
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Granted` vs garbled CC237 `Credit` and subsequent `for last!`; no trustworthy phonetic/cue alignment."
+    },
+    {
+      "index": 1388,
+      "original": "for",
+      "start": 1334.475,
+      "end": 1334.975,
+      "asrConfidence": 0.742,
+      "ccCueIds": [
+        237
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `for` inside garbled phrase `Granted for last!`; contextual text alone cannot disambiguate utterance."
+    },
+    {
+      "index": 1389,
+      "original": "last!",
+      "start": 1335.035,
+      "end": 1335.836,
+      "asrConfidence": 0.491,
+      "ccCueIds": [
+        237
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `last!` confidence0.491 matches CC237 last token, but whole 1331.913–1335.836 phrase unsafe."
+    },
+    {
+      "index": 1390,
+      "original": "But",
+      "start": 1340.659,
+      "end": 1340.799,
+      "asrConfidence": 0.769,
+      "ccCueIds": [
+        238
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1390 `But` at1340.659–1340.799s (WHISPER_X confidence0.769) with co-timed source-attached English-dub CC 238. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1391,
+      "original": "Akotsu's",
+      "start": 1340.862,
+      "end": 1341.483,
+      "asrConfidence": 0.494,
+      "ccCueIds": [
+        238
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "Okkotsu's",
+      "note": "Raw `Akotsu's` candidate canonical `Okkotsu's`, but overlaps raw1392 by0.604s. No caption approval."
+    },
+    {
+      "index": 1392,
+      "original": "a",
+      "start": 1340.879,
+      "end": 1340.899,
+      "asrConfidence": 0.358,
+      "ccCueIds": [
+        238
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw `a`1340.879–1340.899 completely overlaps raw1391 `Akotsu's`; CC238 does not contain extra `a`. Do not suppress or time-adjust with CC."
+    },
+    {
+      "index": 1393,
+      "original": "technique...",
+      "start": 1341.523,
+      "end": 1342.064,
+      "asrConfidence": 0.558,
+      "ccCueIds": [
+        238
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1393 `technique...` at1341.523–1342.064s (WHISPER_X confidence0.558) with co-timed source-attached English-dub CC 238. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1394,
+      "original": "had",
+      "start": 1344.087,
+      "end": 1344.247,
+      "asrConfidence": 0.788,
+      "ccCueIds": [
+        238
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1394 `had` at1344.087–1344.247s (WHISPER_X confidence0.788) with co-timed source-attached English-dub CC 238. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1395,
+      "original": "already",
+      "start": 1344.427,
+      "end": 1344.968,
+      "asrConfidence": 0.921,
+      "ccCueIds": [
+        238
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1395 `already` at1344.427–1344.968s (WHISPER_X confidence0.921) with co-timed source-attached English-dub CC 238. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1396,
+      "original": "recovered.",
+      "start": 1345.128,
+      "end": 1345.669,
+      "asrConfidence": 0.574,
+      "ccCueIds": [
+        238
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1396 `recovered.` at1345.128–1345.669s (WHISPER_X confidence0.574) with co-timed source-attached English-dub CC 238. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1397,
+      "original": "He's",
+      "start": 1348.833,
+      "end": 1348.953,
+      "asrConfidence": 0.248,
+      "ccCueIds": [
+        239
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `He's` ASR0.248, source CC239 corroborates words, original sound not inspected."
+    },
+    {
+      "index": 1398,
+      "original": "using",
+      "start": 1349.033,
+      "end": 1349.314,
+      "asrConfidence": 0.322,
+      "ccCueIds": [
+        239
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `using` ASR0.322, CC239 corroborates, not directly acoustic."
+    },
+    {
+      "index": 1399,
+      "original": "Uro's",
+      "start": 1349.474,
+      "end": 1349.714,
+      "asrConfidence": 0.384,
+      "ccCueIds": [
+        239
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Uro's` ASR0.384 and character/source CC239 matches canon spelling, no acoustic approval."
+    },
+    {
+      "index": 1400,
+      "original": "technique!",
+      "start": 1349.754,
+      "end": 1350.315,
+      "asrConfidence": 0.53,
+      "ccCueIds": [
+        239
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1400 `technique!` at1349.754–1350.315s (WHISPER_X confidence0.53) with co-timed source-attached English-dub CC 239. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1401,
+      "original": "I",
+      "start": 1351.537,
+      "end": 1351.597,
+      "asrConfidence": 0.729,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1401 `I` at1351.537–1351.597s (WHISPER_X confidence0.729) with co-timed source-attached English-dub CC 240. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1402,
+      "original": "knew",
+      "start": 1351.637,
+      "end": 1351.817,
+      "asrConfidence": 0.878,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1402 `knew` at1351.637–1351.817s (WHISPER_X confidence0.878) with co-timed source-attached English-dub CC 240. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1403,
+      "original": "he",
+      "start": 1351.877,
+      "end": 1351.957,
+      "asrConfidence": 0.678,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1403 `he` at1351.877–1351.957s (WHISPER_X confidence0.678) with co-timed source-attached English-dub CC 240. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1404,
+      "original": "was",
+      "start": 1351.977,
+      "end": 1352.077,
+      "asrConfidence": 0.899,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1404 `was` at1351.977–1352.077s (WHISPER_X confidence0.899) with co-timed source-attached English-dub CC 240. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1405,
+      "original": "more",
+      "start": 1352.158,
+      "end": 1352.318,
+      "asrConfidence": 0.97,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1405 `more` at1352.158–1352.318s (WHISPER_X confidence0.97) with co-timed source-attached English-dub CC 240. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1406,
+      "original": "than",
+      "start": 1352.378,
+      "end": 1352.498,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1406 `than` at1352.378–1352.498s (WHISPER_X confidence0.874) with co-timed source-attached English-dub CC 240. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1407,
+      "original": "just",
+      "start": 1352.518,
+      "end": 1352.678,
+      "asrConfidence": 0.968,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1407 `just` at1352.518–1352.678s (WHISPER_X confidence0.968) with co-timed source-attached English-dub CC 240. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1408,
+      "original": "a",
+      "start": 1352.758,
+      "end": 1352.798,
+      "asrConfidence": 0.269,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `a` ASR0.269, CC240 includes article; low confidence."
+    },
+    {
+      "index": 1409,
+      "original": "cursed",
+      "start": 1352.838,
+      "end": 1353.079,
+      "asrConfidence": 0.544,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1409 `cursed` at1352.838–1353.079s (WHISPER_X confidence0.544) with co-timed source-attached English-dub CC 240. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1410,
+      "original": "speech",
+      "start": 1353.071,
+      "end": 1353.371,
+      "asrConfidence": 0.859,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1410 `speech` at1353.071–1353.371s (WHISPER_X confidence0.859) with co-timed source-attached English-dub CC 240. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1411,
+      "original": "user.",
+      "start": 1353.491,
+      "end": 1353.771,
+      "asrConfidence": 0.626,
+      "ccCueIds": [
+        240
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1411 `user.` at1353.491–1353.771s (WHISPER_X confidence0.626) with co-timed source-attached English-dub CC 240. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1412,
+      "original": "And",
+      "start": 1354.632,
+      "end": 1354.732,
+      "asrConfidence": 0.817,
+      "ccCueIds": [
+        240,
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1412 `And` at1354.632–1354.732s (WHISPER_X confidence0.817) with co-timed source-attached English-dub CC 240, 241. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1413,
+      "original": "I",
+      "start": 1354.772,
+      "end": 1354.812,
+      "asrConfidence": 0.063,
+      "ccCueIds": [
+        240,
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I` ASR0.063, CC241 `And I figured` contextual match only."
+    },
+    {
+      "index": 1414,
+      "original": "figured",
+      "start": 1354.932,
+      "end": 1355.192,
+      "asrConfidence": 0.764,
+      "ccCueIds": [
+        240,
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1414 `figured` at1354.932–1355.192s (WHISPER_X confidence0.764) with co-timed source-attached English-dub CC 240, 241. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1415,
+      "original": "that",
+      "start": 1355.232,
+      "end": 1355.372,
+      "asrConfidence": 0.612,
+      "ccCueIds": [
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1415 `that` at1355.232–1355.372s (WHISPER_X confidence0.612) with co-timed source-attached English-dub CC 241. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1416,
+      "original": "big",
+      "start": 1355.472,
+      "end": 1355.713,
+      "asrConfidence": 0.633,
+      "ccCueIds": [
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1416 `big` at1355.472–1355.713s (WHISPER_X confidence0.633) with co-timed source-attached English-dub CC 241. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1417,
+      "original": "thing",
+      "start": 1355.773,
+      "end": 1355.953,
+      "asrConfidence": 0.866,
+      "ccCueIds": [
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1417 `thing` at1355.773–1355.953s (WHISPER_X confidence0.866) with co-timed source-attached English-dub CC 241. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1418,
+      "original": "probably",
+      "start": 1355.993,
+      "end": 1356.313,
+      "asrConfidence": 0.736,
+      "ccCueIds": [
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1418 `probably` at1355.993–1356.313s (WHISPER_X confidence0.736) with co-timed source-attached English-dub CC 241. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1419,
+      "original": "had",
+      "start": 1356.333,
+      "end": 1356.453,
+      "asrConfidence": 0.739,
+      "ccCueIds": [
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1419 `had` at1356.333–1356.453s (WHISPER_X confidence0.739) with co-timed source-attached English-dub CC 241. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1420,
+      "original": "a",
+      "start": 1356.473,
+      "end": 1356.513,
+      "asrConfidence": 0.467,
+      "ccCueIds": [
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `a` ASR0.467, CC241 includes article; no direct acoustic validation."
+    },
+    {
+      "index": 1421,
+      "original": "different",
+      "start": 1356.573,
+      "end": 1356.833,
+      "asrConfidence": 0.962,
+      "ccCueIds": [
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1421 `different` at1356.573–1356.833s (WHISPER_X confidence0.962) with co-timed source-attached English-dub CC 241. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1422,
+      "original": "technique",
+      "start": 1356.873,
+      "end": 1357.254,
+      "asrConfidence": 0.307,
+      "ccCueIds": [
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `technique` ASR0.307, CC241 context, no direct listening."
+    },
+    {
+      "index": 1423,
+      "original": "from",
+      "start": 1357.274,
+      "end": 1357.414,
+      "asrConfidence": 0.82,
+      "ccCueIds": [
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1423 `from` at1357.274–1357.414s (WHISPER_X confidence0.82) with co-timed source-attached English-dub CC 241. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1424,
+      "original": "Okotsu's",
+      "start": 1357.454,
+      "end": 1357.954,
+      "asrConfidence": 0.53,
+      "ccCueIds": [
+        241
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "Okkotsu's",
+      "note": "`Okotsu's` is contextual canonical `Okkotsu's`; no timestamp mutation."
+    },
+    {
+      "index": 1425,
+      "original": "too.",
+      "start": 1358.054,
+      "end": 1358.354,
+      "asrConfidence": 0.889,
+      "ccCueIds": [
+        241,
+        242
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1425 `too.` at1358.054–1358.354s (WHISPER_X confidence0.889) with co-timed source-attached English-dub CC 241, 242. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1426,
+      "original": "So",
+      "start": 1358.995,
+      "end": 1359.155,
+      "asrConfidence": 0.987,
+      "ccCueIds": [
+        241,
+        242
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1426 `So` at1358.995–1359.155s (WHISPER_X confidence0.987) with co-timed source-attached English-dub CC 241, 242. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1427,
+      "original": "that's",
+      "start": 1359.195,
+      "end": 1359.515,
+      "asrConfidence": 0.785,
+      "ccCueIds": [
+        242
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1427 `that's` at1359.195–1359.515s (WHISPER_X confidence0.785) with co-timed source-attached English-dub CC 242. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1428,
+      "original": "it.",
+      "start": 1359.635,
+      "end": 1359.755,
+      "asrConfidence": 0.985,
+      "ccCueIds": [
+        242
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1428 `it.` at1359.635–1359.755s (WHISPER_X confidence0.985) with co-timed source-attached English-dub CC 242. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1429,
+      "original": "Okotsu's",
+      "start": 1360.196,
+      "end": 1360.696,
+      "asrConfidence": 0.5,
+      "ccCueIds": [
+        242,
+        243
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "Okkotsu's",
+      "note": "`Okotsu's` is contextual canonical `Okkotsu's`, CC243 mixes `But` from next sentence; spelling only."
+    },
+    {
+      "index": 1430,
+      "original": "technique",
+      "start": 1360.756,
+      "end": 1361.197,
+      "asrConfidence": 0.579,
+      "ccCueIds": [
+        242,
+        243
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1430 `technique` at1360.756–1361.197s (WHISPER_X confidence0.579) with co-timed source-attached English-dub CC 242, 243. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1431,
+      "original": "is",
+      "start": 1361.257,
+      "end": 1361.357,
+      "asrConfidence": 0.534,
+      "ccCueIds": [
+        243
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1431 `is` at1361.257–1361.357s (WHISPER_X confidence0.534) with co-timed source-attached English-dub CC 243. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1432,
+      "original": "copy.",
+      "start": 1361.417,
+      "end": 1361.837,
+      "asrConfidence": 0.961,
+      "ccCueIds": [
+        243
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `copy.` occurs1361.417–1361.837; CC243 transcript `is But copy` is scrambled by overlaps, phrase semantics but not CC word order authoritative."
+    },
+    {
+      "index": 1433,
+      "original": "But",
+      "start": 1362.477,
+      "end": 1362.578,
+      "asrConfidence": 0.82,
+      "ccCueIds": [
+        243,
+        244
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Source raw `But` at1362.477 begins next thought; cue243 `is But copy` transposition garbled. Do not attach to previous sentence."
+    },
+    {
+      "index": 1434,
+      "original": "there",
+      "start": 1362.598,
+      "end": 1362.738,
+      "asrConfidence": 0.857,
+      "ccCueIds": [
+        243,
+        244
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1434 `there` at1362.598–1362.738s (WHISPER_X confidence0.857) with co-timed source-attached English-dub CC 243, 244. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1435,
+      "original": "should",
+      "start": 1362.778,
+      "end": 1362.938,
+      "asrConfidence": 0.785,
+      "ccCueIds": [
+        243,
+        244
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1435 `should` at1362.778–1362.938s (WHISPER_X confidence0.785) with co-timed source-attached English-dub CC 243, 244. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1436,
+      "original": "be",
+      "start": 1362.958,
+      "end": 1363.058,
+      "asrConfidence": 0.756,
+      "ccCueIds": [
+        243,
+        244
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index1436 `be` at1362.958–1363.058s (WHISPER_X confidence0.756) with co-timed source-attached English-dub CC 243, 244. Contextually same lexical token appears; this does not certify original audio timing. Original clock unchanged."
+    },
+    {
+      "index": 1437,
+      "original": "strenuous",
+      "start": 1363.138,
+      "end": 1363.598,
+      "asrConfidence": 0.81,
+      "ccCueIds": [
+        244
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "`strenuous` CC244 contextual wording support; semantic possibility 'strict conditions' not license to replace original without actual audio."
+    },
+    {
+      "index": 1438,
+      "original": "conditions",
+      "start": 1363.638,
+      "end": 1364.179,
+      "asrConfidence": 0.889,
+      "ccCueIds": [
+        244,
+        245
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared original raw index1438 `conditions` at1363.638–1364.179s (WHISPER_X confidence0.889) with co-timed source-attached English-dub CC 244, 245. Contextually same lexical token appears; this does not certify original audio timing. This falls inside an explicitly source-caption-unsafe risk interval; no publication caption approved. Original clock unchanged."
+    },
+    {
+      "index": 1439,
+      "original": "on",
+      "start": 1364.239,
+      "end": 1364.319,
+      "asrConfidence": 0.768,
+      "ccCueIds": [
+        244,
+        245
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Last batch word `on` at1364.239–1364.319 continues into next raw word index1440. Do not conclude sentence finished or invent gap."
+    }
+  ],
+  "independentPass2Complete": false,
+  "springReady": false,
+  "nextAction": "Continue independent original Pass2 indexes1440–1599 followed by1600–1732. After all 1733 indexes, adjudicate selected native dub timing/gaps and lexical hypotheses against actual original source audio/evidence and approve Spring READY only after gate."
+}
