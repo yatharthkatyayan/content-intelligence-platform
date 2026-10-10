@@ -1,5 +1,10 @@
 # Agent Bootstrap
 
+## 2026-10-10 source-audio stability override — one full logical run
+
+For every anime original-dub caption run, read `AGENTS.md` latest caption stability policy and `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md` before taking action. Finish **one complete episode-wide WHISPER_X source-aligned job** with checkpoint persistence; after any outage resume **only missing windows** using unchanged known-good original source/model/config/overlap. Do not rewrite or redeploy working audio code to chase minor defects. Once complete and imported: original CC/audio audit -> iteratively recover meaningful **long** missing speech/timing passages with bounded local windows -> correct remaining **short** lexical errors manually -> independently review every raw word in Pass1 and Pass2 -> confirm READY. Never begin detailed word correction prematurely or restart a full episode because a single tail window fails. "One go" means one reliable entire-episode operation, **not** one giant inference payload. Source119's 14s/2s `medium.en` geometry stays unchanged; avoid unsupported 30s/6s migration. Only make a minimal tested backwards-compatible code change for a demonstrated persistent bug that cannot be handled safely by existing operations.
+
+
 Updated: 2026-10-07
 
 ## Purpose
