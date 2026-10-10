@@ -1,0 +1,2084 @@
+{
+  "schema": "source119-targeted-independent-correction-pass2-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "phase": 49,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "originalAudioStreamIndex": 1,
+  "originalWhisperxCachedWindows": 140,
+  "status": "INDEPENDENT_SOURCE_FIRST_REVIEW_COMPLETE_PASS1_COMPARISON_PENDING",
+  "method": "Independent source-first lexical/clock review of Spring source119 original WhisperX #3081, original dubbed-English CC #3083, genuine source-matched original-dub aligned #3094/#3096; did not consult Correction Pass1 issue verdicts for initial decisions. Direct model listening unavailable and not claimed; strict answer-blinding from past history not claimed.",
+  "originalIdentityCrossCheck": {
+    "range": [
+      480,
+      639
+    ],
+    "rawRows": 160,
+    "comparedOriginalContextualPass1": true,
+    "comparedOriginalContextualPass2": true,
+    "indexWordTextStartEndConfidenceMismatches": 0,
+    "originalWordClockChanges": 0
+  },
+  "flaggedOriginalIndexes": [
+    483,
+    484,
+    486,
+    491,
+    494,
+    498,
+    499,
+    501,
+    502,
+    512,
+    513,
+    514,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    531,
+    535,
+    539,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    556,
+    576,
+    581,
+    598,
+    607,
+    609,
+    610,
+    617,
+    619,
+    629,
+    633,
+    637
+  ],
+  "flaggedCount": 42,
+  "wordIssues": [
+    {
+      "originalIndex": 483,
+      "rawOriginalText": "will",
+      "rawStartSeconds": 456.204,
+      "rawEndSeconds": 456.344,
+      "rawWhisperConfidence": 0.48,
+      "neighborWords": [
+        [
+          481,
+          "that"
+        ],
+        [
+          482,
+          "level"
+        ],
+        [
+          483,
+          "will"
+        ],
+        [
+          484,
+          "leave"
+        ],
+        [
+          485,
+          "several"
+        ]
+      ],
+      "dubCcCueIds": [
+        88
+      ],
+      "dubCcText": [
+        "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'will' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 484,
+      "rawOriginalText": "leave",
+      "rawStartSeconds": 456.364,
+      "rawEndSeconds": 456.484,
+      "rawWhisperConfidence": 0.127,
+      "neighborWords": [
+        [
+          482,
+          "level"
+        ],
+        [
+          483,
+          "will"
+        ],
+        [
+          484,
+          "leave"
+        ],
+        [
+          485,
+          "several"
+        ],
+        [
+          486,
+          "people"
+        ]
+      ],
+      "dubCcCueIds": [
+        88
+      ],
+      "dubCcText": [
+        "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'leave' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 486,
+      "rawOriginalText": "people",
+      "rawStartSeconds": 456.945,
+      "rawEndSeconds": 457.265,
+      "rawWhisperConfidence": 0.452,
+      "neighborWords": [
+        [
+          484,
+          "leave"
+        ],
+        [
+          485,
+          "several"
+        ],
+        [
+          486,
+          "people"
+        ],
+        [
+          487,
+          "dead."
+        ],
+        [
+          488,
+          "So"
+        ]
+      ],
+      "dubCcCueIds": [
+        88
+      ],
+      "dubCcText": [
+        "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'people' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 491,
+      "rawOriginalText": "to",
+      "rawStartSeconds": 458.648,
+      "rawEndSeconds": 458.688,
+      "rawWhisperConfidence": 0.376,
+      "neighborWords": [
+        [
+          489,
+          "I"
+        ],
+        [
+          490,
+          "have"
+        ],
+        [
+          491,
+          "to"
+        ],
+        [
+          492,
+          "take"
+        ],
+        [
+          493,
+          "Ishigori"
+        ]
+      ],
+      "dubCcCueIds": [
+        88,
+        89
+      ],
+      "dubCcText": [
+        "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead.",
+        "So I have to take Ishigori out first."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'to' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 494,
+      "rawOriginalText": "up",
+      "rawStartSeconds": 459.649,
+      "rawEndSeconds": 459.749,
+      "rawWhisperConfidence": 0.368,
+      "neighborWords": [
+        [
+          492,
+          "take"
+        ],
+        [
+          493,
+          "Ishigori"
+        ],
+        [
+          494,
+          "up"
+        ],
+        [
+          495,
+          "first."
+        ],
+        [
+          496,
+          "Now"
+        ]
+      ],
+      "dubCcCueIds": [
+        89
+      ],
+      "dubCcText": [
+        "So I have to take Ishigori out first."
+      ],
+      "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+      "provisionalEffectiveText": "out",
+      "reason": "CC89 and prior 'So I have to take Ishigori out first' support out, not raw up.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 498,
+      "rawOriginalText": "Kudo,",
+      "rawStartSeconds": 460.991,
+      "rawEndSeconds": 461.352,
+      "rawWhisperConfidence": 0.841,
+      "neighborWords": [
+        [
+          496,
+          "Now"
+        ],
+        [
+          497,
+          "that"
+        ],
+        [
+          498,
+          "Kudo,"
+        ],
+        [
+          499,
+          "Rushi,"
+        ],
+        [
+          500,
+          "and"
+        ]
+      ],
+      "dubCcCueIds": [
+        89,
+        90
+      ],
+      "dubCcText": [
+        "So I have to take Ishigori out first.",
+        "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+      ],
+      "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+      "provisionalEffectiveText": "Kuro,",
+      "reason": "CC90 Kudo, Urushi and canonical character Kurourushi; Kuro is plausible orthography of first immutable token; phonemes not directly certified.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 499,
+      "rawOriginalText": "Rushi,",
+      "rawStartSeconds": 461.432,
+      "rawEndSeconds": 461.772,
+      "rawWhisperConfidence": 0.741,
+      "neighborWords": [
+        [
+          497,
+          "that"
+        ],
+        [
+          498,
+          "Kudo,"
+        ],
+        [
+          499,
+          "Rushi,"
+        ],
+        [
+          500,
+          "and"
+        ],
+        [
+          501,
+          "Drew"
+        ]
+      ],
+      "dubCcCueIds": [
+        90
+      ],
+      "dubCcText": [
+        "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+      ],
+      "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+      "provisionalEffectiveText": "Urushi,",
+      "reason": "CC90 Urushi and canonical Kurourushi; retain two index clocks and proposed orthography only.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 501,
+      "rawOriginalText": "Drew",
+      "rawStartSeconds": 461.933,
+      "rawEndSeconds": 462.193,
+      "rawWhisperConfidence": 0.554,
+      "neighborWords": [
+        [
+          499,
+          "Rushi,"
+        ],
+        [
+          500,
+          "and"
+        ],
+        [
+          501,
+          "Drew"
+        ],
+        [
+          502,
+          "are"
+        ],
+        [
+          503,
+          "gone,"
+        ]
+      ],
+      "dubCcCueIds": [
+        90
+      ],
+      "dubCcText": [
+        "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+      ],
+      "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+      "provisionalEffectiveText": "Dhruv",
+      "reason": "Raw Drew and CC90 Druve are phonetic variants; canonical Dhruv Lakdawalla spelling.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 502,
+      "rawOriginalText": "are",
+      "rawStartSeconds": 462.273,
+      "rawEndSeconds": 462.353,
+      "rawWhisperConfidence": 0.29,
+      "neighborWords": [
+        [
+          500,
+          "and"
+        ],
+        [
+          501,
+          "Drew"
+        ],
+        [
+          502,
+          "are"
+        ],
+        [
+          503,
+          "gone,"
+        ],
+        [
+          504,
+          "I"
+        ]
+      ],
+      "dubCcCueIds": [
+        90
+      ],
+      "dubCcText": [
+        "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'are' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 512,
+      "rawOriginalText": "I'll",
+      "rawStartSeconds": 465.556,
+      "rawEndSeconds": 466.037,
+      "rawWhisperConfidence": 0.368,
+      "neighborWords": [
+        [
+          510,
+          "Ishigori"
+        ],
+        [
+          511,
+          "free."
+        ],
+        [
+          512,
+          "I'll"
+        ],
+        [
+          513,
+          "take"
+        ],
+        [
+          514,
+          "both"
+        ]
+      ],
+      "dubCcCueIds": [
+        90,
+        91
+      ],
+      "dubCcText": [
+        "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free.",
+        "I'll take both him and Okotsu out."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'I'll' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 513,
+      "rawOriginalText": "take",
+      "rawStartSeconds": 466.057,
+      "rawEndSeconds": 466.217,
+      "rawWhisperConfidence": 0.446,
+      "neighborWords": [
+        [
+          511,
+          "free."
+        ],
+        [
+          512,
+          "I'll"
+        ],
+        [
+          513,
+          "take"
+        ],
+        [
+          514,
+          "both"
+        ],
+        [
+          515,
+          "him"
+        ]
+      ],
+      "dubCcCueIds": [
+        90,
+        91
+      ],
+      "dubCcText": [
+        "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free.",
+        "I'll take both him and Okotsu out."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'take' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 514,
+      "rawOriginalText": "both",
+      "rawStartSeconds": 466.257,
+      "rawEndSeconds": 466.418,
+      "rawWhisperConfidence": 0.411,
+      "neighborWords": [
+        [
+          512,
+          "I'll"
+        ],
+        [
+          513,
+          "take"
+        ],
+        [
+          514,
+          "both"
+        ],
+        [
+          515,
+          "him"
+        ],
+        [
+          516,
+          "and"
+        ]
+      ],
+      "dubCcCueIds": [
+        91
+      ],
+      "dubCcText": [
+        "I'll take both him and Okotsu out."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'both' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 517,
+      "rawOriginalText": "Okotsu.",
+      "rawStartSeconds": 467.059,
+      "rawEndSeconds": 467.68,
+      "rawWhisperConfidence": 0.604,
+      "neighborWords": [
+        [
+          515,
+          "him"
+        ],
+        [
+          516,
+          "and"
+        ],
+        [
+          517,
+          "Okotsu."
+        ],
+        [
+          518,
+          "Now."
+        ],
+        [
+          519,
+          "Out."
+        ]
+      ],
+      "dubCcCueIds": [
+        91
+      ],
+      "dubCcText": [
+        "I'll take both him and Okotsu out."
+      ],
+      "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+      "provisionalEffectiveText": "Okkotsu.",
+      "reason": "Canonical Yuta Okkotsu; actor name spelling not a new audible word.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 518,
+      "rawOriginalText": "Now.",
+      "rawStartSeconds": 467.72,
+      "rawEndSeconds": 468.421,
+      "rawWhisperConfidence": 0.668,
+      "neighborWords": [
+        [
+          516,
+          "and"
+        ],
+        [
+          517,
+          "Okotsu."
+        ],
+        [
+          518,
+          "Now."
+        ],
+        [
+          519,
+          "Out."
+        ],
+        [
+          520,
+          "Red"
+        ]
+      ],
+      "dubCcCueIds": [
+        91
+      ],
+      "dubCcText": [
+        "I'll take both him and Okotsu out."
+      ],
+      "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+      "provisionalEffectiveText": "out.",
+      "reason": "CC91 'I'll take both him and Okotsu out' disagrees with raw Now.; preserve timestamp.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 519,
+      "rawOriginalText": "Out.",
+      "rawStartSeconds": 470.604,
+      "rawEndSeconds": 470.744,
+      "rawWhisperConfidence": 0.417,
+      "neighborWords": [
+        [
+          517,
+          "Okotsu."
+        ],
+        [
+          518,
+          "Now."
+        ],
+        [
+          519,
+          "Out."
+        ],
+        [
+          520,
+          "Red"
+        ],
+        [
+          521,
+          "at"
+        ]
+      ],
+      "dubCcCueIds": [
+        92
+      ],
+      "dubCcText": [
+        "Grenade blast!"
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "CC92 'Grenade blast!' and known Granite Blast are not enough to assign exact original actor word timings to raw Out. Red at last!.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 520,
+      "rawOriginalText": "Red",
+      "rawStartSeconds": 470.804,
+      "rawEndSeconds": 470.864,
+      "rawWhisperConfidence": 0.057,
+      "neighborWords": [
+        [
+          518,
+          "Now."
+        ],
+        [
+          519,
+          "Out."
+        ],
+        [
+          520,
+          "Red"
+        ],
+        [
+          521,
+          "at"
+        ],
+        [
+          522,
+          "last!"
+        ]
+      ],
+      "dubCcCueIds": [
+        92
+      ],
+      "dubCcText": [
+        "Grenade blast!"
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Original word 'Red' confidence .057 occurs in garbled Ishigori attack line; no unsupported spelling replacement.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 521,
+      "rawOriginalText": "at",
+      "rawStartSeconds": 470.964,
+      "rawEndSeconds": 471.065,
+      "rawWhisperConfidence": 0.472,
+      "neighborWords": [
+        [
+          519,
+          "Out."
+        ],
+        [
+          520,
+          "Red"
+        ],
+        [
+          521,
+          "at"
+        ],
+        [
+          522,
+          "last!"
+        ],
+        [
+          523,
+          "Don't"
+        ]
+      ],
+      "dubCcCueIds": [
+        92
+      ],
+      "dubCcText": [
+        "Grenade blast!"
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Original 'at' belongs to garbled attack phrase; CC cue clocks are not dub word times.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 522,
+      "rawOriginalText": "last!",
+      "rawStartSeconds": 471.165,
+      "rawEndSeconds": 471.786,
+      "rawWhisperConfidence": 0.486,
+      "neighborWords": [
+        [
+          520,
+          "Red"
+        ],
+        [
+          521,
+          "at"
+        ],
+        [
+          522,
+          "last!"
+        ],
+        [
+          523,
+          "Don't"
+        ],
+        [
+          524,
+          "disappoint"
+        ]
+      ],
+      "dubCcCueIds": [
+        92
+      ],
+      "dubCcText": [
+        "Grenade blast!"
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Original 'last!' belongs to garbled attack; no validated original actor wording; following raw gap14.924s not certified silence.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 523,
+      "rawOriginalText": "Don't",
+      "rawStartSeconds": 486.71,
+      "rawEndSeconds": 486.892,
+      "rawWhisperConfidence": 0.686,
+      "neighborWords": [
+        [
+          521,
+          "at"
+        ],
+        [
+          522,
+          "last!"
+        ],
+        [
+          523,
+          "Don't"
+        ],
+        [
+          524,
+          "disappoint"
+        ],
+        [
+          525,
+          "me."
+        ]
+      ],
+      "dubCcCueIds": [
+        93
+      ],
+      "dubCcText": [
+        "Come on, don't disappoint me."
+      ],
+      "independentDecision": "RETAIN_CONTEXT_SOURCE_CC",
+      "provisionalEffectiveText": null,
+      "reason": "CC93 begins 'Come on,' before raw Don't; native phrase start omitted, no authentic word clocks.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 531,
+      "rawOriginalText": "Okotsu",
+      "rawStartSeconds": 492.629,
+      "rawEndSeconds": 493.049,
+      "rawWhisperConfidence": 0.543,
+      "neighborWords": [
+        [
+          529,
+          "that's"
+        ],
+        [
+          530,
+          "where"
+        ],
+        [
+          531,
+          "Okotsu"
+        ],
+        [
+          532,
+          "dug"
+        ],
+        [
+          533,
+          "a"
+        ]
+      ],
+      "dubCcCueIds": [
+        94
+      ],
+      "dubCcText": [
+        "He's gone. No, that's where Okotsu dug a hole earlier."
+      ],
+      "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+      "provisionalEffectiveText": "Okkotsu",
+      "reason": "Canonical Yuta Okkotsu spelling; no source clock change.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 535,
+      "rawOriginalText": "earlier.",
+      "rawStartSeconds": 493.71,
+      "rawEndSeconds": 494.03,
+      "rawWhisperConfidence": 0.46,
+      "neighborWords": [
+        [
+          533,
+          "a"
+        ],
+        [
+          534,
+          "hole"
+        ],
+        [
+          535,
+          "earlier."
+        ],
+        [
+          536,
+          "Can't"
+        ],
+        [
+          537,
+          "you"
+        ]
+      ],
+      "dubCcCueIds": [
+        94
+      ],
+      "dubCcText": [
+        "He's gone. No, that's where Okotsu dug a hole earlier."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'earlier.' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [
+        3094,
+        3096
+      ],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 539,
+      "rawOriginalText": "without",
+      "rawStartSeconds": 500.158,
+      "rawEndSeconds": 500.418,
+      "rawWhisperConfidence": 0.781,
+      "neighborWords": [
+        [
+          537,
+          "you"
+        ],
+        [
+          538,
+          "fight"
+        ],
+        [
+          539,
+          "without"
+        ],
+        [
+          540,
+          "blowing"
+        ],
+        [
+          541,
+          "up"
+        ]
+      ],
+      "dubCcCueIds": [
+        95
+      ],
+      "dubCcText": [
+        "Can't you fight without blowing up everything around you?"
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Raw+CC95 'without' vs genuine diagnostic #3096 omits 'without'; conflicting evidence, retain disputed raw, do not delete.",
+      "sourceMatchedAudioIssues": [
+        3094,
+        3096
+      ],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 542,
+      "rawOriginalText": "feast",
+      "rawStartSeconds": 501.001,
+      "rawEndSeconds": 501.182,
+      "rawWhisperConfidence": 0.603,
+      "neighborWords": [
+        [
+          540,
+          "blowing"
+        ],
+        [
+          541,
+          "up"
+        ],
+        [
+          542,
+          "feast"
+        ],
+        [
+          543,
+          "in"
+        ],
+        [
+          544,
+          "front"
+        ]
+      ],
+      "dubCcCueIds": [
+        95
+      ],
+      "dubCcText": [
+        "Can't you fight without blowing up everything around you?"
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Actual diagnostic #3094/#3096 aligns 'feast' at512.335–512.686, ~11s after raw501.001; diagnostic #3096 instead speaks 'everything' at500.980.",
+      "sourceMatchedAudioIssues": [
+        3094,
+        3096
+      ],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 543,
+      "rawOriginalText": "in",
+      "rawStartSeconds": 501.202,
+      "rawEndSeconds": 501.302,
+      "rawWhisperConfidence": 0.504,
+      "neighborWords": [
+        [
+          541,
+          "up"
+        ],
+        [
+          542,
+          "feast"
+        ],
+        [
+          543,
+          "in"
+        ],
+        [
+          544,
+          "front"
+        ],
+        [
+          545,
+          "of"
+        ]
+      ],
+      "dubCcCueIds": [
+        95
+      ],
+      "dubCcText": [
+        "Can't you fight without blowing up everything around you?"
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Genuine #3094/#3096 'in' at512.716–512.807; raw in501.202 occurs during different actor words.",
+      "sourceMatchedAudioIssues": [
+        3094,
+        3096
+      ],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 544,
+      "rawOriginalText": "front",
+      "rawStartSeconds": 501.322,
+      "rawEndSeconds": 501.642,
+      "rawWhisperConfidence": 0.595,
+      "neighborWords": [
+        [
+          542,
+          "feast"
+        ],
+        [
+          543,
+          "in"
+        ],
+        [
+          544,
+          "front"
+        ],
+        [
+          545,
+          "of"
+        ],
+        [
+          546,
+          "him"
+        ]
+      ],
+      "dubCcCueIds": [
+        95
+      ],
+      "dubCcText": [
+        "Can't you fight without blowing up everything around you?"
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Genuine original dub 'front'512.896–513.108; raw front501.322 displaced.",
+      "sourceMatchedAudioIssues": [
+        3094,
+        3096
+      ],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 545,
+      "rawOriginalText": "of",
+      "rawStartSeconds": 501.742,
+      "rawEndSeconds": 501.823,
+      "rawWhisperConfidence": 0.672,
+      "neighborWords": [
+        [
+          543,
+          "in"
+        ],
+        [
+          544,
+          "front"
+        ],
+        [
+          545,
+          "of"
+        ],
+        [
+          546,
+          "him"
+        ],
+        [
+          547,
+          "to"
+        ]
+      ],
+      "dubCcCueIds": [
+        95
+      ],
+      "dubCcText": [
+        "Can't you fight without blowing up everything around you?"
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Genuine original dub 'of'513.136–513.209, not raw501.742.",
+      "sourceMatchedAudioIssues": [
+        3094,
+        3096
+      ],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 546,
+      "rawOriginalText": "him",
+      "rawStartSeconds": 502.283,
+      "rawEndSeconds": 502.423,
+      "rawWhisperConfidence": 0.543,
+      "neighborWords": [
+        [
+          544,
+          "front"
+        ],
+        [
+          545,
+          "of"
+        ],
+        [
+          546,
+          "him"
+        ],
+        [
+          547,
+          "to"
+        ],
+        [
+          548,
+          "take"
+        ]
+      ],
+      "dubCcCueIds": [
+        95,
+        96
+      ],
+      "dubCcText": [
+        "Can't you fight without blowing up everything around you?",
+        "Oh, but that won't satisfy my hunger, Okotsu."
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Genuine original dub 'him'513.237–513.357; raw502.283 overlaps #3096 'Oh,'.",
+      "sourceMatchedAudioIssues": [
+        3094,
+        3096
+      ],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 547,
+      "rawOriginalText": "to",
+      "rawStartSeconds": 502.484,
+      "rawEndSeconds": 502.544,
+      "rawWhisperConfidence": 0.248,
+      "neighborWords": [
+        [
+          545,
+          "of"
+        ],
+        [
+          546,
+          "him"
+        ],
+        [
+          547,
+          "to"
+        ],
+        [
+          548,
+          "take"
+        ],
+        [
+          549,
+          "My"
+        ]
+      ],
+      "dubCcCueIds": [
+        95,
+        96
+      ],
+      "dubCcText": [
+        "Can't you fight without blowing up everything around you?",
+        "Oh, but that won't satisfy my hunger, Okotsu."
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Genuine original dub 'to'513.637–513.775; raw502.484 instead #3096 'but'.",
+      "sourceMatchedAudioIssues": [
+        3094,
+        3096
+      ],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 548,
+      "rawOriginalText": "take",
+      "rawStartSeconds": 502.564,
+      "rawEndSeconds": 502.804,
+      "rawWhisperConfidence": 0.291,
+      "neighborWords": [
+        [
+          546,
+          "him"
+        ],
+        [
+          547,
+          "to"
+        ],
+        [
+          548,
+          "take"
+        ],
+        [
+          549,
+          "My"
+        ],
+        [
+          550,
+          "first"
+        ]
+      ],
+      "dubCcCueIds": [
+        95,
+        96
+      ],
+      "dubCcText": [
+        "Can't you fight without blowing up everything around you?",
+        "Oh, but that won't satisfy my hunger, Okotsu."
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Genuine original dub 'take'513.896–514.138; raw502.564 instead #3096 'that'; do not alter original clock.",
+      "sourceMatchedAudioIssues": [
+        3094,
+        3096
+      ],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 549,
+      "rawOriginalText": "My",
+      "rawStartSeconds": 525.53,
+      "rawEndSeconds": 525.67,
+      "rawWhisperConfidence": 0.922,
+      "neighborWords": [
+        [
+          547,
+          "to"
+        ],
+        [
+          548,
+          "take"
+        ],
+        [
+          549,
+          "My"
+        ],
+        [
+          550,
+          "first"
+        ],
+        [
+          551,
+          "run"
+        ]
+      ],
+      "dubCcCueIds": [
+        101
+      ],
+      "dubCcText": [
+        "That was a bad example. My first run at life was in completely lacking flavor."
+      ],
+      "independentDecision": "RETAIN_CONTEXT_SOURCE_CC",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'My' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 556,
+      "rawOriginalText": "completely",
+      "rawStartSeconds": 527.151,
+      "rawEndSeconds": 527.712,
+      "rawWhisperConfidence": 0.877,
+      "neighborWords": [
+        [
+          554,
+          "was"
+        ],
+        [
+          555,
+          "in"
+        ],
+        [
+          556,
+          "completely"
+        ],
+        [
+          557,
+          "lacking"
+        ],
+        [
+          558,
+          "flavor."
+        ]
+      ],
+      "dubCcCueIds": [
+        101
+      ],
+      "dubCcText": [
+        "That was a bad example. My first run at life was in completely lacking flavor."
+      ],
+      "independentDecision": "RETAIN_CONTEXT_SOURCE_CC",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'completely' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 576,
+      "rawOriginalText": "it'd",
+      "rawStartSeconds": 535.818,
+      "rawEndSeconds": 535.898,
+      "rawWhisperConfidence": 0,
+      "neighborWords": [
+        [
+          574,
+          "too."
+        ],
+        [
+          575,
+          "Frankly,"
+        ],
+        [
+          576,
+          "it'd"
+        ],
+        [
+          577,
+          "be"
+        ],
+        [
+          578,
+          "hard"
+        ]
+      ],
+      "dubCcCueIds": [
+        104
+      ],
+      "dubCcText": [
+        "Frankly, it'd be hard to say I had any regrets at all."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "WhisperX raw it'd confidence exactly zero. CC104 'it'd be hard' supports word but no acoustic certainty.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 581,
+      "rawOriginalText": "I",
+      "rawStartSeconds": 536.899,
+      "rawEndSeconds": 536.939,
+      "rawWhisperConfidence": 0.468,
+      "neighborWords": [
+        [
+          579,
+          "to"
+        ],
+        [
+          580,
+          "say"
+        ],
+        [
+          581,
+          "I"
+        ],
+        [
+          582,
+          "had"
+        ],
+        [
+          583,
+          "any"
+        ]
+      ],
+      "dubCcCueIds": [
+        104
+      ],
+      "dubCcText": [
+        "Frankly, it'd be hard to say I had any regrets at all."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Immutable source token 'I' contextual corroboration by dub English CC; no source-matched independent acoustic contradicting this token in retrieved diagnostics.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 598,
+      "rawOriginalText": "Okotsu.",
+      "rawStartSeconds": 545.322,
+      "rawEndSeconds": 546.003,
+      "rawWhisperConfidence": 0.68,
+      "neighborWords": [
+        [
+          596,
+          "at"
+        ],
+        [
+          597,
+          "me,"
+        ],
+        [
+          598,
+          "Okotsu."
+        ],
+        [
+          599,
+          "Everyone's"
+        ],
+        [
+          600,
+          "always"
+        ]
+      ],
+      "dubCcCueIds": [
+        105,
+        106
+      ],
+      "dubCcText": [
+        "This vague hunger I constantly feel is always gnawing at me, Okotsu.",
+        "Everyone's always wondering what I'm so unsatisfied about."
+      ],
+      "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+      "provisionalEffectiveText": "Okkotsu.",
+      "reason": "Canonical Yuta Okkotsu surname spelling; original dub caption phonetic Okotsu.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 607,
+      "rawOriginalText": "These",
+      "rawStartSeconds": 549.805,
+      "rawEndSeconds": 552.128,
+      "rawWhisperConfidence": 0.786,
+      "neighborWords": [
+        [
+          605,
+          "unsatisfied"
+        ],
+        [
+          606,
+          "about?"
+        ],
+        [
+          607,
+          "These"
+        ],
+        [
+          608,
+          "cigarettes"
+        ],
+        [
+          609,
+          "have"
+        ]
+      ],
+      "dubCcCueIds": [
+        106,
+        107
+      ],
+      "dubCcText": [
+        "Everyone's always wondering what I'm so unsatisfied about.",
+        "These cigarettes have a slightly sweet aftertaste."
+      ],
+      "independentDecision": "BLOCKED_ORIGINAL_DUB_WORD_CLOCK",
+      "provisionalEffectiveText": null,
+      "reason": "Original These 549.805–552.128 held2.323s; CC107 starts 'These cigarettes', text plausible but per-word actor clock unsafe.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 609,
+      "rawOriginalText": "have",
+      "rawStartSeconds": 553.31,
+      "rawEndSeconds": 553.47,
+      "rawWhisperConfidence": 0.262,
+      "neighborWords": [
+        [
+          607,
+          "These"
+        ],
+        [
+          608,
+          "cigarettes"
+        ],
+        [
+          609,
+          "have"
+        ],
+        [
+          610,
+          "a"
+        ],
+        [
+          611,
+          "slightly"
+        ]
+      ],
+      "dubCcCueIds": [
+        107
+      ],
+      "dubCcText": [
+        "These cigarettes have a slightly sweet aftertaste."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Raw have confidence .262, CC107 has same token; contextual only.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 610,
+      "rawOriginalText": "a",
+      "rawStartSeconds": 553.49,
+      "rawEndSeconds": 553.53,
+      "rawWhisperConfidence": 0.483,
+      "neighborWords": [
+        [
+          608,
+          "cigarettes"
+        ],
+        [
+          609,
+          "have"
+        ],
+        [
+          610,
+          "a"
+        ],
+        [
+          611,
+          "slightly"
+        ],
+        [
+          612,
+          "sweet"
+        ]
+      ],
+      "dubCcCueIds": [
+        107
+      ],
+      "dubCcText": [
+        "These cigarettes have a slightly sweet aftertaste."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Raw a confidence .483, CC107 has same article; not native acoustic certified.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 617,
+      "rawOriginalText": "it",
+      "rawStartSeconds": 557.697,
+      "rawEndSeconds": 557.737,
+      "rawWhisperConfidence": 0.498,
+      "neighborWords": [
+        [
+          615,
+          "know"
+        ],
+        [
+          616,
+          "what"
+        ],
+        [
+          617,
+          "it"
+        ],
+        [
+          618,
+          "was?"
+        ],
+        [
+          619,
+          "There"
+        ]
+      ],
+      "dubCcCueIds": [
+        108
+      ],
+      "dubCcText": [
+        "You know what it was? There was no dessert in my life."
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "Raw it confidence .498, CC108 has 'what it was'; keep.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 619,
+      "rawOriginalText": "There",
+      "rawStartSeconds": 558.098,
+      "rawEndSeconds": 559.099,
+      "rawWhisperConfidence": 0.865,
+      "neighborWords": [
+        [
+          617,
+          "it"
+        ],
+        [
+          618,
+          "was?"
+        ],
+        [
+          619,
+          "There"
+        ],
+        [
+          620,
+          "was"
+        ],
+        [
+          621,
+          "no"
+        ]
+      ],
+      "dubCcCueIds": [
+        108
+      ],
+      "dubCcText": [
+        "You know what it was? There was no dessert in my life."
+      ],
+      "independentDecision": "RETAIN_CONTEXT_SOURCE_CC",
+      "provisionalEffectiveText": null,
+      "reason": "Raw There held 1.001s; CC108 supports 'There was no dessert', exact word length not proven.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 629,
+      "rawOriginalText": "Why",
+      "rawStartSeconds": 571.74,
+      "rawEndSeconds": 572.1,
+      "rawWhisperConfidence": 0.678,
+      "neighborWords": [
+        [
+          627,
+          "it"
+        ],
+        [
+          628,
+          "comes."
+        ],
+        [
+          629,
+          "Why"
+        ],
+        [
+          630,
+          "am"
+        ],
+        [
+          631,
+          "I"
+        ]
+      ],
+      "dubCcCueIds": [
+        110,
+        111
+      ],
+      "dubCcText": [
+        "Why am am I",
+        "unsatisfied?"
+      ],
+      "independentDecision": "RETAIN_TEXT_LOW_ASR_NEEDS_NATIVE_AUDIO",
+      "provisionalEffectiveText": null,
+      "reason": "CC110 duplicates am am; raw 'Why am I' context near 571.74s, no invented 'am' duplication.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 633,
+      "rawOriginalText": "i",
+      "rawStartSeconds": 574.724,
+      "rawEndSeconds": 574.804,
+      "rawWhisperConfidence": 0.996,
+      "neighborWords": [
+        [
+          631,
+          "I"
+        ],
+        [
+          632,
+          "unsatisfied?"
+        ],
+        [
+          633,
+          "i"
+        ],
+        [
+          634,
+          "think"
+        ],
+        [
+          635,
+          "you"
+        ]
+      ],
+      "dubCcCueIds": [
+        112
+      ],
+      "dubCcText": [
+        "I think you know."
+      ],
+      "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+      "provisionalEffectiveText": "I",
+      "reason": "Original i sentence-initial under CC112 'I think you know'; capitalization only.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    },
+    {
+      "originalIndex": 637,
+      "rawOriginalText": "i'm",
+      "rawStartSeconds": 584.136,
+      "rawEndSeconds": 584.277,
+      "rawWhisperConfidence": 0.599,
+      "neighborWords": [
+        [
+          635,
+          "you"
+        ],
+        [
+          636,
+          "know"
+        ],
+        [
+          637,
+          "i'm"
+        ],
+        [
+          638,
+          "unsatisfied"
+        ],
+        [
+          639,
+          "because"
+        ]
+      ],
+      "dubCcCueIds": [
+        113
+      ],
+      "dubCcText": [
+        "I'm unsatisfied because I'm not fulfilled."
+      ],
+      "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+      "provisionalEffectiveText": "I'm",
+      "reason": "Original i'm under CC113 'I'm unsatisfied because', capitalization only.",
+      "sourceMatchedAudioIssues": [],
+      "rawWordClockChanged": false,
+      "directlyListenedDubAudio": false,
+      "captionActorTimingApproved": false,
+      "springEffectiveTextApproved": false
+    }
+  ],
+  "wordFreeGaps": [
+    {
+      "leftIndex": 522,
+      "rightIndex": 523,
+      "sourceSeconds": [
+        471.786,
+        486.71
+      ],
+      "durationSeconds": 14.924,
+      "originalCcCueIds": [
+        92,
+        93
+      ],
+      "classification": "GARBLED_ATTACK_AND_MISSING_SOURCE_AUDIO_NOT_VERIFIED",
+      "sourceAlignedEvidenceIds": [],
+      "verifiedSilence": false,
+      "exactOriginalDubLexicalCoverageComplete": false,
+      "nativeActorCaptionsAllowed": false
+    },
+    {
+      "leftIndex": 535,
+      "rightIndex": 536,
+      "sourceSeconds": [
+        494.03,
+        499.477
+      ],
+      "durationSeconds": 5.447,
+      "originalCcCueIds": [
+        95
+      ],
+      "classification": "PRE_FEAST_WORD_GAP_NOT_SILENCE_CERTIFIED",
+      "sourceAlignedEvidenceIds": [],
+      "verifiedSilence": false,
+      "exactOriginalDubLexicalCoverageComplete": false,
+      "nativeActorCaptionsAllowed": false
+    },
+    {
+      "leftIndex": 548,
+      "rightIndex": 549,
+      "sourceSeconds": [
+        502.804,
+        525.53
+      ],
+      "durationSeconds": 22.726,
+      "originalCcCueIds": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "classification": "TRUE_ORIGINAL_DUB_DIALOGUE_RECOVERED_IN_UNINDEXED_GAP",
+      "sourceAlignedEvidenceIds": [
+        3094,
+        3096
+      ],
+      "verifiedSilence": false,
+      "exactOriginalDubLexicalCoverageComplete": false,
+      "nativeActorCaptionsAllowed": false
+    },
+    {
+      "leftIndex": 628,
+      "rightIndex": 629,
+      "sourceSeconds": [
+        563.15,
+        571.74
+      ],
+      "durationSeconds": 8.59,
+      "originalCcCueIds": [
+        110
+      ],
+      "classification": "CC_DUPLICATED_AM_NO_VERIFIED_NATIVE_WORD_TIMING",
+      "sourceAlignedEvidenceIds": [],
+      "verifiedSilence": false,
+      "exactOriginalDubLexicalCoverageComplete": false,
+      "nativeActorCaptionsAllowed": false
+    },
+    {
+      "leftIndex": 636,
+      "rightIndex": 637,
+      "sourceSeconds": [
+        575.885,
+        584.136
+      ],
+      "durationSeconds": 8.251,
+      "originalCcCueIds": [
+        112,
+        113
+      ],
+      "classification": "ACTOR_AUDIO_GAP_NEEDS_SOURCE_COVERAGE_CHECK",
+      "sourceAlignedEvidenceIds": [],
+      "verifiedSilence": false,
+      "exactOriginalDubLexicalCoverageComplete": false,
+      "nativeActorCaptionsAllowed": false
+    }
+  ],
+  "genuineSourceAudio": {
+    "sameSourceDubDiagnostics": [
+      3094,
+      3096
+    ],
+    "recoveredSpokenPassages": [
+      {
+        "sourceSeconds": [
+          502.323,
+          505.659
+        ],
+        "sourceIssue": 3096,
+        "text": "Oh, but that won't satisfy my hunger, Okkotsu.",
+        "warning": "Global raw index542–548 wrongly displaced over these seconds."
+      },
+      {
+        "sourceSeconds": [
+          510.395,
+          516.02
+        ],
+        "primary": 3096,
+        "corroborating": 3094,
+        "text": "Would you tell a starving kid with a feast in front of him to take his time and eat slower?",
+        "warning": "Global original 'feast ... take' indexed501–503; authentic time512–514 and surrounding words never added to immutable raw."
+      },
+      {
+        "sourceSeconds": [
+          517.777,
+          523.88
+        ],
+        "primary": 3096,
+        "corroborating": 3094,
+        "text": "Wouldn't anyone? I guess so. Most probably would. ... bad example.",
+        "warning": "#3096 omitted some 'that was a' tokens, #3094 aligned those. Preserve lexical disagreement."
+      }
+    ],
+    "unresolved": [
+      "Raw 'without' at500.158–500.418 and CC95 differ from #3096 ASR omission, do not delete without acoustic certainty.",
+      "CC92 'Grenade blast!' is not verified Granite Blast original word timing or wording.",
+      "Global source raw word-free 502.804–525.530 is not silence; source-backed recovered words do not create new original indexed times."
+    ]
+  },
+  "extraNeighboringIssueHints": [
+    {
+      "index": 555,
+      "raw": "in",
+      "disposition": "LEXICAL_SYNTAX_UNRESOLVED",
+      "rationale": "Both raw and CC101 'My first run at life was in completely lacking flavor' sound garbled. Do not delete 'in' or fabricate alternate wording without source actor evidence."
+    }
+  ],
+  "pass1ComparisonPerformed": false,
+  "allProposalsUnapproved": true,
+  "sourceDubCaptionsApproved": false,
+  "rawWordsModified": false,
+  "rawSourceClocksModified": false,
+  "cachedWindowsModified": false,
+  "newASRStarted": false,
+  "renderStarted": false,
+  "springVerificationSubmitted": false,
+  "next": "Compare independently decided 42 cases and five gaps to original targeted Correction Pass1, preserve discrepancies. Next Phase50 original indexes640–799. Final Spring READY/zero ambiguity required before creative/render."
+}
