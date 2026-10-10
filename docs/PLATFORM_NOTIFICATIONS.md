@@ -2,6 +2,20 @@
 
 Updated: 2026-10-07
 
+## 2026-10-10 — How platform events can reach ChatGPT versus Telegram
+
+**User asked:** "how can i trigger messages in this chat based on events?" Clarification is about **proactive ChatGPT conversation messages**, not merely the existing Telegram notifications. Documentation-only answer; no scheduler/automation, provider connector, webhook, deployment or code was created.
+
+**Supported current paths (OpenAI product docs checked 2026-10-10):**
+- **This platform's existing immediate event route:** source119 local WhisperX / media/QA state changes → persisted Spring outbox or control-agent notifications → Telegram bot. Existing `notification.send` and `notification.event` prove queue/delivery; they **do not** post a user message to an existing ChatGPT conversation. Prefer this for real-time important milestones, not individual audio windows.
+- **ChatGPT Scheduled monitoring task (available directly in ChatGPT):** user can explicitly ask to check a **read-only** source119 job/GitHub control state at most once per hour, and notify in ChatGPT only when status changes to `TRANSCRIPT_IMPORTED_NEEDS_TWO_PASS_REVIEW`, `FAILED_RESUMABLE` or genuine blocker. A recurring **condition-watch** task is suitable; it is periodic polling, **not** an immediate backend-pushed webhook. Task availability depends on account/plan; notifications may be push/email depending on Settings > Notifications. If tasks run in ChatGPT, do not guarantee that the message appears inside the exact same pre-existing thread rather than the task's own conversation/notification UI. Preserve source hash/job ID and suppress repeated identical alerts. Do not schedule until user explicitly asks.
+- **Supported connected-app event tasks/subscriptions:** OpenAI docs describe webhook-style event-triggered tasks for supported Gmail, Slack and **GitHub pull-request** activity, with eligibility, user authorization and Work requirement; not arbitrary local worker events or generic GitHub issue/comment triggers. In accounts/interfaces where connected-app subscriptions are available, matching authorized messages (e.g. Slack channel updates) can reach a conversation. This does **not** authorize claiming that the current GitHub-control issue/comment protocol can directly inject messages into this chat. No direct arbitrary ChatGPT consumer webhook endpoint is documented.
+- **Custom API application:** a custom client built using OpenAI APIs can take webhook events and produce responses in the application's own conversation UI, but that does not automatically append user-visible messages to a hosted ChatGPT conversation. Avoid building or advertising such a link without confirmed product support.
+
+**Recommended practical approach for the current source119 workflow:** keep real-time Telegram `INFO` for successful full source119 baseline import / caption-ready and `ACTION_REQUIRED` for genuine faults; optionally create **one** user-requested ChatGPT condition-watch checking the immutable-source-fingerprinted original-dub `medium.en` 14s/2s job **hourly** via read-only GitHub/control methods, alerting only on terminal transitions, and do **not** restart, duplicate, deploy worker or claim final caption READY before two full independent word verification passes. This is a design clarification, **not a request to activate Work**, and the user's standing normal-Chat preference remains. Do not conflate `RUNNING` WhisperX coverage with final caption verification. User-only YouTube Studio publication still applies.
+
+**OpenAI sources verified:** https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt and https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt .
+
 ## Goal
 
 Use one persisted notification pipeline and the same Telegram bot for all
