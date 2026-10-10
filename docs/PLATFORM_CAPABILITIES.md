@@ -1,5 +1,10 @@
 # Platform Capabilities and Control Index
 
+## 2026-10-10 operator safety override — YouTube publishing capability is not user-authorized for ChatGPT
+
+The code still contains `publication.*`, OAuth `youtube.upload`, safe one-job review and scheduling machinery as *historical / technically available capabilities*, but the latest user policy is **NO ChatGPT/agent/API YouTube writes whatsoever**. Never use these routes to upload even a private/unlisted review, schedule/publicize, mutate existing remote metadata/status or deploy temporary job permits; keep the global writer OFF and both review/schedule IDs 0. Local generation, QA, metadata drafting, and read-only YouTube analytics remain allowed. The user exclusively handles YouTube Studio uploads/releases. Two former publishing watch automations were confirmed disabled and changed to read-only on 2026-10-10. The earlier source95 job39 review-upload deployment blocker is now **closed as a revoked workflow**, not a reason to retry deployment. The last real source95 `publication.queue` returned empty; no API upload occurred for it. This policy supersedes older capability descriptions below, and altering it needs a fresh explicit user instruction.
+
+
 Updated: 2026-10-09
 
 This is the canonical operational capability index for the Content Platform.
