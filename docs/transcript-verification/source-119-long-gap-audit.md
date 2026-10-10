@@ -42,3 +42,8 @@ Additional low-overlap cue groups exist. Their existence is **not** enough to ch
 ## Future caption verification
 
 Once priority recoverable **long** dialogue passages are addressed, manually resolve smaller ASR lexical problems (character names `Yuta Okkotsu`, `Uro`, `Ryu Ishigori`, `Dhruv Lakdawalla`, `Kurourushi`, `Domain Expansion` only when acoustically supported) using actual dub, original CC, narrative context and reliable sources. Preserve raw indices/times. Then complete distinct full source-indexed Pass1 and Pass2 over **every** of the 1733 immutable raw words with recorded evidence/confidence/ambiguity and get Spring verification to real READY. A finished 100% ASR coverage is NOT caption QA PASS. Follow `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`.
+
+
+## Source119 bounded local window result #3085
+
+The independent original-audio diagnostic #3085 (322–336s, small.en, local WHISPER_X, verified original source fingerprint and English dubbed audio stream1) succeeded with 26 timed words over 322.502–331.254s. This acoustically recovered the previously omitted Uro-space explanation, and the words broadly agree with original English CC. Keep this as separately fingerprinted supporting evidence, not as a replacement for the immutable 1733-word full-episode medium.en baseline. Next serial bounded long-gap request #3086 addresses 334–348s; inspect its result before scheduling later windows. No Pass1/Pass2 verification is yet submitted.
