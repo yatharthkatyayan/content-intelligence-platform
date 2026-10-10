@@ -823,6 +823,29 @@ When publication writes are intentionally restored and the Short is actually
 published, the next "create the next Short" command restarts this procedure and
 uses the newest audience evidence at Step 3.
 
+### Retrospective feedback-loop rule — source95 precedent (2026-10-10)
+
+Before a new comparable anime Short's Steps 15–20, consult the most recent
+completed run's **specific defects, measured audio/video timing discrepancy,
+source-caption-unsafe gaps, and weakest model QA dimensions**, not only its
+aggregate score. Source95's [end-to-end retrospective](short-production-runs/2026-10-10-source95-end-to-end-retrospective-feedback-loop.md)
+shows what must not be repeated: a good whole-episode ASR can still omit
+selected native-dub speech; a narration plan can be ~9.5s shorter than the
+actual final MP4; a semantically correct shot can render nearly black; a TTS
+duration longer than source motion can create unintentional clone-frame holds;
+a media transport failure can leave an already-valid MP4 marked FAILED.
+
+The *already enforced* timing-provenance, caption, source-shot, worker
+reconciliation and QA gates remain authoritative. **Proposed, not yet coded**
+next improvements are early per-scene measured Kokoro TTS-versus-moving-source
+preflight, semantic visual-density/darkness contact sheets for critical beats,
+and a selected-source native-word coverage report. Do not describe those
+proposals as deployed. Post-publication, compare the archived model score
+(hook, pacing, overall) with mature 24h/48h/7d retention and engagement,
+record audience drop points and concrete next-edit rules. Do not treat a
+prepublication QA PASS as empirical YouTube success or a publication permission.
+
+
 ## Approval / stop gates
 
 Obtain user approval/input when:
