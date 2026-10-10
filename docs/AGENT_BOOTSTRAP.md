@@ -152,6 +152,11 @@ Read these **only when the current task touches the corresponding area**.
 "Required focused documents" means required **for that task**, not required for
 every chat.
 
+## 2026-10-10 manual Studio final-folder distinction
+
+**On every Short completion:** `generated/videos/` is for every generated version, including bad and superseded renders. **Only after model QA PASS** copy the exact SHA-verified accepted video to `generated/final/content-{sourceContentId}-moment-hook-candidate-{candidateIndex}-final.mp4`, retaining the revisioned original and an export manifest. Source94 job35 `r6f8a5886` is not final; source94 job36 `r90e980ca` is final/QA8.5. This is an explicit separate local promotion operation, **never automatic on render success**. Read `docs/NEXT_SHORT_CREATION_SOP.md` Step26A and the new `docs/PLATFORM_CAPABILITIES.md` final-export section. **As of the initial code commit, the endpoint/control/test is staged but NOT deployed, so no physical final file is confirmed.** Defer local updater/deployment until active source119 WhisperX CPU job ends; do not interrupt paid-free active episode audio to create a folder. The user alone uploads via Studio.
+
+
 ## Complete Short-pipeline stage-to-document route — mandatory for relevant stages (2026-10-10)
 
 The two-file bootstrap alone is **never enough to operate a Short pipeline**. Follow this stage map after checking the actual current branch/source/job and latest changes. **Read each listed stage-specific focused document in full where practical**; for exceptionally long operational indexes, read *all relevant sections*, not headings alone. Always read the complete active run ledger and its directly referenced active sub-ledgers/artifacts. An agent does not need to load unrelated, archived multi-month history.
