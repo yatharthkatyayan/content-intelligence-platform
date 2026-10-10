@@ -135,7 +135,7 @@ Read these **only when the current task touches the corresponding area**.
 
 | Task | Required focused documents |
 | --- | --- |
-| Continue an active Short-production run | active `docs/short-production-runs/*.md`; `docs/NEXT_SHORT_CREATION_SOP.md`; then only the focused docs required by the current stage |
+| Continue an active Short-production run | **fully read** the exact current `docs/short-production-runs/*.md` ledger and `docs/NEXT_SHORT_CREATION_SOP.md`; read `docs/CURRENT_ANIME_SHORTS_STATE.md` and the pertinent `docs/PLATFORM_CAPABILITIES.md` sections; **then fully read every stage-specific focused manual in the detailed workflow map below** |
 | New Short ideation/selection | `docs/SHORT_IDEA_BACKLOG.md`; `docs/CURRENT_ANIME_SHORTS_STATE.md`; `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`; `docs/NEXT_SHORT_CREATION_SOP.md` |
 | YouTube-first idea/angle/tone research or existing Short tonal rewrite | `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`; `docs/CURRENT_ANIME_SHORTS_STATE.md`; `docs/SHORT_IDEA_BACKLOG.md`; current source-specific run ledger; relevant YouTube analytics capability section |
 | Caption validation / transcript correction | `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`; exact `docs/transcript-verification/*ledger*` for the source/pass |
@@ -151,6 +151,27 @@ Read these **only when the current task touches the corresponding area**.
 
 "Required focused documents" means required **for that task**, not required for
 every chat.
+
+## Complete Short-pipeline stage-to-document route — mandatory for relevant stages (2026-10-10)
+
+The two-file bootstrap alone is **never enough to operate a Short pipeline**. Follow this stage map after checking the actual current branch/source/job and latest changes. **Read each listed stage-specific focused document in full where practical**; for exceptionally long operational indexes, read *all relevant sections*, not headings alone. Always read the complete active run ledger and its directly referenced active sub-ledgers/artifacts. An agent does not need to load unrelated, archived multi-month history.
+
+| SOP stage / activity | Read before work (on top of AGENTS, this bootstrap, the full SOP, active run, current state and pertinent capability index) |
+| --- | --- |
+| **Steps 1–3: source-of-truth, runtime, YouTube feedback** | `docs/NEXT_SHORT_CREATION_SOP.md`; `docs/CURRENT_ANIME_SHORTS_STATE.md`; `docs/PLATFORM_CAPABILITIES.md` analytics/control sections; current source/run; latest branch code when actions have changed |
+| **Steps 4–8: idea generation, inventory, fandom research, breadth/ranking** | `docs/SHORT_IDEA_BACKLOG.md`; `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`; `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`; current analytics evidence; `docs/ENGAGEMENT_BAIT_BASELINE.md` when roast/engagement creative format or benchmark quality is being considered |
+| **Steps 9–10: source ingest, analysis proxy, audio/video preprocessing** | **entire** `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md` for audio; `docs/PLATFORM_CAPABILITIES.md` preprocessing/provider/local-media sections; source-specific run; actual local supervisor/worker code for parameter or failure diagnosis; relevant preprocessing job and source fingerprints |
+| **Step 11: whole-episode ASR gap audit, repair and two-pass captions** | **entire** `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`; source-specific `docs/transcript-verification/` pass ledgers, completed window diagnostics, CC provenance; `docs/PLATFORM_CAPABILITIES.md` exact transcript endpoints; current accepted raw fingerprint and READY status |
+| **Steps 12–14: episode intelligence, real-source receipts and canon checking** | `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`; relevant current run/source evidence, episode intelligence/analysis proxy and video shot map; `docs/SHORT_IDEA_BACKLOG.md` premise and alternatives; live evidence supporting selected claims |
+| **Step 14A and Step 15: YouTube-specific tone, script/story lock** | **entire** `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`, `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`; `docs/SHORT_IDEA_BACKLOG.md` selected and deferred hypotheses; source-specific tone/claim/locked-script records |
+| **Steps 16–20: exact source cuts, portrait reactions, audio captions, CreativePlan and pre-render QA** | **entire** `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`; verified source/pass-ledger if native dialogue is included; `docs/PLATFORM_CAPABILITIES.md` creative/render controls; pertinent `docs/FINAL_VISUAL_FINISHING_PIPELINE.md` finishing/G9 sections; source shot/edit plan and latest renderer implementation |
+| **Steps 21–25: local queue, result retrieval, rendered master verification and QA iteration** | `docs/NEXT_SHORT_CREATION_SOP.md`; `docs/PLATFORM_CAPABILITIES.md` media/review/queue endpoints; `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` final audio/video invariants; `docs/GENERATED_SHORT_SCORES.md` existing AI QA threshold and ledger; `docs/FINAL_VISUAL_FINISHING_PIPELINE.md` pertinent grading/finishing controls; run-specific render/QA ledger |
+| **Steps 26–28: completion, notifications, feedback loop** | **entire** `docs/PLATFORM_NOTIFICATIONS.md` **before any Telegram send**; `docs/GENERATED_SHORT_SCORES.md`; `docs/SHORT_IDEA_BACKLOG.md` and `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md` for next-cycle learning; `docs/YOUTUBE_PUBLICATION_READINESS.md` if publication is discussed (**user-only Studio upload**, never ChatGPT/API write); active run |
+| **Cross-cutting: code, deployment, future scope, exceptional docs** | Current implementation file(s), commit differences, relevant `docs/PLATFORM_CAPABILITIES.md`; `docs/FUTURE_SCOPE.md` when changing future plans; `docs/GITHUB_ACTIONS_POLICY.md` for Actions; `docs/PROJECT_CONTINUITY.md` / `docs/PROJECT_CONTEXT.md` only when current records lack necessary rationale |
+
+**Mandatory audio-window lookup for every audio job:** verify **14s→2s overlap; 30s→6s overlap** against `AGENTS.md`, the entire `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`, exact current job status and `control-agent/whisperx_episode_job.py`. The existing local supervisor still implements 2s for both, so **30s→6s is planned, not deployed**; do not start a 30s job claiming compliant overlap before its tested code path exists. Current source119 remains on the already-running 14s/2s settings. Never requeue to enforce a new doc policy.
+
+**Durability gate:** record in the current run exactly which manuals, source/pass ledgers, code and runtime status were examined. Whenever a major stage changes, read the next stage's required set *before* proceeding; check newer branch code/doc updates. This rule supplements the small bootstrap rather than forcing all archived files into every chat.
 
 ## Optional / deep-reference documents
 
