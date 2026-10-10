@@ -1,5 +1,9 @@
 # Current Anime Shorts State
 
+## Source119 Phase18 latest checkpoint — Pass1 1280/1733
+
+Active JJK S03E12/source119 Yuta Triple Domain caption Step11 on feature/engagement-bait-cross-episode-render. Pass1 ledger commit `eed6de939119d757761649939d4fc7aa291cb08f` now has **1280 contiguous immutable indexed raw words reviewed (73.86%)**, new batch1120–1279, next original index**1280**. All original WHISPER_X medium.en source stream1 1733 raw timestamps and 140 cached 14s/2s windows unchanged. Three new unapproved lexical/spelling candidates (`berries`→`barriers`, two Okotsu→Okkotsu) bring Pass1 proposals to**33**. Native caption-unsafe source moments: distorted Kurourushi name/timing 1132–1140 and1163–1171; no timed `Granite Blast` in CC time1191–1195; 4.242s word hold `Now` at1217–1221.7. All old Domain and other unsafe regions still in force. Source audio not directly listened to by ChatGPT in this provisional contextual verification. Independent Pass2 not started; Spring READY=false; no paid/audio-code/ASR/render/YouTube actions. Next Pass1 original indexes1280–1439.
+
 ## Source119 Phase17 current: Pass1 1120/1733
 
 The source119 original word-index Pass1 ledger now covers0–1119 of1733 immutable raw WHISPER_X words, as saved in commit `1371a78e06926666992b350df29f74fb70407d78`. Resume at original index1120. Five further unapproved name-spelling candidates bring the provisional total to30. Native source-caption areas904–931,964–975,992–995.7,1082–1090 and1102–1110 seconds remain unsafe. Full140-window original CPU audio baseline and word clocks remain unchanged. Pass2 not started, Spring READY false; no media or publication action. See the source119 production run Phase17 for detailed evidence.
