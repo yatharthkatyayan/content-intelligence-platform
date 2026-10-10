@@ -1,6 +1,6 @@
 # Source119 JJK S03E12 — imported WHISPER_X baseline and first long-gap audit
 
-Status: **whole-episode original-dub timing baseline IMPORTED; long-gap audit OPEN; indexed Pass1 PROVISIONAL through raw index1279; Pass2 NOT STARTED; Spring READY false.**
+Status: **whole-episode original-dub timing baseline IMPORTED; long-gap audit OPEN; indexed Pass1 PROVISIONAL through raw index1439; Pass2 NOT STARTED; Spring READY false.**
 
 ## Immutable authoritative baseline (verified live)
 
@@ -204,3 +204,10 @@ Pass1 JSON checkpoint commit `1371a78e06926666992b350df29f74fb70407d78` covers e
 ## Phase 18 — Pass1 original indexes1120–1279
 
 Phase18 Pass1 ledger commit `eed6de939119d757761649939d4fc7aa291cb08f` completes contiguous original raw indexes0–1279, **1280/1733**, next1280. No raw timestamp or 140-window local WhisperX cache change. Raw1148 `berries.` at1129.274–1131.877s (2.603s) conflicts with original English-dub CC202 `barriers.` and is a lexical-only correction candidate with UNSAFE word duration. Raw Kurourushi name tokens1149–1150,1157–1158,1192–1193 differ in segmentation from CC: no fabricated merge/split/times. Raw1196 `Tim,` lasts5.948s1164.869–1170.817 while CC210 suggests `Damn,`; no acoustically authenticated one-token correction/timing. Source119 CC217 claims `Granite Blast` around1191–1195s in a global raw no-word gap between1190.451–1197.783s: source-native captions unsafe there pending real source audio. Raw1250 `Now...`1217.401–1221.643s lasts4.242s, not a certified native caption hold. Two Okkotsu spelling proposals are contextual only. No new original audio processing, Pass2, Spring READY, code, render or publication.
+
+## Phase 19 — Pass1 indexes1280–1439: two corrupted dialogue phrases and overlap
+
+Pass1 raw indexed ledger commit `8d22a08208aecc95ff2aefd9c303dabe6c4e670f` now preserves individual Pass1 review0–1439/1733 (83.09%); exact next original index1440, Pass2 not started and Spring READY false. The complete original `medium.en` 14s/2s,140-window local episode import and immutable word times remain unchanged; no audio work.
+
+Native caption safety: raw1329 `all`1270.919–1273.282 lasts2.363s crossing the boundary from CC229 to one-token `Alright` in cue230; do not merge `all right` into one timing or let long word hold display automatically. Raw1335–1342 ~1293–1297s nonsense `some seriously sweet star pecan soup` conflicts with equally unreliable original CC232 `some seriously sweet star for Katsu`; actual dub wording not established. Raw1343–1345 `That a boy!` ~1307.76–1308.86 vs incoherent cue233 ending `attaboy` is not a phoneme-level alignment. Raw1364 `weak` 1320.869–1322.772 may be a speech hold rather than exact native caption timing; low confidence raw1381 `and`0.007 while original CC236 contains additional unindexed `recover`. Raw1386–1389 ~1332–1336 `How endless. Granted for last!` conflicts with corrupted cue237 `How am I going to end this? Credit for last!` and cannot safely map to original audio without new direct evidence. Raw1391 Okkotsu-like name1340.857–1341.480 overlaps raw1392 `a` at1340.876 by604ms; original CC238 lacks the duplicate phoneme, leave clocks and indexes untouched. Quarantine original source-native caption regions **1270.9–1273.6,1293.7–1297,1303.5–1310.99,1320.85–1322.8,1328.6–1330.5,1331.9–1336,1340.8–1341.55s**. Four unapproved character canonical-name proposals do not make timing safe. No CC-only word-time invention, no Spring import/READY, no audio code edit, no rendering/upload.
+
