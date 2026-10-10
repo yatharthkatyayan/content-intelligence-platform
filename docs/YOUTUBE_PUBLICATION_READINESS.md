@@ -241,7 +241,7 @@ The user explicitly asked ChatGPT to schedule the already QA-approved Naoya vide
 
 **Normal expected behavior:** before 23:45 IST, YouTube considers this Short PRIVATE rather than UNLISTED (and non-owner viewers cannot use the review link); at the target time YouTube is supposed to make it public. A schedule acceptance is NOT verification of future public status. Recheck `publication.youtube-schedule` after release, and notify user if it remains private or a Google project restriction blocks it.
 
-## 2026-10-08 — Standing scheduling authorization for future QA-passed Shorts
+## HISTORICAL / REVOKED 2026-10-10 — 2026-10-08 standing scheduling authorization for future QA-passed Shorts
 
 **Updated user authorization:** for future **new, genuinely distinct, production-ready / existing AI QA PASS** Shorts, the content platform may autonomously upload an unlisted review copy and apply a future PUBLIC schedule on the exact Google video via a scoped operator-controlled action. The user no longer needs to manually schedule each approved Short. Goal **2–3 Shorts per US Eastern calendar day**, spaced by real viewer geography/activity where available. Never schedule a failed/uninspected render just because a media job is COMPLETED. Retain ≥8.5 overall / ≥8 hook / ≥8 pacing / no critical defects and user-approved G9 source anime grade.
 
