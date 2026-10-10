@@ -51,6 +51,11 @@ routing below requires them or when the agent judges them useful.
 - GitHub is the normal source of truth; do not request ZIP handoffs unless the
   user explicitly asks for one.
 
+## Current user overrides — 2026-10-10
+
+- **Never YouTube-upload/publish/schedule through ChatGPT or the Content Platform, not even a QA-PASS unlisted/private review copy.** User exclusively operates YouTube Studio; read-only analytics and metadata drafts remain allowed. Historical release permissions are revoked. Keep all YouTube write/review/schedule switches and scoped permits OFF. The former automated release watches are disabled and rewritten as read-only.
+- **Iterate recoverable missing long WhisperX passages first** using serial bounded original-dub window ASR until only short lexical residues remain (or genuine no-progress is documented); repair small remaining words manually from corroborated English-dub CC/context/other sources. Preserve whole-episode indexed raw timing authority, complete independent Pass1/Pass2, and mark untimed original speech caption-unsafe.
+
 ## Non-negotiable global rules
 
 These rules remain active even though their long-form documentation is no longer
