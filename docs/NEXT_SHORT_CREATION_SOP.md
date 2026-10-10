@@ -958,7 +958,7 @@ For every **anime/local-media** Short, the approved **default and first-choice g
 
 G9 baseline: `docs/short-production-runs/2026-10-08-source94-phase5e-g9-max-rich-render.json`.
 
-## Daily Short publishing target — 2026-10-08
+## HISTORICAL / REVOKED 2026-10-10 — Daily Short publishing target (2026-10-08)
 
 The user has set a new **daily production target: at least one Short per day** for US-audience growth. Run the SOP to maintain a rolling bank of distinct original anime Shorts that pass the existing AI QA stage (>=8.5 overall, >=8 hook, >=8 pacing, zero critical defects) and approved G9 grade. Do **not** weaken review, upload a failed Short, force duplicates, or auto-publish to hit the daily quota. The user manually schedules public releases from QA-approved unlisted YouTube review copies, and the platform must not call `publication.approve`.
 
