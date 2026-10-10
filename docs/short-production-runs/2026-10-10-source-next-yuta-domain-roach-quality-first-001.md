@@ -1158,3 +1158,8 @@ Readable user-facing Phase48 ACTION_REQUIRED [send control #3234](https://github
 
 **Hard gate and next:** Last actual Spring source119 full-episode verification Phase48 #3233 returned HTTP404/no accepted verification. Run a fresh read-only Phase49 Spring check and append actual result, never assume READY. **Phase50:** independently review source119 targeted Correction Pass2 raw ORIGINAL INDEXES640–799, including canonical anime terms, caption omissions, low-confidence words, and utterance/audio timing; keep the old full raw transcript and cached original windows unchanged. After all source119 flagged issues through1732 and related unindexed true source dialogue are reconciled in two correction passes, approve a final evidence-supported overlay, submit complete Spring verification and independently check actual `READY/zero ambiguous spans`. Native actor1.0x, original-dub captions, generated narration timing, mix/master and final MP4 QA are separate mandatory gates after READY.
 
+
+
+### Phase49 fresh Spring verification — NOT READY
+
+Independent read-only [source119 control #3236](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3236) actually called the Spring `episode.transcript-verification` resource and returned **HTTP404** (`No current full-episode transcript verification exists for sourceContentId=119`), Spring timestamp **2026-10-10T21:05:23.685397786Z**. **READY=FALSE**, no effective correction overlay accepted. Source119 indexed caption Pass2 checkpoint through original index639 is only repository evidence, not a certified native actor-caption track. No creative/FinalPlan/render or YouTube write permitted.
