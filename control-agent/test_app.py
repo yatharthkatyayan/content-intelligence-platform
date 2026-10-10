@@ -2980,5 +2980,32 @@ class ContentControlAgentTest(unittest.TestCase):
                     {**args, "cueEndSlackSeconds": invalid},
                 )
 
+
+
+class FinalShortPromotionControlTests(unittest.TestCase):
+    def test_qa_gated_manual_final_promotion_maps_to_local_worker(self):
+        args = {
+            "sourceContentId": 94, "candidateIndex": 1, "mediaJobId": 36,
+            "sourceFileName": "content-94-moment-hook-candidate-1-naoya-eg-r90e980ca.mp4",
+            "expectedSha256": "7a68fecb7f57143757ad2f8c2e5f3e1b0a8324be17e12b2485c8200818720353",
+            "qaStatus": "PASS", "overallScore": 8.5,
+            "hookScore": 8.3, "pacingScore": 8.2,
+            "criticalDefects": False,
+            "qaEvidencePath": "docs/GENERATED_SHORT_SCORES.md",
+        }
+        call = app.command_to_call("media.final-short.promote", args)
+        self.assertEqual("POST", call.method)
+        self.assertTrue(call.url.endswith("/api/v1/media/final-short/promote"))
+        self.assertEqual(args, call.body)
+        self.assertIn("media.final-short.promote", app.MUTATING_ACTIONS)
+        self.assertNotIn("youtube", call.url)
+
+        for bad in (
+            {"qaStatus": "HOLD"}, {"criticalDefects": True},
+            {"candidateIndex": -1}, {"candidateIndex": "1"},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                app.command_to_call("media.final-short.promote", {**args, **bad})
+
 if __name__ == "__main__":
     unittest.main()
