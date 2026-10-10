@@ -1,5 +1,12 @@
 # Anime Short Idea Backlog
 
+## 2026-10-10 future-chat creative reading gate and independent audio prerequisites
+
+This backlog is required reading for **every new idea-generation, breadth, selection, and YouTube-tone stage**, not just a place to append the eventual winning premise. New chats must also fully read `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`, `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`, `docs/NEXT_SHORT_CREATION_SOP.md`, and the current active run/state; consult fresh channel analytics and source evidence before changing rankings. Preserve all distinct same-episode, cross-episode, cross-anime and experimental attempts with selected/deferred/rejected reasons. Follow the complete stage-specific reading matrix in `docs/AGENT_BOOTSTRAP.md`; loading the two startup documents alone is insufficient.
+
+Idea choice is AI-editorial and must not default to whichever episode has already been preprocessed. After selection, original-English-dub whole-episode preprocessing and caption readiness are distinct gates, controlled by `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`. The latest original-audio overlap rule is **14-second windows/2-second overlap; 30-second windows/6-second overlap**—not universal 6s. Local source119 currently uses valid 14s/2s; local 30s/6s remains future code work. Preserve active caches; do not restart production to apply this note. No paid GPU and no ChatGPT YouTube uploads.
+
+
 Updated: 2026-10-05
 
 This is the canonical durable record of meaningful anime Short ideas.
