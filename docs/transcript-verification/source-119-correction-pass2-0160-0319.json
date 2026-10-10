@@ -20,7 +20,13 @@
     "flaggedOriginalIndexCount": 37,
     "significantWordFreeGapCount": 10,
     "nextOriginalIndex": 320,
-    "coverageIsFlaggedIssuesAndNeighboringUtterances": true
+    "coverageIsFlaggedIssuesAndNeighboringUtterances": true,
+    "originalRawIdentityCrossCheck": {
+      "spring": 160,
+      "oldPass1": 160,
+      "oldPass2": 160,
+      "mismatches": 0
+    }
   },
   "flaggedWordIndependentVerdicts": [
     {
@@ -1954,5 +1960,197 @@
   "finalSourceAudioCaptionApproval": false,
   "renderOrPublicationAuthorized": false,
   "needPass1Comparison": true,
-  "nextAction": "Compare independent corrections to all prior Pass1 flagged union without accepting rubber-stamp; reconcile/make final corrections only after all Pass2 flagged/unaligned source regions reviewed and evidence complete."
+  "nextAction": "Phase48 independently review targeted correction Pass2 raw indexes320–479 with recovered/unaligned original dubbed speech. Final overlay and Spring READY/zero ambiguous spans remain blocked by source119-wide unresolved gaps.",
+  "status": "PHASE47_SOURCE_FIRST_INDEPENDENT_PASS2_COMPARISON_COMPLETE_NOT_READY",
+  "pass1ComparisonAfterSourceFirstReview": {
+    "comparedAgainst": "docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
+    "flaggedIssueCount": 37,
+    "agreements": 33,
+    "pass2NewTentativeProposals": 4,
+    "disagreements": [
+      {
+        "index": 195,
+        "pass1": null,
+        "independentPass2": "Rika,",
+        "verdict": "PASS2_NEW_TENTATIVE_PROPOSAL",
+        "pass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+        "sourceAudioClockApproved": false,
+        "lexicalFinalApproved": false
+      },
+      {
+        "index": 212,
+        "pass1": null,
+        "independentPass2": "Urushi.",
+        "verdict": "PASS2_NEW_TENTATIVE_PROPOSAL",
+        "pass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+        "sourceAudioClockApproved": false,
+        "lexicalFinalApproved": false
+      },
+      {
+        "index": 235,
+        "pass1": null,
+        "independentPass2": "Urushi",
+        "verdict": "PASS2_NEW_TENTATIVE_PROPOSAL",
+        "pass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+        "sourceAudioClockApproved": false,
+        "lexicalFinalApproved": false
+      },
+      {
+        "index": 280,
+        "pass1": null,
+        "independentPass2": "Urushi",
+        "verdict": "PASS2_NEW_TENTATIVE_PROPOSAL",
+        "pass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+        "sourceAudioClockApproved": false,
+        "lexicalFinalApproved": false
+      }
+    ],
+    "requireDualPassReconciliation": true,
+    "noFinalEffectiveWordsApproved": true
+  },
+  "riskUnionWithPass1": {
+    "existingPass1UnsafeRegions": [
+      {
+        "pass1Index": 0,
+        "rangeSeconds": [
+          86.408,
+          102.754
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "CC21 No! No! No! and CC22 Help! Help me! have no original raw words; possible genuine omitted speech; not acoustically confirmed"
+      },
+      {
+        "pass1Index": 1,
+        "rangeSeconds": [
+          102.754,
+          103.555
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "Raw question and CC23 disagree in token count and wording"
+      },
+      {
+        "pass1Index": 2,
+        "rangeSeconds": [
+          103.555,
+          112.598
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "Near CC24 Rika, knock it down; no evidence 9s itself entirely contains speech; name unclear"
+      },
+      {
+        "pass1Index": 3,
+        "rangeSeconds": [
+          114.589,
+          130.85
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "Word-free span: no positive convincing original CC speech evidence in middle, no silence proof"
+      },
+      {
+        "pass1Index": 4,
+        "rangeSeconds": [
+          140.538,
+          168.258
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "CC29 I'm being watched begins with unindexed I'm; no fabricated word time"
+      },
+      {
+        "pass1Index": 5,
+        "rangeSeconds": [
+          179.445,
+          189.18
+        ],
+        "disposition": "CONFIRMED_UNINDEXED_SPEECH_NEEDS_AUTHORIZED_ALIGNMENT",
+        "evidence": "CONFIRMED original stream1 #3101 and #3102 have missing/shifted spoken words 178.889-189.087, including kill us, lengthy explanation, and I can ask you the same"
+      },
+      {
+        "pass1Index": 6,
+        "rangeSeconds": [
+          194.528,
+          198.353
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "No positive extra words from #3102; do not infer verified silence"
+      },
+      {
+        "pass1Index": 7,
+        "rangeSeconds": [
+          210.114,
+          292.458
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "82.344-second raw-word-free interval, CC35-45 include fragmented possible dialogue; must not equate whole gap to silence or assume transcript content; high-risk"
+      },
+      {
+        "pass1Index": 8,
+        "rangeSeconds": [
+          308.577,
+          319.557
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "Dub CC49 My arm at312-320; global raw only resumes My arm319.557; word clocks cannot be inferred"
+      },
+      {
+        "pass1Index": 9,
+        "rangeSeconds": [
+          320.302,
+          333.872
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "Genuine independently aligned #3085 and #3088 show two speakers; raw314-319 word/times materially displaced, unsafe"
+      }
+    ],
+    "additionalPass1RiskRegionsNotAmongRawGaps": [
+      {
+        "pass1Index": 1,
+        "rangeSeconds": [
+          102.754,
+          103.555
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "Raw question and CC23 disagree in token count and wording"
+      },
+      {
+        "pass1Index": 9,
+        "rangeSeconds": [
+          320.302,
+          333.872
+        ],
+        "disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+        "evidence": "Genuine independently aligned #3085 and #3088 show two speakers; raw314-319 word/times materially displaced, unsafe"
+      }
+    ],
+    "additionalPass2RawWordFreeRisksNotSeparatelyNamedInPass1": [
+      {
+        "rangeSeconds": [
+          76.704,
+          81.378
+        ],
+        "reason": "UNVERIFIED_SOURCE_AUDIO_PRESENCE"
+      },
+      {
+        "rangeSeconds": [
+          323.086,
+          356.26
+        ],
+        "reason": "POSITIVE_ALIGNED_OMITTED_DUB_AUDIO_PREEXISTING"
+      }
+    ],
+    "totalUniqueRiskEntries": 12,
+    "allSelectedActorAudioNeedsNativeCaptionQa": true
+  },
+  "phase47Outcome": {
+    "reviewedRawIndexes": 160,
+    "flaggedIssues": 37,
+    "rawWordFreeGaps": 10,
+    "firstPassOnlyAlignmentRisks": 2,
+    "newWordFreeRisksNotInPass1": 2,
+    "sourceWideCorrectionPass2Complete": false,
+    "lexicalCorrectionApprovalComplete": false,
+    "springReady": false,
+    "originalRawWordTimesChanged": 0,
+    "originalCachedWhisperxWindowsChanged": 0,
+    "sourceOriginalAudioDirectlyListenedByChatGPT": false
+  }
 }
