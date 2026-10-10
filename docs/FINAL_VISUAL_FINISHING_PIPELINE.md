@@ -1,3 +1,5 @@
+# Final Visual Finishing Pipeline
+
 ## 2026-10-10 authoritative quality-first grading policy — deliberate per-Short look and section matching
 
 **Newer user decision supersedes Phase 5E's historical G9 lock and any G9-everywhere defaults as editorial policy.** The purpose is **maximum polished visual attractiveness and clarity**, not darkness, gloom, crushed shadows, heavy chroma, constant cool/warm casts, or enforcing the strongest preset for every title. Treat G9 `PREMIUM_SDR_MAX_RICH` as one useful reference/earlier source94 winner, never a compulsory choice. **Design the grading treatment anew for each Short** after inspecting its *actual* source frames and all meaningfully different story, location, lighting, action and VFX sections. The AI/editor should choose the best-looking approach (including neutral/no grade) for those particular images. User expressly rejects making a single universal grade formula for every Short; avoid default aesthetic decisions derived solely from codes/numeric sliders.
@@ -7,9 +9,6 @@
 **Evidence / evaluation, not formula:** Compare original vs sensible candidate looks across real selected representative frames **and short moving sequences**, including first-second hook, brightest VFX, dimmest dialogue, close-up faces, action/complex background and payoff **as applicable to that Short**. Do not insist on a fixed set of samples or preset rankings when not relevant. Check grade transitions across cuts and view final encoded footage at phone scale; if grading fails to make the viewing experience better, use a lighter/neutral grade. Document individual per-Short grade/section decisions and any selective exceptions in its production plan and QA ledger, with visual observations. Creative Director owns selections; renderer must deterministically realize them, **before ASS caption burn**, without changing source actor1.0x/native captions/audio clocks/G9 historical tests. Quality-first correction is mandatory when dull, muddy, artificially dark or badly color-biased footage weakens retention.
 
 **Current runtime vs vision:** present `media-worker/app/main.py` accepts `CreativeRenderRequest.pictureGrade` **per entire request**, and sets fallback G9 for a `local-media:` anime request with no explicit profile. An explicit supported alternate global profile is possible **now**, but verified section-specific `pictureGrade` controls/Java serialization/renderer boundaries/scene audio+caption parity **are not yet present**. The desired selective grading is an additive **future implementation and reproducible test task**, not a claim that documentation changed runtime. Do not deploy renderer changes while source119's local WhisperX CPU recovery runs. The existing source94 G9 approval/render remains historical evidence, not retrospectively failed merely because the new policy is different. The 1:1/square composition research below is separate and should not force identical grading across its test variants.
-
-
-# Final Visual Finishing Pipeline
 
 Updated: 2026-10-07
 
