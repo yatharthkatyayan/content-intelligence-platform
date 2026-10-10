@@ -1,0 +1,2404 @@
+{
+  "version": 1,
+  "sourceContentId": 119,
+  "pass": 2,
+  "status": "PASS_2_CHUNK_3_PROVISIONAL_CONTEXTUAL_REVIEW",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "priorPass2CumulativeReviewed": 320,
+  "firstWordIndex": 320,
+  "lastWordIndex": 479,
+  "reviewedWordCount": 160,
+  "pass2CumulativeReviewed": 480,
+  "nextOriginalWordIndex": 480,
+  "originalWordClockModificationCount": 0,
+  "allSourceWordsMutated": false,
+  "reviewMode": "Independent word-by-word Pass2 contextual review directly from original Spring raw #3081 and original dubbed CC #3083, then cross-check select safety flags against prior real same-source aligned local diagnostic evidence #3087/#3088/#3100. All raw word-index/text/start/end/confidence unchanged. No model-consumable listening in this chat; no native caption audio-certified READY.",
+  "sourceRawIssue": 3081,
+  "sourceCCIssue": 3083,
+  "additionalSourceAlignedEvidenceIssues": [
+    3087,
+    3088,
+    3100
+  ],
+  "reviewedFromDirectAudio": false,
+  "lexicalCorrectionProposals": [],
+  "unresolvedSourceCaptionSafety": [
+    {
+      "sourceRangeSeconds": [
+        319.5,
+        361.3
+      ],
+      "originalWordIndexes": [
+        320,
+        321,
+        322
+      ],
+      "issue": "Unindexed Uro techniques/questions before356; earliest raw `This little` timed to wrong preceding source speech; #3087 real spoken question through360. Avoid 2.34/2.06s false single-word holds.",
+      "evidence": [
+        3087,
+        3088
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        379,
+        395
+      ],
+      "originalWordIndexes": [
+        378,
+        379,
+        380,
+        381,
+        382
+      ],
+      "issue": "Raw `a friends or lovers` at381s contradicted by #3100 original-dub source-aligned `at a second life` at381.19–382.42; `friends or lovers` is 392.18–393.04, and other lines 382.9–389.93 absent from immutable raw global word list. Do not remap raw timestamps; recovered scope must be reconciled separately.",
+      "evidence": [
+        3100
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        423.477,
+        446.494
+      ],
+      "originalWordIndexes": [],
+      "issue": "23.017s zero raw words; CC80–85 contains garbled/noisy `Grenade Shit`/`Granite blast` and action cues. No independently accepted source word timeline for spoken attack or grunts; never infer real silence or caption-ready canonical shout from CC.",
+      "evidence": [
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        446.4,
+        449.4
+      ],
+      "originalWordIndexes": [
+        459,
+        463
+      ],
+      "issue": "After unindexed gap, raw `It came from that rooftop.` aligns with latter portion CC86 but cue's first part `Is she Gori?` unclear and unindexed.",
+      "evidence": [
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        451.7,
+        455
+      ],
+      "originalWordIndexes": [
+        469,
+        472,
+        478
+      ],
+      "issue": "Original model word confidences0.351/0.002/0.095 respectively; CC88 broadly supports phrase `Even with Rika protecting the stadium...` but no per-word native acoustic validation.",
+      "evidence": [
+        3083
+      ]
+    }
+  ],
+  "reviewedLowConfidenceOriginalIndexes": [
+    378,
+    379,
+    380,
+    381,
+    415,
+    458,
+    469,
+    472,
+    478
+  ],
+  "ccNonLexicalExactMatchIndexes": [
+    320,
+    379,
+    380,
+    381
+  ],
+  "words": [
+    {
+      "index": 320,
+      "original": "This",
+      "start": 356.26,
+      "end": 358.604,
+      "asrConfidence": 0.66,
+      "ccCueIds": [
+        60,
+        61
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_DISPLACED_RAW_WORD_CLOCK_SOURCE_AUDIO_UNSAFE",
+      "proposed": null,
+      "note": "Original `This` occupies 356.260–358.604 (2.344s), but same-source independent aligned #3087 still records Uro/Yuta question through ~360s and CC62 places `This little brat` 360–363s. Provenance mismatch: do not align `This` to this raw clock."
+    },
+    {
+      "index": 321,
+      "original": "little",
+      "start": 359.124,
+      "end": 361.187,
+      "asrConfidence": 0.588,
+      "ccCueIds": [
+        61,
+        62
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_DISPLACED_RAW_WORD_CLOCK_SOURCE_AUDIO_UNSAFE",
+      "proposed": null,
+      "note": "Original `little` occupies 359.124–361.187 (2.063s), discordant with connected original `This little brat` and competing source-dub window #3087 up to 360. No automatic word hold or time shifting."
+    },
+    {
+      "index": 322,
+      "original": "brat.",
+      "start": 361.328,
+      "end": 361.788,
+      "asrConfidence": 0.867,
+      "ccCueIds": [
+        62
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_DISPLACED_RAW_WORD_CLOCK_SOURCE_AUDIO_UNSAFE",
+      "proposed": null,
+      "note": "Original `brat.` begins 361.328; CC62 wording supports it, but first two raw words have invalid/displaced timing. Quarantine full three-word phrase pending native verification."
+    },
+    {
+      "index": 323,
+      "original": "Seriously?",
+      "start": 362.569,
+      "end": 363.29,
+      "asrConfidence": 0.876,
+      "ccCueIds": [
+        62,
+        63
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #323 'Seriously?' (362.569–363.290s; ASR confidence 0.876) against original dubbed CC cues 62,63. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 324,
+      "original": "Are",
+      "start": 363.671,
+      "end": 363.731,
+      "asrConfidence": 0.995,
+      "ccCueIds": [
+        63
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #324 'Are' (363.671–363.731s; ASR confidence 0.995) against original dubbed CC cue 63. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 325,
+      "original": "you",
+      "start": 363.771,
+      "end": 363.871,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        63
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #325 'you' (363.771–363.871s; ASR confidence 0.885) against original dubbed CC cue 63. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 326,
+      "original": "modern",
+      "start": 363.931,
+      "end": 364.192,
+      "asrConfidence": 0.938,
+      "ccCueIds": [
+        63
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #326 'modern' (363.931–364.192s; ASR confidence 0.938) against original dubbed CC cue 63. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 327,
+      "original": "day",
+      "start": 364.212,
+      "end": 364.372,
+      "asrConfidence": 0.809,
+      "ccCueIds": [
+        63
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #327 'day' (364.212–364.372s; ASR confidence 0.809) against original dubbed CC cue 63. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 328,
+      "original": "sorcerers",
+      "start": 364.412,
+      "end": 364.893,
+      "asrConfidence": 0.782,
+      "ccCueIds": [
+        63
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #328 'sorcerers' (364.412–364.893s; ASR confidence 0.782) against original dubbed CC cue 63. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 329,
+      "original": "that",
+      "start": 364.933,
+      "end": 365.133,
+      "asrConfidence": 0.922,
+      "ccCueIds": [
+        63
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #329 'that' (364.933–365.133s; ASR confidence 0.922) against original dubbed CC cue 63. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 330,
+      "original": "casual",
+      "start": 365.213,
+      "end": 365.654,
+      "asrConfidence": 0.888,
+      "ccCueIds": [
+        63
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #330 'casual' (365.213–365.654s; ASR confidence 0.888) against original dubbed CC cue 63. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 331,
+      "original": "about",
+      "start": 365.694,
+      "end": 365.874,
+      "asrConfidence": 0.9,
+      "ccCueIds": [
+        63
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #331 'about' (365.694–365.874s; ASR confidence 0.900) against original dubbed CC cue 63. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 332,
+      "original": "incarnation?",
+      "start": 365.914,
+      "end": 366.635,
+      "asrConfidence": 0.9,
+      "ccCueIds": [
+        63
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #332 'incarnation?' (365.914–366.635s; ASR confidence 0.900) against original dubbed CC cue 63. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 333,
+      "original": "To",
+      "start": 367.156,
+      "end": 367.296,
+      "asrConfidence": 0.808,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #333 'To' (367.156–367.296s; ASR confidence 0.808) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 334,
+      "original": "us",
+      "start": 367.356,
+      "end": 367.456,
+      "asrConfidence": 0.588,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #334 'us' (367.356–367.456s; ASR confidence 0.588) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 335,
+      "original": "from",
+      "start": 367.516,
+      "end": 367.637,
+      "asrConfidence": 0.966,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #335 'from' (367.516–367.637s; ASR confidence 0.966) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 336,
+      "original": "the",
+      "start": 367.677,
+      "end": 367.777,
+      "asrConfidence": 0.78,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #336 'the' (367.677–367.777s; ASR confidence 0.780) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 337,
+      "original": "old",
+      "start": 367.857,
+      "end": 368.017,
+      "asrConfidence": 0.662,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #337 'old' (367.857–368.017s; ASR confidence 0.662) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 338,
+      "original": "school,",
+      "start": 368.097,
+      "end": 368.398,
+      "asrConfidence": 0.783,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #338 'school,' (368.097–368.398s; ASR confidence 0.783) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 339,
+      "original": "this",
+      "start": 368.458,
+      "end": 368.618,
+      "asrConfidence": 0.899,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #339 'this' (368.458–368.618s; ASR confidence 0.899) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 340,
+      "original": "means",
+      "start": 368.658,
+      "end": 368.878,
+      "asrConfidence": 0.75,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #340 'means' (368.658–368.878s; ASR confidence 0.750) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 341,
+      "original": "coming",
+      "start": 368.927,
+      "end": 369.207,
+      "asrConfidence": 0.813,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #341 'coming' (368.927–369.207s; ASR confidence 0.813) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 342,
+      "original": "back",
+      "start": 369.247,
+      "end": 369.427,
+      "asrConfidence": 0.915,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #342 'back' (369.247–369.427s; ASR confidence 0.915) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 343,
+      "original": "from",
+      "start": 369.467,
+      "end": 369.608,
+      "asrConfidence": 0.912,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #343 'from' (369.467–369.608s; ASR confidence 0.912) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 344,
+      "original": "the",
+      "start": 369.628,
+      "end": 369.728,
+      "asrConfidence": 0.663,
+      "ccCueIds": [
+        64
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #344 'the' (369.628–369.728s; ASR confidence 0.663) against original dubbed CC cue 64. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 345,
+      "original": "dead",
+      "start": 369.808,
+      "end": 370.148,
+      "asrConfidence": 0.901,
+      "ccCueIds": [
+        64,
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #345 'dead' (369.808–370.148s; ASR confidence 0.901) against original dubbed CC cues 64,65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 346,
+      "original": "people",
+      "start": 370.769,
+      "end": 371.009,
+      "asrConfidence": 0.828,
+      "ccCueIds": [
+        64,
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #346 'people' (370.769–371.009s; ASR confidence 0.828) against original dubbed CC cues 64,65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 347,
+      "original": "who",
+      "start": 371.029,
+      "end": 371.169,
+      "asrConfidence": 0.907,
+      "ccCueIds": [
+        64,
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #347 'who' (371.029–371.169s; ASR confidence 0.907) against original dubbed CC cues 64,65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 348,
+      "original": "lived",
+      "start": 371.229,
+      "end": 371.429,
+      "asrConfidence": 0.865,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #348 'lived' (371.229–371.429s; ASR confidence 0.865) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 349,
+      "original": "out",
+      "start": 371.469,
+      "end": 371.57,
+      "asrConfidence": 0.835,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #349 'out' (371.469–371.570s; ASR confidence 0.835) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 350,
+      "original": "their",
+      "start": 371.59,
+      "end": 371.75,
+      "asrConfidence": 0.772,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #350 'their' (371.590–371.750s; ASR confidence 0.772) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 351,
+      "original": "lives",
+      "start": 371.81,
+      "end": 372.09,
+      "asrConfidence": 0.797,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #351 'lives' (371.810–372.090s; ASR confidence 0.797) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 352,
+      "original": "without",
+      "start": 372.13,
+      "end": 372.41,
+      "asrConfidence": 0.863,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #352 'without' (372.130–372.410s; ASR confidence 0.863) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 353,
+      "original": "regrets",
+      "start": 372.47,
+      "end": 373.071,
+      "asrConfidence": 0.754,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #353 'regrets' (372.470–373.071s; ASR confidence 0.754) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 354,
+      "original": "wouldn't",
+      "start": 373.331,
+      "end": 373.592,
+      "asrConfidence": 0.85,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #354 'wouldn't' (373.331–373.592s; ASR confidence 0.850) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 355,
+      "original": "accept",
+      "start": 373.652,
+      "end": 373.972,
+      "asrConfidence": 0.87,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #355 'accept' (373.652–373.972s; ASR confidence 0.870) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 356,
+      "original": "Kenjaku's",
+      "start": 374.012,
+      "end": 374.593,
+      "asrConfidence": 0.505,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #356 'Kenjaku's' (374.012–374.593s; ASR confidence 0.505) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 357,
+      "original": "offer",
+      "start": 374.733,
+      "end": 375.033,
+      "asrConfidence": 0.778,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #357 'offer' (374.733–375.033s; ASR confidence 0.778) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 358,
+      "original": "would",
+      "start": 375.113,
+      "end": 375.333,
+      "asrConfidence": 0.742,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #358 'would' (375.113–375.333s; ASR confidence 0.742) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 359,
+      "original": "they",
+      "start": 375.373,
+      "end": 375.614,
+      "asrConfidence": 0.692,
+      "ccCueIds": [
+        65
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #359 'they' (375.373–375.614s; ASR confidence 0.692) against original dubbed CC cue 65. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 360,
+      "original": "He's",
+      "start": 375.634,
+      "end": 376.575,
+      "asrConfidence": 0.525,
+      "ccCueIds": [
+        65,
+        66
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #360 'He's' (375.634–376.575s; ASR confidence 0.525) against original dubbed CC cues 65,66. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 361,
+      "original": "really",
+      "start": 376.655,
+      "end": 376.895,
+      "asrConfidence": 0.833,
+      "ccCueIds": [
+        65,
+        66
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #361 'really' (376.655–376.895s; ASR confidence 0.833) against original dubbed CC cues 65,66. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 362,
+      "original": "pissing",
+      "start": 377.015,
+      "end": 377.395,
+      "asrConfidence": 0.835,
+      "ccCueIds": [
+        65,
+        66
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #362 'pissing' (377.015–377.395s; ASR confidence 0.835) against original dubbed CC cues 65,66. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 363,
+      "original": "me",
+      "start": 377.455,
+      "end": 377.576,
+      "asrConfidence": 0.94,
+      "ccCueIds": [
+        66
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #363 'me' (377.455–377.576s; ASR confidence 0.940) against original dubbed CC cue 66. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 364,
+      "original": "off.",
+      "start": 377.776,
+      "end": 377.936,
+      "asrConfidence": 0.896,
+      "ccCueIds": [
+        66,
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #364 'off.' (377.776–377.936s; ASR confidence 0.896) against original dubbed CC cues 66,67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 365,
+      "original": "I",
+      "start": 378.336,
+      "end": 378.416,
+      "asrConfidence": 0.884,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #365 'I' (378.336–378.416s; ASR confidence 0.884) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 366,
+      "original": "like",
+      "start": 378.456,
+      "end": 378.617,
+      "asrConfidence": 0.812,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #366 'like' (378.456–378.617s; ASR confidence 0.812) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 367,
+      "original": "to",
+      "start": 378.657,
+      "end": 378.717,
+      "asrConfidence": 0.75,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #367 'to' (378.657–378.717s; ASR confidence 0.750) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 368,
+      "original": "think",
+      "start": 378.737,
+      "end": 378.897,
+      "asrConfidence": 0.811,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #368 'think' (378.737–378.897s; ASR confidence 0.811) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 369,
+      "original": "of",
+      "start": 378.937,
+      "end": 378.977,
+      "asrConfidence": 0.996,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #369 'of' (378.937–378.977s; ASR confidence 0.996) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 370,
+      "original": "the",
+      "start": 379.017,
+      "end": 379.097,
+      "asrConfidence": 0.829,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #370 'the' (379.017–379.097s; ASR confidence 0.829) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 371,
+      "original": "culling",
+      "start": 379.157,
+      "end": 379.497,
+      "asrConfidence": 0.969,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #371 'culling' (379.157–379.497s; ASR confidence 0.969) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 372,
+      "original": "game",
+      "start": 379.538,
+      "end": 379.758,
+      "asrConfidence": 0.942,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #372 'game' (379.538–379.758s; ASR confidence 0.942) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 373,
+      "original": "as",
+      "start": 379.798,
+      "end": 379.898,
+      "asrConfidence": 0.754,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #373 'as' (379.798–379.898s; ASR confidence 0.754) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 374,
+      "original": "the",
+      "start": 379.918,
+      "end": 379.998,
+      "asrConfidence": 0.828,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #374 'the' (379.918–379.998s; ASR confidence 0.828) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 375,
+      "original": "first",
+      "start": 380.058,
+      "end": 380.318,
+      "asrConfidence": 0.756,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #375 'first' (380.058–380.318s; ASR confidence 0.756) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 376,
+      "original": "step",
+      "start": 380.398,
+      "end": 380.739,
+      "asrConfidence": 0.965,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #376 'step' (380.398–380.739s; ASR confidence 0.965) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 377,
+      "original": "toward",
+      "start": 380.779,
+      "end": 380.959,
+      "asrConfidence": 0.867,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #377 'toward' (380.779–380.959s; ASR confidence 0.867) against original dubbed CC cue 67. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 378,
+      "original": "a",
+      "start": 380.979,
+      "end": 381.019,
+      "asrConfidence": 0.485,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "proposed": null,
+      "note": "`a` has raw confidence0.485 and begins `a friends or lovers`, while original CC67 and independent source-audio #3100 indicate `a chance at a second life`, not the next three raw words. Source phrase remains mixed/unsafe."
+    },
+    {
+      "index": 379,
+      "original": "friends",
+      "start": 381.067,
+      "end": 381.388,
+      "asrConfidence": 0.382,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_CONTRADICTED_BY_SOURCE_ALIGNED_DIAGNOSTIC",
+      "proposed": null,
+      "note": "Raw `friends` 381.067–381.388 (confidence0.382) conflicts with SAME original dubbed audio #3100: `at a second life` aligned381.194–382.417, with `friends` actually ~392.176–392.456. Preserve raw index/clock, reject caption use here."
+    },
+    {
+      "index": 380,
+      "original": "or",
+      "start": 381.448,
+      "end": 381.508,
+      "asrConfidence": 0.249,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_CONTRADICTED_BY_SOURCE_ALIGNED_DIAGNOSTIC",
+      "proposed": null,
+      "note": "Raw `or` 381.448–381.508 (confidence0.249) conflicts with #3100 `at a second life` and actual `or` near392.536–392.617. Do not repurpose raw clock to 392s."
+    },
+    {
+      "index": 381,
+      "original": "lovers.",
+      "start": 381.528,
+      "end": 381.708,
+      "asrConfidence": 0.378,
+      "ccCueIds": [
+        67
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_CONTRADICTED_BY_SOURCE_ALIGNED_DIAGNOSTIC",
+      "proposed": null,
+      "note": "Raw `lovers.`381.528–381.708 (confidence0.378) conflicts with #3100 `a second life` here and actual `lovers.` around392.677–393.037. Cannot merge or shift raw word without immutable identity violation."
+    },
+    {
+      "index": 382,
+      "original": "huh",
+      "start": 395.306,
+      "end": 395.647,
+      "asrConfidence": 0.707,
+      "ccCueIds": [
+        71
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "proposed": null,
+      "note": "Raw `huh`395.306–395.647 agrees CC71 Huh, but raw gap since381.708 hides real 381–393s speech independently recovered in original audio #3100; contextual individual word okay, gap remains source-caption unsafe."
+    },
+    {
+      "index": 383,
+      "original": "you",
+      "start": 397.109,
+      "end": 397.229,
+      "asrConfidence": 0.921,
+      "ccCueIds": [
+        72
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #383 'you' (397.109–397.229s; ASR confidence 0.921) against original dubbed CC cue 72. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 384,
+      "original": "know",
+      "start": 397.269,
+      "end": 397.429,
+      "asrConfidence": 0.681,
+      "ccCueIds": [
+        72
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #384 'know' (397.269–397.429s; ASR confidence 0.681) against original dubbed CC cue 72. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 385,
+      "original": "what",
+      "start": 397.489,
+      "end": 397.689,
+      "asrConfidence": 0.872,
+      "ccCueIds": [
+        72
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #385 'what' (397.489–397.689s; ASR confidence 0.872) against original dubbed CC cue 72. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 386,
+      "original": "until",
+      "start": 398.03,
+      "end": 398.29,
+      "asrConfidence": 0.888,
+      "ccCueIds": [
+        72
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #386 'until' (398.030–398.290s; ASR confidence 0.888) against original dubbed CC cue 72. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 387,
+      "original": "recently",
+      "start": 398.33,
+      "end": 398.731,
+      "asrConfidence": 0.86,
+      "ccCueIds": [
+        72
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #387 'recently' (398.330–398.731s; ASR confidence 0.860) against original dubbed CC cue 72. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 388,
+      "original": "I",
+      "start": 398.791,
+      "end": 398.831,
+      "asrConfidence": 0.9,
+      "ccCueIds": [
+        72
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #388 'I' (398.791–398.831s; ASR confidence 0.900) against original dubbed CC cue 72. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 389,
+      "original": "didn't",
+      "start": 398.851,
+      "end": 399.031,
+      "asrConfidence": 0.852,
+      "ccCueIds": [
+        72
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #389 'didn't' (398.851–399.031s; ASR confidence 0.852) against original dubbed CC cue 72. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 390,
+      "original": "have",
+      "start": 399.071,
+      "end": 399.191,
+      "asrConfidence": 0.986,
+      "ccCueIds": [
+        72
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #390 'have' (399.071–399.191s; ASR confidence 0.986) against original dubbed CC cue 72. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 391,
+      "original": "any",
+      "start": 399.231,
+      "end": 399.351,
+      "asrConfidence": 0.76,
+      "ccCueIds": [
+        72
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #391 'any' (399.231–399.351s; ASR confidence 0.760) against original dubbed CC cue 72. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 392,
+      "original": "friends",
+      "start": 399.392,
+      "end": 399.612,
+      "asrConfidence": 0.782,
+      "ccCueIds": [
+        72
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #392 'friends' (399.392–399.612s; ASR confidence 0.782) against original dubbed CC cue 72. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 393,
+      "original": "either",
+      "start": 399.672,
+      "end": 399.872,
+      "asrConfidence": 0.835,
+      "ccCueIds": [
+        72,
+        73
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #393 'either' (399.672–399.872s; ASR confidence 0.835) against original dubbed CC cues 72,73. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 394,
+      "original": "not",
+      "start": 400.493,
+      "end": 400.613,
+      "asrConfidence": 0.976,
+      "ccCueIds": [
+        72,
+        73
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #394 'not' (400.493–400.613s; ASR confidence 0.976) against original dubbed CC cues 72,73. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 395,
+      "original": "that",
+      "start": 400.633,
+      "end": 400.753,
+      "asrConfidence": 0.798,
+      "ccCueIds": [
+        72,
+        73
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #395 'that' (400.633–400.753s; ASR confidence 0.798) against original dubbed CC cues 72,73. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 396,
+      "original": "I",
+      "start": 400.773,
+      "end": 400.833,
+      "asrConfidence": 0.582,
+      "ccCueIds": [
+        72,
+        73
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #396 'I' (400.773–400.833s; ASR confidence 0.582) against original dubbed CC cues 72,73. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 397,
+      "original": "feel",
+      "start": 400.853,
+      "end": 401.034,
+      "asrConfidence": 0.913,
+      "ccCueIds": [
+        72,
+        73
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #397 'feel' (400.853–401.034s; ASR confidence 0.913) against original dubbed CC cues 72,73. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 398,
+      "original": "sorry",
+      "start": 401.074,
+      "end": 401.354,
+      "asrConfidence": 0.935,
+      "ccCueIds": [
+        72,
+        73
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #398 'sorry' (401.074–401.354s; ASR confidence 0.935) against original dubbed CC cues 72,73. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 399,
+      "original": "for",
+      "start": 401.394,
+      "end": 401.534,
+      "asrConfidence": 0.912,
+      "ccCueIds": [
+        73
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #399 'for' (401.394–401.534s; ASR confidence 0.912) against original dubbed CC cue 73. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 400,
+      "original": "you",
+      "start": 401.554,
+      "end": 401.694,
+      "asrConfidence": 0.751,
+      "ccCueIds": [
+        73
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #400 'you' (401.554–401.694s; ASR confidence 0.751) against original dubbed CC cue 73. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 401,
+      "original": "this",
+      "start": 402.776,
+      "end": 402.956,
+      "asrConfidence": 0.836,
+      "ccCueIds": [
+        73
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #401 'this' (402.776–402.956s; ASR confidence 0.836) against original dubbed CC cue 73. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 402,
+      "original": "feeling",
+      "start": 403.176,
+      "end": 403.597,
+      "asrConfidence": 0.751,
+      "ccCueIds": [
+        73
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #402 'feeling' (403.176–403.597s; ASR confidence 0.751) against original dubbed CC cue 73. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 403,
+      "original": "it's",
+      "start": 404.118,
+      "end": 404.238,
+      "asrConfidence": 0.79,
+      "ccCueIds": [
+        73,
+        74
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #403 'it's' (404.118–404.238s; ASR confidence 0.790) against original dubbed CC cues 73,74. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 404,
+      "original": "like",
+      "start": 404.258,
+      "end": 404.378,
+      "asrConfidence": 0.859,
+      "ccCueIds": [
+        74
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #404 'like' (404.258–404.378s; ASR confidence 0.859) against original dubbed CC cue 74. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 405,
+      "original": "he's",
+      "start": 404.418,
+      "end": 404.578,
+      "asrConfidence": 0.582,
+      "ccCueIds": [
+        74
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #405 'he's' (404.418–404.578s; ASR confidence 0.582) against original dubbed CC cue 74. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 406,
+      "original": "hunting",
+      "start": 404.638,
+      "end": 405.019,
+      "asrConfidence": 0.849,
+      "ccCueIds": [
+        74
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #406 'hunting' (404.638–405.019s; ASR confidence 0.849) against original dubbed CC cue 74. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 407,
+      "original": "for",
+      "start": 405.035,
+      "end": 405.156,
+      "asrConfidence": 0.77,
+      "ccCueIds": [
+        74
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #407 'for' (405.035–405.156s; ASR confidence 0.770) against original dubbed CC cue 74. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 408,
+      "original": "things",
+      "start": 405.196,
+      "end": 405.396,
+      "asrConfidence": 0.942,
+      "ccCueIds": [
+        74
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #408 'things' (405.196–405.396s; ASR confidence 0.942) against original dubbed CC cue 74. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 409,
+      "original": "that",
+      "start": 405.436,
+      "end": 405.556,
+      "asrConfidence": 0.97,
+      "ccCueIds": [
+        74
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #409 'that' (405.436–405.556s; ASR confidence 0.970) against original dubbed CC cue 74. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 410,
+      "original": "trigger",
+      "start": 405.657,
+      "end": 406.037,
+      "asrConfidence": 0.866,
+      "ccCueIds": [
+        74
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #410 'trigger' (405.657–406.037s; ASR confidence 0.866) against original dubbed CC cue 74. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 411,
+      "original": "me.",
+      "start": 406.077,
+      "end": 406.318,
+      "asrConfidence": 0.939,
+      "ccCueIds": [
+        74
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #411 'me.' (406.077–406.318s; ASR confidence 0.939) against original dubbed CC cue 74. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 412,
+      "original": "Your",
+      "start": 407.58,
+      "end": 407.8,
+      "asrConfidence": 0.935,
+      "ccCueIds": [
+        75
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #412 'Your' (407.580–407.800s; ASR confidence 0.935) against original dubbed CC cue 75. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 413,
+      "original": "pain",
+      "start": 407.84,
+      "end": 408.101,
+      "asrConfidence": 0.884,
+      "ccCueIds": [
+        75
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #413 'pain' (407.840–408.101s; ASR confidence 0.884) against original dubbed CC cue 75. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 414,
+      "original": "was",
+      "start": 408.121,
+      "end": 408.281,
+      "asrConfidence": 0.646,
+      "ccCueIds": [
+        75
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #414 'was' (408.121–408.281s; ASR confidence 0.646) against original dubbed CC cue 75. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 415,
+      "original": "caused",
+      "start": 408.321,
+      "end": 408.542,
+      "asrConfidence": 0.384,
+      "ccCueIds": [
+        75
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "proposed": null,
+      "note": "Raw `caused` has low model confidence0.384, but CC75 includes `caused`; no evidence to rewrite or fabricate duration. Keep provisional text with low-confidence warning."
+    },
+    {
+      "index": 416,
+      "original": "thousands",
+      "start": 408.582,
+      "end": 408.962,
+      "asrConfidence": 0.837,
+      "ccCueIds": [
+        75,
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #416 'thousands' (408.582–408.962s; ASR confidence 0.837) against original dubbed CC cues 75,76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 417,
+      "original": "of",
+      "start": 409.003,
+      "end": 409.083,
+      "asrConfidence": 0.814,
+      "ccCueIds": [
+        75,
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #417 'of' (409.003–409.083s; ASR confidence 0.814) against original dubbed CC cues 75,76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 418,
+      "original": "years",
+      "start": 409.123,
+      "end": 409.363,
+      "asrConfidence": 0.729,
+      "ccCueIds": [
+        75,
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #418 'years' (409.123–409.363s; ASR confidence 0.729) against original dubbed CC cues 75,76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 419,
+      "original": "ago.",
+      "start": 409.403,
+      "end": 409.584,
+      "asrConfidence": 0.872,
+      "ccCueIds": [
+        75,
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #419 'ago.' (409.403–409.584s; ASR confidence 0.872) against original dubbed CC cues 75,76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 420,
+      "original": "The",
+      "start": 409.904,
+      "end": 410.004,
+      "asrConfidence": 0.817,
+      "ccCueIds": [
+        75,
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #420 'The' (409.904–410.004s; ASR confidence 0.817) against original dubbed CC cues 75,76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 421,
+      "original": "people",
+      "start": 410.044,
+      "end": 410.285,
+      "asrConfidence": 0.834,
+      "ccCueIds": [
+        75,
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #421 'people' (410.044–410.285s; ASR confidence 0.834) against original dubbed CC cues 75,76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 422,
+      "original": "alive",
+      "start": 410.365,
+      "end": 410.625,
+      "asrConfidence": 0.998,
+      "ccCueIds": [
+        75,
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #422 'alive' (410.365–410.625s; ASR confidence 0.998) against original dubbed CC cues 75,76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 423,
+      "original": "today",
+      "start": 410.665,
+      "end": 410.866,
+      "asrConfidence": 0.855,
+      "ccCueIds": [
+        75,
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #423 'today' (410.665–410.866s; ASR confidence 0.855) against original dubbed CC cues 75,76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 424,
+      "original": "have",
+      "start": 410.906,
+      "end": 411.026,
+      "asrConfidence": 0.747,
+      "ccCueIds": [
+        75,
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #424 'have' (410.906–411.026s; ASR confidence 0.747) against original dubbed CC cues 75,76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 425,
+      "original": "nothing",
+      "start": 411.066,
+      "end": 411.307,
+      "asrConfidence": 0.989,
+      "ccCueIds": [
+        75,
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #425 'nothing' (411.066–411.307s; ASR confidence 0.989) against original dubbed CC cues 75,76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 426,
+      "original": "to",
+      "start": 411.347,
+      "end": 411.407,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #426 'to' (411.347–411.407s; ASR confidence 0.874) against original dubbed CC cue 76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 427,
+      "original": "do",
+      "start": 411.467,
+      "end": 411.607,
+      "asrConfidence": 0.919,
+      "ccCueIds": [
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #427 'do' (411.467–411.607s; ASR confidence 0.919) against original dubbed CC cue 76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 428,
+      "original": "with",
+      "start": 411.647,
+      "end": 411.767,
+      "asrConfidence": 0.87,
+      "ccCueIds": [
+        76
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #428 'with' (411.647–411.767s; ASR confidence 0.870) against original dubbed CC cue 76. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 429,
+      "original": "your",
+      "start": 411.807,
+      "end": 411.968,
+      "asrConfidence": 0.768,
+      "ccCueIds": [
+        76,
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #429 'your' (411.807–411.968s; ASR confidence 0.768) against original dubbed CC cues 76,77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 430,
+      "original": "regrets.",
+      "start": 411.988,
+      "end": 412.489,
+      "asrConfidence": 0.911,
+      "ccCueIds": [
+        76,
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #430 'regrets.' (411.988–412.489s; ASR confidence 0.911) against original dubbed CC cues 76,77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 431,
+      "original": "How",
+      "start": 412.869,
+      "end": 412.99,
+      "asrConfidence": 0.981,
+      "ccCueIds": [
+        76,
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #431 'How' (412.869–412.990s; ASR confidence 0.981) against original dubbed CC cues 76,77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 432,
+      "original": "many",
+      "start": 413.03,
+      "end": 413.23,
+      "asrConfidence": 0.833,
+      "ccCueIds": [
+        76,
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #432 'many' (413.030–413.230s; ASR confidence 0.833) against original dubbed CC cues 76,77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 433,
+      "original": "have",
+      "start": 413.29,
+      "end": 413.43,
+      "asrConfidence": 0.88,
+      "ccCueIds": [
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #433 'have' (413.290–413.430s; ASR confidence 0.880) against original dubbed CC cue 77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 434,
+      "original": "to",
+      "start": 413.45,
+      "end": 413.551,
+      "asrConfidence": 0.89,
+      "ccCueIds": [
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #434 'to' (413.450–413.551s; ASR confidence 0.890) against original dubbed CC cue 77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 435,
+      "original": "die",
+      "start": 413.611,
+      "end": 413.851,
+      "asrConfidence": 0.891,
+      "ccCueIds": [
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #435 'die' (413.611–413.851s; ASR confidence 0.891) against original dubbed CC cue 77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 436,
+      "original": "until",
+      "start": 413.911,
+      "end": 414.112,
+      "asrConfidence": 0.818,
+      "ccCueIds": [
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #436 'until' (413.911–414.112s; ASR confidence 0.818) against original dubbed CC cue 77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 437,
+      "original": "you",
+      "start": 414.152,
+      "end": 414.272,
+      "asrConfidence": 0.989,
+      "ccCueIds": [
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #437 'you' (414.152–414.272s; ASR confidence 0.989) against original dubbed CC cue 77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 438,
+      "original": "finally",
+      "start": 414.332,
+      "end": 414.713,
+      "asrConfidence": 0.88,
+      "ccCueIds": [
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #438 'finally' (414.332–414.713s; ASR confidence 0.880) against original dubbed CC cue 77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 439,
+      "original": "feel",
+      "start": 414.773,
+      "end": 414.993,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #439 'feel' (414.773–414.993s; ASR confidence 0.874) against original dubbed CC cue 77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 440,
+      "original": "avenged?",
+      "start": 415.013,
+      "end": 415.414,
+      "asrConfidence": 0.587,
+      "ccCueIds": [
+        77
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #440 'avenged?' (415.013–415.414s; ASR confidence 0.587) against original dubbed CC cue 77. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 441,
+      "original": "Wait",
+      "start": 416.376,
+      "end": 416.716,
+      "asrConfidence": 0.581,
+      "ccCueIds": [
+        78
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #441 'Wait' (416.376–416.716s; ASR confidence 0.581) against original dubbed CC cue 78. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 442,
+      "original": "just",
+      "start": 416.776,
+      "end": 417.037,
+      "asrConfidence": 0.805,
+      "ccCueIds": [
+        78
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #442 'just' (416.776–417.037s; ASR confidence 0.805) against original dubbed CC cue 78. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 443,
+      "original": "a",
+      "start": 417.096,
+      "end": 417.116,
+      "asrConfidence": 0.995,
+      "ccCueIds": [
+        78
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #443 'a' (417.096–417.116s; ASR confidence 0.995) against original dubbed CC cue 78. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 444,
+      "original": "minute.",
+      "start": 417.217,
+      "end": 417.578,
+      "asrConfidence": 0.962,
+      "ccCueIds": [
+        78
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #444 'minute.' (417.217–417.578s; ASR confidence 0.962) against original dubbed CC cue 78. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 445,
+      "original": "Are",
+      "start": 418.24,
+      "end": 418.361,
+      "asrConfidence": 0.93,
+      "ccCueIds": [
+        78
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #445 'Are' (418.240–418.361s; ASR confidence 0.930) against original dubbed CC cue 78. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 446,
+      "original": "you",
+      "start": 418.401,
+      "end": 418.561,
+      "asrConfidence": 0.805,
+      "ccCueIds": [
+        78
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #446 'you' (418.401–418.561s; ASR confidence 0.805) against original dubbed CC cue 78. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 447,
+      "original": "one",
+      "start": 418.662,
+      "end": 418.762,
+      "asrConfidence": 0.679,
+      "ccCueIds": [
+        78
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #447 'one' (418.662–418.762s; ASR confidence 0.679) against original dubbed CC cue 78. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 448,
+      "original": "of",
+      "start": 418.782,
+      "end": 418.842,
+      "asrConfidence": 0.747,
+      "ccCueIds": [
+        78
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #448 'of' (418.782–418.842s; ASR confidence 0.747) against original dubbed CC cue 78. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 449,
+      "original": "the",
+      "start": 418.882,
+      "end": 418.963,
+      "asrConfidence": 0.831,
+      "ccCueIds": [
+        78
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #449 'the' (418.882–418.963s; ASR confidence 0.831) against original dubbed CC cue 78. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 450,
+      "original": "Fujiwara?",
+      "start": 419.023,
+      "end": 420.146,
+      "asrConfidence": 0.773,
+      "ccCueIds": [
+        78,
+        79
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "`Fujiwara?` appears as character/clan name in same-dub CC78 and original raw; preserve canonical Fujiwara spelling, phonetic/audio approval not claimed."
+    },
+    {
+      "index": 451,
+      "original": "How",
+      "start": 420.728,
+      "end": 420.889,
+      "asrConfidence": 0.533,
+      "ccCueIds": [
+        78,
+        79
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #451 'How' (420.728–420.889s; ASR confidence 0.533) against original dubbed CC cues 78,79. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 452,
+      "original": "can",
+      "start": 420.929,
+      "end": 421.09,
+      "asrConfidence": 0.646,
+      "ccCueIds": [
+        78,
+        79
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #452 'can' (420.929–421.090s; ASR confidence 0.646) against original dubbed CC cues 78,79. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 453,
+      "original": "anyone",
+      "start": 421.17,
+      "end": 421.511,
+      "asrConfidence": 0.813,
+      "ccCueIds": [
+        79
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #453 'anyone' (421.170–421.511s; ASR confidence 0.813) against original dubbed CC cue 79. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 454,
+      "original": "from",
+      "start": 421.551,
+      "end": 421.691,
+      "asrConfidence": 0.534,
+      "ccCueIds": [
+        79
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #454 'from' (421.551–421.691s; ASR confidence 0.534) against original dubbed CC cue 79. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 455,
+      "original": "your",
+      "start": 421.712,
+      "end": 421.892,
+      "asrConfidence": 0.786,
+      "ccCueIds": [
+        79
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #455 'your' (421.712–421.892s; ASR confidence 0.786) against original dubbed CC cue 79. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 456,
+      "original": "bloodline",
+      "start": 421.952,
+      "end": 422.815,
+      "asrConfidence": 0.503,
+      "ccCueIds": [
+        79
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #456 'bloodline' (421.952–422.815s; ASR confidence 0.503) against original dubbed CC cue 79. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 457,
+      "original": "understand",
+      "start": 422.855,
+      "end": 423.357,
+      "asrConfidence": 0.932,
+      "ccCueIds": [
+        79
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #457 'understand' (422.855–423.357s; ASR confidence 0.932) against original dubbed CC cue 79. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 458,
+      "original": "me?",
+      "start": 423.417,
+      "end": 423.477,
+      "asrConfidence": 0.332,
+      "ccCueIds": [
+        79
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "proposed": null,
+      "note": "Raw `me?` confidence0.332 but CC79 also says `understand me?`; retain provisionally as contextual, don't infer speaker-timing accuracy."
+    },
+    {
+      "index": 459,
+      "original": "It",
+      "start": 446.494,
+      "end": 446.614,
+      "asrConfidence": 0.684,
+      "ccCueIds": [
+        86
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "proposed": null,
+      "note": "First raw index after 23.017s missing-word interval (~423.477–446.494). CC80–85 include garbled shouting and a purported `Granite blast`, then CC86 `Is she Gori? It came from that rooftop.` The raw `It` at446.494 cannot validate omitted words or CC86's malformed first clause."
+    },
+    {
+      "index": 460,
+      "original": "came",
+      "start": 447.615,
+      "end": 447.796,
+      "asrConfidence": 0.958,
+      "ccCueIds": [
+        86
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #460 'came' (447.615–447.796s; ASR confidence 0.958) against original dubbed CC cue 86. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 461,
+      "original": "from",
+      "start": 447.836,
+      "end": 447.956,
+      "asrConfidence": 0.926,
+      "ccCueIds": [
+        86
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #461 'from' (447.836–447.956s; ASR confidence 0.926) against original dubbed CC cue 86. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 462,
+      "original": "that",
+      "start": 447.996,
+      "end": 448.136,
+      "asrConfidence": 0.876,
+      "ccCueIds": [
+        86
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #462 'that' (447.996–448.136s; ASR confidence 0.876) against original dubbed CC cue 86. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 463,
+      "original": "rooftop.",
+      "start": 448.196,
+      "end": 448.717,
+      "asrConfidence": 0.774,
+      "ccCueIds": [
+        86
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #463 'rooftop.' (448.196–448.717s; ASR confidence 0.774) against original dubbed CC cue 86. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 464,
+      "original": "Too",
+      "start": 449.397,
+      "end": 449.578,
+      "asrConfidence": 0.928,
+      "ccCueIds": [
+        86,
+        87
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #464 'Too' (449.397–449.578s; ASR confidence 0.928) against original dubbed CC cues 86,87. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 465,
+      "original": "close",
+      "start": 449.618,
+      "end": 449.858,
+      "asrConfidence": 0.903,
+      "ccCueIds": [
+        86,
+        87
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #465 'close' (449.618–449.858s; ASR confidence 0.903) against original dubbed CC cues 86,87. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 466,
+      "original": "for",
+      "start": 449.878,
+      "end": 449.998,
+      "asrConfidence": 0.8,
+      "ccCueIds": [
+        86,
+        87
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #466 'for' (449.878–449.998s; ASR confidence 0.800) against original dubbed CC cues 86,87. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 467,
+      "original": "comfort.",
+      "start": 450.098,
+      "end": 450.579,
+      "asrConfidence": 0.957,
+      "ccCueIds": [
+        86,
+        87
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #467 'comfort.' (450.098–450.579s; ASR confidence 0.957) against original dubbed CC cues 86,87. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 468,
+      "original": "Even",
+      "start": 451.56,
+      "end": 451.76,
+      "asrConfidence": 0.925,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #468 'Even' (451.560–451.760s; ASR confidence 0.925) against original dubbed CC cue 88. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 469,
+      "original": "with",
+      "start": 451.8,
+      "end": 451.92,
+      "asrConfidence": 0.351,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "proposed": null,
+      "note": "Raw `with` model confidence0.351, corroborated by CC88 `Even with Rika`; no direct audio/per-word alignment."
+    },
+    {
+      "index": 470,
+      "original": "Rika",
+      "start": 451.98,
+      "end": 452.261,
+      "asrConfidence": 0.564,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #470 'Rika' (451.980–452.261s; ASR confidence 0.564) against original dubbed CC cue 88. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 471,
+      "original": "protecting",
+      "start": 452.301,
+      "end": 452.721,
+      "asrConfidence": 0.615,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #471 'protecting' (452.301–452.721s; ASR confidence 0.615) against original dubbed CC cue 88. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 472,
+      "original": "the",
+      "start": 452.741,
+      "end": 452.801,
+      "asrConfidence": 0.002,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "proposed": null,
+      "note": "Raw `the` model confidence0.002, nevertheless CC88 explicitly `Rika protecting the stadium`; retained as contextual/very low confidence, not acoustically verified."
+    },
+    {
+      "index": 473,
+      "original": "stadium.",
+      "start": 452.859,
+      "end": 453.359,
+      "asrConfidence": 0.807,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #473 'stadium.' (452.859–453.359s; ASR confidence 0.807) against original dubbed CC cue 88. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 474,
+      "original": "A",
+      "start": 453.82,
+      "end": 453.86,
+      "asrConfidence": 0.903,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #474 'A' (453.820–453.860s; ASR confidence 0.903) against original dubbed CC cue 88. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 475,
+      "original": "direct",
+      "start": 453.9,
+      "end": 454.161,
+      "asrConfidence": 0.894,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #475 'direct' (453.900–454.161s; ASR confidence 0.894) against original dubbed CC cue 88. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 476,
+      "original": "hit",
+      "start": 454.201,
+      "end": 454.421,
+      "asrConfidence": 0.684,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #476 'hit' (454.201–454.421s; ASR confidence 0.684) against original dubbed CC cue 88. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 477,
+      "original": "from",
+      "start": 454.441,
+      "end": 454.561,
+      "asrConfidence": 0.552,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #477 'from' (454.441–454.561s; ASR confidence 0.552) against original dubbed CC cue 88. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    },
+    {
+      "index": 478,
+      "original": "an",
+      "start": 454.581,
+      "end": 454.621,
+      "asrConfidence": 0.095,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_UNRESOLVED_CAPTION_SAFETY",
+      "proposed": null,
+      "note": "Raw `an` confidence0.095; original CC88 `an attack on that level` corroborates sequence context only; native caption word-level timing not independently verified."
+    },
+    {
+      "index": 479,
+      "original": "attack",
+      "start": 454.682,
+      "end": 454.982,
+      "asrConfidence": 0.906,
+      "ccCueIds": [
+        88
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXT_SUPPORTED_UNCHANGED",
+      "proposed": null,
+      "note": "Checked source119 immutable raw #479 'attack' (454.682–454.982s; ASR confidence 0.906) against original dubbed CC cue 88. Matching CC token supports contextual text only; source audio/word timing not directly heard."
+    }
+  ],
+  "independentPass2Complete": false,
+  "springReady": false,
+  "phaseNextAction": "Continue independent Pass2 original indexes480–639, preserve immutable index/timing baseline, do not import provisional corrections or render while audio/caption safety unresolved."
+}
