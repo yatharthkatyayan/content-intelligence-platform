@@ -25,9 +25,9 @@ Only after both *correcting* passes, resolve each known lexical omission/error, 
 
 **Source119 grandfathered remediation ONLY:** original indexed Pass1+Pass2 already reviewed all **1,733** raw words but did not finish corrections. **Do not discard or repeat them**; run **two additional focused independent correction passes** on the **union** of both old pass findings, CC discrepancies, low-confidence words, real omitted/unindexed passages and adjacent phrases. Resolve, reconcile, approve final overlay and Spring READY before any further Short production. This extra pair is **not** standard for next episodes. Read `docs/transcript-verification/source-119-two-pass-quality-audit-2026-10-11.md`, Phase33 risk ledger and active source119 run.
 
-## 2026-10-11 P0 binding gate — deferred direct listening, two correction adjudication passes
+## 2026-10-11 SOURCE119-only historical extra correction closure — future episodes follow newest P0
 
-**Important: this is a NEW post-two-pass correction-closure requirement, not a reset of successful full-episode ASR or of completed indexed reviews.** Every Short agent must read this section and `AGENTS.md` P0 before attempting transcript verification, Episode Intelligence, source-scene planning, FinalPlan or render.
+**Important: this section applies to source119's one-time review-only legacy remediation. It is not a future default. Future episodes correct within their original two complete passes as described in the newest P0 above.** Every Short agent must read this section and `AGENTS.md` P0 before attempting transcript verification, Episode Intelligence, source-scene planning, FinalPlan or render.
 
 ### Deferred requirement versus non-deferred requirements
 
