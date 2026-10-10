@@ -3,7 +3,7 @@
   "sourceContentId": 119,
   "sourceTitle": "Jujutsu Kaisen S03E12 — English Dub",
   "pass": 1,
-  "status": "PASS_1_CHUNK_3_PROVISIONAL_WORD_REVIEW_IN_PROGRESS",
+  "status": "PASS_1_CHUNK_4_PROVISIONAL_WORD_REVIEW_IN_PROGRESS",
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
@@ -490,11 +490,171 @@
     476,
     477,
     478,
-    479
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560,
+    561,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639
   ],
-  "reviewedThroughWordIndex": 479,
-  "reviewedWordCount": 480,
-  "reviewMode": "Pass1 contiguous original source-fingerprinted WHISPER_X word-by-word indexed lexical/contextual audit against original dubbed CC and previously completed original-source local acoustic diagnostic results. Through index479; this ChatGPT session did NOT directly listen to proxy/source audio. Displaced words, gaps, even CC-matched low-confidence words remain provisional/unsafe; original 1733 indexes and source-word timestamps preserved. No correction imported, no Spring READY, no Pass2.",
+  "reviewedThroughWordIndex": 639,
+  "reviewedWordCount": 640,
+  "reviewMode": "Pass1 contiguous source-fingerprinted WHISPER_X original word indexes0-639 individually compared against CC cue provenance and saved genuine local original-English-dub diagnostics. In this current ChatGPT session no source/proxy audio was directly listened to; lexical decisions remain provisional, original 1733 word identity/clock and all 140 caches immutable; disputed shifted clips are native-caption-unsafe. Pass2 and Spring READY not started.",
   "sourceCaptionCueEvidenceIssue": 3083,
   "authoritativeRawContextIssue": 3081,
   "reviewedWords": [
@@ -6944,6 +7104,2115 @@
       "review": "PROVISIONAL_UNCHANGED",
       "proposed": null,
       "note": null
+    },
+    {
+      "index": 480,
+      "original": "on",
+      "start": 455.042,
+      "end": 455.122,
+      "asrConfidence": 0.878,
+      "ccCueIds": [
+        88
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 481,
+      "original": "that",
+      "start": 455.182,
+      "end": 455.363,
+      "asrConfidence": 0.69,
+      "ccCueIds": [
+        88
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 482,
+      "original": "level",
+      "start": 455.403,
+      "end": 455.763,
+      "asrConfidence": 0.724,
+      "ccCueIds": [
+        88
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 483,
+      "original": "will",
+      "start": 456.204,
+      "end": 456.344,
+      "asrConfidence": 0.48,
+      "ccCueIds": [
+        88
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.48; dub CC cue88 confirms `will leave several people dead` lexically; independent Pass2/audio check, not accepted"
+    },
+    {
+      "index": 484,
+      "original": "leave",
+      "start": 456.364,
+      "end": 456.484,
+      "asrConfidence": 0.127,
+      "ccCueIds": [
+        88
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.127 despite cue88 `will leave several people dead`; contextual support only"
+    },
+    {
+      "index": 485,
+      "original": "several",
+      "start": 456.584,
+      "end": 456.905,
+      "asrConfidence": 0.95,
+      "ccCueIds": [
+        88
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 486,
+      "original": "people",
+      "start": 456.945,
+      "end": 457.265,
+      "asrConfidence": 0.452,
+      "ccCueIds": [
+        88
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.452; 'people' occurs in CC cue88, timing still original"
+    },
+    {
+      "index": 487,
+      "original": "dead.",
+      "start": 457.306,
+      "end": 457.566,
+      "asrConfidence": 0.974,
+      "ccCueIds": [
+        88
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 488,
+      "original": "So",
+      "start": 458.167,
+      "end": 458.307,
+      "asrConfidence": 0.868,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 489,
+      "original": "I",
+      "start": 458.387,
+      "end": 458.427,
+      "asrConfidence": 0.989,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 490,
+      "original": "have",
+      "start": 458.467,
+      "end": 458.628,
+      "asrConfidence": 0.7,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 491,
+      "original": "to",
+      "start": 458.648,
+      "end": 458.688,
+      "asrConfidence": 0.376,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.376; CC cue89 includes 'have to take', provisional"
+    },
+    {
+      "index": 492,
+      "original": "take",
+      "start": 458.748,
+      "end": 458.908,
+      "asrConfidence": 0.838,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 493,
+      "original": "Ishigori",
+      "start": 458.968,
+      "end": 459.589,
+      "asrConfidence": 0.734,
+      "ccCueIds": [
+        88,
+        89
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 494,
+      "original": "up",
+      "start": 459.649,
+      "end": 459.749,
+      "asrConfidence": 0.368,
+      "ccCueIds": [
+        89
+      ],
+      "review": "PROVISIONAL_CORRECTION",
+      "proposed": "out",
+      "note": "Original English dub CC cue89 'take Ishigori out first' vs WhisperX raw `up` at459.647–459.747; likely same one-word phonetic slot, independent Pass2/audio needed"
+    },
+    {
+      "index": 495,
+      "original": "first.",
+      "start": 459.849,
+      "end": 460.17,
+      "asrConfidence": 0.786,
+      "ccCueIds": [
+        89,
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 496,
+      "original": "Now",
+      "start": 460.651,
+      "end": 460.791,
+      "asrConfidence": 0.987,
+      "ccCueIds": [
+        89,
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 497,
+      "original": "that",
+      "start": 460.831,
+      "end": 460.931,
+      "asrConfidence": 0.851,
+      "ccCueIds": [
+        89,
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 498,
+      "original": "Kudo,",
+      "start": 460.991,
+      "end": 461.352,
+      "asrConfidence": 0.841,
+      "ccCueIds": [
+        89,
+        90
+      ],
+      "review": "PROVISIONAL_CORRECTION",
+      "proposed": "Kuro,",
+      "note": "Raw `Kudo,` is incomplete Kurourushi name, CC cue90 writes 'Kudo, Urushi'; canonical character is Kurourushi, splitting/phoneme unknown; Pass2 corroboration required"
+    },
+    {
+      "index": 499,
+      "original": "Rushi,",
+      "start": 461.432,
+      "end": 461.772,
+      "asrConfidence": 0.741,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_CORRECTION",
+      "proposed": "Urushi,",
+      "note": "Raw `Rushi,` missing initial U in Kurourushi; CC cue90 'Urushi'; preserve original index/clock; never assert 2-token vs 1-name acoustics"
+    },
+    {
+      "index": 500,
+      "original": "and",
+      "start": 461.813,
+      "end": 461.893,
+      "asrConfidence": 0.579,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 501,
+      "original": "Drew",
+      "start": 461.933,
+      "end": 462.193,
+      "asrConfidence": 0.554,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_CORRECTION",
+      "proposed": "Dhruv",
+      "note": "Raw `Drew` while English CC cue90 'Druve' and canonical JJK character Dhruv Lakdawalla. Spelling/context only, exact spoken form requires independent Pass2"
+    },
+    {
+      "index": 502,
+      "original": "are",
+      "start": 462.273,
+      "end": 462.353,
+      "asrConfidence": 0.29,
+      "ccCueIds": [
+        90
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.290; CC cue90 includes 'are gone', provisional"
+    },
+    {
+      "index": 503,
+      "original": "gone,",
+      "start": 462.393,
+      "end": 462.774,
+      "asrConfidence": 0.822,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 504,
+      "original": "I",
+      "start": 463.095,
+      "end": 463.155,
+      "asrConfidence": 0.673,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 505,
+      "original": "have",
+      "start": 463.195,
+      "end": 463.315,
+      "asrConfidence": 0.87,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 506,
+      "original": "no",
+      "start": 463.355,
+      "end": 463.495,
+      "asrConfidence": 0.879,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 507,
+      "original": "reason",
+      "start": 463.555,
+      "end": 463.896,
+      "asrConfidence": 0.768,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 508,
+      "original": "to",
+      "start": 463.936,
+      "end": 463.996,
+      "asrConfidence": 0.892,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 509,
+      "original": "let",
+      "start": 464.056,
+      "end": 464.216,
+      "asrConfidence": 0.888,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 510,
+      "original": "Ishigori",
+      "start": 464.276,
+      "end": 464.877,
+      "asrConfidence": 0.656,
+      "ccCueIds": [
+        90
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 511,
+      "original": "free.",
+      "start": 465.156,
+      "end": 465.536,
+      "asrConfidence": 0.725,
+      "ccCueIds": [
+        90,
+        91
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 512,
+      "original": "I'll",
+      "start": 465.556,
+      "end": 466.037,
+      "asrConfidence": 0.368,
+      "ccCueIds": [
+        90,
+        91
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.368; CC cue91 includes 'I'll take both', provisional"
+    },
+    {
+      "index": 513,
+      "original": "take",
+      "start": 466.057,
+      "end": 466.217,
+      "asrConfidence": 0.446,
+      "ccCueIds": [
+        91
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.446; CC cue91 includes 'I'll take both', provisional"
+    },
+    {
+      "index": 514,
+      "original": "both",
+      "start": 466.257,
+      "end": 466.418,
+      "asrConfidence": 0.411,
+      "ccCueIds": [
+        91
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.411; CC cue91 includes 'take both him', provisional"
+    },
+    {
+      "index": 515,
+      "original": "him",
+      "start": 466.478,
+      "end": 466.718,
+      "asrConfidence": 0.696,
+      "ccCueIds": [
+        91
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 516,
+      "original": "and",
+      "start": 466.838,
+      "end": 466.978,
+      "asrConfidence": 0.827,
+      "ccCueIds": [
+        91
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 517,
+      "original": "Okotsu.",
+      "start": 467.059,
+      "end": 467.68,
+      "asrConfidence": 0.604,
+      "ccCueIds": [
+        91
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 518,
+      "original": "Now.",
+      "start": 467.72,
+      "end": 468.421,
+      "asrConfidence": 0.668,
+      "ccCueIds": [
+        91
+      ],
+      "review": "PROVISIONAL_CORRECTION",
+      "proposed": "out.",
+      "note": "Raw `Now.` in `I'll take both him and Okotsu Now.` conflicts with original CC cue91 '...Okotsu out'; candidate lexical substitution only, not listened"
+    },
+    {
+      "index": 519,
+      "original": "Out.",
+      "start": 470.604,
+      "end": 470.744,
+      "asrConfidence": 0.417,
+      "ccCueIds": [
+        92
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Raw 'Out.'470.60–470.74 matches no local CC cue92 token; cue92 says 'Grenade blast!' (likely garbled source form of Ishigori Granite Blast). Entire 519–522 mismatches spoken-name/shout; no one-to-one alignment without genuine acoustic evidence."
+    },
+    {
+      "index": 520,
+      "original": "Red",
+      "start": 470.804,
+      "end": 470.864,
+      "asrConfidence": 0.057,
+      "ccCueIds": [
+        92
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Raw 'Red'470.80–470.86, confidence0.057, cue92 says 'Grenade blast!'; potentially fragmented Granite Blast; no native-caption word approval."
+    },
+    {
+      "index": 521,
+      "original": "at",
+      "start": 470.964,
+      "end": 471.065,
+      "asrConfidence": 0.472,
+      "ccCueIds": [
+        92
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Raw 'at'470.96–471.06, confidence0.472; single phonetic fragment cannot be mapped to cue92's garbled attack name/source words."
+    },
+    {
+      "index": 522,
+      "original": "last!",
+      "start": 471.165,
+      "end": 471.786,
+      "asrConfidence": 0.486,
+      "ccCueIds": [
+        92
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Raw 'last!'471.17–471.79 confidence0.486, cue92 'Grenade blast!' could correspond to 'blast' but no authenticated word-accurate original alignment. Native captions unsafe."
+    },
+    {
+      "index": 523,
+      "original": "Don't",
+      "start": 486.71,
+      "end": 486.892,
+      "asrConfidence": 0.686,
+      "ccCueIds": [
+        93
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": "CC cue93 also includes missing intro 'Come on,' at~483–486s. Raw 'Don't' starts486.713; no original indexed 'Come on' word timing. Do not caption omitted audio from CC bounds."
+    },
+    {
+      "index": 524,
+      "original": "disappoint",
+      "start": 486.953,
+      "end": 487.56,
+      "asrConfidence": 0.951,
+      "ccCueIds": [
+        93
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 525,
+      "original": "me.",
+      "start": 487.641,
+      "end": 487.802,
+      "asrConfidence": 0.993,
+      "ccCueIds": [
+        93
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 526,
+      "original": "He's",
+      "start": 490.326,
+      "end": 490.546,
+      "asrConfidence": 0.76,
+      "ccCueIds": [
+        94
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 527,
+      "original": "gone.",
+      "start": 490.606,
+      "end": 491.007,
+      "asrConfidence": 0.781,
+      "ccCueIds": [
+        94
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 528,
+      "original": "No,",
+      "start": 491.568,
+      "end": 491.768,
+      "asrConfidence": 0.92,
+      "ccCueIds": [
+        94
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 529,
+      "original": "that's",
+      "start": 492.228,
+      "end": 492.409,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        94
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 530,
+      "original": "where",
+      "start": 492.429,
+      "end": 492.609,
+      "asrConfidence": 0.772,
+      "ccCueIds": [
+        94
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 531,
+      "original": "Okotsu",
+      "start": 492.629,
+      "end": 493.049,
+      "asrConfidence": 0.543,
+      "ccCueIds": [
+        94
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 532,
+      "original": "dug",
+      "start": 493.069,
+      "end": 493.229,
+      "asrConfidence": 0.746,
+      "ccCueIds": [
+        94
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 533,
+      "original": "a",
+      "start": 493.27,
+      "end": 493.31,
+      "asrConfidence": 0.954,
+      "ccCueIds": [
+        94
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 534,
+      "original": "hole",
+      "start": 493.37,
+      "end": 493.69,
+      "asrConfidence": 0.672,
+      "ccCueIds": [
+        94
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 535,
+      "original": "earlier.",
+      "start": 493.71,
+      "end": 494.03,
+      "asrConfidence": 0.46,
+      "ccCueIds": [
+        94
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "ASR confidence=0.460; original dub CC cue(s) 94 support lexical text provisionally. No actual listening here; check independently in Pass2."
+    },
+    {
+      "index": 536,
+      "original": "Can't",
+      "start": 499.477,
+      "end": 499.717,
+      "asrConfidence": 0.752,
+      "ccCueIds": [
+        95
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": "Raw 'Can't' matches CC cue95 and independent forced original-audio alignment #3096 (499.492s). #3096 doesn't conclusively hear every subsequent original function word; review separately."
+    },
+    {
+      "index": 537,
+      "original": "you",
+      "start": 499.757,
+      "end": 499.877,
+      "asrConfidence": 0.888,
+      "ccCueIds": [
+        95
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 538,
+      "original": "fight",
+      "start": 499.938,
+      "end": 500.138,
+      "asrConfidence": 0.809,
+      "ccCueIds": [
+        95
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 539,
+      "original": "without",
+      "start": 500.158,
+      "end": 500.418,
+      "asrConfidence": 0.781,
+      "ccCueIds": [
+        95
+      ],
+      "review": "LEXICAL_AMBIGUOUS",
+      "proposed": null,
+      "note": "Raw 'without'500.16–500.42 matches dub CC cue95, but #3096 forced alignment did not return 'without' at this interval. Preserve original text/time pending independent acoustic check, do not claim unequivocal spoken 'without'."
+    },
+    {
+      "index": 540,
+      "original": "blowing",
+      "start": 500.458,
+      "end": 500.779,
+      "asrConfidence": 0.82,
+      "ccCueIds": [
+        95
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 541,
+      "original": "up",
+      "start": 500.859,
+      "end": 500.919,
+      "asrConfidence": 1,
+      "ccCueIds": [
+        95
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 542,
+      "original": "feast",
+      "start": 501.001,
+      "end": 501.182,
+      "asrConfidence": 0.603,
+      "ccCueIds": [
+        95
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Original raw 542 'feast' is source-timed near501–502s but original-dub local #3096 at that moment instead observes 'everything around' followed by 'Oh, but that won't satisfy my hunger, Okkotsu'. This 'feast' belongs to a DIFFERENT real speech passage around511–515s according to #3094/#3096.  Preserve raw clock/index; no word-by-word source caption here. Conflicts with CC cue95 `everything around you`, while cue97's `feast...` is later."
+    },
+    {
+      "index": 543,
+      "original": "in",
+      "start": 501.202,
+      "end": 501.302,
+      "asrConfidence": 0.504,
+      "ccCueIds": [
+        95
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Original raw 543 'in' is source-timed near501–502s but original-dub local #3096 at that moment instead observes 'everything around' followed by 'Oh, but that won't satisfy my hunger, Okkotsu'. This 'in' belongs to a DIFFERENT real speech passage around511–515s according to #3094/#3096.  Preserve raw clock/index; no word-by-word source caption here."
+    },
+    {
+      "index": 544,
+      "original": "front",
+      "start": 501.322,
+      "end": 501.642,
+      "asrConfidence": 0.595,
+      "ccCueIds": [
+        95
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Original raw 544 'front' is source-timed near501–502s but original-dub local #3096 at that moment instead observes 'everything around' followed by 'Oh, but that won't satisfy my hunger, Okkotsu'. This 'front' belongs to a DIFFERENT real speech passage around511–515s according to #3094/#3096.  Preserve raw clock/index; no word-by-word source caption here."
+    },
+    {
+      "index": 545,
+      "original": "of",
+      "start": 501.742,
+      "end": 501.823,
+      "asrConfidence": 0.672,
+      "ccCueIds": [
+        95
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Original raw 545 'of' is source-timed near501–502s but original-dub local #3096 at that moment instead observes 'everything around' followed by 'Oh, but that won't satisfy my hunger, Okkotsu'. This 'of' belongs to a DIFFERENT real speech passage around511–515s according to #3094/#3096.  Preserve raw clock/index; no word-by-word source caption here."
+    },
+    {
+      "index": 546,
+      "original": "him",
+      "start": 502.283,
+      "end": 502.423,
+      "asrConfidence": 0.543,
+      "ccCueIds": [
+        95,
+        96
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Original raw 546 'him' is source-timed near501–502s but original-dub local #3096 at that moment instead observes 'everything around' followed by 'Oh, but that won't satisfy my hunger, Okkotsu'. This 'him' belongs to a DIFFERENT real speech passage around511–515s according to #3094/#3096.  Preserve raw clock/index; no word-by-word source caption here."
+    },
+    {
+      "index": 547,
+      "original": "to",
+      "start": 502.484,
+      "end": 502.544,
+      "asrConfidence": 0.248,
+      "ccCueIds": [
+        95,
+        96
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Original raw 547 'to' is source-timed near501–502s but original-dub local #3096 at that moment instead observes 'everything around' followed by 'Oh, but that won't satisfy my hunger, Okkotsu'. This 'to' belongs to a DIFFERENT real speech passage around511–515s according to #3094/#3096.  Preserve raw clock/index; no word-by-word source caption here."
+    },
+    {
+      "index": 548,
+      "original": "take",
+      "start": 502.564,
+      "end": 502.804,
+      "asrConfidence": 0.291,
+      "ccCueIds": [
+        95,
+        96
+      ],
+      "review": "LEXICAL_AND_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Original raw 548 'take' is source-timed near501–502s but original-dub local #3096 at that moment instead observes 'everything around' followed by 'Oh, but that won't satisfy my hunger, Okkotsu'. This 'take' belongs to a DIFFERENT real speech passage around511–515s according to #3094/#3096.  Preserve raw clock/index; no word-by-word source caption here. Large original source dialogue gap persists between last raw 'take'502.80s and next raw 'My'525.53s."
+    },
+    {
+      "index": 549,
+      "original": "My",
+      "start": 525.53,
+      "end": 525.67,
+      "asrConfidence": 0.922,
+      "ccCueIds": [
+        101
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 550,
+      "original": "first",
+      "start": 525.71,
+      "end": 525.97,
+      "asrConfidence": 0.691,
+      "ccCueIds": [
+        101
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 551,
+      "original": "run",
+      "start": 526.051,
+      "end": 526.251,
+      "asrConfidence": 0.829,
+      "ccCueIds": [
+        101
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 552,
+      "original": "at",
+      "start": 526.291,
+      "end": 526.391,
+      "asrConfidence": 0.65,
+      "ccCueIds": [
+        101
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 553,
+      "original": "life",
+      "start": 526.431,
+      "end": 526.751,
+      "asrConfidence": 0.678,
+      "ccCueIds": [
+        101
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 554,
+      "original": "was",
+      "start": 526.871,
+      "end": 527.011,
+      "asrConfidence": 0.782,
+      "ccCueIds": [
+        101
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 555,
+      "original": "in",
+      "start": 527.051,
+      "end": 527.111,
+      "asrConfidence": 0.754,
+      "ccCueIds": [
+        101
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 556,
+      "original": "completely",
+      "start": 527.151,
+      "end": 527.712,
+      "asrConfidence": 0.877,
+      "ccCueIds": [
+        101
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 557,
+      "original": "lacking",
+      "start": 527.812,
+      "end": 528.212,
+      "asrConfidence": 0.867,
+      "ccCueIds": [
+        101
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 558,
+      "original": "flavor.",
+      "start": 528.312,
+      "end": 528.793,
+      "asrConfidence": 0.846,
+      "ccCueIds": [
+        101
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 559,
+      "original": "Some",
+      "start": 529.573,
+      "end": 529.733,
+      "asrConfidence": 0.814,
+      "ccCueIds": [
+        101,
+        102
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 560,
+      "original": "of",
+      "start": 529.773,
+      "end": 529.834,
+      "asrConfidence": 0.786,
+      "ccCueIds": [
+        101,
+        102
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 561,
+      "original": "the",
+      "start": 529.874,
+      "end": 529.954,
+      "asrConfidence": 0.849,
+      "ccCueIds": [
+        101,
+        102
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 562,
+      "original": "guys",
+      "start": 529.994,
+      "end": 530.334,
+      "asrConfidence": 0.674,
+      "ccCueIds": [
+        101,
+        102
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 563,
+      "original": "I",
+      "start": 530.434,
+      "end": 530.534,
+      "asrConfidence": 0.74,
+      "ccCueIds": [
+        102
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 564,
+      "original": "fought",
+      "start": 530.594,
+      "end": 530.854,
+      "asrConfidence": 0.847,
+      "ccCueIds": [
+        102
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 565,
+      "original": "had",
+      "start": 530.894,
+      "end": 531.034,
+      "asrConfidence": 0.862,
+      "ccCueIds": [
+        102
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 566,
+      "original": "real",
+      "start": 531.155,
+      "end": 531.455,
+      "asrConfidence": 0.875,
+      "ccCueIds": [
+        102
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 567,
+      "original": "backbone.",
+      "start": 531.655,
+      "end": 532.275,
+      "asrConfidence": 0.961,
+      "ccCueIds": [
+        102,
+        103
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 568,
+      "original": "I",
+      "start": 532.896,
+      "end": 532.976,
+      "asrConfidence": 0.989,
+      "ccCueIds": [
+        102,
+        103
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 569,
+      "original": "even",
+      "start": 533.036,
+      "end": 533.196,
+      "asrConfidence": 0.729,
+      "ccCueIds": [
+        103
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 570,
+      "original": "met",
+      "start": 533.236,
+      "end": 533.376,
+      "asrConfidence": 0.697,
+      "ccCueIds": [
+        103
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 571,
+      "original": "a",
+      "start": 533.416,
+      "end": 533.436,
+      "asrConfidence": 0.996,
+      "ccCueIds": [
+        103
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 572,
+      "original": "nice",
+      "start": 533.496,
+      "end": 533.737,
+      "asrConfidence": 0.793,
+      "ccCueIds": [
+        103
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 573,
+      "original": "woman",
+      "start": 533.817,
+      "end": 534.097,
+      "asrConfidence": 0.847,
+      "ccCueIds": [
+        103,
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 574,
+      "original": "too.",
+      "start": 534.157,
+      "end": 534.437,
+      "asrConfidence": 0.919,
+      "ccCueIds": [
+        103,
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 575,
+      "original": "Frankly,",
+      "start": 535.258,
+      "end": 535.798,
+      "asrConfidence": 0.924,
+      "ccCueIds": [
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 576,
+      "original": "it'd",
+      "start": 535.818,
+      "end": 535.898,
+      "asrConfidence": 0,
+      "ccCueIds": [
+        104
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.0 for contraction 'it'd' despite original CC cue104 `it'd be hard`; not direct acoustic approval."
+    },
+    {
+      "index": 577,
+      "original": "be",
+      "start": 536.199,
+      "end": 536.299,
+      "asrConfidence": 0.718,
+      "ccCueIds": [
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 578,
+      "original": "hard",
+      "start": 536.319,
+      "end": 536.479,
+      "asrConfidence": 0.713,
+      "ccCueIds": [
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 579,
+      "original": "to",
+      "start": 536.499,
+      "end": 536.639,
+      "asrConfidence": 0.653,
+      "ccCueIds": [
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 580,
+      "original": "say",
+      "start": 536.659,
+      "end": 536.859,
+      "asrConfidence": 0.838,
+      "ccCueIds": [
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 581,
+      "original": "I",
+      "start": 536.899,
+      "end": 536.939,
+      "asrConfidence": 0.468,
+      "ccCueIds": [
+        104
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.468 for 'I' in CC cue104 `say I had`; lexical context supports provisionally."
+    },
+    {
+      "index": 582,
+      "original": "had",
+      "start": 536.995,
+      "end": 537.135,
+      "asrConfidence": 0.894,
+      "ccCueIds": [
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 583,
+      "original": "any",
+      "start": 537.215,
+      "end": 537.375,
+      "asrConfidence": 0.913,
+      "ccCueIds": [
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 584,
+      "original": "regrets",
+      "start": 537.415,
+      "end": 537.795,
+      "asrConfidence": 0.86,
+      "ccCueIds": [
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 585,
+      "original": "at",
+      "start": 537.855,
+      "end": 537.916,
+      "asrConfidence": 0.806,
+      "ccCueIds": [
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 586,
+      "original": "all.",
+      "start": 538.116,
+      "end": 538.276,
+      "asrConfidence": 0.926,
+      "ccCueIds": [
+        104
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 587,
+      "original": "This",
+      "start": 541.138,
+      "end": 541.359,
+      "asrConfidence": 0.867,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 588,
+      "original": "vague",
+      "start": 541.499,
+      "end": 541.859,
+      "asrConfidence": 0.739,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 589,
+      "original": "hunger",
+      "start": 541.959,
+      "end": 542.359,
+      "asrConfidence": 0.735,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 590,
+      "original": "I",
+      "start": 542.459,
+      "end": 542.5,
+      "asrConfidence": 0.999,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 591,
+      "original": "constantly",
+      "start": 542.6,
+      "end": 543.16,
+      "asrConfidence": 0.804,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 592,
+      "original": "feel",
+      "start": 543.24,
+      "end": 543.52,
+      "asrConfidence": 0.842,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 593,
+      "original": "is",
+      "start": 543.6,
+      "end": 543.681,
+      "asrConfidence": 0.554,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 594,
+      "original": "always",
+      "start": 543.741,
+      "end": 544.021,
+      "asrConfidence": 0.864,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 595,
+      "original": "gnawing",
+      "start": 544.181,
+      "end": 544.621,
+      "asrConfidence": 0.608,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 596,
+      "original": "at",
+      "start": 544.681,
+      "end": 544.782,
+      "asrConfidence": 0.615,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 597,
+      "original": "me,",
+      "start": 544.882,
+      "end": 545.062,
+      "asrConfidence": 0.981,
+      "ccCueIds": [
+        105
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 598,
+      "original": "Okotsu.",
+      "start": 545.322,
+      "end": 546.003,
+      "asrConfidence": 0.68,
+      "ccCueIds": [
+        105,
+        106
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 599,
+      "original": "Everyone's",
+      "start": 546.623,
+      "end": 547.084,
+      "asrConfidence": 0.776,
+      "ccCueIds": [
+        106
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 600,
+      "original": "always",
+      "start": 547.144,
+      "end": 547.464,
+      "asrConfidence": 0.8,
+      "ccCueIds": [
+        106
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 601,
+      "original": "wondering",
+      "start": 547.564,
+      "end": 547.944,
+      "asrConfidence": 0.913,
+      "ccCueIds": [
+        106
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 602,
+      "original": "what",
+      "start": 547.984,
+      "end": 548.084,
+      "asrConfidence": 0.924,
+      "ccCueIds": [
+        106
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 603,
+      "original": "I'm",
+      "start": 548.124,
+      "end": 548.245,
+      "asrConfidence": 0.64,
+      "ccCueIds": [
+        106
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 604,
+      "original": "so",
+      "start": 548.325,
+      "end": 548.505,
+      "asrConfidence": 0.998,
+      "ccCueIds": [
+        106
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 605,
+      "original": "unsatisfied",
+      "start": 548.585,
+      "end": 549.406,
+      "asrConfidence": 0.877,
+      "ccCueIds": [
+        106
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 606,
+      "original": "about?",
+      "start": 549.464,
+      "end": 549.785,
+      "asrConfidence": 0.9,
+      "ccCueIds": [
+        106
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 607,
+      "original": "These",
+      "start": 549.805,
+      "end": 552.128,
+      "asrConfidence": 0.786,
+      "ccCueIds": [
+        106,
+        107
+      ],
+      "review": "WORD_TIMING_UNSAFE",
+      "proposed": null,
+      "note": "Original raw 'These'549.800–552.123 lasts 2.323s while 'cigarettes' begins552.25s; likely ASR hold across pause between cues106–107. Lexically CC cue107 says 'These cigarettes', but source word-clock needs acoustic review before native subtitle duration."
+    },
+    {
+      "index": 608,
+      "original": "cigarettes",
+      "start": 552.249,
+      "end": 552.809,
+      "asrConfidence": 0.86,
+      "ccCueIds": [
+        107
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 609,
+      "original": "have",
+      "start": 553.31,
+      "end": 553.47,
+      "asrConfidence": 0.262,
+      "ccCueIds": [
+        107
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.262 for 'have' in original CC cue107 `cigarettes have a ...`; next Pass2/audio review."
+    },
+    {
+      "index": 610,
+      "original": "a",
+      "start": 553.49,
+      "end": 553.53,
+      "asrConfidence": 0.483,
+      "ccCueIds": [
+        107
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.483 for 'a' in original CC cue107; next Pass2/audio review."
+    },
+    {
+      "index": 611,
+      "original": "slightly",
+      "start": 553.631,
+      "end": 554.131,
+      "asrConfidence": 0.869,
+      "ccCueIds": [
+        107
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 612,
+      "original": "sweet",
+      "start": 554.212,
+      "end": 554.472,
+      "asrConfidence": 0.971,
+      "ccCueIds": [
+        107
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 613,
+      "original": "aftertaste.",
+      "start": 554.552,
+      "end": 555.193,
+      "asrConfidence": 0.877,
+      "ccCueIds": [
+        107
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 614,
+      "original": "You",
+      "start": 557.236,
+      "end": 557.336,
+      "asrConfidence": 0.952,
+      "ccCueIds": [
+        108
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 615,
+      "original": "know",
+      "start": 557.376,
+      "end": 557.517,
+      "asrConfidence": 0.802,
+      "ccCueIds": [
+        108
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 616,
+      "original": "what",
+      "start": 557.537,
+      "end": 557.677,
+      "asrConfidence": 0.839,
+      "ccCueIds": [
+        108
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 617,
+      "original": "it",
+      "start": 557.697,
+      "end": 557.737,
+      "asrConfidence": 0.498,
+      "ccCueIds": [
+        108
+      ],
+      "review": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposed": null,
+      "note": "Confidence0.498 for 'it' in original CC cue108 `what it was`; keep provisional."
+    },
+    {
+      "index": 618,
+      "original": "was?",
+      "start": 557.797,
+      "end": 558.077,
+      "asrConfidence": 0.896,
+      "ccCueIds": [
+        108
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 619,
+      "original": "There",
+      "start": 558.098,
+      "end": 559.099,
+      "asrConfidence": 0.865,
+      "ccCueIds": [
+        108
+      ],
+      "review": "TIMING_REVIEW_REQUIRED",
+      "proposed": null,
+      "note": "Raw 'There'558.100–559.101 spans 1.001s, longer than surrounding words. Original CC cue108 agrees 'There was no dessert in my life'; possible intentional speech drawl/pause, do not invent a shorter clock; inspect if selected for native captions."
+    },
+    {
+      "index": 620,
+      "original": "was",
+      "start": 559.139,
+      "end": 559.279,
+      "asrConfidence": 0.56,
+      "ccCueIds": [
+        108
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 621,
+      "original": "no",
+      "start": 559.339,
+      "end": 559.48,
+      "asrConfidence": 0.888,
+      "ccCueIds": [
+        108
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 622,
+      "original": "dessert",
+      "start": 559.52,
+      "end": 560.061,
+      "asrConfidence": 0.886,
+      "ccCueIds": [
+        108
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 623,
+      "original": "in",
+      "start": 560.101,
+      "end": 560.181,
+      "asrConfidence": 0.692,
+      "ccCueIds": [
+        108
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 624,
+      "original": "my",
+      "start": 560.221,
+      "end": 560.361,
+      "asrConfidence": 0.938,
+      "ccCueIds": [
+        108
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 625,
+      "original": "life.",
+      "start": 560.421,
+      "end": 560.702,
+      "asrConfidence": 0.984,
+      "ccCueIds": [
+        108
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 626,
+      "original": "Here",
+      "start": 562.469,
+      "end": 562.649,
+      "asrConfidence": 0.747,
+      "ccCueIds": [
+        109
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 627,
+      "original": "it",
+      "start": 562.669,
+      "end": 562.749,
+      "asrConfidence": 0.81,
+      "ccCueIds": [
+        109
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 628,
+      "original": "comes.",
+      "start": 562.809,
+      "end": 563.15,
+      "asrConfidence": 0.945,
+      "ccCueIds": [
+        109
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 629,
+      "original": "Why",
+      "start": 571.74,
+      "end": 572.1,
+      "asrConfidence": 0.678,
+      "ccCueIds": [
+        110,
+        111
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": "CC cue110 garbles/repeats 'am am', while raw 629–632 coherently says `Why am I unsatisfied?` at571.74–573.46s. Duplicate CC is not evidence of a second real word clock; time564–571.7 remains independently unverified."
+    },
+    {
+      "index": 630,
+      "original": "am",
+      "start": 572.14,
+      "end": 572.22,
+      "asrConfidence": 0.731,
+      "ccCueIds": [
+        110,
+        111
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 631,
+      "original": "I",
+      "start": 572.34,
+      "end": 572.401,
+      "asrConfidence": 0.646,
+      "ccCueIds": [
+        110,
+        111
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 632,
+      "original": "unsatisfied?",
+      "start": 572.501,
+      "end": 573.462,
+      "asrConfidence": 0.836,
+      "ccCueIds": [
+        110,
+        111
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 633,
+      "original": "i",
+      "start": 574.724,
+      "end": 574.804,
+      "asrConfidence": 0.996,
+      "ccCueIds": [
+        112
+      ],
+      "review": "PROVISIONAL_CORRECTION",
+      "proposed": "I",
+      "note": "Written casing normalization; original English CC cue112 'I think you know', phonemes unchanged; Pass2 still independent"
+    },
+    {
+      "index": 634,
+      "original": "think",
+      "start": 574.964,
+      "end": 575.224,
+      "asrConfidence": 0.869,
+      "ccCueIds": [
+        112
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 635,
+      "original": "you",
+      "start": 575.264,
+      "end": 575.465,
+      "asrConfidence": 0.94,
+      "ccCueIds": [
+        112
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 636,
+      "original": "know",
+      "start": 575.565,
+      "end": 575.885,
+      "asrConfidence": 0.676,
+      "ccCueIds": [
+        112
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 637,
+      "original": "i'm",
+      "start": 584.136,
+      "end": 584.277,
+      "asrConfidence": 0.599,
+      "ccCueIds": [
+        113
+      ],
+      "review": "PROVISIONAL_CORRECTION",
+      "proposed": "I'm",
+      "note": "Written casing normalization of raw `i'm`, original CC cue113 'I'm unsatisfied because...', phonemes unchanged; Pass2 still independent"
+    },
+    {
+      "index": 638,
+      "original": "unsatisfied",
+      "start": 584.337,
+      "end": 585.298,
+      "asrConfidence": 0.779,
+      "ccCueIds": [
+        113
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
+    },
+    {
+      "index": 639,
+      "original": "because",
+      "start": 585.744,
+      "end": 586.026,
+      "asrConfidence": 0.918,
+      "ccCueIds": [
+        113
+      ],
+      "review": "PROVISIONAL_UNCHANGED",
+      "proposed": null,
+      "note": null
     }
   ],
   "provisionalCorrectionCandidates": [
@@ -7034,6 +9303,62 @@
       "candidate": "exorcise",
       "confidence": 0.82,
       "evidence": "Raw/CC homophone 'exercise'206.046–206.567; JJK sorcerer destroys curses by exorcism, including Kurourushi. Spelling normalization 'exorcise', not invented audio or clock; needs independent Pass2. PROVISIONAL ONLY; independent Pass2 mandatory."
+    },
+    {
+      "startWordIndex": 494,
+      "endWordIndex": 494,
+      "original": "up",
+      "candidate": "out",
+      "confidence": 0.86,
+      "evidence": "Original English dub CC cue89 'take Ishigori out first' vs WhisperX raw `up` at459.647–459.747; likely same one-word phonetic slot, independent Pass2/audio needed PROVISIONAL ONLY; no Spring apply / independent Pass2 required."
+    },
+    {
+      "startWordIndex": 498,
+      "endWordIndex": 498,
+      "original": "Kudo,",
+      "candidate": "Kuro,",
+      "confidence": 0.7,
+      "evidence": "Raw `Kudo,` is incomplete Kurourushi name, CC cue90 writes 'Kudo, Urushi'; canonical character is Kurourushi, splitting/phoneme unknown; Pass2 corroboration required PROVISIONAL ONLY; no Spring apply / independent Pass2 required."
+    },
+    {
+      "startWordIndex": 499,
+      "endWordIndex": 499,
+      "original": "Rushi,",
+      "candidate": "Urushi,",
+      "confidence": 0.66,
+      "evidence": "Raw `Rushi,` missing initial U in Kurourushi; CC cue90 'Urushi'; preserve original index/clock; never assert 2-token vs 1-name acoustics PROVISIONAL ONLY; no Spring apply / independent Pass2 required."
+    },
+    {
+      "startWordIndex": 501,
+      "endWordIndex": 501,
+      "original": "Drew",
+      "candidate": "Dhruv",
+      "confidence": 0.64,
+      "evidence": "Raw `Drew` while English CC cue90 'Druve' and canonical JJK character Dhruv Lakdawalla. Spelling/context only, exact spoken form requires independent Pass2 PROVISIONAL ONLY; no Spring apply / independent Pass2 required."
+    },
+    {
+      "startWordIndex": 518,
+      "endWordIndex": 518,
+      "original": "Now.",
+      "candidate": "out.",
+      "confidence": 0.7,
+      "evidence": "Raw `Now.` in `I'll take both him and Okotsu Now.` conflicts with original CC cue91 '...Okotsu out'; candidate lexical substitution only, not listened PROVISIONAL ONLY; no Spring apply / independent Pass2 required."
+    },
+    {
+      "startWordIndex": 633,
+      "endWordIndex": 633,
+      "original": "i",
+      "candidate": "I",
+      "confidence": 0.99,
+      "evidence": "Written casing normalization; original English CC cue112 'I think you know', phonemes unchanged; Pass2 still independent PROVISIONAL ONLY; no Spring apply / independent Pass2 required."
+    },
+    {
+      "startWordIndex": 637,
+      "endWordIndex": 637,
+      "original": "i'm",
+      "candidate": "I'm",
+      "confidence": 0.99,
+      "evidence": "Written casing normalization of raw `i'm`, original CC cue113 'I'm unsatisfied because...', phonemes unchanged; Pass2 still independent PROVISIONAL ONLY; no Spring apply / independent Pass2 required."
     }
   ],
   "additionalReviewFlags": [
@@ -7150,6 +9475,79 @@
         459
       ],
       "description": "Previous ~423.5–446.5s raw transcript gap covers original CC Granite blast/action talk and cue86 garbled name 'Is she Gori?' near445s. Word459 `It` at446.48s is present; do not infer missing prior speech/timing."
+    },
+    {
+      "wordIndexes": [
+        494,
+        498,
+        499,
+        501,
+        518
+      ],
+      "description": "Candidate-only Ishigori 'out' and proper-name lexical/canon reconciliation, including Kurourushi/Dhruv. CC cues89–91; source speech confirmation pending Pass2. Never change original word clocks."
+    },
+    {
+      "wordIndexes": [
+        519,
+        520,
+        521,
+        522
+      ],
+      "description": "Original 470–473s attack-name cue92 says 'Grenade blast!' (possibly garbled Granite Blast); global ASR 'Out Red at last!' has low confidences0.057–0.486 and incompatible tokenization. Unverified original shouted words/native captions unsafe."
+    },
+    {
+      "wordIndexes": [
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548
+      ],
+      "description": "Raw501.0–502.8s 'feast in front of him to take' strongly time-shifted: authentic original audio #3096 at same source seconds says 'everything around / Oh but that won't satisfy', and #3094/#3096 separately recover feast phrase ~511–515s and missing dialogue through525s. No reindex/retiming or imported version."
+    },
+    {
+      "wordIndexes": [
+        483,
+        484,
+        486,
+        491,
+        502,
+        512,
+        513,
+        514,
+        535,
+        576,
+        581,
+        609,
+        610,
+        617
+      ],
+      "description": "Low-confidence raw words (some confidence0.0) have English-dub cue lexical support, but are not direct ChatGPT listening-verified. Original raw word535 'earlier.' confidence0.46 retained; checked no extra cue contradiction."
+    },
+    {
+      "wordIndexes": [
+        607,
+        619
+      ],
+      "description": "Potential overlong native caption word holds: 607 These 2.323s definitely timing unsafe; 619 There 1.001s needs contextual acoustic check, not automatically corrupted."
+    },
+    {
+      "wordIndexes": [
+        629,
+        630,
+        631,
+        632
+      ],
+      "description": "Original CC cue110 has duplicate 'am' in 'Why am am I' with cue111 unsatisfied; immutable raw has one am near572s. Do not duplicate source word-clock; source564–571 remains caption-uncertain."
+    },
+    {
+      "wordIndexes": [
+        633,
+        637
+      ],
+      "description": "Casing-only written-text normalization proposals 'i'→'I', 'i'm'→'I'm'; original indexed source text/time immutable; independent Pass2 still required."
     }
   ],
   "nativeCaptionUnsafeRegions": [
@@ -7194,6 +9592,26 @@
       446.5
     ],
     [
+      470,
+      473
+    ],
+    [
+      483,
+      486.7
+    ],
+    [
+      499,
+      525.6
+    ],
+    [
+      549.8,
+      552.25
+    ],
+    [
+      563.15,
+      571.74
+    ],
+    [
       1082,
       1090
     ],
@@ -7209,27 +9627,35 @@
   "independentPass2Started": false,
   "springReady": false,
   "lastPass1Chunk": {
-    "firstWordIndex": 320,
-    "lastWordIndex": 479,
-    "nextWordIndex": 480,
-    "startTimeSeconds": 356.26,
-    "endTimeSeconds": 454.982,
+    "firstWordIndex": 480,
+    "lastWordIndex": 639,
+    "nextWordIndex": 640,
+    "startTimeSeconds": 455.042,
+    "endTimeSeconds": 586.026,
     "sourceWordCount": 160,
-    "ccUnmatchedRawWords": 4,
-    "provisionalCorrectionsProposed": 0,
+    "ccUnmatchedRawWords": 15,
+    "provisionalCorrectionsProposed": 7,
     "acousticEvidenceIssues": [
-      3087,
-      3088,
-      3100
+      3092,
+      3094,
+      3096
     ],
     "reviewedFromDirectAudio": false,
     "verdict": "PROVISIONAL_CONTEXTUAL_REVIEW_ONLY",
     "importantTimingUnsafeWordIndexes": [
-      320,
-      321,
-      379,
-      380,
-      381
+      519,
+      520,
+      521,
+      522,
+      542,
+      543,
+      544,
+      545,
+      546,
+      547,
+      548,
+      607,
+      619
     ]
   }
 }
