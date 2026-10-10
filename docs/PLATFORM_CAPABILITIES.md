@@ -104,6 +104,12 @@ candidate stack before assigning the stable `:local` image tags. All hosted
 validation workflows are therefore `workflow_dispatch` only. See
 `docs/GITHUB_ACTIONS_POLICY.md`.
 
+## 2026-10-10 overlap policy versus REAL deployed behavior — no live migration
+
+**Currently implemented:** `control-agent/whisperx_episode_job.py` has hardcoded `OVERLAP_SECONDS=2.0`; its operator `local-media.whisperx-recovery-episode-start` exposes `windowDurationSeconds` (10–30s) but **does not expose an overlapSeconds parameter**. Current source119 JJK S03E12 is a valid active **14s/2s** original-English-dub `medium.en` job and must finish on this same checkpoint geometry. Existing Spring `episode.transcript-preprocess` supports `chunkSeconds/overlapSeconds` under the configured provider, and historic Groq provider whole-episode lossless chunking explicitly used **6s** overlap, but it is **not** the local WHISPER_X supervisor when global Groq is active.
+
+**User-approved future target, NOT CURRENT FUNCTIONALITY:** six seconds of overlapping original audio for **new** local WHISPER_X whole-episode jobs and bounded missing-dialogue reruns. Implement a guarded 6s default/configuration in the local supervisor in a later scoped change, validate windowDuration>overlap, midpoint ownership/stitching, source timestamp continuity, cache-fingerprint/config isolation, mixed-window resume, single-CPU safety and full-episode import with regression tests. Do not simply edit a constant and deploy while source119 is active; distinguish requested policy from deployed capability in subsequent run checks. The new future requirement is recorded in `docs/FUTURE_SCOPE.md`.
+
 ## Control-agent action catalog
 
 The control agent is the preferred remote bridge from ChatGPT to the local
