@@ -342,6 +342,14 @@ def transcribe_aligned(
                 f"WhisperX subprocess exceeded {timeout_seconds} seconds and was terminated"
             ) from exc
 
+        # An OS-killed/native-crashed child may exit before it can write JSON.
+        # Preserve its actual return code: -9 often means SIGKILL, but the
+        # code alone does not establish an out-of-memory root cause.
+        if not result_path.is_file():
+            raise RuntimeError(
+                "WhisperX subprocess exited without writing a result payload"
+                f" (childReturnCode={completed.returncode})"
+            )
         payload = _read_subprocess_payload(result_path)
         if completed.returncode != 0 or not payload.get("ok", False):
             error = payload.get("error") or {}
