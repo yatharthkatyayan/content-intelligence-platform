@@ -19,5 +19,743 @@
   },
   "nextRawIndex": 800,
   "immutableRaw": true,
-  "springReady": false
+  "springReady": false,
+  "wordIssues": [
+    {
+      "index": 640,
+      "raw": "I'm",
+      "t": [
+        586.147,
+        586.268
+      ],
+      "confidence": 0.373,
+      "cc": [
+        113
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 643,
+      "raw": "You",
+      "t": [
+        601.538,
+        601.599
+      ],
+      "confidence": 0,
+      "cc": [
+        114
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 644,
+      "raw": "better",
+      "t": [
+        601.619,
+        601.741
+      ],
+      "confidence": 0.007,
+      "cc": [
+        114
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 648,
+      "raw": "hair?",
+      "t": [
+        620.912,
+        621.118
+      ],
+      "confidence": 0.839,
+      "cc": [
+        115
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 649,
+      "raw": "Not",
+      "t": [
+        646.402,
+        646.562
+      ],
+      "confidence": 0.659,
+      "cc": [
+        117
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 651,
+      "raw": "you",
+      "t": [
+        646.923,
+        647.003
+      ],
+      "confidence": 0.874,
+      "cc": [
+        117
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 652,
+      "raw": "a",
+      "t": [
+        647.043,
+        647.103
+      ],
+      "confidence": 0.467,
+      "cc": [
+        117
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 653,
+      "raw": "shikigami?",
+      "t": [
+        647.143,
+        647.885
+      ],
+      "confidence": 0.686,
+      "cc": [
+        117
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 656,
+      "raw": "right",
+      "t": [
+        650.389,
+        650.569
+      ],
+      "confidence": 0.428,
+      "cc": [
+        118
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 672,
+      "raw": "where",
+      "t": [
+        660.404,
+        660.565
+      ],
+      "confidence": 0.328,
+      "cc": [
+        120
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 674,
+      "raw": "can",
+      "t": [
+        660.665,
+        660.785
+      ],
+      "confidence": 0.377,
+      "cc": [
+        120
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 677,
+      "raw": "I'll",
+      "t": [
+        662.468,
+        662.548
+      ],
+      "confidence": 0,
+      "cc": [
+        121
+      ],
+      "decision": "RETAIN_TIMING_UNSAFE",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 678,
+      "raw": "break",
+      "t": [
+        662.648,
+        662.928
+      ],
+      "confidence": 0.42,
+      "cc": [
+        121
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 681,
+      "raw": "on!",
+      "t": [
+        665.432,
+        665.533
+      ],
+      "confidence": 0.34,
+      "cc": [
+        121
+      ],
+      "decision": "RETAIN_TIMING_UNSAFE",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 683,
+      "raw": "That's",
+      "t": [
+        669.034,
+        669.315
+      ],
+      "confidence": 0.421,
+      "cc": [
+        122
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 685,
+      "raw": "Kotsu!",
+      "t": [
+        669.816,
+        670.318
+      ],
+      "confidence": 0.724,
+      "cc": [
+        122,
+        123
+      ],
+      "decision": "PROPOSE_CORRECTION",
+      "proposed": "Okkotsu!",
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 688,
+      "raw": "coming!",
+      "t": [
+        671.441,
+        674.691
+      ],
+      "confidence": 0.489,
+      "cc": [
+        123,
+        124
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 695,
+      "raw": "your",
+      "t": [
+        683.087,
+        683.207
+      ],
+      "confidence": 0.252,
+      "cc": [
+        125
+      ],
+      "decision": "RETAIN_TIMING_UNSAFE",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 696,
+      "raw": "reward!",
+      "t": [
+        683.267,
+        683.688
+      ],
+      "confidence": 0.451,
+      "cc": [
+        125
+      ],
+      "decision": "RETAIN_TIMING_UNSAFE",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 697,
+      "raw": "Uh-oh.",
+      "t": [
+        686.074,
+        689.022
+      ],
+      "confidence": 0.474,
+      "cc": [
+        126
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 698,
+      "raw": "I",
+      "t": [
+        690.626,
+        690.666
+      ],
+      "confidence": 0.492,
+      "cc": [
+        126
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 699,
+      "raw": "overheated",
+      "t": [
+        690.726,
+        691.328
+      ],
+      "confidence": 0.393,
+      "cc": [
+        126
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 701,
+      "raw": "hair.",
+      "t": [
+        691.689,
+        691.909
+      ],
+      "confidence": 0.498,
+      "cc": [
+        126
+      ],
+      "decision": "PROPOSE_CORRECTION",
+      "proposed": "hand.",
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 702,
+      "raw": "could",
+      "t": [
+        703.146,
+        703.347
+      ],
+      "confidence": 0.835,
+      "cc": [
+        127,
+        128
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 710,
+      "raw": "dessert?",
+      "t": [
+        705.689,
+        713.583
+      ],
+      "confidence": 0.783,
+      "cc": [
+        129,
+        130
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 711,
+      "raw": "You're",
+      "t": [
+        713.603,
+        713.823
+      ],
+      "confidence": 0.356,
+      "cc": [
+        130
+      ],
+      "decision": "RETAIN_TIMING_UNSAFE",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 714,
+      "raw": "time",
+      "t": [
+        715.105,
+        715.426
+      ],
+      "confidence": 0.618,
+      "cc": [
+        130
+      ],
+      "decision": "PROPOSE_CORRECTION",
+      "proposed": "I've",
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 718,
+      "raw": "My",
+      "t": [
+        721.89,
+        721.99
+      ],
+      "confidence": 0.372,
+      "cc": [
+        131
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 719,
+      "raw": "strike",
+      "t": [
+        722.07,
+        722.511
+      ],
+      "confidence": 0.869,
+      "cc": [
+        131
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 731,
+      "raw": "you",
+      "t": [
+        732.413,
+        732.593
+      ],
+      "confidence": 0.641,
+      "cc": [
+        133
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 732,
+      "raw": "pile",
+      "t": [
+        732.653,
+        732.973
+      ],
+      "confidence": 0.491,
+      "cc": [
+        133
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 737,
+      "raw": "mouth,",
+      "t": [
+        738.776,
+        739.937
+      ],
+      "confidence": 0.755,
+      "cc": [
+        134,
+        135
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 738,
+      "raw": "Dickcheese!",
+      "t": [
+        740.157,
+        741.238
+      ],
+      "confidence": 0.516,
+      "cc": [
+        134,
+        135
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 740,
+      "raw": "guy's",
+      "t": [
+        747.054,
+        747.294
+      ],
+      "confidence": 0.447,
+      "cc": [
+        135,
+        136
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 752,
+      "raw": "What",
+      "t": [
+        753.919,
+        754.12
+      ],
+      "confidence": 0.487,
+      "cc": [
+        138
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 753,
+      "raw": "a",
+      "t": [
+        754.14,
+        754.16
+      ],
+      "confidence": 0.011,
+      "cc": [
+        138
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 764,
+      "raw": "eat",
+      "t": [
+        756.824,
+        756.964
+      ],
+      "confidence": 0.374,
+      "cc": [
+        138
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 766,
+      "raw": "own",
+      "t": [
+        757.164,
+        757.304
+      ],
+      "confidence": 0.571,
+      "cc": [
+        138
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 769,
+      "raw": "curse",
+      "t": [
+        759.487,
+        759.788
+      ],
+      "confidence": 0.81,
+      "cc": [
+        139
+      ],
+      "decision": "PROPOSE_CORRECTION",
+      "proposed": "cursed",
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 776,
+      "raw": "with,",
+      "t": [
+        761.27,
+        761.43
+      ],
+      "confidence": 0.218,
+      "cc": [
+        139
+      ],
+      "decision": "RETAIN_TIMING_UNSAFE",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 777,
+      "raw": "but",
+      "t": [
+        761.751,
+        761.811
+      ],
+      "confidence": 0.247,
+      "cc": [
+        139
+      ],
+      "decision": "RETAIN_TIMING_UNSAFE",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 778,
+      "raw": "it",
+      "t": [
+        761.871,
+        761.911
+      ],
+      "confidence": 0.016,
+      "cc": [
+        139
+      ],
+      "decision": "RETAIN_TIMING_UNSAFE",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 787,
+      "raw": "the",
+      "t": [
+        767.284,
+        767.404
+      ],
+      "confidence": 0.448,
+      "cc": [
+        140
+      ],
+      "decision": "RETAIN_CONTEXT_ONLY",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 792,
+      "raw": "Hokkotsu.",
+      "t": [
+        769.226,
+        769.647
+      ],
+      "confidence": 0.485,
+      "cc": [
+        140,
+        141
+      ],
+      "decision": "PROPOSE_CORRECTION",
+      "proposed": "Okkotsu.",
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    },
+    {
+      "index": 796,
+      "raw": "high-end",
+      "t": [
+        770.869,
+        771.369
+      ],
+      "confidence": 0.191,
+      "cc": [
+        140,
+        141
+      ],
+      "decision": "BLOCKED",
+      "proposed": null,
+      "pass2Required": true,
+      "nativeCaptionsReady": false
+    }
+  ],
+  "reviewEvidence": [
+    "source119 immutable WHISPER_X #3081",
+    "source119 original English dub CC #3083",
+    "source119 Pass1, Pass2 640-799; no direct original dub listening"
+  ],
+  "oneTimeSource119ExtraPass": true,
+  "futureSourceTwoIntegratedPasses": true
 }
