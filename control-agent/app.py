@@ -162,6 +162,7 @@ MUTATING_ACTIONS = {
     "media.notification-test",
     "notification.send",
     "media.rendered-access-ensure",
+    "media.final-short.promote",
     "media.generated-video-access-ensure",
     "episode.analysis-proxy-remote-ensure",
     "episode.analysis-proxy-remote-delete",
@@ -3938,6 +3939,44 @@ def command_to_call(
                 "artifactType": artifact_type,
                 "limit": limit,
             },
+        )
+
+    if action == "media.final-short.promote":
+        # Pure local export into generated/final after model-led QA signoff.
+        # No YouTube/publication API mutation is triggered by this action.
+        source_content_id = required_int(args, "sourceContentId")
+        media_job_id = required_int(args, "mediaJobId")
+        candidate_index = args.get("candidateIndex")
+        if type(candidate_index) is not int or candidate_index < 0:
+            raise ValueError("candidateIndex must be a nonnegative integer")
+        source_file = required_text(args, "sourceFileName")
+        expected_sha = required_text(args, "expectedSha256")
+        qa_evidence = required_text(args, "qaEvidencePath")
+        if args.get("qaStatus") != "PASS":
+            raise ValueError("media.final-short.promote requires qaStatus PASS")
+        if args.get("criticalDefects") is not False:
+            raise ValueError("media.final-short.promote requires criticalDefects false")
+        payload = {
+            "sourceContentId": source_content_id,
+            "candidateIndex": candidate_index,
+            "mediaJobId": media_job_id,
+            "sourceFileName": source_file,
+            "expectedSha256": expected_sha,
+            "qaStatus": "PASS",
+            "criticalDefects": False,
+            "qaEvidencePath": qa_evidence,
+            "overallScore": args.get("overallScore"),
+            "hookScore": args.get("hookScore"),
+            "pacingScore": args.get("pacingScore"),
+        }
+        if args.get("expectedExistingSha256") is not None:
+            payload["expectedExistingSha256"] = required_text(
+                args, "expectedExistingSha256"
+            )
+        return HttpCall(
+            "POST",
+            f"{MEDIA_WORKER_BASE_URL}/api/v1/media/final-short/promote",
+            payload,
         )
 
     if action == "review.metadata":
