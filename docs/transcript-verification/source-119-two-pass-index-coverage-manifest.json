@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "status": "TWO_COMPLETE_INDEXED_CONTEXTUAL_PASSES_PROVISIONAL_PENDING_RECONCILIATION",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "episode": "Jujutsu Kaisen S03E12 original English dub",
+  "creativeCandidate": "Yuta Triple Domain",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "authoritativeEngine": "WHISPER_X",
+  "model": "medium.en",
+  "audioStreamIndex": 1,
+  "episodeDurationSeconds": 1710.058,
+  "existingWholeEpisodeCache": {
+    "windowCount": 140,
+    "windowSeconds": 14,
+    "overlapSeconds": 2,
+    "sourceDurationSeconds": 1710.058,
+    "doNotRerun": true
+  },
+  "pass1": {
+    "coverage": 1733,
+    "range": [
+      0,
+      1732
+    ],
+    "rawIdentityMatchesAll": true,
+    "sourceFiles": [
+      "docs/transcript-verification/source-119-pass1-ledger.json",
+      "docs/transcript-verification/source-119-pass1-final-1600-1732.json"
+    ],
+    "provisionalReviewComplete": true,
+    "audioApproved": false
+  },
+  "pass2": {
+    "coverage": 1733,
+    "range": [
+      0,
+      1732
+    ],
+    "shardCount": 11,
+    "shards": [
+      {
+        "path": "docs/transcript-verification/source-119-pass2-ledger.json",
+        "githubBlobSha": "6cf0b2db624ce50297518c2fb49e908a3dc02930",
+        "firstRawIndex": 0,
+        "lastRawIndex": 159,
+        "rawWords": 160,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      },
+      {
+        "path": "docs/transcript-verification/source-119-pass2-160-319.json",
+        "githubBlobSha": "a0119d70230e800a394a17dc69497ac6bbfba0f9",
+        "firstRawIndex": 160,
+        "lastRawIndex": 319,
+        "rawWords": 160,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      },
+      {
+        "path": "docs/transcript-verification/source-119-pass2-320-479.json",
+        "githubBlobSha": "3aea8eaa6ae0a7dd7b0d7bdcef4234e135675ecc",
+        "firstRawIndex": 320,
+        "lastRawIndex": 479,
+        "rawWords": 160,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      },
+      {
+        "path": "docs/transcript-verification/source-119-pass2-480-639.json",
+        "githubBlobSha": "a398ab1c6a33f2956efa4be2ae29cba5382fc660",
+        "firstRawIndex": 480,
+        "lastRawIndex": 639,
+        "rawWords": 160,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      },
+      {
+        "path": "docs/transcript-verification/source-119-pass2-640-799.json",
+        "githubBlobSha": "e87cd25dcae120fa7badd6d664946384daefac88",
+        "firstRawIndex": 640,
+        "lastRawIndex": 799,
+        "rawWords": 160,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      },
+      {
+        "path": "docs/transcript-verification/source-119-pass2-800-959.json",
+        "githubBlobSha": "91f378e83e493cdaa67bc1692aac27e4f2062d27",
+        "firstRawIndex": 800,
+        "lastRawIndex": 959,
+        "rawWords": 160,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      },
+      {
+        "path": "docs/transcript-verification/source-119-pass2-960-1119.json",
+        "githubBlobSha": "6e0b44c47645d2ddeaec5ae06be5e3d11c5f4eb6",
+        "firstRawIndex": 960,
+        "lastRawIndex": 1119,
+        "rawWords": 160,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      },
+      {
+        "path": "docs/transcript-verification/source-119-pass2-1120-1279.json",
+        "githubBlobSha": "ce18347ab0deedc6382d6fe92c2d573278ca826c",
+        "firstRawIndex": 1120,
+        "lastRawIndex": 1279,
+        "rawWords": 160,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      },
+      {
+        "path": "docs/transcript-verification/source-119-pass2-1280-1439.json",
+        "githubBlobSha": "58f44bbf6967371f5eca3736fe3d3b6ecd664d5d",
+        "firstRawIndex": 1280,
+        "lastRawIndex": 1439,
+        "rawWords": 160,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      },
+      {
+        "path": "docs/transcript-verification/source-119-pass2-1440-1599.json",
+        "githubBlobSha": "9b98ba335091389c4ec68ce47f4f828ae0fe3cc9",
+        "firstRawIndex": 1440,
+        "lastRawIndex": 1599,
+        "rawWords": 160,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      },
+      {
+        "path": "docs/transcript-verification/source-119-pass2-1600-1732.json",
+        "githubBlobSha": "ff8f9cbcbc4ff5b58b6561e20d49faa454ab2628",
+        "firstRawIndex": 1600,
+        "lastRawIndex": 1732,
+        "rawWords": 133,
+        "originalIdentityExact": true,
+        "originalTextExact": true,
+        "originalTimesExact": true,
+        "originalASRConfidenceExact": true,
+        "sourceFingerprintMatches": true
+      }
+    ],
+    "rawIdentityMatchesAll": true,
+    "confidenceBelow0Point5Count": 211,
+    "independentIndexedContextualReviewComplete": true,
+    "acousticApproval": false
+  },
+  "sharedAudit": {
+    "rawSourceIssue": 3081,
+    "originalDubCCIssue": 3083,
+    "originalSourceMatchedIndependentWhisperxAudioIssue": 3114,
+    "baselineRawWordsChanged": 0,
+    "baselineOriginalWordTimesChanged": 0,
+    "baselineOriginalASRConfidencesChanged": 0,
+    "wordReviewPassesIndependent": true,
+    "reviewMode": "Contextual raw+English-dub CC comparison only; model has not been fed/listened to original episode audio. Existing real source-matched diagnostic #3114 recovered unindexed narrator, not integrated.",
+    "springVerificationReady": false
+  },
+  "blockingSafety": [
+    {
+      "priority": "HIGH",
+      "seconds": [
+        1099,
+        1172
+      ],
+      "description": "Previous Triple Domain and Kurourushi source-dialogue caption mismatches/holds, original source timing unsafe.",
+      "evidence": [
+        "source-119-long-gap-audit.md",
+        "Phase29"
+      ]
+    },
+    {
+      "priority": "HIGH",
+      "seconds": [
+        1190.452,
+        1197.778
+      ],
+      "description": "CC Granite Blast has no global raw word index in this interval.",
+      "evidence": [
+        "Phase29"
+      ]
+    },
+    {
+      "priority": "HIGH",
+      "seconds": [
+        1293,
+        1342
+      ],
+      "description": "Dinner-party corrupted source speech, missing CC recover, overlapping raw names",
+      "evidence": [
+        "Phase30"
+      ]
+    },
+    {
+      "priority": "HIGH",
+      "seconds": [
+        1376,
+        1509
+      ],
+      "description": "Breaker duplication, five-minute duration drift, source original dubbed unindexed dialogue gaps and garbled CC",
+      "evidence": [
+        "Phase31"
+      ]
+    },
+    {
+      "priority": "HIGH",
+      "seconds": [
+        1593.619,
+        1605.634
+      ],
+      "description": "Original narrator audio absent from raw but independently recovered by same-original-stream local small.en issue #3114 1598.57–1604.756. MUST use approved source-audio derived scoped staging; cannot splice indexes into already-reviewed immutable source.",
+      "evidence": [
+        3114,
+        "Phase32"
+      ]
+    },
+    {
+      "priority": "HIGH",
+      "seconds": [
+        1611.357,
+        1693.393
+      ],
+      "description": "Late speech segments and CC fragments unreliable, multiple >8s raw word gaps, repeated apologies and uncorroborated ending.",
+      "evidence": [
+        "Phase32"
+      ]
+    },
+    {
+      "priority": "HIGH",
+      "seconds": [
+        1693.393,
+        1710.058
+      ],
+      "description": "16.665-second word-free and subtitle-free tail cannot be declared silent without actual original audio.",
+      "evidence": [
+        "Phase32"
+      ]
+    }
+  ],
+  "nextGate": "Phase33 reconcile all 1733 Pass1/Pass2 findings, prioritize candidate-selected source audio scenes, use previously captured original aligned evidence for known long narrator gap and target only genuinely needed acoustic repairs. Do not declare Spring READY until correction staging/readback and source-native caption safety are proven; only thereafter CreativePlan/render QA. Avoid speculative retiming, full audio rerun, paid services and YouTube writes."
+}
