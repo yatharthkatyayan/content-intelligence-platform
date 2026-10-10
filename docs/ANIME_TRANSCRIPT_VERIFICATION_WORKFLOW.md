@@ -1,5 +1,30 @@
 # Anime Full-Episode Transcript Verification Workflow
 
+## 2026-10-11 P0 SUPERSEDING SPECIFICATION — TWO INTEGRATED WHOLE-EPISODE CORRECTING CAPTION PASSES
+
+**This is the canonical latest user rule. Read before caption processing and before accepting any pass-complete claim.** The two caption passes for **each future episode** must include **all corrective work**, rather than merely observing/reporting problems and scheduling two more default correction passes. This supersedes the earlier 2026-10-11 "extra passes" model in the next section **except for the already incomplete source119 historical exception**.
+
+### Pass 1: exhaustive word-level verification AND correction
+
+- After one source-fingerprinted authoritative `WHISPER_X` full-episode baseline and targeted meaningful long-gap evidence/recovery, proceed from raw original word index 0 to last, **also discover/register genuine original-dub speech missing from the raw index set**. Time coverage, a 1,733-row array or original CC cue coverage are not substitutes for actual comprehensive lexical decisions.
+- At **every indexed word and affected phrase**, decide `VERIFIED_UNCHANGED`, `VERIFIED_CORRECTED`, `SUPPRESSED_NON_SPEECH` or `AMBIGUOUS/BLOCKED`; **correct** suspected mistranscription, omission, repetitions, negations, proper names/terms, contractions, speaker shifts and punctuation/phrasing **within Pass1**, with per-item genuine evidence and confidence. Include the entire CC-vs-ASR discrepancy list, low-confidence words and all unindexed speech gaps, including apparently word-free episode edges. No simply flagging and moving on while obvious errors remain.
+- Where locally justified, use existing serial bounded **original-dub** acoustic diagnostics on substantial gaps (reuse cached healthy ASR/windows); manually reconcile small residues with canonical/CC/corroborative evidence. Treat CC as text clue, **never** as genuine per-word timecode. Preserve immutable raw indexes/timestamps and every successfully cached window. Unanchored words may be lexically resolved, but remain `SOURCE_AUDIO_CAPTION_UNSAFE` for native word-timed playback until actual alignment.
+- Persist review index/omission coverage, proposed applied effective-word corrections, accepted/contested evidence, decisions/uncertainties and next-index checkpoints. An unresolved case remains explicitly BLOCKED; neither a pass-completion counter nor invented certainty authorizes READY.
+
+### Pass 2: independent full-episode verification AND correction of missed errors
+
+- Independently re-examine **every original word index AND every known or newly detected missing/unaligned spoken passage**, using raw WHISPER_X/source CC/independently obtained audio diagnostics and contextual evidence, **before** looking at Pass1's proposed answer for that segment. Verify entire surrounding sentences, names, numbers, negations, word order, timing holds, speaker/utterance boundaries and sentence/phrase caption text.
+- Explicitly confirm/reject **every** Pass1 changed or unchanged decision and **fix any additional mistakes discovered on Pass2**. Reconcile discrepancies with traceable evidence; both passes must recheck any materially modified affected neighboring interval. Keep the two indexed pass ledgers independent and record omission coverage and a final reconciliation/issue-disposition manifest. Pass2 cannot count COMPLETE with unexamined flagged issues. The goal is an almost error-free evidence-supported effective transcript, **not** just two sets of checked boxes.
+- There is **no routine Correction Pass3/4** for future episodes. Multiple **bounded batches** within one pass and targeted rechecks of changed ranges are allowed; they are still part of Pass1 or Pass2, not separate global passes.
+
+### Approval and audio gates (unchanged and mandatory)
+
+Only after both *correcting* passes, resolve each known lexical omission/error, approve verified effective wording/suppression, prepare complete source-fingerprint-exact Spring verification, submit once correct and **independently read back `READY` and `ambiguousSpanCount=0`**. A source-actor line with missing trustworthy original word times remains unusable as native word-timed `PLAY_SOURCE` even after lexical READY; independently test selected original-speech captions, actor1.0×, complete source line cuts, VO/caption timing and identity after speed changes, no unexpected source+VO overlaps, audio/music/SFX balance, clipping, AV PTS sync and real final-render QA. If an error or omission cannot be responsibly resolved, fail closed rather than representing a guess as verified.
+
+**Deferred only:** direct ChatGPT listening to **all original dubbed words**, because model-consumable audio delivery is unavailable; explicitly acknowledge, while enforcing remaining checks. This is not a waiver of correction, final approval, Spring READY or source audio quality.
+
+**Source119 grandfathered remediation ONLY:** original indexed Pass1+Pass2 already reviewed all **1,733** raw words but did not finish corrections. **Do not discard or repeat them**; run **two additional focused independent correction passes** on the **union** of both old pass findings, CC discrepancies, low-confidence words, real omitted/unindexed passages and adjacent phrases. Resolve, reconcile, approve final overlay and Spring READY before any further Short production. This extra pair is **not** standard for next episodes. Read `docs/transcript-verification/source-119-two-pass-quality-audit-2026-10-11.md`, Phase33 risk ledger and active source119 run.
+
 ## 2026-10-11 P0 binding gate — deferred direct listening, two correction adjudication passes
 
 **Important: this is a NEW post-two-pass correction-closure requirement, not a reset of successful full-episode ASR or of completed indexed reviews.** Every Short agent must read this section and `AGENTS.md` P0 before attempting transcript verification, Episode Intelligence, source-scene planning, FinalPlan or render.
