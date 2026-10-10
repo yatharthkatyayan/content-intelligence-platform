@@ -1,5 +1,9 @@
 # YouTube Audience & Tone Strategy — separate pre-script editorial gate
 
+## 2026-10-10 publication override
+
+YouTube audience research, script strategy and **read-only** channel analytics are still required. All older historical text about ChatGPT uploading, 2–3 daily releases, choosing scheduled slots or publishing experiments is **superseded**: no ChatGPT/API YouTube upload, even unlisted, and no automated/public schedule or remote metadata writes. The user uploads/publishes manually in Studio. The previous source94 Maki API-upload reach restriction is user-suspected, not proven algorithmic suppression. Any experiment requires a separately manually uploaded video and real postpublication viewer evidence.
+
 Created: 2026-10-08
 Status: **RESEARCH COMPLETE / USER BRAINSTORM PENDING / NO RE-RENDER AUTHORIZED**
 
