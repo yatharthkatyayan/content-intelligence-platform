@@ -129,6 +129,11 @@ equivalent recurring production command, read
 the task-routing set below. Resume from the durable next stage instead of
 restarting completed work.
 
+## 2026-10-10 per-Short and per-section color-grade decision
+
+**Newest user direction:** G9 MAX_RICH is **not** required globally despite earlier historical rules: aim for polished, lively and readable footage without an imposed dark/gloomy/heavily tinted look. For every individual Short, inspect real original frames and matched graded frames covering its major distinct lighting/story/action sections, determine **that Short's own appropriate look**, and use multiple coherent section/scene grades if they genuinely improve the result. There is **no universal color grading formula**; AI chooses editorially, code only applies approved deterministic operations, and finished QA must check visual consistency, natural color, shadows, highlights, subject visibility, mobile captions and temporal transitions. An unchanged/neutral grade can be best for an already well-graded shot. Read `docs/FINAL_VISUAL_FINISHING_PIPELINE.md` latest per-Short override, `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` and `docs/NEXT_SHORT_CREATION_SOP.md` grading/QA sections during shot design/render/final QA, plus the source's own grading decision ledger. The deployed worker currently defaults missing request-wide `pictureGrade` on local anime to G9 and does **not** have verified per-section grade transport; document explicit override/future work instead of claiming runtime changed. No coding/deploy was requested.
+
+
 ## Task-routed required documents
 
 Read these **only when the current task touches the corresponding area**.
