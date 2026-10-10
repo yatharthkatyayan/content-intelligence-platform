@@ -547,6 +547,15 @@ Do not let an old automatic candidate constrain a stronger cross-episode edit.
 
 Exit condition: every story beat is grounded to actual media.
 
+### Step 17G — Deliberate color-grade design per Short and scene (supersedes blanket G9)
+
+**2026-10-10 latest user policy: each Short deserves the best fitting polish, not a compulsory dark/gloomy or heavy G9 grade.** Study source frames and actual moving ranges for the selected opening, important characters/expressions, action, atmospheric transitions and payoff. Choose a **new visual finish tailored to that Short**, not a universal grading formula copied from the previous project. Grading may be natural/neutral, light, rich, vivid, G9 or another safe specifically validated treatment; stronger is not necessarily better. For different sections inside one Short, intentionally select different grades/strengths **if they make each section clearer/more beautiful**, balancing brightness, contrast, skin/hair/scene colors, readable shadows and protected highlights. The entire sequence must still feel visually cohesive. A nearly black/poorly composed source shot cannot be rescued by strong color boosts: prefer a better verified camera/shot/reaction treatment when possible.
+
+**Design evidence before locking:** document the Short-specific choice and any intended section map with source timestamps, side-by-side original/preview frames **and motion inspection** where available, explaining why this improves the viewing experience. During real Step24 complete-render QA, inspect actual output from distinct lighting/FX sections, transitions and phone-scale title/caption-safe regions; revise if dark, overly tinted, clipped, oversaturated, flat, artificial or inconsistent. Final editorial thresholds remain >=8.5 overall, >=8 hook/pacing and zero critical defects. No fixed number of grade presets, grading formula or shots per Short is imposed.
+
+**Technical truth:** deployed `CreativeRenderRequest.pictureGrade` is **one grade per render request**. Local anime still defaults missing profile to G9, so the authoritative request must explicitly carry the chosen profile to avoid accidental G9 in current workflow. An agent **must not fabricate per-shot grading support**; section-aware grade transport/application/QA is documented in `docs/FUTURE_SCOPE.md` for a later code/test/deployment phase. Until available, use the best confirmed whole-Short treatment and only separately validated compatible methods, not last-minute lossy post-caption grade changes. No audio/word-timing change, no bypass of caption verification and no forced deployment during source119 CPU WhisperX.
+
+
 ### Step 17 — Engineer framing shot by shot
 
 Prefer subject-aware portrait framing when the important subject/action remains
