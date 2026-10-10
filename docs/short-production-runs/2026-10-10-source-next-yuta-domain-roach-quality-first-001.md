@@ -809,3 +809,7 @@ Readable Telegram `INFO` notification via [control #3197](https://github.com/yat
 
 **Notification:** report bounded phase completion and next index via the existing Telegram outbox, as required; do not call `READY`.
 
+### Phase35 Telegram ACTION_REQUIRED delivery — confirmed
+
+After committing and independently reading back the targeted [source119 Correction Pass1 0–159 ledger](../transcript-verification/source-119-correction-pass1-0000-0159.json), active run and current state, [notification.send control #3199](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3199) returned **HTTP202, event1014**; independent [notification.event #3200](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3200) gave **HTTP200 / DELIVERED / 1 attempt / no last error**, delivered `2026-10-10T19:28:43.799054Z` (2026-10-11 IST). Readable Telegram message includes 15 issue decisions (two draft corrections, canonical retention, one unproved-audio gap), source119 `READY=false`, no audio/code/render/paid/YouTube writes, exact **next original index160**. **ACTION REQUIRED: user replies `continue` to start next bounded targeted Correction Pass1 range160–319**. No background task or schedule created.
+
