@@ -11,7 +11,7 @@
   "sourceAudioStreamIndex": 1,
   "originalCachedWindowCountPreserved": 140,
   "originalWordCount": 1733,
-  "status": "INDEPENDENT_SOURCE_FIRST_REVIEW_PRE_PASS1_COMPARISON_NOT_READY",
+  "status": "PHASE48_INDEPENDENT_PASS2_SOURCE_FIRST_COMPARISON_COMPLETE_FINAL_LEXICAL_AND_AUDIO_GATES_OPEN",
   "reviewMode": "Review from immutable authoritative source119 raw #3081, original English dub source CC #3083 and existing same-original-source aligned diagnostics #3085/#3088/#3087/#3100. Direct ChatGPT listening to dubbed audio unavailable. Previous correction Pass1 answers not used as support for these source-first verdicts; absolute blind exposure cannot be asserted.",
   "identityVerification": {
     "originalIndexRange": [
@@ -49,6 +49,7 @@
     "unindexedRegionsFromPass1": 3,
     "rawGapsAtLeastThreeSeconds": 3,
     "discoveredOrthographicNeighborCandidates": [
+      345,
       346,
       383,
       385,
@@ -795,6 +796,14 @@
   ],
   "additionalAdjacentOriginalWordOrthographicCandidates": [
     {
+      "originalIndex": 345,
+      "original": "dead",
+      "proposed": "dead.",
+      "cue": 64,
+      "confidenceType": "CONTEXTUAL_SENTENCE_FINAL_PERIOD",
+      "rationale": "CC64 concludes 'coming back from the dead.' followed by separate CC65 'People who lived out their lives'; punctuation is inferred from text/phrase not actor word timing."
+    },
+    {
       "originalIndex": 346,
       "original": "people",
       "proposed": "People",
@@ -923,7 +932,7 @@
       "actorSourceCaptionSafe": false
     }
   ],
-  "firstPassComparisonPerformed": false,
+  "firstPassComparisonPerformed": true,
   "finalEffectiveOverlayApproved": false,
   "springVerifiedReady": false,
   "sourceNativeCaptionApproved": false,
@@ -932,5 +941,186 @@
   "noPaidServices": true,
   "noRender": true,
   "noYoutubeWrite": true,
-  "next": "Compare independent original evidence to targeted Correction Pass1 shard320–479, audit missed neighboring lexical/omission risks, then persist independently reconciled Phase48. Continue independent Pass2 at index480 next. No final approval or Spring READY before all open issues fully closed."
+  "next": "Phase49 start independent targeted Correction Pass2 original indexes480–639, including original-dub Ishigori/cockroach source diagnostics and misaligned raw word timestamps; later resolve all Pass1 and Pass2 tentative edits, missing-dialogue clock provenance, approve one complete full-episode lexical overlay and confirm actual Spring READY/zero ambiguities before creative.",
+  "pass1ComparisonAfterIndependentEvidence": {
+    "source": "docs/transcript-verification/source-119-correction-pass1-0320-0479.json",
+    "indexedFlaggedItemsCompared": 14,
+    "matchingTextDecisions": 13,
+    "newEffectiveTextProposalsWithinFlagged": [
+      {
+        "originalIndex": 382,
+        "pass1EffectiveProposal": null,
+        "independentPass2Proposal": "Huh?",
+        "comparison": "NEW_PASS2_TEXT_CORRECTION_REQUIRES_PASS1_REVIEW",
+        "priorPass1Disposition": "RETAIN_CONTEXT_SUPPORTED_POST_GAP",
+        "sourceWordClockApproved": false,
+        "correctionCommittedToRuntime": false
+      }
+    ],
+    "additionalPass2NeighborOrthographicProposals": [
+      {
+        "originalIndex": 345,
+        "original": "dead",
+        "proposed": "dead.",
+        "cue": 64,
+        "confidenceType": "CONTEXTUAL_SENTENCE_FINAL_PERIOD",
+        "rationale": "CC64 concludes 'coming back from the dead.' followed by separate CC65 'People who lived out their lives'; punctuation is inferred from text/phrase not actor word timing."
+      },
+      {
+        "originalIndex": 346,
+        "original": "people",
+        "proposed": "People",
+        "cue": 65,
+        "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+        "rationale": "CC65 starts 'People who lived out their lives...' immediately after prior raw sentence 'dead'; raw lower-case is sentence punctuation only."
+      },
+      {
+        "originalIndex": 383,
+        "original": "you",
+        "proposed": "You",
+        "cue": 72,
+        "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+        "rationale": "CC72 starts 'You know what?' after standalone Huh?; no source clock change."
+      },
+      {
+        "originalIndex": 385,
+        "original": "what",
+        "proposed": "what?",
+        "cue": 72,
+        "confidenceType": "CONTEXTUAL_QUESTION_PUNCTUATION",
+        "rationale": "CC72 marks 'You know what?' as interrogative; raw next 'until' follows a speaking pause."
+      },
+      {
+        "originalIndex": 386,
+        "original": "until",
+        "proposed": "Until",
+        "cue": 72,
+        "confidenceType": "CONTEXTUAL_NEW_SENTENCE_CAPITALIZATION",
+        "rationale": "Original CC72 has separate sentence 'Until recently, I didn't have any friends either.'"
+      },
+      {
+        "originalIndex": 400,
+        "original": "you",
+        "proposed": "you.",
+        "cue": 73,
+        "confidenceType": "CONTEXTUAL_SENTENCE_FINAL_PERIOD",
+        "rationale": "CC73 'Not that I feel sorry for you. This feeling.'"
+      },
+      {
+        "originalIndex": 401,
+        "original": "this",
+        "proposed": "This",
+        "cue": 73,
+        "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+        "rationale": "CC73 explicitly capitalizes next independent 'This feeling'"
+      },
+      {
+        "originalIndex": 402,
+        "original": "feeling",
+        "proposed": "feeling.",
+        "cue": 73,
+        "confidenceType": "CONTEXTUAL_SENTENCE_FINAL_PERIOD",
+        "rationale": "CC73 ends 'This feeling.' and CC74 begins 'It's like'"
+      },
+      {
+        "originalIndex": 403,
+        "original": "it's",
+        "proposed": "It's",
+        "cue": 74,
+        "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+        "rationale": "CC74 marks start of new sentence 'It's like ...'"
+      }
+    ],
+    "allNewProposalsNeedPass1ReReview": true,
+    "noFinalEffectiveCorrectionsApproved": true
+  },
+  "originalPass1UnindexedIssueCoverageAudit": {
+    "previousThreePass1TimeRiskRegions": [
+      {
+        "sourceSeconds": [
+          323.086,
+          356.26
+        ],
+        "rawIndexBounds": [
+          319,
+          320
+        ],
+        "pass1Disposition": "LEXICAL_EVIDENCE_EXISTS_BUT_GLOBAL_NATIVE_WORD_CAPTION_TIMING_ABSENT",
+        "pass2Disposition": "GENUINE_ORIGINAL_DUB_SPEECH_PRESENT_IN_RAW_INDEX_GAP"
+      },
+      {
+        "sourceSeconds": [
+          381.708,
+          395.306
+        ],
+        "rawIndexBounds": [
+          381,
+          382
+        ],
+        "pass1Disposition": "LEXICAL_EVIDENCE_EXISTS_BUT_GLOBAL_NATIVE_WORD_CAPTION_TIMING_ABSENT",
+        "pass2Disposition": "GENUINE_ORIGINAL_DUB_SPEECH_PRESENT_PLUS_DISPLACED_OLD_WORDS"
+      },
+      {
+        "sourceSeconds": [
+          423.477,
+          446.494
+        ],
+        "rawIndexBounds": [
+          458,
+          459
+        ],
+        "pass1Disposition": "UNRESOLVED_AUDIO_COVERAGE_AND_LEXICAL_AMBIGUITY",
+        "pass2Disposition": "ORIGINAL_DUB_CC_FRAGMENTED_LEXICAL_AUDIO_UNRESOLVED"
+      }
+    ],
+    "allThreeIndependentlyReviewedWithSourceAndExistingOriginalDubDiagnostics": true,
+    "realSourceAudioOmissionsRemainUnintegrated": true,
+    "safetyStatus": "BLOCKED_FOR_NATIVE_ACTOR_CAPTION_TRANSPORT"
+  },
+  "phase48Outcome": {
+    "originalRawWordIdentitiesComparedToBothHistoricalContextualPasses": 160,
+    "originalIdentityDiscrepancies": 0,
+    "flaggedOriginalIndexIssuesIndependentlyReviewed": 14,
+    "flaggedDecisionMatchesPass1": 13,
+    "newDraftWordEditForFlaggedIndex": [
+      382
+    ],
+    "additionalAdjacentNewOrthographicCandidates": [
+      345,
+      346,
+      383,
+      385,
+      386,
+      400,
+      401,
+      402,
+      403
+    ],
+    "confirmedSpeakerOrWordTimestampDisplacement": [
+      320,
+      321,
+      379,
+      380,
+      381
+    ],
+    "confirmedSourceDubOmissionRanges": [
+      [
+        323.086,
+        356.26
+      ],
+      [
+        381.708,
+        395.306
+      ]
+    ],
+    "unresolvedOriginalCCGarbleGapSeconds": [
+      423.477,
+      446.494
+    ],
+    "unapprovedOriginalDubWordTimestampFabrications": 0,
+    "sourceWideCorrectionPass2Complete": false,
+    "finalOverlayApproved": false,
+    "backendVerificationSubmitted": false,
+    "renderAuthorized": false
+  }
 }
