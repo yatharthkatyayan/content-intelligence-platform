@@ -1,6 +1,6 @@
 # Source119 JJK S03E12 — imported WHISPER_X baseline and first long-gap audit
 
-Status: **whole-episode original-dub timing baseline IMPORTED; long-gap audit OPEN; Pass1 and Pass2 NOT STARTED.**
+Status: **whole-episode original-dub timing baseline IMPORTED; long-gap audit OPEN; indexed Pass1 PROVISIONAL through raw index1279; Pass2 NOT STARTED; Spring READY false.**
 
 ## Immutable authoritative baseline (verified live)
 
@@ -201,3 +201,6 @@ Audited CC captions vs indexed raw WHISPER_X reveals **raw841 `Is`800.419–802.
 
 Pass1 JSON checkpoint commit `1371a78e06926666992b350df29f74fb70407d78` covers exactly original words0–1119 of1733; next index1120. No source or word-timing alteration, full 140-window original local cache intact, no new audio/code action. The source CC 904–931s and964–975s /992–995.7s describes speech that has no corresponding global original indexed words. Index961 Let's at932.647–935.990s lasts 3.343s and index962 go is shifted relative to source CC; word clock requires audio review. Rejected Domain passage1102–1110s remains native-caption-unsafe after the existing genuine local audio checks, as do1082–1090s and spliced source cues near1112–1117s. Index1107 if has contradictory timing across the existing local scoped ASR diagnostics. Five spelling-only candidates for Okkotsu/Dhruv Lakdawalla remain hypotheses, not applied corrections. Pass2 not started; READY false. Do not invent missing dubbed word times.
 
+## Phase 18 — Pass1 original indexes1120–1279
+
+Phase18 Pass1 ledger commit `eed6de939119d757761649939d4fc7aa291cb08f` completes contiguous original raw indexes0–1279, **1280/1733**, next1280. No raw timestamp or 140-window local WhisperX cache change. Raw1148 `berries.` at1129.274–1131.877s (2.603s) conflicts with original English-dub CC202 `barriers.` and is a lexical-only correction candidate with UNSAFE word duration. Raw Kurourushi name tokens1149–1150,1157–1158,1192–1193 differ in segmentation from CC: no fabricated merge/split/times. Raw1196 `Tim,` lasts5.948s1164.869–1170.817 while CC210 suggests `Damn,`; no acoustically authenticated one-token correction/timing. Source119 CC217 claims `Granite Blast` around1191–1195s in a global raw no-word gap between1190.451–1197.783s: source-native captions unsafe there pending real source audio. Raw1250 `Now...`1217.401–1221.643s lasts4.242s, not a certified native caption hold. Two Okkotsu spelling proposals are contextual only. No new original audio processing, Pass2, Spring READY, code, render or publication.
