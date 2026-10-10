@@ -1,0 +1,4659 @@
+{
+  "schemaVersion": 1,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "phase": 43,
+  "pass": "SOURCE119_ONE_TIME_TARGETED_CORRECTION_PASS_1",
+  "status": "BATCH_INDEX_EVIDENCE_REVIEWED_ERRORS_REMAIN_OPEN_NOT_READY",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "immutableSourceWordCount": 1733,
+  "batchOriginalIndexes": [
+    1280,
+    1439
+  ],
+  "rawIndexRowsChecked": 160,
+  "cumulativeCorrectionPass1IndexScope": 1440,
+  "nextRawIndex": 1440,
+  "comparedAgainst": {
+    "springRawContextIssue": 3081,
+    "sourceOriginalEnglishDubCCIssue": 3083,
+    "historicalCaptionPass1": true,
+    "historicalIndependentCaptionPass2": true
+  },
+  "rawIdentityTextStartEndConfidenceMismatchCount": 0,
+  "originalRawTextMutated": false,
+  "originalRawTimeConfidencesMutated": false,
+  "fullEpisodeCacheOriginalWhisperXWindowsPreserved": 140,
+  "episodeWhisperxGeometry": {
+    "windowSeconds": 14,
+    "overlapSeconds": 2,
+    "audioStreamIndex": 1,
+    "model": "medium.en"
+  },
+  "directOriginalAudioWordListeningByChatGPT": false,
+  "newTranscriptionLaunched": false,
+  "sourceMatchedAcousticDiagnosticsInThisBatch": [],
+  "originalIndexedWordReviews": [
+    {
+      "index": 1280,
+      "raw": "slightly",
+      "sourceSeconds": [
+        1243.346,
+        1243.767
+      ],
+      "sourceASRConfidence": 0.872,
+      "originalEnglishDubCCCueIds": [
+        224
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Carry over original previous raw1279 is to1280 slightly inferior to Ishigori's. CC224 garbles `slightly inferior to So Ishigori's` but raw1284 So starts next sentence at1245.923; never insert So mid preceding clause.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1281,
+      "raw": "inferior",
+      "sourceSeconds": [
+        1243.847,
+        1244.388
+      ],
+      "sourceASRConfidence": 0.864,
+      "originalEnglishDubCCCueIds": [
+        224
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Carry over original previous raw1279 is to1280 slightly inferior to Ishigori's. CC224 garbles `slightly inferior to So Ishigori's` but raw1284 So starts next sentence at1245.923; never insert So mid preceding clause.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1282,
+      "raw": "to",
+      "sourceSeconds": [
+        1244.448,
+        1244.528
+      ],
+      "sourceASRConfidence": 0.716,
+      "originalEnglishDubCCCueIds": [
+        224
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Carry over original previous raw1279 is to1280 slightly inferior to Ishigori's. CC224 garbles `slightly inferior to So Ishigori's` but raw1284 So starts next sentence at1245.923; never insert So mid preceding clause.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1283,
+      "raw": "Ishigori's.",
+      "sourceSeconds": [
+        1244.629,
+        1245.33
+      ],
+      "sourceASRConfidence": 0.709,
+      "originalEnglishDubCCCueIds": [
+        224
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Carry over original previous raw1279 is to1280 slightly inferior to Ishigori's. CC224 garbles `slightly inferior to So Ishigori's` but raw1284 So starts next sentence at1245.923; never insert So mid preceding clause.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1284,
+      "raw": "So",
+      "sourceSeconds": [
+        1245.923,
+        1246.064
+      ],
+      "sourceASRConfidence": 0.876,
+      "originalEnglishDubCCCueIds": [
+        224,
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Carry over original previous raw1279 is to1280 slightly inferior to Ishigori's. CC224 garbles `slightly inferior to So Ishigori's` but raw1284 So starts next sentence at1245.923; never insert So mid preceding clause.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1285,
+      "raw": "he",
+      "sourceSeconds": [
+        1246.104,
+        1246.184
+      ],
+      "sourceASRConfidence": 0.954,
+      "originalEnglishDubCCCueIds": [
+        224,
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1286,
+      "raw": "planned",
+      "sourceSeconds": [
+        1246.244,
+        1246.545
+      ],
+      "sourceASRConfidence": 0.877,
+      "originalEnglishDubCCCueIds": [
+        224,
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1287,
+      "raw": "to",
+      "sourceSeconds": [
+        1246.585,
+        1246.685
+      ],
+      "sourceASRConfidence": 0.833,
+      "originalEnglishDubCCCueIds": [
+        224,
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1288,
+      "raw": "charge",
+      "sourceSeconds": [
+        1246.765,
+        1247.166
+      ],
+      "sourceASRConfidence": 0.976,
+      "originalEnglishDubCCCueIds": [
+        224,
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1289,
+      "raw": "and",
+      "sourceSeconds": [
+        1247.246,
+        1247.346
+      ],
+      "sourceASRConfidence": 0.794,
+      "originalEnglishDubCCCueIds": [
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1290,
+      "raw": "unleash",
+      "sourceSeconds": [
+        1247.546,
+        1247.907
+      ],
+      "sourceASRConfidence": 0.795,
+      "originalEnglishDubCCCueIds": [
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1291,
+      "raw": "his",
+      "sourceSeconds": [
+        1247.927,
+        1248.047
+      ],
+      "sourceASRConfidence": 0.738,
+      "originalEnglishDubCCCueIds": [
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1292,
+      "raw": "cursed",
+      "sourceSeconds": [
+        1248.127,
+        1248.408
+      ],
+      "sourceASRConfidence": 0.861,
+      "originalEnglishDubCCCueIds": [
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1293,
+      "raw": "energy",
+      "sourceSeconds": [
+        1248.508,
+        1248.829
+      ],
+      "sourceASRConfidence": 0.832,
+      "originalEnglishDubCCCueIds": [
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1294,
+      "raw": "before",
+      "sourceSeconds": [
+        1249.049,
+        1249.59
+      ],
+      "sourceASRConfidence": 0.804,
+      "originalEnglishDubCCCueIds": [
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1295,
+      "raw": "Ishigori",
+      "sourceSeconds": [
+        1249.75,
+        1250.291
+      ],
+      "sourceASRConfidence": 0.898,
+      "originalEnglishDubCCCueIds": [
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1296,
+      "raw": "reached",
+      "sourceSeconds": [
+        1250.372,
+        1250.672
+      ],
+      "sourceASRConfidence": 0.742,
+      "originalEnglishDubCCCueIds": [
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1297,
+      "raw": "maximum",
+      "sourceSeconds": [
+        1250.752,
+        1251.253
+      ],
+      "sourceASRConfidence": 0.988,
+      "originalEnglishDubCCCueIds": [
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1298,
+      "raw": "output.",
+      "sourceSeconds": [
+        1251.393,
+        1251.794
+      ],
+      "sourceASRConfidence": 0.63,
+      "originalEnglishDubCCCueIds": [
+        225
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1299,
+      "raw": "But",
+      "sourceSeconds": [
+        1252.455,
+        1252.596
+      ],
+      "sourceASRConfidence": 0.954,
+      "originalEnglishDubCCCueIds": [
+        226
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1300,
+      "raw": "he",
+      "sourceSeconds": [
+        1252.636,
+        1252.736
+      ],
+      "sourceASRConfidence": 0.566,
+      "originalEnglishDubCCCueIds": [
+        226
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1301,
+      "raw": "changed",
+      "sourceSeconds": [
+        1252.816,
+        1253.237
+      ],
+      "sourceASRConfidence": 0.901,
+      "originalEnglishDubCCCueIds": [
+        226
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1302,
+      "raw": "his",
+      "sourceSeconds": [
+        1253.297,
+        1253.437
+      ],
+      "sourceASRConfidence": 0.731,
+      "originalEnglishDubCCCueIds": [
+        226
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1303,
+      "raw": "mind.",
+      "sourceSeconds": [
+        1253.517,
+        1253.878
+      ],
+      "sourceASRConfidence": 0.959,
+      "originalEnglishDubCCCueIds": [
+        226
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "After raw changed his mind until 400 years of longing at1258.134: 4.256s raw word-free. CC226-227 separated by action, no positive omitted speech proof.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1304,
+      "raw": "400",
+      "sourceSeconds": [
+        1258.134,
+        1258.915
+      ],
+      "sourceASRConfidence": 0.694,
+      "originalEnglishDubCCCueIds": [
+        227
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "After raw changed his mind until 400 years of longing at1258.134: 4.256s raw word-free. CC226-227 separated by action, no positive omitted speech proof.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1305,
+      "raw": "years",
+      "sourceSeconds": [
+        1258.975,
+        1259.456
+      ],
+      "sourceASRConfidence": 0.67,
+      "originalEnglishDubCCCueIds": [
+        227
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1306,
+      "raw": "of",
+      "sourceSeconds": [
+        1259.536,
+        1259.597
+      ],
+      "sourceASRConfidence": 0.75,
+      "originalEnglishDubCCCueIds": [
+        227
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1307,
+      "raw": "longing.",
+      "sourceSeconds": [
+        1259.697,
+        1260.178
+      ],
+      "sourceASRConfidence": 0.774,
+      "originalEnglishDubCCCueIds": [
+        227
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1308,
+      "raw": "The",
+      "sourceSeconds": [
+        1261.079,
+        1261.199
+      ],
+      "sourceASRConfidence": 0.852,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1309,
+      "raw": "intense",
+      "sourceSeconds": [
+        1261.259,
+        1261.66
+      ],
+      "sourceASRConfidence": 0.909,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1310,
+      "raw": "gaze",
+      "sourceSeconds": [
+        1261.76,
+        1262.221
+      ],
+      "sourceASRConfidence": 0.834,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1311,
+      "raw": "full",
+      "sourceSeconds": [
+        1262.421,
+        1262.782
+      ],
+      "sourceASRConfidence": 0.875,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1312,
+      "raw": "of",
+      "sourceSeconds": [
+        1262.862,
+        1262.922
+      ],
+      "sourceASRConfidence": 0.752,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1313,
+      "raw": "that",
+      "sourceSeconds": [
+        1262.962,
+        1263.102
+      ],
+      "sourceASRConfidence": 0.939,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1314,
+      "raw": "hunger",
+      "sourceSeconds": [
+        1263.183,
+        1263.583
+      ],
+      "sourceASRConfidence": 0.8,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1315,
+      "raw": "melted",
+      "sourceSeconds": [
+        1264.345,
+        1264.825
+      ],
+      "sourceASRConfidence": 0.843,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1316,
+      "raw": "Yuta",
+      "sourceSeconds": [
+        1264.906,
+        1265.246
+      ],
+      "sourceASRConfidence": 0.914,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1317 Okotsu's during narrator Yuta name; canonical Okkotsu's proposed only.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1317,
+      "raw": "Okotsu's",
+      "sourceSeconds": [
+        1265.326,
+        1265.907
+      ],
+      "sourceASRConfidence": 0.849,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_CORRECTION",
+      "oldContextPass2": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "oldPass1Proposed": "Okkotsu's",
+      "oldPass2Proposed": "Okkotsu's",
+      "targetedCorrectionPass1Decision": "PROPOSE_EFFECTIVE_ORTHOGRAPHY_P2_NOT_APPROVED",
+      "proposedEffectiveText": "Okkotsu's",
+      "proposedCorrectionKind": "CANONICAL_SURNAME_ORTHOGRAPHY",
+      "evidence": "Narrator names Yuta Okkotsu in context; original ASR and dubbed CC228 spell Okotsu's. Canonical Yuta surname orthography only, original clock unchanged.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1318,
+      "raw": "heart,",
+      "sourceSeconds": [
+        1265.947,
+        1266.248
+      ],
+      "sourceASRConfidence": 0.913,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1317 Okotsu's during narrator Yuta name; canonical Okkotsu's proposed only.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1319,
+      "raw": "even",
+      "sourceSeconds": [
+        1267.089,
+        1267.29
+      ],
+      "sourceASRConfidence": 0.855,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1320,
+      "raw": "though",
+      "sourceSeconds": [
+        1267.35,
+        1267.55
+      ],
+      "sourceASRConfidence": 0.789,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1321,
+      "raw": "he",
+      "sourceSeconds": [
+        1267.61,
+        1267.69
+      ],
+      "sourceASRConfidence": 0.877,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1322,
+      "raw": "would",
+      "sourceSeconds": [
+        1267.73,
+        1267.871
+      ],
+      "sourceASRConfidence": 0.87,
+      "originalEnglishDubCCCueIds": [
+        228
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1323,
+      "raw": "likely",
+      "sourceSeconds": [
+        1267.911,
+        1268.271
+      ],
+      "sourceASRConfidence": 0.882,
+      "originalEnglishDubCCCueIds": [
+        228,
+        229
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1324,
+      "raw": "never",
+      "sourceSeconds": [
+        1268.472,
+        1268.752
+      ],
+      "sourceASRConfidence": 0.829,
+      "originalEnglishDubCCCueIds": [
+        228,
+        229
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1325,
+      "raw": "find",
+      "sourceSeconds": [
+        1268.861,
+        1269.161
+      ],
+      "sourceASRConfidence": 0.75,
+      "originalEnglishDubCCCueIds": [
+        228,
+        229
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1326,
+      "raw": "meaning",
+      "sourceSeconds": [
+        1269.262,
+        1269.622
+      ],
+      "sourceASRConfidence": 0.722,
+      "originalEnglishDubCCCueIds": [
+        229
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1327,
+      "raw": "in",
+      "sourceSeconds": [
+        1270.223,
+        1270.323
+      ],
+      "sourceASRConfidence": 0.895,
+      "originalEnglishDubCCCueIds": [
+        229
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1328,
+      "raw": "fighting",
+      "sourceSeconds": [
+        1270.483,
+        1270.904
+      ],
+      "sourceASRConfidence": 0.797,
+      "originalEnglishDubCCCueIds": [
+        229
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1329 all lasts2.363s 1270.924-1273.287 and raw1330 right begins1273.367; original CC230 `Alright, just this once`. Do not merge words or timecodes just for orthography. Then raw1333 once to1334 Hmm has8.459s gap; raw1334 Hmm to1335 That 10.710s gap.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1329,
+      "raw": "all",
+      "sourceSeconds": [
+        1270.924,
+        1273.287
+      ],
+      "sourceASRConfidence": 0.829,
+      "originalEnglishDubCCCueIds": [
+        229,
+        230
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "WORD_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1329 all lasts2.363s 1270.924-1273.287 and raw1330 right begins1273.367; original CC230 `Alright, just this once`. Do not merge words or timecodes just for orthography. Then raw1333 once to1334 Hmm has8.459s gap; raw1334 Hmm to1335 That 10.710s gap.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1330,
+      "raw": "right",
+      "sourceSeconds": [
+        1273.367,
+        1273.547
+      ],
+      "sourceASRConfidence": 0.498,
+      "originalEnglishDubCCCueIds": [
+        230
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "LEXICAL_AMBIGUOUS",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1329 all lasts2.363s 1270.924-1273.287 and raw1330 right begins1273.367; original CC230 `Alright, just this once`. Do not merge words or timecodes just for orthography. Then raw1333 once to1334 Hmm has8.459s gap; raw1334 Hmm to1335 That 10.710s gap.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1331,
+      "raw": "just",
+      "sourceSeconds": [
+        1273.627,
+        1273.827
+      ],
+      "sourceASRConfidence": 0.828,
+      "originalEnglishDubCCCueIds": [
+        230
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1329 all lasts2.363s 1270.924-1273.287 and raw1330 right begins1273.367; original CC230 `Alright, just this once`. Do not merge words or timecodes just for orthography. Then raw1333 once to1334 Hmm has8.459s gap; raw1334 Hmm to1335 That 10.710s gap.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1332,
+      "raw": "this",
+      "sourceSeconds": [
+        1273.867,
+        1274.048
+      ],
+      "sourceASRConfidence": 0.803,
+      "originalEnglishDubCCCueIds": [
+        230
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1329 all lasts2.363s 1270.924-1273.287 and raw1330 right begins1273.367; original CC230 `Alright, just this once`. Do not merge words or timecodes just for orthography. Then raw1333 once to1334 Hmm has8.459s gap; raw1334 Hmm to1335 That 10.710s gap.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1333,
+      "raw": "once",
+      "sourceSeconds": [
+        1274.208,
+        1274.368
+      ],
+      "sourceASRConfidence": 0.962,
+      "originalEnglishDubCCCueIds": [
+        230
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1329 all lasts2.363s 1270.924-1273.287 and raw1330 right begins1273.367; original CC230 `Alright, just this once`. Do not merge words or timecodes just for orthography. Then raw1333 once to1334 Hmm has8.459s gap; raw1334 Hmm to1335 That 10.710s gap.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1334,
+      "raw": "Hmm!",
+      "sourceSeconds": [
+        1282.827,
+        1283.052
+      ],
+      "sourceASRConfidence": 0.409,
+      "originalEnglishDubCCCueIds": [
+        231
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1329 all lasts2.363s 1270.924-1273.287 and raw1330 right begins1273.367; original CC230 `Alright, just this once`. Do not merge words or timecodes just for orthography. Then raw1333 once to1334 Hmm has8.459s gap; raw1334 Hmm to1335 That 10.710s gap.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1335,
+      "raw": "That",
+      "sourceSeconds": [
+        1293.762,
+        1293.963
+      ],
+      "sourceASRConfidence": 0.395,
+      "originalEnglishDubCCCueIds": [
+        232
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1329 all lasts2.363s 1270.924-1273.287 and raw1330 right begins1273.367; original CC230 `Alright, just this once`. Do not merge words or timecodes just for orthography. Then raw1333 once to1334 Hmm has8.459s gap; raw1334 Hmm to1335 That 10.710s gap. | Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1336,
+      "raw": "was",
+      "sourceSeconds": [
+        1294.003,
+        1294.124
+      ],
+      "sourceASRConfidence": 0.407,
+      "originalEnglishDubCCCueIds": [
+        232
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1337,
+      "raw": "some",
+      "sourceSeconds": [
+        1294.204,
+        1294.425
+      ],
+      "sourceASRConfidence": 0.627,
+      "originalEnglishDubCCCueIds": [
+        232
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1338,
+      "raw": "seriously",
+      "sourceSeconds": [
+        1294.546,
+        1295.149
+      ],
+      "sourceASRConfidence": 0.881,
+      "originalEnglishDubCCCueIds": [
+        232
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1339,
+      "raw": "sweet",
+      "sourceSeconds": [
+        1295.209,
+        1295.652
+      ],
+      "sourceASRConfidence": 0.833,
+      "originalEnglishDubCCCueIds": [
+        232
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1340,
+      "raw": "star",
+      "sourceSeconds": [
+        1295.672,
+        1295.973
+      ],
+      "sourceASRConfidence": 0.511,
+      "originalEnglishDubCCCueIds": [
+        232
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1341,
+      "raw": "pecan",
+      "sourceSeconds": [
+        1296.014,
+        1296.456
+      ],
+      "sourceASRConfidence": 0.656,
+      "originalEnglishDubCCCueIds": [
+        232
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1342,
+      "raw": "soup!",
+      "sourceSeconds": [
+        1296.496,
+        1296.777
+      ],
+      "sourceASRConfidence": 0.638,
+      "originalEnglishDubCCCueIds": [
+        232
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1343,
+      "raw": "That",
+      "sourceSeconds": [
+        1307.762,
+        1308.323
+      ],
+      "sourceASRConfidence": 0.818,
+      "originalEnglishDubCCCueIds": [
+        233
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1344,
+      "raw": "a",
+      "sourceSeconds": [
+        1308.363,
+        1308.403
+      ],
+      "sourceASRConfidence": 0.693,
+      "originalEnglishDubCCCueIds": [
+        233
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1345,
+      "raw": "boy!",
+      "sourceSeconds": [
+        1308.503,
+        1308.863
+      ],
+      "sourceASRConfidence": 0.914,
+      "originalEnglishDubCCCueIds": [
+        233
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1346,
+      "raw": "Let's",
+      "sourceSeconds": [
+        1308.883,
+        1309.344
+      ],
+      "sourceASRConfidence": 0.633,
+      "originalEnglishDubCCCueIds": [
+        233,
+        234
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR confidence 0.633; CC lexical match true; original actor phoneme/word clock not independently verified.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1347,
+      "raw": "keep",
+      "sourceSeconds": [
+        1309.384,
+        1309.584
+      ],
+      "sourceASRConfidence": 0.624,
+      "originalEnglishDubCCCueIds": [
+        233,
+        234
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1348,
+      "raw": "this",
+      "sourceSeconds": [
+        1309.604,
+        1309.764
+      ],
+      "sourceASRConfidence": 0.516,
+      "originalEnglishDubCCCueIds": [
+        233,
+        234
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1349,
+      "raw": "dinner",
+      "sourceSeconds": [
+        1309.844,
+        1310.124
+      ],
+      "sourceASRConfidence": 0.521,
+      "originalEnglishDubCCCueIds": [
+        233,
+        234
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1350,
+      "raw": "party",
+      "sourceSeconds": [
+        1310.144,
+        1310.525
+      ],
+      "sourceASRConfidence": 0.64,
+      "originalEnglishDubCCCueIds": [
+        234
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1351,
+      "raw": "going!",
+      "sourceSeconds": [
+        1310.565,
+        1310.985
+      ],
+      "sourceASRConfidence": 0.463,
+      "originalEnglishDubCCCueIds": [
+        234
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "After going! at1310.985 to That at1314.888:3.903s no indexed word. CC234-235 disconnected; silence unproven. Raw1355 can confidence0.459.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1352,
+      "raw": "That",
+      "sourceSeconds": [
+        1314.888,
+        1315.068
+      ],
+      "sourceASRConfidence": 0.604,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "After going! at1310.985 to That at1314.888:3.903s no indexed word. CC234-235 disconnected; silence unproven. Raw1355 can confidence0.459.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1353,
+      "raw": "big",
+      "sourceSeconds": [
+        1315.168,
+        1315.429
+      ],
+      "sourceASRConfidence": 0.644,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "After going! at1310.985 to That at1314.888:3.903s no indexed word. CC234-235 disconnected; silence unproven. Raw1355 can confidence0.459.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1354,
+      "raw": "thing",
+      "sourceSeconds": [
+        1315.469,
+        1315.649
+      ],
+      "sourceASRConfidence": 0.78,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "After going! at1310.985 to That at1314.888:3.903s no indexed word. CC234-235 disconnected; silence unproven. Raw1355 can confidence0.459.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1355,
+      "raw": "can",
+      "sourceSeconds": [
+        1315.669,
+        1315.809
+      ],
+      "sourceASRConfidence": 0.459,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "After going! at1310.985 to That at1314.888:3.903s no indexed word. CC234-235 disconnected; silence unproven. Raw1355 can confidence0.459.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1356,
+      "raw": "fire",
+      "sourceSeconds": [
+        1315.889,
+        1316.229
+      ],
+      "sourceASRConfidence": 0.679,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1357,
+      "raw": "on",
+      "sourceSeconds": [
+        1316.269,
+        1316.329
+      ],
+      "sourceASRConfidence": 0.948,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1358,
+      "raw": "its",
+      "sourceSeconds": [
+        1316.389,
+        1316.51
+      ],
+      "sourceASRConfidence": 0.774,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1359,
+      "raw": "own?",
+      "sourceSeconds": [
+        1316.63,
+        1316.79
+      ],
+      "sourceASRConfidence": 0.956,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1360,
+      "raw": "but",
+      "sourceSeconds": [
+        1317.94,
+        1318.241
+      ],
+      "sourceASRConfidence": 0.732,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1361,
+      "raw": "its",
+      "sourceSeconds": [
+        1320.004,
+        1320.144
+      ],
+      "sourceASRConfidence": 0.724,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1362,
+      "raw": "force",
+      "sourceSeconds": [
+        1320.224,
+        1320.525
+      ],
+      "sourceASRConfidence": 0.787,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1363,
+      "raw": "is",
+      "sourceSeconds": [
+        1320.605,
+        1320.705
+      ],
+      "sourceASRConfidence": 0.661,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1364,
+      "raw": "weak",
+      "sourceSeconds": [
+        1320.865,
+        1322.768
+      ],
+      "sourceASRConfidence": 0.77,
+      "originalEnglishDubCCCueIds": [
+        235
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "WORD_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1364 weak runs1320.865-1322.768 (1.903s) beyond CC235 approximate cue end; raw1368 and has0.441 confidence; do not treat word holds as exact source speech.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1365,
+      "raw": "after",
+      "sourceSeconds": [
+        1323.349,
+        1323.57
+      ],
+      "sourceASRConfidence": 0.881,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1364 weak runs1320.865-1322.768 (1.903s) beyond CC235 approximate cue end; raw1368 and has0.441 confidence; do not treat word holds as exact source speech.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1366,
+      "raw": "domain",
+      "sourceSeconds": [
+        1323.61,
+        1324.01
+      ],
+      "sourceASRConfidence": 0.769,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1364 weak runs1320.865-1322.768 (1.903s) beyond CC235 approximate cue end; raw1368 and has0.441 confidence; do not treat word holds as exact source speech.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1367,
+      "raw": "expansion",
+      "sourceSeconds": [
+        1324.07,
+        1324.631
+      ],
+      "sourceASRConfidence": 0.923,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1364 weak runs1320.865-1322.768 (1.903s) beyond CC235 approximate cue end; raw1368 and has0.441 confidence; do not treat word holds as exact source speech.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1368,
+      "raw": "and",
+      "sourceSeconds": [
+        1324.691,
+        1324.772
+      ],
+      "sourceASRConfidence": 0.441,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1364 weak runs1320.865-1322.768 (1.903s) beyond CC235 approximate cue end; raw1368 and has0.441 confidence; do not treat word holds as exact source speech.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1369,
+      "raw": "a",
+      "sourceSeconds": [
+        1324.792,
+        1324.812
+      ],
+      "sourceASRConfidence": 0.891,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1370,
+      "raw": "meal",
+      "sourceSeconds": [
+        1324.892,
+        1325.192
+      ],
+      "sourceASRConfidence": 0.948,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1371,
+      "raw": "with",
+      "sourceSeconds": [
+        1325.232,
+        1325.393
+      ],
+      "sourceASRConfidence": 0.871,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1372,
+      "raw": "me",
+      "sourceSeconds": [
+        1325.493,
+        1325.833
+      ],
+      "sourceASRConfidence": 0.94,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1373,
+      "raw": "even",
+      "sourceSeconds": [
+        1326.514,
+        1326.755
+      ],
+      "sourceASRConfidence": 0.816,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1374,
+      "raw": "you",
+      "sourceSeconds": [
+        1326.795,
+        1326.995
+      ],
+      "sourceASRConfidence": 0.957,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1375,
+      "raw": "haven't",
+      "sourceSeconds": [
+        1327.035,
+        1327.256
+      ],
+      "sourceASRConfidence": 0.662,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1376,
+      "raw": "had",
+      "sourceSeconds": [
+        1327.296,
+        1327.436
+      ],
+      "sourceASRConfidence": 0.735,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1377,
+      "raw": "enough",
+      "sourceSeconds": [
+        1327.496,
+        1327.736
+      ],
+      "sourceASRConfidence": 0.922,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR confidence 0.922; CC lexical match true; original actor phoneme/word clock not independently verified.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1378,
+      "raw": "time",
+      "sourceSeconds": [
+        1327.776,
+        1328.037
+      ],
+      "sourceASRConfidence": 0.839,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR `...time to digest and your full strength` versus CC236 `...time to digest and recover your full strength`. Potential omitted recover without true indexed word. Raw1381 and confidence0.007; no CC-derived word times or one-to-one substitution.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1379,
+      "raw": "to",
+      "sourceSeconds": [
+        1328.057,
+        1328.117
+      ],
+      "sourceASRConfidence": 0.658,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR `...time to digest and your full strength` versus CC236 `...time to digest and recover your full strength`. Potential omitted recover without true indexed word. Raw1381 and confidence0.007; no CC-derived word times or one-to-one substitution.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1380,
+      "raw": "digest",
+      "sourceSeconds": [
+        1328.177,
+        1328.618
+      ],
+      "sourceASRConfidence": 0.501,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR `...time to digest and your full strength` versus CC236 `...time to digest and recover your full strength`. Potential omitted recover without true indexed word. Raw1381 and confidence0.007; no CC-derived word times or one-to-one substitution.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1381,
+      "raw": "and",
+      "sourceSeconds": [
+        1328.698,
+        1328.758
+      ],
+      "sourceASRConfidence": 0.007,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LEXICAL_DISAGREEMENT_REVIEWED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR `...time to digest and your full strength` versus CC236 `...time to digest and recover your full strength`. Potential omitted recover without true indexed word. Raw1381 and confidence0.007; no CC-derived word times or one-to-one substitution.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1382,
+      "raw": "your",
+      "sourceSeconds": [
+        1329.231,
+        1329.391
+      ],
+      "sourceASRConfidence": 0.804,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR `...time to digest and your full strength` versus CC236 `...time to digest and recover your full strength`. Potential omitted recover without true indexed word. Raw1381 and confidence0.007; no CC-derived word times or one-to-one substitution.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1383,
+      "raw": "full",
+      "sourceSeconds": [
+        1329.431,
+        1329.731
+      ],
+      "sourceASRConfidence": 0.829,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR `...time to digest and your full strength` versus CC236 `...time to digest and recover your full strength`. Potential omitted recover without true indexed word. Raw1381 and confidence0.007; no CC-derived word times or one-to-one substitution.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1384,
+      "raw": "strength.",
+      "sourceSeconds": [
+        1329.791,
+        1330.412
+      ],
+      "sourceASRConfidence": 0.81,
+      "originalEnglishDubCCCueIds": [
+        236
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR `...time to digest and your full strength` versus CC236 `...time to digest and recover your full strength`. Potential omitted recover without true indexed word. Raw1381 and confidence0.007; no CC-derived word times or one-to-one substitution.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1385,
+      "raw": "How",
+      "sourceSeconds": [
+        1331.913,
+        1332.193
+      ],
+      "sourceASRConfidence": 0.952,
+      "originalEnglishDubCCCueIds": [
+        237
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original `How endless. Granted for last!` differs CC237 `How am I going to end this? Credit for last!` and both contain low-confidence/garbled wording; cannot claim native captions or invent correction.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1386,
+      "raw": "endless.",
+      "sourceSeconds": [
+        1332.313,
+        1332.793
+      ],
+      "sourceASRConfidence": 0.521,
+      "originalEnglishDubCCCueIds": [
+        237
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original `How endless. Granted for last!` differs CC237 `How am I going to end this? Credit for last!` and both contain low-confidence/garbled wording; cannot claim native captions or invent correction.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1387,
+      "raw": "Granted",
+      "sourceSeconds": [
+        1333.594,
+        1334.334
+      ],
+      "sourceASRConfidence": 0.713,
+      "originalEnglishDubCCCueIds": [
+        237
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original `How endless. Granted for last!` differs CC237 `How am I going to end this? Credit for last!` and both contain low-confidence/garbled wording; cannot claim native captions or invent correction.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1388,
+      "raw": "for",
+      "sourceSeconds": [
+        1334.475,
+        1334.975
+      ],
+      "sourceASRConfidence": 0.742,
+      "originalEnglishDubCCCueIds": [
+        237
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original `How endless. Granted for last!` differs CC237 `How am I going to end this? Credit for last!` and both contain low-confidence/garbled wording; cannot claim native captions or invent correction.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1389,
+      "raw": "last!",
+      "sourceSeconds": [
+        1335.035,
+        1335.836
+      ],
+      "sourceASRConfidence": 0.491,
+      "originalEnglishDubCCCueIds": [
+        237
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original `How endless. Granted for last!` differs CC237 `How am I going to end this? Credit for last!` and both contain low-confidence/garbled wording; cannot claim native captions or invent correction.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1390,
+      "raw": "But",
+      "sourceSeconds": [
+        1340.659,
+        1340.799
+      ],
+      "sourceASRConfidence": 0.769,
+      "originalEnglishDubCCCueIds": [
+        238
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1391 Akotsu's overlaps raw1392 a for0.604s (a located 1340.879-1340.899 within surname). CC238 `But Okotsu's technique had already recovered` has no extra a. Propose canonical surname only, don't suppress 1392 until true original dub timing/source evidence.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1391,
+      "raw": "Akotsu's",
+      "sourceSeconds": [
+        1340.862,
+        1341.483
+      ],
+      "sourceASRConfidence": 0.494,
+      "originalEnglishDubCCCueIds": [
+        238
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "oldContextPass2": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "oldPass1Proposed": "Okkotsu's",
+      "oldPass2Proposed": "Okkotsu's",
+      "targetedCorrectionPass1Decision": "PROPOSE_EFFECTIVE_ORTHOGRAPHY_P2_NOT_APPROVED",
+      "proposedEffectiveText": "Okkotsu's",
+      "proposedCorrectionKind": "CANONICAL_SURNAME_WITH_UNSAFE_WORD_OVERLAP",
+      "evidence": "Raw Akotsu's and dubbed CC238 Okotsu's refer to Yuta Okkotsu; source word1391 clock overlaps suspect index1392 a by 0.604s. Orthography is contextual only; phonemes and duplicate-a correction blocked.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1392,
+      "raw": "a",
+      "sourceSeconds": [
+        1340.879,
+        1340.899
+      ],
+      "sourceASRConfidence": 0.358,
+      "originalEnglishDubCCCueIds": [
+        238
+      ],
+      "coTimedCCLexicalMatch": false,
+      "oldContextPass1": "DUPLICATE_OVERLAP_UNSAFE",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1391 Akotsu's overlaps raw1392 a for0.604s (a located 1340.879-1340.899 within surname). CC238 `But Okotsu's technique had already recovered` has no extra a. Propose canonical surname only, don't suppress 1392 until true original dub timing/source evidence.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1393,
+      "raw": "technique...",
+      "sourceSeconds": [
+        1341.523,
+        1342.064
+      ],
+      "sourceASRConfidence": 0.558,
+      "originalEnglishDubCCCueIds": [
+        238
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1391 Akotsu's overlaps raw1392 a for0.604s (a located 1340.879-1340.899 within surname). CC238 `But Okotsu's technique had already recovered` has no extra a. Propose canonical surname only, don't suppress 1392 until true original dub timing/source evidence.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1394,
+      "raw": "had",
+      "sourceSeconds": [
+        1344.087,
+        1344.247
+      ],
+      "sourceASRConfidence": 0.788,
+      "originalEnglishDubCCCueIds": [
+        238
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1391 Akotsu's overlaps raw1392 a for0.604s (a located 1340.879-1340.899 within surname). CC238 `But Okotsu's technique had already recovered` has no extra a. Propose canonical surname only, don't suppress 1392 until true original dub timing/source evidence.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1395,
+      "raw": "already",
+      "sourceSeconds": [
+        1344.427,
+        1344.968
+      ],
+      "sourceASRConfidence": 0.921,
+      "originalEnglishDubCCCueIds": [
+        238
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1391 Akotsu's overlaps raw1392 a for0.604s (a located 1340.879-1340.899 within surname). CC238 `But Okotsu's technique had already recovered` has no extra a. Propose canonical surname only, don't suppress 1392 until true original dub timing/source evidence.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1396,
+      "raw": "recovered.",
+      "sourceSeconds": [
+        1345.128,
+        1345.669
+      ],
+      "sourceASRConfidence": 0.574,
+      "originalEnglishDubCCCueIds": [
+        238
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1391 Akotsu's overlaps raw1392 a for0.604s (a located 1340.879-1340.899 within surname). CC238 `But Okotsu's technique had already recovered` has no extra a. Propose canonical surname only, don't suppress 1392 until true original dub timing/source evidence.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1397,
+      "raw": "He's",
+      "sourceSeconds": [
+        1348.833,
+        1348.953
+      ],
+      "sourceASRConfidence": 0.248,
+      "originalEnglishDubCCCueIds": [
+        239
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw He's0.248 using0.322 Uro's0.384 technique!, lexical match CC239 but actor phonemes and source word boundaries not proven. Preserve line as contextual evidence only.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1398,
+      "raw": "using",
+      "sourceSeconds": [
+        1349.033,
+        1349.314
+      ],
+      "sourceASRConfidence": 0.322,
+      "originalEnglishDubCCCueIds": [
+        239
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw He's0.248 using0.322 Uro's0.384 technique!, lexical match CC239 but actor phonemes and source word boundaries not proven. Preserve line as contextual evidence only.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1399,
+      "raw": "Uro's",
+      "sourceSeconds": [
+        1349.474,
+        1349.714
+      ],
+      "sourceASRConfidence": 0.384,
+      "originalEnglishDubCCCueIds": [
+        239
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw He's0.248 using0.322 Uro's0.384 technique!, lexical match CC239 but actor phonemes and source word boundaries not proven. Preserve line as contextual evidence only.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1400,
+      "raw": "technique!",
+      "sourceSeconds": [
+        1349.754,
+        1350.315
+      ],
+      "sourceASRConfidence": 0.53,
+      "originalEnglishDubCCCueIds": [
+        239
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw He's0.248 using0.322 Uro's0.384 technique!, lexical match CC239 but actor phonemes and source word boundaries not proven. Preserve line as contextual evidence only.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1401,
+      "raw": "I",
+      "sourceSeconds": [
+        1351.537,
+        1351.597
+      ],
+      "sourceASRConfidence": 0.729,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1402,
+      "raw": "knew",
+      "sourceSeconds": [
+        1351.637,
+        1351.817
+      ],
+      "sourceASRConfidence": 0.878,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1403,
+      "raw": "he",
+      "sourceSeconds": [
+        1351.877,
+        1351.957
+      ],
+      "sourceASRConfidence": 0.678,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1404,
+      "raw": "was",
+      "sourceSeconds": [
+        1351.977,
+        1352.077
+      ],
+      "sourceASRConfidence": 0.899,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1405,
+      "raw": "more",
+      "sourceSeconds": [
+        1352.158,
+        1352.318
+      ],
+      "sourceASRConfidence": 0.97,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1406,
+      "raw": "than",
+      "sourceSeconds": [
+        1352.378,
+        1352.498
+      ],
+      "sourceASRConfidence": 0.874,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1407,
+      "raw": "just",
+      "sourceSeconds": [
+        1352.518,
+        1352.678
+      ],
+      "sourceASRConfidence": 0.968,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "RETAIN_RAW_TEXT_CONTEXTUALLY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Exact original text/index/timing/confidence matches immutable Spring source and both earlier full contextual reviews; this does not provide direct actor audio listening.",
+      "independentTargetedCorrectionPass2Needed": false,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1408,
+      "raw": "a",
+      "sourceSeconds": [
+        1352.758,
+        1352.798
+      ],
+      "sourceASRConfidence": 0.269,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1408 a0.269 and1413 I0.063; CC240-241 supports text but does not provide native word clocks.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1409,
+      "raw": "cursed",
+      "sourceSeconds": [
+        1352.838,
+        1353.079
+      ],
+      "sourceASRConfidence": 0.544,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1408 a0.269 and1413 I0.063; CC240-241 supports text but does not provide native word clocks.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1410,
+      "raw": "speech",
+      "sourceSeconds": [
+        1353.071,
+        1353.371
+      ],
+      "sourceASRConfidence": 0.859,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1408 a0.269 and1413 I0.063; CC240-241 supports text but does not provide native word clocks.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1411,
+      "raw": "user.",
+      "sourceSeconds": [
+        1353.491,
+        1353.771
+      ],
+      "sourceASRConfidence": 0.626,
+      "originalEnglishDubCCCueIds": [
+        240
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1408 a0.269 and1413 I0.063; CC240-241 supports text but does not provide native word clocks.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1412,
+      "raw": "And",
+      "sourceSeconds": [
+        1354.632,
+        1354.732
+      ],
+      "sourceASRConfidence": 0.817,
+      "originalEnglishDubCCCueIds": [
+        240,
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1408 a0.269 and1413 I0.063; CC240-241 supports text but does not provide native word clocks.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1413,
+      "raw": "I",
+      "sourceSeconds": [
+        1354.772,
+        1354.812
+      ],
+      "sourceASRConfidence": 0.063,
+      "originalEnglishDubCCCueIds": [
+        240,
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1408 a0.269 and1413 I0.063; CC240-241 supports text but does not provide native word clocks.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1414,
+      "raw": "figured",
+      "sourceSeconds": [
+        1354.932,
+        1355.192
+      ],
+      "sourceASRConfidence": 0.764,
+      "originalEnglishDubCCCueIds": [
+        240,
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR confidence 0.764; CC lexical match true; original actor phoneme/word clock not independently verified.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1415,
+      "raw": "that",
+      "sourceSeconds": [
+        1355.232,
+        1355.372
+      ],
+      "sourceASRConfidence": 0.612,
+      "originalEnglishDubCCCueIds": [
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR confidence 0.612; CC lexical match true; original actor phoneme/word clock not independently verified.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1416,
+      "raw": "big",
+      "sourceSeconds": [
+        1355.472,
+        1355.713
+      ],
+      "sourceASRConfidence": 0.633,
+      "originalEnglishDubCCCueIds": [
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR confidence 0.633; CC lexical match true; original actor phoneme/word clock not independently verified.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1417,
+      "raw": "thing",
+      "sourceSeconds": [
+        1355.773,
+        1355.953
+      ],
+      "sourceASRConfidence": 0.866,
+      "originalEnglishDubCCCueIds": [
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR confidence 0.866; CC lexical match true; original actor phoneme/word clock not independently verified.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1418,
+      "raw": "probably",
+      "sourceSeconds": [
+        1355.993,
+        1356.313
+      ],
+      "sourceASRConfidence": 0.736,
+      "originalEnglishDubCCCueIds": [
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR confidence 0.736; CC lexical match true; original actor phoneme/word clock not independently verified.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1419,
+      "raw": "had",
+      "sourceSeconds": [
+        1356.333,
+        1356.453
+      ],
+      "sourceASRConfidence": 0.739,
+      "originalEnglishDubCCCueIds": [
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR confidence 0.739; CC lexical match true; original actor phoneme/word clock not independently verified.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1420,
+      "raw": "a",
+      "sourceSeconds": [
+        1356.473,
+        1356.513
+      ],
+      "sourceASRConfidence": 0.467,
+      "originalEnglishDubCCCueIds": [
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1420 a0.467,1422 technique0.307, Okkotsu name orthography at1424 and1429; CC241-243 has misplaced next But. No joined sentence across cue splice.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1421,
+      "raw": "different",
+      "sourceSeconds": [
+        1356.573,
+        1356.833
+      ],
+      "sourceASRConfidence": 0.962,
+      "originalEnglishDubCCCueIds": [
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1420 a0.467,1422 technique0.307, Okkotsu name orthography at1424 and1429; CC241-243 has misplaced next But. No joined sentence across cue splice.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1422,
+      "raw": "technique",
+      "sourceSeconds": [
+        1356.873,
+        1357.254
+      ],
+      "sourceASRConfidence": 0.307,
+      "originalEnglishDubCCCueIds": [
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1420 a0.467,1422 technique0.307, Okkotsu name orthography at1424 and1429; CC241-243 has misplaced next But. No joined sentence across cue splice.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1423,
+      "raw": "from",
+      "sourceSeconds": [
+        1357.274,
+        1357.414
+      ],
+      "sourceASRConfidence": 0.82,
+      "originalEnglishDubCCCueIds": [
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1420 a0.467,1422 technique0.307, Okkotsu name orthography at1424 and1429; CC241-243 has misplaced next But. No joined sentence across cue splice.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1424,
+      "raw": "Okotsu's",
+      "sourceSeconds": [
+        1357.454,
+        1357.954
+      ],
+      "sourceASRConfidence": 0.53,
+      "originalEnglishDubCCCueIds": [
+        241
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_CORRECTION",
+      "oldContextPass2": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "oldPass1Proposed": "Okkotsu's",
+      "oldPass2Proposed": "Okkotsu's",
+      "targetedCorrectionPass1Decision": "PROPOSE_EFFECTIVE_ORTHOGRAPHY_P2_NOT_APPROVED",
+      "proposedEffectiveText": "Okkotsu's",
+      "proposedCorrectionKind": "CANONICAL_SURNAME_ORTHOGRAPHY",
+      "evidence": "Raw and CC241 Okotsu's identify Yuta Okkotsu; canonical spelling only, cannot certify dubbed phoneme or native clock.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1425,
+      "raw": "too.",
+      "sourceSeconds": [
+        1358.054,
+        1358.354
+      ],
+      "sourceASRConfidence": 0.889,
+      "originalEnglishDubCCCueIds": [
+        241,
+        242
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1420 a0.467,1422 technique0.307, Okkotsu name orthography at1424 and1429; CC241-243 has misplaced next But. No joined sentence across cue splice.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1426,
+      "raw": "So",
+      "sourceSeconds": [
+        1358.995,
+        1359.155
+      ],
+      "sourceASRConfidence": 0.987,
+      "originalEnglishDubCCCueIds": [
+        241,
+        242
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1420 a0.467,1422 technique0.307, Okkotsu name orthography at1424 and1429; CC241-243 has misplaced next But. No joined sentence across cue splice.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1427,
+      "raw": "that's",
+      "sourceSeconds": [
+        1359.195,
+        1359.515
+      ],
+      "sourceASRConfidence": 0.785,
+      "originalEnglishDubCCCueIds": [
+        242
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1420 a0.467,1422 technique0.307, Okkotsu name orthography at1424 and1429; CC241-243 has misplaced next But. No joined sentence across cue splice.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1428,
+      "raw": "it.",
+      "sourceSeconds": [
+        1359.635,
+        1359.755
+      ],
+      "sourceASRConfidence": 0.985,
+      "originalEnglishDubCCCueIds": [
+        242
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1420 a0.467,1422 technique0.307, Okkotsu name orthography at1424 and1429; CC241-243 has misplaced next But. No joined sentence across cue splice.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1429,
+      "raw": "Okotsu's",
+      "sourceSeconds": [
+        1360.196,
+        1360.696
+      ],
+      "sourceASRConfidence": 0.5,
+      "originalEnglishDubCCCueIds": [
+        242,
+        243
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_CORRECTION",
+      "oldContextPass2": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "oldPass1Proposed": "Okkotsu's",
+      "oldPass2Proposed": "Okkotsu's",
+      "targetedCorrectionPass1Decision": "PROPOSE_EFFECTIVE_ORTHOGRAPHY_P2_NOT_APPROVED",
+      "proposedEffectiveText": "Okkotsu's",
+      "proposedCorrectionKind": "CANONICAL_SURNAME_ORTHOGRAPHY",
+      "evidence": "Raw/CC242-243 Okotsu's refer to Yuta Okkotsu; spelling normalization only. CC243 incorrectly splices next But; preserve sentence boundary.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1430,
+      "raw": "technique",
+      "sourceSeconds": [
+        1360.756,
+        1361.197
+      ],
+      "sourceASRConfidence": 0.579,
+      "originalEnglishDubCCCueIds": [
+        242,
+        243
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR confidence 0.579; CC lexical match true; original actor phoneme/word clock not independently verified.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1431,
+      "raw": "is",
+      "sourceSeconds": [
+        1361.257,
+        1361.357
+      ],
+      "sourceASRConfidence": 0.534,
+      "originalEnglishDubCCCueIds": [
+        243
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Original ASR confidence 0.534; CC lexical match true; original actor phoneme/word clock not independently verified.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1432,
+      "raw": "copy.",
+      "sourceSeconds": [
+        1361.417,
+        1361.837
+      ],
+      "sourceASRConfidence": 0.961,
+      "originalEnglishDubCCCueIds": [
+        243
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1432 copy. ends prior sentence; raw1433 But opens separate clause. Original raw1439 on 1364.239-1364.319 continues into original index1440 it. 1364.379-1364.599, so don't truncate or insert missing words.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1433,
+      "raw": "But",
+      "sourceSeconds": [
+        1362.477,
+        1362.578
+      ],
+      "sourceASRConfidence": 0.82,
+      "originalEnglishDubCCCueIds": [
+        243,
+        244
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1432 copy. ends prior sentence; raw1433 But opens separate clause. Original raw1439 on 1364.239-1364.319 continues into original index1440 it. 1364.379-1364.599, so don't truncate or insert missing words.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1434,
+      "raw": "there",
+      "sourceSeconds": [
+        1362.598,
+        1362.738
+      ],
+      "sourceASRConfidence": 0.857,
+      "originalEnglishDubCCCueIds": [
+        243,
+        244
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1432 copy. ends prior sentence; raw1433 But opens separate clause. Original raw1439 on 1364.239-1364.319 continues into original index1440 it. 1364.379-1364.599, so don't truncate or insert missing words.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1435,
+      "raw": "should",
+      "sourceSeconds": [
+        1362.778,
+        1362.938
+      ],
+      "sourceASRConfidence": 0.785,
+      "originalEnglishDubCCCueIds": [
+        243,
+        244
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1432 copy. ends prior sentence; raw1433 But opens separate clause. Original raw1439 on 1364.239-1364.319 continues into original index1440 it. 1364.379-1364.599, so don't truncate or insert missing words.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1436,
+      "raw": "be",
+      "sourceSeconds": [
+        1362.958,
+        1363.058
+      ],
+      "sourceASRConfidence": 0.756,
+      "originalEnglishDubCCCueIds": [
+        243,
+        244
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1432 copy. ends prior sentence; raw1433 But opens separate clause. Original raw1439 on 1364.239-1364.319 continues into original index1440 it. 1364.379-1364.599, so don't truncate or insert missing words.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1437,
+      "raw": "strenuous",
+      "sourceSeconds": [
+        1363.138,
+        1363.598
+      ],
+      "sourceASRConfidence": 0.81,
+      "originalEnglishDubCCCueIds": [
+        244
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1432 copy. ends prior sentence; raw1433 But opens separate clause. Original raw1439 on 1364.239-1364.319 continues into original index1440 it. 1364.379-1364.599, so don't truncate or insert missing words.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1438,
+      "raw": "conditions",
+      "sourceSeconds": [
+        1363.638,
+        1364.179
+      ],
+      "sourceASRConfidence": 0.889,
+      "originalEnglishDubCCCueIds": [
+        244,
+        245
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1432 copy. ends prior sentence; raw1433 But opens separate clause. Original raw1439 on 1364.239-1364.319 continues into original index1440 it. 1364.379-1364.599, so don't truncate or insert missing words.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    },
+    {
+      "index": 1439,
+      "raw": "on",
+      "sourceSeconds": [
+        1364.239,
+        1364.319
+      ],
+      "sourceASRConfidence": 0.768,
+      "originalEnglishDubCCCueIds": [
+        244,
+        245
+      ],
+      "coTimedCCLexicalMatch": true,
+      "oldContextPass1": "PROVISIONAL_UNCHANGED",
+      "oldContextPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Proposed": null,
+      "oldPass2Proposed": null,
+      "targetedCorrectionPass1Decision": "BLOCK_NATIVE_CAPTION_ACOUSTIC_OR_LEXICAL_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposedCorrectionKind": null,
+      "evidence": "Raw1432 copy. ends prior sentence; raw1433 But opens separate clause. Original raw1439 on 1364.239-1364.319 continues into original index1440 it. 1364.379-1364.599, so don't truncate or insert missing words.",
+      "independentTargetedCorrectionPass2Needed": true,
+      "nativePlaySourceCaptionApproved": false,
+      "finalCorrectionApproved": false
+    }
+  ],
+  "flaggedOriginalIndexes": [
+    1280,
+    1281,
+    1282,
+    1283,
+    1284,
+    1303,
+    1304,
+    1316,
+    1317,
+    1318,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335,
+    1336,
+    1337,
+    1338,
+    1339,
+    1340,
+    1341,
+    1342,
+    1343,
+    1344,
+    1345,
+    1346,
+    1351,
+    1352,
+    1353,
+    1354,
+    1355,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1377,
+    1378,
+    1379,
+    1380,
+    1381,
+    1382,
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390,
+    1391,
+    1392,
+    1393,
+    1394,
+    1395,
+    1396,
+    1397,
+    1398,
+    1399,
+    1400,
+    1408,
+    1409,
+    1410,
+    1411,
+    1412,
+    1413,
+    1414,
+    1415,
+    1416,
+    1417,
+    1418,
+    1419,
+    1420,
+    1421,
+    1422,
+    1423,
+    1424,
+    1425,
+    1426,
+    1427,
+    1428,
+    1429,
+    1430,
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438,
+    1439
+  ],
+  "flaggedIndexCount": 95,
+  "proposedEffectiveCorrections": [
+    {
+      "index": 1317,
+      "raw": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "clock": [
+        1265.326,
+        1265.907
+      ],
+      "evidence": "Narrator names Yuta Okkotsu in context; original ASR and dubbed CC228 spell Okotsu's. Canonical Yuta surname orthography only, original clock unchanged.",
+      "approved": false,
+      "needsIndependentCorrectionPass2": true
+    },
+    {
+      "index": 1391,
+      "raw": "Akotsu's",
+      "proposed": "Okkotsu's",
+      "clock": [
+        1340.862,
+        1341.483
+      ],
+      "evidence": "Raw Akotsu's and dubbed CC238 Okotsu's refer to Yuta Okkotsu; source word1391 clock overlaps suspect index1392 a by 0.604s. Orthography is contextual only; phonemes and duplicate-a correction blocked.",
+      "approved": false,
+      "needsIndependentCorrectionPass2": true
+    },
+    {
+      "index": 1424,
+      "raw": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "clock": [
+        1357.454,
+        1357.954
+      ],
+      "evidence": "Raw and CC241 Okotsu's identify Yuta Okkotsu; canonical spelling only, cannot certify dubbed phoneme or native clock.",
+      "approved": false,
+      "needsIndependentCorrectionPass2": true
+    },
+    {
+      "index": 1429,
+      "raw": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "clock": [
+        1360.196,
+        1360.696
+      ],
+      "evidence": "Raw/CC242-243 Okotsu's refer to Yuta Okkotsu; spelling normalization only. CC243 incorrectly splices next But; preserve sentence boundary.",
+      "approved": false,
+      "needsIndependentCorrectionPass2": true
+    }
+  ],
+  "unreviewedGenuineOriginalDubSpeechNotDeclaredSilent": true,
+  "longWordFreeIntervalsAtLeast3Seconds": [
+    {
+      "betweenOriginalIndexes": [
+        1303,
+        1304
+      ],
+      "seconds": [
+        1253.878,
+        1258.134
+      ],
+      "durationSeconds": 4.256,
+      "nativeCaptionReady": false,
+      "realSpeechVersusActionUndetermined": true,
+      "requiresIndependentTargetedPass2": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1333,
+        1334
+      ],
+      "seconds": [
+        1274.368,
+        1282.827
+      ],
+      "durationSeconds": 8.459,
+      "nativeCaptionReady": false,
+      "realSpeechVersusActionUndetermined": true,
+      "requiresIndependentTargetedPass2": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1334,
+        1335
+      ],
+      "seconds": [
+        1283.052,
+        1293.762
+      ],
+      "durationSeconds": 10.71,
+      "nativeCaptionReady": false,
+      "realSpeechVersusActionUndetermined": true,
+      "requiresIndependentTargetedPass2": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1342,
+        1343
+      ],
+      "seconds": [
+        1296.777,
+        1307.762
+      ],
+      "durationSeconds": 10.985,
+      "nativeCaptionReady": false,
+      "realSpeechVersusActionUndetermined": true,
+      "requiresIndependentTargetedPass2": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1351,
+        1352
+      ],
+      "seconds": [
+        1310.985,
+        1314.888
+      ],
+      "durationSeconds": 3.903,
+      "nativeCaptionReady": false,
+      "realSpeechVersusActionUndetermined": true,
+      "requiresIndependentTargetedPass2": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1389,
+        1390
+      ],
+      "seconds": [
+        1335.836,
+        1340.659
+      ],
+      "durationSeconds": 4.823,
+      "nativeCaptionReady": false,
+      "realSpeechVersusActionUndetermined": true,
+      "requiresIndependentTargetedPass2": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1396,
+        1397
+      ],
+      "seconds": [
+        1345.669,
+        1348.833
+      ],
+      "durationSeconds": 3.164,
+      "nativeCaptionReady": false,
+      "realSpeechVersusActionUndetermined": true,
+      "requiresIndependentTargetedPass2": true
+    }
+  ],
+  "sourceWordTimeOverlaps": [
+    {
+      "betweenOriginalIndexes": [
+        1391,
+        1392
+      ],
+      "overlapSeconds": 0.604,
+      "originalSeconds": [
+        [
+          1340.862,
+          1341.483
+        ],
+        [
+          1340.879,
+          1340.899
+        ]
+      ],
+      "nativeCaptionReady": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1409,
+        1410
+      ],
+      "overlapSeconds": 0.008,
+      "originalSeconds": [
+        [
+          1352.838,
+          1353.079
+        ],
+        [
+          1353.071,
+          1353.371
+        ]
+      ],
+      "nativeCaptionReady": false
+    }
+  ],
+  "lexicalAndMissingSpeechRiskGroups": [
+    {
+      "start": 1280,
+      "end": 1284,
+      "tag": "SOURCE_BOUNDARY_CC_SPLICING",
+      "note": "Carry over original previous raw1279 is to1280 slightly inferior to Ishigori's. CC224 garbles `slightly inferior to So Ishigori's` but raw1284 So starts next sentence at1245.923; never insert So mid preceding clause."
+    },
+    {
+      "start": 1303,
+      "end": 1304,
+      "tag": "RAW_NO_WORD_PAUSE_4S",
+      "note": "After raw changed his mind until 400 years of longing at1258.134: 4.256s raw word-free. CC226-227 separated by action, no positive omitted speech proof."
+    },
+    {
+      "start": 1316,
+      "end": 1318,
+      "tag": "OKKOTSU_CANONICAL_SURNAME",
+      "note": "Raw1317 Okotsu's during narrator Yuta name; canonical Okkotsu's proposed only."
+    },
+    {
+      "start": 1328,
+      "end": 1335,
+      "tag": "ALL_RIGHT_OVERLONG_AND_SILENCE_UNPROVEN",
+      "note": "Raw1329 all lasts2.363s 1270.924-1273.287 and raw1330 right begins1273.367; original CC230 `Alright, just this once`. Do not merge words or timecodes just for orthography. Then raw1333 once to1334 Hmm has8.459s gap; raw1334 Hmm to1335 That 10.710s gap."
+    },
+    {
+      "start": 1335,
+      "end": 1345,
+      "tag": "GARBLE_AMBIGUOUS_PAYOFF_PHRASES",
+      "note": "Original source ASR `That was some seriously sweet star pecan soup!` vs garbled CC232 `I was some seriously sweet star for Katsu!`; no justified correction for star pecan soup. Raw1343–1345 `That a boy!` vs CC233 fragment `Aizou, aizou, okurade Yeah, attaboy!` follows10.985s gap; could be attaboy but unindexed preceding voice and token segmentation uncertain. Mark lexical ambiguity BLOCKED."
+    },
+    {
+      "start": 1351,
+      "end": 1355,
+      "tag": "SOURCE_GAP_TO_NEXT_PHRASE",
+      "note": "After going! at1310.985 to That at1314.888:3.903s no indexed word. CC234-235 disconnected; silence unproven. Raw1355 can confidence0.459."
+    },
+    {
+      "start": 1364,
+      "end": 1368,
+      "tag": "WORD_HOLD_AND_SOURCE_UTTERANCE",
+      "note": "Raw1364 weak runs1320.865-1322.768 (1.903s) beyond CC235 approximate cue end; raw1368 and has0.441 confidence; do not treat word holds as exact source speech."
+    },
+    {
+      "start": 1378,
+      "end": 1384,
+      "tag": "MISSING_RECOVER_OR_PHRASE_MISMATCH",
+      "note": "Original ASR `...time to digest and your full strength` versus CC236 `...time to digest and recover your full strength`. Potential omitted recover without true indexed word. Raw1381 and confidence0.007; no CC-derived word times or one-to-one substitution."
+    },
+    {
+      "start": 1385,
+      "end": 1389,
+      "tag": "GARBLED_CLOSING_ACTOR_LINE",
+      "note": "Original `How endless. Granted for last!` differs CC237 `How am I going to end this? Credit for last!` and both contain low-confidence/garbled wording; cannot claim native captions or invent correction."
+    },
+    {
+      "start": 1390,
+      "end": 1396,
+      "tag": "OKKOTSU_OVERLAPPING_PHONETIC_EXTRA_A",
+      "note": "Raw1391 Akotsu's overlaps raw1392 a for0.604s (a located 1340.879-1340.899 within surname). CC238 `But Okotsu's technique had already recovered` has no extra a. Propose canonical surname only, don't suppress 1392 until true original dub timing/source evidence."
+    },
+    {
+      "start": 1397,
+      "end": 1400,
+      "tag": "LOW_CONFIDENCE_URO_TECHNIQUE_LINE",
+      "note": "Raw He's0.248 using0.322 Uro's0.384 technique!, lexical match CC239 but actor phonemes and source word boundaries not proven. Preserve line as contextual evidence only."
+    },
+    {
+      "start": 1408,
+      "end": 1413,
+      "tag": "LOW_CONFIDENCE_CURSED_SPEECH_AND_REASONING",
+      "note": "Raw1408 a0.269 and1413 I0.063; CC240-241 supports text but does not provide native word clocks."
+    },
+    {
+      "start": 1420,
+      "end": 1429,
+      "tag": "LOW_CONFIDENCE_AND_NAME_ORTHOGRAPHY",
+      "note": "Raw1420 a0.467,1422 technique0.307, Okkotsu name orthography at1424 and1429; CC241-243 has misplaced next But. No joined sentence across cue splice."
+    },
+    {
+      "start": 1432,
+      "end": 1439,
+      "tag": "BATCH_BOUNDARY_CONTINUES",
+      "note": "Raw1432 copy. ends prior sentence; raw1433 But opens separate clause. Original raw1439 on 1364.239-1364.319 continues into original index1440 it. 1364.379-1364.599, so don't truncate or insert missing words."
+    }
+  ],
+  "unindexedUtteranceEvidence": [
+    {
+      "sourceSeconds": [
+        1253.878,
+        1258.134
+      ],
+      "cueIDs": [
+        226,
+        227
+      ],
+      "type": "NONINDEXED_INTERVAL",
+      "issue": "4.256s gap between narration `changed his mind` and `400 years of longing`, no source CC text; action or music possible, not proof of silence or omitted voice."
+    },
+    {
+      "sourceSeconds": [
+        1270.924,
+        1274.368
+      ],
+      "cueIDs": [
+        229,
+        230
+      ],
+      "type": "OVERLONG_WORD_HOLD_PUNCTUATION",
+      "issue": "Raw all (2.363s) then right vs CC230 Alright; cannot force merge or assume whole 2.363s word was spoken."
+    },
+    {
+      "sourceSeconds": [
+        1274.368,
+        1293.762
+      ],
+      "cueIDs": [
+        230,
+        231,
+        232
+      ],
+      "type": "TWO_SEPARATE_MAJOR_GAPS",
+      "issue": "8.459s after once, then Hmm, then10.710s to later garbled line. CC no comprehensive voice coverage; do not infer absent audio."
+    },
+    {
+      "sourceSeconds": [
+        1293.762,
+        1296.777
+      ],
+      "cueIDs": [
+        232
+      ],
+      "type": "LEXICAL_AMBIGUITY",
+      "issue": "Raw `That was some seriously sweet star pecan soup!` vs CC `I was some seriously sweet star for Katsu!` both garbled. No supported effective dub phrase; cannot certify or replace."
+    },
+    {
+      "sourceSeconds": [
+        1296.777,
+        1308.863
+      ],
+      "cueIDs": [
+        233
+      ],
+      "type": "UNINDEXED_POSSIBLE_ACTOR_WORDS",
+      "issue": "10.985s gap to That a boy!; CC233 has garbled repeated names/attaboy. No genuine indexed aligned words for majority of cue; source-timed native caption unsafe."
+    },
+    {
+      "sourceSeconds": [
+        1327.776,
+        1330.412
+      ],
+      "cueIDs": [
+        236
+      ],
+      "type": "MISSING_POSSIBLE_RECOVER",
+      "issue": "Raw time to digest and your full strength vs original English dubbed CC and recover your full strength. Strong missing lexical clue, raw and has confidence0.007; no source-timed recover word."
+    },
+    {
+      "sourceSeconds": [
+        1331.913,
+        1335.836
+      ],
+      "cueIDs": [
+        237
+      ],
+      "type": "UNRESOLVED_WHOLE_UTTERANCE",
+      "issue": "Raw `How endless. Granted for last!` vs CC `How am I going to end this? Credit for last!`; both unreliable. Do not assert lexical solution from narrative alone."
+    },
+    {
+      "sourceSeconds": [
+        1340.659,
+        1342.064
+      ],
+      "cueIDs": [
+        238
+      ],
+      "type": "OVERLAPPING_DUPLICATE_TOKEN",
+      "issue": "Original surname Akotsu's overlaps raw a by0.604s; CC says Okotsu's without article. Candidate canonical Okkotsu's orthography supported, suppression of a needs audio proof."
+    },
+    {
+      "sourceSeconds": [
+        1348.833,
+        1357.254
+      ],
+      "cueIDs": [
+        239,
+        240,
+        241
+      ],
+      "type": "LOW_CONFIDENCE_CONSECUTIVE_DIALOGUE",
+      "issue": "He's using Uro's technique; name/pronouns/technique words have confidence0.248,0.322,0.384,0.063,0.307 in nearby line. Co-timed CC corroboration not acoustic word-boundary proof."
+    },
+    {
+      "sourceSeconds": [
+        1360.196,
+        1364.599
+      ],
+      "cueIDs": [
+        242,
+        243,
+        244,
+        245
+      ],
+      "type": "CUE_SPLICING_AND_SHARD_BOUNDARY",
+      "issue": "Source CC243 splices But into copy line; original index1439 on continues to next shard index1440 it. (1364.379–1364.599), not safe to end clip here."
+    }
+  ],
+  "originalHistoricalPass2UnsafeFindings": [
+    {
+      "timeSeconds": [
+        1240,
+        1246
+      ],
+      "rawIndexes": [
+        1275,
+        1283
+      ],
+      "why": "Earlier cue224 `maximum output is slightly inferior to So Ishigori's` has inconsistent proper-name lead-in; raw1280–1283 finish sentence. No missing `So` index/time may be inferred from dub CC.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1253.878,
+        1258.134
+      ],
+      "rawIndexes": [
+        1303,
+        1304
+      ],
+      "why": "4.256s global raw no-word gap between changed his mind and 400 years of longing; no attached CC text. Could be action/music, not certified silence.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1264.85,
+        1266.4
+      ],
+      "rawIndexes": [
+        1316,
+        1318
+      ],
+      "why": "Raw1317/CC228 `Okotsu's` canonical surname is Okkotsu; orthographic-only provisional, cannot alter original source clock.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1270.904,
+        1274.45
+      ],
+      "rawIndexes": [
+        1328,
+        1333
+      ],
+      "why": "Raw1329 `all` held2.363s overlaps CC229 finishing fighting and later CC230 `Alright, just this once` with separate raw1330 `right`. No safe subtitle timing or word merge.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1274.368,
+        1282.827
+      ],
+      "rawIndexes": [
+        1333,
+        1334
+      ],
+      "why": "8.459s global no-word interval before `Hmm!`; original dub cues absent here. Cannot assert silent speech from empty base word list.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1283.052,
+        1293.762
+      ],
+      "rawIndexes": [
+        1334,
+        1335
+      ],
+      "why": "10.71s global no-word interval between `Hmm!` and the garbled later utterance; source CC231–232 also has gap. Do not infer silent voice or source-caption safety.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1293.72,
+        1296.9
+      ],
+      "rawIndexes": [
+        1335,
+        1342
+      ],
+      "why": "Original `That was some seriously sweet star pecan soup!` versus CC232 `I was some seriously sweet star for Katsu!`; both yield incoherent lexical content. No invented spoken wording or word clocks.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1296.777,
+        1308.883
+      ],
+      "rawIndexes": [
+        1342,
+        1346
+      ],
+      "why": "Original missing all aligned words1296.777–1307.762 while CC233 starts1304 and has garbled `Aizou, aizou, okurade Yeah, attaboy`; raw1343–1345 `That a boy!` may reflect attaboy but segmentation and preceding spoken content unknown.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1320.865,
+        1322.768
+      ],
+      "rawIndexes": [
+        1364,
+        1364
+      ],
+      "why": "Raw1364 `weak` holds1.903s, beyond CC235 ending1322 into pre-CC236 gap; cannot assert duration all voiced before burn-in.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1327.7,
+        1330.45
+      ],
+      "rawIndexes": [
+        1377,
+        1384
+      ],
+      "why": "Dub CC236 `digest and recover your full strength`, but raw1378–1384 says `time to digest and your full strength`; `recover` lacks independent indexed word timing, raw1381 `and` confidence0.007; no subtitle-based insertion.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1331.913,
+        1335.836
+      ],
+      "rawIndexes": [
+        1385,
+        1389
+      ],
+      "why": "Raw `How endless. Granted for last!` vs dub CC237 `How am I going to end this? Credit for last!`; neither supplies reliable complete dub lexical sequence/clock. Entire utterance native-caption unsafe.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1340.659,
+        1342.064
+      ],
+      "rawIndexes": [
+        1390,
+        1393
+      ],
+      "why": "Raw1391 `Akotsu's` spans1340.862–1341.483 while raw1392 `a` sits inside at1340.879–1340.899 (0.604s overlap). CC238 has no additional `a`; no automatic suppression or word-clock merge. Canonical spelling-only option.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1348.833,
+        1350.315
+      ],
+      "rawIndexes": [
+        1397,
+        1400
+      ],
+      "why": "`He's using Uro's technique` original ASR confidences 0.248,0.322,0.384 on words1397–1399; CC239 corroborates lexical sequence but not phoneme-level trust.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1352.7,
+        1357.3
+      ],
+      "rawIndexes": [
+        1408,
+        1422
+      ],
+      "why": "CC240–241 broadly matches source interpretation but weak ASR confidence raw1408 `a`0.269, 1413 `I`0.063, 1420 `a`0.467, 1422 `technique`0.307 requires acoustic confirmation for selected clip.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1357.35,
+        1362.65
+      ],
+      "rawIndexes": [
+        1424,
+        1433
+      ],
+      "why": "Raw1424/1429 `Okotsu's` canonical Okkotsu spelling-only; CC243 `Okotsu's technique is But copy` splices the next `But` into previous cue. Source `copy` end at1361.837, new `But` at1362.477, do not combine unrelated sentences.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1363.9,
+        1364.4
+      ],
+      "rawIndexes": [
+        1438,
+        1440
+      ],
+      "why": "Original raw index1439 `on` continues into next raw1440 `it`; bounded review edge is not evidence of a missing word or full utterance stop.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    }
+  ],
+  "unsolvedGates": {
+    "independentTargetedCorrectionPass2": false,
+    "allKnownLexicalErrorsResolved": false,
+    "finalApprovedCorrectionOverlay": false,
+    "springFullEpisodeVerificationSubmitted": false,
+    "springReadbackReady": false,
+    "zeroAmbiguousSpanCountCertified": false,
+    "selectedNativeActorAudioCaptionApproved": false,
+    "renderAuthorized": false
+  },
+  "springReadback": {
+    "controlIssue": 3218,
+    "httpStatus": 404,
+    "message": "No current full-episode transcript verification exists for sourceContentId=119"
+  },
+  "nextAction": "Phase44 source119 targeted Correction Pass1 original indexes1440–1599. Then final133 1600–1732, then source119-only independent targeted Correction Pass2 of all flagged/omitted/neighboring words, resolve and approve overlay; only after real Spring READY/zero ambiguity proceed to post-READY source-audio/caption creative QA. Future sources use two integrated correction-complete passes, not this exception."
+}
