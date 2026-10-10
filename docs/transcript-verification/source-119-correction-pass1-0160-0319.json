@@ -1,0 +1,1054 @@
+{
+  "schema": "source119-targeted-correction-pass-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "currentPass": "TARGETED_CORRECTION_PASS_1",
+  "status": "BATCH_0160_0319_REVIEWED_WITH_OPEN_LEXICAL_AND_TIMING_RISKS",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "authoritativeOriginalWords": 1733,
+  "preservedBaseline": true,
+  "originalIndexedContextualPassesComplete": true,
+  "evidenceMode": "Raw immutable WHISPER_X, English dub CC #3083, prior distinct contextual passes, original-dub stream1 acoustic diagnostics #3101 #3102 #3085 #3088; no direct ChatGPT hearing.",
+  "batch": {
+    "originalIndexes": [
+      160,
+      319
+    ],
+    "comparedBothOriginalPassWordIdentities": true,
+    "identityMismatches": 0,
+    "flaggedUnionCount": 37,
+    "flaggedIndexes": [
+      166,
+      179,
+      180,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      210,
+      211,
+      212,
+      219,
+      220,
+      233,
+      234,
+      235,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      250,
+      252,
+      278,
+      279,
+      280,
+      289,
+      294,
+      304,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319
+    ],
+    "flaggedItemsTriaged": 37,
+    "unindexedOrTimeSafetyRegions": 10,
+    "correctionCandidateIndexes": [
+      211,
+      239,
+      240,
+      241,
+      242,
+      252,
+      278
+    ],
+    "unresolvedIndexedCases": [
+      191,
+      192,
+      193,
+      194,
+      195,
+      212,
+      219,
+      220,
+      243,
+      280,
+      289,
+      314,
+      317,
+      318,
+      319
+    ],
+    "nextOriginalIndex": 320,
+    "allCorrectionsProvisional": true
+  },
+  "wordIssues": [
+    {
+      "index": 166,
+      "raw": "I",
+      "start": 71.698,
+      "end": 71.758,
+      "whisperConfidence": 0.347,
+      "ccCueIds": [
+        15
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": false,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 179,
+      "raw": "What's",
+      "start": 75.943,
+      "end": 76.123,
+      "whisperConfidence": 0.201,
+      "ccCueIds": [
+        16,
+        17
+      ],
+      "baselinePass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": false,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 180,
+      "raw": "that",
+      "start": 76.143,
+      "end": 76.283,
+      "whisperConfidence": 0.213,
+      "ccCueIds": [
+        16,
+        17
+      ],
+      "baselinePass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "baselinePass2": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": false,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 190,
+      "raw": "up.",
+      "start": 86.228,
+      "end": 86.408,
+      "whisperConfidence": 0.485,
+      "ccCueIds": [
+        20
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": false,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 191,
+      "raw": "Coach,",
+      "start": 102.754,
+      "end": 102.918,
+      "whisperConfidence": 0.19,
+      "ccCueIds": [
+        23
+      ],
+      "baselinePass1": "LEXICAL_AMBIGUOUS",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw 'Coach, is it real?' conflicts with dub CC cue23 'Wait, are these cockroaches real?'; token sequence and precise sound unknown"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 192,
+      "raw": "is",
+      "start": 102.98,
+      "end": 103.062,
+      "whisperConfidence": 0.498,
+      "ccCueIds": [
+        23
+      ],
+      "baselinePass1": "LEXICAL_AMBIGUOUS",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw 'Coach, is it real?' conflicts with dub CC cue23 'Wait, are these cockroaches real?'; token sequence and precise sound unknown"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 193,
+      "raw": "it",
+      "start": 103.103,
+      "end": 103.226,
+      "whisperConfidence": 0.4,
+      "ccCueIds": [
+        23
+      ],
+      "baselinePass1": "LEXICAL_AMBIGUOUS",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw 'Coach, is it real?' conflicts with dub CC cue23 'Wait, are these cockroaches real?'; token sequence and precise sound unknown"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 194,
+      "raw": "real?",
+      "start": 103.247,
+      "end": 103.555,
+      "whisperConfidence": 0.502,
+      "ccCueIds": [
+        23
+      ],
+      "baselinePass1": "LEXICAL_AMBIGUOUS",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw 'Coach, is it real?' conflicts with dub CC cue23 'Wait, are these cockroaches real?'; token sequence and precise sound unknown"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 195,
+      "raw": "Duck,",
+      "start": 112.598,
+      "end": 113.04,
+      "whisperConfidence": 0.453,
+      "ccCueIds": [
+        24,
+        25
+      ],
+      "baselinePass1": "PROVISIONAL_CORRECTION",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": "Rika,",
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw Duck vs CC24 Rika, knock it down; name Rika plausible but no authentic word alignment confirmed"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 210,
+      "raw": "called",
+      "start": 135.414,
+      "end": 135.734,
+      "whisperConfidence": 0.363,
+      "ccCueIds": [
+        27
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": false,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 211,
+      "raw": "Kudo",
+      "start": 135.814,
+      "end": 136.034,
+      "whisperConfidence": 0.54,
+      "ccCueIds": [
+        27
+      ],
+      "baselinePass1": "PROVISIONAL_CORRECTION",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": "Kuro",
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "PROPOSE_CORRECTION",
+      "proposedEffectiveWords": "Kuro",
+      "evidence": [
+        "Split raw Kudo Arushi versus CC Kuro Arushi; written canonical Kurourushi, segment spelling/phonetic uncertain"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 212,
+      "raw": "Arushi.",
+      "start": 136.154,
+      "end": 136.975,
+      "whisperConfidence": 0.626,
+      "ccCueIds": [
+        27
+      ],
+      "baselinePass1": "PROVISIONAL_CORRECTION",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": "Urushi.",
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Split raw Kudo Arushi versus CC Kuro Arushi; written canonical Kurourushi, segment spelling/phonetic uncertain"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 219,
+      "raw": "being",
+      "start": 168.258,
+      "end": 168.539,
+      "whisperConfidence": 0.88,
+      "ccCueIds": [
+        29
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw being watched missing CC29 prefix I'm; missing source word has no original anchor"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 220,
+      "raw": "watched",
+      "start": 168.619,
+      "end": 169.04,
+      "whisperConfidence": 0.784,
+      "ccCueIds": [
+        29
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "REVIEW_UNRESOLVED",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw being watched missing CC29 prefix I'm; missing source word has no original anchor"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": false,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 233,
+      "raw": "interfere",
+      "start": 174.332,
+      "end": 175.274,
+      "whisperConfidence": 0.605,
+      "ccCueIds": [
+        29,
+        30
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Same-source dub stream1 diagnostic #3101 confirms interfere? and Kuro Rushi near original clocks; splitting canonical name unresolved"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 234,
+      "raw": "Kuro",
+      "start": 175.554,
+      "end": 175.955,
+      "whisperConfidence": 0.745,
+      "ccCueIds": [
+        29,
+        30
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Same-source dub stream1 diagnostic #3101 confirms interfere? and Kuro Rushi near original clocks; splitting canonical name unresolved"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 235,
+      "raw": "Rushi",
+      "start": 176.076,
+      "end": 176.477,
+      "whisperConfidence": 0.812,
+      "ccCueIds": [
+        29,
+        30
+      ],
+      "baselinePass1": "LEXICAL_DISAGREEMENT_REVIEWED",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Same-source dub stream1 diagnostic #3101 confirms interfere? and Kuro Rushi near original clocks; splitting canonical name unresolved"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 239,
+      "raw": "ask",
+      "start": 177.062,
+      "end": 177.562,
+      "whisperConfidence": 0.69,
+      "ccCueIds": [
+        30
+      ],
+      "baselinePass1": "PROVISIONAL_CORRECTION",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": "spirit.",
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "PROPOSE_CORRECTION",
+      "proposedEffectiveWords": "spirit.",
+      "evidence": [
+        "Dub stream1 #3101 timed spirit.177.147-177.567 Why177.807-178.288 do178.388-178.508 you178.569-178.829 kill178.889-179.109 us?179.390-179.630; one raw question cannot represent kill+us with invented clocks"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 240,
+      "raw": "you",
+      "start": 177.823,
+      "end": 178.284,
+      "whisperConfidence": 0.855,
+      "ccCueIds": [
+        30
+      ],
+      "baselinePass1": "PROVISIONAL_CORRECTION",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": "Why",
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "PROPOSE_CORRECTION",
+      "proposedEffectiveWords": "Why",
+      "evidence": [
+        "Dub stream1 #3101 timed spirit.177.147-177.567 Why177.807-178.288 do178.388-178.508 you178.569-178.829 kill178.889-179.109 us?179.390-179.630; one raw question cannot represent kill+us with invented clocks"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 241,
+      "raw": "the",
+      "start": 178.384,
+      "end": 178.504,
+      "whisperConfidence": 0.685,
+      "ccCueIds": [
+        30
+      ],
+      "baselinePass1": "PROVISIONAL_CORRECTION",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": "do",
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "PROPOSE_CORRECTION",
+      "proposedEffectiveWords": "do",
+      "evidence": [
+        "Dub stream1 #3101 timed spirit.177.147-177.567 Why177.807-178.288 do178.388-178.508 you178.569-178.829 kill178.889-179.109 us?179.390-179.630; one raw question cannot represent kill+us with invented clocks"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 242,
+      "raw": "same",
+      "start": 178.544,
+      "end": 178.824,
+      "whisperConfidence": 0.485,
+      "ccCueIds": [
+        30
+      ],
+      "baselinePass1": "PROVISIONAL_CORRECTION",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": "you",
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "PROPOSE_CORRECTION",
+      "proposedEffectiveWords": "you",
+      "evidence": [
+        "Dub stream1 #3101 timed spirit.177.147-177.567 Why177.807-178.288 do178.388-178.508 you178.569-178.829 kill178.889-179.109 us?179.390-179.630; one raw question cannot represent kill+us with invented clocks"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 243,
+      "raw": "question.",
+      "start": 178.885,
+      "end": 179.445,
+      "whisperConfidence": 0.482,
+      "ccCueIds": [
+        30
+      ],
+      "baselinePass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Dub stream1 #3101 timed spirit.177.147-177.567 Why177.807-178.288 do178.388-178.508 you178.569-178.829 kill178.889-179.109 us?179.390-179.630; one raw question cannot represent kill+us with invented clocks"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 244,
+      "raw": "question,",
+      "start": 189.18,
+      "end": 189.62,
+      "whisperConfidence": 0.899,
+      "ccCueIds": [
+        31
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Real stream1 #3102 has question at189.167-189.628 and earlier missing I can ask you the same at188.106-189.087"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 250,
+      "raw": "taste",
+      "start": 192.925,
+      "end": 193.186,
+      "whisperConfidence": 0.478,
+      "ccCueIds": [
+        32
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": false,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 252,
+      "raw": "higher.",
+      "start": 193.546,
+      "end": 194.528,
+      "whisperConfidence": 0.503,
+      "ccCueIds": [
+        32
+      ],
+      "baselinePass1": "PROVISIONAL_CORRECTION",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": "iron!",
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "PROPOSE_CORRECTION",
+      "proposedEffectiveWords": "iron!",
+      "evidence": [
+        "Stream1 #3102 iron!193.853-194.494 strongly challenges raw higher.193.546-194.528; CC32 leaves following noun blank"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 278,
+      "raw": "exercise",
+      "start": 206.046,
+      "end": 206.567,
+      "whisperConfidence": 0.871,
+      "ccCueIds": [
+        34
+      ],
+      "baselinePass1": "PROVISIONAL_CORRECTION",
+      "baselinePass2": "PASS2_PROVISIONAL_ORTHOGRAPHY",
+      "baselinePass1Suggestion": "exorcise",
+      "baselinePass2Suggestion": "exorcise",
+      "correctionPass1Decision": "PROPOSE_CORRECTION",
+      "proposedEffectiveWords": "exorcise",
+      "evidence": [
+        "exorcise is correct JJK meaning, same audible homophone as raw/CC exercise, orthographic correction only"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 279,
+      "raw": "Kuro",
+      "start": 206.627,
+      "end": 206.967,
+      "whisperConfidence": 0.838,
+      "ccCueIds": [
+        34
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw Kuro Rushi vs CC Kuro Urushi; canonical Kurourushi, no verified one-to-one token merge"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 280,
+      "raw": "Rushi",
+      "start": 207.028,
+      "end": 207.428,
+      "whisperConfidence": 0.71,
+      "ccCueIds": [
+        34
+      ],
+      "baselinePass1": "LEXICAL_DISAGREEMENT_REVIEWED",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw Kuro Rushi vs CC Kuro Urushi; canonical Kurourushi, no verified one-to-one token merge"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 289,
+      "raw": "I've",
+      "start": 292.458,
+      "end": 292.559,
+      "whisperConfidence": 0.145,
+      "ccCueIds": [
+        45,
+        46
+      ],
+      "baselinePass1": "LEXICAL_AMBIGUOUS",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw I've confidence0.145 after82.344s empty original word interval and garbled CC35-46; cannot verify actual actor wording"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 294,
+      "raw": "a",
+      "start": 293.824,
+      "end": 293.864,
+      "whisperConfidence": 0.411,
+      "ccCueIds": [
+        46,
+        47
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_LOW_CONFIDENCE_CONTEXTUAL_ONLY",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+      "proposedEffectiveWords": null,
+      "evidence": [],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": false,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 304,
+      "raw": "technique.",
+      "start": 298.043,
+      "end": 305.573,
+      "whisperConfidence": 0.758,
+      "ccCueIds": [
+        47
+      ],
+      "baselinePass1": "WORD_TIMING_UNSAFE",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_BUT_NATIVE_TIMING_UNSAFE",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Raw technique. has unsafe 7.530s duration298.043-305.573, while CC47 ends around299"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 314,
+      "raw": "wondering",
+      "start": 320.302,
+      "end": 321.724,
+      "whisperConfidence": 0.481,
+      "ccCueIds": [
+        50
+      ],
+      "baselinePass1": "WORD_TIMING_UNSAFE",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Source stream1 #3088 aligns You're wondering about my technique?332.270-333.872, NOT original global 320-323; #3085 aligns OTHER speaker Her technique...322.502-323.083; original314 overlaps raw315 by1.406s"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 315,
+      "raw": "to",
+      "start": 320.318,
+      "end": 320.398,
+      "whisperConfidence": 0.998,
+      "ccCueIds": [
+        50
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_BUT_NATIVE_TIMING_UNSAFE",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Source stream1 #3088 aligns You're wondering about my technique?332.270-333.872, NOT original global 320-323; #3085 aligns OTHER speaker Her technique...322.502-323.083; original314 overlaps raw315 by1.406s"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 316,
+      "raw": "normal",
+      "start": 320.458,
+      "end": 320.838,
+      "whisperConfidence": 0.899,
+      "ccCueIds": [
+        50
+      ],
+      "baselinePass1": "PROVISIONAL_UNCHANGED",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_BUT_NATIVE_TIMING_UNSAFE",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Source stream1 #3088 aligns You're wondering about my technique?332.270-333.872, NOT original global 320-323; #3085 aligns OTHER speaker Her technique...322.502-323.083; original314 overlaps raw315 by1.406s"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": false,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 317,
+      "raw": "about",
+      "start": 321.744,
+      "end": 322.165,
+      "whisperConfidence": 0.499,
+      "ccCueIds": [
+        50,
+        51
+      ],
+      "baselinePass1": "WORD_TIMING_UNSAFE",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Source stream1 #3088 aligns You're wondering about my technique?332.270-333.872, NOT original global 320-323; #3085 aligns OTHER speaker Her technique...322.502-323.083; original314 overlaps raw315 by1.406s"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 318,
+      "raw": "my",
+      "start": 322.185,
+      "end": 322.605,
+      "whisperConfidence": 0.597,
+      "ccCueIds": [
+        50,
+        51
+      ],
+      "baselinePass1": "WORD_TIMING_UNSAFE",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Source stream1 #3088 aligns You're wondering about my technique?332.270-333.872, NOT original global 320-323; #3085 aligns OTHER speaker Her technique...322.502-323.083; original314 overlaps raw315 by1.406s"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    },
+    {
+      "index": 319,
+      "raw": "technique?",
+      "start": 322.645,
+      "end": 323.086,
+      "whisperConfidence": 0.898,
+      "ccCueIds": [
+        50,
+        51
+      ],
+      "baselinePass1": "WORD_TIMING_UNSAFE",
+      "baselinePass2": "PASS2_CONTEXT_DISAGREEMENT_CAPTION_UNSAFE",
+      "baselinePass1Suggestion": null,
+      "baselinePass2Suggestion": null,
+      "correctionPass1Decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+      "proposedEffectiveWords": null,
+      "evidence": [
+        "Source stream1 #3088 aligns You're wondering about my technique?332.270-333.872, NOT original global 320-323; #3085 aligns OTHER speaker Her technique...322.502-323.083; original314 overlaps raw315 by1.406s"
+      ],
+      "needsIndependentCorrectionPass2": true,
+      "unresolvedForFinalSpring": true,
+      "nativeSourceCaptionsUnsafe": true,
+      "rawWordTimingChanged": false
+    }
+  ],
+  "unindexedSpeechAndTimingIssues": [
+    {
+      "sourceRangeSeconds": [
+        86.408,
+        102.754
+      ],
+      "evidence": "CC21 No! No! No! and CC22 Help! Help me! have no original raw words; possible genuine omitted speech; not acoustically confirmed",
+      "correctionPass1Disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+      "sourceNativeCaptionApproved": false,
+      "requiresIndependentCorrectionPass2": true
+    },
+    {
+      "sourceRangeSeconds": [
+        102.754,
+        103.555
+      ],
+      "evidence": "Raw question and CC23 disagree in token count and wording",
+      "correctionPass1Disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+      "sourceNativeCaptionApproved": false,
+      "requiresIndependentCorrectionPass2": true
+    },
+    {
+      "sourceRangeSeconds": [
+        103.555,
+        112.598
+      ],
+      "evidence": "Near CC24 Rika, knock it down; no evidence 9s itself entirely contains speech; name unclear",
+      "correctionPass1Disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+      "sourceNativeCaptionApproved": false,
+      "requiresIndependentCorrectionPass2": true
+    },
+    {
+      "sourceRangeSeconds": [
+        114.589,
+        130.85
+      ],
+      "evidence": "Word-free span: no positive convincing original CC speech evidence in middle, no silence proof",
+      "correctionPass1Disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+      "sourceNativeCaptionApproved": false,
+      "requiresIndependentCorrectionPass2": true
+    },
+    {
+      "sourceRangeSeconds": [
+        140.538,
+        168.258
+      ],
+      "evidence": "CC29 I'm being watched begins with unindexed I'm; no fabricated word time",
+      "correctionPass1Disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+      "sourceNativeCaptionApproved": false,
+      "requiresIndependentCorrectionPass2": true
+    },
+    {
+      "sourceRangeSeconds": [
+        179.445,
+        189.18
+      ],
+      "evidence": "CONFIRMED original stream1 #3101 and #3102 have missing/shifted spoken words 178.889-189.087, including kill us, lengthy explanation, and I can ask you the same",
+      "correctionPass1Disposition": "CONFIRMED_UNINDEXED_SPEECH_NEEDS_AUTHORIZED_ALIGNMENT",
+      "sourceNativeCaptionApproved": false,
+      "requiresIndependentCorrectionPass2": true
+    },
+    {
+      "sourceRangeSeconds": [
+        194.528,
+        198.353
+      ],
+      "evidence": "No positive extra words from #3102; do not infer verified silence",
+      "correctionPass1Disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+      "sourceNativeCaptionApproved": false,
+      "requiresIndependentCorrectionPass2": true
+    },
+    {
+      "sourceRangeSeconds": [
+        210.114,
+        292.458
+      ],
+      "evidence": "82.344-second raw-word-free interval, CC35-45 include fragmented possible dialogue; must not equate whole gap to silence or assume transcript content; high-risk",
+      "correctionPass1Disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+      "sourceNativeCaptionApproved": false,
+      "requiresIndependentCorrectionPass2": true
+    },
+    {
+      "sourceRangeSeconds": [
+        308.577,
+        319.557
+      ],
+      "evidence": "Dub CC49 My arm at312-320; global raw only resumes My arm319.557; word clocks cannot be inferred",
+      "correctionPass1Disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+      "sourceNativeCaptionApproved": false,
+      "requiresIndependentCorrectionPass2": true
+    },
+    {
+      "sourceRangeSeconds": [
+        320.302,
+        333.872
+      ],
+      "evidence": "Genuine independently aligned #3085 and #3088 show two speakers; raw314-319 word/times materially displaced, unsafe",
+      "correctionPass1Disposition": "OPEN_AUDIO_COVERAGE_OR_SOURCE_TIMING_RISK",
+      "sourceNativeCaptionApproved": false,
+      "requiresIndependentCorrectionPass2": true
+    }
+  ],
+  "invariants": {
+    "originalIndexesAndTimestampsUnchanged": true,
+    "cached140OriginalWindowsUnchanged": true,
+    "noAudioCodeOrModelModification": true,
+    "notSubmittedToSpring": true,
+    "springReady": false,
+    "noRenderOrYouTubeWrites": true,
+    "independentTargetedCorrectionPass2NotStarted": true
+  },
+  "next": "Continue source119 targeted Correction Pass1 ORIGINAL INDEX320-479; preserve existing recovered original source-dub diagnostics; complete independent targeted Correction Pass2 on all issues, final corrections and Spring READY/zero ambiguities before render."
+}
