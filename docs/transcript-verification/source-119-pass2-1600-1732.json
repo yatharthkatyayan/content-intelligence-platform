@@ -1,0 +1,2231 @@
+{
+  "version": 1,
+  "sourceContentId": 119,
+  "pass": 2,
+  "status": "PASS_2_CHUNK_11_PROVISIONAL_CONTEXTUAL_REVIEW_INDEX_COVERAGE_COMPLETE_NOT_READY",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "priorPass2CumulativeReviewed": 1600,
+  "firstWordIndex": 1600,
+  "lastWordIndex": 1732,
+  "reviewedWordCount": 133,
+  "pass2CumulativeReviewed": 1733,
+  "nextOriginalWordIndex": 1733,
+  "originalWordClockModificationCount": 0,
+  "sourceWordsMutated": false,
+  "reviewMode": "Independent second indexed full-word contextual pass of all 133 immutable Spring WHISPER_X originals and co-timed original English-dub CC. Pass1 was cross-checked afterward only. Real original dub audio was NOT directly listened to by ChatGPT; source-matched independent WhisperX small.en diagnostic #3114 is actual earlier source-audio alignment, not an authorized global baseline rewrite.",
+  "sourceRawIssue": 3081,
+  "sourceCCIssue": 3083,
+  "sourceMatchedAudioDiagnostics": [
+    {
+      "issue": 3114,
+      "sourceAudioWindowSeconds": [
+        1595,
+        1609
+      ],
+      "originalDubStreamIndex": 1,
+      "model": "small.en",
+      "recoveredMissingNarrationSeconds": [
+        1598.57,
+        1604.756
+      ],
+      "rawGlobalGapSeconds": [
+        1593.619,
+        1605.634
+      ],
+      "alignmentProvenance": "SEPARATE_REAL_SOURCE_ALIGNED_WINDOW_NOT_GLOBAL_BASELINE",
+      "status": "EXTERNAL_EVIDENCE_NOT_INTEGRATED_DO_NOT_MERGE_WITHOUT_VERIFIED_STAGING"
+    }
+  ],
+  "provisionalLexicalCorrections": [],
+  "pass1ProposedChangesNotIndependentlyConfirmed": [
+    {
+      "index": 1601,
+      "pass1Proposed": "You",
+      "pass2Proposed": null
+    },
+    {
+      "index": 1607,
+      "pass1Proposed": "Is",
+      "pass2Proposed": null
+    },
+    {
+      "index": 1612,
+      "pass1Proposed": "Because",
+      "pass2Proposed": null
+    },
+    {
+      "index": 1618,
+      "pass1Proposed": "Well",
+      "pass2Proposed": null
+    }
+  ],
+  "unresolvedSourceCaptionSafety": [
+    {
+      "timeSeconds": [
+        1548.5,
+        1551.9
+      ],
+      "rawIndexes": [
+        1607,
+        1617
+      ],
+      "why": "Dub CC280–281 supports `Is that how it works? Because frankly I don't get it`, but original raw1608–1610 confidences0.221/0.328/0.454; verify acoustics for selected source captions, do not certify from CC.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1561.7,
+        1563.2
+      ],
+      "rawIndexes": [
+        1630,
+        1637
+      ],
+      "why": "Raw1631 `if` confidence0.002 and1636 `our` confidence0; CC284 contains both, but exact original dub acoustics and aligned confidence unresolved.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1567.4,
+        1574.2
+      ],
+      "rawIndexes": [
+        1644,
+        1660
+      ],
+      "why": "Raw1649 `that.` ends1568.789, raw1650 `All` starts1568.684 (0.105s overlap) and runs to1572.135 (3.451s hold), while CC286 starts1571. Sentence transition and exact held-word timing unsafe.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1574.141,
+        1586.582
+      ],
+      "rawIndexes": [
+        1660,
+        1661
+      ],
+      "why": "12.441s indexed no-word gap after `friends.` until `You're`; CC286 ends1575 then CC287 starts1586. No source-audio silence independently established.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1586.5,
+        1589
+      ],
+      "rawIndexes": [
+        1661,
+        1669
+      ],
+      "why": "Raw1661 `You're` vs CC287 `You are` is contraction variation; cannot split two CC words into synthetic timed indexes.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1593.619,
+        1605.634
+      ],
+      "rawIndexes": [
+        1671,
+        1672
+      ],
+      "why": "Authoritative global raw gap of12.015s contains CC289 narration1598–1605 (`Be it sorcerer or cursed spirit, all are driven over the edge by the same thing`), independently recovered on same fingerprinted original stream1 by local WhisperX small.en window1595–1609 in issue3114 with per-word alignment1598.57–1604.756. This recovered external window is source-matched evidence, but different config and separate indexes; do not insert/reindex/retime authoritative raw global transcript without scoped reviewed staging.",
+      "evidence": [
+        3081,
+        3083,
+        3114
+      ]
+    },
+    {
+      "timeSeconds": [
+        1605.6,
+        1611.4
+      ],
+      "rawIndexes": [
+        1672,
+        1682
+      ],
+      "why": "Original raw overlaps source-matched diagnostic's `overwhelming` at1605.577, while authoritative raw1672 begins1605.634. Preserve raw untouched; no double-source caption after eventual recovery.",
+      "evidence": [
+        3081,
+        3083,
+        3114
+      ]
+    },
+    {
+      "timeSeconds": [
+        1611.357,
+        1627.915
+      ],
+      "rawIndexes": [
+        1682,
+        1683
+      ],
+      "why": "16.558s source-global no-indexed-word gap. Fragmented CC292 gives only `I'm` 1621–1630; no trustworthy lexical/timed coverage to declare mute or fill caption.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1627.915,
+        1642.862
+      ],
+      "rawIndexes": [
+        1683,
+        1688
+      ],
+      "why": "Raw1683–1688 `You could hear me Oh, she'll` across distant starts1627.915 and1640.578, while fragmented CC292–293 `I'm`/`sorry.` near1621–1635. Voice/lexical/timing unsafe.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1642.862,
+        1654.639
+      ],
+      "rawIndexes": [
+        1688,
+        1692
+      ],
+      "why": "10.856s global indexed gap then original raw1689–1692 `I'm going to die!`1653.718–1654.639 (low confidence) against incomplete CC294 `I'm` 1651–1664. No subtitle-timed correction.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1654.639,
+        1670.087
+      ],
+      "rawIndexes": [
+        1692,
+        1707
+      ],
+      "why": "10.340s global gap before raw1693–1707 garbled `kissed I got it That they don't need more cut out for that kind of`; CC294–296 fragments `I'm`/`not`/`sure if I can do`. Low confidence and semantic conflict: do not guess dialogue/actor based on fragments.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1670.087,
+        1678.987
+      ],
+      "rawIndexes": [
+        1707,
+        1708
+      ],
+      "why": "8.900s original raw global no-word interval while CC296–297 `sure if I can do`/`it.` cover portions 1669–1680; no source-indexed clock for any omitted speech.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1678.987,
+        1683.273
+      ],
+      "rawIndexes": [
+        1708,
+        1723
+      ],
+      "why": "Raw1708–1723 repeatedly says `Oh, I'm so sorry, I'm so sorry...` with many low-confidence tokens, CC ends at1680 with disconnected `it.` and no support for later repetitions. Neither assert genuine verbatim 5 repeats nor suppress an actual performance without direct original audio.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1683.273,
+        1690.19
+      ],
+      "rawIndexes": [
+        1723,
+        1724
+      ],
+      "why": "6.917s original no-word gap with zero original-dub CC after1680. Cannot prove silence or invent subtitles.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1690.19,
+        1693.393
+      ],
+      "rawIndexes": [
+        1724,
+        1732
+      ],
+      "why": "Final dialogue raw1724–1732 `I've been waiting for you since you've been here` has no available CC corroboration after1680 and contains low-confidence `waiting`0.343 and `been`0.384. Do not claim verified wording.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1693.393,
+        1710.058
+      ],
+      "rawIndexes": [
+        1732,
+        1732
+      ],
+      "why": "The final16.665s of the actual1710.058s episode have no original global word indexes and no dub CC coverage. Unverified ending cannot be assumed silent or omitted for source captions without original audio.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    }
+  ],
+  "reviewedLowConfidenceOriginalIndexes": [
+    1608,
+    1609,
+    1610,
+    1631,
+    1636,
+    1681,
+    1689,
+    1690,
+    1693,
+    1694,
+    1696,
+    1699,
+    1701,
+    1703,
+    1704,
+    1706,
+    1707,
+    1708,
+    1709,
+    1711,
+    1712,
+    1714,
+    1715,
+    1718,
+    1719,
+    1720,
+    1721,
+    1726,
+    1731
+  ],
+  "reviewedCCLexicalDisagreementIndexes": [
+    1661,
+    1683,
+    1684,
+    1685,
+    1686,
+    1687,
+    1688,
+    1690,
+    1691,
+    1692,
+    1693,
+    1694,
+    1695,
+    1696,
+    1697,
+    1698,
+    1699,
+    1700,
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712,
+    1713,
+    1714,
+    1715,
+    1716,
+    1717,
+    1718,
+    1719,
+    1720,
+    1721,
+    1722,
+    1723,
+    1724,
+    1725,
+    1726,
+    1727,
+    1728,
+    1729,
+    1730,
+    1731,
+    1732
+  ],
+  "words": [
+    {
+      "index": 1600,
+      "original": "violence.",
+      "start": 1544.299,
+      "end": 1544.839,
+      "asrConfidence": 0.96,
+      "ccCueIds": [
+        278
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Final word `violence.` completes prior raw1599 `to`; batch start continuous, not a silence/word gap."
+    },
+    {
+      "index": 1601,
+      "original": "you",
+      "start": 1545.681,
+      "end": 1545.821,
+      "asrConfidence": 0.96,
+      "ccCueIds": [
+        278,
+        279
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Original raw lowercase `you` as start of new sentence: source CC279 `You see...` supports casing only, no audio rewrite."
+    },
+    {
+      "index": 1602,
+      "original": "see",
+      "start": 1545.901,
+      "end": 1546.161,
+      "asrConfidence": 0.895,
+      "ccCueIds": [
+        278,
+        279
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1602 `see` at1545.901–1546.161s with source WHISPER_X confidence0.895 against source CC cue(s)278,279. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1603,
+      "original": "it's",
+      "start": 1546.861,
+      "end": 1547.021,
+      "asrConfidence": 0.682,
+      "ccCueIds": [
+        279
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1603 `it's` at1546.861–1547.021s with source WHISPER_X confidence0.682 against source CC cue(s)279. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1604,
+      "original": "because",
+      "start": 1547.121,
+      "end": 1547.421,
+      "asrConfidence": 0.858,
+      "ccCueIds": [
+        279
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1604 `because` at1547.121–1547.421s with source WHISPER_X confidence0.858 against source CC cue(s)279. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1605,
+      "original": "I'm",
+      "start": 1547.482,
+      "end": 1547.622,
+      "asrConfidence": 0.866,
+      "ccCueIds": [
+        279
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1605 `I'm` at1547.482–1547.622s with source WHISPER_X confidence0.866 against source CC cue(s)279. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1606,
+      "original": "blessed",
+      "start": 1547.662,
+      "end": 1548.062,
+      "asrConfidence": 0.802,
+      "ccCueIds": [
+        279,
+        280
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1606 `blessed` at1547.662–1548.062s with source WHISPER_X confidence0.802 against source CC cue(s)279,280. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1607,
+      "original": "is",
+      "start": 1548.662,
+      "end": 1549.182,
+      "asrConfidence": 0.966,
+      "ccCueIds": [
+        279,
+        280
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `is` start of question; CC280 `Is that how it works?`, lowercase is a casing issue only."
+    },
+    {
+      "index": 1608,
+      "original": "that",
+      "start": 1549.202,
+      "end": 1549.362,
+      "asrConfidence": 0.221,
+      "ccCueIds": [
+        280
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `that`0.221, CC280 corroborates lexically; low-confidence exact original sound/timing not certified."
+    },
+    {
+      "index": 1609,
+      "original": "how",
+      "start": 1549.382,
+      "end": 1549.482,
+      "asrConfidence": 0.328,
+      "ccCueIds": [
+        280
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `how`0.328, CC280 corroborates lexically, acoustic uncertainty."
+    },
+    {
+      "index": 1610,
+      "original": "it",
+      "start": 1549.542,
+      "end": 1549.642,
+      "asrConfidence": 0.454,
+      "ccCueIds": [
+        280
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `it`0.454, CC280 corroborates lexically, acoustic uncertainty."
+    },
+    {
+      "index": 1611,
+      "original": "works",
+      "start": 1549.682,
+      "end": 1549.983,
+      "asrConfidence": 0.852,
+      "ccCueIds": [
+        280
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1611 `works` at1549.682–1549.983s with source WHISPER_X confidence0.852 against source CC cue(s)280. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1548.5–1551.9s. No original clock/word index mutation."
+    },
+    {
+      "index": 1612,
+      "original": "because",
+      "start": 1550.463,
+      "end": 1550.703,
+      "asrConfidence": 0.751,
+      "ccCueIds": [
+        280,
+        281
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1612 `because` at1550.463–1550.703s with source WHISPER_X confidence0.751 against source CC cue(s)280,281. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1548.5–1551.9s. No original clock/word index mutation."
+    },
+    {
+      "index": 1613,
+      "original": "frankly",
+      "start": 1550.743,
+      "end": 1551.123,
+      "asrConfidence": 0.833,
+      "ccCueIds": [
+        280,
+        281
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1613 `frankly` at1550.743–1551.123s with source WHISPER_X confidence0.833 against source CC cue(s)280,281. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1548.5–1551.9s. No original clock/word index mutation."
+    },
+    {
+      "index": 1614,
+      "original": "I",
+      "start": 1551.263,
+      "end": 1551.323,
+      "asrConfidence": 0.856,
+      "ccCueIds": [
+        281
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1614 `I` at1551.263–1551.323s with source WHISPER_X confidence0.856 against source CC cue(s)281. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1548.5–1551.9s. No original clock/word index mutation."
+    },
+    {
+      "index": 1615,
+      "original": "don't",
+      "start": 1551.343,
+      "end": 1551.543,
+      "asrConfidence": 0.842,
+      "ccCueIds": [
+        281
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1615 `don't` at1551.343–1551.543s with source WHISPER_X confidence0.842 against source CC cue(s)281. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1548.5–1551.9s. No original clock/word index mutation."
+    },
+    {
+      "index": 1616,
+      "original": "get",
+      "start": 1551.583,
+      "end": 1551.783,
+      "asrConfidence": 0.889,
+      "ccCueIds": [
+        281
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1616 `get` at1551.583–1551.783s with source WHISPER_X confidence0.889 against source CC cue(s)281. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1548.5–1551.9s. No original clock/word index mutation."
+    },
+    {
+      "index": 1617,
+      "original": "it",
+      "start": 1551.823,
+      "end": 1551.883,
+      "asrConfidence": 0.662,
+      "ccCueIds": [
+        281
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1617 `it` at1551.823–1551.883s with source WHISPER_X confidence0.662 against source CC cue(s)281. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1548.5–1551.9s. No original clock/word index mutation."
+    },
+    {
+      "index": 1618,
+      "original": "well",
+      "start": 1553.924,
+      "end": 1554.204,
+      "asrConfidence": 0.914,
+      "ccCueIds": [
+        282
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Lowercase `well` is a new source sentence according to CC282 `Well, regardless...`; typography only."
+    },
+    {
+      "index": 1619,
+      "original": "regardless",
+      "start": 1554.305,
+      "end": 1555.045,
+      "asrConfidence": 0.858,
+      "ccCueIds": [
+        282
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1619 `regardless` at1554.305–1555.045s with source WHISPER_X confidence0.858 against source CC cue(s)282. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1620,
+      "original": "can",
+      "start": 1556.065,
+      "end": 1556.205,
+      "asrConfidence": 0.876,
+      "ccCueIds": [
+        282
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1620 `can` at1556.065–1556.205s with source WHISPER_X confidence0.876 against source CC cue(s)282. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1621,
+      "original": "I",
+      "start": 1556.225,
+      "end": 1556.285,
+      "asrConfidence": 0.762,
+      "ccCueIds": [
+        282
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1621 `I` at1556.225–1556.285s with source WHISPER_X confidence0.762 against source CC cue(s)282. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1622,
+      "original": "have",
+      "start": 1556.325,
+      "end": 1556.425,
+      "asrConfidence": 0.916,
+      "ccCueIds": [
+        282
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1622 `have` at1556.325–1556.425s with source WHISPER_X confidence0.916 against source CC cue(s)282. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1623,
+      "original": "your",
+      "start": 1556.445,
+      "end": 1556.565,
+      "asrConfidence": 0.876,
+      "ccCueIds": [
+        282
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1623 `your` at1556.445–1556.565s with source WHISPER_X confidence0.876 against source CC cue(s)282. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1624,
+      "original": "points",
+      "start": 1556.606,
+      "end": 1556.926,
+      "asrConfidence": 0.836,
+      "ccCueIds": [
+        282
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1624 `points` at1556.606–1556.926s with source WHISPER_X confidence0.836 against source CC cue(s)282. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1625,
+      "original": "Huh?",
+      "start": 1557.549,
+      "end": 1558.711,
+      "asrConfidence": 0.797,
+      "ccCueIds": [
+        282,
+        283
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1625 `Huh?` at1557.549–1558.711s with source WHISPER_X confidence0.797 against source CC cue(s)282,283. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1626,
+      "original": "Now",
+      "start": 1560.193,
+      "end": 1560.594,
+      "asrConfidence": 0.825,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1626 `Now` at1560.193–1560.594s with source WHISPER_X confidence0.825 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1627,
+      "original": "I",
+      "start": 1560.714,
+      "end": 1560.814,
+      "asrConfidence": 0.802,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1627 `I` at1560.714–1560.814s with source WHISPER_X confidence0.802 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1628,
+      "original": "get",
+      "start": 1560.834,
+      "end": 1561.075,
+      "asrConfidence": 0.845,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1628 `get` at1560.834–1561.075s with source WHISPER_X confidence0.845 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1629,
+      "original": "it.",
+      "start": 1561.115,
+      "end": 1561.195,
+      "asrConfidence": 0.762,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1629 `it.` at1561.115–1561.195s with source WHISPER_X confidence0.762 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1630,
+      "original": "So",
+      "start": 1561.716,
+      "end": 1561.836,
+      "asrConfidence": 1,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1630 `So` at1561.716–1561.836s with source WHISPER_X confidence1 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1561.7–1563.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1631,
+      "original": "if",
+      "start": 1561.856,
+      "end": 1561.896,
+      "asrConfidence": 0.002,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "ASR probability0.002 for `if` but CC284 lexical exact. This is low-confidence and cannot be called independently heard."
+    },
+    {
+      "index": 1632,
+      "original": "we",
+      "start": 1561.936,
+      "end": 1562.057,
+      "asrConfidence": 0.845,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1632 `we` at1561.936–1562.057s with source WHISPER_X confidence0.845 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1561.7–1563.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1633,
+      "original": "didn't",
+      "start": 1562.077,
+      "end": 1562.237,
+      "asrConfidence": 0.873,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1633 `didn't` at1562.077–1562.237s with source WHISPER_X confidence0.873 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1561.7–1563.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1634,
+      "original": "give",
+      "start": 1562.257,
+      "end": 1562.377,
+      "asrConfidence": 0.859,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1634 `give` at1562.257–1562.377s with source WHISPER_X confidence0.859 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1561.7–1563.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1635,
+      "original": "you",
+      "start": 1562.417,
+      "end": 1562.578,
+      "asrConfidence": 0.814,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1635 `you` at1562.417–1562.578s with source WHISPER_X confidence0.814 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1561.7–1563.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1636,
+      "original": "our",
+      "start": 1562.598,
+      "end": 1562.658,
+      "asrConfidence": 0,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "ASR probability0.000 for `our`, CC284 supports context only; this is NOT a license to discard/substitute word."
+    },
+    {
+      "index": 1637,
+      "original": "points,",
+      "start": 1562.718,
+      "end": 1563.139,
+      "asrConfidence": 0.727,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1637 `points,` at1562.718–1563.139s with source WHISPER_X confidence0.727 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1561.7–1563.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1638,
+      "original": "you",
+      "start": 1563.579,
+      "end": 1563.659,
+      "asrConfidence": 0.949,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1638 `you` at1563.579–1563.659s with source WHISPER_X confidence0.949 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1639,
+      "original": "would",
+      "start": 1563.679,
+      "end": 1563.84,
+      "asrConfidence": 0.775,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1639 `would` at1563.679–1563.84s with source WHISPER_X confidence0.775 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1640,
+      "original": "have",
+      "start": 1563.86,
+      "end": 1563.96,
+      "asrConfidence": 0.879,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1640 `have` at1563.86–1563.96s with source WHISPER_X confidence0.879 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1641,
+      "original": "killed",
+      "start": 1564,
+      "end": 1564.281,
+      "asrConfidence": 0.868,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1641 `killed` at1564–1564.281s with source WHISPER_X confidence0.868 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1642,
+      "original": "us,",
+      "start": 1564.341,
+      "end": 1564.421,
+      "asrConfidence": 0.819,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1642 `us,` at1564.341–1564.421s with source WHISPER_X confidence0.819 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1643,
+      "original": "right?",
+      "start": 1564.521,
+      "end": 1564.761,
+      "asrConfidence": 0.909,
+      "ccCueIds": [
+        284
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently checked original raw1643 `right?` at1564.521–1564.761s with source WHISPER_X confidence0.909 against source CC cue(s)284. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. No original clock/word index mutation."
+    },
+    {
+      "index": 1644,
+      "original": "I'm",
+      "start": 1567.406,
+      "end": 1567.566,
+      "asrConfidence": 0.872,
+      "ccCueIds": [
+        285
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1644 `I'm` at1567.406–1567.566s with source WHISPER_X confidence0.872 against source CC cue(s)285. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1645,
+      "original": "not",
+      "start": 1567.606,
+      "end": 1567.767,
+      "asrConfidence": 0.809,
+      "ccCueIds": [
+        285
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1645 `not` at1567.606–1567.767s with source WHISPER_X confidence0.809 against source CC cue(s)285. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1646,
+      "original": "so",
+      "start": 1567.807,
+      "end": 1567.967,
+      "asrConfidence": 0.876,
+      "ccCueIds": [
+        285
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1646 `so` at1567.807–1567.967s with source WHISPER_X confidence0.876 against source CC cue(s)285. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1647,
+      "original": "sure",
+      "start": 1568.007,
+      "end": 1568.228,
+      "asrConfidence": 0.852,
+      "ccCueIds": [
+        285
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1647 `sure` at1568.007–1568.228s with source WHISPER_X confidence0.852 against source CC cue(s)285. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1648,
+      "original": "about",
+      "start": 1568.268,
+      "end": 1568.508,
+      "asrConfidence": 0.908,
+      "ccCueIds": [
+        285
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1648 `about` at1568.268–1568.508s with source WHISPER_X confidence0.908 against source CC cue(s)285. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1649,
+      "original": "that.",
+      "start": 1568.568,
+      "end": 1568.789,
+      "asrConfidence": 0.946,
+      "ccCueIds": [
+        285
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1649 `that.` at1568.568–1568.789s with source WHISPER_X confidence0.946 against source CC cue(s)285. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1650,
+      "original": "All",
+      "start": 1568.684,
+      "end": 1572.135,
+      "asrConfidence": 0.973,
+      "ccCueIds": [
+        285,
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `All` begins1568.684 and ends1572.135 (3.451s); overlaps preceding raw1649 `that.` by0.105s and CC286 opens1571. Unsafe held native caption, no retime."
+    },
+    {
+      "index": 1651,
+      "original": "I",
+      "start": 1572.215,
+      "end": 1572.256,
+      "asrConfidence": 0.997,
+      "ccCueIds": [
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1651 `I` at1572.215–1572.256s with source WHISPER_X confidence0.997 against source CC cue(s)286. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1652,
+      "original": "know",
+      "start": 1572.296,
+      "end": 1572.456,
+      "asrConfidence": 0.794,
+      "ccCueIds": [
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1652 `know` at1572.296–1572.456s with source WHISPER_X confidence0.794 against source CC cue(s)286. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1653,
+      "original": "is",
+      "start": 1572.536,
+      "end": 1572.617,
+      "asrConfidence": 0.724,
+      "ccCueIds": [
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1653 `is` at1572.536–1572.617s with source WHISPER_X confidence0.724 against source CC cue(s)286. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1654,
+      "original": "you",
+      "start": 1572.657,
+      "end": 1572.757,
+      "asrConfidence": 0.74,
+      "ccCueIds": [
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1654 `you` at1572.657–1572.757s with source WHISPER_X confidence0.74 against source CC cue(s)286. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1655,
+      "original": "should",
+      "start": 1572.777,
+      "end": 1572.958,
+      "asrConfidence": 0.777,
+      "ccCueIds": [
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1655 `should` at1572.777–1572.958s with source WHISPER_X confidence0.777 against source CC cue(s)286. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1656,
+      "original": "be",
+      "start": 1572.978,
+      "end": 1573.078,
+      "asrConfidence": 0.77,
+      "ccCueIds": [
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1656 `be` at1572.978–1573.078s with source WHISPER_X confidence0.77 against source CC cue(s)286. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1657,
+      "original": "grateful",
+      "start": 1573.118,
+      "end": 1573.479,
+      "asrConfidence": 0.902,
+      "ccCueIds": [
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1657 `grateful` at1573.118–1573.479s with source WHISPER_X confidence0.902 against source CC cue(s)286. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1658,
+      "original": "to",
+      "start": 1573.52,
+      "end": 1573.6,
+      "asrConfidence": 0.584,
+      "ccCueIds": [
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1658 `to` at1573.52–1573.6s with source WHISPER_X confidence0.584 against source CC cue(s)286. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1659,
+      "original": "my",
+      "start": 1573.62,
+      "end": 1573.74,
+      "asrConfidence": 0.989,
+      "ccCueIds": [
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1659 `my` at1573.62–1573.74s with source WHISPER_X confidence0.989 against source CC cue(s)286. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s. No original clock/word index mutation."
+    },
+    {
+      "index": 1660,
+      "original": "friends.",
+      "start": 1573.8,
+      "end": 1574.141,
+      "asrConfidence": 0.813,
+      "ccCueIds": [
+        286
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1660 `friends.` at1573.8–1574.141s with source WHISPER_X confidence0.813 against source CC cue(s)286. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1567.4–1574.2s, 1574.141–1586.582s. No original clock/word index mutation."
+    },
+    {
+      "index": 1661,
+      "original": "You're",
+      "start": 1586.582,
+      "end": 1586.843,
+      "asrConfidence": 0.692,
+      "ccCueIds": [
+        287
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw contracted `You're` with CC287 `You are` orthographic difference; preserve raw one-word clock."
+    },
+    {
+      "index": 1662,
+      "original": "the",
+      "start": 1586.883,
+      "end": 1586.963,
+      "asrConfidence": 0.835,
+      "ccCueIds": [
+        287
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1662 `the` at1586.883–1586.963s with source WHISPER_X confidence0.835 against source CC cue(s)287. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1586.5–1589s. No original clock/word index mutation."
+    },
+    {
+      "index": 1663,
+      "original": "one",
+      "start": 1587.063,
+      "end": 1587.163,
+      "asrConfidence": 0.833,
+      "ccCueIds": [
+        287
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1663 `one` at1587.063–1587.163s with source WHISPER_X confidence0.833 against source CC cue(s)287. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1586.5–1589s. No original clock/word index mutation."
+    },
+    {
+      "index": 1664,
+      "original": "who's",
+      "start": 1587.224,
+      "end": 1587.424,
+      "asrConfidence": 0.664,
+      "ccCueIds": [
+        287
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1664 `who's` at1587.224–1587.424s with source WHISPER_X confidence0.664 against source CC cue(s)287. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1586.5–1589s. No original clock/word index mutation."
+    },
+    {
+      "index": 1665,
+      "original": "going",
+      "start": 1587.444,
+      "end": 1587.665,
+      "asrConfidence": 0.811,
+      "ccCueIds": [
+        287
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1665 `going` at1587.444–1587.665s with source WHISPER_X confidence0.811 against source CC cue(s)287. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1586.5–1589s. No original clock/word index mutation."
+    },
+    {
+      "index": 1666,
+      "original": "to",
+      "start": 1587.725,
+      "end": 1587.785,
+      "asrConfidence": 0.76,
+      "ccCueIds": [
+        287
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1666 `to` at1587.725–1587.785s with source WHISPER_X confidence0.76 against source CC cue(s)287. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1586.5–1589s. No original clock/word index mutation."
+    },
+    {
+      "index": 1667,
+      "original": "reach",
+      "start": 1587.845,
+      "end": 1588.066,
+      "asrConfidence": 0.811,
+      "ccCueIds": [
+        287
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1667 `reach` at1587.845–1588.066s with source WHISPER_X confidence0.811 against source CC cue(s)287. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1586.5–1589s. No original clock/word index mutation."
+    },
+    {
+      "index": 1668,
+      "original": "your",
+      "start": 1588.106,
+      "end": 1588.246,
+      "asrConfidence": 0.947,
+      "ccCueIds": [
+        287
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1668 `your` at1588.106–1588.246s with source WHISPER_X confidence0.947 against source CC cue(s)287. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1586.5–1589s. No original clock/word index mutation."
+    },
+    {
+      "index": 1669,
+      "original": "limit.",
+      "start": 1588.326,
+      "end": 1588.948,
+      "asrConfidence": 0.798,
+      "ccCueIds": [
+        287
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1669 `limit.` at1588.326–1588.948s with source WHISPER_X confidence0.798 against source CC cue(s)287. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1586.5–1589s. No original clock/word index mutation."
+    },
+    {
+      "index": 1670,
+      "original": "I've",
+      "start": 1593.118,
+      "end": 1593.278,
+      "asrConfidence": 0.757,
+      "ccCueIds": [
+        288
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Raw `I've` starts1593.118. CC288 `I've seen it` through1596 but raw has only `I've seen` and next index1672 starts1605.634. Unindexed `it`/additional narrator cue289 require genuine audio."
+    },
+    {
+      "index": 1671,
+      "original": "seen",
+      "start": 1593.399,
+      "end": 1593.619,
+      "asrConfidence": 0.941,
+      "ccCueIds": [
+        288
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `seen` ends1593.619; next raw begins1605.634. Existing genuine local WHISPER_X small.en source-fingerprinted diagnostic #3114 aligned 17 words for missing CC289 narration1598.57–1604.756; do not silently import or alter this global index."
+    },
+    {
+      "index": 1672,
+      "original": "overwhelming",
+      "start": 1605.634,
+      "end": 1606.357,
+      "asrConfidence": 0.712,
+      "ccCueIds": [
+        290
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `overwhelming` start1605.634; separate same-source diagnostic #3114 starts its own `overwhelming` at1605.577. Cross-boundary overlap 0.057s is a reconciliation issue, not doubled audio caption."
+    },
+    {
+      "index": 1673,
+      "original": "aggression",
+      "start": 1606.437,
+      "end": 1607.04,
+      "asrConfidence": 0.884,
+      "ccCueIds": [
+        290
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1673 `aggression` at1606.437–1607.04s with source WHISPER_X confidence0.884 against source CC cue(s)290. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1605.6–1611.4s. No original clock/word index mutation."
+    },
+    {
+      "index": 1674,
+      "original": "that",
+      "start": 1607.1,
+      "end": 1607.241,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        290
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1674 `that` at1607.1–1607.241s with source WHISPER_X confidence0.885 against source CC cue(s)290. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1605.6–1611.4s. No original clock/word index mutation."
+    },
+    {
+      "index": 1675,
+      "original": "blinds",
+      "start": 1607.361,
+      "end": 1607.783,
+      "asrConfidence": 0.932,
+      "ccCueIds": [
+        290
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1675 `blinds` at1607.361–1607.783s with source WHISPER_X confidence0.932 against source CC cue(s)290. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1605.6–1611.4s. No original clock/word index mutation."
+    },
+    {
+      "index": 1676,
+      "original": "them",
+      "start": 1607.843,
+      "end": 1608.024,
+      "asrConfidence": 0.927,
+      "ccCueIds": [
+        290
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1676 `them` at1607.843–1608.024s with source WHISPER_X confidence0.927 against source CC cue(s)290. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1605.6–1611.4s. No original clock/word index mutation."
+    },
+    {
+      "index": 1677,
+      "original": "to",
+      "start": 1608.064,
+      "end": 1608.184,
+      "asrConfidence": 0.984,
+      "ccCueIds": [
+        290
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1677 `to` at1608.064–1608.184s with source WHISPER_X confidence0.984 against source CC cue(s)290. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1605.6–1611.4s. No original clock/word index mutation."
+    },
+    {
+      "index": 1678,
+      "original": "everything",
+      "start": 1608.425,
+      "end": 1608.907,
+      "asrConfidence": 0.791,
+      "ccCueIds": [
+        290
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1678 `everything` at1608.425–1608.907s with source WHISPER_X confidence0.791 against source CC cue(s)290. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1605.6–1611.4s. No original clock/word index mutation."
+    },
+    {
+      "index": 1679,
+      "original": "else.",
+      "start": 1609.048,
+      "end": 1609.329,
+      "asrConfidence": 0.753,
+      "ccCueIds": [
+        290
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1679 `else.` at1609.048–1609.329s with source WHISPER_X confidence0.753 against source CC cue(s)290. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1605.6–1611.4s. No original clock/word index mutation."
+    },
+    {
+      "index": 1680,
+      "original": "Like",
+      "start": 1610.233,
+      "end": 1610.434,
+      "asrConfidence": 0.819,
+      "ccCueIds": [
+        291
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1680 `Like` at1610.233–1610.434s with source WHISPER_X confidence0.819 against source CC cue(s)291. Source CC context contains exact lexical token; acoustic authenticity and original word clock remain uncertified. Unresolved source-caption-risk window(s): 1605.6–1611.4s. No original clock/word index mutation."
+    },
+    {
+      "index": 1681,
+      "original": "a",
+      "start": 1610.474,
+      "end": 1610.514,
+      "asrConfidence": 0.498,
+      "ccCueIds": [
+        291
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `a` score0.498, CC291 `Like a calamity` context only."
+    },
+    {
+      "index": 1682,
+      "original": "calamity.",
+      "start": 1610.594,
+      "end": 1611.357,
+      "asrConfidence": 0.883,
+      "ccCueIds": [
+        291
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`calamity.` ends1611.357 and next indexed word not until1627.915;16.558s uncovered global word gap, CC292 only one word fragment."
+    },
+    {
+      "index": 1683,
+      "original": "You",
+      "start": 1627.915,
+      "end": 1628.196,
+      "asrConfidence": 0.656,
+      "ccCueIds": [
+        292
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `You`1627.915 vs malformed CC292 `I'm` 1621–1630; may be serious ASR drift or another speaker; no phonetic approval."
+    },
+    {
+      "index": 1684,
+      "original": "could",
+      "start": 1628.216,
+      "end": 1628.416,
+      "asrConfidence": 0.552,
+      "ccCueIds": [
+        292
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `could` from `You could hear me` vs CC292/293 unrelated, cannot verify."
+    },
+    {
+      "index": 1685,
+      "original": "hear",
+      "start": 1628.456,
+      "end": 1628.617,
+      "asrConfidence": 0.585,
+      "ccCueIds": [
+        292
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `hear` with no identical co-timed source CC word; no ungrounded correction."
+    },
+    {
+      "index": 1686,
+      "original": "me",
+      "start": 1628.637,
+      "end": 1628.737,
+      "asrConfidence": 0.814,
+      "ccCueIds": [
+        292
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `me` ends1628.737, then no global word until1640.578; CC293 `sorry` at1629–1635 no authoritative aligned timestamp."
+    },
+    {
+      "index": 1687,
+      "original": "Oh,",
+      "start": 1640.578,
+      "end": 1641.64,
+      "asrConfidence": 0.817,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Oh,`1640.578–1641.640, CC late fragments do not corroborate original speaker/word."
+    },
+    {
+      "index": 1688,
+      "original": "she'll",
+      "start": 1641.66,
+      "end": 1642.862,
+      "asrConfidence": 0.636,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `she'll`1641.660–1642.862 vs no lexical CC; don't rewrite from contextual character hypotheses."
+    },
+    {
+      "index": 1689,
+      "original": "I'm",
+      "start": 1653.718,
+      "end": 1653.798,
+      "asrConfidence": 0.181,
+      "ccCueIds": [
+        294
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I'm`1653.718 score0.181, CC294 `I'm` over1651–1664 is broad and not a source-word clock."
+    },
+    {
+      "index": 1690,
+      "original": "going",
+      "start": 1653.838,
+      "end": 1654.039,
+      "asrConfidence": 0.251,
+      "ccCueIds": [
+        294
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `going`1653.838 score0.251, incomplete CC294 cannot verify."
+    },
+    {
+      "index": 1691,
+      "original": "to",
+      "start": 1654.059,
+      "end": 1654.219,
+      "asrConfidence": 0.739,
+      "ccCueIds": [
+        294
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1691 `to` at1654.059–1654.219s with source WHISPER_X confidence0.739 against source CC cue(s)294. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1642.862–1654.639s. No original clock/word index mutation."
+    },
+    {
+      "index": 1692,
+      "original": "die!",
+      "start": 1654.239,
+      "end": 1654.639,
+      "asrConfidence": 0.66,
+      "ccCueIds": [
+        294
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `die!`1654.239–1654.639 vs CC295 `not` after1663; source speech still ambiguous."
+    },
+    {
+      "index": 1693,
+      "original": "kissed",
+      "start": 1664.979,
+      "end": 1666.041,
+      "asrConfidence": 0.301,
+      "ccCueIds": [
+        295
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `kissed`1664.979 score0.301 with no exact co-timed CC lexical hit, likely corrupt ASR; NO speculative replacement."
+    },
+    {
+      "index": 1694,
+      "original": "I",
+      "start": 1666.141,
+      "end": 1666.221,
+      "asrConfidence": 0.459,
+      "ccCueIds": [
+        295
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I`1666.141 score0.459, CC295–296 short fragments unclear."
+    },
+    {
+      "index": 1695,
+      "original": "got",
+      "start": 1666.261,
+      "end": 1666.481,
+      "asrConfidence": 0.771,
+      "ccCueIds": [
+        295
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1695 `got` at1666.261–1666.481s with source WHISPER_X confidence0.771 against source CC cue(s)295. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1654.639–1670.087s. No original clock/word index mutation."
+    },
+    {
+      "index": 1696,
+      "original": "it",
+      "start": 1666.541,
+      "end": 1666.602,
+      "asrConfidence": 0.312,
+      "ccCueIds": [
+        295
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `it`1666.541 score0.312, raw phrase semantically garbled."
+    },
+    {
+      "index": 1697,
+      "original": "That",
+      "start": 1666.662,
+      "end": 1666.942,
+      "asrConfidence": 0.736,
+      "ccCueIds": [
+        295
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1697 `That` at1666.662–1666.942s with source WHISPER_X confidence0.736 against source CC cue(s)295. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1654.639–1670.087s. No original clock/word index mutation."
+    },
+    {
+      "index": 1698,
+      "original": "they",
+      "start": 1667.243,
+      "end": 1667.403,
+      "asrConfidence": 0.519,
+      "ccCueIds": [
+        295
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1698 `they` at1667.243–1667.403s with source WHISPER_X confidence0.519 against source CC cue(s)295. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1654.639–1670.087s. No original clock/word index mutation."
+    },
+    {
+      "index": 1699,
+      "original": "don't",
+      "start": 1667.423,
+      "end": 1667.643,
+      "asrConfidence": 0.319,
+      "ccCueIds": [
+        295
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `don't` score0.319 amidst incoherent late text, not independently confirmed."
+    },
+    {
+      "index": 1700,
+      "original": "need",
+      "start": 1667.663,
+      "end": 1668.084,
+      "asrConfidence": 0.627,
+      "ccCueIds": [
+        295
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1700 `need` at1667.663–1668.084s with source WHISPER_X confidence0.627 against source CC cue(s)295. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1654.639–1670.087s. No original clock/word index mutation."
+    },
+    {
+      "index": 1701,
+      "original": "more",
+      "start": 1668.104,
+      "end": 1668.204,
+      "asrConfidence": 0.156,
+      "ccCueIds": [
+        295
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `more` score0.156 in `they don't need more cut out`; late original CC fragmented, no safe edit."
+    },
+    {
+      "index": 1702,
+      "original": "cut",
+      "start": 1668.264,
+      "end": 1668.525,
+      "asrConfidence": 0.678,
+      "ccCueIds": [
+        295
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1702 `cut` at1668.264–1668.525s with source WHISPER_X confidence0.678 against source CC cue(s)295. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1654.639–1670.087s. No original clock/word index mutation."
+    },
+    {
+      "index": 1703,
+      "original": "out",
+      "start": 1668.925,
+      "end": 1669.025,
+      "asrConfidence": 0.355,
+      "ccCueIds": [
+        295,
+        296
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `out` score0.355 in `cut out` fragment; do not invent actual line."
+    },
+    {
+      "index": 1704,
+      "original": "for",
+      "start": 1669.066,
+      "end": 1669.226,
+      "asrConfidence": 0.442,
+      "ccCueIds": [
+        295,
+        296
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `for` score0.442 amid garbled line, uncertainty remains."
+    },
+    {
+      "index": 1705,
+      "original": "that",
+      "start": 1669.246,
+      "end": 1669.546,
+      "asrConfidence": 0.659,
+      "ccCueIds": [
+        295,
+        296
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1705 `that` at1669.246–1669.546s with source WHISPER_X confidence0.659 against source CC cue(s)295,296. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1654.639–1670.087s. No original clock/word index mutation."
+    },
+    {
+      "index": 1706,
+      "original": "kind",
+      "start": 1669.667,
+      "end": 1669.847,
+      "asrConfidence": 0.459,
+      "ccCueIds": [
+        295,
+        296
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `kind` score0.459 with no complete source CC reference."
+    },
+    {
+      "index": 1707,
+      "original": "of",
+      "start": 1670.047,
+      "end": 1670.087,
+      "asrConfidence": 0.212,
+      "ccCueIds": [
+        296
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `of` score0.212 at1670.047–1670.087; no original global index until1678.987, cannot finish sentence from subtitle."
+    },
+    {
+      "index": 1708,
+      "original": "Oh,",
+      "start": 1678.987,
+      "end": 1679.087,
+      "asrConfidence": 0.4,
+      "ccCueIds": [
+        297
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Oh,` 1678.987 score0.400 where CC297 `it.` broad1674–1680 only; no verified repetition speech."
+    },
+    {
+      "index": 1709,
+      "original": "I'm",
+      "start": 1679.147,
+      "end": 1679.247,
+      "asrConfidence": 0.181,
+      "ccCueIds": [
+        297
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I'm` score0.181; first of five repeated apparent apologies, CC no longer complete."
+    },
+    {
+      "index": 1710,
+      "original": "so",
+      "start": 1679.287,
+      "end": 1679.407,
+      "asrConfidence": 0.617,
+      "ccCueIds": [
+        297
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1710 `so` at1679.287–1679.407s with source WHISPER_X confidence0.617 against source CC cue(s)297. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1678.987–1683.273s. No original clock/word index mutation."
+    },
+    {
+      "index": 1711,
+      "original": "sorry,",
+      "start": 1679.447,
+      "end": 1679.668,
+      "asrConfidence": 0.399,
+      "ccCueIds": [
+        297
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw first `sorry,` score0.399; repeated sequence may be actual performance/ASR loop; no claim until original dubbed audio."
+    },
+    {
+      "index": 1712,
+      "original": "I'm",
+      "start": 1679.948,
+      "end": 1680.088,
+      "asrConfidence": 0.417,
+      "ccCueIds": [
+        297
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I'm` score0.417; repeated apology sequence uncertified."
+    },
+    {
+      "index": 1713,
+      "original": "so",
+      "start": 1680.208,
+      "end": 1680.449,
+      "asrConfidence": 0.682,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1713 `so` at1680.208–1680.449s with source WHISPER_X confidence0.682 against no available co-timed dubbed CC. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1678.987–1683.273s. No original clock/word index mutation."
+    },
+    {
+      "index": 1714,
+      "original": "sorry,",
+      "start": 1680.489,
+      "end": 1680.669,
+      "asrConfidence": 0.387,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw second `sorry,`0.387; do not suppress repetition as phantom."
+    },
+    {
+      "index": 1715,
+      "original": "I'm",
+      "start": 1680.749,
+      "end": 1680.849,
+      "asrConfidence": 0.298,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I'm`0.298; no CC coverage for actual words after1680."
+    },
+    {
+      "index": 1716,
+      "original": "so",
+      "start": 1680.869,
+      "end": 1681.07,
+      "asrConfidence": 0.663,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1716 `so` at1680.869–1681.07s with source WHISPER_X confidence0.663 against no available co-timed dubbed CC. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1678.987–1683.273s. No original clock/word index mutation."
+    },
+    {
+      "index": 1717,
+      "original": "sorry,",
+      "start": 1681.11,
+      "end": 1681.67,
+      "asrConfidence": 0.533,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw third `sorry,`0.533, not acoustically certified."
+    },
+    {
+      "index": 1718,
+      "original": "I'm",
+      "start": 1681.751,
+      "end": 1681.871,
+      "asrConfidence": 0.38,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I'm`0.380; repeated words may be genuine."
+    },
+    {
+      "index": 1719,
+      "original": "so",
+      "start": 1681.891,
+      "end": 1681.991,
+      "asrConfidence": 0.492,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1719 `so` at1681.891–1681.991s with source WHISPER_X confidence0.492 against no available co-timed dubbed CC. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1678.987–1683.273s. No original clock/word index mutation."
+    },
+    {
+      "index": 1720,
+      "original": "sorry,",
+      "start": 1682.051,
+      "end": 1682.271,
+      "asrConfidence": 0.453,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw fourth `sorry,`0.453, not verbatim-certified."
+    },
+    {
+      "index": 1721,
+      "original": "I'm",
+      "start": 1682.391,
+      "end": 1682.592,
+      "asrConfidence": 0.335,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I'm`0.335; no lexical CC."
+    },
+    {
+      "index": 1722,
+      "original": "so",
+      "start": 1682.612,
+      "end": 1682.832,
+      "asrConfidence": 0.564,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1722 `so` at1682.612–1682.832s with source WHISPER_X confidence0.564 against no available co-timed dubbed CC. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1678.987–1683.273s. No original clock/word index mutation."
+    },
+    {
+      "index": 1723,
+      "original": "sorry.",
+      "start": 1682.872,
+      "end": 1683.273,
+      "asrConfidence": 0.621,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw fifth `sorry.`0.621 ends1683.273; gap6.917s to1724 unverified."
+    },
+    {
+      "index": 1724,
+      "original": "I've",
+      "start": 1690.19,
+      "end": 1690.63,
+      "asrConfidence": 0.672,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Late closing raw `I've` starts1690.190, after original CC ends1680; no source CC lexical check possible."
+    },
+    {
+      "index": 1725,
+      "original": "been",
+      "start": 1690.711,
+      "end": 1691.031,
+      "asrConfidence": 0.537,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1725 `been` at1690.711–1691.031s with source WHISPER_X confidence0.537 against no available co-timed dubbed CC. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1690.19–1693.393s. No original clock/word index mutation."
+    },
+    {
+      "index": 1726,
+      "original": "waiting",
+      "start": 1691.071,
+      "end": 1691.411,
+      "asrConfidence": 0.343,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `waiting` score0.343, unsupported by any later original CC; direct original-dub evidence required."
+    },
+    {
+      "index": 1727,
+      "original": "for",
+      "start": 1691.431,
+      "end": 1691.631,
+      "asrConfidence": 0.65,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1727 `for` at1691.431–1691.631s with source WHISPER_X confidence0.65 against no available co-timed dubbed CC. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1690.19–1693.393s. No original clock/word index mutation."
+    },
+    {
+      "index": 1728,
+      "original": "you",
+      "start": 1691.671,
+      "end": 1691.972,
+      "asrConfidence": 0.754,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1728 `you` at1691.671–1691.972s with source WHISPER_X confidence0.754 against no available co-timed dubbed CC. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1690.19–1693.393s. No original clock/word index mutation."
+    },
+    {
+      "index": 1729,
+      "original": "since",
+      "start": 1692.052,
+      "end": 1692.392,
+      "asrConfidence": 0.615,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently checked original raw1729 `since` at1692.052–1692.392s with source WHISPER_X confidence0.615 against no available co-timed dubbed CC. No exact co-timed dub CC token; CC-only speculation must not alter the original clock/text. Unresolved source-caption-risk window(s): 1690.19–1693.393s. No original clock/word index mutation."
+    },
+    {
+      "index": 1730,
+      "original": "you've",
+      "start": 1692.452,
+      "end": 1692.792,
+      "asrConfidence": 0.532,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `you've` no CC; unusual phrasing `I've been waiting for you since you've been here`, source sound must be checked."
+    },
+    {
+      "index": 1731,
+      "original": "been",
+      "start": 1692.852,
+      "end": 1693.032,
+      "asrConfidence": 0.384,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `been` score0.384, no CC support."
+    },
+    {
+      "index": 1732,
+      "original": "here",
+      "start": 1693.113,
+      "end": 1693.393,
+      "asrConfidence": 0.628,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Last original raw word `here` ends1693.393; actual episode ends1710.058,16.665s extra no-word/no-CC tail unverified, not proven speech-free."
+    }
+  ],
+  "independentPass2IndexCoverageComplete": true,
+  "independentPass2Complete": true,
+  "allLexicalAndAudioAmbiguitiesResolved": false,
+  "sourceNativeCaptionCertified": false,
+  "springReady": false,
+  "nextAction": "Consolidate all 11 independent Pass2 raw-original shards (1733/1733), cross-compare Pass1, source-dub original timing gaps and persistent safety quarantines; scope selective audibly corroborated repairs and Spring verification submission. Do not rerender or declare READY from index coverage alone."
+}
