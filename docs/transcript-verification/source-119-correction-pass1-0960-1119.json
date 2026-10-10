@@ -1,0 +1,3608 @@
+{
+  "schemaVersion": 1,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "phase": 41,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "pass": "SOURCE119_ONE_TIME_TARGETED_CORRECTION_PASS_1",
+  "state": "PROVISIONAL_LEXICAL_AND_TIMING_RISKS_OPEN",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalRawTotalWords": 1733,
+  "reviewRange": [
+    960,
+    1119
+  ],
+  "originalReviewedCount": 160,
+  "cumulativeTargetedPass1IndexScope": 1120,
+  "nextRawIndex": 1120,
+  "originalWordTextClockConfidencePreserved": true,
+  "wordIdentityMismatches": 0,
+  "originalAudioDubStreamIndex": 1,
+  "localWhisperXCompleteWindowCount": 140,
+  "windowLengthSeconds": 14,
+  "windowOverlapSeconds": 2,
+  "priorCompleteContextualPasses": [
+    1,
+    2
+  ],
+  "initialPassesNotTranscriptApproval": true,
+  "directAudioListeningByChatGPT": false,
+  "evidenceRefs": {
+    "originalSpringContextGitHubIssue": 3081,
+    "EnglishDubCCGitHubIssue": 3083,
+    "priorOriginalDubAcousticDiagnostics": [
+      3108,
+      3109,
+      3115,
+      3116
+    ],
+    "freshSpringVerificationIssue": 3212
+  },
+  "actorAudioRateWhenEventuallyUsed": 1,
+  "reviewedOriginalWords": [
+    {
+      "index": 960,
+      "original": "that",
+      "start": 884.572,
+      "end": 884.852,
+      "originalWhisperConfidence": 0.481,
+      "ccCueIds": [
+        163
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "BATCH_BOUNDARY_AND_MISSING_WORD",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Raw `that` follows prior 959 me; CC163 `that easy!` includes potentially omitted `easy!`, no aligned original index for it.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 961,
+      "original": "Let's",
+      "start": 932.65,
+      "end": 935.993,
+      "originalWhisperConfidence": 0.68,
+      "ccCueIds": [
+        167,
+        168
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "LONG_GAP_AND_OVERLONG_WORD",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "47.798-second word-free source interval since960; `Let's` 932.650–935.993 lasts3.343s, misfits CC167 931–934. CC164–166 earlier speech not indexed.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 962,
+      "original": "go!",
+      "start": 936.153,
+      "end": 936.293,
+      "originalWhisperConfidence": 0.659,
+      "ccCueIds": [
+        168
+      ],
+      "lexicalMatchWithCoTimedCC": false,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "BOUNDARY_UNSAFE",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Original `go!` starts936.153 during CC168 not CC167; no inferred edit of original time.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 963,
+      "original": "Even",
+      "start": 936.913,
+      "end": 937.133,
+      "originalWhisperConfidence": 0.848,
+      "ccCueIds": [
+        168
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 964,
+      "original": "with",
+      "start": 937.153,
+      "end": 937.313,
+      "originalWhisperConfidence": 0.891,
+      "ccCueIds": [
+        168
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 965,
+      "original": "this,",
+      "start": 937.353,
+      "end": 937.554,
+      "originalWhisperConfidence": 0.919,
+      "ccCueIds": [
+        168
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 966,
+      "original": "I",
+      "start": 937.634,
+      "end": 937.694,
+      "originalWhisperConfidence": 0.698,
+      "ccCueIds": [
+        168
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 967,
+      "original": "can't",
+      "start": 937.714,
+      "end": 937.914,
+      "originalWhisperConfidence": 0.378,
+      "ccCueIds": [
+        168
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.378, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 968,
+      "original": "fully",
+      "start": 937.934,
+      "end": 938.194,
+      "originalWhisperConfidence": 0.849,
+      "ccCueIds": [
+        168
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 969,
+      "original": "block",
+      "start": 938.254,
+      "end": 938.574,
+      "originalWhisperConfidence": 0.938,
+      "ccCueIds": [
+        168
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 970,
+      "original": "it.",
+      "start": 938.654,
+      "end": 938.774,
+      "originalWhisperConfidence": 0.47,
+      "ccCueIds": [
+        168
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.47, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 971,
+      "original": "Wanna",
+      "start": 942.817,
+      "end": 943.217,
+      "originalWhisperConfidence": 0.764,
+      "ccCueIds": [
+        169
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 972,
+      "original": "go?",
+      "start": 943.237,
+      "end": 943.517,
+      "originalWhisperConfidence": 0.893,
+      "ccCueIds": [
+        169
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 973,
+      "original": "I've",
+      "start": 995.712,
+      "end": 995.892,
+      "originalWhisperConfidence": 0.622,
+      "ccCueIds": [
+        173
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "LONG_GAP_UNINDEXED_CC",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "52.195s until raw973: CC170–172 contains `Then`, `icebreaker!`, `Fujiwara!` with no authoritative word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 974,
+      "original": "still",
+      "start": 995.972,
+      "end": 996.312,
+      "originalWhisperConfidence": 0.591,
+      "ccCueIds": [
+        173
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 975,
+      "original": "got",
+      "start": 996.332,
+      "end": 996.532,
+      "originalWhisperConfidence": 0.793,
+      "ccCueIds": [
+        173
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 976,
+      "original": "a",
+      "start": 996.572,
+      "end": 996.652,
+      "originalWhisperConfidence": 0.576,
+      "ccCueIds": [
+        173
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 977,
+      "original": "strong",
+      "start": 996.773,
+      "end": 997.533,
+      "originalWhisperConfidence": 0.716,
+      "ccCueIds": [
+        173
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 978,
+      "original": "appetite",
+      "start": 997.673,
+      "end": 998.214,
+      "originalWhisperConfidence": 0.523,
+      "ccCueIds": [
+        173
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 979,
+      "original": "Let's",
+      "start": 1000.576,
+      "end": 1000.936,
+      "originalWhisperConfidence": 0.317,
+      "ccCueIds": [
+        174
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.317, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 980,
+      "original": "keep",
+      "start": 1001.056,
+      "end": 1001.456,
+      "originalWhisperConfidence": 0.718,
+      "ccCueIds": [
+        174
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 981,
+      "original": "chowing",
+      "start": 1001.556,
+      "end": 1002.037,
+      "originalWhisperConfidence": 0.332,
+      "ccCueIds": [
+        174
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.332, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 982,
+      "original": "down",
+      "start": 1002.077,
+      "end": 1002.557,
+      "originalWhisperConfidence": 0.382,
+      "ccCueIds": [
+        174
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.382, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 983,
+      "original": "always",
+      "start": 1004.875,
+      "end": 1005.155,
+      "originalWhisperConfidence": 0.548,
+      "ccCueIds": [
+        175
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "MISSING_CC_PREFIX",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Raw begins `always you, Fujiwara.` but CC175 says `It's always you, Fujiwara!`; possible missing `It's` before raw983; not auto-inserted.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 984,
+      "original": "you,",
+      "start": 1005.216,
+      "end": 1005.496,
+      "originalWhisperConfidence": 0.928,
+      "ccCueIds": [
+        175
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 985,
+      "original": "Fujiwara.",
+      "start": 1005.536,
+      "end": 1006.178,
+      "originalWhisperConfidence": 0.422,
+      "ccCueIds": [
+        175,
+        176
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Raw Fujiwara. 0.422 vs CC175 phonetic proper name Fujiwara; no acoustic-certified position",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 986,
+      "original": "You're",
+      "start": 1006.599,
+      "end": 1006.799,
+      "originalWhisperConfidence": 0.658,
+      "ccCueIds": [
+        175,
+        176
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 987,
+      "original": "always",
+      "start": 1006.98,
+      "end": 1007.32,
+      "originalWhisperConfidence": 0.967,
+      "ccCueIds": [
+        175,
+        176
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 988,
+      "original": "getting",
+      "start": 1007.38,
+      "end": 1007.621,
+      "originalWhisperConfidence": 0.929,
+      "ccCueIds": [
+        176
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 989,
+      "original": "in",
+      "start": 1007.681,
+      "end": 1007.761,
+      "originalWhisperConfidence": 0.455,
+      "ccCueIds": [
+        176
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.455, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 990,
+      "original": "my",
+      "start": 1007.781,
+      "end": 1007.942,
+      "originalWhisperConfidence": 0.588,
+      "ccCueIds": [
+        176,
+        177
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 991,
+      "original": "way.",
+      "start": 1008.022,
+      "end": 1008.423,
+      "originalWhisperConfidence": 0.861,
+      "ccCueIds": [
+        176,
+        177
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 992,
+      "original": "Are",
+      "start": 1009.084,
+      "end": 1009.164,
+      "originalWhisperConfidence": 0.954,
+      "ccCueIds": [
+        176,
+        177
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 993,
+      "original": "you",
+      "start": 1009.185,
+      "end": 1009.325,
+      "originalWhisperConfidence": 0.776,
+      "ccCueIds": [
+        177
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 994,
+      "original": "that",
+      "start": 1009.365,
+      "end": 1009.565,
+      "originalWhisperConfidence": 0.802,
+      "ccCueIds": [
+        177
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 995,
+      "original": "afraid",
+      "start": 1009.626,
+      "end": 1010.087,
+      "originalWhisperConfidence": 0.848,
+      "ccCueIds": [
+        177,
+        178
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 996,
+      "original": "of",
+      "start": 1010.147,
+      "end": 1010.187,
+      "originalWhisperConfidence": 0.034,
+      "ccCueIds": [
+        177,
+        178
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.034, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 997,
+      "original": "me?",
+      "start": 1010.267,
+      "end": 1010.668,
+      "originalWhisperConfidence": 0.847,
+      "ccCueIds": [
+        177,
+        178
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 998,
+      "original": "Afraid",
+      "start": 1011.049,
+      "end": 1011.41,
+      "originalWhisperConfidence": 0.808,
+      "ccCueIds": [
+        177,
+        178
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 999,
+      "original": "of",
+      "start": 1011.45,
+      "end": 1011.49,
+      "originalWhisperConfidence": 0.978,
+      "ccCueIds": [
+        178
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1000,
+      "original": "me",
+      "start": 1011.53,
+      "end": 1011.65,
+      "originalWhisperConfidence": 0.845,
+      "ccCueIds": [
+        178
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1001,
+      "original": "becoming",
+      "start": 1011.67,
+      "end": 1012.051,
+      "originalWhisperConfidence": 0.862,
+      "ccCueIds": [
+        178
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1002,
+      "original": "my",
+      "start": 1012.091,
+      "end": 1012.211,
+      "originalWhisperConfidence": 0.845,
+      "ccCueIds": [
+        178
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1003,
+      "original": "own",
+      "start": 1012.272,
+      "end": 1012.392,
+      "originalWhisperConfidence": 0.742,
+      "ccCueIds": [
+        178
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1004,
+      "original": "person?",
+      "start": 1012.472,
+      "end": 1012.953,
+      "originalWhisperConfidence": 0.735,
+      "ccCueIds": [
+        178
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1005,
+      "original": "Mokotsu",
+      "start": 1019.33,
+      "end": 1019.991,
+      "originalWhisperConfidence": 0.623,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": false,
+      "originalPass1Proposed": "Okkotsu",
+      "originalPass2Proposed": "Okkotsu",
+      "correctionPass1Decision": "PROPOSE_CANONICAL_EFFECTIVE_WORD_NEEDS_INDEPENDENT_PASS2",
+      "proposedEffectiveWord": "Okkotsu",
+      "evidenceNote": "Original Mokotsu vs dub CC179 Okotsu; canonical Yuta Okkotsu. Correction of referent spelling only, not actor phoneme evidence.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1006,
+      "original": "defeated",
+      "start": 1020.051,
+      "end": 1020.511,
+      "originalWhisperConfidence": 0.905,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1007,
+      "original": "Drew",
+      "start": 1020.531,
+      "end": 1020.871,
+      "originalWhisperConfidence": 0.488,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": "Dhruv",
+      "originalPass2Proposed": "Dhruv",
+      "correctionPass1Decision": "PROPOSE_CANONICAL_EFFECTIVE_WORD_NEEDS_INDEPENDENT_PASS2",
+      "proposedEffectiveWord": "Dhruv",
+      "evidenceNote": "Raw Drew and CC179 Drew designate JJK Dhruv Lakdawalla. Canonical spelling only, keep existing source clock.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1008,
+      "original": "Vluctawala,",
+      "start": 1020.932,
+      "end": 1021.872,
+      "originalWhisperConfidence": 0.644,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": false,
+      "originalPass1Proposed": "Lakdawalla,",
+      "originalPass2Proposed": "Lakdawalla,",
+      "correctionPass1Decision": "PROPOSE_CANONICAL_EFFECTIVE_WORD_NEEDS_INDEPENDENT_PASS2",
+      "proposedEffectiveWord": "Lakdawalla,",
+      "evidenceNote": "Raw Vluctawala vs CC179 Vlokdawalla, consistent referent Dhruv Lakdawalla; underlying pronunciation cannot be decided solely from CC.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1009,
+      "original": "whose",
+      "start": 1022.613,
+      "end": 1022.793,
+      "originalWhisperConfidence": 0.95,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1010,
+      "original": "technique",
+      "start": 1022.833,
+      "end": 1023.394,
+      "originalWhisperConfidence": 0.756,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1011,
+      "original": "made",
+      "start": 1023.474,
+      "end": 1023.634,
+      "originalWhisperConfidence": 0.859,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1012,
+      "original": "the",
+      "start": 1023.694,
+      "end": 1023.774,
+      "originalWhisperConfidence": 0.479,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.479, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1013,
+      "original": "path",
+      "start": 1023.834,
+      "end": 1024.114,
+      "originalWhisperConfidence": 0.744,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1014,
+      "original": "of",
+      "start": 1024.155,
+      "end": 1024.215,
+      "originalWhisperConfidence": 0.744,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1015,
+      "original": "his",
+      "start": 1024.275,
+      "end": 1024.395,
+      "originalWhisperConfidence": 0.783,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1016,
+      "original": "shikigami",
+      "start": 1024.455,
+      "end": 1025.135,
+      "originalWhisperConfidence": 0.575,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1017,
+      "original": "into",
+      "start": 1025.616,
+      "end": 1025.836,
+      "originalWhisperConfidence": 0.856,
+      "ccCueIds": [
+        179
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1018,
+      "original": "his",
+      "start": 1025.896,
+      "end": 1026.016,
+      "originalWhisperConfidence": 0.845,
+      "ccCueIds": [
+        179,
+        180
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1019,
+      "original": "domain,",
+      "start": 1026.076,
+      "end": 1026.497,
+      "originalWhisperConfidence": 0.844,
+      "ccCueIds": [
+        179,
+        180
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1020,
+      "original": "which",
+      "start": 1027.277,
+      "end": 1027.458,
+      "originalWhisperConfidence": 0.756,
+      "ccCueIds": [
+        180
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1021,
+      "original": "cut",
+      "start": 1027.558,
+      "end": 1027.758,
+      "originalWhisperConfidence": 0.743,
+      "ccCueIds": [
+        180
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1022,
+      "original": "into",
+      "start": 1027.918,
+      "end": 1028.138,
+      "originalWhisperConfidence": 0.88,
+      "ccCueIds": [
+        180
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1023,
+      "original": "anything",
+      "start": 1028.298,
+      "end": 1028.739,
+      "originalWhisperConfidence": 0.799,
+      "ccCueIds": [
+        180
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1024,
+      "original": "touched.",
+      "start": 1029.563,
+      "end": 1029.983,
+      "originalWhisperConfidence": 0.507,
+      "ccCueIds": [
+        180
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "POSSIBLE_MISSING_WORD",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Raw `which cut into anything touched.` vs CC180 `which cut into anything it touched.` Possible unindexed `it` between raw1023 and1024, needs real source alignment.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1025,
+      "original": "This",
+      "start": 1033.906,
+      "end": 1034.106,
+      "originalWhisperConfidence": 0.871,
+      "ccCueIds": [
+        181
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1026,
+      "original": "is",
+      "start": 1034.166,
+      "end": 1034.286,
+      "originalWhisperConfidence": 0.792,
+      "ccCueIds": [
+        181
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1027,
+      "original": "Drew's",
+      "start": 1034.626,
+      "end": 1035.046,
+      "originalWhisperConfidence": 0.635,
+      "ccCueIds": [
+        181
+      ],
+      "lexicalMatchWithCoTimedCC": false,
+      "originalPass1Proposed": "Dhruv's",
+      "originalPass2Proposed": "Dhruv's",
+      "correctionPass1Decision": "PROPOSE_CANONICAL_EFFECTIVE_WORD_NEEDS_INDEPENDENT_PASS2",
+      "proposedEffectiveWord": "Dhruv's",
+      "evidenceNote": "Raw Drew's vs CC181 Dru's; same Dhruv technique and canonical spelling, clock preserved.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1028,
+      "original": "technique.",
+      "start": 1035.126,
+      "end": 1035.527,
+      "originalWhisperConfidence": 0.399,
+      "ccCueIds": [
+        181
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.399, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1029,
+      "original": "Does",
+      "start": 1037.348,
+      "end": 1037.468,
+      "originalWhisperConfidence": 0.289,
+      "ccCueIds": [
+        182
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.289, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1030,
+      "original": "that",
+      "start": 1037.548,
+      "end": 1037.768,
+      "originalWhisperConfidence": 0.673,
+      "ccCueIds": [
+        182
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1031,
+      "original": "mean",
+      "start": 1037.828,
+      "end": 1038.808,
+      "originalWhisperConfidence": 0.674,
+      "ccCueIds": [
+        182
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1032,
+      "original": "Okotsu's",
+      "start": 1038.889,
+      "end": 1039.249,
+      "originalWhisperConfidence": 0.384,
+      "ccCueIds": [
+        182
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": "Okkotsu's",
+      "originalPass2Proposed": "Okkotsu's",
+      "correctionPass1Decision": "PROPOSE_CANONICAL_EFFECTIVE_WORD_NEEDS_INDEPENDENT_PASS2",
+      "proposedEffectiveWord": "Okkotsu's",
+      "evidenceNote": "Raw Okotsu's and CC182 Okotsu's refer to Yuta Okkotsu; canonical spelling normalization only, confidence originally low.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1033,
+      "original": "technique",
+      "start": 1039.309,
+      "end": 1039.729,
+      "originalWhisperConfidence": 0.421,
+      "ccCueIds": [
+        182
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.421, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1034,
+      "original": "is",
+      "start": 1040.429,
+      "end": 1040.55,
+      "originalWhisperConfidence": 0.598,
+      "ccCueIds": [
+        182
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1035,
+      "original": "copy?",
+      "start": 1040.63,
+      "end": 1041.11,
+      "originalWhisperConfidence": 0.844,
+      "ccCueIds": [
+        182
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1036,
+      "original": "I",
+      "start": 1054.498,
+      "end": 1054.518,
+      "originalWhisperConfidence": 0,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "WORD_GAP_AND_NEAR_ZERO_CONFIDENCE",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "13.388s preceding raw `I`; start1054.498 while CC183 begins1052. First raw `I` confidence0.000, `don't` confidence0.001",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1037,
+      "original": "don't",
+      "start": 1054.538,
+      "end": 1054.638,
+      "originalWhisperConfidence": 0.001,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "NEAR_ZERO_CONFIDENCE",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Raw don't score0.001; CC183 lexical agreement is textual corroboration, not precise native timing",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1038,
+      "original": "know",
+      "start": 1054.658,
+      "end": 1054.818,
+      "originalWhisperConfidence": 0.936,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1039,
+      "original": "what",
+      "start": 1054.899,
+      "end": 1055.079,
+      "originalWhisperConfidence": 0.789,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1040,
+      "original": "my",
+      "start": 1055.139,
+      "end": 1055.279,
+      "originalWhisperConfidence": 0.83,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1041,
+      "original": "ancestors",
+      "start": 1055.339,
+      "end": 1055.86,
+      "originalWhisperConfidence": 0.854,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1042,
+      "original": "did",
+      "start": 1055.9,
+      "end": 1056.08,
+      "originalWhisperConfidence": 0.99,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1043,
+      "original": "to",
+      "start": 1056.12,
+      "end": 1056.16,
+      "originalWhisperConfidence": 0.42,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.42, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1044,
+      "original": "you,",
+      "start": 1056.18,
+      "end": 1056.281,
+      "originalWhisperConfidence": 0.464,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.464, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1045,
+      "original": "but",
+      "start": 1056.841,
+      "end": 1056.941,
+      "originalWhisperConfidence": 0.909,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1046,
+      "original": "that",
+      "start": 1056.981,
+      "end": 1057.102,
+      "originalWhisperConfidence": 0.807,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1047,
+      "original": "has",
+      "start": 1057.142,
+      "end": 1057.262,
+      "originalWhisperConfidence": 0.872,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1048,
+      "original": "nothing",
+      "start": 1057.322,
+      "end": 1057.602,
+      "originalWhisperConfidence": 0.876,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1049,
+      "original": "to",
+      "start": 1057.662,
+      "end": 1057.743,
+      "originalWhisperConfidence": 0.993,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1050,
+      "original": "do",
+      "start": 1057.803,
+      "end": 1057.943,
+      "originalWhisperConfidence": 0.993,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1051,
+      "original": "with",
+      "start": 1057.983,
+      "end": 1058.143,
+      "originalWhisperConfidence": 0.733,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1052,
+      "original": "me.",
+      "start": 1058.203,
+      "end": 1058.383,
+      "originalWhisperConfidence": 0.971,
+      "ccCueIds": [
+        183
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1053,
+      "original": "If",
+      "start": 1059.004,
+      "end": 1059.104,
+      "originalWhisperConfidence": 0.444,
+      "ccCueIds": [
+        183,
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.444, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1054,
+      "original": "you",
+      "start": 1059.145,
+      "end": 1059.285,
+      "originalWhisperConfidence": 0.941,
+      "ccCueIds": [
+        183,
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1055,
+      "original": "live",
+      "start": 1059.325,
+      "end": 1059.505,
+      "originalWhisperConfidence": 0.91,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1056,
+      "original": "only",
+      "start": 1059.565,
+      "end": 1059.745,
+      "originalWhisperConfidence": 0.823,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1057,
+      "original": "for",
+      "start": 1059.805,
+      "end": 1059.926,
+      "originalWhisperConfidence": 0.885,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1058,
+      "original": "your",
+      "start": 1059.966,
+      "end": 1060.106,
+      "originalWhisperConfidence": 0.871,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1059,
+      "original": "own",
+      "start": 1060.146,
+      "end": 1060.286,
+      "originalWhisperConfidence": 0.841,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1060,
+      "original": "sake,",
+      "start": 1060.386,
+      "end": 1060.627,
+      "originalWhisperConfidence": 0.866,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1061,
+      "original": "you're",
+      "start": 1060.887,
+      "end": 1061.087,
+      "originalWhisperConfidence": 0.758,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1062,
+      "original": "eventually",
+      "start": 1061.127,
+      "end": 1061.648,
+      "originalWhisperConfidence": 0.792,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1063,
+      "original": "going",
+      "start": 1061.688,
+      "end": 1061.888,
+      "originalWhisperConfidence": 0.679,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1064,
+      "original": "to",
+      "start": 1061.928,
+      "end": 1061.989,
+      "originalWhisperConfidence": 0.75,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1065,
+      "original": "reach",
+      "start": 1062.049,
+      "end": 1062.269,
+      "originalWhisperConfidence": 0.803,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1066,
+      "original": "your",
+      "start": 1062.289,
+      "end": 1062.429,
+      "originalWhisperConfidence": 0.771,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1067,
+      "original": "limit.",
+      "start": 1062.509,
+      "end": 1062.81,
+      "originalWhisperConfidence": 0.732,
+      "ccCueIds": [
+        184
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1068,
+      "original": "Shut",
+      "start": 1063.11,
+      "end": 1063.631,
+      "originalWhisperConfidence": 0.77,
+      "ccCueIds": [
+        184,
+        185
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1069,
+      "original": "up.",
+      "start": 1063.971,
+      "end": 1064.192,
+      "originalWhisperConfidence": 0.685,
+      "ccCueIds": [
+        185
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1070,
+      "original": "Live",
+      "start": 1064.232,
+      "end": 1064.412,
+      "originalWhisperConfidence": 0.885,
+      "ccCueIds": [
+        185
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1071,
+      "original": "for",
+      "start": 1064.452,
+      "end": 1064.572,
+      "originalWhisperConfidence": 0.889,
+      "ccCueIds": [
+        185
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1072,
+      "original": "the",
+      "start": 1064.612,
+      "end": 1064.712,
+      "originalWhisperConfidence": 0.892,
+      "ccCueIds": [
+        185
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1073,
+      "original": "sake",
+      "start": 1064.793,
+      "end": 1065.053,
+      "originalWhisperConfidence": 0.828,
+      "ccCueIds": [
+        185
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1074,
+      "original": "of",
+      "start": 1065.095,
+      "end": 1065.155,
+      "originalWhisperConfidence": 0.749,
+      "ccCueIds": [
+        185
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1075,
+      "original": "others?",
+      "start": 1065.336,
+      "end": 1065.636,
+      "originalWhisperConfidence": 0.731,
+      "ccCueIds": [
+        185
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1076,
+      "original": "You",
+      "start": 1066.217,
+      "end": 1066.357,
+      "originalWhisperConfidence": 0.921,
+      "ccCueIds": [
+        185,
+        186
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1077,
+      "original": "think",
+      "start": 1066.397,
+      "end": 1066.597,
+      "originalWhisperConfidence": 0.845,
+      "ccCueIds": [
+        185,
+        186
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1078,
+      "original": "I'll",
+      "start": 1066.637,
+      "end": 1066.758,
+      "originalWhisperConfidence": 0.84,
+      "ccCueIds": [
+        185,
+        186
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1079,
+      "original": "eventually",
+      "start": 1066.818,
+      "end": 1067.398,
+      "originalWhisperConfidence": 0.647,
+      "ccCueIds": [
+        185,
+        186
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1080,
+      "original": "reach",
+      "start": 1067.438,
+      "end": 1067.699,
+      "originalWhisperConfidence": 0.817,
+      "ccCueIds": [
+        186
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1081,
+      "original": "my",
+      "start": 1067.739,
+      "end": 1067.899,
+      "originalWhisperConfidence": 0.846,
+      "ccCueIds": [
+        186
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1082,
+      "original": "limit?",
+      "start": 1068.019,
+      "end": 1068.42,
+      "originalWhisperConfidence": 0.853,
+      "ccCueIds": [
+        186
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1083,
+      "original": "Stop",
+      "start": 1070.122,
+      "end": 1070.342,
+      "originalWhisperConfidence": 0.482,
+      "ccCueIds": [
+        187
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.482, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1084,
+      "original": "barking",
+      "start": 1070.483,
+      "end": 1070.803,
+      "originalWhisperConfidence": 0.643,
+      "ccCueIds": [
+        187
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1085,
+      "original": "those",
+      "start": 1070.863,
+      "end": 1071.043,
+      "originalWhisperConfidence": 0.319,
+      "ccCueIds": [
+        187
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.319, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1086,
+      "original": "things",
+      "start": 1071.103,
+      "end": 1071.344,
+      "originalWhisperConfidence": 0.76,
+      "ccCueIds": [
+        187
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1087,
+      "original": "at",
+      "start": 1071.444,
+      "end": 1071.524,
+      "originalWhisperConfidence": 0.628,
+      "ccCueIds": [
+        187
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1088,
+      "original": "me!",
+      "start": 1071.564,
+      "end": 1071.784,
+      "originalWhisperConfidence": 0.897,
+      "ccCueIds": [
+        187
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1089,
+      "original": "It's",
+      "start": 1072.445,
+      "end": 1072.565,
+      "originalWhisperConfidence": 0.86,
+      "ccCueIds": [
+        188
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1090,
+      "original": "easy",
+      "start": 1072.626,
+      "end": 1072.806,
+      "originalWhisperConfidence": 0.919,
+      "ccCueIds": [
+        188
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1091,
+      "original": "for",
+      "start": 1072.846,
+      "end": 1072.966,
+      "originalWhisperConfidence": 0.884,
+      "ccCueIds": [
+        188
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1092,
+      "original": "you",
+      "start": 1073.006,
+      "end": 1073.146,
+      "originalWhisperConfidence": 0.932,
+      "ccCueIds": [
+        188
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1093,
+      "original": "to",
+      "start": 1073.186,
+      "end": 1073.266,
+      "originalWhisperConfidence": 0.754,
+      "ccCueIds": [
+        188
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1094,
+      "original": "say",
+      "start": 1073.306,
+      "end": 1073.467,
+      "originalWhisperConfidence": 0.955,
+      "ccCueIds": [
+        188
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1095,
+      "original": "you've",
+      "start": 1073.487,
+      "end": 1073.647,
+      "originalWhisperConfidence": 0.434,
+      "ccCueIds": [
+        188
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.434, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1096,
+      "original": "already",
+      "start": 1073.727,
+      "end": 1073.967,
+      "originalWhisperConfidence": 0.582,
+      "ccCueIds": [
+        188
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1097,
+      "original": "become",
+      "start": 1073.987,
+      "end": 1074.428,
+      "originalWhisperConfidence": 0.915,
+      "ccCueIds": [
+        188
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1098,
+      "original": "someone!",
+      "start": 1074.468,
+      "end": 1075.009,
+      "originalWhisperConfidence": 0.681,
+      "ccCueIds": [
+        188
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "LARGE_UNINDEXED_DIALOGUE_PRECEDES",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "17.386s raw word-free gap follows someone! at1075.009, source-matched #3116 reports actual speech at1090.746",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1099,
+      "original": "Because",
+      "start": 1092.395,
+      "end": 1092.857,
+      "originalWhisperConfidence": 0.935,
+      "ccCueIds": [
+        191,
+        192
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RECOVERED_OUTSIDE_ORIGINAL_INDEX",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Source-matched #3116 has Quit your whining! from1090.746–1091.450, #3115 disagrees `you're whining`; next raw `Because` at1092.395, do not duplicate/displace original raw",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1100,
+      "original": "at",
+      "start": 1092.977,
+      "end": 1093.118,
+      "originalWhisperConfidence": 0.838,
+      "ccCueIds": [
+        191,
+        192
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1101,
+      "original": "this",
+      "start": 1093.218,
+      "end": 1093.419,
+      "originalWhisperConfidence": 0.615,
+      "ccCueIds": [
+        192
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1102,
+      "original": "point,",
+      "start": 1093.539,
+      "end": 1093.88,
+      "originalWhisperConfidence": 0.538,
+      "ccCueIds": [
+        192,
+        193
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1103,
+      "original": "words",
+      "start": 1095.526,
+      "end": 1096.008,
+      "originalWhisperConfidence": 0.455,
+      "ccCueIds": [
+        194
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY; confidence 0.455, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1104,
+      "original": "are",
+      "start": 1096.309,
+      "end": 1096.469,
+      "originalWhisperConfidence": 0.63,
+      "ccCueIds": [
+        194
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1105,
+      "original": "meaningless!",
+      "start": 1096.63,
+      "end": 1097.673,
+      "originalWhisperConfidence": 0.68,
+      "ccCueIds": [
+        194
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1106,
+      "original": "Even",
+      "start": 1103.294,
+      "end": 1104.435,
+      "originalWhisperConfidence": 0.737,
+      "ccCueIds": [
+        195
+      ],
+      "lexicalMatchWithCoTimedCC": false,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "DOMAIN_DECLARATION_NOT_RECOVERED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "CC195 `Don't wait expansion!` near1102–1105 does not prove genuine source Dub wording. #3108 and #3109 could recognize Even but neither recovered declaration; raw Even starts1103.294",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1107,
+      "original": "if",
+      "start": 1107.256,
+      "end": 1107.917,
+      "originalWhisperConfidence": 0.813,
+      "ccCueIds": [
+        196,
+        197
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "ORIGINAL_DIAGNOSTIC_WORD_CLOCK_CONFLICT",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Raw if at1107.256 vs original stream1 small #3108 if1110.372 and medium #3109 if1103.840; unsafe executable word-time despite intact raw clock",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1108,
+      "original": "it",
+      "start": 1110.358,
+      "end": 1110.658,
+      "originalWhisperConfidence": 0.538,
+      "ccCueIds": [
+        197
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "BOUNDARY_AND_SEGMENT_UNSAFE",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Raw it at1110.358 near #3108/3109 actual it around1110.4; CC196/197 overlapping garble, do not infer Domain dialogue",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1109,
+      "original": "tries",
+      "start": 1110.798,
+      "end": 1111.038,
+      "originalWhisperConfidence": 0.54,
+      "ccCueIds": [
+        197
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_SOURCE_AUDIO_CAPTION_UNSAFE; confidence 0.54, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1110,
+      "original": "to",
+      "start": 1111.078,
+      "end": 1111.178,
+      "originalWhisperConfidence": 0.652,
+      "ccCueIds": [
+        197
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1111,
+      "original": "penetrate",
+      "start": 1111.218,
+      "end": 1111.679,
+      "originalWhisperConfidence": 0.819,
+      "ccCueIds": [
+        197
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1112,
+      "original": "the",
+      "start": 1111.699,
+      "end": 1111.799,
+      "originalWhisperConfidence": 0.693,
+      "ccCueIds": [
+        197
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1113,
+      "original": "barrier",
+      "start": 1111.819,
+      "end": 1112.239,
+      "originalWhisperConfidence": 0.634,
+      "ccCueIds": [
+        197,
+        198
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "CONTEXT_RETAIN_UNCHANGED",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Immutable raw/index checked against both old reviews and Spring; cue context does not replace native acoustic certification.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": false,
+      "finalApproved": false
+    },
+    {
+      "index": 1114,
+      "original": "later",
+      "start": 1112.299,
+      "end": 1112.599,
+      "originalWhisperConfidence": 0.532,
+      "ccCueIds": [
+        197,
+        198
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "UNSAFE_PHRASE_MIX",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Raw later CC197/198 matching lexical text, overlapping mixed speaker cues; complete actor utterances not proven",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1115,
+      "original": "ain't",
+      "start": 1112.643,
+      "end": 1113.404,
+      "originalWhisperConfidence": 0.582,
+      "ccCueIds": [
+        197,
+        198
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "UNSAFE_PHRASE_MIX",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Raw ain't starts1112.643 while overlapping CC197/198 cues; no strict speaker-boundary evidence",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1116,
+      "original": "gonna",
+      "start": 1113.444,
+      "end": 1113.624,
+      "originalWhisperConfidence": 0.471,
+      "ccCueIds": [
+        197,
+        198
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_SOURCE_AUDIO_CAPTION_UNSAFE; confidence 0.471, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1117,
+      "original": "drag",
+      "start": 1113.644,
+      "end": 1113.924,
+      "originalWhisperConfidence": 0.685,
+      "ccCueIds": [
+        197,
+        198,
+        199
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_SOURCE_AUDIO_CAPTION_UNSAFE; confidence 0.685, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1118,
+      "original": "this",
+      "start": 1113.965,
+      "end": 1114.145,
+      "originalWhisperConfidence": 0.455,
+      "ccCueIds": [
+        197,
+        198,
+        199
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "RETAIN_CONTEXTUALLY_OR_BLOCK_ACOUSTIC_PROOF",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Old Pass2 PASS2_SOURCE_AUDIO_CAPTION_UNSAFE; confidence 0.455, CC match=true; insufficient independent dubbing evidence for phonetic edits/precise word clocks.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    },
+    {
+      "index": 1119,
+      "original": "out",
+      "start": 1114.245,
+      "end": 1114.405,
+      "originalWhisperConfidence": 0.461,
+      "ccCueIds": [
+        198,
+        199
+      ],
+      "lexicalMatchWithCoTimedCC": true,
+      "originalPass1Proposed": null,
+      "originalPass2Proposed": null,
+      "correctionPass1Decision": "BATCH_BOUNDARY_CONTINUES",
+      "proposedEffectiveWord": null,
+      "evidenceNote": "Raw out1114.245–1114.405; next original1120 let's1114.645, 1121 settle1114.966; do not finalize scene/line at1119.",
+      "actorSourceCaptionStatus": "NOT_CERTIFIED",
+      "correctionPass2Required": true,
+      "finalApproved": false
+    }
+  ],
+  "flaggedIndexedWords": [
+    960,
+    961,
+    962,
+    967,
+    970,
+    973,
+    979,
+    981,
+    982,
+    983,
+    985,
+    989,
+    996,
+    1005,
+    1007,
+    1008,
+    1012,
+    1024,
+    1027,
+    1028,
+    1029,
+    1032,
+    1033,
+    1036,
+    1037,
+    1043,
+    1044,
+    1053,
+    1083,
+    1085,
+    1095,
+    1098,
+    1099,
+    1103,
+    1106,
+    1107,
+    1108,
+    1109,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119
+  ],
+  "flaggedIndexedWordCount": 44,
+  "originalPass1AndPass2ProposedWordCorrections": [
+    {
+      "index": 1005,
+      "raw": "Mokotsu",
+      "effective": "Okkotsu",
+      "originalSeconds": [
+        1019.33,
+        1019.991
+      ],
+      "lexicalDisposition": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "independentPass2Required": true
+    },
+    {
+      "index": 1007,
+      "raw": "Drew",
+      "effective": "Dhruv",
+      "originalSeconds": [
+        1020.531,
+        1020.871
+      ],
+      "lexicalDisposition": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "independentPass2Required": true
+    },
+    {
+      "index": 1008,
+      "raw": "Vluctawala,",
+      "effective": "Lakdawalla,",
+      "originalSeconds": [
+        1020.932,
+        1021.872
+      ],
+      "lexicalDisposition": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "independentPass2Required": true
+    },
+    {
+      "index": 1027,
+      "raw": "Drew's",
+      "effective": "Dhruv's",
+      "originalSeconds": [
+        1034.626,
+        1035.046
+      ],
+      "lexicalDisposition": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "independentPass2Required": true
+    },
+    {
+      "index": 1032,
+      "raw": "Okotsu's",
+      "effective": "Okkotsu's",
+      "originalSeconds": [
+        1038.889,
+        1039.249
+      ],
+      "lexicalDisposition": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "independentPass2Required": true
+    }
+  ],
+  "originalWordFreeGapsAtLeast3s": [
+    {
+      "betweenRawIndexes": [
+        960,
+        961
+      ],
+      "sourceSeconds": [
+        884.852,
+        932.65
+      ],
+      "durationSeconds": 47.798,
+      "status": "ORIGINAL_AUDIO_WORD_COVERAGE_UNDETERMINED",
+      "requiresIndependentCorrectionPass2": true,
+      "nativeCaptionReady": false
+    },
+    {
+      "betweenRawIndexes": [
+        970,
+        971
+      ],
+      "sourceSeconds": [
+        938.774,
+        942.817
+      ],
+      "durationSeconds": 4.043,
+      "status": "ORIGINAL_AUDIO_WORD_COVERAGE_UNDETERMINED",
+      "requiresIndependentCorrectionPass2": true,
+      "nativeCaptionReady": false
+    },
+    {
+      "betweenRawIndexes": [
+        972,
+        973
+      ],
+      "sourceSeconds": [
+        943.517,
+        995.712
+      ],
+      "durationSeconds": 52.195,
+      "status": "ORIGINAL_AUDIO_WORD_COVERAGE_UNDETERMINED",
+      "requiresIndependentCorrectionPass2": true,
+      "nativeCaptionReady": false
+    },
+    {
+      "betweenRawIndexes": [
+        1004,
+        1005
+      ],
+      "sourceSeconds": [
+        1012.953,
+        1019.33
+      ],
+      "durationSeconds": 6.377,
+      "status": "ORIGINAL_AUDIO_WORD_COVERAGE_UNDETERMINED",
+      "requiresIndependentCorrectionPass2": true,
+      "nativeCaptionReady": false
+    },
+    {
+      "betweenRawIndexes": [
+        1024,
+        1025
+      ],
+      "sourceSeconds": [
+        1029.983,
+        1033.906
+      ],
+      "durationSeconds": 3.923,
+      "status": "ORIGINAL_AUDIO_WORD_COVERAGE_UNDETERMINED",
+      "requiresIndependentCorrectionPass2": true,
+      "nativeCaptionReady": false
+    },
+    {
+      "betweenRawIndexes": [
+        1035,
+        1036
+      ],
+      "sourceSeconds": [
+        1041.11,
+        1054.498
+      ],
+      "durationSeconds": 13.388,
+      "status": "ORIGINAL_AUDIO_WORD_COVERAGE_UNDETERMINED",
+      "requiresIndependentCorrectionPass2": true,
+      "nativeCaptionReady": false
+    },
+    {
+      "betweenRawIndexes": [
+        1098,
+        1099
+      ],
+      "sourceSeconds": [
+        1075.009,
+        1092.395
+      ],
+      "durationSeconds": 17.386,
+      "status": "ORIGINAL_AUDIO_WORD_COVERAGE_UNDETERMINED",
+      "requiresIndependentCorrectionPass2": true,
+      "nativeCaptionReady": false
+    },
+    {
+      "betweenRawIndexes": [
+        1105,
+        1106
+      ],
+      "sourceSeconds": [
+        1097.673,
+        1103.294
+      ],
+      "durationSeconds": 5.621,
+      "status": "ORIGINAL_AUDIO_WORD_COVERAGE_UNDETERMINED",
+      "requiresIndependentCorrectionPass2": true,
+      "nativeCaptionReady": false
+    }
+  ],
+  "unindexedDialogueAndOmissionAudit": [
+    {
+      "sourceSeconds": [
+        884.852,
+        932.65
+      ],
+      "originalCC": [
+        163,
+        164,
+        165,
+        166
+      ],
+      "issue": "CC163 completes `that easy!` after raw 960 `that`, CC164–166 contains `You!`, `You hurt Yuka!`, `What now?`, absent from original raw. No word-clock imported, preserve lexical ambiguity.",
+      "sourceAlignedAudioReceipt": null
+    },
+    {
+      "sourceSeconds": [
+        943.517,
+        995.712
+      ],
+      "originalCC": [
+        170,
+        171,
+        172
+      ],
+      "issue": "Original English-dub CC includes Then, icebreaker!, Fujiwara! between original raw972 and raw973; cannot align from cue wall clocks or invent missing tokens.",
+      "sourceAlignedAudioReceipt": null
+    },
+    {
+      "sourceSeconds": [
+        1004.1,
+        1004.875
+      ],
+      "originalCC": [
+        175
+      ],
+      "issue": "CC phrase It's always you, Fujiwara includes possible missing `It's` ahead of raw983; requires real source audio word presence/time.",
+      "sourceAlignedAudioReceipt": null
+    },
+    {
+      "sourceSeconds": [
+        1028.739,
+        1029.563
+      ],
+      "originalCC": [
+        180
+      ],
+      "issue": "CC which cut into anything it touched contains possible unindexed `it` before raw1024 `touched.`; CC is non-authoritative.",
+      "sourceAlignedAudioReceipt": null
+    },
+    {
+      "sourceSeconds": [
+        1075.009,
+        1092.395
+      ],
+      "originalCC": [
+        189,
+        190,
+        191,
+        192
+      ],
+      "issue": "CC189–192 spliced, original raw has17.386s gap. Genuine original stream1 medium.en #3116 aligned `Quit your whining!` 1090.746–1091.450 and Because from1092.394. Independent small.en #3115 yielded `you're whining because` 1090.831–1092.840. Conflicting first word, low confidence, so stage independent acoustic candidate, not immutable-global insert or certified native captions.",
+      "sourceAlignedAudioReceipts": [
+        3115,
+        3116
+      ],
+      "candidateWords": [
+        {
+          "text": "Quit",
+          "seconds": [
+            1090.746,
+            1090.867
+          ],
+          "confidence": 0.245
+        },
+        {
+          "text": "your",
+          "seconds": [
+            1090.887,
+            1091.068
+          ],
+          "confidence": 0.45
+        },
+        {
+          "text": "whining!",
+          "seconds": [
+            1091.108,
+            1091.45
+          ],
+          "confidence": 0.428
+        }
+      ]
+    },
+    {
+      "sourceSeconds": [
+        1097.673,
+        1110.36
+      ],
+      "originalCC": [
+        195,
+        196,
+        197
+      ],
+      "issue": "Original dubbed CC195 is garbled Domain declaration; original stream1 #3108 small.en and #3109 medium.en did NOT recover declaration, and place `if` at inconsistent times. No Domain-phrase caption or exact source cut allowed.",
+      "sourceAlignedAudioReceipts": [
+        3108,
+        3109
+      ]
+    }
+  ],
+  "sourceNativeDialogueUnsafeSpans": [
+    {
+      "timeSeconds": [
+        884.852,
+        932.65
+      ],
+      "rawIndexes": [
+        960,
+        961
+      ],
+      "why": "47.798s global no-word gap across CC164–166 (~904–931s) containing `You`, `You hurt Yuka`, `What now?`; may be dialogue/action, never assert silence or invent word clocks",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        931,
+        936.4
+      ],
+      "rawIndexes": [
+        961,
+        962
+      ],
+      "why": "Raw Let's lasts 3.343s932.650–935.993 and go starts936.153; CC167 `Let's go`931–934 and CC168 next sentence934–939; word-time boundary unsafe",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        943.517,
+        995.712
+      ],
+      "rawIndexes": [
+        972,
+        973
+      ],
+      "why": "52.195s raw no-word gap; CC170/171 near964–975 and CC172 Fujiwara992–995 suggest captions or shouts missing/shifted. Do not infer the entire gap is dialogue",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1004.7,
+        1006.4
+      ],
+      "rawIndexes": [
+        983,
+        985
+      ],
+      "why": "Raw always you Fujiwara while CC175 begins It's always you Fujiwara; 'It's' not in global raw word list and must not get invented clock",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1019.3,
+        1041.2
+      ],
+      "rawIndexes": [
+        1005,
+        1007,
+        1008,
+        1027,
+        1032
+      ],
+      "why": "Several phonetically corrupted JJK names (Mokotsu, Drew, Vluctawala) require canonical orthography only; no user-approved lexical imports or raw timeline edits",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1041.11,
+        1054.498
+      ],
+      "rawIndexes": [
+        1035,
+        1036,
+        1037
+      ],
+      "why": "13.388s gap before original I don't know with confidence 0.0/0.001 and CC183 starting1052s; no acoustic coverage certification",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1075.009,
+        1092.395
+      ],
+      "rawIndexes": [
+        1098,
+        1099
+      ],
+      "why": "Global raw gap17.386s. CC189–192 repeated incoherent tokens; independent genuine original dub small/medium #3115/#3116 finds `Quit your whining!`1090.746–1091.474 then Because1092.394; authentic words not yet globally indexed. Do not paste CC's duplications",
+      "evidence": [
+        3081,
+        3083,
+        3115,
+        3116
+      ]
+    },
+    {
+      "timeSeconds": [
+        1098,
+        1110.36
+      ],
+      "rawIndexes": [
+        1105,
+        1106,
+        1107,
+        1108
+      ],
+      "why": "Story-critical possible Domain Expansion cue195 ~1102–1105 garbled `Don't wait expansion!`; previous genuine original dubbing #3108/#3109 both failed to verify Domain declaration. Existing raw Even1103s, if1107s; diagnostic if timings disagree (1103.84 vs1110.37). Never claim dubbed Domain original source caption READY",
+      "evidence": [
+        3081,
+        3083,
+        3108,
+        3109
+      ]
+    },
+    {
+      "timeSeconds": [
+        1110.358,
+        1114.405
+      ],
+      "rawIndexes": [
+        1108,
+        1119
+      ],
+      "why": "Even if it tries to penetrate the barrier aligns partly with #3108/3109 source ASR after1110, but CC196–199 speaker text spliced/garbled; later ain't gonna drag this out needs independent original audio confirmation. Preserve exact raw clocks",
+      "evidence": [
+        3081,
+        3083,
+        3108,
+        3109
+      ]
+    }
+  ],
+  "lexicalCorrectionOverlayApplied": false,
+  "correctionPass2Completed": false,
+  "springFinalVerificationSubmitted": false,
+  "springReady": false,
+  "freshSpringStatus": {
+    "controlIssue": 3212,
+    "httpStatus": 404,
+    "source119FullEpisodeVerificationPresent": false
+  },
+  "audioCaptionSafety": "BLOCK_NATIVE_PLAY_SOURCE_DIALOGUE_UNTIL_REAL_WORD_ALIGNMENT_AND_SCENE_QA",
+  "renderAllowed": false,
+  "next": "Phase42 targeted source119 Correction Pass1 raw1120–1279. After covering entire flagged union across raw0–1732, perform independent targeted Correction Pass2 of all changed, low-confidence, discrepant, missing, unaligned and adjacent speech, reconcile every lexical problem, apply final verified overlay and independently confirm Spring READY zero ambiguous; no render before that."
+}
