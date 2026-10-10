@@ -1,0 +1,44 @@
+# Source119 JJK S03E12 — imported WHISPER_X baseline and first long-gap audit
+
+Status: **whole-episode original-dub timing baseline IMPORTED; long-gap audit OPEN; Pass1 and Pass2 NOT STARTED.**
+
+## Immutable authoritative baseline (verified live)
+
+- Source content ID **119**, original English dubbed stream **1**, source SHA-256 `068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc`.
+- Media length **1710.058s**, all original audio covered by **140** source-fingerprinted local `medium.en` windows using validated **14s windows / 2s overlap**.
+- Local whole-source job status `TRANSCRIPT_IMPORTED_NEEDS_TWO_PASS_REVIEW`; automatic import to Spring returned `IMPORTED_FOR_VERIFICATION`, **1733 immutable aligned raw indexed words**, actual source fingerprint and original dub stream validated. Zero missing audio *processing* coverage (but raw ASR can omit real speech). 1989 pre-dedupe source-window words.
+- Imported raw-transcript fingerprint `13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f`; config fingerprint `e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b`; current effective fingerprint `3de624fba962f2c67c5a52fed0ea4c7e8c61d78957e71f0e1255a131bbfe7bbd`. Existing corrections **0**.
+- Evidence: completed job [control #3080](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3080), complete 1733-word authoritative [Spring verification context #3081](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3081), 298 cue original embedded English CC-derived [segments #3083](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3083).
+- Spring `episode.transcript-verification` #3082 returns a no-completed-verification error because no reviewed full verification has been submitted; **this does not invalidate the imported raw timing baseline**. Do not claim READY.
+- **Do not re-run the whole episode or replace the immutable imported word list with CC**, and do not change working audio/window/provider code.
+
+## First non-destructive CC-versus-raw WhisperX audit
+
+Compared all **298 original CC-derived source cues** against the 1733 raw words using cue/source-absolute timing plus lexical overlap. **This is a provisional high-recall candidate finder, not confirmed speech and not a caption verification pass**. Original CC is known to contain garbled, repeated, shifted and wrong words, including `Don't wait expansion!` where the intended phrase might be `Domain Expansion!`; words and positions need independent actual original-audio evidence.
+
+Potential substantial omissions or timing shifts flagged for bounded original-dub acoustic diagnostics (highest-impact entries first):
+
+| Source time (s) | Candidate issue | Initial evidence and limitations |
+| --- | --- | --- |
+| **322–361** | **~35s of largely absent original ASR words** across English CC on Uro's space/sky technique and why Yuta fights; baseline words 319.6–323.1, then jumps to356.3; some lines may overlap shots or track-time shift | CC at325–361 contains several complete apparent spoken lines, not just an exclamation. **Priority first long-gap recovery**. |
+| **502–523** | **~20s missing meaningful conversation** about Ishigori's hunger and the feast analogy; raw words at500–503 then jump to525.5 | Credible several CC lines. Requires actual original audio verification. |
+| **382–393** | **~12s absent explanation**: Kenjaku's stage, earning points, friends/lovers; baseline 381.5 then395.3 | Multiple CC cues; possible genuine acoustic ASR omission. |
+| **175–191** | **~14s poor lexical/missing words** on Kurourushi exorcism, positive reverse cursed energy and opponents' question | Raw ASR has fragments at175–179 then jumps to189, while original CC contains fuller speech; needs audio confirmation. |
+| **1082–1093** | **~11s poor or absent baseline** around Domain setup | CC itself badly duplicated/garbled; do not reuse verbatim or label every CC token as real dubbed speech. |
+| **1102–1110** | **key brief declaration not represented by raw ASR**, original CC `Don't wait expansion!` and repeated `Yu-chan` | **Story-critical original Domain Expansion**. This is shorter than a long-gap threshold but must be acoustically recovered/verified before quoting or captioning; prioritize immediately after long multi-sentence gaps. |
+| **1598–1605** | **~7s missing complete narrator-style line** on sorcerer/cursed-spirit aggression | Raw around1593 `I've seen` and1605.6 `overwhelming aggression`; likely meaningful complete omission. |
+| **904–919** | **~15s no baseline words**; CC `You hurt Yuka!` and another short cue | Track may be corrupted or action/SFX; compare actual dubbed audio before attempting multiple diagnostic windows. |
+| **425–437** | **~12s no baseline words**; CC garbled `Grenade Shit` and repeated growls, perhaps actual `Granite Blast` | Lower trust than coherent sentence spans: sounds, laughter and duplicated CC may not represent speech. |
+| **215–254** | **~39s no baseline words, but CC includes nonsensical repetitions and short phrases** | Do not presume 39 seconds of omitted speech merely from cue timing. Prioritize higher-confidence dialogue passages and validate real audio first. |
+
+Additional low-overlap cue groups exist. Their existence is **not** enough to change the imported base words or run unlimited retries. Only prioritize recoverable authentic longer dialogue, then manually correct remaining small residues. At present **Pass1=0/1733 and Pass2=0/1733; no READY claim**.
+
+## Focused current recovery action
+
+- [`local-media.dub-transcript-window` #3085](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3085): **original-source 322–336s, English, `localWhisperxOnly:true`, `modelOverride:small.en`**, 14s targeted local CPU diagnostic to avoid repeating medium.en's same omitted-passage error. Original source stream is selected by the existing endpoint; verify returned SHA, stream, engine, model, actual word timings and words **before accepting recovery evidence**.
+- Bounded next windows if the result supports continued actual dialogue: **334–348s, 346–360s** (2s overlaps), one request at a time. Do not launch parallel GPU/CPU inference or alter known-good transcriber code.
+- If dialogue content/timing remains unsafe, use corroborated source CC and short manually corrected lexical phrases *only with genuine raw/timed anchors* and mark otherwise `SOURCE_AUDIO_CAPTION_UNSAFE`, not invented word timestamps.
+
+## Future caption verification
+
+Once priority recoverable **long** dialogue passages are addressed, manually resolve smaller ASR lexical problems (character names `Yuta Okkotsu`, `Uro`, `Ryu Ishigori`, `Dhruv Lakdawalla`, `Kurourushi`, `Domain Expansion` only when acoustically supported) using actual dub, original CC, narrative context and reliable sources. Preserve raw indices/times. Then complete distinct full source-indexed Pass1 and Pass2 over **every** of the 1733 immutable raw words with recorded evidence/confidence/ambiguity and get Spring verification to real READY. A finished 100% ASR coverage is NOT caption QA PASS. Follow `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`.
