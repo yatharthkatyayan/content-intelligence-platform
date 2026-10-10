@@ -1,0 +1,2522 @@
+{
+  "version": 1,
+  "sourceContentId": 119,
+  "pass": 2,
+  "status": "PASS_2_CHUNK_7_PROVISIONAL_CONTEXTUAL_REVIEW",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "priorPass2CumulativeReviewed": 960,
+  "firstWordIndex": 960,
+  "lastWordIndex": 1119,
+  "reviewedWordCount": 160,
+  "pass2CumulativeReviewed": 1120,
+  "nextOriginalWordIndex": 1120,
+  "originalWordClockModificationCount": 0,
+  "sourceWordsMutated": false,
+  "reviewMode": "Truly independent indexed Pass2 context from immutable original Spring word index evidence #3081 and original dub English CC #3083; evaluate previous original source-matched acoustic diagnostics #3108/#3109/#3115/#3116 solely for justified quarantine and missing-word recognition. No direct model audible original source audio, no audio-certified word approval.",
+  "sourceRawIssue": 3081,
+  "sourceCCIssue": 3083,
+  "sourceMatchedAudioDiagnostics": [
+    3108,
+    3109,
+    3115,
+    3116
+  ],
+  "reviewedFromDirectAudio": false,
+  "provisionalLexicalCorrections": [
+    {
+      "index": 1005,
+      "original": "Mokotsu",
+      "proposed": "Okkotsu",
+      "type": "CANONICAL_NAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1007,
+      "original": "Drew",
+      "proposed": "Dhruv",
+      "type": "CANONICAL_NAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1008,
+      "original": "Vluctawala,",
+      "proposed": "Lakdawalla,",
+      "type": "CANONICAL_SURNAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1027,
+      "original": "Drew's",
+      "proposed": "Dhruv's",
+      "type": "CANONICAL_NAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1032,
+      "original": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "type": "CANONICAL_NAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    }
+  ],
+  "unresolvedSourceCaptionSafety": [
+    {
+      "timeSeconds": [
+        884.852,
+        932.65
+      ],
+      "rawIndexes": [
+        960,
+        961
+      ],
+      "why": "47.798s global no-word gap across CC164–166 (~904–931s) containing `You`, `You hurt Yuka`, `What now?`; may be dialogue/action, never assert silence or invent word clocks",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        931,
+        936.4
+      ],
+      "rawIndexes": [
+        961,
+        962
+      ],
+      "why": "Raw Let's lasts 3.343s932.650–935.993 and go starts936.153; CC167 `Let's go`931–934 and CC168 next sentence934–939; word-time boundary unsafe",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        943.517,
+        995.712
+      ],
+      "rawIndexes": [
+        972,
+        973
+      ],
+      "why": "52.195s raw no-word gap; CC170/171 near964–975 and CC172 Fujiwara992–995 suggest captions or shouts missing/shifted. Do not infer the entire gap is dialogue",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1004.7,
+        1006.4
+      ],
+      "rawIndexes": [
+        983,
+        985
+      ],
+      "why": "Raw always you Fujiwara while CC175 begins It's always you Fujiwara; 'It's' not in global raw word list and must not get invented clock",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1019.3,
+        1041.2
+      ],
+      "rawIndexes": [
+        1005,
+        1007,
+        1008,
+        1027,
+        1032
+      ],
+      "why": "Several phonetically corrupted JJK names (Mokotsu, Drew, Vluctawala) require canonical orthography only; no user-approved lexical imports or raw timeline edits",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1041.11,
+        1054.498
+      ],
+      "rawIndexes": [
+        1035,
+        1036,
+        1037
+      ],
+      "why": "13.388s gap before original I don't know with confidence 0.0/0.001 and CC183 starting1052s; no acoustic coverage certification",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1075.009,
+        1092.395
+      ],
+      "rawIndexes": [
+        1098,
+        1099
+      ],
+      "why": "Global raw gap17.386s. CC189–192 repeated incoherent tokens; independent genuine original dub small/medium #3115/#3116 finds `Quit your whining!`1090.746–1091.474 then Because1092.394; authentic words not yet globally indexed. Do not paste CC's duplications",
+      "evidence": [
+        3081,
+        3083,
+        3115,
+        3116
+      ]
+    },
+    {
+      "timeSeconds": [
+        1098,
+        1110.36
+      ],
+      "rawIndexes": [
+        1105,
+        1106,
+        1107,
+        1108
+      ],
+      "why": "Story-critical possible Domain Expansion cue195 ~1102–1105 garbled `Don't wait expansion!`; previous genuine original dubbing #3108/#3109 both failed to verify Domain declaration. Existing raw Even1103s, if1107s; diagnostic if timings disagree (1103.84 vs1110.37). Never claim dubbed Domain original source caption READY",
+      "evidence": [
+        3081,
+        3083,
+        3108,
+        3109
+      ]
+    },
+    {
+      "timeSeconds": [
+        1110.358,
+        1114.405
+      ],
+      "rawIndexes": [
+        1108,
+        1119
+      ],
+      "why": "Even if it tries to penetrate the barrier aligns partly with #3108/3109 source ASR after1110, but CC196–199 speaker text spliced/garbled; later ain't gonna drag this out needs independent original audio confirmation. Preserve exact raw clocks",
+      "evidence": [
+        3081,
+        3083,
+        3108,
+        3109
+      ]
+    }
+  ],
+  "reviewedLowConfidenceOriginalIndexes": [
+    960,
+    967,
+    970,
+    979,
+    981,
+    982,
+    985,
+    989,
+    996,
+    1007,
+    1012,
+    1028,
+    1029,
+    1032,
+    1033,
+    1036,
+    1037,
+    1043,
+    1044,
+    1053,
+    1083,
+    1085,
+    1095,
+    1103,
+    1116,
+    1118,
+    1119
+  ],
+  "words": [
+    {
+      "index": 960,
+      "original": "that",
+      "start": 884.572,
+      "end": 884.852,
+      "asrConfidence": 0.481,
+      "ccCueIds": [
+        163
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `that` ends previous source utterance884.572–884.852 (confidence0.481) but next raw961 starts932.65s; CC164–166 (~904–931s) contain plausible dialogue with no globally indexed words. Do not infer silence from the 47.8s raw gap or steal a clock."
+    },
+    {
+      "index": 961,
+      "original": "Let's",
+      "start": 932.65,
+      "end": 935.993,
+      "asrConfidence": 0.68,
+      "ccCueIds": [
+        167,
+        168
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw `Let's` spans932.650–935.993 (3.343s), whereas English CC167 says `Let's go!` at931–934; CC168 next line starts934. Need native speech evidence to approve exact timing; no raw hold."
+    },
+    {
+      "index": 962,
+      "original": "go!",
+      "start": 936.153,
+      "end": 936.293,
+      "asrConfidence": 0.659,
+      "ccCueIds": [
+        168
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `go!`936.153–936.293 sits with CC168 `Even with this`, yet preceding CC167 contains `Let's go` — source cue shift/timing unsafe."
+    },
+    {
+      "index": 963,
+      "original": "Even",
+      "start": 936.913,
+      "end": 937.133,
+      "asrConfidence": 0.848,
+      "ccCueIds": [
+        168
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index963 `Even` at 936.913–937.133s, unchanged WHISPER_X confidence 0.848, and co-timed original dub CC cue(s) 168. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 964,
+      "original": "with",
+      "start": 937.153,
+      "end": 937.313,
+      "asrConfidence": 0.891,
+      "ccCueIds": [
+        168
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index964 `with` at 937.153–937.313s, unchanged WHISPER_X confidence 0.891, and co-timed original dub CC cue(s) 168. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 965,
+      "original": "this,",
+      "start": 937.353,
+      "end": 937.554,
+      "asrConfidence": 0.919,
+      "ccCueIds": [
+        168
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index965 `this,` at 937.353–937.554s, unchanged WHISPER_X confidence 0.919, and co-timed original dub CC cue(s) 168. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 966,
+      "original": "I",
+      "start": 937.634,
+      "end": 937.694,
+      "asrConfidence": 0.698,
+      "ccCueIds": [
+        168
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index966 `I` at 937.634–937.694s, unchanged WHISPER_X confidence 0.698, and co-timed original dub CC cue(s) 168. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 967,
+      "original": "can't",
+      "start": 937.714,
+      "end": 937.914,
+      "asrConfidence": 0.378,
+      "ccCueIds": [
+        168
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `can't` score0.378, CC168 lexical corroboration only."
+    },
+    {
+      "index": 968,
+      "original": "fully",
+      "start": 937.934,
+      "end": 938.194,
+      "asrConfidence": 0.849,
+      "ccCueIds": [
+        168
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index968 `fully` at 937.934–938.194s, unchanged WHISPER_X confidence 0.849, and co-timed original dub CC cue(s) 168. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 969,
+      "original": "block",
+      "start": 938.254,
+      "end": 938.574,
+      "asrConfidence": 0.938,
+      "ccCueIds": [
+        168
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index969 `block` at 938.254–938.574s, unchanged WHISPER_X confidence 0.938, and co-timed original dub CC cue(s) 168. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 970,
+      "original": "it.",
+      "start": 938.654,
+      "end": 938.774,
+      "asrConfidence": 0.47,
+      "ccCueIds": [
+        168
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `it.` score0.470; CC168 matches sentence but word boundary not directly heard."
+    },
+    {
+      "index": 971,
+      "original": "Wanna",
+      "start": 942.817,
+      "end": 943.217,
+      "asrConfidence": 0.764,
+      "ccCueIds": [
+        169
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index971 `Wanna` at 942.817–943.217s, unchanged WHISPER_X confidence 0.764, and co-timed original dub CC cue(s) 169. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 972,
+      "original": "go?",
+      "start": 943.237,
+      "end": 943.517,
+      "asrConfidence": 0.893,
+      "ccCueIds": [
+        169
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index972 `go?` at 943.237–943.517s, unchanged WHISPER_X confidence 0.893, and co-timed original dub CC cue(s) 169. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 973,
+      "original": "I've",
+      "start": 995.712,
+      "end": 995.892,
+      "asrConfidence": 0.622,
+      "ccCueIds": [
+        173
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I've` begins995.712s, but original CC170/171 ~964–975s and CC172 `Fujiwara!`992–995s have no original global indexed words; raw972 ends943.517s. Real SFX/speech uncertain; gap cannot be declared silent."
+    },
+    {
+      "index": 974,
+      "original": "still",
+      "start": 995.972,
+      "end": 996.312,
+      "asrConfidence": 0.591,
+      "ccCueIds": [
+        173
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index974 `still` at 995.972–996.312s, unchanged WHISPER_X confidence 0.591, and co-timed original dub CC cue(s) 173. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 975,
+      "original": "got",
+      "start": 996.332,
+      "end": 996.532,
+      "asrConfidence": 0.793,
+      "ccCueIds": [
+        173
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index975 `got` at 996.332–996.532s, unchanged WHISPER_X confidence 0.793, and co-timed original dub CC cue(s) 173. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 976,
+      "original": "a",
+      "start": 996.572,
+      "end": 996.652,
+      "asrConfidence": 0.576,
+      "ccCueIds": [
+        173
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index976 `a` at 996.572–996.652s, unchanged WHISPER_X confidence 0.576, and co-timed original dub CC cue(s) 173. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 977,
+      "original": "strong",
+      "start": 996.773,
+      "end": 997.533,
+      "asrConfidence": 0.716,
+      "ccCueIds": [
+        173
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index977 `strong` at 996.773–997.533s, unchanged WHISPER_X confidence 0.716, and co-timed original dub CC cue(s) 173. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 978,
+      "original": "appetite",
+      "start": 997.673,
+      "end": 998.214,
+      "asrConfidence": 0.523,
+      "ccCueIds": [
+        173
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index978 `appetite` at 997.673–998.214s, unchanged WHISPER_X confidence 0.523, and co-timed original dub CC cue(s) 173. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 979,
+      "original": "Let's",
+      "start": 1000.576,
+      "end": 1000.936,
+      "asrConfidence": 0.317,
+      "ccCueIds": [
+        174
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `Let's` confidence0.317 with CC174 `Let's keep chowing down` matching context, not acoustic approval."
+    },
+    {
+      "index": 980,
+      "original": "keep",
+      "start": 1001.056,
+      "end": 1001.456,
+      "asrConfidence": 0.718,
+      "ccCueIds": [
+        174
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index980 `keep` at 1001.056–1001.456s, unchanged WHISPER_X confidence 0.718, and co-timed original dub CC cue(s) 174. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 981,
+      "original": "chowing",
+      "start": 1001.556,
+      "end": 1002.037,
+      "asrConfidence": 0.332,
+      "ccCueIds": [
+        174
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `chowing` confidence0.332 supported by CC174; source timing remains original."
+    },
+    {
+      "index": 982,
+      "original": "down",
+      "start": 1002.077,
+      "end": 1002.557,
+      "asrConfidence": 0.382,
+      "ccCueIds": [
+        174
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `down` confidence0.382; CC174 supports wording only."
+    },
+    {
+      "index": 983,
+      "original": "always",
+      "start": 1004.875,
+      "end": 1005.155,
+      "asrConfidence": 0.548,
+      "ccCueIds": [
+        175
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Global raw phrase starts `always you, Fujiwara.` at1004.875; CC175 says `It's always you, Fujiwara!` with additional `It's` without a timed global word. Do not fabricate clock or blindly merge into raw983."
+    },
+    {
+      "index": 984,
+      "original": "you,",
+      "start": 1005.216,
+      "end": 1005.496,
+      "asrConfidence": 0.928,
+      "ccCueIds": [
+        175
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index984 `you,` at 1005.216–1005.496s, unchanged WHISPER_X confidence 0.928, and co-timed original dub CC cue(s) 175. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 985,
+      "original": "Fujiwara.",
+      "start": 1005.536,
+      "end": 1006.178,
+      "asrConfidence": 0.422,
+      "ccCueIds": [
+        175,
+        176
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `Fujiwara.` score0.422 and CC175/176 contains same name, but source acoustic word timing unconfirmed."
+    },
+    {
+      "index": 986,
+      "original": "You're",
+      "start": 1006.599,
+      "end": 1006.799,
+      "asrConfidence": 0.658,
+      "ccCueIds": [
+        175,
+        176
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index986 `You're` at 1006.599–1006.799s, unchanged WHISPER_X confidence 0.658, and co-timed original dub CC cue(s) 175,176. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 987,
+      "original": "always",
+      "start": 1006.98,
+      "end": 1007.32,
+      "asrConfidence": 0.967,
+      "ccCueIds": [
+        175,
+        176
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index987 `always` at 1006.980–1007.320s, unchanged WHISPER_X confidence 0.967, and co-timed original dub CC cue(s) 175,176. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 988,
+      "original": "getting",
+      "start": 1007.38,
+      "end": 1007.621,
+      "asrConfidence": 0.929,
+      "ccCueIds": [
+        176
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index988 `getting` at 1007.380–1007.621s, unchanged WHISPER_X confidence 0.929, and co-timed original dub CC cue(s) 176. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 989,
+      "original": "in",
+      "start": 1007.681,
+      "end": 1007.761,
+      "asrConfidence": 0.455,
+      "ccCueIds": [
+        176
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `in` confidence0.455, lexical support CC176 but direct audio not inspected."
+    },
+    {
+      "index": 990,
+      "original": "my",
+      "start": 1007.781,
+      "end": 1007.942,
+      "asrConfidence": 0.588,
+      "ccCueIds": [
+        176,
+        177
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index990 `my` at 1007.781–1007.942s, unchanged WHISPER_X confidence 0.588, and co-timed original dub CC cue(s) 176,177. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 991,
+      "original": "way.",
+      "start": 1008.022,
+      "end": 1008.423,
+      "asrConfidence": 0.861,
+      "ccCueIds": [
+        176,
+        177
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index991 `way.` at 1008.022–1008.423s, unchanged WHISPER_X confidence 0.861, and co-timed original dub CC cue(s) 176,177. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 992,
+      "original": "Are",
+      "start": 1009.084,
+      "end": 1009.164,
+      "asrConfidence": 0.954,
+      "ccCueIds": [
+        176,
+        177
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index992 `Are` at 1009.084–1009.164s, unchanged WHISPER_X confidence 0.954, and co-timed original dub CC cue(s) 176,177. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 993,
+      "original": "you",
+      "start": 1009.185,
+      "end": 1009.325,
+      "asrConfidence": 0.776,
+      "ccCueIds": [
+        177
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index993 `you` at 1009.185–1009.325s, unchanged WHISPER_X confidence 0.776, and co-timed original dub CC cue(s) 177. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 994,
+      "original": "that",
+      "start": 1009.365,
+      "end": 1009.565,
+      "asrConfidence": 0.802,
+      "ccCueIds": [
+        177
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index994 `that` at 1009.365–1009.565s, unchanged WHISPER_X confidence 0.802, and co-timed original dub CC cue(s) 177. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 995,
+      "original": "afraid",
+      "start": 1009.626,
+      "end": 1010.087,
+      "asrConfidence": 0.848,
+      "ccCueIds": [
+        177,
+        178
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index995 `afraid` at 1009.626–1010.087s, unchanged WHISPER_X confidence 0.848, and co-timed original dub CC cue(s) 177,178. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 996,
+      "original": "of",
+      "start": 1010.147,
+      "end": 1010.187,
+      "asrConfidence": 0.034,
+      "ccCueIds": [
+        177,
+        178
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `of` confidence0.034 (1009s) and co-timed CC177 `afraid of me`; keep provisional."
+    },
+    {
+      "index": 997,
+      "original": "me?",
+      "start": 1010.267,
+      "end": 1010.668,
+      "asrConfidence": 0.847,
+      "ccCueIds": [
+        177,
+        178
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index997 `me?` at 1010.267–1010.668s, unchanged WHISPER_X confidence 0.847, and co-timed original dub CC cue(s) 177,178. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 998,
+      "original": "Afraid",
+      "start": 1011.049,
+      "end": 1011.41,
+      "asrConfidence": 0.808,
+      "ccCueIds": [
+        177,
+        178
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index998 `Afraid` at 1011.049–1011.410s, unchanged WHISPER_X confidence 0.808, and co-timed original dub CC cue(s) 177,178. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 999,
+      "original": "of",
+      "start": 1011.45,
+      "end": 1011.49,
+      "asrConfidence": 0.978,
+      "ccCueIds": [
+        178
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index999 `of` at 1011.450–1011.490s, unchanged WHISPER_X confidence 0.978, and co-timed original dub CC cue(s) 178. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1000,
+      "original": "me",
+      "start": 1011.53,
+      "end": 1011.65,
+      "asrConfidence": 0.845,
+      "ccCueIds": [
+        178
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1000 `me` at 1011.530–1011.650s, unchanged WHISPER_X confidence 0.845, and co-timed original dub CC cue(s) 178. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1001,
+      "original": "becoming",
+      "start": 1011.67,
+      "end": 1012.051,
+      "asrConfidence": 0.862,
+      "ccCueIds": [
+        178
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1001 `becoming` at 1011.670–1012.051s, unchanged WHISPER_X confidence 0.862, and co-timed original dub CC cue(s) 178. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1002,
+      "original": "my",
+      "start": 1012.091,
+      "end": 1012.211,
+      "asrConfidence": 0.845,
+      "ccCueIds": [
+        178
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1002 `my` at 1012.091–1012.211s, unchanged WHISPER_X confidence 0.845, and co-timed original dub CC cue(s) 178. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1003,
+      "original": "own",
+      "start": 1012.272,
+      "end": 1012.392,
+      "asrConfidence": 0.742,
+      "ccCueIds": [
+        178
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1003 `own` at 1012.272–1012.392s, unchanged WHISPER_X confidence 0.742, and co-timed original dub CC cue(s) 178. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1004,
+      "original": "person?",
+      "start": 1012.472,
+      "end": 1012.953,
+      "asrConfidence": 0.735,
+      "ccCueIds": [
+        178
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1004 `person?` at 1012.472–1012.953s, unchanged WHISPER_X confidence 0.735, and co-timed original dub CC cue(s) 178. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1005,
+      "original": "Mokotsu",
+      "start": 1019.33,
+      "end": 1019.991,
+      "asrConfidence": 0.623,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_UNAPPROVED_CANONICAL_NAME",
+      "proposed": "Okkotsu",
+      "note": "Raw `Mokotsu` at1019.330–1019.991, while CC179 `Okotsu defeated Drew Vlokdawalla`; canonical character Yuta Okkotsu. Proposed spelling `Okkotsu` only, no acoustic claim."
+    },
+    {
+      "index": 1006,
+      "original": "defeated",
+      "start": 1020.051,
+      "end": 1020.511,
+      "asrConfidence": 0.905,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1006 `defeated` at 1020.051–1020.511s, unchanged WHISPER_X confidence 0.905, and co-timed original dub CC cue(s) 179. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1007,
+      "original": "Drew",
+      "start": 1020.531,
+      "end": 1020.871,
+      "asrConfidence": 0.488,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_UNAPPROVED_CANONICAL_NAME",
+      "proposed": "Dhruv",
+      "note": "Raw `Drew` score0.488 and CC179 uses Drew, but canonical character Dhruv Lakdawalla; orthographic proposal `Dhruv` only."
+    },
+    {
+      "index": 1008,
+      "original": "Vluctawala,",
+      "start": 1020.932,
+      "end": 1021.872,
+      "asrConfidence": 0.644,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_UNAPPROVED_CANONICAL_NAME",
+      "proposed": "Lakdawalla,",
+      "note": "Raw `Vluctawala,` vs garbled phonetic CC179 `Vlokdawalla`; canonical `Lakdawalla,` proposed, no change original stream timing. Surname phonetics unverified."
+    },
+    {
+      "index": 1009,
+      "original": "whose",
+      "start": 1022.613,
+      "end": 1022.793,
+      "asrConfidence": 0.95,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1009 `whose` at 1022.613–1022.793s, unchanged WHISPER_X confidence 0.950, and co-timed original dub CC cue(s) 179. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1010,
+      "original": "technique",
+      "start": 1022.833,
+      "end": 1023.394,
+      "asrConfidence": 0.756,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1010 `technique` at 1022.833–1023.394s, unchanged WHISPER_X confidence 0.756, and co-timed original dub CC cue(s) 179. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1011,
+      "original": "made",
+      "start": 1023.474,
+      "end": 1023.634,
+      "asrConfidence": 0.859,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1011 `made` at 1023.474–1023.634s, unchanged WHISPER_X confidence 0.859, and co-timed original dub CC cue(s) 179. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1012,
+      "original": "the",
+      "start": 1023.694,
+      "end": 1023.774,
+      "asrConfidence": 0.479,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Low-confidence original `the` score0.479; original CC179 generally matches passage."
+    },
+    {
+      "index": 1013,
+      "original": "path",
+      "start": 1023.834,
+      "end": 1024.114,
+      "asrConfidence": 0.744,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1013 `path` at 1023.834–1024.114s, unchanged WHISPER_X confidence 0.744, and co-timed original dub CC cue(s) 179. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1014,
+      "original": "of",
+      "start": 1024.155,
+      "end": 1024.215,
+      "asrConfidence": 0.744,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1014 `of` at 1024.155–1024.215s, unchanged WHISPER_X confidence 0.744, and co-timed original dub CC cue(s) 179. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1015,
+      "original": "his",
+      "start": 1024.275,
+      "end": 1024.395,
+      "asrConfidence": 0.783,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1015 `his` at 1024.275–1024.395s, unchanged WHISPER_X confidence 0.783, and co-timed original dub CC cue(s) 179. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1016,
+      "original": "shikigami",
+      "start": 1024.455,
+      "end": 1025.135,
+      "asrConfidence": 0.575,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1016 `shikigami` at 1024.455–1025.135s, unchanged WHISPER_X confidence 0.575, and co-timed original dub CC cue(s) 179. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1017,
+      "original": "into",
+      "start": 1025.616,
+      "end": 1025.836,
+      "asrConfidence": 0.856,
+      "ccCueIds": [
+        179
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1017 `into` at 1025.616–1025.836s, unchanged WHISPER_X confidence 0.856, and co-timed original dub CC cue(s) 179. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1018,
+      "original": "his",
+      "start": 1025.896,
+      "end": 1026.016,
+      "asrConfidence": 0.845,
+      "ccCueIds": [
+        179,
+        180
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1018 `his` at 1025.896–1026.016s, unchanged WHISPER_X confidence 0.845, and co-timed original dub CC cue(s) 179,180. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1019,
+      "original": "domain,",
+      "start": 1026.076,
+      "end": 1026.497,
+      "asrConfidence": 0.844,
+      "ccCueIds": [
+        179,
+        180
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1019 `domain,` at 1026.076–1026.497s, unchanged WHISPER_X confidence 0.844, and co-timed original dub CC cue(s) 179,180. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1020,
+      "original": "which",
+      "start": 1027.277,
+      "end": 1027.458,
+      "asrConfidence": 0.756,
+      "ccCueIds": [
+        180
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1020 `which` at 1027.277–1027.458s, unchanged WHISPER_X confidence 0.756, and co-timed original dub CC cue(s) 180. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1021,
+      "original": "cut",
+      "start": 1027.558,
+      "end": 1027.758,
+      "asrConfidence": 0.743,
+      "ccCueIds": [
+        180
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1021 `cut` at 1027.558–1027.758s, unchanged WHISPER_X confidence 0.743, and co-timed original dub CC cue(s) 180. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1022,
+      "original": "into",
+      "start": 1027.918,
+      "end": 1028.138,
+      "asrConfidence": 0.88,
+      "ccCueIds": [
+        180
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1022 `into` at 1027.918–1028.138s, unchanged WHISPER_X confidence 0.880, and co-timed original dub CC cue(s) 180. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1023,
+      "original": "anything",
+      "start": 1028.298,
+      "end": 1028.739,
+      "asrConfidence": 0.799,
+      "ccCueIds": [
+        180
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1023 `anything` at 1028.298–1028.739s, unchanged WHISPER_X confidence 0.799, and co-timed original dub CC cue(s) 180. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1024,
+      "original": "touched.",
+      "start": 1029.563,
+      "end": 1029.983,
+      "asrConfidence": 0.507,
+      "ccCueIds": [
+        180
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1024 `touched.` at 1029.563–1029.983s, unchanged WHISPER_X confidence 0.507, and co-timed original dub CC cue(s) 180. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1025,
+      "original": "This",
+      "start": 1033.906,
+      "end": 1034.106,
+      "asrConfidence": 0.871,
+      "ccCueIds": [
+        181
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1025 `This` at 1033.906–1034.106s, unchanged WHISPER_X confidence 0.871, and co-timed original dub CC cue(s) 181. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1026,
+      "original": "is",
+      "start": 1034.166,
+      "end": 1034.286,
+      "asrConfidence": 0.792,
+      "ccCueIds": [
+        181
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1026 `is` at 1034.166–1034.286s, unchanged WHISPER_X confidence 0.792, and co-timed original dub CC cue(s) 181. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1027,
+      "original": "Drew's",
+      "start": 1034.626,
+      "end": 1035.046,
+      "asrConfidence": 0.635,
+      "ccCueIds": [
+        181
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_UNAPPROVED_CANONICAL_NAME",
+      "proposed": "Dhruv's",
+      "note": "Raw `Drew's` while CC181 `Dru's` implies same Dhruv; canonical orthographic `Dhruv's` proposed only."
+    },
+    {
+      "index": 1028,
+      "original": "technique.",
+      "start": 1035.126,
+      "end": 1035.527,
+      "asrConfidence": 0.399,
+      "ccCueIds": [
+        181
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `technique.` confidence0.399 CC181 confirms contextual wording but sound not heard."
+    },
+    {
+      "index": 1029,
+      "original": "Does",
+      "start": 1037.348,
+      "end": 1037.468,
+      "asrConfidence": 0.289,
+      "ccCueIds": [
+        182
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `Does` confidence0.289; CC182 `Does that mean ...`, contextual not accurate word-clock proof."
+    },
+    {
+      "index": 1030,
+      "original": "that",
+      "start": 1037.548,
+      "end": 1037.768,
+      "asrConfidence": 0.673,
+      "ccCueIds": [
+        182
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1030 `that` at 1037.548–1037.768s, unchanged WHISPER_X confidence 0.673, and co-timed original dub CC cue(s) 182. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1031,
+      "original": "mean",
+      "start": 1037.828,
+      "end": 1038.808,
+      "asrConfidence": 0.674,
+      "ccCueIds": [
+        182
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1031 `mean` at 1037.828–1038.808s, unchanged WHISPER_X confidence 0.674, and co-timed original dub CC cue(s) 182. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1032,
+      "original": "Okotsu's",
+      "start": 1038.889,
+      "end": 1039.249,
+      "asrConfidence": 0.384,
+      "ccCueIds": [
+        182
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_UNAPPROVED_CANONICAL_NAME",
+      "proposed": "Okkotsu's",
+      "note": "Raw `Okotsu's` score0.384 at1038.889, canonical ‘Okkotsu's’ spelling-only hypothesis; CC182 itself spells Okotsu."
+    },
+    {
+      "index": 1033,
+      "original": "technique",
+      "start": 1039.309,
+      "end": 1039.729,
+      "asrConfidence": 0.421,
+      "ccCueIds": [
+        182
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Original `technique` confidence0.421, CC182 contextual match only."
+    },
+    {
+      "index": 1034,
+      "original": "is",
+      "start": 1040.429,
+      "end": 1040.55,
+      "asrConfidence": 0.598,
+      "ccCueIds": [
+        182
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1034 `is` at 1040.429–1040.550s, unchanged WHISPER_X confidence 0.598, and co-timed original dub CC cue(s) 182. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1035,
+      "original": "copy?",
+      "start": 1040.63,
+      "end": 1041.11,
+      "asrConfidence": 0.844,
+      "ccCueIds": [
+        182
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1035 `copy?` at 1040.630–1041.110s, unchanged WHISPER_X confidence 0.844, and co-timed original dub CC cue(s) 182. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1036,
+      "original": "I",
+      "start": 1054.498,
+      "end": 1054.518,
+      "asrConfidence": 0,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I` at1054.498 confidence0.000 after raw1035 ended1041.110; 13.4s global no-word gap. CC183 starts1052; do not assume complete speech coverage."
+    },
+    {
+      "index": 1037,
+      "original": "don't",
+      "start": 1054.538,
+      "end": 1054.638,
+      "asrConfidence": 0.001,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `don't` confidence0.001 matching CC183; source acoustic confidence near zero, still retained."
+    },
+    {
+      "index": 1038,
+      "original": "know",
+      "start": 1054.658,
+      "end": 1054.818,
+      "asrConfidence": 0.936,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1038 `know` at 1054.658–1054.818s, unchanged WHISPER_X confidence 0.936, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1039,
+      "original": "what",
+      "start": 1054.899,
+      "end": 1055.079,
+      "asrConfidence": 0.789,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1039 `what` at 1054.899–1055.079s, unchanged WHISPER_X confidence 0.789, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1040,
+      "original": "my",
+      "start": 1055.139,
+      "end": 1055.279,
+      "asrConfidence": 0.83,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1040 `my` at 1055.139–1055.279s, unchanged WHISPER_X confidence 0.830, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1041,
+      "original": "ancestors",
+      "start": 1055.339,
+      "end": 1055.86,
+      "asrConfidence": 0.854,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1041 `ancestors` at 1055.339–1055.860s, unchanged WHISPER_X confidence 0.854, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1042,
+      "original": "did",
+      "start": 1055.9,
+      "end": 1056.08,
+      "asrConfidence": 0.99,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1042 `did` at 1055.900–1056.080s, unchanged WHISPER_X confidence 0.990, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1043,
+      "original": "to",
+      "start": 1056.12,
+      "end": 1056.16,
+      "asrConfidence": 0.42,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `to` confidence0.420; original CC183 lexical match, no directly heard words."
+    },
+    {
+      "index": 1044,
+      "original": "you,",
+      "start": 1056.18,
+      "end": 1056.281,
+      "asrConfidence": 0.464,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `you,` confidence0.464, CC183 phrase corroborates only."
+    },
+    {
+      "index": 1045,
+      "original": "but",
+      "start": 1056.841,
+      "end": 1056.941,
+      "asrConfidence": 0.909,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1045 `but` at 1056.841–1056.941s, unchanged WHISPER_X confidence 0.909, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1046,
+      "original": "that",
+      "start": 1056.981,
+      "end": 1057.102,
+      "asrConfidence": 0.807,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1046 `that` at 1056.981–1057.102s, unchanged WHISPER_X confidence 0.807, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1047,
+      "original": "has",
+      "start": 1057.142,
+      "end": 1057.262,
+      "asrConfidence": 0.872,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1047 `has` at 1057.142–1057.262s, unchanged WHISPER_X confidence 0.872, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1048,
+      "original": "nothing",
+      "start": 1057.322,
+      "end": 1057.602,
+      "asrConfidence": 0.876,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1048 `nothing` at 1057.322–1057.602s, unchanged WHISPER_X confidence 0.876, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1049,
+      "original": "to",
+      "start": 1057.662,
+      "end": 1057.743,
+      "asrConfidence": 0.993,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1049 `to` at 1057.662–1057.743s, unchanged WHISPER_X confidence 0.993, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1050,
+      "original": "do",
+      "start": 1057.803,
+      "end": 1057.943,
+      "asrConfidence": 0.993,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1050 `do` at 1057.803–1057.943s, unchanged WHISPER_X confidence 0.993, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1051,
+      "original": "with",
+      "start": 1057.983,
+      "end": 1058.143,
+      "asrConfidence": 0.733,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1051 `with` at 1057.983–1058.143s, unchanged WHISPER_X confidence 0.733, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1052,
+      "original": "me.",
+      "start": 1058.203,
+      "end": 1058.383,
+      "asrConfidence": 0.971,
+      "ccCueIds": [
+        183
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1052 `me.` at 1058.203–1058.383s, unchanged WHISPER_X confidence 0.971, and co-timed original dub CC cue(s) 183. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1053,
+      "original": "If",
+      "start": 1059.004,
+      "end": 1059.104,
+      "asrConfidence": 0.444,
+      "ccCueIds": [
+        183,
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `If` confidence0.444; CC184 corroborates."
+    },
+    {
+      "index": 1054,
+      "original": "you",
+      "start": 1059.145,
+      "end": 1059.285,
+      "asrConfidence": 0.941,
+      "ccCueIds": [
+        183,
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1054 `you` at 1059.145–1059.285s, unchanged WHISPER_X confidence 0.941, and co-timed original dub CC cue(s) 183,184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1055,
+      "original": "live",
+      "start": 1059.325,
+      "end": 1059.505,
+      "asrConfidence": 0.91,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1055 `live` at 1059.325–1059.505s, unchanged WHISPER_X confidence 0.910, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1056,
+      "original": "only",
+      "start": 1059.565,
+      "end": 1059.745,
+      "asrConfidence": 0.823,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1056 `only` at 1059.565–1059.745s, unchanged WHISPER_X confidence 0.823, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1057,
+      "original": "for",
+      "start": 1059.805,
+      "end": 1059.926,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1057 `for` at 1059.805–1059.926s, unchanged WHISPER_X confidence 0.885, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1058,
+      "original": "your",
+      "start": 1059.966,
+      "end": 1060.106,
+      "asrConfidence": 0.871,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1058 `your` at 1059.966–1060.106s, unchanged WHISPER_X confidence 0.871, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1059,
+      "original": "own",
+      "start": 1060.146,
+      "end": 1060.286,
+      "asrConfidence": 0.841,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1059 `own` at 1060.146–1060.286s, unchanged WHISPER_X confidence 0.841, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1060,
+      "original": "sake,",
+      "start": 1060.386,
+      "end": 1060.627,
+      "asrConfidence": 0.866,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1060 `sake,` at 1060.386–1060.627s, unchanged WHISPER_X confidence 0.866, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1061,
+      "original": "you're",
+      "start": 1060.887,
+      "end": 1061.087,
+      "asrConfidence": 0.758,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1061 `you're` at 1060.887–1061.087s, unchanged WHISPER_X confidence 0.758, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1062,
+      "original": "eventually",
+      "start": 1061.127,
+      "end": 1061.648,
+      "asrConfidence": 0.792,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1062 `eventually` at 1061.127–1061.648s, unchanged WHISPER_X confidence 0.792, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1063,
+      "original": "going",
+      "start": 1061.688,
+      "end": 1061.888,
+      "asrConfidence": 0.679,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1063 `going` at 1061.688–1061.888s, unchanged WHISPER_X confidence 0.679, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1064,
+      "original": "to",
+      "start": 1061.928,
+      "end": 1061.989,
+      "asrConfidence": 0.75,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1064 `to` at 1061.928–1061.989s, unchanged WHISPER_X confidence 0.750, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1065,
+      "original": "reach",
+      "start": 1062.049,
+      "end": 1062.269,
+      "asrConfidence": 0.803,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1065 `reach` at 1062.049–1062.269s, unchanged WHISPER_X confidence 0.803, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1066,
+      "original": "your",
+      "start": 1062.289,
+      "end": 1062.429,
+      "asrConfidence": 0.771,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1066 `your` at 1062.289–1062.429s, unchanged WHISPER_X confidence 0.771, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1067,
+      "original": "limit.",
+      "start": 1062.509,
+      "end": 1062.81,
+      "asrConfidence": 0.732,
+      "ccCueIds": [
+        184
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1067 `limit.` at 1062.509–1062.810s, unchanged WHISPER_X confidence 0.732, and co-timed original dub CC cue(s) 184. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1068,
+      "original": "Shut",
+      "start": 1063.11,
+      "end": 1063.631,
+      "asrConfidence": 0.77,
+      "ccCueIds": [
+        184,
+        185
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1068 `Shut` at 1063.110–1063.631s, unchanged WHISPER_X confidence 0.770, and co-timed original dub CC cue(s) 184,185. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1069,
+      "original": "up.",
+      "start": 1063.971,
+      "end": 1064.192,
+      "asrConfidence": 0.685,
+      "ccCueIds": [
+        185
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1069 `up.` at 1063.971–1064.192s, unchanged WHISPER_X confidence 0.685, and co-timed original dub CC cue(s) 185. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1070,
+      "original": "Live",
+      "start": 1064.232,
+      "end": 1064.412,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        185
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1070 `Live` at 1064.232–1064.412s, unchanged WHISPER_X confidence 0.885, and co-timed original dub CC cue(s) 185. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1071,
+      "original": "for",
+      "start": 1064.452,
+      "end": 1064.572,
+      "asrConfidence": 0.889,
+      "ccCueIds": [
+        185
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1071 `for` at 1064.452–1064.572s, unchanged WHISPER_X confidence 0.889, and co-timed original dub CC cue(s) 185. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1072,
+      "original": "the",
+      "start": 1064.612,
+      "end": 1064.712,
+      "asrConfidence": 0.892,
+      "ccCueIds": [
+        185
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1072 `the` at 1064.612–1064.712s, unchanged WHISPER_X confidence 0.892, and co-timed original dub CC cue(s) 185. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1073,
+      "original": "sake",
+      "start": 1064.793,
+      "end": 1065.053,
+      "asrConfidence": 0.828,
+      "ccCueIds": [
+        185
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1073 `sake` at 1064.793–1065.053s, unchanged WHISPER_X confidence 0.828, and co-timed original dub CC cue(s) 185. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1074,
+      "original": "of",
+      "start": 1065.095,
+      "end": 1065.155,
+      "asrConfidence": 0.749,
+      "ccCueIds": [
+        185
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1074 `of` at 1065.095–1065.155s, unchanged WHISPER_X confidence 0.749, and co-timed original dub CC cue(s) 185. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1075,
+      "original": "others?",
+      "start": 1065.336,
+      "end": 1065.636,
+      "asrConfidence": 0.731,
+      "ccCueIds": [
+        185
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1075 `others?` at 1065.336–1065.636s, unchanged WHISPER_X confidence 0.731, and co-timed original dub CC cue(s) 185. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1076,
+      "original": "You",
+      "start": 1066.217,
+      "end": 1066.357,
+      "asrConfidence": 0.921,
+      "ccCueIds": [
+        185,
+        186
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1076 `You` at 1066.217–1066.357s, unchanged WHISPER_X confidence 0.921, and co-timed original dub CC cue(s) 185,186. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1077,
+      "original": "think",
+      "start": 1066.397,
+      "end": 1066.597,
+      "asrConfidence": 0.845,
+      "ccCueIds": [
+        185,
+        186
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1077 `think` at 1066.397–1066.597s, unchanged WHISPER_X confidence 0.845, and co-timed original dub CC cue(s) 185,186. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1078,
+      "original": "I'll",
+      "start": 1066.637,
+      "end": 1066.758,
+      "asrConfidence": 0.84,
+      "ccCueIds": [
+        185,
+        186
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1078 `I'll` at 1066.637–1066.758s, unchanged WHISPER_X confidence 0.840, and co-timed original dub CC cue(s) 185,186. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1079,
+      "original": "eventually",
+      "start": 1066.818,
+      "end": 1067.398,
+      "asrConfidence": 0.647,
+      "ccCueIds": [
+        185,
+        186
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1079 `eventually` at 1066.818–1067.398s, unchanged WHISPER_X confidence 0.647, and co-timed original dub CC cue(s) 185,186. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1080,
+      "original": "reach",
+      "start": 1067.438,
+      "end": 1067.699,
+      "asrConfidence": 0.817,
+      "ccCueIds": [
+        186
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1080 `reach` at 1067.438–1067.699s, unchanged WHISPER_X confidence 0.817, and co-timed original dub CC cue(s) 186. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1081,
+      "original": "my",
+      "start": 1067.739,
+      "end": 1067.899,
+      "asrConfidence": 0.846,
+      "ccCueIds": [
+        186
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1081 `my` at 1067.739–1067.899s, unchanged WHISPER_X confidence 0.846, and co-timed original dub CC cue(s) 186. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1082,
+      "original": "limit?",
+      "start": 1068.019,
+      "end": 1068.42,
+      "asrConfidence": 0.853,
+      "ccCueIds": [
+        186
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1082 `limit?` at 1068.019–1068.420s, unchanged WHISPER_X confidence 0.853, and co-timed original dub CC cue(s) 186. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1083,
+      "original": "Stop",
+      "start": 1070.122,
+      "end": 1070.342,
+      "asrConfidence": 0.482,
+      "ccCueIds": [
+        187
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `Stop` confidence0.482, CC187 supports."
+    },
+    {
+      "index": 1084,
+      "original": "barking",
+      "start": 1070.483,
+      "end": 1070.803,
+      "asrConfidence": 0.643,
+      "ccCueIds": [
+        187
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1084 `barking` at 1070.483–1070.803s, unchanged WHISPER_X confidence 0.643, and co-timed original dub CC cue(s) 187. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1085,
+      "original": "those",
+      "start": 1070.863,
+      "end": 1071.043,
+      "asrConfidence": 0.319,
+      "ccCueIds": [
+        187
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `those` confidence0.319; CC187 supports but not acoustic certification."
+    },
+    {
+      "index": 1086,
+      "original": "things",
+      "start": 1071.103,
+      "end": 1071.344,
+      "asrConfidence": 0.76,
+      "ccCueIds": [
+        187
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1086 `things` at 1071.103–1071.344s, unchanged WHISPER_X confidence 0.760, and co-timed original dub CC cue(s) 187. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1087,
+      "original": "at",
+      "start": 1071.444,
+      "end": 1071.524,
+      "asrConfidence": 0.628,
+      "ccCueIds": [
+        187
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1087 `at` at 1071.444–1071.524s, unchanged WHISPER_X confidence 0.628, and co-timed original dub CC cue(s) 187. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1088,
+      "original": "me!",
+      "start": 1071.564,
+      "end": 1071.784,
+      "asrConfidence": 0.897,
+      "ccCueIds": [
+        187
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1088 `me!` at 1071.564–1071.784s, unchanged WHISPER_X confidence 0.897, and co-timed original dub CC cue(s) 187. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1089,
+      "original": "It's",
+      "start": 1072.445,
+      "end": 1072.565,
+      "asrConfidence": 0.86,
+      "ccCueIds": [
+        188
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1089 `It's` at 1072.445–1072.565s, unchanged WHISPER_X confidence 0.860, and co-timed original dub CC cue(s) 188. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1090,
+      "original": "easy",
+      "start": 1072.626,
+      "end": 1072.806,
+      "asrConfidence": 0.919,
+      "ccCueIds": [
+        188
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1090 `easy` at 1072.626–1072.806s, unchanged WHISPER_X confidence 0.919, and co-timed original dub CC cue(s) 188. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1091,
+      "original": "for",
+      "start": 1072.846,
+      "end": 1072.966,
+      "asrConfidence": 0.884,
+      "ccCueIds": [
+        188
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1091 `for` at 1072.846–1072.966s, unchanged WHISPER_X confidence 0.884, and co-timed original dub CC cue(s) 188. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1092,
+      "original": "you",
+      "start": 1073.006,
+      "end": 1073.146,
+      "asrConfidence": 0.932,
+      "ccCueIds": [
+        188
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1092 `you` at 1073.006–1073.146s, unchanged WHISPER_X confidence 0.932, and co-timed original dub CC cue(s) 188. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1093,
+      "original": "to",
+      "start": 1073.186,
+      "end": 1073.266,
+      "asrConfidence": 0.754,
+      "ccCueIds": [
+        188
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1093 `to` at 1073.186–1073.266s, unchanged WHISPER_X confidence 0.754, and co-timed original dub CC cue(s) 188. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1094,
+      "original": "say",
+      "start": 1073.306,
+      "end": 1073.467,
+      "asrConfidence": 0.955,
+      "ccCueIds": [
+        188
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1094 `say` at 1073.306–1073.467s, unchanged WHISPER_X confidence 0.955, and co-timed original dub CC cue(s) 188. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1095,
+      "original": "you've",
+      "start": 1073.487,
+      "end": 1073.647,
+      "asrConfidence": 0.434,
+      "ccCueIds": [
+        188
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `you've` confidence0.434 in dialogue at1073s; following global raw1098 ends1075.009, next raw1099 starts1092.395, a 17.386s no-word gap; original CC189–192 around1082–1093 garbled repeated lines. Genuine original-dub #3115/3116 recovers `Quit your whining!` near1090.75–1091.47, unindexed, and no claim of speech 1082–1090."
+    },
+    {
+      "index": 1096,
+      "original": "already",
+      "start": 1073.727,
+      "end": 1073.967,
+      "asrConfidence": 0.582,
+      "ccCueIds": [
+        188
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1096 `already` at 1073.727–1073.967s, unchanged WHISPER_X confidence 0.582, and co-timed original dub CC cue(s) 188. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1097,
+      "original": "become",
+      "start": 1073.987,
+      "end": 1074.428,
+      "asrConfidence": 0.915,
+      "ccCueIds": [
+        188
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1097 `become` at 1073.987–1074.428s, unchanged WHISPER_X confidence 0.915, and co-timed original dub CC cue(s) 188. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1098,
+      "original": "someone!",
+      "start": 1074.468,
+      "end": 1075.009,
+      "asrConfidence": 0.681,
+      "ccCueIds": [
+        188
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1098 `someone!` at 1074.468–1075.009s, unchanged WHISPER_X confidence 0.681, and co-timed original dub CC cue(s) 188. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1099,
+      "original": "Because",
+      "start": 1092.395,
+      "end": 1092.857,
+      "asrConfidence": 0.935,
+      "ccCueIds": [
+        191,
+        192
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Because` at1092.395 aligns with original dub diagnostics #3115/#3116 `Because`1092.394–1092.856; phrase appears after unindexed `Quit your whining`~1090.75–1091.47; does not fill earlier speech gap."
+    },
+    {
+      "index": 1100,
+      "original": "at",
+      "start": 1092.977,
+      "end": 1093.118,
+      "asrConfidence": 0.838,
+      "ccCueIds": [
+        191,
+        192
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1100 `at` at 1092.977–1093.118s, unchanged WHISPER_X confidence 0.838, and co-timed original dub CC cue(s) 191,192. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1101,
+      "original": "this",
+      "start": 1093.218,
+      "end": 1093.419,
+      "asrConfidence": 0.615,
+      "ccCueIds": [
+        192
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1101 `this` at 1093.218–1093.419s, unchanged WHISPER_X confidence 0.615, and co-timed original dub CC cue(s) 192. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1102,
+      "original": "point,",
+      "start": 1093.539,
+      "end": 1093.88,
+      "asrConfidence": 0.538,
+      "ccCueIds": [
+        192,
+        193
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1102 `point,` at 1093.539–1093.880s, unchanged WHISPER_X confidence 0.538, and co-timed original dub CC cue(s) 192,193. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1103,
+      "original": "words",
+      "start": 1095.526,
+      "end": 1096.008,
+      "asrConfidence": 0.455,
+      "ccCueIds": [
+        194
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `words` confidence0.455, CC194 has `Words are meaningless!` near1096s; no new correction."
+    },
+    {
+      "index": 1104,
+      "original": "are",
+      "start": 1096.309,
+      "end": 1096.469,
+      "asrConfidence": 0.63,
+      "ccCueIds": [
+        194
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1104 `are` at 1096.309–1096.469s, unchanged WHISPER_X confidence 0.630, and co-timed original dub CC cue(s) 194. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1105,
+      "original": "meaningless!",
+      "start": 1096.63,
+      "end": 1097.673,
+      "asrConfidence": 0.68,
+      "ccCueIds": [
+        194
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1105 `meaningless!` at 1096.630–1097.673s, unchanged WHISPER_X confidence 0.680, and co-timed original dub CC cue(s) 194. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1106,
+      "original": "Even",
+      "start": 1103.294,
+      "end": 1104.435,
+      "asrConfidence": 0.737,
+      "ccCueIds": [
+        195
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Even`1103.294–1104.435 (1.141s) overlaps CC195 garble `Don't wait expansion!`; actual original-dub #3108 reports Even1103.546–1104.407 and #3109 Even1103.058–1103.619. Neither verifies claimed Domain Expansion declaration. Do not re-caption this word as Domain or infer a real shout."
+    },
+    {
+      "index": 1107,
+      "original": "if",
+      "start": 1107.256,
+      "end": 1107.917,
+      "asrConfidence": 0.813,
+      "ccCueIds": [
+        196,
+        197
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `if`1107.256–1107.917 conflicts both genuine original-dub diagnostics: #3108 `if`1110.372–1110.572 and #3109 `if`1103.840–1104.441. These are different candidate acoustic alignments, not license to silently change baseline."
+    },
+    {
+      "index": 1108,
+      "original": "it",
+      "start": 1110.358,
+      "end": 1110.658,
+      "asrConfidence": 0.538,
+      "ccCueIds": [
+        197
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `it`1110.358 onward broadly fits actual #3108/#3109 `it tries to penetrate the barrier`; CC196–199 spliced/garbled ‘give him back’/other dialogue, original acoustic confirmation needs selected clip QA."
+    },
+    {
+      "index": 1109,
+      "original": "tries",
+      "start": 1110.798,
+      "end": 1111.038,
+      "asrConfidence": 0.54,
+      "ccCueIds": [
+        197
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1109 `tries` at 1110.798–1111.038s, unchanged WHISPER_X confidence 0.540, and co-timed original dub CC cue(s) 197. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1110,
+      "original": "to",
+      "start": 1111.078,
+      "end": 1111.178,
+      "asrConfidence": 0.652,
+      "ccCueIds": [
+        197
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1110 `to` at 1111.078–1111.178s, unchanged WHISPER_X confidence 0.652, and co-timed original dub CC cue(s) 197. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1111,
+      "original": "penetrate",
+      "start": 1111.218,
+      "end": 1111.679,
+      "asrConfidence": 0.819,
+      "ccCueIds": [
+        197
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1111 `penetrate` at 1111.218–1111.679s, unchanged WHISPER_X confidence 0.819, and co-timed original dub CC cue(s) 197. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1112,
+      "original": "the",
+      "start": 1111.699,
+      "end": 1111.799,
+      "asrConfidence": 0.693,
+      "ccCueIds": [
+        197
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1112 `the` at 1111.699–1111.799s, unchanged WHISPER_X confidence 0.693, and co-timed original dub CC cue(s) 197. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1113,
+      "original": "barrier",
+      "start": 1111.819,
+      "end": 1112.239,
+      "asrConfidence": 0.634,
+      "ccCueIds": [
+        197,
+        198
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_CORROBORATED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1113 `barrier` at 1111.819–1112.239s, unchanged WHISPER_X confidence 0.634, and co-timed original dub CC cue(s) 197,198. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1114,
+      "original": "later",
+      "start": 1112.299,
+      "end": 1112.599,
+      "asrConfidence": 0.532,
+      "ccCueIds": [
+        197,
+        198
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `later`1112.299–1112.599 broadly supported by same-source #3108 `later`1112.294–1112.594, but preceding raw1107 if remains displaced and subtitle CC197–199 is corrupt."
+    },
+    {
+      "index": 1115,
+      "original": "ain't",
+      "start": 1112.643,
+      "end": 1113.404,
+      "asrConfidence": 0.582,
+      "ccCueIds": [
+        197,
+        198
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `ain't` begins1112.643 inside spliced CC198/199 ‘I ain't gonna drag this Let's out’ and `settle this nice and sweet`; no clean source-time alignment. Retain original."
+    },
+    {
+      "index": 1116,
+      "original": "gonna",
+      "start": 1113.444,
+      "end": 1113.624,
+      "asrConfidence": 0.471,
+      "ccCueIds": [
+        197,
+        198
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `gonna` confidence0.471, source CC198 garbled/overlapping; no audible approval."
+    },
+    {
+      "index": 1117,
+      "original": "drag",
+      "start": 1113.644,
+      "end": 1113.924,
+      "asrConfidence": 0.685,
+      "ccCueIds": [
+        197,
+        198,
+        199
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared authoritative raw word index1117 `drag` at 1113.644–1113.924s, unchanged WHISPER_X confidence 0.685, and co-timed original dub CC cue(s) 197,198,199. Exact co-timed English CC token provides contextual wording evidence only; not direct acoustic timing validation. No original raw edits."
+    },
+    {
+      "index": 1118,
+      "original": "this",
+      "start": 1113.965,
+      "end": 1114.145,
+      "asrConfidence": 0.455,
+      "ccCueIds": [
+        197,
+        198,
+        199
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `this` confidence0.455, CC198/199 garbled."
+    },
+    {
+      "index": 1119,
+      "original": "out",
+      "start": 1114.245,
+      "end": 1114.405,
+      "asrConfidence": 0.461,
+      "ccCueIds": [
+        198,
+        199
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `out` confidence0.461, CC198/199 overlaps and next index1120 will continue; don't claim repaired phrase at batch boundary."
+    }
+  ],
+  "independentPass2Complete": false,
+  "springReady": false,
+  "nextAction": "Continue independent original Pass2 raw indexes1120–1279; preserve raw baseline and QUARANTINE source audio captions not verified including Domain line."
+}
