@@ -788,7 +788,7 @@ Do not judge reused footage merely from character identity or a thumbnail. Compa
 
 FinalPlan/source-audio visual reaction edits now have an optional **Java typed** `Scene.videoReactionInsert` transport into the persisted render job and worker's `videoReactionInserts` list, guarded to one same-episode 0.2–6s insert over a validated SOURCE_AUDIO clip. Actor source audio and immutable verified native caption clocks never change; no invented subtitle alignment. Read `docs/short-production-runs/2026-10-09-source95-step17d-creative-transport-and-duplicate-qa.md` before reuse.
 
-Do not promote the complete Short until manual GPT-authored per-shot portrait focus, wide-safe intervals and G9 grading survive Java production request generation. Direct worker preview quality does **not** establish that all GPT editorial decisions survive the persistent Java queue.
+Do not promote the complete Short until manual GPT-authored per-shot portrait focus, wide-safe intervals and the Short-specific approved visual grade survive Java production request generation. Direct worker preview quality does **not** establish that all GPT editorial decisions survive the persistent Java queue.
 
 ## Renderer QA rule: preserve semantic creator-caption tokens — 2026-10-07
 ## Step18 original dub → Kokoro → original dub bounded climax proof (2026-10-09)
@@ -920,9 +920,9 @@ For the current Maki S03E04 source94 revision, the user **has now authorized con
 This addition is a documented pre-script creative gate, not a newly
 implemented application enum/service.
 
-## Locked visual grade in live workflow — G9 (2026-10-08)
+## Historical source94 G9 workflow rule (2026-10-08; superseded 2026-10-10)
 
-The default for **all local-source anime Shorts** is `pictureGrade=PREMIUM_SDR_MAX_RICH` (G9), already selected by the user after G4–G9 evaluation and explicitly reconfirmed. Put the value in each authoritative render request **before rendering**; media worker now also chooses G9 automatically when an anime `sourceUrl` starts `local-media:` and no grade was supplied. This is intentionally **not** global for image-only Shorts. Picture grade precedes caption burn; preserve contrast, bright effects, creator captions, foreground details, framing and EBU R128 audio. Keep 1080x1920 as the working output. If specific content clips under G9, use an explicitly documented lighter exception and QA it. This must be checked at Stage 20 and Stage 24, before upload.
+Source94's test chose `pictureGrade=PREMIUM_SDR_MAX_RICH` (G9), and the currently deployed local-anime renderer retains this as a **technical fallback when no explicit grade is sent**. Do not turn that historical choice into the aesthetic default for all future Shorts. The **binding current rule is the per-Short/per-section frame-review policy at the top of this document**. Explicitly supply a quality-chosen supported request-wide grade today; per-section grading awaits validated implementation. Preserve authorial colors, clear faces/shadows/highlights, grade-before-captions and original audio clocks. Record each Short's own decision and visual QA evidence.
 
 ## Localized preprocessing error recovery BEFORE editorial compromise — 2026-10-08
 
@@ -930,7 +930,7 @@ The default for **all local-source anime Shorts** is `pictureGrade=PREMIUM_SDR_M
 
 The current `episode.preprocess` action is a stage-level workflow operation; `episode.transcript-preprocess` supports chunkSeconds/overlapSeconds, NOT caller-selected source timestamp ranges. If a source-window retry interface is missing, do **not** pretend the full-episode action offers section retry: first inspect the worker/services and add a truly scoped, cache-safe repair tool in an authorized implementation phase, or use the least-expensive existing safe stage. Preserve full-episode WhisperX verification: repairing source clips for render does not waive all-word coverage.
 
-After a demonstrably unsuccessful targeted repair, voiceover only that **specific** section over factually relevant visual evidence with muted untrustworthy source audio; or remove only the irreparable part if the story still has a compelling, truthful start, escalation and payoff. Escalate/abandon concept if a necessary climax or hook remains broken. A failed or partial preprocessing stage is not a reason to accelerate toward a daily quota. Record why and where a fallback was made, all effects on captions/timing/source audio, and final AI QA recheck. G9 visual finish remains the working anime default.
+After a demonstrably unsuccessful targeted repair, voiceover only that **specific** section over factually relevant visual evidence with muted untrustworthy source audio; or remove only the irreparable part if the story still has a compelling, truthful start, escalation and payoff. Escalate/abandon concept if a necessary climax or hook remains broken. A failed or partial preprocessing stage is not a reason to accelerate toward a daily quota. Record why and where a fallback was made, all effects on captions/timing/source audio, and final AI QA recheck. Per-Short visual finishing, not mandatory G9, is the working anime quality standard.
 
 **Bounded operator repair action:** `episode.transcript-window-cache` now connects to Spring's already implemented `/{sourceContentId}/dub-transcript/cache?startTimeSeconds=&endTimeSeconds=` with <=180s finite window validation and reuse of cached coverage. It must be coupled with checking actual returned transcription `engine`, source identity and visual/audio evidence. The global full-episode `episode.transcript-preprocess` still does not have source-time window args. Existing Groq result cannot meet WhisperX source-caption timing criteria.
 
