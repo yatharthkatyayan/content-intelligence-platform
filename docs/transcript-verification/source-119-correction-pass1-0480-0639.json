@@ -115,7 +115,9 @@
     "rawOriginalWordCountTarget": 1733,
     "pass1RangeCoveredThroughRawIndex": 639,
     "nextOriginalIndex": 640,
-    "extraIndependentCorrectionPass2Started": false
+    "extraIndependentCorrectionPass2Started": false,
+    "all160RawWordsIdentityTextTimeConfidenceMatchSpringIssue3081": true,
+    "authoritativeComparisonMismatches": []
   },
   "wordIssues": [
     {
