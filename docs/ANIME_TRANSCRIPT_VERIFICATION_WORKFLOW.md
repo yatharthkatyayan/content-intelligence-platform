@@ -2,6 +2,12 @@
 
 Updated: 2026-10-09
 
+## 2026-10-10 operator clarification — full-source chunk processing is the default, window repair is SECOND
+
+**Read this full workflow and the active source-specific run/pass ledgers before touching transcript or caption status.** Use existing `episode.transcript-preprocess` (Spring `dub-transcript/preprocess`) for whole-episode cached processing **only when its configured ASR provider gives the required authoritative WHISPER_X aligned word timing**. Under global Groq, use `local-media.whisperx-recovery-episode-start` to run a single source-scoped asynchronous original-dub local CPU WhisperX job over the entire [0,duration] episode with overlapping durable windows, with `-episode-job-status` progress checks; the orchestrator automatically imports once complete. Do not manually dispatch hundreds of individual windows or launch a second job while one is active. `-window` is reserved for bounded diagnostics and post-baseline *missing-passage* repair. Source119 has a deployed 14s option specifically after repeated 30s subprocess failures; verify last readback before starting/resuming. [#3056](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3056) is active 0–166s/1710.058s, 11 checkpoints/error-free, not imported.
+
+Only after complete source-fingerprinted WHISPER_X baseline import, audit CC-versus-ASR coverage for omitted **actual original English-dub** speech; a fully covered 1,710s timeline can still be missing words. Iteratively repair substantial recoverable gaps using source-specific 10–16s original-audio WHISPER_X windows with 1–3s overlap and reliable alignment; avoid identical no-progress retries. Preserve baseline raw indexes/timestamps and real immutable audio evidence; manually resolve smaller lexical errors using corroborated dubbed CC/canon/context in **both separate complete word-by-word passes**. Never invent timing or copy CC timestamps as WhisperX. Untimed original dialogue remains `SOURCE_AUDIO_CAPTION_UNSAFE` for native source captions. Proceed to script and render only after verified READY and selected-shot source audio safety. Local worker/no paid GPU and user-only YouTube Studio publishing remain binding.
+
 ## Purpose
 
 Every English-dub anime episode used for production must have one reusable,
