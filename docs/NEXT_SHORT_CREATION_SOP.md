@@ -1,6 +1,13 @@
 # Next Short Creation SOP
 
-Updated: 2026-10-09
+## 2026-10-10 CURRENT USER POLICY — no ChatGPT YouTube writes; iterative long-gap WhisperX recovery
+
+**All older 2026-10-08 upload/scheduling authorization is superseded.** ChatGPT, platform agents and automations must NOT upload ANY Short to YouTube (including private/unlisted), schedule/publish, alter YouTube visibility/metadata, or enable/redeploy any YouTube write permit. The user does ALL uploads and release management through YouTube Studio. Read-only analytics/availability, creative preparation, local quality checks and metadata *drafts* remain allowed. No QA PASS, automation or ordinary "continue" overrides this restriction; specifically do not retry the source95 job39 upload.
+
+WhisperX is not expected to capture every original English-dub word. After one source-fingerprinted whole-episode baseline, compare against actual source CC, identify missing *long* dialogue spans, iteratively re-transcribe recoverable gaps in serial local 10–16s original-audio windows with 1–3s overlap, adapting boundaries based on results until only small lexical residues remain or further recovery is demonstrably unproductive. Then manually correct small words/phrases using original dub CC, trustworthy corroboration, and context in two full word-by-word passes. Never invent timing, mutate the immutable raw baseline or call unaligned source dialogue caption-safe.
+
+
+Updated: 2026-10-10
 
 ## Purpose
 
@@ -333,11 +340,11 @@ Exit condition: each required source reaches CAPTION_VALIDATION or later.
 
 ### Bounded long-gap re-transcription during caption verification — 2026-10-09
 
-**Latest explicit order of operations (2026-10-09):** Identify an authentic long/shifted dialogue gap (~8+ seconds, important full omitted utterance, or several original English-dub CC cues). Before manually inserting all missing words, use existing cached real-audio diagnostics or issue a **short local-CPU `local-media.dub-transcript-window`** call in overlapping ~10–16s pieces (1–3s overlap) for the gap, verifying completed output and persisting source/model/seconds/results. Recover the majority of genuine word-level source timing when possible. Then manually correct the **smaller residual omitted, garbled or misaligned words** from the source English-dub CC plus credible original audio/context. After at most one materially different unsuccessful window retry, proceed with evidence-based lexical overlay and `SOURCE_AUDIO_CAPTION_UNSAFE` for residual unanchored native source captions; do not endlessly reprocess or treat a failed model as evidence of silence. Neither these local window timings nor CC cue times silently overwrite the fingerprinted whole-episode baseline. This instruction overrides older prohibitions on *all* focused ASR as second opinion; redundant full-episode ASR remains forbidden. Original footage/transcript processing and paid GPU prohibition unchanged.
+**Latest explicit order of operations (2026-10-09):** Identify an authentic long/shifted dialogue gap (~8+ seconds, important full omitted utterance, or several original English-dub CC cues). Before manually inserting all missing words, use existing cached real-audio diagnostics or issue a **short local-CPU `local-media.dub-transcript-window`** call in overlapping ~10–16s pieces (1–3s overlap) for the gap, verifying completed output and persisting source/model/seconds/results. Recover the majority of genuine word-level source timing when possible. Then manually correct the **smaller residual omitted, garbled or misaligned words** from the source English-dub CC plus credible original audio/context. After each material recovery, inspect which long spoken passages remain. Continue using complementary or recentered bounded WhisperX windows while progress is plausible, until the remaining failures are short or further recovery is specifically demonstrably unproductive; manually resolve small residual lexical words with source evidence and mark unanchored original source captions `SOURCE_AUDIO_CAPTION_UNSAFE`. Never endlessly retry an identical window or interpret model failure as silence. Neither these local window timings nor CC cue times silently overwrite the fingerprinted whole-episode baseline. This instruction overrides older prohibitions on *all* focused ASR as second opinion; redundant full-episode ASR remains forbidden. Original footage/transcript processing and paid GPU prohibition unchanged.
 
 
 
-When the full-episode aligned transcript has **long gaps in real original English-dub dialogue**, prefer **one focused local re-transcription attempt in short ~10–16s overlapping windows per relevant region** (and reuse already staged genuine aligned evidence) rather than either treating the entire gap as permanently uncaptionable or repeating the whole episode preprocessing. Use `local-media.dub-transcript-window` with `localWhisperxOnly:true` on the original source; choose model based on locally viable source evidence and explicitly preserve model provenance. Compare the actual window words/times against the episode's own English-dub CC and surrounding story. Keep isolated low-scored/ASR-rejected short words for manual contextual correction in the two independent complete verification passes, not as a new unbounded ASR blocker.
+When the full-episode aligned transcript has **long gaps in real original English-dub dialogue**, prefer **iterative, evidence-driven focused local re-transcription in short ~10–16s overlapping windows per recoverable region** (and reuse already staged genuine aligned evidence) rather than either treating the entire gap as permanently uncaptionable or repeating the whole episode preprocessing. Use `local-media.dub-transcript-window` with `localWhisperxOnly:true` on the original source; choose model based on locally viable source evidence and explicitly preserve model provenance. Compare the actual window words/times against the episode's own English-dub CC and surrounding story. Keep isolated low-scored/ASR-rejected short words for manual contextual correction in the two independent complete verification passes, not as a new unbounded ASR blocker.
 
 The user explicitly approved this split-and-manually-fix method. The original raw indexed baseline is unchanged unless a separately validated comprehensive revision is imported; a small independent ASR result is **evidence only**. Word-based native dialogue captions require real reliable audio-aligned timestamps for the chosen segment; source-video-with-VO fallback is allowed for the remaining temporally unsafe part if editorial quality remains high. Proof from JJK S03E09: 347–361s recovered 46 words, 406–420s recovered 31 words, while neighboring 360–375.8s returned only `Yes!`, underscoring that even small-window ASR can fail and the manual source-backed approach is still required. See `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md` and the source95 Pass1 ledger for provenance. All work local CPU only, no paid GPU.
 
@@ -790,9 +797,7 @@ Final deliverable:
 At this point the anime Short is generated and final for the current production
 cycle.
 
-YouTube publication is a distinct post-render gate. **2026-10-08 user authorization:** after the existing AI QA stage records a passing final-artifact score (>=8.5 overall, >=8 hook, >=8 pacing/retention, zero critical defects), the agent **may upload an unlisted/private review copy** to Anime Moment Lab and verify the video ID, channel and privacy. The user alone will **manually make the video public**; agents must never invoke public/scheduled finalization without a new explicit instruction. Publishing OAuth scopes are already verified, but runtime publication writes are currently OFF and must be safely enabled only after quality has been checked. Do not confuse OAuth readiness or a creative render with an upload authorization for a failed QA artifact.
-
-**2026-10-08 release-preparation update:** see `docs/YOUTUBE_PUBLICATION_READINESS.md` for independent opt-in OAuth scopes, the still-disabled write flag, prepublication quality/retention-**prediction** scoring (distinct from postpublication YouTube retention), missing per-artifact persisted gate, channel/audit checks and the user-approved multi-variant testing program. No automatic upload of merely COMPLETED media jobs; after a real quality approval and publication authorization, preserve explicit metadata/publication approval for each variant. This note does not change the disabled runtime behavior.
+**2026-10-10 user override:** Finalize locally, save the QA-approved MP4 and metadata drafts, and notify the user how to find the file. **No assistant/API uploads, unlisted review staging, YouTube scheduling or metadata writes**, even after QA PASS. All YouTube Studio upload and release operations are user-owned. The prior 2026-10-08 upload exception below is historical, not valid authorization.
 
 ### Step 27 — Final cycle reconciliation before replying
 
@@ -819,9 +824,7 @@ Exit condition: another chat can continue without rediscovery.
 
 ### Step 28 — Feed published performance into the next cycle
 
-When publication writes are intentionally restored and the Short is actually
-published, the next "create the next Short" command restarts this procedure and
-uses the newest audience evidence at Step 3.
+Only after the user **manually publishes** a Short using YouTube Studio, ChatGPT may use read-only channel analytics for the next idea/feedback cycle. Nothing here allows an upload, API metadata change, public schedule or publication action.
 
 ### Retrospective feedback-loop rule — source95 precedent (2026-10-10)
 
@@ -982,9 +985,9 @@ Implementation at initial phase: `src/main/java/com/yatharth/contentplatform/pub
 
 **Release calendar:** optimize audience exposure by **US local time**, not solely the upload date in India. Always give IST conversion to the user. Do not impose a Sunday/Saturday wait or a fixed 4:30 AM IST schedule. When geo/hourly signal is insufficient, slots are exploratory and require measurement; do not claim causal ranking or guarantee a view boost.
 
-### Proactive hourly release-ready watch (enabled 2026-10-08)
+### Historical release-ready watch — disabled/read-only as of 2026-10-10
 
-A ChatGPT **Shorts Release Scheduler** condition watch is enabled hourly, checking the connected GitHub/Content Platform production state for new **existing-AI-QA-PASS** content and applying the above publication/spacing process when eligible. It must not announce progress when no new qualifying Shorts are found, touch the already scheduled `B2XHz2aLbdE`, or infer QA merely from successful FFmpeg assembly. Any newly authorized scheduled YouTube video requires an independent Google publishAt/status readback and safe permit cleanup, with a Telegram confirmation. The hourly watch can prepare **releases of ready Shorts**; it does not itself produce 2–3 videos per day, and content production must continue via the existing Story/Creative/Caption/Render/QA SOP. This is a standing user authorization and an operational execution aid, not a hidden Java DB quality-score mechanism.
+The old `Shorts Release Scheduler` hourly automation is **disabled** and its saved prompt was rewritten to prohibit all YouTube writes even if it is later enabled. A separate former publication-queue watch is also disabled and rewritten read-only. Earlier standing release scheduling authorization, upload readiness language and the suggested output-per-day calendar are historical only. Do not re-enable a release automation, change an upload flag, stage a new unlisted video or schedule anything. User uploads manually via Studio. Read-only observations of user-published videos may continue.
 
 ## 2026-10-08 — QUALITY-FIRST PRODUCTION OVERRIDE: targeted preprocessing recovery
 
