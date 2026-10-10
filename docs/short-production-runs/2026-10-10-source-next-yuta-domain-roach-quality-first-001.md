@@ -785,3 +785,9 @@ Readable user phone `ACTION_REQUIRED` notification through [control #3194](https
 
 **Mandatory next agent read:** latest `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, entire `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`, `docs/NEXT_SHORT_CREATION_SOP.md` newest P0 + Step11/audio QA, this source run, source119 raw/pass/gap/Phase33 manifests, current state and verified Spring status. **Next phase on `continue`: source119 TARGETED Correction Pass1**. Above historical 2026-10-11 documentation describes source119's exceptional cleanup, **NOT four mandatory passes for future episodes**.
 
+### P0 integrated-two-pass policy notification — delivered
+
+The latest user policy (future caption Pass1 corrects every indexed word/missing speech; independent Pass2 rechecks/corrects every word, omissions, edits and surrounding speech; **no routine four-pass system**, source119 targeted extra correction passes **one-time only**) is committed to all nine mandatory/canonical source documents. Readback confirmed matching newest P0 sections on active branch; earlier extra-pass sections were relabeled `SOURCE119-only historical` in the six policy/index documents to eliminate future ambiguity. No transcript correction, audio, Spring submission, renderer, paid GPU or YouTube write performed.
+
+Readable Telegram `INFO` notification via [control #3197](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3197) accepted event **1013** (HTTP202), and independent [delivery readback #3198](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3198) confirmed **HTTP200 / DELIVERED / attempt1 / no error** at 2026-10-10T19:21:57.615219Z (2026-10-11 IST). It communicates the default two integrated correcting passes, source119 historical exception, final approved overlay/Spring READY and strict actor/TTS/audio QA prerequisites. **Next user `continue` resumes source119 TARGETED Correction Pass1**, not repeat full reviews.
+
