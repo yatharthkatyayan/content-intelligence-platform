@@ -141,11 +141,9 @@ For a genuinely new next-Short cycle, the focused creative startup set is:
 - `docs/SHORT_IDEA_BACKLOG.md`;
 - `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`.
 
-Load other documents only when the current stage requires them. Examples:
-`PLATFORM_CAPABILITIES.md` for platform/control operations,
-`ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md` for caption work,
-`PLATFORM_NOTIFICATIONS.md` before sending Telegram, and
-`FUTURE_SCOPE.md` when future scope actually changes.
+**MANDATORY:** follow the complete stage-to-document reading map in `docs/AGENT_BOOTSTRAP.md` after inspecting the active run. For idea generation/score/selection read `docs/SHORT_IDEA_BACKLOG.md`, `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` and `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md` in full. For original dubbed audio, provider/chunk/WhisperX decisions, and caption verification, read the **entire** `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`, source-specific pass ledger, relevant `docs/PLATFORM_CAPABILITIES.md` sections and actual supervisor code. For framing, source evidence, CreativePlan, render and post-render QA follow the creative, finishing and score ledgers referenced in the bootstrap map. Read `docs/PLATFORM_NOTIFICATIONS.md` before Telegram and `docs/FUTURE_SCOPE.md` when scope changes.
+
+Only truly unrelated historical files are optional. “Read two startup docs” and “skim a capability index” do not satisfy stage-readiness. For source119, preserve the active 14s/2s ASR job; 30s/6s is a pending implementation, not a current worker setting.
 
 `PROJECT_CONTEXT.md`, `FUTURE_CHAT_HANDOFF.md` and other chronological
 history remain available as deep references but are not required merely to
