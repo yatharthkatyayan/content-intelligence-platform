@@ -1,0 +1,2521 @@
+{
+  "version": 1,
+  "sourceContentId": 119,
+  "pass": 2,
+  "status": "PASS_2_CHUNK_8_PROVISIONAL_CONTEXTUAL_REVIEW",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "priorPass2CumulativeReviewed": 1120,
+  "firstWordIndex": 1120,
+  "lastWordIndex": 1279,
+  "reviewedWordCount": 160,
+  "pass2CumulativeReviewed": 1280,
+  "nextOriginalWordIndex": 1280,
+  "originalWordClockModificationCount": 0,
+  "sourceWordsMutated": false,
+  "reviewMode": "Independent indexed second contextual review of all 160 original Spring raw words and independently inspected source-attached English-dub CC source segments; previous Pass1 was consulted only for discrepancy tracking after raw/CC inspection. Model did not directly hear episode original English dub; timing/caption approval requires genuine acoustic evidence.",
+  "sourceRawIssue": 3081,
+  "sourceCCIssue": 3083,
+  "sourceMatchedAudioDiagnostics": [],
+  "reviewedFromDirectAudio": false,
+  "provisionalLexicalCorrections": [
+    {
+      "index": 1148,
+      "original": "berries.",
+      "proposed": "barriers.",
+      "type": "LEXICAL_HYPOTHESIS_CC202_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1214,
+      "original": "uro",
+      "proposed": "Uro",
+      "type": "CANONICAL_CAPITALIZATION_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1255,
+      "original": "Okotsu.",
+      "proposed": "Okkotsu.",
+      "type": "CANONICAL_NAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1259,
+      "original": "Okotsu",
+      "proposed": "Okkotsu",
+      "type": "CANONICAL_NAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    }
+  ],
+  "unresolvedSourceCaptionSafety": [
+    {
+      "timeSeconds": [
+        1110.358,
+        1116.6
+      ],
+      "rawIndexes": [
+        1118,
+        1125
+      ],
+      "why": "Earlier garbled CC196–199 splice barrier dialogue and `Let's settle this nice and sweet`; independent audio lexical/speaker timing not proven, despite many matching later tokens.",
+      "evidence": [
+        3081,
+        3083,
+        3108,
+        3109
+      ]
+    },
+    {
+      "timeSeconds": [
+        1128.44,
+        1131.87
+      ],
+      "rawIndexes": [
+        1145,
+        1148
+      ],
+      "why": "Original raw `berries.` vs dub CC202 `barriers.`. Raw1148 spans 2.603s, overruns the 1130s cue; spelling hypothesis does NOT certify clock or voice.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1132.5,
+        1140.2
+      ],
+      "rawIndexes": [
+        1149,
+        1158
+      ],
+      "why": "Kurourushi/Sokuro/Urushi token boundaries disagree with CC203–204 `Kuro-Orushi`, `So Kuro-Orushi`; do not merge/split existing word clocks or invent missing `So` timing.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1152.5,
+        1157.4
+      ],
+      "rawIndexes": [
+        1190,
+        1191
+      ],
+      "why": "Narrator `And so the barriers ... collapsed` crosses a 3.18s raw-word pause and separate CC207/208 cues; retain authentic dramatic pause, do not stretch/substitute native words.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1163.3,
+        1171.1
+      ],
+      "rawIndexes": [
+        1192,
+        1197
+      ],
+      "why": "Original raw `Kudo Urushi's still alive! Tim,` vs CC209–210 `How's Kuro-Orushi still alive? Damn, ...`; missing/how's and 5.948s raw `Tim,` span cannot be fixed or captioned from subtitle timestamps.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1182.6,
+        1185.4
+      ],
+      "rawIndexes": [
+        1212,
+        1214
+      ],
+      "why": "Shouted `Fujiwara!` raw holds 1.682s across overlapping CC212–214; `uro` proper-name case and utterance/speaker transitions need audio confirmation before native captions.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1188.1,
+        1190.6
+      ],
+      "rawIndexes": [
+        1216,
+        1225
+      ],
+      "why": "CC216 and raw `You and the Roach were never invited to my table` mostly agree, but raw1218 `the` has confidence0.054. Lexical corroboration not independent acoustic approval.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1190.452,
+        1197.778
+      ],
+      "rawIndexes": [
+        1225,
+        1226
+      ],
+      "why": "Unindexed potential spoken attack `Granite Blast` is present in original dubbed CC217 at1191–1195, with no global original aligned words between raw1225 and1226; do not fabricate native attack caption timing or claim silent audio.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1217.398,
+        1221.643
+      ],
+      "rawIndexes": [
+        1250,
+        1251
+      ],
+      "why": "Original raw1250 `Now...` holds4.242s, while CC220 ends1219 and cue221 `Welcome` begins1221; cannot assume entire held word is spoken or use unsafely timed native caption.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1225.3,
+        1235
+      ],
+      "rawIndexes": [
+        1255,
+        1259
+      ],
+      "why": "Proper-name tokens `Okotsu` in source CC222–223 and original raw require optional canonical `Okkotsu` spelling, but name corrections are unapproved and do not alter spoken timing.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1240.95,
+        1243.3
+      ],
+      "rawIndexes": [
+        1275,
+        1279
+      ],
+      "why": "Raw `However, his maximum output is` continues at next original index1280; phase boundary is NOT evidence of a missing sentence or a reason to add words.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    }
+  ],
+  "reviewedLowConfidenceOriginalIndexes": [
+    1122,
+    1144,
+    1156,
+    1196,
+    1202,
+    1218
+  ],
+  "reviewedCCLexicalDisagreementIndexes": [
+    1148,
+    1149,
+    1150,
+    1157,
+    1158,
+    1192,
+    1193,
+    1196
+  ],
+  "words": [
+    {
+      "index": 1120,
+      "original": "let's",
+      "start": 1114.645,
+      "end": 1114.846,
+      "asrConfidence": 0.594,
+      "ccCueIds": [
+        198,
+        199
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Start of `let's settle this nice and sweet` after overlapping/garbled CC197–199; phrase appears in CC199, but source speaker handoff is not independently acoustic-confirmed."
+    },
+    {
+      "index": 1121,
+      "original": "settle",
+      "start": 1114.966,
+      "end": 1115.266,
+      "asrConfidence": 0.814,
+      "ccCueIds": [
+        198,
+        199
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1121 `settle` (1114.966–1115.266s), CC 198,199; co-timed lexical form present but affected by documented source-caption safety window 1110.358–1116.6s. No acoustic approval."
+    },
+    {
+      "index": 1122,
+      "original": "this",
+      "start": 1115.306,
+      "end": 1115.446,
+      "asrConfidence": 0.417,
+      "ccCueIds": [
+        199
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original ASR confidence 0.417. Co-timed CC199 supports `this`; do not upgrade to confirmed original-audio lexical identity."
+    },
+    {
+      "index": 1123,
+      "original": "nice",
+      "start": 1115.687,
+      "end": 1115.907,
+      "asrConfidence": 0.658,
+      "ccCueIds": [
+        199
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1123 `nice` (1115.687–1115.907s), CC 199; co-timed lexical form present but affected by documented source-caption safety window 1110.358–1116.6s. No acoustic approval."
+    },
+    {
+      "index": 1124,
+      "original": "and",
+      "start": 1116.027,
+      "end": 1116.127,
+      "asrConfidence": 0.553,
+      "ccCueIds": [
+        199
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1124 `and` (1116.027–1116.127s), CC 199; co-timed lexical form present but affected by documented source-caption safety window 1110.358–1116.6s. No acoustic approval."
+    },
+    {
+      "index": 1125,
+      "original": "sweet",
+      "start": 1116.187,
+      "end": 1116.508,
+      "asrConfidence": 0.609,
+      "ccCueIds": [
+        199
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1125 `sweet` (1116.187–1116.508s), CC 199; co-timed lexical form present but affected by documented source-caption safety window 1110.358–1116.6s. No acoustic approval."
+    },
+    {
+      "index": 1126,
+      "original": "at",
+      "start": 1119.552,
+      "end": 1119.652,
+      "asrConfidence": 0.758,
+      "ccCueIds": [
+        200
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1126 `at` (1119.552–1119.652s; ASR 0.758) with original dubbed CC cue 200. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1127,
+      "original": "that",
+      "start": 1119.752,
+      "end": 1119.952,
+      "asrConfidence": 0.857,
+      "ccCueIds": [
+        200
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1127 `that` (1119.752–1119.952s; ASR 0.857) with original dubbed CC cue 200. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1128,
+      "original": "moment",
+      "start": 1120.092,
+      "end": 1120.433,
+      "asrConfidence": 0.872,
+      "ccCueIds": [
+        200
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1128 `moment` (1120.092–1120.433s; ASR 0.872) with original dubbed CC cue 200. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1129,
+      "original": "the",
+      "start": 1120.733,
+      "end": 1120.833,
+      "asrConfidence": 0.893,
+      "ccCueIds": [
+        200
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1129 `the` (1120.733–1120.833s; ASR 0.893) with original dubbed CC cue 200. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1130,
+      "original": "black",
+      "start": 1120.893,
+      "end": 1121.174,
+      "asrConfidence": 0.99,
+      "ccCueIds": [
+        200
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1130 `black` (1120.893–1121.174s; ASR 0.99) with original dubbed CC cue 200. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1131,
+      "original": "devil",
+      "start": 1121.294,
+      "end": 1121.654,
+      "asrConfidence": 0.817,
+      "ccCueIds": [
+        200
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1131 `devil` (1121.294–1121.654s; ASR 0.817) with original dubbed CC cue 200. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1132,
+      "original": "of",
+      "start": 1121.714,
+      "end": 1121.795,
+      "asrConfidence": 0.828,
+      "ccCueIds": [
+        200
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1132 `of` (1121.714–1121.795s; ASR 0.828) with original dubbed CC cue 200. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1133,
+      "original": "the",
+      "start": 1121.835,
+      "end": 1121.915,
+      "asrConfidence": 0.815,
+      "ccCueIds": [
+        200
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1133 `the` (1121.835–1121.915s; ASR 0.815) with original dubbed CC cue 200. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1134,
+      "original": "modern",
+      "start": 1121.995,
+      "end": 1122.335,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        200,
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1134 `modern` (1121.995–1122.335s; ASR 0.885) with original dubbed CC cue 200,201. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1135,
+      "original": "age",
+      "start": 1122.455,
+      "end": 1122.696,
+      "asrConfidence": 0.75,
+      "ccCueIds": [
+        200,
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1135 `age` (1122.455–1122.696s; ASR 0.75) with original dubbed CC cue 200,201. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1136,
+      "original": "I",
+      "start": 1123.397,
+      "end": 1123.557,
+      "asrConfidence": 0.782,
+      "ccCueIds": [
+        200,
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1136 `I` (1123.397–1123.557s; ASR 0.782) with original dubbed CC cue 200,201. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1137,
+      "original": "told",
+      "start": 1123.717,
+      "end": 1124.178,
+      "asrConfidence": 0.888,
+      "ccCueIds": [
+        200,
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1137 `told` (1123.717–1124.178s; ASR 0.888) with original dubbed CC cue 200,201. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1138,
+      "original": "you",
+      "start": 1124.238,
+      "end": 1124.438,
+      "asrConfidence": 0.935,
+      "ccCueIds": [
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1138 `you` (1124.238–1124.438s; ASR 0.935) with original dubbed CC cue 201. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1139,
+      "original": "I",
+      "start": 1125.562,
+      "end": 1125.722,
+      "asrConfidence": 0.912,
+      "ccCueIds": [
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1139 `I` (1125.562–1125.722s; ASR 0.912) with original dubbed CC cue 201. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1140,
+      "original": "like",
+      "start": 1125.823,
+      "end": 1126.043,
+      "asrConfidence": 0.553,
+      "ccCueIds": [
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1140 `like` (1125.823–1126.043s; ASR 0.553) with original dubbed CC cue 201. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1141,
+      "original": "the",
+      "start": 1126.083,
+      "end": 1126.283,
+      "asrConfidence": 0.798,
+      "ccCueIds": [
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1141 `the` (1126.083–1126.283s; ASR 0.798) with original dubbed CC cue 201. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1142,
+      "original": "taste",
+      "start": 1126.323,
+      "end": 1126.743,
+      "asrConfidence": 0.785,
+      "ccCueIds": [
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1142 `taste` (1126.323–1126.743s; ASR 0.785) with original dubbed CC cue 201. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1143,
+      "original": "of",
+      "start": 1126.844,
+      "end": 1126.964,
+      "asrConfidence": 0.714,
+      "ccCueIds": [
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1143 `of` (1126.844–1126.964s; ASR 0.714) with original dubbed CC cue 201. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1144,
+      "original": "iron!",
+      "start": 1127.264,
+      "end": 1127.905,
+      "asrConfidence": 0.345,
+      "ccCueIds": [
+        201
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Confidence0.345 on `iron!`, although CC201 supports `taste of iron`; retain acoustic uncertainty."
+    },
+    {
+      "index": 1145,
+      "original": "Flew",
+      "start": 1128.445,
+      "end": 1128.685,
+      "asrConfidence": 0.736,
+      "ccCueIds": [
+        201,
+        202
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1145 `Flew` (1128.445–1128.685s), CC 201,202; co-timed lexical form present but affected by documented source-caption safety window 1128.44–1131.87s. No acoustic approval."
+    },
+    {
+      "index": 1146,
+      "original": "into",
+      "start": 1128.806,
+      "end": 1129.046,
+      "asrConfidence": 0.904,
+      "ccCueIds": [
+        201,
+        202
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1146 `into` (1128.806–1129.046s), CC 201,202; co-timed lexical form present but affected by documented source-caption safety window 1128.44–1131.87s. No acoustic approval."
+    },
+    {
+      "index": 1147,
+      "original": "the",
+      "start": 1129.106,
+      "end": 1129.206,
+      "asrConfidence": 0.825,
+      "ccCueIds": [
+        202
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1147 `the` (1129.106–1129.206s), CC 202; co-timed lexical form present but affected by documented source-caption safety window 1128.44–1131.87s. No acoustic approval."
+    },
+    {
+      "index": 1148,
+      "original": "berries.",
+      "start": 1129.266,
+      "end": 1131.869,
+      "asrConfidence": 0.659,
+      "ccCueIds": [
+        202
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "barriers.",
+      "note": "Raw says `berries.` held 2.603s across CC202 `Flew into the barriers.`; candidate `barriers.` is spelling/lexical ONLY. Native word timing unsafe."
+    },
+    {
+      "index": 1149,
+      "original": "Kuroo",
+      "start": 1132.569,
+      "end": 1133.01,
+      "asrConfidence": 0.698,
+      "ccCueIds": [
+        203
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original `Kuroo` with next token `Urushi` corresponds contextually to character Kurourushi / CC203 Kuro-Orushi. No one-to-one canonical time-preserving replacement proven."
+    },
+    {
+      "index": 1150,
+      "original": "Urushi",
+      "start": 1133.07,
+      "end": 1133.43,
+      "asrConfidence": 0.51,
+      "ccCueIds": [
+        203
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Urushi` second half of CC203 name; don't merge raw1149 and1150 or rewrite word clock."
+    },
+    {
+      "index": 1151,
+      "original": "had",
+      "start": 1134.051,
+      "end": 1134.171,
+      "asrConfidence": 0.933,
+      "ccCueIds": [
+        203
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1151 `had` (1134.051–1134.171s), CC 203; co-timed lexical form present but affected by documented source-caption safety window 1132.5–1140.2s. No acoustic approval."
+    },
+    {
+      "index": 1152,
+      "original": "completed",
+      "start": 1134.231,
+      "end": 1134.691,
+      "asrConfidence": 0.91,
+      "ccCueIds": [
+        203
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1152 `completed` (1134.231–1134.691s), CC 203; co-timed lexical form present but affected by documented source-caption safety window 1132.5–1140.2s. No acoustic approval."
+    },
+    {
+      "index": 1153,
+      "original": "Parthenogenesis",
+      "start": 1134.772,
+      "end": 1135.833,
+      "asrConfidence": 0.86,
+      "ccCueIds": [
+        203
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Technical word `Parthenogenesis` appears in original CC203 and raw; 1.061s duration is plausible but not acoustically audited."
+    },
+    {
+      "index": 1154,
+      "original": "before",
+      "start": 1135.893,
+      "end": 1136.173,
+      "asrConfidence": 0.798,
+      "ccCueIds": [
+        203
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1154 `before` (1135.893–1136.173s), CC 203; co-timed lexical form present but affected by documented source-caption safety window 1132.5–1140.2s. No acoustic approval."
+    },
+    {
+      "index": 1155,
+      "original": "going",
+      "start": 1136.213,
+      "end": 1136.473,
+      "asrConfidence": 0.682,
+      "ccCueIds": [
+        203
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1155 `going` (1136.213–1136.473s), CC 203; co-timed lexical form present but affected by documented source-caption safety window 1132.5–1140.2s. No acoustic approval."
+    },
+    {
+      "index": 1156,
+      "original": "dormant.",
+      "start": 1136.553,
+      "end": 1136.874,
+      "asrConfidence": 0.487,
+      "ccCueIds": [
+        203
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1156 `dormant.` (1136.553–1136.874s), CC 203; co-timed lexical form present but affected by documented source-caption safety window 1132.5–1140.2s. No acoustic approval."
+    },
+    {
+      "index": 1157,
+      "original": "Sokuro",
+      "start": 1138.986,
+      "end": 1139.507,
+      "asrConfidence": 0.804,
+      "ccCueIds": [
+        204
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Sokuro` likely combines `So` with a Kurourushi syllable per CC204. Missing/split word timing cannot be inferred; keep unsafe."
+    },
+    {
+      "index": 1158,
+      "original": "Urushi",
+      "start": 1139.567,
+      "end": 1140.068,
+      "asrConfidence": 0.761,
+      "ccCueIds": [
+        204
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Name tail `Urushi` matches context but two-part raw vs subtitle single spelling is not an approved word-level alignment."
+    },
+    {
+      "index": 1159,
+      "original": "was",
+      "start": 1140.128,
+      "end": 1140.268,
+      "asrConfidence": 0.889,
+      "ccCueIds": [
+        204
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1159 `was` (1140.128–1140.268s), CC 204; co-timed lexical form present but affected by documented source-caption safety window 1132.5–1140.2s. No acoustic approval."
+    },
+    {
+      "index": 1160,
+      "original": "still",
+      "start": 1140.328,
+      "end": 1140.549,
+      "asrConfidence": 0.827,
+      "ccCueIds": [
+        204
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1160 `still` (1140.328–1140.549s; ASR 0.827) with original dubbed CC cue 204. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1161,
+      "original": "alive",
+      "start": 1140.609,
+      "end": 1140.969,
+      "asrConfidence": 0.952,
+      "ccCueIds": [
+        204
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1161 `alive` (1140.609–1140.969s; ASR 0.952) with original dubbed CC cue 204. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1162,
+      "original": "and",
+      "start": 1141.01,
+      "end": 1141.11,
+      "asrConfidence": 0.742,
+      "ccCueIds": [
+        204
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1162 `and` (1141.01–1141.11s; ASR 0.742) with original dubbed CC cue 204. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1163,
+      "original": "well",
+      "start": 1141.19,
+      "end": 1141.45,
+      "asrConfidence": 0.941,
+      "ccCueIds": [
+        204
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1163 `well` (1141.19–1141.45s; ASR 0.941) with original dubbed CC cue 204. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1164,
+      "original": "as",
+      "start": 1141.53,
+      "end": 1141.61,
+      "asrConfidence": 0.827,
+      "ccCueIds": [
+        204
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1164 `as` (1141.53–1141.61s; ASR 0.827) with original dubbed CC cue 204. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1165,
+      "original": "a",
+      "start": 1141.65,
+      "end": 1141.67,
+      "asrConfidence": 0.999,
+      "ccCueIds": [
+        204
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1165 `a` (1141.65–1141.67s; ASR 0.999) with original dubbed CC cue 204. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1166,
+      "original": "cursed",
+      "start": 1141.751,
+      "end": 1142.071,
+      "asrConfidence": 0.811,
+      "ccCueIds": [
+        204,
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1166 `cursed` (1141.751–1142.071s; ASR 0.811) with original dubbed CC cue 204,205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1167,
+      "original": "spirit.",
+      "start": 1142.171,
+      "end": 1142.572,
+      "asrConfidence": 0.953,
+      "ccCueIds": [
+        204,
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1167 `spirit.` (1142.171–1142.572s; ASR 0.953) with original dubbed CC cue 204,205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1168,
+      "original": "The",
+      "start": 1143.153,
+      "end": 1143.273,
+      "asrConfidence": 0.724,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1168 `The` (1143.153–1143.273s; ASR 0.724) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1169,
+      "original": "complex",
+      "start": 1143.333,
+      "end": 1143.854,
+      "asrConfidence": 0.917,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1169 `complex` (1143.333–1143.854s; ASR 0.917) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1170,
+      "original": "forces",
+      "start": 1143.914,
+      "end": 1144.294,
+      "asrConfidence": 0.791,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1170 `forces` (1143.914–1144.294s; ASR 0.791) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1171,
+      "original": "of",
+      "start": 1144.355,
+      "end": 1144.415,
+      "asrConfidence": 0.75,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1171 `of` (1144.355–1144.415s; ASR 0.75) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1172,
+      "original": "their",
+      "start": 1144.455,
+      "end": 1144.595,
+      "asrConfidence": 0.825,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1172 `their` (1144.455–1144.595s; ASR 0.825) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1173,
+      "original": "domains",
+      "start": 1144.635,
+      "end": 1145.156,
+      "asrConfidence": 0.732,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1173 `domains` (1144.635–1145.156s; ASR 0.732) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1174,
+      "original": "had",
+      "start": 1145.196,
+      "end": 1145.316,
+      "asrConfidence": 0.821,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1174 `had` (1145.196–1145.316s; ASR 0.821) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1175,
+      "original": "been",
+      "start": 1145.336,
+      "end": 1145.496,
+      "asrConfidence": 0.812,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1175 `been` (1145.336–1145.496s; ASR 0.812) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1176,
+      "original": "keeping",
+      "start": 1145.536,
+      "end": 1145.837,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1176 `keeping` (1145.536–1145.837s; ASR 0.885) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1177,
+      "original": "the",
+      "start": 1145.877,
+      "end": 1145.957,
+      "asrConfidence": 0.831,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1177 `the` (1145.877–1145.957s; ASR 0.831) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1178,
+      "original": "three",
+      "start": 1146.037,
+      "end": 1146.297,
+      "asrConfidence": 0.871,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1178 `three` (1146.037–1146.297s; ASR 0.871) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1179,
+      "original": "sorcerers",
+      "start": 1146.398,
+      "end": 1146.998,
+      "asrConfidence": 0.766,
+      "ccCueIds": [
+        205
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1179 `sorcerers` (1146.398–1146.998s; ASR 0.766) with original dubbed CC cue 205. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1180,
+      "original": "in",
+      "start": 1147.079,
+      "end": 1147.159,
+      "asrConfidence": 0.984,
+      "ccCueIds": [
+        205,
+        206
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1180 `in` (1147.079–1147.159s; ASR 0.984) with original dubbed CC cue 205,206. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1181,
+      "original": "check.",
+      "start": 1147.239,
+      "end": 1147.559,
+      "asrConfidence": 0.994,
+      "ccCueIds": [
+        205,
+        206
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1181 `check.` (1147.239–1147.559s; ASR 0.994) with original dubbed CC cue 205,206. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1182,
+      "original": "But",
+      "start": 1148.16,
+      "end": 1148.3,
+      "asrConfidence": 0.861,
+      "ccCueIds": [
+        205,
+        206
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1182 `But` (1148.16–1148.3s; ASR 0.861) with original dubbed CC cue 205,206. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1183,
+      "original": "this",
+      "start": 1148.34,
+      "end": 1148.521,
+      "asrConfidence": 0.85,
+      "ccCueIds": [
+        205,
+        206
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1183 `this` (1148.34–1148.521s; ASR 0.85) with original dubbed CC cue 205,206. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1184,
+      "original": "intruder...",
+      "start": 1148.621,
+      "end": 1149.222,
+      "asrConfidence": 0.97,
+      "ccCueIds": [
+        205,
+        206
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1184 `intruder...` (1148.621–1149.222s; ASR 0.97) with original dubbed CC cue 205,206. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1185,
+      "original": "was",
+      "start": 1149.831,
+      "end": 1150.012,
+      "asrConfidence": 0.854,
+      "ccCueIds": [
+        206
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1185 `was` (1149.831–1150.012s; ASR 0.854) with original dubbed CC cue 206. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1186,
+      "original": "unexpected,",
+      "start": 1150.092,
+      "end": 1150.832,
+      "asrConfidence": 0.878,
+      "ccCueIds": [
+        206
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1186 `unexpected,` (1150.092–1150.832s; ASR 0.878) with original dubbed CC cue 206. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1187,
+      "original": "and",
+      "start": 1152.033,
+      "end": 1152.134,
+      "asrConfidence": 0.779,
+      "ccCueIds": [
+        207
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1187 `and` (1152.033–1152.134s; ASR 0.779) with original dubbed CC cue 207. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1188,
+      "original": "so",
+      "start": 1152.214,
+      "end": 1152.394,
+      "asrConfidence": 0.898,
+      "ccCueIds": [
+        207
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1188 `so` (1152.214–1152.394s; ASR 0.898) with original dubbed CC cue 207. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1189,
+      "original": "the",
+      "start": 1152.414,
+      "end": 1152.514,
+      "asrConfidence": 0.683,
+      "ccCueIds": [
+        207
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1189 `the` (1152.414–1152.514s), CC 207; co-timed lexical form present but affected by documented source-caption safety window 1152.5–1157.4s. No acoustic approval."
+    },
+    {
+      "index": 1190,
+      "original": "barriers",
+      "start": 1152.594,
+      "end": 1153.335,
+      "asrConfidence": 0.883,
+      "ccCueIds": [
+        207
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1190 `barriers` (1152.594–1153.335s), CC 207; co-timed lexical form present but affected by documented source-caption safety window 1152.5–1157.4s. No acoustic approval."
+    },
+    {
+      "index": 1191,
+      "original": "collapsed.",
+      "start": 1156.517,
+      "end": 1157.218,
+      "asrConfidence": 0.867,
+      "ccCueIds": [
+        208
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `collapsed.` follows `barriers` by >3.18s (CC207–208 split). This may be intentional pause; no automated caption hold across unspoken interval."
+    },
+    {
+      "index": 1192,
+      "original": "Kudo",
+      "start": 1163.426,
+      "end": 1163.686,
+      "asrConfidence": 0.815,
+      "ccCueIds": [
+        209
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Kudo` differs CC209 `How's Kuro-Orushi`; incomplete opening and name segmentation prevent native caption certification."
+    },
+    {
+      "index": 1193,
+      "original": "Urushi's",
+      "start": 1163.726,
+      "end": 1164.107,
+      "asrConfidence": 0.603,
+      "ccCueIds": [
+        209
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Urushi's` vs CC209 Kuro-Orushi; the possessive may be an ASR artifact; do not invent `How's` index or exact name boundary."
+    },
+    {
+      "index": 1194,
+      "original": "still",
+      "start": 1164.127,
+      "end": 1164.347,
+      "asrConfidence": 0.836,
+      "ccCueIds": [
+        209
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1194 `still` (1164.127–1164.347s), CC 209; co-timed lexical form present but affected by documented source-caption safety window 1163.3–1171.1s. No acoustic approval."
+    },
+    {
+      "index": 1195,
+      "original": "alive!",
+      "start": 1164.407,
+      "end": 1164.848,
+      "asrConfidence": 0.832,
+      "ccCueIds": [
+        209
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1195 `alive!` (1164.407–1164.848s), CC 209; co-timed lexical form present but affected by documented source-caption safety window 1163.3–1171.1s. No acoustic approval."
+    },
+    {
+      "index": 1196,
+      "original": "Tim,",
+      "start": 1164.868,
+      "end": 1170.816,
+      "asrConfidence": 0.463,
+      "ccCueIds": [
+        209,
+        210
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Tim,` duration5.948s, while CC210 `Damn, I can't use...` spans this region. Acoustic word and clock unsafe; do NOT blindly substitute `Damn,`."
+    },
+    {
+      "index": 1197,
+      "original": "I",
+      "start": 1171.176,
+      "end": 1171.216,
+      "asrConfidence": 0.998,
+      "ccCueIds": [
+        210
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1197 `I` (1171.176–1171.216s; ASR 0.998) with original dubbed CC cue 210. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1198,
+      "original": "can't",
+      "start": 1171.256,
+      "end": 1171.477,
+      "asrConfidence": 0.879,
+      "ccCueIds": [
+        210
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1198 `can't` (1171.256–1171.477s; ASR 0.879) with original dubbed CC cue 210. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1199,
+      "original": "use",
+      "start": 1171.557,
+      "end": 1171.657,
+      "asrConfidence": 0.78,
+      "ccCueIds": [
+        210
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1199 `use` (1171.557–1171.657s; ASR 0.78) with original dubbed CC cue 210. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1200,
+      "original": "my",
+      "start": 1171.697,
+      "end": 1171.797,
+      "asrConfidence": 0.99,
+      "ccCueIds": [
+        210
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1200 `my` (1171.697–1171.797s; ASR 0.99) with original dubbed CC cue 210. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1201,
+      "original": "technique",
+      "start": 1171.837,
+      "end": 1172.278,
+      "asrConfidence": 0.774,
+      "ccCueIds": [
+        210
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1201 `technique` (1171.837–1172.278s; ASR 0.774) with original dubbed CC cue 210. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1202,
+      "original": "right",
+      "start": 1172.298,
+      "end": 1172.458,
+      "asrConfidence": 0.353,
+      "ccCueIds": [
+        210
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Raw `right` ASR confidence0.353, supported lexically by cue210; exact articulation not certified."
+    },
+    {
+      "index": 1203,
+      "original": "after",
+      "start": 1172.478,
+      "end": 1172.678,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        210
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1203 `after` (1172.478–1172.678s; ASR 0.885) with original dubbed CC cue 210. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1204,
+      "original": "domain",
+      "start": 1172.718,
+      "end": 1173.039,
+      "asrConfidence": 0.86,
+      "ccCueIds": [
+        210,
+        211
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1204 `domain` (1172.718–1173.039s; ASR 0.86) with original dubbed CC cue 210,211. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1205,
+      "original": "expansion.",
+      "start": 1173.083,
+      "end": 1173.763,
+      "asrConfidence": 0.839,
+      "ccCueIds": [
+        210,
+        211
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1205 `expansion.` (1173.083–1173.763s; ASR 0.839) with original dubbed CC cue 210,211. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1206,
+      "original": "How",
+      "start": 1181.05,
+      "end": 1181.21,
+      "asrConfidence": 0.955,
+      "ccCueIds": [
+        212
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1206 `How` (1181.05–1181.21s; ASR 0.955) with original dubbed CC cue 212. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1207,
+      "original": "dare",
+      "start": 1181.33,
+      "end": 1181.57,
+      "asrConfidence": 0.9,
+      "ccCueIds": [
+        212
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1207 `dare` (1181.33–1181.57s; ASR 0.9) with original dubbed CC cue 212. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1208,
+      "original": "you",
+      "start": 1181.61,
+      "end": 1181.731,
+      "asrConfidence": 0.975,
+      "ccCueIds": [
+        212
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1208 `you` (1181.61–1181.731s; ASR 0.975) with original dubbed CC cue 212. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1209,
+      "original": "take",
+      "start": 1181.811,
+      "end": 1182.031,
+      "asrConfidence": 0.853,
+      "ccCueIds": [
+        212,
+        213
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1209 `take` (1181.811–1182.031s; ASR 0.853) with original dubbed CC cue 212,213. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1210,
+      "original": "my",
+      "start": 1182.091,
+      "end": 1182.271,
+      "asrConfidence": 0.983,
+      "ccCueIds": [
+        212,
+        213
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1210 `my` (1182.091–1182.271s; ASR 0.983) with original dubbed CC cue 212,213. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1211,
+      "original": "arm!",
+      "start": 1182.491,
+      "end": 1182.651,
+      "asrConfidence": 0.943,
+      "ccCueIds": [
+        212,
+        213
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1211 `arm!` (1182.491–1182.651s), CC 212,213; co-timed lexical form present but affected by documented source-caption safety window 1182.6–1185.4s. No acoustic approval."
+    },
+    {
+      "index": 1212,
+      "original": "Fujiwara!",
+      "start": 1182.671,
+      "end": 1184.353,
+      "asrConfidence": 0.671,
+      "ccCueIds": [
+        212,
+        213,
+        214
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Shouted `Fujiwara!` holds1.682s and touches CC212–214. Source-word caption duration and speaker transition need direct audio."
+    },
+    {
+      "index": 1213,
+      "original": "Enough,",
+      "start": 1184.533,
+      "end": 1184.893,
+      "asrConfidence": 0.709,
+      "ccCueIds": [
+        213,
+        214
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1213 `Enough,` (1184.533–1184.893s), CC 213,214; co-timed lexical form present but affected by documented source-caption safety window 1182.6–1185.4s. No acoustic approval."
+    },
+    {
+      "index": 1214,
+      "original": "uro",
+      "start": 1184.987,
+      "end": 1185.367,
+      "asrConfidence": 0.75,
+      "ccCueIds": [
+        213,
+        214,
+        215,
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "Uro",
+      "note": "Raw `uro` context indicates Uro, proper-noun capitalization-only hypothesis; no source-time change."
+    },
+    {
+      "index": 1215,
+      "original": "quiet",
+      "start": 1185.827,
+      "end": 1186.348,
+      "asrConfidence": 0.933,
+      "ccCueIds": [
+        214,
+        215,
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "`quiet` case may be sentence-opening `Quiet.` from cue215; case/context only, no audio revision."
+    },
+    {
+      "index": 1216,
+      "original": "you",
+      "start": 1187.95,
+      "end": 1188.09,
+      "asrConfidence": 0.926,
+      "ccCueIds": [
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1216 `you` (1187.95–1188.09s; ASR 0.926) with original dubbed CC cue 216. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1217,
+      "original": "and",
+      "start": 1188.17,
+      "end": 1188.23,
+      "asrConfidence": 0.688,
+      "ccCueIds": [
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1217 `and` (1188.17–1188.23s), CC 216; co-timed lexical form present but affected by documented source-caption safety window 1188.1–1190.6s. No acoustic approval."
+    },
+    {
+      "index": 1218,
+      "original": "the",
+      "start": 1188.25,
+      "end": 1188.31,
+      "asrConfidence": 0.054,
+      "ccCueIds": [
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `the` confidence0.054 despite CC216 same word; do not certify from subtitles alone."
+    },
+    {
+      "index": 1219,
+      "original": "roach",
+      "start": 1188.35,
+      "end": 1188.65,
+      "asrConfidence": 0.856,
+      "ccCueIds": [
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1219 `roach` (1188.35–1188.65s), CC 216; co-timed lexical form present but affected by documented source-caption safety window 1188.1–1190.6s. No acoustic approval."
+    },
+    {
+      "index": 1220,
+      "original": "were",
+      "start": 1188.69,
+      "end": 1188.871,
+      "asrConfidence": 0.594,
+      "ccCueIds": [
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1220 `were` (1188.69–1188.871s), CC 216; co-timed lexical form present but affected by documented source-caption safety window 1188.1–1190.6s. No acoustic approval."
+    },
+    {
+      "index": 1221,
+      "original": "never",
+      "start": 1188.931,
+      "end": 1189.191,
+      "asrConfidence": 0.977,
+      "ccCueIds": [
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1221 `never` (1188.931–1189.191s), CC 216; co-timed lexical form present but affected by documented source-caption safety window 1188.1–1190.6s. No acoustic approval."
+    },
+    {
+      "index": 1222,
+      "original": "invited",
+      "start": 1189.211,
+      "end": 1189.752,
+      "asrConfidence": 0.507,
+      "ccCueIds": [
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1222 `invited` (1189.211–1189.752s), CC 216; co-timed lexical form present but affected by documented source-caption safety window 1188.1–1190.6s. No acoustic approval."
+    },
+    {
+      "index": 1223,
+      "original": "to",
+      "start": 1189.772,
+      "end": 1189.812,
+      "asrConfidence": 0.812,
+      "ccCueIds": [
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1223 `to` (1189.772–1189.812s), CC 216; co-timed lexical form present but affected by documented source-caption safety window 1188.1–1190.6s. No acoustic approval."
+    },
+    {
+      "index": 1224,
+      "original": "my",
+      "start": 1189.892,
+      "end": 1190.112,
+      "asrConfidence": 0.966,
+      "ccCueIds": [
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1224 `my` (1189.892–1190.112s), CC 216; co-timed lexical form present but affected by documented source-caption safety window 1188.1–1190.6s. No acoustic approval."
+    },
+    {
+      "index": 1225,
+      "original": "table",
+      "start": 1190.172,
+      "end": 1190.452,
+      "asrConfidence": 0.514,
+      "ccCueIds": [
+        216
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "After `table` ends1190.452s, dub CC217 has `Granite Blast`~1191–1195 absent from indexed baseline; do not assign missing word times."
+    },
+    {
+      "index": 1226,
+      "original": "Ishigori's",
+      "start": 1197.778,
+      "end": 1198.419,
+      "asrConfidence": 0.758,
+      "ccCueIds": [
+        218
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Next raw begins1197.778s, leaving 7.326s without indexed speech, including possible `Granite Blast` from CC217. Native captions unsafe."
+    },
+    {
+      "index": 1227,
+      "original": "technique",
+      "start": 1198.479,
+      "end": 1199,
+      "asrConfidence": 0.765,
+      "ccCueIds": [
+        218
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1227 `technique` (1198.479–1199s; ASR 0.765) with original dubbed CC cue 218. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1228,
+      "original": "is",
+      "start": 1199.1,
+      "end": 1199.2,
+      "asrConfidence": 0.634,
+      "ccCueIds": [
+        218
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1228 `is` (1199.1–1199.2s; ASR 0.634) with original dubbed CC cue 218. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1229,
+      "original": "cursed",
+      "start": 1199.28,
+      "end": 1199.601,
+      "asrConfidence": 0.728,
+      "ccCueIds": [
+        218
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1229 `cursed` (1199.28–1199.601s; ASR 0.728) with original dubbed CC cue 218. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1230,
+      "original": "energy",
+      "start": 1199.721,
+      "end": 1200.081,
+      "asrConfidence": 0.781,
+      "ccCueIds": [
+        218
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1230 `energy` (1199.721–1200.081s; ASR 0.781) with original dubbed CC cue 218. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1231,
+      "original": "discharge.",
+      "start": 1200.162,
+      "end": 1200.903,
+      "asrConfidence": 0.917,
+      "ccCueIds": [
+        218
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1231 `discharge.` (1200.162–1200.903s; ASR 0.917) with original dubbed CC cue 218. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1232,
+      "original": "It's",
+      "start": 1201.423,
+      "end": 1201.543,
+      "asrConfidence": 0.956,
+      "ccCueIds": [
+        218,
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1232 `It's` (1201.423–1201.543s; ASR 0.956) with original dubbed CC cue 218,219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1233,
+      "original": "an",
+      "start": 1201.584,
+      "end": 1201.644,
+      "asrConfidence": 0.75,
+      "ccCueIds": [
+        218,
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1233 `an` (1201.584–1201.644s; ASR 0.75) with original dubbed CC cue 218,219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1234,
+      "original": "extremely",
+      "start": 1201.724,
+      "end": 1202.385,
+      "asrConfidence": 0.866,
+      "ccCueIds": [
+        218,
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1234 `extremely` (1201.724–1202.385s; ASR 0.866) with original dubbed CC cue 218,219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1235,
+      "original": "simple",
+      "start": 1202.565,
+      "end": 1202.885,
+      "asrConfidence": 0.772,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1235 `simple` (1202.565–1202.885s; ASR 0.772) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1236,
+      "original": "attack,",
+      "start": 1202.945,
+      "end": 1203.346,
+      "asrConfidence": 0.995,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1236 `attack,` (1202.945–1203.346s; ASR 0.995) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1237,
+      "original": "but",
+      "start": 1203.787,
+      "end": 1203.907,
+      "asrConfidence": 0.889,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1237 `but` (1203.787–1203.907s; ASR 0.889) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1238,
+      "original": "it",
+      "start": 1203.947,
+      "end": 1204.007,
+      "asrConfidence": 0.804,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1238 `it` (1203.947–1204.007s; ASR 0.804) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1239,
+      "original": "performs",
+      "start": 1204.067,
+      "end": 1204.628,
+      "asrConfidence": 0.818,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1239 `performs` (1204.067–1204.628s; ASR 0.818) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1240,
+      "original": "just",
+      "start": 1204.708,
+      "end": 1204.948,
+      "asrConfidence": 0.824,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1240 `just` (1204.708–1204.948s; ASR 0.824) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1241,
+      "original": "as",
+      "start": 1205.028,
+      "end": 1205.109,
+      "asrConfidence": 0.795,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1241 `as` (1205.028–1205.109s; ASR 0.795) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1242,
+      "original": "well,",
+      "start": 1205.169,
+      "end": 1205.509,
+      "asrConfidence": 0.889,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1242 `well,` (1205.169–1205.509s; ASR 0.889) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1243,
+      "original": "even",
+      "start": 1206.05,
+      "end": 1206.23,
+      "asrConfidence": 0.799,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1243 `even` (1206.05–1206.23s; ASR 0.799) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1244,
+      "original": "when",
+      "start": 1206.27,
+      "end": 1206.41,
+      "asrConfidence": 0.916,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1244 `when` (1206.27–1206.41s; ASR 0.916) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1245,
+      "original": "his",
+      "start": 1206.451,
+      "end": 1206.571,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1245 `his` (1206.451–1206.571s; ASR 0.874) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1246,
+      "original": "technique",
+      "start": 1206.631,
+      "end": 1207.172,
+      "asrConfidence": 0.796,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1246 `technique` (1206.631–1207.172s; ASR 0.796) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1247,
+      "original": "is",
+      "start": 1207.832,
+      "end": 1207.913,
+      "asrConfidence": 0.705,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1247 `is` (1207.832–1207.913s; ASR 0.705) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1248,
+      "original": "burnt",
+      "start": 1208.053,
+      "end": 1208.373,
+      "asrConfidence": 0.708,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1248 `burnt` (1208.053–1208.373s; ASR 0.708) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1249,
+      "original": "out.",
+      "start": 1208.574,
+      "end": 1208.734,
+      "asrConfidence": 0.999,
+      "ccCueIds": [
+        219
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1249 `out.` (1208.574–1208.734s; ASR 0.999) with original dubbed CC cue 219. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1250,
+      "original": "Now...",
+      "start": 1217.398,
+      "end": 1221.64,
+      "asrConfidence": 0.976,
+      "ccCueIds": [
+        220,
+        221
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Now...` held4.242s vs 2s CC220, crosses next cue221 beginning1221s. Caption hold/time unsafe."
+    },
+    {
+      "index": 1251,
+      "original": "Welcome",
+      "start": 1221.638,
+      "end": 1222.12,
+      "asrConfidence": 0.82,
+      "ccCueIds": [
+        221
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`Welcome` begins1221.638s within 2ms of raw1250 ending; boundary may be artificial, retain audio safety quarantine."
+    },
+    {
+      "index": 1252,
+      "original": "to",
+      "start": 1222.16,
+      "end": 1222.26,
+      "asrConfidence": 0.613,
+      "ccCueIds": [
+        221
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1252 `to` (1222.16–1222.26s; ASR 0.613) with original dubbed CC cue 221. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1253,
+      "original": "my",
+      "start": 1222.32,
+      "end": 1222.601,
+      "asrConfidence": 0.89,
+      "ccCueIds": [
+        221
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1253 `my` (1222.32–1222.601s; ASR 0.89) with original dubbed CC cue 221. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1254,
+      "original": "table,",
+      "start": 1222.742,
+      "end": 1223.344,
+      "asrConfidence": 0.846,
+      "ccCueIds": [
+        221
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1254 `table,` (1222.742–1223.344s; ASR 0.846) with original dubbed CC cue 221. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1255,
+      "original": "Okotsu.",
+      "start": 1225.33,
+      "end": 1225.952,
+      "asrConfidence": 0.845,
+      "ccCueIds": [
+        222
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "Okkotsu.",
+      "note": "`Okotsu.` contextual character Okkotsu; canonical orthography-only proposed, unapproved; CC222 itself spells Okotsu."
+    },
+    {
+      "index": 1256,
+      "original": "Rika,",
+      "start": 1227.376,
+      "end": 1227.757,
+      "asrConfidence": 0.878,
+      "ccCueIds": [
+        222
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1256 `Rika,` (1227.376–1227.757s), CC 222; co-timed lexical form present but affected by documented source-caption safety window 1225.3–1235s. No acoustic approval."
+    },
+    {
+      "index": 1257,
+      "original": "let's",
+      "start": 1228.459,
+      "end": 1228.64,
+      "asrConfidence": 0.901,
+      "ccCueIds": [
+        222
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1257 `let's` (1228.459–1228.64s), CC 222; co-timed lexical form present but affected by documented source-caption safety window 1225.3–1235s. No acoustic approval."
+    },
+    {
+      "index": 1258,
+      "original": "go.",
+      "start": 1228.68,
+      "end": 1228.861,
+      "asrConfidence": 0.869,
+      "ccCueIds": [
+        222
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1258 `go.` (1228.68–1228.861s), CC 222; co-timed lexical form present but affected by documented source-caption safety window 1225.3–1235s. No acoustic approval."
+    },
+    {
+      "index": 1259,
+      "original": "Okotsu",
+      "start": 1233.99,
+      "end": 1234.651,
+      "asrConfidence": 0.901,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "Okkotsu",
+      "note": "`Okotsu` contextual character Okkotsu; canonical spelling-only proposed, unapproved; CC223 spells Okotsu."
+    },
+    {
+      "index": 1260,
+      "original": "can",
+      "start": 1234.751,
+      "end": 1234.892,
+      "asrConfidence": 0.951,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1260 `can` (1234.751–1234.892s), CC 223; co-timed lexical form present but affected by documented source-caption safety window 1225.3–1235s. No acoustic approval."
+    },
+    {
+      "index": 1261,
+      "original": "discharge",
+      "start": 1234.952,
+      "end": 1235.453,
+      "asrConfidence": 0.9,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1261 `discharge` (1234.952–1235.453s), CC 223; co-timed lexical form present but affected by documented source-caption safety window 1225.3–1235s. No acoustic approval."
+    },
+    {
+      "index": 1262,
+      "original": "a",
+      "start": 1235.513,
+      "end": 1235.553,
+      "asrConfidence": 0.5,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1262 `a` (1235.513–1235.553s; ASR 0.5) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1263,
+      "original": "high",
+      "start": 1235.593,
+      "end": 1235.833,
+      "asrConfidence": 0.81,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1263 `high` (1235.593–1235.833s; ASR 0.81) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1264,
+      "original": "volume",
+      "start": 1235.913,
+      "end": 1236.314,
+      "asrConfidence": 0.671,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1264 `volume` (1235.913–1236.314s; ASR 0.671) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1265,
+      "original": "of",
+      "start": 1236.374,
+      "end": 1236.434,
+      "asrConfidence": 0.751,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1265 `of` (1236.374–1236.434s; ASR 0.751) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1266,
+      "original": "cursed",
+      "start": 1236.494,
+      "end": 1236.795,
+      "asrConfidence": 0.816,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1266 `cursed` (1236.494–1236.795s; ASR 0.816) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1267,
+      "original": "energy,",
+      "start": 1236.895,
+      "end": 1237.256,
+      "asrConfidence": 0.814,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1267 `energy,` (1236.895–1237.256s; ASR 0.814) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1268,
+      "original": "but",
+      "start": 1237.737,
+      "end": 1237.877,
+      "asrConfidence": 0.797,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1268 `but` (1237.737–1237.877s; ASR 0.797) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1269,
+      "original": "only",
+      "start": 1238.037,
+      "end": 1238.278,
+      "asrConfidence": 0.75,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1269 `only` (1238.037–1238.278s; ASR 0.75) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1270,
+      "original": "while",
+      "start": 1238.318,
+      "end": 1238.538,
+      "asrConfidence": 0.752,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1270 `while` (1238.318–1238.538s; ASR 0.752) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1271,
+      "original": "Rika",
+      "start": 1238.598,
+      "end": 1238.939,
+      "asrConfidence": 0.868,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1271 `Rika` (1238.598–1238.939s; ASR 0.868) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1272,
+      "original": "is",
+      "start": 1239.039,
+      "end": 1239.119,
+      "asrConfidence": 0.577,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1272 `is` (1239.039–1239.119s; ASR 0.577) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1273,
+      "original": "completely",
+      "start": 1239.159,
+      "end": 1239.7,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        223
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1273 `completely` (1239.159–1239.7s; ASR 0.874) with original dubbed CC cue 223. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1274,
+      "original": "manifested.",
+      "start": 1239.74,
+      "end": 1240.361,
+      "asrConfidence": 0.908,
+      "ccCueIds": [
+        223,
+        224
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared original raw index 1274 `manifested.` (1239.74–1240.361s; ASR 0.908) with original dubbed CC cue 223,224. Lexical form corroborated contextually; No original audio directly heard or timestamp altered."
+    },
+    {
+      "index": 1275,
+      "original": "However,",
+      "start": 1240.982,
+      "end": 1241.323,
+      "asrConfidence": 0.898,
+      "ccCueIds": [
+        223,
+        224
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1275 `However,` (1240.982–1241.323s), CC 223,224; co-timed lexical form present but affected by documented source-caption safety window 1240.95–1243.3s. No acoustic approval."
+    },
+    {
+      "index": 1276,
+      "original": "his",
+      "start": 1241.804,
+      "end": 1241.964,
+      "asrConfidence": 0.782,
+      "ccCueIds": [
+        224
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1276 `his` (1241.804–1241.964s), CC 224; co-timed lexical form present but affected by documented source-caption safety window 1240.95–1243.3s. No acoustic approval."
+    },
+    {
+      "index": 1277,
+      "original": "maximum",
+      "start": 1242.064,
+      "end": 1242.565,
+      "asrConfidence": 0.943,
+      "ccCueIds": [
+        224
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1277 `maximum` (1242.064–1242.565s), CC 224; co-timed lexical form present but affected by documented source-caption safety window 1240.95–1243.3s. No acoustic approval."
+    },
+    {
+      "index": 1278,
+      "original": "output",
+      "start": 1242.705,
+      "end": 1243.106,
+      "asrConfidence": 0.975,
+      "ccCueIds": [
+        224
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original raw word 1278 `output` (1242.705–1243.106s), CC 224; co-timed lexical form present but affected by documented source-caption safety window 1240.95–1243.3s. No acoustic approval."
+    },
+    {
+      "index": 1279,
+      "original": "is",
+      "start": 1243.226,
+      "end": 1243.286,
+      "asrConfidence": 0.914,
+      "ccCueIds": [
+        224
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Boundary word `is` starts `However, his maximum output is...`; next source raw index1280 completes continuation, not missing speech."
+    }
+  ],
+  "independentPass2Complete": false,
+  "springReady": false,
+  "nextAction": "Continue independent original Pass2 raw indexes1280–1439; afterward raw1440–1599, then1600–1732; adjudicate selected-clip genuine dub word timing gaps and corrections before READY/render."
+}
