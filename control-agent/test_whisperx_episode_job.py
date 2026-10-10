@@ -85,6 +85,58 @@ class LocalWhisperxWholeEpisodeTest(unittest.TestCase):
                              success["status"])
             self.assertEqual(1, len(fake.imports))
 
+    def test_restarts_with_shorter_windows_reusing_mixed_size_cache(self):
+        from whisperx_recovery import recover_window
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            fake = FakeRequests()
+            request = args(0, 30, 99)
+            recover_window(args(0, 30, 99), root, "http://worker", fake)
+            recover_window(args(28, 58, 99), root, "http://worker", fake)
+            recover_window(args(56, 70, 99), root, "http://worker", fake)
+            self.assertEqual(3, fake.window_calls)
+            original_call = fake.__call__
+            requested_windows = []
+
+            def record_calls(method, url, body):
+                if url.endswith("/window"):
+                    requested_windows.append((
+                        body["startTimeSeconds"], body["endTimeSeconds"]
+                    ))
+                return original_call(method, url, body)
+
+            request["windowDurationSeconds"] = 14
+            started = start_episode(
+                request, root, "http://worker", "http://spring",
+                record_calls,
+            )
+            self.assertEqual("STARTED", started["status"])
+            self.assertEqual(14, started["windowDurationSeconds"])
+            final = self._terminal(request, root)
+            self.assertEqual("TRANSCRIPT_IMPORTED_NEEDS_TWO_PASS_REVIEW",
+                             final["status"])
+            self.assertTrue(final["coverage"]["readyForImport"])
+            self.assertEqual(6, final["coverage"]["windowCount"])
+            self.assertEqual(
+                [(68.0, 82.0), (80.0, 94.0), (92.0, 99.0)],
+                requested_windows,
+            )
+            self.assertEqual(1, len(fake.imports))
+            self.assertEqual("WHISPER_X", fake.imports[0]["engine"])
+
+    def test_rejects_unsafe_window_duration_before_launch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            fake = FakeRequests()
+            for invalid in (0, 9.999, 30.001, "bad", True):
+                request = args(0, 21, 21)
+                request["windowDurationSeconds"] = invalid
+                with self.assertRaises(ValueError):
+                    start_episode(
+                        request, root, "http://worker", "http://spring", fake
+                    )
+            self.assertEqual(0, fake.window_calls)
+
     def test_pause_inactive_does_not_deadlock(self):
         with tempfile.TemporaryDirectory() as folder:
             request = args(0, 21, 21)
