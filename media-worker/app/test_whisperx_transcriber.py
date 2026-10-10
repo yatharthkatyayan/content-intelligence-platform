@@ -197,6 +197,24 @@ class WhisperXTranscriberTest(unittest.TestCase):
                 ):
                     transcribe_aligned(audio, "en")
 
+    def test_missing_subprocess_payload_reports_actual_child_returncode(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            audio = Path(temp_dir) / "original_dub.wav"
+            audio.write_bytes(b"wav")
+
+            def process_killed_without_payload(command, **kwargs):
+                # A native crash or OS kill may not write the JSON result.
+                return subprocess.CompletedProcess(command, -9)
+
+            with patch(
+                "app.whisperx_transcriber.subprocess.run",
+                side_effect=process_killed_without_payload,
+            ):
+                with self.assertRaisesRegex(
+                    RuntimeError, r"childReturnCode=-9",
+                ):
+                    transcribe_aligned(audio, "en", "medium.en")
+
     def test_subprocess_timeout_is_reported_cleanly(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             audio = Path(temp_dir) / "selected.wav"
