@@ -1,5 +1,11 @@
 # Content Platform Future Scope
 
+## 2026-10-11 P0 future-path correction — verification is TWO integrated caption passes
+
+**Future workflow now requires exactly TWO whole-episode correcting caption passes, not four.** After authoritative source-aligned WhisperX baseline and bounded long-gap audio recovery: **Pass1** independently evaluates **every original word** and every absent/unindexed speech gap, **repairs** mistranscriptions/omissions/phrase errors and records effective words/evidence; **Pass2** independently rechecks the entire episode, first-pass corrections and all omitted speech, hunts missed errors and **corrects** discrepancies. Both-pass lexical decisions and full issue/omission coverage must be complete before approved overlay, actual Spring `READY` and separate strict native caption/TTS/audio QA. Rechecks of changed small regions are part of these two passes, not a routine third/fourth stage.
+
+**One-time source119 remediation only:** its two prior full 1,733-index contextual *review-only* sweeps are complete and shall be retained; two **targeted** independent correction passes close their outstanding errors before Spring READY. Do NOT generalize this legacy repair into four passes for future episodes. The deferred future enhancement is **direct ChatGPT listening to each original dubbed word**; no present relaxation of other checks. See the newest P0 in `AGENTS.md` and `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`.
+
 ## 2026-10-11 deferred: direct listening to every original dubbed word
 
 Status: **DEFERRED** until ChatGPT can actually consume source/analysis-proxy audio. Do not claim the current model heard and verified every spoken word. When that media capability is available, validate it using known source audio and reopen the full direct-audio checking stage deliberately.
