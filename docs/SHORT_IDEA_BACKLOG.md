@@ -1428,3 +1428,48 @@ The portfolio is **not exhausted**: a pure Naoya roast, actual earlier-episode M
 - Reason: near-duplicate of selected A's opening, flattens Yuji's grief, weaker emotional pay-off, and would confuse insult/humor with original criticism. Only a short dry opening observation is retained in A; no separate render.
 
 **Global release rules:** no measured YouTube advantage from a chosen tone yet, no spammy near-duplicates, no daily quota that overrules quality, existing model-owned final MP4 QA >=8.5 overall / >=8 hook / >=8 pacing and zero critical defects; unlisted after passed QA, never auto PUBLIC; eventual anime visual grade G9 PREMIUM_SDR_MAX_RICH; current no-paid-GPU restriction.
+
+
+## 2026-10-10 — Next post-Yuji Short discovery: S03E12 triple Domain spectacle, controlled virality test
+
+Canonical research, exact runtime/source inventory, alternate ranking and hard-guard decisions: [new production run Stage1–8](short-production-runs/2026-10-10-source-next-yuta-domain-roach-quality-first-001.md). User wants more compelling source-backed virality/engagement, not a volume quota; no paid GPU or YouTube upload/schedule/publication by ChatGPT. Previous Maki feed-reach anomaly remains unproven to be upload API penalty, and Yuji job39 is already completed pending manual Studio user release.
+
+### Selected — Three Domain Expansions. One Cockroach. Everyone's Plan Collapsed.
+
+- **Status:** SELECTED / SOURCE_VALIDATION_PENDING.
+- **Anime/arc:** JJK S03E12 (Culling Game Sendai Colony), local original English dub verified physically present 2026-10-10 via `local-media.search`#2983 and original media `inspect`#2997 (1710.058s, original audio stream1, CC3, signs2).
+- **Thesis:** Yuta/Uro/Ryu's simultaneously initiated Domain Expansions destabilize, and Kurourushi intrudes, ruining the spectacular climax. AI original commentary explains the exact source-confirmed rules and turns the absurd interruption into a direct fan discussion. NEVER claim Kurourushi opened a fourth Domain or trivially beat three sorcerers.
+- **Virality/YouTube hook:** apparent top-tier three-way domain visual at0–2s, absurd antagonist interruption, dynamic movement and genuine voice receipts; question of what happens without Kurourushi for comments rather than a low-effort like/subscribe. Own channel early viewer drop and ~35–38% mature average viewed motivates direct proof and fast progressive visual beats.
+- **External signals, not canonical source proof:** 2026 March [JJK S03E12 Reddit r/anime 5k+ vote conversation](https://www.reddit.com/r/anime/comments/1s4bnu3/jujutsu_kaisen_shimetsu_kaiyu_zenpen_jujutsu/); ~1.67m views on [third-party triple-domain YouTube upload](https://www.youtube.com/watch?v=V6aDtTttD0g) (interest only, not footage/reposting license); [ORICON report](https://us.oricon-group.com/news/8130/) describes unusually intense S03 battle reaction.
+- **Required preprocessing:** whole original episode English dub+CC review, source-fingerprinted WHISPER_X timing, iterative long-gap scoped local recovery, two complete corrected word verification passes, high-density moving-source scene audit; local worker only.
+- **Next:** ingest reuse/deduplicate local S03E12, queue/resume asynchronous local preprocessing; source shot/voice verification; original creator commentary and strong captions. No script lock/QA score/render until real scene proof.
+
+### Alternate — Takaba's failed jokes are his most dangerous weapon
+
+- **Status:** EXPERIMENT / NEXT-ALTERNATE.
+- **Anime/arc:** JJK S03E10–E11 dubbed, downloaded locally.
+- **Thesis:** Takaba's goofy comedy threatens serious opponents in ways others' cursed techniques cannot, but his comedic confidence creates a limitation.
+- **Evidence:** [ABEMA most-commented E57 Takaba moments](https://times.abema.tv/en/articles/-/10235071) and episode dubbing still to verify.
+- **Hypothesis:** unusual meme-friendly identity and creator roast potential. **Risk:** subtleties of joke and actual mechanics/dub must be verified, not stated from summary.
+- **Next:** stage source/shot discovery when it outranks or after S03E12.
+
+### Deferred — Toji began Geto's collapse (not just Riko's death)
+
+- **Status:** DEFERRED DISTINCT CROSS-EPISODE STORY.
+- **Anime:** JJK S02E03–E05 (local episodes; original scene CC/proxy readiness uneven).
+- **Thesis:** trauma and isolation after Toji/Riko, not a single one-scene personality flip.
+- **Hypothesis:** deeper debate and subscriber conversion, but slower first-3s proof and multiple independent source caption verification dependencies. **Next:** independent multi-source editorial short later.
+
+### Experimental creative mode — “JJK Domain Expansion Error Report”
+
+- **Status:** EXPERIMENT FORMAT WITHIN SELECTED S03E12, not separate superficial reupload.
+- **Thesis:** mock incident postmortem/patch-note phrasing for the three-way clash failure, while accurately distinguishing anime facts from creator metaphor.
+- **Hypothesis:** original contemporary commentary may improve hook/rewatch with rapid narrative explanation. **Next:** try as a localized narration option in script planning once original facts/scene established.
+
+### Rejected cross-anime comparison — Yuta Domains vs Bleach rules
+
+- **Status:** REJECTED LEAD (may revisit only with newly grounded thematic parallel).
+- **Sources:** JJK S03E12 plus local Bleach TYBW E43; no demonstrated common canon rule equivalence.
+- **Reason:** weak first-3s clarity, two rights/source pools, unverified comparative premise, potential shallow powerscaling vs a much stronger single-source highlight. Avoid inventing rules.
+
+**Hard rules:** no other Maki/Naoya duplicate experiments while its tiny sample lacks Shorts-feed exposure explanation; avoid recycling source95 Yuji/Higuruma confession as an unrelated new Short; keep G9 `PREMIUM_SDR_MAX_RICH`, actor dialogue1.0×, measured TTS/source-video fit, source identity and word-timed captions honest. Minimum final AI QA >=8.5 overall/>=8 hook/>=8 pacing/zero critical defects, only after actual reviewed render. Avoid a 60-second arbitrary Shorts eligibility cap: 9:16 up to 3min qualifies, but never pad.
