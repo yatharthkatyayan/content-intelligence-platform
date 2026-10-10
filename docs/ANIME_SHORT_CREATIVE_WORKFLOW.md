@@ -1,5 +1,9 @@
 # Anime Short Creative Production Workflow
 
+## 2026-10-10 user publication and caption-repair overrides
+
+**Newer than the history below:** ChatGPT and the backend assistant workflow must never upload, schedule, publish or modify videos on YouTube through its API; even private/unlisted uploads are not authorized. User handles YouTube Studio publishing manually. Local Short generation, QA and paste-ready metadata are still the platform's outputs, and YouTube research/analytics can be read-only. Long original-dub dialogue gaps left after complete WhisperX should be iteratively recovered using meaningfully different bounded local WhisperX windows until only small lexical leftovers remain or no further long-gap recovery is plausible; then manually correct small remnants using original English CC/other evidence, without inventing original word timing. This overrides any prior one-retry/auto-publication wording; see `AGENTS.md` and the current caption/SOP rules.
+
 Updated: 2026-10-04
 
 This is the required workflow for creating production-quality anime Shorts in
