@@ -4,8 +4,8 @@
   "finalArtifact": "content-95-moment-hook-candidate-0-source95-r2168dc0f.mp4",
   "artifactSha256": "ac376b717f32d81b0eabec76075c8fc71472327ce2584c957b478616c3484df9",
   "destinationChannelId": "UCTRpUFj2JlOaEmprYFjaylw",
-  "requestedInitialPrivacy": "unlisted",
-  "publicVisibilityOwner": "user; no public/schedule in this scoped phase",
+  "requestedInitialPrivacy": null,
+  "publicVisibilityOwner": "user — manual YouTube Studio only",
   "title": "Yuji Pleaded Guilty. Higuruma Said He Was Innocent. | JJK #shorts",
   "description": "Yuji admits to the Shibuya massacre—but Higuruma realizes Sukuna was in control. The legal case says Yuji is innocent. Yuji still can't forgive himself.\n\nIs responsibility the same as guilt when you never had control? 👀\n\nAn original commentary and story-compression edit of Jujutsu Kaisen. English-dub source dialogue preserved for key moments. Spoilers for Yuji vs. Higuruma.\n\n#JujutsuKaisen #YujiItadori #Higuruma #Sukuna #JJK #AnimeShorts",
   "tags": [
@@ -21,7 +21,7 @@
     "JJK season 3"
   ],
   "categoryId": "24",
-  "releaseStatus": "QA_PASS_UNLISTED_REVIEW_UPLOAD_DEFERRED_REGISTRY_DEPLOYMENT_ERROR",
+  "releaseStatus": "QA_PASS_READY_FOR_MANUAL_STUDIO_UPLOAD_NOT_UPLOADED",
   "score": {
     "overall": 8.6,
     "hook": 8.7,
@@ -31,6 +31,9 @@
   "youtubeVideoId": null,
   "publicationId": null,
   "privacyStatus": null,
-  "publicationApproval": "NOT_APPROVED_FOR_PUBLIC_OR_SCHEDULED_RELEASE",
-  "deploymentBlocker": "2026-10-10 Docker Hub base-image OAuth token HTTP504, then HTTP500. Local updater never verified the source95 job39-only permit; GitHub permit restored to 0. Do not assume review upload occurred."
+  "publicationApproval": "USER_MANUAL_STUDIO_ACTION_ONLY_NO_CHATGPT_API_WRITES",
+  "deploymentBlocker": "Historical: Docker Hub 504/500 blocked an earlier proposed API upload. The user subsequently revoked all ChatGPT API upload/schedule permissions; do not retry. No active deployment action required for manual Studio upload.",
+  "publishingPolicyUpdatedAt": "2026-10-10",
+  "assistantYoutubeWritesAuthorized": false,
+  "uploadInstructions": "Use the accepted local job39 MP4; user alone uploads and sets privacy/scheduling in YouTube Studio. This is a metadata draft, not an upload request."
 }
