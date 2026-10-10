@@ -1,0 +1,2629 @@
+{
+  "version": 1,
+  "sourceContentId": 119,
+  "pass": 2,
+  "status": "PASS_2_CHUNK_10_PROVISIONAL_CONTEXTUAL_REVIEW",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "priorPass2CumulativeReviewed": 1440,
+  "firstWordIndex": 1440,
+  "lastWordIndex": 1599,
+  "reviewedWordCount": 160,
+  "pass2CumulativeReviewed": 1600,
+  "nextOriginalWordIndex": 1600,
+  "originalWordClockModificationCount": 0,
+  "sourceWordsMutated": false,
+  "reviewMode": "Independent indexed second contextual review of original Spring WHISPER_X immutable raw words and source-attached English dubbed CC; review the original evidence first, Pass1 only crosschecked afterward for outstanding discrepancies. Original episode audio was NOT directly heard in this ChatGPT phase: CC is contextual but never authoritative source-word timing; no phonetic approval.",
+  "sourceRawIssue": 3081,
+  "sourceCCIssue": 3083,
+  "sourceMatchedAudioDiagnostics": [],
+  "reviewedFromDirectAudio": false,
+  "provisionalLexicalCorrections": [
+    {
+      "index": 1468,
+      "original": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "type": "CANONICAL_SURNAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1499,
+      "original": "Uwo's",
+      "proposed": "Uro's",
+      "type": "CANONICAL_CHARACTER_NAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    },
+    {
+      "index": 1507,
+      "original": "Okotsu,",
+      "proposed": "Okkotsu,",
+      "type": "CANONICAL_SURNAME_ONLY",
+      "approval": "UNAPPROVED_PROVISIONAL_ONLY"
+    }
+  ],
+  "unresolvedSourceCaptionSafety": [
+    {
+      "timeSeconds": [
+        1364.2,
+        1368.8
+      ],
+      "rawIndexes": [
+        1439,
+        1453
+      ],
+      "why": "Authoritative raw index1439–1440 finishes `on it.`; CC243–246 overlaps/splices `But copy` into another statement and next question, keep original words/source times. CC246 Maybe there aren't any lexical support only.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1368.7,
+        1372.6
+      ],
+      "rawIndexes": [
+        1453,
+        1455
+      ],
+      "why": "Raw1454 `any!`1370.188–1372.530=2.342s after CC246 ends at1370; next raw1455 begins1372.770 and CC247 starts1373. Cannot burn word across cue boundary from raw hold.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1373.5,
+        1376.5
+      ],
+      "rawIndexes": [
+        1455,
+        1463
+      ],
+      "why": "Raw `That was when he did it! Say nice, Breaker!` vs CC247/248 split and strange wording `Say nice, breaker!`; low-confidence original words1456–1458 need acoustic/character confirmation, not phoneme edits from CC.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1376.2,
+        1381
+      ],
+      "rawIndexes": [
+        1463,
+        1465
+      ],
+      "why": "Raw1463 and1464 are BOTH `Breaker` starting1376.333/1376.354; raw1464 lasts4.508s to1380.862, overlap first for0.380s. CC248 reports one `breaker!`, do not duplicate, suppress or retime original words from subtitle alone.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1381,
+        1393.1
+      ],
+      "rawIndexes": [
+        1465,
+        1473
+      ],
+      "why": "Raw1465 `Five`1380.962–1381.383, raw1466 `minutes`1386.512–1386.933, raw1467 duplicate `minutes.`1389.158–1389.999 while CC249 single `Five minutes`1388–1391. Raw1473 `seven.` in `Okkotsu's connection to Rika was seven` matches CC250 but is semantically suspect (might be severed), not corrected without original audio. Untimed gaps/duplicates native-caption unsafe.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1392.963,
+        1405.314
+      ],
+      "rawIndexes": [
+        1473,
+        1474
+      ],
+      "why": "12.351s original indexed no-word gap while CC251 `There.` (~1394–1396), CC252 `Yuu-chan!`1399–1401 and CC253 starts1405. Missing speech/vocalization cannot be assumed silent or anchored by CC.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1405.314,
+        1413
+      ],
+      "rawIndexes": [
+        1474,
+        1480
+      ],
+      "why": "Raw1474–1476 `There's still more` begins1405–1409, CC253 says `Is this the feeling?`1405–1407 but CC254 `There's still more after going all out!`1410–1414; raw phrase shifted/misaligned and source speaker/utterance unknown. Keep clocks unmodified.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1412.376,
+        1436.674
+      ],
+      "rawIndexes": [
+        1480,
+        1481
+      ],
+      "why": "24.116s original global no-word gap from1480 `out!` to1481 `No!`, despite CC255–256 `This is what it's like / to eat dessert` ~1415–1420 and CC257 `We're done`1441; missing potential source speech and violent action, no caption timings inferred.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1436.492,
+        1449.532
+      ],
+      "rawIndexes": [
+        1481,
+        1484
+      ],
+      "why": "Raw1481 `No!`1436.492–1436.674 followed by12.356s to raw1482 `does`; CC257–260 has `We're done`, `What?`, garbled doubled `What does What? he mean?` ~1441–1450. No robust word anchor for missing questions.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1449.532,
+        1469.231
+      ],
+      "rawIndexes": [
+        1484,
+        1488
+      ],
+      "why": "18.134s gap from1484 to1485 `Is that my technique?`1467.666–1469.231, while CC261 says `Was that my technique?`1463–1470; Is/Was unresolved original phonetics and source timestamp possibly shifted.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1473,
+        1478
+      ],
+      "rawIndexes": [
+        1491,
+        1500
+      ],
+      "why": "Raw1491 `He sent it sailing back to me. Using Uwo's technique.` vs corrupted source CC263 `You sent it sailing back to using me Uro's technique.` Character Uro canonical, but He/You voice and word order uncertain; do not substitute CC to original timings.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1481,
+        1482.5
+      ],
+      "rawIndexes": [
+        1501,
+        1503
+      ],
+      "why": "Raw/CC264 both `Thank you, Okunso.`; uncommon name/audio not confirmed, do not mechanically map `Okunso` to Okkotsu or another character.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1499,
+        1510.3
+      ],
+      "rawIndexes": [
+        1506,
+        1508
+      ],
+      "why": "Raw1507 `Okotsu,` at1509.566 vs fragmented CC266–267 `Oh,` / `Gotsu.` around1499–1513; possible missing/joined name speech, canonical Okkotsu spelling only is not acoustic/timing certification.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1514.1,
+        1518.6
+      ],
+      "rawIndexes": [
+        1515,
+        1532
+      ],
+      "why": "Raw1524 `kill` score0.167,1525 `you` score0.249,1526 `There's` score0.002 while CC269 splices `There's` into `Sparing the life of a sorcerer who fought ... to kill you`; CC270 takes next response. Multi-speaker/interpolation possibly severe; no safe subtitle-derived correction.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1521.4,
+        1525.5
+      ],
+      "rawIndexes": [
+        1539,
+        1545
+      ],
+      "why": "Raw1539 `you mean` and raw1545 `well` are lower-case sentence starts; CC271–272 supports You mean / Well. Formatting-only capitalization can be considered, but gap1523.455–1525.216 not proof of no speech.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1529.8,
+        1534.2
+      ],
+      "rawIndexes": [
+        1556,
+        1569
+      ],
+      "why": "CC273 says `Hey, what ...` and CC274 `Were you having a lover spat?`; raw1556 `hey` lower-case, raw1565 `were having a lover spat?` lacks independently indexed `you`. Avoid interpolating missing `you` or overclaiming exact utterance from CC.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1536.8,
+        1538.1
+      ],
+      "rawIndexes": [
+        1574,
+        1580
+      ],
+      "why": "Raw1574 `Yeah,` confidence0.223 vs CC276 `Eh, don't let her get to you`; interjection identity unresolved without audio. Raw1575 `don't`0.450 and raw speech may have performer nuance.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1543.7,
+        1544.4
+      ],
+      "rawIndexes": [
+        1597,
+        1600
+      ],
+      "why": "Raw1599 `to` at1544.159–1544.239 is mid-sentence (`will lead to...`) completed by next index1600; batch boundary never a dropped word/real silent gap.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    }
+  ],
+  "reviewedLowConfidenceOriginalIndexes": [
+    1456,
+    1457,
+    1458,
+    1462,
+    1466,
+    1467,
+    1474,
+    1478,
+    1481,
+    1482,
+    1483,
+    1484,
+    1486,
+    1487,
+    1492,
+    1493,
+    1498,
+    1508,
+    1511,
+    1524,
+    1525,
+    1526,
+    1574,
+    1575
+  ],
+  "reviewedCCLexicalDisagreementIndexes": [
+    1454,
+    1465,
+    1466,
+    1474,
+    1475,
+    1476,
+    1481,
+    1485,
+    1491,
+    1499,
+    1507
+  ],
+  "words": [
+    {
+      "index": 1440,
+      "original": "it.",
+      "start": 1364.379,
+      "end": 1364.599,
+      "asrConfidence": 0.632,
+      "ccCueIds": [
+        244,
+        245
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Continues preceding index1439 `on` into `it.`. CC244/245 overlap; original line not truncated at Phase30 boundary."
+    },
+    {
+      "index": 1441,
+      "original": "When",
+      "start": 1364.739,
+      "end": 1364.859,
+      "asrConfidence": 0.636,
+      "ccCueIds": [
+        244,
+        245
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1441 `When` at1364.739–1364.859s (ASR score0.636) with co-timed source English-dub CC cue(s)244,245. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1442,
+      "original": "did",
+      "start": 1364.899,
+      "end": 1364.999,
+      "asrConfidence": 0.861,
+      "ccCueIds": [
+        244,
+        245
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1442 `did` at1364.899–1364.999s (ASR score0.861) with co-timed source English-dub CC cue(s)244,245. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1443,
+      "original": "he",
+      "start": 1365.023,
+      "end": 1365.123,
+      "asrConfidence": 0.718,
+      "ccCueIds": [
+        245
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1443 `he` at1365.023–1365.123s (ASR score0.718) with co-timed source English-dub CC cue(s)245. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1444,
+      "original": "satisfy",
+      "start": 1365.163,
+      "end": 1365.643,
+      "asrConfidence": 0.79,
+      "ccCueIds": [
+        245
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1444 `satisfy` at1365.163–1365.643s (ASR score0.79) with co-timed source English-dub CC cue(s)245. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1445,
+      "original": "those",
+      "start": 1365.664,
+      "end": 1365.804,
+      "asrConfidence": 0.894,
+      "ccCueIds": [
+        245
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1445 `those` at1365.664–1365.804s (ASR score0.894) with co-timed source English-dub CC cue(s)245. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1446,
+      "original": "conditions?",
+      "start": 1365.844,
+      "end": 1366.284,
+      "asrConfidence": 0.901,
+      "ccCueIds": [
+        245,
+        246
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1446 `conditions?` at1365.844–1366.284s (ASR score0.901) with co-timed source English-dub CC cue(s)245,246. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1447,
+      "original": "While",
+      "start": 1366.564,
+      "end": 1366.704,
+      "asrConfidence": 0.509,
+      "ccCueIds": [
+        245,
+        246
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1447 `While` at1366.564–1366.704s (ASR score0.509) with co-timed source English-dub CC cue(s)245,246. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1448,
+      "original": "I",
+      "start": 1366.765,
+      "end": 1366.845,
+      "asrConfidence": 0.623,
+      "ccCueIds": [
+        245,
+        246
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1448 `I` at1366.765–1366.845s (ASR score0.623) with co-timed source English-dub CC cue(s)245,246. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1449,
+      "original": "wasn't",
+      "start": 1366.865,
+      "end": 1367.105,
+      "asrConfidence": 0.749,
+      "ccCueIds": [
+        245,
+        246
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1449 `wasn't` at1366.865–1367.105s (ASR score0.749) with co-timed source English-dub CC cue(s)245,246. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1450,
+      "original": "looking?",
+      "start": 1367.125,
+      "end": 1367.425,
+      "asrConfidence": 0.945,
+      "ccCueIds": [
+        246
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1450 `looking?` at1367.125–1367.425s (ASR score0.945) with co-timed source English-dub CC cue(s)246. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1451,
+      "original": "Maybe",
+      "start": 1367.825,
+      "end": 1368.046,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        246
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1451 `Maybe` at1367.825–1368.046s (ASR score0.885) with co-timed source English-dub CC cue(s)246. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1452,
+      "original": "there",
+      "start": 1368.066,
+      "end": 1368.206,
+      "asrConfidence": 0.732,
+      "ccCueIds": [
+        246
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1452 `there` at1368.066–1368.206s (ASR score0.732) with co-timed source English-dub CC cue(s)246. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1453,
+      "original": "aren't",
+      "start": 1368.226,
+      "end": 1368.726,
+      "asrConfidence": 0.667,
+      "ccCueIds": [
+        246
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1453 `aren't` at1368.226–1368.726s (ASR score0.667) with co-timed source English-dub CC cue(s)246. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1364.2–1368.8s, 1368.7–1372.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1454,
+      "original": "any!",
+      "start": 1370.188,
+      "end": 1372.53,
+      "asrConfidence": 0.784,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`any!`2.342s hold1370.188–1372.530 while CC246 ends1370, next cue247 at1373. Native caption timing unsafe."
+    },
+    {
+      "index": 1455,
+      "original": "That",
+      "start": 1372.77,
+      "end": 1373.631,
+      "asrConfidence": 0.81,
+      "ccCueIds": [
+        247
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`That`1372.770–1373.631 begins CC247 but source duration0.861s, next raw `was` starts1374.111. Confirm the dramatic shout length before subtitle use."
+    },
+    {
+      "index": 1456,
+      "original": "was",
+      "start": 1374.111,
+      "end": 1374.271,
+      "asrConfidence": 0.464,
+      "ccCueIds": [
+        247
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`was` ASR0.464 co-timed CC247 yes, but source timing/headline not independently heard."
+    },
+    {
+      "index": 1457,
+      "original": "when",
+      "start": 1374.311,
+      "end": 1374.451,
+      "asrConfidence": 0.322,
+      "ccCueIds": [
+        247
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`when` confidence0.322 in CC247, original pronunciation/timing uncertified."
+    },
+    {
+      "index": 1458,
+      "original": "he",
+      "start": 1374.492,
+      "end": 1374.592,
+      "asrConfidence": 0.296,
+      "ccCueIds": [
+        247
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`he` confidence0.296 in CC247, verify if rendered."
+    },
+    {
+      "index": 1459,
+      "original": "did",
+      "start": 1374.632,
+      "end": 1374.812,
+      "asrConfidence": 0.562,
+      "ccCueIds": [
+        247
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1459 `did` at1374.632–1374.812s (ASR score0.562) with co-timed source English-dub CC cue(s)247. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1373.5–1376.5s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1460,
+      "original": "it!",
+      "start": 1374.892,
+      "end": 1375.072,
+      "asrConfidence": 0.604,
+      "ccCueIds": [
+        247,
+        248
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1460 `it!` at1374.892–1375.072s (ASR score0.604) with co-timed source English-dub CC cue(s)247,248. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1373.5–1376.5s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1461,
+      "original": "Say",
+      "start": 1375.813,
+      "end": 1376.073,
+      "asrConfidence": 0.568,
+      "ccCueIds": [
+        247,
+        248
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`Say` at1375.813 original CC248 reports `Say nice, breaker!`; speech identity may be bad dubbing CC, not canonical wording."
+    },
+    {
+      "index": 1462,
+      "original": "nice,",
+      "start": 1376.093,
+      "end": 1376.253,
+      "asrConfidence": 0.456,
+      "ccCueIds": [
+        248
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`nice,` confidence0.456, cue248 `Say nice, breaker!` may be recognition of another name/technique. Do not guess phonemes."
+    },
+    {
+      "index": 1463,
+      "original": "Breaker!",
+      "start": 1376.333,
+      "end": 1376.734,
+      "asrConfidence": 0.568,
+      "ccCueIds": [
+        248
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "First raw `Breaker!`1376.333–1376.734. Raw1464 duplicated same word starts1376.354 overlapping for0.380s; source caption double-render unsafe."
+    },
+    {
+      "index": 1464,
+      "original": "Breaker",
+      "start": 1376.354,
+      "end": 1380.862,
+      "asrConfidence": 0.798,
+      "ccCueIds": [
+        248
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Second `Breaker`1376.354–1380.862 lasts4.508s and overlaps first `Breaker!`; CC248 contains only one breaker, not permission to suppress either raw indexed word."
+    },
+    {
+      "index": 1465,
+      "original": "Five",
+      "start": 1380.962,
+      "end": 1381.383,
+      "asrConfidence": 0.541,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Five`1380.962, CC249 `Five minutes.` starts1388. Raw temporal displacement likely, not certified to burn captions."
+    },
+    {
+      "index": 1466,
+      "original": "minutes",
+      "start": 1386.512,
+      "end": 1386.933,
+      "asrConfidence": 0.476,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "First `minutes`1386.512–1386.933, second raw1467 `minutes.`1389.158, while CC249 shows only one. Spoken count and absolute clocks unsafe."
+    },
+    {
+      "index": 1467,
+      "original": "minutes.",
+      "start": 1389.158,
+      "end": 1389.999,
+      "asrConfidence": 0.418,
+      "ccCueIds": [
+        249
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Duplicated `minutes.` at1389.158–1389.999 following raw1466; distinguish speech repeat from ASR duplicate with genuine audio."
+    },
+    {
+      "index": 1468,
+      "original": "Okotsu's",
+      "start": 1390.3,
+      "end": 1390.86,
+      "asrConfidence": 0.563,
+      "ccCueIds": [
+        249,
+        250
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "Okkotsu's",
+      "note": "Canonical surname `Okkotsu's` vs raw `Okotsu's` and simplified CC250; orthographic proposal only."
+    },
+    {
+      "index": 1469,
+      "original": "connection",
+      "start": 1390.9,
+      "end": 1391.301,
+      "asrConfidence": 0.929,
+      "ccCueIds": [
+        249,
+        250
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1469 `connection` at1390.9–1391.301s (ASR score0.929) with co-timed source English-dub CC cue(s)249,250. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1381–1393.1s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1470,
+      "original": "to",
+      "start": 1391.321,
+      "end": 1391.421,
+      "asrConfidence": 0.936,
+      "ccCueIds": [
+        250
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1470 `to` at1391.321–1391.421s (ASR score0.936) with co-timed source English-dub CC cue(s)250. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1381–1393.1s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1471,
+      "original": "Rika",
+      "start": 1391.461,
+      "end": 1391.821,
+      "asrConfidence": 0.83,
+      "ccCueIds": [
+        250
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1471 `Rika` at1391.461–1391.821s (ASR score0.83) with co-timed source English-dub CC cue(s)250. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1381–1393.1s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1472,
+      "original": "was",
+      "start": 1392.282,
+      "end": 1392.442,
+      "asrConfidence": 0.973,
+      "ccCueIds": [
+        250
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1472 `was` at1392.282–1392.442s (ASR score0.973) with co-timed source English-dub CC cue(s)250. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1381–1393.1s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1473,
+      "original": "seven.",
+      "start": 1392.602,
+      "end": 1392.963,
+      "asrConfidence": 0.702,
+      "ccCueIds": [
+        250
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `seven.` in `Okotsu's connection to Rika was seven` matches CC250 but could be `severed`; strong semantic warning NOT a correction or claimed acoustic truth."
+    },
+    {
+      "index": 1474,
+      "original": "There's",
+      "start": 1405.314,
+      "end": 1405.555,
+      "asrConfidence": 0.27,
+      "ccCueIds": [
+        253
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `There's` starts1405.314 despite CC253 `Is this the feeling?`, while CC254 uses `There's still more...` starting1410. Time-shift/word order unsafe."
+    },
+    {
+      "index": 1475,
+      "original": "still",
+      "start": 1405.595,
+      "end": 1406.257,
+      "asrConfidence": 0.669,
+      "ccCueIds": [
+        253
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `still`1405.595–1406.257, same phrase is in later CC254; no CC-only clock migration."
+    },
+    {
+      "index": 1476,
+      "original": "more",
+      "start": 1409.427,
+      "end": 1409.687,
+      "asrConfidence": 0.604,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `more`1409.427–1409.687, gap3.17s since1475; garbled CC253/254 split means utterance/speaker timing unsafe."
+    },
+    {
+      "index": 1477,
+      "original": "after",
+      "start": 1410.008,
+      "end": 1410.711,
+      "asrConfidence": 0.614,
+      "ccCueIds": [
+        254
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1477 `after` at1410.008–1410.711s (ASR score0.614) with co-timed source English-dub CC cue(s)254. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1405.314–1413s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1478,
+      "original": "going",
+      "start": 1410.911,
+      "end": 1411.192,
+      "asrConfidence": 0.491,
+      "ccCueIds": [
+        254
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1478 `going` at1410.911–1411.192s (ASR score0.491) with co-timed source English-dub CC cue(s)254. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1405.314–1413s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1479,
+      "original": "all",
+      "start": 1411.493,
+      "end": 1411.734,
+      "asrConfidence": 0.573,
+      "ccCueIds": [
+        254
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1479 `all` at1411.493–1411.734s (ASR score0.573) with co-timed source English-dub CC cue(s)254. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1405.314–1413s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1480,
+      "original": "out!",
+      "start": 1412.155,
+      "end": 1412.376,
+      "asrConfidence": 0.505,
+      "ccCueIds": [
+        254
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `out!` ends1412.376, then raw1481 starts1436.492; unindexed dubbed cues255–256 / potential substantial speech missing."
+    },
+    {
+      "index": 1481,
+      "original": "No!",
+      "start": 1436.492,
+      "end": 1436.674,
+      "asrConfidence": 0.482,
+      "ccCueIds": [],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`No!`1436.492–1436.674 follows 24.116s no-word gap despite CC255–256 potential spoken narration; short interjection0.482, cue257/258 begin only1441."
+    },
+    {
+      "index": 1482,
+      "original": "does",
+      "start": 1449.03,
+      "end": 1449.151,
+      "asrConfidence": 0.297,
+      "ccCueIds": [
+        259,
+        260
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `does`1449.030 with CC259/260 mangled `What does What? he mean?`, missing initial `What` no original timed index in this region."
+    },
+    {
+      "index": 1483,
+      "original": "he",
+      "start": 1449.211,
+      "end": 1449.291,
+      "asrConfidence": 0.332,
+      "ccCueIds": [
+        259,
+        260
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `he`1449.211, matches CC260 but source phrase framing uncertain."
+    },
+    {
+      "index": 1484,
+      "original": "mean?",
+      "start": 1449.331,
+      "end": 1449.532,
+      "asrConfidence": 0.363,
+      "ccCueIds": [
+        259,
+        260
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `mean?`1449.331–1449.532, next raw1485 starts1467.666; 18.134s no-word gap and dub dialogue may be elsewhere."
+    },
+    {
+      "index": 1485,
+      "original": "Is",
+      "start": 1467.666,
+      "end": 1467.827,
+      "asrConfidence": 0.563,
+      "ccCueIds": [
+        261
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Is`1467.666 vs CC261 `Was that my technique?`1463–1470; cannot choose auxiliary without actual dub acoustics."
+    },
+    {
+      "index": 1486,
+      "original": "that",
+      "start": 1468.348,
+      "end": 1468.509,
+      "asrConfidence": 0.344,
+      "ccCueIds": [
+        261
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `that` low ASR0.344, cue261 contains same word; not phonetic verification."
+    },
+    {
+      "index": 1487,
+      "original": "my",
+      "start": 1468.529,
+      "end": 1468.589,
+      "asrConfidence": 0.227,
+      "ccCueIds": [
+        261
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `my` low ASR0.227, cue261 agrees lexically but not spoken alignment."
+    },
+    {
+      "index": 1488,
+      "original": "technique?",
+      "start": 1468.649,
+      "end": 1469.231,
+      "asrConfidence": 0.543,
+      "ccCueIds": [
+        261,
+        262
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1488 `technique?` at1468.649–1469.231s (ASR score0.543) with co-timed source English-dub CC cue(s)261,262. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1449.532–1469.231s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1489,
+      "original": "I",
+      "start": 1472.843,
+      "end": 1472.964,
+      "asrConfidence": 0.932,
+      "ccCueIds": [
+        262
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1489 `I` at1472.843–1472.964s (ASR score0.932) with co-timed source English-dub CC cue(s)262. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1490,
+      "original": "see.",
+      "start": 1473.058,
+      "end": 1473.378,
+      "asrConfidence": 0.592,
+      "ccCueIds": [
+        262,
+        263
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1490 `see.` at1473.058–1473.378s (ASR score0.592) with co-timed source English-dub CC cue(s)262,263. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1473–1478s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1491,
+      "original": "He",
+      "start": 1473.959,
+      "end": 1474.079,
+      "asrConfidence": 0.892,
+      "ccCueIds": [
+        262,
+        263
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `He` vs CC263 `You sent it...`; actual speaker/subject pronoun genuinely uncertain. NO forced You replacement."
+    },
+    {
+      "index": 1492,
+      "original": "sent",
+      "start": 1474.099,
+      "end": 1474.279,
+      "asrConfidence": 0.475,
+      "ccCueIds": [
+        263
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1492 `sent` at1474.099–1474.279s (ASR score0.475) with co-timed source English-dub CC cue(s)263. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1473–1478s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1493,
+      "original": "it",
+      "start": 1474.379,
+      "end": 1474.459,
+      "asrConfidence": 0.32,
+      "ccCueIds": [
+        263
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `it` score0.320, CC263 words scrambled, do not infer correct order from subtitle."
+    },
+    {
+      "index": 1494,
+      "original": "sailing",
+      "start": 1474.539,
+      "end": 1475,
+      "asrConfidence": 0.658,
+      "ccCueIds": [
+        263
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1494 `sailing` at1474.539–1475s (ASR score0.658) with co-timed source English-dub CC cue(s)263. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1473–1478s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1495,
+      "original": "back",
+      "start": 1475.04,
+      "end": 1475.26,
+      "asrConfidence": 0.885,
+      "ccCueIds": [
+        263
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1495 `back` at1475.04–1475.26s (ASR score0.885) with co-timed source English-dub CC cue(s)263. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1473–1478s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1496,
+      "original": "to",
+      "start": 1475.3,
+      "end": 1475.4,
+      "asrConfidence": 0.976,
+      "ccCueIds": [
+        263
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1496 `to` at1475.3–1475.4s (ASR score0.976) with co-timed source English-dub CC cue(s)263. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1473–1478s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1497,
+      "original": "me.",
+      "start": 1475.44,
+      "end": 1475.56,
+      "asrConfidence": 0.892,
+      "ccCueIds": [
+        263
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1497 `me.` at1475.44–1475.56s (ASR score0.892) with co-timed source English-dub CC cue(s)263. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1473–1478s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1498,
+      "original": "Using",
+      "start": 1476.101,
+      "end": 1476.321,
+      "asrConfidence": 0.299,
+      "ccCueIds": [
+        263
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Using` score0.299 near1476.1; CC263 garbled sequence `to using me`; native subtitle unsafe."
+    },
+    {
+      "index": 1499,
+      "original": "Uwo's",
+      "start": 1476.501,
+      "end": 1476.821,
+      "asrConfidence": 0.586,
+      "ccCueIds": [
+        263
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "Uro's",
+      "note": "Raw `Uwo's`→canon `Uro's` spelling only, supported by Uro character; actual dub sound/word-clock not verified."
+    },
+    {
+      "index": 1500,
+      "original": "technique.",
+      "start": 1476.901,
+      "end": 1477.502,
+      "asrConfidence": 0.634,
+      "ccCueIds": [
+        263
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1500 `technique.` at1476.901–1477.502s (ASR score0.634) with co-timed source English-dub CC cue(s)263. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1473–1478s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1501,
+      "original": "Thank",
+      "start": 1481.365,
+      "end": 1481.645,
+      "asrConfidence": 0.929,
+      "ccCueIds": [
+        264
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1501 `Thank` at1481.365–1481.645s (ASR score0.929) with co-timed source English-dub CC cue(s)264. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1481–1482.5s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1502,
+      "original": "you,",
+      "start": 1481.685,
+      "end": 1481.865,
+      "asrConfidence": 0.962,
+      "ccCueIds": [
+        264
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1502 `you,` at1481.685–1481.865s (ASR score0.962) with co-timed source English-dub CC cue(s)264. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1481–1482.5s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1503,
+      "original": "Okunso.",
+      "start": 1481.885,
+      "end": 1482.406,
+      "asrConfidence": 0.74,
+      "ccCueIds": [
+        264
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "`Okunso.` matches dubious dubbed CC264, NOT automatically Okkotsu; preserve uncertainty."
+    },
+    {
+      "index": 1504,
+      "original": "I'm",
+      "start": 1489.863,
+      "end": 1490.004,
+      "asrConfidence": 0.765,
+      "ccCueIds": [
+        265
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1504 `I'm` at1489.863–1490.004s (ASR score0.765) with co-timed source English-dub CC cue(s)265. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1505,
+      "original": "full",
+      "start": 1490.449,
+      "end": 1490.772,
+      "asrConfidence": 0.89,
+      "ccCueIds": [
+        265
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1505 `full` at1490.449–1490.772s (ASR score0.89) with co-timed source English-dub CC cue(s)265. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1506,
+      "original": "now.",
+      "start": 1490.934,
+      "end": 1491.237,
+      "asrConfidence": 0.897,
+      "ccCueIds": [
+        265
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1506 `now.` at1490.934–1491.237s (ASR score0.897) with co-timed source English-dub CC cue(s)265. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1507,
+      "original": "Okotsu,",
+      "start": 1509.566,
+      "end": 1510.247,
+      "asrConfidence": 0.742,
+      "ccCueIds": [
+        266,
+        267
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "proposed": "Okkotsu,",
+      "note": "Raw `Okotsu,`1509.566, CC266–267 splits `Oh,`/`Gotsu.`; canonical Okkotsu only as unapproved spelling proposal."
+    },
+    {
+      "index": 1508,
+      "original": "you're",
+      "start": 1510.667,
+      "end": 1510.848,
+      "asrConfidence": 0.464,
+      "ccCueIds": [
+        267
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1508 `you're` at1510.667–1510.848s (ASR score0.464) with co-timed source English-dub CC cue(s)267. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1509,
+      "original": "too",
+      "start": 1510.888,
+      "end": 1511.068,
+      "asrConfidence": 0.996,
+      "ccCueIds": [
+        267
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1509 `too` at1510.888–1511.068s (ASR score0.996) with co-timed source English-dub CC cue(s)267. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1510,
+      "original": "soft.",
+      "start": 1511.188,
+      "end": 1511.688,
+      "asrConfidence": 0.998,
+      "ccCueIds": [
+        267
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1510 `soft.` at1511.188–1511.688s (ASR score0.998) with co-timed source English-dub CC cue(s)267. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1511,
+      "original": "That's",
+      "start": 1512.529,
+      "end": 1512.71,
+      "asrConfidence": 0.367,
+      "ccCueIds": [
+        267,
+        268
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "proposed": null,
+      "note": "`That's`1512.529 confidence0.367, CC268 matches but preceded name cue267; do not overclaim."
+    },
+    {
+      "index": 1512,
+      "original": "not",
+      "start": 1512.75,
+      "end": 1512.99,
+      "asrConfidence": 0.869,
+      "ccCueIds": [
+        267,
+        268
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1512 `not` at1512.75–1512.99s (ASR score0.869) with co-timed source English-dub CC cue(s)267,268. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1513,
+      "original": "a",
+      "start": 1513.03,
+      "end": 1513.07,
+      "asrConfidence": 0.606,
+      "ccCueIds": [
+        268
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1513 `a` at1513.03–1513.07s (ASR score0.606) with co-timed source English-dub CC cue(s)268. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1514,
+      "original": "compliment.",
+      "start": 1513.13,
+      "end": 1513.751,
+      "asrConfidence": 0.901,
+      "ccCueIds": [
+        268
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1514 `compliment.` at1513.13–1513.751s (ASR score0.901) with co-timed source English-dub CC cue(s)268. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1515,
+      "original": "Sparing",
+      "start": 1514.191,
+      "end": 1514.632,
+      "asrConfidence": 0.861,
+      "ccCueIds": [
+        268,
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1515 `Sparing` at1514.191–1514.632s (ASR score0.861) with co-timed source English-dub CC cue(s)268,269. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1516,
+      "original": "the",
+      "start": 1514.672,
+      "end": 1514.752,
+      "asrConfidence": 0.851,
+      "ccCueIds": [
+        268,
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1516 `the` at1514.672–1514.752s (ASR score0.851) with co-timed source English-dub CC cue(s)268,269. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1517,
+      "original": "life",
+      "start": 1514.812,
+      "end": 1515.072,
+      "asrConfidence": 0.752,
+      "ccCueIds": [
+        268,
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1517 `life` at1514.812–1515.072s (ASR score0.752) with co-timed source English-dub CC cue(s)268,269. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1518,
+      "original": "of",
+      "start": 1515.112,
+      "end": 1515.192,
+      "asrConfidence": 0.806,
+      "ccCueIds": [
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1518 `of` at1515.112–1515.192s (ASR score0.806) with co-timed source English-dub CC cue(s)269. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1519,
+      "original": "a",
+      "start": 1515.252,
+      "end": 1515.272,
+      "asrConfidence": 0.999,
+      "ccCueIds": [
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1519 `a` at1515.252–1515.272s (ASR score0.999) with co-timed source English-dub CC cue(s)269. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1520,
+      "original": "sorcerer",
+      "start": 1515.373,
+      "end": 1515.873,
+      "asrConfidence": 0.771,
+      "ccCueIds": [
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1520 `sorcerer` at1515.373–1515.873s (ASR score0.771) with co-timed source English-dub CC cue(s)269. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1521,
+      "original": "who",
+      "start": 1515.913,
+      "end": 1516.053,
+      "asrConfidence": 0.89,
+      "ccCueIds": [
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1521 `who` at1515.913–1516.053s (ASR score0.89) with co-timed source English-dub CC cue(s)269. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1522,
+      "original": "fought",
+      "start": 1516.133,
+      "end": 1516.414,
+      "asrConfidence": 0.87,
+      "ccCueIds": [
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1522 `fought` at1516.133–1516.414s (ASR score0.87) with co-timed source English-dub CC cue(s)269. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1523,
+      "original": "to",
+      "start": 1516.454,
+      "end": 1516.554,
+      "asrConfidence": 0.989,
+      "ccCueIds": [
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1523 `to` at1516.454–1516.554s (ASR score0.989) with co-timed source English-dub CC cue(s)269. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1524,
+      "original": "kill",
+      "start": 1516.574,
+      "end": 1516.694,
+      "asrConfidence": 0.167,
+      "ccCueIds": [
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `kill` confidence0.167 amidst CC269 scrambled source sentence and CC270 next speaker; no independent voice word/time certification."
+    },
+    {
+      "index": 1525,
+      "original": "you.",
+      "start": 1516.714,
+      "end": 1516.794,
+      "asrConfidence": 0.249,
+      "ccCueIds": [
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `you.` confidence0.249 contiguous source cue269, unsafe handoff."
+    },
+    {
+      "index": 1526,
+      "original": "There's",
+      "start": 1516.814,
+      "end": 1516.954,
+      "asrConfidence": 0.002,
+      "ccCueIds": [
+        269
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `There's` confidence0.002 near1516.814, source CC269 inserts same word inside prior sentence, while next line CC270 starts `nothing` at1517. Could be dropped/spliced duplicate: do not delete or burn unreconciled."
+    },
+    {
+      "index": 1527,
+      "original": "nothing",
+      "start": 1517.014,
+      "end": 1517.295,
+      "asrConfidence": 0.884,
+      "ccCueIds": [
+        269,
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1527 `nothing` at1517.014–1517.295s (ASR score0.884) with co-timed source English-dub CC cue(s)269,270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1528,
+      "original": "to",
+      "start": 1517.335,
+      "end": 1517.435,
+      "asrConfidence": 0.906,
+      "ccCueIds": [
+        269,
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1528 `to` at1517.335–1517.435s (ASR score0.906) with co-timed source English-dub CC cue(s)269,270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1529,
+      "original": "gain",
+      "start": 1517.495,
+      "end": 1517.795,
+      "asrConfidence": 0.781,
+      "ccCueIds": [
+        269,
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1529 `gain` at1517.495–1517.795s (ASR score0.781) with co-timed source English-dub CC cue(s)269,270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1530,
+      "original": "from",
+      "start": 1517.835,
+      "end": 1517.975,
+      "asrConfidence": 0.96,
+      "ccCueIds": [
+        269,
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1530 `from` at1517.835–1517.975s (ASR score0.96) with co-timed source English-dub CC cue(s)269,270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1531,
+      "original": "killing",
+      "start": 1518.036,
+      "end": 1518.356,
+      "asrConfidence": 0.824,
+      "ccCueIds": [
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1531 `killing` at1518.036–1518.356s (ASR score0.824) with co-timed source English-dub CC cue(s)270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1532,
+      "original": "you.",
+      "start": 1518.416,
+      "end": 1518.556,
+      "asrConfidence": 0.955,
+      "ccCueIds": [
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1532 `you.` at1518.416–1518.556s (ASR score0.955) with co-timed source English-dub CC cue(s)270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1514.1–1518.6s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1533,
+      "original": "Uro",
+      "start": 1519.217,
+      "end": 1519.477,
+      "asrConfidence": 0.83,
+      "ccCueIds": [
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1533 `Uro` at1519.217–1519.477s (ASR score0.83) with co-timed source English-dub CC cue(s)270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1534,
+      "original": "told",
+      "start": 1519.517,
+      "end": 1519.677,
+      "asrConfidence": 0.829,
+      "ccCueIds": [
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1534 `told` at1519.517–1519.677s (ASR score0.829) with co-timed source English-dub CC cue(s)270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1535,
+      "original": "me",
+      "start": 1519.717,
+      "end": 1519.798,
+      "asrConfidence": 0.774,
+      "ccCueIds": [
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1535 `me` at1519.717–1519.798s (ASR score0.774) with co-timed source English-dub CC cue(s)270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1536,
+      "original": "the",
+      "start": 1519.838,
+      "end": 1519.938,
+      "asrConfidence": 0.945,
+      "ccCueIds": [
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1536 `the` at1519.838–1519.938s (ASR score0.945) with co-timed source English-dub CC cue(s)270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1537,
+      "original": "same",
+      "start": 1519.978,
+      "end": 1520.198,
+      "asrConfidence": 0.69,
+      "ccCueIds": [
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1537 `same` at1519.978–1520.198s (ASR score0.69) with co-timed source English-dub CC cue(s)270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1538,
+      "original": "thing.",
+      "start": 1520.278,
+      "end": 1520.538,
+      "asrConfidence": 0.879,
+      "ccCueIds": [
+        270
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1538 `thing.` at1520.278–1520.538s (ASR score0.879) with co-timed source English-dub CC cue(s)270. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1539,
+      "original": "you",
+      "start": 1521.495,
+      "end": 1521.635,
+      "asrConfidence": 0.954,
+      "ccCueIds": [
+        271
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw lower-case `you`1521.495 starts question that CC271 capitalizes `You mean...`; casing only possible, not an acoustic repair."
+    },
+    {
+      "index": 1540,
+      "original": "mean",
+      "start": 1521.675,
+      "end": 1521.855,
+      "asrConfidence": 0.699,
+      "ccCueIds": [
+        271
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1540 `mean` at1521.675–1521.855s (ASR score0.699) with co-timed source English-dub CC cue(s)271. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1521.4–1525.5s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1541,
+      "original": "that",
+      "start": 1521.895,
+      "end": 1522.075,
+      "asrConfidence": 0.837,
+      "ccCueIds": [
+        271
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1541 `that` at1521.895–1522.075s (ASR score0.837) with co-timed source English-dub CC cue(s)271. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1521.4–1525.5s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1542,
+      "original": "woman's",
+      "start": 1522.135,
+      "end": 1522.495,
+      "asrConfidence": 0.784,
+      "ccCueIds": [
+        271
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1542 `woman's` at1522.135–1522.495s (ASR score0.784) with co-timed source English-dub CC cue(s)271. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1521.4–1525.5s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1543,
+      "original": "still",
+      "start": 1522.575,
+      "end": 1522.895,
+      "asrConfidence": 0.754,
+      "ccCueIds": [
+        271
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1543 `still` at1522.575–1522.895s (ASR score0.754) with co-timed source English-dub CC cue(s)271. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1521.4–1525.5s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1544,
+      "original": "alive",
+      "start": 1522.935,
+      "end": 1523.455,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        271
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1544 `alive` at1522.935–1523.455s (ASR score0.874) with co-timed source English-dub CC cue(s)271. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1521.4–1525.5s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1545,
+      "original": "well",
+      "start": 1525.216,
+      "end": 1525.496,
+      "asrConfidence": 0.927,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw lower-case `well` at1525.216, CC272 `Well, ...` starts new sentence. Orthographic-only capitalization optional, not imported."
+    },
+    {
+      "index": 1546,
+      "original": "I",
+      "start": 1525.936,
+      "end": 1525.977,
+      "asrConfidence": 1,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1546 `I` at1525.936–1525.977s (ASR score1) with co-timed source English-dub CC cue(s)272. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1547,
+      "original": "guess",
+      "start": 1526.017,
+      "end": 1526.217,
+      "asrConfidence": 0.845,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1547 `guess` at1526.017–1526.217s (ASR score0.845) with co-timed source English-dub CC cue(s)272. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1548,
+      "original": "my",
+      "start": 1526.257,
+      "end": 1526.377,
+      "asrConfidence": 0.96,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1548 `my` at1526.257–1526.377s (ASR score0.96) with co-timed source English-dub CC cue(s)272. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1549,
+      "original": "blast",
+      "start": 1526.437,
+      "end": 1526.777,
+      "asrConfidence": 0.917,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1549 `blast` at1526.437–1526.777s (ASR score0.917) with co-timed source English-dub CC cue(s)272. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1550,
+      "original": "was",
+      "start": 1526.817,
+      "end": 1527.077,
+      "asrConfidence": 0.888,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1550 `was` at1526.817–1527.077s (ASR score0.888) with co-timed source English-dub CC cue(s)272. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1551,
+      "original": "weaker",
+      "start": 1527.117,
+      "end": 1527.437,
+      "asrConfidence": 0.942,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1551 `weaker` at1527.117–1527.437s (ASR score0.942) with co-timed source English-dub CC cue(s)272. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1552,
+      "original": "after",
+      "start": 1527.497,
+      "end": 1527.697,
+      "asrConfidence": 0.895,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1552 `after` at1527.497–1527.697s (ASR score0.895) with co-timed source English-dub CC cue(s)272. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1553,
+      "original": "my",
+      "start": 1527.737,
+      "end": 1527.837,
+      "asrConfidence": 1,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1553 `my` at1527.737–1527.837s (ASR score1) with co-timed source English-dub CC cue(s)272. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1554,
+      "original": "domain",
+      "start": 1527.877,
+      "end": 1528.258,
+      "asrConfidence": 0.896,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1554 `domain` at1527.877–1528.258s (ASR score0.896) with co-timed source English-dub CC cue(s)272. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1555,
+      "original": "expansion",
+      "start": 1528.318,
+      "end": 1528.938,
+      "asrConfidence": 0.87,
+      "ccCueIds": [
+        272
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1555 `expansion` at1528.318–1528.938s (ASR score0.87) with co-timed source English-dub CC cue(s)272. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1556,
+      "original": "hey",
+      "start": 1529.918,
+      "end": 1530.138,
+      "asrConfidence": 0.747,
+      "ccCueIds": [
+        272,
+        273
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw lower-case `hey` at1529.918 vs CC273 `Hey, what...`; casing-only not needed for source caption gate."
+    },
+    {
+      "index": 1557,
+      "original": "what",
+      "start": 1530.318,
+      "end": 1530.438,
+      "asrConfidence": 0.967,
+      "ccCueIds": [
+        273
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1557 `what` at1530.318–1530.438s (ASR score0.967) with co-timed source English-dub CC cue(s)273. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1558,
+      "original": "was",
+      "start": 1530.478,
+      "end": 1530.559,
+      "asrConfidence": 0.998,
+      "ccCueIds": [
+        273
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1558 `was` at1530.478–1530.559s (ASR score0.998) with co-timed source English-dub CC cue(s)273. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1559,
+      "original": "it",
+      "start": 1530.639,
+      "end": 1530.699,
+      "asrConfidence": 0.693,
+      "ccCueIds": [
+        273
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1559 `it` at1530.639–1530.699s (ASR score0.693) with co-timed source English-dub CC cue(s)273. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1560,
+      "original": "she",
+      "start": 1530.739,
+      "end": 1530.839,
+      "asrConfidence": 0.871,
+      "ccCueIds": [
+        273
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1560 `she` at1530.739–1530.839s (ASR score0.871) with co-timed source English-dub CC cue(s)273. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1561,
+      "original": "kept",
+      "start": 1530.879,
+      "end": 1531.059,
+      "asrConfidence": 0.851,
+      "ccCueIds": [
+        273
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1561 `kept` at1530.879–1531.059s (ASR score0.851) with co-timed source English-dub CC cue(s)273. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1562,
+      "original": "going",
+      "start": 1531.099,
+      "end": 1531.379,
+      "asrConfidence": 0.857,
+      "ccCueIds": [
+        273
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1562 `going` at1531.099–1531.379s (ASR score0.857) with co-timed source English-dub CC cue(s)273. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1563,
+      "original": "on",
+      "start": 1531.499,
+      "end": 1531.579,
+      "asrConfidence": 0.855,
+      "ccCueIds": [
+        273
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1563 `on` at1531.499–1531.579s (ASR score0.855) with co-timed source English-dub CC cue(s)273. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1564,
+      "original": "about",
+      "start": 1531.639,
+      "end": 1531.919,
+      "asrConfidence": 0.899,
+      "ccCueIds": [
+        273
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1564 `about` at1531.639–1531.919s (ASR score0.899) with co-timed source English-dub CC cue(s)273. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1565,
+      "original": "were",
+      "start": 1532.779,
+      "end": 1532.94,
+      "asrConfidence": 0.525,
+      "ccCueIds": [
+        273,
+        274
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `were`1532.779–1532.940, CC274 `Were you having a lover spat?` contains `you` that has no globally aligned original index. Do not imply `Were you` spoken timing from CC."
+    },
+    {
+      "index": 1566,
+      "original": "having",
+      "start": 1533.074,
+      "end": 1533.294,
+      "asrConfidence": 0.563,
+      "ccCueIds": [
+        274
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1566 `having` at1533.074–1533.294s (ASR score0.563) with co-timed source English-dub CC cue(s)274. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1567,
+      "original": "a",
+      "start": 1533.314,
+      "end": 1533.334,
+      "asrConfidence": 0.933,
+      "ccCueIds": [
+        274
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1567 `a` at1533.314–1533.334s (ASR score0.933) with co-timed source English-dub CC cue(s)274. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1568,
+      "original": "lover",
+      "start": 1533.414,
+      "end": 1533.734,
+      "asrConfidence": 0.905,
+      "ccCueIds": [
+        274
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1568 `lover` at1533.414–1533.734s (ASR score0.905) with co-timed source English-dub CC cue(s)274. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1569,
+      "original": "spat?",
+      "start": 1533.754,
+      "end": 1534.075,
+      "asrConfidence": 0.71,
+      "ccCueIds": [
+        274,
+        275
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1569 `spat?` at1533.754–1534.075s (ASR score0.71) with co-timed source English-dub CC cue(s)274,275. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1529.8–1534.2s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1570,
+      "original": "Yeah,",
+      "start": 1534.435,
+      "end": 1534.835,
+      "asrConfidence": 0.824,
+      "ccCueIds": [
+        274,
+        275
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1570 `Yeah,` at1534.435–1534.835s (ASR score0.824) with co-timed source English-dub CC cue(s)274,275. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1571,
+      "original": "something",
+      "start": 1534.875,
+      "end": 1535.235,
+      "asrConfidence": 0.892,
+      "ccCueIds": [
+        274,
+        275
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1571 `something` at1534.875–1535.235s (ASR score0.892) with co-timed source English-dub CC cue(s)274,275. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1572,
+      "original": "like",
+      "start": 1535.295,
+      "end": 1535.455,
+      "asrConfidence": 0.761,
+      "ccCueIds": [
+        275
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1572 `like` at1535.295–1535.455s (ASR score0.761) with co-timed source English-dub CC cue(s)275. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1573,
+      "original": "that.",
+      "start": 1535.495,
+      "end": 1535.755,
+      "asrConfidence": 0.891,
+      "ccCueIds": [
+        275
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1573 `that.` at1535.495–1535.755s (ASR score0.891) with co-timed source English-dub CC cue(s)275. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1574,
+      "original": "Yeah,",
+      "start": 1536.876,
+      "end": 1537.016,
+      "asrConfidence": 0.223,
+      "ccCueIds": [
+        275,
+        276
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Yeah,`0.223 confidence vs CC276 `Eh,` around1536–1539. Acoustic phonetics uncertain; no substitution."
+    },
+    {
+      "index": 1575,
+      "original": "don't",
+      "start": 1537.036,
+      "end": 1537.176,
+      "asrConfidence": 0.45,
+      "ccCueIds": [
+        276
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Raw `don't` confidence0.450 vs CC276 `don't`, original word not acoustic reviewed."
+    },
+    {
+      "index": 1576,
+      "original": "let",
+      "start": 1537.196,
+      "end": 1537.316,
+      "asrConfidence": 0.931,
+      "ccCueIds": [
+        276
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1576 `let` at1537.196–1537.316s (ASR score0.931) with co-timed source English-dub CC cue(s)276. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1536.8–1538.1s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1577,
+      "original": "her",
+      "start": 1537.336,
+      "end": 1537.436,
+      "asrConfidence": 0.671,
+      "ccCueIds": [
+        276
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1577 `her` at1537.336–1537.436s (ASR score0.671) with co-timed source English-dub CC cue(s)276. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1536.8–1538.1s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1578,
+      "original": "get",
+      "start": 1537.456,
+      "end": 1537.596,
+      "asrConfidence": 0.748,
+      "ccCueIds": [
+        276
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1578 `get` at1537.456–1537.596s (ASR score0.748) with co-timed source English-dub CC cue(s)276. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1536.8–1538.1s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1579,
+      "original": "to",
+      "start": 1537.616,
+      "end": 1537.716,
+      "asrConfidence": 0.705,
+      "ccCueIds": [
+        276
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1579 `to` at1537.616–1537.716s (ASR score0.705) with co-timed source English-dub CC cue(s)276. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1536.8–1538.1s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1580,
+      "original": "you.",
+      "start": 1537.736,
+      "end": 1538.016,
+      "asrConfidence": 0.652,
+      "ccCueIds": [
+        276,
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1580 `you.` at1537.736–1538.016s (ASR score0.652) with co-timed source English-dub CC cue(s)276,277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1536.8–1538.1s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1581,
+      "original": "There's",
+      "start": 1538.577,
+      "end": 1538.777,
+      "asrConfidence": 0.878,
+      "ccCueIds": [
+        276,
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1581 `There's` at1538.577–1538.777s (ASR score0.878) with co-timed source English-dub CC cue(s)276,277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1582,
+      "original": "nothing",
+      "start": 1538.817,
+      "end": 1539.077,
+      "asrConfidence": 0.913,
+      "ccCueIds": [
+        276,
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1582 `nothing` at1538.817–1539.077s (ASR score0.913) with co-timed source English-dub CC cue(s)276,277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1583,
+      "original": "I",
+      "start": 1539.137,
+      "end": 1539.177,
+      "asrConfidence": 0.814,
+      "ccCueIds": [
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1583 `I` at1539.137–1539.177s (ASR score0.814) with co-timed source English-dub CC cue(s)277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1584,
+      "original": "can",
+      "start": 1539.217,
+      "end": 1539.357,
+      "asrConfidence": 0.996,
+      "ccCueIds": [
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1584 `can` at1539.217–1539.357s (ASR score0.996) with co-timed source English-dub CC cue(s)277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1585,
+      "original": "say",
+      "start": 1539.437,
+      "end": 1539.617,
+      "asrConfidence": 0.916,
+      "ccCueIds": [
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1585 `say` at1539.437–1539.617s (ASR score0.916) with co-timed source English-dub CC cue(s)277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1586,
+      "original": "to",
+      "start": 1539.657,
+      "end": 1539.737,
+      "asrConfidence": 0.753,
+      "ccCueIds": [
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1586 `to` at1539.657–1539.737s (ASR score0.753) with co-timed source English-dub CC cue(s)277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1587,
+      "original": "that",
+      "start": 1539.777,
+      "end": 1539.937,
+      "asrConfidence": 0.883,
+      "ccCueIds": [
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1587 `that` at1539.777–1539.937s (ASR score0.883) with co-timed source English-dub CC cue(s)277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1588,
+      "original": "woman",
+      "start": 1540.037,
+      "end": 1540.317,
+      "asrConfidence": 0.887,
+      "ccCueIds": [
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1588 `woman` at1540.037–1540.317s (ASR score0.887) with co-timed source English-dub CC cue(s)277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1589,
+      "original": "to",
+      "start": 1540.357,
+      "end": 1540.457,
+      "asrConfidence": 0.746,
+      "ccCueIds": [
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1589 `to` at1540.357–1540.457s (ASR score0.746) with co-timed source English-dub CC cue(s)277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1590,
+      "original": "change",
+      "start": 1540.497,
+      "end": 1540.778,
+      "asrConfidence": 0.86,
+      "ccCueIds": [
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1590 `change` at1540.497–1540.778s (ASR score0.86) with co-timed source English-dub CC cue(s)277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1591,
+      "original": "her",
+      "start": 1540.818,
+      "end": 1540.938,
+      "asrConfidence": 0.82,
+      "ccCueIds": [
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1591 `her` at1540.818–1540.938s (ASR score0.82) with co-timed source English-dub CC cue(s)277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1592,
+      "original": "mind.",
+      "start": 1540.978,
+      "end": 1541.298,
+      "asrConfidence": 0.862,
+      "ccCueIds": [
+        277
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1592 `mind.` at1540.978–1541.298s (ASR score0.862) with co-timed source English-dub CC cue(s)277. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1593,
+      "original": "Anything",
+      "start": 1542.418,
+      "end": 1542.779,
+      "asrConfidence": 0.854,
+      "ccCueIds": [
+        278
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1593 `Anything` at1542.418–1542.779s (ASR score0.854) with co-timed source English-dub CC cue(s)278. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1594,
+      "original": "I",
+      "start": 1542.819,
+      "end": 1542.899,
+      "asrConfidence": 0.506,
+      "ccCueIds": [
+        278
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1594 `I` at1542.819–1542.899s (ASR score0.506) with co-timed source English-dub CC cue(s)278. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1595,
+      "original": "do",
+      "start": 1542.959,
+      "end": 1543.159,
+      "asrConfidence": 0.994,
+      "ccCueIds": [
+        278
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1595 `do` at1542.959–1543.159s (ASR score0.994) with co-timed source English-dub CC cue(s)278. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1596,
+      "original": "say",
+      "start": 1543.259,
+      "end": 1543.499,
+      "asrConfidence": 0.876,
+      "ccCueIds": [
+        278
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1596 `say` at1543.259–1543.499s (ASR score0.876) with co-timed source English-dub CC cue(s)278. Same lexical form appears in accompanying CC; not acoustic or timing certification. Unchanged source word clock."
+    },
+    {
+      "index": 1597,
+      "original": "will",
+      "start": 1543.779,
+      "end": 1543.959,
+      "asrConfidence": 0.856,
+      "ccCueIds": [
+        278
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1597 `will` at1543.779–1543.959s (ASR score0.856) with co-timed source English-dub CC cue(s)278. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1543.7–1544.4s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1598,
+      "original": "lead",
+      "start": 1543.979,
+      "end": 1544.139,
+      "asrConfidence": 0.915,
+      "ccCueIds": [
+        278
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Independently compared unchanged original word1598 `lead` at1543.979–1544.139s (ASR score0.915) with co-timed source English-dub CC cue(s)278. Same lexical form appears in accompanying CC; not acoustic or timing certification. Native-caption risks in time window(s) 1543.7–1544.4s, quarantined. Unchanged source word clock."
+    },
+    {
+      "index": 1599,
+      "original": "to",
+      "start": 1544.159,
+      "end": 1544.239,
+      "asrConfidence": 0.805,
+      "ccCueIds": [
+        278
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "proposed": null,
+      "note": "Original final index1599 `to` at1544.159–1544.239 continues sentence with raw1600 next phase; never treat end-of-chunk as end-of-utterance."
+    }
+  ],
+  "independentPass2Complete": false,
+  "springReady": false,
+  "nextAction": "Review final independent Pass2 original raw indexes1600–1732; then consolidate all 1733 indexed Pass1+Pass2 sharded reviews, adjudicate genuine selected original-dub word/timing and missing-spoken gaps before Spring READY or rendering."
+}
