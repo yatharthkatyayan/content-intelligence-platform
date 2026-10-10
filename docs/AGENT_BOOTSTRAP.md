@@ -39,6 +39,12 @@ Do **not** automatically read `PROJECT_CONTEXT.md`,
 transcript document merely because a new chat started. Read them when the task
 routing below requires them or when the agent judges them useful.
 
+## Task-complete reading is mandatory — clarified 2026-10-10
+
+The mandatory two-document *core* is only the first step, **not a sufficient reading set for ongoing production**. After identifying the active source and latest branch, follow the task matrix below and **read the entire active run ledger and all relevant focused manuals before operating**. In particular, "continue short generation" requires `docs/NEXT_SHORT_CREATION_SOP.md`, the exact active `docs/short-production-runs/*.md`, `docs/CURRENT_ANIME_SHORTS_STATE.md`, the matching sections of `docs/PLATFORM_CAPABILITIES.md`, and the current live control state. Whenever that Short is still in episode-audio preprocessing/caption gating (currently source119), `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md` and the corresponding transcript/pass ledger become mandatory too. For new idea/tone decisions, additionally read `docs/SHORT_IDEA_BACKLOG.md`, `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md` and `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`. Read `docs/PLATFORM_NOTIFICATIONS.md` **before** creating Telegram notices. Review implementation files and latest commits whenever modifying or diagnosing code. Put a record of the reading set and exact runtime result in the active run ledger.
+
+The "don't preload all history" rule only exempts irrelevant archived/deep-history materials, **not task-relevant source code, stage instructions, ledgers, or operational capability documentation**. Never stop after the universal two files, merely skim an index, or infer the current checkpoint from old chats. Whenever a source needs full audio, use the one existing resumable original-dub local WHISPER_X chunk supervisor (not manual dozens of window invocations): see `docs/PLATFORM_CAPABILITIES.md` § Whole-episode local CPU WhisperX preprocessing orchestration and `docs/NEXT_SHORT_CREATION_SOP.md` Step10. Verify its status before starting/resuming; active source119 is already RUNNING in 14-second windows at last verified [#3056](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3056), 0–166s of1710.058s cached. Full time coverage → real CC omissions audit → targeted long-gap repair → two full independent caption passes → script/render/QA. No paid GPU, no YouTube API writes.
+
 ## Source of truth
 
 - Repository: `yatharthkatyayan/content-intelligence-platform`.
