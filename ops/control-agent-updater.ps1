@@ -645,6 +645,7 @@ Invoke-Checked "docker" @(
     $mediaCandidate,
     "-m", "unittest",
     "app.test_review_artifacts",
+    "app.test_final_short_promotion",
     "app.test_visual_finishing",
     "app.test_picture_grading",
     "app.test_visual_camera_motion",
