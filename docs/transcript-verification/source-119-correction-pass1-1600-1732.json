@@ -1,0 +1,4001 @@
+{
+  "schemaVersion": 1,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "phase": 45,
+  "pass": "SOURCE119_ONE_TIME_TARGETED_CORRECTION_PASS_1",
+  "status": "FULL_ORIGINAL_INDEX_SCOPE_REVIEWED_NOT_CORRECTIONS_FINALIZED_NOT_SPRING_READY",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "authoritativeRawWordCount": 1733,
+  "originalRawIndexRange": [
+    1600,
+    1732
+  ],
+  "batchReviewedIndexedWords": 133,
+  "targetedPass1CumulativeIndexScope": 1733,
+  "nextOriginalRawIndex": null,
+  "immutableRawIndexTextStartEndConfidenceMismatches": 0,
+  "unchangedOriginalRawWordsAndClocks": true,
+  "oneEpisodeCachedWindowCountPreserved": 140,
+  "originalDubAudioStreamIndex": 1,
+  "originalWhisperXModel": "medium.en",
+  "cachedWindowSeconds": 14,
+  "cachedOverlapSeconds": 2,
+  "historicalPass1AndPass2AlreadyFullyReviewed": true,
+  "actualChatGPTEveryDubWordListeningPerformed": false,
+  "newOriginalDubASRJobsStarted": false,
+  "authoritativeEvidenceIssues": {
+    "originalSpringWholeTranscript": 3081,
+    "originalEnglishDubCC": 3083,
+    "originalDubWordAlignedNarratorDiagnostic": 3114,
+    "freshSpringReadback": 3224
+  },
+  "originalIndexedWordReviews": [
+    {
+      "rawWordIndex": 1600,
+      "rawText": "violence.",
+      "originalSourceSeconds": [
+        1544.299,
+        1544.839
+      ],
+      "rawASRConfidence": 0.96,
+      "coTimedCCIds": [
+        278
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Last Phase44 index1599 `to` at1544.159–1544.239 completed by index1600 `violence.` at1544.299–1544.839; new line CC279 starts You, candidate sentence-case correction only.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1601,
+      "rawText": "you",
+      "originalSourceSeconds": [
+        1545.681,
+        1545.821
+      ],
+      "rawASRConfidence": 0.96,
+      "coTimedCCIds": [
+        278,
+        279
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_CORRECTION",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": "You",
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "PROVISIONAL_EFFECTIVE_TEXT_CORRECTION_AWAITING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "You",
+      "proposalType": "SENTENCE_INITIAL_CAPITALIZATION",
+      "evidence": "Raw you opens CC279 You see, it's because I'm blessed; preceding index1600 completes violence. Do not retime.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1602,
+      "rawText": "see",
+      "originalSourceSeconds": [
+        1545.901,
+        1546.161
+      ],
+      "rawASRConfidence": 0.895,
+      "coTimedCCIds": [
+        278,
+        279
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1603,
+      "rawText": "it's",
+      "originalSourceSeconds": [
+        1546.861,
+        1547.021
+      ],
+      "rawASRConfidence": 0.682,
+      "coTimedCCIds": [
+        279
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1604,
+      "rawText": "because",
+      "originalSourceSeconds": [
+        1547.121,
+        1547.421
+      ],
+      "rawASRConfidence": 0.858,
+      "coTimedCCIds": [
+        279
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1605,
+      "rawText": "I'm",
+      "originalSourceSeconds": [
+        1547.482,
+        1547.622
+      ],
+      "rawASRConfidence": 0.866,
+      "coTimedCCIds": [
+        279
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1606,
+      "rawText": "blessed",
+      "originalSourceSeconds": [
+        1547.662,
+        1548.062
+      ],
+      "rawASRConfidence": 0.802,
+      "coTimedCCIds": [
+        279,
+        280
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1607,
+      "rawText": "is",
+      "originalSourceSeconds": [
+        1548.662,
+        1549.182
+      ],
+      "rawASRConfidence": 0.966,
+      "coTimedCCIds": [
+        279,
+        280
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_CORRECTION",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": "Is",
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "PROVISIONAL_EFFECTIVE_TEXT_CORRECTION_AWAITING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "Is",
+      "proposalType": "SENTENCE_INITIAL_CAPITALIZATION",
+      "evidence": "Raw is at1548.662 opens CC280 Is that how it works? Capitalization only, low-conf phrase not acoustically certified.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1608,
+      "rawText": "that",
+      "originalSourceSeconds": [
+        1549.202,
+        1549.362
+      ],
+      "rawASRConfidence": 0.221,
+      "coTimedCCIds": [
+        280
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "CC280/281 support Is that how it works? Because frankly I don't get it. Raw 1608/1609/1610 confidences .221/.328/.454; no original dubbed listening/clock proof; preserve words as provisional.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1609,
+      "rawText": "how",
+      "originalSourceSeconds": [
+        1549.382,
+        1549.482
+      ],
+      "rawASRConfidence": 0.328,
+      "coTimedCCIds": [
+        280
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "CC280/281 support Is that how it works? Because frankly I don't get it. Raw 1608/1609/1610 confidences .221/.328/.454; no original dubbed listening/clock proof; preserve words as provisional.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1610,
+      "rawText": "it",
+      "originalSourceSeconds": [
+        1549.542,
+        1549.642
+      ],
+      "rawASRConfidence": 0.454,
+      "coTimedCCIds": [
+        280
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "CC280/281 support Is that how it works? Because frankly I don't get it. Raw 1608/1609/1610 confidences .221/.328/.454; no original dubbed listening/clock proof; preserve words as provisional.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1611,
+      "rawText": "works",
+      "originalSourceSeconds": [
+        1549.682,
+        1549.983
+      ],
+      "rawASRConfidence": 0.852,
+      "coTimedCCIds": [
+        280
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "CC280/281 support Is that how it works? Because frankly I don't get it. Raw 1608/1609/1610 confidences .221/.328/.454; no original dubbed listening/clock proof; preserve words as provisional.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1612,
+      "rawText": "because",
+      "originalSourceSeconds": [
+        1550.463,
+        1550.703
+      ],
+      "rawASRConfidence": 0.751,
+      "coTimedCCIds": [
+        280,
+        281
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_CORRECTION",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": "Because",
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "PROVISIONAL_EFFECTIVE_TEXT_CORRECTION_AWAITING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "Because",
+      "proposalType": "SENTENCE_INITIAL_CAPITALIZATION",
+      "evidence": "Raw because at1550.463 opens separate cue281 Because frankly I don't get it; sentence-case only.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1613,
+      "rawText": "frankly",
+      "originalSourceSeconds": [
+        1550.743,
+        1551.123
+      ],
+      "rawASRConfidence": 0.833,
+      "coTimedCCIds": [
+        280,
+        281
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "CC280/281 support Is that how it works? Because frankly I don't get it. Raw 1608/1609/1610 confidences .221/.328/.454; no original dubbed listening/clock proof; preserve words as provisional.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1614,
+      "rawText": "I",
+      "originalSourceSeconds": [
+        1551.263,
+        1551.323
+      ],
+      "rawASRConfidence": 0.856,
+      "coTimedCCIds": [
+        281
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "CC280/281 support Is that how it works? Because frankly I don't get it. Raw 1608/1609/1610 confidences .221/.328/.454; no original dubbed listening/clock proof; preserve words as provisional.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1615,
+      "rawText": "don't",
+      "originalSourceSeconds": [
+        1551.343,
+        1551.543
+      ],
+      "rawASRConfidence": 0.842,
+      "coTimedCCIds": [
+        281
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "CC280/281 support Is that how it works? Because frankly I don't get it. Raw 1608/1609/1610 confidences .221/.328/.454; no original dubbed listening/clock proof; preserve words as provisional.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1616,
+      "rawText": "get",
+      "originalSourceSeconds": [
+        1551.583,
+        1551.783
+      ],
+      "rawASRConfidence": 0.889,
+      "coTimedCCIds": [
+        281
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "CC280/281 support Is that how it works? Because frankly I don't get it. Raw 1608/1609/1610 confidences .221/.328/.454; no original dubbed listening/clock proof; preserve words as provisional.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1617,
+      "rawText": "it",
+      "originalSourceSeconds": [
+        1551.823,
+        1551.883
+      ],
+      "rawASRConfidence": 0.662,
+      "coTimedCCIds": [
+        281
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "CC280/281 support Is that how it works? Because frankly I don't get it. Raw 1608/1609/1610 confidences .221/.328/.454; no original dubbed listening/clock proof; preserve words as provisional.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1618,
+      "rawText": "well",
+      "originalSourceSeconds": [
+        1553.924,
+        1554.204
+      ],
+      "rawASRConfidence": 0.914,
+      "coTimedCCIds": [
+        282
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_CORRECTION",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": "Well",
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "PROVISIONAL_EFFECTIVE_TEXT_CORRECTION_AWAITING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "Well",
+      "proposalType": "SENTENCE_INITIAL_CAPITALIZATION",
+      "evidence": "Raw well at1553.924 opens cue282 Well, regardless; sentence-case only.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1619,
+      "rawText": "regardless",
+      "originalSourceSeconds": [
+        1554.305,
+        1555.045
+      ],
+      "rawASRConfidence": 0.858,
+      "coTimedCCIds": [
+        282
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1620,
+      "rawText": "can",
+      "originalSourceSeconds": [
+        1556.065,
+        1556.205
+      ],
+      "rawASRConfidence": 0.876,
+      "coTimedCCIds": [
+        282
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1621,
+      "rawText": "I",
+      "originalSourceSeconds": [
+        1556.225,
+        1556.285
+      ],
+      "rawASRConfidence": 0.762,
+      "coTimedCCIds": [
+        282
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1622,
+      "rawText": "have",
+      "originalSourceSeconds": [
+        1556.325,
+        1556.425
+      ],
+      "rawASRConfidence": 0.916,
+      "coTimedCCIds": [
+        282
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1623,
+      "rawText": "your",
+      "originalSourceSeconds": [
+        1556.445,
+        1556.565
+      ],
+      "rawASRConfidence": 0.876,
+      "coTimedCCIds": [
+        282
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1624,
+      "rawText": "points",
+      "originalSourceSeconds": [
+        1556.606,
+        1556.926
+      ],
+      "rawASRConfidence": 0.836,
+      "coTimedCCIds": [
+        282
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1625,
+      "rawText": "Huh?",
+      "originalSourceSeconds": [
+        1557.549,
+        1558.711
+      ],
+      "rawASRConfidence": 0.797,
+      "coTimedCCIds": [
+        282,
+        283
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "WORD_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Huh? holds 1.162s; original CC283 agrees lexical form but not exact voiced source duration.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1626,
+      "rawText": "Now",
+      "originalSourceSeconds": [
+        1560.193,
+        1560.594
+      ],
+      "rawASRConfidence": 0.825,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1627,
+      "rawText": "I",
+      "originalSourceSeconds": [
+        1560.714,
+        1560.814
+      ],
+      "rawASRConfidence": 0.802,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1628,
+      "rawText": "get",
+      "originalSourceSeconds": [
+        1560.834,
+        1561.075
+      ],
+      "rawASRConfidence": 0.845,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1629,
+      "rawText": "it.",
+      "originalSourceSeconds": [
+        1561.115,
+        1561.195
+      ],
+      "rawASRConfidence": 0.762,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1630,
+      "rawText": "So",
+      "originalSourceSeconds": [
+        1561.716,
+        1561.836
+      ],
+      "rawASRConfidence": 1,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw 1631 if confidence .002 and 1636 our confidence0.0 during points question, original dubbed CC284 corroborates words but not phonemes/clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1631,
+      "rawText": "if",
+      "originalSourceSeconds": [
+        1561.856,
+        1561.896
+      ],
+      "rawASRConfidence": 0.002,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw 1631 if confidence .002 and 1636 our confidence0.0 during points question, original dubbed CC284 corroborates words but not phonemes/clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1632,
+      "rawText": "we",
+      "originalSourceSeconds": [
+        1561.936,
+        1562.057
+      ],
+      "rawASRConfidence": 0.845,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw 1631 if confidence .002 and 1636 our confidence0.0 during points question, original dubbed CC284 corroborates words but not phonemes/clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1633,
+      "rawText": "didn't",
+      "originalSourceSeconds": [
+        1562.077,
+        1562.237
+      ],
+      "rawASRConfidence": 0.873,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw 1631 if confidence .002 and 1636 our confidence0.0 during points question, original dubbed CC284 corroborates words but not phonemes/clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1634,
+      "rawText": "give",
+      "originalSourceSeconds": [
+        1562.257,
+        1562.377
+      ],
+      "rawASRConfidence": 0.859,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw 1631 if confidence .002 and 1636 our confidence0.0 during points question, original dubbed CC284 corroborates words but not phonemes/clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1635,
+      "rawText": "you",
+      "originalSourceSeconds": [
+        1562.417,
+        1562.578
+      ],
+      "rawASRConfidence": 0.814,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw 1631 if confidence .002 and 1636 our confidence0.0 during points question, original dubbed CC284 corroborates words but not phonemes/clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1636,
+      "rawText": "our",
+      "originalSourceSeconds": [
+        1562.598,
+        1562.658
+      ],
+      "rawASRConfidence": 0,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw 1631 if confidence .002 and 1636 our confidence0.0 during points question, original dubbed CC284 corroborates words but not phonemes/clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1637,
+      "rawText": "points,",
+      "originalSourceSeconds": [
+        1562.718,
+        1563.139
+      ],
+      "rawASRConfidence": 0.727,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw 1631 if confidence .002 and 1636 our confidence0.0 during points question, original dubbed CC284 corroborates words but not phonemes/clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1638,
+      "rawText": "you",
+      "originalSourceSeconds": [
+        1563.579,
+        1563.659
+      ],
+      "rawASRConfidence": 0.949,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1639,
+      "rawText": "would",
+      "originalSourceSeconds": [
+        1563.679,
+        1563.84
+      ],
+      "rawASRConfidence": 0.775,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1640,
+      "rawText": "have",
+      "originalSourceSeconds": [
+        1563.86,
+        1563.96
+      ],
+      "rawASRConfidence": 0.879,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1641,
+      "rawText": "killed",
+      "originalSourceSeconds": [
+        1564,
+        1564.281
+      ],
+      "rawASRConfidence": 0.868,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1642,
+      "rawText": "us,",
+      "originalSourceSeconds": [
+        1564.341,
+        1564.421
+      ],
+      "rawASRConfidence": 0.819,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1643,
+      "rawText": "right?",
+      "originalSourceSeconds": [
+        1564.521,
+        1564.761
+      ],
+      "rawASRConfidence": 0.909,
+      "coTimedCCIds": [
+        284
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "RETAIN_CONTEXTUAL_RAW_UNCHANGED",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Exact original word/text/start/end/confidence matches all three raw/indexed source records; CC contextual support does not certify dubbed phoneme timing.",
+      "independentTargetedCorrectionPass2Required": false,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1644,
+      "rawText": "I'm",
+      "originalSourceSeconds": [
+        1567.406,
+        1567.566
+      ],
+      "rawASRConfidence": 0.872,
+      "coTimedCCIds": [
+        285
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1645,
+      "rawText": "not",
+      "originalSourceSeconds": [
+        1567.606,
+        1567.767
+      ],
+      "rawASRConfidence": 0.809,
+      "coTimedCCIds": [
+        285
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1646,
+      "rawText": "so",
+      "originalSourceSeconds": [
+        1567.807,
+        1567.967
+      ],
+      "rawASRConfidence": 0.876,
+      "coTimedCCIds": [
+        285
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1647,
+      "rawText": "sure",
+      "originalSourceSeconds": [
+        1568.007,
+        1568.228
+      ],
+      "rawASRConfidence": 0.852,
+      "coTimedCCIds": [
+        285
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1648,
+      "rawText": "about",
+      "originalSourceSeconds": [
+        1568.268,
+        1568.508
+      ],
+      "rawASRConfidence": 0.908,
+      "coTimedCCIds": [
+        285
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1649,
+      "rawText": "that.",
+      "originalSourceSeconds": [
+        1568.568,
+        1568.789
+      ],
+      "rawASRConfidence": 0.946,
+      "coTimedCCIds": [
+        285
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1650,
+      "rawText": "All",
+      "originalSourceSeconds": [
+        1568.684,
+        1572.135
+      ],
+      "rawASRConfidence": 0.973,
+      "coTimedCCIds": [
+        285,
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "WORD_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1651,
+      "rawText": "I",
+      "originalSourceSeconds": [
+        1572.215,
+        1572.256
+      ],
+      "rawASRConfidence": 0.997,
+      "coTimedCCIds": [
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1652,
+      "rawText": "know",
+      "originalSourceSeconds": [
+        1572.296,
+        1572.456
+      ],
+      "rawASRConfidence": 0.794,
+      "coTimedCCIds": [
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1653,
+      "rawText": "is",
+      "originalSourceSeconds": [
+        1572.536,
+        1572.617
+      ],
+      "rawASRConfidence": 0.724,
+      "coTimedCCIds": [
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1654,
+      "rawText": "you",
+      "originalSourceSeconds": [
+        1572.657,
+        1572.757
+      ],
+      "rawASRConfidence": 0.74,
+      "coTimedCCIds": [
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1655,
+      "rawText": "should",
+      "originalSourceSeconds": [
+        1572.777,
+        1572.958
+      ],
+      "rawASRConfidence": 0.777,
+      "coTimedCCIds": [
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1656,
+      "rawText": "be",
+      "originalSourceSeconds": [
+        1572.978,
+        1573.078
+      ],
+      "rawASRConfidence": 0.77,
+      "coTimedCCIds": [
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1657,
+      "rawText": "grateful",
+      "originalSourceSeconds": [
+        1573.118,
+        1573.479
+      ],
+      "rawASRConfidence": 0.902,
+      "coTimedCCIds": [
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1658,
+      "rawText": "to",
+      "originalSourceSeconds": [
+        1573.52,
+        1573.6
+      ],
+      "rawASRConfidence": 0.584,
+      "coTimedCCIds": [
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1659,
+      "rawText": "my",
+      "originalSourceSeconds": [
+        1573.62,
+        1573.74
+      ],
+      "rawASRConfidence": 0.989,
+      "coTimedCCIds": [
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1660,
+      "rawText": "friends.",
+      "originalSourceSeconds": [
+        1573.8,
+        1574.141
+      ],
+      "rawASRConfidence": 0.813,
+      "coTimedCCIds": [
+        286
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1661,
+      "rawText": "You're",
+      "originalSourceSeconds": [
+        1586.582,
+        1586.843
+      ],
+      "rawASRConfidence": 0.692,
+      "coTimedCCIds": [
+        287
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AMBIGUOUS",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You're while CC287 You are. Contraction is same meaning but cannot invent two separate timed original words for native actor captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1662,
+      "rawText": "the",
+      "originalSourceSeconds": [
+        1586.883,
+        1586.963
+      ],
+      "rawASRConfidence": 0.835,
+      "coTimedCCIds": [
+        287
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You're while CC287 You are. Contraction is same meaning but cannot invent two separate timed original words for native actor captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1663,
+      "rawText": "one",
+      "originalSourceSeconds": [
+        1587.063,
+        1587.163
+      ],
+      "rawASRConfidence": 0.833,
+      "coTimedCCIds": [
+        287
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You're while CC287 You are. Contraction is same meaning but cannot invent two separate timed original words for native actor captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1664,
+      "rawText": "who's",
+      "originalSourceSeconds": [
+        1587.224,
+        1587.424
+      ],
+      "rawASRConfidence": 0.664,
+      "coTimedCCIds": [
+        287
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You're while CC287 You are. Contraction is same meaning but cannot invent two separate timed original words for native actor captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1665,
+      "rawText": "going",
+      "originalSourceSeconds": [
+        1587.444,
+        1587.665
+      ],
+      "rawASRConfidence": 0.811,
+      "coTimedCCIds": [
+        287
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You're while CC287 You are. Contraction is same meaning but cannot invent two separate timed original words for native actor captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1666,
+      "rawText": "to",
+      "originalSourceSeconds": [
+        1587.725,
+        1587.785
+      ],
+      "rawASRConfidence": 0.76,
+      "coTimedCCIds": [
+        287
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You're while CC287 You are. Contraction is same meaning but cannot invent two separate timed original words for native actor captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1667,
+      "rawText": "reach",
+      "originalSourceSeconds": [
+        1587.845,
+        1588.066
+      ],
+      "rawASRConfidence": 0.811,
+      "coTimedCCIds": [
+        287
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You're while CC287 You are. Contraction is same meaning but cannot invent two separate timed original words for native actor captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1668,
+      "rawText": "your",
+      "originalSourceSeconds": [
+        1588.106,
+        1588.246
+      ],
+      "rawASRConfidence": 0.947,
+      "coTimedCCIds": [
+        287
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You're while CC287 You are. Contraction is same meaning but cannot invent two separate timed original words for native actor captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1669,
+      "rawText": "limit.",
+      "originalSourceSeconds": [
+        1588.326,
+        1588.948
+      ],
+      "rawASRConfidence": 0.798,
+      "coTimedCCIds": [
+        287
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You're while CC287 You are. Contraction is same meaning but cannot invent two separate timed original words for native actor captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1670,
+      "rawText": "I've",
+      "originalSourceSeconds": [
+        1593.118,
+        1593.278
+      ],
+      "rawASRConfidence": 0.757,
+      "coTimedCCIds": [
+        288
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1671,
+      "rawText": "seen",
+      "originalSourceSeconds": [
+        1593.399,
+        1593.619
+      ],
+      "rawASRConfidence": 0.941,
+      "coTimedCCIds": [
+        288
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "SOURCE_NARRATOR_GAP_EVIDENCE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1672,
+      "rawText": "overwhelming",
+      "originalSourceSeconds": [
+        1605.634,
+        1606.357
+      ],
+      "rawASRConfidence": 0.712,
+      "coTimedCCIds": [
+        290
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "SOURCE_NARRATOR_GAP_EVIDENCE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1673,
+      "rawText": "aggression",
+      "originalSourceSeconds": [
+        1606.437,
+        1607.04
+      ],
+      "rawASRConfidence": 0.884,
+      "coTimedCCIds": [
+        290
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1674,
+      "rawText": "that",
+      "originalSourceSeconds": [
+        1607.1,
+        1607.241
+      ],
+      "rawASRConfidence": 0.885,
+      "coTimedCCIds": [
+        290
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1675,
+      "rawText": "blinds",
+      "originalSourceSeconds": [
+        1607.361,
+        1607.783
+      ],
+      "rawASRConfidence": 0.932,
+      "coTimedCCIds": [
+        290
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1676,
+      "rawText": "them",
+      "originalSourceSeconds": [
+        1607.843,
+        1608.024
+      ],
+      "rawASRConfidence": 0.927,
+      "coTimedCCIds": [
+        290
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1677,
+      "rawText": "to",
+      "originalSourceSeconds": [
+        1608.064,
+        1608.184
+      ],
+      "rawASRConfidence": 0.984,
+      "coTimedCCIds": [
+        290
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1678,
+      "rawText": "everything",
+      "originalSourceSeconds": [
+        1608.425,
+        1608.907
+      ],
+      "rawASRConfidence": 0.791,
+      "coTimedCCIds": [
+        290
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1679,
+      "rawText": "else.",
+      "originalSourceSeconds": [
+        1609.048,
+        1609.329
+      ],
+      "rawASRConfidence": 0.753,
+      "coTimedCCIds": [
+        290
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1680,
+      "rawText": "Like",
+      "originalSourceSeconds": [
+        1610.233,
+        1610.434
+      ],
+      "rawASRConfidence": 0.819,
+      "coTimedCCIds": [
+        291
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1681,
+      "rawText": "a",
+      "originalSourceSeconds": [
+        1610.474,
+        1610.514
+      ],
+      "rawASRConfidence": 0.498,
+      "coTimedCCIds": [
+        291
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1682,
+      "rawText": "calamity.",
+      "originalSourceSeconds": [
+        1610.594,
+        1611.357
+      ],
+      "rawASRConfidence": 0.883,
+      "coTimedCCIds": [
+        291
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "PROVISIONAL_UNCHANGED",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1683,
+      "rawText": "You",
+      "originalSourceSeconds": [
+        1627.915,
+        1628.196
+      ],
+      "rawASRConfidence": 0.656,
+      "coTimedCCIds": [
+        292
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You could hear me / Oh, she'll from1627.915–1642.862 does not align fragmented CC292 I'm 1621-1630 and CC293 sorry1629-1635. Cannot infer exact spoken performer words or timing.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1684,
+      "rawText": "could",
+      "originalSourceSeconds": [
+        1628.216,
+        1628.416
+      ],
+      "rawASRConfidence": 0.552,
+      "coTimedCCIds": [
+        292
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You could hear me / Oh, she'll from1627.915–1642.862 does not align fragmented CC292 I'm 1621-1630 and CC293 sorry1629-1635. Cannot infer exact spoken performer words or timing.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1685,
+      "rawText": "hear",
+      "originalSourceSeconds": [
+        1628.456,
+        1628.617
+      ],
+      "rawASRConfidence": 0.585,
+      "coTimedCCIds": [
+        292
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You could hear me / Oh, she'll from1627.915–1642.862 does not align fragmented CC292 I'm 1621-1630 and CC293 sorry1629-1635. Cannot infer exact spoken performer words or timing.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1686,
+      "rawText": "me",
+      "originalSourceSeconds": [
+        1628.637,
+        1628.737
+      ],
+      "rawASRConfidence": 0.814,
+      "coTimedCCIds": [
+        292
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You could hear me / Oh, she'll from1627.915–1642.862 does not align fragmented CC292 I'm 1621-1630 and CC293 sorry1629-1635. Cannot infer exact spoken performer words or timing.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1687,
+      "rawText": "Oh,",
+      "originalSourceSeconds": [
+        1640.578,
+        1641.64
+      ],
+      "rawASRConfidence": 0.817,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You could hear me / Oh, she'll from1627.915–1642.862 does not align fragmented CC292 I'm 1621-1630 and CC293 sorry1629-1635. Cannot infer exact spoken performer words or timing.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1688,
+      "rawText": "she'll",
+      "originalSourceSeconds": [
+        1641.66,
+        1642.862
+      ],
+      "rawASRConfidence": 0.636,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw You could hear me / Oh, she'll from1627.915–1642.862 does not align fragmented CC292 I'm 1621-1630 and CC293 sorry1629-1635. Cannot infer exact spoken performer words or timing.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1689,
+      "rawText": "I'm",
+      "originalSourceSeconds": [
+        1653.718,
+        1653.798
+      ],
+      "rawASRConfidence": 0.181,
+      "coTimedCCIds": [
+        294
+      ],
+      "coTimedDubCCLexicalMatch": true,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1690,
+      "rawText": "going",
+      "originalSourceSeconds": [
+        1653.838,
+        1654.039
+      ],
+      "rawASRConfidence": 0.251,
+      "coTimedCCIds": [
+        294
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1691,
+      "rawText": "to",
+      "originalSourceSeconds": [
+        1654.059,
+        1654.219
+      ],
+      "rawASRConfidence": 0.739,
+      "coTimedCCIds": [
+        294
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1692,
+      "rawText": "die!",
+      "originalSourceSeconds": [
+        1654.239,
+        1654.639
+      ],
+      "rawASRConfidence": 0.66,
+      "coTimedCCIds": [
+        294
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1693,
+      "rawText": "kissed",
+      "originalSourceSeconds": [
+        1664.979,
+        1666.041
+      ],
+      "rawASRConfidence": 0.301,
+      "coTimedCCIds": [
+        295
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1694,
+      "rawText": "I",
+      "originalSourceSeconds": [
+        1666.141,
+        1666.221
+      ],
+      "rawASRConfidence": 0.459,
+      "coTimedCCIds": [
+        295
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1695,
+      "rawText": "got",
+      "originalSourceSeconds": [
+        1666.261,
+        1666.481
+      ],
+      "rawASRConfidence": 0.771,
+      "coTimedCCIds": [
+        295
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1696,
+      "rawText": "it",
+      "originalSourceSeconds": [
+        1666.541,
+        1666.602
+      ],
+      "rawASRConfidence": 0.312,
+      "coTimedCCIds": [
+        295
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1697,
+      "rawText": "That",
+      "originalSourceSeconds": [
+        1666.662,
+        1666.942
+      ],
+      "rawASRConfidence": 0.736,
+      "coTimedCCIds": [
+        295
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1698,
+      "rawText": "they",
+      "originalSourceSeconds": [
+        1667.243,
+        1667.403
+      ],
+      "rawASRConfidence": 0.519,
+      "coTimedCCIds": [
+        295
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1699,
+      "rawText": "don't",
+      "originalSourceSeconds": [
+        1667.423,
+        1667.643
+      ],
+      "rawASRConfidence": 0.319,
+      "coTimedCCIds": [
+        295
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1700,
+      "rawText": "need",
+      "originalSourceSeconds": [
+        1667.663,
+        1668.084
+      ],
+      "rawASRConfidence": 0.627,
+      "coTimedCCIds": [
+        295
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1701,
+      "rawText": "more",
+      "originalSourceSeconds": [
+        1668.104,
+        1668.204
+      ],
+      "rawASRConfidence": 0.156,
+      "coTimedCCIds": [
+        295
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1702,
+      "rawText": "cut",
+      "originalSourceSeconds": [
+        1668.264,
+        1668.525
+      ],
+      "rawASRConfidence": 0.678,
+      "coTimedCCIds": [
+        295
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1703,
+      "rawText": "out",
+      "originalSourceSeconds": [
+        1668.925,
+        1669.025
+      ],
+      "rawASRConfidence": 0.355,
+      "coTimedCCIds": [
+        295,
+        296
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1704,
+      "rawText": "for",
+      "originalSourceSeconds": [
+        1669.066,
+        1669.226
+      ],
+      "rawASRConfidence": 0.442,
+      "coTimedCCIds": [
+        295,
+        296
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1705,
+      "rawText": "that",
+      "originalSourceSeconds": [
+        1669.246,
+        1669.546
+      ],
+      "rawASRConfidence": 0.659,
+      "coTimedCCIds": [
+        295,
+        296
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1706,
+      "rawText": "kind",
+      "originalSourceSeconds": [
+        1669.667,
+        1669.847
+      ],
+      "rawASRConfidence": 0.459,
+      "coTimedCCIds": [
+        295,
+        296
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1707,
+      "rawText": "of",
+      "originalSourceSeconds": [
+        1670.047,
+        1670.087
+      ],
+      "rawASRConfidence": 0.212,
+      "coTimedCCIds": [
+        296
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1708,
+      "rawText": "Oh,",
+      "originalSourceSeconds": [
+        1678.987,
+        1679.087
+      ],
+      "rawASRConfidence": 0.4,
+      "coTimedCCIds": [
+        297
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1709,
+      "rawText": "I'm",
+      "originalSourceSeconds": [
+        1679.147,
+        1679.247
+      ],
+      "rawASRConfidence": 0.181,
+      "coTimedCCIds": [
+        297
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1710,
+      "rawText": "so",
+      "originalSourceSeconds": [
+        1679.287,
+        1679.407
+      ],
+      "rawASRConfidence": 0.617,
+      "coTimedCCIds": [
+        297
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1711,
+      "rawText": "sorry,",
+      "originalSourceSeconds": [
+        1679.447,
+        1679.668
+      ],
+      "rawASRConfidence": 0.399,
+      "coTimedCCIds": [
+        297
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1712,
+      "rawText": "I'm",
+      "originalSourceSeconds": [
+        1679.948,
+        1680.088
+      ],
+      "rawASRConfidence": 0.417,
+      "coTimedCCIds": [
+        297
+      ],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "LEXICAL_AND_TIMING_UNSAFE",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1713,
+      "rawText": "so",
+      "originalSourceSeconds": [
+        1680.208,
+        1680.449
+      ],
+      "rawASRConfidence": 0.682,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1714,
+      "rawText": "sorry,",
+      "originalSourceSeconds": [
+        1680.489,
+        1680.669
+      ],
+      "rawASRConfidence": 0.387,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1715,
+      "rawText": "I'm",
+      "originalSourceSeconds": [
+        1680.749,
+        1680.849
+      ],
+      "rawASRConfidence": 0.298,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1716,
+      "rawText": "so",
+      "originalSourceSeconds": [
+        1680.869,
+        1681.07
+      ],
+      "rawASRConfidence": 0.663,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1717,
+      "rawText": "sorry,",
+      "originalSourceSeconds": [
+        1681.11,
+        1681.67
+      ],
+      "rawASRConfidence": 0.533,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1718,
+      "rawText": "I'm",
+      "originalSourceSeconds": [
+        1681.751,
+        1681.871
+      ],
+      "rawASRConfidence": 0.38,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1719,
+      "rawText": "so",
+      "originalSourceSeconds": [
+        1681.891,
+        1681.991
+      ],
+      "rawASRConfidence": 0.492,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1720,
+      "rawText": "sorry,",
+      "originalSourceSeconds": [
+        1682.051,
+        1682.271
+      ],
+      "rawASRConfidence": 0.453,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1721,
+      "rawText": "I'm",
+      "originalSourceSeconds": [
+        1682.391,
+        1682.592
+      ],
+      "rawASRConfidence": 0.335,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1722,
+      "rawText": "so",
+      "originalSourceSeconds": [
+        1682.612,
+        1682.832
+      ],
+      "rawASRConfidence": 0.564,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1723,
+      "rawText": "sorry.",
+      "originalSourceSeconds": [
+        1682.872,
+        1683.273
+      ],
+      "rawASRConfidence": 0.621,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1724,
+      "rawText": "I've",
+      "originalSourceSeconds": [
+        1690.19,
+        1690.63
+      ],
+      "rawASRConfidence": 0.672,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I've been waiting for you since you've been here at1690.190–1693.393 lacks any CC after1680; low confidence waiting0.343 and been0.384. Original wording not verified.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1725,
+      "rawText": "been",
+      "originalSourceSeconds": [
+        1690.711,
+        1691.031
+      ],
+      "rawASRConfidence": 0.537,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I've been waiting for you since you've been here at1690.190–1693.393 lacks any CC after1680; low confidence waiting0.343 and been0.384. Original wording not verified.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1726,
+      "rawText": "waiting",
+      "originalSourceSeconds": [
+        1691.071,
+        1691.411
+      ],
+      "rawASRConfidence": 0.343,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I've been waiting for you since you've been here at1690.190–1693.393 lacks any CC after1680; low confidence waiting0.343 and been0.384. Original wording not verified.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1727,
+      "rawText": "for",
+      "originalSourceSeconds": [
+        1691.431,
+        1691.631
+      ],
+      "rawASRConfidence": 0.65,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I've been waiting for you since you've been here at1690.190–1693.393 lacks any CC after1680; low confidence waiting0.343 and been0.384. Original wording not verified.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1728,
+      "rawText": "you",
+      "originalSourceSeconds": [
+        1691.671,
+        1691.972
+      ],
+      "rawASRConfidence": 0.754,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I've been waiting for you since you've been here at1690.190–1693.393 lacks any CC after1680; low confidence waiting0.343 and been0.384. Original wording not verified.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1729,
+      "rawText": "since",
+      "originalSourceSeconds": [
+        1692.052,
+        1692.392
+      ],
+      "rawASRConfidence": 0.615,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I've been waiting for you since you've been here at1690.190–1693.393 lacks any CC after1680; low confidence waiting0.343 and been0.384. Original wording not verified.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1730,
+      "rawText": "you've",
+      "originalSourceSeconds": [
+        1692.452,
+        1692.792
+      ],
+      "rawASRConfidence": 0.532,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I've been waiting for you since you've been here at1690.190–1693.393 lacks any CC after1680; low confidence waiting0.343 and been0.384. Original wording not verified.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1731,
+      "rawText": "been",
+      "originalSourceSeconds": [
+        1692.852,
+        1693.032
+      ],
+      "rawASRConfidence": 0.384,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I've been waiting for you since you've been here at1690.190–1693.393 lacks any CC after1680; low confidence waiting0.343 and been0.384. Original wording not verified.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    },
+    {
+      "rawWordIndex": 1732,
+      "rawText": "here",
+      "originalSourceSeconds": [
+        1693.113,
+        1693.393
+      ],
+      "rawASRConfidence": 0.628,
+      "coTimedCCIds": [],
+      "coTimedDubCCLexicalMatch": false,
+      "historicalContextualPass1": "NO_CC_COVERAGE_AUDIO_REVIEW",
+      "historicalContextualPass2": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "historicalPass1Candidate": null,
+      "historicalPass2Candidate": null,
+      "targetedCorrectionPass1Decision": "BLOCK_LEXICAL_OR_NATIVE_SOURCE_CAPTION_UNCERTAINTY",
+      "proposedEffectiveText": null,
+      "proposalType": null,
+      "evidence": "Raw I've been waiting for you since you've been here at1690.190–1693.393 lacks any CC after1680; low confidence waiting0.343 and been0.384. Original wording not verified.",
+      "independentTargetedCorrectionPass2Required": true,
+      "originalAudioCaptionClockCertified": false,
+      "finalOverlayApproved": false
+    }
+  ],
+  "flaggedRawWordIndexes": [
+    1600,
+    1601,
+    1607,
+    1608,
+    1609,
+    1610,
+    1611,
+    1612,
+    1613,
+    1614,
+    1615,
+    1616,
+    1617,
+    1618,
+    1625,
+    1630,
+    1631,
+    1632,
+    1633,
+    1634,
+    1635,
+    1636,
+    1637,
+    1644,
+    1645,
+    1646,
+    1647,
+    1648,
+    1649,
+    1650,
+    1651,
+    1652,
+    1653,
+    1654,
+    1655,
+    1656,
+    1657,
+    1658,
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664,
+    1665,
+    1666,
+    1667,
+    1668,
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674,
+    1675,
+    1676,
+    1677,
+    1678,
+    1679,
+    1680,
+    1681,
+    1682,
+    1683,
+    1684,
+    1685,
+    1686,
+    1687,
+    1688,
+    1689,
+    1690,
+    1691,
+    1692,
+    1693,
+    1694,
+    1695,
+    1696,
+    1697,
+    1698,
+    1699,
+    1700,
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712,
+    1713,
+    1714,
+    1715,
+    1716,
+    1717,
+    1718,
+    1719,
+    1720,
+    1721,
+    1722,
+    1723,
+    1724,
+    1725,
+    1726,
+    1727,
+    1728,
+    1729,
+    1730,
+    1731,
+    1732
+  ],
+  "flaggedReviewIndexCount": 112,
+  "proposedUnapprovedEffectiveWordCorrections": [
+    {
+      "index": 1601,
+      "original": "you",
+      "proposed": "You",
+      "reason": "Raw you opens CC279 You see, it's because I'm blessed; preceding index1600 completes violence. Do not retime.",
+      "status": "PROPOSED_NOT_APPLIED_REQUIRE_INDEPENDENT_CORRECTION_PASS2"
+    },
+    {
+      "index": 1607,
+      "original": "is",
+      "proposed": "Is",
+      "reason": "Raw is at1548.662 opens CC280 Is that how it works? Capitalization only, low-conf phrase not acoustically certified.",
+      "status": "PROPOSED_NOT_APPLIED_REQUIRE_INDEPENDENT_CORRECTION_PASS2"
+    },
+    {
+      "index": 1612,
+      "original": "because",
+      "proposed": "Because",
+      "reason": "Raw because at1550.463 opens separate cue281 Because frankly I don't get it; sentence-case only.",
+      "status": "PROPOSED_NOT_APPLIED_REQUIRE_INDEPENDENT_CORRECTION_PASS2"
+    },
+    {
+      "index": 1618,
+      "original": "well",
+      "proposed": "Well",
+      "reason": "Raw well at1553.924 opens cue282 Well, regardless; sentence-case only.",
+      "status": "PROPOSED_NOT_APPLIED_REQUIRE_INDEPENDENT_CORRECTION_PASS2"
+    }
+  ],
+  "originalWordFreeIntervalsAtLeast3Seconds": [
+    {
+      "betweenOriginalIndexes": [
+        1660,
+        1661
+      ],
+      "seconds": [
+        1574.141,
+        1586.582
+      ],
+      "durationSeconds": 12.441,
+      "isAuthenticDubSilenceProven": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1669,
+        1670
+      ],
+      "seconds": [
+        1588.948,
+        1593.118
+      ],
+      "durationSeconds": 4.17,
+      "isAuthenticDubSilenceProven": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1671,
+        1672
+      ],
+      "seconds": [
+        1593.619,
+        1605.634
+      ],
+      "durationSeconds": 12.015,
+      "isAuthenticDubSilenceProven": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1682,
+        1683
+      ],
+      "seconds": [
+        1611.357,
+        1627.915
+      ],
+      "durationSeconds": 16.558,
+      "isAuthenticDubSilenceProven": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1686,
+        1687
+      ],
+      "seconds": [
+        1628.737,
+        1640.578
+      ],
+      "durationSeconds": 11.841,
+      "isAuthenticDubSilenceProven": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1688,
+        1689
+      ],
+      "seconds": [
+        1642.862,
+        1653.718
+      ],
+      "durationSeconds": 10.856,
+      "isAuthenticDubSilenceProven": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1692,
+        1693
+      ],
+      "seconds": [
+        1654.639,
+        1664.979
+      ],
+      "durationSeconds": 10.34,
+      "isAuthenticDubSilenceProven": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1707,
+        1708
+      ],
+      "seconds": [
+        1670.087,
+        1678.987
+      ],
+      "durationSeconds": 8.9,
+      "isAuthenticDubSilenceProven": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1723,
+        1724
+      ],
+      "seconds": [
+        1683.273,
+        1690.19
+      ],
+      "durationSeconds": 6.917,
+      "isAuthenticDubSilenceProven": false
+    }
+  ],
+  "originalWordTimingOverlaps": [
+    {
+      "betweenOriginalIndexes": [
+        1649,
+        1650
+      ],
+      "seconds": [
+        1568.684,
+        1568.789
+      ],
+      "overlapSeconds": 0.105
+    }
+  ],
+  "heldOriginalWordClocks1_1SecondsOrMore": [
+    {
+      "index": 1625,
+      "text": "Huh?",
+      "originalSourceSeconds": [
+        1557.549,
+        1558.711
+      ],
+      "durationSeconds": 1.162
+    },
+    {
+      "index": 1650,
+      "text": "All",
+      "originalSourceSeconds": [
+        1568.684,
+        1572.135
+      ],
+      "durationSeconds": 3.451
+    },
+    {
+      "index": 1688,
+      "text": "she'll",
+      "originalSourceSeconds": [
+        1641.66,
+        1642.862
+      ],
+      "durationSeconds": 1.202
+    }
+  ],
+  "dialogueAndContextRisks": [
+    {
+      "start": 1600,
+      "end": 1601,
+      "type": "PREVIOUS_BATCH_SENTENCE_BRIDGE",
+      "detail": "Last Phase44 index1599 `to` at1544.159–1544.239 completed by index1600 `violence.` at1544.299–1544.839; new line CC279 starts You, candidate sentence-case correction only."
+    },
+    {
+      "start": 1607,
+      "end": 1618,
+      "type": "SOURCE_LOW_CONFIDENCE_SENTENCES",
+      "detail": "CC280/281 support Is that how it works? Because frankly I don't get it. Raw 1608/1609/1610 confidences .221/.328/.454; no original dubbed listening/clock proof; preserve words as provisional."
+    },
+    {
+      "start": 1625,
+      "end": 1625,
+      "type": "HELD_INTERJECTION",
+      "detail": "Huh? holds 1.162s; original CC283 agrees lexical form but not exact voiced source duration."
+    },
+    {
+      "start": 1630,
+      "end": 1637,
+      "type": "NEAR_ZERO_WORD_CONFIDENCE",
+      "detail": "Raw 1631 if confidence .002 and 1636 our confidence0.0 during points question, original dubbed CC284 corroborates words but not phonemes/clock."
+    },
+    {
+      "start": 1644,
+      "end": 1660,
+      "type": "SOURCE_PHRASE_OVERLAP_AND_OVERLONG_ALL",
+      "detail": "Original raw1649 that. ends1568.789, raw1650 All starts1568.684 (105ms overlap) and holds3.451s; CC285/286 speaker transition, cannot render source actor captions at assumed held clock."
+    },
+    {
+      "start": 1661,
+      "end": 1669,
+      "type": "YOU_ARE_YOURE_TOKENIZATION",
+      "detail": "Raw You're while CC287 You are. Contraction is same meaning but cannot invent two separate timed original words for native actor captions."
+    },
+    {
+      "start": 1670,
+      "end": 1682,
+      "type": "PRE_RECOVERED_NARRATOR_AND_BOUNDARY",
+      "detail": "Raw seen ends1593.619 then 12.015s global word-free to overwhelming1605.634. True original-English-dub stream1 small.en diagnostic #3114 recovered 16 independently source-timed narrator words1598.570–1604.756; its `overwhelming` begins1605.577 overlap with global raw1672. Keep separate supplementary timing; never reindex globally."
+    },
+    {
+      "start": 1683,
+      "end": 1688,
+      "type": "FRAGMENTED_ENDING_DIALOGUE",
+      "detail": "Raw You could hear me / Oh, she'll from1627.915–1642.862 does not align fragmented CC292 I'm 1621-1630 and CC293 sorry1629-1635. Cannot infer exact spoken performer words or timing."
+    },
+    {
+      "start": 1689,
+      "end": 1707,
+      "type": "FRAGMENTED_ENDING_ASR_CC_CONFLICT",
+      "detail": "Raw I'm going to die! then kissed I got it That they don't need more cut out for that kind of; CC294–296 consists incomplete I'm / not / sure if I can do. Raw lexical phrase is incoherent and low confidence; no guessed rewriting or original native actor subtitles."
+    },
+    {
+      "start": 1708,
+      "end": 1723,
+      "type": "REPEATED_SORRY_NOT_AUTHENTICATED",
+      "detail": "Raw repeated I'm so sorry ~1679–1683s but CC ended at1680 with `it.`. No proof whether genuine repeated speech, music/show clip, or hallucinated ASR. Preserve original raw and block captions."
+    },
+    {
+      "start": 1724,
+      "end": 1732,
+      "type": "END_PHRASE_NO_CC",
+      "detail": "Raw I've been waiting for you since you've been here at1690.190–1693.393 lacks any CC after1680; low confidence waiting0.343 and been0.384. Original wording not verified."
+    }
+  ],
+  "originalPass2UnresolvedSourceCaptionSafety": [
+    {
+      "timeSeconds": [
+        1548.5,
+        1551.9
+      ],
+      "rawIndexes": [
+        1607,
+        1617
+      ],
+      "why": "Dub CC280–281 supports `Is that how it works? Because frankly I don't get it`, but original raw1608–1610 confidences0.221/0.328/0.454; verify acoustics for selected source captions, do not certify from CC.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1561.7,
+        1563.2
+      ],
+      "rawIndexes": [
+        1630,
+        1637
+      ],
+      "why": "Raw1631 `if` confidence0.002 and1636 `our` confidence0; CC284 contains both, but exact original dub acoustics and aligned confidence unresolved.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1567.4,
+        1574.2
+      ],
+      "rawIndexes": [
+        1644,
+        1660
+      ],
+      "why": "Raw1649 `that.` ends1568.789, raw1650 `All` starts1568.684 (0.105s overlap) and runs to1572.135 (3.451s hold), while CC286 starts1571. Sentence transition and exact held-word timing unsafe.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1574.141,
+        1586.582
+      ],
+      "rawIndexes": [
+        1660,
+        1661
+      ],
+      "why": "12.441s indexed no-word gap after `friends.` until `You're`; CC286 ends1575 then CC287 starts1586. No source-audio silence independently established.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1586.5,
+        1589
+      ],
+      "rawIndexes": [
+        1661,
+        1669
+      ],
+      "why": "Raw1661 `You're` vs CC287 `You are` is contraction variation; cannot split two CC words into synthetic timed indexes.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1593.619,
+        1605.634
+      ],
+      "rawIndexes": [
+        1671,
+        1672
+      ],
+      "why": "Authoritative global raw gap of12.015s contains CC289 narration1598–1605 (`Be it sorcerer or cursed spirit, all are driven over the edge by the same thing`), independently recovered on same fingerprinted original stream1 by local WhisperX small.en window1595–1609 in issue3114 with per-word alignment1598.57–1604.756. This recovered external window is source-matched evidence, but different config and separate indexes; do not insert/reindex/retime authoritative raw global transcript without scoped reviewed staging.",
+      "evidence": [
+        3081,
+        3083,
+        3114
+      ]
+    },
+    {
+      "timeSeconds": [
+        1605.6,
+        1611.4
+      ],
+      "rawIndexes": [
+        1672,
+        1682
+      ],
+      "why": "Original raw overlaps source-matched diagnostic's `overwhelming` at1605.577, while authoritative raw1672 begins1605.634. Preserve raw untouched; no double-source caption after eventual recovery.",
+      "evidence": [
+        3081,
+        3083,
+        3114
+      ]
+    },
+    {
+      "timeSeconds": [
+        1611.357,
+        1627.915
+      ],
+      "rawIndexes": [
+        1682,
+        1683
+      ],
+      "why": "16.558s source-global no-indexed-word gap. Fragmented CC292 gives only `I'm` 1621–1630; no trustworthy lexical/timed coverage to declare mute or fill caption.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1627.915,
+        1642.862
+      ],
+      "rawIndexes": [
+        1683,
+        1688
+      ],
+      "why": "Raw1683–1688 `You could hear me Oh, she'll` across distant starts1627.915 and1640.578, while fragmented CC292–293 `I'm`/`sorry.` near1621–1635. Voice/lexical/timing unsafe.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1642.862,
+        1654.639
+      ],
+      "rawIndexes": [
+        1688,
+        1692
+      ],
+      "why": "10.856s global indexed gap then original raw1689–1692 `I'm going to die!`1653.718–1654.639 (low confidence) against incomplete CC294 `I'm` 1651–1664. No subtitle-timed correction.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1654.639,
+        1670.087
+      ],
+      "rawIndexes": [
+        1692,
+        1707
+      ],
+      "why": "10.340s global gap before raw1693–1707 garbled `kissed I got it That they don't need more cut out for that kind of`; CC294–296 fragments `I'm`/`not`/`sure if I can do`. Low confidence and semantic conflict: do not guess dialogue/actor based on fragments.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1670.087,
+        1678.987
+      ],
+      "rawIndexes": [
+        1707,
+        1708
+      ],
+      "why": "8.900s original raw global no-word interval while CC296–297 `sure if I can do`/`it.` cover portions 1669–1680; no source-indexed clock for any omitted speech.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1678.987,
+        1683.273
+      ],
+      "rawIndexes": [
+        1708,
+        1723
+      ],
+      "why": "Raw1708–1723 repeatedly says `Oh, I'm so sorry, I'm so sorry...` with many low-confidence tokens, CC ends at1680 with disconnected `it.` and no support for later repetitions. Neither assert genuine verbatim 5 repeats nor suppress an actual performance without direct original audio.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1683.273,
+        1690.19
+      ],
+      "rawIndexes": [
+        1723,
+        1724
+      ],
+      "why": "6.917s original no-word gap with zero original-dub CC after1680. Cannot prove silence or invent subtitles.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1690.19,
+        1693.393
+      ],
+      "rawIndexes": [
+        1724,
+        1732
+      ],
+      "why": "Final dialogue raw1724–1732 `I've been waiting for you since you've been here` has no available CC corroboration after1680 and contains low-confidence `waiting`0.343 and `been`0.384. Do not claim verified wording.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1693.393,
+        1710.058
+      ],
+      "rawIndexes": [
+        1732,
+        1732
+      ],
+      "why": "The final16.665s of the actual1710.058s episode have no original global word indexes and no dub CC coverage. Unverified ending cannot be assumed silent or omitted for source captions without original audio.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    }
+  ],
+  "supplementaryGenuineOriginalDubNarratorRecovery": {
+    "originalAudioSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "localAudioStreamIndex": 1,
+    "localModel": "small.en",
+    "originalDiagnosticIssue": 3114,
+    "segmentOriginalSeconds": [
+      1598.57,
+      1604.756
+    ],
+    "additionalWordCount": 16,
+    "words": [
+      {
+        "diagnosticWordIndex": 0,
+        "originalDubText": "be",
+        "sourceTimeSeconds": [
+          1598.57,
+          1598.69
+        ],
+        "ASRConfidence": 0.91,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 1,
+        "originalDubText": "it",
+        "sourceTimeSeconds": [
+          1598.77,
+          1598.91
+        ],
+        "ASRConfidence": 0.816,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 2,
+        "originalDubText": "sorcerer",
+        "sourceTimeSeconds": [
+          1599.01,
+          1599.711
+        ],
+        "ASRConfidence": 0.887,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 3,
+        "originalDubText": "or",
+        "sourceTimeSeconds": [
+          1599.811,
+          1599.891
+        ],
+        "ASRConfidence": 0.763,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 4,
+        "originalDubText": "cursed",
+        "sourceTimeSeconds": [
+          1600.011,
+          1600.412
+        ],
+        "ASRConfidence": 0.793,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 5,
+        "originalDubText": "spirit",
+        "sourceTimeSeconds": [
+          1600.552,
+          1601.032
+        ],
+        "ASRConfidence": 0.851,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 6,
+        "originalDubText": "all",
+        "sourceTimeSeconds": [
+          1601.853,
+          1602.053
+        ],
+        "ASRConfidence": 0.797,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 7,
+        "originalDubText": "are",
+        "sourceTimeSeconds": [
+          1602.153,
+          1602.254
+        ],
+        "ASRConfidence": 0.689,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 8,
+        "originalDubText": "driven",
+        "sourceTimeSeconds": [
+          1602.314,
+          1602.674
+        ],
+        "ASRConfidence": 0.774,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 9,
+        "originalDubText": "over",
+        "sourceTimeSeconds": [
+          1602.814,
+          1602.994
+        ],
+        "ASRConfidence": 0.854,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 10,
+        "originalDubText": "the",
+        "sourceTimeSeconds": [
+          1603.034,
+          1603.154
+        ],
+        "ASRConfidence": 0.799,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 11,
+        "originalDubText": "edge",
+        "sourceTimeSeconds": [
+          1603.315,
+          1603.475
+        ],
+        "ASRConfidence": 0.885,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 12,
+        "originalDubText": "by",
+        "sourceTimeSeconds": [
+          1603.535,
+          1603.655
+        ],
+        "ASRConfidence": 0.935,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 13,
+        "originalDubText": "the",
+        "sourceTimeSeconds": [
+          1603.715,
+          1603.815
+        ],
+        "ASRConfidence": 0.923,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 14,
+        "originalDubText": "same",
+        "sourceTimeSeconds": [
+          1603.915,
+          1604.276
+        ],
+        "ASRConfidence": 0.806,
+        "originalGlobalWordIndex": null
+      },
+      {
+        "diagnosticWordIndex": 15,
+        "originalDubText": "thing",
+        "sourceTimeSeconds": [
+          1604.416,
+          1604.756
+        ],
+        "ASRConfidence": 0.634,
+        "originalGlobalWordIndex": null
+      }
+    ],
+    "notInsertedIntoGlobalRawIndex": true,
+    "overlapWithGlobalExistingWords": "Diagnostic words16–23 are overlapping evidence for global raw1672–1679; do not count or burn them twice.",
+    "lexicalAndTimeStatus": "EXTERNALLY_ORIGINAL_DUB_ASR_ALIGNED_CANDIDATE_CONTEXT_REVIEWED_INDEPENDENT_CORRECTION_PASS2_NOT_DONE"
+  },
+  "episodeTailAudioCoverage": {
+    "fullSourceDurationSeconds": 1710.059,
+    "lastRawWordEndsAtSeconds": 1693.393,
+    "lastDubCCEndsAtSeconds": 1680,
+    "unverifiedOriginalRawAndCCFreeTailSeconds": [
+      1693.393,
+      1710.059
+    ],
+    "tailIsSilenceProven": false
+  },
+  "pass1OriginalIndexCoverageClaim": "SCOPE_COMPLETE_1733_INDEXES_ONLY__NOT_LEXICALLY_CORRECTED_OR_SOURCE_CAPTION_VERIFIED",
+  "independentTargetedCorrectionPass2Started": false,
+  "finalCorrectionsResolvedApproved": false,
+  "fullSpringVerificationSubmitted": false,
+  "actualSpringReady": false,
+  "zeroAmbiguousSpansVerified": false,
+  "renderAuthorized": false,
+  "nextAction": "Verify cross-shard union/coverage of 11 targeted Correction Pass1 files, construct deduplicated flagged-proposal-omission manifest; BEGIN separate genuinely independent targeted Correction Pass2 from original raw/CC/acoustically supported diagnostics, not accepting Pass1 answers. Close every lexical/omission ambiguity and final overlay, submit Spring full transcript only when truthful, independently verify READY zero ambiguous and subsequent actor/audio QA before render. No paid services, code changes or YouTube writes."
+}
