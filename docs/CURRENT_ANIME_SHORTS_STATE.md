@@ -1,9 +1,8 @@
+# Current Anime Shorts State
+
 ## 2026-10-10 creative color grading correction — per Short/section, no universal G9
 
 **Current highest-priority visual-quality rule:** user requires each upcoming anime Short to look beautifully polished, attractive, readable and intentionally colored — **not dark, gloomy, heavily graded or tinted one color by default**. AI must inspect the actual original episode/rendered samples for that Short, select its **own** grading approach and, if it improves the scenes, use different carefully matched grades for separate lighting/story/action sections. No fixed formula exists across Shorts. The older Source94 G9 choice remains an accepted historical benchmark but **no longer mandates G9 on every new render**. The current worker still defaults **missing** request-wide grade to G9 for local anime and cannot yet prove per-section grade support; explicitly select/validate alternatives in the request where appropriate, and reserve true per-section transport for a later scoped implementation. Nothing was redeployed or rendered under this docs-only instruction; Yuta/source119 local CPU WhisperX must remain untouched. Quality QA must actively reject crushed blacks, muddy faces, lost highlight detail, oversaturation, abrupt mismatched grades, unnatural palette and unreadable captions. See `AGENTS.md`, `docs/FINAL_VISUAL_FINISHING_PIPELINE.md`, `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`, `docs/NEXT_SHORT_CREATION_SOP.md` Step17G and `docs/FUTURE_SCOPE.md`.
-
-
-# Current Anime Shorts State
 
 ## 2026-10-10 — new user-requested publish-ready local final folder; implementation STAGED, deployment deferred
 
