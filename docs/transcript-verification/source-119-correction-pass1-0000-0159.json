@@ -1,0 +1,466 @@
+{
+  "schema": "source119-targeted-correction-pass-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "sourceTitle": "Jujutsu Kaisen S03E12 — original English dub",
+  "currentPass": "TARGETED_CORRECTION_PASS_1",
+  "status": "BATCH_0000_0159_DONE_PROVISIONAL_NOT_SPRING_READY",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "fingerprints": {
+    "source": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "raw": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+    "config": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b"
+  },
+  "sourceAudioStreamIndex": 1,
+  "authoritativeWordCount": 1733,
+  "originalFullIndexedPasses": {
+    "pass1Complete": true,
+    "pass2Complete": true,
+    "reuseWithoutRepeating": true
+  },
+  "targetedCorrectionPhase": {
+    "rawIndexRange": [
+      0,
+      159
+    ],
+    "rawWordCoverageInherited": [
+      0,
+      159
+    ],
+    "firstOriginalStartSeconds": 3.306,
+    "lastOriginalEndSeconds": 70.116,
+    "flaggedIndexedUnion": [
+      4,
+      26,
+      34,
+      42,
+      52,
+      55,
+      67,
+      74,
+      78,
+      80,
+      90,
+      95,
+      140,
+      152
+    ],
+    "flaggedIndexedCount": 14,
+    "unindexedGapCount": 1,
+    "flaggedIssuesProcessed": 15,
+    "flaggedIssueMissingCount": 0,
+    "proposedCorrections": 2,
+    "retainedTextDecisions": 12,
+    "lexicalUnsafeUnindexedGap": 1,
+    "nextRawIndexToTriage": 160,
+    "targetedPass2NotStarted": true
+  },
+  "reviewMode": "Independent targeted Correction Pass1 adjudication using preserved original indexed WhisperX, earlier contextual passes, true source-attached English dub CC and character/story facts; direct model listening unavailable. This is not a final source-dub audio attestation.",
+  "wordIssues": [
+    {
+      "issueId": "word-4",
+      "originalIndex": 4,
+      "originalText": "we'll",
+      "originalStartSeconds": 5.227,
+      "originalEndSeconds": 5.387,
+      "originalWhisperConfidence": 0.359,
+      "ccCues": [
+        0
+      ],
+      "status": "RETAIN_CONTEXT_SUPPORTED",
+      "pass1EffectiveWords": [
+        "we'll"
+      ],
+      "lexicalConfidence": 0.89,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Low ASR score 0.359, but dub CC0 and grammatical context both contain we'll need; no evidence of different token.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-26",
+      "originalIndex": 26,
+      "originalText": "Dhruv,",
+      "originalStartSeconds": 11.69,
+      "originalEndSeconds": 12.071,
+      "originalWhisperConfidence": 0.707,
+      "ccCues": [
+        1
+      ],
+      "status": "RETAIN_CANONICAL_NAME",
+      "pass1EffectiveWords": [
+        "Dhruv,"
+      ],
+      "lexicalConfidence": 0.96,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Original source raw says Dhruv; embedded CC1 spells Druve; canonical JJK character Dhruv Lakdawalla. Do not override correct raw with phonetic CC spelling.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-34",
+      "originalIndex": 34,
+      "originalText": "I",
+      "originalStartSeconds": 16.873,
+      "originalEndSeconds": 16.913,
+      "originalWhisperConfidence": 0.497,
+      "ccCues": [
+        2
+      ],
+      "status": "RETAIN_CONTEXT_SUPPORTED",
+      "pass1EffectiveWords": [
+        "I"
+      ],
+      "lexicalConfidence": 0.9,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Raw I introduces I should wait; English dub CC2 independently contains the same sentence.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-42",
+      "originalIndex": 42,
+      "originalText": "are",
+      "originalStartSeconds": 18.634,
+      "originalEndSeconds": 18.714,
+      "originalWhisperConfidence": 0.391,
+      "ccCues": [
+        2
+      ],
+      "status": "RETAIN_CONTEXT_SUPPORTED",
+      "pass1EffectiveWords": [
+        "are"
+      ],
+      "lexicalConfidence": 0.89,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "English dub CC2 supports players like him are eliminated; low raw confidence does not itself make this an error.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-52",
+      "originalIndex": 52,
+      "originalText": "is",
+      "originalStartSeconds": 23.296,
+      "originalEndSeconds": 23.377,
+      "originalWhisperConfidence": 0.369,
+      "ccCues": [
+        3
+      ],
+      "status": "RETAIN_CONTEXT_SUPPORTED",
+      "pass1EffectiveWords": [
+        "is"
+      ],
+      "lexicalConfidence": 0.89,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "CC3 supports Communication between colonies is a must.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-55",
+      "originalIndex": 55,
+      "originalText": "There's",
+      "originalStartSeconds": 24.377,
+      "originalEndSeconds": 24.557,
+      "originalWhisperConfidence": 0.904,
+      "ccCues": [
+        3,
+        4
+      ],
+      "status": "RETAIN_COLLOQUIAL_SPEECH",
+      "pass1EffectiveWords": [
+        "There's"
+      ],
+      "lexicalConfidence": 0.88,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Original raw and dub CC4 both use There's the two rules; preserve colloquial actor wording, do not grammar-correct to There are.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-67",
+      "originalIndex": 67,
+      "originalText": "in",
+      "originalStartSeconds": 28.519,
+      "originalEndSeconds": 28.579,
+      "originalWhisperConfidence": 0.338,
+      "ccCues": [
+        4
+      ],
+      "status": "RETAIN_CONTEXT_SUPPORTED",
+      "pass1EffectiveWords": [
+        "in"
+      ],
+      "lexicalConfidence": 0.88,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Original CC4 supports passage in and out of the colonies.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-74",
+      "originalIndex": 74,
+      "originalText": "we'll",
+      "originalStartSeconds": 30.051,
+      "originalEndSeconds": 30.191,
+      "originalWhisperConfidence": 0.165,
+      "ccCues": [
+        5
+      ],
+      "status": "RETAIN_CONTEXT_SUPPORTED",
+      "pass1EffectiveWords": [
+        "we'll"
+      ],
+      "lexicalConfidence": 0.9,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Very low raw ASR score 0.165 but CC5 explicitly has so we'll need four additional rules; contextual support only.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-78",
+      "originalIndex": 78,
+      "originalText": "wolves",
+      "originalStartSeconds": 31.231,
+      "originalEndSeconds": 31.471,
+      "originalWhisperConfidence": 0.452,
+      "ccCues": [
+        5
+      ],
+      "status": "PROPOSE_CORRECTED",
+      "pass1EffectiveWords": [
+        "rules"
+      ],
+      "lexicalConfidence": 0.98,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Raw wolves contradicts original CC5 four additional rules, and refers back to two rules Fushiguro proposed in cue4; wolves makes no semantic sense in this source line. One lexical replacement on original index and timing; no invented time.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-80",
+      "originalIndex": 80,
+      "originalText": "get",
+      "originalStartSeconds": 31.611,
+      "originalEndSeconds": 31.751,
+      "originalWhisperConfidence": 0.496,
+      "ccCues": [
+        5
+      ],
+      "status": "RETAIN_CONTEXT_SUPPORTED",
+      "pass1EffectiveWords": [
+        "get"
+      ],
+      "lexicalConfidence": 0.89,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Original CC5 supports to get the situation under control.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-90",
+      "originalIndex": 90,
+      "originalText": "and",
+      "originalStartSeconds": 35.552,
+      "originalEndSeconds": 35.633,
+      "originalWhisperConfidence": 0.454,
+      "ccCues": [
+        6
+      ],
+      "status": "RETAIN_CONTEXT_SUPPORTED",
+      "pass1EffectiveWords": [
+        "and"
+      ],
+      "lexicalConfidence": 0.9,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Original CC6 supports physical and emotional limit; ASR 0.454 alone does not override lexical support.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-95",
+      "originalIndex": 95,
+      "originalText": "Kojo,",
+      "originalStartSeconds": 39.214,
+      "originalEndSeconds": 39.714,
+      "originalWhisperConfidence": 0.798,
+      "ccCues": [
+        7
+      ],
+      "status": "PROPOSE_CORRECTED",
+      "pass1EffectiveWords": [
+        "Gojo,"
+      ],
+      "lexicalConfidence": 0.95,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Both raw and dub CC7 write Kojo, but the canonical character is Satoru Gojo; best friend twice addresses his past tragedy. Orthographic canonical correction only; not independent phoneme evidence.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-140",
+      "originalIndex": 140,
+      "originalText": "you",
+      "originalStartSeconds": 63.155,
+      "originalEndSeconds": 63.235,
+      "originalWhisperConfidence": 0.076,
+      "ccCues": [
+        12
+      ],
+      "status": "RETAIN_CONTEXT_SUPPORTED",
+      "pass1EffectiveWords": [
+        "you"
+      ],
+      "lexicalConfidence": 0.86,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "Raw confidence 0.076; dub CC12 clearly says Can you carry me? Retain lexical word provisionally, not an acoustic/time attestation.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    },
+    {
+      "issueId": "word-152",
+      "originalIndex": 152,
+      "originalText": "a",
+      "originalStartSeconds": 67.379,
+      "originalEndSeconds": 67.419,
+      "originalWhisperConfidence": 0.483,
+      "ccCues": [
+        14
+      ],
+      "status": "RETAIN_CONTEXT_SUPPORTED",
+      "pass1EffectiveWords": [
+        "a"
+      ],
+      "lexicalConfidence": 0.9,
+      "evidence": [
+        "source119 immutable original raw #3081",
+        "source119 original-dub CC #3083",
+        "original Pass1 and independent Pass2 GitHub ledgers"
+      ],
+      "rationale": "CC14 supports take a quick rest? unchanged.",
+      "originalTimestampChanged": false,
+      "directOriginalDubListening": false,
+      "needsIndependentCorrectionPass2": true,
+      "approvedForSpring": false,
+      "sourceNativeCaptionApproved": false
+    }
+  ],
+  "unindexedSourceTimeIssues": [
+    {
+      "issueId": "unindexed-gap-49.459-56.992",
+      "kind": "POTENTIAL_MISSING_OR_SILENT_AUDIO",
+      "sourceStartSeconds": 49.459,
+      "sourceEndSeconds": 56.992,
+      "durationSeconds": 7.533,
+      "bounds": "Original raw index116 own. at49.459, index117 Okay, at56.992; English dub CC9 ends50 and CC10 starts56.",
+      "pass1Decision": "UNRESOLVED_AUDIO_PRESENCE_NOT_POSITIVE_LEXICAL_OMISSION",
+      "lexicalEvidence": "No positive original CC indication of speech in between; cannot infer silence from subtitle absence or guess words.",
+      "needsIndependentCorrectionPass2": true,
+      "sourceNativeCaptionApproved": false,
+      "springReady": false,
+      "requiredTreatment": "Leave as time-coverage risk pending actual audio proof if selected for Short; never invent dialogue/timestamps. Not a confirmed omitted spoken word."
+    }
+  ],
+  "stability": {
+    "originalWhisperXWordTextChanged": false,
+    "originalWhisperXWordTimesChanged": false,
+    "existingOriginalAudioCachesChanged": false,
+    "sourceAudioCodecOrModelChanged": false,
+    "mediaWorkerCodeChanged": false,
+    "springVerificationSubmissionPerformed": false,
+    "renderPerformed": false
+  },
+  "next": "Continue source119 targeted Correction Pass1 with original indexes160 onward: build union of Pass1 and Pass2 flagged issues plus CC/true audio gaps, and persist exact next checkpoint. After all Pass1 issue sets, independently conduct targeted Correction Pass2 across all issues, apply final evidence-grounded overlay, submit and read back actual Spring READY. Keep native source captions unsafe without real time evidence."
+}
