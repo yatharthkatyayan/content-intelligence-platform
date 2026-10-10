@@ -1,0 +1,4187 @@
+{
+  "schema": 1,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "phase": 42,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "pass": "SOURCE119_ONE_TIME_TARGETED_CORRECTION_PASS_1",
+  "status": "PROVISIONAL_CORRECTION_REVIEW_NOT_READY",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalIndexedTotal": 1733,
+  "originalRange": [
+    1120,
+    1279
+  ],
+  "rawIndexesAudited": 160,
+  "cumulativePass1IndexedScope": 1280,
+  "nextRawIndex": 1280,
+  "originalRawIdentityTextClockConfidenceDifferences": 0,
+  "originalWordClocksModified": false,
+  "originalRawWordsModified": false,
+  "fullEpisodeCachePreserved": {
+    "windows": 140,
+    "originalDubStreamIndex": 1,
+    "model": "medium.en",
+    "windowSeconds": 14,
+    "overlapSeconds": 2
+  },
+  "firstTwoCompletedOriginalContextualPassesPreserved": true,
+  "sourceAudioDirectlyHeardByChatGPT": false,
+  "evidence": {
+    "originalSpringWordContextIssue": 3081,
+    "EnglishDubCCIssue": 3083,
+    "earlierSourceMatchedDomainDiagnostics": [
+      3108,
+      3109
+    ],
+    "SpringVerificationReadbackIssue": 3215,
+    "springReadbackStatus": "HTTP_404_NO_VERIFICATION"
+  },
+  "wordReviews": [
+    {
+      "index": 1120,
+      "rawText": "let's",
+      "startTimeSeconds": 1114.645,
+      "endTimeSeconds": 1114.846,
+      "rawConfidence": 0.594,
+      "coTimedDubCCIds": [
+        198,
+        199
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "PROPOSE_EFFECTIVE_LEXICAL_TEXT_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "Let's",
+      "correctionConfidence": "HIGH_TEXT_ORTHOGRAPHY",
+      "evidenceNote": "Source line transitions `...out. Let's settle this nice and sweet` and CC199 sentence opening; only capitalization, no phoneme/timestamp change.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1121,
+      "rawText": "settle",
+      "startTimeSeconds": 1114.966,
+      "endTimeSeconds": 1115.266,
+      "rawConfidence": 0.814,
+      "coTimedDubCCIds": [
+        198,
+        199
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.814, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1122,
+      "rawText": "this",
+      "startTimeSeconds": 1115.306,
+      "endTimeSeconds": 1115.446,
+      "rawConfidence": 0.417,
+      "coTimedDubCCIds": [
+        199
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "LOW_CONFIDENCE",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Caption phrase `Let's settle this nice and sweet` raw word confidence 0.417",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1123,
+      "rawText": "nice",
+      "startTimeSeconds": 1115.687,
+      "endTimeSeconds": 1115.907,
+      "rawConfidence": 0.658,
+      "coTimedDubCCIds": [
+        199
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.658, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1124,
+      "rawText": "and",
+      "startTimeSeconds": 1116.027,
+      "endTimeSeconds": 1116.127,
+      "rawConfidence": 0.553,
+      "coTimedDubCCIds": [
+        199
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.553, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1125,
+      "rawText": "sweet",
+      "startTimeSeconds": 1116.187,
+      "endTimeSeconds": 1116.508,
+      "rawConfidence": 0.609,
+      "coTimedDubCCIds": [
+        199
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.609, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1126,
+      "rawText": "at",
+      "startTimeSeconds": 1119.552,
+      "endTimeSeconds": 1119.652,
+      "rawConfidence": 0.758,
+      "coTimedDubCCIds": [
+        200
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "PROPOSE_EFFECTIVE_LEXICAL_TEXT_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "At",
+      "correctionConfidence": "HIGH_TEXT_ORTHOGRAPHY",
+      "evidenceNote": "Narrator sentence starts at cue200 `At that moment` after sweet. Capitalization only.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1127,
+      "rawText": "that",
+      "startTimeSeconds": 1119.752,
+      "endTimeSeconds": 1119.952,
+      "rawConfidence": 0.857,
+      "coTimedDubCCIds": [
+        200
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1128,
+      "rawText": "moment",
+      "startTimeSeconds": 1120.092,
+      "endTimeSeconds": 1120.433,
+      "rawConfidence": 0.872,
+      "coTimedDubCCIds": [
+        200
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1129,
+      "rawText": "the",
+      "startTimeSeconds": 1120.733,
+      "endTimeSeconds": 1120.833,
+      "rawConfidence": 0.893,
+      "coTimedDubCCIds": [
+        200
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1130,
+      "rawText": "black",
+      "startTimeSeconds": 1120.893,
+      "endTimeSeconds": 1121.174,
+      "rawConfidence": 0.99,
+      "coTimedDubCCIds": [
+        200
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1131,
+      "rawText": "devil",
+      "startTimeSeconds": 1121.294,
+      "endTimeSeconds": 1121.654,
+      "rawConfidence": 0.817,
+      "coTimedDubCCIds": [
+        200
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1132,
+      "rawText": "of",
+      "startTimeSeconds": 1121.714,
+      "endTimeSeconds": 1121.795,
+      "rawConfidence": 0.828,
+      "coTimedDubCCIds": [
+        200
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1133,
+      "rawText": "the",
+      "startTimeSeconds": 1121.835,
+      "endTimeSeconds": 1121.915,
+      "rawConfidence": 0.815,
+      "coTimedDubCCIds": [
+        200
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1134,
+      "rawText": "modern",
+      "startTimeSeconds": 1121.995,
+      "endTimeSeconds": 1122.335,
+      "rawConfidence": 0.885,
+      "coTimedDubCCIds": [
+        200,
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1135,
+      "rawText": "age",
+      "startTimeSeconds": 1122.455,
+      "endTimeSeconds": 1122.696,
+      "rawConfidence": 0.75,
+      "coTimedDubCCIds": [
+        200,
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1136,
+      "rawText": "I",
+      "startTimeSeconds": 1123.397,
+      "endTimeSeconds": 1123.557,
+      "rawConfidence": 0.782,
+      "coTimedDubCCIds": [
+        200,
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1137,
+      "rawText": "told",
+      "startTimeSeconds": 1123.717,
+      "endTimeSeconds": 1124.178,
+      "rawConfidence": 0.888,
+      "coTimedDubCCIds": [
+        200,
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1138,
+      "rawText": "you",
+      "startTimeSeconds": 1124.238,
+      "endTimeSeconds": 1124.438,
+      "rawConfidence": 0.935,
+      "coTimedDubCCIds": [
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1139,
+      "rawText": "I",
+      "startTimeSeconds": 1125.562,
+      "endTimeSeconds": 1125.722,
+      "rawConfidence": 0.912,
+      "coTimedDubCCIds": [
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1140,
+      "rawText": "like",
+      "startTimeSeconds": 1125.823,
+      "endTimeSeconds": 1126.043,
+      "rawConfidence": 0.553,
+      "coTimedDubCCIds": [
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1141,
+      "rawText": "the",
+      "startTimeSeconds": 1126.083,
+      "endTimeSeconds": 1126.283,
+      "rawConfidence": 0.798,
+      "coTimedDubCCIds": [
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1142,
+      "rawText": "taste",
+      "startTimeSeconds": 1126.323,
+      "endTimeSeconds": 1126.743,
+      "rawConfidence": 0.785,
+      "coTimedDubCCIds": [
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1143,
+      "rawText": "of",
+      "startTimeSeconds": 1126.844,
+      "endTimeSeconds": 1126.964,
+      "rawConfidence": 0.714,
+      "coTimedDubCCIds": [
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1144,
+      "rawText": "iron!",
+      "startTimeSeconds": 1127.264,
+      "endTimeSeconds": 1127.905,
+      "rawConfidence": 0.345,
+      "coTimedDubCCIds": [
+        201
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "originalIndexedPass2Disposition": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "LOW_CONFIDENCE_NAME_TERM",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "`iron!` has 0.345 ASR confidence despite CC201 agreement",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1145,
+      "rawText": "Flew",
+      "startTimeSeconds": 1128.445,
+      "endTimeSeconds": 1128.685,
+      "rawConfidence": 0.736,
+      "coTimedDubCCIds": [
+        201,
+        202
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.736, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1146,
+      "rawText": "into",
+      "startTimeSeconds": 1128.806,
+      "endTimeSeconds": 1129.046,
+      "rawConfidence": 0.904,
+      "coTimedDubCCIds": [
+        201,
+        202
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.904, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1147,
+      "rawText": "the",
+      "startTimeSeconds": 1129.106,
+      "endTimeSeconds": 1129.206,
+      "rawConfidence": 0.825,
+      "coTimedDubCCIds": [
+        202
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.825, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1148,
+      "rawText": "berries.",
+      "startTimeSeconds": 1129.266,
+      "endTimeSeconds": 1131.869,
+      "rawConfidence": 0.659,
+      "coTimedDubCCIds": [
+        202
+      ],
+      "rawLexicallyMatchesDubCC": false,
+      "originalIndexedPass1Disposition": "LEXICAL_AND_TIMING_UNSAFE",
+      "originalIndexedPass2Disposition": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "oldPass1Suggestion": "barriers.",
+      "oldPass2Suggestion": "barriers.",
+      "correctionPass1Decision": "PROPOSE_EFFECTIVE_LEXICAL_TEXT_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "barriers.",
+      "correctionConfidence": "HIGH_SEMANTIC_AND_CC_LEXICAL",
+      "evidenceNote": "Both canonical episode narration context `flew into the barriers` and dubbed CC202 `barriers`; raw `berries.` is likely phonetic ASR error. Raw word duration2.603s remains timing-unsafe.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1149,
+      "rawText": "Kuroo",
+      "startTimeSeconds": 1132.569,
+      "endTimeSeconds": 1133.01,
+      "rawConfidence": 0.698,
+      "coTimedDubCCIds": [
+        203
+      ],
+      "rawLexicallyMatchesDubCC": false,
+      "originalIndexedPass1Disposition": "LEXICAL_AMBIGUOUS",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "KUR0URUSHI_SPLIT_UNSAFE",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Raw `Kuroo Urushi` maps to canonical Kurourushi as a whole name, but word split and clock not verified",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1150,
+      "rawText": "Urushi",
+      "startTimeSeconds": 1133.07,
+      "endTimeSeconds": 1133.43,
+      "rawConfidence": 0.51,
+      "coTimedDubCCIds": [
+        203
+      ],
+      "rawLexicallyMatchesDubCC": false,
+      "originalIndexedPass1Disposition": "LEXICAL_AMBIGUOUS",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "KUR0URUSHI_SPLIT_UNSAFE",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Second raw part of proper noun, CC203 renders Kuro-Orushi; no naive merge or new timestamp",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1151,
+      "rawText": "had",
+      "startTimeSeconds": 1134.051,
+      "endTimeSeconds": 1134.171,
+      "rawConfidence": 0.933,
+      "coTimedDubCCIds": [
+        203
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.933, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1152,
+      "rawText": "completed",
+      "startTimeSeconds": 1134.231,
+      "endTimeSeconds": 1134.691,
+      "rawConfidence": 0.91,
+      "coTimedDubCCIds": [
+        203
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.91, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1153,
+      "rawText": "Parthenogenesis",
+      "startTimeSeconds": 1134.772,
+      "endTimeSeconds": 1135.833,
+      "rawConfidence": 0.86,
+      "coTimedDubCCIds": [
+        203
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "TIMING_REVIEW_REQUIRED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.86, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1154,
+      "rawText": "before",
+      "startTimeSeconds": 1135.893,
+      "endTimeSeconds": 1136.173,
+      "rawConfidence": 0.798,
+      "coTimedDubCCIds": [
+        203
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.798, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1155,
+      "rawText": "going",
+      "startTimeSeconds": 1136.213,
+      "endTimeSeconds": 1136.473,
+      "rawConfidence": 0.682,
+      "coTimedDubCCIds": [
+        203
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.682, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1156,
+      "rawText": "dormant.",
+      "startTimeSeconds": 1136.553,
+      "endTimeSeconds": 1136.874,
+      "rawConfidence": 0.487,
+      "coTimedDubCCIds": [
+        203
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "LOW_CONFIDENCE",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original `dormant.` confidence0.487 with CC203 lexical agreement only",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1157,
+      "rawText": "Sokuro",
+      "startTimeSeconds": 1138.986,
+      "endTimeSeconds": 1139.507,
+      "rawConfidence": 0.804,
+      "coTimedDubCCIds": [
+        204
+      ],
+      "rawLexicallyMatchesDubCC": false,
+      "originalIndexedPass1Disposition": "LEXICAL_AMBIGUOUS",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "MISSING_SO_OR_NAME_SPLIT",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Raw `Sokuro Urushi` vs CC204 `So Kuro-Orushi`; possible fused `So` with name, cannot split into fake word clocks",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1158,
+      "rawText": "Urushi",
+      "startTimeSeconds": 1139.567,
+      "endTimeSeconds": 1140.068,
+      "rawConfidence": 0.761,
+      "coTimedDubCCIds": [
+        204
+      ],
+      "rawLexicallyMatchesDubCC": false,
+      "originalIndexedPass1Disposition": "LEXICAL_AMBIGUOUS",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "MISSING_SO_OR_NAME_SPLIT",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original separate raw `Urushi`, part of narrator's name, CC204 has hyphenated Kuro-Orushi",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1159,
+      "rawText": "was",
+      "startTimeSeconds": 1140.128,
+      "endTimeSeconds": 1140.268,
+      "rawConfidence": 0.889,
+      "coTimedDubCCIds": [
+        204
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.889, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1160,
+      "rawText": "still",
+      "startTimeSeconds": 1140.328,
+      "endTimeSeconds": 1140.549,
+      "rawConfidence": 0.827,
+      "coTimedDubCCIds": [
+        204
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1161,
+      "rawText": "alive",
+      "startTimeSeconds": 1140.609,
+      "endTimeSeconds": 1140.969,
+      "rawConfidence": 0.952,
+      "coTimedDubCCIds": [
+        204
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1162,
+      "rawText": "and",
+      "startTimeSeconds": 1141.01,
+      "endTimeSeconds": 1141.11,
+      "rawConfidence": 0.742,
+      "coTimedDubCCIds": [
+        204
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1163,
+      "rawText": "well",
+      "startTimeSeconds": 1141.19,
+      "endTimeSeconds": 1141.45,
+      "rawConfidence": 0.941,
+      "coTimedDubCCIds": [
+        204
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1164,
+      "rawText": "as",
+      "startTimeSeconds": 1141.53,
+      "endTimeSeconds": 1141.61,
+      "rawConfidence": 0.827,
+      "coTimedDubCCIds": [
+        204
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1165,
+      "rawText": "a",
+      "startTimeSeconds": 1141.65,
+      "endTimeSeconds": 1141.67,
+      "rawConfidence": 0.999,
+      "coTimedDubCCIds": [
+        204
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1166,
+      "rawText": "cursed",
+      "startTimeSeconds": 1141.751,
+      "endTimeSeconds": 1142.071,
+      "rawConfidence": 0.811,
+      "coTimedDubCCIds": [
+        204,
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1167,
+      "rawText": "spirit.",
+      "startTimeSeconds": 1142.171,
+      "endTimeSeconds": 1142.572,
+      "rawConfidence": 0.953,
+      "coTimedDubCCIds": [
+        204,
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1168,
+      "rawText": "The",
+      "startTimeSeconds": 1143.153,
+      "endTimeSeconds": 1143.273,
+      "rawConfidence": 0.724,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1169,
+      "rawText": "complex",
+      "startTimeSeconds": 1143.333,
+      "endTimeSeconds": 1143.854,
+      "rawConfidence": 0.917,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1170,
+      "rawText": "forces",
+      "startTimeSeconds": 1143.914,
+      "endTimeSeconds": 1144.294,
+      "rawConfidence": 0.791,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1171,
+      "rawText": "of",
+      "startTimeSeconds": 1144.355,
+      "endTimeSeconds": 1144.415,
+      "rawConfidence": 0.75,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1172,
+      "rawText": "their",
+      "startTimeSeconds": 1144.455,
+      "endTimeSeconds": 1144.595,
+      "rawConfidence": 0.825,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1173,
+      "rawText": "domains",
+      "startTimeSeconds": 1144.635,
+      "endTimeSeconds": 1145.156,
+      "rawConfidence": 0.732,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1174,
+      "rawText": "had",
+      "startTimeSeconds": 1145.196,
+      "endTimeSeconds": 1145.316,
+      "rawConfidence": 0.821,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1175,
+      "rawText": "been",
+      "startTimeSeconds": 1145.336,
+      "endTimeSeconds": 1145.496,
+      "rawConfidence": 0.812,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1176,
+      "rawText": "keeping",
+      "startTimeSeconds": 1145.536,
+      "endTimeSeconds": 1145.837,
+      "rawConfidence": 0.885,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1177,
+      "rawText": "the",
+      "startTimeSeconds": 1145.877,
+      "endTimeSeconds": 1145.957,
+      "rawConfidence": 0.831,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1178,
+      "rawText": "three",
+      "startTimeSeconds": 1146.037,
+      "endTimeSeconds": 1146.297,
+      "rawConfidence": 0.871,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1179,
+      "rawText": "sorcerers",
+      "startTimeSeconds": 1146.398,
+      "endTimeSeconds": 1146.998,
+      "rawConfidence": 0.766,
+      "coTimedDubCCIds": [
+        205
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1180,
+      "rawText": "in",
+      "startTimeSeconds": 1147.079,
+      "endTimeSeconds": 1147.159,
+      "rawConfidence": 0.984,
+      "coTimedDubCCIds": [
+        205,
+        206
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1181,
+      "rawText": "check.",
+      "startTimeSeconds": 1147.239,
+      "endTimeSeconds": 1147.559,
+      "rawConfidence": 0.994,
+      "coTimedDubCCIds": [
+        205,
+        206
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1182,
+      "rawText": "But",
+      "startTimeSeconds": 1148.16,
+      "endTimeSeconds": 1148.3,
+      "rawConfidence": 0.861,
+      "coTimedDubCCIds": [
+        205,
+        206
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1183,
+      "rawText": "this",
+      "startTimeSeconds": 1148.34,
+      "endTimeSeconds": 1148.521,
+      "rawConfidence": 0.85,
+      "coTimedDubCCIds": [
+        205,
+        206
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1184,
+      "rawText": "intruder...",
+      "startTimeSeconds": 1148.621,
+      "endTimeSeconds": 1149.222,
+      "rawConfidence": 0.97,
+      "coTimedDubCCIds": [
+        205,
+        206
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1185,
+      "rawText": "was",
+      "startTimeSeconds": 1149.831,
+      "endTimeSeconds": 1150.012,
+      "rawConfidence": 0.854,
+      "coTimedDubCCIds": [
+        206
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1186,
+      "rawText": "unexpected,",
+      "startTimeSeconds": 1150.092,
+      "endTimeSeconds": 1150.832,
+      "rawConfidence": 0.878,
+      "coTimedDubCCIds": [
+        206
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1187,
+      "rawText": "and",
+      "startTimeSeconds": 1152.033,
+      "endTimeSeconds": 1152.134,
+      "rawConfidence": 0.779,
+      "coTimedDubCCIds": [
+        207
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "PROPOSE_EFFECTIVE_LEXICAL_TEXT_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "And",
+      "correctionConfidence": "HIGH_TEXT_ORTHOGRAPHY",
+      "evidenceNote": "New narrator clause CC207 `And so the barriers...`; capitalize only, no clock edit.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1188,
+      "rawText": "so",
+      "startTimeSeconds": 1152.214,
+      "endTimeSeconds": 1152.394,
+      "rawConfidence": 0.898,
+      "coTimedDubCCIds": [
+        207
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1189,
+      "rawText": "the",
+      "startTimeSeconds": 1152.414,
+      "endTimeSeconds": 1152.514,
+      "rawConfidence": 0.683,
+      "coTimedDubCCIds": [
+        207
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.683, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1190,
+      "rawText": "barriers",
+      "startTimeSeconds": 1152.594,
+      "endTimeSeconds": 1153.335,
+      "rawConfidence": 0.883,
+      "coTimedDubCCIds": [
+        207
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "DRAMATIC_PAUSE_DO_NOT_FILL",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original barriers ends1153.335; `collapsed.` starts1156.517 after 3.182s; CC207–208 separate cue is not native word timing",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1191,
+      "rawText": "collapsed.",
+      "startTimeSeconds": 1156.517,
+      "endTimeSeconds": 1157.218,
+      "rawConfidence": 0.867,
+      "coTimedDubCCIds": [
+        208
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "DRAMATIC_PAUSE_DO_NOT_FILL",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "No speech inferred in pause before collapsed; end1157.218 followed by6.208s no indexed words",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1192,
+      "rawText": "Kudo",
+      "startTimeSeconds": 1163.426,
+      "endTimeSeconds": 1163.686,
+      "rawConfidence": 0.815,
+      "coTimedDubCCIds": [
+        209
+      ],
+      "rawLexicallyMatchesDubCC": false,
+      "originalIndexedPass1Disposition": "LEXICAL_AND_TIMING_UNSAFE",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "LEXICAL_SENTENCE_DISAGREEMENT",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Raw `Kudo Urushi's still alive` vs CC209 `How's Kuro-Orushi still alive?`: missing How's/phonetic-name uncertainty; canonical Kurourushi known but not one-to-one aligned",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1193,
+      "rawText": "Urushi's",
+      "startTimeSeconds": 1163.726,
+      "endTimeSeconds": 1164.107,
+      "rawConfidence": 0.603,
+      "coTimedDubCCIds": [
+        209
+      ],
+      "rawLexicallyMatchesDubCC": false,
+      "originalIndexedPass1Disposition": "LEXICAL_AND_TIMING_UNSAFE",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "LEXICAL_SENTENCE_DISAGREEMENT",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "`Urushi's` part of phonetic Kurourushi, cannot resegment native actor word clock using CC text",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1194,
+      "rawText": "still",
+      "startTimeSeconds": 1164.127,
+      "endTimeSeconds": 1164.347,
+      "rawConfidence": 0.836,
+      "coTimedDubCCIds": [
+        209
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.836, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1195,
+      "rawText": "alive!",
+      "startTimeSeconds": 1164.407,
+      "endTimeSeconds": 1164.848,
+      "rawConfidence": 0.832,
+      "coTimedDubCCIds": [
+        209
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.832, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1196,
+      "rawText": "Tim,",
+      "startTimeSeconds": 1164.868,
+      "endTimeSeconds": 1170.816,
+      "rawConfidence": 0.463,
+      "coTimedDubCCIds": [
+        209,
+        210
+      ],
+      "rawLexicallyMatchesDubCC": false,
+      "originalIndexedPass1Disposition": "LEXICAL_AND_TIMING_UNSAFE",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "UNRESOLVED_POSSIBLE_DAMN",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Raw `Tim,` occupies 1164.868–1170.816, 5.948s, CC210 `Damn,`; likely ASR error but uncertain acoustic content and clock, not auto-corrected/approved",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1197,
+      "rawText": "I",
+      "startTimeSeconds": 1171.176,
+      "endTimeSeconds": 1171.216,
+      "rawConfidence": 0.998,
+      "coTimedDubCCIds": [
+        210
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1198,
+      "rawText": "can't",
+      "startTimeSeconds": 1171.256,
+      "endTimeSeconds": 1171.477,
+      "rawConfidence": 0.879,
+      "coTimedDubCCIds": [
+        210
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1199,
+      "rawText": "use",
+      "startTimeSeconds": 1171.557,
+      "endTimeSeconds": 1171.657,
+      "rawConfidence": 0.78,
+      "coTimedDubCCIds": [
+        210
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1200,
+      "rawText": "my",
+      "startTimeSeconds": 1171.697,
+      "endTimeSeconds": 1171.797,
+      "rawConfidence": 0.99,
+      "coTimedDubCCIds": [
+        210
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1201,
+      "rawText": "technique",
+      "startTimeSeconds": 1171.837,
+      "endTimeSeconds": 1172.278,
+      "rawConfidence": 0.774,
+      "coTimedDubCCIds": [
+        210
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1202,
+      "rawText": "right",
+      "startTimeSeconds": 1172.298,
+      "endTimeSeconds": 1172.458,
+      "rawConfidence": 0.353,
+      "coTimedDubCCIds": [
+        210
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "originalIndexedPass2Disposition": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "LOW_CONFIDENCE",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original `right` confidence0.353, CC210 supports only contextual wording",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1203,
+      "rawText": "after",
+      "startTimeSeconds": 1172.478,
+      "endTimeSeconds": 1172.678,
+      "rawConfidence": 0.885,
+      "coTimedDubCCIds": [
+        210
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1204,
+      "rawText": "domain",
+      "startTimeSeconds": 1172.718,
+      "endTimeSeconds": 1173.039,
+      "rawConfidence": 0.86,
+      "coTimedDubCCIds": [
+        210,
+        211
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1205,
+      "rawText": "expansion.",
+      "startTimeSeconds": 1173.083,
+      "endTimeSeconds": 1173.763,
+      "rawConfidence": 0.839,
+      "coTimedDubCCIds": [
+        210,
+        211
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1206,
+      "rawText": "How",
+      "startTimeSeconds": 1181.05,
+      "endTimeSeconds": 1181.21,
+      "rawConfidence": 0.955,
+      "coTimedDubCCIds": [
+        212
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1207,
+      "rawText": "dare",
+      "startTimeSeconds": 1181.33,
+      "endTimeSeconds": 1181.57,
+      "rawConfidence": 0.9,
+      "coTimedDubCCIds": [
+        212
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1208,
+      "rawText": "you",
+      "startTimeSeconds": 1181.61,
+      "endTimeSeconds": 1181.731,
+      "rawConfidence": 0.975,
+      "coTimedDubCCIds": [
+        212
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1209,
+      "rawText": "take",
+      "startTimeSeconds": 1181.811,
+      "endTimeSeconds": 1182.031,
+      "rawConfidence": 0.853,
+      "coTimedDubCCIds": [
+        212,
+        213
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1210,
+      "rawText": "my",
+      "startTimeSeconds": 1182.091,
+      "endTimeSeconds": 1182.271,
+      "rawConfidence": 0.983,
+      "coTimedDubCCIds": [
+        212,
+        213
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1211,
+      "rawText": "arm!",
+      "startTimeSeconds": 1182.491,
+      "endTimeSeconds": 1182.651,
+      "rawConfidence": 0.943,
+      "coTimedDubCCIds": [
+        212,
+        213
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.943, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1212,
+      "rawText": "Fujiwara!",
+      "startTimeSeconds": 1182.671,
+      "endTimeSeconds": 1184.353,
+      "rawConfidence": 0.671,
+      "coTimedDubCCIds": [
+        212,
+        213,
+        214
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "TIMING_REVIEW_REQUIRED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "OVERLONG_SHOUT",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Fujiwara! 1.682s across overlapping CC212–214; source-dialogue actor timing/cut not certified",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1213,
+      "rawText": "Enough,",
+      "startTimeSeconds": 1184.533,
+      "endTimeSeconds": 1184.893,
+      "rawConfidence": 0.709,
+      "coTimedDubCCIds": [
+        213,
+        214
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.709, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1214,
+      "rawText": "uro",
+      "startTimeSeconds": 1184.987,
+      "endTimeSeconds": 1185.367,
+      "rawConfidence": 0.75,
+      "coTimedDubCCIds": [
+        213,
+        214,
+        215,
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": "Uro",
+      "correctionPass1Decision": "PROPOSE_EFFECTIVE_LEXICAL_TEXT_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "Uro",
+      "correctionConfidence": "HIGH_CANONICAL_ORTHOGRAPHY",
+      "evidenceNote": "Named sorcerer Uro in context and CC214; raw `uro` lowercase, no phonetic substitution.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1215,
+      "rawText": "quiet",
+      "startTimeSeconds": 1185.827,
+      "endTimeSeconds": 1186.348,
+      "rawConfidence": 0.933,
+      "coTimedDubCCIds": [
+        214,
+        215,
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1216,
+      "rawText": "you",
+      "startTimeSeconds": 1187.95,
+      "endTimeSeconds": 1188.09,
+      "rawConfidence": 0.926,
+      "coTimedDubCCIds": [
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "PROPOSE_EFFECTIVE_LEXICAL_TEXT_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "You",
+      "correctionConfidence": "HIGH_TEXT_ORTHOGRAPHY",
+      "evidenceNote": "Begins next dialogue clause after CC215 `Quiet.`; CC216 `You and the Roach...`; case only.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1217,
+      "rawText": "and",
+      "startTimeSeconds": 1188.17,
+      "endTimeSeconds": 1188.23,
+      "rawConfidence": 0.688,
+      "coTimedDubCCIds": [
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.688, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1218,
+      "rawText": "the",
+      "startTimeSeconds": 1188.25,
+      "endTimeSeconds": 1188.31,
+      "rawConfidence": 0.054,
+      "coTimedDubCCIds": [
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "LOW_CONFIDENCE_CC_SUPPORTED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "LOW_CONFIDENCE",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original `the` score0.054 while CC216 agrees; not independent acoustic proof",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1219,
+      "rawText": "roach",
+      "startTimeSeconds": 1188.35,
+      "endTimeSeconds": 1188.65,
+      "rawConfidence": 0.856,
+      "coTimedDubCCIds": [
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.856, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1220,
+      "rawText": "were",
+      "startTimeSeconds": 1188.69,
+      "endTimeSeconds": 1188.871,
+      "rawConfidence": 0.594,
+      "coTimedDubCCIds": [
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.594, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1221,
+      "rawText": "never",
+      "startTimeSeconds": 1188.931,
+      "endTimeSeconds": 1189.191,
+      "rawConfidence": 0.977,
+      "coTimedDubCCIds": [
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.977, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1222,
+      "rawText": "invited",
+      "startTimeSeconds": 1189.211,
+      "endTimeSeconds": 1189.752,
+      "rawConfidence": 0.507,
+      "coTimedDubCCIds": [
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.507, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1223,
+      "rawText": "to",
+      "startTimeSeconds": 1189.772,
+      "endTimeSeconds": 1189.812,
+      "rawConfidence": 0.812,
+      "coTimedDubCCIds": [
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.812, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1224,
+      "rawText": "my",
+      "startTimeSeconds": 1189.892,
+      "endTimeSeconds": 1190.112,
+      "rawConfidence": 0.966,
+      "coTimedDubCCIds": [
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.966, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1225,
+      "rawText": "table",
+      "startTimeSeconds": 1190.172,
+      "endTimeSeconds": 1190.452,
+      "rawConfidence": 0.514,
+      "coTimedDubCCIds": [
+        216
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "MISSING_SOURCE_ATTACK_SPEECH",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "After raw table at1190.452, next index1226 Ishigori at1197.778; CC217 `Granite Blast` around1191–1195 entirely unindexed. No inserted word clock.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1226,
+      "rawText": "Ishigori's",
+      "startTimeSeconds": 1197.778,
+      "endTimeSeconds": 1198.419,
+      "rawConfidence": 0.758,
+      "coTimedDubCCIds": [
+        218
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "MISSING_SOURCE_ATTACK_SPEECH",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Narrator starts1197.778 after likely actor attack; needs separate true dub alignment if ever PLAY_SOURCE",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1227,
+      "rawText": "technique",
+      "startTimeSeconds": 1198.479,
+      "endTimeSeconds": 1199,
+      "rawConfidence": 0.765,
+      "coTimedDubCCIds": [
+        218
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1228,
+      "rawText": "is",
+      "startTimeSeconds": 1199.1,
+      "endTimeSeconds": 1199.2,
+      "rawConfidence": 0.634,
+      "coTimedDubCCIds": [
+        218
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1229,
+      "rawText": "cursed",
+      "startTimeSeconds": 1199.28,
+      "endTimeSeconds": 1199.601,
+      "rawConfidence": 0.728,
+      "coTimedDubCCIds": [
+        218
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1230,
+      "rawText": "energy",
+      "startTimeSeconds": 1199.721,
+      "endTimeSeconds": 1200.081,
+      "rawConfidence": 0.781,
+      "coTimedDubCCIds": [
+        218
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1231,
+      "rawText": "discharge.",
+      "startTimeSeconds": 1200.162,
+      "endTimeSeconds": 1200.903,
+      "rawConfidence": 0.917,
+      "coTimedDubCCIds": [
+        218
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1232,
+      "rawText": "It's",
+      "startTimeSeconds": 1201.423,
+      "endTimeSeconds": 1201.543,
+      "rawConfidence": 0.956,
+      "coTimedDubCCIds": [
+        218,
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1233,
+      "rawText": "an",
+      "startTimeSeconds": 1201.584,
+      "endTimeSeconds": 1201.644,
+      "rawConfidence": 0.75,
+      "coTimedDubCCIds": [
+        218,
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1234,
+      "rawText": "extremely",
+      "startTimeSeconds": 1201.724,
+      "endTimeSeconds": 1202.385,
+      "rawConfidence": 0.866,
+      "coTimedDubCCIds": [
+        218,
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1235,
+      "rawText": "simple",
+      "startTimeSeconds": 1202.565,
+      "endTimeSeconds": 1202.885,
+      "rawConfidence": 0.772,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1236,
+      "rawText": "attack,",
+      "startTimeSeconds": 1202.945,
+      "endTimeSeconds": 1203.346,
+      "rawConfidence": 0.995,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1237,
+      "rawText": "but",
+      "startTimeSeconds": 1203.787,
+      "endTimeSeconds": 1203.907,
+      "rawConfidence": 0.889,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1238,
+      "rawText": "it",
+      "startTimeSeconds": 1203.947,
+      "endTimeSeconds": 1204.007,
+      "rawConfidence": 0.804,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1239,
+      "rawText": "performs",
+      "startTimeSeconds": 1204.067,
+      "endTimeSeconds": 1204.628,
+      "rawConfidence": 0.818,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1240,
+      "rawText": "just",
+      "startTimeSeconds": 1204.708,
+      "endTimeSeconds": 1204.948,
+      "rawConfidence": 0.824,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1241,
+      "rawText": "as",
+      "startTimeSeconds": 1205.028,
+      "endTimeSeconds": 1205.109,
+      "rawConfidence": 0.795,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1242,
+      "rawText": "well,",
+      "startTimeSeconds": 1205.169,
+      "endTimeSeconds": 1205.509,
+      "rawConfidence": 0.889,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1243,
+      "rawText": "even",
+      "startTimeSeconds": 1206.05,
+      "endTimeSeconds": 1206.23,
+      "rawConfidence": 0.799,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1244,
+      "rawText": "when",
+      "startTimeSeconds": 1206.27,
+      "endTimeSeconds": 1206.41,
+      "rawConfidence": 0.916,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1245,
+      "rawText": "his",
+      "startTimeSeconds": 1206.451,
+      "endTimeSeconds": 1206.571,
+      "rawConfidence": 0.874,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1246,
+      "rawText": "technique",
+      "startTimeSeconds": 1206.631,
+      "endTimeSeconds": 1207.172,
+      "rawConfidence": 0.796,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1247,
+      "rawText": "is",
+      "startTimeSeconds": 1207.832,
+      "endTimeSeconds": 1207.913,
+      "rawConfidence": 0.705,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1248,
+      "rawText": "burnt",
+      "startTimeSeconds": 1208.053,
+      "endTimeSeconds": 1208.373,
+      "rawConfidence": 0.708,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1249,
+      "rawText": "out.",
+      "startTimeSeconds": 1208.574,
+      "endTimeSeconds": 1208.734,
+      "rawConfidence": 0.999,
+      "coTimedDubCCIds": [
+        219
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1250,
+      "rawText": "Now...",
+      "startTimeSeconds": 1217.398,
+      "endTimeSeconds": 1221.64,
+      "rawConfidence": 0.976,
+      "coTimedDubCCIds": [
+        220,
+        221
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "WORD_TIMING_UNSAFE",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "LONG_WORD_AND_OVERLAP",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Raw `Now...` lasts4.242s1217.398–1221.640 and overlaps raw1251 Welcome by 2ms; CC220 cue ends1219. Native actor clock not validated.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1251,
+      "rawText": "Welcome",
+      "startTimeSeconds": 1221.638,
+      "endTimeSeconds": 1222.12,
+      "rawConfidence": 0.82,
+      "coTimedDubCCIds": [
+        221
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "LONG_WORD_AND_OVERLAP",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Welcome starts1221.638 while Now... ends1221.640. Do not change source clocks.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1252,
+      "rawText": "to",
+      "startTimeSeconds": 1222.16,
+      "endTimeSeconds": 1222.26,
+      "rawConfidence": 0.613,
+      "coTimedDubCCIds": [
+        221
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1253,
+      "rawText": "my",
+      "startTimeSeconds": 1222.32,
+      "endTimeSeconds": 1222.601,
+      "rawConfidence": 0.89,
+      "coTimedDubCCIds": [
+        221
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1254,
+      "rawText": "table,",
+      "startTimeSeconds": 1222.742,
+      "endTimeSeconds": 1223.344,
+      "rawConfidence": 0.846,
+      "coTimedDubCCIds": [
+        221
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1255,
+      "rawText": "Okotsu.",
+      "startTimeSeconds": 1225.33,
+      "endTimeSeconds": 1225.952,
+      "rawConfidence": 0.845,
+      "coTimedDubCCIds": [
+        222
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_CORRECTION",
+      "originalIndexedPass2Disposition": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "oldPass1Suggestion": "Okkotsu.",
+      "oldPass2Suggestion": "Okkotsu.",
+      "correctionPass1Decision": "PROPOSE_EFFECTIVE_LEXICAL_TEXT_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "Okkotsu.",
+      "correctionConfidence": "HIGH_CANONICAL_ORTHOGRAPHY",
+      "evidenceNote": "Canonical spelling of Yuta Okkotsu, raw and CC222 have Okotsu; name orthography only.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1256,
+      "rawText": "Rika,",
+      "startTimeSeconds": 1227.376,
+      "endTimeSeconds": 1227.757,
+      "rawConfidence": 0.878,
+      "coTimedDubCCIds": [
+        222
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.878, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1257,
+      "rawText": "let's",
+      "startTimeSeconds": 1228.459,
+      "endTimeSeconds": 1228.64,
+      "rawConfidence": 0.901,
+      "coTimedDubCCIds": [
+        222
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.901, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1258,
+      "rawText": "go.",
+      "startTimeSeconds": 1228.68,
+      "endTimeSeconds": 1228.861,
+      "rawConfidence": 0.869,
+      "coTimedDubCCIds": [
+        222
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.869, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1259,
+      "rawText": "Okotsu",
+      "startTimeSeconds": 1233.99,
+      "endTimeSeconds": 1234.651,
+      "rawConfidence": 0.901,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_CORRECTION",
+      "originalIndexedPass2Disposition": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "oldPass1Suggestion": "Okkotsu",
+      "oldPass2Suggestion": "Okkotsu",
+      "correctionPass1Decision": "PROPOSE_EFFECTIVE_LEXICAL_TEXT_CORRECTION_PENDING_INDEPENDENT_PASS2",
+      "proposedEffectiveText": "Okkotsu",
+      "correctionConfidence": "HIGH_CANONICAL_ORTHOGRAPHY",
+      "evidenceNote": "Canonical spelling of Yuta Okkotsu, raw and CC223 have Okotsu; name orthography only.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1260,
+      "rawText": "can",
+      "startTimeSeconds": 1234.751,
+      "endTimeSeconds": 1234.892,
+      "rawConfidence": 0.951,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.951, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1261,
+      "rawText": "discharge",
+      "startTimeSeconds": 1234.952,
+      "endTimeSeconds": 1235.453,
+      "rawConfidence": 0.9,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.9, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1262,
+      "rawText": "a",
+      "startTimeSeconds": 1235.513,
+      "endTimeSeconds": 1235.553,
+      "rawConfidence": 0.5,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1263,
+      "rawText": "high",
+      "startTimeSeconds": 1235.593,
+      "endTimeSeconds": 1235.833,
+      "rawConfidence": 0.81,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1264,
+      "rawText": "volume",
+      "startTimeSeconds": 1235.913,
+      "endTimeSeconds": 1236.314,
+      "rawConfidence": 0.671,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1265,
+      "rawText": "of",
+      "startTimeSeconds": 1236.374,
+      "endTimeSeconds": 1236.434,
+      "rawConfidence": 0.751,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1266,
+      "rawText": "cursed",
+      "startTimeSeconds": 1236.494,
+      "endTimeSeconds": 1236.795,
+      "rawConfidence": 0.816,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1267,
+      "rawText": "energy,",
+      "startTimeSeconds": 1236.895,
+      "endTimeSeconds": 1237.256,
+      "rawConfidence": 0.814,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1268,
+      "rawText": "but",
+      "startTimeSeconds": 1237.737,
+      "endTimeSeconds": 1237.877,
+      "rawConfidence": 0.797,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1269,
+      "rawText": "only",
+      "startTimeSeconds": 1238.037,
+      "endTimeSeconds": 1238.278,
+      "rawConfidence": 0.75,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1270,
+      "rawText": "while",
+      "startTimeSeconds": 1238.318,
+      "endTimeSeconds": 1238.538,
+      "rawConfidence": 0.752,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1271,
+      "rawText": "Rika",
+      "startTimeSeconds": 1238.598,
+      "endTimeSeconds": 1238.939,
+      "rawConfidence": 0.868,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1272,
+      "rawText": "is",
+      "startTimeSeconds": 1239.039,
+      "endTimeSeconds": 1239.119,
+      "rawConfidence": 0.577,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1273,
+      "rawText": "completely",
+      "startTimeSeconds": 1239.159,
+      "endTimeSeconds": 1239.7,
+      "rawConfidence": 0.874,
+      "coTimedDubCCIds": [
+        223
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1274,
+      "rawText": "manifested.",
+      "startTimeSeconds": 1239.74,
+      "endTimeSeconds": 1240.361,
+      "rawConfidence": 0.908,
+      "coTimedDubCCIds": [
+        223,
+        224
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_RAW_CONTEXTUALLY_UNCHANGED",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Original Spring word index/text/start/end/confidence matched both old contextual passes; source English-dub CC supports general context but not acoustic word certainty.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": false,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1275,
+      "rawText": "However,",
+      "startTimeSeconds": 1240.982,
+      "endTimeSeconds": 1241.323,
+      "rawConfidence": 0.898,
+      "coTimedDubCCIds": [
+        223,
+        224
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.898, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1276,
+      "rawText": "his",
+      "startTimeSeconds": 1241.804,
+      "endTimeSeconds": 1241.964,
+      "rawConfidence": 0.782,
+      "coTimedDubCCIds": [
+        224
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.782, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1277,
+      "rawText": "maximum",
+      "startTimeSeconds": 1242.064,
+      "endTimeSeconds": 1242.565,
+      "rawConfidence": 0.943,
+      "coTimedDubCCIds": [
+        224
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.943, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1278,
+      "rawText": "output",
+      "startTimeSeconds": 1242.705,
+      "endTimeSeconds": 1243.106,
+      "rawConfidence": 0.975,
+      "coTimedDubCCIds": [
+        224
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "RETAIN_CONTEXT_ONLY_OR_BLOCK_ACOUSTIC_AMBIGUITY",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "ASR confidence 0.975, CC-match true. Both historical passes checked the word; no independent proof of exact dubbed actor phonemes or source word boundary.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    },
+    {
+      "index": 1279,
+      "rawText": "is",
+      "startTimeSeconds": 1243.226,
+      "endTimeSeconds": 1243.286,
+      "rawConfidence": 0.914,
+      "coTimedDubCCIds": [
+        224
+      ],
+      "rawLexicallyMatchesDubCC": true,
+      "originalIndexedPass1Disposition": "PROVISIONAL_UNCHANGED",
+      "originalIndexedPass2Disposition": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "oldPass1Suggestion": null,
+      "oldPass2Suggestion": null,
+      "correctionPass1Decision": "BOUNDARY_CONTINUES",
+      "proposedEffectiveText": null,
+      "correctionConfidence": null,
+      "evidenceNote": "Raw `is` at1243.226–1243.286 continues to original index1280 `slightly`; do not mark full sentence complete.",
+      "nativeSourceCaptionWordCertified": false,
+      "independentTargetedCorrectionPass2Required": true,
+      "approvedForSpringEffectiveOverlay": false
+    }
+  ],
+  "flaggedOriginalWordIndexes": [
+    1120,
+    1121,
+    1122,
+    1123,
+    1124,
+    1125,
+    1126,
+    1144,
+    1145,
+    1146,
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153,
+    1154,
+    1155,
+    1156,
+    1157,
+    1158,
+    1159,
+    1187,
+    1189,
+    1190,
+    1191,
+    1192,
+    1193,
+    1194,
+    1195,
+    1196,
+    1202,
+    1211,
+    1212,
+    1213,
+    1214,
+    1216,
+    1217,
+    1218,
+    1219,
+    1220,
+    1221,
+    1222,
+    1223,
+    1224,
+    1225,
+    1226,
+    1250,
+    1251,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259,
+    1260,
+    1261,
+    1275,
+    1276,
+    1277,
+    1278,
+    1279
+  ],
+  "flaggedWordCount": 62,
+  "proposedCorrectionCount": 8,
+  "draftEffectiveWordCorrections": [
+    {
+      "index": 1120,
+      "raw": "let's",
+      "effective": "Let's",
+      "sourceTime": [
+        1114.645,
+        1114.846
+      ],
+      "reason": "Source line transitions `...out. Let's settle this nice and sweet` and CC199 sentence opening; only capitalization, no phoneme/timestamp change.",
+      "approval": "UNAPPROVED_UNTIL_INDEPENDENT_CORRECTION_PASS2",
+      "rawTimingPreserved": true
+    },
+    {
+      "index": 1126,
+      "raw": "at",
+      "effective": "At",
+      "sourceTime": [
+        1119.552,
+        1119.652
+      ],
+      "reason": "Narrator sentence starts at cue200 `At that moment` after sweet. Capitalization only.",
+      "approval": "UNAPPROVED_UNTIL_INDEPENDENT_CORRECTION_PASS2",
+      "rawTimingPreserved": true
+    },
+    {
+      "index": 1148,
+      "raw": "berries.",
+      "effective": "barriers.",
+      "sourceTime": [
+        1129.266,
+        1131.869
+      ],
+      "reason": "Both canonical episode narration context `flew into the barriers` and dubbed CC202 `barriers`; raw `berries.` is likely phonetic ASR error. Raw word duration2.603s remains timing-unsafe.",
+      "approval": "UNAPPROVED_UNTIL_INDEPENDENT_CORRECTION_PASS2",
+      "rawTimingPreserved": true
+    },
+    {
+      "index": 1187,
+      "raw": "and",
+      "effective": "And",
+      "sourceTime": [
+        1152.033,
+        1152.134
+      ],
+      "reason": "New narrator clause CC207 `And so the barriers...`; capitalize only, no clock edit.",
+      "approval": "UNAPPROVED_UNTIL_INDEPENDENT_CORRECTION_PASS2",
+      "rawTimingPreserved": true
+    },
+    {
+      "index": 1214,
+      "raw": "uro",
+      "effective": "Uro",
+      "sourceTime": [
+        1184.987,
+        1185.367
+      ],
+      "reason": "Named sorcerer Uro in context and CC214; raw `uro` lowercase, no phonetic substitution.",
+      "approval": "UNAPPROVED_UNTIL_INDEPENDENT_CORRECTION_PASS2",
+      "rawTimingPreserved": true
+    },
+    {
+      "index": 1216,
+      "raw": "you",
+      "effective": "You",
+      "sourceTime": [
+        1187.95,
+        1188.09
+      ],
+      "reason": "Begins next dialogue clause after CC215 `Quiet.`; CC216 `You and the Roach...`; case only.",
+      "approval": "UNAPPROVED_UNTIL_INDEPENDENT_CORRECTION_PASS2",
+      "rawTimingPreserved": true
+    },
+    {
+      "index": 1255,
+      "raw": "Okotsu.",
+      "effective": "Okkotsu.",
+      "sourceTime": [
+        1225.33,
+        1225.952
+      ],
+      "reason": "Canonical spelling of Yuta Okkotsu, raw and CC222 have Okotsu; name orthography only.",
+      "approval": "UNAPPROVED_UNTIL_INDEPENDENT_CORRECTION_PASS2",
+      "rawTimingPreserved": true
+    },
+    {
+      "index": 1259,
+      "raw": "Okotsu",
+      "effective": "Okkotsu",
+      "sourceTime": [
+        1233.99,
+        1234.651
+      ],
+      "reason": "Canonical spelling of Yuta Okkotsu, raw and CC223 have Okotsu; name orthography only.",
+      "approval": "UNAPPROVED_UNTIL_INDEPENDENT_CORRECTION_PASS2",
+      "rawTimingPreserved": true
+    }
+  ],
+  "sourceWordFreeGapsAtLeast3Seconds": [
+    {
+      "id": "gap-1125-1126",
+      "betweenRawIndexes": [
+        1125,
+        1126
+      ],
+      "originalSourceSeconds": [
+        1116.508,
+        1119.552
+      ],
+      "durationSeconds": 3.044,
+      "sourceWordFreeNotProvenSilent": true,
+      "sourceNativeCaptionApproved": false,
+      "lexicalStatus": "UNDETERMINED_OR_INTENTIONAL_PAUSE_REQUIRES_CASE_REVIEW",
+      "context": "May be punctuation/action pause; never assume silence or fill from cue clocks."
+    },
+    {
+      "id": "gap-1190-1191",
+      "betweenRawIndexes": [
+        1190,
+        1191
+      ],
+      "originalSourceSeconds": [
+        1153.335,
+        1156.517
+      ],
+      "durationSeconds": 3.182,
+      "sourceWordFreeNotProvenSilent": true,
+      "sourceNativeCaptionApproved": false,
+      "lexicalStatus": "UNDETERMINED_OR_INTENTIONAL_PAUSE_REQUIRES_CASE_REVIEW",
+      "context": "May be punctuation/action pause; never assume silence or fill from cue clocks."
+    },
+    {
+      "id": "gap-1191-1192",
+      "betweenRawIndexes": [
+        1191,
+        1192
+      ],
+      "originalSourceSeconds": [
+        1157.218,
+        1163.426
+      ],
+      "durationSeconds": 6.208,
+      "sourceWordFreeNotProvenSilent": true,
+      "sourceNativeCaptionApproved": false,
+      "lexicalStatus": "UNDETERMINED_OR_INTENTIONAL_PAUSE_REQUIRES_CASE_REVIEW",
+      "context": "May be punctuation/action pause; never assume silence or fill from cue clocks."
+    },
+    {
+      "id": "gap-1205-1206",
+      "betweenRawIndexes": [
+        1205,
+        1206
+      ],
+      "originalSourceSeconds": [
+        1173.763,
+        1181.05
+      ],
+      "durationSeconds": 7.287,
+      "sourceWordFreeNotProvenSilent": true,
+      "sourceNativeCaptionApproved": false,
+      "lexicalStatus": "UNDETERMINED_OR_INTENTIONAL_PAUSE_REQUIRES_CASE_REVIEW",
+      "context": "Check source dub if source-audio scene is needed; CC evidence may include speech but is not word alignment"
+    },
+    {
+      "id": "gap-1225-1226",
+      "betweenRawIndexes": [
+        1225,
+        1226
+      ],
+      "originalSourceSeconds": [
+        1190.452,
+        1197.778
+      ],
+      "durationSeconds": 7.326,
+      "sourceWordFreeNotProvenSilent": true,
+      "sourceNativeCaptionApproved": false,
+      "lexicalStatus": "UNDETERMINED_OR_INTENTIONAL_PAUSE_REQUIRES_CASE_REVIEW",
+      "context": "Check source dub if source-audio scene is needed; CC evidence may include speech but is not word alignment"
+    },
+    {
+      "id": "gap-1249-1250",
+      "betweenRawIndexes": [
+        1249,
+        1250
+      ],
+      "originalSourceSeconds": [
+        1208.734,
+        1217.398
+      ],
+      "durationSeconds": 8.664,
+      "sourceWordFreeNotProvenSilent": true,
+      "sourceNativeCaptionApproved": false,
+      "lexicalStatus": "UNDETERMINED_OR_INTENTIONAL_PAUSE_REQUIRES_CASE_REVIEW",
+      "context": "Check source dub if source-audio scene is needed; CC evidence may include speech but is not word alignment"
+    },
+    {
+      "id": "gap-1258-1259",
+      "betweenRawIndexes": [
+        1258,
+        1259
+      ],
+      "originalSourceSeconds": [
+        1228.861,
+        1233.99
+      ],
+      "durationSeconds": 5.129,
+      "sourceWordFreeNotProvenSilent": true,
+      "sourceNativeCaptionApproved": false,
+      "lexicalStatus": "UNDETERMINED_OR_INTENTIONAL_PAUSE_REQUIRES_CASE_REVIEW",
+      "context": "May be punctuation/action pause; never assume silence or fill from cue clocks."
+    }
+  ],
+  "unindexedDialogueOrPhraseAudit": [
+    {
+      "seconds": [
+        1110.358,
+        1116.508
+      ],
+      "originalIndexes": [
+        1118,
+        1125
+      ],
+      "cc": [
+        197,
+        198,
+        199
+      ],
+      "issue": "Speaker-overlapped / CC-spliced barrier continuation and `Let's settle...`; raw1119/1120 crossed phase boundary; no full original-acoustic sentence and speaker cut proof.",
+      "type": "UNSAFE_BOUNDARY",
+      "audioEvidenceIssues": [
+        3108,
+        3109
+      ]
+    },
+    {
+      "seconds": [
+        1128.445,
+        1131.869
+      ],
+      "originalIndexes": [
+        1145,
+        1148
+      ],
+      "cc": [
+        202
+      ],
+      "issue": "Narrator lexical ASR `berries` vs original English CC `barriers` and narrative semantics; lexical proposal credible, but2.603s raw timing hold unsafe.",
+      "type": "WORD_LEXICAL_AND_ALIGNMENT"
+    },
+    {
+      "seconds": [
+        1132.569,
+        1140.068
+      ],
+      "originalIndexes": [
+        1149,
+        1158
+      ],
+      "cc": [
+        203,
+        204
+      ],
+      "issue": "Phonetic `Kuroo Urushi` and fused `Sokuro Urushi` versus canonical Kurourushi / `So Kurourushi`; name span normalization plausible, raw word segmentation must not be silently modified.",
+      "type": "CHARACTER_NAME_SPAN"
+    },
+    {
+      "seconds": [
+        1152.594,
+        1157.218
+      ],
+      "originalIndexes": [
+        1190,
+        1191
+      ],
+      "cc": [
+        207,
+        208
+      ],
+      "issue": "Narrator barriers ... collapsed separated by 3.182s raw word-free span, plausible dramatic pause, not evidence of missing word.",
+      "type": "UTTERANCE_PAUSE"
+    },
+    {
+      "seconds": [
+        1163.426,
+        1170.816
+      ],
+      "originalIndexes": [
+        1192,
+        1196
+      ],
+      "cc": [
+        209,
+        210
+      ],
+      "issue": "Raw `Kudo Urushi's still alive! Tim,` vs CC `How's Kuro-Orushi still alive? Damn,`; garbled name/possible missing how's and raw Tim5.948s. No secure single-word correction/timing.",
+      "type": "TRUE_LEXICAL_AMBIGUITY"
+    },
+    {
+      "seconds": [
+        1190.452,
+        1197.778
+      ],
+      "originalIndexes": [
+        1225,
+        1226
+      ],
+      "cc": [
+        217
+      ],
+      "issue": "Original dub CC217 has `Granite Blast` ~1191–1195 with zero corresponding original raw indexed speech. Needs legitimate source-dub aligned evidence if selected; do not copy CC cue clock or assert silent.",
+      "type": "POSSIBLE_GENUINE_UNINDEXED_SPEECH"
+    },
+    {
+      "seconds": [
+        1217.398,
+        1222.12
+      ],
+      "originalIndexes": [
+        1250,
+        1251
+      ],
+      "cc": [
+        220,
+        221
+      ],
+      "issue": "Original Now... very long4.242s and source word overlap with Welcome; lexical phrase credible but precise native timing unsafe.",
+      "type": "OVERLONG_CLOCK"
+    },
+    {
+      "seconds": [
+        1240.982,
+        1243.767
+      ],
+      "originalIndexes": [
+        1275,
+        1280
+      ],
+      "cc": [
+        224
+      ],
+      "issue": "Narrator `However, his maximum output is slightly ...` extends into next shard; do not infer missing speech or truncate.",
+      "type": "BATCH_CONTINUATION"
+    }
+  ],
+  "previousIndependentContextualPass2UnsafeFindings": [
+    {
+      "timeSeconds": [
+        1110.358,
+        1116.6
+      ],
+      "rawIndexes": [
+        1118,
+        1125
+      ],
+      "why": "Earlier garbled CC196–199 splice barrier dialogue and `Let's settle this nice and sweet`; independent audio lexical/speaker timing not proven, despite many matching later tokens.",
+      "evidence": [
+        3081,
+        3083,
+        3108,
+        3109
+      ]
+    },
+    {
+      "timeSeconds": [
+        1128.44,
+        1131.87
+      ],
+      "rawIndexes": [
+        1145,
+        1148
+      ],
+      "why": "Original raw `berries.` vs dub CC202 `barriers.`. Raw1148 spans 2.603s, overruns the 1130s cue; spelling hypothesis does NOT certify clock or voice.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1132.5,
+        1140.2
+      ],
+      "rawIndexes": [
+        1149,
+        1158
+      ],
+      "why": "Kurourushi/Sokuro/Urushi token boundaries disagree with CC203–204 `Kuro-Orushi`, `So Kuro-Orushi`; do not merge/split existing word clocks or invent missing `So` timing.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1152.5,
+        1157.4
+      ],
+      "rawIndexes": [
+        1190,
+        1191
+      ],
+      "why": "Narrator `And so the barriers ... collapsed` crosses a 3.18s raw-word pause and separate CC207/208 cues; retain authentic dramatic pause, do not stretch/substitute native words.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1163.3,
+        1171.1
+      ],
+      "rawIndexes": [
+        1192,
+        1197
+      ],
+      "why": "Original raw `Kudo Urushi's still alive! Tim,` vs CC209–210 `How's Kuro-Orushi still alive? Damn, ...`; missing/how's and 5.948s raw `Tim,` span cannot be fixed or captioned from subtitle timestamps.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1182.6,
+        1185.4
+      ],
+      "rawIndexes": [
+        1212,
+        1214
+      ],
+      "why": "Shouted `Fujiwara!` raw holds 1.682s across overlapping CC212–214; `uro` proper-name case and utterance/speaker transitions need audio confirmation before native captions.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1188.1,
+        1190.6
+      ],
+      "rawIndexes": [
+        1216,
+        1225
+      ],
+      "why": "CC216 and raw `You and the Roach were never invited to my table` mostly agree, but raw1218 `the` has confidence0.054. Lexical corroboration not independent acoustic approval.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1190.452,
+        1197.778
+      ],
+      "rawIndexes": [
+        1225,
+        1226
+      ],
+      "why": "Unindexed potential spoken attack `Granite Blast` is present in original dubbed CC217 at1191–1195, with no global original aligned words between raw1225 and1226; do not fabricate native attack caption timing or claim silent audio.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1217.398,
+        1221.643
+      ],
+      "rawIndexes": [
+        1250,
+        1251
+      ],
+      "why": "Original raw1250 `Now...` holds4.242s, while CC220 ends1219 and cue221 `Welcome` begins1221; cannot assume entire held word is spoken or use unsafely timed native caption.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1225.3,
+        1235
+      ],
+      "rawIndexes": [
+        1255,
+        1259
+      ],
+      "why": "Proper-name tokens `Okotsu` in source CC222–223 and original raw require optional canonical `Okkotsu` spelling, but name corrections are unapproved and do not alter spoken timing.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "timeSeconds": [
+        1240.95,
+        1243.3
+      ],
+      "rawIndexes": [
+        1275,
+        1279
+      ],
+      "why": "Raw `However, his maximum output is` continues at next original index1280; phase boundary is NOT evidence of a missing sentence or a reason to add words.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    }
+  ],
+  "knownCanonicalStoryConstraint": "Three simultaneous Domain expansions (Yuta, Uro, Ryu); Kurourushi intruded as black devil and barriers collapsed. Kurourushi did not cast a fourth Domain. Preserve this distinction in eventual script, not a render approval.",
+  "fullSourceOverlayApplied": false,
+  "correctionPass2Started": false,
+  "correctedTranscriptFullyApproved": false,
+  "springSubmitted": false,
+  "springReady": false,
+  "actorSourceAudioCaptionSafe": false,
+  "renderAllowed": false,
+  "nextAction": "Phase43 source119 targeted Correction Pass1 original indexes1280–1439; then 1440–1599 and 1600–1732; independent targeted correction Pass2 on all flags and omissions; approve corrections and require Spring READY/zero ambiguous before content generation."
+}
