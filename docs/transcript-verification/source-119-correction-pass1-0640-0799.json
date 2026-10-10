@@ -757,5 +757,205 @@
     "source119 Pass1, Pass2 640-799; no direct original dub listening"
   ],
   "oneTimeSource119ExtraPass": true,
-  "futureSourceTwoIntegratedPasses": true
+  "futureSourceTwoIntegratedPasses": true,
+  "gaps": [
+    {
+      "between": [
+        642,
+        643
+      ],
+      "seconds": [
+        587.254,
+        601.538
+      ],
+      "duration": 14.284,
+      "note": "CC114 starts598; speech vs pause unproved",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        647,
+        648
+      ],
+      "seconds": [
+        602.916,
+        620.912
+      ],
+      "duration": 17.996,
+      "note": "CC115 longer garbled utterance, only raw hair? indexed",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        648,
+        649
+      ],
+      "seconds": [
+        621.118,
+        646.402
+      ],
+      "duration": 25.284,
+      "note": "CC116 Nice. during628–640, unindexed possible speech",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        666,
+        667
+      ],
+      "seconds": [
+        655.298,
+        659.062
+      ],
+      "duration": 3.764,
+      "note": "No positive extra speech; silence unproved",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        693,
+        694
+      ],
+      "seconds": [
+        676.596,
+        682.786
+      ],
+      "duration": 6.19,
+      "note": "CC124–125 action/dialogue break, speech uncertain",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        701,
+        702
+      ],
+      "seconds": [
+        691.909,
+        703.146
+      ],
+      "duration": 11.237,
+      "note": "CC127 You're good Okkotsu unindexed near700–703",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        717,
+        718
+      ],
+      "seconds": [
+        716.909,
+        721.89
+      ],
+      "duration": 4.981,
+      "note": "Raw My strike vs CC What I strike word-count conflict",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        730,
+        731
+      ],
+      "seconds": [
+        728.726,
+        732.413
+      ],
+      "duration": 3.687,
+      "note": "CC133 Get lost may be missing before raw you",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        734,
+        735
+      ],
+      "seconds": [
+        734.534,
+        738.016
+      ],
+      "duration": 3.482,
+      "note": "Action/dialogue gap; silence unverified",
+      "nativeCaptionsReady": false
+    },
+    {
+      "between": [
+        738,
+        739
+      ],
+      "seconds": [
+        741.238,
+        746.834
+      ],
+      "duration": 5.596,
+      "note": "CC135 transition overlaps next raw phrase",
+      "nativeCaptionsReady": false
+    }
+  ],
+  "specialIssues": [
+    {
+      "indices": [
+        648,
+        651,
+        652,
+        653
+      ],
+      "risk": "Garbled hair? and you a vs CC your: lexical token count unsafe"
+    },
+    {
+      "indices": [
+        685,
+        701,
+        714,
+        769,
+        792
+      ],
+      "risk": "Five provisional canonical/CC-backed effective-word correction candidates, independent review needed"
+    },
+    {
+      "indices": [
+        688,
+        697,
+        710,
+        737
+      ],
+      "risk": "Raw single-word holds3.250s,2.948s,7.894s,1.161s respectively; not validated source word clocks"
+    },
+    {
+      "indices": [
+        702,
+        731
+      ],
+      "risk": "Potential real dubbed words only in CC127/133; no original global index clock"
+    },
+    {
+      "indices": [
+        718,
+        719
+      ],
+      "risk": "Raw My strike vs CC What I strike, cannot map two source words to one original clock"
+    },
+    {
+      "indices": [
+        766
+      ],
+      "risk": "Raw own vs CC old is unresolved; story context favors own, cannot force CC old"
+    },
+    {
+      "indices": [
+        738,
+        796
+      ],
+      "risk": "One raw token vs two orthographic CC tokens; do not invent alignment"
+    },
+    {
+      "indices": [
+        643,
+        644,
+        677,
+        753,
+        778
+      ],
+      "risk": "Very low/near-zero ASR confidence; CC corroborates only text, not actual speech timing"
+    }
+  ],
+  "nextAction": "Phase40 original raw index800-959, then finish targeted Pass1, independent targeted Pass2, evidence-backed correction overlay, Spring READY readback; no render before gates."
 }
