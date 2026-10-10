@@ -1,5 +1,14 @@
 # YouTube Publication Readiness & Retention Experiments
 
+## 2026-10-10 CURRENT POLICY: USER-ONLY YOUTUBE STUDIO UPLOAD AND RELEASE — ALL AUTOMATED WRITES REVOKED
+
+**New explicit user instruction supersedes ALL historical permissions in this file** (the unlisted-review source94 exception, standing future QA-pass uploads, scheduling, release slots, hourly watch, user-visible request to "continue" job39 upload). ChatGPT/Content Platform **must not upload via API at all** — not even a PRIVATE/UNLISTED review copy. Do not call `publication.create-media-job`, `publication.review-metadata`, `publication.schedule-review`, `publication.approve`, retry/upload, or change any YouTube metadata/status/visibility; do not authorize a single job, deploy a temporary write switch, or trigger YouTube videos.insert/update. The **user exclusively uploads, schedules and publishes through YouTube Studio**. Read-only Analytics and source/performance study may continue; AI may generate finalized local MP4, local QA score, and paste-ready metadata drafts. Historical uploaded source94 Maki video `B2XHz2aLbdE` should not be altered automatically; any existing already scheduled Google publication is not retroactively undone without a new user instruction.
+
+**Verified operational posture:** `YOUTUBE_PUBLICATION_WRITE_ENABLED=false`, `YOUTUBE_REVIEW_UPLOAD_MEDIA_JOB_ID=0`, `YOUTUBE_REVIEW_SCHEDULE_MEDIA_JOB_ID=0` as GitHub defaults; live running previous safe configuration, last source95 `publication.queue` empty, source95 job39 has **no YouTube ID**. Former `Shorts Release Scheduler` and `YouTube Publication Queue` automations were **already disabled**, and their saved instructions were rewritten on 2026-10-10 to read-only-only, remaining disabled. No more Docker Hub retries simply to enable upload.
+
+**Reason stated by user:** perceived reduced distribution / possible "shadow ban" of last Maki Short after API upload. This remains **suspected, not a confirmed YouTube enforcement finding**; do not claim causal proof that uploads via API are classified as mass-produced. Our past account upload used **OAuth 2.0 `youtube.upload`**, not the read-only API key setting. YouTube's documented unverified-API-project upload restriction is *private visibility*, which is distinct from opaque recommendation/distribution ranking. For later diagnostics, rely on read-only Studio checks of actual impressions, Shorts-feed shown-in-feed, viewed-vs-swiped, early retention, restrictions/Content ID, traffic and upload privacy, never assume a diagnosis or bypass the manual-only policy.
+
+
 Created: 2026-10-08
 Status: **PHASE 2 OAUTH PUBLISHING CONSENT PREPARED — QA HUMAN/AI GATE MANDATORY; NO UPLOAD AUTHORIZED**
 
