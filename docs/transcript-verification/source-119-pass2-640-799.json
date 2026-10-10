@@ -1,0 +1,2554 @@
+{
+  "version": 1,
+  "sourceContentId": 119,
+  "pass": 2,
+  "status": "PASS_2_CHUNK_5_PROVISIONAL_CONTEXTUAL_REVIEW",
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWordCount": 1733,
+  "priorPass2CumulativeReviewed": 640,
+  "firstWordIndex": 640,
+  "lastWordIndex": 799,
+  "reviewedWordCount": 160,
+  "pass2CumulativeReviewed": 800,
+  "nextOriginalWordIndex": 800,
+  "originalWordClockModificationCount": 0,
+  "reviewMode": "Genuinely independent Pass2 per-original-word contextual comparison of source119 immutable Spring word context #3081 against original dubbed CC298 cues #3083. This phase did not directly hear original source audio; candidate corrections unapproved, all raw timestamps/source cached original episode untouched.",
+  "sourceRawIssue": 3081,
+  "sourceCCIssue": 3083,
+  "reviewedFromDirectAudio": false,
+  "provisionalLexicalCorrections": [
+    {
+      "index": 685,
+      "original": "Kotsu!",
+      "proposed": "Okkotsu!",
+      "type": "CANONICAL_NAME",
+      "approval": "PENDING_INDEPENDENT_ACOUSTIC_OR_CONTEXT_RECONCILIATION"
+    },
+    {
+      "index": 701,
+      "original": "hair.",
+      "proposed": "hand.",
+      "type": "LEXICAL_CC_CONTEXT",
+      "approval": "PENDING_INDEPENDENT_ACOUSTIC_OR_CONTEXT_RECONCILIATION"
+    },
+    {
+      "index": 714,
+      "original": "time",
+      "proposed": "I've",
+      "type": "LEXICAL_CC_CONTEXT",
+      "approval": "PENDING_INDEPENDENT_ACOUSTIC_OR_CONTEXT_RECONCILIATION"
+    },
+    {
+      "index": 766,
+      "original": "own",
+      "proposed": "old",
+      "type": "LEXICAL_CC_CONTEXT",
+      "approval": "PENDING_INDEPENDENT_ACOUSTIC_OR_CONTEXT_RECONCILIATION"
+    },
+    {
+      "index": 769,
+      "original": "curse",
+      "proposed": "cursed",
+      "type": "CANONICAL_TERM_ORTHOGRAPHY",
+      "approval": "PENDING_INDEPENDENT_ACOUSTIC_OR_CONTEXT_RECONCILIATION"
+    },
+    {
+      "index": 792,
+      "original": "Hokkotsu.",
+      "proposed": "Okkotsu.",
+      "type": "CANONICAL_NAME",
+      "approval": "PENDING_INDEPENDENT_ACOUSTIC_OR_CONTEXT_RECONCILIATION"
+    }
+  ],
+  "unresolvedSourceCaptionSafety": [
+    {
+      "sourceRangeSeconds": [
+        587.254,
+        601.538
+      ],
+      "originalIndexes": [],
+      "reason": "14.284s raw word gap between fulfilled and You; CC113–114 has dialogue near endpoints, gap may include genuine music/action rather than unrecognized words. Do not equate all gap with silence.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        619,
+        640
+      ],
+      "originalIndexes": [
+        648
+      ],
+      "reason": "CC115 `Hey what's the hair?` only global raw648 `hair?` near620.9; CC116 Nice at628–640 lacks indexed global word. No CC-based word clocks or assumed speech absence.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        620.912,
+        646.402
+      ],
+      "originalIndexes": [],
+      "reason": "25.284s no global source words between `hair?` and `Not` but cue116 suggests Nice; native captions unsafe until actual original-dub word evidence.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        646.9,
+        647.9
+      ],
+      "originalIndexes": [
+        651,
+        652,
+        653
+      ],
+      "reason": "Raw `you a shikigami?` vs CC117 `your Shikigami?` has different token count; don't merge or synthesize clock.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        671.437,
+        674.692
+      ],
+      "originalIndexes": [
+        688
+      ],
+      "reason": "Raw `coming!` duration 3.255s crosses CC123/124 boundary; not a certified native word hold.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        686.069,
+        689.023
+      ],
+      "originalIndexes": [
+        697
+      ],
+      "reason": "Raw `Uh-oh.` duration2.954s overlaps cue126 onset; per-word caption hold/time unsafe.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        696,
+        703.35
+      ],
+      "originalIndexes": [],
+      "reason": "English-dub CC127 `You're good, Okotsu.` missing from raw index list before next raw702 `could`; no verified word times.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        705.689,
+        713.583
+      ],
+      "originalIndexes": [
+        710
+      ],
+      "reason": "Raw `dessert?` lasts7.894s through distinct CC129→130 utterance change. Native caption hold unsafe; no retiming.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        721.89,
+        723.434
+      ],
+      "originalIndexes": [
+        718,
+        722
+      ],
+      "reason": "Raw `My strike` vs CC131 `What I strike` word-count and lexical mismatch, cannot fabricate word clocks.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        731.9,
+        735
+      ],
+      "originalIndexes": [
+        731,
+        734
+      ],
+      "reason": "CC133 `Get lost!` unindexed before raw `you pile of vomit!`; cannot assign raw word clock to extra speech.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        739.9,
+        741.3
+      ],
+      "originalIndexes": [
+        737,
+        738
+      ],
+      "reason": "Raw `Dickcheese!` one indexed token vs CC134 two `Dick Cheese!`; remain separate evidence, no fake split.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        755.9,
+        758.2
+      ],
+      "originalIndexes": [
+        764,
+        766
+      ],
+      "reason": "Original raw `eat my own technique` vs original dub CC138 `eat my old technique`; provisional lexical old only; no acoustic certification.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "sourceRangeSeconds": [
+        769.2,
+        772.2
+      ],
+      "originalIndexes": [
+        792,
+        796
+      ],
+      "reason": "Phonetic Hokkotsu name and raw one-token high-end vs CC two-word high end; identity/segmentation require contextual safety, no index edits.",
+      "evidence": [
+        3081,
+        3083
+      ]
+    }
+  ],
+  "reviewedLowConfidenceOriginalIndexes": [
+    640,
+    643,
+    644,
+    652,
+    656,
+    672,
+    674,
+    677,
+    678,
+    681,
+    683,
+    688,
+    695,
+    696,
+    697,
+    698,
+    699,
+    701,
+    711,
+    718,
+    732,
+    740,
+    752,
+    753,
+    764,
+    776,
+    777,
+    778,
+    787,
+    792,
+    796
+  ],
+  "words": [
+    {
+      "index": 640,
+      "original": "I'm",
+      "start": 586.147,
+      "end": 586.268,
+      "asrConfidence": 0.373,
+      "ccCueIds": [
+        113
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `I'm` at586.147–586.268 low confidence0.373, original dubbed CC113 confirms `I'm not fulfilled` sentence; source timed lexical hypothesis only, no acoustic listen."
+    },
+    {
+      "index": 641,
+      "original": "not",
+      "start": 586.328,
+      "end": 586.529,
+      "asrConfidence": 0.867,
+      "ccCueIds": [
+        113
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #641 `not` 586.328–586.529s, original ASR confidence 0.867, and original English dub CC cue(s) 113. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 642,
+      "original": "fulfilled!",
+      "start": 586.59,
+      "end": 587.254,
+      "asrConfidence": 0.525,
+      "ccCueIds": [
+        113
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #642 `fulfilled!` 586.590–587.254s, original ASR confidence 0.525, and original English dub CC cue(s) 113. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 643,
+      "original": "You",
+      "start": 601.538,
+      "end": 601.599,
+      "asrConfidence": 0,
+      "ccCueIds": [
+        114
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `You` at601.538s with WhisperX confidence0.000 is supported in source CC114 `You better not be crushed`; not a reason to delete speech or claim certified word boundary."
+    },
+    {
+      "index": 644,
+      "original": "better",
+      "start": 601.619,
+      "end": 601.741,
+      "asrConfidence": 0.007,
+      "ccCueIds": [
+        114
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `better` confidence0.007 but CC114 lexical corroboration; do not infer accurate acoustic alignment from one CC cue."
+    },
+    {
+      "index": 645,
+      "original": "not",
+      "start": 601.761,
+      "end": 601.984,
+      "asrConfidence": 0.957,
+      "ccCueIds": [
+        114
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #645 `not` 601.761–601.984s, original ASR confidence 0.957, and original English dub CC cue(s) 114. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 646,
+      "original": "be",
+      "start": 602.065,
+      "end": 602.227,
+      "asrConfidence": 0.857,
+      "ccCueIds": [
+        114
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #646 `be` 602.065–602.227s, original ASR confidence 0.857, and original English dub CC cue(s) 114. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 647,
+      "original": "crushed!",
+      "start": 602.308,
+      "end": 602.916,
+      "asrConfidence": 0.757,
+      "ccCueIds": [
+        114
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #647 `crushed!` 602.308–602.916s, original ASR confidence 0.757, and original English dub CC cue(s) 114. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 648,
+      "original": "hair?",
+      "start": 620.912,
+      "end": 621.118,
+      "asrConfidence": 0.839,
+      "ccCueIds": [
+        115
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw standalone `hair?` near620.91 seconds only partially overlaps garbled original CC115 `Hey, what's the hair?`; no global source words for the longer phrase, native subtitles 619–622s unsafe."
+    },
+    {
+      "index": 649,
+      "original": "Not",
+      "start": 646.402,
+      "end": 646.562,
+      "asrConfidence": 0.659,
+      "ccCueIds": [
+        117
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Not` begins646.402s after 25.284 seconds without global words; CC116 `Nice.` between628–640s, but CC garbling/source action is unresolved. Not proof of silence for that gap."
+    },
+    {
+      "index": 650,
+      "original": "calling",
+      "start": 646.622,
+      "end": 646.903,
+      "asrConfidence": 0.54,
+      "ccCueIds": [
+        117
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #650 `calling` 646.622–646.903s, original ASR confidence 0.540, and original English dub CC cue(s) 117. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 651,
+      "original": "you",
+      "start": 646.923,
+      "end": 647.003,
+      "asrConfidence": 0.874,
+      "ccCueIds": [
+        117
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_CC_LEXICAL_MISMATCH_NO_AUTOCORRECT",
+      "proposed": null,
+      "note": "Independently inspected original raw word #651 `you` 646.923–647.003s, original ASR confidence 0.874, and original English dub CC cue(s) 117. CC not independently identical at word token; no automatic replacement from subtitle cue. No direct audio was heard in this chat."
+    },
+    {
+      "index": 652,
+      "original": "a",
+      "start": 647.043,
+      "end": 647.103,
+      "asrConfidence": 0.467,
+      "ccCueIds": [
+        117
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `a` occurs in `Not calling you a shikigami?` vs source CC117 `Not calling your Shikigami?`; speaker/pronoun and word segmentation differ; no made-up substitution of `you a` to `your` with raw clocks."
+    },
+    {
+      "index": 653,
+      "original": "shikigami?",
+      "start": 647.143,
+      "end": 647.885,
+      "asrConfidence": 0.686,
+      "ccCueIds": [
+        117
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `shikigami?` character/tool name follows syntactically disputed `you a`; original CC117's grammar different; retain raw clock and quarantine phrase when source native speech selected."
+    },
+    {
+      "index": 654,
+      "original": "I",
+      "start": 649.968,
+      "end": 650.028,
+      "asrConfidence": 0.991,
+      "ccCueIds": [
+        118
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #654 `I` 649.968–650.028s, original ASR confidence 0.991, and original English dub CC cue(s) 118. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 655,
+      "original": "can't",
+      "start": 650.068,
+      "end": 650.309,
+      "asrConfidence": 0.869,
+      "ccCueIds": [
+        118
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #655 `can't` 650.068–650.309s, original ASR confidence 0.869, and original English dub CC cue(s) 118. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 656,
+      "original": "right",
+      "start": 650.389,
+      "end": 650.569,
+      "asrConfidence": 0.428,
+      "ccCueIds": [
+        118
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Independently inspected original raw word #656 `right` 650.389–650.569s, original ASR confidence 0.428, and original English dub CC cue(s) 118. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 657,
+      "original": "now.",
+      "start": 650.609,
+      "end": 650.83,
+      "asrConfidence": 0.825,
+      "ccCueIds": [
+        118
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #657 `now.` 650.609–650.830s, original ASR confidence 0.825, and original English dub CC cue(s) 118. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 658,
+      "original": "Not",
+      "start": 651.832,
+      "end": 651.972,
+      "asrConfidence": 0.8,
+      "ccCueIds": [
+        118
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #658 `Not` 651.832–651.972s, original ASR confidence 0.800, and original English dub CC cue(s) 118. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 659,
+      "original": "with",
+      "start": 651.992,
+      "end": 652.132,
+      "asrConfidence": 0.834,
+      "ccCueIds": [
+        118
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #659 `with` 651.992–652.132s, original ASR confidence 0.834, and original English dub CC cue(s) 118. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 660,
+      "original": "you",
+      "start": 652.212,
+      "end": 652.372,
+      "asrConfidence": 0.967,
+      "ccCueIds": [
+        118
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #660 `you` 652.212–652.372s, original ASR confidence 0.967, and original English dub CC cue(s) 118. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 661,
+      "original": "going",
+      "start": 652.413,
+      "end": 652.693,
+      "asrConfidence": 0.897,
+      "ccCueIds": [
+        118
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #661 `going` 652.413–652.693s, original ASR confidence 0.897, and original English dub CC cue(s) 118. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 662,
+      "original": "wild.",
+      "start": 652.813,
+      "end": 653.194,
+      "asrConfidence": 0.797,
+      "ccCueIds": [
+        118
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #662 `wild.` 652.813–653.194s, original ASR confidence 0.797, and original English dub CC cue(s) 118. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 663,
+      "original": "Oh,",
+      "start": 654.216,
+      "end": 654.376,
+      "asrConfidence": 0.579,
+      "ccCueIds": [
+        119
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #663 `Oh,` 654.216–654.376s, original ASR confidence 0.579, and original English dub CC cue(s) 119. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 664,
+      "original": "that's",
+      "start": 654.436,
+      "end": 654.717,
+      "asrConfidence": 0.889,
+      "ccCueIds": [
+        119
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #664 `that's` 654.436–654.717s, original ASR confidence 0.889, and original English dub CC cue(s) 119. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 665,
+      "original": "a",
+      "start": 654.817,
+      "end": 654.877,
+      "asrConfidence": 0.757,
+      "ccCueIds": [
+        119
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #665 `a` 654.817–654.877s, original ASR confidence 0.757, and original English dub CC cue(s) 119. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 666,
+      "original": "shame.",
+      "start": 654.957,
+      "end": 655.298,
+      "asrConfidence": 0.847,
+      "ccCueIds": [
+        119
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #666 `shame.` 654.957–655.298s, original ASR confidence 0.847, and original English dub CC cue(s) 119. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 667,
+      "original": "He's",
+      "start": 659.062,
+      "end": 659.202,
+      "asrConfidence": 0.586,
+      "ccCueIds": [
+        120
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #667 `He's` 659.062–659.202s, original ASR confidence 0.586, and original English dub CC cue(s) 120. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 668,
+      "original": "probably",
+      "start": 659.262,
+      "end": 659.663,
+      "asrConfidence": 0.895,
+      "ccCueIds": [
+        120
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #668 `probably` 659.262–659.663s, original ASR confidence 0.895, and original English dub CC cue(s) 120. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 669,
+      "original": "trying",
+      "start": 659.723,
+      "end": 659.923,
+      "asrConfidence": 0.918,
+      "ccCueIds": [
+        120
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #669 `trying` 659.723–659.923s, original ASR confidence 0.918, and original English dub CC cue(s) 120. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 670,
+      "original": "to",
+      "start": 659.964,
+      "end": 660.044,
+      "asrConfidence": 0.825,
+      "ccCueIds": [
+        120
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #670 `to` 659.964–660.044s, original ASR confidence 0.825, and original English dub CC cue(s) 120. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 671,
+      "original": "limit",
+      "start": 660.104,
+      "end": 660.364,
+      "asrConfidence": 0.78,
+      "ccCueIds": [
+        120
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #671 `limit` 660.104–660.364s, original ASR confidence 0.780, and original English dub CC cue(s) 120. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 672,
+      "original": "where",
+      "start": 660.404,
+      "end": 660.565,
+      "asrConfidence": 0.328,
+      "ccCueIds": [
+        120
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `where` confidence0.328 CC120 has `limit where I can go`; contextual support only."
+    },
+    {
+      "index": 673,
+      "original": "I",
+      "start": 660.585,
+      "end": 660.645,
+      "asrConfidence": 0.59,
+      "ccCueIds": [
+        120
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #673 `I` 660.585–660.645s, original ASR confidence 0.590, and original English dub CC cue(s) 120. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 674,
+      "original": "can",
+      "start": 660.665,
+      "end": 660.785,
+      "asrConfidence": 0.377,
+      "ccCueIds": [
+        120
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `can` confidence0.377 matches CC120 but does not prove precise alignment."
+    },
+    {
+      "index": 675,
+      "original": "go.",
+      "start": 660.825,
+      "end": 661.186,
+      "asrConfidence": 0.833,
+      "ccCueIds": [
+        120
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #675 `go.` 660.825–661.186s, original ASR confidence 0.833, and original English dub CC cue(s) 120. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 676,
+      "original": "But",
+      "start": 662.327,
+      "end": 662.448,
+      "asrConfidence": 0.956,
+      "ccCueIds": [
+        121
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #676 `But` 662.327–662.448s, original ASR confidence 0.956, and original English dub CC cue(s) 121. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 677,
+      "original": "I'll",
+      "start": 662.468,
+      "end": 662.548,
+      "asrConfidence": 0,
+      "ccCueIds": [
+        121
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `I'll` at662.468 confidence0.000; original CC121 `But I'll break through` corroborates phrase, source sound not independently heard."
+    },
+    {
+      "index": 678,
+      "original": "break",
+      "start": 662.648,
+      "end": 662.928,
+      "asrConfidence": 0.42,
+      "ccCueIds": [
+        121
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `break` confidence0.420 CC121 supports; no source-perceptual evidence."
+    },
+    {
+      "index": 679,
+      "original": "through.",
+      "start": 662.988,
+      "end": 663.269,
+      "asrConfidence": 0.828,
+      "ccCueIds": [
+        121
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #679 `through.` 662.988–663.269s, original ASR confidence 0.828, and original English dub CC cue(s) 121. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 680,
+      "original": "Head",
+      "start": 664.852,
+      "end": 665.152,
+      "asrConfidence": 0.673,
+      "ccCueIds": [
+        121
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #680 `Head` 664.852–665.152s, original ASR confidence 0.673, and original English dub CC cue(s) 121. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 681,
+      "original": "on!",
+      "start": 665.432,
+      "end": 665.533,
+      "asrConfidence": 0.34,
+      "ccCueIds": [
+        121
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `on!` confidence0.340 CC121 ends `Head on!`; short speech edge uncertain."
+    },
+    {
+      "index": 682,
+      "original": "Sweet!",
+      "start": 667.336,
+      "end": 668.197,
+      "asrConfidence": 0.661,
+      "ccCueIds": [
+        122
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #682 `Sweet!` 667.336–668.197s, original ASR confidence 0.661, and original English dub CC cue(s) 122. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 683,
+      "original": "That's",
+      "start": 669.034,
+      "end": 669.315,
+      "asrConfidence": 0.421,
+      "ccCueIds": [
+        122
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Independently inspected original raw word #683 `That's` 669.034–669.315s, original ASR confidence 0.421, and original English dub CC cue(s) 122. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 684,
+      "original": "it,",
+      "start": 669.455,
+      "end": 669.776,
+      "asrConfidence": 0.602,
+      "ccCueIds": [
+        122
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #684 `it,` 669.455–669.776s, original ASR confidence 0.602, and original English dub CC cue(s) 122. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 685,
+      "original": "Kotsu!",
+      "start": 669.816,
+      "end": 670.318,
+      "asrConfidence": 0.724,
+      "ccCueIds": [
+        122,
+        123
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_LEXICAL_HYPOTHESIS",
+      "proposed": "Okkotsu!",
+      "note": "Raw `Kotsu!` ~669.816–670.318s is truncated/phonetic for character Okkotsu in context; original CC122 spells `Okutsu!` which is itself phonetic. Propose canonical `Okkotsu!` only, not proven original syllables."
+    },
+    {
+      "index": 686,
+      "original": "Keep",
+      "start": 670.779,
+      "end": 671.14,
+      "asrConfidence": 0.62,
+      "ccCueIds": [
+        122,
+        123
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #686 `Keep` 670.779–671.140s, original ASR confidence 0.620, and original English dub CC cue(s) 122,123. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 687,
+      "original": "on",
+      "start": 671.221,
+      "end": 671.401,
+      "asrConfidence": 0.532,
+      "ccCueIds": [
+        123
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #687 `on` 671.221–671.401s, original ASR confidence 0.532, and original English dub CC cue(s) 123. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 688,
+      "original": "coming!",
+      "start": 671.441,
+      "end": 674.691,
+      "asrConfidence": 0.489,
+      "ccCueIds": [
+        123,
+        124
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `coming!` lasts 3.250s 671.441–674.691 across CC123 end672 into CC124 start674; this is not verified three-second spoken word hold. Native karaoke caption unsafe."
+    },
+    {
+      "index": 689,
+      "original": "His",
+      "start": 674.751,
+      "end": 674.891,
+      "asrConfidence": 0.837,
+      "ccCueIds": [
+        124
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #689 `His` 674.751–674.891s, original ASR confidence 0.837, and original English dub CC cue(s) 124. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 690,
+      "original": "cursed",
+      "start": 674.952,
+      "end": 675.232,
+      "asrConfidence": 0.873,
+      "ccCueIds": [
+        124
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #690 `cursed` 674.952–675.232s, original ASR confidence 0.873, and original English dub CC cue(s) 124. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 691,
+      "original": "energy...",
+      "start": 675.293,
+      "end": 675.935,
+      "asrConfidence": 0.941,
+      "ccCueIds": [
+        124
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #691 `energy...` 675.293–675.935s, original ASR confidence 0.941, and original English dub CC cue(s) 124. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 692,
+      "original": "so",
+      "start": 675.975,
+      "end": 676.135,
+      "asrConfidence": 0.908,
+      "ccCueIds": [
+        124
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #692 `so` 675.975–676.135s, original ASR confidence 0.908, and original English dub CC cue(s) 124. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 693,
+      "original": "precise!",
+      "start": 676.175,
+      "end": 676.596,
+      "asrConfidence": 0.924,
+      "ccCueIds": [
+        124
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #693 `precise!` 676.175–676.596s, original ASR confidence 0.924, and original English dub CC cue(s) 124. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 694,
+      "original": "Here's",
+      "start": 682.786,
+      "end": 683.047,
+      "asrConfidence": 0.886,
+      "ccCueIds": [
+        125
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #694 `Here's` 682.786–683.047s, original ASR confidence 0.886, and original English dub CC cue(s) 125. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 695,
+      "original": "your",
+      "start": 683.087,
+      "end": 683.207,
+      "asrConfidence": 0.252,
+      "ccCueIds": [
+        125
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `your` confidence0.252, original CC125 `Here's your reward`; contextual text only."
+    },
+    {
+      "index": 696,
+      "original": "reward!",
+      "start": 683.267,
+      "end": 683.688,
+      "asrConfidence": 0.451,
+      "ccCueIds": [
+        125
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `reward!` confidence0.451 but CC125 text matches; audio timing remains unverified."
+    },
+    {
+      "index": 697,
+      "original": "Uh-oh.",
+      "start": 686.074,
+      "end": 689.022,
+      "asrConfidence": 0.474,
+      "ccCueIds": [
+        126
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `Uh-oh.` lasts2.948s 686.074–689.022 vs CC126 source688–693; onset/time cannot be certified from one ASR hold. No synthetic extension of caption."
+    },
+    {
+      "index": 698,
+      "original": "I",
+      "start": 690.626,
+      "end": 690.666,
+      "asrConfidence": 0.492,
+      "ccCueIds": [
+        126
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Independently inspected original raw word #698 `I` 690.626–690.666s, original ASR confidence 0.492, and original English dub CC cue(s) 126. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 699,
+      "original": "overheated",
+      "start": 690.726,
+      "end": 691.328,
+      "asrConfidence": 0.393,
+      "ccCueIds": [
+        126
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `overheated` confidence0.393 but CC126 shares `overheated`; corroborated text not exact source timing."
+    },
+    {
+      "index": 700,
+      "original": "my",
+      "start": 691.388,
+      "end": 691.649,
+      "asrConfidence": 0.789,
+      "ccCueIds": [
+        126
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #700 `my` 691.388–691.649s, original ASR confidence 0.789, and original English dub CC cue(s) 126. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 701,
+      "original": "hair.",
+      "start": 691.689,
+      "end": 691.909,
+      "asrConfidence": 0.498,
+      "ccCueIds": [
+        126
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_LEXICAL_HYPOTHESIS",
+      "proposed": "hand.",
+      "note": "Original raw `hair.` at691.689–691.909s is contradicted by source CC126 `I overheated my hand.`; given narrative action, `hand.` plausible lexical replacement, source speech not heard in this chat, retain original source time."
+    },
+    {
+      "index": 702,
+      "original": "could",
+      "start": 703.146,
+      "end": 703.347,
+      "asrConfidence": 0.835,
+      "ccCueIds": [
+        127,
+        128
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "First raw after 11.237s gap691.909–703.146; original CC127 states `You're good, Okotsu.` around700–703, unindexed source-word evidence. Raw702 `could` starts next CC128, not evidence the missing phrase didn't happen."
+    },
+    {
+      "index": 703,
+      "original": "you",
+      "start": 703.408,
+      "end": 703.568,
+      "asrConfidence": 0.903,
+      "ccCueIds": [
+        128
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #703 `you` 703.408–703.568s, original ASR confidence 0.903, and original English dub CC cue(s) 128. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 704,
+      "original": "be",
+      "start": 703.649,
+      "end": 703.789,
+      "asrConfidence": 0.974,
+      "ccCueIds": [
+        128
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #704 `be` 703.649–703.789s, original ASR confidence 0.974, and original English dub CC cue(s) 128. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 705,
+      "original": "the",
+      "start": 703.83,
+      "end": 703.95,
+      "asrConfidence": 0.855,
+      "ccCueIds": [
+        128,
+        129
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #705 `the` 703.830–703.950s, original ASR confidence 0.855, and original English dub CC cue(s) 128,129. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 706,
+      "original": "one",
+      "start": 704.151,
+      "end": 704.312,
+      "asrConfidence": 0.801,
+      "ccCueIds": [
+        128,
+        129
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #706 `one` 704.151–704.312s, original ASR confidence 0.801, and original English dub CC cue(s) 128,129. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 707,
+      "original": "Are",
+      "start": 705.007,
+      "end": 705.148,
+      "asrConfidence": 0.69,
+      "ccCueIds": [
+        128,
+        129
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #707 `Are` 705.007–705.148s, original ASR confidence 0.690, and original English dub CC cue(s) 128,129. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 708,
+      "original": "you",
+      "start": 705.188,
+      "end": 705.368,
+      "asrConfidence": 0.991,
+      "ccCueIds": [
+        129
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #708 `you` 705.188–705.368s, original ASR confidence 0.991, and original English dub CC cue(s) 129. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 709,
+      "original": "my",
+      "start": 705.468,
+      "end": 705.669,
+      "asrConfidence": 0.84,
+      "ccCueIds": [
+        129
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #709 `my` 705.468–705.669s, original ASR confidence 0.840, and original English dub CC cue(s) 129. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 710,
+      "original": "dessert?",
+      "start": 705.689,
+      "end": 713.583,
+      "asrConfidence": 0.783,
+      "ccCueIds": [
+        129,
+        130
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Original raw `dessert?` lasting7.894s 705.689–713.583, spanning English CC129 and start of CC130; definitely cannot be assumed speech held for 7.9s or show word subtitle for entire duration without original audio time."
+    },
+    {
+      "index": 711,
+      "original": "You're",
+      "start": 713.603,
+      "end": 713.823,
+      "asrConfidence": 0.356,
+      "ccCueIds": [
+        130
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Original raw `You're` starts713.603 after overlong dessert word; CC130 `You're great!` supports, but earlier dessert hold can overrun this separate sentence, so native context requires boundary review."
+    },
+    {
+      "index": 712,
+      "original": "great!",
+      "start": 713.863,
+      "end": 714.484,
+      "asrConfidence": 0.7,
+      "ccCueIds": [
+        130
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #712 `great!` 713.863–714.484s, original ASR confidence 0.700, and original English dub CC cue(s) 130. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 713,
+      "original": "Best",
+      "start": 714.745,
+      "end": 715.045,
+      "asrConfidence": 0.642,
+      "ccCueIds": [
+        130
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #713 `Best` 714.745–715.045s, original ASR confidence 0.642, and original English dub CC cue(s) 130. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 714,
+      "original": "time",
+      "start": 715.105,
+      "end": 715.426,
+      "asrConfidence": 0.618,
+      "ccCueIds": [
+        130
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_LEXICAL_HYPOTHESIS",
+      "proposed": "I've",
+      "note": "Original raw `time` in `Best time seen so far!` at715.105–715.426 conflicts original CC130 `Best I've seen so far!`; possible `I've` instead, but lexical hypothesis only and do not move word time."
+    },
+    {
+      "index": 715,
+      "original": "seen",
+      "start": 715.486,
+      "end": 715.727,
+      "asrConfidence": 0.646,
+      "ccCueIds": [
+        130
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #715 `seen` 715.486–715.727s, original ASR confidence 0.646, and original English dub CC cue(s) 130. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 716,
+      "original": "so",
+      "start": 715.807,
+      "end": 716.107,
+      "asrConfidence": 0.726,
+      "ccCueIds": [
+        130
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #716 `so` 715.807–716.107s, original ASR confidence 0.726, and original English dub CC cue(s) 130. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 717,
+      "original": "far!",
+      "start": 716.187,
+      "end": 716.909,
+      "asrConfidence": 0.693,
+      "ccCueIds": [
+        130
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #717 `far!` 716.187–716.909s, original ASR confidence 0.693, and original English dub CC cue(s) 130. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 718,
+      "original": "My",
+      "start": 721.89,
+      "end": 721.99,
+      "asrConfidence": 0.372,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `My` at721.890 as first of `My strike isn't the person` vs CC131 `What I strike isn't the person`; changes from one token `My` to two tokens `What I` would invent word clocks. Keep original and quarantine original speech opening."
+    },
+    {
+      "index": 719,
+      "original": "strike",
+      "start": 722.07,
+      "end": 722.511,
+      "asrConfidence": 0.869,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `strike` at722.070 corresponds CC131 `strike` but preceding source word count disagreement means context timing not approved."
+    },
+    {
+      "index": 720,
+      "original": "isn't",
+      "start": 722.572,
+      "end": 722.772,
+      "asrConfidence": 0.916,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #720 `isn't` 722.572–722.772s, original ASR confidence 0.916, and original English dub CC cue(s) 131. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 721,
+      "original": "the",
+      "start": 722.812,
+      "end": 722.912,
+      "asrConfidence": 0.83,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #721 `the` 722.812–722.912s, original ASR confidence 0.830, and original English dub CC cue(s) 131. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 722,
+      "original": "person,",
+      "start": 722.972,
+      "end": 723.434,
+      "asrConfidence": 0.907,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #722 `person,` 722.972–723.434s, original ASR confidence 0.907, and original English dub CC cue(s) 131. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 723,
+      "original": "but",
+      "start": 723.995,
+      "end": 724.115,
+      "asrConfidence": 0.835,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #723 `but` 723.995–724.115s, original ASR confidence 0.835, and original English dub CC cue(s) 131. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 724,
+      "original": "the",
+      "start": 724.135,
+      "end": 724.235,
+      "asrConfidence": 0.667,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #724 `the` 724.135–724.235s, original ASR confidence 0.667, and original English dub CC cue(s) 131. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 725,
+      "original": "surface",
+      "start": 724.336,
+      "end": 724.716,
+      "asrConfidence": 0.846,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #725 `surface` 724.336–724.716s, original ASR confidence 0.846, and original English dub CC cue(s) 131. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 726,
+      "original": "of",
+      "start": 724.757,
+      "end": 724.817,
+      "asrConfidence": 0.758,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #726 `of` 724.757–724.817s, original ASR confidence 0.758, and original English dub CC cue(s) 131. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 727,
+      "original": "the",
+      "start": 724.857,
+      "end": 724.937,
+      "asrConfidence": 0.985,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #727 `the` 724.857–724.937s, original ASR confidence 0.985, and original English dub CC cue(s) 131. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 728,
+      "original": "sky.",
+      "start": 725.037,
+      "end": 725.558,
+      "asrConfidence": 0.939,
+      "ccCueIds": [
+        131
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #728 `sky.` 725.037–725.558s, original ASR confidence 0.939, and original English dub CC cue(s) 131. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 729,
+      "original": "Thin",
+      "start": 727.783,
+      "end": 728.024,
+      "asrConfidence": 0.927,
+      "ccCueIds": [
+        132
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Raw `Thin` begins727.783s and CC132 `Thin icebreaker!`, spelling/context supported without verified acoustic microtiming."
+    },
+    {
+      "index": 730,
+      "original": "icebreaker!",
+      "start": 728.164,
+      "end": 728.726,
+      "asrConfidence": 0.936,
+      "ccCueIds": [
+        132
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Raw `icebreaker!` canonical anime named technique `Thin Ice Breaker`; CC132 and raw match two phonetic chunks. Preserve original clock and do not split into separate word times."
+    },
+    {
+      "index": 731,
+      "original": "you",
+      "start": 732.413,
+      "end": 732.593,
+      "asrConfidence": 0.641,
+      "ccCueIds": [
+        133
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `you` after729/730 technique with CC133 `Get lost! You pile of vomit!`; opener `Get lost!` at732–735 has no immutable original word clock. Native captions unsafe."
+    },
+    {
+      "index": 732,
+      "original": "pile",
+      "start": 732.653,
+      "end": 732.973,
+      "asrConfidence": 0.491,
+      "ccCueIds": [
+        133
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `pile` confidence0.491 same CC133 phrasing after missing opening; keep."
+    },
+    {
+      "index": 733,
+      "original": "of",
+      "start": 733.753,
+      "end": 733.993,
+      "asrConfidence": 0.624,
+      "ccCueIds": [
+        133
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #733 `of` 733.753–733.993s, original ASR confidence 0.624, and original English dub CC cue(s) 133. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 734,
+      "original": "vomit!",
+      "start": 734.094,
+      "end": 734.534,
+      "asrConfidence": 0.719,
+      "ccCueIds": [
+        133
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #734 `vomit!` 734.094–734.534s, original ASR confidence 0.719, and original English dub CC cue(s) 133. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 735,
+      "original": "Shut",
+      "start": 738.016,
+      "end": 738.316,
+      "asrConfidence": 0.764,
+      "ccCueIds": [
+        134
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #735 `Shut` 738.016–738.316s, original ASR confidence 0.764, and original English dub CC cue(s) 134. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 736,
+      "original": "your",
+      "start": 738.376,
+      "end": 738.656,
+      "asrConfidence": 0.887,
+      "ccCueIds": [
+        134
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #736 `your` 738.376–738.656s, original ASR confidence 0.887, and original English dub CC cue(s) 134. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 737,
+      "original": "mouth,",
+      "start": 738.776,
+      "end": 739.937,
+      "asrConfidence": 0.755,
+      "ccCueIds": [
+        134,
+        135
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `mouth,` lasts1.161s 738.776–739.937, source CC134 has `Shut your mouth, Dick Cheese!` overlapping; never infer exact emphasis/timing from CC."
+    },
+    {
+      "index": 738,
+      "original": "Dickcheese!",
+      "start": 740.157,
+      "end": 741.238,
+      "asrConfidence": 0.516,
+      "ccCueIds": [
+        134,
+        135
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw one-token `Dickcheese!` lasts1.081s 740.157–741.238, CC134 has two words `Dick Cheese!`; do not split raw token to invented extra word start time or treat spelling difference as meaning change."
+    },
+    {
+      "index": 739,
+      "original": "This",
+      "start": 746.834,
+      "end": 746.994,
+      "asrConfidence": 0.539,
+      "ccCueIds": [
+        135,
+        136
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #739 `This` 746.834–746.994s, original ASR confidence 0.539, and original English dub CC cue(s) 135,136. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 740,
+      "original": "guy's",
+      "start": 747.054,
+      "end": 747.294,
+      "asrConfidence": 0.447,
+      "ccCueIds": [
+        135,
+        136
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `guy's` confidence0.447 and CC135 `This guy's` overlaps CC136 `resilient`; contextual only."
+    },
+    {
+      "index": 741,
+      "original": "resilient.",
+      "start": 747.334,
+      "end": 748.095,
+      "asrConfidence": 0.696,
+      "ccCueIds": [
+        135,
+        136
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #741 `resilient.` 747.334–748.095s, original ASR confidence 0.696, and original English dub CC cue(s) 135,136. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 742,
+      "original": "Glad",
+      "start": 748.656,
+      "end": 748.856,
+      "asrConfidence": 0.977,
+      "ccCueIds": [
+        136
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #742 `Glad` 748.656–748.856s, original ASR confidence 0.977, and original English dub CC cue(s) 136. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 743,
+      "original": "you're",
+      "start": 748.896,
+      "end": 749.097,
+      "asrConfidence": 0.823,
+      "ccCueIds": [
+        136
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #743 `you're` 748.896–749.097s, original ASR confidence 0.823, and original English dub CC cue(s) 136. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 744,
+      "original": "alive.",
+      "start": 749.137,
+      "end": 749.717,
+      "asrConfidence": 0.79,
+      "ccCueIds": [
+        136
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #744 `alive.` 749.137–749.717s, original ASR confidence 0.790, and original English dub CC cue(s) 136. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 745,
+      "original": "I",
+      "start": 750.238,
+      "end": 750.298,
+      "asrConfidence": 0.668,
+      "ccCueIds": [
+        136,
+        137
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #745 `I` 750.238–750.298s, original ASR confidence 0.668, and original English dub CC cue(s) 136,137. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 746,
+      "original": "wanted",
+      "start": 750.318,
+      "end": 750.558,
+      "asrConfidence": 0.826,
+      "ccCueIds": [
+        136,
+        137
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #746 `wanted` 750.318–750.558s, original ASR confidence 0.826, and original English dub CC cue(s) 136,137. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 747,
+      "original": "to",
+      "start": 750.598,
+      "end": 750.659,
+      "asrConfidence": 0.762,
+      "ccCueIds": [
+        136,
+        137
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #747 `to` 750.598–750.659s, original ASR confidence 0.762, and original English dub CC cue(s) 136,137. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 748,
+      "original": "torment",
+      "start": 750.739,
+      "end": 751.199,
+      "asrConfidence": 0.715,
+      "ccCueIds": [
+        136,
+        137
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #748 `torment` 750.739–751.199s, original ASR confidence 0.715, and original English dub CC cue(s) 136,137. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 749,
+      "original": "you",
+      "start": 751.219,
+      "end": 751.379,
+      "asrConfidence": 0.825,
+      "ccCueIds": [
+        137
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #749 `you` 751.219–751.379s, original ASR confidence 0.825, and original English dub CC cue(s) 137. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 750,
+      "original": "some",
+      "start": 751.419,
+      "end": 751.58,
+      "asrConfidence": 0.97,
+      "ccCueIds": [
+        137
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #750 `some` 751.419–751.580s, original ASR confidence 0.970, and original English dub CC cue(s) 137. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 751,
+      "original": "more.",
+      "start": 751.62,
+      "end": 751.92,
+      "asrConfidence": 0.928,
+      "ccCueIds": [
+        137
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #751 `more.` 751.620–751.920s, original ASR confidence 0.928, and original English dub CC cue(s) 137. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 752,
+      "original": "What",
+      "start": 753.919,
+      "end": 754.12,
+      "asrConfidence": 0.487,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Independently inspected original raw word #752 `What` 753.919–754.120s, original ASR confidence 0.487, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 753,
+      "original": "a",
+      "start": 754.14,
+      "end": 754.16,
+      "asrConfidence": 0.011,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw article `a` confidence0.011, CC138 has `What a hit.`; do not remove despite very low score."
+    },
+    {
+      "index": 754,
+      "original": "hit.",
+      "start": 754.26,
+      "end": 754.56,
+      "asrConfidence": 0.571,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #754 `hit.` 754.260–754.560s, original ASR confidence 0.571, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 755,
+      "original": "That",
+      "start": 755.081,
+      "end": 755.201,
+      "asrConfidence": 0.611,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #755 `That` 755.081–755.201s, original ASR confidence 0.611, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 756,
+      "original": "was",
+      "start": 755.241,
+      "end": 755.341,
+      "asrConfidence": 0.857,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #756 `was` 755.241–755.341s, original ASR confidence 0.857, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 757,
+      "original": "the",
+      "start": 755.362,
+      "end": 755.442,
+      "asrConfidence": 0.867,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #757 `the` 755.362–755.442s, original ASR confidence 0.867, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 758,
+      "original": "first",
+      "start": 755.482,
+      "end": 755.722,
+      "asrConfidence": 0.81,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #758 `first` 755.482–755.722s, original ASR confidence 0.810, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 759,
+      "original": "time",
+      "start": 755.762,
+      "end": 755.982,
+      "asrConfidence": 0.768,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #759 `time` 755.762–755.982s, original ASR confidence 0.768, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 760,
+      "original": "I've",
+      "start": 756.022,
+      "end": 756.183,
+      "asrConfidence": 0.675,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #760 `I've` 756.022–756.183s, original ASR confidence 0.675, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 761,
+      "original": "been",
+      "start": 756.203,
+      "end": 756.323,
+      "asrConfidence": 0.987,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #761 `been` 756.203–756.323s, original ASR confidence 0.987, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 762,
+      "original": "forced",
+      "start": 756.363,
+      "end": 756.643,
+      "asrConfidence": 0.912,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #762 `forced` 756.363–756.643s, original ASR confidence 0.912, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 763,
+      "original": "to",
+      "start": 756.683,
+      "end": 756.804,
+      "asrConfidence": 0.882,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #763 `to` 756.683–756.804s, original ASR confidence 0.882, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 764,
+      "original": "eat",
+      "start": 756.824,
+      "end": 756.964,
+      "asrConfidence": 0.374,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `eat`0.374 in `forced to eat my own technique`, CC138 `forced to eat my old technique`; tentative lexical discrepancy at next index766, do not alter `eat` solely from confidence."
+    },
+    {
+      "index": 765,
+      "original": "my",
+      "start": 757.004,
+      "end": 757.124,
+      "asrConfidence": 0.746,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #765 `my` 757.004–757.124s, original ASR confidence 0.746, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 766,
+      "original": "own",
+      "start": 757.164,
+      "end": 757.304,
+      "asrConfidence": 0.571,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_LEXICAL_HYPOTHESIS",
+      "proposed": "old",
+      "note": "Raw `own` source756.0s vs CC138 `old` within `eat my old technique`. Since speakers/ASR can be garbled, `old` is plausible lexical replacement, *not* direct acoustic proof."
+    },
+    {
+      "index": 767,
+      "original": "technique.",
+      "start": 757.364,
+      "end": 758.125,
+      "asrConfidence": 0.827,
+      "ccCueIds": [
+        138
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #767 `technique.` 757.364–758.125s, original ASR confidence 0.827, and original English dub CC cue(s) 138. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 768,
+      "original": "Reverse",
+      "start": 759.047,
+      "end": 759.427,
+      "asrConfidence": 0.809,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #768 `Reverse` 759.047–759.427s, original ASR confidence 0.809, and original English dub CC cue(s) 139. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 769,
+      "original": "curse",
+      "start": 759.487,
+      "end": 759.788,
+      "asrConfidence": 0.81,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_LEXICAL_HYPOTHESIS",
+      "proposed": "cursed",
+      "note": "Raw `curse` in `Reverse curse technique` vs source CC139 `Reverse cursed technique` and canonical JJK term Reverse Cursed Technique. Propose `cursed` lexical/orthographic only with same immutable original word clock."
+    },
+    {
+      "index": 770,
+      "original": "technique",
+      "start": 759.828,
+      "end": 760.289,
+      "asrConfidence": 0.896,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #770 `technique` 759.828–760.289s, original ASR confidence 0.896, and original English dub CC cue(s) 139. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 771,
+      "original": "is",
+      "start": 760.329,
+      "end": 760.389,
+      "asrConfidence": 0.714,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #771 `is` 760.329–760.389s, original ASR confidence 0.714, and original English dub CC cue(s) 139. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 772,
+      "original": "a",
+      "start": 760.469,
+      "end": 760.489,
+      "asrConfidence": 0.808,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #772 `a` 760.469–760.489s, original ASR confidence 0.808, and original English dub CC cue(s) 139. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 773,
+      "original": "pain",
+      "start": 760.529,
+      "end": 760.749,
+      "asrConfidence": 0.647,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #773 `pain` 760.529–760.749s, original ASR confidence 0.647, and original English dub CC cue(s) 139. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 774,
+      "original": "to",
+      "start": 760.769,
+      "end": 760.869,
+      "asrConfidence": 0.744,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #774 `to` 760.769–760.869s, original ASR confidence 0.744, and original English dub CC cue(s) 139. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 775,
+      "original": "deal",
+      "start": 760.889,
+      "end": 761.19,
+      "asrConfidence": 0.927,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #775 `deal` 760.889–761.190s, original ASR confidence 0.927, and original English dub CC cue(s) 139. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 776,
+      "original": "with,",
+      "start": 761.27,
+      "end": 761.43,
+      "asrConfidence": 0.218,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `with,` confidence0.218 source CC139 matches `with`, punctuation may be awkward; leave original while reviewing native captions if selected."
+    },
+    {
+      "index": 777,
+      "original": "but",
+      "start": 761.751,
+      "end": 761.811,
+      "asrConfidence": 0.247,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `but` confidence0.247 CC139 lexical match; no time proof."
+    },
+    {
+      "index": 778,
+      "original": "it",
+      "start": 761.871,
+      "end": 761.911,
+      "asrConfidence": 0.016,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `it` confidence0.016 original CC139 includes `it burns`; contextual corroboration only, not reason to drop."
+    },
+    {
+      "index": 779,
+      "original": "burns",
+      "start": 761.991,
+      "end": 762.331,
+      "asrConfidence": 0.758,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #779 `burns` 761.991–762.331s, original ASR confidence 0.758, and original English dub CC cue(s) 139. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 780,
+      "original": "cursed",
+      "start": 762.452,
+      "end": 762.712,
+      "asrConfidence": 0.812,
+      "ccCueIds": [
+        139
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #780 `cursed` 762.452–762.712s, original ASR confidence 0.812, and original English dub CC cue(s) 139. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 781,
+      "original": "energy",
+      "start": 762.792,
+      "end": 763.133,
+      "asrConfidence": 0.882,
+      "ccCueIds": [
+        139,
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #781 `energy` 762.792–763.133s, original ASR confidence 0.882, and original English dub CC cue(s) 139,140. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 782,
+      "original": "like",
+      "start": 763.173,
+      "end": 763.353,
+      "asrConfidence": 0.54,
+      "ccCueIds": [
+        139,
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #782 `like` 763.173–763.353s, original ASR confidence 0.540, and original English dub CC cue(s) 139,140. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 783,
+      "original": "crazy.",
+      "start": 763.453,
+      "end": 763.974,
+      "asrConfidence": 0.935,
+      "ccCueIds": [
+        139,
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #783 `crazy.` 763.453–763.974s, original ASR confidence 0.935, and original English dub CC cue(s) 139,140. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 784,
+      "original": "We're",
+      "start": 766.262,
+      "end": 766.422,
+      "asrConfidence": 0.766,
+      "ccCueIds": [
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #784 `We're` 766.262–766.422s, original ASR confidence 0.766, and original English dub CC cue(s) 140. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 785,
+      "original": "finally",
+      "start": 766.502,
+      "end": 766.943,
+      "asrConfidence": 0.904,
+      "ccCueIds": [
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #785 `finally` 766.502–766.943s, original ASR confidence 0.904, and original English dub CC cue(s) 140. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 786,
+      "original": "seeing",
+      "start": 767.003,
+      "end": 767.263,
+      "asrConfidence": 0.66,
+      "ccCueIds": [
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #786 `seeing` 767.003–767.263s, original ASR confidence 0.660, and original English dub CC cue(s) 140. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 787,
+      "original": "the",
+      "start": 767.284,
+      "end": 767.404,
+      "asrConfidence": 0.448,
+      "ccCueIds": [
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "proposed": null,
+      "note": "Raw `the` confidence0.448, CC140 has `seeing the bottom` and original kept."
+    },
+    {
+      "index": 788,
+      "original": "bottom",
+      "start": 767.504,
+      "end": 767.844,
+      "asrConfidence": 0.876,
+      "ccCueIds": [
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #788 `bottom` 767.504–767.844s, original ASR confidence 0.876, and original English dub CC cue(s) 140. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 789,
+      "original": "of",
+      "start": 767.884,
+      "end": 767.944,
+      "asrConfidence": 0.998,
+      "ccCueIds": [
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #789 `of` 767.884–767.944s, original ASR confidence 0.998, and original English dub CC cue(s) 140. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 790,
+      "original": "your",
+      "start": 767.985,
+      "end": 768.125,
+      "asrConfidence": 0.908,
+      "ccCueIds": [
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #790 `your` 767.985–768.125s, original ASR confidence 0.908, and original English dub CC cue(s) 140. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 791,
+      "original": "reserves,",
+      "start": 768.165,
+      "end": 768.786,
+      "asrConfidence": 0.872,
+      "ccCueIds": [
+        140
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #791 `reserves,` 768.165–768.786s, original ASR confidence 0.872, and original English dub CC cue(s) 140. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 792,
+      "original": "Hokkotsu.",
+      "start": 769.226,
+      "end": 769.647,
+      "asrConfidence": 0.485,
+      "ccCueIds": [
+        140,
+        141
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_PROVISIONAL_LEXICAL_HYPOTHESIS",
+      "proposed": "Okkotsu.",
+      "note": "Raw `Hokkotsu.` at769.226–769.647 is phonetic/mistranscription of character surname Okkotsu in CC140 `Okotsu.`; propose `Okkotsu.` canonical orthographic, do not merge/replace baseline clock."
+    },
+    {
+      "index": 793,
+      "original": "No",
+      "start": 770.308,
+      "end": 770.408,
+      "asrConfidence": 0.568,
+      "ccCueIds": [
+        140,
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #793 `No` 770.308–770.408s, original ASR confidence 0.568, and original English dub CC cue(s) 140,141. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 794,
+      "original": "matter",
+      "start": 770.428,
+      "end": 770.648,
+      "asrConfidence": 0.927,
+      "ccCueIds": [
+        140,
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #794 `matter` 770.428–770.648s, original ASR confidence 0.927, and original English dub CC cue(s) 140,141. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 795,
+      "original": "how",
+      "start": 770.688,
+      "end": 770.849,
+      "asrConfidence": 0.681,
+      "ccCueIds": [
+        140,
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #795 `how` 770.688–770.849s, original ASR confidence 0.681, and original English dub CC cue(s) 140,141. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 796,
+      "original": "high-end",
+      "start": 770.869,
+      "end": 771.369,
+      "asrConfidence": 0.191,
+      "ccCueIds": [
+        140,
+        141
+      ],
+      "ccLexicalMatch": false,
+      "review": "PASS2_TIMING_OR_WORD_COUNT_UNSAFE",
+      "proposed": null,
+      "note": "Raw `high-end` at770.869 confidence0.191 matches meaningful CC141 `high end`, compound hyphen different segmentation (1 raw vs 2 CC tokens). Keep one existing source-index/clock intact, no artificial split."
+    },
+    {
+      "index": 797,
+      "original": "the",
+      "start": 771.389,
+      "end": 771.47,
+      "asrConfidence": 0.561,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #797 `the` 771.389–771.470s, original ASR confidence 0.561, and original English dub CC cue(s) 141. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 798,
+      "original": "sweet",
+      "start": 771.53,
+      "end": 771.81,
+      "asrConfidence": 0.928,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Independently inspected original raw word #798 `sweet` 771.530–771.810s, original ASR confidence 0.928, and original English dub CC cue(s) 141. Co-timed English-dub CC token corroborates lexical text only; this is not acoustic word-boundary approval. No direct audio was heard in this chat."
+    },
+    {
+      "index": 799,
+      "original": "shop",
+      "start": 771.85,
+      "end": 772.131,
+      "asrConfidence": 0.662,
+      "ccCueIds": [
+        141
+      ],
+      "ccLexicalMatch": true,
+      "review": "PASS2_CC_CONTEXT_SUPPORTED_ORIGINAL_UNCHANGED",
+      "proposed": null,
+      "note": "Raw `shop` at771.85–772.131 continues story sentence into next original word800 onward, not source omission because review batch ends."
+    }
+  ],
+  "independentPass2Complete": false,
+  "springReady": false,
+  "phaseNextAction": "Continue independent original Pass2 raw word indexes800–959; preserve source clocks, do not render or send Spring READY/lexical import."
+}
