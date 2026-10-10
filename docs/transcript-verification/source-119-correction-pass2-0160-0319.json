@@ -1,0 +1,1958 @@
+{
+  "schema": "source119-correction-pass2-v1",
+  "pass": "TARGETED_INDEPENDENT_CORRECTION_PASS2",
+  "phase": 47,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "rawWordCount": 1733,
+  "currentStatus": "INDEPENDENT_SOURCE_EVIDENCE_REVIEW_COMPLETE_PENDING_COMPARISON_PASS1_AND_FINAL_RECONCILIATION",
+  "originalWindowCountPreserved": 140,
+  "originalAudioStreamIndex": 1,
+  "reviewMode": "Independent evidence-first text/timing review against original Spring raw #3081, English dub CC #3083 and existing genuine source-fingerprinted original-dub aligned audio diagnostics #3101/#3102/#3085/#3088. No original audio directly audible to ChatGPT. Pass1 proposals not consulted for decisions in this pass2 shard.",
+  "scope": {
+    "originalIndexStart": 160,
+    "originalIndexEnd": 319,
+    "rawRowsRead": 160,
+    "flaggedOriginalIndexCount": 37,
+    "significantWordFreeGapCount": 10,
+    "nextOriginalIndex": 320,
+    "coverageIsFlaggedIssuesAndNeighboringUtterances": true
+  },
+  "flaggedWordIndependentVerdicts": [
+    {
+      "originalIndex": 166,
+      "originalText": "I",
+      "originalStartSeconds": 71.698,
+      "originalEndSeconds": 71.758,
+      "originalWhisperConfidence": 0.347,
+      "coTimedDubCcCueIds": [
+        15
+      ],
+      "coTimedCcText": [
+        "We're safe here. This stadium was being controlled by the sorcerer I just defeated."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 164,
+          "text": "the"
+        },
+        {
+          "index": 165,
+          "text": "sorcerer"
+        },
+        {
+          "index": 166,
+          "text": "I"
+        },
+        {
+          "index": 167,
+          "text": "just"
+        },
+        {
+          "index": 168,
+          "text": "defeated."
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN",
+      "proposedEffectiveText": "I",
+      "independentRationale": "Source CC15 identifies 'the sorcerer I just defeated'; low WhisperX confidence alone does not justify alteration.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 179,
+      "originalText": "What's",
+      "originalStartSeconds": 75.943,
+      "originalEndSeconds": 76.123,
+      "originalWhisperConfidence": 0.201,
+      "coTimedDubCcCueIds": [
+        16,
+        17
+      ],
+      "coTimedCcText": [
+        "Any player that comes along will be pretty hesitant What's to...",
+        "that sound?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 177,
+          "text": "hesitant"
+        },
+        {
+          "index": 178,
+          "text": "to..."
+        },
+        {
+          "index": 179,
+          "text": "What's"
+        },
+        {
+          "index": 180,
+          "text": "that"
+        },
+        {
+          "index": 181,
+          "text": "sound?"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_WITH_CC_ARTIFACT",
+      "proposedEffectiveText": "What's",
+      "independentRationale": "Indexed clause reads 'What's that sound?'; CC16 ends with malformed 'What's to...' and CC17 continues 'that sound?'; don't import 'to' as an actor word.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 180,
+      "originalText": "that",
+      "originalStartSeconds": 76.143,
+      "originalEndSeconds": 76.283,
+      "originalWhisperConfidence": 0.213,
+      "coTimedDubCcCueIds": [
+        16,
+        17
+      ],
+      "coTimedCcText": [
+        "Any player that comes along will be pretty hesitant What's to...",
+        "that sound?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 178,
+          "text": "to..."
+        },
+        {
+          "index": 179,
+          "text": "What's"
+        },
+        {
+          "index": 180,
+          "text": "that"
+        },
+        {
+          "index": 181,
+          "text": "sound?"
+        },
+        {
+          "index": 182,
+          "text": "Quick,"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_WITH_CC_ARTIFACT",
+      "proposedEffectiveText": "that",
+      "independentRationale": "Same complete utterance 'What's that sound?' crosses duplicated/incomplete CC16–17; source-native start/end not newly certified.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 190,
+      "originalText": "up.",
+      "originalStartSeconds": 86.228,
+      "originalEndSeconds": 86.408,
+      "originalWhisperConfidence": 0.485,
+      "coTimedDubCcCueIds": [
+        20,
+        21,
+        22
+      ],
+      "coTimedCcText": [
+        "Hurry Let's get out of here! up.",
+        "No! No! No!",
+        "Help! Help me!"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 188,
+          "text": "go!"
+        },
+        {
+          "index": 189,
+          "text": "Hurry"
+        },
+        {
+          "index": 190,
+          "text": "up."
+        },
+        {
+          "index": 191,
+          "text": "Coach,"
+        },
+        {
+          "index": 192,
+          "text": "is"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_CAPTION_UNSAFE",
+      "proposedEffectiveText": "up.",
+      "independentRationale": "CC20's 'Hurry Let's get out of here! up.' is conflated with preceding cries; indexed 'Hurry up.' is plausible but surrounding shouts are omitted and not aligned.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 191,
+      "originalText": "Coach,",
+      "originalStartSeconds": 102.754,
+      "originalEndSeconds": 102.918,
+      "originalWhisperConfidence": 0.19,
+      "coTimedDubCcCueIds": [
+        23
+      ],
+      "coTimedCcText": [
+        "Wait, are these cockroaches real?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 189,
+          "text": "Hurry"
+        },
+        {
+          "index": 190,
+          "text": "up."
+        },
+        {
+          "index": 191,
+          "text": "Coach,"
+        },
+        {
+          "index": 192,
+          "text": "is"
+        },
+        {
+          "index": 193,
+          "text": "it"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "BLOCKED_PHRASE_REQUIRES_AUDIO",
+      "proposedEffectiveText": "Coach,",
+      "independentRationale": "Indexed 'Coach, is it real?' conflicts with CC23 'Wait, are these cockroaches real?'; cannot safely map missing 'Wait/are/these/cockroaches' onto raw clocks 191–194.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 192,
+      "originalText": "is",
+      "originalStartSeconds": 102.98,
+      "originalEndSeconds": 103.062,
+      "originalWhisperConfidence": 0.498,
+      "coTimedDubCcCueIds": [
+        23
+      ],
+      "coTimedCcText": [
+        "Wait, are these cockroaches real?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 190,
+          "text": "up."
+        },
+        {
+          "index": 191,
+          "text": "Coach,"
+        },
+        {
+          "index": 192,
+          "text": "is"
+        },
+        {
+          "index": 193,
+          "text": "it"
+        },
+        {
+          "index": 194,
+          "text": "real?"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "BLOCKED_PHRASE_REQUIRES_AUDIO",
+      "proposedEffectiveText": "is",
+      "independentRationale": "CC23 differs in words and sentence structure. Retain raw identity, do not certify source speech until resolved.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 193,
+      "originalText": "it",
+      "originalStartSeconds": 103.103,
+      "originalEndSeconds": 103.226,
+      "originalWhisperConfidence": 0.4,
+      "coTimedDubCcCueIds": [
+        23
+      ],
+      "coTimedCcText": [
+        "Wait, are these cockroaches real?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 191,
+          "text": "Coach,"
+        },
+        {
+          "index": 192,
+          "text": "is"
+        },
+        {
+          "index": 193,
+          "text": "it"
+        },
+        {
+          "index": 194,
+          "text": "real?"
+        },
+        {
+          "index": 195,
+          "text": "Duck,"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "BLOCKED_PHRASE_REQUIRES_AUDIO",
+      "proposedEffectiveText": "it",
+      "independentRationale": "CC23 refers to plural cockroaches; an arbitrary grammar normalization could falsify the spoken dub.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 194,
+      "originalText": "real?",
+      "originalStartSeconds": 103.247,
+      "originalEndSeconds": 103.555,
+      "originalWhisperConfidence": 0.502,
+      "coTimedDubCcCueIds": [
+        23
+      ],
+      "coTimedCcText": [
+        "Wait, are these cockroaches real?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 192,
+          "text": "is"
+        },
+        {
+          "index": 193,
+          "text": "it"
+        },
+        {
+          "index": 194,
+          "text": "real?"
+        },
+        {
+          "index": 195,
+          "text": "Duck,"
+        },
+        {
+          "index": 196,
+          "text": "knock"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "BLOCKED_PHRASE_REQUIRES_AUDIO",
+      "proposedEffectiveText": "real?",
+      "independentRationale": "CC23 agrees final 'real?' only but speaker's earlier phrase and natural onset are uncertain.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 195,
+      "originalText": "Duck,",
+      "originalStartSeconds": 112.598,
+      "originalEndSeconds": 113.04,
+      "originalWhisperConfidence": 0.453,
+      "coTimedDubCcCueIds": [
+        24
+      ],
+      "coTimedCcText": [
+        "Rika, knock it down!"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 193,
+          "text": "it"
+        },
+        {
+          "index": 194,
+          "text": "real?"
+        },
+        {
+          "index": 195,
+          "text": "Duck,"
+        },
+        {
+          "index": 196,
+          "text": "knock"
+        },
+        {
+          "index": 197,
+          "text": "it"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_CONTEXTUAL_REPLACE_AUDIO_UNVERIFIED",
+      "proposedEffectiveText": "Rika,",
+      "independentRationale": "CC24 explicitly 'Rika, knock it down!' at112s; raw low-confidence 'Duck,' 112.598–113.040s is likely lexical ASR confusion with invoked Rika; phonetic and timing remain unproved.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 210,
+      "originalText": "called",
+      "originalStartSeconds": 135.414,
+      "originalEndSeconds": 135.734,
+      "originalWhisperConfidence": 0.363,
+      "coTimedDubCcCueIds": [
+        27
+      ],
+      "coTimedCcText": [
+        "Yes, that is a player called Kuro Arushi."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 208,
+          "text": "a"
+        },
+        {
+          "index": 209,
+          "text": "player"
+        },
+        {
+          "index": 210,
+          "text": "called"
+        },
+        {
+          "index": 211,
+          "text": "Kudo"
+        },
+        {
+          "index": 212,
+          "text": "Arushi."
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN",
+      "proposedEffectiveText": "called",
+      "independentRationale": "CC27 'a player called Kuro Arushi' supports 'called'.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 211,
+      "originalText": "Kudo",
+      "originalStartSeconds": 135.814,
+      "originalEndSeconds": 136.034,
+      "originalWhisperConfidence": 0.54,
+      "coTimedDubCcCueIds": [
+        27
+      ],
+      "coTimedCcText": [
+        "Yes, that is a player called Kuro Arushi."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 209,
+          "text": "player"
+        },
+        {
+          "index": 210,
+          "text": "called"
+        },
+        {
+          "index": 211,
+          "text": "Kudo"
+        },
+        {
+          "index": 212,
+          "text": "Arushi."
+        },
+        {
+          "index": 213,
+          "text": "So"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_NAME_ORTHOGRAPHY_ONLY",
+      "proposedEffectiveText": "Kuro",
+      "independentRationale": "WhisperX raw 'Kudo', dubbed CC27 'Kuro'; named cursed spirit is Kurourushi, but two-original-index split and clock must remain until safely aligned.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 212,
+      "originalText": "Arushi.",
+      "originalStartSeconds": 136.154,
+      "originalEndSeconds": 136.975,
+      "originalWhisperConfidence": 0.626,
+      "coTimedDubCcCueIds": [
+        27
+      ],
+      "coTimedCcText": [
+        "Yes, that is a player called Kuro Arushi."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 210,
+          "text": "called"
+        },
+        {
+          "index": 211,
+          "text": "Kudo"
+        },
+        {
+          "index": 212,
+          "text": "Arushi."
+        },
+        {
+          "index": 213,
+          "text": "So"
+        },
+        {
+          "index": 214,
+          "text": "some"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_NAME_ORTHOGRAPHY_ONLY",
+      "proposedEffectiveText": "Urushi.",
+      "independentRationale": "Raw 'Arushi.', CC27 'Arushi.', canonical character Kurourushi implies contextual 'Urushi'; never merge the original two raw time anchors or certify acoustic spelling.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 219,
+      "originalText": "being",
+      "originalStartSeconds": 168.258,
+      "originalEndSeconds": 168.539,
+      "originalWhisperConfidence": 0.88,
+      "coTimedDubCcCueIds": [
+        29
+      ],
+      "coTimedCcText": [
+        "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 217,
+          "text": "cursed"
+        },
+        {
+          "index": 218,
+          "text": "spirits."
+        },
+        {
+          "index": 219,
+          "text": "being"
+        },
+        {
+          "index": 220,
+          "text": "watched"
+        },
+        {
+          "index": 221,
+          "text": "likely"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_MISSING_CC_WORD",
+      "proposedEffectiveText": "being",
+      "independentRationale": "CC29 opens 'I'm being watched'; raw only 'being watched'; no raw time for preceding 'I'm', which is CC-only hint, so actor native coverage unsafe.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 220,
+      "originalText": "watched",
+      "originalStartSeconds": 168.619,
+      "originalEndSeconds": 169.04,
+      "originalWhisperConfidence": 0.784,
+      "coTimedDubCcCueIds": [
+        29
+      ],
+      "coTimedCcText": [
+        "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 218,
+          "text": "spirits."
+        },
+        {
+          "index": 219,
+          "text": "being"
+        },
+        {
+          "index": 220,
+          "text": "watched"
+        },
+        {
+          "index": 221,
+          "text": "likely"
+        },
+        {
+          "index": 222,
+          "text": "it's"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_MISSING_CC_WORD",
+      "proposedEffectiveText": "watched",
+      "independentRationale": "CC29 includes 'watched' but contains preceding unindexed 'I'm'; no exact original word time for missing token.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 233,
+      "originalText": "interfere",
+      "originalStartSeconds": 174.332,
+      "originalEndSeconds": 175.274,
+      "originalWhisperConfidence": 0.605,
+      "coTimedDubCcCueIds": [
+        29
+      ],
+      "coTimedCcText": [
+        "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 231,
+          "text": "do"
+        },
+        {
+          "index": 232,
+          "text": "you"
+        },
+        {
+          "index": 233,
+          "text": "interfere"
+        },
+        {
+          "index": 234,
+          "text": "Kuro"
+        },
+        {
+          "index": 235,
+          "text": "Rushi"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN",
+      "proposedEffectiveText": "interfere",
+      "independentRationale": "Raw question 'why do you interfere' and genuine original dubbed small.en #3101 time174.303–175.304 independently show this utterance.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3101
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 234,
+      "originalText": "Kuro",
+      "originalStartSeconds": 175.554,
+      "originalEndSeconds": 175.955,
+      "originalWhisperConfidence": 0.745,
+      "coTimedDubCcCueIds": [
+        29,
+        30
+      ],
+      "coTimedCcText": [
+        "I'm being watched. likely it's the other two players with high points why do you interfere kuro",
+        "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 232,
+          "text": "you"
+        },
+        {
+          "index": 233,
+          "text": "interfere"
+        },
+        {
+          "index": 234,
+          "text": "Kuro"
+        },
+        {
+          "index": 235,
+          "text": "Rushi"
+        },
+        {
+          "index": 236,
+          "text": "is"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_NAME_SPLIT_UNSAFE",
+      "proposedEffectiveText": "Kuro",
+      "independentRationale": "Original English-dub CC29–30 and #3101 175.524–175.945s align 'Kuro'; Kurourushi is a canonical single name; actor/source-caption phrase needs handoff validation.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3101
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 235,
+      "originalText": "Rushi",
+      "originalStartSeconds": 176.076,
+      "originalEndSeconds": 176.477,
+      "originalWhisperConfidence": 0.812,
+      "coTimedDubCcCueIds": [
+        30
+      ],
+      "coTimedCcText": [
+        "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 233,
+          "text": "interfere"
+        },
+        {
+          "index": 234,
+          "text": "Kuro"
+        },
+        {
+          "index": 235,
+          "text": "Rushi"
+        },
+        {
+          "index": 236,
+          "text": "is"
+        },
+        {
+          "index": 237,
+          "text": "a"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_NAME_ORTHOGRAPHY_ONLY",
+      "proposedEffectiveText": "Urushi",
+      "independentRationale": "Raw 'Rushi' at176.076–176.477, CC30 'urushi', original dub #3101 176.045–176.446 recognizes 'Rushi'; canonical phrase is Kurourushi, but index-token segmentation stays fixed.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3101
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 239,
+      "originalText": "ask",
+      "originalStartSeconds": 177.062,
+      "originalEndSeconds": 177.562,
+      "originalWhisperConfidence": 0.69,
+      "coTimedDubCcCueIds": [
+        30
+      ],
+      "coTimedCcText": [
+        "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 237,
+          "text": "a"
+        },
+        {
+          "index": 238,
+          "text": "cursed"
+        },
+        {
+          "index": 239,
+          "text": "ask"
+        },
+        {
+          "index": 240,
+          "text": "you"
+        },
+        {
+          "index": 241,
+          "text": "the"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+      "proposedEffectiveText": "spirit.",
+      "independentRationale": "Source-matched original dub #3101 aligns 'spirit.' 177.147–177.567 where raw 'ask' 177.062–177.562; raw has mistaken word and ~85ms start discrepancy. Don't promote raw native clock as accurate.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3101
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 240,
+      "originalText": "you",
+      "originalStartSeconds": 177.823,
+      "originalEndSeconds": 178.284,
+      "originalWhisperConfidence": 0.855,
+      "coTimedDubCcCueIds": [
+        30
+      ],
+      "coTimedCcText": [
+        "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 238,
+          "text": "cursed"
+        },
+        {
+          "index": 239,
+          "text": "ask"
+        },
+        {
+          "index": 240,
+          "text": "you"
+        },
+        {
+          "index": 241,
+          "text": "the"
+        },
+        {
+          "index": 242,
+          "text": "same"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+      "proposedEffectiveText": "Why",
+      "independentRationale": "Source original-dub #3101 aligns 'Why' 177.807–178.288 instead of raw 'you' 177.823–178.284.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3101
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 241,
+      "originalText": "the",
+      "originalStartSeconds": 178.384,
+      "originalEndSeconds": 178.504,
+      "originalWhisperConfidence": 0.685,
+      "coTimedDubCcCueIds": [
+        30
+      ],
+      "coTimedCcText": [
+        "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 239,
+          "text": "ask"
+        },
+        {
+          "index": 240,
+          "text": "you"
+        },
+        {
+          "index": 241,
+          "text": "the"
+        },
+        {
+          "index": 242,
+          "text": "same"
+        },
+        {
+          "index": 243,
+          "text": "question."
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+      "proposedEffectiveText": "do",
+      "independentRationale": "Source original-dub #3101 aligns 'do'178.388–178.508 instead of raw 'the'.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3101
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 242,
+      "originalText": "same",
+      "originalStartSeconds": 178.544,
+      "originalEndSeconds": 178.824,
+      "originalWhisperConfidence": 0.485,
+      "coTimedDubCcCueIds": [
+        30
+      ],
+      "coTimedCcText": [
+        "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 240,
+          "text": "you"
+        },
+        {
+          "index": 241,
+          "text": "the"
+        },
+        {
+          "index": 242,
+          "text": "same"
+        },
+        {
+          "index": 243,
+          "text": "question."
+        },
+        {
+          "index": 244,
+          "text": "question,"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+      "proposedEffectiveText": "you",
+      "independentRationale": "Source original-dub #3101 aligns 'you'178.569–178.829 instead of raw 'same'.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3101
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 243,
+      "originalText": "question.",
+      "originalStartSeconds": 178.885,
+      "originalEndSeconds": 179.445,
+      "originalWhisperConfidence": 0.482,
+      "coTimedDubCcCueIds": [
+        30
+      ],
+      "coTimedCcText": [
+        "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 241,
+          "text": "the"
+        },
+        {
+          "index": 242,
+          "text": "same"
+        },
+        {
+          "index": 243,
+          "text": "question."
+        },
+        {
+          "index": 244,
+          "text": "question,"
+        },
+        {
+          "index": 245,
+          "text": "but"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "BLOCKED_NON_BIJECTIVE_SPOKEN_PHRASE",
+      "proposedEffectiveText": "question.",
+      "independentRationale": "Source dub #3101 has TWO distinct original word clocks 'kill'178.889–179.109 and 'us?'179.390–179.630; indexed one raw 'question.'178.885–179.445 is demonstrably wrong but cannot be changed into two individually timed raw words in-place.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3101
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 244,
+      "originalText": "question,",
+      "originalStartSeconds": 189.18,
+      "originalEndSeconds": 189.62,
+      "originalWhisperConfidence": 0.899,
+      "coTimedDubCcCueIds": [
+        31,
+        32
+      ],
+      "coTimedCcText": [
+        "energy from my reverse curse technique into its body i can ask you the same question but",
+        "because i like the taste of I don't want"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 242,
+          "text": "same"
+        },
+        {
+          "index": 243,
+          "text": "question."
+        },
+        {
+          "index": 244,
+          "text": "question,"
+        },
+        {
+          "index": 245,
+          "text": "but"
+        },
+        {
+          "index": 246,
+          "text": "because"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_WITH_OMISSION_RISK",
+      "proposedEffectiveText": "question,",
+      "independentRationale": "Original dub #3102 aligns 'question,'189.167–189.628; original indexed 'question,'189.180–189.620 matches its own tail but unindexed 'I can ask you the same' precedes it at188.106–189.087.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3102
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 250,
+      "originalText": "taste",
+      "originalStartSeconds": 192.925,
+      "originalEndSeconds": 193.186,
+      "originalWhisperConfidence": 0.478,
+      "coTimedDubCcCueIds": [
+        32
+      ],
+      "coTimedCcText": [
+        "because i like the taste of I don't want"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 248,
+          "text": "like"
+        },
+        {
+          "index": 249,
+          "text": "the"
+        },
+        {
+          "index": 250,
+          "text": "taste"
+        },
+        {
+          "index": 251,
+          "text": "of"
+        },
+        {
+          "index": 252,
+          "text": "higher."
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN",
+      "proposedEffectiveText": "taste",
+      "independentRationale": "Both indexed and original dub #3102 agree 'taste' at192.9–193.2s despite source CC32 concatenating next speech into same cue.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3102
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 252,
+      "originalText": "higher.",
+      "originalStartSeconds": 193.546,
+      "originalEndSeconds": 194.528,
+      "originalWhisperConfidence": 0.503,
+      "coTimedDubCcCueIds": [
+        32
+      ],
+      "coTimedCcText": [
+        "because i like the taste of I don't want"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 250,
+          "text": "taste"
+        },
+        {
+          "index": 251,
+          "text": "of"
+        },
+        {
+          "index": 252,
+          "text": "higher."
+        },
+        {
+          "index": 253,
+          "text": "I"
+        },
+        {
+          "index": 254,
+          "text": "don't"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+      "proposedEffectiveText": "iron!",
+      "independentRationale": "Original-dub #3102 genuinely aligns 'iron!'193.853–194.494; raw 'higher.'193.546–194.528 is wrong, with source start difference307ms. Lexical fix does NOT certify original indexed word clock.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3102
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 278,
+      "originalText": "exercise",
+      "originalStartSeconds": 206.046,
+      "originalEndSeconds": 206.567,
+      "originalWhisperConfidence": 0.871,
+      "coTimedDubCcCueIds": [
+        34
+      ],
+      "coTimedCcText": [
+        "Rika's protecting everyone in the stadium, so I have to exercise Kuro Urushi without using Rika or my reverse curse technique."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 276,
+          "text": "have"
+        },
+        {
+          "index": 277,
+          "text": "to"
+        },
+        {
+          "index": 278,
+          "text": "exercise"
+        },
+        {
+          "index": 279,
+          "text": "Kuro"
+        },
+        {
+          "index": 280,
+          "text": "Rushi"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_CANONICAL_TECHNIQUE_SPELLING_ONLY",
+      "proposedEffectiveText": "exorcise",
+      "independentRationale": "Spirit-elimination context 'exorcise Kurourushi'; original CC34 also spells 'exercise', a homophone-like transcription mistake. Canonical English semantic spelling exorcise; not a claim of hearing a phonetic distinction.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 279,
+      "originalText": "Kuro",
+      "originalStartSeconds": 206.627,
+      "originalEndSeconds": 206.967,
+      "originalWhisperConfidence": 0.838,
+      "coTimedDubCcCueIds": [
+        34
+      ],
+      "coTimedCcText": [
+        "Rika's protecting everyone in the stadium, so I have to exercise Kuro Urushi without using Rika or my reverse curse technique."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 277,
+          "text": "to"
+        },
+        {
+          "index": 278,
+          "text": "exercise"
+        },
+        {
+          "index": 279,
+          "text": "Kuro"
+        },
+        {
+          "index": 280,
+          "text": "Rushi"
+        },
+        {
+          "index": 281,
+          "text": "without"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_NAME_SPLIT_UNSAFE",
+      "proposedEffectiveText": "Kuro",
+      "independentRationale": "CC34 and raw both phonetic two-token 'Kuro Rushi'; canonical compound Kurourushi must not be moved or fused across raw clocks.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 280,
+      "originalText": "Rushi",
+      "originalStartSeconds": 207.028,
+      "originalEndSeconds": 207.428,
+      "originalWhisperConfidence": 0.71,
+      "coTimedDubCcCueIds": [
+        34
+      ],
+      "coTimedCcText": [
+        "Rika's protecting everyone in the stadium, so I have to exercise Kuro Urushi without using Rika or my reverse curse technique."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 278,
+          "text": "exercise"
+        },
+        {
+          "index": 279,
+          "text": "Kuro"
+        },
+        {
+          "index": 280,
+          "text": "Rushi"
+        },
+        {
+          "index": 281,
+          "text": "without"
+        },
+        {
+          "index": 282,
+          "text": "using"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "PROPOSE_CANONICAL_NAME_ORTHOGRAPHY_ONLY",
+      "proposedEffectiveText": "Urushi",
+      "independentRationale": "CC34 spells 'Urushi'; raw 'Rushi'; canonical name Kurourushi supports orthographic continuation while preserving raw clock and word index.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 289,
+      "originalText": "I've",
+      "originalStartSeconds": 292.458,
+      "originalEndSeconds": 292.559,
+      "originalWhisperConfidence": 0.145,
+      "coTimedDubCcCueIds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "coTimedCcText": [
+        "I'm",
+        "You sorry.",
+        "Thanks",
+        "have for watching!",
+        "gained five points for a kill."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 287,
+          "text": "curse"
+        },
+        {
+          "index": 288,
+          "text": "technique."
+        },
+        {
+          "index": 289,
+          "text": "I've"
+        },
+        {
+          "index": 290,
+          "text": "gained"
+        },
+        {
+          "index": 291,
+          "text": "five"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_LOW_CONFIDENCE_CC_BAD",
+      "proposedEffectiveText": "I've",
+      "independentRationale": "Raw confidence.145; CC42–46 muddled but cue46 has 'gained five points for a kill'; 'I've gained' makes sense, no independent acoustic certification.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 294,
+      "originalText": "a",
+      "originalStartSeconds": 293.824,
+      "originalEndSeconds": 293.864,
+      "originalWhisperConfidence": 0.411,
+      "coTimedDubCcCueIds": [
+        46
+      ],
+      "coTimedCcText": [
+        "gained five points for a kill."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 292,
+          "text": "points"
+        },
+        {
+          "index": 293,
+          "text": "for"
+        },
+        {
+          "index": 294,
+          "text": "a"
+        },
+        {
+          "index": 295,
+          "text": "kill."
+        },
+        {
+          "index": 296,
+          "text": "I"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN",
+      "proposedEffectiveText": "a",
+      "independentRationale": "CC46 'gained five points for a kill' context supports low-confidence original 'a'.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": false,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 304,
+      "originalText": "technique.",
+      "originalStartSeconds": 298.043,
+      "originalEndSeconds": 305.573,
+      "originalWhisperConfidence": 0.758,
+      "coTimedDubCcCueIds": [
+        47,
+        48
+      ],
+      "coTimedCcText": [
+        "I see that you can use reverse curse technique.",
+        "What was that? A strike?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 302,
+          "text": "Reverse"
+        },
+        {
+          "index": 303,
+          "text": "curse"
+        },
+        {
+          "index": 304,
+          "text": "technique."
+        },
+        {
+          "index": 305,
+          "text": "What"
+        },
+        {
+          "index": 306,
+          "text": "was"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "BLOCKED_LONG_ORIGINAL_WORD_HOLD",
+      "proposedEffectiveText": "technique.",
+      "independentRationale": "Raw one word lasts 298.043–305.573s (7.530s) despite CC47 ending about299s and next original line ~306s; preserve identity but never display continuous caption for entire stretched raw clock.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 314,
+      "originalText": "wondering",
+      "originalStartSeconds": 320.302,
+      "originalEndSeconds": 321.724,
+      "originalWhisperConfidence": 0.481,
+      "coTimedDubCcCueIds": [
+        50,
+        54
+      ],
+      "coTimedCcText": [
+        "is back to normal. I feel fine.",
+        "You're wondering about my It technique?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 312,
+          "text": "is"
+        },
+        {
+          "index": 313,
+          "text": "back"
+        },
+        {
+          "index": 314,
+          "text": "wondering"
+        },
+        {
+          "index": 315,
+          "text": "to"
+        },
+        {
+          "index": 316,
+          "text": "normal"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "BLOCKED_DISPLACED_AND_OVERLAPPED",
+      "proposedEffectiveText": "wondering",
+      "independentRationale": "Raw320.302–321.724 overlaps raw315 'to' by >1s; real source #3088 independently aligns 'wondering'332.450–332.811, ~12s later. Do not present source native captions at raw clock.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3088
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 315,
+      "originalText": "to",
+      "originalStartSeconds": 320.318,
+      "originalEndSeconds": 320.398,
+      "originalWhisperConfidence": 0.998,
+      "coTimedDubCcCueIds": [
+        50
+      ],
+      "coTimedCcText": [
+        "is back to normal. I feel fine."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 313,
+          "text": "back"
+        },
+        {
+          "index": 314,
+          "text": "wondering"
+        },
+        {
+          "index": 315,
+          "text": "to"
+        },
+        {
+          "index": 316,
+          "text": "normal"
+        },
+        {
+          "index": 317,
+          "text": "about"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_CLOCK_OVERLAP_UNSAFE",
+      "proposedEffectiveText": "to",
+      "independentRationale": "CC50 'back to normal', but original315320.318–320.398 overlaps raw314 'wondering' which appears displaced; verified actor timing must separately resolve overlap.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 316,
+      "originalText": "normal",
+      "originalStartSeconds": 320.458,
+      "originalEndSeconds": 320.838,
+      "originalWhisperConfidence": 0.899,
+      "coTimedDubCcCueIds": [
+        50
+      ],
+      "coTimedCcText": [
+        "is back to normal. I feel fine."
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 314,
+          "text": "wondering"
+        },
+        {
+          "index": 315,
+          "text": "to"
+        },
+        {
+          "index": 316,
+          "text": "normal"
+        },
+        {
+          "index": 317,
+          "text": "about"
+        },
+        {
+          "index": 318,
+          "text": "my"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_CLOCK_OVERLAP_UNSAFE",
+      "proposedEffectiveText": "normal",
+      "independentRationale": "CC50 'back to normal' but adjacent raw314 duration contaminates source interval, native captions unsafe.",
+      "originalDubDiagnosticEvidenceIssueIds": [],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 317,
+      "originalText": "about",
+      "originalStartSeconds": 321.744,
+      "originalEndSeconds": 322.165,
+      "originalWhisperConfidence": 0.499,
+      "coTimedDubCcCueIds": [
+        50,
+        51,
+        54
+      ],
+      "coTimedCcText": [
+        "is back to normal. I feel fine.",
+        "Her technique probably manipulates space.",
+        "You're wondering about my It technique?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 315,
+          "text": "to"
+        },
+        {
+          "index": 316,
+          "text": "normal"
+        },
+        {
+          "index": 317,
+          "text": "about"
+        },
+        {
+          "index": 318,
+          "text": "my"
+        },
+        {
+          "index": 319,
+          "text": "technique?"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "BLOCKED_DISPLACED_OR_MIXED_UTTERANCE",
+      "proposedEffectiveText": "about",
+      "independentRationale": "Raw321.744–322.165 'about' appears to belong later ~332.851s #3088 'You're wondering about my technique?' while at322.502 original dub #3085 begins 'Her technique...' ",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3088,
+        3085
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 318,
+      "originalText": "my",
+      "originalStartSeconds": 322.185,
+      "originalEndSeconds": 322.605,
+      "originalWhisperConfidence": 0.597,
+      "coTimedDubCcCueIds": [
+        50,
+        51,
+        54
+      ],
+      "coTimedCcText": [
+        "is back to normal. I feel fine.",
+        "Her technique probably manipulates space.",
+        "You're wondering about my It technique?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 316,
+          "text": "normal"
+        },
+        {
+          "index": 317,
+          "text": "about"
+        },
+        {
+          "index": 318,
+          "text": "my"
+        },
+        {
+          "index": 319,
+          "text": "technique?"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "BLOCKED_DISPLACED_OR_MIXED_UTTERANCE",
+      "proposedEffectiveText": "my",
+      "independentRationale": "Raw322.185–322.605 'my' mismatches dub #3085 'Her'322.502 and later #3088 'my'333.111; original clocks must not be force-reassigned.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3085,
+        3088
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    },
+    {
+      "originalIndex": 319,
+      "originalText": "technique?",
+      "originalStartSeconds": 322.645,
+      "originalEndSeconds": 323.086,
+      "originalWhisperConfidence": 0.898,
+      "coTimedDubCcCueIds": [
+        51,
+        54
+      ],
+      "coTimedCcText": [
+        "Her technique probably manipulates space.",
+        "You're wondering about my It technique?"
+      ],
+      "rawNeighborContext": [
+        {
+          "index": 317,
+          "text": "about"
+        },
+        {
+          "index": 318,
+          "text": "my"
+        },
+        {
+          "index": 319,
+          "text": "technique?"
+        }
+      ],
+      "independentEvidenceFirstVerdict": "BLOCKED_DISPLACED_OR_MIXED_UTTERANCE",
+      "proposedEffectiveText": "technique?",
+      "independentRationale": "Raw322.645–323.086 at exactly #3085 'technique'322.642–323.083 from a DIFFERENT speaker/utterance ('Her technique probably manipulates space'); #3088 actual 'technique?'333.271–333.872; cannot certify exact actor word/speaker clock from raw index.",
+      "originalDubDiagnosticEvidenceIssueIds": [
+        3085,
+        3088
+      ],
+      "verifiedOriginalDubAudioDirectListening": false,
+      "rawClockModificationProposed": false,
+      "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+      "requiresSourceNativeCaptionClockReview": true,
+      "approvedForSpring": false
+    }
+  ],
+  "sourceWordFreeGaps": [
+    {
+      "startBoundedByOriginalIndex": 181,
+      "endBoundedByOriginalIndex": 182,
+      "rangeSeconds": [
+        76.704,
+        81.378
+      ],
+      "durationSeconds": 4.674,
+      "coTimedDubCueIds": [
+        16,
+        17,
+        18
+      ],
+      "classification": "UNVERIFIED_SOURCE_AUDIO_PRESENCE",
+      "independentEvidence": [
+        "cue17~76–77 end and cue18~81 start; possible source SFX vs dialogue undetermined"
+      ],
+      "verifiedSilence": false,
+      "originalWordTimeFabricated": false,
+      "selectedOriginalActorCaptionSafe": false,
+      "requiresTargetedPass2Followup": true
+    },
+    {
+      "startBoundedByOriginalIndex": 190,
+      "endBoundedByOriginalIndex": 191,
+      "rangeSeconds": [
+        86.408,
+        102.754
+      ],
+      "durationSeconds": 16.346,
+      "coTimedDubCueIds": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "classification": "POSITIVE_CC_HINTS_OMITTED_DISTRESS_LINES_BUT_UNALIGNED",
+      "independentEvidence": [
+        "dub CC20–23 includes panic/shouts/cockroaches, not shown by global raw; actor speech lexical boundaries unverified"
+      ],
+      "verifiedSilence": false,
+      "originalWordTimeFabricated": false,
+      "selectedOriginalActorCaptionSafe": false,
+      "requiresTargetedPass2Followup": true
+    },
+    {
+      "startBoundedByOriginalIndex": 194,
+      "endBoundedByOriginalIndex": 195,
+      "rangeSeconds": [
+        103.555,
+        112.598
+      ],
+      "durationSeconds": 9.043,
+      "coTimedDubCueIds": [
+        23,
+        24
+      ],
+      "classification": "UNVERIFIED_SOURCE_AUDIO_PRESENCE",
+      "independentEvidence": [
+        "CC23 ends104, CC24 starts112; unindexed audio cannot be called silent"
+      ],
+      "verifiedSilence": false,
+      "originalWordTimeFabricated": false,
+      "selectedOriginalActorCaptionSafe": false,
+      "requiresTargetedPass2Followup": true
+    },
+    {
+      "startBoundedByOriginalIndex": 199,
+      "endBoundedByOriginalIndex": 200,
+      "rangeSeconds": [
+        114.589,
+        130.85
+      ],
+      "durationSeconds": 16.261,
+      "coTimedDubCueIds": [
+        25,
+        26
+      ],
+      "classification": "UNVERIFIED_SOURCE_AUDIO_PRESENCE_WITH_CC_DISCONTINUITY",
+      "independentEvidence": [
+        "dub CC25 ends117s and CC26 starts130s, not evidence of 16s silence"
+      ],
+      "verifiedSilence": false,
+      "originalWordTimeFabricated": false,
+      "selectedOriginalActorCaptionSafe": false,
+      "requiresTargetedPass2Followup": true
+    },
+    {
+      "startBoundedByOriginalIndex": 218,
+      "endBoundedByOriginalIndex": 219,
+      "rangeSeconds": [
+        140.538,
+        168.258
+      ],
+      "durationSeconds": 27.72,
+      "coTimedDubCueIds": [
+        28,
+        29
+      ],
+      "classification": "UNCERTAIN_DIALOGUE_PRESENCE_CC29_EDGE_UNINDEXED_IM",
+      "independentEvidence": [
+        "dub CC28 ends ~141s; CC29 starts~168s; unindexed I'm near cue29, clock unknown"
+      ],
+      "verifiedSilence": false,
+      "originalWordTimeFabricated": false,
+      "selectedOriginalActorCaptionSafe": false,
+      "requiresTargetedPass2Followup": true
+    },
+    {
+      "startBoundedByOriginalIndex": 243,
+      "endBoundedByOriginalIndex": 244,
+      "rangeSeconds": [
+        179.445,
+        189.18
+      ],
+      "durationSeconds": 9.735,
+      "coTimedDubCueIds": [
+        30,
+        31
+      ],
+      "classification": "POSITIVELY_RECOVERED_ACTOR_SPEECH_UNINDEXED",
+      "independentEvidence": [
+        "genuine original-dub #3101 'I can exercise it. I just have to drive positive energy...' at180.952–186.780s; #3102 'I can ask you the same...' at188.106–189.628s; original raw global missing words"
+      ],
+      "verifiedSilence": false,
+      "originalWordTimeFabricated": false,
+      "selectedOriginalActorCaptionSafe": false,
+      "requiresTargetedPass2Followup": true
+    },
+    {
+      "startBoundedByOriginalIndex": 252,
+      "endBoundedByOriginalIndex": 253,
+      "rangeSeconds": [
+        194.528,
+        198.353
+      ],
+      "durationSeconds": 3.825,
+      "coTimedDubCueIds": [
+        32,
+        33
+      ],
+      "classification": "UNVERIFIED_SOURCE_AUDIO_PRESENCE",
+      "independentEvidence": [
+        "dub CC32 conflates nearby sentences; no independent missing-word proof in3.825s"
+      ],
+      "verifiedSilence": false,
+      "originalWordTimeFabricated": false,
+      "selectedOriginalActorCaptionSafe": false,
+      "requiresTargetedPass2Followup": true
+    },
+    {
+      "startBoundedByOriginalIndex": 288,
+      "endBoundedByOriginalIndex": 289,
+      "rangeSeconds": [
+        210.114,
+        292.458
+      ],
+      "durationSeconds": 82.344,
+      "coTimedDubCueIds": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "classification": "HUGE_82S_SPEECH_PRESENCE_UNRESOLVED_AND_CC_GARBLED",
+      "independentEvidence": [
+        "dub CC35–45 has overlapping fragmentary Blind date / I'm not going to let you get away / thanks for watching; not trusted as exact lexical source; does not establish full 82s silence or exact word count"
+      ],
+      "verifiedSilence": false,
+      "originalWordTimeFabricated": false,
+      "selectedOriginalActorCaptionSafe": false,
+      "requiresTargetedPass2Followup": true
+    },
+    {
+      "startBoundedByOriginalIndex": 309,
+      "endBoundedByOriginalIndex": 310,
+      "rangeSeconds": [
+        308.577,
+        319.557
+      ],
+      "durationSeconds": 10.98,
+      "coTimedDubCueIds": [
+        48,
+        49,
+        50
+      ],
+      "classification": "SOURCE_BOUNDARY_CC_ALIGNMENT_UNRESOLVED",
+      "independentEvidence": [
+        "CC49 starts312 and CC50 starts319; missing audio/speech between raw309 and310 cannot be inferred from cue times"
+      ],
+      "verifiedSilence": false,
+      "originalWordTimeFabricated": false,
+      "selectedOriginalActorCaptionSafe": false,
+      "requiresTargetedPass2Followup": true
+    },
+    {
+      "startBoundedByOriginalIndex": 319,
+      "endBoundedByOriginalIndex": 320,
+      "rangeSeconds": [
+        323.086,
+        356.26
+      ],
+      "durationSeconds": 33.174,
+      "coTimedDubCueIds": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "classification": "POSITIVE_ALIGNED_OMITTED_DUB_AUDIO_PREEXISTING",
+      "independentEvidence": [
+        "genuine #3085 voice332.502? starts322.502–331.254s, 26 local word records; genuine #3088 'You're wondering about my technique?'332.270–333.872 and following up to344.526s; raw 314/317–319 out-of-time"
+      ],
+      "verifiedSilence": false,
+      "originalWordTimeFabricated": false,
+      "selectedOriginalActorCaptionSafe": false,
+      "requiresTargetedPass2Followup": true
+    }
+  ],
+  "acousticDiagnosticsReused": [
+    3101,
+    3102,
+    3085,
+    3088
+  ],
+  "actorTimedRecoveredOmissionsHandledWithoutRawClockMutation": true,
+  "springCorrectionSubmission": false,
+  "springReady": false,
+  "finalSourceAudioCaptionApproval": false,
+  "renderOrPublicationAuthorized": false,
+  "needPass1Comparison": true,
+  "nextAction": "Compare independent corrections to all prior Pass1 flagged union without accepting rubber-stamp; reconcile/make final corrections only after all Pass2 flagged/unaligned source regions reviewed and evidence complete."
+}
