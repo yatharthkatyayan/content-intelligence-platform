@@ -2,6 +2,11 @@
 
 Updated: 2026-10-10
 
+## 2026-10-10 post-QA final-artifact promotion rule
+
+`generated/videos/` contains **all** render revisions. Only a named revision with completed/model-led QA **overall>=8.5, hook>=8, pacing>=8, zero known critical defects** and verified SHA can be exported into `generated/final/` for manual Studio upload, never simply because FFmpeg or media job completed. Accepted source94 Maki: **job36 r90e980ca, 60.062s, SHA 7a68fecb7f57143757ad2f8c2e5f3e1b0a8324be17e12b2485c8200818720353**; source94 job35 **r6f8a5886, 65.271s REJECTED** and must stay only under `generated/videos/`. Accepted source95 Yuji job39 r2168dc0f QA8.6 is also eligible after the mechanism deploys. Exported stable per-candidate final path and local manifest are described in SOP Step26A. **Feature implementation staged, not deployed yet; do not claim final exports physically exist.** No platform YouTube writes.
+
+
 ## Purpose
 
 This is the canonical pre-publication viewer-score ledger for finished generated
