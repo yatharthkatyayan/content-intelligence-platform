@@ -1,5 +1,15 @@
 # Platform Capabilities and Control Index
 
+## 2026-10-11 P0 OPERATING RULE — ONLY TWO CORRECTING CAPTION PASSES FOR FUTURE EPISODES
+
+This is an **agent-read requirement**, not a deployed endpoint change. Follow `AGENTS.md` newest P0 and `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md` newest P0 BEFORE invoking caption or Short workflow controls.
+
+**Future original-dub caption processing:** after one cached complete original-source `WHISPER_X` baseline and scoped large omitted-speech recovery, **Pass1 reviews AND fixes every known original indexed and unindexed source-speech error**, with corrected effective text/evidence and unsafe word-clock flags; **independent Pass2 rechecks every indexed word, every missing-speech span and all first-pass corrections**, fixes omissions and discrepancies, checks adjacent utterances and reconciles final decisions. Both passes must provide complete indexed/omission coverage and actual corrections—not just provisional findings. **No routine third/fourth correction pass.** Then submit one full `episode.transcript-verification.submit`, independently read `episode.transcript-verification` `READY` and zero ambiguous spans, and enforce separate native dialogue/creator narration/real clip audio QA before creative production and render.
+
+**Source119 exception:** existing two 1,733-word contextual reviews predate this integration and left corrections unapproved. Preserve them and perform **two additional TARGETED correction/reconciliation passes only for those incomplete flagged/gap regions**, then actual Spring submission/READY. Previous P0 text below referring to two additional passes is **source119 remediation history only**, not future standard.
+
+Direct ChatGPT listening to the whole original-dub audio remains deferred; all viable strict audio timing, native/creator caption identity, speech-boundary, mix and mastering checks remain mandatory. Neither CC cue timings nor contextual confidence authorizes invented native word clocks; unanchored actor speech remains `SOURCE_AUDIO_CAPTION_UNSAFE`. No audio code/model/worker deployed by changing documentation.
+
 ## 2026-10-11 P0 caption verification runtime interpretation and audio QA
 
 **Operator must read `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, `docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`, `docs/NEXT_SHORT_CREATION_SOP.md` latest P0 notes and source-specific risk/pass ledgers before invoking audio/transcript verification or starting post-caption production.**
