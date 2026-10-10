@@ -997,3 +997,14 @@ supports model-consumable MCP audio and an empirical test confirms it.
 The current audio/full-playback QA gap remains a ChatGPT media-consumption gap,
 not a reason to keep investing in tunnel transport.
 
+
+
+## Deferred activation — local generated/final export (2026-10-10)
+
+**Implementation has been committed but is NOT YET DEPLOYED:** media worker `app/final_short_promotion.py` + `main.py` POST `/api/v1/media/final-short/promote`, control-agent action `media.final-short.promote`, regression tests and normal updater gate. The user wants `generated/videos/` for *all* render versions while `generated/final/` must contain only explicitly QA-approved, SHA-verified masters with stable one-per-candidate filenames and metadata sidecars. Copy, don't move, the accepted source artifact. Never auto-promote based only on media-processing job completion or treat a final-folder copy as YouTube upload permission.
+
+**Activation blocked by active valuable local CPU work:** source119 JJK S03E12 full-episode 14s/2s WhisperX worker is currently RUNNING; deploying the changed media-worker/control-agent containers would interrupt that expensive running supervisor. After the authoritative ASR job reaches a safe terminal state, run the isolated local updater with focused worker/control tests, confirm exact deployed SHA/healthy containers, then explicitly QA-gate and copy two known current masters:
+- Maki source94 candidate1 **job36 r90e980ca**, SHA `7a68fecb7f57143757ad2f8c2e5f3e1b0a8324be17e12b2485c8200818720353` -> `generated/final/content-94-moment-hook-candidate-1-final.mp4`; **not rejected job35 r6f8a5886**.
+- Yuji source95 candidate0 **job39 r2168dc0f**, SHA `ac376b717f32d81b0eabec76075c8fc71472327ce2584c957b478616c3484df9` -> `generated/final/content-95-moment-hook-candidate-0-final.mp4`.
+
+Verify output SHA matches original and `.mp4.json` provenance manifest before calling activation complete. Zero YouTube API upload/schedule/visibility actions. **No copy or local folder creation has been performed by ChatGPT in the current local runtime.** See `docs/NEXT_SHORT_CREATION_SOP.md` Step26A and `docs/PLATFORM_CAPABILITIES.md` QA export section.
