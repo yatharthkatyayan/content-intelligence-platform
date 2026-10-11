@@ -1,0 +1,5839 @@
+{
+  "schema": "source119-targeted-independent-correction-pass2-v1",
+  "phase": 55,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "episode": "Jujutsu Kaisen S03E12 original English dub — Yuta Triple Domain aftermath",
+  "status": "PHASE55_FLAGGED_AND_UNINDEXED_SOURCE_SPEECH_REVIEW_SAVED_UNAPPROVED_NO_SPRING_READY",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "method": "Source-first contextual English-dub original raw transcript #3081, original CC #3083, source gaps, and original original-word immutable timing; compared to historical complete contextual Pass1, original independent contextual Pass2 and targeted Correction Pass1. This agent did NOT listen to actual dubbing. Prior review notes were visible so strict blind independence cannot be claimed. CC cue clocks are never genuine word clocks.",
+  "sourceData": {
+    "originalSourceIssue": 3081,
+    "originalCcIssue": 3083,
+    "historicalContextualPass1": "docs/transcript-verification/source-119-pass1-ledger.json",
+    "historicalContextualPass2": "docs/transcript-verification/source-119-pass2-1440-1599.json",
+    "targetedCorrectionPass1": "docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
+    "latestActualSpringVerificationIssue": 3244
+  },
+  "scope": {
+    "originalIndexedRange": [
+      1440,
+      1599
+    ],
+    "rangeSourceSeconds": [
+      1364.379,
+      1544.239
+    ],
+    "totalOriginalWordsInRange": 160,
+    "totalEpisodeRawWords": 1733,
+    "correctionPass2ContiguousIssueNavigation": [
+      0,
+      1599
+    ],
+    "cumulativeOriginalIndexScope": 1600,
+    "scopeCoveragePercent": 92.33,
+    "nextOriginalIndex": 1600
+  },
+  "originalIdentity": {
+    "comparedRawWordsToSpringHistoricalOriginalPass1HistoricalOriginalPass2TargetedCorrectionPass1": 160,
+    "exactOriginalIndexTextTimeConfidenceMatches": 160,
+    "mismatches": 0,
+    "originalWordClockChanges": 0,
+    "originalSourceTextMutations": 0
+  },
+  "all160OriginalIndexedWordIdentities": [
+    {
+      "index": 1440,
+      "rawOriginal": "it.",
+      "start": 1364.379,
+      "end": 1364.599,
+      "whisperConfidence": 0.632,
+      "originalEnglishDubCcCueIds": [
+        244,
+        245
+      ]
+    },
+    {
+      "index": 1441,
+      "rawOriginal": "When",
+      "start": 1364.739,
+      "end": 1364.859,
+      "whisperConfidence": 0.636,
+      "originalEnglishDubCcCueIds": [
+        244,
+        245
+      ]
+    },
+    {
+      "index": 1442,
+      "rawOriginal": "did",
+      "start": 1364.899,
+      "end": 1364.999,
+      "whisperConfidence": 0.861,
+      "originalEnglishDubCcCueIds": [
+        244,
+        245
+      ]
+    },
+    {
+      "index": 1443,
+      "rawOriginal": "he",
+      "start": 1365.023,
+      "end": 1365.123,
+      "whisperConfidence": 0.718,
+      "originalEnglishDubCcCueIds": [
+        245
+      ]
+    },
+    {
+      "index": 1444,
+      "rawOriginal": "satisfy",
+      "start": 1365.163,
+      "end": 1365.643,
+      "whisperConfidence": 0.79,
+      "originalEnglishDubCcCueIds": [
+        245
+      ]
+    },
+    {
+      "index": 1445,
+      "rawOriginal": "those",
+      "start": 1365.664,
+      "end": 1365.804,
+      "whisperConfidence": 0.894,
+      "originalEnglishDubCcCueIds": [
+        245
+      ]
+    },
+    {
+      "index": 1446,
+      "rawOriginal": "conditions?",
+      "start": 1365.844,
+      "end": 1366.284,
+      "whisperConfidence": 0.901,
+      "originalEnglishDubCcCueIds": [
+        245,
+        246
+      ]
+    },
+    {
+      "index": 1447,
+      "rawOriginal": "While",
+      "start": 1366.564,
+      "end": 1366.704,
+      "whisperConfidence": 0.509,
+      "originalEnglishDubCcCueIds": [
+        245,
+        246
+      ]
+    },
+    {
+      "index": 1448,
+      "rawOriginal": "I",
+      "start": 1366.765,
+      "end": 1366.845,
+      "whisperConfidence": 0.623,
+      "originalEnglishDubCcCueIds": [
+        245,
+        246
+      ]
+    },
+    {
+      "index": 1449,
+      "rawOriginal": "wasn't",
+      "start": 1366.865,
+      "end": 1367.105,
+      "whisperConfidence": 0.749,
+      "originalEnglishDubCcCueIds": [
+        245,
+        246
+      ]
+    },
+    {
+      "index": 1450,
+      "rawOriginal": "looking?",
+      "start": 1367.125,
+      "end": 1367.425,
+      "whisperConfidence": 0.945,
+      "originalEnglishDubCcCueIds": [
+        246
+      ]
+    },
+    {
+      "index": 1451,
+      "rawOriginal": "Maybe",
+      "start": 1367.825,
+      "end": 1368.046,
+      "whisperConfidence": 0.885,
+      "originalEnglishDubCcCueIds": [
+        246
+      ]
+    },
+    {
+      "index": 1452,
+      "rawOriginal": "there",
+      "start": 1368.066,
+      "end": 1368.206,
+      "whisperConfidence": 0.732,
+      "originalEnglishDubCcCueIds": [
+        246
+      ]
+    },
+    {
+      "index": 1453,
+      "rawOriginal": "aren't",
+      "start": 1368.226,
+      "end": 1368.726,
+      "whisperConfidence": 0.667,
+      "originalEnglishDubCcCueIds": [
+        246
+      ]
+    },
+    {
+      "index": 1454,
+      "rawOriginal": "any!",
+      "start": 1370.188,
+      "end": 1372.53,
+      "whisperConfidence": 0.784,
+      "originalEnglishDubCcCueIds": []
+    },
+    {
+      "index": 1455,
+      "rawOriginal": "That",
+      "start": 1372.77,
+      "end": 1373.631,
+      "whisperConfidence": 0.81,
+      "originalEnglishDubCcCueIds": [
+        247
+      ]
+    },
+    {
+      "index": 1456,
+      "rawOriginal": "was",
+      "start": 1374.111,
+      "end": 1374.271,
+      "whisperConfidence": 0.464,
+      "originalEnglishDubCcCueIds": [
+        247
+      ]
+    },
+    {
+      "index": 1457,
+      "rawOriginal": "when",
+      "start": 1374.311,
+      "end": 1374.451,
+      "whisperConfidence": 0.322,
+      "originalEnglishDubCcCueIds": [
+        247
+      ]
+    },
+    {
+      "index": 1458,
+      "rawOriginal": "he",
+      "start": 1374.492,
+      "end": 1374.592,
+      "whisperConfidence": 0.296,
+      "originalEnglishDubCcCueIds": [
+        247
+      ]
+    },
+    {
+      "index": 1459,
+      "rawOriginal": "did",
+      "start": 1374.632,
+      "end": 1374.812,
+      "whisperConfidence": 0.562,
+      "originalEnglishDubCcCueIds": [
+        247
+      ]
+    },
+    {
+      "index": 1460,
+      "rawOriginal": "it!",
+      "start": 1374.892,
+      "end": 1375.072,
+      "whisperConfidence": 0.604,
+      "originalEnglishDubCcCueIds": [
+        247,
+        248
+      ]
+    },
+    {
+      "index": 1461,
+      "rawOriginal": "Say",
+      "start": 1375.813,
+      "end": 1376.073,
+      "whisperConfidence": 0.568,
+      "originalEnglishDubCcCueIds": [
+        247,
+        248
+      ]
+    },
+    {
+      "index": 1462,
+      "rawOriginal": "nice,",
+      "start": 1376.093,
+      "end": 1376.253,
+      "whisperConfidence": 0.456,
+      "originalEnglishDubCcCueIds": [
+        248
+      ]
+    },
+    {
+      "index": 1463,
+      "rawOriginal": "Breaker!",
+      "start": 1376.333,
+      "end": 1376.734,
+      "whisperConfidence": 0.568,
+      "originalEnglishDubCcCueIds": [
+        248
+      ]
+    },
+    {
+      "index": 1464,
+      "rawOriginal": "Breaker",
+      "start": 1376.354,
+      "end": 1380.862,
+      "whisperConfidence": 0.798,
+      "originalEnglishDubCcCueIds": [
+        248
+      ]
+    },
+    {
+      "index": 1465,
+      "rawOriginal": "Five",
+      "start": 1380.962,
+      "end": 1381.383,
+      "whisperConfidence": 0.541,
+      "originalEnglishDubCcCueIds": []
+    },
+    {
+      "index": 1466,
+      "rawOriginal": "minutes",
+      "start": 1386.512,
+      "end": 1386.933,
+      "whisperConfidence": 0.476,
+      "originalEnglishDubCcCueIds": []
+    },
+    {
+      "index": 1467,
+      "rawOriginal": "minutes.",
+      "start": 1389.158,
+      "end": 1389.999,
+      "whisperConfidence": 0.418,
+      "originalEnglishDubCcCueIds": [
+        249
+      ]
+    },
+    {
+      "index": 1468,
+      "rawOriginal": "Okotsu's",
+      "start": 1390.3,
+      "end": 1390.86,
+      "whisperConfidence": 0.563,
+      "originalEnglishDubCcCueIds": [
+        249,
+        250
+      ]
+    },
+    {
+      "index": 1469,
+      "rawOriginal": "connection",
+      "start": 1390.9,
+      "end": 1391.301,
+      "whisperConfidence": 0.929,
+      "originalEnglishDubCcCueIds": [
+        249,
+        250
+      ]
+    },
+    {
+      "index": 1470,
+      "rawOriginal": "to",
+      "start": 1391.321,
+      "end": 1391.421,
+      "whisperConfidence": 0.936,
+      "originalEnglishDubCcCueIds": [
+        250
+      ]
+    },
+    {
+      "index": 1471,
+      "rawOriginal": "Rika",
+      "start": 1391.461,
+      "end": 1391.821,
+      "whisperConfidence": 0.83,
+      "originalEnglishDubCcCueIds": [
+        250
+      ]
+    },
+    {
+      "index": 1472,
+      "rawOriginal": "was",
+      "start": 1392.282,
+      "end": 1392.442,
+      "whisperConfidence": 0.973,
+      "originalEnglishDubCcCueIds": [
+        250
+      ]
+    },
+    {
+      "index": 1473,
+      "rawOriginal": "seven.",
+      "start": 1392.602,
+      "end": 1392.963,
+      "whisperConfidence": 0.702,
+      "originalEnglishDubCcCueIds": [
+        250
+      ]
+    },
+    {
+      "index": 1474,
+      "rawOriginal": "There's",
+      "start": 1405.314,
+      "end": 1405.555,
+      "whisperConfidence": 0.27,
+      "originalEnglishDubCcCueIds": [
+        253
+      ]
+    },
+    {
+      "index": 1475,
+      "rawOriginal": "still",
+      "start": 1405.595,
+      "end": 1406.257,
+      "whisperConfidence": 0.669,
+      "originalEnglishDubCcCueIds": [
+        253
+      ]
+    },
+    {
+      "index": 1476,
+      "rawOriginal": "more",
+      "start": 1409.427,
+      "end": 1409.687,
+      "whisperConfidence": 0.604,
+      "originalEnglishDubCcCueIds": []
+    },
+    {
+      "index": 1477,
+      "rawOriginal": "after",
+      "start": 1410.008,
+      "end": 1410.711,
+      "whisperConfidence": 0.614,
+      "originalEnglishDubCcCueIds": [
+        254
+      ]
+    },
+    {
+      "index": 1478,
+      "rawOriginal": "going",
+      "start": 1410.911,
+      "end": 1411.192,
+      "whisperConfidence": 0.491,
+      "originalEnglishDubCcCueIds": [
+        254
+      ]
+    },
+    {
+      "index": 1479,
+      "rawOriginal": "all",
+      "start": 1411.493,
+      "end": 1411.734,
+      "whisperConfidence": 0.573,
+      "originalEnglishDubCcCueIds": [
+        254
+      ]
+    },
+    {
+      "index": 1480,
+      "rawOriginal": "out!",
+      "start": 1412.155,
+      "end": 1412.376,
+      "whisperConfidence": 0.505,
+      "originalEnglishDubCcCueIds": [
+        254
+      ]
+    },
+    {
+      "index": 1481,
+      "rawOriginal": "No!",
+      "start": 1436.492,
+      "end": 1436.674,
+      "whisperConfidence": 0.482,
+      "originalEnglishDubCcCueIds": []
+    },
+    {
+      "index": 1482,
+      "rawOriginal": "does",
+      "start": 1449.03,
+      "end": 1449.151,
+      "whisperConfidence": 0.297,
+      "originalEnglishDubCcCueIds": [
+        259,
+        260
+      ]
+    },
+    {
+      "index": 1483,
+      "rawOriginal": "he",
+      "start": 1449.211,
+      "end": 1449.291,
+      "whisperConfidence": 0.332,
+      "originalEnglishDubCcCueIds": [
+        259,
+        260
+      ]
+    },
+    {
+      "index": 1484,
+      "rawOriginal": "mean?",
+      "start": 1449.331,
+      "end": 1449.532,
+      "whisperConfidence": 0.363,
+      "originalEnglishDubCcCueIds": [
+        259,
+        260
+      ]
+    },
+    {
+      "index": 1485,
+      "rawOriginal": "Is",
+      "start": 1467.666,
+      "end": 1467.827,
+      "whisperConfidence": 0.563,
+      "originalEnglishDubCcCueIds": [
+        261
+      ]
+    },
+    {
+      "index": 1486,
+      "rawOriginal": "that",
+      "start": 1468.348,
+      "end": 1468.509,
+      "whisperConfidence": 0.344,
+      "originalEnglishDubCcCueIds": [
+        261
+      ]
+    },
+    {
+      "index": 1487,
+      "rawOriginal": "my",
+      "start": 1468.529,
+      "end": 1468.589,
+      "whisperConfidence": 0.227,
+      "originalEnglishDubCcCueIds": [
+        261
+      ]
+    },
+    {
+      "index": 1488,
+      "rawOriginal": "technique?",
+      "start": 1468.649,
+      "end": 1469.231,
+      "whisperConfidence": 0.543,
+      "originalEnglishDubCcCueIds": [
+        261,
+        262
+      ]
+    },
+    {
+      "index": 1489,
+      "rawOriginal": "I",
+      "start": 1472.843,
+      "end": 1472.964,
+      "whisperConfidence": 0.932,
+      "originalEnglishDubCcCueIds": [
+        262
+      ]
+    },
+    {
+      "index": 1490,
+      "rawOriginal": "see.",
+      "start": 1473.058,
+      "end": 1473.378,
+      "whisperConfidence": 0.592,
+      "originalEnglishDubCcCueIds": [
+        262,
+        263
+      ]
+    },
+    {
+      "index": 1491,
+      "rawOriginal": "He",
+      "start": 1473.959,
+      "end": 1474.079,
+      "whisperConfidence": 0.892,
+      "originalEnglishDubCcCueIds": [
+        262,
+        263
+      ]
+    },
+    {
+      "index": 1492,
+      "rawOriginal": "sent",
+      "start": 1474.099,
+      "end": 1474.279,
+      "whisperConfidence": 0.475,
+      "originalEnglishDubCcCueIds": [
+        263
+      ]
+    },
+    {
+      "index": 1493,
+      "rawOriginal": "it",
+      "start": 1474.379,
+      "end": 1474.459,
+      "whisperConfidence": 0.32,
+      "originalEnglishDubCcCueIds": [
+        263
+      ]
+    },
+    {
+      "index": 1494,
+      "rawOriginal": "sailing",
+      "start": 1474.539,
+      "end": 1475,
+      "whisperConfidence": 0.658,
+      "originalEnglishDubCcCueIds": [
+        263
+      ]
+    },
+    {
+      "index": 1495,
+      "rawOriginal": "back",
+      "start": 1475.04,
+      "end": 1475.26,
+      "whisperConfidence": 0.885,
+      "originalEnglishDubCcCueIds": [
+        263
+      ]
+    },
+    {
+      "index": 1496,
+      "rawOriginal": "to",
+      "start": 1475.3,
+      "end": 1475.4,
+      "whisperConfidence": 0.976,
+      "originalEnglishDubCcCueIds": [
+        263
+      ]
+    },
+    {
+      "index": 1497,
+      "rawOriginal": "me.",
+      "start": 1475.44,
+      "end": 1475.56,
+      "whisperConfidence": 0.892,
+      "originalEnglishDubCcCueIds": [
+        263
+      ]
+    },
+    {
+      "index": 1498,
+      "rawOriginal": "Using",
+      "start": 1476.101,
+      "end": 1476.321,
+      "whisperConfidence": 0.299,
+      "originalEnglishDubCcCueIds": [
+        263
+      ]
+    },
+    {
+      "index": 1499,
+      "rawOriginal": "Uwo's",
+      "start": 1476.501,
+      "end": 1476.821,
+      "whisperConfidence": 0.586,
+      "originalEnglishDubCcCueIds": [
+        263
+      ]
+    },
+    {
+      "index": 1500,
+      "rawOriginal": "technique.",
+      "start": 1476.901,
+      "end": 1477.502,
+      "whisperConfidence": 0.634,
+      "originalEnglishDubCcCueIds": [
+        263
+      ]
+    },
+    {
+      "index": 1501,
+      "rawOriginal": "Thank",
+      "start": 1481.365,
+      "end": 1481.645,
+      "whisperConfidence": 0.929,
+      "originalEnglishDubCcCueIds": [
+        264
+      ]
+    },
+    {
+      "index": 1502,
+      "rawOriginal": "you,",
+      "start": 1481.685,
+      "end": 1481.865,
+      "whisperConfidence": 0.962,
+      "originalEnglishDubCcCueIds": [
+        264
+      ]
+    },
+    {
+      "index": 1503,
+      "rawOriginal": "Okunso.",
+      "start": 1481.885,
+      "end": 1482.406,
+      "whisperConfidence": 0.74,
+      "originalEnglishDubCcCueIds": [
+        264
+      ]
+    },
+    {
+      "index": 1504,
+      "rawOriginal": "I'm",
+      "start": 1489.863,
+      "end": 1490.004,
+      "whisperConfidence": 0.765,
+      "originalEnglishDubCcCueIds": [
+        265
+      ]
+    },
+    {
+      "index": 1505,
+      "rawOriginal": "full",
+      "start": 1490.449,
+      "end": 1490.772,
+      "whisperConfidence": 0.89,
+      "originalEnglishDubCcCueIds": [
+        265
+      ]
+    },
+    {
+      "index": 1506,
+      "rawOriginal": "now.",
+      "start": 1490.934,
+      "end": 1491.237,
+      "whisperConfidence": 0.897,
+      "originalEnglishDubCcCueIds": [
+        265
+      ]
+    },
+    {
+      "index": 1507,
+      "rawOriginal": "Okotsu,",
+      "start": 1509.566,
+      "end": 1510.247,
+      "whisperConfidence": 0.742,
+      "originalEnglishDubCcCueIds": [
+        266,
+        267
+      ]
+    },
+    {
+      "index": 1508,
+      "rawOriginal": "you're",
+      "start": 1510.667,
+      "end": 1510.848,
+      "whisperConfidence": 0.464,
+      "originalEnglishDubCcCueIds": [
+        267
+      ]
+    },
+    {
+      "index": 1509,
+      "rawOriginal": "too",
+      "start": 1510.888,
+      "end": 1511.068,
+      "whisperConfidence": 0.996,
+      "originalEnglishDubCcCueIds": [
+        267
+      ]
+    },
+    {
+      "index": 1510,
+      "rawOriginal": "soft.",
+      "start": 1511.188,
+      "end": 1511.688,
+      "whisperConfidence": 0.998,
+      "originalEnglishDubCcCueIds": [
+        267
+      ]
+    },
+    {
+      "index": 1511,
+      "rawOriginal": "That's",
+      "start": 1512.529,
+      "end": 1512.71,
+      "whisperConfidence": 0.367,
+      "originalEnglishDubCcCueIds": [
+        267,
+        268
+      ]
+    },
+    {
+      "index": 1512,
+      "rawOriginal": "not",
+      "start": 1512.75,
+      "end": 1512.99,
+      "whisperConfidence": 0.869,
+      "originalEnglishDubCcCueIds": [
+        267,
+        268
+      ]
+    },
+    {
+      "index": 1513,
+      "rawOriginal": "a",
+      "start": 1513.03,
+      "end": 1513.07,
+      "whisperConfidence": 0.606,
+      "originalEnglishDubCcCueIds": [
+        268
+      ]
+    },
+    {
+      "index": 1514,
+      "rawOriginal": "compliment.",
+      "start": 1513.13,
+      "end": 1513.751,
+      "whisperConfidence": 0.901,
+      "originalEnglishDubCcCueIds": [
+        268
+      ]
+    },
+    {
+      "index": 1515,
+      "rawOriginal": "Sparing",
+      "start": 1514.191,
+      "end": 1514.632,
+      "whisperConfidence": 0.861,
+      "originalEnglishDubCcCueIds": [
+        268,
+        269
+      ]
+    },
+    {
+      "index": 1516,
+      "rawOriginal": "the",
+      "start": 1514.672,
+      "end": 1514.752,
+      "whisperConfidence": 0.851,
+      "originalEnglishDubCcCueIds": [
+        268,
+        269
+      ]
+    },
+    {
+      "index": 1517,
+      "rawOriginal": "life",
+      "start": 1514.812,
+      "end": 1515.072,
+      "whisperConfidence": 0.752,
+      "originalEnglishDubCcCueIds": [
+        268,
+        269
+      ]
+    },
+    {
+      "index": 1518,
+      "rawOriginal": "of",
+      "start": 1515.112,
+      "end": 1515.192,
+      "whisperConfidence": 0.806,
+      "originalEnglishDubCcCueIds": [
+        269
+      ]
+    },
+    {
+      "index": 1519,
+      "rawOriginal": "a",
+      "start": 1515.252,
+      "end": 1515.272,
+      "whisperConfidence": 0.999,
+      "originalEnglishDubCcCueIds": [
+        269
+      ]
+    },
+    {
+      "index": 1520,
+      "rawOriginal": "sorcerer",
+      "start": 1515.373,
+      "end": 1515.873,
+      "whisperConfidence": 0.771,
+      "originalEnglishDubCcCueIds": [
+        269
+      ]
+    },
+    {
+      "index": 1521,
+      "rawOriginal": "who",
+      "start": 1515.913,
+      "end": 1516.053,
+      "whisperConfidence": 0.89,
+      "originalEnglishDubCcCueIds": [
+        269
+      ]
+    },
+    {
+      "index": 1522,
+      "rawOriginal": "fought",
+      "start": 1516.133,
+      "end": 1516.414,
+      "whisperConfidence": 0.87,
+      "originalEnglishDubCcCueIds": [
+        269
+      ]
+    },
+    {
+      "index": 1523,
+      "rawOriginal": "to",
+      "start": 1516.454,
+      "end": 1516.554,
+      "whisperConfidence": 0.989,
+      "originalEnglishDubCcCueIds": [
+        269
+      ]
+    },
+    {
+      "index": 1524,
+      "rawOriginal": "kill",
+      "start": 1516.574,
+      "end": 1516.694,
+      "whisperConfidence": 0.167,
+      "originalEnglishDubCcCueIds": [
+        269
+      ]
+    },
+    {
+      "index": 1525,
+      "rawOriginal": "you.",
+      "start": 1516.714,
+      "end": 1516.794,
+      "whisperConfidence": 0.249,
+      "originalEnglishDubCcCueIds": [
+        269
+      ]
+    },
+    {
+      "index": 1526,
+      "rawOriginal": "There's",
+      "start": 1516.814,
+      "end": 1516.954,
+      "whisperConfidence": 0.002,
+      "originalEnglishDubCcCueIds": [
+        269
+      ]
+    },
+    {
+      "index": 1527,
+      "rawOriginal": "nothing",
+      "start": 1517.014,
+      "end": 1517.295,
+      "whisperConfidence": 0.884,
+      "originalEnglishDubCcCueIds": [
+        269,
+        270
+      ]
+    },
+    {
+      "index": 1528,
+      "rawOriginal": "to",
+      "start": 1517.335,
+      "end": 1517.435,
+      "whisperConfidence": 0.906,
+      "originalEnglishDubCcCueIds": [
+        269,
+        270
+      ]
+    },
+    {
+      "index": 1529,
+      "rawOriginal": "gain",
+      "start": 1517.495,
+      "end": 1517.795,
+      "whisperConfidence": 0.781,
+      "originalEnglishDubCcCueIds": [
+        269,
+        270
+      ]
+    },
+    {
+      "index": 1530,
+      "rawOriginal": "from",
+      "start": 1517.835,
+      "end": 1517.975,
+      "whisperConfidence": 0.96,
+      "originalEnglishDubCcCueIds": [
+        269,
+        270
+      ]
+    },
+    {
+      "index": 1531,
+      "rawOriginal": "killing",
+      "start": 1518.036,
+      "end": 1518.356,
+      "whisperConfidence": 0.824,
+      "originalEnglishDubCcCueIds": [
+        270
+      ]
+    },
+    {
+      "index": 1532,
+      "rawOriginal": "you.",
+      "start": 1518.416,
+      "end": 1518.556,
+      "whisperConfidence": 0.955,
+      "originalEnglishDubCcCueIds": [
+        270
+      ]
+    },
+    {
+      "index": 1533,
+      "rawOriginal": "Uro",
+      "start": 1519.217,
+      "end": 1519.477,
+      "whisperConfidence": 0.83,
+      "originalEnglishDubCcCueIds": [
+        270
+      ]
+    },
+    {
+      "index": 1534,
+      "rawOriginal": "told",
+      "start": 1519.517,
+      "end": 1519.677,
+      "whisperConfidence": 0.829,
+      "originalEnglishDubCcCueIds": [
+        270
+      ]
+    },
+    {
+      "index": 1535,
+      "rawOriginal": "me",
+      "start": 1519.717,
+      "end": 1519.798,
+      "whisperConfidence": 0.774,
+      "originalEnglishDubCcCueIds": [
+        270
+      ]
+    },
+    {
+      "index": 1536,
+      "rawOriginal": "the",
+      "start": 1519.838,
+      "end": 1519.938,
+      "whisperConfidence": 0.945,
+      "originalEnglishDubCcCueIds": [
+        270
+      ]
+    },
+    {
+      "index": 1537,
+      "rawOriginal": "same",
+      "start": 1519.978,
+      "end": 1520.198,
+      "whisperConfidence": 0.69,
+      "originalEnglishDubCcCueIds": [
+        270
+      ]
+    },
+    {
+      "index": 1538,
+      "rawOriginal": "thing.",
+      "start": 1520.278,
+      "end": 1520.538,
+      "whisperConfidence": 0.879,
+      "originalEnglishDubCcCueIds": [
+        270
+      ]
+    },
+    {
+      "index": 1539,
+      "rawOriginal": "you",
+      "start": 1521.495,
+      "end": 1521.635,
+      "whisperConfidence": 0.954,
+      "originalEnglishDubCcCueIds": [
+        271
+      ]
+    },
+    {
+      "index": 1540,
+      "rawOriginal": "mean",
+      "start": 1521.675,
+      "end": 1521.855,
+      "whisperConfidence": 0.699,
+      "originalEnglishDubCcCueIds": [
+        271
+      ]
+    },
+    {
+      "index": 1541,
+      "rawOriginal": "that",
+      "start": 1521.895,
+      "end": 1522.075,
+      "whisperConfidence": 0.837,
+      "originalEnglishDubCcCueIds": [
+        271
+      ]
+    },
+    {
+      "index": 1542,
+      "rawOriginal": "woman's",
+      "start": 1522.135,
+      "end": 1522.495,
+      "whisperConfidence": 0.784,
+      "originalEnglishDubCcCueIds": [
+        271
+      ]
+    },
+    {
+      "index": 1543,
+      "rawOriginal": "still",
+      "start": 1522.575,
+      "end": 1522.895,
+      "whisperConfidence": 0.754,
+      "originalEnglishDubCcCueIds": [
+        271
+      ]
+    },
+    {
+      "index": 1544,
+      "rawOriginal": "alive",
+      "start": 1522.935,
+      "end": 1523.455,
+      "whisperConfidence": 0.874,
+      "originalEnglishDubCcCueIds": [
+        271
+      ]
+    },
+    {
+      "index": 1545,
+      "rawOriginal": "well",
+      "start": 1525.216,
+      "end": 1525.496,
+      "whisperConfidence": 0.927,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1546,
+      "rawOriginal": "I",
+      "start": 1525.936,
+      "end": 1525.977,
+      "whisperConfidence": 1,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1547,
+      "rawOriginal": "guess",
+      "start": 1526.017,
+      "end": 1526.217,
+      "whisperConfidence": 0.845,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1548,
+      "rawOriginal": "my",
+      "start": 1526.257,
+      "end": 1526.377,
+      "whisperConfidence": 0.96,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1549,
+      "rawOriginal": "blast",
+      "start": 1526.437,
+      "end": 1526.777,
+      "whisperConfidence": 0.917,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1550,
+      "rawOriginal": "was",
+      "start": 1526.817,
+      "end": 1527.077,
+      "whisperConfidence": 0.888,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1551,
+      "rawOriginal": "weaker",
+      "start": 1527.117,
+      "end": 1527.437,
+      "whisperConfidence": 0.942,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1552,
+      "rawOriginal": "after",
+      "start": 1527.497,
+      "end": 1527.697,
+      "whisperConfidence": 0.895,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1553,
+      "rawOriginal": "my",
+      "start": 1527.737,
+      "end": 1527.837,
+      "whisperConfidence": 1,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1554,
+      "rawOriginal": "domain",
+      "start": 1527.877,
+      "end": 1528.258,
+      "whisperConfidence": 0.896,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1555,
+      "rawOriginal": "expansion",
+      "start": 1528.318,
+      "end": 1528.938,
+      "whisperConfidence": 0.87,
+      "originalEnglishDubCcCueIds": [
+        272
+      ]
+    },
+    {
+      "index": 1556,
+      "rawOriginal": "hey",
+      "start": 1529.918,
+      "end": 1530.138,
+      "whisperConfidence": 0.747,
+      "originalEnglishDubCcCueIds": [
+        272,
+        273
+      ]
+    },
+    {
+      "index": 1557,
+      "rawOriginal": "what",
+      "start": 1530.318,
+      "end": 1530.438,
+      "whisperConfidence": 0.967,
+      "originalEnglishDubCcCueIds": [
+        273
+      ]
+    },
+    {
+      "index": 1558,
+      "rawOriginal": "was",
+      "start": 1530.478,
+      "end": 1530.559,
+      "whisperConfidence": 0.998,
+      "originalEnglishDubCcCueIds": [
+        273
+      ]
+    },
+    {
+      "index": 1559,
+      "rawOriginal": "it",
+      "start": 1530.639,
+      "end": 1530.699,
+      "whisperConfidence": 0.693,
+      "originalEnglishDubCcCueIds": [
+        273
+      ]
+    },
+    {
+      "index": 1560,
+      "rawOriginal": "she",
+      "start": 1530.739,
+      "end": 1530.839,
+      "whisperConfidence": 0.871,
+      "originalEnglishDubCcCueIds": [
+        273
+      ]
+    },
+    {
+      "index": 1561,
+      "rawOriginal": "kept",
+      "start": 1530.879,
+      "end": 1531.059,
+      "whisperConfidence": 0.851,
+      "originalEnglishDubCcCueIds": [
+        273
+      ]
+    },
+    {
+      "index": 1562,
+      "rawOriginal": "going",
+      "start": 1531.099,
+      "end": 1531.379,
+      "whisperConfidence": 0.857,
+      "originalEnglishDubCcCueIds": [
+        273
+      ]
+    },
+    {
+      "index": 1563,
+      "rawOriginal": "on",
+      "start": 1531.499,
+      "end": 1531.579,
+      "whisperConfidence": 0.855,
+      "originalEnglishDubCcCueIds": [
+        273
+      ]
+    },
+    {
+      "index": 1564,
+      "rawOriginal": "about",
+      "start": 1531.639,
+      "end": 1531.919,
+      "whisperConfidence": 0.899,
+      "originalEnglishDubCcCueIds": [
+        273
+      ]
+    },
+    {
+      "index": 1565,
+      "rawOriginal": "were",
+      "start": 1532.779,
+      "end": 1532.94,
+      "whisperConfidence": 0.525,
+      "originalEnglishDubCcCueIds": [
+        273,
+        274
+      ]
+    },
+    {
+      "index": 1566,
+      "rawOriginal": "having",
+      "start": 1533.074,
+      "end": 1533.294,
+      "whisperConfidence": 0.563,
+      "originalEnglishDubCcCueIds": [
+        274
+      ]
+    },
+    {
+      "index": 1567,
+      "rawOriginal": "a",
+      "start": 1533.314,
+      "end": 1533.334,
+      "whisperConfidence": 0.933,
+      "originalEnglishDubCcCueIds": [
+        274
+      ]
+    },
+    {
+      "index": 1568,
+      "rawOriginal": "lover",
+      "start": 1533.414,
+      "end": 1533.734,
+      "whisperConfidence": 0.905,
+      "originalEnglishDubCcCueIds": [
+        274
+      ]
+    },
+    {
+      "index": 1569,
+      "rawOriginal": "spat?",
+      "start": 1533.754,
+      "end": 1534.075,
+      "whisperConfidence": 0.71,
+      "originalEnglishDubCcCueIds": [
+        274,
+        275
+      ]
+    },
+    {
+      "index": 1570,
+      "rawOriginal": "Yeah,",
+      "start": 1534.435,
+      "end": 1534.835,
+      "whisperConfidence": 0.824,
+      "originalEnglishDubCcCueIds": [
+        274,
+        275
+      ]
+    },
+    {
+      "index": 1571,
+      "rawOriginal": "something",
+      "start": 1534.875,
+      "end": 1535.235,
+      "whisperConfidence": 0.892,
+      "originalEnglishDubCcCueIds": [
+        274,
+        275
+      ]
+    },
+    {
+      "index": 1572,
+      "rawOriginal": "like",
+      "start": 1535.295,
+      "end": 1535.455,
+      "whisperConfidence": 0.761,
+      "originalEnglishDubCcCueIds": [
+        275
+      ]
+    },
+    {
+      "index": 1573,
+      "rawOriginal": "that.",
+      "start": 1535.495,
+      "end": 1535.755,
+      "whisperConfidence": 0.891,
+      "originalEnglishDubCcCueIds": [
+        275
+      ]
+    },
+    {
+      "index": 1574,
+      "rawOriginal": "Yeah,",
+      "start": 1536.876,
+      "end": 1537.016,
+      "whisperConfidence": 0.223,
+      "originalEnglishDubCcCueIds": [
+        275,
+        276
+      ]
+    },
+    {
+      "index": 1575,
+      "rawOriginal": "don't",
+      "start": 1537.036,
+      "end": 1537.176,
+      "whisperConfidence": 0.45,
+      "originalEnglishDubCcCueIds": [
+        276
+      ]
+    },
+    {
+      "index": 1576,
+      "rawOriginal": "let",
+      "start": 1537.196,
+      "end": 1537.316,
+      "whisperConfidence": 0.931,
+      "originalEnglishDubCcCueIds": [
+        276
+      ]
+    },
+    {
+      "index": 1577,
+      "rawOriginal": "her",
+      "start": 1537.336,
+      "end": 1537.436,
+      "whisperConfidence": 0.671,
+      "originalEnglishDubCcCueIds": [
+        276
+      ]
+    },
+    {
+      "index": 1578,
+      "rawOriginal": "get",
+      "start": 1537.456,
+      "end": 1537.596,
+      "whisperConfidence": 0.748,
+      "originalEnglishDubCcCueIds": [
+        276
+      ]
+    },
+    {
+      "index": 1579,
+      "rawOriginal": "to",
+      "start": 1537.616,
+      "end": 1537.716,
+      "whisperConfidence": 0.705,
+      "originalEnglishDubCcCueIds": [
+        276
+      ]
+    },
+    {
+      "index": 1580,
+      "rawOriginal": "you.",
+      "start": 1537.736,
+      "end": 1538.016,
+      "whisperConfidence": 0.652,
+      "originalEnglishDubCcCueIds": [
+        276,
+        277
+      ]
+    },
+    {
+      "index": 1581,
+      "rawOriginal": "There's",
+      "start": 1538.577,
+      "end": 1538.777,
+      "whisperConfidence": 0.878,
+      "originalEnglishDubCcCueIds": [
+        276,
+        277
+      ]
+    },
+    {
+      "index": 1582,
+      "rawOriginal": "nothing",
+      "start": 1538.817,
+      "end": 1539.077,
+      "whisperConfidence": 0.913,
+      "originalEnglishDubCcCueIds": [
+        276,
+        277
+      ]
+    },
+    {
+      "index": 1583,
+      "rawOriginal": "I",
+      "start": 1539.137,
+      "end": 1539.177,
+      "whisperConfidence": 0.814,
+      "originalEnglishDubCcCueIds": [
+        277
+      ]
+    },
+    {
+      "index": 1584,
+      "rawOriginal": "can",
+      "start": 1539.217,
+      "end": 1539.357,
+      "whisperConfidence": 0.996,
+      "originalEnglishDubCcCueIds": [
+        277
+      ]
+    },
+    {
+      "index": 1585,
+      "rawOriginal": "say",
+      "start": 1539.437,
+      "end": 1539.617,
+      "whisperConfidence": 0.916,
+      "originalEnglishDubCcCueIds": [
+        277
+      ]
+    },
+    {
+      "index": 1586,
+      "rawOriginal": "to",
+      "start": 1539.657,
+      "end": 1539.737,
+      "whisperConfidence": 0.753,
+      "originalEnglishDubCcCueIds": [
+        277
+      ]
+    },
+    {
+      "index": 1587,
+      "rawOriginal": "that",
+      "start": 1539.777,
+      "end": 1539.937,
+      "whisperConfidence": 0.883,
+      "originalEnglishDubCcCueIds": [
+        277
+      ]
+    },
+    {
+      "index": 1588,
+      "rawOriginal": "woman",
+      "start": 1540.037,
+      "end": 1540.317,
+      "whisperConfidence": 0.887,
+      "originalEnglishDubCcCueIds": [
+        277
+      ]
+    },
+    {
+      "index": 1589,
+      "rawOriginal": "to",
+      "start": 1540.357,
+      "end": 1540.457,
+      "whisperConfidence": 0.746,
+      "originalEnglishDubCcCueIds": [
+        277
+      ]
+    },
+    {
+      "index": 1590,
+      "rawOriginal": "change",
+      "start": 1540.497,
+      "end": 1540.778,
+      "whisperConfidence": 0.86,
+      "originalEnglishDubCcCueIds": [
+        277
+      ]
+    },
+    {
+      "index": 1591,
+      "rawOriginal": "her",
+      "start": 1540.818,
+      "end": 1540.938,
+      "whisperConfidence": 0.82,
+      "originalEnglishDubCcCueIds": [
+        277
+      ]
+    },
+    {
+      "index": 1592,
+      "rawOriginal": "mind.",
+      "start": 1540.978,
+      "end": 1541.298,
+      "whisperConfidence": 0.862,
+      "originalEnglishDubCcCueIds": [
+        277
+      ]
+    },
+    {
+      "index": 1593,
+      "rawOriginal": "Anything",
+      "start": 1542.418,
+      "end": 1542.779,
+      "whisperConfidence": 0.854,
+      "originalEnglishDubCcCueIds": [
+        278
+      ]
+    },
+    {
+      "index": 1594,
+      "rawOriginal": "I",
+      "start": 1542.819,
+      "end": 1542.899,
+      "whisperConfidence": 0.506,
+      "originalEnglishDubCcCueIds": [
+        278
+      ]
+    },
+    {
+      "index": 1595,
+      "rawOriginal": "do",
+      "start": 1542.959,
+      "end": 1543.159,
+      "whisperConfidence": 0.994,
+      "originalEnglishDubCcCueIds": [
+        278
+      ]
+    },
+    {
+      "index": 1596,
+      "rawOriginal": "say",
+      "start": 1543.259,
+      "end": 1543.499,
+      "whisperConfidence": 0.876,
+      "originalEnglishDubCcCueIds": [
+        278
+      ]
+    },
+    {
+      "index": 1597,
+      "rawOriginal": "will",
+      "start": 1543.779,
+      "end": 1543.959,
+      "whisperConfidence": 0.856,
+      "originalEnglishDubCcCueIds": [
+        278
+      ]
+    },
+    {
+      "index": 1598,
+      "rawOriginal": "lead",
+      "start": 1543.979,
+      "end": 1544.139,
+      "whisperConfidence": 0.915,
+      "originalEnglishDubCcCueIds": [
+        278
+      ]
+    },
+    {
+      "index": 1599,
+      "rawOriginal": "to",
+      "start": 1544.159,
+      "end": 1544.239,
+      "whisperConfidence": 0.805,
+      "originalEnglishDubCcCueIds": [
+        278
+      ]
+    }
+  ],
+  "reviewedFlaggedOriginalIndexes": [
+    1440,
+    1441,
+    1442,
+    1443,
+    1444,
+    1445,
+    1446,
+    1447,
+    1448,
+    1449,
+    1450,
+    1451,
+    1452,
+    1453,
+    1454,
+    1455,
+    1456,
+    1457,
+    1458,
+    1459,
+    1460,
+    1461,
+    1462,
+    1463,
+    1464,
+    1465,
+    1466,
+    1467,
+    1468,
+    1469,
+    1470,
+    1471,
+    1472,
+    1473,
+    1474,
+    1475,
+    1476,
+    1477,
+    1478,
+    1479,
+    1480,
+    1481,
+    1482,
+    1483,
+    1484,
+    1485,
+    1486,
+    1487,
+    1488,
+    1489,
+    1490,
+    1491,
+    1492,
+    1493,
+    1494,
+    1495,
+    1496,
+    1497,
+    1498,
+    1499,
+    1500,
+    1501,
+    1502,
+    1503,
+    1504,
+    1505,
+    1506,
+    1507,
+    1508,
+    1509,
+    1510,
+    1511,
+    1512,
+    1513,
+    1514,
+    1515,
+    1516,
+    1517,
+    1518,
+    1519,
+    1520,
+    1521,
+    1522,
+    1523,
+    1524,
+    1525,
+    1526,
+    1527,
+    1528,
+    1529,
+    1530,
+    1531,
+    1532,
+    1539,
+    1540,
+    1541,
+    1542,
+    1543,
+    1544,
+    1545,
+    1556,
+    1557,
+    1558,
+    1559,
+    1560,
+    1561,
+    1562,
+    1563,
+    1564,
+    1565,
+    1566,
+    1567,
+    1568,
+    1569,
+    1574,
+    1575,
+    1576,
+    1577,
+    1578,
+    1579,
+    1580,
+    1597,
+    1598,
+    1599
+  ],
+  "reviewedFlaggedCount": 124,
+  "flaggedOriginalWordReviewVerdicts": [
+    {
+      "originalIndex": 1440,
+      "original": "it.",
+      "absoluteWordSeconds": [
+        1364.379,
+        1364.599
+      ],
+      "whisperConfidence": 0.632,
+      "sourceCcClues": [
+        {
+          "cue": 244,
+          "start": 1362,
+          "end": 1365,
+          "text": "there should be strenuous conditions on it."
+        },
+        {
+          "cue": 245,
+          "start": 1364,
+          "end": 1367,
+          "text": "When did he satisfy those conditions?"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1441,
+      "original": "When",
+      "absoluteWordSeconds": [
+        1364.739,
+        1364.859
+      ],
+      "whisperConfidence": 0.636,
+      "sourceCcClues": [
+        {
+          "cue": 244,
+          "start": 1362,
+          "end": 1365,
+          "text": "there should be strenuous conditions on it."
+        },
+        {
+          "cue": 245,
+          "start": 1364,
+          "end": 1367,
+          "text": "When did he satisfy those conditions?"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1442,
+      "original": "did",
+      "absoluteWordSeconds": [
+        1364.899,
+        1364.999
+      ],
+      "whisperConfidence": 0.861,
+      "sourceCcClues": [
+        {
+          "cue": 244,
+          "start": 1362,
+          "end": 1365,
+          "text": "there should be strenuous conditions on it."
+        },
+        {
+          "cue": 245,
+          "start": 1364,
+          "end": 1367,
+          "text": "When did he satisfy those conditions?"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1443,
+      "original": "he",
+      "absoluteWordSeconds": [
+        1365.023,
+        1365.123
+      ],
+      "whisperConfidence": 0.718,
+      "sourceCcClues": [
+        {
+          "cue": 245,
+          "start": 1364,
+          "end": 1367,
+          "text": "When did he satisfy those conditions?"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1444,
+      "original": "satisfy",
+      "absoluteWordSeconds": [
+        1365.163,
+        1365.643
+      ],
+      "whisperConfidence": 0.79,
+      "sourceCcClues": [
+        {
+          "cue": 245,
+          "start": 1364,
+          "end": 1367,
+          "text": "When did he satisfy those conditions?"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1445,
+      "original": "those",
+      "absoluteWordSeconds": [
+        1365.664,
+        1365.804
+      ],
+      "whisperConfidence": 0.894,
+      "sourceCcClues": [
+        {
+          "cue": 245,
+          "start": 1364,
+          "end": 1367,
+          "text": "When did he satisfy those conditions?"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1446,
+      "original": "conditions?",
+      "absoluteWordSeconds": [
+        1365.844,
+        1366.284
+      ],
+      "whisperConfidence": 0.901,
+      "sourceCcClues": [
+        {
+          "cue": 245,
+          "start": 1364,
+          "end": 1367,
+          "text": "When did he satisfy those conditions?"
+        },
+        {
+          "cue": 246,
+          "start": 1366,
+          "end": 1370,
+          "text": "While I wasn't looking? Maybe there aren't any!"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1447,
+      "original": "While",
+      "absoluteWordSeconds": [
+        1366.564,
+        1366.704
+      ],
+      "whisperConfidence": 0.509,
+      "sourceCcClues": [
+        {
+          "cue": 245,
+          "start": 1364,
+          "end": 1367,
+          "text": "When did he satisfy those conditions?"
+        },
+        {
+          "cue": 246,
+          "start": 1366,
+          "end": 1370,
+          "text": "While I wasn't looking? Maybe there aren't any!"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1448,
+      "original": "I",
+      "absoluteWordSeconds": [
+        1366.765,
+        1366.845
+      ],
+      "whisperConfidence": 0.623,
+      "sourceCcClues": [
+        {
+          "cue": 245,
+          "start": 1364,
+          "end": 1367,
+          "text": "When did he satisfy those conditions?"
+        },
+        {
+          "cue": 246,
+          "start": 1366,
+          "end": 1370,
+          "text": "While I wasn't looking? Maybe there aren't any!"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1449,
+      "original": "wasn't",
+      "absoluteWordSeconds": [
+        1366.865,
+        1367.105
+      ],
+      "whisperConfidence": 0.749,
+      "sourceCcClues": [
+        {
+          "cue": 245,
+          "start": 1364,
+          "end": 1367,
+          "text": "When did he satisfy those conditions?"
+        },
+        {
+          "cue": 246,
+          "start": 1366,
+          "end": 1370,
+          "text": "While I wasn't looking? Maybe there aren't any!"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1450,
+      "original": "looking?",
+      "absoluteWordSeconds": [
+        1367.125,
+        1367.425
+      ],
+      "whisperConfidence": 0.945,
+      "sourceCcClues": [
+        {
+          "cue": 246,
+          "start": 1366,
+          "end": 1370,
+          "text": "While I wasn't looking? Maybe there aren't any!"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1451,
+      "original": "Maybe",
+      "absoluteWordSeconds": [
+        1367.825,
+        1368.046
+      ],
+      "whisperConfidence": 0.885,
+      "sourceCcClues": [
+        {
+          "cue": 246,
+          "start": 1366,
+          "end": 1370,
+          "text": "While I wasn't looking? Maybe there aren't any!"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1452,
+      "original": "there",
+      "absoluteWordSeconds": [
+        1368.066,
+        1368.206
+      ],
+      "whisperConfidence": 0.732,
+      "sourceCcClues": [
+        {
+          "cue": 246,
+          "start": 1366,
+          "end": 1370,
+          "text": "While I wasn't looking? Maybe there aren't any!"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1453,
+      "original": "aren't",
+      "absoluteWordSeconds": [
+        1368.226,
+        1368.726
+      ],
+      "whisperConfidence": 0.667,
+      "sourceCcClues": [
+        {
+          "cue": 246,
+          "start": 1366,
+          "end": 1370,
+          "text": "While I wasn't looking? Maybe there aren't any!"
+        }
+      ],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "The raw boundary `on it.` from 1439–1440 completes `conditions on it.` then `When did he satisfy those conditions?` and `Maybe there aren't any!`; original CC243–246 splices copy/But. Raw1454 `any!` spans 1370.188–1372.530 (2.342s) beyond cue246; source native caption clock unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1454,
+      "original": "any!",
+      "absoluteWordSeconds": [
+        1370.188,
+        1372.53
+      ],
+      "whisperConfidence": 0.784,
+      "sourceCcClues": [],
+      "reviewDisposition": "OVERLAPPING_CC_CUE_AND_TIMING_HOLD_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw any! holds 1370.188–1372.530 (2.342s), beyond CC246 cue end; cannot certify actual native spoken duration.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1455,
+      "original": "That",
+      "absoluteWordSeconds": [
+        1372.77,
+        1373.631
+      ],
+      "whisperConfidence": 0.81,
+      "sourceCcClues": [
+        {
+          "cue": 247,
+          "start": 1373,
+          "end": 1376,
+          "text": "That was when he did it!"
+        }
+      ],
+      "reviewDisposition": "SUSPECT_TECHNIQUE_PHRASE_LOW_ASR_CONFIDENCE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `That was when he did it! Say nice, Breaker! Breaker` vs CC247–248 `That was when he did it! Say nice, breaker!`; raw1456-1458 confidence0.464/0.322/0.296. Raw1463/1464 Breaker duplicate starts1376.333 and1376.354 and overlaps0.380s; index1464 holds4.508s. Technique phrase might be Thin Ice Breaker contextually, but original spoken word(s) cannot be proved from CC and are not inserted or suppressed.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1456,
+      "original": "was",
+      "absoluteWordSeconds": [
+        1374.111,
+        1374.271
+      ],
+      "whisperConfidence": 0.464,
+      "sourceCcClues": [
+        {
+          "cue": 247,
+          "start": 1373,
+          "end": 1376,
+          "text": "That was when he did it!"
+        }
+      ],
+      "reviewDisposition": "SUSPECT_TECHNIQUE_PHRASE_LOW_ASR_CONFIDENCE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'was' contextual, next 'when he did it' ASR confidence weak and CC247 text-only; original actor phonemes not checked.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1457,
+      "original": "when",
+      "absoluteWordSeconds": [
+        1374.311,
+        1374.451
+      ],
+      "whisperConfidence": 0.322,
+      "sourceCcClues": [
+        {
+          "cue": 247,
+          "start": 1373,
+          "end": 1376,
+          "text": "That was when he did it!"
+        }
+      ],
+      "reviewDisposition": "SUSPECT_TECHNIQUE_PHRASE_LOW_ASR_CONFIDENCE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'when' confidence .322; original CC247 lexical clue but no direct source word proof.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1458,
+      "original": "he",
+      "absoluteWordSeconds": [
+        1374.492,
+        1374.592
+      ],
+      "whisperConfidence": 0.296,
+      "sourceCcClues": [
+        {
+          "cue": 247,
+          "start": 1373,
+          "end": 1376,
+          "text": "That was when he did it!"
+        }
+      ],
+      "reviewDisposition": "SUSPECT_TECHNIQUE_PHRASE_LOW_ASR_CONFIDENCE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'he' confidence .296; original CC247 lexical clue but cannot approve from cue time.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1459,
+      "original": "did",
+      "absoluteWordSeconds": [
+        1374.632,
+        1374.812
+      ],
+      "whisperConfidence": 0.562,
+      "sourceCcClues": [
+        {
+          "cue": 247,
+          "start": 1373,
+          "end": 1376,
+          "text": "That was when he did it!"
+        }
+      ],
+      "reviewDisposition": "SUSPECT_TECHNIQUE_PHRASE_LOW_ASR_CONFIDENCE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `That was when he did it! Say nice, Breaker! Breaker` vs CC247–248 `That was when he did it! Say nice, breaker!`; raw1456-1458 confidence0.464/0.322/0.296. Raw1463/1464 Breaker duplicate starts1376.333 and1376.354 and overlaps0.380s; index1464 holds4.508s. Technique phrase might be Thin Ice Breaker contextually, but original spoken word(s) cannot be proved from CC and are not inserted or suppressed.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1460,
+      "original": "it!",
+      "absoluteWordSeconds": [
+        1374.892,
+        1375.072
+      ],
+      "whisperConfidence": 0.604,
+      "sourceCcClues": [
+        {
+          "cue": 247,
+          "start": 1373,
+          "end": 1376,
+          "text": "That was when he did it!"
+        },
+        {
+          "cue": 248,
+          "start": 1375,
+          "end": 1377,
+          "text": "Say nice, breaker!"
+        }
+      ],
+      "reviewDisposition": "SUSPECT_TECHNIQUE_PHRASE_LOW_ASR_CONFIDENCE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `That was when he did it! Say nice, Breaker! Breaker` vs CC247–248 `That was when he did it! Say nice, breaker!`; raw1456-1458 confidence0.464/0.322/0.296. Raw1463/1464 Breaker duplicate starts1376.333 and1376.354 and overlaps0.380s; index1464 holds4.508s. Technique phrase might be Thin Ice Breaker contextually, but original spoken word(s) cannot be proved from CC and are not inserted or suppressed.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1461,
+      "original": "Say",
+      "absoluteWordSeconds": [
+        1375.813,
+        1376.073
+      ],
+      "whisperConfidence": 0.568,
+      "sourceCcClues": [
+        {
+          "cue": 247,
+          "start": 1373,
+          "end": 1376,
+          "text": "That was when he did it!"
+        },
+        {
+          "cue": 248,
+          "start": 1375,
+          "end": 1377,
+          "text": "Say nice, breaker!"
+        }
+      ],
+      "reviewDisposition": "SUSPECT_TECHNIQUE_PHRASE_LOW_ASR_CONFIDENCE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'Say' in phrase 'Say nice, Breaker'; canonical Thin Ice Breaker theory does not prove dub said Thin Ice.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1462,
+      "original": "nice,",
+      "absoluteWordSeconds": [
+        1376.093,
+        1376.253
+      ],
+      "whisperConfidence": 0.456,
+      "sourceCcClues": [
+        {
+          "cue": 248,
+          "start": 1375,
+          "end": 1377,
+          "text": "Say nice, breaker!"
+        }
+      ],
+      "reviewDisposition": "SUSPECT_TECHNIQUE_PHRASE_LOW_ASR_CONFIDENCE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'nice,' in 'Say nice, Breaker!' might hide 'Ice'; do not convert to attack move without source audio.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1463,
+      "original": "Breaker!",
+      "absoluteWordSeconds": [
+        1376.333,
+        1376.734
+      ],
+      "whisperConfidence": 0.568,
+      "sourceCcClues": [
+        {
+          "cue": 248,
+          "start": 1375,
+          "end": 1377,
+          "text": "Say nice, breaker!"
+        }
+      ],
+      "reviewDisposition": "DUPLICATE_WORD_AND_CLOCK_OVERLAP_UNRESOLVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'Breaker!' overlaps next raw 'Breaker'; raw1463/1464 nearly identical starts with 0.38s clock overlap; actual repeat unproven.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1464,
+      "original": "Breaker",
+      "absoluteWordSeconds": [
+        1376.354,
+        1380.862
+      ],
+      "whisperConfidence": 0.798,
+      "sourceCcClues": [
+        {
+          "cue": 248,
+          "start": 1375,
+          "end": 1377,
+          "text": "Say nice, breaker!"
+        }
+      ],
+      "reviewDisposition": "DUPLICATE_WORD_AND_CLOCK_OVERLAP_UNRESOLVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'Breaker' spans1376.354–1380.862=4.508s and overlaps1463; duplicate/hold not safe for source captions.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1465,
+      "original": "Five",
+      "absoluteWordSeconds": [
+        1380.962,
+        1381.383
+      ],
+      "whisperConfidence": 0.541,
+      "sourceCcClues": [],
+      "reviewDisposition": "FIVE_MINUTE_DIALOGUE_SEGMENT_AND_LEXICAL_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'Five' at1380.962–1381.383 is separated by 5.129s from raw 'minutes'; original CC249 only has one 'Five minutes' at1388–1391. Keep whole source word clocks immutable.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1466,
+      "original": "minutes",
+      "absoluteWordSeconds": [
+        1386.512,
+        1386.933
+      ],
+      "whisperConfidence": 0.476,
+      "sourceCcClues": [],
+      "reviewDisposition": "FIVE_MINUTE_DIALOGUE_SEGMENT_AND_LEXICAL_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'minutes' starts1386.512; CC249 1388–1391 cannot establish its absolute original phoneme time.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1467,
+      "original": "minutes.",
+      "absoluteWordSeconds": [
+        1389.158,
+        1389.999
+      ],
+      "whisperConfidence": 0.418,
+      "sourceCcClues": [
+        {
+          "cue": 249,
+          "start": 1388,
+          "end": 1391,
+          "text": "Five minutes."
+        }
+      ],
+      "reviewDisposition": "FIVE_MINUTE_DIALOGUE_SEGMENT_AND_LEXICAL_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw additional 'minutes.' at1389.158 follows raw1466; possible repetition or displaced words, do not suppress without genuine audio.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1468,
+      "original": "Okotsu's",
+      "absoluteWordSeconds": [
+        1390.3,
+        1390.86
+      ],
+      "whisperConfidence": 0.563,
+      "sourceCcClues": [
+        {
+          "cue": 249,
+          "start": 1388,
+          "end": 1391,
+          "text": "Five minutes."
+        },
+        {
+          "cue": 250,
+          "start": 1390,
+          "end": 1394,
+          "text": "Okotsu's connection to Rika was seven."
+        }
+      ],
+      "reviewDisposition": "PROVISIONAL_TEXT_ONLY_ONE_TOKEN_EDIT",
+      "provisionalEffectiveText": "Okkotsu's",
+      "independentContextVerdict": "Canonical surname Okkotsu, raw/CC spell Okotsu's. Text-only one-token proposal; surrounding five-minute separation and 'seven' remain unresolved.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1469,
+      "original": "connection",
+      "absoluteWordSeconds": [
+        1390.9,
+        1391.301
+      ],
+      "whisperConfidence": 0.929,
+      "sourceCcClues": [
+        {
+          "cue": 249,
+          "start": 1388,
+          "end": 1391,
+          "text": "Five minutes."
+        },
+        {
+          "cue": 250,
+          "start": 1390,
+          "end": 1394,
+          "text": "Okotsu's connection to Rika was seven."
+        }
+      ],
+      "reviewDisposition": "SOURCE_AUDIO_CONTEXTUAL_ONLY_NOT_FINAL_APPROVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw Five 1380.962, minutes 1386.512, minutes.1389.158 with gaps, CC249 single Five minutes 1388–1391; raw1473 `seven.` vs CC250 `seven.` semantically questionable for Rika's time-limited connection (could be 'severed'), but phonemes not established. Only canonical Okkotsu spelling proposed at1468.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1470,
+      "original": "to",
+      "absoluteWordSeconds": [
+        1391.321,
+        1391.421
+      ],
+      "whisperConfidence": 0.936,
+      "sourceCcClues": [
+        {
+          "cue": 250,
+          "start": 1390,
+          "end": 1394,
+          "text": "Okotsu's connection to Rika was seven."
+        }
+      ],
+      "reviewDisposition": "SOURCE_AUDIO_CONTEXTUAL_ONLY_NOT_FINAL_APPROVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw Five 1380.962, minutes 1386.512, minutes.1389.158 with gaps, CC249 single Five minutes 1388–1391; raw1473 `seven.` vs CC250 `seven.` semantically questionable for Rika's time-limited connection (could be 'severed'), but phonemes not established. Only canonical Okkotsu spelling proposed at1468.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1471,
+      "original": "Rika",
+      "absoluteWordSeconds": [
+        1391.461,
+        1391.821
+      ],
+      "whisperConfidence": 0.83,
+      "sourceCcClues": [
+        {
+          "cue": 250,
+          "start": 1390,
+          "end": 1394,
+          "text": "Okotsu's connection to Rika was seven."
+        }
+      ],
+      "reviewDisposition": "SOURCE_AUDIO_CONTEXTUAL_ONLY_NOT_FINAL_APPROVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw Five 1380.962, minutes 1386.512, minutes.1389.158 with gaps, CC249 single Five minutes 1388–1391; raw1473 `seven.` vs CC250 `seven.` semantically questionable for Rika's time-limited connection (could be 'severed'), but phonemes not established. Only canonical Okkotsu spelling proposed at1468.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1472,
+      "original": "was",
+      "absoluteWordSeconds": [
+        1392.282,
+        1392.442
+      ],
+      "whisperConfidence": 0.973,
+      "sourceCcClues": [
+        {
+          "cue": 250,
+          "start": 1390,
+          "end": 1394,
+          "text": "Okotsu's connection to Rika was seven."
+        }
+      ],
+      "reviewDisposition": "SOURCE_AUDIO_CONTEXTUAL_ONLY_NOT_FINAL_APPROVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw Five 1380.962, minutes 1386.512, minutes.1389.158 with gaps, CC249 single Five minutes 1388–1391; raw1473 `seven.` vs CC250 `seven.` semantically questionable for Rika's time-limited connection (could be 'severed'), but phonemes not established. Only canonical Okkotsu spelling proposed at1468.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1473,
+      "original": "seven.",
+      "absoluteWordSeconds": [
+        1392.602,
+        1392.963
+      ],
+      "whisperConfidence": 0.702,
+      "sourceCcClues": [
+        {
+          "cue": 250,
+          "start": 1390,
+          "end": 1394,
+          "text": "Okotsu's connection to Rika was seven."
+        }
+      ],
+      "reviewDisposition": "FIVE_MINUTE_DIALOGUE_SEGMENT_AND_LEXICAL_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'seven.' in phrase 'Okkotsu's connection to Rika was seven' matches garbled CC250; 'severed' narratively plausible but NOT independently original-dub confirmed. Do not approve replacement.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1474,
+      "original": "There's",
+      "absoluteWordSeconds": [
+        1405.314,
+        1405.555
+      ],
+      "whisperConfidence": 0.27,
+      "sourceCcClues": [
+        {
+          "cue": 253,
+          "start": 1405,
+          "end": 1407,
+          "text": "Is this the feeling?"
+        }
+      ],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'There's' at1405.314 is in phrase CC254 at1410–1414 but CC253 at1405 says 'Is this the feeling?'; competing lines may be displaced.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1475,
+      "original": "still",
+      "absoluteWordSeconds": [
+        1405.595,
+        1406.257
+      ],
+      "whisperConfidence": 0.669,
+      "sourceCcClues": [
+        {
+          "cue": 253,
+          "start": 1405,
+          "end": 1407,
+          "text": "Is this the feeling?"
+        }
+      ],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'still' at1405.855; original CC254 similarly says there's still more, but CC253 cue starts earlier. Original actor source time uncertain.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1476,
+      "original": "more",
+      "absoluteWordSeconds": [
+        1409.427,
+        1409.687
+      ],
+      "whisperConfidence": 0.604,
+      "sourceCcClues": [],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'more' around1409s after3.17s no indexed words; cue semantics alone does not certify speaker timing.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1477,
+      "original": "after",
+      "absoluteWordSeconds": [
+        1410.008,
+        1410.711
+      ],
+      "whisperConfidence": 0.614,
+      "sourceCcClues": [
+        {
+          "cue": 254,
+          "start": 1410,
+          "end": 1414,
+          "text": "There's still more after going all out!"
+        }
+      ],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "After raw1473 at1392.963 raw word-free12.351s before There's at1405.314. CC251 There. and CC252 Yuu-chan absent original global raw; raw1474-1476 `There's still more` at1405–1409 differs CC253 `Is this the feeling?` and CC254 `There's still more after going all out!`. No acoustic title/word clock repair.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1478,
+      "original": "going",
+      "absoluteWordSeconds": [
+        1410.911,
+        1411.192
+      ],
+      "whisperConfidence": 0.491,
+      "sourceCcClues": [
+        {
+          "cue": 254,
+          "start": 1410,
+          "end": 1414,
+          "text": "There's still more after going all out!"
+        }
+      ],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "After raw1473 at1392.963 raw word-free12.351s before There's at1405.314. CC251 There. and CC252 Yuu-chan absent original global raw; raw1474-1476 `There's still more` at1405–1409 differs CC253 `Is this the feeling?` and CC254 `There's still more after going all out!`. No acoustic title/word clock repair.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1479,
+      "original": "all",
+      "absoluteWordSeconds": [
+        1411.493,
+        1411.734
+      ],
+      "whisperConfidence": 0.573,
+      "sourceCcClues": [
+        {
+          "cue": 254,
+          "start": 1410,
+          "end": 1414,
+          "text": "There's still more after going all out!"
+        }
+      ],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "After raw1473 at1392.963 raw word-free12.351s before There's at1405.314. CC251 There. and CC252 Yuu-chan absent original global raw; raw1474-1476 `There's still more` at1405–1409 differs CC253 `Is this the feeling?` and CC254 `There's still more after going all out!`. No acoustic title/word clock repair.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1480,
+      "original": "out!",
+      "absoluteWordSeconds": [
+        1412.155,
+        1412.376
+      ],
+      "whisperConfidence": 0.505,
+      "sourceCcClues": [
+        {
+          "cue": 254,
+          "start": 1410,
+          "end": 1414,
+          "text": "There's still more after going all out!"
+        }
+      ],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'out!' ends1412.376 before 24.116s raw word-free passage; dub CC255–257 has commentary/shouts, so do not label silence.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1481,
+      "original": "No!",
+      "absoluteWordSeconds": [
+        1436.492,
+        1436.674
+      ],
+      "whisperConfidence": 0.482,
+      "sourceCcClues": [],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'No!' at1436.492 followed by 12.356s word-free interval; CC257 later says 'We're done' at1441–1444. Mismatch not resolvable from CC cue clock.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1482,
+      "original": "does",
+      "absoluteWordSeconds": [
+        1449.03,
+        1449.151
+      ],
+      "whisperConfidence": 0.297,
+      "sourceCcClues": [
+        {
+          "cue": 259,
+          "start": 1448,
+          "end": 1451,
+          "text": "What does What?"
+        },
+        {
+          "cue": 260,
+          "start": 1449,
+          "end": 1450,
+          "text": "he mean?"
+        }
+      ],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'does' begins1449.03, confidence .297, while CC259–260 garbles 'What does What? he mean?' amid long preceding gap.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1483,
+      "original": "he",
+      "absoluteWordSeconds": [
+        1449.211,
+        1449.291
+      ],
+      "whisperConfidence": 0.332,
+      "sourceCcClues": [
+        {
+          "cue": 259,
+          "start": 1448,
+          "end": 1451,
+          "text": "What does What?"
+        },
+        {
+          "cue": 260,
+          "start": 1449,
+          "end": 1450,
+          "text": "he mean?"
+        }
+      ],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'he' confidence .332; CC260 text clue only.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1484,
+      "original": "mean?",
+      "absoluteWordSeconds": [
+        1449.331,
+        1449.532
+      ],
+      "whisperConfidence": 0.363,
+      "sourceCcClues": [
+        {
+          "cue": 259,
+          "start": 1448,
+          "end": 1451,
+          "text": "What does What?"
+        },
+        {
+          "cue": 260,
+          "start": 1449,
+          "end": 1450,
+          "text": "he mean?"
+        }
+      ],
+      "reviewDisposition": "MISSING_OR_DISPLACED_SOURCE_SPEECH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'mean?' ends1449.532 and next raw 'Is' starts1467.666, an18.134s word-free interval; CC has intervening questions.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1485,
+      "original": "Is",
+      "absoluteWordSeconds": [
+        1467.666,
+        1467.827
+      ],
+      "whisperConfidence": 0.563,
+      "sourceCcClues": [
+        {
+          "cue": 261,
+          "start": 1463,
+          "end": 1470,
+          "text": "Was that my technique?"
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'Is' at1467.666 in 'Is that my technique?' vs source CC261 'Was that my technique?' cannot confidently choose lexical replacement without original dub.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1486,
+      "original": "that",
+      "absoluteWordSeconds": [
+        1468.348,
+        1468.509
+      ],
+      "whisperConfidence": 0.344,
+      "sourceCcClues": [
+        {
+          "cue": 261,
+          "start": 1463,
+          "end": 1470,
+          "text": "Was that my technique?"
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'that' confidence .344; phrase speaker and CC261 cue are uncertain.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1487,
+      "original": "my",
+      "absoluteWordSeconds": [
+        1468.529,
+        1468.589
+      ],
+      "whisperConfidence": 0.227,
+      "sourceCcClues": [
+        {
+          "cue": 261,
+          "start": 1463,
+          "end": 1470,
+          "text": "Was that my technique?"
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'my' confidence .227; voice and word timing not verified.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1488,
+      "original": "technique?",
+      "absoluteWordSeconds": [
+        1468.649,
+        1469.231
+      ],
+      "whisperConfidence": 0.543,
+      "sourceCcClues": [
+        {
+          "cue": 261,
+          "start": 1463,
+          "end": 1470,
+          "text": "Was that my technique?"
+        },
+        {
+          "cue": 262,
+          "start": 1469,
+          "end": 1474,
+          "text": "I see."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "From raw1480 out!1412.376 to1481 No!1436.492 24.116s gap and then to1482 does1449.030 12.356s. CC255–258 speaks dessert and `We're done`/`What?`; CC259–260 doubles or garbles questions. Another18.134s gap precedes raw1485 Is1467.666 and CC261 has Was. Treat CC lexical/timing disputes and nonindexed genuine speech as blocked. | Raw `Is that my technique?` vs CC261 `Was that my technique?`, raw1491 `He sent it sailing back to me. Using Uwo's technique.` vs distorted CC263 `You sent it sailing back to using me Uro's technique.` Preserve Is/Was, He/You as ambiguous without true audio, only propose Uwo's→Uro's canonical spell.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1489,
+      "original": "I",
+      "absoluteWordSeconds": [
+        1472.843,
+        1472.964
+      ],
+      "whisperConfidence": 0.932,
+      "sourceCcClues": [
+        {
+          "cue": 262,
+          "start": 1469,
+          "end": 1474,
+          "text": "I see."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `Is that my technique?` vs CC261 `Was that my technique?`, raw1491 `He sent it sailing back to me. Using Uwo's technique.` vs distorted CC263 `You sent it sailing back to using me Uro's technique.` Preserve Is/Was, He/You as ambiguous without true audio, only propose Uwo's→Uro's canonical spell.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1490,
+      "original": "see.",
+      "absoluteWordSeconds": [
+        1473.058,
+        1473.378
+      ],
+      "whisperConfidence": 0.592,
+      "sourceCcClues": [
+        {
+          "cue": 262,
+          "start": 1469,
+          "end": 1474,
+          "text": "I see."
+        },
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `Is that my technique?` vs CC261 `Was that my technique?`, raw1491 `He sent it sailing back to me. Using Uwo's technique.` vs distorted CC263 `You sent it sailing back to using me Uro's technique.` Preserve Is/Was, He/You as ambiguous without true audio, only propose Uwo's→Uro's canonical spell.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1491,
+      "original": "He",
+      "absoluteWordSeconds": [
+        1473.959,
+        1474.079
+      ],
+      "whisperConfidence": 0.892,
+      "sourceCcClues": [
+        {
+          "cue": 262,
+          "start": 1469,
+          "end": 1474,
+          "text": "I see."
+        },
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'He sent it' vs CC263 'You sent it' conflicts in pronoun/person; do not substitute from garbled CC without genuine original actor sound.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1492,
+      "original": "sent",
+      "absoluteWordSeconds": [
+        1474.099,
+        1474.279
+      ],
+      "whisperConfidence": 0.475,
+      "sourceCcClues": [
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `Is that my technique?` vs CC261 `Was that my technique?`, raw1491 `He sent it sailing back to me. Using Uwo's technique.` vs distorted CC263 `You sent it sailing back to using me Uro's technique.` Preserve Is/Was, He/You as ambiguous without true audio, only propose Uwo's→Uro's canonical spell.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1493,
+      "original": "it",
+      "absoluteWordSeconds": [
+        1474.379,
+        1474.459
+      ],
+      "whisperConfidence": 0.32,
+      "sourceCcClues": [
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'it' confidence .320 and CC263 interleaves words; source timing uncertain.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1494,
+      "original": "sailing",
+      "absoluteWordSeconds": [
+        1474.539,
+        1475
+      ],
+      "whisperConfidence": 0.658,
+      "sourceCcClues": [
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `Is that my technique?` vs CC261 `Was that my technique?`, raw1491 `He sent it sailing back to me. Using Uwo's technique.` vs distorted CC263 `You sent it sailing back to using me Uro's technique.` Preserve Is/Was, He/You as ambiguous without true audio, only propose Uwo's→Uro's canonical spell.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1495,
+      "original": "back",
+      "absoluteWordSeconds": [
+        1475.04,
+        1475.26
+      ],
+      "whisperConfidence": 0.885,
+      "sourceCcClues": [
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `Is that my technique?` vs CC261 `Was that my technique?`, raw1491 `He sent it sailing back to me. Using Uwo's technique.` vs distorted CC263 `You sent it sailing back to using me Uro's technique.` Preserve Is/Was, He/You as ambiguous without true audio, only propose Uwo's→Uro's canonical spell.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1496,
+      "original": "to",
+      "absoluteWordSeconds": [
+        1475.3,
+        1475.4
+      ],
+      "whisperConfidence": 0.976,
+      "sourceCcClues": [
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `Is that my technique?` vs CC261 `Was that my technique?`, raw1491 `He sent it sailing back to me. Using Uwo's technique.` vs distorted CC263 `You sent it sailing back to using me Uro's technique.` Preserve Is/Was, He/You as ambiguous without true audio, only propose Uwo's→Uro's canonical spell.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1497,
+      "original": "me.",
+      "absoluteWordSeconds": [
+        1475.44,
+        1475.56
+      ],
+      "whisperConfidence": 0.892,
+      "sourceCcClues": [
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `Is that my technique?` vs CC261 `Was that my technique?`, raw1491 `He sent it sailing back to me. Using Uwo's technique.` vs distorted CC263 `You sent it sailing back to using me Uro's technique.` Preserve Is/Was, He/You as ambiguous without true audio, only propose Uwo's→Uro's canonical spell.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1498,
+      "original": "Using",
+      "absoluteWordSeconds": [
+        1476.101,
+        1476.321
+      ],
+      "whisperConfidence": 0.299,
+      "sourceCcClues": [
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'Using' confidence .299; CC263 word order 'back to using me' is malformed, preserve contextual raw.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1499,
+      "original": "Uwo's",
+      "absoluteWordSeconds": [
+        1476.501,
+        1476.821
+      ],
+      "whisperConfidence": 0.586,
+      "sourceCcClues": [
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "PROVISIONAL_TEXT_ONLY_ONE_TOKEN_EDIT",
+      "provisionalEffectiveText": "Uro's",
+      "independentContextVerdict": "Original 'Uwo's' conflicts with CC263 'Uro's' and canonical Takako Uro. One-to-one name spelling safe as provisional, not phonemic certainty.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1500,
+      "original": "technique.",
+      "absoluteWordSeconds": [
+        1476.901,
+        1477.502
+      ],
+      "whisperConfidence": 0.634,
+      "sourceCcClues": [
+        {
+          "cue": 263,
+          "start": 1473,
+          "end": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        }
+      ],
+      "reviewDisposition": "CC_PRONOUN_OR_ACTOR_SPEECH_MISMATCH",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `Is that my technique?` vs CC261 `Was that my technique?`, raw1491 `He sent it sailing back to me. Using Uwo's technique.` vs distorted CC263 `You sent it sailing back to using me Uro's technique.` Preserve Is/Was, He/You as ambiguous without true audio, only propose Uwo's→Uro's canonical spell.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1501,
+      "original": "Thank",
+      "absoluteWordSeconds": [
+        1481.365,
+        1481.645
+      ],
+      "whisperConfidence": 0.929,
+      "sourceCcClues": [
+        {
+          "cue": 264,
+          "start": 1481,
+          "end": 1483,
+          "text": "Thank you, Okunso."
+        }
+      ],
+      "reviewDisposition": "NAMED_CHARACTER_OR_MISSING_SOURCE_AUDIO",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "CC264 and raw1503 both `Okunso.` at1481.885–1482.406 but this may be distinct character/name/phonetic; no confident canonical substitution. Original gap1482.406→1489.863 7.457s; gap1491.237→1509.566 18.329s with CC266–267 fragment `Oh, Gotsu`, name correction index1507 is text-only.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1502,
+      "original": "you,",
+      "absoluteWordSeconds": [
+        1481.685,
+        1481.865
+      ],
+      "whisperConfidence": 0.962,
+      "sourceCcClues": [
+        {
+          "cue": 264,
+          "start": 1481,
+          "end": 1483,
+          "text": "Thank you, Okunso."
+        }
+      ],
+      "reviewDisposition": "NAMED_CHARACTER_OR_MISSING_SOURCE_AUDIO",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "CC264 and raw1503 both `Okunso.` at1481.885–1482.406 but this may be distinct character/name/phonetic; no confident canonical substitution. Original gap1482.406→1489.863 7.457s; gap1491.237→1509.566 18.329s with CC266–267 fragment `Oh, Gotsu`, name correction index1507 is text-only.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1503,
+      "original": "Okunso.",
+      "absoluteWordSeconds": [
+        1481.885,
+        1482.406
+      ],
+      "whisperConfidence": 0.74,
+      "sourceCcClues": [
+        {
+          "cue": 264,
+          "start": 1481,
+          "end": 1483,
+          "text": "Thank you, Okunso."
+        }
+      ],
+      "reviewDisposition": "NAMED_CHARACTER_OR_MISSING_SOURCE_AUDIO",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw/CC264 'Okunso' is not assumed synonym for Okkotsu; maintain as disputed name.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1504,
+      "original": "I'm",
+      "absoluteWordSeconds": [
+        1489.863,
+        1490.004
+      ],
+      "whisperConfidence": 0.765,
+      "sourceCcClues": [
+        {
+          "cue": 265,
+          "start": 1489,
+          "end": 1492,
+          "text": "I'm full now."
+        }
+      ],
+      "reviewDisposition": "NAMED_CHARACTER_OR_MISSING_SOURCE_AUDIO",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "CC264 and raw1503 both `Okunso.` at1481.885–1482.406 but this may be distinct character/name/phonetic; no confident canonical substitution. Original gap1482.406→1489.863 7.457s; gap1491.237→1509.566 18.329s with CC266–267 fragment `Oh, Gotsu`, name correction index1507 is text-only.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1505,
+      "original": "full",
+      "absoluteWordSeconds": [
+        1490.449,
+        1490.772
+      ],
+      "whisperConfidence": 0.89,
+      "sourceCcClues": [
+        {
+          "cue": 265,
+          "start": 1489,
+          "end": 1492,
+          "text": "I'm full now."
+        }
+      ],
+      "reviewDisposition": "NAMED_CHARACTER_OR_MISSING_SOURCE_AUDIO",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "CC264 and raw1503 both `Okunso.` at1481.885–1482.406 but this may be distinct character/name/phonetic; no confident canonical substitution. Original gap1482.406→1489.863 7.457s; gap1491.237→1509.566 18.329s with CC266–267 fragment `Oh, Gotsu`, name correction index1507 is text-only.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1506,
+      "original": "now.",
+      "absoluteWordSeconds": [
+        1490.934,
+        1491.237
+      ],
+      "whisperConfidence": 0.897,
+      "sourceCcClues": [
+        {
+          "cue": 265,
+          "start": 1489,
+          "end": 1492,
+          "text": "I'm full now."
+        }
+      ],
+      "reviewDisposition": "NAMED_CHARACTER_OR_MISSING_SOURCE_AUDIO",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "CC264 and raw1503 both `Okunso.` at1481.885–1482.406 but this may be distinct character/name/phonetic; no confident canonical substitution. Original gap1482.406→1489.863 7.457s; gap1491.237→1509.566 18.329s with CC266–267 fragment `Oh, Gotsu`, name correction index1507 is text-only.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1507,
+      "original": "Okotsu,",
+      "absoluteWordSeconds": [
+        1509.566,
+        1510.247
+      ],
+      "whisperConfidence": 0.742,
+      "sourceCcClues": [
+        {
+          "cue": 266,
+          "start": 1499,
+          "end": 1510,
+          "text": "Oh,"
+        },
+        {
+          "cue": 267,
+          "start": 1509,
+          "end": 1513,
+          "text": "Gotsu. You're too soft."
+        }
+      ],
+      "reviewDisposition": "PROVISIONAL_TEXT_ONLY_ONE_TOKEN_EDIT",
+      "provisionalEffectiveText": "Okkotsu,",
+      "independentContextVerdict": "Canonical Okkotsu can replace raw 'Okotsu,' only as one-token spelling; CC266–267 fragments Oh/Gotsu and 18.329s missing source window precedes this word.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1508,
+      "original": "you're",
+      "absoluteWordSeconds": [
+        1510.667,
+        1510.848
+      ],
+      "whisperConfidence": 0.464,
+      "sourceCcClues": [
+        {
+          "cue": 267,
+          "start": 1509,
+          "end": 1513,
+          "text": "Gotsu. You're too soft."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1509,
+      "original": "too",
+      "absoluteWordSeconds": [
+        1510.888,
+        1511.068
+      ],
+      "whisperConfidence": 0.996,
+      "sourceCcClues": [
+        {
+          "cue": 267,
+          "start": 1509,
+          "end": 1513,
+          "text": "Gotsu. You're too soft."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1510,
+      "original": "soft.",
+      "absoluteWordSeconds": [
+        1511.188,
+        1511.688
+      ],
+      "whisperConfidence": 0.998,
+      "sourceCcClues": [
+        {
+          "cue": 267,
+          "start": 1509,
+          "end": 1513,
+          "text": "Gotsu. You're too soft."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1511,
+      "original": "That's",
+      "absoluteWordSeconds": [
+        1512.529,
+        1512.71
+      ],
+      "whisperConfidence": 0.367,
+      "sourceCcClues": [
+        {
+          "cue": 267,
+          "start": 1509,
+          "end": 1513,
+          "text": "Gotsu. You're too soft."
+        },
+        {
+          "cue": 268,
+          "start": 1512,
+          "end": 1515,
+          "text": "That's not a compliment."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1512,
+      "original": "not",
+      "absoluteWordSeconds": [
+        1512.75,
+        1512.99
+      ],
+      "whisperConfidence": 0.869,
+      "sourceCcClues": [
+        {
+          "cue": 267,
+          "start": 1509,
+          "end": 1513,
+          "text": "Gotsu. You're too soft."
+        },
+        {
+          "cue": 268,
+          "start": 1512,
+          "end": 1515,
+          "text": "That's not a compliment."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1513,
+      "original": "a",
+      "absoluteWordSeconds": [
+        1513.03,
+        1513.07
+      ],
+      "whisperConfidence": 0.606,
+      "sourceCcClues": [
+        {
+          "cue": 268,
+          "start": 1512,
+          "end": 1515,
+          "text": "That's not a compliment."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1514,
+      "original": "compliment.",
+      "absoluteWordSeconds": [
+        1513.13,
+        1513.751
+      ],
+      "whisperConfidence": 0.901,
+      "sourceCcClues": [
+        {
+          "cue": 268,
+          "start": 1512,
+          "end": 1515,
+          "text": "That's not a compliment."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1515,
+      "original": "Sparing",
+      "absoluteWordSeconds": [
+        1514.191,
+        1514.632
+      ],
+      "whisperConfidence": 0.861,
+      "sourceCcClues": [
+        {
+          "cue": 268,
+          "start": 1512,
+          "end": 1515,
+          "text": "That's not a compliment."
+        },
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1516,
+      "original": "the",
+      "absoluteWordSeconds": [
+        1514.672,
+        1514.752
+      ],
+      "whisperConfidence": 0.851,
+      "sourceCcClues": [
+        {
+          "cue": 268,
+          "start": 1512,
+          "end": 1515,
+          "text": "That's not a compliment."
+        },
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1517,
+      "original": "life",
+      "absoluteWordSeconds": [
+        1514.812,
+        1515.072
+      ],
+      "whisperConfidence": 0.752,
+      "sourceCcClues": [
+        {
+          "cue": 268,
+          "start": 1512,
+          "end": 1515,
+          "text": "That's not a compliment."
+        },
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1518,
+      "original": "of",
+      "absoluteWordSeconds": [
+        1515.112,
+        1515.192
+      ],
+      "whisperConfidence": 0.806,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1519,
+      "original": "a",
+      "absoluteWordSeconds": [
+        1515.252,
+        1515.272
+      ],
+      "whisperConfidence": 0.999,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1520,
+      "original": "sorcerer",
+      "absoluteWordSeconds": [
+        1515.373,
+        1515.873
+      ],
+      "whisperConfidence": 0.771,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1521,
+      "original": "who",
+      "absoluteWordSeconds": [
+        1515.913,
+        1516.053
+      ],
+      "whisperConfidence": 0.89,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1522,
+      "original": "fought",
+      "absoluteWordSeconds": [
+        1516.133,
+        1516.414
+      ],
+      "whisperConfidence": 0.87,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1523,
+      "original": "to",
+      "absoluteWordSeconds": [
+        1516.454,
+        1516.554
+      ],
+      "whisperConfidence": 0.989,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1524,
+      "original": "kill",
+      "absoluteWordSeconds": [
+        1516.574,
+        1516.694
+      ],
+      "whisperConfidence": 0.167,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'kill' confidence .167 within multi-speaker CC269–270 splice; native captions need genuine original source review.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1525,
+      "original": "you.",
+      "absoluteWordSeconds": [
+        1516.714,
+        1516.794
+      ],
+      "whisperConfidence": 0.249,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'you.' confidence .249 within same splice; source identity/timing unapproved.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1526,
+      "original": "There's",
+      "absoluteWordSeconds": [
+        1516.814,
+        1516.954
+      ],
+      "whisperConfidence": 0.002,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'There's' confidence .002 could be another speaker's response; original CC269 wrongly interleaves it into prior line.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1527,
+      "original": "nothing",
+      "absoluteWordSeconds": [
+        1517.014,
+        1517.295
+      ],
+      "whisperConfidence": 0.884,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        },
+        {
+          "cue": 270,
+          "start": 1517,
+          "end": 1521,
+          "text": "nothing to gain from killing you. Uro told me the same thing."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1528,
+      "original": "to",
+      "absoluteWordSeconds": [
+        1517.335,
+        1517.435
+      ],
+      "whisperConfidence": 0.906,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        },
+        {
+          "cue": 270,
+          "start": 1517,
+          "end": 1521,
+          "text": "nothing to gain from killing you. Uro told me the same thing."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1529,
+      "original": "gain",
+      "absoluteWordSeconds": [
+        1517.495,
+        1517.795
+      ],
+      "whisperConfidence": 0.781,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        },
+        {
+          "cue": 270,
+          "start": 1517,
+          "end": 1521,
+          "text": "nothing to gain from killing you. Uro told me the same thing."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1530,
+      "original": "from",
+      "absoluteWordSeconds": [
+        1517.835,
+        1517.975
+      ],
+      "whisperConfidence": 0.96,
+      "sourceCcClues": [
+        {
+          "cue": 269,
+          "start": 1514,
+          "end": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        },
+        {
+          "cue": 270,
+          "start": 1517,
+          "end": 1521,
+          "text": "nothing to gain from killing you. Uro told me the same thing."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1531,
+      "original": "killing",
+      "absoluteWordSeconds": [
+        1518.036,
+        1518.356
+      ],
+      "whisperConfidence": 0.824,
+      "sourceCcClues": [
+        {
+          "cue": 270,
+          "start": 1517,
+          "end": 1521,
+          "text": "nothing to gain from killing you. Uro told me the same thing."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1532,
+      "original": "you.",
+      "absoluteWordSeconds": [
+        1518.416,
+        1518.556
+      ],
+      "whisperConfidence": 0.955,
+      "sourceCcClues": [
+        {
+          "cue": 270,
+          "start": 1517,
+          "end": 1521,
+          "text": "nothing to gain from killing you. Uro told me the same thing."
+        }
+      ],
+      "reviewDisposition": "CC_INTERLEAVED_MULTI_SPEAKER_CAPTION_UNSAFE",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1524 `kill` confidence0.167,1525 `you`0.249 and1526 `There's`0.002 inside spliced dub CC269–270. Original clause `Sparing the life of a sorcerer who fought to kill you. There's nothing to gain...` may involve multiple actors. CC not word clock or exact speaker; source native caption unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1539,
+      "original": "you",
+      "absoluteWordSeconds": [
+        1521.495,
+        1521.635
+      ],
+      "whisperConfidence": 0.954,
+      "sourceCcClues": [
+        {
+          "cue": 271,
+          "start": 1521,
+          "end": 1524,
+          "text": "You mean that woman's still alive?"
+        }
+      ],
+      "reviewDisposition": "PROVISIONAL_TEXT_ONLY_ONE_TOKEN_EDIT",
+      "provisionalEffectiveText": "You",
+      "independentContextVerdict": "CC271 explicitly begins 'You mean...' as a separate question; proposed capitalization You; raw index/time remains unchanged.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1540,
+      "original": "mean",
+      "absoluteWordSeconds": [
+        1521.675,
+        1521.855
+      ],
+      "whisperConfidence": 0.699,
+      "sourceCcClues": [
+        {
+          "cue": 271,
+          "start": 1521,
+          "end": 1524,
+          "text": "You mean that woman's still alive?"
+        }
+      ],
+      "reviewDisposition": "SOURCE_AUDIO_CONTEXTUAL_ONLY_NOT_FINAL_APPROVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw starts `you mean ...` and `well` at new dialogue turns; only proposal case changes. Original1523.455→1525.216 gap is not proven silence.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1541,
+      "original": "that",
+      "absoluteWordSeconds": [
+        1521.895,
+        1522.075
+      ],
+      "whisperConfidence": 0.837,
+      "sourceCcClues": [
+        {
+          "cue": 271,
+          "start": 1521,
+          "end": 1524,
+          "text": "You mean that woman's still alive?"
+        }
+      ],
+      "reviewDisposition": "SOURCE_AUDIO_CONTEXTUAL_ONLY_NOT_FINAL_APPROVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw starts `you mean ...` and `well` at new dialogue turns; only proposal case changes. Original1523.455→1525.216 gap is not proven silence.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1542,
+      "original": "woman's",
+      "absoluteWordSeconds": [
+        1522.135,
+        1522.495
+      ],
+      "whisperConfidence": 0.784,
+      "sourceCcClues": [
+        {
+          "cue": 271,
+          "start": 1521,
+          "end": 1524,
+          "text": "You mean that woman's still alive?"
+        }
+      ],
+      "reviewDisposition": "SOURCE_AUDIO_CONTEXTUAL_ONLY_NOT_FINAL_APPROVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw starts `you mean ...` and `well` at new dialogue turns; only proposal case changes. Original1523.455→1525.216 gap is not proven silence.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1543,
+      "original": "still",
+      "absoluteWordSeconds": [
+        1522.575,
+        1522.895
+      ],
+      "whisperConfidence": 0.754,
+      "sourceCcClues": [
+        {
+          "cue": 271,
+          "start": 1521,
+          "end": 1524,
+          "text": "You mean that woman's still alive?"
+        }
+      ],
+      "reviewDisposition": "SOURCE_AUDIO_CONTEXTUAL_ONLY_NOT_FINAL_APPROVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw starts `you mean ...` and `well` at new dialogue turns; only proposal case changes. Original1523.455→1525.216 gap is not proven silence.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1544,
+      "original": "alive",
+      "absoluteWordSeconds": [
+        1522.935,
+        1523.455
+      ],
+      "whisperConfidence": 0.874,
+      "sourceCcClues": [
+        {
+          "cue": 271,
+          "start": 1521,
+          "end": 1524,
+          "text": "You mean that woman's still alive?"
+        }
+      ],
+      "reviewDisposition": "SOURCE_AUDIO_CONTEXTUAL_ONLY_NOT_FINAL_APPROVED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw starts `you mean ...` and `well` at new dialogue turns; only proposal case changes. Original1523.455→1525.216 gap is not proven silence.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1545,
+      "original": "well",
+      "absoluteWordSeconds": [
+        1525.216,
+        1525.496
+      ],
+      "whisperConfidence": 0.927,
+      "sourceCcClues": [
+        {
+          "cue": 272,
+          "start": 1525,
+          "end": 1530,
+          "text": "Well, I guess my blast was weaker after my domain expansion."
+        }
+      ],
+      "reviewDisposition": "PROVISIONAL_TEXT_ONLY_ONE_TOKEN_EDIT",
+      "provisionalEffectiveText": "Well",
+      "independentContextVerdict": "CC272 starts next sentence 'Well, I guess...' supporting capitalization Well only.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1556,
+      "original": "hey",
+      "absoluteWordSeconds": [
+        1529.918,
+        1530.138
+      ],
+      "whisperConfidence": 0.747,
+      "sourceCcClues": [
+        {
+          "cue": 272,
+          "start": 1525,
+          "end": 1530,
+          "text": "Well, I guess my blast was weaker after my domain expansion."
+        },
+        {
+          "cue": 273,
+          "start": 1529,
+          "end": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        }
+      ],
+      "reviewDisposition": "PROVISIONAL_TEXT_ONLY_ONE_TOKEN_EDIT",
+      "provisionalEffectiveText": "Hey",
+      "independentContextVerdict": "CC273 new spoken turn 'Hey, what was it...', supports capitalizing Hey without needing changed actor clock.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1557,
+      "original": "what",
+      "absoluteWordSeconds": [
+        1530.318,
+        1530.438
+      ],
+      "whisperConfidence": 0.967,
+      "sourceCcClues": [
+        {
+          "cue": 273,
+          "start": 1529,
+          "end": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1558,
+      "original": "was",
+      "absoluteWordSeconds": [
+        1530.478,
+        1530.559
+      ],
+      "whisperConfidence": 0.998,
+      "sourceCcClues": [
+        {
+          "cue": 273,
+          "start": 1529,
+          "end": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1559,
+      "original": "it",
+      "absoluteWordSeconds": [
+        1530.639,
+        1530.699
+      ],
+      "whisperConfidence": 0.693,
+      "sourceCcClues": [
+        {
+          "cue": 273,
+          "start": 1529,
+          "end": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1560,
+      "original": "she",
+      "absoluteWordSeconds": [
+        1530.739,
+        1530.839
+      ],
+      "whisperConfidence": 0.871,
+      "sourceCcClues": [
+        {
+          "cue": 273,
+          "start": 1529,
+          "end": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1561,
+      "original": "kept",
+      "absoluteWordSeconds": [
+        1530.879,
+        1531.059
+      ],
+      "whisperConfidence": 0.851,
+      "sourceCcClues": [
+        {
+          "cue": 273,
+          "start": 1529,
+          "end": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1562,
+      "original": "going",
+      "absoluteWordSeconds": [
+        1531.099,
+        1531.379
+      ],
+      "whisperConfidence": 0.857,
+      "sourceCcClues": [
+        {
+          "cue": 273,
+          "start": 1529,
+          "end": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1563,
+      "original": "on",
+      "absoluteWordSeconds": [
+        1531.499,
+        1531.579
+      ],
+      "whisperConfidence": 0.855,
+      "sourceCcClues": [
+        {
+          "cue": 273,
+          "start": 1529,
+          "end": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1564,
+      "original": "about",
+      "absoluteWordSeconds": [
+        1531.639,
+        1531.919
+      ],
+      "whisperConfidence": 0.899,
+      "sourceCcClues": [
+        {
+          "cue": 273,
+          "start": 1529,
+          "end": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1565,
+      "original": "were",
+      "absoluteWordSeconds": [
+        1532.779,
+        1532.94
+      ],
+      "whisperConfidence": 0.525,
+      "sourceCcClues": [
+        {
+          "cue": 273,
+          "start": 1529,
+          "end": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        },
+        {
+          "cue": 274,
+          "start": 1532,
+          "end": 1535,
+          "text": "Were you having a lover spat?"
+        }
+      ],
+      "reviewDisposition": "PROVISIONAL_TEXT_ONLY_ONE_TOKEN_EDIT",
+      "provisionalEffectiveText": "Were",
+      "independentContextVerdict": "Raw 'were having a lover spat?' vs CC274 'Were you having a lover spat?': capitalize 'Were' only, missing 'you' remains unindexed and native captions unsafe.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1566,
+      "original": "having",
+      "absoluteWordSeconds": [
+        1533.074,
+        1533.294
+      ],
+      "whisperConfidence": 0.563,
+      "sourceCcClues": [
+        {
+          "cue": 274,
+          "start": 1532,
+          "end": 1535,
+          "text": "Were you having a lover spat?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1567,
+      "original": "a",
+      "absoluteWordSeconds": [
+        1533.314,
+        1533.334
+      ],
+      "whisperConfidence": 0.933,
+      "sourceCcClues": [
+        {
+          "cue": 274,
+          "start": 1532,
+          "end": 1535,
+          "text": "Were you having a lover spat?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1568,
+      "original": "lover",
+      "absoluteWordSeconds": [
+        1533.414,
+        1533.734
+      ],
+      "whisperConfidence": 0.905,
+      "sourceCcClues": [
+        {
+          "cue": 274,
+          "start": 1532,
+          "end": 1535,
+          "text": "Were you having a lover spat?"
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1569,
+      "original": "spat?",
+      "absoluteWordSeconds": [
+        1533.754,
+        1534.075
+      ],
+      "whisperConfidence": 0.71,
+      "sourceCcClues": [
+        {
+          "cue": 274,
+          "start": 1532,
+          "end": 1535,
+          "text": "Were you having a lover spat?"
+        },
+        {
+          "cue": 275,
+          "start": 1534,
+          "end": 1537,
+          "text": "Yeah, something like that."
+        }
+      ],
+      "reviewDisposition": "MISSING_PRONOUN_POTENTIALLY_UNALIGNED",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw `hey` sentence start case-only; raw1565–1569 `were having a lover spat?` vs CC274 `Were you having a lover spat?` missing a standalone `you` after Were, no original timed index. Preserve lexical omission risk even after Were capitalization.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1574,
+      "original": "Yeah,",
+      "absoluteWordSeconds": [
+        1536.876,
+        1537.016
+      ],
+      "whisperConfidence": 0.223,
+      "sourceCcClues": [
+        {
+          "cue": 275,
+          "start": 1534,
+          "end": 1537,
+          "text": "Yeah, something like that."
+        },
+        {
+          "cue": 276,
+          "start": 1536,
+          "end": 1539,
+          "text": "Eh, don't let her get to you."
+        }
+      ],
+      "reviewDisposition": "INTERJECTION_PHONETIC_ORIGINAL_AUDIO_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Original 'Yeah,' confidence .223 vs CC276 'Eh,'; cannot change actor interjection from text-only evidence.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1575,
+      "original": "don't",
+      "absoluteWordSeconds": [
+        1537.036,
+        1537.176
+      ],
+      "whisperConfidence": 0.45,
+      "sourceCcClues": [
+        {
+          "cue": 276,
+          "start": 1536,
+          "end": 1539,
+          "text": "Eh, don't let her get to you."
+        }
+      ],
+      "reviewDisposition": "INTERJECTION_PHONETIC_ORIGINAL_AUDIO_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1574 `Yeah,` with confidence0.223 whereas CC276 `Eh, don't let her get to you`. Do not force phonetic lexical replacement; raw1575 `don't`0.450, original actor speech needs true verification.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1576,
+      "original": "let",
+      "absoluteWordSeconds": [
+        1537.196,
+        1537.316
+      ],
+      "whisperConfidence": 0.931,
+      "sourceCcClues": [
+        {
+          "cue": 276,
+          "start": 1536,
+          "end": 1539,
+          "text": "Eh, don't let her get to you."
+        }
+      ],
+      "reviewDisposition": "INTERJECTION_PHONETIC_ORIGINAL_AUDIO_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1574 `Yeah,` with confidence0.223 whereas CC276 `Eh, don't let her get to you`. Do not force phonetic lexical replacement; raw1575 `don't`0.450, original actor speech needs true verification.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1577,
+      "original": "her",
+      "absoluteWordSeconds": [
+        1537.336,
+        1537.436
+      ],
+      "whisperConfidence": 0.671,
+      "sourceCcClues": [
+        {
+          "cue": 276,
+          "start": 1536,
+          "end": 1539,
+          "text": "Eh, don't let her get to you."
+        }
+      ],
+      "reviewDisposition": "INTERJECTION_PHONETIC_ORIGINAL_AUDIO_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1574 `Yeah,` with confidence0.223 whereas CC276 `Eh, don't let her get to you`. Do not force phonetic lexical replacement; raw1575 `don't`0.450, original actor speech needs true verification.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1578,
+      "original": "get",
+      "absoluteWordSeconds": [
+        1537.456,
+        1537.596
+      ],
+      "whisperConfidence": 0.748,
+      "sourceCcClues": [
+        {
+          "cue": 276,
+          "start": 1536,
+          "end": 1539,
+          "text": "Eh, don't let her get to you."
+        }
+      ],
+      "reviewDisposition": "INTERJECTION_PHONETIC_ORIGINAL_AUDIO_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1574 `Yeah,` with confidence0.223 whereas CC276 `Eh, don't let her get to you`. Do not force phonetic lexical replacement; raw1575 `don't`0.450, original actor speech needs true verification.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1579,
+      "original": "to",
+      "absoluteWordSeconds": [
+        1537.616,
+        1537.716
+      ],
+      "whisperConfidence": 0.705,
+      "sourceCcClues": [
+        {
+          "cue": 276,
+          "start": 1536,
+          "end": 1539,
+          "text": "Eh, don't let her get to you."
+        }
+      ],
+      "reviewDisposition": "INTERJECTION_PHONETIC_ORIGINAL_AUDIO_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1574 `Yeah,` with confidence0.223 whereas CC276 `Eh, don't let her get to you`. Do not force phonetic lexical replacement; raw1575 `don't`0.450, original actor speech needs true verification.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1580,
+      "original": "you.",
+      "absoluteWordSeconds": [
+        1537.736,
+        1538.016
+      ],
+      "whisperConfidence": 0.652,
+      "sourceCcClues": [
+        {
+          "cue": 276,
+          "start": 1536,
+          "end": 1539,
+          "text": "Eh, don't let her get to you."
+        },
+        {
+          "cue": 277,
+          "start": 1538,
+          "end": 1542,
+          "text": "There's nothing I can say to that woman to change her mind."
+        }
+      ],
+      "reviewDisposition": "INTERJECTION_PHONETIC_ORIGINAL_AUDIO_UNCERTAINTY",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1574 `Yeah,` with confidence0.223 whereas CC276 `Eh, don't let her get to you`. Do not force phonetic lexical replacement; raw1575 `don't`0.450, original actor speech needs true verification.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1597,
+      "original": "will",
+      "absoluteWordSeconds": [
+        1543.779,
+        1543.959
+      ],
+      "whisperConfidence": 0.856,
+      "sourceCcClues": [
+        {
+          "cue": 278,
+          "start": 1542,
+          "end": 1546,
+          "text": "Anything I do say will lead to violence."
+        }
+      ],
+      "reviewDisposition": "SENTENCE_CONTINUES_NEXT_ORIGINAL_INDEX_SHARD",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1599 `to` at1544.159–1544.239 is not end of utterance, continues to raw1600 `violence.` at1544.299–1544.839. Separate genuinely source-aligned narrator diagnostic #3114 at1598.57–1604.756 belongs to next shard, not a reason to re-ASR.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1598,
+      "original": "lead",
+      "absoluteWordSeconds": [
+        1543.979,
+        1544.139
+      ],
+      "whisperConfidence": 0.915,
+      "sourceCcClues": [
+        {
+          "cue": 278,
+          "start": 1542,
+          "end": 1546,
+          "text": "Anything I do say will lead to violence."
+        }
+      ],
+      "reviewDisposition": "SENTENCE_CONTINUES_NEXT_ORIGINAL_INDEX_SHARD",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw1599 `to` at1544.159–1544.239 is not end of utterance, continues to raw1600 `violence.` at1544.299–1544.839. Separate genuinely source-aligned narrator diagnostic #3114 at1598.57–1604.756 belongs to next shard, not a reason to re-ASR.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    },
+    {
+      "originalIndex": 1599,
+      "original": "to",
+      "absoluteWordSeconds": [
+        1544.159,
+        1544.239
+      ],
+      "whisperConfidence": 0.805,
+      "sourceCcClues": [
+        {
+          "cue": 278,
+          "start": 1542,
+          "end": 1546,
+          "text": "Anything I do say will lead to violence."
+        }
+      ],
+      "reviewDisposition": "SENTENCE_CONTINUES_NEXT_ORIGINAL_INDEX_SHARD",
+      "provisionalEffectiveText": null,
+      "independentContextVerdict": "Raw 'to'1544.159–1544.239 immediately continues to original global index1600 'violence.' at1544.299s; shard boundary is not utterance boundary.",
+      "originalWordClockPreserved": true,
+      "directOriginalActorSoundHeard": false,
+      "ccTimingUsedForWordClock": false,
+      "finalSpringOverlayApproved": false,
+      "sourceNativeCaptionReady": false
+    }
+  ],
+  "priorPass2IndependentDisagreementSummary": {
+    "allPriorTargetedPass1FlaggedIndexesRevisited": 124,
+    "historicalContextPass2InitialProvisionalSpellingCount": 3,
+    "targetCorrectionPass1Drafts": 7,
+    "evidenceSupportedTextOnlyDrafts": 7,
+    "draftOneToOneEdits": [
+      {
+        "originalIndex": 1468,
+        "original": "Okotsu's",
+        "provisionalEffective": "Okkotsu's",
+        "kind": "CANONICAL_NAME",
+        "ccOrCanonicalSupport": "Dub CC250 and raw spell Okotsu's; canonical Yuta Okkotsu orthography. Five-minute Rika connection sentence is semantically suspect, so surname spelling is the only safe text-only proposal.",
+        "agreesWithPriorTargetedPass1": true,
+        "historicalContextPass2Suggested": true,
+        "nativeSourceTimingAltered": false,
+        "approvedForFinalSpringCorrection": false
+      },
+      {
+        "originalIndex": 1499,
+        "original": "Uwo's",
+        "provisionalEffective": "Uro's",
+        "kind": "CANONICAL_NAME",
+        "ccOrCanonicalSupport": "Raw `Uwo's` vs attached CC263 `Uro's`; canonical Takako Uro, no word-clock adjustment.",
+        "agreesWithPriorTargetedPass1": true,
+        "historicalContextPass2Suggested": true,
+        "nativeSourceTimingAltered": false,
+        "approvedForFinalSpringCorrection": false
+      },
+      {
+        "originalIndex": 1507,
+        "original": "Okotsu,",
+        "provisionalEffective": "Okkotsu,",
+        "kind": "CANONICAL_NAME",
+        "ccOrCanonicalSupport": "Raw `Okotsu,` vs fragmented CC266–267 `Oh, Gotsu` and canonical Yuta Okkotsu. Orthographic spelling only; speaker/native word cut and possible missing speech remain unverified.",
+        "agreesWithPriorTargetedPass1": true,
+        "historicalContextPass2Suggested": true,
+        "nativeSourceTimingAltered": false,
+        "approvedForFinalSpringCorrection": false
+      },
+      {
+        "originalIndex": 1539,
+        "original": "you",
+        "provisionalEffective": "You",
+        "kind": "SENTENCE_CAPITALIZATION",
+        "ccOrCanonicalSupport": "Original English-dub CC271 starts `You mean that woman's still alive?`; raw beginning `you` is only case change, preserve raw token and timestamp.",
+        "agreesWithPriorTargetedPass1": true,
+        "historicalContextPass2Suggested": false,
+        "nativeSourceTimingAltered": false,
+        "approvedForFinalSpringCorrection": false
+      },
+      {
+        "originalIndex": 1545,
+        "original": "well",
+        "provisionalEffective": "Well",
+        "kind": "SENTENCE_CAPITALIZATION",
+        "ccOrCanonicalSupport": "Dub CC272 starts `Well, I guess ...` and raw source well begins next sentence, case only.",
+        "agreesWithPriorTargetedPass1": true,
+        "historicalContextPass2Suggested": false,
+        "nativeSourceTimingAltered": false,
+        "approvedForFinalSpringCorrection": false
+      },
+      {
+        "originalIndex": 1556,
+        "original": "hey",
+        "provisionalEffective": "Hey",
+        "kind": "SENTENCE_CAPITALIZATION",
+        "ccOrCanonicalSupport": "Dub CC273 starts `Hey, what was it she kept going on about?` and original `hey` starts new turn, case only.",
+        "agreesWithPriorTargetedPass1": true,
+        "historicalContextPass2Suggested": false,
+        "nativeSourceTimingAltered": false,
+        "approvedForFinalSpringCorrection": false
+      },
+      {
+        "originalIndex": 1565,
+        "original": "were",
+        "provisionalEffective": "Were",
+        "kind": "SENTENCE_CAPITALIZATION_WITH_POSSIBLE_MISSING_YOU",
+        "ccOrCanonicalSupport": "Raw `were having a lover spat?` opens new clause, CC274 `Were you having a lover spat?` supports case-only; the possibly missing `you` is separately blocked with no native clock.",
+        "agreesWithPriorTargetedPass1": true,
+        "historicalContextPass2Suggested": false,
+        "nativeSourceTimingAltered": false,
+        "approvedForFinalSpringCorrection": false
+      }
+    ],
+    "sourceAudioStillNeededForMeaningfulNewWordsOrRetiming": true
+  },
+  "wordFreeGaps3SecondsOrLonger": [
+    {
+      "rawIndexBoundary": [
+        1465,
+        1466
+      ],
+      "sourceSeconds": [
+        1381.383,
+        1386.512
+      ],
+      "durationSeconds": 5.129,
+      "ccClues": [],
+      "disposition": "POSSIBLE_ORIGINAL_DUB_SPEECH_OR_PAUSE_UNPROVEN",
+      "sourceAudioCaptionSafe": false,
+      "declaredSilence": false,
+      "inventedWordClock": false,
+      "distinction": "Dub CC cues are narrative hints, not word-alignment or silence certification"
+    },
+    {
+      "rawIndexBoundary": [
+        1473,
+        1474
+      ],
+      "sourceSeconds": [
+        1392.963,
+        1405.314
+      ],
+      "durationSeconds": 12.351,
+      "ccClues": [
+        {
+          "cue": 250,
+          "sourceApproximateSeconds": [
+            1390,
+            1394
+          ],
+          "text": "Okotsu's connection to Rika was seven."
+        },
+        {
+          "cue": 251,
+          "sourceApproximateSeconds": [
+            1394,
+            1396
+          ],
+          "text": "There."
+        },
+        {
+          "cue": 252,
+          "sourceApproximateSeconds": [
+            1399,
+            1401
+          ],
+          "text": "Yuu-chan!"
+        },
+        {
+          "cue": 253,
+          "sourceApproximateSeconds": [
+            1405,
+            1407
+          ],
+          "text": "Is this the feeling?"
+        }
+      ],
+      "disposition": "POSSIBLE_ORIGINAL_DUB_SPEECH_OR_PAUSE_UNPROVEN",
+      "sourceAudioCaptionSafe": false,
+      "declaredSilence": false,
+      "inventedWordClock": false,
+      "distinction": "Original CC251/252 contains 'There'/'Yuu-chan' potentially spoken yet absent raw"
+    },
+    {
+      "rawIndexBoundary": [
+        1475,
+        1476
+      ],
+      "sourceSeconds": [
+        1406.257,
+        1409.427
+      ],
+      "durationSeconds": 3.17,
+      "ccClues": [
+        {
+          "cue": 253,
+          "sourceApproximateSeconds": [
+            1405,
+            1407
+          ],
+          "text": "Is this the feeling?"
+        }
+      ],
+      "disposition": "POSSIBLE_ORIGINAL_DUB_SPEECH_OR_PAUSE_UNPROVEN",
+      "sourceAudioCaptionSafe": false,
+      "declaredSilence": false,
+      "inventedWordClock": false,
+      "distinction": "Dub CC cues are narrative hints, not word-alignment or silence certification"
+    },
+    {
+      "rawIndexBoundary": [
+        1480,
+        1481
+      ],
+      "sourceSeconds": [
+        1412.376,
+        1436.492
+      ],
+      "durationSeconds": 24.116,
+      "ccClues": [
+        {
+          "cue": 254,
+          "sourceApproximateSeconds": [
+            1410,
+            1414
+          ],
+          "text": "There's still more after going all out!"
+        },
+        {
+          "cue": 255,
+          "sourceApproximateSeconds": [
+            1415,
+            1419
+          ],
+          "text": "This is what it's like."
+        },
+        {
+          "cue": 256,
+          "sourceApproximateSeconds": [
+            1418,
+            1420
+          ],
+          "text": "to eat dessert."
+        }
+      ],
+      "disposition": "POSSIBLE_ORIGINAL_DUB_SPEECH_OR_PAUSE_UNPROVEN",
+      "sourceAudioCaptionSafe": false,
+      "declaredSilence": false,
+      "inventedWordClock": false,
+      "distinction": "Includes nonindexed CC255–257 'dessert' speech and 'We're done'; not authoritatively aligned"
+    },
+    {
+      "rawIndexBoundary": [
+        1481,
+        1482
+      ],
+      "sourceSeconds": [
+        1436.674,
+        1449.03
+      ],
+      "durationSeconds": 12.356,
+      "ccClues": [
+        {
+          "cue": 257,
+          "sourceApproximateSeconds": [
+            1441,
+            1444
+          ],
+          "text": "We're done."
+        },
+        {
+          "cue": 258,
+          "sourceApproximateSeconds": [
+            1443,
+            1449
+          ],
+          "text": "What?"
+        },
+        {
+          "cue": 259,
+          "sourceApproximateSeconds": [
+            1448,
+            1451
+          ],
+          "text": "What does What?"
+        },
+        {
+          "cue": 260,
+          "sourceApproximateSeconds": [
+            1449,
+            1450
+          ],
+          "text": "he mean?"
+        }
+      ],
+      "disposition": "POSSIBLE_ORIGINAL_DUB_SPEECH_OR_PAUSE_UNPROVEN",
+      "sourceAudioCaptionSafe": false,
+      "declaredSilence": false,
+      "inventedWordClock": false,
+      "distinction": "Dub CC cues are narrative hints, not word-alignment or silence certification"
+    },
+    {
+      "rawIndexBoundary": [
+        1484,
+        1485
+      ],
+      "sourceSeconds": [
+        1449.532,
+        1467.666
+      ],
+      "durationSeconds": 18.134,
+      "ccClues": [
+        {
+          "cue": 259,
+          "sourceApproximateSeconds": [
+            1448,
+            1451
+          ],
+          "text": "What does What?"
+        },
+        {
+          "cue": 260,
+          "sourceApproximateSeconds": [
+            1449,
+            1450
+          ],
+          "text": "he mean?"
+        },
+        {
+          "cue": 261,
+          "sourceApproximateSeconds": [
+            1463,
+            1470
+          ],
+          "text": "Was that my technique?"
+        }
+      ],
+      "disposition": "POSSIBLE_ORIGINAL_DUB_SPEECH_OR_PAUSE_UNPROVEN",
+      "sourceAudioCaptionSafe": false,
+      "declaredSilence": false,
+      "inventedWordClock": false,
+      "distinction": "Dub CC cues are narrative hints, not word-alignment or silence certification"
+    },
+    {
+      "rawIndexBoundary": [
+        1488,
+        1489
+      ],
+      "sourceSeconds": [
+        1469.231,
+        1472.843
+      ],
+      "durationSeconds": 3.612,
+      "ccClues": [
+        {
+          "cue": 261,
+          "sourceApproximateSeconds": [
+            1463,
+            1470
+          ],
+          "text": "Was that my technique?"
+        },
+        {
+          "cue": 262,
+          "sourceApproximateSeconds": [
+            1469,
+            1474
+          ],
+          "text": "I see."
+        }
+      ],
+      "disposition": "POSSIBLE_ORIGINAL_DUB_SPEECH_OR_PAUSE_UNPROVEN",
+      "sourceAudioCaptionSafe": false,
+      "declaredSilence": false,
+      "inventedWordClock": false,
+      "distinction": "Dub CC cues are narrative hints, not word-alignment or silence certification"
+    },
+    {
+      "rawIndexBoundary": [
+        1500,
+        1501
+      ],
+      "sourceSeconds": [
+        1477.502,
+        1481.365
+      ],
+      "durationSeconds": 3.863,
+      "ccClues": [
+        {
+          "cue": 263,
+          "sourceApproximateSeconds": [
+            1473,
+            1478
+          ],
+          "text": "You sent it sailing back to using me Uro's technique."
+        },
+        {
+          "cue": 264,
+          "sourceApproximateSeconds": [
+            1481,
+            1483
+          ],
+          "text": "Thank you, Okunso."
+        }
+      ],
+      "disposition": "POSSIBLE_ORIGINAL_DUB_SPEECH_OR_PAUSE_UNPROVEN",
+      "sourceAudioCaptionSafe": false,
+      "declaredSilence": false,
+      "inventedWordClock": false,
+      "distinction": "Dub CC cues are narrative hints, not word-alignment or silence certification"
+    },
+    {
+      "rawIndexBoundary": [
+        1503,
+        1504
+      ],
+      "sourceSeconds": [
+        1482.406,
+        1489.863
+      ],
+      "durationSeconds": 7.457,
+      "ccClues": [
+        {
+          "cue": 264,
+          "sourceApproximateSeconds": [
+            1481,
+            1483
+          ],
+          "text": "Thank you, Okunso."
+        },
+        {
+          "cue": 265,
+          "sourceApproximateSeconds": [
+            1489,
+            1492
+          ],
+          "text": "I'm full now."
+        }
+      ],
+      "disposition": "POSSIBLE_ORIGINAL_DUB_SPEECH_OR_PAUSE_UNPROVEN",
+      "sourceAudioCaptionSafe": false,
+      "declaredSilence": false,
+      "inventedWordClock": false,
+      "distinction": "Dub CC cues are narrative hints, not word-alignment or silence certification"
+    },
+    {
+      "rawIndexBoundary": [
+        1506,
+        1507
+      ],
+      "sourceSeconds": [
+        1491.237,
+        1509.566
+      ],
+      "durationSeconds": 18.329,
+      "ccClues": [
+        {
+          "cue": 265,
+          "sourceApproximateSeconds": [
+            1489,
+            1492
+          ],
+          "text": "I'm full now."
+        },
+        {
+          "cue": 266,
+          "sourceApproximateSeconds": [
+            1499,
+            1510
+          ],
+          "text": "Oh,"
+        },
+        {
+          "cue": 267,
+          "sourceApproximateSeconds": [
+            1509,
+            1513
+          ],
+          "text": "Gotsu. You're too soft."
+        }
+      ],
+      "disposition": "POSSIBLE_ORIGINAL_DUB_SPEECH_OR_PAUSE_UNPROVEN",
+      "sourceAudioCaptionSafe": false,
+      "declaredSilence": false,
+      "inventedWordClock": false,
+      "distinction": "Original raw absent18.329s before character line; CC266/267 fragments actor name"
+    }
+  ],
+  "wordFreeGapCount": 10,
+  "overlappingSourceWordRisk": [
+    {
+      "betweenRawIndices": [
+        1463,
+        1464
+      ],
+      "sourceSeconds": [
+        1376.354,
+        1376.734
+      ],
+      "overlapSeconds": 0.38,
+      "rawWords": [
+        "Breaker!",
+        "Breaker"
+      ],
+      "sourceWordClocksPreserved": true
+    }
+  ],
+  "heldWordRisks": [
+    {
+      "rawIndex": 1454,
+      "rawText": "any!",
+      "sourceSeconds": [
+        1370.188,
+        1372.53
+      ],
+      "durationSeconds": 2.342,
+      "captionNativeClockApproved": false
+    },
+    {
+      "rawIndex": 1464,
+      "rawText": "Breaker",
+      "sourceSeconds": [
+        1376.354,
+        1380.862
+      ],
+      "durationSeconds": 4.508,
+      "captionNativeClockApproved": false
+    }
+  ],
+  "additionalUnindexedActualActorDialogueRisk": [
+    {
+      "sourceSeconds": [
+        1376.333,
+        1392.963
+      ],
+      "rawIndexes": [
+        1463,
+        1473
+      ],
+      "ccIDs": [
+        248,
+        249,
+        250
+      ],
+      "issue": "Duplicate Breaker and multiple Five/minutes words at inconsistent source positions; `seven` may be `severed`, but unconfirmed against original audio. No manual deletion or retiming; native captions unsafe."
+    },
+    {
+      "sourceSeconds": [
+        1392.963,
+        1405.314
+      ],
+      "rawIndexes": [
+        1473,
+        1474
+      ],
+      "ccIDs": [
+        251,
+        252
+      ],
+      "issue": "CC contains `There.` and `Yuu-chan!` absent from global raw. Possible real missing actor shout; needs genuine source-aligned anchors, not CC time adoption."
+    },
+    {
+      "sourceSeconds": [
+        1405.314,
+        1412.376
+      ],
+      "rawIndexes": [
+        1474,
+        1480
+      ],
+      "ccIDs": [
+        253,
+        254
+      ],
+      "issue": "Original raw and CC conflict on `Is this the feeling` versus `There's still more` at slightly displaced positions."
+    },
+    {
+      "sourceSeconds": [
+        1412.376,
+        1436.492
+      ],
+      "rawIndexes": [
+        1480,
+        1481
+      ],
+      "ccIDs": [
+        255,
+        256,
+        257
+      ],
+      "issue": "24.116s no words, with CC dialogue `This is what it's like... to eat dessert`; not certified silence."
+    },
+    {
+      "sourceSeconds": [
+        1436.674,
+        1467.666
+      ],
+      "rawIndexes": [
+        1481,
+        1485
+      ],
+      "ccIDs": [
+        257,
+        258,
+        259,
+        260,
+        261
+      ],
+      "issue": "Multiple actor questions and narration potentially unindexed; raw `No!`/`does he mean?`/`Is that my technique?` vs CC `We're done`, `What?`, `Was that my technique?`."
+    },
+    {
+      "sourceSeconds": [
+        1473.959,
+        1477.502
+      ],
+      "rawIndexes": [
+        1491,
+        1500
+      ],
+      "ccIDs": [
+        262,
+        263
+      ],
+      "issue": "Raw He versus CC You and garbled pronoun word order; only proper name Uro's canonical spelling supported."
+    },
+    {
+      "sourceSeconds": [
+        1481.885,
+        1510.247
+      ],
+      "rawIndexes": [
+        1503,
+        1507
+      ],
+      "ccIDs": [
+        264,
+        265,
+        266,
+        267
+      ],
+      "issue": "Raw `Okunso.` not assumed Okkotsu; later gap18.329s before Okkotsu actor line; no fake native word-time import."
+    },
+    {
+      "sourceSeconds": [
+        1514.191,
+        1518.556
+      ],
+      "rawIndexes": [
+        1515,
+        1532
+      ],
+      "ccIDs": [
+        268,
+        269,
+        270
+      ],
+      "issue": "Sparing/hurting/killing speech may overlap multiple speakers; low-confidence kill,you,There's and CC splice make original source subtitle timing unsafe."
+    },
+    {
+      "sourceSeconds": [
+        1532.779,
+        1534.075
+      ],
+      "rawIndexes": [
+        1565,
+        1569
+      ],
+      "ccIDs": [
+        274
+      ],
+      "issue": "Possible unindexed pronoun `you` after `Were` in 'Were you having a lover spat?' while ASR says `were having`; no genuine per-word clock for you."
+    },
+    {
+      "sourceSeconds": [
+        1536.876,
+        1537.176
+      ],
+      "rawIndexes": [
+        1574,
+        1575
+      ],
+      "ccIDs": [
+        276
+      ],
+      "issue": "Actor short interjection raw `Yeah`0.223 vs CC `Eh`, unresolved genuine dub utterance, not automatic replacement."
+    },
+    {
+      "sourceSeconds": [
+        1598.57,
+        1604.756
+      ],
+      "rawIndexes": [],
+      "ccIDs": [
+        289
+      ],
+      "issue": "Actual original-dub acoustic diagnostic #3114 contains aligned narrator 16 words at1598.570–1604.756 and continuing context. This belongs to next original-index shard1600–1732, and must be incorporated there without mutating original1733-word clock/index.",
+      "acousticEvidenceIssue": 3114
+    }
+  ],
+  "highValueUnapprovedPhoneticOrSemanticHypotheses": [
+    {
+      "rawIndex": 1473,
+      "rawText": "seven.",
+      "hypothesis": "severed.",
+      "reason": "Rika connection after five-minute manifestation is semantically likely severed, but BOTH raw and attached CC say seven. Real original dub not acoustically confirmed. Do not approve."
+    },
+    {
+      "rawIndices": [
+        1461,
+        1462,
+        1463,
+        1464
+      ],
+      "original": "Say nice, Breaker! Breaker",
+      "hypothesis": "Thin Ice Breaker",
+      "reason": "Canonical Uro move is contextually suggestive but genuine actor utterance unrecovered; no original source alignment, suppressions, or automatic correction authorized."
+    },
+    {
+      "rawIndex": 1485,
+      "raw": "Is",
+      "CC": "Was",
+      "reason": "Source phrasing diverges, no original-dub acoustic proof"
+    },
+    {
+      "rawIndex": 1491,
+      "raw": "He",
+      "CC": "You",
+      "reason": "Speaker/pronoun ambiguity, do not replace by CC"
+    },
+    {
+      "rawIndex": 1574,
+      "raw": "Yeah,",
+      "CC": "Eh,",
+      "reason": "Low-confidence interjection, no acoustic certainty"
+    }
+  ],
+  "blockingSourceCaptionCases": [
+    {
+      "originalIndex": 1463,
+      "issue": "Raw overlapping and repeated Breaker at1376s may represent one or more utterances, need authentic audio not naive repeat burn"
+    },
+    {
+      "originalIndex": 1473,
+      "issue": "Raw and original CC 'seven.' but semantic possibility 'severed'; source original words unproved, do not force edit"
+    },
+    {
+      "originalIndex": 1480,
+      "issue": "24.116-second raw-word-free gap around dessert/original dub speech; cannot assume silence"
+    },
+    {
+      "originalIndex": 1481,
+      "issue": "Another12.356-second raw gap and potentially omitted questions while subtitles are spliced"
+    },
+    {
+      "originalIndex": 1485,
+      "issue": "Actor raw 'Is' vs CC 'Was', wording and dialogue clock unresolved"
+    },
+    {
+      "originalIndex": 1491,
+      "issue": "Actor 'He' vs CC 'You', unresolved original pronoun"
+    },
+    {
+      "originalIndex": 1503,
+      "issue": "Okunso unknown proper name cannot be synonymized to Okkotsu"
+    },
+    {
+      "originalIndex": 1526,
+      "issue": "Almost-zero confidence 'There's' within multi-speaker splice, source word clock cannot be guaranteed"
+    },
+    {
+      "originalIndex": 1565,
+      "issue": "'Were you' CC vs raw 'were'; genuinely missing you possible, no aligned word clock"
+    },
+    {
+      "originalIndex": 1574,
+      "issue": "'Yeah' vs CC 'Eh' short interjection low confidence .223; acoustics needed"
+    }
+  ],
+  "sourceAudioAndProductionInvariant": {
+    "originalEnglishDubAudioStreamIndex": 1,
+    "originalDubNaturalSpeed": 1,
+    "sourceWhisperxModel": "medium.en",
+    "cachedFullEpisodeWindowsPreserved": 140,
+    "localWindowSeconds": 14,
+    "localOverlapSeconds": 2,
+    "originalIndexedWordsPreserved": 1733,
+    "directDubbedWordListeningDone": false,
+    "fullEpisodeAsrRerun": false,
+    "newLocalAsrStarted": false,
+    "stableAudioCodeModified": false,
+    "sourceWordClockRetimed": false,
+    "provisionalTextEditsApproved": false,
+    "versionedSpringCorrectionOverlayApplied": false,
+    "sourceNativeCaptionSafe": false,
+    "mediaRenderQueued": false,
+    "paidGpuUsed": false,
+    "anyYouTubeWrite": false
+  },
+  "springVerification": {
+    "lastActualIndependentlyReadbackIssue": 3244,
+    "lastActualHttpStatus": 404,
+    "verificationRecordExists": false,
+    "ready": false,
+    "notFreshlyCheckedInThisPhase": true,
+    "noZeroAmbiguityProof": true
+  },
+  "next": "Phase56 independent targeted Correction Pass2 final original indexes1600–1732, review #3114 genuine original English-dub narrator 1598.570–1604.756 and episode word-free tail, then dual-pass correction/omission union reconciliation, approved effective-word overlay, Spring submit and independently READY/zero ambiguity before creative/render."
+}
