@@ -6907,10 +6907,40 @@
       "sourceControlIds": [
         3083,
         3273,
-        3274
+        3274,
+        3307
       ],
       "provenance": "Actual source original English-dub CC cue217 says Granite Blast at1191-1195; source audio stream1 independently sampled by #3273 small.en recognizes 'Ram it. Blast.' with aligned three acoustic hypotheses 1192.717-1193.997; #3274 medium.en fails and emits displaced Ishigori narration. JJK canonical technique Granite Blast corroborates spelling only. Genuine candidate unindexed speech likely; NOT confirmed as exact original actor-syllable transcript. No source global index between raw1225/1226.",
-      "reviewRequired": "Source actor-word lexical segmentation and native timing need verification; do not assign a time from raw1225 or raw1226 to this omitted attack call."
+      "reviewRequired": "Native-original word-clock for Granite remains unscored/rejected in CC-guided alignment #3307; Blast timing independently supported #3273/#3307. Lexical attack name from original English-dub CC plus canonical name plausible, not finalized as actor syllables.",
+      "additionalAcousticCorroboration": {
+        "controlEvidenceIssue": 3307,
+        "engine": "WHISPER_X",
+        "alignmentMethod": "CC_GUIDED_FORCED_ALIGNMENT",
+        "actualOriginalEnglishAudioStreamIndex": 1,
+        "actualEnglishDubSubtitleStreamIndex": 3,
+        "acceptedOriginalSourceWordHypothesis": {
+          "text": "Blast.",
+          "startTimeSeconds": 1193.444,
+          "endTimeSeconds": 1193.987,
+          "sourceAlignScore": 0.874
+        },
+        "acousticRejects": [
+          {
+            "text": "Granite",
+            "reason": "unscored_or_low_score"
+          }
+        ],
+        "compareSmallEnControl3273": {
+          "text": "Blast.",
+          "startTimeSeconds": 1193.497,
+          "endTimeSeconds": 1193.997,
+          "confidence": 0.721
+        },
+        "lexicalWrittenName": "Granite Blast!",
+        "nameEvidence": "Direct source English-dub CC and canonical named technique",
+        "nativeOriginalActorCaptionSafe": false,
+        "reason": "Now TWO independent source-matched local alignments support terminal Blast at ~1193.45–1193.99; Granite remains acoustically unscored despite original source CC and semantic canonical support. No per-word clock fabricated for Granite."
+      }
     },
     {
       "sourceClockEnvelope": [
