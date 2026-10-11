@@ -1,0 +1,226 @@
+{
+  "schema": "source119-dub-caption-low-coverage-review-after-seven-expansion-candidates-v1",
+  "sourceContentId": 119,
+  "rawIndexedWordCount": 1733,
+  "rawWhisperxWindowCount": 140,
+  "sourceEnglishDubCcCueCount": 298,
+  "strictFlaggingRule": "original CC >=5 visible tokens AND co-timed global raw WhisperX token count <40% of cue tokens; heuristic only, not proof every missing CC word is spoken",
+  "lowTimedCoverageCueCount": 25,
+  "lowCoverageCuesWithSomeProvisionalExpansion": 19,
+  "remainingLowCoverageCueCount": 6,
+  "remainingLowCoverageCues": [
+    {
+      "ccCueIndex": 20,
+      "sourceSeconds": [
+        85,
+        87
+      ],
+      "ccWordCount": 7,
+      "rawOriginalCoTimedWordCount": 2,
+      "coverageRatio": 0.286,
+      "recoveryDraftRawWordIndexRanges": [],
+      "originalDubCcText": "Hurry Let's get out of here! up.",
+      "status": "SHORT_OVERLAPPING_DIALOGUE_UNCERTAIN",
+      "reason": "Dub CC combines 'Hurry' and 'Let's get out of here' with 'up' in the same two-second cue. Raw actor 189/190 are Hurry/up with source clocks. Need determine if second speaker's sentence is independently spoken; do not fabricate four extra words or clocks.",
+      "finalLexicalVerified": false,
+      "nativeWordClockCertified": false,
+      "sourceControlIds": [
+        3081,
+        3083
+      ]
+    },
+    {
+      "ccCueIndex": 189,
+      "sourceSeconds": [
+        1082,
+        1086
+      ],
+      "ccWordCount": 8,
+      "rawOriginalCoTimedWordCount": 0,
+      "coverageRatio": 0,
+      "recoveryDraftRawWordIndexRanges": [],
+      "originalDubCcText": "I'm I'm not going to let you go.",
+      "status": "CC_REPEATED_VOICE_POSSIBLY_CORRUPT_UNVERIFIED",
+      "reason": "Attached dub CC text duplicates 'I'm not going to let you go', while original stream1 source-aligned #3115/#3116 have no supporting words at1082-1089. Neither model zero output nor repeating CC proves genuine actor sentence; do not insert as VERIFIED.",
+      "finalLexicalVerified": false,
+      "nativeWordClockCertified": false,
+      "sourceControlIds": [
+        3083,
+        3115,
+        3116
+      ]
+    },
+    {
+      "ccCueIndex": 190,
+      "sourceSeconds": [
+        1085,
+        1089
+      ],
+      "ccWordCount": 11,
+      "rawOriginalCoTimedWordCount": 0,
+      "coverageRatio": 0,
+      "recoveryDraftRawWordIndexRanges": [],
+      "originalDubCcText": "going to let you go. I'm going to let you go.",
+      "status": "CC_REPEATED_VOICE_POSSIBLY_CORRUPT_UNVERIFIED",
+      "reason": "Overlaps cue189; do not count copied/repeated CC as separate unique spoken utterances.",
+      "finalLexicalVerified": false,
+      "nativeWordClockCertified": false,
+      "sourceControlIds": [
+        3083,
+        3115,
+        3116
+      ]
+    },
+    {
+      "ccCueIndex": 191,
+      "sourceSeconds": [
+        1090,
+        1093
+      ],
+      "ccWordCount": 9,
+      "rawOriginalCoTimedWordCount": 2,
+      "coverageRatio": 0.222,
+      "recoveryDraftRawWordIndexRanges": [],
+      "originalDubCcText": "Quit I'm your going to let you go. whining!",
+      "status": "PARTLY_REAL_QUIT_WHINING_REMAINDER_CORRUPT",
+      "reason": "Original local medium/small #3115/#3116 corroborates 'Quit your whining! Because...' starting around1090.75; attached CC has garbled overlapping 'I'm ...' carryover. Repair only actually supported words, not verbatim corrupt caption duplication.",
+      "finalLexicalVerified": false,
+      "nativeWordClockCertified": false,
+      "sourceControlIds": [
+        3083,
+        3115,
+        3116
+      ]
+    },
+    {
+      "ccCueIndex": 196,
+      "sourceSeconds": [
+        1106,
+        1110
+      ],
+      "ccWordCount": 7,
+      "rawOriginalCoTimedWordCount": 1,
+      "coverageRatio": 0.143,
+      "recoveryDraftRawWordIndexRanges": [],
+      "originalDubCcText": "Yu-chan, Yu-chan, give give him him back!",
+      "status": "ORIGINAL_ACTOR_MULTISPEAKER_OVERLAP_UNSAFE",
+      "reason": "Original dub cue196 garbles name/repeated words; original stream1 guided #3284 supports Yuta, Give, him but rejects 'back', while JP-English subtitle variants say 'Give me back Yuta!' in different order. Must independently resolve actual dubbed speaker wording and native clocks.",
+      "finalLexicalVerified": false,
+      "nativeWordClockCertified": false,
+      "sourceControlIds": [
+        3083,
+        3284
+      ]
+    },
+    {
+      "ccCueIndex": 255,
+      "sourceSeconds": [
+        1415,
+        1419
+      ],
+      "ccWordCount": 5,
+      "rawOriginalCoTimedWordCount": 0,
+      "coverageRatio": 0,
+      "recoveryDraftRawWordIndexRanges": [],
+      "originalDubCcText": "This is what it's like.",
+      "status": "GENUINE_UNINDEXED_PHRASE_PARTIAL_FORCED_ALIGNMENT",
+      "reason": "Original source-matched dub CC-guided #3278 recovers 6 words1416.6-1419.88 'This is what it's eat dessert' while rejecting 'like'/'to'; source local unguided #3277 returned zero. Context and CC support draft phrase 'This is what it's like to eat dessert', but 2 words and full actor timing unverified, and there is no co-timed raw indexed anchor. Register separate supplementary text/timing lane.",
+      "finalLexicalVerified": false,
+      "nativeWordClockCertified": false,
+      "sourceControlIds": [
+        3083,
+        3277,
+        3278
+      ]
+    }
+  ],
+  "sourceMatchedAudioStillNeeded": [
+    "Actual actor 1082-1089 speech or repeated hallucinated attached CC",
+    "Dual-speaker name/order around1106-1110",
+    "Whether originally attached CC1415-1419 words like/to are present and alignable",
+    "Other known gaps listed separately in source-119-phase59b2-source-audio-gap-checklist.json"
+  ],
+  "otherNonCountedCriticalGroups": [
+    {
+      "seconds": [
+        755,
+        758.2
+      ],
+      "status": "INDEX766_OWN_VS_OLD_CROSS_MODEL_SPLIT",
+      "evidenceIssues": [
+        3287
+      ],
+      "text": "raw medium.en own vs original dubbed CC and source local small.en old (local .868)",
+      "finalApproval": false
+    },
+    {
+      "seconds": [
+        177,
+        190
+      ],
+      "status": "SOURCE_SMALL_EN_LONG_MISSING_DIALOGUE_STAGED__DIFFERENT_MEDIUM_EN_CONFIRMS_PARTIAL_TEXT_BUT_CLOCK_COLLAPSED_UNSAFE",
+      "evidenceIssues": [
+        3081,
+        3083,
+        3101,
+        3102,
+        3288
+      ],
+      "provenancePath": "docs/transcript-verification/source-119-phase59b4-kurourushi-173-199-omitted-actor-speech.json",
+      "newOriginalIndexReviewRequired": 243,
+      "rawOriginalIndexTimeMutation": false
+    },
+    {
+      "seconds": [
+        425,
+        437
+      ],
+      "status": "UNVERIFIED_CC_GROWL_OR_ATTACK"
+    },
+    {
+      "seconds": [
+        904,
+        919
+      ],
+      "status": "UNVERIFIED_CC_NAMES"
+    },
+    {
+      "seconds": [
+        1191,
+        1195
+      ],
+      "status": "SMALL_EN_BLAST_ONLY_MEDIUM_EN_NOT_CORROBORATED"
+    },
+    {
+      "seconds": [
+        1376,
+        1406
+      ],
+      "status": "REPETITION_AND_SEVERED_VS_SEVEN"
+    },
+    {
+      "seconds": [
+        1621,
+        1693.393
+      ],
+      "status": "CREDITS_WORDS_UNRECONCILED"
+    },
+    {
+      "seconds": [
+        1693.393,
+        1710.058
+      ],
+      "status": "SOURCE_MATCHED_LOCAL_ASR_POSSIBLE_REPEATED_VOICE_1692_1695_NO_CC_SECOND_MODEL_PENDING",
+      "evidenceIssues": [
+        3280,
+        3281
+      ]
+    }
+  ],
+  "interpretation": "Overlapping CC segments double-count times and sometimes duplicate words; 25 flagged cues are NOT 25 unique errors, and 19 partially covered by one or more draft expansions do not mean verified. All six uncovered CC cues are human/source adjudication tasks only after independent original dub sources exhausted.",
+  "sourceTranscriptContextIssue": 3081,
+  "sourceOriginalDubCcIssue": 3083,
+  "springFullEpisodeReady": false,
+  "actorNativeCaptionsReady": false,
+  "next": "Reconcile precise minimum source speech/wording, not rerun full episode; finalize all candidate spans and check other contextual gaps; submit full Spring only with zero genuine lexical uncertainties."
+}
