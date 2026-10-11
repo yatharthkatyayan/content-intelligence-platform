@@ -9411,7 +9411,7 @@
     "Corrected original-speech text at raw1335-1342 and1387-1389 is applied in chronological integrated draft but original CC is partly degraded; native actor lexical final signoff and exact per-word timing remain separate, no confidence fabricated.",
     "Raw1385-1386 `How endless.` remains conflicting with corrupted source CC237; cannot auto-approve a guessed replacement."
   ],
-  "next": "P03 still OPEN: 75 indexed source text edits+31 indexed expanded phrases+14 true original-dub actor omissions (38 words) are now lexically source-corroborated; phrase around 1107 Rika's 'Yuu-chan, give him back!' is newly restored to chronological draft. Reconcile actual spoken-actor sound versus backing music around215–256/1082–1089, evacuation short shouts85–98, and original ending theme (confirmed by episode OST credits). No duplicated CC actor words, no invented clocks; prepare exact raw1733-index Spring lexical verification only when source completeness substantiated and independently GET READY.",
+  "next": "P03 OPEN awaiting exact full 1733-index Spring submission/readback; all 75 one-to-one +31 expanded/one-to-many indexes,14 actor-utterance sidecars (38 extra words) lexically adjudicated with actor source evidence. Detailed exact Groq/original file CC narrowed 215-256 to Blinding SFX/OST plus damaged CC with no independently supported additional long character line, 1082-1110 main actor dialogue including Rika cry restored, 1399 Yuta supported. Remaining source85–98 two-speaker/No shouts worth one source-original lexical check before complete Spring form; do not endlessly relaunch ASR or accept shadow CC as actor content.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -11056,9 +11056,9 @@
     "sessionStatus": "P03_OPEN_SOURCE_ACTOR_WORDING_NOT_ALL_RECONCILED"
   },
   "p03RemainingBlockingLexicalEvidence": {
-    "status": "P03_WORDING_CORRECTION_DRAFTS_ALL_ADJUDICATED_EPISODE_ACTOR_SPEECH_COVERAGE_AND_SPRING_STILL_OPEN",
+    "status": "P03_RAW_INDEX_TEXT_AND_VERIFIED_RECOVERED_SPEECH_LEXICALLY_ADJUDICATED_SOME_SOUND_TYPE_CUES_STILL_CONTEXTUAL_FULL_SPRING_VERIFICATION_NOT_SUBMITTED",
     "lastSourceEvidenceDate": "2026-10-11",
-    "lastIndependentlyVerifiedSpringStatus": "GET_3309_HTTP404_NO_PERSISTED_VERIFICATION",
+    "lastIndependentlyVerifiedSpringStatus": "SOURCE119_VERIFICATION_READONLY_CONTROL_3346_HTTP404_NO_RECORD",
     "noSpringSubmitYet": true,
     "unapprovedOneToOneOriginalIndexes": [],
     "unapprovedIndexedExpansion": [],
@@ -11069,28 +11069,58 @@
           85,
           98
         ],
-        "reason": "Overlapping short evac/No shouts beyond recovered Help phrase; original CC cue overlap"
+        "reason": "Still genuine source actor SHORT-SHOUT question: original CC20 'Hurry Let's get out of here up' mixed two speakers, CC21 'No!' repeated; native source WhisperX includes only Hurry up at85-86 and previously recovered Help Help me at93-95. Need only distinguish actual other spoken words, not timing every unselected word.",
+        "status": "OPEN_TARGETED_SOURCE_ACTOR_LEXICAL_PROOF",
+        "sourceControls": [
+          3083,
+          3312
+        ]
       },
       {
         "seconds": [
           215,
           256
         ],
-        "reason": "Repeated phantom Blind date/I'm not going to let you captions; original small.en zero text is NOT proof of silence"
+        "reason": "Specific original English CC 'Blind date' rejected: narrowed Groq #3348 says repeated Blinded, original EN CC-guided source1 #3353 positively aligns Blinding at217.977-218.503; episode OST Blinding 169–234s. Later garbled 'I'm not going...' Groq #3349 implausible 0.02s/token; #3354 CC-guided source file 230–257 returned HTTP422 no complete original English CC dialogue cue, no coherent online subtitle actor line. Treat as likely soundtrack/FX/corrupted CC rather than positive actor dialogue; no made-up words.",
+        "status": "EVIDENCE_SUPPORTED_REJECTION_OF_UNCORROBORATED_ACTOR_WORDS_NOT_VERIFIED_ABSOLUTE_SILENCE",
+        "sourceControls": [
+          3328,
+          3329,
+          3341,
+          3348,
+          3349,
+          3353,
+          3354
+        ]
       },
       {
         "seconds": [
           1082,
           1110
         ],
-        "reason": "Rika overlapping dialogue and repeated hallucinated CC near actual Domain Expansion; source whole wording not established"
+        "reason": "True main dubbed actor sequence now recovered/approved: Quit your whining/Because at this point words are meaningless (#3115,#3116,#3342,#3350), Domain Expansion (#3284) and new genuine Rika phrase Yuu-chan, give him back (lexical-only sidecar; #3284,#3342,#3351). Original CC duplicated 'I'm not going...' and narrow Groq isolated 'I'm sorry' at1082 lack corroborated actor text in original alignment or Japanese-version subtitles. Original audio multi-speaker native clocks remain P05 if these sources selected.",
+        "status": "MAIN_ACTOR_LEXICAL_CONTENT_CLOSED_UNSUPPORTED_EXTRA_CC_REJECTED_NATIVE_CAPTION_P05",
+        "sourceControls": [
+          3115,
+          3116,
+          3284,
+          3342,
+          3350,
+          3351
+        ]
       },
       {
         "seconds": [
           1621,
           1680
         ],
-        "reason": "Ending/credits fragments mixed with raw ASR; original English dubbed speaker or no speech not independently settled"
+        "reason": "Source episode59 music reference lists ending theme Yoake no Uta from 27:00=1620s to28:28, matching original tail range. Groq #3343 rendered Japanese/translated song-like lyrics and raw source ASR was unstable; original online episode transcript concludes spoken narrative before credits. Therefore do not insert lyric fragments as original English-dub CHARACTER speech; speaker diarization/audio-by-ear itself not certified, so classification documented as credible non-actor song evidence.",
+        "status": "SOURCE_ENDING_THEME_MUSIC_NOT_APPROVED_CHARACTER_SPEECH",
+        "sourceControls": [
+          3330,
+          3343
+        ],
+        "externalEvidence": "https://jujutsu-kaisen.fandom.com/wiki/Episode_59"
       }
     ],
     "note": "Accurate lexical words may be approved without complete native individual per-word timestamps; those remain P05 selected-scene tasks. No false whole-episode COMPLETE/READY or silence assumption. Existing human English-dub listenback request #3334 delivered #3335; do not duplicate without new ask.",
@@ -11111,7 +11141,31 @@
         "issue": "1399-1401 Rika Yuta vs Yuu-chan name",
         "source": "fresh original source file CC+audio #3352 replicates #3319 Yuta, online episode speaker/semantics; historical DB cue differs"
       }
-    ]
+    ],
+    "evidenceAfterExactGroq": {
+      "date": "2026-10-11",
+      "newTightGroq": [
+        3347,
+        3348,
+        3349,
+        3350,
+        3351
+      ],
+      "newTightOriginalFileAudioCcGuidance": [
+        3352,
+        3353,
+        3354
+      ],
+      "latestExplicitMissingActorText": [
+        "evacuation mixed-speaker short cues at85–98s where original CC supplies competing short shouts"
+      ],
+      "p05SelectedScenePending": "accurate actor-native word clocks/phrases and caption transport only if used in real Short, not a whole-episode P03 prerequisite",
+      "nonActorBackgroundSoundNotes": [
+        "OST titled Blinding ~169–234s and repeated phonetic blind(d/ing) words at215–219s; exact narrator/music distinction not established",
+        "Ending theme Yoake no Uta starts ~1620s; lyrics should not be misrepresented as actor dialogue"
+      ],
+      "remainingSpring": "No full source-fingerprinted raw1733-index verification submission; READY not read back. Not a story/render gate pass."
+    }
   },
   "p03GroqFreeLexicalResolution": {
     "date": "2026-10-11",
@@ -11303,6 +11357,31 @@
       ],
       "nativeCaptionTimes": "PENDING_SELECTED_SCENE_QA",
       "springOriginalRawIndexRange": null
+    },
+    "tighterSourceDisambiguation": {
+      "groqControlIssues": [
+        3347,
+        3348,
+        3349,
+        3350,
+        3351
+      ],
+      "sourceAudioCcAlignIssueResults": [
+        3352,
+        3353
+      ],
+      "sourceCcAlignNoCompleteCuesIssue": 3354,
+      "originalSourceMusicalReference": "https://jujutsu-kaisen.fandom.com/wiki/Episode_59",
+      "resolvedRikaAt1399": "Yuta! fresh original dub file CC-guided #3352 confirms #3319; different historical DB source segments preserved as conflict",
+      "supportedBlindingSound": "Blinding. single acoustic-guided actor/FX/OST unspecified at217.977–218.503 #3353, Groq narrowed 'Blinded' repeated #3348, original OST title Blinding",
+      "excludedFromVerifiedActorLexemes": [
+        "Blind date. repeated original DB CC",
+        "I'm not going to let you get away with this; Groq implausibly compressed timed 10 words 0.20s",
+        "I'm not going to let you go repeated CC at1082–1089",
+        "Credits lyrics/ASR hallucinations as dubbed original actor dialogue"
+      ],
+      "genuineRikaDuringDomain": "Yuu-chan, give him back! four-word lexical-only actor sidecar candidate restored with separate true source evidence and P05 timing pending",
+      "springVerified": false
     }
   }
 }
