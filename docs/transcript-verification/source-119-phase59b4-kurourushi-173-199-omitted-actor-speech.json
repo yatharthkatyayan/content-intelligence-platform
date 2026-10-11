@@ -1,5 +1,5 @@
 {
-  "schema": "source119-phase59b4-original-dub-source-clock-recovery-v1",
+  "schema": "source119-phase59b5-deduplicated-original-dub-source-clock-recovery-v2",
   "sourceContentId": 119,
   "workflowId": 35,
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
@@ -16,14 +16,16 @@
     173,
     199
   ],
-  "status": "SOURCE_ALIGNED_SMALL_EN_EVIDENCE_STAGED__MEDIUM_EN_INDEPENDENT_TEXT_PARTIAL_BUT_CLOCK_UNSAFE__NOT_SPRING_READY",
-  "extraction": "Reuse completed existing original audio stream1 small.en diagnostics #3101 (173–187s) and #3102 (185–199s) and exact unchanged imported #3081 raw original words. Merge only identically spelled nearby source events at <=80ms start and <=150ms end into a common evidence entry; retain both source issue alignments. Proximity classes are diagnostics, not verified actor phonemes or a native per-word timing certificate. Include overlapping raw neighbors, retain CC approximate cues separately.",
+  "status": "PHASE59B5_53_UNIQUE_ORIGINAL_SOURCE_HYPOTHESES_5_OVERLAP_EVENTS_MERGED__LEXICAL_NOT_READY",
+  "extraction": "Fixed prior faulty v1 logic: now merges identical normalized phonetic candidates with <=80ms start and <=150ms end differences across #3101/#3102, preserving separate provenance for each observed word. This is a deduplication of local acoustic hypotheses, NOT independent model verification and NOT a change to 1,733 raw WhisperX word clocks.",
   "counts": {
     "rawWordsIn173to199": 28,
-    "sourceLocalEventsAfterSimpleDedup": 58,
+    "sourceLocalEventsAfterSimpleDedup": 53,
     "rawSameWordNearby": 20,
     "rawLexicalOrClockCollision": 9,
-    "rawWordClockGap": 29
+    "rawWordClockGap": 24,
+    "sourceLocalOriginalObservationsBeforeDeduplication": 58,
+    "overlappingIdenticalWordEventsMerged": 5
   },
   "sourceOriginalIndexedWords": [
     {
@@ -289,7 +291,10 @@
       ],
       "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        0
+      ]
     },
     {
       "ordinal": 1,
@@ -324,7 +329,10 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        1
+      ]
     },
     {
       "ordinal": 2,
@@ -365,7 +373,10 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        2
+      ]
     },
     {
       "ordinal": 3,
@@ -400,7 +411,10 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        3
+      ]
     },
     {
       "ordinal": 4,
@@ -435,7 +449,10 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        4
+      ]
     },
     {
       "ordinal": 5,
@@ -476,7 +493,10 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        5
+      ]
     },
     {
       "ordinal": 6,
@@ -517,7 +537,10 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        6
+      ]
     },
     {
       "ordinal": 7,
@@ -558,7 +581,10 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        7
+      ]
     },
     {
       "ordinal": 8,
@@ -605,7 +631,10 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        8
+      ]
     },
     {
       "ordinal": 9,
@@ -640,7 +669,10 @@
       ],
       "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        9
+      ]
     },
     {
       "ordinal": 10,
@@ -675,7 +707,10 @@
       ],
       "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        10
+      ]
     },
     {
       "ordinal": 11,
@@ -716,7 +751,10 @@
       ],
       "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        11
+      ]
     },
     {
       "ordinal": 12,
@@ -757,7 +795,10 @@
       ],
       "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        12
+      ]
     },
     {
       "ordinal": 13,
@@ -792,7 +833,10 @@
       ],
       "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        13
+      ]
     },
     {
       "ordinal": 14,
@@ -821,7 +865,10 @@
       ],
       "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        14
+      ]
     },
     {
       "ordinal": 15,
@@ -843,7 +890,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        15
+      ]
     },
     {
       "ordinal": 16,
@@ -865,7 +915,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        16
+      ]
     },
     {
       "ordinal": 17,
@@ -887,7 +940,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        17
+      ]
     },
     {
       "ordinal": 18,
@@ -909,7 +965,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        18
+      ]
     },
     {
       "ordinal": 19,
@@ -931,7 +990,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        19
+      ]
     },
     {
       "ordinal": 20,
@@ -953,7 +1015,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        20
+      ]
     },
     {
       "ordinal": 21,
@@ -975,7 +1040,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        21
+      ]
     },
     {
       "ordinal": 22,
@@ -997,7 +1065,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        22
+      ]
     },
     {
       "ordinal": 23,
@@ -1019,7 +1090,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        23
+      ]
     },
     {
       "ordinal": 24,
@@ -1041,7 +1115,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        24
+      ]
     },
     {
       "ordinal": 25,
@@ -1063,7 +1140,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        25
+      ]
     },
     {
       "ordinal": 26,
@@ -1085,7 +1165,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        26
+      ]
     },
     {
       "ordinal": 27,
@@ -1107,7 +1190,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        27
+      ]
     },
     {
       "ordinal": 28,
@@ -1129,7 +1215,10 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        28
+      ]
     },
     {
       "ordinal": 29,
@@ -1138,7 +1227,8 @@
       "end": 185.258,
       "localConfidence": 0.913,
       "corrobIssues": [
-        3101
+        3101,
+        3102
       ],
       "independentAlignments": [
         {
@@ -1146,23 +1236,7 @@
           "start": 184.997,
           "end": 185.258,
           "confidence": 0.913
-        }
-      ],
-      "rawCoTimed": [],
-      "class": "RAW_WORD_CLOCK_GAP",
-      "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
-    },
-    {
-      "ordinal": 30,
-      "spokenHypothesis": "curse",
-      "start": 185.002,
-      "end": 185.242,
-      "localConfidence": 0.738,
-      "corrobIssues": [
-        3102
-      ],
-      "independentAlignments": [
+        },
         {
           "issue": 3102,
           "start": 185.002,
@@ -1173,16 +1247,21 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        29,
+        30
+      ]
     },
     {
-      "ordinal": 31,
+      "ordinal": 30,
       "spokenHypothesis": "technique",
       "start": 185.298,
       "end": 185.778,
       "localConfidence": 0.873,
       "corrobIssues": [
-        3101
+        3101,
+        3102
       ],
       "independentAlignments": [
         {
@@ -1190,23 +1269,7 @@
           "start": 185.298,
           "end": 185.778,
           "confidence": 0.873
-        }
-      ],
-      "rawCoTimed": [],
-      "class": "RAW_WORD_CLOCK_GAP",
-      "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
-    },
-    {
-      "ordinal": 32,
-      "spokenHypothesis": "technique",
-      "start": 185.302,
-      "end": 185.763,
-      "localConfidence": 0.791,
-      "corrobIssues": [
-        3102
-      ],
-      "independentAlignments": [
+        },
         {
           "issue": 3102,
           "start": 185.302,
@@ -1217,15 +1280,20 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        31,
+        32
+      ]
     },
     {
-      "ordinal": 33,
+      "ordinal": 31,
       "spokenHypothesis": "into",
       "start": 185.943,
       "end": 186.244,
       "localConfidence": 0.899,
       "corrobIssues": [
+        3101,
         3102
       ],
       "independentAlignments": [
@@ -1234,23 +1302,7 @@
           "start": 185.943,
           "end": 186.244,
           "confidence": 0.899
-        }
-      ],
-      "rawCoTimed": [],
-      "class": "RAW_WORD_CLOCK_GAP",
-      "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
-    },
-    {
-      "ordinal": 34,
-      "spokenHypothesis": "into",
-      "start": 185.959,
-      "end": 186.259,
-      "localConfidence": 0.916,
-      "corrobIssues": [
-        3101
-      ],
-      "independentAlignments": [
+        },
         {
           "issue": 3101,
           "start": 185.959,
@@ -1261,15 +1313,20 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        33,
+        34
+      ]
     },
     {
-      "ordinal": 35,
+      "ordinal": 32,
       "spokenHypothesis": "its",
       "start": 186.284,
       "end": 186.384,
       "localConfidence": 0.808,
       "corrobIssues": [
+        3101,
         3102
       ],
       "independentAlignments": [
@@ -1278,23 +1335,7 @@
           "start": 186.284,
           "end": 186.384,
           "confidence": 0.808
-        }
-      ],
-      "rawCoTimed": [],
-      "class": "RAW_WORD_CLOCK_GAP",
-      "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
-    },
-    {
-      "ordinal": 36,
-      "spokenHypothesis": "its",
-      "start": 186.299,
-      "end": 186.419,
-      "localConfidence": 0.655,
-      "corrobIssues": [
-        3101
-      ],
-      "independentAlignments": [
+        },
         {
           "issue": 3101,
           "start": 186.299,
@@ -1305,15 +1346,20 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        35,
+        36
+      ]
     },
     {
-      "ordinal": 37,
+      "ordinal": 33,
       "spokenHypothesis": "body.",
       "start": 186.464,
       "end": 186.784,
       "localConfidence": 0.898,
       "corrobIssues": [
+        3101,
         3102
       ],
       "independentAlignments": [
@@ -1322,23 +1368,7 @@
           "start": 186.464,
           "end": 186.784,
           "confidence": 0.898
-        }
-      ],
-      "rawCoTimed": [],
-      "class": "RAW_WORD_CLOCK_GAP",
-      "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
-    },
-    {
-      "ordinal": 38,
-      "spokenHypothesis": "body.",
-      "start": 186.479,
-      "end": 186.78,
-      "localConfidence": 0.997,
-      "corrobIssues": [
-        3101
-      ],
-      "independentAlignments": [
+        },
         {
           "issue": 3101,
           "start": 186.479,
@@ -1349,10 +1379,14 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        37,
+        38
+      ]
     },
     {
-      "ordinal": 39,
+      "ordinal": 34,
       "spokenHypothesis": "I",
       "start": 188.106,
       "end": 188.146,
@@ -1371,10 +1405,13 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        39
+      ]
     },
     {
-      "ordinal": 40,
+      "ordinal": 35,
       "spokenHypothesis": "can",
       "start": 188.186,
       "end": 188.306,
@@ -1393,10 +1430,13 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        40
+      ]
     },
     {
-      "ordinal": 41,
+      "ordinal": 36,
       "spokenHypothesis": "ask",
       "start": 188.386,
       "end": 188.547,
@@ -1415,10 +1455,13 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        41
+      ]
     },
     {
-      "ordinal": 42,
+      "ordinal": 37,
       "spokenHypothesis": "you",
       "start": 188.607,
       "end": 188.727,
@@ -1437,10 +1480,13 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        42
+      ]
     },
     {
-      "ordinal": 43,
+      "ordinal": 38,
       "spokenHypothesis": "the",
       "start": 188.767,
       "end": 188.867,
@@ -1459,10 +1505,13 @@
       "rawCoTimed": [],
       "class": "RAW_WORD_CLOCK_GAP",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        43
+      ]
     },
     {
-      "ordinal": 44,
+      "ordinal": 39,
       "spokenHypothesis": "same",
       "start": 188.887,
       "end": 189.087,
@@ -1488,10 +1537,13 @@
       ],
       "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        44
+      ]
     },
     {
-      "ordinal": 45,
+      "ordinal": 40,
       "spokenHypothesis": "question,",
       "start": 189.167,
       "end": 189.628,
@@ -1517,10 +1569,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        45
+      ]
     },
     {
-      "ordinal": 46,
+      "ordinal": 41,
       "spokenHypothesis": "but...",
       "start": 190.469,
       "end": 190.729,
@@ -1546,10 +1601,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        46
+      ]
     },
     {
-      "ordinal": 47,
+      "ordinal": 42,
       "spokenHypothesis": "Because",
       "start": 191.43,
       "end": 191.891,
@@ -1575,10 +1633,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        47
+      ]
     },
     {
-      "ordinal": 48,
+      "ordinal": 43,
       "spokenHypothesis": "I",
       "start": 192.051,
       "end": 192.331,
@@ -1610,10 +1671,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        48
+      ]
     },
     {
-      "ordinal": 49,
+      "ordinal": 44,
       "spokenHypothesis": "like",
       "start": 192.412,
       "end": 192.652,
@@ -1651,10 +1715,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        49
+      ]
     },
     {
-      "ordinal": 50,
+      "ordinal": 45,
       "spokenHypothesis": "the",
       "start": 192.692,
       "end": 192.892,
@@ -1692,10 +1759,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        50
+      ]
     },
     {
-      "ordinal": 51,
+      "ordinal": 46,
       "spokenHypothesis": "taste",
       "start": 192.912,
       "end": 193.213,
@@ -1727,10 +1797,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        51
+      ]
     },
     {
-      "ordinal": 52,
+      "ordinal": 47,
       "spokenHypothesis": "of",
       "start": 193.413,
       "end": 193.573,
@@ -1762,10 +1835,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        52
+      ]
     },
     {
-      "ordinal": 53,
+      "ordinal": 48,
       "spokenHypothesis": "iron!",
       "start": 193.853,
       "end": 194.494,
@@ -1791,10 +1867,13 @@
       ],
       "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        53
+      ]
     },
     {
-      "ordinal": 54,
+      "ordinal": 49,
       "spokenHypothesis": "I",
       "start": 198.359,
       "end": 198.399,
@@ -1826,10 +1905,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        54
+      ]
     },
     {
-      "ordinal": 55,
+      "ordinal": 50,
       "spokenHypothesis": "don't",
       "start": 198.439,
       "end": 198.559,
@@ -1867,10 +1949,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        55
+      ]
     },
     {
-      "ordinal": 56,
+      "ordinal": 51,
       "spokenHypothesis": "want",
       "start": 198.599,
       "end": 198.74,
@@ -1908,10 +1993,13 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        56
+      ]
     },
     {
-      "ordinal": 57,
+      "ordinal": 52,
       "spokenHypothesis": "those",
       "start": 198.78,
       "end": 198.92,
@@ -1949,7 +2037,10 @@
       ],
       "class": "RAW_SAME_WORD_NEARBY",
       "sourceCaptionSafe": false,
-      "lexicalFinalApproved": false
+      "lexicalFinalApproved": false,
+      "originalObservationIds": [
+        57
+      ]
     }
   ],
   "keyFindings": [
@@ -2055,5 +2146,23 @@
     "lexicalCorroborationOnly": "Why do you kill us?",
     "usableNativeActorWordTimestamps": false,
     "reason": "Medium.en compressed overlapping/displaced utterances to segment-left boundary, rejected as precise source-word times; text-only corroboration of a small subphrase, not complete spoken scene or silence proof."
+  },
+  "phase59B5Repair": {
+    "correction": "Previous v1 'deduplicated 58' ledger had a structural mistake: it checked z.text instead of z.spokenHypothesis, retaining five overlapping identical token events. This revision performs correct case/punctuation-normalized same-word matching at <=.080s start and <=.150s end, keeping ALL local acoustic alignment provenance instead of discarding data.",
+    "originalRawDiagnosticObservations": 58,
+    "uniqueLocalAudioEvents": 53,
+    "mergedMatchingOverlaps": 5,
+    "overlappedTokens": [
+      "curse",
+      "technique",
+      "into",
+      "its",
+      "body."
+    ],
+    "provenancePolicy": "Both #3101 and #3102 are small.en diagnostics on the same source, not independent-model corroboration; a matching word/time from overlapping windows does not prove original actor word phonetics or timestamp accuracy.",
+    "originalGlobalRawIndexChanged": false,
+    "sourceAudioCaptionAuthorized": false,
+    "finalSpringSubmitted": false,
+    "note": "Do not call the 5 duplicate source observations new words or additional speech."
   }
 }
