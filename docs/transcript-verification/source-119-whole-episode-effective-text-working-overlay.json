@@ -1018,7 +1018,20 @@
         "correctedEffectiveText": "hand.",
         "byEarChatGPTListening": false,
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
-        "springSubmissionApproved": false
+        "springSubmissionApproved": false,
+        "dispute": {
+          "actorOriginalTimeSeconds": [
+            691.689,
+            691.909
+          ],
+          "actualOriginalRawHypothesis": "hair.",
+          "rawWhisperConfidence": 0.498,
+          "sourceAttachedOriginalDubCcCue126": "Uh-oh. I overheated my hand.",
+          "ccVariantHypothesis": "hand.",
+          "cinematicContext": "Ishigori's hair/pompadour powers the original Granite Blast; contextual 'hair' is plausible, but narrative logic does not prove actual dub lexeme.",
+          "whyStillOpen": "Conflicting actual source raw versus embedded dub CC, either linguistically plausible; no independent native actor verification. Do not falsely approve hand simply because a dubbed CC cue supplied that text.",
+          "nativeTimestampRequirement": "P05_ONLY_IF_SCENE_SELECTED"
+        }
       },
       "lexicalFinalVerified": false
     },
@@ -2257,7 +2270,20 @@
         "correctedEffectiveText": "Has",
         "byEarChatGPTListening": false,
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
-        "springSubmissionApproved": false
+        "springSubmissionApproved": false,
+        "dispute": {
+          "actorOriginalTimeSeconds": [
+            800.418,
+            802.66
+          ],
+          "actualOriginalRawHypothesis": "Is",
+          "rawWhisperConfidence": 0.871,
+          "sourceAttachedOriginalDubCcCue147": "Has Shikigami completely manifested?",
+          "ccVariantHypothesis": "Has",
+          "thirdPartyContextTranslation": "His shikigami completely manifested?! (third-party quote of Japanese-voice variant; not English dub proof)",
+          "whyStillOpen": "Real original English-dub CC versus high-confidence whole-episode raw conflict; external Japanese-language quote cannot be silently substituted for spoken original English dub.",
+          "nativeTimestampRequirement": "P05_ONLY_IF_SCENE_SELECTED"
+        }
       },
       "lexicalFinalVerified": false
     },
@@ -23718,7 +23744,7 @@
     "reason": "Current source119 P03 still OPEN with 75 edited original index words, 31 phrase replacements and 13 separately restored actor utterances/34 lexical draft tokens. New original dub CPU #3331 sound-aligned Come on and #3332 sound-aligned Nice; #3333 confirms raw He and canonical Okkotsu evidence. Open true actor lexical uncertainties across full episode and no actual Spring full episode verification submission/READY. Do not force approved statuses."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
-  "next": "P03 OPEN: 30/31 expanded phrase lexical corrections, 12/13 original unindexed actor phrases, and 73/75 one-to-one indexed edits reconciled as text. Remaining span index21 ('What does he mean?'), detached index10 ('Yuta' vs original Yu-chan), and 1:1 raw701 ('hair' vs 'hand') / raw841 ('Is' vs 'Has'), PLUS real speech gaps/credits/corrupted CC, must be responsibly disambiguated. No native per-added-word clock prerequisite to P03. Spring never submitted/READY.",
+  "next": "P03 remains OPEN only on genuine undecided original actor dub lexemes and actual speech inventory completeness; independently Spring READY not obtained. Continue with new authoritative actor dub evidence from targeted user/source, retain all approved corrected spans, do not repeat existing ASR or make artificial status-only phases.",
   "lastAcousticRecoveryRecord": {
     "controlIssues": [
       3325,
