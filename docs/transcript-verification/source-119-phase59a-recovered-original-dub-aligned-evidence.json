@@ -3497,7 +3497,56 @@
       "other low-count CC cues such as Granite Blast ~1191–1195, 904–919 and 425–437 remain distinct potential gaps",
       "raw319/320/321 and raw536–548 clock displacement; no raw retiming",
       "source-caption Java-to-worker supplementary aligned transport not yet certified"
-    ]
+    ],
+    "wordHypothesisQualitySummary": [
+      {
+        "key": "KURORUSHI_EXORCISM_CONTEXT",
+        "count": 53,
+        "lowConfidenceBelow0_5": 6,
+        "veryLowBelow0_3": 2,
+        "heldDurationOver1_5s": [],
+        "nearbyPauses": 5
+      },
+      {
+        "key": "URO_SPACE_AND_MOTIVATION",
+        "count": 99,
+        "lowConfidenceBelow0_5": 3,
+        "veryLowBelow0_3": 0,
+        "heldDurationOver1_5s": [],
+        "nearbyPauses": 7
+      },
+      {
+        "key": "KENJAKU_FRIENDS_AND_LOVERS",
+        "count": 36,
+        "lowConfidenceBelow0_5": 2,
+        "veryLowBelow0_3": 0,
+        "heldDurationOver1_5s": [],
+        "nearbyPauses": 0
+      },
+      {
+        "key": "ISHIGORI_HUNGER_AND_FEAST",
+        "count": 45,
+        "lowConfidenceBelow0_5": 3,
+        "veryLowBelow0_3": 0,
+        "heldDurationOver1_5s": [],
+        "nearbyPauses": 5
+      },
+      {
+        "key": "NARRATOR_OMITTED_PREFIX",
+        "count": 24,
+        "lowConfidenceBelow0_5": 1,
+        "veryLowBelow0_3": 1,
+        "heldDurationOver1_5s": [],
+        "nearbyPauses": 2
+      }
+    ],
+    "totalLowConfidenceBelow0_5": 15,
+    "totalVeryLowConfidenceBelow0_3": 3,
+    "uniqueMissingSourceSpeechWordsNotDetermined": true,
+    "sourceNativeWordTimingNotVerified": true,
+    "cachedWindowReuseExtendedFrom11To13IssuesIncludes3115And3116": true,
+    "existingWordRecordSelectionOnlyNoNewTranscription": true,
+    "currentPhase59ADependsOnOtherManualChecks": true
   },
   "springFullEpisodeVerificationSubmitted": false,
   "actualSpringReady": false,
