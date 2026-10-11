@@ -3,7 +3,7 @@
   "sourceContentId": 119,
   "workflowId": 35,
   "branch": "feature/engagement-bait-cross-episode-render",
-  "status": "TWO_ORIGINAL_SOURCE_ACOUSTIC_DIAGNOSTICS_COMPLETED__ONE_RIKA_PROBE_PROCESSING__NO_FINAL_OVERLAY_OR_SPRING_READY",
+  "status": "THREE_SOURCE_DUB_DIAGNOSTICS_COMPLETE_ONE_KURORUSHI_PROCESSING__NO_FINAL_VERIFY",
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
@@ -13,11 +13,12 @@
     "totalDistinct": 68,
     "includesNinePhase58ANeighbors": true,
     "nonExecutableStagedTextEdits": 59,
-    "quarantinedFrom68": 9,
+    "quarantinedFrom68": 8,
     "distinctHistoricalOnlyIndex766": 1,
     "additionalHistoric766StronglyCorroboratedProposedEdit": 1,
-    "provisionalTextProposalCountIncluding766": 60,
-    "totalCandidateCountIncluding766": 69
+    "provisionalTextProposalCountIncluding766": 61,
+    "totalCandidateCountIncluding766": 69,
+    "original68NowCorroboratedStagedCount": 60
   },
   "diagnostics": [
     {
@@ -77,14 +78,45 @@
       "githubIssue": 3266,
       "startTimeSeconds": 108,
       "endTimeSeconds": 120,
-      "status": "PROCESSING_AT_CHECKPOINT",
+      "status": "HTTP200",
       "engine": "WHISPER_X",
       "model": "small.en",
       "originalAudioStreamIndex": 1,
       "wordIndexDispute": 195,
       "rawWord": "Duck,",
       "captionCandidate": "Rika,",
-      "adjudication": "SINGLE_SERIAL_THIRD_LOCAL_DIAGNOSTIC_PENDING; NO_ASSUMED_ACTOR_WORD"
+      "adjudication": "SOURCE_CC_PLUS_ORIGINAL_STREAM_ASR_STRONGLY_SUPPORT_RIKA_TEXT_ONLY, but original raw word start delta+0.248s/end delta+0.267s; source word-clock unsafe and no Spring approval",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "observedLocalWord": {
+        "word": "Rika,",
+        "startTimeSeconds": 112.35,
+        "endTimeSeconds": 112.773,
+        "confidence": 0.617
+      },
+      "rawOriginalWord": {
+        "index": 195,
+        "word": "Duck,",
+        "startTimeSeconds": 112.598,
+        "endTimeSeconds": 113.04,
+        "confidence": 0.453
+      },
+      "originalDubClosedCaption": "Rika, knock it down!"
+    },
+    {
+      "githubIssue": 3267,
+      "startTimeSeconds": 130,
+      "endTimeSeconds": 142,
+      "status": "PROCESSING_AT_CHECKPOINT",
+      "engine": "WHISPER_X",
+      "model": "small.en",
+      "originalAudioStreamIndex": 1,
+      "wordIndexDispute": [
+        211,
+        212
+      ],
+      "rawPhrase": "Kudo Arushi.",
+      "canonName": "Kurourushi",
+      "adjudication": "NO_RESULT_YET; do not assume actual dub phonetics or split-word alignment"
     }
   ],
   "riskRows": [
@@ -96,12 +128,13 @@
         112.598,
         113.04
       ],
-      "verdict": "BLOCKED_ACTOR_LEXICAL_UNCONFIRMED",
+      "verdict": "STRONGLY_CORROBORATED_TEXT_ONLY_PROPOSE_RIKA__ORIGINAL_SOURCE_CLOCK_UNSAFE",
       "evidence": [
         "original CC cue24 Rika, knock it down",
-        "scene Rika context"
+        "scene Rika context",
+        "genuine original English dub stream1 small.en #3266 Rika, 112.350–112.773 confidence0.617; CC cue24 Rika; raw original medium.en Duck 112.598–113.040 confidence0.453"
       ],
-      "next": "Read serial local original English dub diagnostic #3266 terminal result before any lexical final decision"
+      "next": "Staged separately in Phase58C index195 evidence artifact; original raw timestamp retained; native original-dub word-clock safety NOT approved"
     },
     {
       "originalIndex": 211,
@@ -262,5 +295,5 @@
   "directOriginalDubWordListeningPerformedByChatGPT": false,
   "originalWordsAndTimestampsModified": false,
   "audioCodeOrWorkerDeploymentChanged": false,
-  "next": "Read #3266 original-dub Rika-vs-Duck result; merge source119 Phase59 preflight 298-CC vs 1733 raw clock audit and 11 reused local diagnostic windows; no duplicate ASR while #3266 PROCESSING; Spring READY remains blocked."
+  "next": "Read #3267 terminal, update Kurourushi split-word lexical verdicts and do not overwrite raw word clock; Phase59 preflight audit discovered23 CC cue time-coverage warnings across9 adjacent groups, 11 cached existing aligned diagnostic windows are indexed in new repo docs. Spring READY still blocked."
 }
