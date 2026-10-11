@@ -321,18 +321,19 @@
           1399.908,
           1400.192
         ],
-        "text": "Yuta!",
+        "text": "Yuu-chan! (confirmed by user, supersedes model-aligned Yuta!)",
         "source": [
           3319,
           3352
         ],
-        "note": "fresh original CC file acoustic support supersedes stored CC Yuu-chan alternative; lexical only"
+        "note": "Fresh file audio #3319/#3352 aligned prompted Yuta token, not a trustworthy lexical discriminator. Original dub source CC252 and explicit user confirm Yuu-chan. No P05 clock approval."
       }
     ],
     "independentSongProvenance": "https://jujutsu-kaisen.fandom.com/wiki/Episode_59",
     "springReady": false,
     "nativeCaptionTimingPassed": false,
-    "note": "A blank local ASR, failed complete original CC extraction, or soundtrack title alone is not positive proof absolute silence. Combine independent positive actor evidence and do not invent uncorroborated actor lines."
+    "note": "A blank local ASR, failed complete original CC extraction, or soundtrack title alone is not positive proof absolute silence. Combine independent positive actor evidence and do not invent uncorroborated actor lines.",
+    "whySelectedSceneWordClocksNotP03": "User confirmed source words and speaker context are P03; exact native individual word timestamps are only needed later for actual selected speech-containing scenes in P05."
   },
   "userExplicitP03AudioInterpretation20261011": {
     "version": "source119-user-lexical-and-scene-context-override-2026-10-11",
