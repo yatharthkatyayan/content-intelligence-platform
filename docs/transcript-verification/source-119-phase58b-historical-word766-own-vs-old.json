@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "phase": "PHASE58B_HISTORICAL_ONLY_WORD_766_RECONCILIATION",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "issueOriginalIndex": 766,
+  "sourceOriginal": {
+    "wordIndex": 766,
+    "originalText": "own",
+    "startTimeSeconds": 757.164,
+    "endTimeSeconds": 757.304,
+    "whisperConfidence": 0.571,
+    "previousSourceWords": [
+      {
+        "idx": 761,
+        "text": "been"
+      },
+      {
+        "idx": 762,
+        "text": "forced"
+      },
+      {
+        "idx": 763,
+        "text": "to"
+      },
+      {
+        "idx": 764,
+        "text": "eat"
+      },
+      {
+        "idx": 765,
+        "text": "my"
+      }
+    ],
+    "followingSourceWords": [
+      {
+        "idx": 767,
+        "text": "technique."
+      },
+      {
+        "idx": 768,
+        "text": "Reverse"
+      },
+      {
+        "idx": 769,
+        "text": "curse"
+      }
+    ]
+  },
+  "independentHistoricalPassRecords": [
+    {
+      "originalIndex": 766,
+      "originalText": "own",
+      "historicalClass": "HISTORICAL_PASS2_ONLY",
+      "historicalCandidate": "old",
+      "historicalRawSeconds": [
+        757.164,
+        757.304
+      ],
+      "currentTargetedCandidate": null,
+      "currentDisposition": "SEPARATE_HISTORICAL_WORD_PROPOSAL_NEEDS_RECONCILIATION",
+      "sourceCCContext": [
+        {
+          "id": 138,
+          "start": 753,
+          "end": 758,
+          "text": "What a hit. That was the first time I've been forced to eat my old technique."
+        },
+        {
+          "id": 139,
+          "start": 759,
+          "end": 764,
+          "text": "Reverse cursed technique is a pain to deal with, but it burns cursed energy like crazy."
+        }
+      ],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    }
+  ],
+  "actualOriginalEnglishDubCC": {
+    "cue": 138,
+    "seconds": [
+      753,
+      758
+    ],
+    "text": "What a hit. That was the first time I've been forced to eat my old technique."
+  },
+  "rawSnippet": "I've been forced to eat my own technique.",
+  "candidateEffectiveText": "old",
+  "sourceEvidenceVerdict": "TEXT_CC_SUPPORTED_HISTORICAL_DISAGREEMENT_NOT_ACOUSTICALLY_VERIFIED",
+  "explanation": "CC138 explicitly says 'my old technique' while source ASR words 'my own technique.' Either is grammatically plausible and one letter/phoneme difference changes meaning, so contextual inference cannot eliminate genuine original-dub phonetic uncertainty. Preserve as separate historically proposed 69th candidate, blocked from final zero-ambiguity certification pending stronger source-dub word evidence or an explicitly documented ambiguity-resolution path.",
+  "sourceActorDirectListeningPerformed": false,
+  "wordTimingChanged": false,
+  "effectiveTextCorrectedInSpring": false,
+  "fullEpisodeSpringReady": false,
+  "stage": "PROPOSED_CONTESTED_NOT_APPROVED",
+  "nextAction": "Pair with actual local English-dub acoustic source evidence around 755–759s or stronger corroborated primary evidence. If no genuine lexical resolution, keep source119 Spring verification blocked; do not edit original word clock. Phase59 genuine omitted-speech sources remain independent blockers."
+}
