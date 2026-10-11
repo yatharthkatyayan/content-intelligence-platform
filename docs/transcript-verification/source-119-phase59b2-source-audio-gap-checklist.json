@@ -112,6 +112,35 @@
   "additionalOpen": [
     {
       "seconds": [
+        755,
+        758.2
+      ],
+      "status": "INDEX766_OWN_VS_OLD_CROSS_MODEL_SPLIT",
+      "evidenceIssues": [
+        3287
+      ],
+      "text": "raw medium.en own vs original dubbed CC and source local small.en old (local .868)",
+      "finalApproval": false
+    },
+    {
+      "seconds": [
+        177,
+        190
+      ],
+      "status": "MATERIAL_SOURCE_DIALOGUE_RECOVERED_SMALL_EN_RAW243_NEW_LEXICAL_CLOCK_COLLISION_MEDIUM_EN_INDEPENDENT_PENDING",
+      "evidenceIssues": [
+        3081,
+        3083,
+        3101,
+        3102,
+        3288
+      ],
+      "provenancePath": "docs/transcript-verification/source-119-phase59b4-kurourushi-173-199-omitted-actor-speech.json",
+      "newOriginalIndexReviewRequired": 243,
+      "rawOriginalIndexTimeMutation": false
+    },
+    {
+      "seconds": [
         425,
         437
       ],
@@ -162,8 +191,19 @@
   "finalSpringSubmitted": false,
   "actorNativeCaptionsCertified": false,
   "renderAuthorized": false,
-  "nextAction": "Begin Phase59B4 scoped two-pass corrective consensus and genuine omissions/clock reconciliation from existing evidence; #3284 terminal medium.en CC-guided 11 hypotheses include Domain Expansion! but clash with global raw Even and unguided Even if. Four CC words rejected. None of disputed Domain/actor lines is native-caption approved; do not rerun near-identical diagnostics. Complete evidenced overlay and Spring READY before selected source/creator audio QA or visuals.",
-  "newDiagnosticInProgress": null,
+  "nextAction": "Read #3288 terminal original source stream1 medium.en 176–191s independent material raw word gap diagnostic. Source #3101/#3102 already recovered many word hypotheses and exposed new raw original index243 question vs source kill/us; no invented one-to-two correction, no global clock shift. #3287 original-source small.en old (.868) vs raw medium.en own(.571) at index766 remains disputed; no acoustic approval. Two source119 targeted correcting pass affected-neighbor reopen + full omitted-source speech and final Spring READY remain pending.",
+  "newDiagnosticInProgress": {
+    "issue": 3288,
+    "action": "local-media.dub-transcript-window",
+    "sourceAudioStream": 1,
+    "model": "medium.en",
+    "seconds": [
+      176,
+      191
+    ],
+    "purpose": "independent source evidence for original missing Kurourushi dialogue and indexed243 lexical conflict",
+    "status": "PROCESSING_OR_QUEUED_AT_PHASE59B4_CHECKPOINT"
+  },
   "phase59B2Result": {
     "smallEn": {
       "issue": 3277,
@@ -300,5 +340,7 @@
     },
     "requiresReview": true,
     "nativeDialogueCaptionSafe": false
-  }
+  },
+  "unresolvedIndexedLexicalCandidateUnionCount": 70,
+  "unresolvedIndexedLexicalCandidateUnionDetail": "68 original drafted; historical index766; newly uncovered index243 source-vs-raw lexical/one-to-many conflict. This is count of review positions, NOT confirmed errors/approved corrections."
 }
