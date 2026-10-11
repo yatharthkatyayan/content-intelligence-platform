@@ -127,7 +127,7 @@
         177,
         190
       ],
-      "status": "MATERIAL_SOURCE_DIALOGUE_RECOVERED_SMALL_EN_RAW243_NEW_LEXICAL_CLOCK_COLLISION_MEDIUM_EN_INDEPENDENT_PENDING",
+      "status": "SOURCE_SMALL_EN_LONG_MISSING_DIALOGUE_STAGED__DIFFERENT_MEDIUM_EN_CONFIRMS_PARTIAL_TEXT_BUT_CLOCK_COLLAPSED_UNSAFE",
       "evidenceIssues": [
         3081,
         3083,
@@ -191,19 +191,8 @@
   "finalSpringSubmitted": false,
   "actorNativeCaptionsCertified": false,
   "renderAuthorized": false,
-  "nextAction": "Read #3288 terminal original source stream1 medium.en 176–191s independent material raw word gap diagnostic. Source #3101/#3102 already recovered many word hypotheses and exposed new raw original index243 question vs source kill/us; no invented one-to-two correction, no global clock shift. #3287 original-source small.en old (.868) vs raw medium.en own(.571) at index766 remains disputed; no acoustic approval. Two source119 targeted correcting pass affected-neighbor reopen + full omitted-source speech and final Spring READY remain pending.",
-  "newDiagnosticInProgress": {
-    "issue": 3288,
-    "action": "local-media.dub-transcript-window",
-    "sourceAudioStream": 1,
-    "model": "medium.en",
-    "seconds": [
-      176,
-      191
-    ],
-    "purpose": "independent source evidence for original missing Kurourushi dialogue and indexed243 lexical conflict",
-    "status": "PROCESSING_OR_QUEUED_AT_PHASE59B4_CHECKPOINT"
-  },
+  "nextAction": "Phase59B5: Reconcile true original stream1 Kurourushi 177–190s raw239–244 extra original243 one-to-many collision and missing spoken dialogue using #3101/#3102 source-timed small.en and CC; #3288 independent medium.en source window returned low-confidence early window-boundary timestamps (unsafe), only corroborates 'Why do you kill us?' wording. Preserve raw clocks and caches. 44 written-form edits staged, 26 indexed lexical risks plus omitted speech remain, Spring last #3268 HTTP404; no further duplicate ASR without genuinely different evidence.",
+  "newDiagnosticInProgress": null,
   "phase59B2Result": {
     "smallEn": {
       "issue": 3277,
@@ -305,41 +294,18 @@
     "rawOriginalWordClocksChanged": false
   },
   "lastDiagnosticResult": {
-    "issue": 3284,
+    "issue": 3288,
     "httpStatus": 200,
-    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
-    "sourceTimeSeconds": [
-      1099,
-      1114
+    "model": "medium.en",
+    "sourceAudioStream": 1,
+    "seconds": [
+      176,
+      191
     ],
-    "alignedWordHypotheses": 11,
-    "rejectedWordCount": 4,
-    "rejectedWords": [
-      "back!",
-      "Even",
-      "if",
-      "it"
-    ],
-    "domainHypothesis": {
-      "text": "Domain Expansion!",
-      "times": [
-        1102.905,
-        1104.357
-      ],
-      "confidences": [
-        0.647,
-        0.628
-      ]
-    },
-    "rawIndex1106": {
-      "text": "Even",
-      "times": [
-        1103.294,
-        1104.435
-      ]
-    },
-    "requiresReview": true,
-    "nativeDialogueCaptionSafe": false
+    "wordCandidates": 13,
+    "textualCrossCheck": "Why do you kill us?",
+    "wordClockStatus": "UNSAFE_COLLAPSED_TO_WINDOW_START",
+    "missingMaterial181to186SourceDialogueStill": true
   },
   "unresolvedIndexedLexicalCandidateUnionCount": 70,
   "unresolvedIndexedLexicalCandidateUnionDetail": "68 original drafted; historical index766; newly uncovered index243 source-vs-raw lexical/one-to-many conflict. This is count of review positions, NOT confirmed errors/approved corrections."
