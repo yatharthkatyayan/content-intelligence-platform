@@ -1,0 +1,1097 @@
+{
+  "schema": "source119-phase59b4-conservative-text-only-correction-decisions-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalRawWordCount": 1733,
+  "originalBaselineAnd140WindowsUnchanged": true,
+  "sourceActorByEarHeard": false,
+  "scope": "44 non-executable format/canonical-text decisions: 26 case/punctuation and 18 uncomplicated written canonical name spellings. These were already reviewed in source119 targeted correction pass shards and Phase58B evidence triage, but their actor phonetics and word clocks are NOT certified. All other indexed corrections, plus real missing source dialogue and ambiguous original actor sounds, remain OPEN. They are retained for the eventual evidence-complete verified effective overlay only.",
+  "status": "44_TEXT_LAYER_DECISIONS_STAGED_NO_SPRING_APPROVAL",
+  "acceptedWrittenFormCount": 44,
+  "types": {
+    "orthography": 26,
+    "uncomplicatedCanonicalWrittenNames": 18
+  },
+  "pendingOriginal68LexicalOrPronunciationRiskCount": 24,
+  "additionalPendingOriginalIndexCases": [
+    766,
+    243
+  ],
+  "distinctCandidateReviewUnionCount": 70,
+  "acceptedWrittenFormDecisions": [
+    {
+      "originalIndex": 95,
+      "originalText": "Kojo,",
+      "effectiveTextProposal": "Gojo,",
+      "originalSourceSeconds": [
+        39.214,
+        39.714
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 501,
+      "originalText": "Drew",
+      "effectiveTextProposal": "Dhruv",
+      "originalSourceSeconds": [
+        461.933,
+        462.193
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 517,
+      "originalText": "Okotsu.",
+      "effectiveTextProposal": "Okkotsu.",
+      "originalSourceSeconds": [
+        467.059,
+        467.68
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 531,
+      "originalText": "Okotsu",
+      "effectiveTextProposal": "Okkotsu",
+      "originalSourceSeconds": [
+        492.629,
+        493.049
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 598,
+      "originalText": "Okotsu.",
+      "effectiveTextProposal": "Okkotsu.",
+      "originalSourceSeconds": [
+        545.322,
+        546.003
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 633,
+      "originalText": "i",
+      "effectiveTextProposal": "I",
+      "originalSourceSeconds": [
+        574.724,
+        574.804
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 637,
+      "originalText": "i'm",
+      "effectiveTextProposal": "I'm",
+      "originalSourceSeconds": [
+        584.136,
+        584.277
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 792,
+      "originalText": "Hokkotsu.",
+      "effectiveTextProposal": "Okkotsu.",
+      "originalSourceSeconds": [
+        769.226,
+        769.647
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 811,
+      "originalText": "guess",
+      "effectiveTextProposal": "Guess",
+      "originalSourceSeconds": [
+        778.528,
+        778.769
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 877,
+      "originalText": "Okotsu's",
+      "effectiveTextProposal": "Okkotsu's",
+      "originalSourceSeconds": [
+        822.818,
+        823.359
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1005,
+      "originalText": "Mokotsu",
+      "effectiveTextProposal": "Okkotsu",
+      "originalSourceSeconds": [
+        1019.33,
+        1019.991
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1007,
+      "originalText": "Drew",
+      "effectiveTextProposal": "Dhruv",
+      "originalSourceSeconds": [
+        1020.531,
+        1020.871
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1027,
+      "originalText": "Drew's",
+      "effectiveTextProposal": "Dhruv's",
+      "originalSourceSeconds": [
+        1034.626,
+        1035.046
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1032,
+      "originalText": "Okotsu's",
+      "effectiveTextProposal": "Okkotsu's",
+      "originalSourceSeconds": [
+        1038.889,
+        1039.249
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1120,
+      "originalText": "let's",
+      "effectiveTextProposal": "Let's",
+      "originalSourceSeconds": [
+        1114.645,
+        1114.846
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1126,
+      "originalText": "at",
+      "effectiveTextProposal": "At",
+      "originalSourceSeconds": [
+        1119.552,
+        1119.652
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1187,
+      "originalText": "and",
+      "effectiveTextProposal": "And",
+      "originalSourceSeconds": [
+        1152.033,
+        1152.134
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1214,
+      "originalText": "uro",
+      "effectiveTextProposal": "Uro",
+      "originalSourceSeconds": [
+        1184.987,
+        1185.367
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1216,
+      "originalText": "you",
+      "effectiveTextProposal": "You",
+      "originalSourceSeconds": [
+        1187.95,
+        1188.09
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1255,
+      "originalText": "Okotsu.",
+      "effectiveTextProposal": "Okkotsu.",
+      "originalSourceSeconds": [
+        1225.33,
+        1225.952
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1259,
+      "originalText": "Okotsu",
+      "effectiveTextProposal": "Okkotsu",
+      "originalSourceSeconds": [
+        1233.99,
+        1234.651
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1317,
+      "originalText": "Okotsu's",
+      "effectiveTextProposal": "Okkotsu's",
+      "originalSourceSeconds": [
+        1265.326,
+        1265.907
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1424,
+      "originalText": "Okotsu's",
+      "effectiveTextProposal": "Okkotsu's",
+      "originalSourceSeconds": [
+        1357.454,
+        1357.954
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1429,
+      "originalText": "Okotsu's",
+      "effectiveTextProposal": "Okkotsu's",
+      "originalSourceSeconds": [
+        1360.196,
+        1360.696
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1468,
+      "originalText": "Okotsu's",
+      "effectiveTextProposal": "Okkotsu's",
+      "originalSourceSeconds": [
+        1390.3,
+        1390.86
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1499,
+      "originalText": "Uwo's",
+      "effectiveTextProposal": "Uro's",
+      "originalSourceSeconds": [
+        1476.501,
+        1476.821
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1539,
+      "originalText": "you",
+      "effectiveTextProposal": "You",
+      "originalSourceSeconds": [
+        1521.495,
+        1521.635
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1545,
+      "originalText": "well",
+      "effectiveTextProposal": "Well",
+      "originalSourceSeconds": [
+        1525.216,
+        1525.496
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1556,
+      "originalText": "hey",
+      "effectiveTextProposal": "Hey",
+      "originalSourceSeconds": [
+        1529.918,
+        1530.138
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1565,
+      "originalText": "were",
+      "effectiveTextProposal": "Were",
+      "originalSourceSeconds": [
+        1532.779,
+        1532.94
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1601,
+      "originalText": "you",
+      "effectiveTextProposal": "You",
+      "originalSourceSeconds": [
+        1545.681,
+        1545.821
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1607,
+      "originalText": "is",
+      "effectiveTextProposal": "Is",
+      "originalSourceSeconds": [
+        1548.662,
+        1549.182
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1612,
+      "originalText": "because",
+      "effectiveTextProposal": "Because",
+      "originalSourceSeconds": [
+        1550.463,
+        1550.703
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 1618,
+      "originalText": "well",
+      "effectiveTextProposal": "Well",
+      "originalSourceSeconds": [
+        1553.924,
+        1554.204
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 382,
+      "originalText": "huh",
+      "effectiveTextProposal": "Huh?",
+      "originalSourceSeconds": [
+        395.306,
+        395.647
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 345,
+      "originalText": "dead",
+      "effectiveTextProposal": "dead.",
+      "originalSourceSeconds": [
+        369.808,
+        370.148
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 346,
+      "originalText": "people",
+      "effectiveTextProposal": "People",
+      "originalSourceSeconds": [
+        370.769,
+        371.009
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 383,
+      "originalText": "you",
+      "effectiveTextProposal": "You",
+      "originalSourceSeconds": [
+        397.109,
+        397.229
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 385,
+      "originalText": "what",
+      "effectiveTextProposal": "what?",
+      "originalSourceSeconds": [
+        397.489,
+        397.689
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 386,
+      "originalText": "until",
+      "effectiveTextProposal": "Until",
+      "originalSourceSeconds": [
+        398.03,
+        398.29
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 400,
+      "originalText": "you",
+      "effectiveTextProposal": "you.",
+      "originalSourceSeconds": [
+        401.554,
+        401.694
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 401,
+      "originalText": "this",
+      "effectiveTextProposal": "This",
+      "originalSourceSeconds": [
+        402.776,
+        402.956
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 402,
+      "originalText": "feeling",
+      "effectiveTextProposal": "feeling.",
+      "originalSourceSeconds": [
+        403.176,
+        403.597
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    },
+    {
+      "originalIndex": 403,
+      "originalText": "it's",
+      "effectiveTextProposal": "It's",
+      "originalSourceSeconds": [
+        404.118,
+        404.238
+      ],
+      "classification": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "editorialTextDecision": "TEXT_LAYER_STAGED_ONLY__NO_NATIVE_AUDIO_OR_SPRING_APPROVAL",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json"
+    }
+  ],
+  "pendingIndexedDecisions": [
+    {
+      "originalIndex": 78,
+      "originalText": "wolves",
+      "effectiveTextProposal": "rules",
+      "originalSourceSeconds": [
+        31.231,
+        31.471
+      ],
+      "classification": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 211,
+      "originalText": "Kudo",
+      "effectiveTextProposal": "Kuro",
+      "originalSourceSeconds": [
+        135.814,
+        136.034
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    },
+    {
+      "originalIndex": 239,
+      "originalText": "ask",
+      "effectiveTextProposal": "spirit.",
+      "originalSourceSeconds": [
+        177.062,
+        177.562
+      ],
+      "classification": "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 240,
+      "originalText": "you",
+      "effectiveTextProposal": "Why",
+      "originalSourceSeconds": [
+        177.823,
+        178.284
+      ],
+      "classification": "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 241,
+      "originalText": "the",
+      "effectiveTextProposal": "do",
+      "originalSourceSeconds": [
+        178.384,
+        178.504
+      ],
+      "classification": "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 242,
+      "originalText": "same",
+      "effectiveTextProposal": "you",
+      "originalSourceSeconds": [
+        178.544,
+        178.824
+      ],
+      "classification": "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 252,
+      "originalText": "higher.",
+      "effectiveTextProposal": "iron!",
+      "originalSourceSeconds": [
+        193.546,
+        194.528
+      ],
+      "classification": "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 278,
+      "originalText": "exercise",
+      "effectiveTextProposal": "exorcise",
+      "originalSourceSeconds": [
+        206.046,
+        206.567
+      ],
+      "classification": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 494,
+      "originalText": "up",
+      "effectiveTextProposal": "out",
+      "originalSourceSeconds": [
+        459.649,
+        459.749
+      ],
+      "classification": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 518,
+      "originalText": "Now.",
+      "effectiveTextProposal": "out.",
+      "originalSourceSeconds": [
+        467.72,
+        468.421
+      ],
+      "classification": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 685,
+      "originalText": "Kotsu!",
+      "effectiveTextProposal": "Okkotsu!",
+      "originalSourceSeconds": [
+        669.816,
+        670.318
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Source dub may say the shortened name Kotsu; upgrading to full Okkotsu adds syllables, CC 'Okutsu' is only a transcription clue. Do not certify actor wording from canon spelling."
+    },
+    {
+      "originalIndex": 701,
+      "originalText": "hair.",
+      "effectiveTextProposal": "hand.",
+      "originalSourceSeconds": [
+        691.689,
+        691.909
+      ],
+      "classification": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 714,
+      "originalText": "time",
+      "effectiveTextProposal": "I've",
+      "originalSourceSeconds": [
+        715.105,
+        715.426
+      ],
+      "classification": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 769,
+      "originalText": "curse",
+      "effectiveTextProposal": "cursed",
+      "originalSourceSeconds": [
+        759.487,
+        759.788
+      ],
+      "classification": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": null
+    },
+    {
+      "originalIndex": 1008,
+      "originalText": "Vluctawala,",
+      "effectiveTextProposal": "Lakdawalla,",
+      "originalSourceSeconds": [
+        1020.932,
+        1021.872
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Canon Lakdawalla supports text spelling while ASR/CC differ in phonetic rendering."
+    },
+    {
+      "originalIndex": 1148,
+      "originalText": "berries.",
+      "effectiveTextProposal": "barriers.",
+      "originalSourceSeconds": [
+        1129.266,
+        1131.869
+      ],
+      "classification": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Timed original ASR overlap/hold or neighboring raw gap exists; lexical source correction does not certify safe original voice caption clocks."
+    },
+    {
+      "originalIndex": 1391,
+      "originalText": "Akotsu's",
+      "effectiveTextProposal": "Okkotsu's",
+      "originalSourceSeconds": [
+        1340.862,
+        1341.483
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Timed original ASR overlap/hold or neighboring raw gap exists; lexical source correction does not certify safe original voice caption clocks."
+    },
+    {
+      "originalIndex": 1507,
+      "originalText": "Okotsu,",
+      "effectiveTextProposal": "Okkotsu,",
+      "originalSourceSeconds": [
+        1509.566,
+        1510.247
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Timed original ASR overlap/hold or neighboring raw gap exists; lexical source correction does not certify safe original voice caption clocks."
+    },
+    {
+      "originalIndex": 195,
+      "originalText": "Duck,",
+      "effectiveTextProposal": "Rika,",
+      "originalSourceSeconds": [
+        112.598,
+        113.04
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Raw Duck vs CC Rika, named summon and scene strongly suggest Rika, but acoustic word directly not auditioned."
+    },
+    {
+      "originalIndex": 212,
+      "originalText": "Arushi.",
+      "effectiveTextProposal": "Urushi.",
+      "originalSourceSeconds": [
+        136.154,
+        136.975
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    },
+    {
+      "originalIndex": 235,
+      "originalText": "Rushi",
+      "effectiveTextProposal": "Urushi",
+      "originalSourceSeconds": [
+        176.076,
+        176.477
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    },
+    {
+      "originalIndex": 280,
+      "originalText": "Rushi",
+      "effectiveTextProposal": "Urushi",
+      "originalSourceSeconds": [
+        207.028,
+        207.428
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    },
+    {
+      "originalIndex": 498,
+      "originalText": "Kudo,",
+      "effectiveTextProposal": "Kuro,",
+      "originalSourceSeconds": [
+        460.991,
+        461.352
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    },
+    {
+      "originalIndex": 499,
+      "originalText": "Rushi,",
+      "effectiveTextProposal": "Urushi,",
+      "originalSourceSeconds": [
+        461.432,
+        461.772
+      ],
+      "classification": "CANONICAL_CHARACTER_NAME",
+      "editorialTextDecision": "UNRESOLVED_ACTOR_LEXICAL_OR_SOURCE_CLOCK_RECONCILIATION",
+      "actorAudioDirectListeningPerformed": false,
+      "actorWordTimeCertified": false,
+      "persistedSpringCorrection": false,
+      "sourceReference": "docs/transcript-verification/source-119-phase58b-all68-proposal-evidence-triage.json",
+      "risk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    }
+  ],
+  "additionalUnresolved": [
+    {
+      "idx": 766,
+      "raw": "own",
+      "candidate": "old",
+      "evidenceIssue": 3287,
+      "status": "CROSS_MODEL_PHONETIC_CONFLICT"
+    },
+    {
+      "idx": 243,
+      "raw": "question.",
+      "sourceHypothesis": "kill us?",
+      "evidenceIssues": [
+        3101,
+        3102
+      ],
+      "status": "ONE_TO_MANY_SOURCE_DIALOGUE_RAW_CLOCK_COLLISION"
+    }
+  ],
+  "finalAudioLexicalApproval": false,
+  "fullSpringSubmission": false,
+  "springReady": false,
+  "sourceNativeCaptionApproved": false,
+  "renderAllowed": false,
+  "nextAction": "Read #3288 terminal 176–191 medium.en, then genuinely reconcile source omissions and source119 targeted correcting-pass neighbor decisions. Do not treat 44 written-form decisions as Spring/caption READY."
+}
