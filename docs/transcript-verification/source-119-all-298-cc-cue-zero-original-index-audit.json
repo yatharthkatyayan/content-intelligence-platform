@@ -23,7 +23,15 @@
       "coTimedRawIndexedWordCount": 0,
       "rawIndexedSourceClockMatches": [],
       "coveredByAnyProvisionalExpandedSpan": [],
-      "coveredByAnyDetachedUtteranceDraft": false
+      "coveredByAnyDetachedUtteranceDraft": true,
+      "latestActorLexicalReconciliation": {
+        "status": "RECOVERED_IN_AUTHORITATIVE_DETACHED_P03_LEXICAL_DRAFT",
+        "controlEvidenceIssues": [
+          3083,
+          3359
+        ],
+        "note": "Three No! actor shout words already recorded as one new sidecar with original English CC+Groq 3359; original CC forced align #3360 SKIPPED non-speech cues; no native word-clock certification."
+      }
     },
     {
       "ccCue": 22,
@@ -36,7 +44,17 @@
       "coTimedRawIndexedWordCount": 0,
       "rawIndexedSourceClockMatches": [],
       "coveredByAnyProvisionalExpandedSpan": [],
-      "coveredByAnyDetachedUtteranceDraft": false
+      "coveredByAnyDetachedUtteranceDraft": true,
+      "latestActorLexicalReconciliation": {
+        "status": "RECOVERED_IN_AUTHORITATIVE_DETACHED_P03_LEXICAL_DRAFT",
+        "controlEvidenceIssues": [
+          3083,
+          3312,
+          3359,
+          3360
+        ],
+        "note": "Existing Help! Help me! actor sidecar 4 remains and is independently supported by new Groq 3359 and local original-audio CC forced align 3360."
+      }
     },
     {
       "ccCue": 35,
@@ -795,7 +813,17 @@
         22
       ],
       "urgency": "NEEDS_ACTUAL_EN_DUB_AUDIO_DIFFERENTIATE_SHOUTS_VS_DUB_CC_TEXT",
-      "adjudication": "Raw189/190 'Hurry up' present at85-86; separate 'Let's get out of here' overlapping cue20 and 'No!/Help!' cues21/22 have no source-index native word anchors. Do not copy repeated shouts as independently spoken words without listen/independent align."
+      "adjudication": "New scoped original-English-dub Groq Free #3359 recovered Let's get out of here! (5 additional words) and No! No! No! (3 words); both confirmed by original source English dub CC #3083. Existing Help! Help me! three-word sidecar already captured before this check; #3360 CC-guided acoustic alignment independently recovers Help/Help/me with original clock hypotheses ~93.816-94.951. Do NOT duplicate. Groq 99.8s 'Huh?' is source-CC-absent single-provider hypothesis: local independent small.en #3361 pending. Native per-word times for new overlapping shouts not established (Groq and CC word times contradictory), P05 if selected.",
+      "latestSourceControls": [
+        3359,
+        3360,
+        3361
+      ],
+      "lexicallyRestoredDetachedUtteranceIndexes": [
+        14,
+        15
+      ],
+      "note": "Eight genuinely missed actor words now recorded in P03 integrated draft and chronological 2002-word text; Spring not READY. Shared real source fingerprint original1,733/140 caches preserved."
     },
     {
       "key": "LATE_KUROURUSHI_OR_SFX_OR_CC_ARTIFACT",
@@ -987,7 +1015,7 @@
   "evidenceContext": "Original indexed transcript 1733 words was often displaced by >10s, so index-time comparison may flag a displaced word rather than a fully absent actor word. No actor speech, CC cue, or word-clock APPROVED merely due membership.",
   "springSubmitted": false,
   "springReady": false,
-  "next": "P03 current: nickname approved Yuu-chan; cursed spirit mumbling/ending credits excluded from normal actor speech, four-speaker domain + original evacuation short cries must use existing source evidence before real full 1733-index Spring READY, not blanket ASR rerun or user help.",
+  "next": "Use already recovered exact 8 evacuation shout lexemes and existing Help sidecar; determine whether solo Groq 'Huh?' at99.8 is true actor lexeme from independent #3361; reconcile three domain sorcerers + Rika without duplicating identical overlapping chant words; then only truthful Spring fingerprinted full transcript READY/0 ambiguity (none submitted yet).",
   "p03ExactGroqAndOriginalCcAudioReconciliation": {
     "date": "2026-10-11",
     "provider": "GROQ_WHISPER whisper-large-v3 (source English actor dub stream1; lexical-only)",
