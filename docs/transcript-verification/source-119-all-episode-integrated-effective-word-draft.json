@@ -9380,12 +9380,12 @@
   },
   "blockers": [
     "P03 still requires truthful complete final source-grounded correction approval and a real source119 Spring full-episode transcript verification submission with independently observed READY/zero ambiguous; last live GET #3346 HTTP404.",
-    "Original English dubbed episode's simultaneous three sorcerer Domain declarations (Yuta, Uro, Ryu) and Rika are four separate speaker contributions. The existing single indexed Domain Expansion phrase + Rika recovered utterance do not by themselves prove three distinct actor declarations captured; reconcile history/real source evidence before signing off.",
+    "Source119 Domain normalized: user confirms Yuta/Uro/Ryu co-activate, and Rika speaks distinctly. Keep ONE original English audio-supported Domain Expansion! lexical caption event #3284 with THREE simultaneous sorcerer metadata, plus Rika 'Yuu-chan, give him back!' original actor sidecar; no positive evidence for additional distinct words after Groq/local/CC review. Do not falsely claim individual speaker voice extraction or invent three separate actor timing tracks; preserve native P05 QA if selected.",
     "Evacuation 85–98s now corrected: 8 source-grounded actor lexical words inserted in 2 supplementary utterances (CC #3083 and Groq #3359); 3-word Help cry remains once, independently aligned #3360. Groq-only ~99.8s 'Huh?' not adopted absent original CC and independent small.en #3361 corroboration; no native word-clock invention.",
     "User-confirmed cursed-spirit mumbling 215–256s is excluded from normal English actor dialogue; ending/credits from1621s user-skipped: raw1683–1732 actual clocks1627.915–1693.393 proven by real Spring #3364 and now explicitly suppressed from story-character lexical draft, NOT evidence of silence or a future global rule.",
     "Original actor native individual word timing for newly recovered utterances belongs to selected-scene P05 only, not whole-episode P03 lexical gate."
   ],
-  "next": "SAME P03: saved source CC163 'easy!' actual dub actor audio matched #3366 (and #3365 ASR omission); eighteen unindexed actor utterances /48 words now; 1906 indexed story words +48 extras=1954 lexical draft, raw1733 unchanged. Read source993s Fujiwara! #3367/#3368 and preserve actor wording only with original evidence; finalize four-speaker Domain P03 lexical representation and unchanged-span evidence; only source-fingerprinted full Spring submit/GET READY may clear P03.",
+  "next": "SAME P03: 18 original actor sidecars/48 words incl source positive easy! #3366, current indexed source actor1906, combined1954; one multi-speaker Domain Expansion shared utterance text with explicit triple sorcerer+Rika source participant metadata, not fabricated three acoustic tracks. Pending original source cue172 Fujiwara #3367/#3368 and original indexed untouched-span final signoff. Spring P03 not submitted or READY, no render/publishing; keep P05 native actor individual audio QA.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -11294,8 +11294,8 @@
           1082,
           1110
         ],
-        "status": "FOUR_SPEAKER_THREE_DOMAIN_PARTICIPANTS_PLUS_RIKA_SPEAKER_COVERAGE_PENDING",
-        "reason": "User states THREE domain sorcerers Yuta, Uro, Ryu PLUS Rika; existing sources confirm main English-dub dialogue but old one-line source transcript is NOT evidence all original speakers' simultaneously spoken Domain declarations are included. Inspect cached previous diagnostics/speaker claims before asserting all four source streams represented; no timing work across full episode."
+        "status": "P03_SHARED_LEXICAL_DOMAIN_EVENT_REPRESENTED_WITH_THREE_ACTIVATING_SORCERERS_PLUS_DISTINCT_RIKA; SEPARATE_SPEAKER_AUDIO_TIMING_UNRESOLVED_FOR_P05",
+        "reason": "Three sorcerers activating at the same instant independently confirmed by user and episode narrative context; original English source audio #3284 supports shared spoken Domain Expansion! at1102.9–1104.4, source English CC #3083 one combined event, plus separate Rika four-word actor #3342/CC196. After Groq #3342/#3350/#3351 and original actor local #3115/#3116/#3284 no independently justified distinct other words to insert. Do NOT triple-print repeated words or assume three individually isolated voice tracks. Native per-speaker source QA stays P05 if selected. No direct by-ear proof of voice identities."
       },
       {
         "seconds": [
@@ -11697,5 +11697,72 @@
     "sourceIndexedBaselineUnchanged": true,
     "sourceOriginalLocalModelSmallEnMissedTerminalEasy": true,
     "recoveredInDetachedUtteranceIndex": 17
+  },
+  "p03DomainThreeSorcerersPlusRikaLexicalRepresentation20261011": {
+    "scene": "YUTA_URO_RYU_SIMULTANEOUS_DOMAIN_EXPANSION_PLUS_RIKA",
+    "absoluteSeconds": [
+      1082,
+      1110
+    ],
+    "domainActivationSorcerers": [
+      "Yuta Okkotsu",
+      "Takako Uro",
+      "Ryu Ishigori"
+    ],
+    "additionalParticipantVoice": "Rika",
+    "distinctDomainedSorcererCount": 3,
+    "distinctVoiceParticipantsIncludingRika": 4,
+    "originalDubSourceAudioLexicalEvent": {
+      "approvedText": "Domain Expansion!",
+      "sourceMatchedWindow": [
+        1102.905,
+        1104.357
+      ],
+      "indexedBaselineSourceWordIndices": [
+        1106
+      ],
+      "sourceControlEvidence": [
+        3083,
+        3284,
+        3342,
+        3351
+      ],
+      "pronunciationGroqError": "Don't wait an expansion; reject as domain lexical",
+      "originalDubCcReportedText": "Don't wait expansion!",
+      "normalizedPrintedCaptionIsOneSharedOverlapEvent": true
+    },
+    "rikaOriginalDubActorSpeech": {
+      "approvedText": "Yuu-chan, give him back!",
+      "detachedOriginalActorUtteranceIndex": 13,
+      "sourceControlEvidence": [
+        3083,
+        3284,
+        3342,
+        3351
+      ]
+    },
+    "leadingRyuLexicalEvent": {
+      "approvedText": "Quit your whining! Because at this point, words are meaningless!",
+      "sourceControlEvidence": [
+        3115,
+        3116,
+        3342,
+        3350
+      ]
+    },
+    "sourceSceneEvidence": {
+      "originalFullEnglishDubTrackIndex": 1,
+      "originalEnglishDubCcTrackIndex": 3,
+      "sourceFingerprinted": true,
+      "canonicalEpisodeThreeWayDomainActivationSource": "https://jujutsu-kaisen.fandom.com/wiki/Yuta_Okkotsu_vs._Takako_Uro_vs._Ryu_Ishigori"
+    },
+    "sourceVoiceIsolationStatus": "NOT_PERFORMED_CANNOT_ASSERT_THREE_SEPARATELY_WORD_ALIGNED_SPEAKER_TRACKS",
+    "p03LexicalDecision": "KEEP_SINGLE_SHARED_DOMAIN_EXPANSION_LEXICAL_PHRASE_FOR_THREE_SIMULTANEOUS_DOMAIN_ACTIVATIONS_WITH_EXPLICIT_THREE_SPEAKER_METADATA;DO_NOT_INVENT_DUPLICATE_WORDS_OR_EXTRA_OTHER_VOICE_LINES;KEEP_RIKA_SEPARATE",
+    "sourceOriginalDifferentWordsDiscoveredBeyondSharedLexicalPhrase": false,
+    "uniqueEnglishActorLexemeOmissionProof": "NO_POSITIVE_EVIDENCE_ANY_DIFFERENT_LEXEMES_MISSING_FROM_4_PARTICIPANTS_AFTER_ORIGINAL_CC_GROQ_LOCAL_WHISPERX_AND_EPISODE_CONTEXT_REUSE",
+    "caveat": "This is supported contextual original dub lexical normalization, NOT direct hearing or independent source separation of all three simultaneous actors. Selected-scene native word/caption and complete spoken-utterance clip QA must test the actual retained original audio in P05.",
+    "nativeP05AudioMixMustKeepUnmodifiedOriginalClip": true,
+    "sourceCredibilityLevel": "SCENE_CONFIRMED_3_ACTORS_SHARED_AUDIO_LEXICAL_EVENT_RECORDED_NOT_EACH_WORD_TIMED",
+    "springReady": false
   }
 }
