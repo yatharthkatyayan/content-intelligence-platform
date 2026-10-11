@@ -33,6 +33,22 @@ phase:
     - name: "<real gate>"
       passed: false
       measuredEvidence: "<actual runtime/persisted/source evidence>"
+  audioGateHandoff:                 # distinct owners; never conflate actor words with clock QA
+    fullEpisodeLexical:
+      ownerPhase: P03
+      allActualDubSpeechInventoried: false
+      twoCorrectingPassesReconciled: false
+      verifiedEffectiveTranscript: "<fingerprinted artifact or null>"
+      unindexedActorSpeechSidecar: "<grounded artifact or null>"
+      unresolvedSpokenWordAmbiguities: "<count and evidence>"
+      springReadyReadback: "<actual READY and zero-ambiguity GET, or null>"
+    selectedNativeCaptionTiming:
+      ownerPhase: P05
+      status: NOT_STARTED           # starts after accepted P03 + locked P04
+      selectedOriginalAudioScenes: "<scene IDs>"
+      verifiedPerWordClockAndTransport: "<source-grounded QA artifacts or null>"
+      renderedPtsSyncProof: "<actual measured QA or null>"
+    important: "P03 may approve expanded corrected words without each new word's native clock; lexical uncertainties block P03, selected-scene time uncertainties block P05."
   unresolvedRealWorldContent:
     - "<genuine actor utterance / unverified scene / file / status>"
   next:
