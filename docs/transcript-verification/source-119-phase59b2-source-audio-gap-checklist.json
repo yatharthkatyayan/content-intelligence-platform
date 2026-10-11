@@ -1,0 +1,160 @@
+{
+  "schema": "source119-phase59b2-source-audio-coverage-checklist-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "originalIndexedWhisperxWords": 1733,
+  "cachedEpisodeWindowsPreserved": 140,
+  "originalEnglishDubCueCount": 298,
+  "status": "OPEN_LEXICAL_OMISSION_AND_WORD_CLOCK_RECONCILIATION__NOT_READY",
+  "latestSpringReadbackIssue": 3268,
+  "latestSpringReadbackStatus": "HTTP404",
+  "groups": [
+    {
+      "seconds": [
+        183,
+        191
+      ],
+      "evidenceIssues": [
+        3101,
+        3102
+      ],
+      "status": "SOURCE_ASR_RECOVERY_REQUIRES_UTTERANCE_RECONCILIATION"
+    },
+    {
+      "seconds": [
+        325,
+        361
+      ],
+      "evidenceIssues": [
+        3085,
+        3088,
+        3087
+      ],
+      "status": "LOCAL_SOURCE_WORDS_RECOVERED_GLOBAL_CLOCK_GAP"
+    },
+    {
+      "seconds": [
+        382,
+        393
+      ],
+      "evidenceIssues": [
+        3100
+      ],
+      "status": "ORIGINAL_INDEX_CLOCK_DISPLACEMENT"
+    },
+    {
+      "seconds": [
+        505,
+        517
+      ],
+      "evidenceIssues": [
+        3096,
+        3094
+      ],
+      "status": "LOCAL_SOURCE_RECOVERED_PRESERVE_ORIGINAL_WITHOUT"
+    },
+    {
+      "seconds": [
+        520,
+        523
+      ],
+      "evidenceIssues": [
+        3096,
+        3094
+      ],
+      "status": "OVERLAPPING_LOCAL_ASR_VARIANTS_NOT_DEDUPLICATED"
+    },
+    {
+      "seconds": [
+        1082,
+        1093
+      ],
+      "evidenceIssues": [
+        3115,
+        3116
+      ],
+      "status": "LOCAL_SPEECH_NEAR_1090_ONLY_CC_EARLIER_CORRUPT"
+    },
+    {
+      "seconds": [
+        1106,
+        1110
+      ],
+      "evidenceIssues": [
+        3108,
+        3109
+      ],
+      "status": "DOMAIN_SHOUT_NATIVE_LEXEME_UNSUPPORTED"
+    },
+    {
+      "seconds": [
+        1415,
+        1419
+      ],
+      "evidenceIssues": [
+        3277
+      ],
+      "status": "NEW_LOCAL_DIAGNOSTIC_PROCESSING_AT_CHECKPOINT"
+    },
+    {
+      "seconds": [
+        1598,
+        1605
+      ],
+      "evidenceIssues": [
+        3114
+      ],
+      "status": "16_SOURCE_ALIGNED_NARRATOR_WORDS_MISSING_FROM_GLOBAL_INDEX"
+    }
+  ],
+  "additionalOpen": [
+    {
+      "seconds": [
+        425,
+        437
+      ],
+      "status": "UNVERIFIED_CC_GROWL_OR_ATTACK"
+    },
+    {
+      "seconds": [
+        904,
+        919
+      ],
+      "status": "UNVERIFIED_CC_NAMES"
+    },
+    {
+      "seconds": [
+        1191,
+        1195
+      ],
+      "status": "SMALL_EN_BLAST_ONLY_MEDIUM_EN_NOT_CORROBORATED"
+    },
+    {
+      "seconds": [
+        1376,
+        1406
+      ],
+      "status": "REPETITION_AND_SEVERED_VS_SEVEN"
+    },
+    {
+      "seconds": [
+        1621,
+        1693.393
+      ],
+      "status": "CREDITS_WORDS_UNRECONCILED"
+    },
+    {
+      "seconds": [
+        1693.393,
+        1710.058
+      ],
+      "status": "ACTUAL_AUDIO_TAIL_UNKNOWN"
+    }
+  ],
+  "originalRawWordTimesChanged": false,
+  "completedCaptionCorrectionOverlay": false,
+  "finalSpringSubmitted": false,
+  "actorNativeCaptionsCertified": false,
+  "renderAuthorized": false,
+  "nextAction": "Inspect terminal original-English-dub control #3277 before deciding if its phrase is lexical evidence; continue omission review with original dub source, never fabricate native clocks, then complete source119-only two correcting-pass reconciliation before Spring READY."
+}
