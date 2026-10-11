@@ -191,7 +191,7 @@
   "finalSpringSubmitted": false,
   "actorNativeCaptionsCertified": false,
   "renderAuthorized": false,
-  "nextAction": "Phase59B5: Reconcile true original stream1 Kurourushi 177–190s raw239–244 extra original243 one-to-many collision and missing spoken dialogue using #3101/#3102 source-timed small.en and CC; #3288 independent medium.en source window returned low-confidence early window-boundary timestamps (unsafe), only corroborates 'Why do you kill us?' wording. Preserve raw clocks and caches. 44 written-form edits staged, 26 indexed lexical risks plus omitted speech remain, Spring last #3268 HTTP404; no further duplicate ASR without genuinely different evidence.",
+  "nextAction": "Phase59B6 original dubbed stream1 source322-361s cached #3085/#3087/#3088 missing actor speech reconciliation, do not duplicate source word events across overlapping windows; raw1733 immutable. Historic targeted Pass1/Pass2 already explicitly flagged index243. Existing source177-190s #3101/#3102 ledger now53 distinct local word hypotheses from58 acoustic observations; a32-word candidate Spring correction span raw239-244 is DRAFT/blocked (never executed). Still unresolved indexed lexical/actor source omissions; final Spring READY/zero ambiguous not granted.",
   "newDiagnosticInProgress": null,
   "phase59B2Result": {
     "smallEn": {
@@ -308,5 +308,19 @@
     "missingMaterial181to186SourceDialogueStill": true
   },
   "unresolvedIndexedLexicalCandidateUnionCount": 70,
-  "unresolvedIndexedLexicalCandidateUnionDetail": "68 original drafted; historical index766; newly uncovered index243 source-vs-raw lexical/one-to-many conflict. This is count of review positions, NOT confirmed errors/approved corrections."
+  "unresolvedIndexedLexicalCandidateUnionDetail": "68 original drafted; historical index766; newly uncovered index243 source-vs-raw lexical/one-to-many conflict. This is count of review positions, NOT confirmed errors/approved corrections.",
+  "phase59B5Summary": {
+    "source119OriginalRawWordsStill": 1733,
+    "cachedSuccessfulEpisodeWhisperxWindowsStill": 140,
+    "sourceLocalObservationsOriginally": 58,
+    "actualUniqueSourceLocalEventHypotheses": 53,
+    "originalSourceOverlapEventsMerged": 5,
+    "originalIndex243PriorPass1AndPass2Flagged": true,
+    "original243SpecificPotentialOneToManyCorrectionStillOpen": true,
+    "raw239to244SpringTextCandidateWordCount": 32,
+    "springCorrectionSubmitted": false,
+    "springReady": false,
+    "sourceCaptionsApproved": false,
+    "report": "docs/transcript-verification/source-119-phase59b5-kurourushi-correction-recheck-checkpoint.md"
+  }
 }
