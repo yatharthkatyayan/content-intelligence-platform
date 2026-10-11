@@ -1,0 +1,4665 @@
+{
+  "schema": "source119-targeted-independent-correction-pass2-v1",
+  "phase": 56,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "episode": "Jujutsu Kaisen S03E12 — Yuta Triple Domain aftermath, original English dub",
+  "status": "FINAL_TARGETED_CORRECTION_PASS2_SCOPE_REVIEWED_BUT_OMISSIONS_AND_WORDING_UNRESOLVED_NO_READY",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "method": "Source-first crosscheck authoritative Spring original words #3081 and original dub English CC source cues #3083, plus distinct actually source-aligned local English dub #3114. Prior Pass1 proposal and old contextual Pass2 are compared for consistency only; reviewer was aware of prior notes and cannot claim blind independence or listening to source audio.",
+  "scope": {
+    "originalIndexInclusive": [
+      1600,
+      1732
+    ],
+    "reviewedOriginalRawWords": 133,
+    "priorPass2OriginalIndexCoverage": 1600,
+    "cumulativeOriginalIndexNavigation": 1733,
+    "totalOriginalRawWords": 1733,
+    "fullOriginalIndexNavigationComplete": true,
+    "captionLexicalCorrectnessCertified": false
+  },
+  "originalIdentity": {
+    "authoritativeSpringRawIssue": 3081,
+    "originalCCIssue": 3083,
+    "originalContextualPass2": "docs/transcript-verification/source-119-pass2-1600-1732.json",
+    "targetedCorrectionPass1": "docs/transcript-verification/source-119-correction-pass1-1600-1732.json",
+    "mismatchOriginalWordIndexTextStartEndConfidence": 0,
+    "immutableAuthoritative1733WordBaseline": true
+  },
+  "original133RawWordIdentities": [
+    {
+      "index": 1600,
+      "text": "violence.",
+      "seconds": [
+        1544.299,
+        1544.839
+      ],
+      "whisperConfidence": 0.96
+    },
+    {
+      "index": 1601,
+      "text": "you",
+      "seconds": [
+        1545.681,
+        1545.821
+      ],
+      "whisperConfidence": 0.96
+    },
+    {
+      "index": 1602,
+      "text": "see",
+      "seconds": [
+        1545.901,
+        1546.161
+      ],
+      "whisperConfidence": 0.895
+    },
+    {
+      "index": 1603,
+      "text": "it's",
+      "seconds": [
+        1546.861,
+        1547.021
+      ],
+      "whisperConfidence": 0.682
+    },
+    {
+      "index": 1604,
+      "text": "because",
+      "seconds": [
+        1547.121,
+        1547.421
+      ],
+      "whisperConfidence": 0.858
+    },
+    {
+      "index": 1605,
+      "text": "I'm",
+      "seconds": [
+        1547.482,
+        1547.622
+      ],
+      "whisperConfidence": 0.866
+    },
+    {
+      "index": 1606,
+      "text": "blessed",
+      "seconds": [
+        1547.662,
+        1548.062
+      ],
+      "whisperConfidence": 0.802
+    },
+    {
+      "index": 1607,
+      "text": "is",
+      "seconds": [
+        1548.662,
+        1549.182
+      ],
+      "whisperConfidence": 0.966
+    },
+    {
+      "index": 1608,
+      "text": "that",
+      "seconds": [
+        1549.202,
+        1549.362
+      ],
+      "whisperConfidence": 0.221
+    },
+    {
+      "index": 1609,
+      "text": "how",
+      "seconds": [
+        1549.382,
+        1549.482
+      ],
+      "whisperConfidence": 0.328
+    },
+    {
+      "index": 1610,
+      "text": "it",
+      "seconds": [
+        1549.542,
+        1549.642
+      ],
+      "whisperConfidence": 0.454
+    },
+    {
+      "index": 1611,
+      "text": "works",
+      "seconds": [
+        1549.682,
+        1549.983
+      ],
+      "whisperConfidence": 0.852
+    },
+    {
+      "index": 1612,
+      "text": "because",
+      "seconds": [
+        1550.463,
+        1550.703
+      ],
+      "whisperConfidence": 0.751
+    },
+    {
+      "index": 1613,
+      "text": "frankly",
+      "seconds": [
+        1550.743,
+        1551.123
+      ],
+      "whisperConfidence": 0.833
+    },
+    {
+      "index": 1614,
+      "text": "I",
+      "seconds": [
+        1551.263,
+        1551.323
+      ],
+      "whisperConfidence": 0.856
+    },
+    {
+      "index": 1615,
+      "text": "don't",
+      "seconds": [
+        1551.343,
+        1551.543
+      ],
+      "whisperConfidence": 0.842
+    },
+    {
+      "index": 1616,
+      "text": "get",
+      "seconds": [
+        1551.583,
+        1551.783
+      ],
+      "whisperConfidence": 0.889
+    },
+    {
+      "index": 1617,
+      "text": "it",
+      "seconds": [
+        1551.823,
+        1551.883
+      ],
+      "whisperConfidence": 0.662
+    },
+    {
+      "index": 1618,
+      "text": "well",
+      "seconds": [
+        1553.924,
+        1554.204
+      ],
+      "whisperConfidence": 0.914
+    },
+    {
+      "index": 1619,
+      "text": "regardless",
+      "seconds": [
+        1554.305,
+        1555.045
+      ],
+      "whisperConfidence": 0.858
+    },
+    {
+      "index": 1620,
+      "text": "can",
+      "seconds": [
+        1556.065,
+        1556.205
+      ],
+      "whisperConfidence": 0.876
+    },
+    {
+      "index": 1621,
+      "text": "I",
+      "seconds": [
+        1556.225,
+        1556.285
+      ],
+      "whisperConfidence": 0.762
+    },
+    {
+      "index": 1622,
+      "text": "have",
+      "seconds": [
+        1556.325,
+        1556.425
+      ],
+      "whisperConfidence": 0.916
+    },
+    {
+      "index": 1623,
+      "text": "your",
+      "seconds": [
+        1556.445,
+        1556.565
+      ],
+      "whisperConfidence": 0.876
+    },
+    {
+      "index": 1624,
+      "text": "points",
+      "seconds": [
+        1556.606,
+        1556.926
+      ],
+      "whisperConfidence": 0.836
+    },
+    {
+      "index": 1625,
+      "text": "Huh?",
+      "seconds": [
+        1557.549,
+        1558.711
+      ],
+      "whisperConfidence": 0.797
+    },
+    {
+      "index": 1626,
+      "text": "Now",
+      "seconds": [
+        1560.193,
+        1560.594
+      ],
+      "whisperConfidence": 0.825
+    },
+    {
+      "index": 1627,
+      "text": "I",
+      "seconds": [
+        1560.714,
+        1560.814
+      ],
+      "whisperConfidence": 0.802
+    },
+    {
+      "index": 1628,
+      "text": "get",
+      "seconds": [
+        1560.834,
+        1561.075
+      ],
+      "whisperConfidence": 0.845
+    },
+    {
+      "index": 1629,
+      "text": "it.",
+      "seconds": [
+        1561.115,
+        1561.195
+      ],
+      "whisperConfidence": 0.762
+    },
+    {
+      "index": 1630,
+      "text": "So",
+      "seconds": [
+        1561.716,
+        1561.836
+      ],
+      "whisperConfidence": 1
+    },
+    {
+      "index": 1631,
+      "text": "if",
+      "seconds": [
+        1561.856,
+        1561.896
+      ],
+      "whisperConfidence": 0.002
+    },
+    {
+      "index": 1632,
+      "text": "we",
+      "seconds": [
+        1561.936,
+        1562.057
+      ],
+      "whisperConfidence": 0.845
+    },
+    {
+      "index": 1633,
+      "text": "didn't",
+      "seconds": [
+        1562.077,
+        1562.237
+      ],
+      "whisperConfidence": 0.873
+    },
+    {
+      "index": 1634,
+      "text": "give",
+      "seconds": [
+        1562.257,
+        1562.377
+      ],
+      "whisperConfidence": 0.859
+    },
+    {
+      "index": 1635,
+      "text": "you",
+      "seconds": [
+        1562.417,
+        1562.578
+      ],
+      "whisperConfidence": 0.814
+    },
+    {
+      "index": 1636,
+      "text": "our",
+      "seconds": [
+        1562.598,
+        1562.658
+      ],
+      "whisperConfidence": 0
+    },
+    {
+      "index": 1637,
+      "text": "points,",
+      "seconds": [
+        1562.718,
+        1563.139
+      ],
+      "whisperConfidence": 0.727
+    },
+    {
+      "index": 1638,
+      "text": "you",
+      "seconds": [
+        1563.579,
+        1563.659
+      ],
+      "whisperConfidence": 0.949
+    },
+    {
+      "index": 1639,
+      "text": "would",
+      "seconds": [
+        1563.679,
+        1563.84
+      ],
+      "whisperConfidence": 0.775
+    },
+    {
+      "index": 1640,
+      "text": "have",
+      "seconds": [
+        1563.86,
+        1563.96
+      ],
+      "whisperConfidence": 0.879
+    },
+    {
+      "index": 1641,
+      "text": "killed",
+      "seconds": [
+        1564,
+        1564.281
+      ],
+      "whisperConfidence": 0.868
+    },
+    {
+      "index": 1642,
+      "text": "us,",
+      "seconds": [
+        1564.341,
+        1564.421
+      ],
+      "whisperConfidence": 0.819
+    },
+    {
+      "index": 1643,
+      "text": "right?",
+      "seconds": [
+        1564.521,
+        1564.761
+      ],
+      "whisperConfidence": 0.909
+    },
+    {
+      "index": 1644,
+      "text": "I'm",
+      "seconds": [
+        1567.406,
+        1567.566
+      ],
+      "whisperConfidence": 0.872
+    },
+    {
+      "index": 1645,
+      "text": "not",
+      "seconds": [
+        1567.606,
+        1567.767
+      ],
+      "whisperConfidence": 0.809
+    },
+    {
+      "index": 1646,
+      "text": "so",
+      "seconds": [
+        1567.807,
+        1567.967
+      ],
+      "whisperConfidence": 0.876
+    },
+    {
+      "index": 1647,
+      "text": "sure",
+      "seconds": [
+        1568.007,
+        1568.228
+      ],
+      "whisperConfidence": 0.852
+    },
+    {
+      "index": 1648,
+      "text": "about",
+      "seconds": [
+        1568.268,
+        1568.508
+      ],
+      "whisperConfidence": 0.908
+    },
+    {
+      "index": 1649,
+      "text": "that.",
+      "seconds": [
+        1568.568,
+        1568.789
+      ],
+      "whisperConfidence": 0.946
+    },
+    {
+      "index": 1650,
+      "text": "All",
+      "seconds": [
+        1568.684,
+        1572.135
+      ],
+      "whisperConfidence": 0.973
+    },
+    {
+      "index": 1651,
+      "text": "I",
+      "seconds": [
+        1572.215,
+        1572.256
+      ],
+      "whisperConfidence": 0.997
+    },
+    {
+      "index": 1652,
+      "text": "know",
+      "seconds": [
+        1572.296,
+        1572.456
+      ],
+      "whisperConfidence": 0.794
+    },
+    {
+      "index": 1653,
+      "text": "is",
+      "seconds": [
+        1572.536,
+        1572.617
+      ],
+      "whisperConfidence": 0.724
+    },
+    {
+      "index": 1654,
+      "text": "you",
+      "seconds": [
+        1572.657,
+        1572.757
+      ],
+      "whisperConfidence": 0.74
+    },
+    {
+      "index": 1655,
+      "text": "should",
+      "seconds": [
+        1572.777,
+        1572.958
+      ],
+      "whisperConfidence": 0.777
+    },
+    {
+      "index": 1656,
+      "text": "be",
+      "seconds": [
+        1572.978,
+        1573.078
+      ],
+      "whisperConfidence": 0.77
+    },
+    {
+      "index": 1657,
+      "text": "grateful",
+      "seconds": [
+        1573.118,
+        1573.479
+      ],
+      "whisperConfidence": 0.902
+    },
+    {
+      "index": 1658,
+      "text": "to",
+      "seconds": [
+        1573.52,
+        1573.6
+      ],
+      "whisperConfidence": 0.584
+    },
+    {
+      "index": 1659,
+      "text": "my",
+      "seconds": [
+        1573.62,
+        1573.74
+      ],
+      "whisperConfidence": 0.989
+    },
+    {
+      "index": 1660,
+      "text": "friends.",
+      "seconds": [
+        1573.8,
+        1574.141
+      ],
+      "whisperConfidence": 0.813
+    },
+    {
+      "index": 1661,
+      "text": "You're",
+      "seconds": [
+        1586.582,
+        1586.843
+      ],
+      "whisperConfidence": 0.692
+    },
+    {
+      "index": 1662,
+      "text": "the",
+      "seconds": [
+        1586.883,
+        1586.963
+      ],
+      "whisperConfidence": 0.835
+    },
+    {
+      "index": 1663,
+      "text": "one",
+      "seconds": [
+        1587.063,
+        1587.163
+      ],
+      "whisperConfidence": 0.833
+    },
+    {
+      "index": 1664,
+      "text": "who's",
+      "seconds": [
+        1587.224,
+        1587.424
+      ],
+      "whisperConfidence": 0.664
+    },
+    {
+      "index": 1665,
+      "text": "going",
+      "seconds": [
+        1587.444,
+        1587.665
+      ],
+      "whisperConfidence": 0.811
+    },
+    {
+      "index": 1666,
+      "text": "to",
+      "seconds": [
+        1587.725,
+        1587.785
+      ],
+      "whisperConfidence": 0.76
+    },
+    {
+      "index": 1667,
+      "text": "reach",
+      "seconds": [
+        1587.845,
+        1588.066
+      ],
+      "whisperConfidence": 0.811
+    },
+    {
+      "index": 1668,
+      "text": "your",
+      "seconds": [
+        1588.106,
+        1588.246
+      ],
+      "whisperConfidence": 0.947
+    },
+    {
+      "index": 1669,
+      "text": "limit.",
+      "seconds": [
+        1588.326,
+        1588.948
+      ],
+      "whisperConfidence": 0.798
+    },
+    {
+      "index": 1670,
+      "text": "I've",
+      "seconds": [
+        1593.118,
+        1593.278
+      ],
+      "whisperConfidence": 0.757
+    },
+    {
+      "index": 1671,
+      "text": "seen",
+      "seconds": [
+        1593.399,
+        1593.619
+      ],
+      "whisperConfidence": 0.941
+    },
+    {
+      "index": 1672,
+      "text": "overwhelming",
+      "seconds": [
+        1605.634,
+        1606.357
+      ],
+      "whisperConfidence": 0.712
+    },
+    {
+      "index": 1673,
+      "text": "aggression",
+      "seconds": [
+        1606.437,
+        1607.04
+      ],
+      "whisperConfidence": 0.884
+    },
+    {
+      "index": 1674,
+      "text": "that",
+      "seconds": [
+        1607.1,
+        1607.241
+      ],
+      "whisperConfidence": 0.885
+    },
+    {
+      "index": 1675,
+      "text": "blinds",
+      "seconds": [
+        1607.361,
+        1607.783
+      ],
+      "whisperConfidence": 0.932
+    },
+    {
+      "index": 1676,
+      "text": "them",
+      "seconds": [
+        1607.843,
+        1608.024
+      ],
+      "whisperConfidence": 0.927
+    },
+    {
+      "index": 1677,
+      "text": "to",
+      "seconds": [
+        1608.064,
+        1608.184
+      ],
+      "whisperConfidence": 0.984
+    },
+    {
+      "index": 1678,
+      "text": "everything",
+      "seconds": [
+        1608.425,
+        1608.907
+      ],
+      "whisperConfidence": 0.791
+    },
+    {
+      "index": 1679,
+      "text": "else.",
+      "seconds": [
+        1609.048,
+        1609.329
+      ],
+      "whisperConfidence": 0.753
+    },
+    {
+      "index": 1680,
+      "text": "Like",
+      "seconds": [
+        1610.233,
+        1610.434
+      ],
+      "whisperConfidence": 0.819
+    },
+    {
+      "index": 1681,
+      "text": "a",
+      "seconds": [
+        1610.474,
+        1610.514
+      ],
+      "whisperConfidence": 0.498
+    },
+    {
+      "index": 1682,
+      "text": "calamity.",
+      "seconds": [
+        1610.594,
+        1611.357
+      ],
+      "whisperConfidence": 0.883
+    },
+    {
+      "index": 1683,
+      "text": "You",
+      "seconds": [
+        1627.915,
+        1628.196
+      ],
+      "whisperConfidence": 0.656
+    },
+    {
+      "index": 1684,
+      "text": "could",
+      "seconds": [
+        1628.216,
+        1628.416
+      ],
+      "whisperConfidence": 0.552
+    },
+    {
+      "index": 1685,
+      "text": "hear",
+      "seconds": [
+        1628.456,
+        1628.617
+      ],
+      "whisperConfidence": 0.585
+    },
+    {
+      "index": 1686,
+      "text": "me",
+      "seconds": [
+        1628.637,
+        1628.737
+      ],
+      "whisperConfidence": 0.814
+    },
+    {
+      "index": 1687,
+      "text": "Oh,",
+      "seconds": [
+        1640.578,
+        1641.64
+      ],
+      "whisperConfidence": 0.817
+    },
+    {
+      "index": 1688,
+      "text": "she'll",
+      "seconds": [
+        1641.66,
+        1642.862
+      ],
+      "whisperConfidence": 0.636
+    },
+    {
+      "index": 1689,
+      "text": "I'm",
+      "seconds": [
+        1653.718,
+        1653.798
+      ],
+      "whisperConfidence": 0.181
+    },
+    {
+      "index": 1690,
+      "text": "going",
+      "seconds": [
+        1653.838,
+        1654.039
+      ],
+      "whisperConfidence": 0.251
+    },
+    {
+      "index": 1691,
+      "text": "to",
+      "seconds": [
+        1654.059,
+        1654.219
+      ],
+      "whisperConfidence": 0.739
+    },
+    {
+      "index": 1692,
+      "text": "die!",
+      "seconds": [
+        1654.239,
+        1654.639
+      ],
+      "whisperConfidence": 0.66
+    },
+    {
+      "index": 1693,
+      "text": "kissed",
+      "seconds": [
+        1664.979,
+        1666.041
+      ],
+      "whisperConfidence": 0.301
+    },
+    {
+      "index": 1694,
+      "text": "I",
+      "seconds": [
+        1666.141,
+        1666.221
+      ],
+      "whisperConfidence": 0.459
+    },
+    {
+      "index": 1695,
+      "text": "got",
+      "seconds": [
+        1666.261,
+        1666.481
+      ],
+      "whisperConfidence": 0.771
+    },
+    {
+      "index": 1696,
+      "text": "it",
+      "seconds": [
+        1666.541,
+        1666.602
+      ],
+      "whisperConfidence": 0.312
+    },
+    {
+      "index": 1697,
+      "text": "That",
+      "seconds": [
+        1666.662,
+        1666.942
+      ],
+      "whisperConfidence": 0.736
+    },
+    {
+      "index": 1698,
+      "text": "they",
+      "seconds": [
+        1667.243,
+        1667.403
+      ],
+      "whisperConfidence": 0.519
+    },
+    {
+      "index": 1699,
+      "text": "don't",
+      "seconds": [
+        1667.423,
+        1667.643
+      ],
+      "whisperConfidence": 0.319
+    },
+    {
+      "index": 1700,
+      "text": "need",
+      "seconds": [
+        1667.663,
+        1668.084
+      ],
+      "whisperConfidence": 0.627
+    },
+    {
+      "index": 1701,
+      "text": "more",
+      "seconds": [
+        1668.104,
+        1668.204
+      ],
+      "whisperConfidence": 0.156
+    },
+    {
+      "index": 1702,
+      "text": "cut",
+      "seconds": [
+        1668.264,
+        1668.525
+      ],
+      "whisperConfidence": 0.678
+    },
+    {
+      "index": 1703,
+      "text": "out",
+      "seconds": [
+        1668.925,
+        1669.025
+      ],
+      "whisperConfidence": 0.355
+    },
+    {
+      "index": 1704,
+      "text": "for",
+      "seconds": [
+        1669.066,
+        1669.226
+      ],
+      "whisperConfidence": 0.442
+    },
+    {
+      "index": 1705,
+      "text": "that",
+      "seconds": [
+        1669.246,
+        1669.546
+      ],
+      "whisperConfidence": 0.659
+    },
+    {
+      "index": 1706,
+      "text": "kind",
+      "seconds": [
+        1669.667,
+        1669.847
+      ],
+      "whisperConfidence": 0.459
+    },
+    {
+      "index": 1707,
+      "text": "of",
+      "seconds": [
+        1670.047,
+        1670.087
+      ],
+      "whisperConfidence": 0.212
+    },
+    {
+      "index": 1708,
+      "text": "Oh,",
+      "seconds": [
+        1678.987,
+        1679.087
+      ],
+      "whisperConfidence": 0.4
+    },
+    {
+      "index": 1709,
+      "text": "I'm",
+      "seconds": [
+        1679.147,
+        1679.247
+      ],
+      "whisperConfidence": 0.181
+    },
+    {
+      "index": 1710,
+      "text": "so",
+      "seconds": [
+        1679.287,
+        1679.407
+      ],
+      "whisperConfidence": 0.617
+    },
+    {
+      "index": 1711,
+      "text": "sorry,",
+      "seconds": [
+        1679.447,
+        1679.668
+      ],
+      "whisperConfidence": 0.399
+    },
+    {
+      "index": 1712,
+      "text": "I'm",
+      "seconds": [
+        1679.948,
+        1680.088
+      ],
+      "whisperConfidence": 0.417
+    },
+    {
+      "index": 1713,
+      "text": "so",
+      "seconds": [
+        1680.208,
+        1680.449
+      ],
+      "whisperConfidence": 0.682
+    },
+    {
+      "index": 1714,
+      "text": "sorry,",
+      "seconds": [
+        1680.489,
+        1680.669
+      ],
+      "whisperConfidence": 0.387
+    },
+    {
+      "index": 1715,
+      "text": "I'm",
+      "seconds": [
+        1680.749,
+        1680.849
+      ],
+      "whisperConfidence": 0.298
+    },
+    {
+      "index": 1716,
+      "text": "so",
+      "seconds": [
+        1680.869,
+        1681.07
+      ],
+      "whisperConfidence": 0.663
+    },
+    {
+      "index": 1717,
+      "text": "sorry,",
+      "seconds": [
+        1681.11,
+        1681.67
+      ],
+      "whisperConfidence": 0.533
+    },
+    {
+      "index": 1718,
+      "text": "I'm",
+      "seconds": [
+        1681.751,
+        1681.871
+      ],
+      "whisperConfidence": 0.38
+    },
+    {
+      "index": 1719,
+      "text": "so",
+      "seconds": [
+        1681.891,
+        1681.991
+      ],
+      "whisperConfidence": 0.492
+    },
+    {
+      "index": 1720,
+      "text": "sorry,",
+      "seconds": [
+        1682.051,
+        1682.271
+      ],
+      "whisperConfidence": 0.453
+    },
+    {
+      "index": 1721,
+      "text": "I'm",
+      "seconds": [
+        1682.391,
+        1682.592
+      ],
+      "whisperConfidence": 0.335
+    },
+    {
+      "index": 1722,
+      "text": "so",
+      "seconds": [
+        1682.612,
+        1682.832
+      ],
+      "whisperConfidence": 0.564
+    },
+    {
+      "index": 1723,
+      "text": "sorry.",
+      "seconds": [
+        1682.872,
+        1683.273
+      ],
+      "whisperConfidence": 0.621
+    },
+    {
+      "index": 1724,
+      "text": "I've",
+      "seconds": [
+        1690.19,
+        1690.63
+      ],
+      "whisperConfidence": 0.672
+    },
+    {
+      "index": 1725,
+      "text": "been",
+      "seconds": [
+        1690.711,
+        1691.031
+      ],
+      "whisperConfidence": 0.537
+    },
+    {
+      "index": 1726,
+      "text": "waiting",
+      "seconds": [
+        1691.071,
+        1691.411
+      ],
+      "whisperConfidence": 0.343
+    },
+    {
+      "index": 1727,
+      "text": "for",
+      "seconds": [
+        1691.431,
+        1691.631
+      ],
+      "whisperConfidence": 0.65
+    },
+    {
+      "index": 1728,
+      "text": "you",
+      "seconds": [
+        1691.671,
+        1691.972
+      ],
+      "whisperConfidence": 0.754
+    },
+    {
+      "index": 1729,
+      "text": "since",
+      "seconds": [
+        1692.052,
+        1692.392
+      ],
+      "whisperConfidence": 0.615
+    },
+    {
+      "index": 1730,
+      "text": "you've",
+      "seconds": [
+        1692.452,
+        1692.792
+      ],
+      "whisperConfidence": 0.532
+    },
+    {
+      "index": 1731,
+      "text": "been",
+      "seconds": [
+        1692.852,
+        1693.032
+      ],
+      "whisperConfidence": 0.384
+    },
+    {
+      "index": 1732,
+      "text": "here",
+      "seconds": [
+        1693.113,
+        1693.393
+      ],
+      "whisperConfidence": 0.628
+    }
+  ],
+  "reviewedFlaggedIndexes": [
+    1600,
+    1601,
+    1607,
+    1608,
+    1609,
+    1610,
+    1611,
+    1612,
+    1613,
+    1614,
+    1615,
+    1616,
+    1617,
+    1618,
+    1625,
+    1630,
+    1631,
+    1632,
+    1633,
+    1634,
+    1635,
+    1636,
+    1637,
+    1644,
+    1645,
+    1646,
+    1647,
+    1648,
+    1649,
+    1650,
+    1651,
+    1652,
+    1653,
+    1654,
+    1655,
+    1656,
+    1657,
+    1658,
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664,
+    1665,
+    1666,
+    1667,
+    1668,
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674,
+    1675,
+    1676,
+    1677,
+    1678,
+    1679,
+    1680,
+    1681,
+    1682,
+    1683,
+    1684,
+    1685,
+    1686,
+    1687,
+    1688,
+    1689,
+    1690,
+    1691,
+    1692,
+    1693,
+    1694,
+    1695,
+    1696,
+    1697,
+    1698,
+    1699,
+    1700,
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712,
+    1713,
+    1714,
+    1715,
+    1716,
+    1717,
+    1718,
+    1719,
+    1720,
+    1721,
+    1722,
+    1723,
+    1724,
+    1725,
+    1726,
+    1727,
+    1728,
+    1729,
+    1730,
+    1731,
+    1732
+  ],
+  "reviewedFlaggedCount": 112,
+  "flaggedOriginalWordSourceFirstReview": [
+    {
+      "originalIndex": 1600,
+      "originalText": "violence.",
+      "sourceSeconds": [
+        1544.299,
+        1544.839
+      ],
+      "rawWhisperConfidence": 0.96,
+      "ccEvidence": [
+        {
+          "cue": 278,
+          "sourceCueSeconds": [
+            1542,
+            1546
+          ],
+          "text": "Anything I do say will lead to violence."
+        },
+        {
+          "cue": 279,
+          "sourceCueSeconds": [
+            1545,
+            1549
+          ],
+          "text": "You see, it's because I'm blessed."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1601,
+      "originalText": "you",
+      "sourceSeconds": [
+        1545.681,
+        1545.821
+      ],
+      "rawWhisperConfidence": 0.96,
+      "ccEvidence": [
+        {
+          "cue": 278,
+          "sourceCueSeconds": [
+            1542,
+            1546
+          ],
+          "text": "Anything I do say will lead to violence."
+        },
+        {
+          "cue": 279,
+          "sourceCueSeconds": [
+            1545,
+            1549
+          ],
+          "text": "You see, it's because I'm blessed."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1607,
+      "originalText": "is",
+      "sourceSeconds": [
+        1548.662,
+        1549.182
+      ],
+      "rawWhisperConfidence": 0.966,
+      "ccEvidence": [
+        {
+          "cue": 279,
+          "sourceCueSeconds": [
+            1545,
+            1549
+          ],
+          "text": "You see, it's because I'm blessed."
+        },
+        {
+          "cue": 280,
+          "sourceCueSeconds": [
+            1548,
+            1551
+          ],
+          "text": "Is that how it works?"
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1608,
+      "originalText": "that",
+      "sourceSeconds": [
+        1549.202,
+        1549.362
+      ],
+      "rawWhisperConfidence": 0.221,
+      "ccEvidence": [
+        {
+          "cue": 279,
+          "sourceCueSeconds": [
+            1545,
+            1549
+          ],
+          "text": "You see, it's because I'm blessed."
+        },
+        {
+          "cue": 280,
+          "sourceCueSeconds": [
+            1548,
+            1551
+          ],
+          "text": "Is that how it works?"
+        }
+      ],
+      "independentSourceFirstDisposition": "LOW_CONFIDENCE_CC_MATCH_ONLY",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1609,
+      "originalText": "how",
+      "sourceSeconds": [
+        1549.382,
+        1549.482
+      ],
+      "rawWhisperConfidence": 0.328,
+      "ccEvidence": [
+        {
+          "cue": 279,
+          "sourceCueSeconds": [
+            1545,
+            1549
+          ],
+          "text": "You see, it's because I'm blessed."
+        },
+        {
+          "cue": 280,
+          "sourceCueSeconds": [
+            1548,
+            1551
+          ],
+          "text": "Is that how it works?"
+        }
+      ],
+      "independentSourceFirstDisposition": "LOW_CONFIDENCE_CC_MATCH_ONLY",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1610,
+      "originalText": "it",
+      "sourceSeconds": [
+        1549.542,
+        1549.642
+      ],
+      "rawWhisperConfidence": 0.454,
+      "ccEvidence": [
+        {
+          "cue": 280,
+          "sourceCueSeconds": [
+            1548,
+            1551
+          ],
+          "text": "Is that how it works?"
+        },
+        {
+          "cue": 281,
+          "sourceCueSeconds": [
+            1550,
+            1552
+          ],
+          "text": "Because frankly, I don't get it."
+        }
+      ],
+      "independentSourceFirstDisposition": "LOW_CONFIDENCE_CC_MATCH_ONLY",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1611,
+      "originalText": "works",
+      "sourceSeconds": [
+        1549.682,
+        1549.983
+      ],
+      "rawWhisperConfidence": 0.852,
+      "ccEvidence": [
+        {
+          "cue": 280,
+          "sourceCueSeconds": [
+            1548,
+            1551
+          ],
+          "text": "Is that how it works?"
+        },
+        {
+          "cue": 281,
+          "sourceCueSeconds": [
+            1550,
+            1552
+          ],
+          "text": "Because frankly, I don't get it."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1612,
+      "originalText": "because",
+      "sourceSeconds": [
+        1550.463,
+        1550.703
+      ],
+      "rawWhisperConfidence": 0.751,
+      "ccEvidence": [
+        {
+          "cue": 280,
+          "sourceCueSeconds": [
+            1548,
+            1551
+          ],
+          "text": "Is that how it works?"
+        },
+        {
+          "cue": 281,
+          "sourceCueSeconds": [
+            1550,
+            1552
+          ],
+          "text": "Because frankly, I don't get it."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1613,
+      "originalText": "frankly",
+      "sourceSeconds": [
+        1550.743,
+        1551.123
+      ],
+      "rawWhisperConfidence": 0.833,
+      "ccEvidence": [
+        {
+          "cue": 280,
+          "sourceCueSeconds": [
+            1548,
+            1551
+          ],
+          "text": "Is that how it works?"
+        },
+        {
+          "cue": 281,
+          "sourceCueSeconds": [
+            1550,
+            1552
+          ],
+          "text": "Because frankly, I don't get it."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1614,
+      "originalText": "I",
+      "sourceSeconds": [
+        1551.263,
+        1551.323
+      ],
+      "rawWhisperConfidence": 0.856,
+      "ccEvidence": [
+        {
+          "cue": 280,
+          "sourceCueSeconds": [
+            1548,
+            1551
+          ],
+          "text": "Is that how it works?"
+        },
+        {
+          "cue": 281,
+          "sourceCueSeconds": [
+            1550,
+            1552
+          ],
+          "text": "Because frankly, I don't get it."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1615,
+      "originalText": "don't",
+      "sourceSeconds": [
+        1551.343,
+        1551.543
+      ],
+      "rawWhisperConfidence": 0.842,
+      "ccEvidence": [
+        {
+          "cue": 280,
+          "sourceCueSeconds": [
+            1548,
+            1551
+          ],
+          "text": "Is that how it works?"
+        },
+        {
+          "cue": 281,
+          "sourceCueSeconds": [
+            1550,
+            1552
+          ],
+          "text": "Because frankly, I don't get it."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1616,
+      "originalText": "get",
+      "sourceSeconds": [
+        1551.583,
+        1551.783
+      ],
+      "rawWhisperConfidence": 0.889,
+      "ccEvidence": [
+        {
+          "cue": 281,
+          "sourceCueSeconds": [
+            1550,
+            1552
+          ],
+          "text": "Because frankly, I don't get it."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1617,
+      "originalText": "it",
+      "sourceSeconds": [
+        1551.823,
+        1551.883
+      ],
+      "rawWhisperConfidence": 0.662,
+      "ccEvidence": [
+        {
+          "cue": 281,
+          "sourceCueSeconds": [
+            1550,
+            1552
+          ],
+          "text": "Because frankly, I don't get it."
+        }
+      ],
+      "independentSourceFirstDisposition": "LOW_CONFIDENCE_CC_MATCH_ONLY",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1618,
+      "originalText": "well",
+      "sourceSeconds": [
+        1553.924,
+        1554.204
+      ],
+      "rawWhisperConfidence": 0.914,
+      "ccEvidence": [
+        {
+          "cue": 282,
+          "sourceCueSeconds": [
+            1553,
+            1558
+          ],
+          "text": "Well, regardless... Can I have your points?"
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1625,
+      "originalText": "Huh?",
+      "sourceSeconds": [
+        1557.549,
+        1558.711
+      ],
+      "rawWhisperConfidence": 0.797,
+      "ccEvidence": [
+        {
+          "cue": 282,
+          "sourceCueSeconds": [
+            1553,
+            1558
+          ],
+          "text": "Well, regardless... Can I have your points?"
+        },
+        {
+          "cue": 283,
+          "sourceCueSeconds": [
+            1557,
+            1559
+          ],
+          "text": "Huh?"
+        }
+      ],
+      "independentSourceFirstDisposition": "HELD_SOURCE_WORD_DURATION_UNVERIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1630,
+      "originalText": "So",
+      "sourceSeconds": [
+        1561.716,
+        1561.836
+      ],
+      "rawWhisperConfidence": 1,
+      "ccEvidence": [
+        {
+          "cue": 284,
+          "sourceCueSeconds": [
+            1560,
+            1565
+          ],
+          "text": "Now I get it. So if we didn't give you our points, you would have killed us, right?"
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1631,
+      "originalText": "if",
+      "sourceSeconds": [
+        1561.856,
+        1561.896
+      ],
+      "rawWhisperConfidence": 0.002,
+      "ccEvidence": [
+        {
+          "cue": 284,
+          "sourceCueSeconds": [
+            1560,
+            1565
+          ],
+          "text": "Now I get it. So if we didn't give you our points, you would have killed us, right?"
+        }
+      ],
+      "independentSourceFirstDisposition": "NEAR_ZERO_CONFIDENCE_SOURCE_ACTOR_WORD",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1632,
+      "originalText": "we",
+      "sourceSeconds": [
+        1561.936,
+        1562.057
+      ],
+      "rawWhisperConfidence": 0.845,
+      "ccEvidence": [
+        {
+          "cue": 284,
+          "sourceCueSeconds": [
+            1560,
+            1565
+          ],
+          "text": "Now I get it. So if we didn't give you our points, you would have killed us, right?"
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1633,
+      "originalText": "didn't",
+      "sourceSeconds": [
+        1562.077,
+        1562.237
+      ],
+      "rawWhisperConfidence": 0.873,
+      "ccEvidence": [
+        {
+          "cue": 284,
+          "sourceCueSeconds": [
+            1560,
+            1565
+          ],
+          "text": "Now I get it. So if we didn't give you our points, you would have killed us, right?"
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1634,
+      "originalText": "give",
+      "sourceSeconds": [
+        1562.257,
+        1562.377
+      ],
+      "rawWhisperConfidence": 0.859,
+      "ccEvidence": [
+        {
+          "cue": 284,
+          "sourceCueSeconds": [
+            1560,
+            1565
+          ],
+          "text": "Now I get it. So if we didn't give you our points, you would have killed us, right?"
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1635,
+      "originalText": "you",
+      "sourceSeconds": [
+        1562.417,
+        1562.578
+      ],
+      "rawWhisperConfidence": 0.814,
+      "ccEvidence": [
+        {
+          "cue": 284,
+          "sourceCueSeconds": [
+            1560,
+            1565
+          ],
+          "text": "Now I get it. So if we didn't give you our points, you would have killed us, right?"
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1636,
+      "originalText": "our",
+      "sourceSeconds": [
+        1562.598,
+        1562.658
+      ],
+      "rawWhisperConfidence": 0,
+      "ccEvidence": [
+        {
+          "cue": 284,
+          "sourceCueSeconds": [
+            1560,
+            1565
+          ],
+          "text": "Now I get it. So if we didn't give you our points, you would have killed us, right?"
+        }
+      ],
+      "independentSourceFirstDisposition": "NEAR_ZERO_CONFIDENCE_SOURCE_ACTOR_WORD",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1637,
+      "originalText": "points,",
+      "sourceSeconds": [
+        1562.718,
+        1563.139
+      ],
+      "rawWhisperConfidence": 0.727,
+      "ccEvidence": [
+        {
+          "cue": 284,
+          "sourceCueSeconds": [
+            1560,
+            1565
+          ],
+          "text": "Now I get it. So if we didn't give you our points, you would have killed us, right?"
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1644,
+      "originalText": "I'm",
+      "sourceSeconds": [
+        1567.406,
+        1567.566
+      ],
+      "rawWhisperConfidence": 0.872,
+      "ccEvidence": [
+        {
+          "cue": 285,
+          "sourceCueSeconds": [
+            1567,
+            1569
+          ],
+          "text": "I'm not so sure about that."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1645,
+      "originalText": "not",
+      "sourceSeconds": [
+        1567.606,
+        1567.767
+      ],
+      "rawWhisperConfidence": 0.809,
+      "ccEvidence": [
+        {
+          "cue": 285,
+          "sourceCueSeconds": [
+            1567,
+            1569
+          ],
+          "text": "I'm not so sure about that."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1646,
+      "originalText": "so",
+      "sourceSeconds": [
+        1567.807,
+        1567.967
+      ],
+      "rawWhisperConfidence": 0.876,
+      "ccEvidence": [
+        {
+          "cue": 285,
+          "sourceCueSeconds": [
+            1567,
+            1569
+          ],
+          "text": "I'm not so sure about that."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1647,
+      "originalText": "sure",
+      "sourceSeconds": [
+        1568.007,
+        1568.228
+      ],
+      "rawWhisperConfidence": 0.852,
+      "ccEvidence": [
+        {
+          "cue": 285,
+          "sourceCueSeconds": [
+            1567,
+            1569
+          ],
+          "text": "I'm not so sure about that."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1648,
+      "originalText": "about",
+      "sourceSeconds": [
+        1568.268,
+        1568.508
+      ],
+      "rawWhisperConfidence": 0.908,
+      "ccEvidence": [
+        {
+          "cue": 285,
+          "sourceCueSeconds": [
+            1567,
+            1569
+          ],
+          "text": "I'm not so sure about that."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1649,
+      "originalText": "that.",
+      "sourceSeconds": [
+        1568.568,
+        1568.789
+      ],
+      "rawWhisperConfidence": 0.946,
+      "ccEvidence": [
+        {
+          "cue": 285,
+          "sourceCueSeconds": [
+            1567,
+            1569
+          ],
+          "text": "I'm not so sure about that."
+        }
+      ],
+      "independentSourceFirstDisposition": "OVERLAPPING_RAW_WORD_CLOCKS_NOT_APPROVED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1650,
+      "originalText": "All",
+      "sourceSeconds": [
+        1568.684,
+        1572.135
+      ],
+      "rawWhisperConfidence": 0.973,
+      "ccEvidence": [
+        {
+          "cue": 285,
+          "sourceCueSeconds": [
+            1567,
+            1569
+          ],
+          "text": "I'm not so sure about that."
+        },
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "OVERLAPPING_RAW_WORD_CLOCKS_NOT_APPROVED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1651,
+      "originalText": "I",
+      "sourceSeconds": [
+        1572.215,
+        1572.256
+      ],
+      "rawWhisperConfidence": 0.997,
+      "ccEvidence": [
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1652,
+      "originalText": "know",
+      "sourceSeconds": [
+        1572.296,
+        1572.456
+      ],
+      "rawWhisperConfidence": 0.794,
+      "ccEvidence": [
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1653,
+      "originalText": "is",
+      "sourceSeconds": [
+        1572.536,
+        1572.617
+      ],
+      "rawWhisperConfidence": 0.724,
+      "ccEvidence": [
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1654,
+      "originalText": "you",
+      "sourceSeconds": [
+        1572.657,
+        1572.757
+      ],
+      "rawWhisperConfidence": 0.74,
+      "ccEvidence": [
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1655,
+      "originalText": "should",
+      "sourceSeconds": [
+        1572.777,
+        1572.958
+      ],
+      "rawWhisperConfidence": 0.777,
+      "ccEvidence": [
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1656,
+      "originalText": "be",
+      "sourceSeconds": [
+        1572.978,
+        1573.078
+      ],
+      "rawWhisperConfidence": 0.77,
+      "ccEvidence": [
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1657,
+      "originalText": "grateful",
+      "sourceSeconds": [
+        1573.118,
+        1573.479
+      ],
+      "rawWhisperConfidence": 0.902,
+      "ccEvidence": [
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1658,
+      "originalText": "to",
+      "sourceSeconds": [
+        1573.52,
+        1573.6
+      ],
+      "rawWhisperConfidence": 0.584,
+      "ccEvidence": [
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "LOW_CONFIDENCE_LEXICAL_CONFIRMATION_REQUIRED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1659,
+      "originalText": "my",
+      "sourceSeconds": [
+        1573.62,
+        1573.74
+      ],
+      "rawWhisperConfidence": 0.989,
+      "ccEvidence": [
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1660,
+      "originalText": "friends.",
+      "sourceSeconds": [
+        1573.8,
+        1574.141
+      ],
+      "rawWhisperConfidence": 0.813,
+      "ccEvidence": [
+        {
+          "cue": 286,
+          "sourceCueSeconds": [
+            1571,
+            1575
+          ],
+          "text": "All I know is you should be grateful to my friends."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1661,
+      "originalText": "You're",
+      "sourceSeconds": [
+        1586.582,
+        1586.843
+      ],
+      "rawWhisperConfidence": 0.692,
+      "ccEvidence": [
+        {
+          "cue": 287,
+          "sourceCueSeconds": [
+            1586,
+            1589
+          ],
+          "text": "You are the one who's going to reach your limit."
+        }
+      ],
+      "independentSourceFirstDisposition": "CC_YOU_ARE_VS_RAW_YOURE_CONTRACTION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1662,
+      "originalText": "the",
+      "sourceSeconds": [
+        1586.883,
+        1586.963
+      ],
+      "rawWhisperConfidence": 0.835,
+      "ccEvidence": [
+        {
+          "cue": 287,
+          "sourceCueSeconds": [
+            1586,
+            1589
+          ],
+          "text": "You are the one who's going to reach your limit."
+        }
+      ],
+      "independentSourceFirstDisposition": "CC_YOU_ARE_VS_RAW_YOURE_CONTRACTION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1663,
+      "originalText": "one",
+      "sourceSeconds": [
+        1587.063,
+        1587.163
+      ],
+      "rawWhisperConfidence": 0.833,
+      "ccEvidence": [
+        {
+          "cue": 287,
+          "sourceCueSeconds": [
+            1586,
+            1589
+          ],
+          "text": "You are the one who's going to reach your limit."
+        }
+      ],
+      "independentSourceFirstDisposition": "CC_YOU_ARE_VS_RAW_YOURE_CONTRACTION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1664,
+      "originalText": "who's",
+      "sourceSeconds": [
+        1587.224,
+        1587.424
+      ],
+      "rawWhisperConfidence": 0.664,
+      "ccEvidence": [
+        {
+          "cue": 287,
+          "sourceCueSeconds": [
+            1586,
+            1589
+          ],
+          "text": "You are the one who's going to reach your limit."
+        }
+      ],
+      "independentSourceFirstDisposition": "CC_YOU_ARE_VS_RAW_YOURE_CONTRACTION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1665,
+      "originalText": "going",
+      "sourceSeconds": [
+        1587.444,
+        1587.665
+      ],
+      "rawWhisperConfidence": 0.811,
+      "ccEvidence": [
+        {
+          "cue": 287,
+          "sourceCueSeconds": [
+            1586,
+            1589
+          ],
+          "text": "You are the one who's going to reach your limit."
+        }
+      ],
+      "independentSourceFirstDisposition": "CC_YOU_ARE_VS_RAW_YOURE_CONTRACTION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1666,
+      "originalText": "to",
+      "sourceSeconds": [
+        1587.725,
+        1587.785
+      ],
+      "rawWhisperConfidence": 0.76,
+      "ccEvidence": [
+        {
+          "cue": 287,
+          "sourceCueSeconds": [
+            1586,
+            1589
+          ],
+          "text": "You are the one who's going to reach your limit."
+        }
+      ],
+      "independentSourceFirstDisposition": "CC_YOU_ARE_VS_RAW_YOURE_CONTRACTION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1667,
+      "originalText": "reach",
+      "sourceSeconds": [
+        1587.845,
+        1588.066
+      ],
+      "rawWhisperConfidence": 0.811,
+      "ccEvidence": [
+        {
+          "cue": 287,
+          "sourceCueSeconds": [
+            1586,
+            1589
+          ],
+          "text": "You are the one who's going to reach your limit."
+        }
+      ],
+      "independentSourceFirstDisposition": "CC_YOU_ARE_VS_RAW_YOURE_CONTRACTION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1668,
+      "originalText": "your",
+      "sourceSeconds": [
+        1588.106,
+        1588.246
+      ],
+      "rawWhisperConfidence": 0.947,
+      "ccEvidence": [
+        {
+          "cue": 287,
+          "sourceCueSeconds": [
+            1586,
+            1589
+          ],
+          "text": "You are the one who's going to reach your limit."
+        }
+      ],
+      "independentSourceFirstDisposition": "CC_YOU_ARE_VS_RAW_YOURE_CONTRACTION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1669,
+      "originalText": "limit.",
+      "sourceSeconds": [
+        1588.326,
+        1588.948
+      ],
+      "rawWhisperConfidence": 0.798,
+      "ccEvidence": [
+        {
+          "cue": 287,
+          "sourceCueSeconds": [
+            1586,
+            1589
+          ],
+          "text": "You are the one who's going to reach your limit."
+        }
+      ],
+      "independentSourceFirstDisposition": "CC_YOU_ARE_VS_RAW_YOURE_CONTRACTION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1670,
+      "originalText": "I've",
+      "sourceSeconds": [
+        1593.118,
+        1593.278
+      ],
+      "rawWhisperConfidence": 0.757,
+      "ccEvidence": [
+        {
+          "cue": 288,
+          "sourceCueSeconds": [
+            1593,
+            1596
+          ],
+          "text": "I've seen it."
+        }
+      ],
+      "independentSourceFirstDisposition": "MISSING_POSSIBLE_CC_IT_UNINDEXED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1671,
+      "originalText": "seen",
+      "sourceSeconds": [
+        1593.399,
+        1593.619
+      ],
+      "rawWhisperConfidence": 0.941,
+      "ccEvidence": [
+        {
+          "cue": 288,
+          "sourceCueSeconds": [
+            1593,
+            1596
+          ],
+          "text": "I've seen it."
+        }
+      ],
+      "independentSourceFirstDisposition": "MISSING_POSSIBLE_CC_IT_UNINDEXED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1672,
+      "originalText": "overwhelming",
+      "sourceSeconds": [
+        1605.634,
+        1606.357
+      ],
+      "rawWhisperConfidence": 0.712,
+      "ccEvidence": [
+        {
+          "cue": 290,
+          "sourceCueSeconds": [
+            1605,
+            1610
+          ],
+          "text": "Overwhelming aggression that blinds them to everything else."
+        }
+      ],
+      "independentSourceFirstDisposition": "SUPPLEMENTARY_NARRATOR_WORD_ALIGNMENT_OVERLAP",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1673,
+      "originalText": "aggression",
+      "sourceSeconds": [
+        1606.437,
+        1607.04
+      ],
+      "rawWhisperConfidence": 0.884,
+      "ccEvidence": [
+        {
+          "cue": 290,
+          "sourceCueSeconds": [
+            1605,
+            1610
+          ],
+          "text": "Overwhelming aggression that blinds them to everything else."
+        }
+      ],
+      "independentSourceFirstDisposition": "SUPPLEMENTARY_NARRATOR_WORD_ALIGNMENT_OVERLAP",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1674,
+      "originalText": "that",
+      "sourceSeconds": [
+        1607.1,
+        1607.241
+      ],
+      "rawWhisperConfidence": 0.885,
+      "ccEvidence": [
+        {
+          "cue": 290,
+          "sourceCueSeconds": [
+            1605,
+            1610
+          ],
+          "text": "Overwhelming aggression that blinds them to everything else."
+        }
+      ],
+      "independentSourceFirstDisposition": "SUPPLEMENTARY_NARRATOR_WORD_ALIGNMENT_OVERLAP",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1675,
+      "originalText": "blinds",
+      "sourceSeconds": [
+        1607.361,
+        1607.783
+      ],
+      "rawWhisperConfidence": 0.932,
+      "ccEvidence": [
+        {
+          "cue": 290,
+          "sourceCueSeconds": [
+            1605,
+            1610
+          ],
+          "text": "Overwhelming aggression that blinds them to everything else."
+        }
+      ],
+      "independentSourceFirstDisposition": "SUPPLEMENTARY_NARRATOR_WORD_ALIGNMENT_OVERLAP",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1676,
+      "originalText": "them",
+      "sourceSeconds": [
+        1607.843,
+        1608.024
+      ],
+      "rawWhisperConfidence": 0.927,
+      "ccEvidence": [
+        {
+          "cue": 290,
+          "sourceCueSeconds": [
+            1605,
+            1610
+          ],
+          "text": "Overwhelming aggression that blinds them to everything else."
+        }
+      ],
+      "independentSourceFirstDisposition": "SUPPLEMENTARY_NARRATOR_WORD_ALIGNMENT_OVERLAP",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1677,
+      "originalText": "to",
+      "sourceSeconds": [
+        1608.064,
+        1608.184
+      ],
+      "rawWhisperConfidence": 0.984,
+      "ccEvidence": [
+        {
+          "cue": 290,
+          "sourceCueSeconds": [
+            1605,
+            1610
+          ],
+          "text": "Overwhelming aggression that blinds them to everything else."
+        }
+      ],
+      "independentSourceFirstDisposition": "SUPPLEMENTARY_NARRATOR_WORD_ALIGNMENT_OVERLAP",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1678,
+      "originalText": "everything",
+      "sourceSeconds": [
+        1608.425,
+        1608.907
+      ],
+      "rawWhisperConfidence": 0.791,
+      "ccEvidence": [
+        {
+          "cue": 290,
+          "sourceCueSeconds": [
+            1605,
+            1610
+          ],
+          "text": "Overwhelming aggression that blinds them to everything else."
+        }
+      ],
+      "independentSourceFirstDisposition": "SUPPLEMENTARY_NARRATOR_WORD_ALIGNMENT_OVERLAP",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1679,
+      "originalText": "else.",
+      "sourceSeconds": [
+        1609.048,
+        1609.329
+      ],
+      "rawWhisperConfidence": 0.753,
+      "ccEvidence": [
+        {
+          "cue": 290,
+          "sourceCueSeconds": [
+            1605,
+            1610
+          ],
+          "text": "Overwhelming aggression that blinds them to everything else."
+        }
+      ],
+      "independentSourceFirstDisposition": "SUPPLEMENTARY_NARRATOR_WORD_ALIGNMENT_OVERLAP",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1680,
+      "originalText": "Like",
+      "sourceSeconds": [
+        1610.233,
+        1610.434
+      ],
+      "rawWhisperConfidence": 0.819,
+      "ccEvidence": [
+        {
+          "cue": 290,
+          "sourceCueSeconds": [
+            1605,
+            1610
+          ],
+          "text": "Overwhelming aggression that blinds them to everything else."
+        },
+        {
+          "cue": 291,
+          "sourceCueSeconds": [
+            1610,
+            1612
+          ],
+          "text": "Like a calamity."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1681,
+      "originalText": "a",
+      "sourceSeconds": [
+        1610.474,
+        1610.514
+      ],
+      "rawWhisperConfidence": 0.498,
+      "ccEvidence": [
+        {
+          "cue": 290,
+          "sourceCueSeconds": [
+            1605,
+            1610
+          ],
+          "text": "Overwhelming aggression that blinds them to everything else."
+        },
+        {
+          "cue": 291,
+          "sourceCueSeconds": [
+            1610,
+            1612
+          ],
+          "text": "Like a calamity."
+        }
+      ],
+      "independentSourceFirstDisposition": "LOW_CONFIDENCE_LEXICAL_CONFIRMATION_REQUIRED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1682,
+      "originalText": "calamity.",
+      "sourceSeconds": [
+        1610.594,
+        1611.357
+      ],
+      "rawWhisperConfidence": 0.883,
+      "ccEvidence": [
+        {
+          "cue": 291,
+          "sourceCueSeconds": [
+            1610,
+            1612
+          ],
+          "text": "Like a calamity."
+        }
+      ],
+      "independentSourceFirstDisposition": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1683,
+      "originalText": "You",
+      "sourceSeconds": [
+        1627.915,
+        1628.196
+      ],
+      "rawWhisperConfidence": 0.656,
+      "ccEvidence": [
+        {
+          "cue": 292,
+          "sourceCueSeconds": [
+            1621,
+            1630
+          ],
+          "text": "I'm"
+        }
+      ],
+      "independentSourceFirstDisposition": "FRAGMENTED_END_DIALOGUE_RAW_CC_MISMATCH",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1684,
+      "originalText": "could",
+      "sourceSeconds": [
+        1628.216,
+        1628.416
+      ],
+      "rawWhisperConfidence": 0.552,
+      "ccEvidence": [
+        {
+          "cue": 292,
+          "sourceCueSeconds": [
+            1621,
+            1630
+          ],
+          "text": "I'm"
+        }
+      ],
+      "independentSourceFirstDisposition": "FRAGMENTED_END_DIALOGUE_RAW_CC_MISMATCH",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1685,
+      "originalText": "hear",
+      "sourceSeconds": [
+        1628.456,
+        1628.617
+      ],
+      "rawWhisperConfidence": 0.585,
+      "ccEvidence": [
+        {
+          "cue": 292,
+          "sourceCueSeconds": [
+            1621,
+            1630
+          ],
+          "text": "I'm"
+        },
+        {
+          "cue": 293,
+          "sourceCueSeconds": [
+            1629,
+            1635
+          ],
+          "text": "sorry."
+        }
+      ],
+      "independentSourceFirstDisposition": "FRAGMENTED_END_DIALOGUE_RAW_CC_MISMATCH",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1686,
+      "originalText": "me",
+      "sourceSeconds": [
+        1628.637,
+        1628.737
+      ],
+      "rawWhisperConfidence": 0.814,
+      "ccEvidence": [
+        {
+          "cue": 292,
+          "sourceCueSeconds": [
+            1621,
+            1630
+          ],
+          "text": "I'm"
+        },
+        {
+          "cue": 293,
+          "sourceCueSeconds": [
+            1629,
+            1635
+          ],
+          "text": "sorry."
+        }
+      ],
+      "independentSourceFirstDisposition": "FRAGMENTED_END_DIALOGUE_RAW_CC_MISMATCH",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1687,
+      "originalText": "Oh,",
+      "sourceSeconds": [
+        1640.578,
+        1641.64
+      ],
+      "rawWhisperConfidence": 0.817,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "FRAGMENTED_END_DIALOGUE_RAW_CC_MISMATCH",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1688,
+      "originalText": "she'll",
+      "sourceSeconds": [
+        1641.66,
+        1642.862
+      ],
+      "rawWhisperConfidence": 0.636,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "FRAGMENTED_END_DIALOGUE_RAW_CC_MISMATCH",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1689,
+      "originalText": "I'm",
+      "sourceSeconds": [
+        1653.718,
+        1653.798
+      ],
+      "rawWhisperConfidence": 0.181,
+      "ccEvidence": [
+        {
+          "cue": 294,
+          "sourceCueSeconds": [
+            1651,
+            1664
+          ],
+          "text": "I'm"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1690,
+      "originalText": "going",
+      "sourceSeconds": [
+        1653.838,
+        1654.039
+      ],
+      "rawWhisperConfidence": 0.251,
+      "ccEvidence": [
+        {
+          "cue": 294,
+          "sourceCueSeconds": [
+            1651,
+            1664
+          ],
+          "text": "I'm"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1691,
+      "originalText": "to",
+      "sourceSeconds": [
+        1654.059,
+        1654.219
+      ],
+      "rawWhisperConfidence": 0.739,
+      "ccEvidence": [
+        {
+          "cue": 294,
+          "sourceCueSeconds": [
+            1651,
+            1664
+          ],
+          "text": "I'm"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1692,
+      "originalText": "die!",
+      "sourceSeconds": [
+        1654.239,
+        1654.639
+      ],
+      "rawWhisperConfidence": 0.66,
+      "ccEvidence": [
+        {
+          "cue": 294,
+          "sourceCueSeconds": [
+            1651,
+            1664
+          ],
+          "text": "I'm"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1693,
+      "originalText": "kissed",
+      "sourceSeconds": [
+        1664.979,
+        1666.041
+      ],
+      "rawWhisperConfidence": 0.301,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1694,
+      "originalText": "I",
+      "sourceSeconds": [
+        1666.141,
+        1666.221
+      ],
+      "rawWhisperConfidence": 0.459,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1695,
+      "originalText": "got",
+      "sourceSeconds": [
+        1666.261,
+        1666.481
+      ],
+      "rawWhisperConfidence": 0.771,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1696,
+      "originalText": "it",
+      "sourceSeconds": [
+        1666.541,
+        1666.602
+      ],
+      "rawWhisperConfidence": 0.312,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1697,
+      "originalText": "That",
+      "sourceSeconds": [
+        1666.662,
+        1666.942
+      ],
+      "rawWhisperConfidence": 0.736,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1698,
+      "originalText": "they",
+      "sourceSeconds": [
+        1667.243,
+        1667.403
+      ],
+      "rawWhisperConfidence": 0.519,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1699,
+      "originalText": "don't",
+      "sourceSeconds": [
+        1667.423,
+        1667.643
+      ],
+      "rawWhisperConfidence": 0.319,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1700,
+      "originalText": "need",
+      "sourceSeconds": [
+        1667.663,
+        1668.084
+      ],
+      "rawWhisperConfidence": 0.627,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1701,
+      "originalText": "more",
+      "sourceSeconds": [
+        1668.104,
+        1668.204
+      ],
+      "rawWhisperConfidence": 0.156,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1702,
+      "originalText": "cut",
+      "sourceSeconds": [
+        1668.264,
+        1668.525
+      ],
+      "rawWhisperConfidence": 0.678,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        },
+        {
+          "cue": 296,
+          "sourceCueSeconds": [
+            1669,
+            1675
+          ],
+          "text": "sure if I can do"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1703,
+      "originalText": "out",
+      "sourceSeconds": [
+        1668.925,
+        1669.025
+      ],
+      "rawWhisperConfidence": 0.355,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        },
+        {
+          "cue": 296,
+          "sourceCueSeconds": [
+            1669,
+            1675
+          ],
+          "text": "sure if I can do"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1704,
+      "originalText": "for",
+      "sourceSeconds": [
+        1669.066,
+        1669.226
+      ],
+      "rawWhisperConfidence": 0.442,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        },
+        {
+          "cue": 296,
+          "sourceCueSeconds": [
+            1669,
+            1675
+          ],
+          "text": "sure if I can do"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1705,
+      "originalText": "that",
+      "sourceSeconds": [
+        1669.246,
+        1669.546
+      ],
+      "rawWhisperConfidence": 0.659,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        },
+        {
+          "cue": 296,
+          "sourceCueSeconds": [
+            1669,
+            1675
+          ],
+          "text": "sure if I can do"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1706,
+      "originalText": "kind",
+      "sourceSeconds": [
+        1669.667,
+        1669.847
+      ],
+      "rawWhisperConfidence": 0.459,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        },
+        {
+          "cue": 296,
+          "sourceCueSeconds": [
+            1669,
+            1675
+          ],
+          "text": "sure if I can do"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1707,
+      "originalText": "of",
+      "sourceSeconds": [
+        1670.047,
+        1670.087
+      ],
+      "rawWhisperConfidence": 0.212,
+      "ccEvidence": [
+        {
+          "cue": 295,
+          "sourceCueSeconds": [
+            1663,
+            1670
+          ],
+          "text": "not"
+        },
+        {
+          "cue": 296,
+          "sourceCueSeconds": [
+            1669,
+            1675
+          ],
+          "text": "sure if I can do"
+        }
+      ],
+      "independentSourceFirstDisposition": "END_DIALOGUE_RAW_VS_CC_LEXICAL_CONFLICT",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1708,
+      "originalText": "Oh,",
+      "sourceSeconds": [
+        1678.987,
+        1679.087
+      ],
+      "rawWhisperConfidence": 0.4,
+      "ccEvidence": [
+        {
+          "cue": 297,
+          "sourceCueSeconds": [
+            1674,
+            1680
+          ],
+          "text": "it."
+        }
+      ],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1709,
+      "originalText": "I'm",
+      "sourceSeconds": [
+        1679.147,
+        1679.247
+      ],
+      "rawWhisperConfidence": 0.181,
+      "ccEvidence": [
+        {
+          "cue": 297,
+          "sourceCueSeconds": [
+            1674,
+            1680
+          ],
+          "text": "it."
+        }
+      ],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1710,
+      "originalText": "so",
+      "sourceSeconds": [
+        1679.287,
+        1679.407
+      ],
+      "rawWhisperConfidence": 0.617,
+      "ccEvidence": [
+        {
+          "cue": 297,
+          "sourceCueSeconds": [
+            1674,
+            1680
+          ],
+          "text": "it."
+        }
+      ],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1711,
+      "originalText": "sorry,",
+      "sourceSeconds": [
+        1679.447,
+        1679.668
+      ],
+      "rawWhisperConfidence": 0.399,
+      "ccEvidence": [
+        {
+          "cue": 297,
+          "sourceCueSeconds": [
+            1674,
+            1680
+          ],
+          "text": "it."
+        }
+      ],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1712,
+      "originalText": "I'm",
+      "sourceSeconds": [
+        1679.948,
+        1680.088
+      ],
+      "rawWhisperConfidence": 0.417,
+      "ccEvidence": [
+        {
+          "cue": 297,
+          "sourceCueSeconds": [
+            1674,
+            1680
+          ],
+          "text": "it."
+        }
+      ],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1713,
+      "originalText": "so",
+      "sourceSeconds": [
+        1680.208,
+        1680.449
+      ],
+      "rawWhisperConfidence": 0.682,
+      "ccEvidence": [
+        {
+          "cue": 297,
+          "sourceCueSeconds": [
+            1674,
+            1680
+          ],
+          "text": "it."
+        }
+      ],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1714,
+      "originalText": "sorry,",
+      "sourceSeconds": [
+        1680.489,
+        1680.669
+      ],
+      "rawWhisperConfidence": 0.387,
+      "ccEvidence": [
+        {
+          "cue": 297,
+          "sourceCueSeconds": [
+            1674,
+            1680
+          ],
+          "text": "it."
+        }
+      ],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1715,
+      "originalText": "I'm",
+      "sourceSeconds": [
+        1680.749,
+        1680.849
+      ],
+      "rawWhisperConfidence": 0.298,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1716,
+      "originalText": "so",
+      "sourceSeconds": [
+        1680.869,
+        1681.07
+      ],
+      "rawWhisperConfidence": 0.663,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1717,
+      "originalText": "sorry,",
+      "sourceSeconds": [
+        1681.11,
+        1681.67
+      ],
+      "rawWhisperConfidence": 0.533,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1718,
+      "originalText": "I'm",
+      "sourceSeconds": [
+        1681.751,
+        1681.871
+      ],
+      "rawWhisperConfidence": 0.38,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1719,
+      "originalText": "so",
+      "sourceSeconds": [
+        1681.891,
+        1681.991
+      ],
+      "rawWhisperConfidence": 0.492,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1720,
+      "originalText": "sorry,",
+      "sourceSeconds": [
+        1682.051,
+        1682.271
+      ],
+      "rawWhisperConfidence": 0.453,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1721,
+      "originalText": "I'm",
+      "sourceSeconds": [
+        1682.391,
+        1682.592
+      ],
+      "rawWhisperConfidence": 0.335,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1722,
+      "originalText": "so",
+      "sourceSeconds": [
+        1682.612,
+        1682.832
+      ],
+      "rawWhisperConfidence": 0.564,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1723,
+      "originalText": "sorry.",
+      "sourceSeconds": [
+        1682.872,
+        1683.273
+      ],
+      "rawWhisperConfidence": 0.621,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "REPEATED_SORRY_POSSIBLE_ASR_HALLUCINATION",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1724,
+      "originalText": "I've",
+      "sourceSeconds": [
+        1690.19,
+        1690.63
+      ],
+      "rawWhisperConfidence": 0.672,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "NO_CC_AVAILABLE_FOR_UNCERTAIN_END_PHRASE",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1725,
+      "originalText": "been",
+      "sourceSeconds": [
+        1690.711,
+        1691.031
+      ],
+      "rawWhisperConfidence": 0.537,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "NO_CC_AVAILABLE_FOR_UNCERTAIN_END_PHRASE",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1726,
+      "originalText": "waiting",
+      "sourceSeconds": [
+        1691.071,
+        1691.411
+      ],
+      "rawWhisperConfidence": 0.343,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "NO_CC_AVAILABLE_FOR_UNCERTAIN_END_PHRASE",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1727,
+      "originalText": "for",
+      "sourceSeconds": [
+        1691.431,
+        1691.631
+      ],
+      "rawWhisperConfidence": 0.65,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "NO_CC_AVAILABLE_FOR_UNCERTAIN_END_PHRASE",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1728,
+      "originalText": "you",
+      "sourceSeconds": [
+        1691.671,
+        1691.972
+      ],
+      "rawWhisperConfidence": 0.754,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "NO_CC_AVAILABLE_FOR_UNCERTAIN_END_PHRASE",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1729,
+      "originalText": "since",
+      "sourceSeconds": [
+        1692.052,
+        1692.392
+      ],
+      "rawWhisperConfidence": 0.615,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "NO_CC_AVAILABLE_FOR_UNCERTAIN_END_PHRASE",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1730,
+      "originalText": "you've",
+      "sourceSeconds": [
+        1692.452,
+        1692.792
+      ],
+      "rawWhisperConfidence": 0.532,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "NO_CC_AVAILABLE_FOR_UNCERTAIN_END_PHRASE",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1731,
+      "originalText": "been",
+      "sourceSeconds": [
+        1692.852,
+        1693.032
+      ],
+      "rawWhisperConfidence": 0.384,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "NO_CC_AVAILABLE_FOR_UNCERTAIN_END_PHRASE",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    },
+    {
+      "originalIndex": 1732,
+      "originalText": "here",
+      "sourceSeconds": [
+        1693.113,
+        1693.393
+      ],
+      "rawWhisperConfidence": 0.628,
+      "ccEvidence": [],
+      "independentSourceFirstDisposition": "NO_CC_AVAILABLE_FOR_UNCERTAIN_END_PHRASE",
+      "originalClockAndIndexPreserved": true,
+      "sourceDubHeardByChatGPT": false,
+      "ccCueTimeUsedAsWordClock": false,
+      "approvedEffectiveText": null,
+      "finalCaptionCertified": false
+    }
+  ],
+  "independentCorrectionProposals": [
+    {
+      "originalIndex": 1601,
+      "originalText": "you",
+      "independentlySupportedTextOnly": "You",
+      "sourceCcCue": 279,
+      "reason": "Source sentence boundary and actual original English dub CC corroborate initial capitalization; no actor phoneme/timestamp inference",
+      "status": "RECONFIRMED_CONTEXTUAL_PROPOSAL_NOT_APPLIED_FINAL_APPROVAL_PENDING"
+    },
+    {
+      "originalIndex": 1607,
+      "originalText": "is",
+      "independentlySupportedTextOnly": "Is",
+      "sourceCcCue": 280,
+      "reason": "Source sentence boundary and actual original English dub CC corroborate initial capitalization; no actor phoneme/timestamp inference",
+      "status": "RECONFIRMED_CONTEXTUAL_PROPOSAL_NOT_APPLIED_FINAL_APPROVAL_PENDING"
+    },
+    {
+      "originalIndex": 1612,
+      "originalText": "because",
+      "independentlySupportedTextOnly": "Because",
+      "sourceCcCue": 281,
+      "reason": "Source sentence boundary and actual original English dub CC corroborate initial capitalization; no actor phoneme/timestamp inference",
+      "status": "RECONFIRMED_CONTEXTUAL_PROPOSAL_NOT_APPLIED_FINAL_APPROVAL_PENDING"
+    },
+    {
+      "originalIndex": 1618,
+      "originalText": "well",
+      "independentlySupportedTextOnly": "Well",
+      "sourceCcCue": 282,
+      "reason": "Source sentence boundary and actual original English dub CC corroborate initial capitalization; no actor phoneme/timestamp inference",
+      "status": "RECONFIRMED_CONTEXTUAL_PROPOSAL_NOT_APPLIED_FINAL_APPROVAL_PENDING"
+    }
+  ],
+  "sourceWordFreeIntervalsAtLeast3Seconds": [
+    {
+      "betweenOriginalIndexes": [
+        1660,
+        1661
+      ],
+      "seconds": [
+        1574.141,
+        1586.582
+      ],
+      "durationSeconds": 12.441,
+      "isAuthenticDubSilenceProven": false,
+      "sourceSilenceAuthenticated": false,
+      "sourceNativeCaptionsSafe": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1669,
+        1670
+      ],
+      "seconds": [
+        1588.948,
+        1593.118
+      ],
+      "durationSeconds": 4.17,
+      "isAuthenticDubSilenceProven": false,
+      "sourceSilenceAuthenticated": false,
+      "sourceNativeCaptionsSafe": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1671,
+        1672
+      ],
+      "seconds": [
+        1593.619,
+        1605.634
+      ],
+      "durationSeconds": 12.015,
+      "isAuthenticDubSilenceProven": false,
+      "sourceSilenceAuthenticated": false,
+      "sourceNativeCaptionsSafe": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1682,
+        1683
+      ],
+      "seconds": [
+        1611.357,
+        1627.915
+      ],
+      "durationSeconds": 16.558,
+      "isAuthenticDubSilenceProven": false,
+      "sourceSilenceAuthenticated": false,
+      "sourceNativeCaptionsSafe": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1686,
+        1687
+      ],
+      "seconds": [
+        1628.737,
+        1640.578
+      ],
+      "durationSeconds": 11.841,
+      "isAuthenticDubSilenceProven": false,
+      "sourceSilenceAuthenticated": false,
+      "sourceNativeCaptionsSafe": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1688,
+        1689
+      ],
+      "seconds": [
+        1642.862,
+        1653.718
+      ],
+      "durationSeconds": 10.856,
+      "isAuthenticDubSilenceProven": false,
+      "sourceSilenceAuthenticated": false,
+      "sourceNativeCaptionsSafe": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1692,
+        1693
+      ],
+      "seconds": [
+        1654.639,
+        1664.979
+      ],
+      "durationSeconds": 10.34,
+      "isAuthenticDubSilenceProven": false,
+      "sourceSilenceAuthenticated": false,
+      "sourceNativeCaptionsSafe": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1707,
+        1708
+      ],
+      "seconds": [
+        1670.087,
+        1678.987
+      ],
+      "durationSeconds": 8.9,
+      "isAuthenticDubSilenceProven": false,
+      "sourceSilenceAuthenticated": false,
+      "sourceNativeCaptionsSafe": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        1723,
+        1724
+      ],
+      "seconds": [
+        1683.273,
+        1690.19
+      ],
+      "durationSeconds": 6.917,
+      "isAuthenticDubSilenceProven": false,
+      "sourceSilenceAuthenticated": false,
+      "sourceNativeCaptionsSafe": false
+    }
+  ],
+  "sourceWordTimingOverlap": [
+    {
+      "betweenOriginalIndexes": [
+        1649,
+        1650
+      ],
+      "seconds": [
+        1568.684,
+        1568.789
+      ],
+      "overlapSeconds": 0.105
+    }
+  ],
+  "heldWordRisks": [
+    {
+      "index": 1625,
+      "text": "Huh?",
+      "originalSourceSeconds": [
+        1557.549,
+        1558.711
+      ],
+      "durationSeconds": 1.162
+    },
+    {
+      "index": 1650,
+      "text": "All",
+      "originalSourceSeconds": [
+        1568.684,
+        1572.135
+      ],
+      "durationSeconds": 3.451
+    },
+    {
+      "index": 1688,
+      "text": "she'll",
+      "originalSourceSeconds": [
+        1641.66,
+        1642.862
+      ],
+      "durationSeconds": 1.202
+    }
+  ],
+  "supplementaryNarratorFromActualSourceAudio": {
+    "controlIssue": 3114,
+    "window": [
+      1595,
+      1609
+    ],
+    "originalDubStream": 1,
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "model": "small.en",
+    "transcriptionConfigFingerprint": "96ff4a45140ef4bf4040336abe09ebda74f17392e5979526a1974fdb3f81618f",
+    "sourceAlignedWords": [
+      {
+        "diagnosticIndex": 0,
+        "text": "be",
+        "sourceSeconds": [
+          1598.57,
+          1598.69
+        ],
+        "confidence": 0.91
+      },
+      {
+        "diagnosticIndex": 1,
+        "text": "it",
+        "sourceSeconds": [
+          1598.77,
+          1598.91
+        ],
+        "confidence": 0.816
+      },
+      {
+        "diagnosticIndex": 2,
+        "text": "sorcerer",
+        "sourceSeconds": [
+          1599.01,
+          1599.711
+        ],
+        "confidence": 0.887
+      },
+      {
+        "diagnosticIndex": 3,
+        "text": "or",
+        "sourceSeconds": [
+          1599.811,
+          1599.891
+        ],
+        "confidence": 0.763
+      },
+      {
+        "diagnosticIndex": 4,
+        "text": "cursed",
+        "sourceSeconds": [
+          1600.011,
+          1600.412
+        ],
+        "confidence": 0.793
+      },
+      {
+        "diagnosticIndex": 5,
+        "text": "spirit",
+        "sourceSeconds": [
+          1600.552,
+          1601.032
+        ],
+        "confidence": 0.851
+      },
+      {
+        "diagnosticIndex": 6,
+        "text": "all",
+        "sourceSeconds": [
+          1601.853,
+          1602.053
+        ],
+        "confidence": 0.797
+      },
+      {
+        "diagnosticIndex": 7,
+        "text": "are",
+        "sourceSeconds": [
+          1602.153,
+          1602.254
+        ],
+        "confidence": 0.689
+      },
+      {
+        "diagnosticIndex": 8,
+        "text": "driven",
+        "sourceSeconds": [
+          1602.314,
+          1602.674
+        ],
+        "confidence": 0.774
+      },
+      {
+        "diagnosticIndex": 9,
+        "text": "over",
+        "sourceSeconds": [
+          1602.814,
+          1602.994
+        ],
+        "confidence": 0.854
+      },
+      {
+        "diagnosticIndex": 10,
+        "text": "the",
+        "sourceSeconds": [
+          1603.034,
+          1603.154
+        ],
+        "confidence": 0.799
+      },
+      {
+        "diagnosticIndex": 11,
+        "text": "edge",
+        "sourceSeconds": [
+          1603.315,
+          1603.475
+        ],
+        "confidence": 0.885
+      },
+      {
+        "diagnosticIndex": 12,
+        "text": "by",
+        "sourceSeconds": [
+          1603.535,
+          1603.655
+        ],
+        "confidence": 0.935
+      },
+      {
+        "diagnosticIndex": 13,
+        "text": "the",
+        "sourceSeconds": [
+          1603.715,
+          1603.815
+        ],
+        "confidence": 0.923
+      },
+      {
+        "diagnosticIndex": 14,
+        "text": "same",
+        "sourceSeconds": [
+          1603.915,
+          1604.276
+        ],
+        "confidence": 0.806
+      },
+      {
+        "diagnosticIndex": 15,
+        "text": "thing",
+        "sourceSeconds": [
+          1604.416,
+          1604.756
+        ],
+        "confidence": 0.634
+      },
+      {
+        "diagnosticIndex": 16,
+        "text": "overwhelming",
+        "sourceSeconds": [
+          1605.577,
+          1606.357
+        ],
+        "confidence": 0.861
+      },
+      {
+        "diagnosticIndex": 17,
+        "text": "aggression",
+        "sourceSeconds": [
+          1606.438,
+          1607.058
+        ],
+        "confidence": 0.879
+      },
+      {
+        "diagnosticIndex": 18,
+        "text": "that",
+        "sourceSeconds": [
+          1607.098,
+          1607.258
+        ],
+        "confidence": 0.864
+      },
+      {
+        "diagnosticIndex": 19,
+        "text": "blinds",
+        "sourceSeconds": [
+          1607.358,
+          1607.779
+        ],
+        "confidence": 0.894
+      },
+      {
+        "diagnosticIndex": 20,
+        "text": "them",
+        "sourceSeconds": [
+          1607.839,
+          1608.019
+        ],
+        "confidence": 0.894
+      },
+      {
+        "diagnosticIndex": 21,
+        "text": "to",
+        "sourceSeconds": [
+          1608.059,
+          1608.199
+        ],
+        "confidence": 0.849
+      },
+      {
+        "diagnosticIndex": 22,
+        "text": "everything",
+        "sourceSeconds": [
+          1608.399,
+          1608.88
+        ],
+        "confidence": 0.816
+      },
+      {
+        "diagnosticIndex": 23,
+        "text": "else",
+        "sourceSeconds": [
+          1608.9,
+          1609
+        ],
+        "confidence": 0.125
+      }
+    ],
+    "missingFromGlobalRawAtLeast16BeforeOriginal1672": true,
+    "originalGlobalIndex1672OverwhelmingStartSeconds": 1605.634,
+    "independentOverwhelmingStartSeconds": 1605.577,
+    "integratedIntoFullSpringVerification": false,
+    "wordClockProvenance": "ORIGINAL_AUDIO_SOURCE_ALIGNED_BUT_SEPARATE_DIAGNOSTIC__NOT_GLOBAL_BASELINE",
+    "dubbedDirectListeningByChatGPT": false
+  },
+  "unindexedSourceSpeechAndLexicalSafetyCases": [
+    {
+      "seconds": [
+        1593,
+        1596
+      ],
+      "ccCue": 288,
+      "text": "I've seen it.",
+      "problem": "Global raw has only I've seen; word 'it' omitted or displaced; do not insert without source alignment"
+    },
+    {
+      "seconds": [
+        1598.57,
+        1604.756
+      ],
+      "ccCue": 289,
+      "text": "Be it sorcerer or cursed spirit, all are driven over the edge by the same thing.",
+      "problem": "16 authentic source-matched supplementary words #3114 missing from the global raw 1733-index baseline; stage separately"
+    },
+    {
+      "seconds": [
+        1621,
+        1635
+      ],
+      "ccCue": 292,
+      "text": "I'm ... sorry.",
+      "problem": "Global raw has You could hear me / Oh, she'll in neighboring sections; not source-lexically resolved"
+    },
+    {
+      "seconds": [
+        1651,
+        1680
+      ],
+      "ccCue": 294,
+      "text": "I'm not sure if I can do it.",
+      "problem": "CC is fragmented into five cues with unreliable cue clock lengths; raw 1689–1707 is contradictory and low confidence"
+    }
+  ],
+  "sourceTailSafety": {
+    "episodeDurationSeconds": 1710.059,
+    "lastGlobalOriginalWordEndSeconds": 1693.393,
+    "tailUnindexedSeconds": 16.666,
+    "lastOriginalDubCCEndSeconds": 1680,
+    "tailSilenceOrSpeechConfirmed": false,
+    "allPost1680RawSpeechCaptionLexicalAndClockCertified": false
+  },
+  "previousAndCurrentUserPolicy": {
+    "futureEpisodesTwoIntegratedFullCorrectionsOnly": true,
+    "source119HistoricalOnlyTargetedPass1PlusPass2": true,
+    "verifyEntireFlagUnionNext": true,
+    "directSourceListeningDeferred": true,
+    "rawWhisperxAudioWindowsPreserved": 140,
+    "cachedAudioWindowSeconds": 14,
+    "cachedOverlapSeconds": 2,
+    "localDubStreamIndex": 1,
+    "originalEngine": "WHISPER_X medium.en",
+    "noNewAudioJobsOrAudioCodeChange": true,
+    "noPaidGpuOrYouTubeWrites": true
+  },
+  "finalCorrectionsResolvedAndApproved": false,
+  "completeFlagUnionReconciled": false,
+  "fullSpringTranscriptVerificationSubmitted": false,
+  "actualSpringReady": false,
+  "zeroAmbiguousSpansVerified": false,
+  "latestIndependentlyObservedSpringVerification": {
+    "controlIssue": 3244,
+    "verifiedTimestamp": "2026-10-11T06:53:25Z",
+    "httpStatus": 404,
+    "message": "No current full-episode transcript verification exists for sourceContentId=119",
+    "freshNewReadbackThisPhase": false
+  },
+  "renderAuthorized": false,
+  "nextAction": "Phase57: reconcile union of all historical Pass1/Pass2 + both source119 targeted correction passes + unindexed CC/source gap evidence, adjudicate genuine omitted source dialogue and lexical conflicts including domain scene and tail. Apply only evidenced final correction overlay, construct full Spring submission, verify actual READY and zero ambiguous spans. Stop before script/render while any lexical/clock uncertainty remains."
+}
