@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
-  "stage": "69_ACTUAL_INDEXED_DRAFT_EDITS_13_EXPANSION_OR_DELETION_SPANS_P03_BLOCKED",
+  "stage": "70_ACTUAL_INDEXED_DRAFT_EDITS_17_EXPANSION_OR_DELETION_SPANS_P03_BLOCKED",
   "rawIndexedWords": 1733,
   "rawEpisodeCacheWindows": 140,
   "immutableRawIndexesAndWordClocks": true,
@@ -19,9 +19,9 @@
   },
   "derivedCounts": {
     "rawRows": 1733,
-    "actualDraftAppliedTextPatchRows": 69,
+    "actualDraftAppliedTextPatchRows": 70,
     "priorConservativeFormattingNamePatches": 44,
-    "newlyAppliedFromPriorRiskTriageTextOnly": 25,
+    "newlyAppliedFromPriorRiskTriageTextOnly": 26,
     "remainingUnpatchedFromOriginal68RiskItems": 4,
     "original68CandidatesRepresented": 68,
     "pendingAdditionalIndexedOriginal243And766": 2,
@@ -1214,6 +1214,24 @@
       "originalClock": [
         1553.924,
         1554.204
+      ],
+      "isSourceAudioNativeWordClockCertified": false
+    },
+    {
+      "index": 1503,
+      "raw": "Okunso.",
+      "draftEffective": "Okkotsu.",
+      "classification": "SOURCE_DUB_CC_264_AND_CANONICAL_PROPER_NAME_P03_DRAFT_REPAIR",
+      "evidence": [
+        "ORIGINAL_DUB_RAW_3081",
+        "ORIGINAL_DUB_CC_CUE264_3083",
+        "CANONICAL_NAME"
+      ],
+      "confidenceStatus": "NOT_ATTESTED_FOR_SPRING",
+      "reason": "Original dub raw and attached CC both give degraded `Okunso`, while speaker is clearly addressing Okkotsu. Corrected spelling only; exact actor phonetics and timing not independently certified.",
+      "originalClock": [
+        1481.885,
+        1482.406
       ],
       "isSourceAudioNativeWordClockCertified": false
     }
@@ -19508,10 +19526,13 @@
       "s": 1481.885,
       "e": 1482.406,
       "raw": "Okunso.",
-      "text": "Okunso.",
+      "text": "Okkotsu.",
       "rawAsrConfidence": 0.74,
-      "textPatchType": "UNCHANGED_RAW_TENTATIVE_PENDING_FINAL_EPISODE_REVIEW",
-      "textSource": [],
+      "textPatchType": "CANONICAL_NAME_SOURCE_CC_CONTEXT_DRAFT_NOT_APPROVED",
+      "textSource": [
+        3081,
+        3083
+      ],
       "lexicalFinalVerified": false,
       "actorWordClockVerified": false
     },
@@ -22295,7 +22316,7 @@
     "ready": false,
     "zeroAmbiguityCertified": false,
     "canBeSentNow": false,
-    "reason": "69 actual effective indexed-word draft edits plus 13 affected multiword/suppression spans and one wholly unindexed source speech candidate; full episode unindexed actor coverage not approved; no Spring submission; last true GET #3300 HTTP404."
+    "reason": "70 indexed draft text edits and 17 provisional variable-length/suppression spans, plus 4 detached actor speech candidates; episode final lexical inventory unapproved; no Spring verification submitted or READY."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
   "next": "Reconcile other missing/garbled dubbed actor utterances, especially the four raw indexes519-522 → two-token candidate Granite Blast (see source-119-470s-granite-blast-lexical-repair-candidate.json), and all real gap clusters, with independently checked English dub variant/context, approve lexical overlay and submit actual complete Spring verifier only when justified. Do not retime original raw words."
