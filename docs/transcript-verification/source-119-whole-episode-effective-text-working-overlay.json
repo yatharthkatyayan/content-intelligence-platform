@@ -1009,31 +1009,27 @@
       ],
       "isSourceAudioNativeWordClockCertified": false,
       "p03LexicalAdjudication": {
-        "status": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
-        "reason": "Original raw versus dubbed CC/decoder remain in actual phonetic conflict, or insufficient independent exact actor evidence; do not force a correction using semantics alone.",
-        "originalDubEvidence": [
-          "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
-        ],
+        "status": "LEXICAL_APPROVED_ORIGINAL_DUB_GROQ_INDEPENDENT_CONFIRMATION",
+        "reason": "Live original English actor audio in Groq Free whisper-large-v3 source window682-701s #3337 independently transcribed 'I overheated my hand.', agreeing with actual original English-dub CC cue126 #3083 and rejecting raw medium.en 'hair.'. Groq timing/confidence NOT actor-native caption certified.",
         "sourceOriginalWordIndex": 701,
         "correctedEffectiveText": "hand.",
+        "originalDubEvidence": [
+          3081,
+          3083,
+          3337
+        ],
+        "providerEvidence": {
+          "engine": "GROQ_WHISPER",
+          "model": "whisper-large-v3",
+          "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+          "controlIssue": 3337,
+          "httpStatus": 200
+        },
         "byEarChatGPTListening": false,
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
-        "springSubmissionApproved": false,
-        "dispute": {
-          "actorOriginalTimeSeconds": [
-            691.689,
-            691.909
-          ],
-          "actualOriginalRawHypothesis": "hair.",
-          "rawWhisperConfidence": 0.498,
-          "sourceAttachedOriginalDubCcCue126": "Uh-oh. I overheated my hand.",
-          "ccVariantHypothesis": "hand.",
-          "cinematicContext": "Ishigori's hair/pompadour powers the original Granite Blast; contextual 'hair' is plausible, but narrative logic does not prove actual dub lexeme.",
-          "whyStillOpen": "Conflicting actual source raw versus embedded dub CC, either linguistically plausible; no independent native actor verification. Do not falsely approve hand simply because a dubbed CC cue supplied that text.",
-          "nativeTimestampRequirement": "P05_ONLY_IF_SCENE_SELECTED"
-        }
+        "springSubmissionApproved": false
       },
-      "lexicalFinalVerified": false
+      "lexicalFinalVerified": true
     },
     {
       "index": 714,
@@ -2260,32 +2256,27 @@
       ],
       "isSourceAudioNativeWordClockCertified": false,
       "p03LexicalAdjudication": {
-        "status": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
-        "reason": "Original raw versus dubbed CC/decoder remain in actual phonetic conflict, or insufficient independent exact actor evidence; do not force a correction using semantics alone.",
-        "originalDubEvidence": [
-          "ORIGINAL_RAW_3081",
-          "SOURCE_ENGLISH_DUB_CC_147_3083"
-        ],
+        "status": "LEXICAL_APPROVED_ORIGINAL_DUB_GROQ_INDEPENDENT_CONFIRMATION",
+        "reason": "Groq Free original English actor stream window794-812s #3338 independently transcribed 'Has Shikigami completely manifested?', agreeing original English-dub CC147 #3083 over raw medium.en 'Is'. Groq words remain lexical-only supporting evidence, not verified word-time.",
         "sourceOriginalWordIndex": 841,
         "correctedEffectiveText": "Has",
+        "originalDubEvidence": [
+          3081,
+          3083,
+          3338
+        ],
+        "providerEvidence": {
+          "engine": "GROQ_WHISPER",
+          "model": "whisper-large-v3",
+          "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+          "controlIssue": 3338,
+          "httpStatus": 200
+        },
         "byEarChatGPTListening": false,
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
-        "springSubmissionApproved": false,
-        "dispute": {
-          "actorOriginalTimeSeconds": [
-            800.418,
-            802.66
-          ],
-          "actualOriginalRawHypothesis": "Is",
-          "rawWhisperConfidence": 0.871,
-          "sourceAttachedOriginalDubCcCue147": "Has Shikigami completely manifested?",
-          "ccVariantHypothesis": "Has",
-          "thirdPartyContextTranslation": "His shikigami completely manifested?! (third-party quote of Japanese-voice variant; not English dub proof)",
-          "whyStillOpen": "Real original English-dub CC versus high-confidence whole-episode raw conflict; external Japanese-language quote cannot be silently substituted for spoken original English dub.",
-          "nativeTimestampRequirement": "P05_ONLY_IF_SCENE_SELECTED"
-        }
+        "springSubmissionApproved": false
       },
-      "lexicalFinalVerified": false
+      "lexicalFinalVerified": true
     },
     {
       "index": 266,
@@ -11113,9 +11104,9 @@
       "textSource": [
         "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
       ],
-      "lexicalFinalVerified": false,
+      "lexicalFinalVerified": true,
       "actorWordClockVerified": false,
-      "p03LexicalAdjudicationStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORIGINAL_DUB_GROQ_INDEPENDENT_CONFIRMATION",
       "nativeWordClockApproved": false,
       "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
@@ -12828,9 +12819,9 @@
         3081,
         3083
       ],
-      "lexicalFinalVerified": false,
+      "lexicalFinalVerified": true,
       "actorWordClockVerified": false,
-      "p03LexicalAdjudicationStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORIGINAL_DUB_GROQ_INDEPENDENT_CONFIRMATION",
       "nativeWordClockApproved": false,
       "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
@@ -23744,7 +23735,7 @@
     "reason": "Current source119 P03 still OPEN with 75 edited original index words, 31 phrase replacements and 13 separately restored actor utterances/34 lexical draft tokens. New original dub CPU #3331 sound-aligned Come on and #3332 sound-aligned Nice; #3333 confirms raw He and canonical Okkotsu evidence. Open true actor lexical uncertainties across full episode and no actual Spring full episode verification submission/READY. Do not force approved statuses."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
-  "next": "P03 remains OPEN only on genuine undecided original actor dub lexemes and actual speech inventory completeness; independently Spring READY not obtained. Continue with new authoritative actor dub evidence from targeted user/source, retain all approved corrected spans, do not repeat existing ASR or make artificial status-only phases.",
+  "next": "Same owning P03: all 75 one-to-one indexed draft edits and 31 variable indexed draft repairs now source-lexically adjudicated after Groq Free original audio v3 #3337/#3338/#3340. Still verify real whole-episode actor speech completeness, overlapping corrupt CC, original Rika name call exact dub and credits; Groq windows #3341/#3342/#3343 pending result; no Spring READY or timing approval.",
   "lastAcousticRecoveryRecord": {
     "controlIssues": [
       3325,
@@ -23825,13 +23816,10 @@
     "rawOriginalIndexedWordsUnchanged": 1733,
     "cachedEpisodeWindowsUnchanged": 140,
     "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
-    "approvedOrSupersededPatchCount": 73,
+    "approvedOrSupersededPatchCount": 75,
     "supersededByApprovedExpandedSpans": 6,
-    "remainingOpenOneToOnePatchCount": 2,
-    "remainingOpenOneToOneIndices": [
-      701,
-      841
-    ],
+    "remainingOpenOneToOnePatchCount": 0,
+    "remainingOpenOneToOneIndices": [],
     "sourceOriginalActorDirectHearingPerformed": false,
     "entireEpisodeVerified": false,
     "springReady": false
