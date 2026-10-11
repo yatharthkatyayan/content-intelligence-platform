@@ -1,0 +1,841 @@
+{
+  "schema": "source119-phase57-two-pass-proposal-differential-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "phase": 57,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalRawCount": 1733,
+  "originalFlagUnionCount": 629,
+  "proposalCount": 52,
+  "shardCounts": [
+    {
+      "range": "0000-0159",
+      "count": 2
+    },
+    {
+      "range": "0160-0319",
+      "count": 7
+    },
+    {
+      "range": "0320-0479",
+      "count": 0
+    },
+    {
+      "range": "0480-0639",
+      "count": 8
+    },
+    {
+      "range": "0640-0799",
+      "count": 5
+    },
+    {
+      "range": "0800-0959",
+      "count": 2
+    },
+    {
+      "range": "0960-1119",
+      "count": 5
+    },
+    {
+      "range": "1120-1279",
+      "count": 8
+    },
+    {
+      "range": "1280-1439",
+      "count": 4
+    },
+    {
+      "range": "1440-1599",
+      "count": 7
+    },
+    {
+      "range": "1600-1732",
+      "count": 4
+    }
+  ],
+  "proposals": [
+    {
+      "originalIndex": 78,
+      "rawOriginalText": "wolves",
+      "proposedEffectiveText": "rules",
+      "wordSeconds": [
+        31.231,
+        31.471
+      ],
+      "rawWhisperConfidence": 0.452,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0000-0159.json",
+      "reason": "Raw wolves contradicts original CC5 four additional rules, and refers back to two rules Fushiguro proposed in cue4; wolves makes no semantic sense in this source line. One lexical replacement on original index and timing; no invented time.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 95,
+      "rawOriginalText": "Kojo,",
+      "proposedEffectiveText": "Gojo,",
+      "wordSeconds": [
+        39.214,
+        39.714
+      ],
+      "rawWhisperConfidence": 0.798,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0000-0159.json",
+      "reason": "Both raw and dub CC7 write Kojo, but the canonical character is Satoru Gojo; best friend twice addresses his past tragedy. Orthographic canonical correction only; not independent phoneme evidence.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 211,
+      "rawOriginalText": "Kudo",
+      "proposedEffectiveText": "Kuro",
+      "wordSeconds": [
+        135.814,
+        136.034
+      ],
+      "rawWhisperConfidence": 0.54,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
+      "reason": null,
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 239,
+      "rawOriginalText": "ask",
+      "proposedEffectiveText": "spirit.",
+      "wordSeconds": [
+        177.062,
+        177.562
+      ],
+      "rawWhisperConfidence": 0.69,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
+      "reason": null,
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 240,
+      "rawOriginalText": "you",
+      "proposedEffectiveText": "Why",
+      "wordSeconds": [
+        177.823,
+        178.284
+      ],
+      "rawWhisperConfidence": 0.855,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
+      "reason": null,
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 241,
+      "rawOriginalText": "the",
+      "proposedEffectiveText": "do",
+      "wordSeconds": [
+        178.384,
+        178.504
+      ],
+      "rawWhisperConfidence": 0.685,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
+      "reason": null,
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 242,
+      "rawOriginalText": "same",
+      "proposedEffectiveText": "you",
+      "wordSeconds": [
+        178.544,
+        178.824
+      ],
+      "rawWhisperConfidence": 0.485,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
+      "reason": null,
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 252,
+      "rawOriginalText": "higher.",
+      "proposedEffectiveText": "iron!",
+      "wordSeconds": [
+        193.546,
+        194.528
+      ],
+      "rawWhisperConfidence": 0.503,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
+      "reason": null,
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 278,
+      "rawOriginalText": "exercise",
+      "proposedEffectiveText": "exorcise",
+      "wordSeconds": [
+        206.046,
+        206.567
+      ],
+      "rawWhisperConfidence": 0.871,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
+      "reason": null,
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 494,
+      "rawOriginalText": "up",
+      "proposedEffectiveText": "out",
+      "wordSeconds": [
+        459.649,
+        459.749
+      ],
+      "rawWhisperConfidence": 0.368,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
+      "reason": "ASR up conflicts original CC89 'take Ishigori out first'; plausible simple phonetic substitution, low raw confidence0.368; do NOT claim direct audio listening.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 501,
+      "rawOriginalText": "Drew",
+      "proposedEffectiveText": "Dhruv",
+      "wordSeconds": [
+        461.933,
+        462.193
+      ],
+      "rawWhisperConfidence": 0.554,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
+      "reason": "Raw Drew and CC90 Druve represent canon character Dhruv Lakdawalla; spelling only, not guaranteed audible orthography.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 517,
+      "rawOriginalText": "Okotsu.",
+      "proposedEffectiveText": "Okkotsu.",
+      "wordSeconds": [
+        467.059,
+        467.68
+      ],
+      "rawWhisperConfidence": 0.604,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
+      "reason": "Raw Okotsu. and CC91 Okotsu refer to canonical Yuta Okkotsu; orthographic correction only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 518,
+      "rawOriginalText": "Now.",
+      "proposedEffectiveText": "out.",
+      "wordSeconds": [
+        467.72,
+        468.421
+      ],
+      "rawWhisperConfidence": 0.668,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
+      "reason": "Raw Now. after 'I'll take both him and Okotsu' conflicts CC91 '...Okkotsu out'; context strongly favors out, same raw word clock preserved as proposal.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 531,
+      "rawOriginalText": "Okotsu",
+      "proposedEffectiveText": "Okkotsu",
+      "wordSeconds": [
+        492.629,
+        493.049
+      ],
+      "rawWhisperConfidence": 0.543,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
+      "reason": "Raw/CC94 Okotsu name corrected in writing to Yuta Okkotsu, no new timing.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 598,
+      "rawOriginalText": "Okotsu.",
+      "proposedEffectiveText": "Okkotsu.",
+      "wordSeconds": [
+        545.322,
+        546.003
+      ],
+      "rawWhisperConfidence": 0.68,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
+      "reason": "Raw and CC105 Okotsu, canonical character name Okkotsu; one original word spelling normalization only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 633,
+      "rawOriginalText": "i",
+      "proposedEffectiveText": "I",
+      "wordSeconds": [
+        574.724,
+        574.804
+      ],
+      "rawWhisperConfidence": 0.996,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
+      "reason": "Original i starts independent sentence 'I think you know', CC112 capitalizes I; casing only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 637,
+      "rawOriginalText": "i'm",
+      "proposedEffectiveText": "I'm",
+      "wordSeconds": [
+        584.136,
+        584.277
+      ],
+      "rawWhisperConfidence": 0.599,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
+      "reason": "Original i'm at 584s, CC113 capitalizes I'm, orthography only; word clock unchanged.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 685,
+      "rawOriginalText": "Kotsu!",
+      "proposedEffectiveText": "Okkotsu!",
+      "wordSeconds": [
+        669.816,
+        670.318
+      ],
+      "rawWhisperConfidence": 0.724,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 701,
+      "rawOriginalText": "hair.",
+      "proposedEffectiveText": "hand.",
+      "wordSeconds": [
+        691.689,
+        691.909
+      ],
+      "rawWhisperConfidence": 0.498,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 714,
+      "rawOriginalText": "time",
+      "proposedEffectiveText": "I've",
+      "wordSeconds": [
+        715.105,
+        715.426
+      ],
+      "rawWhisperConfidence": 0.618,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 769,
+      "rawOriginalText": "curse",
+      "proposedEffectiveText": "cursed",
+      "wordSeconds": [
+        759.487,
+        759.788
+      ],
+      "rawWhisperConfidence": 0.81,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 792,
+      "rawOriginalText": "Hokkotsu.",
+      "proposedEffectiveText": "Okkotsu.",
+      "wordSeconds": [
+        769.226,
+        769.647
+      ],
+      "rawWhisperConfidence": 0.485,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 811,
+      "rawOriginalText": "guess",
+      "proposedEffectiveText": "Guess",
+      "wordSeconds": [
+        778.528,
+        778.769
+      ],
+      "rawWhisperConfidence": 0.392,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0800-0959.json",
+      "reason": null,
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 877,
+      "rawOriginalText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "wordSeconds": [
+        822.818,
+        823.359
+      ],
+      "rawWhisperConfidence": 0.74,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0800-0959.json",
+      "reason": null,
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1005,
+      "rawOriginalText": "Mokotsu",
+      "proposedEffectiveText": "Okkotsu",
+      "wordSeconds": [
+        1019.33,
+        1019.991
+      ],
+      "rawWhisperConfidence": 0.623,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
+      "reason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1007,
+      "rawOriginalText": "Drew",
+      "proposedEffectiveText": "Dhruv",
+      "wordSeconds": [
+        1020.531,
+        1020.871
+      ],
+      "rawWhisperConfidence": 0.488,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
+      "reason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1008,
+      "rawOriginalText": "Vluctawala,",
+      "proposedEffectiveText": "Lakdawalla,",
+      "wordSeconds": [
+        1020.932,
+        1021.872
+      ],
+      "rawWhisperConfidence": 0.644,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
+      "reason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1027,
+      "rawOriginalText": "Drew's",
+      "proposedEffectiveText": "Dhruv's",
+      "wordSeconds": [
+        1034.626,
+        1035.046
+      ],
+      "rawWhisperConfidence": 0.635,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
+      "reason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1032,
+      "rawOriginalText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "wordSeconds": [
+        1038.889,
+        1039.249
+      ],
+      "rawWhisperConfidence": 0.384,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
+      "reason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1120,
+      "rawOriginalText": "let's",
+      "proposedEffectiveText": "Let's",
+      "wordSeconds": [
+        1114.645,
+        1114.846
+      ],
+      "rawWhisperConfidence": 0.594,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
+      "reason": "Source line transitions `...out. Let's settle this nice and sweet` and CC199 sentence opening; only capitalization, no phoneme/timestamp change.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1126,
+      "rawOriginalText": "at",
+      "proposedEffectiveText": "At",
+      "wordSeconds": [
+        1119.552,
+        1119.652
+      ],
+      "rawWhisperConfidence": 0.758,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
+      "reason": "Narrator sentence starts at cue200 `At that moment` after sweet. Capitalization only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1148,
+      "rawOriginalText": "berries.",
+      "proposedEffectiveText": "barriers.",
+      "wordSeconds": [
+        1129.266,
+        1131.869
+      ],
+      "rawWhisperConfidence": 0.659,
+      "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
+      "reason": "Both canonical episode narration context `flew into the barriers` and dubbed CC202 `barriers`; raw `berries.` is likely phonetic ASR error. Raw word duration2.603s remains timing-unsafe.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1187,
+      "rawOriginalText": "and",
+      "proposedEffectiveText": "And",
+      "wordSeconds": [
+        1152.033,
+        1152.134
+      ],
+      "rawWhisperConfidence": 0.779,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
+      "reason": "New narrator clause CC207 `And so the barriers...`; capitalize only, no clock edit.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1214,
+      "rawOriginalText": "uro",
+      "proposedEffectiveText": "Uro",
+      "wordSeconds": [
+        1184.987,
+        1185.367
+      ],
+      "rawWhisperConfidence": 0.75,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
+      "reason": "Named sorcerer Uro in context and CC214; raw `uro` lowercase, no phonetic substitution.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1216,
+      "rawOriginalText": "you",
+      "proposedEffectiveText": "You",
+      "wordSeconds": [
+        1187.95,
+        1188.09
+      ],
+      "rawWhisperConfidence": 0.926,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
+      "reason": "Begins next dialogue clause after CC215 `Quiet.`; CC216 `You and the Roach...`; case only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1255,
+      "rawOriginalText": "Okotsu.",
+      "proposedEffectiveText": "Okkotsu.",
+      "wordSeconds": [
+        1225.33,
+        1225.952
+      ],
+      "rawWhisperConfidence": 0.845,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
+      "reason": "Canonical spelling of Yuta Okkotsu, raw and CC222 have Okotsu; name orthography only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1259,
+      "rawOriginalText": "Okotsu",
+      "proposedEffectiveText": "Okkotsu",
+      "wordSeconds": [
+        1233.99,
+        1234.651
+      ],
+      "rawWhisperConfidence": 0.901,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
+      "reason": "Canonical spelling of Yuta Okkotsu, raw and CC223 have Okotsu; name orthography only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1317,
+      "rawOriginalText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "wordSeconds": [
+        1265.326,
+        1265.907
+      ],
+      "rawWhisperConfidence": 0.849,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1280-1439.json",
+      "reason": "Narrator names Yuta Okkotsu in context; original ASR and dubbed CC228 spell Okotsu's. Canonical Yuta surname orthography only, original clock unchanged.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1391,
+      "rawOriginalText": "Akotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "wordSeconds": [
+        1340.862,
+        1341.483
+      ],
+      "rawWhisperConfidence": 0.494,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1280-1439.json",
+      "reason": "Raw Akotsu's and dubbed CC238 Okotsu's refer to Yuta Okkotsu; source word1391 clock overlaps suspect index1392 a by 0.604s. Orthography is contextual only; phonemes and duplicate-a correction blocked.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1424,
+      "rawOriginalText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "wordSeconds": [
+        1357.454,
+        1357.954
+      ],
+      "rawWhisperConfidence": 0.53,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1280-1439.json",
+      "reason": "Raw and CC241 Okotsu's identify Yuta Okkotsu; canonical spelling only, cannot certify dubbed phoneme or native clock.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1429,
+      "rawOriginalText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "wordSeconds": [
+        1360.196,
+        1360.696
+      ],
+      "rawWhisperConfidence": 0.5,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1280-1439.json",
+      "reason": "Raw/CC242-243 Okotsu's refer to Yuta Okkotsu; spelling normalization only. CC243 incorrectly splices next But; preserve sentence boundary.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1468,
+      "rawOriginalText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "wordSeconds": [
+        1390.3,
+        1390.86
+      ],
+      "rawWhisperConfidence": 0.563,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
+      "reason": "Dub CC250 and raw spell Okotsu's; canonical Yuta Okkotsu orthography. Five-minute Rika connection sentence is semantically suspect, so surname spelling is the only safe text-only proposal.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1499,
+      "rawOriginalText": "Uwo's",
+      "proposedEffectiveText": "Uro's",
+      "wordSeconds": [
+        1476.501,
+        1476.821
+      ],
+      "rawWhisperConfidence": 0.586,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
+      "reason": "Raw `Uwo's` vs attached CC263 `Uro's`; canonical Takako Uro, no word-clock adjustment.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1507,
+      "rawOriginalText": "Okotsu,",
+      "proposedEffectiveText": "Okkotsu,",
+      "wordSeconds": [
+        1509.566,
+        1510.247
+      ],
+      "rawWhisperConfidence": 0.742,
+      "proposalClassification": "CANONICAL_NAME_OR_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
+      "reason": "Raw `Okotsu,` vs fragmented CC266–267 `Oh, Gotsu` and canonical Yuta Okkotsu. Orthographic spelling only; speaker/native word cut and possible missing speech remain unverified.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1539,
+      "rawOriginalText": "you",
+      "proposedEffectiveText": "You",
+      "wordSeconds": [
+        1521.495,
+        1521.635
+      ],
+      "rawWhisperConfidence": 0.954,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
+      "reason": "Original English-dub CC271 starts `You mean that woman's still alive?`; raw beginning `you` is only case change, preserve raw token and timestamp.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1545,
+      "rawOriginalText": "well",
+      "proposedEffectiveText": "Well",
+      "wordSeconds": [
+        1525.216,
+        1525.496
+      ],
+      "rawWhisperConfidence": 0.927,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
+      "reason": "Dub CC272 starts `Well, I guess ...` and raw source well begins next sentence, case only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1556,
+      "rawOriginalText": "hey",
+      "proposedEffectiveText": "Hey",
+      "wordSeconds": [
+        1529.918,
+        1530.138
+      ],
+      "rawWhisperConfidence": 0.747,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
+      "reason": "Dub CC273 starts `Hey, what was it she kept going on about?` and original `hey` starts new turn, case only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1565,
+      "rawOriginalText": "were",
+      "proposedEffectiveText": "Were",
+      "wordSeconds": [
+        1532.779,
+        1532.94
+      ],
+      "rawWhisperConfidence": 0.525,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
+      "reason": "Raw `were having a lover spat?` opens new clause, CC274 `Were you having a lover spat?` supports case-only; the possibly missing `you` is separately blocked with no native clock.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1601,
+      "rawOriginalText": "you",
+      "proposedEffectiveText": "You",
+      "wordSeconds": [
+        1545.681,
+        1545.821
+      ],
+      "rawWhisperConfidence": 0.96,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1600-1732.json",
+      "reason": "Raw you opens CC279 You see, it's because I'm blessed; preceding index1600 completes violence. Do not retime.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1607,
+      "rawOriginalText": "is",
+      "proposedEffectiveText": "Is",
+      "wordSeconds": [
+        1548.662,
+        1549.182
+      ],
+      "rawWhisperConfidence": 0.966,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1600-1732.json",
+      "reason": "Raw is at1548.662 opens CC280 Is that how it works? Capitalization only, low-conf phrase not acoustically certified.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1612,
+      "rawOriginalText": "because",
+      "proposedEffectiveText": "Because",
+      "wordSeconds": [
+        1550.463,
+        1550.703
+      ],
+      "rawWhisperConfidence": 0.751,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1600-1732.json",
+      "reason": "Raw because at1550.463 opens separate cue281 Because frankly I don't get it; sentence-case only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    },
+    {
+      "originalIndex": 1618,
+      "rawOriginalText": "well",
+      "proposedEffectiveText": "Well",
+      "wordSeconds": [
+        1553.924,
+        1554.204
+      ],
+      "rawWhisperConfidence": 0.914,
+      "proposalClassification": "SENTENCE_CASE",
+      "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1600-1732.json",
+      "reason": "Raw well at1553.924 opens cue282 Well, regardless; sentence-case only.",
+      "finalApproval": "NOT_APPROVED",
+      "sourceActorClockPreserved": true
+    }
+  ],
+  "semanticRule": "A text-only proposal may be contextually credible without actual source word timing or confident original dubbed acoustics. Neither confidence from raw WhisperX nor dub CC cue clocks establishes actor native caption clock. Compare independently against Correction Pass2; resolve remaining contradictions and missing speech before any final submission.",
+  "comparedToTargetedPass2": false,
+  "finalLexicalOverlayApproved": false,
+  "ready": false,
+  "renderAllowed": false,
+  "nextAction": "Cross compare all 52 unique proposals with targeted Pass2 and source evidence and classify orthographic-safe vs unresolved lexical disputes; do not apply to Spring while global omissions/word clocks ambiguous."
+}
