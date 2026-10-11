@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
-  "stage": "P03_OPEN_74_REAL_APPLIED_INDEXED_TEXT_EDITS_23_PROVISIONAL_PHRASE_SPANS_11_DETACHED_ORIGINAL_DUB_UTTERANCE_CANDIDATES",
+  "stage": "P03_OPEN_74_INDEXED_TEXT_PATCHES_26_PROVISIONAL_PHRASES_11_UNINDEXED_ACTOR_LINES_NO_SPRING_READY",
   "rawIndexedWords": 1733,
   "rawEpisodeCacheWindows": 140,
   "immutableRawIndexesAndWordClocks": true,
@@ -29,7 +29,7 @@
     "submittedToSpring": false,
     "freshSpringReadbackIssue": 3297,
     "freshSpringReadbackHttpStatus": 404,
-    "integratedProvisionalMultiwordPhraseSpans": 23,
+    "integratedProvisionalMultiwordPhraseSpans": 26,
     "integratedIndexedCandidateWords": 1958,
     "detachedSourceActorUtteranceCandidates": 11,
     "detachedOriginalDubActorCandidateWords": 31,
@@ -405,7 +405,10 @@
         460.991,
         461.352
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "supersededByCanonicalPhraseSpan498_499": true,
+      "finalLexicalApproval": false,
+      "nativeOriginalTimePreserved": true
     },
     {
       "index": 499,
@@ -421,7 +424,10 @@
         461.432,
         461.772
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "supersededByCanonicalPhraseSpan498_499": true,
+      "finalLexicalApproval": false,
+      "nativeOriginalTimePreserved": true
     },
     {
       "index": 501,
@@ -443,14 +449,14 @@
     {
       "index": 517,
       "raw": "Okotsu.",
-      "draftEffective": "Okkotsu.",
+      "draftEffective": "Okkotsu",
       "classification": "PRIOR_TWO_PASS_WRITTEN_FORM_STAGED",
       "evidence": [
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
       "confidenceStatus": "NOT_ATTESTED_FOR_SPRING",
-      "reason": "Reviewed written form/canonical name, original dub word timing not automatically approved",
+      "reason": "Reviewed written form/canonical name, original dub word timing not automatically approved Original dubbed CC91 completes `I'll take both him and Okotsu out.`; previous period before original 518 `out.` was a mid-utterance ASR punctuation artifact; written caption punctuation corrected, native clocks unchanged.",
       "originalClock": [
         467.059,
         467.68
@@ -7670,7 +7676,7 @@
       "s": 467.059,
       "e": 467.68,
       "raw": "Okotsu.",
-      "text": "Okkotsu.",
+      "text": "Okkotsu",
       "rawAsrConfidence": 0.604,
       "textPatchType": "PRIOR_TWO_PASS_WRITTEN_FORM_STAGED",
       "textSource": [
@@ -22407,7 +22413,7 @@
     "ready": false,
     "zeroAmbiguityCertified": false,
     "canBeSentNow": false,
-    "reason": "Actual same-phase P03 repair checkpoint: 74 indexed one-to-one written corrections; 23 integrated expanded/suppression phrase spans; 11 separately recorded missing original-dub actor-utterance candidates /31 lexical tokens with original audio stream1 native scores when present; original 1733 raw words and 140 caches remain immutable. Several words rejected/unscored in #3312-3319. Genuine whole-episode lexical inventory and two-pass final approvals incomplete; Spring source119 not submitted and latest independently witnessed readback #3309 HTTP404. Do not advance phases."
+    "reason": "Integrated canonical source119 transcript has 74 one-to-one drafted corrections, 26 provisional variable-length/suppressed span repairs, 11 distinct unindexed actor-utterance candidates; 1989 candidate text tokens, 1733 immutable original rows and Spring NOT submitted."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
   "next": "Reconcile other missing/garbled dubbed actor utterances, especially the four raw indexes519-522 → two-token candidate Granite Blast (see source-119-470s-granite-blast-lexical-repair-candidate.json), and all real gap clusters, with independently checked English dub variant/context, approve lexical overlay and submit actual complete Spring verifier only when justified. Do not retime original raw words."
