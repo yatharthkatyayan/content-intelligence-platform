@@ -82,9 +82,10 @@
       ],
       "evidenceIssues": [
         3108,
-        3109
+        3109,
+        3284
       ],
-      "status": "DOMAIN_SHOUT_NATIVE_LEXEME_UNSUPPORTED"
+      "status": "CC_GUIDED_SOURCE_AUDIO_ALIGNMENT_IN_PROGRESS_NOT_AUTHORITATIVE"
     },
     {
       "seconds": [
@@ -161,8 +162,19 @@
   "finalSpringSubmitted": false,
   "actorNativeCaptionsCertified": false,
   "renderAuthorized": false,
-  "nextAction": "Read #3281 actual independent tail acoustic result then adjudicate repeated phrase/actor speech vs noise; 1416-1420 guided six words remain lexical/timing partial with two rejected words, four phrase-clock offsets must not globally retime raw, Spring READY blocked.",
-  "newDiagnosticInProgress": null,
+  "nextAction": "Read #3284 actual terminal guided original-Domain acoustic result before any other probe. #3281 independent medium.en returned only 'Can you' near1687, did NOT corroborate #3280 repeated 'I'm a mother' near1693: quarantine both as incomplete/unverified actor speech; do not declare episode tail silence. Continue source119 targeted correction-pass and omitted-speech consensus, final Spring READY still blocked.",
+  "newDiagnosticInProgress": {
+    "issue": 3284,
+    "action": "local-media.dub-cc-forced-align-window",
+    "seconds": [
+      1099,
+      1114
+    ],
+    "audioStream": 1,
+    "subtitleStream": 3,
+    "initialStatus": "PROCESSING_AT_CHECKPOINT",
+    "report": "docs/transcript-verification/source-119-phase59b3-tail-crossmodel-and-domain-check.md"
+  },
   "phase59B2Result": {
     "smallEn": {
       "issue": 3277,
@@ -235,10 +247,32 @@
       }
     ],
     "independentMediumEnIssue": 3281,
-    "independentStatus": "PROCESSING_AT_CHECKPOINT",
+    "independentStatus": "HTTP200_ONLY_CAN_YOU_1687_266_TO_1687_547",
     "originalDubCC": "NONE_AFTER_1693_393",
     "originalFullRawAlignedWords": "NONE_AFTER_1693_393",
     "interpretation": "Potential original dubbed speech or ASR hallucinated repetition; absence of model words after1694.657 cannot prove silence",
-    "verifiedActorDialogue": false
+    "verifiedActorDialogue": false,
+    "independentMediumEnWords": [
+      {
+        "text": "Can",
+        "start": 1687.266,
+        "end": 1687.426,
+        "confidence": 0.582
+      },
+      {
+        "text": "you",
+        "start": 1687.446,
+        "end": 1687.547,
+        "confidence": 0.44
+      }
+    ],
+    "independentCrossModel1692To1695": "NO_CORROBORATION_OF_SMALL_EN_REPEATED_MOTHER_PHRASE; NOT PROOF_OF_SILENCE",
+    "finalLexicalDisposition": "QUARANTINED_AS_UNVERIFIED__ACTOR_NATIVE_CAPTIONS_UNSAFE",
+    "unknownSpeechOrSilenceSeconds": [
+      1693.393,
+      1710.058
+    ],
+    "originalGlobalLastIndexedPhrase": "since you've been here",
+    "rawOriginalWordClocksChanged": false
   }
 }
