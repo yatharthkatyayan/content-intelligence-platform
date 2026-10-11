@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
-  "stage": "70_ACTUAL_INDEXED_DRAFT_EDITS_17_EXPANSION_OR_DELETION_SPANS_P03_BLOCKED",
+  "stage": "71_ACTUAL_INDEXED_DRAFT_EDITS_18_EXPANSION_OR_DELETION_SPANS_P03_BLOCKED",
   "rawIndexedWords": 1733,
   "rawEpisodeCacheWindows": 140,
   "immutableRawIndexesAndWordClocks": true,
@@ -19,9 +19,9 @@
   },
   "derivedCounts": {
     "rawRows": 1733,
-    "actualDraftAppliedTextPatchRows": 70,
+    "actualDraftAppliedTextPatchRows": 71,
     "priorConservativeFormattingNamePatches": 44,
-    "newlyAppliedFromPriorRiskTriageTextOnly": 26,
+    "newlyAppliedFromPriorRiskTriageTextOnly": 27,
     "remainingUnpatchedFromOriginal68RiskItems": 4,
     "original68CandidatesRepresented": 68,
     "pendingAdditionalIndexedOriginal243And766": 2,
@@ -1232,6 +1232,23 @@
       "originalClock": [
         1481.885,
         1482.406
+      ],
+      "isSourceAudioNativeWordClockCertified": false
+    },
+    {
+      "index": 841,
+      "raw": "Is",
+      "draftEffective": "Has",
+      "classification": "SOURCE_ORIGINAL_ENGLISH_DUB_CC_CUE_147_P03_DRAFT_REPAIR",
+      "evidence": [
+        "ORIGINAL_RAW_3081",
+        "SOURCE_ENGLISH_DUB_CC_147_3083"
+      ],
+      "confidenceStatus": "NOT_ATTESTED_FOR_SPRING",
+      "reason": "Raw actor decode begins `Is Shikigami completely manifested?`; source attached English-dub CC147 says `Has Shikigami completely manifested?`, more contextually grammatical as past-perfect question. Draft CC-preferred first-word proposal, NOT definitive phonetic claim.",
+      "originalClock": [
+        800.418,
+        802.66
       ],
       "isSourceAudioNativeWordClockCertified": false
     }
@@ -11510,10 +11527,13 @@
       "s": 800.418,
       "e": 802.66,
       "raw": "Is",
-      "text": "Is",
+      "text": "Has",
       "rawAsrConfidence": 0.871,
-      "textPatchType": "UNCHANGED_RAW_TENTATIVE_PENDING_FINAL_EPISODE_REVIEW",
-      "textSource": [],
+      "textPatchType": "SOURCE_DUB_CC_CONTEXT_DRAFT_PENDING_FINAL",
+      "textSource": [
+        3081,
+        3083
+      ],
       "lexicalFinalVerified": false,
       "actorWordClockVerified": false
     },
@@ -22316,7 +22336,7 @@
     "ready": false,
     "zeroAmbiguityCertified": false,
     "canBeSentNow": false,
-    "reason": "70 indexed draft text edits and 17 provisional variable-length/suppression spans, plus 4 detached actor speech candidates; episode final lexical inventory unapproved; no Spring verification submitted or READY."
+    "reason": "71 actual indexed draft text edits and 18 provisional variable-length/suppression spans, plus detached actor speech candidates; full episode lexical inventory still unapproved; not submitted or READY."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
   "next": "Reconcile other missing/garbled dubbed actor utterances, especially the four raw indexes519-522 → two-token candidate Granite Blast (see source-119-470s-granite-blast-lexical-repair-candidate.json), and all real gap clusters, with independently checked English dub variant/context, approve lexical overlay and submit actual complete Spring verifier only when justified. Do not retime original raw words."
