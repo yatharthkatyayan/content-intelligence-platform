@@ -1,17 +1,17 @@
 # Complete project document inventory — discovery/reference catalog
 
-**As of active branch feature/engagement-bait-cross-episode-render, GitHub commit 3ff3125d15278b0f19bf71300dc42db78bf0d1a3.** This lists every existing tracked Markdown/JSON operational/project record at the time of generation. It is an INVENTORY, **not** a command to load all historical files in every chat. Read [DOCUMENTATION_MAP.md](DOCUMENTATION_MAP.md) for hierarchy and phase-to-doc routing; read [PHASE_RULES/INDEX.md](PHASE_RULES/INDEX.md) for mandatory current instructions. Files created after this snapshot should be added here when materially changing the directory structure. Catalog descriptions derived from pathname or source-specific role are navigational aids; actual document content, its current validity, and conflicts must be read/checked.
+**As of active branch feature/engagement-bait-cross-episode-render, GitHub commit 809787ffb9fe3266558cede876cbe356df7a3162.** This lists every existing tracked Markdown/JSON operational/project record at the time of generation. It is an INVENTORY, **not** a command to load all historical files in every chat. Read [DOCUMENTATION_MAP.md](DOCUMENTATION_MAP.md) for hierarchy and phase-to-doc routing; read [PHASE_RULES/INDEX.md](PHASE_RULES/INDEX.md) for mandatory current instructions. Files created after this snapshot should be added here when materially changing the directory structure. Catalog descriptions derived from pathname or source-specific role are navigational aids; actual document content, its current validity, and conflicts must be read/checked.
 
-**Inventory count:** 241 tracked Markdown/JSON docs (phase contract and original records included). Original source data / JSON evidence is *not* equivalent to user-approved production completion.
+**Inventory count:** 246 tracked Markdown/JSON docs (phase contract and original records included). Original source data / JSON evidence is *not* equivalent to user-approved production completion.
 
 | Group | Files |
 | --- | ---: |
 | Global | 1 |
 | Mandatory phase contract | 11 |
-| Core reference | 25 |
-| Original-dub evidence | 86 |
+| Core reference | 28 |
+| Original-dub evidence | 87 |
 | Episode intelligence | 1 |
-| Run evidence | 117 |
+| Run evidence | 118 |
 
 
 ## Global (1)
@@ -36,10 +36,13 @@
 | [`OPERATIONS_AND_CONTROL_SAFETY.md`](PHASE_RULES/OPERATIONS_AND_CONTROL_SAFETY.md) | Cross-phase control tool, Telegram, deployment, GPU and YouTube action restrictions |
 | [`PHASE_CHECKPOINT_TEMPLATE.md`](PHASE_RULES/PHASE_CHECKPOINT_TEMPLATE.md) | Reusable phase read/loop/acceptance manifest fields |
 
-## Core reference (25)
+## Core reference (28)
 
 | File | Purpose / contents |
 | --- | --- |
+| [`AGENTS.md`](AGENTS.md) | Nested documentation-scope agent rules: phase routing and completion enforcement |
+| [`DOCUMENTATION_MAP.md`](DOCUMENTATION_MAP.md) | Detailed document hierarchy, phase map, and new-agent navigation example |
+| [`DOCUMENT_INVENTORY.md`](DOCUMENT_INVENTORY.md) | This exhaustive per-file tracked Markdown/JSON project catalog |
 | [`AGENT_BOOTSTRAP.md`](AGENT_BOOTSTRAP.md) | Lightweight mandatory new-agent startup, task-to-document routing and active-branch discovery |
 | [`ANIME_SHORT_CREATIVE_WORKFLOW.md`](ANIME_SHORT_CREATIVE_WORKFLOW.md) | Creative pipeline: sourcing, story, shots, director, audio and renderer quality |
 | [`ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md`](ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md) | Canonical original-dub WhisperX/CC correction, two-pass workflow and Spring verification gate |
@@ -66,10 +69,11 @@
 | [`YOUTUBE_AUDIENCE_TONE_STRATEGY.md`](YOUTUBE_AUDIENCE_TONE_STRATEGY.md) | Current channel audience/analytics, tone, hook and retention testing |
 | [`YOUTUBE_PUBLICATION_READINESS.md`](YOUTUBE_PUBLICATION_READINESS.md) | Current manual-only Studio upload restriction and historical revoked API authorization |
 
-## Original-dub evidence (86)
+## Original-dub evidence (87)
 
 | File | Purpose / contents |
 | --- | --- |
+| [`AGENTS.md`](transcript-verification/AGENTS.md) | Folder-specific original-dub correction owner P03/read/acceptance instructions |
 | [`source-119-322-361-dub-utterance-recovery-ledger.json`](transcript-verification/source-119-322-361-dub-utterance-recovery-ledger.json) | Original-dub audio gap, recovery, word-time or CC provenance checkpoint (source-119-322-361-dub-utterance-recovery-ledger) |
 | [`source-119-470s-granite-blast-lexical-repair-candidate.json`](transcript-verification/source-119-470s-granite-blast-lexical-repair-candidate.json) | Original-dub audio gap, recovery, word-time or CC provenance checkpoint (source-119-470s-granite-blast-lexical-repair-candidate) |
 | [`source-119-all-298-cc-cue-zero-original-index-audit.json`](transcript-verification/source-119-all-298-cc-cue-zero-original-index-audit.json) | Original-dub coverage, audit or completion/identity evidence (source-119-all-298-cc-cue-zero-original-index-audit) |
@@ -163,10 +167,11 @@
 | --- | --- |
 | [`source-95-episode-intelligence-v1.json`](episode-intelligence/source-95-episode-intelligence-v1.json) | Source-specific episode intelligence analysis and structured context: source-95-episode-intelligence-v1 |
 
-## Run evidence (117)
+## Run evidence (118)
 
 | File | Purpose / contents |
 | --- | --- |
+| [`AGENTS.md`](short-production-runs/AGENTS.md) | Folder-specific active run ledger, read attestation and persistent phase-loop rule |
 | [`2026-10-07-next-short-001.md`](short-production-runs/2026-10-07-next-short-001.md) | Historical Short production/creative/QA run or accepted decision: 2026-10-07-next-short-001 |
 | [`2026-10-07-source94-stage19-editorial-package.json`](short-production-runs/2026-10-07-source94-stage19-editorial-package.json) | Historical Short production/creative/QA run or accepted decision: 2026-10-07-source94-stage19-editorial-package |
 | [`2026-10-07-source94-stage19-editorial-script.json`](short-production-runs/2026-10-07-source94-stage19-editorial-script.json) | Historical Short production/creative/QA run or accepted decision: 2026-10-07-source94-stage19-editorial-script |
