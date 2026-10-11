@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "phase": "SOURCE119_PHASE59B_ORIGINAL_DUB_ATTACK_VOICE_DIAGNOSTIC",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "originalDubAudioStream": 1,
+  "originalRawWhisperXWordsAt1191To1196": 0,
+  "originalDubCC": {
+    "cue": 217,
+    "text": "Granite Blast.",
+    "actualCCTextIsNotGenuineWordTimestamp": true
+  },
+  "sourceDubHypotheses": [
+    {
+      "issue": 3273,
+      "httpStatus": 200,
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "model": "small.en",
+      "engine": "WHISPER_X",
+      "window": [
+        1188,
+        1200
+      ],
+      "wordEvidence": [
+        {
+          "text": "Ram",
+          "startTimeSeconds": 1192.717,
+          "endTimeSeconds": 1192.937,
+          "confidence": 0.468
+        },
+        {
+          "text": "it.",
+          "startTimeSeconds": 1192.997,
+          "endTimeSeconds": 1193.117,
+          "confidence": 0.281
+        },
+        {
+          "text": "Blast.",
+          "startTimeSeconds": 1193.497,
+          "endTimeSeconds": 1193.997,
+          "confidence": 0.721
+        }
+      ],
+      "wholeWindowText": "You and the Roach were never invited to my table. Ram it. Blast. Ishigori's technique is cursed energy",
+      "disposition": "ACTUAL_ORIGINAL_STREAM_ASR_RECOGNIZED_POTENTIAL_TWO_PART_ATTACK_UTTERANCE; FIRST_WORD_LOW_CONFIDENCE_AND_CONTRADICTS_CC; DO_NOT_AUTO_CERTIFY_GRANITE"
+    },
+    {
+      "issue": 3274,
+      "status": "PROCESSING_AT_SAVED_EVIDENCE_CHECKPOINT",
+      "model": "medium.en",
+      "window": [
+        1186,
+        1200
+      ],
+      "purpose": "Independent original dub acoustic check of first attack-name word; not another whole-episode ASR"
+    }
+  ],
+  "supportedFinding": "Genuine source-aligned local word-level evidence around1192.7–1194.0 strongly suggests spoken words during raw time-gap. 'Blast' is aligned1193.497–1193.997 local confidence0.721, while preceding 'Ram' 1192.717–1192.937 confidence0.468 and 'it.' 1192.997–1193.117 confidence0.281 do NOT establish exact spoken attack name.",
+  "source119RawaudioWordsChanged": false,
+  "originalTimestampsChanged": false,
+  "unindexedWordLaneStaged": true,
+  "actorCaptionExactLexemeVerified": false,
+  "sourceActorNativeWordTimingTransportCertified": false,
+  "finalEffectiveCorrectionOverlayApproved": false,
+  "fullSpringTranscriptVerificationSubmitted": false,
+  "actualSpringReady": false,
+  "captionOrRenderAllowed": false,
+  "next": "Read terminal #3274, compare true independent source-local word text/confidence/clocks; if remains conflicting keep original actor attack lexical ambiguity blocked. Do not guess from CC or shorten to unsupported caption."
+}
