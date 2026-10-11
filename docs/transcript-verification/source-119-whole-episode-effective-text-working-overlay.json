@@ -978,8 +978,8 @@
       ],
       "isSourceAudioNativeWordClockCertified": false,
       "p03LexicalAdjudication": {
-        "status": "LEXICAL_OPEN_NEEDS_EXACT_ACTOR_DUB_SUPPORT",
-        "reason": "Not a safe simple orthographic/canonical normalization and no sufficiently corroborated exact original actor wording; do not approve by guess.",
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Original English-dub CC cue122/123 identifies spoken Okkotsu and episode's character name is Yuta Okkotsu; raw 'Kotsu!' dropped the beginning of the name, not an alternative actor lexeme. Written name spelling only, native caption timing remains P05.",
         "originalDubEvidence": [
           "original English-dub CC stream3 issue3083 cues122-123",
           "source119 Correction Pass1 index685 proposal",
@@ -992,7 +992,7 @@
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "springSubmissionApproved": false
       },
-      "lexicalFinalVerified": false
+      "lexicalFinalVerified": true
     },
     {
       "index": 701,
@@ -23493,7 +23493,7 @@
     "reason": "Current source119 P03 still OPEN with 75 edited original index words, 31 phrase replacements and 13 separately restored actor utterances/34 lexical draft tokens. New original dub CPU #3331 sound-aligned Come on and #3332 sound-aligned Nice; #3333 confirms raw He and canonical Okkotsu evidence. Open true actor lexical uncertainties across full episode and no actual Spring full episode verification submission/READY. Do not force approved statuses."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
-  "next": "Continue one P03 outcome: 6 unresolved independent 1:1 source word-text corrections (518,685,701,714,1485,841), 11 unapproved expanded/other indexed spans, 3 detached unapproved actor lexical phrases and source-actor gaps/corrupt CC remain. Do not block confirmed lexical wording because selected-scene native timestamps aren't certified. Do not Spring submit until whole original dubbed real spoken-word inventory and exact final actor lexical wording are accepted.",
+  "next": "P03 OPEN: 29/31 variable indexed phrasing spans lexically approved, 12/13 genuinely unindexed actor lines lexically approved and 70/75 one-to-one edits resolved or superseded. Remaining 2 expanded positions (16,21), 1 unindexed utterance (10), 5 one-to-one positions (518,701,714,1485,841), and independent entire-episode CC/actor real-speech gaps are true lexical blockers; selected-scene native word times belong P05. Spring not submitted/READY.",
   "lastAcousticRecoveryRecord": {
     "controlIssues": [
       3325,
@@ -23574,12 +23574,11 @@
     "rawOriginalIndexedWordsUnchanged": 1733,
     "cachedEpisodeWindowsUnchanged": 140,
     "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
-    "approvedOrSupersededPatchCount": 69,
+    "approvedOrSupersededPatchCount": 70,
     "supersededByApprovedExpandedSpans": 6,
-    "remainingOpenOneToOnePatchCount": 6,
+    "remainingOpenOneToOnePatchCount": 5,
     "remainingOpenOneToOneIndices": [
       518,
-      685,
       701,
       714,
       1485,
