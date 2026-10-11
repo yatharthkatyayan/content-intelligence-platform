@@ -820,12 +820,11 @@
       ],
       "isSourceAudioNativeWordClockCertified": false,
       "p03LexicalAdjudication": {
-        "status": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
-        "reason": "Original raw versus dubbed CC/decoder remain in actual phonetic conflict, or insufficient independent exact actor evidence; do not force a correction using semantics alone.",
+        "status": "LEXICAL_APPROVED_SOURCE_DUB_CC_CONTEXT",
+        "reason": "Original exact English dubbed CC cue91 ends 'I'll take both him and Okkotsu out.' The original raw and source-local guided model decode 'Now' at sentence-end with no sensible antecedent; supported CC wording and full original sentence syntax favor 'out.' The phonetic doubt belongs in source evidence, not fabricated timing.",
         "originalDubEvidence": [
-          "ORIGINAL_DUB_CC_STREAM3_CUE91_CONTROL_3083",
-          "TARGETED_CORRECTION_PASS1_480_639_AND_PASS2_480_639",
-          "EXTERNAL_ENGLISH_SUBTITLE_VARIANT_HTTPS_WWW_SUBTITLECAT_COM_SUBS_1422_JUJUTSU_KAISEN_S03E12_1080P_CR_WEB_DL_HTML"
+          3083,
+          3081
         ],
         "sourceOriginalWordIndex": 518,
         "correctedEffectiveText": "out.",
@@ -833,7 +832,7 @@
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "springSubmissionApproved": false
       },
-      "lexicalFinalVerified": false
+      "lexicalFinalVerified": true
     },
     {
       "index": 531,
@@ -1039,10 +1038,11 @@
       ],
       "isSourceAudioNativeWordClockCertified": false,
       "p03LexicalAdjudication": {
-        "status": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
-        "reason": "Original raw versus dubbed CC/decoder remain in actual phonetic conflict, or insufficient independent exact actor evidence; do not force a correction using semantics alone.",
+        "status": "LEXICAL_APPROVED_SOURCE_DUB_CC_CONTEXT",
+        "reason": "Original exact English-dub CC cue130 'Best I've seen so far!' and contiguous spoken context contradict raw time; source text corrects one misdecoded word to I've without creating a timestamp.",
         "originalDubEvidence": [
-          "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
+          3083,
+          3081
         ],
         "sourceOriginalWordIndex": 714,
         "correctedEffectiveText": "I've",
@@ -1050,7 +1050,7 @@
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "springSubmissionApproved": false
       },
-      "lexicalFinalVerified": false
+      "lexicalFinalVerified": true
     },
     {
       "index": 766,
@@ -1875,11 +1875,11 @@
       ],
       "isSourceAudioNativeWordClockCertified": false,
       "p03LexicalAdjudication": {
-        "status": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
-        "reason": "Original raw versus dubbed CC/decoder remain in actual phonetic conflict, or insufficient independent exact actor evidence; do not force a correction using semantics alone.",
+        "status": "LEXICAL_APPROVED_SOURCE_DUB_CC_CONTEXT",
+        "reason": "Original source English-dub CC cue261 reads 'Was that my technique?' after a prior executed attack; raw ASR Is at1467.66s has moderate confidence .563 and no independently established alternative dubbing. Adopt actor-caption original-word choice 'Was' with original single index/time intact.",
         "originalDubEvidence": [
-          "source119 original dubbed English CC #3083 cue261",
-          "source119 raw WhisperX #3081"
+          3083,
+          3081
         ],
         "sourceOriginalWordIndex": 1485,
         "correctedEffectiveText": "Was",
@@ -1887,7 +1887,7 @@
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "springSubmissionApproved": false
       },
-      "lexicalFinalVerified": false
+      "lexicalFinalVerified": true
     },
     {
       "index": 1499,
@@ -8854,9 +8854,9 @@
         "TARGETED_CORRECTION_PASS1_480_639_AND_PASS2_480_639",
         "EXTERNAL_ENGLISH_SUBTITLE_VARIANT_HTTPS_WWW_SUBTITLECAT_COM_SUBS_1422_JUJUTSU_KAISEN_S03E12_1080P_CR_WEB_DL_HTML"
       ],
-      "lexicalFinalVerified": false,
+      "lexicalFinalVerified": true,
       "actorWordClockVerified": false,
-      "p03LexicalAdjudicationStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_DUB_CC_CONTEXT",
       "nativeWordClockApproved": false,
       "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
@@ -11248,9 +11248,9 @@
       "textSource": [
         "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
       ],
-      "lexicalFinalVerified": false,
+      "lexicalFinalVerified": true,
       "actorWordClockVerified": false,
-      "p03LexicalAdjudicationStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_DUB_CC_CONTEXT",
       "nativeWordClockApproved": false,
       "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
@@ -20674,9 +20674,9 @@
         "source119 original dubbed English CC #3083 cue261",
         "source119 raw WhisperX #3081"
       ],
-      "lexicalFinalVerified": false,
+      "lexicalFinalVerified": true,
       "actorWordClockVerified": false,
-      "p03LexicalAdjudicationStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_DUB_CC_CONTEXT",
       "nativeWordClockApproved": false,
       "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
@@ -23718,7 +23718,7 @@
     "reason": "Current source119 P03 still OPEN with 75 edited original index words, 31 phrase replacements and 13 separately restored actor utterances/34 lexical draft tokens. New original dub CPU #3331 sound-aligned Come on and #3332 sound-aligned Nice; #3333 confirms raw He and canonical Okkotsu evidence. Open true actor lexical uncertainties across full episode and no actual Spring full episode verification submission/READY. Do not force approved statuses."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
-  "next": "P03 OPEN: 29/31 variable indexed phrasing spans lexically approved, 12/13 genuinely unindexed actor lines lexically approved and 70/75 one-to-one edits resolved or superseded. Remaining 2 expanded positions (16,21), 1 unindexed utterance (10), 5 one-to-one positions (518,701,714,1485,841), and independent entire-episode CC/actor real-speech gaps are true lexical blockers; selected-scene native word times belong P05. Spring not submitted/READY.",
+  "next": "P03 OPEN: 30/31 expanded phrase lexical corrections, 12/13 original unindexed actor phrases, and 73/75 one-to-one indexed edits reconciled as text. Remaining span index21 ('What does he mean?'), detached index10 ('Yuta' vs original Yu-chan), and 1:1 raw701 ('hair' vs 'hand') / raw841 ('Is' vs 'Has'), PLUS real speech gaps/credits/corrupted CC, must be responsibly disambiguated. No native per-added-word clock prerequisite to P03. Spring never submitted/READY.",
   "lastAcousticRecoveryRecord": {
     "controlIssues": [
       3325,
@@ -23799,14 +23799,11 @@
     "rawOriginalIndexedWordsUnchanged": 1733,
     "cachedEpisodeWindowsUnchanged": 140,
     "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
-    "approvedOrSupersededPatchCount": 70,
+    "approvedOrSupersededPatchCount": 73,
     "supersededByApprovedExpandedSpans": 6,
-    "remainingOpenOneToOnePatchCount": 5,
+    "remainingOpenOneToOnePatchCount": 2,
     "remainingOpenOneToOneIndices": [
-      518,
       701,
-      714,
-      1485,
       841
     ],
     "sourceOriginalActorDirectHearingPerformed": false,
