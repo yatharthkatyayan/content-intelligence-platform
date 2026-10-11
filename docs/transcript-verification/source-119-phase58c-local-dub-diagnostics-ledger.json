@@ -323,8 +323,9 @@
   "directOriginalDubWordListeningPerformedByChatGPT": false,
   "originalWordsAndTimestampsModified": false,
   "audioCodeOrWorkerDeploymentChanged": false,
-  "next": "Source119 Phase58C four serial original-dub probes complete; refresh Spring read-only issue #3268, then Phase59 reconcile nine clock-warning clusters with 11 saved original source audio diagnostic windows (plus 1693.393–1710.058 tail) before final Spring submit. No further duplicate whole-episode ASR.",
+  "next": "Phase59 is next: adjudicate 23 flagged CC cues across nine contiguous clusters via 11 previously cached source-matched diagnostics, distinct domain scene and missing narrator word lane, then true episode tail; resolve eight contested name/index proposals and all genuine omitted speech without fabricating clocks before a final Spring verification submission. Full Spring verification #3268 independently returned HTTP404, not READY.",
   "actualSpringReadbackIssue": 3268,
-  "actualSpringReadbackStatus": "CONTROL_ISSUED_STATUS_PENDING_TERMINAL_AT_EVIDENCE_FILE_UPDATE",
-  "nativeDubAudioWordTimingsProven": false
+  "actualSpringReadbackStatus": "HTTP404_NO_CURRENT_FULL_EPISODE_TRANSCRIPT_VERIFICATION_SOURCE119",
+  "nativeDubAudioWordTimingsProven": false,
+  "actualSpringReadbackAt": "2026-10-11T09:19:53.374504960Z"
 }
