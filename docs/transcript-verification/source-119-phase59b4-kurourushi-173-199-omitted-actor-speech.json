@@ -16,7 +16,7 @@
     173,
     199
   ],
-  "status": "SOURCE_MATCHED_DIALOGUE_GAP_RECOVERY_STAGED__NOT_FINAL_EFFECTIVE_TEXT__SPRING_NOT_READY",
+  "status": "SOURCE_ALIGNED_SMALL_EN_EVIDENCE_STAGED__MEDIUM_EN_INDEPENDENT_TEXT_PARTIAL_BUT_CLOCK_UNSAFE__NOT_SPRING_READY",
   "extraction": "Reuse completed existing original audio stream1 small.en diagnostics #3101 (173–187s) and #3102 (185–199s) and exact unchanged imported #3081 raw original words. Merge only identically spelled nearby source events at <=80ms start and <=150ms end into a common evidence entry; retain both source issue alignments. Proximity classes are diagnostics, not verified actor phonemes or a native per-word timing certificate. Include overlapping raw neighbors, retain CC approximate cues separately.",
   "counts": {
     "rawWordsIn173to199": 28,
@@ -2026,5 +2026,34 @@
   "baselineMutated": false,
   "newWordIndexedInRaw": false,
   "note": "New #243 is NOT counted as another approved correction or merged into existing 68 until both targeted correction rechecks and full final source-evidence reconciliation complete. These source-ASR hypotheses and CC are not direct ChatGPT listening.",
-  "nextAction": "Re-review new index243 and affected neighboring original indexes through source119 targeted Correction Pass1 and independent Pass2; resolve omitted source phrase lexically and original clock provenance, compare other source regions, then final overlay plus Spring READY only if all lexical and omission ambiguity closed."
+  "nextAction": "No more duplicative same-range ASR by default. Reconcile raw239-244 and true omitted source words from source1 #3101/#3102, CC cues and independent transcript pass2 source-first decision; no invented raw index/timing. Spring READY requires full episode lexical/omission closure, separately certify native word times.",
+  "independentDifferentModelCheck": {
+    "sourceIssue": 3288,
+    "httpStatus": 200,
+    "model": "medium.en",
+    "sourceAudioStream": 1,
+    "seconds": [
+      176,
+      191
+    ],
+    "text": "Why do you kill us? I can ask you the same question! But...",
+    "numberOfWordHypotheses": 13,
+    "wordStartAtWindowBoundary": 176,
+    "wordBoundaryConfidences": [
+      0,
+      0.011,
+      0.233,
+      0.398,
+      0.459
+    ],
+    "misplacedQuestionEnd": 179.224,
+    "rawIndependentSmallSourceLaterQuestionSeconds": [
+      188.106,
+      189.628
+    ],
+    "missed181to186SourceDialogue": true,
+    "lexicalCorroborationOnly": "Why do you kill us?",
+    "usableNativeActorWordTimestamps": false,
+    "reason": "Medium.en compressed overlapping/displaced utterances to segment-left boundary, rejected as precise source-word times; text-only corroboration of a small subphrase, not complete spoken scene or silence proof."
+  }
 }
