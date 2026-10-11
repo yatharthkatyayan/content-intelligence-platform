@@ -9398,7 +9398,7 @@
     "Corrected original-speech text at raw1335-1342 and1387-1389 is applied in chronological integrated draft but original CC is partly degraded; native actor lexical final signoff and exact per-word timing remain separate, no confidence fabricated.",
     "Raw1385-1386 `How endless.` remains conflicting with corrupted source CC237; cannot auto-approve a guessed replacement."
   ],
-  "next": "P03 OPEN: 30/31 expanded phrase lexical corrections, 12/13 original unindexed actor phrases, and 73/75 one-to-one indexed edits reconciled as text. Remaining span index21 ('What does he mean?'), detached index10 ('Yuta' vs original Yu-chan), and 1:1 raw701 ('hair' vs 'hand') / raw841 ('Is' vs 'Has'), PLUS real speech gaps/credits/corrupted CC, must be responsibly disambiguated. No native per-added-word clock prerequisite to P03. Spring never submitted/READY.",
+  "next": "P03 remains OPEN only on genuine undecided original actor dub lexemes and actual speech inventory completeness; independently Spring READY not obtained. Continue with new authoritative actor dub evidence from targeted user/source, retain all approved corrected spans, do not repeat existing ASR or make artificial status-only phases.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -10933,5 +10933,116 @@
     },
     "rawOriginalWordClocksChanged": false,
     "sessionStatus": "P03_OPEN_SOURCE_ACTOR_WORDING_NOT_ALL_RECONCILED"
+  },
+  "p03RemainingBlockingLexicalEvidence": {
+    "status": "P03_OPEN_TRUE_ACTOR_WORD_DISPUTES_PLUS_EPISODE_SPEECH_COMPLETENESS",
+    "lastSourceEvidenceDate": "2026-10-11",
+    "lastIndependentlyVerifiedSpringStatus": "GET_3309_HTTP404_NO_PERSISTED_VERIFICATION",
+    "noSpringSubmitYet": true,
+    "unapprovedOneToOneOriginalIndexes": [
+      {
+        "index": 701,
+        "seconds": [
+          691.689,
+          691.909
+        ],
+        "actorWordCandidates": [
+          "hair.",
+          "hand."
+        ],
+        "sourceEvidence": [
+          "raw word #3081",
+          "attached original English dub CC cue126 #3083"
+        ],
+        "reason": "Both readings plausible; native-English-dub actor evidence conflicts"
+      },
+      {
+        "index": 841,
+        "seconds": [
+          800.418,
+          802.66
+        ],
+        "actorWordCandidates": [
+          "Is",
+          "Has"
+        ],
+        "sourceEvidence": [
+          "raw word #3081",
+          "attached original English dub CC cue147 #3083"
+        ],
+        "reason": "Raw and attached CC conflict; Japanese-original-language quotes are not dub evidence"
+      }
+    ],
+    "unapprovedIndexedExpansion": [
+      {
+        "originalRawIndexRange": [
+          1482,
+          1484
+        ],
+        "seconds": [
+          1448,
+          1451
+        ],
+        "wordingCandidates": [
+          "What does he mean?",
+          "What does that mean?",
+          "dub CC overlapping What does What? / he mean?"
+        ],
+        "sourceEvidence": [
+          3081,
+          3083,
+          3316
+        ],
+        "reason": "Embedded CC cues259/260 are overlapped and original audio guided alignment rejects What/does; remains genuine word-identity not just timing question"
+      }
+    ],
+    "unapprovedDetachedOriginalActorSpeech": [
+      {
+        "seconds": [
+          1399.908,
+          1400.192
+        ],
+        "candidates": [
+          "Yuta!",
+          "Yuu-chan!"
+        ],
+        "sourceEvidence": [
+          3083,
+          3319
+        ],
+        "reason": "Character-name address in original CC overlaps variant Yu-chan; guided Yuta word has source score0.553 but cannot alone establish exact dubbed lexical/nickname form"
+      }
+    ],
+    "episodeWideRealSpeechCompletenessNotYetProven": [
+      {
+        "seconds": [
+          85,
+          98
+        ],
+        "reason": "Overlapping short evac/No shouts beyond recovered Help phrase; original CC cue overlap"
+      },
+      {
+        "seconds": [
+          215,
+          256
+        ],
+        "reason": "Repeated phantom Blind date/I'm not going to let you captions; original small.en zero text is NOT proof of silence"
+      },
+      {
+        "seconds": [
+          1082,
+          1110
+        ],
+        "reason": "Rika overlapping dialogue and repeated hallucinated CC near actual Domain Expansion; source whole wording not established"
+      },
+      {
+        "seconds": [
+          1621,
+          1680
+        ],
+        "reason": "Ending/credits fragments mixed with raw ASR; original English dubbed speaker or no speech not independently settled"
+      }
+    ],
+    "note": "Accurate lexical words may be approved without complete native individual per-word timestamps; those remain P05 selected-scene tasks. No false whole-episode COMPLETE/READY or silence assumption. Existing human English-dub listenback request #3334 delivered #3335; do not duplicate without new ask."
   }
 }
