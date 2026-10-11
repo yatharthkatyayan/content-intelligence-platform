@@ -20,13 +20,15 @@
       "coverageRatio": 0.286,
       "recoveryDraftRawWordIndexRanges": [],
       "originalDubCcText": "Hurry Let's get out of here! up.",
-      "status": "SHORT_OVERLAPPING_DIALOGUE_UNCERTAIN",
-      "reason": "Dub CC combines 'Hurry' and 'Let's get out of here' with 'up' in the same two-second cue. Raw actor 189/190 are Hurry/up with source clocks. Need determine if second speaker's sentence is independently spoken; do not fabricate four extra words or clocks.",
-      "finalLexicalVerified": false,
+      "status": "OVERLAPPING_ORIGINAL_DUB_ACTOR_PHRASE_RESTORED_LEXICALLY_IN_DETACHED_SIDECAR_14",
+      "reason": "Source original embedded English CC cue20 (Let's get out of here) and independent scoped source English audio Groq Free #3359 recover a separate five-word overlapping speaker phrase in addition to raw189/190 Hurry/up. Actually inserted as detached actor utterance #14, no invented indexed word or clock. Local original audio CC guided #3360 rejects/skips short overlapped cues for native alignment; that is not a reliable lexical refutation. Preserve 85–87s cue envelope as approximate only. P05 would align this if selected.",
+      "finalLexicalVerified": true,
       "nativeWordClockCertified": false,
       "sourceControlIds": [
         3081,
-        3083
+        3083,
+        3359,
+        3360
       ]
     },
     {
@@ -150,7 +152,7 @@
       ]
     }
   ],
-  "sourceMatchedAudioStillNeeded": "Only demonstrated missing genuine original actor lexical dialogue (including 3 sorcerers + Rika at Domain and short 85–98s shout candidates) using stored source history, not source-native clocks on unselected scenes or cursed-spirit mumble / ending theme.",
+  "sourceMatchedAudioStillNeeded": "Evacuation actor lexical 8 recovered + existing Help independently reconfirmed; 99.8s Groq-only Huh? needs independent source check #3361. Domain 1082-1110 four visible participants including Rika: determine whether the single overlapping Domain Expansion phrase captions all audible lexical invocations or whether distinct words remain missing. No need to realign unselected source words in P03; no new paid/whole-episode ASR.",
   "otherNonCountedCriticalGroups": [
     {
       "seconds": [
@@ -235,7 +237,7 @@
   "sourceOriginalDubCcIssue": 3083,
   "springFullEpisodeReady": false,
   "actorNativeCaptionsReady": false,
-  "next": "P03: honor user confirmed nickname Yuu-chan, cursed spirit mumble ignored, 4-person Domain source speaker evidence, ending credits ignored for now. Check historical actual episode actor dialogue coverage and short evacuation shouts before fingerprinted Spring submit/READY. Preserve old CC/diagnostic data; do not repeat old passes or request help prematurely.",
+  "next": "Continue P03 source119 from saved corrected lexemes 2002 draft words: finish #3361 readback + Domain distinct speech lexical inventory, then create only justified, full original indexed Spring submission with independent READY/zero ambiguity. No render, upload, clock invention.",
   "p03ResolutionOfOtherCriticalGroups20261011": {
     "supportingSourceControlIssues": [
       3347,
@@ -354,5 +356,52 @@
       "escalation": "Before asking user: READ earlier source94/source95 valid final Spring submissions, all source119 original Pass1/Pass2 + correction ledgers, local cached audio diagnostics, original embedded English dub CC and correction sidecars, original source video/frames when available, existing free Groq/WhisperX constrained diagnostic evidence, reputable dub-specific transcript sources and canon. Record all resources exhausted, exact real remaining blocker and why no existing no-cost route can resolve it; ask only for truly irreplaceable user input. Don't restart completed whole episode ASR/identical probes, don't hand wave or leave review-only pass."
     },
     "status": "USER_INPUT_CAPTURED_P03_LEXICAL_EDIT_DONE_DOMAIN_SPEAKER_AND_EVACUATION_COMPREHENSIVENESS_PENDING_SPRING_404"
+  },
+  "p03EvacuationRecovery20261011": {
+    "samePhase": "P03_ONLY_NOT_NEW_PASS",
+    "controlEvidence": [
+      3083,
+      3359,
+      3360
+    ],
+    "newSourceSpeechUtterances": [
+      {
+        "lexicalWords": [
+          "Let's",
+          "get",
+          "out",
+          "of",
+          "here!"
+        ],
+        "draftUtteranceIndex": 14
+      },
+      {
+        "lexicalWords": [
+          "No!",
+          "No!",
+          "No!"
+        ],
+        "draftUtteranceIndex": 15
+      }
+    ],
+    "previouslyRecoveredUtteranceUnchanged": {
+      "lexicalWords": [
+        "Help!",
+        "Help",
+        "me!"
+      ],
+      "draftUtteranceIndex": 4,
+      "sourceClocksSupportedBy": [
+        3312,
+        3360
+      ]
+    },
+    "wordCountAdded": 8,
+    "detachedActorUtterancesNow": 16,
+    "combinedChronologicalDraftWordsNow": 2002,
+    "original1733IndexesAnd140WindowsUnchanged": true,
+    "newSourceWordNativeClockApproved": false,
+    "groqOnlyHuhAt99SecondsPendingIndependentSourceCheckIssue": 3361,
+    "springVerificationSubmitted": false
   }
 }
