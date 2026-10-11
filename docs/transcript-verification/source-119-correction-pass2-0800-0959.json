@@ -1,0 +1,3804 @@
+{
+  "schema": "source119-targeted-independent-correction-pass2-v1",
+  "phase": 51,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "episode": "Jujutsu Kaisen S03E12 English Dub — Yuta Triple Domain",
+  "status": "PHASE51_INDEPENDENT_CONTEXTUAL_PASS2_SAVED_PENDING_CORRECTION_RECONCILIATION_AND_SPRING_READY",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "scope": {
+    "rawOriginalIndexes": [
+      800,
+      959
+    ],
+    "allOriginalWordsChecked": 160,
+    "originalWordCount": 1733,
+    "sourceTimeSeconds": [
+      772.251,
+      884.512
+    ],
+    "previousTargetedCorrectionPass2Indexes": [
+      0,
+      799
+    ],
+    "nowReviewedScopeIndexes": [
+      0,
+      959
+    ],
+    "cumulativeOriginalIndexScope": 960,
+    "cumulativeScopePercent": 55.4,
+    "nextOriginalIndex": 960,
+    "originalSourceFileUntouched": true,
+    "originalAudioStreamIndex": 1,
+    "originalDubRate": 1,
+    "cachedWhisperxWindows": 140,
+    "windowSeconds": 14,
+    "overlapSeconds": 2
+  },
+  "method": "Independent current source-original WhisperX/context and original episode English-dub CC cue reading of all flagged index phrases and all source word-free gaps, plus full160 index identity checks. Compared corrections to prior targeted Pass1 only after making raw/CC contextual verdicts; strict blinding from earlier chat memory is NOT claimed. Neither original dubbed audio playback nor source phonemes were supplied as model-consumable audio; no native caption timing accepted. The historical two completed indexed contextual passes were reused rather than repeated.",
+  "evidenceSources": {
+    "originalRawFullEpisodeSpringControlIssue": 3081,
+    "sourceEnglishDubCaptionCueControlIssue": 3083,
+    "historicalPass1": "docs/transcript-verification/source-119-pass1-ledger.json",
+    "historicalPass2": "docs/transcript-verification/source-119-pass2-800-959.json",
+    "targetedCorrectionPass1": "docs/transcript-verification/source-119-correction-pass1-0800-0959.json",
+    "newSourceAudioDiagnosticsRun": false
+  },
+  "originalIdentityCrossCheck": {
+    "count": 160,
+    "originalIndexTextStartEndConfidenceMatchedSpring": 160,
+    "comparedBothHistoricalCaptionPasses": 160,
+    "comparedTargetedCorrectionPass1": 160,
+    "mismatches": 0,
+    "originalWordClockChanges": 0,
+    "sourceBaselineMutations": 0
+  },
+  "allOriginalIndexedWords": [
+    {
+      "index": 800,
+      "raw": "is,",
+      "start": 772.251,
+      "end": 772.451,
+      "confidence": 0.885,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 801,
+      "raw": "seeing",
+      "start": 772.972,
+      "end": 773.252,
+      "confidence": 0.837,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 802,
+      "raw": "the",
+      "start": 773.272,
+      "end": 773.392,
+      "confidence": 0.762,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 803,
+      "raw": "displays",
+      "start": 773.412,
+      "end": 773.973,
+      "confidence": 0.954,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 804,
+      "raw": "empty",
+      "start": 774.053,
+      "end": 774.334,
+      "confidence": 0.77,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 805,
+      "raw": "at",
+      "start": 774.354,
+      "end": 774.414,
+      "confidence": 0.664,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 806,
+      "raw": "closing",
+      "start": 774.474,
+      "end": 774.895,
+      "confidence": 0.874,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 807,
+      "raw": "time",
+      "start": 774.955,
+      "end": 775.315,
+      "confidence": 0.801,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 808,
+      "raw": "is",
+      "start": 775.696,
+      "end": 775.776,
+      "confidence": 0.448,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 809,
+      "raw": "always",
+      "start": 775.936,
+      "end": 776.337,
+      "confidence": 0.843,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 810,
+      "raw": "disappointing.",
+      "start": 776.457,
+      "end": 777.118,
+      "confidence": 0.798,
+      "ccCueIds": [
+        141
+      ]
+    },
+    {
+      "index": 811,
+      "raw": "guess",
+      "start": 778.528,
+      "end": 778.769,
+      "confidence": 0.392,
+      "ccCueIds": [
+        142
+      ]
+    },
+    {
+      "index": 812,
+      "raw": "it",
+      "start": 778.789,
+      "end": 778.829,
+      "confidence": 0.87,
+      "ccCueIds": [
+        142
+      ]
+    },
+    {
+      "index": 813,
+      "raw": "wasn't",
+      "start": 778.909,
+      "end": 779.229,
+      "confidence": 0.759,
+      "ccCueIds": [
+        142
+      ]
+    },
+    {
+      "index": 814,
+      "raw": "you",
+      "start": 779.269,
+      "end": 779.91,
+      "confidence": 0.761,
+      "ccCueIds": [
+        142
+      ]
+    },
+    {
+      "index": 815,
+      "raw": "I",
+      "start": 785.976,
+      "end": 786.036,
+      "confidence": 0.805,
+      "ccCueIds": [
+        143
+      ]
+    },
+    {
+      "index": 816,
+      "raw": "wanted",
+      "start": 786.076,
+      "end": 786.396,
+      "confidence": 0.715,
+      "ccCueIds": [
+        143
+      ]
+    },
+    {
+      "index": 817,
+      "raw": "to",
+      "start": 786.436,
+      "end": 786.476,
+      "confidence": 0.994,
+      "ccCueIds": [
+        143
+      ]
+    },
+    {
+      "index": 818,
+      "raw": "gain",
+      "start": 786.516,
+      "end": 786.697,
+      "confidence": 0.376,
+      "ccCueIds": [
+        143
+      ]
+    },
+    {
+      "index": 819,
+      "raw": "more",
+      "start": 786.717,
+      "end": 786.877,
+      "confidence": 0.808,
+      "ccCueIds": [
+        143
+      ]
+    },
+    {
+      "index": 820,
+      "raw": "distance",
+      "start": 786.937,
+      "end": 787.337,
+      "confidence": 0.898,
+      "ccCueIds": [
+        143
+      ]
+    },
+    {
+      "index": 821,
+      "raw": "from",
+      "start": 787.357,
+      "end": 787.497,
+      "confidence": 0.704,
+      "ccCueIds": [
+        143
+      ]
+    },
+    {
+      "index": 822,
+      "raw": "everyone",
+      "start": 787.558,
+      "end": 787.878,
+      "confidence": 0.857,
+      "ccCueIds": [
+        143,
+        144
+      ]
+    },
+    {
+      "index": 823,
+      "raw": "in",
+      "start": 787.898,
+      "end": 787.958,
+      "confidence": 0.748,
+      "ccCueIds": [
+        143,
+        144
+      ]
+    },
+    {
+      "index": 824,
+      "raw": "the",
+      "start": 787.998,
+      "end": 788.078,
+      "confidence": 0.905,
+      "ccCueIds": [
+        143,
+        144
+      ]
+    },
+    {
+      "index": 825,
+      "raw": "stadium",
+      "start": 788.138,
+      "end": 788.599,
+      "confidence": 0.87,
+      "ccCueIds": [
+        143,
+        144
+      ]
+    },
+    {
+      "index": 826,
+      "raw": "Keep",
+      "start": 789.143,
+      "end": 789.363,
+      "confidence": 0.928,
+      "ccCueIds": [
+        143,
+        144
+      ]
+    },
+    {
+      "index": 827,
+      "raw": "them",
+      "start": 789.403,
+      "end": 789.503,
+      "confidence": 0.922,
+      "ccCueIds": [
+        143,
+        144
+      ]
+    },
+    {
+      "index": 828,
+      "raw": "out",
+      "start": 789.543,
+      "end": 789.643,
+      "confidence": 0.874,
+      "ccCueIds": [
+        143,
+        144
+      ]
+    },
+    {
+      "index": 829,
+      "raw": "of",
+      "start": 789.683,
+      "end": 789.723,
+      "confidence": 0.999,
+      "ccCueIds": [
+        143,
+        144
+      ]
+    },
+    {
+      "index": 830,
+      "raw": "harm's",
+      "start": 789.784,
+      "end": 790.084,
+      "confidence": 0.845,
+      "ccCueIds": [
+        143,
+        144
+      ]
+    },
+    {
+      "index": 831,
+      "raw": "way.",
+      "start": 790.144,
+      "end": 790.404,
+      "confidence": 0.956,
+      "ccCueIds": [
+        143,
+        144
+      ]
+    },
+    {
+      "index": 832,
+      "raw": "Oh",
+      "start": 791.165,
+      "end": 791.285,
+      "confidence": 0.681,
+      "ccCueIds": [
+        144,
+        145
+      ]
+    },
+    {
+      "index": 833,
+      "raw": "well.",
+      "start": 791.345,
+      "end": 791.605,
+      "confidence": 0.941,
+      "ccCueIds": [
+        144,
+        145
+      ]
+    },
+    {
+      "index": 834,
+      "raw": "Come",
+      "start": 796.71,
+      "end": 796.95,
+      "confidence": 0.895,
+      "ccCueIds": [
+        145
+      ]
+    },
+    {
+      "index": 835,
+      "raw": "to",
+      "start": 797.01,
+      "end": 797.13,
+      "confidence": 0.823,
+      "ccCueIds": [
+        145
+      ]
+    },
+    {
+      "index": 836,
+      "raw": "me,",
+      "start": 797.19,
+      "end": 797.35,
+      "confidence": 0.948,
+      "ccCueIds": [
+        145
+      ]
+    },
+    {
+      "index": 837,
+      "raw": "Rika.",
+      "start": 797.79,
+      "end": 798.171,
+      "confidence": 0.912,
+      "ccCueIds": [
+        145
+      ]
+    },
+    {
+      "index": 838,
+      "raw": "Give",
+      "start": 799.432,
+      "end": 799.672,
+      "confidence": 0.936,
+      "ccCueIds": [
+        145,
+        146
+      ]
+    },
+    {
+      "index": 839,
+      "raw": "me",
+      "start": 799.732,
+      "end": 799.892,
+      "confidence": 0.929,
+      "ccCueIds": [
+        145,
+        146
+      ]
+    },
+    {
+      "index": 840,
+      "raw": "everything!",
+      "start": 800.012,
+      "end": 800.553,
+      "confidence": 0.877,
+      "ccCueIds": [
+        145,
+        146
+      ]
+    },
+    {
+      "index": 841,
+      "raw": "Is",
+      "start": 800.418,
+      "end": 802.66,
+      "confidence": 0.871,
+      "ccCueIds": [
+        146
+      ]
+    },
+    {
+      "index": 842,
+      "raw": "Shikigami",
+      "start": 803.68,
+      "end": 804.401,
+      "confidence": 0.646,
+      "ccCueIds": [
+        147
+      ]
+    },
+    {
+      "index": 843,
+      "raw": "completely",
+      "start": 804.441,
+      "end": 805.021,
+      "confidence": 0.616,
+      "ccCueIds": [
+        147
+      ]
+    },
+    {
+      "index": 844,
+      "raw": "manifested?",
+      "start": 805.061,
+      "end": 805.741,
+      "confidence": 0.936,
+      "ccCueIds": [
+        147
+      ]
+    },
+    {
+      "index": 845,
+      "raw": "How",
+      "start": 805.761,
+      "end": 806.342,
+      "confidence": 0.521,
+      "ccCueIds": [
+        147,
+        148
+      ]
+    },
+    {
+      "index": 846,
+      "raw": "does",
+      "start": 806.362,
+      "end": 806.482,
+      "confidence": 0.434,
+      "ccCueIds": [
+        147,
+        148
+      ]
+    },
+    {
+      "index": 847,
+      "raw": "that",
+      "start": 806.502,
+      "end": 806.782,
+      "confidence": 0.507,
+      "ccCueIds": [
+        147,
+        148
+      ]
+    },
+    {
+      "index": 848,
+      "raw": "work?",
+      "start": 806.822,
+      "end": 807.102,
+      "confidence": 0.861,
+      "ccCueIds": [
+        147,
+        148
+      ]
+    },
+    {
+      "index": 849,
+      "raw": "Any",
+      "start": 807.663,
+      "end": 807.883,
+      "confidence": 0.667,
+      "ccCueIds": [
+        148
+      ]
+    },
+    {
+      "index": 850,
+      "raw": "swelling",
+      "start": 807.983,
+      "end": 808.443,
+      "confidence": 0.643,
+      "ccCueIds": [
+        148
+      ]
+    },
+    {
+      "index": 851,
+      "raw": "with",
+      "start": 808.483,
+      "end": 808.603,
+      "confidence": 0.833,
+      "ccCueIds": [
+        148
+      ]
+    },
+    {
+      "index": 852,
+      "raw": "cursed",
+      "start": 808.643,
+      "end": 808.923,
+      "confidence": 0.743,
+      "ccCueIds": [
+        148
+      ]
+    },
+    {
+      "index": 853,
+      "raw": "energy",
+      "start": 809.023,
+      "end": 809.464,
+      "confidence": 0.517,
+      "ccCueIds": [
+        148
+      ]
+    },
+    {
+      "index": 854,
+      "raw": "again?",
+      "start": 809.484,
+      "end": 809.684,
+      "confidence": 0.364,
+      "ccCueIds": [
+        148
+      ]
+    },
+    {
+      "index": 855,
+      "raw": "Which",
+      "start": 811.065,
+      "end": 811.325,
+      "confidence": 0.408,
+      "ccCueIds": [
+        148,
+        149
+      ]
+    },
+    {
+      "index": 856,
+      "raw": "would",
+      "start": 811.345,
+      "end": 811.585,
+      "confidence": 0.425,
+      "ccCueIds": [
+        149
+      ]
+    },
+    {
+      "index": 857,
+      "raw": "you",
+      "start": 811.625,
+      "end": 811.785,
+      "confidence": 0.794,
+      "ccCueIds": [
+        149
+      ]
+    },
+    {
+      "index": 858,
+      "raw": "like,",
+      "start": 811.885,
+      "end": 812.185,
+      "confidence": 0.649,
+      "ccCueIds": [
+        149
+      ]
+    },
+    {
+      "index": 859,
+      "raw": "Yuta?",
+      "start": 812.505,
+      "end": 812.786,
+      "confidence": 0.646,
+      "ccCueIds": [
+        149
+      ]
+    },
+    {
+      "index": 860,
+      "raw": "Thank",
+      "start": 814.594,
+      "end": 814.754,
+      "confidence": 0.365,
+      "ccCueIds": [
+        150
+      ]
+    },
+    {
+      "index": 861,
+      "raw": "you.",
+      "start": 814.794,
+      "end": 814.934,
+      "confidence": 0.88,
+      "ccCueIds": [
+        150
+      ]
+    },
+    {
+      "index": 862,
+      "raw": "I'll",
+      "start": 815.815,
+      "end": 815.975,
+      "confidence": 0.859,
+      "ccCueIds": [
+        150,
+        151
+      ]
+    },
+    {
+      "index": 863,
+      "raw": "take",
+      "start": 815.995,
+      "end": 816.175,
+      "confidence": 0.715,
+      "ccCueIds": [
+        150,
+        151
+      ]
+    },
+    {
+      "index": 864,
+      "raw": "that",
+      "start": 816.215,
+      "end": 816.375,
+      "confidence": 0.845,
+      "ccCueIds": [
+        150,
+        151
+      ]
+    },
+    {
+      "index": 865,
+      "raw": "one.",
+      "start": 816.435,
+      "end": 816.535,
+      "confidence": 0.292,
+      "ccCueIds": [
+        150,
+        151
+      ]
+    },
+    {
+      "index": 866,
+      "raw": "Rika",
+      "start": 818.876,
+      "end": 819.276,
+      "confidence": 0.814,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 867,
+      "raw": "is",
+      "start": 819.417,
+      "end": 819.517,
+      "confidence": 0.85,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 868,
+      "raw": "the",
+      "start": 819.577,
+      "end": 819.657,
+      "confidence": 0.992,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 869,
+      "raw": "stockpile",
+      "start": 819.717,
+      "end": 820.277,
+      "confidence": 0.93,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 870,
+      "raw": "of",
+      "start": 820.317,
+      "end": 820.357,
+      "confidence": 1,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 871,
+      "raw": "cursed",
+      "start": 820.437,
+      "end": 820.757,
+      "confidence": 0.772,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 872,
+      "raw": "energy",
+      "start": 820.857,
+      "end": 821.278,
+      "confidence": 0.802,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 873,
+      "raw": "and",
+      "start": 821.458,
+      "end": 821.558,
+      "confidence": 0.757,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 874,
+      "raw": "the",
+      "start": 821.598,
+      "end": 821.658,
+      "confidence": 0.998,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 875,
+      "raw": "externalization",
+      "start": 821.818,
+      "end": 822.678,
+      "confidence": 0.923,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 876,
+      "raw": "of",
+      "start": 822.698,
+      "end": 822.778,
+      "confidence": 0.691,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 877,
+      "raw": "Okotsu's",
+      "start": 822.818,
+      "end": 823.359,
+      "confidence": 0.74,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 878,
+      "raw": "technique.",
+      "start": 823.399,
+      "end": 823.839,
+      "confidence": 0.851,
+      "ccCueIds": [
+        151
+      ]
+    },
+    {
+      "index": 879,
+      "raw": "It",
+      "start": 824.259,
+      "end": 824.339,
+      "confidence": 0.738,
+      "ccCueIds": [
+        151,
+        152
+      ]
+    },
+    {
+      "index": 880,
+      "raw": "remained",
+      "start": 824.379,
+      "end": 824.719,
+      "confidence": 0.868,
+      "ccCueIds": [
+        151,
+        152
+      ]
+    },
+    {
+      "index": 881,
+      "raw": "with",
+      "start": 824.759,
+      "end": 824.899,
+      "confidence": 0.808,
+      "ccCueIds": [
+        151,
+        152
+      ]
+    },
+    {
+      "index": 882,
+      "raw": "him",
+      "start": 824.939,
+      "end": 825.039,
+      "confidence": 0.949,
+      "ccCueIds": [
+        151,
+        152
+      ]
+    },
+    {
+      "index": 883,
+      "raw": "after",
+      "start": 825.115,
+      "end": 825.295,
+      "confidence": 0.918,
+      "ccCueIds": [
+        151,
+        152
+      ]
+    },
+    {
+      "index": 884,
+      "raw": "Rika",
+      "start": 825.355,
+      "end": 825.635,
+      "confidence": 0.843,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 885,
+      "raw": "Orimoto",
+      "start": 825.715,
+      "end": 826.215,
+      "confidence": 0.875,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 886,
+      "raw": "passed",
+      "start": 826.255,
+      "end": 826.535,
+      "confidence": 0.84,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 887,
+      "raw": "on.",
+      "start": 826.655,
+      "end": 826.776,
+      "confidence": 0.987,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 888,
+      "raw": "While",
+      "start": 827.656,
+      "end": 827.876,
+      "confidence": 0.894,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 889,
+      "raw": "connected",
+      "start": 827.916,
+      "end": 828.337,
+      "confidence": 0.96,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 890,
+      "raw": "to",
+      "start": 828.377,
+      "end": 828.457,
+      "confidence": 0.8,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 891,
+      "raw": "Rika",
+      "start": 828.517,
+      "end": 828.817,
+      "confidence": 0.874,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 892,
+      "raw": "through",
+      "start": 828.877,
+      "end": 829.097,
+      "confidence": 0.757,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 893,
+      "raw": "the",
+      "start": 829.117,
+      "end": 829.177,
+      "confidence": 0.995,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 894,
+      "raw": "ring,",
+      "start": 829.277,
+      "end": 829.537,
+      "confidence": 0.808,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 895,
+      "raw": "he",
+      "start": 829.637,
+      "end": 829.737,
+      "confidence": 0.797,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 896,
+      "raw": "gains",
+      "start": 829.777,
+      "end": 830.098,
+      "confidence": 0.674,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 897,
+      "raw": "the",
+      "start": 830.138,
+      "end": 830.238,
+      "confidence": 0.644,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 898,
+      "raw": "following.",
+      "start": 830.298,
+      "end": 830.698,
+      "confidence": 0.817,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 899,
+      "raw": "Use",
+      "start": 831.318,
+      "end": 831.498,
+      "confidence": 0.808,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 900,
+      "raw": "of",
+      "start": 831.538,
+      "end": 831.619,
+      "confidence": 0.67,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 901,
+      "raw": "his",
+      "start": 831.659,
+      "end": 831.759,
+      "confidence": 0.815,
+      "ccCueIds": [
+        152
+      ]
+    },
+    {
+      "index": 902,
+      "raw": "cursed",
+      "start": 831.839,
+      "end": 832.119,
+      "confidence": 0.796,
+      "ccCueIds": [
+        152,
+        153
+      ]
+    },
+    {
+      "index": 903,
+      "raw": "technique,",
+      "start": 832.199,
+      "end": 832.679,
+      "confidence": 0.815,
+      "ccCueIds": [
+        152,
+        153
+      ]
+    },
+    {
+      "index": 904,
+      "raw": "the",
+      "start": 832.999,
+      "end": 833.079,
+      "confidence": 0.877,
+      "ccCueIds": [
+        152,
+        153
+      ]
+    },
+    {
+      "index": 905,
+      "raw": "complete",
+      "start": 833.119,
+      "end": 833.48,
+      "confidence": 0.81,
+      "ccCueIds": [
+        152,
+        153
+      ]
+    },
+    {
+      "index": 906,
+      "raw": "manifestation",
+      "start": 833.54,
+      "end": 834.26,
+      "confidence": 0.843,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 907,
+      "raw": "of",
+      "start": 834.3,
+      "end": 834.36,
+      "confidence": 0.957,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 908,
+      "raw": "Rika,",
+      "start": 834.42,
+      "end": 834.76,
+      "confidence": 0.947,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 909,
+      "raw": "and",
+      "start": 835.101,
+      "end": 835.181,
+      "confidence": 0.906,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 910,
+      "raw": "the",
+      "start": 835.221,
+      "end": 835.301,
+      "confidence": 0.87,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 911,
+      "raw": "cursed",
+      "start": 835.361,
+      "end": 835.661,
+      "confidence": 0.775,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 912,
+      "raw": "energy",
+      "start": 835.781,
+      "end": 836.141,
+      "confidence": 0.765,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 913,
+      "raw": "supplied",
+      "start": 836.201,
+      "end": 836.602,
+      "confidence": 0.815,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 914,
+      "raw": "by",
+      "start": 836.622,
+      "end": 836.762,
+      "confidence": 0.674,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 915,
+      "raw": "Rika.",
+      "start": 836.842,
+      "end": 837.122,
+      "confidence": 0.895,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 916,
+      "raw": "Rika.",
+      "start": 836.842,
+      "end": 837.163,
+      "confidence": 0.855,
+      "ccCueIds": [
+        153
+      ]
+    },
+    {
+      "index": 917,
+      "raw": "Yuta",
+      "start": 838.483,
+      "end": 838.904,
+      "confidence": 0.806,
+      "ccCueIds": [
+        154
+      ]
+    },
+    {
+      "index": 918,
+      "raw": "can",
+      "start": 838.944,
+      "end": 839.084,
+      "confidence": 0.92,
+      "ccCueIds": [
+        154
+      ]
+    },
+    {
+      "index": 919,
+      "raw": "remain",
+      "start": 839.124,
+      "end": 839.424,
+      "confidence": 0.691,
+      "ccCueIds": [
+        154
+      ]
+    },
+    {
+      "index": 920,
+      "raw": "connected",
+      "start": 839.484,
+      "end": 839.864,
+      "confidence": 0.939,
+      "ccCueIds": [
+        154
+      ]
+    },
+    {
+      "index": 921,
+      "raw": "to",
+      "start": 839.904,
+      "end": 839.984,
+      "confidence": 0.576,
+      "ccCueIds": [
+        154
+      ]
+    },
+    {
+      "index": 922,
+      "raw": "Rika",
+      "start": 840.044,
+      "end": 840.385,
+      "confidence": 0.896,
+      "ccCueIds": [
+        154
+      ]
+    },
+    {
+      "index": 923,
+      "raw": "for",
+      "start": 840.665,
+      "end": 840.825,
+      "confidence": 0.754,
+      "ccCueIds": [
+        154
+      ]
+    },
+    {
+      "index": 924,
+      "raw": "five",
+      "start": 840.965,
+      "end": 841.365,
+      "confidence": 0.907,
+      "ccCueIds": [
+        154
+      ]
+    },
+    {
+      "index": 925,
+      "raw": "minutes.",
+      "start": 841.445,
+      "end": 841.805,
+      "confidence": 0.89,
+      "ccCueIds": [
+        154
+      ]
+    },
+    {
+      "index": 926,
+      "raw": "Okay,",
+      "start": 844.727,
+      "end": 845.027,
+      "confidence": 0.756,
+      "ccCueIds": [
+        155
+      ]
+    },
+    {
+      "index": 927,
+      "raw": "let's",
+      "start": 846.008,
+      "end": 846.228,
+      "confidence": 0.904,
+      "ccCueIds": [
+        155
+      ]
+    },
+    {
+      "index": 928,
+      "raw": "go.",
+      "start": 846.288,
+      "end": 846.488,
+      "confidence": 0.992,
+      "ccCueIds": [
+        155
+      ]
+    },
+    {
+      "index": 929,
+      "raw": "Don't",
+      "start": 848.169,
+      "end": 848.349,
+      "confidence": 0.856,
+      "ccCueIds": [
+        155
+      ]
+    },
+    {
+      "index": 930,
+      "raw": "underestimate",
+      "start": 848.429,
+      "end": 849.15,
+      "confidence": 0.654,
+      "ccCueIds": [
+        155
+      ]
+    },
+    {
+      "index": 931,
+      "raw": "me.",
+      "start": 849.183,
+      "end": 849.424,
+      "confidence": 0.868,
+      "ccCueIds": [
+        155
+      ]
+    },
+    {
+      "index": 932,
+      "raw": "Don't",
+      "start": 854.33,
+      "end": 854.591,
+      "confidence": 0.666,
+      "ccCueIds": [
+        156
+      ]
+    },
+    {
+      "index": 933,
+      "raw": "move.",
+      "start": 854.651,
+      "end": 854.891,
+      "confidence": 0.618,
+      "ccCueIds": [
+        156,
+        157
+      ]
+    },
+    {
+      "index": 934,
+      "raw": "Snake",
+      "start": 856.093,
+      "end": 856.373,
+      "confidence": 0.33,
+      "ccCueIds": [
+        156,
+        157
+      ]
+    },
+    {
+      "index": 935,
+      "raw": "eyes",
+      "start": 856.493,
+      "end": 856.653,
+      "confidence": 0.502,
+      "ccCueIds": [
+        157
+      ]
+    },
+    {
+      "index": 936,
+      "raw": "and",
+      "start": 856.673,
+      "end": 856.814,
+      "confidence": 0.45,
+      "ccCueIds": [
+        157
+      ]
+    },
+    {
+      "index": 937,
+      "raw": "fangs.",
+      "start": 856.894,
+      "end": 857.274,
+      "confidence": 0.796,
+      "ccCueIds": [
+        157,
+        158
+      ]
+    },
+    {
+      "index": 938,
+      "raw": "I",
+      "start": 857.855,
+      "end": 857.955,
+      "confidence": 0.795,
+      "ccCueIds": [
+        157,
+        158
+      ]
+    },
+    {
+      "index": 939,
+      "raw": "can't",
+      "start": 858.015,
+      "end": 858.235,
+      "confidence": 0.373,
+      "ccCueIds": [
+        157,
+        158
+      ]
+    },
+    {
+      "index": 940,
+      "raw": "move.",
+      "start": 858.396,
+      "end": 858.876,
+      "confidence": 0.689,
+      "ccCueIds": [
+        158
+      ]
+    },
+    {
+      "index": 941,
+      "raw": "You",
+      "start": 865.569,
+      "end": 865.81,
+      "confidence": 0.731,
+      "ccCueIds": [
+        159
+      ]
+    },
+    {
+      "index": 942,
+      "raw": "are",
+      "start": 866.011,
+      "end": 866.151,
+      "confidence": 0.772,
+      "ccCueIds": [
+        159
+      ]
+    },
+    {
+      "index": 943,
+      "raw": "super",
+      "start": 866.171,
+      "end": 866.632,
+      "confidence": 0.564,
+      "ccCueIds": [
+        159
+      ]
+    },
+    {
+      "index": 944,
+      "raw": "sweet,",
+      "start": 866.673,
+      "end": 867.375,
+      "confidence": 0.544,
+      "ccCueIds": [
+        159,
+        160
+      ]
+    },
+    {
+      "index": 945,
+      "raw": "huh?",
+      "start": 867.997,
+      "end": 868.799,
+      "confidence": 0.793,
+      "ccCueIds": [
+        159,
+        160
+      ]
+    },
+    {
+      "index": 946,
+      "raw": "We",
+      "start": 870.083,
+      "end": 870.183,
+      "confidence": 0.812,
+      "ccCueIds": [
+        160
+      ]
+    },
+    {
+      "index": 947,
+      "raw": "got",
+      "start": 870.244,
+      "end": 870.344,
+      "confidence": 0.21,
+      "ccCueIds": [
+        160
+      ]
+    },
+    {
+      "index": 948,
+      "raw": "it.",
+      "start": 871.066,
+      "end": 871.247,
+      "confidence": 0.423,
+      "ccCueIds": [
+        160,
+        161
+      ]
+    },
+    {
+      "index": 949,
+      "raw": "Great!",
+      "start": 871.267,
+      "end": 871.728,
+      "confidence": 0.338,
+      "ccCueIds": [
+        161
+      ]
+    },
+    {
+      "index": 950,
+      "raw": "Yeah!",
+      "start": 871.808,
+      "end": 872.089,
+      "confidence": 0.514,
+      "ccCueIds": [
+        161
+      ]
+    },
+    {
+      "index": 951,
+      "raw": "That",
+      "start": 874.534,
+      "end": 877.54,
+      "confidence": 0.763,
+      "ccCueIds": [
+        162
+      ]
+    },
+    {
+      "index": 952,
+      "raw": "was",
+      "start": 880.565,
+      "end": 881.066,
+      "confidence": 0.827,
+      "ccCueIds": [
+        162,
+        163
+      ]
+    },
+    {
+      "index": 953,
+      "raw": "close.",
+      "start": 881.186,
+      "end": 881.647,
+      "confidence": 0.83,
+      "ccCueIds": [
+        162,
+        163
+      ]
+    },
+    {
+      "index": 954,
+      "raw": "You",
+      "start": 881.947,
+      "end": 882.168,
+      "confidence": 0.514,
+      "ccCueIds": [
+        162,
+        163
+      ]
+    },
+    {
+      "index": 955,
+      "raw": "can't",
+      "start": 882.869,
+      "end": 883.129,
+      "confidence": 0.495,
+      "ccCueIds": [
+        163
+      ]
+    },
+    {
+      "index": 956,
+      "raw": "get",
+      "start": 883.55,
+      "end": 883.71,
+      "confidence": 0.476,
+      "ccCueIds": [
+        163
+      ]
+    },
+    {
+      "index": 957,
+      "raw": "rid",
+      "start": 883.77,
+      "end": 883.911,
+      "confidence": 0.382,
+      "ccCueIds": [
+        163
+      ]
+    },
+    {
+      "index": 958,
+      "raw": "of",
+      "start": 883.991,
+      "end": 884.311,
+      "confidence": 0.426,
+      "ccCueIds": [
+        163
+      ]
+    },
+    {
+      "index": 959,
+      "raw": "me",
+      "start": 884.351,
+      "end": 884.512,
+      "confidence": 0.583,
+      "ccCueIds": [
+        163
+      ]
+    }
+  ],
+  "reviewedFlaggedOriginalIndexes": [
+    808,
+    811,
+    818,
+    832,
+    833,
+    834,
+    840,
+    841,
+    842,
+    846,
+    849,
+    850,
+    854,
+    855,
+    856,
+    860,
+    865,
+    866,
+    877,
+    898,
+    904,
+    915,
+    916,
+    932,
+    934,
+    936,
+    939,
+    941,
+    945,
+    946,
+    947,
+    948,
+    949,
+    951,
+    952,
+    955,
+    956,
+    957,
+    958,
+    959
+  ],
+  "flaggedCount": 40,
+  "flaggedIndexDecisions": [
+    {
+      "originalIndex": 808,
+      "rawOriginalText": "is",
+      "rawStartSeconds": 775.696,
+      "rawEndSeconds": 775.776,
+      "originalWhisperConfidence": 0.448,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 141,
+          "text": "No matter how high end the sweet shop is, seeing the displays empty at closing time is always disappointing.",
+          "time": [
+            769,
+            778
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'is' and source CC141 match text at ~776s; low ASR confidence means actor phoneme/timing not certified.",
+      "adjacentOriginal": [
+        {
+          "i": 806,
+          "w": "closing"
+        },
+        {
+          "i": 807,
+          "w": "time"
+        },
+        {
+          "i": 809,
+          "w": "always"
+        },
+        {
+          "i": 810,
+          "w": "disappointing."
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 811,
+      "rawOriginalText": "guess",
+      "rawStartSeconds": 778.528,
+      "rawEndSeconds": 778.769,
+      "originalWhisperConfidence": 0.392,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 142,
+          "text": "Guess it wasn't you.",
+          "time": [
+            778,
+            782
+          ]
+        }
+      ],
+      "independentPass2Category": "PROVISIONAL_CANONICAL_OR_CASE_EDIT",
+      "provisionalEffectiveText": "Guess",
+      "independentlyReviewedEvidence": "Original CC142 begins 'Guess it wasn't you'; raw lowercase guess starts an utterance after disappointing; propose sentence-case only.",
+      "adjacentOriginal": [
+        {
+          "i": 809,
+          "w": "always"
+        },
+        {
+          "i": 810,
+          "w": "disappointing."
+        },
+        {
+          "i": 812,
+          "w": "it"
+        },
+        {
+          "i": 813,
+          "w": "wasn't"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 818,
+      "rawOriginalText": "gain",
+      "rawStartSeconds": 786.516,
+      "rawEndSeconds": 786.697,
+      "originalWhisperConfidence": 0.376,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 143,
+          "text": "I wanted to gain more distance from everyone in the stadium.",
+          "time": [
+            785,
+            790
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'gain' and CC143 agree, but original confidence .376; no additional word-timed original dub diagnostic.",
+      "adjacentOriginal": [
+        {
+          "i": 816,
+          "w": "wanted"
+        },
+        {
+          "i": 817,
+          "w": "to"
+        },
+        {
+          "i": 819,
+          "w": "more"
+        },
+        {
+          "i": 820,
+          "w": "distance"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 832,
+      "rawOriginalText": "Oh",
+      "rawStartSeconds": 791.165,
+      "rawEndSeconds": 791.285,
+      "originalWhisperConfidence": 0.681,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 144,
+          "text": "Keep them out of harm's way.",
+          "time": [
+            788,
+            792
+          ]
+        },
+        {
+          "cue": 145,
+          "text": "Come to me, Rika.",
+          "time": [
+            791,
+            800
+          ]
+        }
+      ],
+      "independentPass2Category": "CC_OMITS_RAW_INTERJECTION",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Global raw 'Oh well.' occurs ~791.2s; original CC144–145 does not include the interjection; CC may omit speech and cannot authorize suppression.",
+      "adjacentOriginal": [
+        {
+          "i": 830,
+          "w": "harm's"
+        },
+        {
+          "i": 831,
+          "w": "way."
+        },
+        {
+          "i": 833,
+          "w": "well."
+        },
+        {
+          "i": 834,
+          "w": "Come"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 833,
+      "rawOriginalText": "well.",
+      "rawStartSeconds": 791.345,
+      "rawEndSeconds": 791.605,
+      "originalWhisperConfidence": 0.941,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 144,
+          "text": "Keep them out of harm's way.",
+          "time": [
+            788,
+            792
+          ]
+        },
+        {
+          "cue": 145,
+          "text": "Come to me, Rika.",
+          "time": [
+            791,
+            800
+          ]
+        }
+      ],
+      "independentPass2Category": "CC_OMITS_RAW_INTERJECTION",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'well.' occurs at791.3–791.6s, absent from source CC145; do not suppress or assume spoken without real original audio.",
+      "adjacentOriginal": [
+        {
+          "i": 831,
+          "w": "way."
+        },
+        {
+          "i": 832,
+          "w": "Oh"
+        },
+        {
+          "i": 834,
+          "w": "Come"
+        },
+        {
+          "i": 835,
+          "w": "to"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 834,
+      "rawOriginalText": "Come",
+      "rawStartSeconds": 796.71,
+      "rawEndSeconds": 796.95,
+      "originalWhisperConfidence": 0.895,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 145,
+          "text": "Come to me, Rika.",
+          "time": [
+            791,
+            800
+          ]
+        }
+      ],
+      "independentPass2Category": "PAUSE_AND_BOUNDARY_UNVERIFIED",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Next raw 'Come' at796.710s follows 5.105s word-free interval; CC145 spans791–800 and does not establish exact native word start.",
+      "adjacentOriginal": [
+        {
+          "i": 832,
+          "w": "Oh"
+        },
+        {
+          "i": 833,
+          "w": "well."
+        },
+        {
+          "i": 835,
+          "w": "to"
+        },
+        {
+          "i": 836,
+          "w": "me,"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 840,
+      "rawOriginalText": "everything!",
+      "rawStartSeconds": 800.012,
+      "rawEndSeconds": 800.553,
+      "originalWhisperConfidence": 0.877,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 145,
+          "text": "Come to me, Rika.",
+          "time": [
+            791,
+            800
+          ]
+        },
+        {
+          "cue": 146,
+          "text": "Give me everything!",
+          "time": [
+            799,
+            801
+          ]
+        }
+      ],
+      "independentPass2Category": "ORIGINAL_CLOCK_OVERLAP",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'everything!' ends800.553 while raw841 starts800.418: 135ms original clock overlap across source CC146/147 question transition.",
+      "adjacentOriginal": [
+        {
+          "i": 838,
+          "w": "Give"
+        },
+        {
+          "i": 839,
+          "w": "me"
+        },
+        {
+          "i": 841,
+          "w": "Is"
+        },
+        {
+          "i": 842,
+          "w": "Shikigami"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 841,
+      "rawOriginalText": "Is",
+      "rawStartSeconds": 800.418,
+      "rawEndSeconds": 802.66,
+      "originalWhisperConfidence": 0.871,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 146,
+          "text": "Give me everything!",
+          "time": [
+            799,
+            801
+          ]
+        }
+      ],
+      "independentPass2Category": "CONFLICTING_LEXICAL_AND_CLOCK",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'Is' holds about2.242s until802.660; original CC147 says 'Has' beginning about803s; word text, source clock and phrase beginning remain disputed.",
+      "adjacentOriginal": [
+        {
+          "i": 839,
+          "w": "me"
+        },
+        {
+          "i": 840,
+          "w": "everything!"
+        },
+        {
+          "i": 842,
+          "w": "Shikigami"
+        },
+        {
+          "i": 843,
+          "w": "completely"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 842,
+      "rawOriginalText": "Shikigami",
+      "rawStartSeconds": 803.68,
+      "rawEndSeconds": 804.401,
+      "originalWhisperConfidence": 0.646,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 147,
+          "text": "Has Shikigami completely manifested?",
+          "time": [
+            803,
+            807
+          ]
+        }
+      ],
+      "independentPass2Category": "CONFLICTING_QUESTION_PHRASE",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Original 'Shikigami' appears in raw 'Is Shikigami completely manifested?' vs CC147 'Has Shikigami completely manifested?'; source word count/phrase boundary unverified.",
+      "adjacentOriginal": [
+        {
+          "i": 840,
+          "w": "everything!"
+        },
+        {
+          "i": 841,
+          "w": "Is"
+        },
+        {
+          "i": 843,
+          "w": "completely"
+        },
+        {
+          "i": 844,
+          "w": "manifested?"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 846,
+      "rawOriginalText": "does",
+      "rawStartSeconds": 806.362,
+      "rawEndSeconds": 806.482,
+      "originalWhisperConfidence": 0.434,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 147,
+          "text": "Has Shikigami completely manifested?",
+          "time": [
+            803,
+            807
+          ]
+        },
+        {
+          "cue": 148,
+          "text": "How does that work? And he's swelling with cursed energy again.",
+          "time": [
+            806,
+            811
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'does' and CC148 match context, but original confidence .434; this does not source-certify word timing.",
+      "adjacentOriginal": [
+        {
+          "i": 844,
+          "w": "manifested?"
+        },
+        {
+          "i": 845,
+          "w": "How"
+        },
+        {
+          "i": 847,
+          "w": "that"
+        },
+        {
+          "i": 848,
+          "w": "work?"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 849,
+      "rawOriginalText": "Any",
+      "rawStartSeconds": 807.663,
+      "rawEndSeconds": 807.883,
+      "originalWhisperConfidence": 0.667,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 148,
+          "text": "How does that work? And he's swelling with cursed energy again.",
+          "time": [
+            806,
+            811
+          ]
+        }
+      ],
+      "independentPass2Category": "UNRESOLVED_ONE_VS_TWO_WORD_PHRASING",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw one word 'Any' introduces 'Any swelling ... again?' versus CC148 'And he's swelling ... again.'; cannot map two CC words into a fabricated single raw source time.",
+      "adjacentOriginal": [
+        {
+          "i": 847,
+          "w": "that"
+        },
+        {
+          "i": 848,
+          "w": "work?"
+        },
+        {
+          "i": 850,
+          "w": "swelling"
+        },
+        {
+          "i": 851,
+          "w": "with"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 850,
+      "rawOriginalText": "swelling",
+      "rawStartSeconds": 807.983,
+      "rawEndSeconds": 808.443,
+      "originalWhisperConfidence": 0.643,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 148,
+          "text": "How does that work? And he's swelling with cursed energy again.",
+          "time": [
+            806,
+            811
+          ]
+        }
+      ],
+      "independentPass2Category": "DISPUTED_QUESTION_OR_STATEMENT",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'swelling' overlaps CC148 but the preceding 'Any' versus 'And he's' changes the sentence and requires actor audio reconciliation.",
+      "adjacentOriginal": [
+        {
+          "i": 848,
+          "w": "work?"
+        },
+        {
+          "i": 849,
+          "w": "Any"
+        },
+        {
+          "i": 851,
+          "w": "with"
+        },
+        {
+          "i": 852,
+          "w": "cursed"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 854,
+      "rawOriginalText": "again?",
+      "rawStartSeconds": 809.484,
+      "rawEndSeconds": 809.684,
+      "originalWhisperConfidence": 0.364,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 148,
+          "text": "How does that work? And he's swelling with cursed energy again.",
+          "time": [
+            806,
+            811
+          ]
+        }
+      ],
+      "independentPass2Category": "SOURCE_UTTERANCE_DISAGREEMENT",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'again?' and CC148 'again.' both plausible with distinct question vs statement intent; no source phoneme/prosody proof.",
+      "adjacentOriginal": [
+        {
+          "i": 852,
+          "w": "cursed"
+        },
+        {
+          "i": 853,
+          "w": "energy"
+        },
+        {
+          "i": 855,
+          "w": "Which"
+        },
+        {
+          "i": 856,
+          "w": "would"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 855,
+      "rawOriginalText": "Which",
+      "rawStartSeconds": 811.065,
+      "rawEndSeconds": 811.325,
+      "originalWhisperConfidence": 0.408,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 148,
+          "text": "How does that work? And he's swelling with cursed energy again.",
+          "time": [
+            806,
+            811
+          ]
+        },
+        {
+          "cue": 149,
+          "text": "Which would you like, Yuta?",
+          "time": [
+            811,
+            814
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "The beginning 'Which would you like, Yuta?' is CC149 corroborated but low-confidence WhisperX wording remains contextual.",
+      "adjacentOriginal": [
+        {
+          "i": 853,
+          "w": "energy"
+        },
+        {
+          "i": 854,
+          "w": "again?"
+        },
+        {
+          "i": 856,
+          "w": "would"
+        },
+        {
+          "i": 857,
+          "w": "you"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 856,
+      "rawOriginalText": "would",
+      "rawStartSeconds": 811.345,
+      "rawEndSeconds": 811.585,
+      "originalWhisperConfidence": 0.425,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 149,
+          "text": "Which would you like, Yuta?",
+          "time": [
+            811,
+            814
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Original 'would' matches CC149 text but has low ASR confidence .425; no actor-source timing verification.",
+      "adjacentOriginal": [
+        {
+          "i": 854,
+          "w": "again?"
+        },
+        {
+          "i": 855,
+          "w": "Which"
+        },
+        {
+          "i": 857,
+          "w": "you"
+        },
+        {
+          "i": 858,
+          "w": "like,"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 860,
+      "rawOriginalText": "Thank",
+      "rawStartSeconds": 814.594,
+      "rawEndSeconds": 814.754,
+      "originalWhisperConfidence": 0.365,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 150,
+          "text": "Thank you. I'll take that one.",
+          "time": [
+            814,
+            818
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'Thank' matches CC150 source wording, ASR confidence .365; original word timing is unverified.",
+      "adjacentOriginal": [
+        {
+          "i": 858,
+          "w": "like,"
+        },
+        {
+          "i": 859,
+          "w": "Yuta?"
+        },
+        {
+          "i": 861,
+          "w": "you."
+        },
+        {
+          "i": 862,
+          "w": "I'll"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 865,
+      "rawOriginalText": "one.",
+      "rawStartSeconds": 816.435,
+      "rawEndSeconds": 816.535,
+      "originalWhisperConfidence": 0.292,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 150,
+          "text": "Thank you. I'll take that one.",
+          "time": [
+            814,
+            818
+          ]
+        },
+        {
+          "cue": 151,
+          "text": "Rika is the stockpile of cursed energy and the externalization of Okotsu's It technique",
+          "time": [
+            816,
+            825
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'one.' matches CC150 'that one' at low confidence .292; next CC151 narration overlaps cue150; actor boundary remains unsafe.",
+      "adjacentOriginal": [
+        {
+          "i": 863,
+          "w": "take"
+        },
+        {
+          "i": 864,
+          "w": "that"
+        },
+        {
+          "i": 866,
+          "w": "Rika"
+        },
+        {
+          "i": 867,
+          "w": "is"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 866,
+      "rawOriginalText": "Rika",
+      "rawStartSeconds": 818.876,
+      "rawEndSeconds": 819.276,
+      "originalWhisperConfidence": 0.814,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 151,
+          "text": "Rika is the stockpile of cursed energy and the externalization of Okotsu's It technique",
+          "time": [
+            816,
+            825
+          ]
+        }
+      ],
+      "independentPass2Category": "MALFORMED_CC_NARRATOR_SPLIT",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "CC151–153 contains syntactically garbled inserted 'It', 'Use', 'And'; do not conform raw coherent exposition to malformed CC text.",
+      "adjacentOriginal": [
+        {
+          "i": 864,
+          "w": "that"
+        },
+        {
+          "i": 865,
+          "w": "one."
+        },
+        {
+          "i": 867,
+          "w": "is"
+        },
+        {
+          "i": 868,
+          "w": "the"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 877,
+      "rawOriginalText": "Okotsu's",
+      "rawStartSeconds": 822.818,
+      "rawEndSeconds": 823.359,
+      "originalWhisperConfidence": 0.74,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 151,
+          "text": "Rika is the stockpile of cursed energy and the externalization of Okotsu's It technique",
+          "time": [
+            816,
+            825
+          ]
+        }
+      ],
+      "independentPass2Category": "PROVISIONAL_CANONICAL_OR_CASE_EDIT",
+      "provisionalEffectiveText": "Okkotsu's",
+      "independentlyReviewedEvidence": "Raw 'Okotsu's' and original CC151 share phonetic spelling, but canonical surname is 'Okkotsu'; source-safe one-word orthographic candidate with original clock unchanged.",
+      "adjacentOriginal": [
+        {
+          "i": 875,
+          "w": "externalization"
+        },
+        {
+          "i": 876,
+          "w": "of"
+        },
+        {
+          "i": 878,
+          "w": "technique."
+        },
+        {
+          "i": 879,
+          "w": "It"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 898,
+      "rawOriginalText": "following.",
+      "rawStartSeconds": 830.298,
+      "rawEndSeconds": 830.698,
+      "originalWhisperConfidence": 0.817,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 152,
+          "text": "remained with him after Rika Orimoto passed on While connected to Rika through the ring, he gains the Use following of his cursed",
+          "time": [
+            824,
+            833
+          ]
+        }
+      ],
+      "independentPass2Category": "MALFORMED_CC_NARRATOR_SPLIT",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "CC152 rearranges 'Use following of his cursed'; original raw phrase 'he gains the following. Use of his cursed technique' makes narrative sense; CC interleaving is not reliable source ordering.",
+      "adjacentOriginal": [
+        {
+          "i": 896,
+          "w": "gains"
+        },
+        {
+          "i": 897,
+          "w": "the"
+        },
+        {
+          "i": 899,
+          "w": "Use"
+        },
+        {
+          "i": 900,
+          "w": "of"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 904,
+      "rawOriginalText": "the",
+      "rawStartSeconds": 832.999,
+      "rawEndSeconds": 833.079,
+      "originalWhisperConfidence": 0.877,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 152,
+          "text": "remained with him after Rika Orimoto passed on While connected to Rika through the ring, he gains the Use following of his cursed",
+          "time": [
+            824,
+            833
+          ]
+        },
+        {
+          "cue": 153,
+          "text": "technique, the complete manifestation of And Rika the cursed energy supplied by Rika",
+          "time": [
+            832,
+            838
+          ]
+        }
+      ],
+      "independentPass2Category": "MALFORMED_CC_NARRATOR_SPLIT",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "CC153 interleaves 'And Rika' through otherwise coherent original narrator sequence; no source-stamped reason to reorder raw indexes.",
+      "adjacentOriginal": [
+        {
+          "i": 902,
+          "w": "cursed"
+        },
+        {
+          "i": 903,
+          "w": "technique,"
+        },
+        {
+          "i": 905,
+          "w": "complete"
+        },
+        {
+          "i": 906,
+          "w": "manifestation"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 915,
+      "rawOriginalText": "Rika.",
+      "rawStartSeconds": 836.842,
+      "rawEndSeconds": 837.122,
+      "originalWhisperConfidence": 0.895,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 153,
+          "text": "technique, the complete manifestation of And Rika the cursed energy supplied by Rika",
+          "time": [
+            832,
+            838
+          ]
+        }
+      ],
+      "independentPass2Category": "DUPLICATE_OR_LAYERED_DIALOGUE_UNRESOLVED",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Original raw915 and916 are both 'Rika.' with identical start836.842s and overlapping end837.122/837.162; CC153 contains a single Rika. Could be double ASR hit; do not delete without audio proof.",
+      "adjacentOriginal": [
+        {
+          "i": 913,
+          "w": "supplied"
+        },
+        {
+          "i": 914,
+          "w": "by"
+        },
+        {
+          "i": 916,
+          "w": "Rika."
+        },
+        {
+          "i": 917,
+          "w": "Yuta"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 916,
+      "rawOriginalText": "Rika.",
+      "rawStartSeconds": 836.842,
+      "rawEndSeconds": 837.163,
+      "originalWhisperConfidence": 0.855,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 153,
+          "text": "technique, the complete manifestation of And Rika the cursed energy supplied by Rika",
+          "time": [
+            832,
+            838
+          ]
+        }
+      ],
+      "independentPass2Category": "DUPLICATE_OR_LAYERED_DIALOGUE_UNRESOLVED",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Same-time duplicate of raw915 at836.842s; do not burn two native captions or mutate original baseline without verification.",
+      "adjacentOriginal": [
+        {
+          "i": 914,
+          "w": "by"
+        },
+        {
+          "i": 915,
+          "w": "Rika."
+        },
+        {
+          "i": 917,
+          "w": "Yuta"
+        },
+        {
+          "i": 918,
+          "w": "can"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 932,
+      "rawOriginalText": "Don't",
+      "rawStartSeconds": 854.33,
+      "rawEndSeconds": 854.591,
+      "originalWhisperConfidence": 0.666,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 156,
+          "text": "Don't move.",
+          "time": [
+            853,
+            856
+          ]
+        }
+      ],
+      "independentPass2Category": "SPEECH_BOUNDARY_AFTER_GAP",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "CC156 'Don't move' around853–856 follows4.906s raw word-free interval849.424–854.330; actual first actor phoneme boundary unknown.",
+      "adjacentOriginal": [
+        {
+          "i": 930,
+          "w": "underestimate"
+        },
+        {
+          "i": 931,
+          "w": "me."
+        },
+        {
+          "i": 933,
+          "w": "move."
+        },
+        {
+          "i": 934,
+          "w": "Snake"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 934,
+      "rawOriginalText": "Snake",
+      "rawStartSeconds": 856.093,
+      "rawEndSeconds": 856.373,
+      "originalWhisperConfidence": 0.33,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 156,
+          "text": "Don't move.",
+          "time": [
+            853,
+            856
+          ]
+        },
+        {
+          "cue": 157,
+          "text": "Snake eyes and I fangs.",
+          "time": [
+            855,
+            858
+          ]
+        }
+      ],
+      "independentPass2Category": "NAMED_TECHNIQUE_UNCERTAIN",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Named cursed-speech command 'Snake eyes and fangs' in original raw/CC157 has WhisperX confidence .330 for Snake; CC inserts 'I' before fangs; no proof for extra word.",
+      "adjacentOriginal": [
+        {
+          "i": 932,
+          "w": "Don't"
+        },
+        {
+          "i": 933,
+          "w": "move."
+        },
+        {
+          "i": 935,
+          "w": "eyes"
+        },
+        {
+          "i": 936,
+          "w": "and"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 936,
+      "rawOriginalText": "and",
+      "rawStartSeconds": 856.673,
+      "rawEndSeconds": 856.814,
+      "originalWhisperConfidence": 0.45,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 157,
+          "text": "Snake eyes and I fangs.",
+          "time": [
+            855,
+            858
+          ]
+        }
+      ],
+      "independentPass2Category": "NAMED_TECHNIQUE_UNCERTAIN",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'and' ~857s has confidence .450 while cue157 malformed 'and I fangs'; do not insert 'I' with guessed word clock.",
+      "adjacentOriginal": [
+        {
+          "i": 934,
+          "w": "Snake"
+        },
+        {
+          "i": 935,
+          "w": "eyes"
+        },
+        {
+          "i": 937,
+          "w": "fangs."
+        },
+        {
+          "i": 938,
+          "w": "I"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 939,
+      "rawOriginalText": "can't",
+      "rawStartSeconds": 858.015,
+      "rawEndSeconds": 858.235,
+      "originalWhisperConfidence": 0.373,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 157,
+          "text": "Snake eyes and I fangs.",
+          "time": [
+            855,
+            858
+          ]
+        },
+        {
+          "cue": 158,
+          "text": "can't move.",
+          "time": [
+            857,
+            860
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'can't' matches CC158 'I can't move' but confidence .373; phrase timing review needed.",
+      "adjacentOriginal": [
+        {
+          "i": 937,
+          "w": "fangs."
+        },
+        {
+          "i": 938,
+          "w": "I"
+        },
+        {
+          "i": 940,
+          "w": "move."
+        },
+        {
+          "i": 941,
+          "w": "You"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 941,
+      "rawOriginalText": "You",
+      "rawStartSeconds": 865.569,
+      "rawEndSeconds": 865.81,
+      "originalWhisperConfidence": 0.731,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 159,
+          "text": "Oh, man. You are super sweet, huh?",
+          "time": [
+            864,
+            868
+          ]
+        }
+      ],
+      "independentPass2Category": "UNINDEXED_CC_DIALOGUE_PREFIX",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Original CC159 begins 'Oh, man.' before raw 'You' at865.569; absent intro cannot receive invented source times.",
+      "adjacentOriginal": [
+        {
+          "i": 939,
+          "w": "can't"
+        },
+        {
+          "i": 940,
+          "w": "move."
+        },
+        {
+          "i": 942,
+          "w": "are"
+        },
+        {
+          "i": 943,
+          "w": "super"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 945,
+      "rawOriginalText": "huh?",
+      "rawStartSeconds": 867.997,
+      "rawEndSeconds": 868.799,
+      "originalWhisperConfidence": 0.793,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 159,
+          "text": "Oh, man. You are super sweet, huh?",
+          "time": [
+            864,
+            868
+          ]
+        },
+        {
+          "cue": 160,
+          "text": "Rika.",
+          "time": [
+            867,
+            871
+          ]
+        }
+      ],
+      "independentPass2Category": "ADJACENT_SPEAKER_BOUNDARY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'huh?' and CC159 overlap next CC160 'Rika.'; utterance/speaker boundary is uncertain.",
+      "adjacentOriginal": [
+        {
+          "i": 943,
+          "w": "super"
+        },
+        {
+          "i": 944,
+          "w": "sweet,"
+        },
+        {
+          "i": 946,
+          "w": "We"
+        },
+        {
+          "i": 947,
+          "w": "got"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 946,
+      "rawOriginalText": "We",
+      "rawStartSeconds": 870.083,
+      "rawEndSeconds": 870.183,
+      "originalWhisperConfidence": 0.812,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 160,
+          "text": "Rika.",
+          "time": [
+            867,
+            871
+          ]
+        }
+      ],
+      "independentPass2Category": "CC_CONFLICT_DIALOGUE",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'We' at870.080 starts 'We got it.' whereas CC160 is only 'Rika.'; do not replace raw source transcript from subtitle mismatch.",
+      "adjacentOriginal": [
+        {
+          "i": 944,
+          "w": "sweet,"
+        },
+        {
+          "i": 945,
+          "w": "huh?"
+        },
+        {
+          "i": 947,
+          "w": "got"
+        },
+        {
+          "i": 948,
+          "w": "it."
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 947,
+      "rawOriginalText": "got",
+      "rawStartSeconds": 870.244,
+      "rawEndSeconds": 870.344,
+      "originalWhisperConfidence": 0.21,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 160,
+          "text": "Rika.",
+          "time": [
+            867,
+            871
+          ]
+        }
+      ],
+      "independentPass2Category": "CC_CONFLICT_DIALOGUE",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'got' at870.4 low confidence .210; CC160/161 have no phrase 'We got it'; original speech unresolved.",
+      "adjacentOriginal": [
+        {
+          "i": 945,
+          "w": "huh?"
+        },
+        {
+          "i": 946,
+          "w": "We"
+        },
+        {
+          "i": 948,
+          "w": "it."
+        },
+        {
+          "i": 949,
+          "w": "Great!"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 948,
+      "rawOriginalText": "it.",
+      "rawStartSeconds": 871.066,
+      "rawEndSeconds": 871.247,
+      "originalWhisperConfidence": 0.423,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 160,
+          "text": "Rika.",
+          "time": [
+            867,
+            871
+          ]
+        },
+        {
+          "cue": 161,
+          "text": "Great. Yeah.",
+          "time": [
+            871,
+            873
+          ]
+        }
+      ],
+      "independentPass2Category": "CC_CONFLICT_DIALOGUE",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'it.' at871s low confidence .423; CC160 Rika /CC161 Great Yeah conflicts; don't relabel raw times.",
+      "adjacentOriginal": [
+        {
+          "i": 946,
+          "w": "We"
+        },
+        {
+          "i": 947,
+          "w": "got"
+        },
+        {
+          "i": 949,
+          "w": "Great!"
+        },
+        {
+          "i": 950,
+          "w": "Yeah!"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 949,
+      "rawOriginalText": "Great!",
+      "rawStartSeconds": 871.267,
+      "rawEndSeconds": 871.728,
+      "originalWhisperConfidence": 0.338,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 161,
+          "text": "Great. Yeah.",
+          "time": [
+            871,
+            873
+          ]
+        }
+      ],
+      "independentPass2Category": "PUNCTUATION_ONLY_CONTEXTUAL",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'Great!' at about871.3 matches CC161 'Great.' words, punctuation is editorial (not actual acoustic evidence).",
+      "adjacentOriginal": [
+        {
+          "i": 947,
+          "w": "got"
+        },
+        {
+          "i": 948,
+          "w": "it."
+        },
+        {
+          "i": 950,
+          "w": "Yeah!"
+        },
+        {
+          "i": 951,
+          "w": "That"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 951,
+      "rawOriginalText": "That",
+      "rawStartSeconds": 874.534,
+      "rawEndSeconds": 877.54,
+      "originalWhisperConfidence": 0.763,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 162,
+          "text": "Oh, no. That was",
+          "time": [
+            874,
+            882
+          ]
+        }
+      ],
+      "independentPass2Category": "UNINDEXED_CC_PREFIX_LONG_HELD_WORD",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "CC162 begins 'Oh, no. That was' but raw has no 'Oh, no.' word; raw 'That' lasts3.006s (874.534–877.540) then gap to raw 'was'880.565.",
+      "adjacentOriginal": [
+        {
+          "i": 949,
+          "w": "Great!"
+        },
+        {
+          "i": 950,
+          "w": "Yeah!"
+        },
+        {
+          "i": 952,
+          "w": "was"
+        },
+        {
+          "i": 953,
+          "w": "close."
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 952,
+      "rawOriginalText": "was",
+      "rawStartSeconds": 880.565,
+      "rawEndSeconds": 881.066,
+      "originalWhisperConfidence": 0.827,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 162,
+          "text": "Oh, no. That was",
+          "time": [
+            874,
+            882
+          ]
+        },
+        {
+          "cue": 163,
+          "text": "close. You can't get rid of me that easy!",
+          "time": [
+            881,
+            886
+          ]
+        }
+      ],
+      "independentPass2Category": "GAP_INSIDE_SOURCE_UTTERANCE",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw 'was' starts880.565 after3.025s without indexed words from raw951; CC162 wide cue does not prove actor word position.",
+      "adjacentOriginal": [
+        {
+          "i": 950,
+          "w": "Yeah!"
+        },
+        {
+          "i": 951,
+          "w": "That"
+        },
+        {
+          "i": 953,
+          "w": "close."
+        },
+        {
+          "i": 954,
+          "w": "You"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 955,
+      "rawOriginalText": "can't",
+      "rawStartSeconds": 882.869,
+      "rawEndSeconds": 883.129,
+      "originalWhisperConfidence": 0.495,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 163,
+          "text": "close. You can't get rid of me that easy!",
+          "time": [
+            881,
+            886
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "CC163 matches 'can't' but confidence .495; not independently acoustic-timed.",
+      "adjacentOriginal": [
+        {
+          "i": 953,
+          "w": "close."
+        },
+        {
+          "i": 954,
+          "w": "You"
+        },
+        {
+          "i": 956,
+          "w": "get"
+        },
+        {
+          "i": 957,
+          "w": "rid"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 956,
+      "rawOriginalText": "get",
+      "rawStartSeconds": 883.55,
+      "rawEndSeconds": 883.71,
+      "originalWhisperConfidence": 0.476,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 163,
+          "text": "close. You can't get rid of me that easy!",
+          "time": [
+            881,
+            886
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "CC163 matches 'get' but confidence .476; not independently acoustic-timed.",
+      "adjacentOriginal": [
+        {
+          "i": 954,
+          "w": "You"
+        },
+        {
+          "i": 955,
+          "w": "can't"
+        },
+        {
+          "i": 957,
+          "w": "rid"
+        },
+        {
+          "i": 958,
+          "w": "of"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 957,
+      "rawOriginalText": "rid",
+      "rawStartSeconds": 883.77,
+      "rawEndSeconds": 883.911,
+      "originalWhisperConfidence": 0.382,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 163,
+          "text": "close. You can't get rid of me that easy!",
+          "time": [
+            881,
+            886
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "CC163 matches 'rid' but confidence .382; not independently acoustic-timed.",
+      "adjacentOriginal": [
+        {
+          "i": 955,
+          "w": "can't"
+        },
+        {
+          "i": 956,
+          "w": "get"
+        },
+        {
+          "i": 958,
+          "w": "of"
+        },
+        {
+          "i": 959,
+          "w": "me"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 958,
+      "rawOriginalText": "of",
+      "rawStartSeconds": 883.991,
+      "rawEndSeconds": 884.311,
+      "originalWhisperConfidence": 0.426,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 163,
+          "text": "close. You can't get rid of me that easy!",
+          "time": [
+            881,
+            886
+          ]
+        }
+      ],
+      "independentPass2Category": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "CC163 matches 'of' but confidence .426; not independently acoustic-timed.",
+      "adjacentOriginal": [
+        {
+          "i": 956,
+          "w": "get"
+        },
+        {
+          "i": 957,
+          "w": "rid"
+        },
+        {
+          "i": 959,
+          "w": "me"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 959,
+      "rawOriginalText": "me",
+      "rawStartSeconds": 884.351,
+      "rawEndSeconds": 884.512,
+      "originalWhisperConfidence": 0.583,
+      "sourceEnglishDubCcCues": [
+        {
+          "cue": 163,
+          "text": "close. You can't get rid of me that easy!",
+          "time": [
+            881,
+            886
+          ]
+        }
+      ],
+      "independentPass2Category": "CONTINUATION_NEXT_BATCH",
+      "provisionalEffectiveText": null,
+      "independentlyReviewedEvidence": "Raw sentence ends shard on 'me' at884.512 but CC163 continues 'that easy!' and raw960 'that' begins884.572; must carry phrase across Phase52 boundary.",
+      "adjacentOriginal": [
+        {
+          "i": 957,
+          "w": "rid"
+        },
+        {
+          "i": 958,
+          "w": "of"
+        }
+      ],
+      "originalActorWordsDirectlyListenedTo": false,
+      "authoritativeSourceWordTimeModified": false,
+      "springApproved": false
+    }
+  ],
+  "wordFreeGapDecisions": [
+    {
+      "betweenOriginalIndexes": [
+        814,
+        815
+      ],
+      "originalWordFreeInterval": [
+        779.91,
+        785.976
+      ],
+      "durationSeconds": 6.066,
+      "dubCCClues": [
+        {
+          "cue": 142,
+          "time": [
+            778,
+            782
+          ],
+          "text": "Guess it wasn't you."
+        },
+        {
+          "cue": 143,
+          "time": [
+            785,
+            790
+          ],
+          "text": "I wanted to gain more distance from everyone in the stadium."
+        }
+      ],
+      "classification": "SPEECH_OR_PAUSE_UNPROVED_NOT_AUTHORITATIVE_SILENCE",
+      "nativeCaptionsAllowed": false,
+      "note": "Between CC142 ending and CC143 beginning; likely transition but cannot certify no speech from text alone."
+    },
+    {
+      "betweenOriginalIndexes": [
+        833,
+        834
+      ],
+      "originalWordFreeInterval": [
+        791.605,
+        796.71
+      ],
+      "durationSeconds": 5.105,
+      "dubCCClues": [
+        {
+          "cue": 144,
+          "time": [
+            788,
+            792
+          ],
+          "text": "Keep them out of harm's way."
+        },
+        {
+          "cue": 145,
+          "time": [
+            791,
+            800
+          ],
+          "text": "Come to me, Rika."
+        }
+      ],
+      "classification": "SPEECH_OR_PAUSE_UNPROVED_NOT_AUTHORITATIVE_SILENCE",
+      "nativeCaptionsAllowed": false,
+      "note": "Raw 'Oh well.' at791.605 then next words at796.710; CC145 broad; source silence/speech uncertain."
+    },
+    {
+      "betweenOriginalIndexes": [
+        931,
+        932
+      ],
+      "originalWordFreeInterval": [
+        849.424,
+        854.33
+      ],
+      "durationSeconds": 4.906,
+      "dubCCClues": [
+        {
+          "cue": 155,
+          "time": [
+            844,
+            850
+          ],
+          "text": "Okay, let's go Don't underestimate me."
+        },
+        {
+          "cue": 156,
+          "time": [
+            853,
+            856
+          ],
+          "text": "Don't move."
+        },
+        {
+          "cue": 157,
+          "time": [
+            855,
+            858
+          ],
+          "text": "Snake eyes and I fangs."
+        }
+      ],
+      "classification": "SPEECH_OR_PAUSE_UNPROVED_NOT_AUTHORITATIVE_SILENCE",
+      "nativeCaptionsAllowed": false,
+      "note": "Long gap between native reaction and 'Don't move'; cue156 begins853, gap may contain leading command/sound."
+    },
+    {
+      "betweenOriginalIndexes": [
+        940,
+        941
+      ],
+      "originalWordFreeInterval": [
+        858.876,
+        865.569
+      ],
+      "durationSeconds": 6.693,
+      "dubCCClues": [
+        {
+          "cue": 157,
+          "time": [
+            855,
+            858
+          ],
+          "text": "Snake eyes and I fangs."
+        },
+        {
+          "cue": 158,
+          "time": [
+            857,
+            860
+          ],
+          "text": "can't move."
+        },
+        {
+          "cue": 159,
+          "time": [
+            864,
+            868
+          ],
+          "text": "Oh, man. You are super sweet, huh?"
+        },
+        {
+          "cue": 160,
+          "time": [
+            867,
+            871
+          ],
+          "text": "Rika."
+        }
+      ],
+      "classification": "SPEECH_OR_PAUSE_UNPROVED_NOT_AUTHORITATIVE_SILENCE",
+      "nativeCaptionsAllowed": false,
+      "note": "CC159 'Oh, man.' begins at864 before next indexed 'You'865.569; true actor prefix potentially missing."
+    },
+    {
+      "betweenOriginalIndexes": [
+        951,
+        952
+      ],
+      "originalWordFreeInterval": [
+        877.54,
+        880.565
+      ],
+      "durationSeconds": 3.025,
+      "dubCCClues": [
+        {
+          "cue": 162,
+          "time": [
+            874,
+            882
+          ],
+          "text": "Oh, no. That was"
+        },
+        {
+          "cue": 163,
+          "time": [
+            881,
+            886
+          ],
+          "text": "close. You can't get rid of me that easy!"
+        }
+      ],
+      "classification": "SPEECH_OR_PAUSE_UNPROVED_NOT_AUTHORITATIVE_SILENCE",
+      "nativeCaptionsAllowed": false,
+      "note": "3.025s span between 'That' and 'was'; CC162 includes unindexed 'Oh, no.' nearby and cannot time the source words."
+    }
+  ],
+  "meaningfulUnindexedOrOverlapRisks": [
+    {
+      "interval": [
+        863.5,
+        865.569
+      ],
+      "rawIndices": [
+        940,
+        941
+      ],
+      "cc": [
+        159
+      ],
+      "problem": "CC159 'Oh, man.' lacks authenticated indexed actor source word times; do not add from cue clock."
+    },
+    {
+      "interval": [
+        874,
+        874.534
+      ],
+      "rawIndices": [
+        950,
+        951
+      ],
+      "cc": [
+        162
+      ],
+      "problem": "CC162 'Oh, no.' precedes raw 'That', no independent actor word times; may overlap unindexed region."
+    },
+    {
+      "interval": [
+        884.512,
+        886
+      ],
+      "rawIndices": [
+        959,
+        960
+      ],
+      "cc": [
+        163
+      ],
+      "problem": "Final clause 'that easy!' crosses current shard into next original indices; do not truncate speech at 959."
+    },
+    {
+      "interval": [
+        800.012,
+        802.66
+      ],
+      "rawIndices": [
+        840,
+        841
+      ],
+      "cc": [
+        146,
+        147
+      ],
+      "problem": "Original raw word overlap at editor transition; preserve raw clocks; no double/native caption collision."
+    },
+    {
+      "interval": [
+        836.842,
+        837.162
+      ],
+      "rawIndices": [
+        915,
+        916
+      ],
+      "cc": [
+        153
+      ],
+      "problem": "Two same-start original Rika words, possible duplicate. Both remain baseline pending supported suppression."
+    }
+  ],
+  "tentativeTextOnlyEdits": [
+    {
+      "index": 811,
+      "old": "guess",
+      "pass2": "Guess",
+      "pass1": "Guess",
+      "historicalPass2": null,
+      "kind": "CASE_ONLY"
+    },
+    {
+      "index": 877,
+      "old": "Okotsu's",
+      "pass2": "Okkotsu's",
+      "pass1": "Okkotsu's",
+      "historicalPass2": "Okkotsu's",
+      "kind": "CANONICAL_NAME"
+    }
+  ],
+  "priorPassComparison": {
+    "priorTargetedCorrectionPass1": "docs/transcript-verification/source-119-correction-pass1-0800-0959.json",
+    "priorHistoricalFullPass2": "docs/transcript-verification/source-119-pass2-800-959.json",
+    "reviewedIndexCount": 160,
+    "flaggedUnionFromPriorPass1": 40,
+    "proposedOneToOneChanges": [
+      {
+        "index": 811,
+        "old": "guess",
+        "pass2": "Guess",
+        "pass1": "Guess",
+        "historicalPass2": null,
+        "kind": "CASE_ONLY"
+      },
+      {
+        "index": 877,
+        "old": "Okotsu's",
+        "pass2": "Okkotsu's",
+        "pass1": "Okkotsu's",
+        "historicalPass2": "Okkotsu's",
+        "kind": "CANONICAL_NAME"
+      }
+    ],
+    "proposalDisagreementsWithTargetedPass1": [],
+    "historicalPass2AndCurrentCorrectionPass2AreDistinctStages": true,
+    "noActualActorAudioListening": true,
+    "noFinalCorrectionApproval": true
+  },
+  "unapprovedLexicalIssues": [
+    "raw841 Is vs CC Has; source native question not verified",
+    "raw849 Any vs CC And he's; 1-to-2 spoken-word misalignment",
+    "raw915/916 same-start Rika cannot be silently deduplicated",
+    "raw946–948 We got it versus CC Rika",
+    "raw832–833 Oh well absent from CC, not suppressed",
+    "raw766 own vs CC old from prior shard remains open",
+    "source CC-prefix 'Oh, man', 'Oh, no', and next-shard 'that easy' need original audio clock"
+  ],
+  "rawWordsOrSourceTimesChanged": false,
+  "correctionOverlaySubmitted": false,
+  "springVerificationSubmitted": false,
+  "springReadback": {
+    "controlIssue": 3241,
+    "httpStatus": 404,
+    "error": "No current full-episode transcript verification exists for sourceContentId=119",
+    "ready": false,
+    "zeroAmbiguityProven": false
+  },
+  "sourceActorNativeCaptionsApproved": false,
+  "creatorNarrationOrTtsQaPerformed": false,
+  "renderStarted": false,
+  "paidComputeStarted": false,
+  "youtubeWritePerformed": false,
+  "next": "Phase52 independent targeted source119 Correction Pass2 original indexes960–1119, include all meaningful omitted and displaced actor dialogue and adjacent context; continue remaining scope through1732, reconcile both correction passes, approve evidence-backed final overlay, submit source-fingerprint-exact full Spring verification and independently read back READY/zero ambiguous spans. No script/FinalPlan/render before this hard gate."
+}
