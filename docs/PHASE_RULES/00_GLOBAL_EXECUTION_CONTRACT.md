@@ -1,5 +1,8 @@
 # Global phase execution, correction and escalation contract
 
+> **2026-10-11 USER MANDATE — CONTINUE TO ACTUAL COMPLETION; NO ARTIFICIAL CHECKPOINT STOPS.** On a request to continue project execution, do all useful, safe, authorized work toward the current owning phase's REAL accepted exit in the current response. A saved checkpoint, GitHub commit, interim count/report, partial correction, or a few fixes are NOT reasons to end execution or request another user `continue`. Stop only for a genuinely unavoidable blocker (state its concrete proof), an essential user decision/permission (state the exact decision), completed acceptance, or an actual message/tool execution limit. If limited by execution/time budget, explain that specific limit and the exact unfinished work; never manufacture an arbitrary phase boundary or misuse ACTION REQUIRED to secure the next prompt. If a tool fails, pursue other safe available paths first. Preserve useful incremental commits DURING work without treating them as the finish line. This does NOT permit claiming an unverified result, unsafe forced approvals, unauthorized paid processing or publishing.
+
+
 **Binding 2026-10-11 rule** for every agent, every production phase and all continuing chats. Read fully along with [phase router](INDEX.md), root `AGENTS.md` and `docs/AGENT_BOOTSTRAP.md`.
 
 ## 1. Single ownership and non-repeat
