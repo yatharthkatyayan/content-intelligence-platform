@@ -1,0 +1,350 @@
+{
+  "schema": "source119-phase58-nine-neighbor-word-boundary-adjudication-v1",
+  "phase": 58,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "inputBranchCommit": "f2505a31af77e82c1638a8af99a576917602e1ad",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "totalOriginalWordCount": 1733,
+  "nineIndices": [
+    345,
+    346,
+    383,
+    385,
+    386,
+    400,
+    401,
+    402,
+    403
+  ],
+  "scope": "NEWLY_DISCOVERED_PASS2_ONLY_NEIGHBORING_PUNCTUATION_AND_CAPITALIZATION",
+  "reviewMode": "Source raw word identities and independently original-dub CC cue lexical sentence boundaries; original CC timing is NOT per-word audio timing. Same operator reading both saved references, not blind direct dubbed audio audition.",
+  "pass1ActualWordIdentityAndContextEvidence": [
+    {
+      "originalIndex": 345,
+      "immutableText": "dead",
+      "proposedEffectiveText": "dead.",
+      "originalWordTimeSeconds": [
+        369.808,
+        370.148
+      ],
+      "rawWhisperConfidence": 0.901,
+      "precedingRawContext": "back from the",
+      "followingRawContext": "people who lived",
+      "originalDubCC": [
+        {
+          "cue": 64,
+          "start": 367,
+          "end": 371,
+          "text": "To us from the old school, this means coming back from the dead."
+        }
+      ],
+      "actualSourceCCIssue": 3083,
+      "actualSpringRawIssue": 3081,
+      "pass1ContextualProposal": "CC64 closes sentence after 'dead', before independent CC65 begins People",
+      "lexicalCoreUnchanged": true,
+      "needsAudioTimingRetestForNativeCaptions": true,
+      "wordClockChanged": false,
+      "finalSpringApproved": false
+    },
+    {
+      "originalIndex": 346,
+      "immutableText": "people",
+      "proposedEffectiveText": "People",
+      "originalWordTimeSeconds": [
+        370.769,
+        371.009
+      ],
+      "rawWhisperConfidence": 0.828,
+      "precedingRawContext": "from the dead",
+      "followingRawContext": "who lived out",
+      "originalDubCC": [
+        {
+          "cue": 65,
+          "start": 370,
+          "end": 377,
+          "text": "People who lived out their lives without regrets wouldn't accept Kenjaku's offer, would they?"
+        }
+      ],
+      "actualSourceCCIssue": 3083,
+      "actualSpringRawIssue": 3081,
+      "pass1ContextualProposal": "CC65 starts separate new speaker/sentence People who lived",
+      "lexicalCoreUnchanged": true,
+      "needsAudioTimingRetestForNativeCaptions": true,
+      "wordClockChanged": false,
+      "finalSpringApproved": false
+    },
+    {
+      "originalIndex": 383,
+      "immutableText": "you",
+      "proposedEffectiveText": "You",
+      "originalWordTimeSeconds": [
+        397.109,
+        397.229
+      ],
+      "rawWhisperConfidence": 0.921,
+      "precedingRawContext": "or lovers. huh",
+      "followingRawContext": "know what until",
+      "originalDubCC": [
+        {
+          "cue": 72,
+          "start": 396,
+          "end": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        }
+      ],
+      "actualSourceCCIssue": 3083,
+      "actualSpringRawIssue": 3081,
+      "pass1ContextualProposal": "CC72 begins 'You know what?', after separate CC71 'Huh?'",
+      "lexicalCoreUnchanged": true,
+      "needsAudioTimingRetestForNativeCaptions": true,
+      "wordClockChanged": false,
+      "finalSpringApproved": false
+    },
+    {
+      "originalIndex": 385,
+      "immutableText": "what",
+      "proposedEffectiveText": "what?",
+      "originalWordTimeSeconds": [
+        397.489,
+        397.689
+      ],
+      "rawWhisperConfidence": 0.872,
+      "precedingRawContext": "huh you know",
+      "followingRawContext": "until recently I",
+      "originalDubCC": [
+        {
+          "cue": 72,
+          "start": 396,
+          "end": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        }
+      ],
+      "actualSourceCCIssue": 3083,
+      "actualSpringRawIssue": 3081,
+      "pass1ContextualProposal": "CC72 has question boundary after what",
+      "lexicalCoreUnchanged": true,
+      "needsAudioTimingRetestForNativeCaptions": true,
+      "wordClockChanged": false,
+      "finalSpringApproved": false
+    },
+    {
+      "originalIndex": 386,
+      "immutableText": "until",
+      "proposedEffectiveText": "Until",
+      "originalWordTimeSeconds": [
+        398.03,
+        398.29
+      ],
+      "rawWhisperConfidence": 0.888,
+      "precedingRawContext": "you know what",
+      "followingRawContext": "recently I didn't",
+      "originalDubCC": [
+        {
+          "cue": 72,
+          "start": 396,
+          "end": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        }
+      ],
+      "actualSourceCCIssue": 3083,
+      "actualSpringRawIssue": 3081,
+      "pass1ContextualProposal": "CC72 follows 'You know what?' with 'Until recently...'",
+      "lexicalCoreUnchanged": true,
+      "needsAudioTimingRetestForNativeCaptions": true,
+      "wordClockChanged": false,
+      "finalSpringApproved": false
+    },
+    {
+      "originalIndex": 400,
+      "immutableText": "you",
+      "proposedEffectiveText": "you.",
+      "originalWordTimeSeconds": [
+        401.554,
+        401.694
+      ],
+      "rawWhisperConfidence": 0.751,
+      "precedingRawContext": "feel sorry for",
+      "followingRawContext": "this feeling it's",
+      "originalDubCC": [
+        {
+          "cue": 73,
+          "start": 400,
+          "end": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        }
+      ],
+      "actualSourceCCIssue": 3083,
+      "actualSpringRawIssue": 3081,
+      "pass1ContextualProposal": "CC73 concludes '...feel sorry for you.' before new phrase",
+      "lexicalCoreUnchanged": true,
+      "needsAudioTimingRetestForNativeCaptions": true,
+      "wordClockChanged": false,
+      "finalSpringApproved": false
+    },
+    {
+      "originalIndex": 401,
+      "immutableText": "this",
+      "proposedEffectiveText": "This",
+      "originalWordTimeSeconds": [
+        402.776,
+        402.956
+      ],
+      "rawWhisperConfidence": 0.836,
+      "precedingRawContext": "sorry for you",
+      "followingRawContext": "feeling it's like",
+      "originalDubCC": [
+        {
+          "cue": 73,
+          "start": 400,
+          "end": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        }
+      ],
+      "actualSourceCCIssue": 3083,
+      "actualSpringRawIssue": 3081,
+      "pass1ContextualProposal": "CC73 begins new sentence 'This feeling.'",
+      "lexicalCoreUnchanged": true,
+      "needsAudioTimingRetestForNativeCaptions": true,
+      "wordClockChanged": false,
+      "finalSpringApproved": false
+    },
+    {
+      "originalIndex": 402,
+      "immutableText": "feeling",
+      "proposedEffectiveText": "feeling.",
+      "originalWordTimeSeconds": [
+        403.176,
+        403.597
+      ],
+      "rawWhisperConfidence": 0.751,
+      "precedingRawContext": "for you this",
+      "followingRawContext": "it's like he's",
+      "originalDubCC": [
+        {
+          "cue": 73,
+          "start": 400,
+          "end": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        }
+      ],
+      "actualSourceCCIssue": 3083,
+      "actualSpringRawIssue": 3081,
+      "pass1ContextualProposal": "CC73 closes phrase 'This feeling.'",
+      "lexicalCoreUnchanged": true,
+      "needsAudioTimingRetestForNativeCaptions": true,
+      "wordClockChanged": false,
+      "finalSpringApproved": false
+    },
+    {
+      "originalIndex": 403,
+      "immutableText": "it's",
+      "proposedEffectiveText": "It's",
+      "originalWordTimeSeconds": [
+        404.118,
+        404.238
+      ],
+      "rawWhisperConfidence": 0.79,
+      "precedingRawContext": "you this feeling",
+      "followingRawContext": "like he's hunting",
+      "originalDubCC": [
+        {
+          "cue": 74,
+          "start": 404,
+          "end": 407,
+          "text": "It's like he's hunting for things that trigger me."
+        }
+      ],
+      "actualSourceCCIssue": 3083,
+      "actualSpringRawIssue": 3081,
+      "pass1ContextualProposal": "CC74 independently begins 'It's like...' following preceding CC73 phrase",
+      "lexicalCoreUnchanged": true,
+      "needsAudioTimingRetestForNativeCaptions": true,
+      "wordClockChanged": false,
+      "finalSpringApproved": false
+    }
+  ],
+  "proposedTextOnlyCasePunctuationCorrections": [
+    {
+      "originalIndex": 345,
+      "from": "dead",
+      "to": "dead.",
+      "lexicalTokensUnchanged": true,
+      "proposedEffectiveTextStagedInLedger": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 346,
+      "from": "people",
+      "to": "People",
+      "lexicalTokensUnchanged": true,
+      "proposedEffectiveTextStagedInLedger": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 383,
+      "from": "you",
+      "to": "You",
+      "lexicalTokensUnchanged": true,
+      "proposedEffectiveTextStagedInLedger": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 385,
+      "from": "what",
+      "to": "what?",
+      "lexicalTokensUnchanged": true,
+      "proposedEffectiveTextStagedInLedger": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 386,
+      "from": "until",
+      "to": "Until",
+      "lexicalTokensUnchanged": true,
+      "proposedEffectiveTextStagedInLedger": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 400,
+      "from": "you",
+      "to": "you.",
+      "lexicalTokensUnchanged": true,
+      "proposedEffectiveTextStagedInLedger": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 401,
+      "from": "this",
+      "to": "This",
+      "lexicalTokensUnchanged": true,
+      "proposedEffectiveTextStagedInLedger": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 402,
+      "from": "feeling",
+      "to": "feeling.",
+      "lexicalTokensUnchanged": true,
+      "proposedEffectiveTextStagedInLedger": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 403,
+      "from": "it's",
+      "to": "It's",
+      "lexicalTokensUnchanged": true,
+      "proposedEffectiveTextStagedInLedger": true,
+      "finalApproved": false
+    }
+  ],
+  "pass1HasAdditionalLexicalWordCorrections": false,
+  "pass1RawClocksMutated": false,
+  "pass2IndependentFullSourceFirstReviewCompleted": false,
+  "pass2NextAction": "Independently recheck actual Spring raw and original CC cue evidence across the same nine indices without treating the initial punctuation proposals as authoritative. Compare the sentence/utterance context to catch missed adjacent changes.",
+  "springVerifiedReady": false,
+  "renderAuthorized": false
+}
