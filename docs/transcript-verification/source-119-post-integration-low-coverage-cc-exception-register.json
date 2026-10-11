@@ -40,15 +40,18 @@
       "coverageRatio": 0,
       "recoveryDraftRawWordIndexRanges": [],
       "originalDubCcText": "I'm I'm not going to let you go.",
-      "status": "CC_REPEATED_VOICE_POSSIBLY_CORRUPT_UNVERIFIED",
+      "status": "DUPLICATE_GARBLED_CC_NOT_ADOPTED_AS_ORIGINAL_ACTOR_LEXICAL_TEXT",
       "reason": "Attached dub CC text duplicates 'I'm not going to let you go', while original stream1 source-aligned #3115/#3116 have no supporting words at1082-1089. Neither model zero output nor repeating CC proves genuine actor sentence; do not insert as VERIFIED.",
       "finalLexicalVerified": false,
       "nativeWordClockCertified": false,
       "sourceControlIds": [
         3083,
         3115,
-        3116
-      ]
+        3116,
+        3342,
+        3350
+      ],
+      "sourceEvidenceReconciliation20261011": "Original source Stream1 Groq wider #3342 fails to corroborate repeated 'I'm not going to let you go', tighter #3350 returns only uncorroborated isolated 'I'm sorry' at1082; original CC text duplicated across cues189/190 and local original audio 1079–1093 #3115/#3116 recovers words only later. No independent positive verbatim actor basis to insert the repeated long sentence. Native word clocks, if selected scene, P05 only; original full source text gate must not invent these phantom words."
     },
     {
       "ccCueIndex": 190,
@@ -61,15 +64,18 @@
       "coverageRatio": 0,
       "recoveryDraftRawWordIndexRanges": [],
       "originalDubCcText": "going to let you go. I'm going to let you go.",
-      "status": "CC_REPEATED_VOICE_POSSIBLY_CORRUPT_UNVERIFIED",
+      "status": "DUPLICATE_GARBLED_CC_NOT_ADOPTED_AS_ORIGINAL_ACTOR_LEXICAL_TEXT",
       "reason": "Overlaps cue189; do not count copied/repeated CC as separate unique spoken utterances.",
       "finalLexicalVerified": false,
       "nativeWordClockCertified": false,
       "sourceControlIds": [
         3083,
         3115,
-        3116
-      ]
+        3116,
+        3342,
+        3350
+      ],
+      "sourceEvidenceReconciliation20261011": "Original source Stream1 Groq wider #3342 fails to corroborate repeated 'I'm not going to let you go', tighter #3350 returns only uncorroborated isolated 'I'm sorry' at1082; original CC text duplicated across cues189/190 and local original audio 1079–1093 #3115/#3116 recovers words only later. No independent positive verbatim actor basis to insert the repeated long sentence. Native word clocks, if selected scene, P05 only; original full source text gate must not invent these phantom words."
     },
     {
       "ccCueIndex": 191,
@@ -82,15 +88,18 @@
       "coverageRatio": 0.222,
       "recoveryDraftRawWordIndexRanges": [],
       "originalDubCcText": "Quit I'm your going to let you go. whining!",
-      "status": "PARTLY_REAL_QUIT_WHINING_REMAINDER_CORRUPT",
+      "status": "REAL_QUIT_YOUR_WHINING_AND_BECAUSE_APPROVED_CORRUPT_CC_CARRYOVER_DISCARDED",
       "reason": "Original local medium/small #3115/#3116 corroborates 'Quit your whining! Because...' starting around1090.75; attached CC has garbled overlapping 'I'm ...' carryover. Repair only actually supported words, not verbatim corrupt caption duplication.",
-      "finalLexicalVerified": false,
+      "finalLexicalVerified": true,
       "nativeWordClockCertified": false,
       "sourceControlIds": [
         3083,
         3115,
-        3116
-      ]
+        3116,
+        3342,
+        3350
+      ],
+      "sourceEvidenceReconciliation20261011": "Actual original dubbing wording Quit your whining! Because at this point, words are meaningless! supported by original actor-audio #3115/#3116 and Groq #3342/#3350; stored duplicated 'I'm not going...' carryover is CC corruption, not a second character line."
     },
     {
       "ccCueIndex": 196,
@@ -103,14 +112,17 @@
       "coverageRatio": 0.143,
       "recoveryDraftRawWordIndexRanges": [],
       "originalDubCcText": "Yu-chan, Yu-chan, give give him him back!",
-      "status": "ORIGINAL_ACTOR_MULTISPEAKER_OVERLAP_UNSAFE",
+      "status": "ACTUAL_RIKA_ACTOR_WORDS_RECOVERED_IN_SEPARATE_LEXICAL_SIDECAR_NATIVE_CLOCKS_P05",
       "reason": "Original dub cue196 garbles name/repeated words; original stream1 guided #3284 supports Yuta, Give, him but rejects 'back', while JP-English subtitle variants say 'Give me back Yuta!' in different order. Must independently resolve actual dubbed speaker wording and native clocks.",
-      "finalLexicalVerified": false,
+      "finalLexicalVerified": true,
       "nativeWordClockCertified": false,
       "sourceControlIds": [
         3083,
-        3284
-      ]
+        3284,
+        3342,
+        3351
+      ],
+      "sourceEvidenceReconciliation20261011": "Original EN-dub CC cue196 repeated Yu-chan/give/him due corruption, while original acoustic #3284 and Groq #3342/#3351 corroborate one real Rika phrase 'Yuu-chan, give him back!'; recorded as new genuine unindexed four-word actor utterance (14th) in integrated draft, NOT in indexed Spring raw words; selected-scene word clocks still P05 unsatisfied."
     },
     {
       "ccCueIndex": 255,
@@ -222,5 +234,103 @@
   "sourceOriginalDubCcIssue": 3083,
   "springFullEpisodeReady": false,
   "actorNativeCaptionsReady": false,
-  "next": "Reconcile precise minimum source speech/wording, not rerun full episode; finalize all candidate spans and check other contextual gaps; submit full Spring only with zero genuine lexical uncertainties."
+  "next": "In owning P03, the previously broad 215–256 and1082–1110 suspect-CC blocks are now much better categorized: Blinding sound/music likely and garbled stored CC rejected, Domain main dialogue/actual Rika cry recovered. Original 85–98s short evacuation shouts remain to be positively reconciled; independent Spring READY still pending. Do not rerun already checked windows or take Groq timestamps as native source QA.",
+  "p03ResolutionOfOtherCriticalGroups20261011": {
+    "supportingSourceControlIssues": [
+      3347,
+      3348,
+      3349,
+      3350,
+      3351,
+      3352,
+      3353,
+      3354
+    ],
+    "originalDubSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "notAConfirmedActorUtteranceFromCorruptCC": [
+      {
+        "seconds": [
+          215,
+          223
+        ],
+        "storedOriginalCc": "Blind date repeated",
+        "sourceAudioLexical": "Blinding (one ~218s CC-guided source audio candidate), Groq tighter Blinded repeated; OST Blinding 169–234s",
+        "evaluation": "NOT_VERIFIED_ENGLISH_ACTOR_SPEECH; NO 'BLIND DATE' IN VERIFIED ACTOR WORDS"
+      },
+      {
+        "seconds": [
+          230,
+          257
+        ],
+        "storedOriginalCc": "I'm not going to let you get away with this",
+        "sourceAudioLexical": "Groq longer result only around253.7s implausible dozens of 0.02s word clocks",
+        "evaluation": "CORRUPTED_CC_FRAGMENTS_ONLY; ORIGINAL_FILE_CC_GUIDED #3354 HTTP422 no complete dialogue cues; cannot insert as actor words"
+      },
+      {
+        "seconds": [
+          1620,
+          1685
+        ],
+        "storedOriginalCc": "late apology snippets",
+        "sourceAudioLexical": "Groq song/translated lyrics, soundtrack ending from1620s",
+        "evaluation": "SOURCE_ENDING_MUSIC_NOT_APPROVED_CHARACTER_DIALOGUE"
+      }
+    ],
+    "genuineDialogueRecovery": [
+      {
+        "seconds": [
+          1090,
+          1098
+        ],
+        "text": "Quit your whining! Because at this point, words are meaningless!",
+        "source": [
+          3115,
+          3116,
+          3342,
+          3350
+        ]
+      },
+      {
+        "seconds": [
+          1102.905,
+          1104.357
+        ],
+        "text": "Domain Expansion!",
+        "source": [
+          3284
+        ],
+        "note": "Groq misheard as Don't wait an expansion"
+      },
+      {
+        "seconds": [
+          1106.9,
+          1109.5
+        ],
+        "text": "Yuu-chan, give him back!",
+        "source": [
+          3083,
+          3284,
+          3342,
+          3351
+        ],
+        "note": "four real actor words lexical sidecar, timing P05"
+      },
+      {
+        "seconds": [
+          1399.908,
+          1400.192
+        ],
+        "text": "Yuta!",
+        "source": [
+          3319,
+          3352
+        ],
+        "note": "fresh original CC file acoustic support supersedes stored CC Yuu-chan alternative; lexical only"
+      }
+    ],
+    "independentSongProvenance": "https://jujutsu-kaisen.fandom.com/wiki/Episode_59",
+    "springReady": false,
+    "nativeCaptionTimingPassed": false,
+    "note": "A blank local ASR, failed complete original CC extraction, or soundtrack title alone is not positive proof absolute silence. Combine independent positive actor evidence and do not invent uncorroborated actor lines."
+  }
 }
