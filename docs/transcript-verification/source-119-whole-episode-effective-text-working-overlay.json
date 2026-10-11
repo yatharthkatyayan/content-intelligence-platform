@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
-  "stage": "P03_OPEN_74_INDEXED_PATCHES_30_PROVISIONAL_SPANS_11_SOURCE_DETACHED_LINES_1987_CHRONOLOGICAL_CANDIDATES",
+  "stage": "P03_OPEN_75_INDEXED_PATCHES_31_PHRASE_REPAIRS_12_UNINDEXED_ACTOR_LINES_1989_CANDIDATE_WORDS",
   "rawIndexedWords": 1733,
   "rawEpisodeCacheWindows": 140,
   "immutableRawIndexesAndWordClocks": true,
@@ -19,9 +19,9 @@
   },
   "derivedCounts": {
     "rawRows": 1733,
-    "actualDraftAppliedTextPatchRows": 74,
+    "actualDraftAppliedTextPatchRows": 75,
     "priorConservativeFormattingNamePatches": 44,
-    "newlyAppliedFromPriorRiskTriageTextOnly": 30,
+    "newlyAppliedFromPriorRiskTriageTextOnly": 31,
     "remainingUnpatchedFromOriginal68RiskItems": 4,
     "original68CandidatesRepresented": 68,
     "pendingAdditionalIndexedOriginal243And766": 2,
@@ -29,11 +29,11 @@
     "submittedToSpring": false,
     "freshSpringReadbackIssue": 3297,
     "freshSpringReadbackHttpStatus": 404,
-    "integratedProvisionalMultiwordPhraseSpans": 30,
+    "integratedProvisionalMultiwordPhraseSpans": 31,
     "integratedIndexedCandidateWords": 1956,
-    "detachedSourceActorUtteranceCandidates": 11,
-    "detachedOriginalDubActorCandidateWords": 31,
-    "integratedChronologicalCandidateWords": 1987
+    "detachedSourceActorUtteranceCandidates": 12,
+    "detachedOriginalDubActorCandidateWords": 33,
+    "integratedChronologicalCandidateWords": 1989
   },
   "externalLexicalReferenceCandidates": [
     {
@@ -1326,6 +1326,23 @@
       "originalClock": [
         297.642,
         297.963
+      ],
+      "isSourceAudioNativeWordClockCertified": false
+    },
+    {
+      "index": 1359,
+      "raw": "own?",
+      "draftEffective": "own,",
+      "classification": "CC_SOURCE_SEMANTIC_PUNCTUATION_FIX",
+      "evidence": [
+        "SOURCE_ENGLISH_DUB_CC235_3083",
+        "ORIGINAL_RAW_3081"
+      ],
+      "confidenceStatus": "NOT_ATTESTED_FOR_SPRING",
+      "reason": "Original CC235 same speaker has one clause `...can fire on its own, but its force is weak`; original punctuation question mark before but distorts sense; written punctuation only; original actor timing unchanged.",
+      "originalClock": [
+        1316.63,
+        1316.79
       ],
       "isSourceAudioNativeWordClockCertified": false
     }
@@ -17878,10 +17895,13 @@
       "s": 1316.63,
       "e": 1316.79,
       "raw": "own?",
-      "text": "own?",
+      "text": "own,",
       "rawAsrConfidence": 0.956,
-      "textPatchType": "UNCHANGED_RAW_TENTATIVE_PENDING_FINAL_EPISODE_REVIEW",
-      "textSource": [],
+      "textPatchType": "SOURCE_ENGLISH_DUB_CC235_WRITTEN_PUNCTUATION_REPAIR",
+      "textSource": [
+        3081,
+        3083
+      ],
       "lexicalFinalVerified": false,
       "actorWordClockVerified": false
     },
@@ -22425,7 +22445,7 @@
     "ready": false,
     "zeroAmbiguityCertified": false,
     "canBeSentNow": false,
-    "reason": "Canonical Kurourushi unified across original CC/name occurrences; 30 expanded/suppressed phrase spans, 74 existing one-to-one indexes, 11 actor source-omission candidates. Raw1733/140 unchanged. Final Spring full episode not approved or submitted."
+    "reason": "Original audio P03 still unaccepted; original English dub actor Come on recovered at485-486 via #3331, narrator-to-actor sentence boundary corrected; source timing preserved, no Spring submitted or READY."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
   "next": "Reconcile other missing/garbled dubbed actor utterances, especially the four raw indexes519-522 → two-token candidate Granite Blast (see source-119-470s-granite-blast-lexical-repair-candidate.json), and all real gap clusters, with independently checked English dub variant/context, approve lexical overlay and submit actual complete Spring verifier only when justified. Do not retime original raw words."
