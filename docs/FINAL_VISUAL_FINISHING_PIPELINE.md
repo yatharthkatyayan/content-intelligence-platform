@@ -1,5 +1,8 @@
 # Final Visual Finishing Pipeline
 
+> **2026-10-11 mandatory owning phase:** Finishing and final-master QA are P06 per [phase contract](PHASE_RULES/06_RENDER_FINISH_QA.md) and [global no-repeat / three-loop rule](PHASE_RULES/00_GLOBAL_EXECUTION_CONTRACT.md). Must read all P06 phase-required source/plan/QA records and relevant manuals first. Never use visual polishing to mask unresolved P03 original-dub captions or P05 audio/scene timing; those must have PASSED in their own phases. Square image presentation, free Topaz-inspired alternatives and scene-dependent vivid grades are still user-selected **AFTER** actual audio sign-off and source119 Spring READY. A render-success flag is not final quality approval, and a third failed QA loop demands a substantive user explanation before any fourth. [Phase map](DOCUMENTATION_MAP.md).
+
+
 ## 2026-10-11 SOURCE119 USER PRIORITY — square format and Topaz-like finishing AFTER audio
 
 **New binding Short-specific decision:** The next JJK source119 Yuta Triple Domain Short will **try larger square-action presentation and a credible Topaz-Video-AI-inspired enhancement look**, and pursue *scene/section-dependent gorgeous, readable grading* rather than globally dark/gloomy G9. These are explicit future **benchmarks and implementation acceptance goals**, not proof currently in the renderer. See [complete user decision / phase order](short-production-runs/2026-10-11-source119-square-topaz-scene-finishing-decision.md).
