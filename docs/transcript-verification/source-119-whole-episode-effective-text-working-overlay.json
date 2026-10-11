@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
-  "stage": "68_INDEXED_DRAFT_PATCHES_SEVEN_OR_MORE_PROVISIONAL_EXPANDED_SPANS__FULL_EPISODE_NOT_VERIFIED",
+  "stage": "69_ACTUAL_INDEXED_DRAFT_EDITS_13_EXPANSION_OR_DELETION_SPANS_P03_BLOCKED",
   "rawIndexedWords": 1733,
   "rawEpisodeCacheWindows": 140,
   "immutableRawIndexesAndWordClocks": true,
@@ -19,9 +19,9 @@
   },
   "derivedCounts": {
     "rawRows": 1733,
-    "actualDraftAppliedTextPatchRows": 68,
+    "actualDraftAppliedTextPatchRows": 69,
     "priorConservativeFormattingNamePatches": 44,
-    "newlyAppliedFromPriorRiskTriageTextOnly": 24,
+    "newlyAppliedFromPriorRiskTriageTextOnly": 25,
     "remainingUnpatchedFromOriginal68RiskItems": 4,
     "original68CandidatesRepresented": 68,
     "pendingAdditionalIndexedOriginal243And766": 2,
@@ -1028,6 +1028,23 @@
       "originalClock": [
         1392.602,
         1392.963
+      ],
+      "isSourceAudioNativeWordClockCertified": false
+    },
+    {
+      "index": 1485,
+      "raw": "Is",
+      "draftEffective": "Was",
+      "classification": "ORIGINAL_DUB_CC_CORRECTION_LEXICAL_APPLIED_DRAFT",
+      "evidence": [
+        "source119 original dubbed English CC #3083 cue261",
+        "source119 raw WhisperX #3081"
+      ],
+      "confidenceStatus": "SUPPORTED_TEXT_REPAIR_FINAL_ACTOR_PHONETICS_PENDING",
+      "reason": "Original English dubbed CC cue261 text 'Was that my technique?' matches full utterance and semantic past-tense question; global raw low-confidence Is. Adopt source-attached English-dub written verb, leave original raw clock and actor phonetic certification untouched.",
+      "originalClock": [
+        1467.666,
+        1467.827
       ],
       "isSourceAudioNativeWordClockCertified": false
     },
@@ -19269,10 +19286,13 @@
       "s": 1467.666,
       "e": 1467.827,
       "raw": "Is",
-      "text": "Is",
+      "text": "Was",
       "rawAsrConfidence": 0.563,
-      "textPatchType": "UNCHANGED_RAW_TENTATIVE_PENDING_FINAL_EPISODE_REVIEW",
-      "textSource": [],
+      "textPatchType": "ORIGINAL_DUB_CC_CORRECTION_LEXICAL_APPLIED_DRAFT",
+      "textSource": [
+        "source119 original dubbed English CC #3083 cue261",
+        "source119 raw WhisperX #3081"
+      ],
       "lexicalFinalVerified": false,
       "actorWordClockVerified": false
     },
@@ -22275,7 +22295,7 @@
     "ready": false,
     "zeroAmbiguityCertified": false,
     "canBeSentNow": false,
-    "reason": "68 draft indexed lexical text edits including canonical Thin Ice Breaker and severed at1375-1393s; actual English dub actor per-word listening, entire episode omissions and supplementary unindexed 1416-1419s speech NOT certified; Spring not submitted/NOT READY; last full read #3300 HTTP404"
+    "reason": "69 actual effective indexed-word draft edits plus 13 affected multiword/suppression spans and one wholly unindexed source speech candidate; full episode unindexed actor coverage not approved; no Spring submission; last true GET #3300 HTTP404."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
   "next": "Reconcile other missing/garbled dubbed actor utterances, especially the four raw indexes519-522 → two-token candidate Granite Blast (see source-119-470s-granite-blast-lexical-repair-candidate.json), and all real gap clusters, with independently checked English dub variant/context, approve lexical overlay and submit actual complete Spring verifier only when justified. Do not retime original raw words."
