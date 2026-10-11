@@ -69,7 +69,37 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0000-0159.json",
       "reason": "Raw wolves contradicts original CC5 four additional rules, and refers back to two rules Fushiguro proposed in cue4; wolves makes no semantic sense in this source line. One lexical replacement on original index and timing; no invented time.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0000-0159",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "rules"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentSourceFirstVerdict",
+          "text": "PROPOSE_EVIDENCED_LEXICAL_CORRECTION"
+        },
+        {
+          "k": "rationale",
+          "text": "Raw 'wolves' conflicts with CC5 'four additional rules' and prior CC4 'two rules'; the latter is about colony regulations, not animals. Retain original 31.231–31.471s word anchor, not a new time."
+        },
+        {
+          "k": "pass1AgreementAfterIndependentSourceReview",
+          "text": "AGREES"
+        },
+        {
+          "k": "lexicalDecisionStatus",
+          "text": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 95,
@@ -84,7 +114,37 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0000-0159.json",
       "reason": "Both raw and dub CC7 write Kojo, but the canonical character is Satoru Gojo; best friend twice addresses his past tragedy. Orthographic canonical correction only; not independent phoneme evidence.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0000-0159",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Gojo,"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentSourceFirstVerdict",
+          "text": "PROPOSE_CANONICAL_ORTHOGRAPHIC_CORRECTION"
+        },
+        {
+          "k": "rationale",
+          "text": "Raw + CC7 both spell 'Kojo', but the established character and best-friend-twice context identify Satoru Gojo. Orthography only; no claim of raw phoneme verification."
+        },
+        {
+          "k": "pass1AgreementAfterIndependentSourceReview",
+          "text": "AGREES"
+        },
+        {
+          "k": "lexicalDecisionStatus",
+          "text": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 211,
@@ -99,7 +159,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
       "reason": null,
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0160-0319",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Kuro"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentEvidenceFirstVerdict",
+          "text": "PROPOSE_NAME_ORTHOGRAPHY_ONLY"
+        },
+        {
+          "k": "independentRationale",
+          "text": "WhisperX raw 'Kudo', dubbed CC27 'Kuro'; named cursed spirit is Kurourushi, but two-original-index split and clock must remain until safely aligned."
+        },
+        {
+          "k": "lexicalStatus",
+          "text": "PROVISIONAL_OR_BLOCKED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 239,
@@ -114,7 +200,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
       "reason": null,
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0160-0319",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "spirit."
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentEvidenceFirstVerdict",
+          "text": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE"
+        },
+        {
+          "k": "independentRationale",
+          "text": "Source-matched original dub #3101 aligns 'spirit.' 177.147–177.567 where raw 'ask' 177.062–177.562; raw has mistaken word and ~85ms start discrepancy. Don't promote raw native clock as accurate."
+        },
+        {
+          "k": "lexicalStatus",
+          "text": "PROVISIONAL_OR_BLOCKED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 240,
@@ -129,7 +241,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
       "reason": null,
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0160-0319",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Why"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentEvidenceFirstVerdict",
+          "text": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE"
+        },
+        {
+          "k": "independentRationale",
+          "text": "Source original-dub #3101 aligns 'Why' 177.807–178.288 instead of raw 'you' 177.823–178.284."
+        },
+        {
+          "k": "lexicalStatus",
+          "text": "PROVISIONAL_OR_BLOCKED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 241,
@@ -144,7 +282,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
       "reason": null,
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0160-0319",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "do"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentEvidenceFirstVerdict",
+          "text": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE"
+        },
+        {
+          "k": "independentRationale",
+          "text": "Source original-dub #3101 aligns 'do'178.388–178.508 instead of raw 'the'."
+        },
+        {
+          "k": "lexicalStatus",
+          "text": "PROVISIONAL_OR_BLOCKED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 242,
@@ -159,7 +323,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
       "reason": null,
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0160-0319",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "you"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentEvidenceFirstVerdict",
+          "text": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE"
+        },
+        {
+          "k": "independentRationale",
+          "text": "Source original-dub #3101 aligns 'you'178.569–178.829 instead of raw 'same'."
+        },
+        {
+          "k": "lexicalStatus",
+          "text": "PROVISIONAL_OR_BLOCKED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 252,
@@ -174,7 +364,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
       "reason": null,
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0160-0319",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "iron!"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentEvidenceFirstVerdict",
+          "text": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE"
+        },
+        {
+          "k": "independentRationale",
+          "text": "Original-dub #3102 genuinely aligns 'iron!'193.853–194.494; raw 'higher.'193.546–194.528 is wrong, with source start difference307ms. Lexical fix does NOT certify original indexed word clock."
+        },
+        {
+          "k": "lexicalStatus",
+          "text": "PROVISIONAL_OR_BLOCKED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 278,
@@ -189,7 +405,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0160-0319.json",
       "reason": null,
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0160-0319",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "exorcise"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentEvidenceFirstVerdict",
+          "text": "PROPOSE_CANONICAL_TECHNIQUE_SPELLING_ONLY"
+        },
+        {
+          "k": "independentRationale",
+          "text": "Spirit-elimination context 'exorcise Kurourushi'; original CC34 also spells 'exercise', a homophone-like transcription mistake. Canonical English semantic spelling exorcise; not a claim of hearing a phonetic distinction."
+        },
+        {
+          "k": "lexicalStatus",
+          "text": "PROVISIONAL_OR_BLOCKED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 494,
@@ -204,7 +446,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
       "reason": "ASR up conflicts original CC89 'take Ishigori out first'; plausible simple phonetic substitution, low raw confidence0.368; do NOT claim direct audio listening.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0480-0639",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "out"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentDecision",
+          "text": "PROVISIONAL_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "reason",
+          "text": "CC89 and prior 'So I have to take Ishigori out first' support out, not raw up."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 501,
@@ -219,7 +483,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
       "reason": "Raw Drew and CC90 Druve represent canon character Dhruv Lakdawalla; spelling only, not guaranteed audible orthography.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0480-0639",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Dhruv"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentDecision",
+          "text": "PROVISIONAL_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "reason",
+          "text": "Raw Drew and CC90 Druve are phonetic variants; canonical Dhruv Lakdawalla spelling."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 517,
@@ -234,7 +520,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
       "reason": "Raw Okotsu. and CC91 Okotsu refer to canonical Yuta Okkotsu; orthographic correction only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0480-0639",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu."
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentDecision",
+          "text": "PROVISIONAL_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "reason",
+          "text": "Canonical Yuta Okkotsu; actor name spelling not a new audible word."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 518,
@@ -249,7 +557,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
       "reason": "Raw Now. after 'I'll take both him and Okotsu' conflicts CC91 '...Okkotsu out'; context strongly favors out, same raw word clock preserved as proposal.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0480-0639",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "out."
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentDecision",
+          "text": "PROVISIONAL_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "reason",
+          "text": "CC91 'I'll take both him and Okotsu out' disagrees with raw Now.; preserve timestamp."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 531,
@@ -264,7 +594,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
       "reason": "Raw/CC94 Okotsu name corrected in writing to Yuta Okkotsu, no new timing.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0480-0639",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentDecision",
+          "text": "PROVISIONAL_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "reason",
+          "text": "Canonical Yuta Okkotsu spelling; no source clock change."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 598,
@@ -279,7 +631,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
       "reason": "Raw and CC105 Okotsu, canonical character name Okkotsu; one original word spelling normalization only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0480-0639",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu."
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentDecision",
+          "text": "PROVISIONAL_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "reason",
+          "text": "Canonical Yuta Okkotsu surname spelling; original dub caption phonetic Okotsu."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 633,
@@ -294,7 +668,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
       "reason": "Original i starts independent sentence 'I think you know', CC112 capitalizes I; casing only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0480-0639",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "I"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentDecision",
+          "text": "PROVISIONAL_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "reason",
+          "text": "Original i sentence-initial under CC112 'I think you know'; capitalization only."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 637,
@@ -309,7 +705,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
       "reason": "Original i'm at 584s, CC113 capitalizes I'm, orthography only; word clock unchanged.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0480-0639",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "I'm"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentDecision",
+          "text": "PROVISIONAL_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "reason",
+          "text": "Original i'm under CC113 'I'm unsatisfied because', capitalization only."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 685,
@@ -323,7 +741,29 @@
       "proposalClassification": "CANONICAL_NAME_OR_CASE",
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0640-0799",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu!"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "decisionEvidence",
+          "text": "Canonical Yuta Okkotsu provides spelling normalization; attached dub CC122 uses 'Okutsu' and raw 'Kotsu!', so proposal is textual only."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 701,
@@ -337,7 +777,29 @@
       "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0640-0799",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "hand."
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "decisionEvidence",
+          "text": "CC126 says 'I overheated my hand' versus raw 'hair'; context and explicit CC support proposed one-token text change."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 714,
@@ -351,7 +813,29 @@
       "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0640-0799",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "I've"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "decisionEvidence",
+          "text": "CC130 clearly says 'Best I've seen so far', whereas raw 'Best time seen so far' is ungrammatical. Tentative textual one-token substitution."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 769,
@@ -365,7 +849,29 @@
       "proposalClassification": "POTENTIALLY_LEXICAL_SUBSTITUTION",
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0640-0799",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "cursed"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "decisionEvidence",
+          "text": "Attached English-dub CC139 and JJK term both say 'Reverse cursed technique'; raw 'curse' is lexically suspicious."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 792,
@@ -379,7 +885,29 @@
       "proposalClassification": "CANONICAL_NAME_OR_CASE",
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0640-0799",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu."
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT"
+        },
+        {
+          "k": "decisionEvidence",
+          "text": "Canonical spelling Okkotsu and CC140 Okotsu support correcting raw Hokkotsu orthography only."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 811,
@@ -394,7 +922,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0800-0959.json",
       "reason": null,
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0800-0959",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Guess"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentPass2Category",
+          "text": "PROVISIONAL_CANONICAL_OR_CASE_EDIT"
+        },
+        {
+          "k": "independentlyReviewedEvidence",
+          "text": "Original CC142 begins 'Guess it wasn't you'; raw lowercase guess starts an utterance after disappointing; propose sentence-case only."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 877,
@@ -409,7 +959,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0800-0959.json",
       "reason": null,
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0800-0959",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu's"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentPass2Category",
+          "text": "PROVISIONAL_CANONICAL_OR_CASE_EDIT"
+        },
+        {
+          "k": "independentlyReviewedEvidence",
+          "text": "Raw 'Okotsu's' and original CC151 share phonetic spelling, but canonical surname is 'Okkotsu'; source-safe one-word orthographic candidate with original clock unchanged."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1005,
@@ -424,7 +996,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
       "reason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0960-1119",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextEvidence",
+          "text": "Canonical Yuta Okkotsu, raw 'Mokotsu', CC179 'Okotsu': one-token spelling normalization, original actor phoneme/time not independently listened to."
+        },
+        {
+          "k": "decision",
+          "text": "DRAFT_CANONICAL_EFFECTIVE_WORD_TEXT_ONLY"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1007,
@@ -439,7 +1033,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
       "reason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0960-1119",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Dhruv"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextEvidence",
+          "text": "Canon Dhruv Lakdawalla, raw/CC 'Drew': text spelling proposal only; preserve original timed index."
+        },
+        {
+          "k": "decision",
+          "text": "DRAFT_CANONICAL_EFFECTIVE_WORD_TEXT_ONLY"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1008,
@@ -454,7 +1070,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
       "reason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0960-1119",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Lakdawalla,"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextEvidence",
+          "text": "Canon Lakdawalla, CC179 'Vlokdawalla' and raw 'Vluctawala': spelling proposal with uncertainty about dub pronunciation."
+        },
+        {
+          "k": "decision",
+          "text": "DRAFT_CANONICAL_EFFECTIVE_WORD_TEXT_ONLY"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1027,
@@ -469,7 +1107,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
       "reason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0960-1119",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Dhruv's"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextEvidence",
+          "text": "CC181 says 'Dru's technique', raw 'Drew's', canonical Dhruv's; one-to-one spelling candidate."
+        },
+        {
+          "k": "decision",
+          "text": "DRAFT_CANONICAL_EFFECTIVE_WORD_TEXT_ONLY"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1032,
@@ -484,7 +1144,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
       "reason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "0960-1119",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu's"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextEvidence",
+          "text": "CC182 'Okotsu's', raw same, canonical Okkotsu's; spelling candidate only."
+        },
+        {
+          "k": "decision",
+          "text": "DRAFT_CANONICAL_EFFECTIVE_WORD_TEXT_ONLY"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1120,
@@ -499,7 +1181,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
       "reason": "Source line transitions `...out. Let's settle this nice and sweet` and CC199 sentence opening; only capitalization, no phoneme/timestamp change.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1120-1279",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Let's"
+        },
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Let's"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "CAPITALIZATION_AND_SPEAKER_HANDOFF_UNVERIFIED"
+        },
+        {
+          "k": "evidence",
+          "text": "Raw lowercase let's follows phrase out and CC199 begins 'settle this nice and sweet' after an interleaved CC198 'Let's'. Sentence-case only; source speaker boundary unverified."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1126,
@@ -514,7 +1222,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
       "reason": "Narrator sentence starts at cue200 `At that moment` after sweet. Capitalization only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1120-1279",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "At"
+        },
+        {
+          "source": "supplemental-recheck",
+          "proposed": "At"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "NARRATOR_SENTENCE_CASE"
+        },
+        {
+          "k": "evidence",
+          "text": "After 3.044s raw gap from sweet, narrator starts 'at that moment' at1119.552; CC200 capitalizes 'At'; original word time unchanged and gap not certified silent."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1148,
@@ -529,7 +1263,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
       "reason": "Both canonical episode narration context `flew into the barriers` and dubbed CC202 `barriers`; raw `berries.` is likely phonetic ASR error. Raw word duration2.603s remains timing-unsafe.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1120-1279",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "barriers."
+        },
+        {
+          "source": "supplemental-recheck",
+          "proposed": "barriers."
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "LEXICAL_BERRIES_BARRIERS_DIFFERENCE_LONG_WORD_HOLD"
+        },
+        {
+          "k": "evidence",
+          "text": "Raw berries. at1129.266–1131.869 (2.603s held) conflicts with CC202 'flew into the barriers' and barrier-collapse narrative; strong one-word lexical barriers. proposal but raw start/end unsafe."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1187,
@@ -544,7 +1304,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
       "reason": "New narrator clause CC207 `And so the barriers...`; capitalize only, no clock edit.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1120-1279",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "And"
+        },
+        {
+          "source": "supplemental-recheck",
+          "proposed": "And"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "NARRATOR_CAPITALIZATION"
+        },
+        {
+          "k": "evidence",
+          "text": "CC207 starts 'And so the barriers...' after independent previous narrator statement; lowercase raw and is a text-only capital correction."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1214,
@@ -559,7 +1345,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
       "reason": "Named sorcerer Uro in context and CC214; raw `uro` lowercase, no phonetic substitution.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1120-1279",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Uro"
+        },
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Uro"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "PROPER_NAME_URO_CASE"
+        },
+        {
+          "k": "evidence",
+          "text": "CC214 uses Uro and canon confirms sorcerer Uro; raw uro lowercase. Case only, not an audio timing edit."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1216,
@@ -574,7 +1386,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
       "reason": "Begins next dialogue clause after CC215 `Quiet.`; CC216 `You and the Roach...`; case only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1120-1279",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "You"
+        },
+        {
+          "source": "supplemental-recheck",
+          "proposed": "You"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "UTTERANCE_START_CASE"
+        },
+        {
+          "k": "evidence",
+          "text": "After quiet CC215, the next speaker says 'You and the Roach...' in CC216; raw lowercase you. New utterance case-only hypothesis, no full actor cut verification."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1255,
@@ -589,7 +1427,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
       "reason": "Canonical spelling of Yuta Okkotsu, raw and CC222 have Okotsu; name orthography only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1120-1279",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu."
+        },
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Okkotsu."
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "CANONICAL_OKKOTSU_SURNAME"
+        },
+        {
+          "k": "evidence",
+          "text": "Raw/CC 'Okotsu.' versus canonical 'Okkotsu.', one-token orthography only, retaining source clock."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1259,
@@ -604,7 +1468,33 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
       "reason": "Canonical spelling of Yuta Okkotsu, raw and CC223 have Okotsu; name orthography only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1120-1279",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu"
+        },
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Okkotsu"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "CANONICAL_OKKOTSU_SURNAME"
+        },
+        {
+          "k": "evidence",
+          "text": "Raw/CC 'Okotsu' versus canonical 'Okkotsu', text normalization only, native voice not heard."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1317,
@@ -619,7 +1509,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1280-1439.json",
       "reason": "Narrator names Yuta Okkotsu in context; original ASR and dubbed CC228 spell Okotsu's. Canonical Yuta surname orthography only, original clock unchanged.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1280-1439",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Okkotsu's"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "CANONICAL_NAME_SURNAME_TEXT_ONLY"
+        },
+        {
+          "k": "reason",
+          "text": "Yuta Okkotsu is the character identified; raw/CC use Okotsu spelling. Propose one-to-one canonical orthography for original1317 only, no word timing substitution."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1391,
@@ -634,7 +1546,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1280-1439.json",
       "reason": "Raw Akotsu's and dubbed CC238 Okotsu's refer to Yuta Okkotsu; source word1391 clock overlaps suspect index1392 a by 0.604s. Orthography is contextual only; phonemes and duplicate-a correction blocked.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1280-1439",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Okkotsu's"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "NAME_AND_OVERLAPPED_EXTRA_A"
+        },
+        {
+          "k": "reason",
+          "text": "Raw Akotsu's and duplicated a share overlapping clocks (1391:1340.862–1341.483;1392:1340.879–1340.899) with .604s overlap. Canonical one-word name spelling proposal only; do not silently remove extra a."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1424,
@@ -649,7 +1583,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1280-1439.json",
       "reason": "Raw and CC241 Okotsu's identify Yuta Okkotsu; canonical spelling only, cannot certify dubbed phoneme or native clock.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1280-1439",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Okkotsu's"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING"
+        },
+        {
+          "k": "reason",
+          "text": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1429,
@@ -664,7 +1620,29 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1280-1439.json",
       "reason": "Raw/CC242-243 Okotsu's refer to Yuta Okkotsu; spelling normalization only. CC243 incorrectly splices next But; preserve sentence boundary.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1280-1439",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Okkotsu's"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "category",
+          "text": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING"
+        },
+        {
+          "k": "reason",
+          "text": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1468,
@@ -679,7 +1657,25 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
       "reason": "Dub CC250 and raw spell Okotsu's; canonical Yuta Okkotsu orthography. Five-minute Rika connection sentence is semantically suspect, so surname spelling is the only safe text-only proposal.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1440-1599",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu's"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "Canonical surname Okkotsu, raw/CC spell Okotsu's. Text-only one-token proposal; surrounding five-minute separation and 'seven' remain unresolved."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1499,
@@ -694,7 +1690,25 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
       "reason": "Raw `Uwo's` vs attached CC263 `Uro's`; canonical Takako Uro, no word-clock adjustment.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1440-1599",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Uro's"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "Original 'Uwo's' conflicts with CC263 'Uro's' and canonical Takako Uro. One-to-one name spelling safe as provisional, not phonemic certainty."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1507,
@@ -709,7 +1723,25 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
       "reason": "Raw `Okotsu,` vs fragmented CC266–267 `Oh, Gotsu` and canonical Yuta Okkotsu. Orthographic spelling only; speaker/native word cut and possible missing speech remain unverified.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1440-1599",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Okkotsu,"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "Canonical Okkotsu can replace raw 'Okotsu,' only as one-token spelling; CC266–267 fragments Oh/Gotsu and 18.329s missing source window precedes this word."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1539,
@@ -724,7 +1756,25 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
       "reason": "Original English-dub CC271 starts `You mean that woman's still alive?`; raw beginning `you` is only case change, preserve raw token and timestamp.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1440-1599",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "You"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "CC271 explicitly begins 'You mean...' as a separate question; proposed capitalization You; raw index/time remains unchanged."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1545,
@@ -739,7 +1789,25 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
       "reason": "Dub CC272 starts `Well, I guess ...` and raw source well begins next sentence, case only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1440-1599",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Well"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "CC272 starts next sentence 'Well, I guess...' supporting capitalization Well only."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1556,
@@ -754,7 +1822,25 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
       "reason": "Dub CC273 starts `Hey, what was it she kept going on about?` and original `hey` starts new turn, case only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1440-1599",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Hey"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "CC273 new spoken turn 'Hey, what was it...', supports capitalizing Hey without needing changed actor clock."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1565,
@@ -769,7 +1855,25 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1440-1599.json",
       "reason": "Raw `were having a lover spat?` opens new clause, CC274 `Were you having a lover spat?` supports case-only; the possibly missing `you` is separately blocked with no native clock.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1440-1599",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "flagged-row",
+          "proposed": "Were"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentContextVerdict",
+          "text": "Raw 'were having a lover spat?' vs CC274 'Were you having a lover spat?': capitalize 'Were' only, missing 'you' remains unindexed and native captions unsafe."
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1601,
@@ -784,7 +1888,25 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1600-1732.json",
       "reason": "Raw you opens CC279 You see, it's because I'm blessed; preceding index1600 completes violence. Do not retime.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1600-1732",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "supplemental-recheck",
+          "proposed": "You"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentSourceFirstDisposition",
+          "text": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1607,
@@ -799,7 +1921,25 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1600-1732.json",
       "reason": "Raw is at1548.662 opens CC280 Is that how it works? Capitalization only, low-conf phrase not acoustically certified.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1600-1732",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Is"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentSourceFirstDisposition",
+          "text": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1612,
@@ -814,7 +1954,25 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1600-1732.json",
       "reason": "Raw because at1550.463 opens separate cue281 Because frankly I don't get it; sentence-case only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1600-1732",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Because"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentSourceFirstDisposition",
+          "text": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     },
     {
       "originalIndex": 1618,
@@ -829,13 +1987,2741 @@
       "targetedCorrectionPass1Source": "https://github.com/yatharthkatyayan/content-intelligence-platform/blob/feature/engagement-bait-cross-episode-render/docs/transcript-verification/source-119-correction-pass1-1600-1732.json",
       "reason": "Raw well at1553.924 opens cue282 Well, regardless; sentence-case only.",
       "finalApproval": "NOT_APPROVED",
-      "sourceActorClockPreserved": true
+      "sourceActorClockPreserved": true,
+      "targetedPass2RiskEntryExists": true,
+      "targetedPass2EvidencePath": "1600-1732",
+      "targetedPass2ExplicitMatches": [
+        {
+          "source": "supplemental-recheck",
+          "proposed": "Well"
+        }
+      ],
+      "targetedPass2CompetingCandidates": [],
+      "targetedPass2SourceFirstNotes": [
+        {
+          "k": "independentSourceFirstDisposition",
+          "text": "CONTEXTUAL_NATIVE_CAPTION_NOT_CERTIFIED"
+        }
+      ],
+      "adjudicationDisposition": "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL",
+      "finalEffectiveWordApproved": false,
+      "nativeSourceAudioCaptionAuthorized": false
     }
   ],
   "semanticRule": "A text-only proposal may be contextually credible without actual source word timing or confident original dubbed acoustics. Neither confidence from raw WhisperX nor dub CC cue clocks establishes actor native caption clock. Compare independently against Correction Pass2; resolve remaining contradictions and missing speech before any final submission.",
-  "comparedToTargetedPass2": false,
+  "comparedToTargetedPass2": true,
   "finalLexicalOverlayApproved": false,
   "ready": false,
   "renderAllowed": false,
-  "nextAction": "Cross compare all 52 unique proposals with targeted Pass2 and source evidence and classify orthographic-safe vs unresolved lexical disputes; do not apply to Spring while global omissions/word clocks ambiguous."
+  "nextAction": "Prioritize not-fully-supported lexical/omission cases; compare actual source-aligned diagnostics and CC without inventing audio timing. Approve only supported actual effective-word decisions after all open issues resolved; then submit complete Spring verifiedWords and independently confirm READY/zero ambiguous.",
+  "step": "PHASE57_CROSSCHECK_TARGETED_PASS2_ALL_52_CORRECTION_PASS1_PROPOSALS",
+  "status": "COMPLETE_CROSS_COMPARISON_CONTEXTUAL_ONLY_NOT_FINAL_ADJUDICATION",
+  "targetedPass2Concordance": {
+    "BOTH_TARGETED_REVIEWS_SUGGEST_SAME_TEXT_NOT_FINAL_APPROVAL": 52
+  },
+  "shardAudioGapInventoryCategories": [
+    {
+      "range": "0000-0159",
+      "riskRecords": [
+        {
+          "kind": "unindexedAudioPresenceIssues",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "range": "0160-0319",
+      "riskRecords": [
+        {
+          "kind": "sourceWordFreeGaps",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "range": "0320-0479",
+      "riskRecords": [
+        {
+          "kind": "sourceTimedMissingAndDisplacedSpeech",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "range": "0480-0639",
+      "riskRecords": [
+        {
+          "kind": "wordFreeGaps",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "range": "0640-0799",
+      "riskRecords": [
+        {
+          "kind": "unindexedGaps",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "range": "0800-0959",
+      "riskRecords": [
+        {
+          "kind": "wordFreeGapDecisions",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "range": "0960-1119",
+      "riskRecords": [
+        {
+          "kind": "originalWordFreeGapsAtLeast3s",
+          "count": 8
+        },
+        {
+          "kind": "semanticOriginalAudioOmissions",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "range": "1120-1279",
+      "riskRecords": [
+        {
+          "kind": "gapsAtLeast3Seconds",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "range": "1280-1439",
+      "riskRecords": [
+        {
+          "kind": "wordFreeGapDecisions",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "range": "1440-1599",
+      "riskRecords": [
+        {
+          "kind": "wordFreeGaps3SecondsOrLonger",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "range": "1600-1732",
+      "riskRecords": [
+        {
+          "kind": "sourceWordFreeIntervalsAtLeast3Seconds",
+          "count": 9
+        }
+      ]
+    }
+  ],
+  "historicalFullReviewDisagreements": {
+    "pass1Only": [
+      {
+        "index": 195,
+        "original": "Duck,",
+        "pass1": "Rika,",
+        "pass2": null,
+        "originalStartSeconds": 112.598,
+        "originalEndSeconds": 113.04
+      },
+      {
+        "index": 211,
+        "original": "Kudo",
+        "pass1": "Kuro",
+        "pass2": null,
+        "originalStartSeconds": 135.814,
+        "originalEndSeconds": 136.034
+      },
+      {
+        "index": 212,
+        "original": "Arushi.",
+        "pass1": "Urushi.",
+        "pass2": null,
+        "originalStartSeconds": 136.154,
+        "originalEndSeconds": 136.975
+      },
+      {
+        "index": 239,
+        "original": "ask",
+        "pass1": "spirit.",
+        "pass2": null,
+        "originalStartSeconds": 177.062,
+        "originalEndSeconds": 177.562
+      },
+      {
+        "index": 240,
+        "original": "you",
+        "pass1": "Why",
+        "pass2": null,
+        "originalStartSeconds": 177.823,
+        "originalEndSeconds": 178.284
+      },
+      {
+        "index": 241,
+        "original": "the",
+        "pass1": "do",
+        "pass2": null,
+        "originalStartSeconds": 178.384,
+        "originalEndSeconds": 178.504
+      },
+      {
+        "index": 242,
+        "original": "same",
+        "pass1": "you",
+        "pass2": null,
+        "originalStartSeconds": 178.544,
+        "originalEndSeconds": 178.824
+      },
+      {
+        "index": 252,
+        "original": "higher.",
+        "pass1": "iron!",
+        "pass2": null,
+        "originalStartSeconds": 193.546,
+        "originalEndSeconds": 194.528
+      },
+      {
+        "index": 498,
+        "original": "Kudo,",
+        "pass1": "Kuro,",
+        "pass2": null,
+        "originalStartSeconds": 460.991,
+        "originalEndSeconds": 461.352
+      },
+      {
+        "index": 499,
+        "original": "Rushi,",
+        "pass1": "Urushi,",
+        "pass2": null,
+        "originalStartSeconds": 461.432,
+        "originalEndSeconds": 461.772
+      },
+      {
+        "index": 811,
+        "original": "guess",
+        "pass1": "Guess",
+        "pass2": null,
+        "originalStartSeconds": 778.528,
+        "originalEndSeconds": 778.769
+      },
+      {
+        "index": 1601,
+        "original": "you",
+        "pass1": "You",
+        "pass2": null,
+        "originalStartSeconds": 1545.681,
+        "originalEndSeconds": 1545.821
+      },
+      {
+        "index": 1607,
+        "original": "is",
+        "pass1": "Is",
+        "pass2": null,
+        "originalStartSeconds": 1548.662,
+        "originalEndSeconds": 1549.182
+      },
+      {
+        "index": 1612,
+        "original": "because",
+        "pass1": "Because",
+        "pass2": null,
+        "originalStartSeconds": 1550.463,
+        "originalEndSeconds": 1550.703
+      },
+      {
+        "index": 1618,
+        "original": "well",
+        "pass1": "Well",
+        "pass2": null,
+        "originalStartSeconds": 1553.924,
+        "originalEndSeconds": 1554.204
+      }
+    ],
+    "pass2Only": [
+      {
+        "index": 517,
+        "original": "Okotsu.",
+        "pass1": null,
+        "pass2": "Okkotsu."
+      },
+      {
+        "index": 531,
+        "original": "Okotsu",
+        "pass1": null,
+        "pass2": "Okkotsu"
+      },
+      {
+        "index": 598,
+        "original": "Okotsu.",
+        "pass1": null,
+        "pass2": "Okkotsu."
+      },
+      {
+        "index": 766,
+        "original": "own",
+        "pass1": null,
+        "pass2": "old"
+      },
+      {
+        "index": 1214,
+        "original": "uro",
+        "pass1": null,
+        "pass2": "Uro"
+      }
+    ],
+    "identicalFullReviewProposals": 29
+  },
+  "newPass2OnlyTextHypotheses": [
+    {
+      "originalIndex": 4,
+      "pass2Proposed": "we'll",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-4",
+        "originalIndex": 4,
+        "rawOriginalText": "we'll",
+        "rawStartSeconds": 5.227,
+        "rawEndSeconds": 5.387,
+        "rawWhisperConfidence": 0.359,
+        "sourceDubCcCueIds": [
+          0
+        ],
+        "sourceDubCcText": [
+          "With supplies being limited, we'll need to add a rule allowing passage in and out of the colony."
+        ],
+        "originalNeighborWordIndexes": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "originalNeighborText": "being limited, we'll need to",
+        "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+        "independentlyProposedEffectiveText": "we'll",
+        "rationale": "CC0 repeats 'we'll need'; low WhisperX score alone is not evidence to change word.",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 26,
+      "pass2Proposed": "Dhruv,",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-26",
+        "originalIndex": 26,
+        "rawOriginalText": "Dhruv,",
+        "rawStartSeconds": 11.69,
+        "rawEndSeconds": 12.071,
+        "rawWhisperConfidence": 0.707,
+        "sourceDubCcCueIds": [
+          1
+        ],
+        "sourceDubCcText": [
+          "But I can't afford to let players like Druve, who attack people indiscriminately, leave the barriers."
+        ],
+        "originalNeighborWordIndexes": [
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "originalNeighborText": "players like Dhruv, who attack",
+        "independentSourceFirstVerdict": "RETAIN_CANONICAL_SPELLING",
+        "independentlyProposedEffectiveText": "Dhruv,",
+        "rationale": "CC1 renders phonetic 'Druve'; original indexed Dhruv is the JJK character Dhruv Lakdawalla. A spelling reconciliation, not an acoustic distinction.",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 34,
+      "pass2Proposed": "I",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-34",
+        "originalIndex": 34,
+        "rawOriginalText": "I",
+        "rawStartSeconds": 16.873,
+        "rawEndSeconds": 16.913,
+        "rawWhisperConfidence": 0.497,
+        "sourceDubCcCueIds": [
+          2
+        ],
+        "sourceDubCcText": [
+          "I should wait until the players like him are eliminated from the other colonies first."
+        ],
+        "originalNeighborWordIndexes": [
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "originalNeighborText": "the barriers. I should wait",
+        "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+        "independentlyProposedEffectiveText": "I",
+        "rationale": "Beginning of the identical 'I should wait' clause in English dub CC2.",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 42,
+      "pass2Proposed": "are",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-42",
+        "originalIndex": 42,
+        "rawOriginalText": "are",
+        "rawStartSeconds": 18.634,
+        "rawEndSeconds": 18.714,
+        "rawWhisperConfidence": 0.391,
+        "sourceDubCcCueIds": [
+          2
+        ],
+        "sourceDubCcText": [
+          "I should wait until the players like him are eliminated from the other colonies first."
+        ],
+        "originalNeighborWordIndexes": [
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "originalNeighborText": "like him are eliminated from",
+        "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+        "independentlyProposedEffectiveText": "are",
+        "rationale": "Matches CC2 'players like him are eliminated' within the same complete utterance.",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 52,
+      "pass2Proposed": "is",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-52",
+        "originalIndex": 52,
+        "rawOriginalText": "is",
+        "rawStartSeconds": 23.296,
+        "rawEndSeconds": 23.377,
+        "rawWhisperConfidence": 0.369,
+        "sourceDubCcCueIds": [
+          3
+        ],
+        "sourceDubCcText": [
+          "Communication between colonies is a must."
+        ],
+        "originalNeighborWordIndexes": [
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "originalNeighborText": "between colonies is a must.",
+        "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+        "independentlyProposedEffectiveText": "is",
+        "rationale": "Matches CC3 'Communication between colonies is a must.'",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 55,
+      "pass2Proposed": "There's",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-55",
+        "originalIndex": 55,
+        "rawOriginalText": "There's",
+        "rawStartSeconds": 24.377,
+        "rawEndSeconds": 24.557,
+        "rawWhisperConfidence": 0.904,
+        "sourceDubCcCueIds": [
+          3,
+          4
+        ],
+        "sourceDubCcText": [
+          "Communication between colonies is a must.",
+          "There's the two rules Fushiguro proposed, a means of communication and passage in and out of the colonies."
+        ],
+        "originalNeighborWordIndexes": [
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "originalNeighborText": "a must. There's the two",
+        "independentSourceFirstVerdict": "RETAIN_COLLOQUIAL_DUB_TEXT",
+        "independentlyProposedEffectiveText": "There's",
+        "rationale": "Raw and original English-dub CC4 both explicitly use colloquial 'There's the two rules'; don't normalize the actor's dialogue grammar.",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 67,
+      "pass2Proposed": "in",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-67",
+        "originalIndex": 67,
+        "rawOriginalText": "in",
+        "rawStartSeconds": 28.519,
+        "rawEndSeconds": 28.579,
+        "rawWhisperConfidence": 0.338,
+        "sourceDubCcCueIds": [
+          4
+        ],
+        "sourceDubCcText": [
+          "There's the two rules Fushiguro proposed, a means of communication and passage in and out of the colonies."
+        ],
+        "originalNeighborWordIndexes": [
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "originalNeighborText": "and passage in and out",
+        "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+        "independentlyProposedEffectiveText": "in",
+        "rationale": "Matches CC4 'passage in and out of the colonies'.",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 74,
+      "pass2Proposed": "we'll",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-74",
+        "originalIndex": 74,
+        "rawOriginalText": "we'll",
+        "rawStartSeconds": 30.051,
+        "rawEndSeconds": 30.191,
+        "rawWhisperConfidence": 0.165,
+        "sourceDubCcCueIds": [
+          5
+        ],
+        "sourceDubCcText": [
+          "so we'll need four additional rules to get the situation under control."
+        ],
+        "originalNeighborWordIndexes": [
+          72,
+          73,
+          74,
+          75,
+          76
+        ],
+        "originalNeighborText": "colonies, so we'll need four",
+        "independentSourceFirstVerdict": "RETAIN_WITH_LOW_ASR_CONFIDENCE",
+        "independentlyProposedEffectiveText": "we'll",
+        "rationale": "WhisperX confidence 0.165; CC5 independently says 'so we'll need'; good contextual text support but no direct listening certification.",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 80,
+      "pass2Proposed": "get",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-80",
+        "originalIndex": 80,
+        "rawOriginalText": "get",
+        "rawStartSeconds": 31.611,
+        "rawEndSeconds": 31.751,
+        "rawWhisperConfidence": 0.496,
+        "sourceDubCcCueIds": [
+          5
+        ],
+        "sourceDubCcText": [
+          "so we'll need four additional rules to get the situation under control."
+        ],
+        "originalNeighborWordIndexes": [
+          78,
+          79,
+          80,
+          81,
+          82
+        ],
+        "originalNeighborText": "wolves to get the situation",
+        "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+        "independentlyProposedEffectiveText": "get",
+        "rationale": "CC5 says 'to get the situation under control.'",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 90,
+      "pass2Proposed": "and",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-90",
+        "originalIndex": 90,
+        "rawOriginalText": "and",
+        "rawStartSeconds": 35.552,
+        "rawEndSeconds": 35.633,
+        "rawWhisperConfidence": 0.454,
+        "sourceDubCcCueIds": [
+          6
+        ],
+        "sourceDubCcText": [
+          "Everyone's still at their physical and emotional limit from Shibuya."
+        ],
+        "originalNeighborWordIndexes": [
+          88,
+          89,
+          90,
+          91,
+          92
+        ],
+        "originalNeighborText": "their physical and emotional limit",
+        "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+        "independentlyProposedEffectiveText": "and",
+        "rationale": "CC6 pairs 'physical and emotional limit'; independent contextual support.",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 140,
+      "pass2Proposed": "you",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-140",
+        "originalIndex": 140,
+        "rawOriginalText": "you",
+        "rawStartSeconds": 63.155,
+        "rawEndSeconds": 63.235,
+        "rawWhisperConfidence": 0.076,
+        "sourceDubCcCueIds": [
+          12
+        ],
+        "sourceDubCcText": [
+          "Can you carry me?"
+        ],
+        "originalNeighborWordIndexes": [
+          138,
+          139,
+          140,
+          141,
+          142
+        ],
+        "originalNeighborText": "barrier. Can you carry me?",
+        "independentSourceFirstVerdict": "RETAIN_WITH_LOW_ASR_CONFIDENCE",
+        "independentlyProposedEffectiveText": "you",
+        "rationale": "WhisperX confidence 0.076; CC12 and complete raw clause 'Can you carry me?' match, but direct acoustic verification remains unavailable.",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 152,
+      "pass2Proposed": "a",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "word-152",
+        "originalIndex": 152,
+        "rawOriginalText": "a",
+        "rawStartSeconds": 67.379,
+        "rawEndSeconds": 67.419,
+        "rawWhisperConfidence": 0.483,
+        "sourceDubCcCueIds": [
+          14
+        ],
+        "sourceDubCcText": [
+          "Why don't we take a quick rest?"
+        ],
+        "originalNeighborWordIndexes": [
+          150,
+          151,
+          152,
+          153,
+          154
+        ],
+        "originalNeighborText": "we take a quick rest?",
+        "independentSourceFirstVerdict": "RETAIN_CONTEXT_SUPPORTED",
+        "independentlyProposedEffectiveText": "a",
+        "rationale": "CC14 'take a quick rest?' matches original 'a' in raw original clause.",
+        "lexicalEvidence": [
+          "Spring original raw source119 context issue #3081",
+          "original attached English-dub CC source119 issue #3083",
+          "canonical source/story context when named"
+        ],
+        "pass1AgreementAfterIndependentSourceReview": "AGREES",
+        "sourceWordTimePreserved": true,
+        "lexicalDecisionStatus": "PROVISIONAL_PENDING_GLOBAL_ISSUE_RECONCILIATION",
+        "directDubListeningPerformed": false,
+        "actorNativeWordTimingCertified": false,
+        "springCorrectionApplied": false
+      },
+      "sourceShard": "0000-0159",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 166,
+      "pass2Proposed": "I",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 166,
+        "originalText": "I",
+        "originalStartSeconds": 71.698,
+        "originalEndSeconds": 71.758,
+        "originalWhisperConfidence": 0.347,
+        "coTimedDubCcCueIds": [
+          15
+        ],
+        "coTimedCcText": [
+          "We're safe here. This stadium was being controlled by the sorcerer I just defeated."
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 164,
+            "text": "the"
+          },
+          {
+            "index": 165,
+            "text": "sorcerer"
+          },
+          {
+            "index": 166,
+            "text": "I"
+          },
+          {
+            "index": 167,
+            "text": "just"
+          },
+          {
+            "index": 168,
+            "text": "defeated."
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN",
+        "proposedEffectiveText": "I",
+        "independentRationale": "Source CC15 identifies 'the sorcerer I just defeated'; low WhisperX confidence alone does not justify alteration.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 179,
+      "pass2Proposed": "What's",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 179,
+        "originalText": "What's",
+        "originalStartSeconds": 75.943,
+        "originalEndSeconds": 76.123,
+        "originalWhisperConfidence": 0.201,
+        "coTimedDubCcCueIds": [
+          16,
+          17
+        ],
+        "coTimedCcText": [
+          "Any player that comes along will be pretty hesitant What's to...",
+          "that sound?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 177,
+            "text": "hesitant"
+          },
+          {
+            "index": 178,
+            "text": "to..."
+          },
+          {
+            "index": 179,
+            "text": "What's"
+          },
+          {
+            "index": 180,
+            "text": "that"
+          },
+          {
+            "index": 181,
+            "text": "sound?"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_WITH_CC_ARTIFACT",
+        "proposedEffectiveText": "What's",
+        "independentRationale": "Indexed clause reads 'What's that sound?'; CC16 ends with malformed 'What's to...' and CC17 continues 'that sound?'; don't import 'to' as an actor word.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 180,
+      "pass2Proposed": "that",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 180,
+        "originalText": "that",
+        "originalStartSeconds": 76.143,
+        "originalEndSeconds": 76.283,
+        "originalWhisperConfidence": 0.213,
+        "coTimedDubCcCueIds": [
+          16,
+          17
+        ],
+        "coTimedCcText": [
+          "Any player that comes along will be pretty hesitant What's to...",
+          "that sound?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 178,
+            "text": "to..."
+          },
+          {
+            "index": 179,
+            "text": "What's"
+          },
+          {
+            "index": 180,
+            "text": "that"
+          },
+          {
+            "index": 181,
+            "text": "sound?"
+          },
+          {
+            "index": 182,
+            "text": "Quick,"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_WITH_CC_ARTIFACT",
+        "proposedEffectiveText": "that",
+        "independentRationale": "Same complete utterance 'What's that sound?' crosses duplicated/incomplete CC16–17; source-native start/end not newly certified.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 190,
+      "pass2Proposed": "up.",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 190,
+        "originalText": "up.",
+        "originalStartSeconds": 86.228,
+        "originalEndSeconds": 86.408,
+        "originalWhisperConfidence": 0.485,
+        "coTimedDubCcCueIds": [
+          20,
+          21,
+          22
+        ],
+        "coTimedCcText": [
+          "Hurry Let's get out of here! up.",
+          "No! No! No!",
+          "Help! Help me!"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 188,
+            "text": "go!"
+          },
+          {
+            "index": 189,
+            "text": "Hurry"
+          },
+          {
+            "index": 190,
+            "text": "up."
+          },
+          {
+            "index": 191,
+            "text": "Coach,"
+          },
+          {
+            "index": 192,
+            "text": "is"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_CAPTION_UNSAFE",
+        "proposedEffectiveText": "up.",
+        "independentRationale": "CC20's 'Hurry Let's get out of here! up.' is conflated with preceding cries; indexed 'Hurry up.' is plausible but surrounding shouts are omitted and not aligned.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 191,
+      "pass2Proposed": "Coach,",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 191,
+        "originalText": "Coach,",
+        "originalStartSeconds": 102.754,
+        "originalEndSeconds": 102.918,
+        "originalWhisperConfidence": 0.19,
+        "coTimedDubCcCueIds": [
+          23
+        ],
+        "coTimedCcText": [
+          "Wait, are these cockroaches real?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 189,
+            "text": "Hurry"
+          },
+          {
+            "index": 190,
+            "text": "up."
+          },
+          {
+            "index": 191,
+            "text": "Coach,"
+          },
+          {
+            "index": 192,
+            "text": "is"
+          },
+          {
+            "index": 193,
+            "text": "it"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "BLOCKED_PHRASE_REQUIRES_AUDIO",
+        "proposedEffectiveText": "Coach,",
+        "independentRationale": "Indexed 'Coach, is it real?' conflicts with CC23 'Wait, are these cockroaches real?'; cannot safely map missing 'Wait/are/these/cockroaches' onto raw clocks 191–194.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 192,
+      "pass2Proposed": "is",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 192,
+        "originalText": "is",
+        "originalStartSeconds": 102.98,
+        "originalEndSeconds": 103.062,
+        "originalWhisperConfidence": 0.498,
+        "coTimedDubCcCueIds": [
+          23
+        ],
+        "coTimedCcText": [
+          "Wait, are these cockroaches real?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 190,
+            "text": "up."
+          },
+          {
+            "index": 191,
+            "text": "Coach,"
+          },
+          {
+            "index": 192,
+            "text": "is"
+          },
+          {
+            "index": 193,
+            "text": "it"
+          },
+          {
+            "index": 194,
+            "text": "real?"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "BLOCKED_PHRASE_REQUIRES_AUDIO",
+        "proposedEffectiveText": "is",
+        "independentRationale": "CC23 differs in words and sentence structure. Retain raw identity, do not certify source speech until resolved.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 193,
+      "pass2Proposed": "it",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 193,
+        "originalText": "it",
+        "originalStartSeconds": 103.103,
+        "originalEndSeconds": 103.226,
+        "originalWhisperConfidence": 0.4,
+        "coTimedDubCcCueIds": [
+          23
+        ],
+        "coTimedCcText": [
+          "Wait, are these cockroaches real?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 191,
+            "text": "Coach,"
+          },
+          {
+            "index": 192,
+            "text": "is"
+          },
+          {
+            "index": 193,
+            "text": "it"
+          },
+          {
+            "index": 194,
+            "text": "real?"
+          },
+          {
+            "index": 195,
+            "text": "Duck,"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "BLOCKED_PHRASE_REQUIRES_AUDIO",
+        "proposedEffectiveText": "it",
+        "independentRationale": "CC23 refers to plural cockroaches; an arbitrary grammar normalization could falsify the spoken dub.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 194,
+      "pass2Proposed": "real?",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 194,
+        "originalText": "real?",
+        "originalStartSeconds": 103.247,
+        "originalEndSeconds": 103.555,
+        "originalWhisperConfidence": 0.502,
+        "coTimedDubCcCueIds": [
+          23
+        ],
+        "coTimedCcText": [
+          "Wait, are these cockroaches real?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 192,
+            "text": "is"
+          },
+          {
+            "index": 193,
+            "text": "it"
+          },
+          {
+            "index": 194,
+            "text": "real?"
+          },
+          {
+            "index": 195,
+            "text": "Duck,"
+          },
+          {
+            "index": 196,
+            "text": "knock"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "BLOCKED_PHRASE_REQUIRES_AUDIO",
+        "proposedEffectiveText": "real?",
+        "independentRationale": "CC23 agrees final 'real?' only but speaker's earlier phrase and natural onset are uncertain.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 195,
+      "pass2Proposed": "Rika,",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 195,
+        "originalText": "Duck,",
+        "originalStartSeconds": 112.598,
+        "originalEndSeconds": 113.04,
+        "originalWhisperConfidence": 0.453,
+        "coTimedDubCcCueIds": [
+          24
+        ],
+        "coTimedCcText": [
+          "Rika, knock it down!"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 193,
+            "text": "it"
+          },
+          {
+            "index": 194,
+            "text": "real?"
+          },
+          {
+            "index": 195,
+            "text": "Duck,"
+          },
+          {
+            "index": 196,
+            "text": "knock"
+          },
+          {
+            "index": 197,
+            "text": "it"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "PROPOSE_CONTEXTUAL_REPLACE_AUDIO_UNVERIFIED",
+        "proposedEffectiveText": "Rika,",
+        "independentRationale": "CC24 explicitly 'Rika, knock it down!' at112s; raw low-confidence 'Duck,' 112.598–113.040s is likely lexical ASR confusion with invoked Rika; phonetic and timing remain unproved.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 210,
+      "pass2Proposed": "called",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 210,
+        "originalText": "called",
+        "originalStartSeconds": 135.414,
+        "originalEndSeconds": 135.734,
+        "originalWhisperConfidence": 0.363,
+        "coTimedDubCcCueIds": [
+          27
+        ],
+        "coTimedCcText": [
+          "Yes, that is a player called Kuro Arushi."
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 208,
+            "text": "a"
+          },
+          {
+            "index": 209,
+            "text": "player"
+          },
+          {
+            "index": 210,
+            "text": "called"
+          },
+          {
+            "index": 211,
+            "text": "Kudo"
+          },
+          {
+            "index": 212,
+            "text": "Arushi."
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN",
+        "proposedEffectiveText": "called",
+        "independentRationale": "CC27 'a player called Kuro Arushi' supports 'called'.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 212,
+      "pass2Proposed": "Urushi.",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 212,
+        "originalText": "Arushi.",
+        "originalStartSeconds": 136.154,
+        "originalEndSeconds": 136.975,
+        "originalWhisperConfidence": 0.626,
+        "coTimedDubCcCueIds": [
+          27
+        ],
+        "coTimedCcText": [
+          "Yes, that is a player called Kuro Arushi."
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 210,
+            "text": "called"
+          },
+          {
+            "index": 211,
+            "text": "Kudo"
+          },
+          {
+            "index": 212,
+            "text": "Arushi."
+          },
+          {
+            "index": 213,
+            "text": "So"
+          },
+          {
+            "index": 214,
+            "text": "some"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "PROPOSE_NAME_ORTHOGRAPHY_ONLY",
+        "proposedEffectiveText": "Urushi.",
+        "independentRationale": "Raw 'Arushi.', CC27 'Arushi.', canonical character Kurourushi implies contextual 'Urushi'; never merge the original two raw time anchors or certify acoustic spelling.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 219,
+      "pass2Proposed": "being",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 219,
+        "originalText": "being",
+        "originalStartSeconds": 168.258,
+        "originalEndSeconds": 168.539,
+        "originalWhisperConfidence": 0.88,
+        "coTimedDubCcCueIds": [
+          29
+        ],
+        "coTimedCcText": [
+          "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 217,
+            "text": "cursed"
+          },
+          {
+            "index": 218,
+            "text": "spirits."
+          },
+          {
+            "index": 219,
+            "text": "being"
+          },
+          {
+            "index": 220,
+            "text": "watched"
+          },
+          {
+            "index": 221,
+            "text": "likely"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_MISSING_CC_WORD",
+        "proposedEffectiveText": "being",
+        "independentRationale": "CC29 opens 'I'm being watched'; raw only 'being watched'; no raw time for preceding 'I'm', which is CC-only hint, so actor native coverage unsafe.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 220,
+      "pass2Proposed": "watched",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 220,
+        "originalText": "watched",
+        "originalStartSeconds": 168.619,
+        "originalEndSeconds": 169.04,
+        "originalWhisperConfidence": 0.784,
+        "coTimedDubCcCueIds": [
+          29
+        ],
+        "coTimedCcText": [
+          "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 218,
+            "text": "spirits."
+          },
+          {
+            "index": 219,
+            "text": "being"
+          },
+          {
+            "index": 220,
+            "text": "watched"
+          },
+          {
+            "index": 221,
+            "text": "likely"
+          },
+          {
+            "index": 222,
+            "text": "it's"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_MISSING_CC_WORD",
+        "proposedEffectiveText": "watched",
+        "independentRationale": "CC29 includes 'watched' but contains preceding unindexed 'I'm'; no exact original word time for missing token.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 233,
+      "pass2Proposed": "interfere",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 233,
+        "originalText": "interfere",
+        "originalStartSeconds": 174.332,
+        "originalEndSeconds": 175.274,
+        "originalWhisperConfidence": 0.605,
+        "coTimedDubCcCueIds": [
+          29
+        ],
+        "coTimedCcText": [
+          "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 231,
+            "text": "do"
+          },
+          {
+            "index": 232,
+            "text": "you"
+          },
+          {
+            "index": 233,
+            "text": "interfere"
+          },
+          {
+            "index": 234,
+            "text": "Kuro"
+          },
+          {
+            "index": 235,
+            "text": "Rushi"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN",
+        "proposedEffectiveText": "interfere",
+        "independentRationale": "Raw question 'why do you interfere' and genuine original dubbed small.en #3101 time174.303–175.304 independently show this utterance.",
+        "originalDubDiagnosticEvidenceIssueIds": [
+          3101
+        ],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 234,
+      "pass2Proposed": "Kuro",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 234,
+        "originalText": "Kuro",
+        "originalStartSeconds": 175.554,
+        "originalEndSeconds": 175.955,
+        "originalWhisperConfidence": 0.745,
+        "coTimedDubCcCueIds": [
+          29,
+          30
+        ],
+        "coTimedCcText": [
+          "I'm being watched. likely it's the other two players with high points why do you interfere kuro",
+          "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 232,
+            "text": "you"
+          },
+          {
+            "index": 233,
+            "text": "interfere"
+          },
+          {
+            "index": 234,
+            "text": "Kuro"
+          },
+          {
+            "index": 235,
+            "text": "Rushi"
+          },
+          {
+            "index": 236,
+            "text": "is"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_NAME_SPLIT_UNSAFE",
+        "proposedEffectiveText": "Kuro",
+        "independentRationale": "Original English-dub CC29–30 and #3101 175.524–175.945s align 'Kuro'; Kurourushi is a canonical single name; actor/source-caption phrase needs handoff validation.",
+        "originalDubDiagnosticEvidenceIssueIds": [
+          3101
+        ],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 235,
+      "pass2Proposed": "Urushi",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 235,
+        "originalText": "Rushi",
+        "originalStartSeconds": 176.076,
+        "originalEndSeconds": 176.477,
+        "originalWhisperConfidence": 0.812,
+        "coTimedDubCcCueIds": [
+          30
+        ],
+        "coTimedCcText": [
+          "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 233,
+            "text": "interfere"
+          },
+          {
+            "index": 234,
+            "text": "Kuro"
+          },
+          {
+            "index": 235,
+            "text": "Rushi"
+          },
+          {
+            "index": 236,
+            "text": "is"
+          },
+          {
+            "index": 237,
+            "text": "a"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "PROPOSE_NAME_ORTHOGRAPHY_ONLY",
+        "proposedEffectiveText": "Urushi",
+        "independentRationale": "Raw 'Rushi' at176.076–176.477, CC30 'urushi', original dub #3101 176.045–176.446 recognizes 'Rushi'; canonical phrase is Kurourushi, but index-token segmentation stays fixed.",
+        "originalDubDiagnosticEvidenceIssueIds": [
+          3101
+        ],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 243,
+      "pass2Proposed": "question.",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 243,
+        "originalText": "question.",
+        "originalStartSeconds": 178.885,
+        "originalEndSeconds": 179.445,
+        "originalWhisperConfidence": 0.482,
+        "coTimedDubCcCueIds": [
+          30
+        ],
+        "coTimedCcText": [
+          "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 241,
+            "text": "the"
+          },
+          {
+            "index": 242,
+            "text": "same"
+          },
+          {
+            "index": 243,
+            "text": "question."
+          },
+          {
+            "index": 244,
+            "text": "question,"
+          },
+          {
+            "index": 245,
+            "text": "but"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "BLOCKED_NON_BIJECTIVE_SPOKEN_PHRASE",
+        "proposedEffectiveText": "question.",
+        "independentRationale": "Source dub #3101 has TWO distinct original word clocks 'kill'178.889–179.109 and 'us?'179.390–179.630; indexed one raw 'question.'178.885–179.445 is demonstrably wrong but cannot be changed into two individually timed raw words in-place.",
+        "originalDubDiagnosticEvidenceIssueIds": [
+          3101
+        ],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 244,
+      "pass2Proposed": "question,",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 244,
+        "originalText": "question,",
+        "originalStartSeconds": 189.18,
+        "originalEndSeconds": 189.62,
+        "originalWhisperConfidence": 0.899,
+        "coTimedDubCcCueIds": [
+          31,
+          32
+        ],
+        "coTimedCcText": [
+          "energy from my reverse curse technique into its body i can ask you the same question but",
+          "because i like the taste of I don't want"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 242,
+            "text": "same"
+          },
+          {
+            "index": 243,
+            "text": "question."
+          },
+          {
+            "index": 244,
+            "text": "question,"
+          },
+          {
+            "index": 245,
+            "text": "but"
+          },
+          {
+            "index": 246,
+            "text": "because"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_WITH_OMISSION_RISK",
+        "proposedEffectiveText": "question,",
+        "independentRationale": "Original dub #3102 aligns 'question,'189.167–189.628; original indexed 'question,'189.180–189.620 matches its own tail but unindexed 'I can ask you the same' precedes it at188.106–189.087.",
+        "originalDubDiagnosticEvidenceIssueIds": [
+          3102
+        ],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 250,
+      "pass2Proposed": "taste",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 250,
+        "originalText": "taste",
+        "originalStartSeconds": 192.925,
+        "originalEndSeconds": 193.186,
+        "originalWhisperConfidence": 0.478,
+        "coTimedDubCcCueIds": [
+          32
+        ],
+        "coTimedCcText": [
+          "because i like the taste of I don't want"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 248,
+            "text": "like"
+          },
+          {
+            "index": 249,
+            "text": "the"
+          },
+          {
+            "index": 250,
+            "text": "taste"
+          },
+          {
+            "index": 251,
+            "text": "of"
+          },
+          {
+            "index": 252,
+            "text": "higher."
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN",
+        "proposedEffectiveText": "taste",
+        "independentRationale": "Both indexed and original dub #3102 agree 'taste' at192.9–193.2s despite source CC32 concatenating next speech into same cue.",
+        "originalDubDiagnosticEvidenceIssueIds": [
+          3102
+        ],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 279,
+      "pass2Proposed": "Kuro",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 279,
+        "originalText": "Kuro",
+        "originalStartSeconds": 206.627,
+        "originalEndSeconds": 206.967,
+        "originalWhisperConfidence": 0.838,
+        "coTimedDubCcCueIds": [
+          34
+        ],
+        "coTimedCcText": [
+          "Rika's protecting everyone in the stadium, so I have to exercise Kuro Urushi without using Rika or my reverse curse technique."
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 277,
+            "text": "to"
+          },
+          {
+            "index": 278,
+            "text": "exercise"
+          },
+          {
+            "index": 279,
+            "text": "Kuro"
+          },
+          {
+            "index": 280,
+            "text": "Rushi"
+          },
+          {
+            "index": 281,
+            "text": "without"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_NAME_SPLIT_UNSAFE",
+        "proposedEffectiveText": "Kuro",
+        "independentRationale": "CC34 and raw both phonetic two-token 'Kuro Rushi'; canonical compound Kurourushi must not be moved or fused across raw clocks.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 280,
+      "pass2Proposed": "Urushi",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 280,
+        "originalText": "Rushi",
+        "originalStartSeconds": 207.028,
+        "originalEndSeconds": 207.428,
+        "originalWhisperConfidence": 0.71,
+        "coTimedDubCcCueIds": [
+          34
+        ],
+        "coTimedCcText": [
+          "Rika's protecting everyone in the stadium, so I have to exercise Kuro Urushi without using Rika or my reverse curse technique."
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 278,
+            "text": "exercise"
+          },
+          {
+            "index": 279,
+            "text": "Kuro"
+          },
+          {
+            "index": 280,
+            "text": "Rushi"
+          },
+          {
+            "index": 281,
+            "text": "without"
+          },
+          {
+            "index": 282,
+            "text": "using"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "PROPOSE_CANONICAL_NAME_ORTHOGRAPHY_ONLY",
+        "proposedEffectiveText": "Urushi",
+        "independentRationale": "CC34 spells 'Urushi'; raw 'Rushi'; canonical name Kurourushi supports orthographic continuation while preserving raw clock and word index.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 289,
+      "pass2Proposed": "I've",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 289,
+        "originalText": "I've",
+        "originalStartSeconds": 292.458,
+        "originalEndSeconds": 292.559,
+        "originalWhisperConfidence": 0.145,
+        "coTimedDubCcCueIds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "coTimedCcText": [
+          "I'm",
+          "You sorry.",
+          "Thanks",
+          "have for watching!",
+          "gained five points for a kill."
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 287,
+            "text": "curse"
+          },
+          {
+            "index": 288,
+            "text": "technique."
+          },
+          {
+            "index": 289,
+            "text": "I've"
+          },
+          {
+            "index": 290,
+            "text": "gained"
+          },
+          {
+            "index": 291,
+            "text": "five"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_LOW_CONFIDENCE_CC_BAD",
+        "proposedEffectiveText": "I've",
+        "independentRationale": "Raw confidence.145; CC42–46 muddled but cue46 has 'gained five points for a kill'; 'I've gained' makes sense, no independent acoustic certification.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 294,
+      "pass2Proposed": "a",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 294,
+        "originalText": "a",
+        "originalStartSeconds": 293.824,
+        "originalEndSeconds": 293.864,
+        "originalWhisperConfidence": 0.411,
+        "coTimedDubCcCueIds": [
+          46
+        ],
+        "coTimedCcText": [
+          "gained five points for a kill."
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 292,
+            "text": "points"
+          },
+          {
+            "index": 293,
+            "text": "for"
+          },
+          {
+            "index": 294,
+            "text": "a"
+          },
+          {
+            "index": 295,
+            "text": "kill."
+          },
+          {
+            "index": 296,
+            "text": "I"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN",
+        "proposedEffectiveText": "a",
+        "independentRationale": "CC46 'gained five points for a kill' context supports low-confidence original 'a'.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": false,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 304,
+      "pass2Proposed": "technique.",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 304,
+        "originalText": "technique.",
+        "originalStartSeconds": 298.043,
+        "originalEndSeconds": 305.573,
+        "originalWhisperConfidence": 0.758,
+        "coTimedDubCcCueIds": [
+          47,
+          48
+        ],
+        "coTimedCcText": [
+          "I see that you can use reverse curse technique.",
+          "What was that? A strike?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 302,
+            "text": "Reverse"
+          },
+          {
+            "index": 303,
+            "text": "curse"
+          },
+          {
+            "index": 304,
+            "text": "technique."
+          },
+          {
+            "index": 305,
+            "text": "What"
+          },
+          {
+            "index": 306,
+            "text": "was"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "BLOCKED_LONG_ORIGINAL_WORD_HOLD",
+        "proposedEffectiveText": "technique.",
+        "independentRationale": "Raw one word lasts 298.043–305.573s (7.530s) despite CC47 ending about299s and next original line ~306s; preserve identity but never display continuous caption for entire stretched raw clock.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 314,
+      "pass2Proposed": "wondering",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 314,
+        "originalText": "wondering",
+        "originalStartSeconds": 320.302,
+        "originalEndSeconds": 321.724,
+        "originalWhisperConfidence": 0.481,
+        "coTimedDubCcCueIds": [
+          50,
+          54
+        ],
+        "coTimedCcText": [
+          "is back to normal. I feel fine.",
+          "You're wondering about my It technique?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 312,
+            "text": "is"
+          },
+          {
+            "index": 313,
+            "text": "back"
+          },
+          {
+            "index": 314,
+            "text": "wondering"
+          },
+          {
+            "index": 315,
+            "text": "to"
+          },
+          {
+            "index": 316,
+            "text": "normal"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "BLOCKED_DISPLACED_AND_OVERLAPPED",
+        "proposedEffectiveText": "wondering",
+        "independentRationale": "Raw320.302–321.724 overlaps raw315 'to' by >1s; real source #3088 independently aligns 'wondering'332.450–332.811, ~12s later. Do not present source native captions at raw clock.",
+        "originalDubDiagnosticEvidenceIssueIds": [
+          3088
+        ],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 315,
+      "pass2Proposed": "to",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 315,
+        "originalText": "to",
+        "originalStartSeconds": 320.318,
+        "originalEndSeconds": 320.398,
+        "originalWhisperConfidence": 0.998,
+        "coTimedDubCcCueIds": [
+          50
+        ],
+        "coTimedCcText": [
+          "is back to normal. I feel fine."
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 313,
+            "text": "back"
+          },
+          {
+            "index": 314,
+            "text": "wondering"
+          },
+          {
+            "index": 315,
+            "text": "to"
+          },
+          {
+            "index": 316,
+            "text": "normal"
+          },
+          {
+            "index": 317,
+            "text": "about"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_CLOCK_OVERLAP_UNSAFE",
+        "proposedEffectiveText": "to",
+        "independentRationale": "CC50 'back to normal', but original315320.318–320.398 overlaps raw314 'wondering' which appears displaced; verified actor timing must separately resolve overlap.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 316,
+      "pass2Proposed": "normal",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 316,
+        "originalText": "normal",
+        "originalStartSeconds": 320.458,
+        "originalEndSeconds": 320.838,
+        "originalWhisperConfidence": 0.899,
+        "coTimedDubCcCueIds": [
+          50
+        ],
+        "coTimedCcText": [
+          "is back to normal. I feel fine."
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 314,
+            "text": "wondering"
+          },
+          {
+            "index": 315,
+            "text": "to"
+          },
+          {
+            "index": 316,
+            "text": "normal"
+          },
+          {
+            "index": 317,
+            "text": "about"
+          },
+          {
+            "index": 318,
+            "text": "my"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "CONTEXTUAL_RETAIN_CLOCK_OVERLAP_UNSAFE",
+        "proposedEffectiveText": "normal",
+        "independentRationale": "CC50 'back to normal' but adjacent raw314 duration contaminates source interval, native captions unsafe.",
+        "originalDubDiagnosticEvidenceIssueIds": [],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 317,
+      "pass2Proposed": "about",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 317,
+        "originalText": "about",
+        "originalStartSeconds": 321.744,
+        "originalEndSeconds": 322.165,
+        "originalWhisperConfidence": 0.499,
+        "coTimedDubCcCueIds": [
+          50,
+          51,
+          54
+        ],
+        "coTimedCcText": [
+          "is back to normal. I feel fine.",
+          "Her technique probably manipulates space.",
+          "You're wondering about my It technique?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 315,
+            "text": "to"
+          },
+          {
+            "index": 316,
+            "text": "normal"
+          },
+          {
+            "index": 317,
+            "text": "about"
+          },
+          {
+            "index": 318,
+            "text": "my"
+          },
+          {
+            "index": 319,
+            "text": "technique?"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "BLOCKED_DISPLACED_OR_MIXED_UTTERANCE",
+        "proposedEffectiveText": "about",
+        "independentRationale": "Raw321.744–322.165 'about' appears to belong later ~332.851s #3088 'You're wondering about my technique?' while at322.502 original dub #3085 begins 'Her technique...' ",
+        "originalDubDiagnosticEvidenceIssueIds": [
+          3088,
+          3085
+        ],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 318,
+      "pass2Proposed": "my",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 318,
+        "originalText": "my",
+        "originalStartSeconds": 322.185,
+        "originalEndSeconds": 322.605,
+        "originalWhisperConfidence": 0.597,
+        "coTimedDubCcCueIds": [
+          50,
+          51,
+          54
+        ],
+        "coTimedCcText": [
+          "is back to normal. I feel fine.",
+          "Her technique probably manipulates space.",
+          "You're wondering about my It technique?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 316,
+            "text": "normal"
+          },
+          {
+            "index": 317,
+            "text": "about"
+          },
+          {
+            "index": 318,
+            "text": "my"
+          },
+          {
+            "index": 319,
+            "text": "technique?"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "BLOCKED_DISPLACED_OR_MIXED_UTTERANCE",
+        "proposedEffectiveText": "my",
+        "independentRationale": "Raw322.185–322.605 'my' mismatches dub #3085 'Her'322.502 and later #3088 'my'333.111; original clocks must not be force-reassigned.",
+        "originalDubDiagnosticEvidenceIssueIds": [
+          3085,
+          3088
+        ],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 319,
+      "pass2Proposed": "technique?",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 319,
+        "originalText": "technique?",
+        "originalStartSeconds": 322.645,
+        "originalEndSeconds": 323.086,
+        "originalWhisperConfidence": 0.898,
+        "coTimedDubCcCueIds": [
+          51,
+          54
+        ],
+        "coTimedCcText": [
+          "Her technique probably manipulates space.",
+          "You're wondering about my It technique?"
+        ],
+        "rawNeighborContext": [
+          {
+            "index": 317,
+            "text": "about"
+          },
+          {
+            "index": 318,
+            "text": "my"
+          },
+          {
+            "index": 319,
+            "text": "technique?"
+          }
+        ],
+        "independentEvidenceFirstVerdict": "BLOCKED_DISPLACED_OR_MIXED_UTTERANCE",
+        "proposedEffectiveText": "technique?",
+        "independentRationale": "Raw322.645–323.086 at exactly #3085 'technique'322.642–323.083 from a DIFFERENT speaker/utterance ('Her technique probably manipulates space'); #3088 actual 'technique?'333.271–333.872; cannot certify exact actor word/speaker clock from raw index.",
+        "originalDubDiagnosticEvidenceIssueIds": [
+          3085,
+          3088
+        ],
+        "verifiedOriginalDubAudioDirectListening": false,
+        "rawClockModificationProposed": false,
+        "lexicalStatus": "PROVISIONAL_OR_BLOCKED",
+        "requiresSourceNativeCaptionClockReview": true,
+        "approvedForSpring": false
+      },
+      "sourceShard": "0160-0319",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 382,
+      "pass2Proposed": "Huh?",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "issueId": "original-word-382",
+        "originalIndex": 382,
+        "immutableRawText": "huh",
+        "immutableStartSeconds": 395.306,
+        "immutableEndSeconds": 395.647,
+        "immutableWhisperxConfidence": 0.707,
+        "neighboringOriginalWords": [
+          {
+            "index": 380,
+            "text": "or"
+          },
+          {
+            "index": 381,
+            "text": "lovers."
+          },
+          {
+            "index": 382,
+            "text": "huh"
+          },
+          {
+            "index": 383,
+            "text": "you"
+          },
+          {
+            "index": 384,
+            "text": "know"
+          }
+        ],
+        "originalDubCcCueIds": [
+          71
+        ],
+        "ccReadings": [
+          "Huh?"
+        ],
+        "genuineOriginalDubAudioDiagnosticIssues": [
+          3100
+        ],
+        "sourceFirstDecision": "PROPOSE_PUNCTUATION_AND_CAPITALIZATION",
+        "independentTextOnlyProposal": "Huh?",
+        "evidenceReasoning": "Raw 'huh'395.306–395.647, CC71 independently reads 'Huh?' as stand-alone reply. Correct text-only case/question mark on unchanged original anchor, subject to old Pass1 new-scope review.",
+        "originalSourceClockMutated": false,
+        "modelDirectlyHeardOriginalDub": false,
+        "lexicalVerifiedFinal": false,
+        "sourceNativeCaptionApproved": false
+      },
+      "sourceShard": "0320-0479",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 345,
+      "pass2Proposed": "dead.",
+      "source": "supplemental-recheck",
+      "fullEvidence": {
+        "originalIndex": 345,
+        "original": "dead",
+        "proposed": "dead.",
+        "cue": 64,
+        "confidenceType": "CONTEXTUAL_SENTENCE_FINAL_PERIOD",
+        "rationale": "CC64 concludes 'coming back from the dead.' followed by separate CC65 'People who lived out their lives'; punctuation is inferred from text/phrase not actor word timing."
+      },
+      "sourceShard": "supplemental-not-index-flagged",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 346,
+      "pass2Proposed": "People",
+      "source": "supplemental-recheck",
+      "fullEvidence": {
+        "originalIndex": 346,
+        "original": "people",
+        "proposed": "People",
+        "cue": 65,
+        "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+        "rationale": "CC65 starts 'People who lived out their lives...' immediately after prior raw sentence 'dead'; raw lower-case is sentence punctuation only."
+      },
+      "sourceShard": "supplemental-not-index-flagged",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 383,
+      "pass2Proposed": "You",
+      "source": "supplemental-recheck",
+      "fullEvidence": {
+        "originalIndex": 383,
+        "original": "you",
+        "proposed": "You",
+        "cue": 72,
+        "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+        "rationale": "CC72 starts 'You know what?' after standalone Huh?; no source clock change."
+      },
+      "sourceShard": "supplemental-not-index-flagged",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 385,
+      "pass2Proposed": "what?",
+      "source": "supplemental-recheck",
+      "fullEvidence": {
+        "originalIndex": 385,
+        "original": "what",
+        "proposed": "what?",
+        "cue": 72,
+        "confidenceType": "CONTEXTUAL_QUESTION_PUNCTUATION",
+        "rationale": "CC72 marks 'You know what?' as interrogative; raw next 'until' follows a speaking pause."
+      },
+      "sourceShard": "supplemental-not-index-flagged",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 386,
+      "pass2Proposed": "Until",
+      "source": "supplemental-recheck",
+      "fullEvidence": {
+        "originalIndex": 386,
+        "original": "until",
+        "proposed": "Until",
+        "cue": 72,
+        "confidenceType": "CONTEXTUAL_NEW_SENTENCE_CAPITALIZATION",
+        "rationale": "Original CC72 has separate sentence 'Until recently, I didn't have any friends either.'"
+      },
+      "sourceShard": "supplemental-not-index-flagged",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 400,
+      "pass2Proposed": "you.",
+      "source": "supplemental-recheck",
+      "fullEvidence": {
+        "originalIndex": 400,
+        "original": "you",
+        "proposed": "you.",
+        "cue": 73,
+        "confidenceType": "CONTEXTUAL_SENTENCE_FINAL_PERIOD",
+        "rationale": "CC73 'Not that I feel sorry for you. This feeling.'"
+      },
+      "sourceShard": "supplemental-not-index-flagged",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 401,
+      "pass2Proposed": "This",
+      "source": "supplemental-recheck",
+      "fullEvidence": {
+        "originalIndex": 401,
+        "original": "this",
+        "proposed": "This",
+        "cue": 73,
+        "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+        "rationale": "CC73 explicitly capitalizes next independent 'This feeling'"
+      },
+      "sourceShard": "supplemental-not-index-flagged",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 402,
+      "pass2Proposed": "feeling.",
+      "source": "supplemental-recheck",
+      "fullEvidence": {
+        "originalIndex": 402,
+        "original": "feeling",
+        "proposed": "feeling.",
+        "cue": 73,
+        "confidenceType": "CONTEXTUAL_SENTENCE_FINAL_PERIOD",
+        "rationale": "CC73 ends 'This feeling.' and CC74 begins 'It's like'"
+      },
+      "sourceShard": "supplemental-not-index-flagged",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 403,
+      "pass2Proposed": "It's",
+      "source": "supplemental-recheck",
+      "fullEvidence": {
+        "originalIndex": 403,
+        "original": "it's",
+        "proposed": "It's",
+        "cue": 74,
+        "confidenceType": "CONTEXTUAL_SENTENCE_INITIAL_CAPITALIZATION",
+        "rationale": "CC74 marks start of new sentence 'It's like ...'"
+      },
+      "sourceShard": "supplemental-not-index-flagged",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 498,
+      "pass2Proposed": "Kuro,",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 498,
+        "rawOriginalText": "Kudo,",
+        "rawStartSeconds": 460.991,
+        "rawEndSeconds": 461.352,
+        "rawWhisperConfidence": 0.841,
+        "neighborWords": [
+          [
+            496,
+            "Now"
+          ],
+          [
+            497,
+            "that"
+          ],
+          [
+            498,
+            "Kudo,"
+          ],
+          [
+            499,
+            "Rushi,"
+          ],
+          [
+            500,
+            "and"
+          ]
+        ],
+        "dubCcCueIds": [
+          89,
+          90
+        ],
+        "dubCcText": [
+          "So I have to take Ishigori out first.",
+          "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+        ],
+        "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+        "provisionalEffectiveText": "Kuro,",
+        "reason": "CC90 Kudo, Urushi and canonical character Kurourushi; Kuro is plausible orthography of first immutable token; phonemes not directly certified.",
+        "sourceMatchedAudioIssues": [],
+        "rawWordClockChanged": false,
+        "directlyListenedDubAudio": false,
+        "captionActorTimingApproved": false,
+        "springEffectiveTextApproved": false
+      },
+      "sourceShard": "0480-0639",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 499,
+      "pass2Proposed": "Urushi,",
+      "source": "flagged-row",
+      "fullEvidence": {
+        "originalIndex": 499,
+        "rawOriginalText": "Rushi,",
+        "rawStartSeconds": 461.432,
+        "rawEndSeconds": 461.772,
+        "rawWhisperConfidence": 0.741,
+        "neighborWords": [
+          [
+            497,
+            "that"
+          ],
+          [
+            498,
+            "Kudo,"
+          ],
+          [
+            499,
+            "Rushi,"
+          ],
+          [
+            500,
+            "and"
+          ],
+          [
+            501,
+            "Drew"
+          ]
+        ],
+        "dubCcCueIds": [
+          90
+        ],
+        "dubCcText": [
+          "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+        ],
+        "independentDecision": "PROVISIONAL_EFFECTIVE_TEXT",
+        "provisionalEffectiveText": "Urushi,",
+        "reason": "CC90 Urushi and canonical Kurourushi; retain two index clocks and proposed orthography only.",
+        "sourceMatchedAudioIssues": [],
+        "rawWordClockChanged": false,
+        "directlyListenedDubAudio": false,
+        "captionActorTimingApproved": false,
+        "springEffectiveTextApproved": false
+      },
+      "sourceShard": "0480-0639",
+      "targetedPass1CandidatePresent": false,
+      "finalApproved": false
+    }
+  ],
+  "pass2OnlyTextHypothesisCount": 54,
+  "allIdentifiedLexicalDisputesResolved": false,
+  "sourceNativeWordClocksCertified": false,
+  "fullSpringTranscriptVerificationSubmitted": false
 }
