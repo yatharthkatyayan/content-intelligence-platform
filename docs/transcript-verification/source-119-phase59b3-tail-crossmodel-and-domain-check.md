@@ -3,7 +3,7 @@
 **Date:** 2026-10-11 IST  
 **Source:** Jujutsu Kaisen S03E12 English dub, sourceContentId 119, workflow 35  
 **Feature branch:** `feature/engagement-bait-cross-episode-render`  
-**Status:** `TAIL_SECOND_MODEL_READBACK_COMPLETE__DOMAIN_GUIDED_ACOUSTIC_PENDING__SPRING_NOT_READY`
+**Status:** `TAIL_SECOND_MODEL_READBACK_COMPLETE__DOMAIN_GUIDED_DIAGNOSTIC_TERMINAL_PARTIAL__SPRING_NOT_READY`
 
 ## Actual Phase59B2 pending result resolved, with no false speech approval
 
@@ -28,3 +28,20 @@ The Domain declaration is central to this Short, but earlier original-dub small.
 **Unchanged safety constraints:** raw indexed1733 words, 140 successful full-episode cached14s/2s windows, existing working ASR/TTS/caption code and source SHA preserved. No whole-source re-ASR, new audio pipeline implementation, worker deploy/restart, paid GPU/Topaz, new render, local final export, publication/scheduling, or YouTube writes. User-only manual Studio publishing. Source119 square-viewport/native1:1 benchmark, Topaz-inspired local visual enhancement and section-specific cinematic grades stay **after the audio quality gates**. Direct word-by-word listening by ChatGPT remains future-deferred and must not be falsely attested.
 
 **Resume:** #3284 terminal original Domain guided acoustic outcome, then scoped omitted speech/two-pass correction consensus → final verifiable overlay → Spring READY; not Episode Intelligence/render now.
+
+
+## Phase59B3 terminal addendum — #3284 CLOSED, eleven CC-guided source-clock hypotheses
+
+[Original dub stream1 + embedded English CC stream3 **#3284**](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3284) **CLOSED / HTTP200**. Source SHA256 matches the unaltered episode. Already-deployed `WHISPER_X medium.en` `CC_GUIDED_FORCED_ALIGNMENT` returned **11 accepted-by-tool word candidates**, **four rejected** CC words and `reviewRequired=true`. It skipped the next CC cue1112.695–1114.321 because the requested segment did not include the whole cue. **These are a new acoustic-model diagnostic, NOT proven actor wording or per-word native caption approval.**
+
+| Original-source moment | Guided output and actual local confidence | Independent diagnostic / raw / CC contrast | Decision |
+|---|---|---|---|
+| 1102.905–1104.357 | `Domain` .647 and `Expansion!` .628, individually timed | CC cue195 at1102–1105 says malformed `Don't wait expansion!`; **immutable raw index1106 instead says `Even` at1103.294–1104.435**; prior *unguided* #3108/#3109 said `Even`/ `Even if` around1103–1104 | **Promising contrary evidence** for a Domain call, but CC-guided alignment can impose assumed phonetics and does not independently settle speech identity; do not replace one raw indexed word with two unverified timed words |
+| 1107.138–1108.590 | `Yuta!` .534, `Give` .484, `him` .708 | CC cue196 has repetitive `Yu-chan, Yu-chan, give give him him back!`; raw index1107 `if` starts1107.256 | **Lexical identity and repeated/shouted overlap unresolved**. No `Yuta`/ `Yu-chan` approval from spelling or a single guided result |
+| 1110.824–1112.593 | `tries to penetrate the barrier later.`, mostly .638–.925 | Strong timing overlap with previous independent unguided small/medium #3108/#3109 and raw indexes1109–1114; original cue197 also references barrier | **Useful cross-model source-time corroboration for the latter clause only**, still independently verify utterance start/word omission and guide-to-source phonetics before certifying captions |
+
+**Explicit tool-rejected words:** `back!`, `Even`, `if`, `it` were `unscored_or_low_score`. Do **not** force-insert their CC wording or use the tool's silence/rejection as negative proof that none was spoken. The acceptance count11 is not a word-verification count; missing/duplicate `Yu-chan` cues are not certified as voice repetitions. Source-context/current raw may shift or overlap, and source/raw transcript integrity is already under independent investigation in four other regions.
+
+**Adjudicated status:** `DOMAIN_ORIGINAL_ACTOR_CAPTION_UNSAFE` remains; promising `Domain Expansion` only a **source-aligned hypothesis** until audibly/phonologically verified, and the raw `Even`/guide pair is a hard original-index/clock discrepancy. Keep both records, do NOT mutate raw source clocks, auto-map CC per-word, or promote to native `PLAY_SOURCE`. A Short featuring this main Domain shot would require either later genuinely verified actor source/captions or a QA-approved original creator explanation over source footage with original native audio muted, **after full Spring episode verification**. Source119 true lexical/omission blockers remain, so Spring is still NOT READY.
+
+**NEXT Phase59B4:** stop repeating equivalent Domain ASR: three independent probes now disagree on overlapping shouts and the guided proof is incomplete; prioritize final evidence-driven correction reconciliation and genuine omitted-utterance/clock defects. No extra identical model probes absent a genuinely new actor-audio medium/phonetic evidence. The two-targeted-pass closeouts, complete final effective transcript, Spring submission and actual read-back READY/zero ambiguity are unfinished. Audio-first, no visual render/Topaz/YouTube.
