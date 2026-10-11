@@ -1,0 +1,333 @@
+{
+  "schema": "source119-phase59-original-dub-recovery-reuse-map-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "originalRawWordCount": 1733,
+  "originalCachedEpisodeWindows": 140,
+  "phase": "PHASE59_EVIDENCE_PRECHECK_ONLY_NO_NEW_ASR",
+  "auditFile": "docs/transcript-verification/source-119-phase59-preflight-cc-clock-coverage-audit.json",
+  "originalDubCCCount": 298,
+  "undercoveredCCCueCandidates": 23,
+  "independentOriginalDubWindowsAlreadyCached": [
+    {
+      "issue": 3085,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        322,
+        336
+      ],
+      "alignedWordCount": 26,
+      "alignedSourceSpan": [
+        322.502,
+        331.254
+      ],
+      "fragment": "Her technique probably manipulates space, but I guess she can't use that space to crush her opponents. It seems to create distortions like a funhouse mirror."
+    },
+    {
+      "issue": 3087,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        345,
+        360
+      ],
+      "alignedWordCount": 47,
+      "alignedSourceSpan": [
+        345.714,
+        360
+      ],
+      "fragment": "I have to ask, you're not someone who's gonna complain about getting killed, are you? I mean, I can understand powerless people getting desperate for points, but a strong person like you can claim poi"
+    },
+    {
+      "issue": 3088,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        331,
+        345
+      ],
+      "alignedWordCount": 26,
+      "alignedSourceSpan": [
+        332.27,
+        344.526
+      ],
+      "fragment": "You're wondering about my technique? It treats the sky as a surface. Here, let me show you. She's revealing her technique. Hurry up and attack already."
+    },
+    {
+      "issue": 3094,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        511,
+        525
+      ],
+      "alignedWordCount": 29,
+      "alignedSourceSpan": [
+        511.194,
+        523.83
+      ],
+      "fragment": "Starving kid with a feast in front of him to take his time and eat slower Wouldn't anyone I? Guess so most probably would that was a bad example"
+    },
+    {
+      "issue": 3096,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        499,
+        525
+      ],
+      "alignedWordCount": 45,
+      "alignedSourceSpan": [
+        499.492,
+        523.88
+      ],
+      "fragment": "Can't you fight blowing up everything around Oh, but that won't satisfy my hunger, Okkotsu. Would you tell a starving kid with a feast in front of him to take his time and eat slower? Wouldn't anyone?"
+    },
+    {
+      "issue": 3100,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        381,
+        395
+      ],
+      "alignedWordCount": 36,
+      "alignedSourceSpan": [
+        381.194,
+        393.037
+      ],
+      "fragment": "at a second life. Keep in mind that Kenjaku set the stage for this. Anything could happen. We need to earn points to prepare ourselves. I wonder if someone like you has any friends or lovers."
+    },
+    {
+      "issue": 3101,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        173,
+        187
+      ],
+      "alignedWordCount": 34,
+      "alignedSourceSpan": [
+        173.842,
+        186.78
+      ],
+      "fragment": "What do you interfere? Kuro Rushi is a cursed spirit. Why do you kill us? I can exercise it. I just have to drive positive energy from my reverse curse technique into its body."
+    },
+    {
+      "issue": 3102,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        185,
+        199
+      ],
+      "alignedWordCount": 24,
+      "alignedSourceSpan": [
+        185.002,
+        198.92
+      ],
+      "fragment": "curse technique into its body. I can ask you the same question, but... Because I like the taste of iron! I don't want those"
+    },
+    {
+      "issue": 3108,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        1099,
+        1113
+      ],
+      "alignedWordCount": 9,
+      "alignedSourceSpan": [
+        1103.546,
+        1112.594
+      ],
+      "fragment": "Even if it tries to penetrate the barrier later"
+    },
+    {
+      "issue": 3109,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        1098,
+        1112
+      ],
+      "alignedWordCount": 8,
+      "alignedSourceSpan": [
+        1103.058,
+        1111.999
+      ],
+      "fragment": "Even if it tries to penetrate the barrier"
+    },
+    {
+      "issue": 3114,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        1595,
+        1609
+      ],
+      "alignedWordCount": 24,
+      "alignedSourceSpan": [
+        1598.57,
+        1609
+      ],
+      "fragment": "be it sorcerer or cursed spirit all are driven over the edge by the same thing overwhelming aggression that blinds them to everything else"
+    }
+  ],
+  "sourceDubCoverageGroups": [
+    {
+      "startTimeSeconds": 183,
+      "endTimeSeconds": 191,
+      "cues": [
+        31
+      ],
+      "matchedGenuineSourceAlignedIssueNumbers": [
+        3101,
+        3102
+      ],
+      "overlappingSourceAlignedWordCountBeforeDeduplication": 58,
+      "currentLexicalAndTimingDisposition": "REUSE_GENUINE_SOURCE_ALIGNED_DIAGNOSTICS_NOT_YET_MERGED",
+      "canUseAsVerifiedNativeActorCaptions": false
+    },
+    {
+      "startTimeSeconds": 325,
+      "endTimeSeconds": 361,
+      "cues": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "matchedGenuineSourceAlignedIssueNumbers": [
+        3085,
+        3087,
+        3088
+      ],
+      "overlappingSourceAlignedWordCountBeforeDeduplication": 99,
+      "currentLexicalAndTimingDisposition": "REUSE_GENUINE_SOURCE_ALIGNED_DIAGNOSTICS_NOT_YET_MERGED",
+      "canUseAsVerifiedNativeActorCaptions": false
+    },
+    {
+      "startTimeSeconds": 382,
+      "endTimeSeconds": 393,
+      "cues": [
+        68,
+        69,
+        70
+      ],
+      "matchedGenuineSourceAlignedIssueNumbers": [
+        3100
+      ],
+      "overlappingSourceAlignedWordCountBeforeDeduplication": 36,
+      "currentLexicalAndTimingDisposition": "REUSE_GENUINE_SOURCE_ALIGNED_DIAGNOSTICS_NOT_YET_MERGED",
+      "canUseAsVerifiedNativeActorCaptions": false
+    },
+    {
+      "startTimeSeconds": 505,
+      "endTimeSeconds": 517,
+      "cues": [
+        97,
+        98
+      ],
+      "matchedGenuineSourceAlignedIssueNumbers": [
+        3094,
+        3096
+      ],
+      "overlappingSourceAlignedWordCountBeforeDeduplication": 74,
+      "currentLexicalAndTimingDisposition": "REUSE_GENUINE_SOURCE_ALIGNED_DIAGNOSTICS_NOT_YET_MERGED",
+      "canUseAsVerifiedNativeActorCaptions": false
+    },
+    {
+      "startTimeSeconds": 520,
+      "endTimeSeconds": 523,
+      "cues": [
+        100
+      ],
+      "matchedGenuineSourceAlignedIssueNumbers": [
+        3094,
+        3096
+      ],
+      "overlappingSourceAlignedWordCountBeforeDeduplication": 74,
+      "currentLexicalAndTimingDisposition": "REUSE_GENUINE_SOURCE_ALIGNED_DIAGNOSTICS_NOT_YET_MERGED",
+      "canUseAsVerifiedNativeActorCaptions": false
+    },
+    {
+      "startTimeSeconds": 1082,
+      "endTimeSeconds": 1093,
+      "cues": [
+        189,
+        190,
+        191
+      ],
+      "matchedGenuineSourceAlignedIssueNumbers": [],
+      "overlappingSourceAlignedWordCountBeforeDeduplication": 0,
+      "currentLexicalAndTimingDisposition": "NO_IDENTIFIED_ARCHIVED_DIAGNOSTIC_WITH_SUFFICIENT_WORD_COVERAGE",
+      "canUseAsVerifiedNativeActorCaptions": false
+    },
+    {
+      "startTimeSeconds": 1106,
+      "endTimeSeconds": 1110,
+      "cues": [
+        196
+      ],
+      "matchedGenuineSourceAlignedIssueNumbers": [
+        3108,
+        3109
+      ],
+      "overlappingSourceAlignedWordCountBeforeDeduplication": 17,
+      "currentLexicalAndTimingDisposition": "ARCHIVED_DIAGNOSTIC_HAS_WORDS_NEAR_1103_AND_1110_BUT_MISSING_DOMAIN_SHOUT_UNALIGNED",
+      "canUseAsVerifiedNativeActorCaptions": false
+    },
+    {
+      "startTimeSeconds": 1415,
+      "endTimeSeconds": 1419,
+      "cues": [
+        255
+      ],
+      "matchedGenuineSourceAlignedIssueNumbers": [],
+      "overlappingSourceAlignedWordCountBeforeDeduplication": 0,
+      "currentLexicalAndTimingDisposition": "NO_IDENTIFIED_ARCHIVED_DIAGNOSTIC_WITH_SUFFICIENT_WORD_COVERAGE",
+      "canUseAsVerifiedNativeActorCaptions": false
+    },
+    {
+      "startTimeSeconds": 1598,
+      "endTimeSeconds": 1605,
+      "cues": [
+        289
+      ],
+      "matchedGenuineSourceAlignedIssueNumbers": [
+        3114
+      ],
+      "overlappingSourceAlignedWordCountBeforeDeduplication": 24,
+      "currentLexicalAndTimingDisposition": "SOURCE_MATCHED_NARRATOR_16_ORIGINAL_INDEX_MISSING_WORDS_MUST_ENTER_SEPARATE_SAFE_LANE",
+      "canUseAsVerifiedNativeActorCaptions": false
+    }
+  ],
+  "criticalCaution": "The saved diagnostic result is real original-stream ASR with timestamps but not verified ground truth; some windows overlap and repeat words. DO NOT add word counts or texts across overlapping windows into final indexed transcript, claim speaker correctness or copy timing into original immutable word indexes. Reconcile lexical content and source clock independently, source-fingerprint exact; direct ChatGPT listening is deferred only.",
+  "rawWhisperxModified": false,
+  "newWholeEpisodeAsrStarted": false,
+  "existingWindowCacheModified": false,
+  "fullEpisodeSpringVerificationSubmitted": false,
+  "actualSpringReady": false,
+  "nativeActorCaptionSafe": false,
+  "next": "First reuse cached speaker/gap diagnostics #3085/#3088/#3087/#3100/#3096/#3094/#3101/#3102/#3114 and evaluate still missing CC coverage at 1082–1093, 1106–1110, 1415–1419 plus tail 1693.393–1710.058 before any new local window. Do not treat corrupt/repeated English CC as authoritative audio."
+}
