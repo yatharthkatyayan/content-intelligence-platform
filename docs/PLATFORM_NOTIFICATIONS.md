@@ -16,6 +16,19 @@ Updated: 2026-10-07
 
 **OpenAI sources verified:** https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt and https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt .
 
+## 2026-10-11 — Mandatory ChatGPT-authored milestone closure check (source119 missed Telegram corrected)
+
+**Real observed failure:** During source119 P03 English-dub transcript work, ChatGPT approved numerous source-backed lexical edits and completed seven Groq Free original-audio lexical diagnoses, committed the results to GitHub, and replied in ChatGPT—but **did not call `notification.send`**. GitHub commits and user-visible ChatGPT messages **do not automatically cause a platform Telegram notification**. The media worker intentionally suppresses each individual ASR/review window's normal task notifications, but that does **not** exempt a *batch-level accepted milestone*, a *new human-action blocker*, or a mandatory phase-status/handoff notice from explicit ChatGPT-authored notification. This was a missed authoring step, not proof the Telegram outbox/bot was broken.
+
+**Immediate actual repair:** [control send #3344](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3344) submitted a single consolidated `ACTION_REQUIRED` Groq+correction milestone and updated, narrower actor-dub listenback request (source119 S03E12, P03). `notification.send` accepted HTTP202 event **1100**, which alone was not delivery. [Independent readback #3345](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3345) returned HTTP200 **`deliveryStatus=DELIVERED`**, `deliveryAttemptCount=1`, no error, delivered **2026-10-11T16:29:47.590404Z** (21:59:47 IST). Existing earlier original-dub help notice #3334/#3335 was delivered and is now narrowed by new original-audio Groq evidence, not superseded by false READY.
+
+**BINDING ChatGPT pre-final checklist for EVERY project working turn:**
+1. After meaningful artifact/accepted correction milestone, completion of a group of diagnostics that actually changed the correction plan, handoff, or newly discovered existing blocker, determine **whether one consolidated notification is required** under milestone and mandatory blocker policies. Don't infer individual ASR window silence extends to entire ChatGPT work result.
+2. If required, read this policy and [mandatory visually isolated help/ask/permission format](TELEGRAM_ACTION_REQUEST_VISUAL_FORMAT.md), write a human-readable `title` + `message`, distinguish `INFO` milestone from `ACTION_REQUIRED` genuine assistance; do not invent user action to obtain a next routine `continue`.
+3. Actually invoke `notification.send` through the existing control-agent issue/action path, never just state intent or rely on a commit to trigger the bot. Use a unique source/fingerprint/milestone idempotency key to avoid repeats. Query `notification.event` after HTTP202 to check **DELIVERED/FAILED**; if not delivered, report exact status without claiming success. Record send/readback IDs and the concrete evidence in the active run.
+4. Preserve low-noise policy: no phone message for each WhisperX/Groq chunk, every GitHub commit, identical unresolved blocker, or mere progress tick. A single consolidated milestone/changed ask or real phase exit is the proper granularity. No user-only YouTube upload/publish changes.
+
+
 ## Goal
 
 Use one persisted notification pipeline and the same Telegram bot for all
