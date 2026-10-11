@@ -48,16 +48,59 @@
     },
     {
       "issue": 3274,
-      "status": "PROCESSING_AT_SAVED_EVIDENCE_CHECKPOINT",
+      "httpStatus": 200,
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "audioStreamIndex": 1,
+      "engine": "WHISPER_X",
       "model": "medium.en",
       "window": [
         1186,
         1200
       ],
-      "purpose": "Independent original dub acoustic check of first attack-name word; not another whole-episode ASR"
+      "configurationFingerprint": "bdbbcbeb438f70b17b35596efc71d73b29f7bf2eac28a79b1df18f960a405139",
+      "wordEvidence": [
+        {
+          "text": "Ishi",
+          "startTimeSeconds": 1188.178,
+          "endTimeSeconds": 1188.298,
+          "confidence": 0.206
+        },
+        {
+          "text": "Gori's",
+          "startTimeSeconds": 1188.338,
+          "endTimeSeconds": 1188.619,
+          "confidence": 0.388
+        },
+        {
+          "text": "technique",
+          "startTimeSeconds": 1188.679,
+          "endTimeSeconds": 1189.14,
+          "confidence": 0.554
+        },
+        {
+          "text": "is",
+          "startTimeSeconds": 1189.16,
+          "endTimeSeconds": 1189.22,
+          "confidence": 0.242
+        },
+        {
+          "text": "cursed",
+          "startTimeSeconds": 1189.4,
+          "endTimeSeconds": 1189.721,
+          "confidence": 0.544
+        },
+        {
+          "text": "energy",
+          "startTimeSeconds": 1189.741,
+          "endTimeSeconds": 1190.021,
+          "confidence": 0.404
+        }
+      ],
+      "wholeWindowText": "Ishi Gori's technique is cursed energy",
+      "disposition": "MEDIUM_EN_DID_NOT_RECOGNIZE_THE_GRANITE_BLAST_ORIGINAL_ACTOR_SHOUT; INSTEAD GENERATES_ISHIGORIS_TECHNIQUE_IS_CURSED_ENERGY_PHRASE_AT_APPROX1188_1190_WHILE_SMALL_EN_OBSERVED_LATER_AT1197_1200; DO_NOT_TREAT_AS_CORROBORATED_NATIVE_ACTOR_CLOCK"
     }
   ],
-  "supportedFinding": "Genuine source-aligned local word-level evidence around1192.7–1194.0 strongly suggests spoken words during raw time-gap. 'Blast' is aligned1193.497–1193.997 local confidence0.721, while preceding 'Ram' 1192.717–1192.937 confidence0.468 and 'it.' 1192.997–1193.117 confidence0.281 do NOT establish exact spoken attack name.",
+  "supportedFinding": "One genuine source-fingerprinted small.en local diagnostic suggests speech 1192.7–1194.0 including Blast; second medium.en model did not independently corroborate this attack line and appears to misalign a similar later narration phrase ~9.6s earlier. The exact preceding original actor word remains blocked; neither diagnostic reliably establishes native caption-safe words/timing.",
   "source119RawaudioWordsChanged": false,
   "originalTimestampsChanged": false,
   "unindexedWordLaneStaged": true,
@@ -67,5 +110,35 @@
   "fullSpringTranscriptVerificationSubmitted": false,
   "actualSpringReady": false,
   "captionOrRenderAllowed": false,
-  "next": "Read terminal #3274, compare true independent source-local word text/confidence/clocks; if remains conflicting keep original actor attack lexical ambiguity blocked. Do not guess from CC or shorten to unsupported caption."
+  "next": "Do NOT infer the exact actor first word from CC or the model mismatch and do not launch repeated windows without a specifically justified new modality/source evidence. Keep 1191–1195 lexical/word-clock uncertainty on the mandatory correction-pass omission list; preserve all existing cached original source ASR.",
+  "status": "TWO_INDEPENDENT_LOCAL_ORIGINAL_DUB_ASR_WINDOWS_TERMINAL_HTTP200__ATTACK_FIRST_WORD_UNRESOLVED",
+  "independentDiagnosticComparison": {
+    "smallEnAttackPhraseObserved": [
+      "Ram",
+      "it.",
+      "Blast."
+    ],
+    "smallEnBlastSeconds": [
+      1193.497,
+      1193.997
+    ],
+    "smallEnPrecedingFirstWordsConfidences": [
+      0.468,
+      0.281
+    ],
+    "originalEnglishDubCCAttack": "Granite Blast.",
+    "mediumEnAttackPhraseObserved": false,
+    "mediumEnFoundNearbyText": "Ishi Gori's technique is cursed energy",
+    "mediumEnNearbyTextSourceSeconds": [
+      1188.178,
+      1190.021
+    ],
+    "smallEnSameNarrationTextAppearsNear": [
+      1197.78,
+      1200.001
+    ],
+    "approximateFirstWordStartClockDiscrepancySeconds": 9.602,
+    "exactNativeActorNameApproved": false,
+    "originalDubbingDirectlyHeardByChatGPT": false
+  }
 }
