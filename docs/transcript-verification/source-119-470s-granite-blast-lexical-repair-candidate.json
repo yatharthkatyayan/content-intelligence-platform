@@ -1,0 +1,138 @@
+{
+  "schema": "source119-attack-lexical-repair-candidate-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "recordedDate": "2026-10-11",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "rawWordCountPreserved": 1733,
+  "cachedWhisperxSourceWindowsPreserved": 140,
+  "status": "TWO_NEW_ONE_TO_ONE_TEXT_DRAFT_PATCHES_AND_ONE_NOT_SUBMITTED_MULTITOKEN_ATTACK_SPAN",
+  "actualWorkingOverlayEdits": [
+    {
+      "originalIndex": 280,
+      "raw": "Rushi",
+      "draft": "Urushi",
+      "sourceSeconds": [
+        207.028,
+        207.428
+      ],
+      "reason": "Proper-name written form: source English CC calls character Kuro Urushi, official Japanese anime identifies Kurourushi. The word boundary remains original and cannot certify pronounced segmentation.",
+      "pass1": "BLOCKED",
+      "independentPass2": "TENTATIVE_URUSHI",
+      "lexicalFinalApproved": false,
+      "originalDubWordClockCertified": false
+    },
+    {
+      "originalIndex": 518,
+      "raw": "Now.",
+      "draft": "out.",
+      "sourceSeconds": [
+        467.72,
+        468.421
+      ],
+      "reason": "Embedded English dub CC stream3 cue91 at465-469 completes 'I'll take both him and Okotsu out.' Both targeted correction pass shards480-639 already proposed out. Secondary Japanese-subtitle variant also ends out, not separate English-dub acoustic proof.",
+      "pass1": "PROVISIONAL_OUT",
+      "independentPass2": "PROVISIONAL_OUT",
+      "lexicalFinalApproved": false,
+      "originalDubWordClockCertified": false
+    }
+  ],
+  "multiwordCandidate": {
+    "startOriginalIndex": 519,
+    "endOriginalIndex": 522,
+    "raw": [
+      "Out.",
+      "Red",
+      "at",
+      "last!"
+    ],
+    "originalAbsoluteWhisperxClocks": [
+      [
+        470.604,
+        470.744
+      ],
+      [
+        470.804,
+        470.864
+      ],
+      [
+        470.964,
+        471.065
+      ],
+      [
+        471.165,
+        471.786
+      ]
+    ],
+    "originalConfidence": [
+      0.417,
+      0.057,
+      0.472,
+      0.486
+    ],
+    "proposedEffectiveWords": [
+      "Granite",
+      "Blast!"
+    ],
+    "lengthDelta": -2,
+    "sourceDubCcCue92": {
+      "timeWindowSeconds": [
+        470,
+        473
+      ],
+      "unverifiedAsrLikeCueText": "Grenade blast!"
+    },
+    "externalEnglishSubtitleVariant": {
+      "url": "https://www.subtitlecat.com/subs/1422/Jujutsu%20Kaisen%20S03E12%201080p%20CR%20WEB-DL.html",
+      "text": "Granite Blast!",
+      "language": "unconfirmed actual English dub; likely Japanese translated subtitles",
+      "limits": "Only supports known canonical technique, not exact English actor pronunciation/timing"
+    },
+    "evidence": [
+      {
+        "kind": "original English-dub CC stream3",
+        "githubIssue": 3083,
+        "cueIndex": 92
+      },
+      {
+        "kind": "immutable original source actor audio WHISPER_X indexed diagnostics",
+        "githubIssue": 3081,
+        "wordIndices": [
+          519,
+          520,
+          521,
+          522
+        ]
+      },
+      {
+        "kind": "pass1",
+        "path": "docs/transcript-verification/source-119-correction-pass1-0480-0639.json",
+        "verdict": "BLOCKED_UNVERIFIED_ATTACK_NAME_AND_TOKEN_TIMING"
+      },
+      {
+        "kind": "independent pass2",
+        "path": "docs/transcript-verification/source-119-correction-pass2-0480-0639.json",
+        "verdict": "SOURCE_CAPTION_SAFETY_UNRESOLVED"
+      }
+    ],
+    "hypothesisStrength": "STRONG_NAME_AND_PHRASE_CONTEXT__UNVERIFIED_ACTUAL_ORIGINAL_ENGLISH_DUB_PHONETICS",
+    "phoneticNotes": "English dub CC likely misheard Granite as Grenade; do not claim exact original actor syllables without independent original-dub confirmation. Four low-confidence original words cannot be reused as two independently timed actor captions.",
+    "springSpanStatus": "PROVISIONAL_BLOCKED_NOT_VERIFIED_CORRECTED",
+    "perWordSourceTimingStatus": "UNAPPROVED_DO_NOT_RETIME_RAW_OR_USE_FOR_PLAY_SOURCE_CAPTIONS",
+    "submittedToSpring": false
+  },
+  "unresolvedAlso": [
+    "source119 source239-244 phrase phonetics and omission",
+    "source314-322 Uro omitted/reordered text",
+    "source1672-1679 narrator omitted text",
+    "source766 own/old genuine dub phonetic conflict",
+    "source685 Kotsu/Okkotsu phonetic form",
+    "1102-1114 overlapping Domain Expansion and source dialogue",
+    "whole-episode remaining source gaps and tail"
+  ],
+  "sourceAudioDirectlyHeardByChatGPT": false,
+  "claimsSpringReady": false,
+  "actorNativeCaptionsApproved": false,
+  "next": "Integrate lexical attack span only if both correction passes and original-dub wording agree. Independently certify source word timing for any native-actor captions; reconcile remaining episode omissions/ambiguities, then submit full Spring verification and independently read READY/ambiguous=0. No render or publish."
+}
