@@ -1,0 +1,956 @@
+{
+  "schema": "source119-entire-dub-cc-zero-raw-index-coverage-audit-v1",
+  "sourceContentId": 119,
+  "originalSourceEnglishDubCaptionTrack": "original video subtitle stream3; source119 control #3083",
+  "originalRawWhisperX1733Immutable": true,
+  "rawEpisodeWindowsPreserved": 140,
+  "originalEnglishDubCueCount": 298,
+  "allCuesComparedToSourceRawIndexClocks": true,
+  "zeroCoTimedRawWordCueCount": 53,
+  "zeroCoTimedShortCueCount": 35,
+  "zeroCoTimedLongerCueCount": 18,
+  "zeroCoTimedCuesNotYetIntersectingAnyEightReplacementDraftNorDessertExtra": 35,
+  "note": "Co-timed cue mismatch is a SIGNAL, not evidence of actual spoken omission. Original caption segment overlaps/duplicates and sometimes hallucinates speech over SFX. Both source-attached CC and ASR can err. Short or original CC fragmented cues should be merged by spoken utterance/audio speaker, not counted as independent words.",
+  "everyZeroCoTimedDubCcCue": [
+    {
+      "ccCue": 21,
+      "seconds": [
+        88,
+        90
+      ],
+      "text": "No! No! No!",
+      "dubCcTokenCount": 3,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 22,
+      "seconds": [
+        93,
+        96
+      ],
+      "text": "Help! Help me!",
+      "dubCcTokenCount": 3,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 35,
+      "seconds": [
+        215,
+        219
+      ],
+      "text": "Blind date. Blind date.",
+      "dubCcTokenCount": 4,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 36,
+      "seconds": [
+        218,
+        219
+      ],
+      "text": "Blind date.",
+      "dubCcTokenCount": 2,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 37,
+      "seconds": [
+        223,
+        226
+      ],
+      "text": "I'm",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 38,
+      "seconds": [
+        225,
+        234
+      ],
+      "text": "not",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 39,
+      "seconds": [
+        233,
+        236
+      ],
+      "text": "going to let",
+      "dubCcTokenCount": 3,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 40,
+      "seconds": [
+        235,
+        251
+      ],
+      "text": "you",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 41,
+      "seconds": [
+        250,
+        254
+      ],
+      "text": "get away with this.",
+      "dubCcTokenCount": 4,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 42,
+      "seconds": [
+        279,
+        283
+      ],
+      "text": "I'm",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 43,
+      "seconds": [
+        282,
+        288
+      ],
+      "text": "You sorry.",
+      "dubCcTokenCount": 2,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 44,
+      "seconds": [
+        283,
+        288
+      ],
+      "text": "Thanks",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 52,
+      "seconds": [
+        325,
+        328
+      ],
+      "text": "But I guess she can't use that space to crush her opponents.",
+      "dubCcTokenCount": 12,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          314,
+          322
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 53,
+      "seconds": [
+        328,
+        332
+      ],
+      "text": "It seems to create distortions like a funhouse mirror.",
+      "dubCcTokenCount": 9,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          314,
+          322
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 54,
+      "seconds": [
+        332,
+        335
+      ],
+      "text": "You're wondering about my It technique?",
+      "dubCcTokenCount": 6,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          314,
+          322
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 55,
+      "seconds": [
+        334,
+        337
+      ],
+      "text": "treats the sky as a surface.",
+      "dubCcTokenCount": 6,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          314,
+          322
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 56,
+      "seconds": [
+        338,
+        342
+      ],
+      "text": "Here, let me show you. She's revealing her technique.",
+      "dubCcTokenCount": 9,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          314,
+          322
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 57,
+      "seconds": [
+        342,
+        345
+      ],
+      "text": "Hurry up and attack already.",
+      "dubCcTokenCount": 5,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          314,
+          322
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 58,
+      "seconds": [
+        345,
+        350
+      ],
+      "text": "I have to ask. You're not someone who's going to complain about getting killed, are you?",
+      "dubCcTokenCount": 16,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          314,
+          322
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 59,
+      "seconds": [
+        350,
+        354
+      ],
+      "text": "I mean, I can understand powerless people getting desperate for points.",
+      "dubCcTokenCount": 11,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          314,
+          322
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 68,
+      "seconds": [
+        382,
+        387
+      ],
+      "text": "Keep in mind that Kenjaku set the stage for this.",
+      "dubCcTokenCount": 10,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          378,
+          381
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 69,
+      "seconds": [
+        386,
+        391
+      ],
+      "text": "Anything could happen. We need to earn points to prepare ourselves.",
+      "dubCcTokenCount": 11,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          378,
+          381
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 70,
+      "seconds": [
+        390,
+        393
+      ],
+      "text": "I wonder if someone like you has any friends or lovers.",
+      "dubCcTokenCount": 11,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          378,
+          381
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 80,
+      "seconds": [
+        425,
+        436
+      ],
+      "text": "Grenade Shit.",
+      "dubCcTokenCount": 2,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 81,
+      "seconds": [
+        430,
+        432
+      ],
+      "text": "Grr! Grr!",
+      "dubCcTokenCount": 2,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 82,
+      "seconds": [
+        431,
+        433
+      ],
+      "text": "Grr!",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 83,
+      "seconds": [
+        432,
+        434
+      ],
+      "text": "Grr! Grr!",
+      "dubCcTokenCount": 2,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 84,
+      "seconds": [
+        433,
+        437
+      ],
+      "text": "Granite blast.",
+      "dubCcTokenCount": 2,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 85,
+      "seconds": [
+        435,
+        436
+      ],
+      "text": "ball.",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 97,
+      "seconds": [
+        505,
+        514
+      ],
+      "text": "Would you tell a starving kid with a feast in front of him",
+      "dubCcTokenCount": 13,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          536,
+          548
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 98,
+      "seconds": [
+        513,
+        517
+      ],
+      "text": "to take his time and eat slower?",
+      "dubCcTokenCount": 7,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          536,
+          548
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 99,
+      "seconds": [
+        517,
+        519
+      ],
+      "text": "Wouldn't anyone?",
+      "dubCcTokenCount": 2,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          536,
+          548
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 100,
+      "seconds": [
+        520,
+        523
+      ],
+      "text": "I guess so. Most probably would.",
+      "dubCcTokenCount": 6,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          536,
+          548
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 116,
+      "seconds": [
+        628,
+        640
+      ],
+      "text": "Nice.",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 127,
+      "seconds": [
+        700,
+        703
+      ],
+      "text": "You're good, Okotsu.",
+      "dubCcTokenCount": 3,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 164,
+      "seconds": [
+        904,
+        912
+      ],
+      "text": "You!",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 165,
+      "seconds": [
+        911,
+        919
+      ],
+      "text": "You hurt Yuka!",
+      "dubCcTokenCount": 3,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 166,
+      "seconds": [
+        928,
+        931
+      ],
+      "text": "What now?",
+      "dubCcTokenCount": 2,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 170,
+      "seconds": [
+        964,
+        974
+      ],
+      "text": "Then",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 171,
+      "seconds": [
+        973,
+        975
+      ],
+      "text": "icebreaker!",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 172,
+      "seconds": [
+        992,
+        995
+      ],
+      "text": "Fujiwara!",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 189,
+      "seconds": [
+        1082,
+        1086
+      ],
+      "text": "I'm I'm not going to let you go.",
+      "dubCcTokenCount": 8,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 190,
+      "seconds": [
+        1085,
+        1089
+      ],
+      "text": "going to let you go. I'm going to let you go.",
+      "dubCcTokenCount": 11,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 193,
+      "seconds": [
+        1094,
+        1095
+      ],
+      "text": "Because at this point,",
+      "dubCcTokenCount": 4,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 217,
+      "seconds": [
+        1191,
+        1195
+      ],
+      "text": "Granite Blast.",
+      "dubCcTokenCount": 2,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 251,
+      "seconds": [
+        1394,
+        1396
+      ],
+      "text": "There.",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 252,
+      "seconds": [
+        1399,
+        1401
+      ],
+      "text": "Yuu-chan!",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 255,
+      "seconds": [
+        1415,
+        1419
+      ],
+      "text": "This is what it's like.",
+      "dubCcTokenCount": 5,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": true
+    },
+    {
+      "ccCue": 256,
+      "seconds": [
+        1418,
+        1420
+      ],
+      "text": "to eat dessert.",
+      "dubCcTokenCount": 3,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": true
+    },
+    {
+      "ccCue": 257,
+      "seconds": [
+        1441,
+        1444
+      ],
+      "text": "We're done.",
+      "dubCcTokenCount": 2,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 258,
+      "seconds": [
+        1443,
+        1449
+      ],
+      "text": "What?",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 289,
+      "seconds": [
+        1598,
+        1605
+      ],
+      "text": "Be it sorcerer or cursed spirit, all are driven over the edge by the same thing.",
+      "dubCcTokenCount": 16,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [
+        [
+          1672,
+          1679
+        ]
+      ],
+      "coveredByAnyDetachedUtteranceDraft": false
+    },
+    {
+      "ccCue": 293,
+      "seconds": [
+        1629,
+        1635
+      ],
+      "text": "sorry.",
+      "dubCcTokenCount": 1,
+      "coTimedRawIndexedWordCount": 0,
+      "rawIndexedSourceClockMatches": [],
+      "coveredByAnyProvisionalExpandedSpan": [],
+      "coveredByAnyDetachedUtteranceDraft": false
+    }
+  ],
+  "prioritySourceAudioClusters": [
+    {
+      "key": "EVACUATION_PANIC",
+      "seconds": [
+        85,
+        98
+      ],
+      "cueIds": [
+        20,
+        21,
+        22
+      ],
+      "urgency": "NEEDS_ACTUAL_EN_DUB_AUDIO_DIFFERENTIATE_SHOUTS_VS_DUB_CC_TEXT",
+      "adjudication": "Raw189/190 'Hurry up' present at85-86; separate 'Let's get out of here' overlapping cue20 and 'No!/Help!' cues21/22 have no source-index native word anchors. Do not copy repeated shouts as independently spoken words without listen/independent align."
+    },
+    {
+      "key": "LATE_KUROURUSHI_OR_SFX_OR_CC_ARTIFACT",
+      "seconds": [
+        215,
+        288
+      ],
+      "cueIds": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "urgency": "POSSIBLE_CORRUPTED_CC_OR_SPACED_SOUND",
+      "adjudication": "Co-timed raw word void + wildly fragmented 'Blind date' / repeated 'I'm not going to let you go' may be inaccurate captions. Verify actor speech and scene rather than assuming each CC fragment is separate."
+    },
+    {
+      "key": "RYU_SOURCE_GRANITE_SHOUT",
+      "seconds": [
+        425,
+        437
+      ],
+      "cueIds": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "urgency": "SPEECH_NAME_AND_NONVERBAL_GROWL_SPLIT",
+      "adjudication": "Granite blast! appears in cue84 while neighboring captions contain 'Grenade Shit', roars, 'ball' and unrecognized CC text; do not turn growls into dialogue. Source English actor may shout attack call; needs native acoustic evidence."
+    },
+    {
+      "key": "RIKA_URO_REACTION_MISSED",
+      "seconds": [
+        904,
+        919
+      ],
+      "cueIds": [
+        164,
+        165
+      ],
+      "urgency": "SIGNIFICANT_UNINDEXED_ENGLISH_DUB_SPEECH",
+      "adjudication": "CC source reports 'You!' and 'You hurt Yuka!'; contextual name could be Yuta, but raw index gap883.9–932.6s has no co-timed words. Neither canonical name nor CC cue supplies true source word clocks; maintain genuine missing source actor utterance risk."
+    },
+    {
+      "key": "URO_COPY_ICE_BREAKER",
+      "seconds": [
+        964,
+        975
+      ],
+      "cueIds": [
+        170,
+        171
+      ],
+      "urgency": "SOURCE_TECHNIQUE_SPELLING_AND_UTTERANCE",
+      "adjudication": "CC has isolated 'Then' and 'icebreaker', no co-timed original raw words; determine whether this is genuinely 'Thin Ice Breaker' called by Yuta, source actor voice and timing, not presumed from subtitle canonical translation."
+    },
+    {
+      "key": "RIKA_TRIPLE_DOMAIN",
+      "seconds": [
+        1082,
+        1110
+      ],
+      "cueIds": [
+        189,
+        190,
+        191,
+        192,
+        193,
+        195,
+        196,
+        197
+      ],
+      "urgency": "CORRUPTED_DUPLICATE_CC_PLUS_REAL_MULTISPEAKER",
+      "adjudication": "Recovered Quit your whining ~1090.75s and Domain Expansion ~1102.9s as provisional; unexplained 1082-1089 repeated CC and Rika's 'Yuta / Give him back' remain disputed; count speakers and align words individually."
+    },
+    {
+      "key": "RYU_GRANITE_AFTER_DOMAIN",
+      "seconds": [
+        1191,
+        1195
+      ],
+      "cueIds": [
+        217
+      ],
+      "urgency": "GENUINE_POSSIBLE_OMITTED_ATTACK_CALLOUT",
+      "adjudication": "Original English dub CC says Granite Blast!; raw Word1225 table ends1190.45 then next Word1226 Ishigori at1197.78; source small.en allegedly recovered only 'Blast' and medium.en has not corroborated. Separate source-native timing is required."
+    },
+    {
+      "key": "RIKA_AFTER_FIVE_MINUTES",
+      "seconds": [
+        1394,
+        1401
+      ],
+      "cueIds": [
+        251,
+        252
+      ],
+      "urgency": "POSSIBLE_GENUINE_UNINDEXED_NAME_SHOUT",
+      "adjudication": "CC has 'There' and 'Yuu-chan' during indexed-word-free1394–1401s after Rika bond severed; source audio speaker and proper name unconfirmed."
+    },
+    {
+      "key": "ISHIGORI_DESSERT_UTTERANCE",
+      "seconds": [
+        1415,
+        1420
+      ],
+      "cueIds": [
+        255,
+        256
+      ],
+      "urgency": "GENUINE_UNINDEXED_ACTOR_SPEECH_PARTIALLY_SOURCE_ALIGNED",
+      "adjudication": "Dub CC exact candidate 'This is what it's like to eat dessert'; source #3278 guided alignment six matched words1416.599–1419.883, like/to rejected; no co-timed raw index between1480@1412.375 and1481@1436.492. Keep detached until actual word-clock validation."
+    },
+    {
+      "key": "AFTER_DESSERT_DIALOGUE",
+      "seconds": [
+        1441,
+        1449
+      ],
+      "cueIds": [
+        257,
+        258
+      ],
+      "urgency": "SOURCE_SPEECH_VS_SEPARATELY_PRESENT_RAW",
+      "adjudication": "CC has 'We're done' and 'What?' 1441-1449 while global raw1481 'No!' at1436.492 and raw1482 begins1449.03; need independent original dubbed source acoustics."
+    },
+    {
+      "key": "CREDITS_POST_SCENE",
+      "seconds": [
+        1621,
+        1680
+      ],
+      "cueIds": [
+        292,
+        293,
+        294,
+        295,
+        296,
+        297
+      ],
+      "urgency": "DUAL_LANGUAGE_OR_EPISODE_TAIL_SOURCE_TEXT",
+      "adjudication": "CC stream yields sparse fragments across post-main-scene area while raw1693..1732 carries unrelated phrases, possible after-credit teaser or CC fragments; don't mark suppressed/non-speech without source check."
+    }
+  ],
+  "evidenceContext": "Original indexed transcript 1733 words was often displaced by >10s, so index-time comparison may flag a displaced word rather than a fully absent actor word. No actor speech, CC cue, or word-clock APPROVED merely due membership.",
+  "springSubmitted": false,
+  "springReady": false,
+  "next": "Cross-check true actor speech against original source stream1 local saved hypotheses before final lexical correction; human actor-audio adjudication only for exact residual disagreements. Use one consolidated sourceNativeExtras list for genuinely omitted utterances, never invent clock anchors."
+}
