@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
-  "stage": "71_INDEXED_DRAFT_EDITS_21_VARIABLE_LENGTH_SOURCE_CC_REPAIRS_P03_OPEN",
+  "stage": "74_APPLIED_INDEXED_DRAFT_EDITS_22_VARIABLE_LENGTH_PHRASES_P03_OPEN",
   "rawIndexedWords": 1733,
   "rawEpisodeCacheWindows": 140,
   "immutableRawIndexesAndWordClocks": true,
@@ -19,9 +19,9 @@
   },
   "derivedCounts": {
     "rawRows": 1733,
-    "actualDraftAppliedTextPatchRows": 71,
+    "actualDraftAppliedTextPatchRows": 74,
     "priorConservativeFormattingNamePatches": 44,
-    "newlyAppliedFromPriorRiskTriageTextOnly": 27,
+    "newlyAppliedFromPriorRiskTriageTextOnly": 30,
     "remainingUnpatchedFromOriginal68RiskItems": 4,
     "original68CandidatesRepresented": 68,
     "pendingAdditionalIndexedOriginal243And766": 2,
@@ -1249,6 +1249,60 @@
       "originalClock": [
         800.418,
         802.66
+      ],
+      "isSourceAudioNativeWordClockCertified": false
+    },
+    {
+      "index": 266,
+      "raw": "curse",
+      "draftEffective": "cursed",
+      "classification": "SOURCE_JJK_CANONICAL_REVERSE_CURSED_TECHNIQUE_WRITTEN_FORM_P03",
+      "evidence": [
+        "ORIGINAL_RAW_3081",
+        "ORIGINAL_ENGLISH_DUB_CC_3083",
+        "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+      ],
+      "confidenceStatus": "NOT_ATTESTED_FOR_SPRING",
+      "reason": "Written technical term is Reverse Cursed Technique; raw and attached dub CC often omit final d via transcription/phonetics. Correct canonical written caption text, not independent actor phonetic/timing approval.",
+      "originalClock": [
+        201.337,
+        201.597
+      ],
+      "isSourceAudioNativeWordClockCertified": false
+    },
+    {
+      "index": 287,
+      "raw": "curse",
+      "draftEffective": "cursed",
+      "classification": "SOURCE_JJK_CANONICAL_REVERSE_CURSED_TECHNIQUE_WRITTEN_FORM_P03",
+      "evidence": [
+        "ORIGINAL_RAW_3081",
+        "ORIGINAL_ENGLISH_DUB_CC_3083",
+        "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+      ],
+      "confidenceStatus": "NOT_ATTESTED_FOR_SPRING",
+      "reason": "Written technical term is Reverse Cursed Technique; raw and attached dub CC often omit final d via transcription/phonetics. Correct canonical written caption text, not independent actor phonetic/timing approval.",
+      "originalClock": [
+        209.432,
+        209.653
+      ],
+      "isSourceAudioNativeWordClockCertified": false
+    },
+    {
+      "index": 303,
+      "raw": "curse",
+      "draftEffective": "cursed",
+      "classification": "SOURCE_JJK_CANONICAL_REVERSE_CURSED_TECHNIQUE_WRITTEN_FORM_P03",
+      "evidence": [
+        "ORIGINAL_RAW_3081",
+        "ORIGINAL_ENGLISH_DUB_CC_3083",
+        "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+      ],
+      "confidenceStatus": "NOT_ATTESTED_FOR_SPRING",
+      "reason": "Written technical term is Reverse Cursed Technique; raw and attached dub CC often omit final d via transcription/phonetics. Correct canonical written caption text, not independent actor phonetic/timing approval.",
+      "originalClock": [
+        297.642,
+        297.963
       ],
       "isSourceAudioNativeWordClockCertified": false
     }
@@ -4542,10 +4596,14 @@
       "s": 201.337,
       "e": 201.597,
       "raw": "curse",
-      "text": "curse",
+      "text": "cursed",
       "rawAsrConfidence": 0.878,
-      "textPatchType": "UNCHANGED_RAW_TENTATIVE_PENDING_FINAL_EPISODE_REVIEW",
-      "textSource": [],
+      "textPatchType": "CANONICAL_REVERSE_CURSED_TECHNIQUE_WRITTEN_FORM_PENDING_DUB_PHONETIC_APPROVAL",
+      "textSource": [
+        "source_original_english_dub_asr_issue3081",
+        "source_original_dub_cc_issue3083",
+        "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+      ],
       "lexicalFinalVerified": false,
       "actorWordClockVerified": false
     },
@@ -4800,10 +4858,14 @@
       "s": 209.432,
       "e": 209.653,
       "raw": "curse",
-      "text": "curse",
+      "text": "cursed",
       "rawAsrConfidence": 0.894,
-      "textPatchType": "UNCHANGED_RAW_TENTATIVE_PENDING_FINAL_EPISODE_REVIEW",
-      "textSource": [],
+      "textPatchType": "CANONICAL_REVERSE_CURSED_TECHNIQUE_WRITTEN_FORM_PENDING_DUB_PHONETIC_APPROVAL",
+      "textSource": [
+        "source_original_english_dub_asr_issue3081",
+        "source_original_dub_cc_issue3083",
+        "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+      ],
       "lexicalFinalVerified": false,
       "actorWordClockVerified": false
     },
@@ -4992,10 +5054,14 @@
       "s": 297.642,
       "e": 297.963,
       "raw": "curse",
-      "text": "curse",
+      "text": "cursed",
       "rawAsrConfidence": 0.603,
-      "textPatchType": "UNCHANGED_RAW_TENTATIVE_PENDING_FINAL_EPISODE_REVIEW",
-      "textSource": [],
+      "textPatchType": "CANONICAL_REVERSE_CURSED_TECHNIQUE_WRITTEN_FORM_PENDING_DUB_PHONETIC_APPROVAL",
+      "textSource": [
+        "source_original_english_dub_asr_issue3081",
+        "source_original_dub_cc_issue3083",
+        "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+      ],
       "lexicalFinalVerified": false,
       "actorWordClockVerified": false
     },
@@ -22336,7 +22402,7 @@
     "ready": false,
     "zeroAmbiguityCertified": false,
     "canBeSentNow": false,
-    "reason": "Original source words remain immutably 1733, 71 existing 1:1 draft edits and 21 provisional phrase changes applied to integrated text; acoustic corroboration source119 #3312/#3313 pending. Missing real dialogue and final lexical proof unresolved, Spring not submitted."
+    "reason": "74 applied indexed written-form patches and 22 provisional variable-length spans; eight unindexed actor utterances /26 source-based tokens, source dub acoustic hypotheses partial, no complete approved lexical episode or Spring READY."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
   "next": "Reconcile other missing/garbled dubbed actor utterances, especially the four raw indexes519-522 → two-token candidate Granite Blast (see source-119-470s-granite-blast-lexical-repair-candidate.json), and all real gap clusters, with independently checked English dub variant/context, approve lexical overlay and submit actual complete Spring verifier only when justified. Do not retime original raw words."
