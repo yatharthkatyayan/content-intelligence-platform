@@ -72,7 +72,20 @@
         31.231,
         31.471
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
+        ],
+        "sourceOriginalWordIndex": 78,
+        "correctedEffectiveText": "rules",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 95,
@@ -89,7 +102,21 @@
         39.214,
         39.714
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 95,
+        "correctedEffectiveText": "Gojo,",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 195,
@@ -105,7 +132,20 @@
         112.598,
         113.04
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "EMBEDDED_DUB_CC_AND_JJK_SCENE_CANON"
+        ],
+        "sourceOriginalWordIndex": 195,
+        "correctedEffectiveText": "Rika,",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 211,
@@ -124,7 +164,20 @@
       "isSourceAudioNativeWordClockCertified": false,
       "supersededByCanonicalPhraseSpan": "211-212",
       "originalIndexAndNativeClockPreserved": true,
-      "finalActorWordClockApproval": false
+      "finalActorWordClockApproval": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+        "reason": "Raw index 211 belongs to source-evidence-approved combined correction 211-212; individual first-draft text is superseded by canonical phrase, and has no separate word-time approval.",
+        "originalDubEvidence": [
+          "CANONICAL_NAME_SPLIT_DUB_CC_TWO_PASS"
+        ],
+        "sourceOriginalWordIndex": 211,
+        "correctedEffectiveText": "Kuro",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 212,
@@ -143,7 +196,20 @@
       "isSourceAudioNativeWordClockCertified": false,
       "supersededByCanonicalPhraseSpan": "211-212",
       "originalIndexAndNativeClockPreserved": true,
-      "finalActorWordClockApproval": false
+      "finalActorWordClockApproval": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+        "reason": "Raw index 212 belongs to source-evidence-approved combined correction 211-212; individual first-draft text is superseded by canonical phrase, and has no separate word-time approval.",
+        "originalDubEvidence": [
+          "CANONICAL_NAME_SPLIT_DUB_CC_TWO_PASS"
+        ],
+        "sourceOriginalWordIndex": 212,
+        "correctedEffectiveText": "Urushi.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 235,
@@ -162,7 +228,20 @@
       "isSourceAudioNativeWordClockCertified": false,
       "supersededByCanonicalPhraseSpan": "234-235",
       "originalIndexAndNativeClockPreserved": true,
-      "finalActorWordClockApproval": false
+      "finalActorWordClockApproval": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+        "reason": "Raw index 235 belongs to source-evidence-approved combined correction 234-235; individual first-draft text is superseded by canonical phrase, and has no separate word-time approval.",
+        "originalDubEvidence": [
+          "CANONICAL_NAME_SPLIT_DUB_CC_LOCAL_ACOUSTIC"
+        ],
+        "sourceOriginalWordIndex": 235,
+        "correctedEffectiveText": "Urushi",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 252,
@@ -178,7 +257,20 @@
         193.546,
         194.528
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "ORIGINAL_DUB_SMALL_EN_3102_AND_ENGLISH_CC_CONTEXT_AND_EXTERNAL_SUBTITLE_CONCEPT"
+        ],
+        "sourceOriginalWordIndex": 252,
+        "correctedEffectiveText": "iron!",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 278,
@@ -194,7 +286,20 @@
         206.046,
         206.567
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "SEMANTIC_ORTHOGRAPHY_SPELLING_NOT_NEW_AUDIO"
+        ],
+        "sourceOriginalWordIndex": 278,
+        "correctedEffectiveText": "exorcise",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 280,
@@ -215,7 +320,22 @@
       "isSourceAudioNativeWordClockCertified": false,
       "supersededByCanonicalPhraseSpan": "279-280",
       "originalIndexAndNativeClockPreserved": true,
-      "finalActorWordClockApproval": false
+      "finalActorWordClockApproval": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+        "reason": "Raw index 280 belongs to source-evidence-approved combined correction 279-280; individual first-draft text is superseded by canonical phrase, and has no separate word-time approval.",
+        "originalDubEvidence": [
+          "ORIGINAL_DUB_CC_STREAM3_CUE34_CONTROL_3083",
+          "OFFICIAL_JJK_KUROURUSHI_NAME_HTTPS_JUJUTSUKAISEN_JP_CHARACTER",
+          "INDEPENDENT_TARGETED_PASS2_160_319_TENTATIVE_URUSHI"
+        ],
+        "sourceOriginalWordIndex": 280,
+        "correctedEffectiveText": "Urushi",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 345,
@@ -232,7 +352,21 @@
         369.808,
         370.148
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 345,
+        "correctedEffectiveText": "dead.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 346,
@@ -249,7 +383,21 @@
         370.769,
         371.009
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 346,
+        "correctedEffectiveText": "People",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 382,
@@ -266,7 +414,21 @@
         395.306,
         395.647
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 382,
+        "correctedEffectiveText": "Huh?",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 383,
@@ -283,7 +445,21 @@
         397.109,
         397.229
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 383,
+        "correctedEffectiveText": "You",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 385,
@@ -300,7 +476,21 @@
         397.489,
         397.689
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 385,
+        "correctedEffectiveText": "what?",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 386,
@@ -317,7 +507,21 @@
         398.03,
         398.29
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 386,
+        "correctedEffectiveText": "Until",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 400,
@@ -334,7 +538,21 @@
         401.554,
         401.694
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 400,
+        "correctedEffectiveText": "you.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 401,
@@ -351,7 +569,21 @@
         402.776,
         402.956
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 401,
+        "correctedEffectiveText": "This",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 402,
@@ -368,7 +600,21 @@
         403.176,
         403.597
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 402,
+        "correctedEffectiveText": "feeling.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 403,
@@ -385,7 +631,21 @@
         404.118,
         404.238
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 403,
+        "correctedEffectiveText": "It's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 494,
@@ -401,7 +661,20 @@
         459.649,
         459.749
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
+        ],
+        "sourceOriginalWordIndex": 494,
+        "correctedEffectiveText": "out",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 498,
@@ -420,7 +693,20 @@
       "isSourceAudioNativeWordClockCertified": false,
       "supersededByCanonicalPhraseSpan498_499": true,
       "finalLexicalApproval": false,
-      "nativeOriginalTimePreserved": true
+      "nativeOriginalTimePreserved": true,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+        "reason": "Raw index 498 belongs to source-evidence-approved combined correction 498-499; individual first-draft text is superseded by canonical phrase, and has no separate word-time approval.",
+        "originalDubEvidence": [
+          "CANONICAL_NAME_SPLIT_DUB_CC_TWO_PASS"
+        ],
+        "sourceOriginalWordIndex": 498,
+        "correctedEffectiveText": "Kuro,",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 499,
@@ -439,7 +725,20 @@
       "isSourceAudioNativeWordClockCertified": false,
       "supersededByCanonicalPhraseSpan498_499": true,
       "finalLexicalApproval": false,
-      "nativeOriginalTimePreserved": true
+      "nativeOriginalTimePreserved": true,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+        "reason": "Raw index 499 belongs to source-evidence-approved combined correction 498-499; individual first-draft text is superseded by canonical phrase, and has no separate word-time approval.",
+        "originalDubEvidence": [
+          "CANONICAL_NAME_SPLIT_DUB_CC_TWO_PASS"
+        ],
+        "sourceOriginalWordIndex": 499,
+        "correctedEffectiveText": "Urushi,",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 501,
@@ -456,7 +755,21 @@
         461.933,
         462.193
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 501,
+        "correctedEffectiveText": "Dhruv",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 517,
@@ -473,7 +786,21 @@
         467.059,
         467.68
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 517,
+        "correctedEffectiveText": "Okkotsu",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 518,
@@ -491,7 +818,22 @@
         467.72,
         468.421
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+        "reason": "Original raw versus dubbed CC/decoder remain in actual phonetic conflict, or insufficient independent exact actor evidence; do not force a correction using semantics alone.",
+        "originalDubEvidence": [
+          "ORIGINAL_DUB_CC_STREAM3_CUE91_CONTROL_3083",
+          "TARGETED_CORRECTION_PASS1_480_639_AND_PASS2_480_639",
+          "EXTERNAL_ENGLISH_SUBTITLE_VARIANT_HTTPS_WWW_SUBTITLECAT_COM_SUBS_1422_JUJUTSU_KAISEN_S03E12_1080P_CR_WEB_DL_HTML"
+        ],
+        "sourceOriginalWordIndex": 518,
+        "correctedEffectiveText": "out.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": false
     },
     {
       "index": 531,
@@ -508,7 +850,21 @@
         492.629,
         493.049
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 531,
+        "correctedEffectiveText": "Okkotsu",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 598,
@@ -525,7 +881,21 @@
         545.322,
         546.003
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 598,
+        "correctedEffectiveText": "Okkotsu.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 633,
@@ -542,7 +912,21 @@
         574.724,
         574.804
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 633,
+        "correctedEffectiveText": "I",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 637,
@@ -559,7 +943,21 @@
         584.136,
         584.277
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 637,
+        "correctedEffectiveText": "I'm",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 685,
@@ -578,7 +976,23 @@
         669.816,
         670.318
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_OPEN_NEEDS_EXACT_ACTOR_DUB_SUPPORT",
+        "reason": "Not a safe simple orthographic/canonical normalization and no sufficiently corroborated exact original actor wording; do not approve by guess.",
+        "originalDubEvidence": [
+          "original English-dub CC stream3 issue3083 cues122-123",
+          "source119 Correction Pass1 index685 proposal",
+          "https://www.primevideo.com/detail/0SD5BREZJXN1WL20707Z6YQ6P8",
+          "https://www.subtitlecat.com/subs/1422/Jujutsu%20Kaisen%20S03E12%201080p%20CR%20WEB-DL.html"
+        ],
+        "sourceOriginalWordIndex": 685,
+        "correctedEffectiveText": "Okkotsu!",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": false
     },
     {
       "index": 701,
@@ -594,7 +1008,20 @@
         691.689,
         691.909
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+        "reason": "Original raw versus dubbed CC/decoder remain in actual phonetic conflict, or insufficient independent exact actor evidence; do not force a correction using semantics alone.",
+        "originalDubEvidence": [
+          "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
+        ],
+        "sourceOriginalWordIndex": 701,
+        "correctedEffectiveText": "hand.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": false
     },
     {
       "index": 714,
@@ -610,7 +1037,20 @@
         715.105,
         715.426
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+        "reason": "Original raw versus dubbed CC/decoder remain in actual phonetic conflict, or insufficient independent exact actor evidence; do not force a correction using semantics alone.",
+        "originalDubEvidence": [
+          "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
+        ],
+        "sourceOriginalWordIndex": 714,
+        "correctedEffectiveText": "I've",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": false
     },
     {
       "index": 766,
@@ -628,7 +1068,22 @@
         757.164,
         757.304
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "original English-dub CC stream3 issue3083 cue138",
+          "original stream1 local small.en issue3287 749-763s 0.868",
+          "whole-episode medium.en raw index766 conflicting own"
+        ],
+        "sourceOriginalWordIndex": 766,
+        "correctedEffectiveText": "old",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 769,
@@ -644,7 +1099,20 @@
         759.487,
         759.788
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "EMBEDDED_DUB_CC_AND_JJK_TECHNIQUE_CANON"
+        ],
+        "sourceOriginalWordIndex": 769,
+        "correctedEffectiveText": "cursed",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 792,
@@ -661,7 +1129,21 @@
         769.226,
         769.647
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 792,
+        "correctedEffectiveText": "Okkotsu.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 811,
@@ -678,7 +1160,21 @@
         778.528,
         778.769
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 811,
+        "correctedEffectiveText": "Guess",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 877,
@@ -695,7 +1191,21 @@
         822.818,
         823.359
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 877,
+        "correctedEffectiveText": "Okkotsu's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1005,
@@ -712,7 +1222,21 @@
         1019.33,
         1019.991
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1005,
+        "correctedEffectiveText": "Okkotsu",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1007,
@@ -729,7 +1253,21 @@
         1020.531,
         1020.871
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1007,
+        "correctedEffectiveText": "Dhruv",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1008,
@@ -745,7 +1283,20 @@
         1020.932,
         1021.872
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "CANONICAL_CHARACTER_NAME_CC_AND_SCENE"
+        ],
+        "sourceOriginalWordIndex": 1008,
+        "correctedEffectiveText": "Lakdawalla,",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1027,
@@ -762,7 +1313,21 @@
         1034.626,
         1035.046
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1027,
+        "correctedEffectiveText": "Dhruv's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1032,
@@ -779,7 +1344,21 @@
         1038.889,
         1039.249
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1032,
+        "correctedEffectiveText": "Okkotsu's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1120,
@@ -796,7 +1375,21 @@
         1114.645,
         1114.846
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1120,
+        "correctedEffectiveText": "Let's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1126,
@@ -813,7 +1406,21 @@
         1119.552,
         1119.652
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1126,
+        "correctedEffectiveText": "At",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1148,
@@ -829,7 +1436,20 @@
         1129.266,
         1131.869
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "EMBEDDED_DUB_CC_AND_SCENE_CONTEXT"
+        ],
+        "sourceOriginalWordIndex": 1148,
+        "correctedEffectiveText": "barriers.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1187,
@@ -846,7 +1466,21 @@
         1152.033,
         1152.134
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1187,
+        "correctedEffectiveText": "And",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1214,
@@ -863,7 +1497,21 @@
         1184.987,
         1185.367
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1214,
+        "correctedEffectiveText": "Uro",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1216,
@@ -880,7 +1528,21 @@
         1187.95,
         1188.09
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1216,
+        "correctedEffectiveText": "You",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1255,
@@ -897,7 +1559,21 @@
         1225.33,
         1225.952
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1255,
+        "correctedEffectiveText": "Okkotsu.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1259,
@@ -914,7 +1590,21 @@
         1233.99,
         1234.651
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1259,
+        "correctedEffectiveText": "Okkotsu",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1317,
@@ -931,7 +1621,21 @@
         1265.326,
         1265.907
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1317,
+        "correctedEffectiveText": "Okkotsu's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1391,
@@ -947,7 +1651,20 @@
         1340.862,
         1341.483
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "CANONICAL_NAME_WITH_PRIOR_TWO_PASS"
+        ],
+        "sourceOriginalWordIndex": 1391,
+        "correctedEffectiveText": "Okkotsu's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1424,
@@ -964,7 +1681,21 @@
         1357.454,
         1357.954
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1424,
+        "correctedEffectiveText": "Okkotsu's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1429,
@@ -981,7 +1712,21 @@
         1360.196,
         1360.696
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1429,
+        "correctedEffectiveText": "Okkotsu's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1461,
@@ -999,7 +1744,22 @@
         1375.813,
         1376.073
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "original English dub CC issue3083 cue248 phonetic Say nice breaker",
+          "https://www.subtitlecat.com/subs/1422/Jujutsu%20Kaisen%20S03E12%201080p%20CR%20WEB-DL.html",
+          "https://jujutsu-kaisen.fandom.com/wiki/Episode_59"
+        ],
+        "sourceOriginalWordIndex": 1461,
+        "correctedEffectiveText": "Thin",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1462,
@@ -1017,7 +1777,22 @@
         1376.093,
         1376.253
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "original English dub CC issue3083 cue248 phonetic Say nice breaker",
+          "https://www.subtitlecat.com/subs/1422/Jujutsu%20Kaisen%20S03E12%201080p%20CR%20WEB-DL.html",
+          "https://jujutsu-kaisen.fandom.com/wiki/Episode_59"
+        ],
+        "sourceOriginalWordIndex": 1462,
+        "correctedEffectiveText": "Ice",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1468,
@@ -1034,7 +1809,21 @@
         1390.3,
         1390.86
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1468,
+        "correctedEffectiveText": "Okkotsu's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1473,
@@ -1052,7 +1841,22 @@
         1392.602,
         1392.963
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "original English dubbed CC issue3083 cue250 ('seven' plausibly clipped severed)",
+          "https://www.subtitlecat.com/subs/1422/Jujutsu%20Kaisen%20S03E12%201080p%20CR%20WEB-DL.html",
+          "https://www.reddit.com/r/JuJutsuKaisen/comments/1sjcjkp/sendai_colony_a_small_discrepancy_i_noticed/"
+        ],
+        "sourceOriginalWordIndex": 1473,
+        "correctedEffectiveText": "severed.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1485,
@@ -1069,7 +1873,21 @@
         1467.666,
         1467.827
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+        "reason": "Original raw versus dubbed CC/decoder remain in actual phonetic conflict, or insufficient independent exact actor evidence; do not force a correction using semantics alone.",
+        "originalDubEvidence": [
+          "source119 original dubbed English CC #3083 cue261",
+          "source119 raw WhisperX #3081"
+        ],
+        "sourceOriginalWordIndex": 1485,
+        "correctedEffectiveText": "Was",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": false
     },
     {
       "index": 1499,
@@ -1086,7 +1904,21 @@
         1476.501,
         1476.821
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1499,
+        "correctedEffectiveText": "Uro's",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1507,
@@ -1102,7 +1934,20 @@
         1509.566,
         1510.247
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "CANONICAL_NAME_WITH_PRIOR_TWO_PASS"
+        ],
+        "sourceOriginalWordIndex": 1507,
+        "correctedEffectiveText": "Okkotsu,",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1539,
@@ -1119,7 +1964,21 @@
         1521.495,
         1521.635
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1539,
+        "correctedEffectiveText": "You",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1545,
@@ -1136,7 +1995,21 @@
         1525.216,
         1525.496
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1545,
+        "correctedEffectiveText": "Well",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1556,
@@ -1153,7 +2026,21 @@
         1529.918,
         1530.138
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1556,
+        "correctedEffectiveText": "Hey",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1565,
@@ -1170,7 +2057,21 @@
         1532.779,
         1532.94
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1565,
+        "correctedEffectiveText": "Were",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1601,
@@ -1187,7 +2088,21 @@
         1545.681,
         1545.821
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1601,
+        "correctedEffectiveText": "You",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1607,
@@ -1204,7 +2119,21 @@
         1548.662,
         1549.182
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1607,
+        "correctedEffectiveText": "Is",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1612,
@@ -1221,7 +2150,21 @@
         1550.463,
         1550.703
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1612,
+        "correctedEffectiveText": "Because",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1618,
@@ -1238,7 +2181,21 @@
         1553.924,
         1554.204
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "source119.phase59b4.conservative",
+          "original pass1/2"
+        ],
+        "sourceOriginalWordIndex": 1618,
+        "correctedEffectiveText": "Well",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1503,
@@ -1256,7 +2213,22 @@
         1481.885,
         1482.406
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_NAME",
+        "reason": "Source original dub and JJK canonical character name support corrected written spelling; native audio time not inferred.",
+        "originalDubEvidence": [
+          "ORIGINAL_DUB_RAW_3081",
+          "ORIGINAL_DUB_CC_CUE264_3083",
+          "CANONICAL_NAME"
+        ],
+        "sourceOriginalWordIndex": 1503,
+        "correctedEffectiveText": "Okkotsu.",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 841,
@@ -1273,7 +2245,21 @@
         800.418,
         802.66
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+        "reason": "Original raw versus dubbed CC/decoder remain in actual phonetic conflict, or insufficient independent exact actor evidence; do not force a correction using semantics alone.",
+        "originalDubEvidence": [
+          "ORIGINAL_RAW_3081",
+          "SOURCE_ENGLISH_DUB_CC_147_3083"
+        ],
+        "sourceOriginalWordIndex": 841,
+        "correctedEffectiveText": "Has",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": false
     },
     {
       "index": 266,
@@ -1291,7 +2277,22 @@
         201.337,
         201.597
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "ORIGINAL_RAW_3081",
+          "ORIGINAL_ENGLISH_DUB_CC_3083",
+          "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+        ],
+        "sourceOriginalWordIndex": 266,
+        "correctedEffectiveText": "cursed",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 287,
@@ -1309,7 +2310,22 @@
         209.432,
         209.653
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "ORIGINAL_RAW_3081",
+          "ORIGINAL_ENGLISH_DUB_CC_3083",
+          "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+        ],
+        "sourceOriginalWordIndex": 287,
+        "correctedEffectiveText": "cursed",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 303,
@@ -1327,7 +2343,22 @@
         297.642,
         297.963
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+        "reason": "Original English dub CC and original actor-local evidence or unmistakable original dubbed context support this specific lexical correction; preserves raw clock and explicit timing lane.",
+        "originalDubEvidence": [
+          "ORIGINAL_RAW_3081",
+          "ORIGINAL_ENGLISH_DUB_CC_3083",
+          "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+        ],
+        "sourceOriginalWordIndex": 303,
+        "correctedEffectiveText": "cursed",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     },
     {
       "index": 1359,
@@ -1344,7 +2375,21 @@
         1316.63,
         1316.79
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+        "reason": "No new lexeme: case/punctuation/phrase formatting retained the same lexical word, with source dubbed text and two-pass context.",
+        "originalDubEvidence": [
+          "SOURCE_ENGLISH_DUB_CC235_3083",
+          "ORIGINAL_RAW_3081"
+        ],
+        "sourceOriginalWordIndex": 1359,
+        "correctedEffectiveText": "own,",
+        "byEarChatGPTListening": false,
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "springSubmissionApproved": false
+      },
+      "lexicalFinalVerified": true
     }
   ],
   "stillOpenRiskCandidates": [
@@ -22448,7 +23493,7 @@
     "reason": "Current source119 P03 still OPEN with 75 edited original index words, 31 phrase replacements and 13 separately restored actor utterances/34 lexical draft tokens. New original dub CPU #3331 sound-aligned Come on and #3332 sound-aligned Nice; #3333 confirms raw He and canonical Okkotsu evidence. Open true actor lexical uncertainties across full episode and no actual Spring full episode verification submission/READY. Do not force approved statuses."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
-  "next": "Reconcile other missing/garbled dubbed actor utterances, especially the four raw indexes519-522 → two-token candidate Granite Blast (see source-119-470s-granite-blast-lexical-repair-candidate.json), and all real gap clusters, with independently checked English dub variant/context, approve lexical overlay and submit actual complete Spring verifier only when justified. Do not retime original raw words.",
+  "next": "Continue one P03 outcome: 6 unresolved independent 1:1 source word-text corrections (518,685,701,714,1485,841), 11 unapproved expanded/other indexed spans, 3 detached unapproved actor lexical phrases and source-actor gaps/corrupt CC remain. Do not block confirmed lexical wording because selected-scene native timestamps aren't certified. Do not Spring submit until whole original dubbed real spoken-word inventory and exact final actor lexical wording are accepted.",
   "lastAcousticRecoveryRecord": {
     "controlIssues": [
       3325,
@@ -22521,5 +23566,27 @@
         "result": "low-confidence repetitive acoustic transcript diverges from English dub CC/raw; do NOT adopt"
       }
     ]
+  },
+  "p03IndexedWordTextAdjudication": {
+    "date": "2026-10-11",
+    "phase": "P03_CORRECTION_RECONCILIATION_NO_NEW_PASS",
+    "method": "Evidence-backed orthographic/canonical and sourced lexical decisions. Expanded approved phrase spans override earlier individual patches. Native word timing reserved for P05 selected original audio.",
+    "rawOriginalIndexedWordsUnchanged": 1733,
+    "cachedEpisodeWindowsUnchanged": 140,
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "approvedOrSupersededPatchCount": 69,
+    "supersededByApprovedExpandedSpans": 6,
+    "remainingOpenOneToOnePatchCount": 6,
+    "remainingOpenOneToOneIndices": [
+      518,
+      685,
+      701,
+      714,
+      1485,
+      841
+    ],
+    "sourceOriginalActorDirectHearingPerformed": false,
+    "entireEpisodeVerified": false,
+    "springReady": false
   }
 }
