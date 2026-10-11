@@ -1,0 +1,5 @@
+# Documentation editing agent gate (2026-10-11)
+
+Before creating/modifying ANY file in `docs/`, read the root `AGENTS.md` and `docs/AGENT_BOOTSTRAP.md`, then `docs/PHASE_RULES/INDEX.md` and `docs/PHASE_RULES/00_GLOBAL_EXECUTION_CONTRACT.md`. Discover the owning P01–P07 phase, read its COMPLETE contract and ALL specifically required current source/run/canonical evidence files before substantive work. `docs/DOCUMENTATION_MAP.md` and `docs/DOCUMENT_INVENTORY.md` explain file roles. Do not let archived prose override newest phase decisions.
+
+**No stage exit for review-only findings.** Must fix and accept all original owning-phase deliverables IN that phase. After three unsuccessful attempts at the same phase gate, explain the specific unresolved work/root cause/options to the user BEFORE loop4; record persistent phaseId/loopCount across chats. Do not reset loops by moving to another document or "phase". Direct ChatGPT English-dub source hearing is deferred until actually supported, not a new blocker manufactured to postpone contextual correction. Do not claim undocumented tools, approvals, output files or runtime verified status.
