@@ -1,0 +1,463 @@
+{
+  "schema": "source119-phase59-preflight-original-cc-vs-whisperx-word-clock-overlap-v1",
+  "phase": "PHASE59_PRECHECK_SOURCE119_NO_NEW_SPRING_REVIEW_SUBMISSION",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "originalRawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "provenance": {
+    "rawFullEpisodeSource": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3081",
+    "actualDubEnglishCCSource": "https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3083",
+    "rawWhisperxWordCount": 1733,
+    "captionCueCount": 298,
+    "rawClockFrozen": true,
+    "actualSpokenOmissionProof": false
+  },
+  "algorithm": {
+    "intersection": "raw original WhisperX startSeconds < CC end AND raw original WhisperX endSeconds > CC start",
+    "ccTokenization": "Unicode letter/number word-like spans, counts indicative only",
+    "flagCondition": "ccTokenCount >= 5 AND overlappingRawOriginalWords.length < max(2, ceil(0.25*ccTokenCount))",
+    "groupJoinToleranceSeconds": 2,
+    "limitations": [
+      "ASR words may be missing OR substantially timestamp displaced",
+      "original CC can contain OCR/transcription errors, repeated or overlapping cues and non-utterances",
+      "counting word overlap does NOT establish spoken-word existence, missing audio or valid per-word timing",
+      "coincidental timestamp overlap does not establish lexical match",
+      "reuse existing original source-aligned issue evidence before any extra local ASR"
+    ]
+  },
+  "count": {
+    "cuesExamined": 298,
+    "originalIndexedWordsExamined": 1733,
+    "severelyUndercoveredCueCandidates": 23,
+    "reportedAdjacentClusters": 9
+  },
+  "existingSourceAlignedDiagnosticIssueHints": [
+    {
+      "span": [
+        173,
+        199
+      ],
+      "issueNumbers": [
+        3101,
+        3102
+      ]
+    },
+    {
+      "span": [
+        322,
+        361
+      ],
+      "issueNumbers": [
+        3087
+      ]
+    },
+    {
+      "span": [
+        381,
+        395
+      ],
+      "issueNumbers": [
+        3100
+      ]
+    },
+    {
+      "span": [
+        499,
+        525
+      ],
+      "issueNumbers": [
+        3094,
+        3096
+      ]
+    },
+    {
+      "span": [
+        1082,
+        1110
+      ],
+      "issueNumbers": [
+        3108,
+        3109
+      ]
+    },
+    {
+      "span": [
+        1598.57,
+        1604.756
+      ],
+      "issueNumbers": [
+        3114
+      ]
+    }
+  ],
+  "clusters": [
+    {
+      "startTimeSeconds": 183,
+      "endTimeSeconds": 191,
+      "cues": [
+        31
+      ]
+    },
+    {
+      "startTimeSeconds": 325,
+      "endTimeSeconds": 361,
+      "cues": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "startTimeSeconds": 382,
+      "endTimeSeconds": 393,
+      "cues": [
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "startTimeSeconds": 505,
+      "endTimeSeconds": 517,
+      "cues": [
+        97,
+        98
+      ]
+    },
+    {
+      "startTimeSeconds": 520,
+      "endTimeSeconds": 523,
+      "cues": [
+        100
+      ]
+    },
+    {
+      "startTimeSeconds": 1082,
+      "endTimeSeconds": 1093,
+      "cues": [
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "startTimeSeconds": 1106,
+      "endTimeSeconds": 1110,
+      "cues": [
+        196
+      ]
+    },
+    {
+      "startTimeSeconds": 1415,
+      "endTimeSeconds": 1419,
+      "cues": [
+        255
+      ]
+    },
+    {
+      "startTimeSeconds": 1598,
+      "endTimeSeconds": 1605,
+      "cues": [
+        289
+      ]
+    }
+  ],
+  "candidateCues": [
+    {
+      "cueIndex": 31,
+      "startTimeSeconds": 183,
+      "endTimeSeconds": 191,
+      "ccText": "energy from my reverse curse technique into its body i can ask you the same question but",
+      "ccTokenCount": 17,
+      "originalWhisperxWordOverlapCount": 2,
+      "overlappingRawOriginalWords": [
+        {
+          "index": 244,
+          "text": "question,",
+          "start": 189.18,
+          "end": 189.62
+        },
+        {
+          "index": 245,
+          "text": "but",
+          "start": 190.462,
+          "end": 190.682
+        }
+      ],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 52,
+      "startTimeSeconds": 325,
+      "endTimeSeconds": 328,
+      "ccText": "But I guess she can't use that space to crush her opponents.",
+      "ccTokenCount": 12,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 53,
+      "startTimeSeconds": 328,
+      "endTimeSeconds": 332,
+      "ccText": "It seems to create distortions like a funhouse mirror.",
+      "ccTokenCount": 9,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 54,
+      "startTimeSeconds": 332,
+      "endTimeSeconds": 335,
+      "ccText": "You're wondering about my It technique?",
+      "ccTokenCount": 6,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 55,
+      "startTimeSeconds": 334,
+      "endTimeSeconds": 337,
+      "ccText": "treats the sky as a surface.",
+      "ccTokenCount": 6,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 56,
+      "startTimeSeconds": 338,
+      "endTimeSeconds": 342,
+      "ccText": "Here, let me show you. She's revealing her technique.",
+      "ccTokenCount": 9,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 57,
+      "startTimeSeconds": 342,
+      "endTimeSeconds": 345,
+      "ccText": "Hurry up and attack already.",
+      "ccTokenCount": 5,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 58,
+      "startTimeSeconds": 345,
+      "endTimeSeconds": 350,
+      "ccText": "I have to ask. You're not someone who's going to complain about getting killed, are you?",
+      "ccTokenCount": 16,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 59,
+      "startTimeSeconds": 350,
+      "endTimeSeconds": 354,
+      "ccText": "I mean, I can understand powerless people getting desperate for points.",
+      "ccTokenCount": 11,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 60,
+      "startTimeSeconds": 353,
+      "endTimeSeconds": 358,
+      "ccText": "But a strong person like you can claim points whenever they want.",
+      "ccTokenCount": 12,
+      "originalWhisperxWordOverlapCount": 1,
+      "overlappingRawOriginalWords": [
+        {
+          "index": 320,
+          "text": "This",
+          "start": 356.26,
+          "end": 358.604
+        }
+      ],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 61,
+      "startTimeSeconds": 357,
+      "endTimeSeconds": 361,
+      "ccText": "So what's your reason for actively seeking a fight?",
+      "ccTokenCount": 9,
+      "originalWhisperxWordOverlapCount": 2,
+      "overlappingRawOriginalWords": [
+        {
+          "index": 320,
+          "text": "This",
+          "start": 356.26,
+          "end": 358.604
+        },
+        {
+          "index": 321,
+          "text": "little",
+          "start": 359.124,
+          "end": 361.187
+        }
+      ],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 68,
+      "startTimeSeconds": 382,
+      "endTimeSeconds": 387,
+      "ccText": "Keep in mind that Kenjaku set the stage for this.",
+      "ccTokenCount": 10,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 69,
+      "startTimeSeconds": 386,
+      "endTimeSeconds": 391,
+      "ccText": "Anything could happen. We need to earn points to prepare ourselves.",
+      "ccTokenCount": 11,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 70,
+      "startTimeSeconds": 390,
+      "endTimeSeconds": 393,
+      "ccText": "I wonder if someone like you has any friends or lovers.",
+      "ccTokenCount": 11,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 97,
+      "startTimeSeconds": 505,
+      "endTimeSeconds": 514,
+      "ccText": "Would you tell a starving kid with a feast in front of him",
+      "ccTokenCount": 13,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 98,
+      "startTimeSeconds": 513,
+      "endTimeSeconds": 517,
+      "ccText": "to take his time and eat slower?",
+      "ccTokenCount": 7,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 100,
+      "startTimeSeconds": 520,
+      "endTimeSeconds": 523,
+      "ccText": "I guess so. Most probably would.",
+      "ccTokenCount": 6,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 189,
+      "startTimeSeconds": 1082,
+      "endTimeSeconds": 1086,
+      "ccText": "I'm I'm not going to let you go.",
+      "ccTokenCount": 8,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 190,
+      "startTimeSeconds": 1085,
+      "endTimeSeconds": 1089,
+      "ccText": "going to let you go. I'm going to let you go.",
+      "ccTokenCount": 11,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 191,
+      "startTimeSeconds": 1090,
+      "endTimeSeconds": 1093,
+      "ccText": "Quit I'm your going to let you go. whining!",
+      "ccTokenCount": 9,
+      "originalWhisperxWordOverlapCount": 2,
+      "overlappingRawOriginalWords": [
+        {
+          "index": 1099,
+          "text": "Because",
+          "start": 1092.395,
+          "end": 1092.857
+        },
+        {
+          "index": 1100,
+          "text": "at",
+          "start": 1092.977,
+          "end": 1093.118
+        }
+      ],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 196,
+      "startTimeSeconds": 1106,
+      "endTimeSeconds": 1110,
+      "ccText": "Yu-chan, Yu-chan, give give him him back!",
+      "ccTokenCount": 7,
+      "originalWhisperxWordOverlapCount": 1,
+      "overlappingRawOriginalWords": [
+        {
+          "index": 1107,
+          "text": "if",
+          "start": 1107.256,
+          "end": 1107.917
+        }
+      ],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 255,
+      "startTimeSeconds": 1415,
+      "endTimeSeconds": 1419,
+      "ccText": "This is what it's like.",
+      "ccTokenCount": 5,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    },
+    {
+      "cueIndex": 289,
+      "startTimeSeconds": 1598,
+      "endTimeSeconds": 1605,
+      "ccText": "Be it sorcerer or cursed spirit, all are driven over the edge by the same thing.",
+      "ccTokenCount": 16,
+      "originalWhisperxWordOverlapCount": 0,
+      "overlappingRawOriginalWords": [],
+      "sourceClockCoverageFlag": true
+    }
+  ],
+  "verificationStatus": "INDICATIVE_COVERAGE_FLAGS_ONLY_NOT_FINAL_LEXICAL_ADJUDICATION",
+  "allAudioMissingWordGatesCleared": false,
+  "springReady": false,
+  "sourceAudioNativeCaptionsAuthorized": false,
+  "next": "Combine with existing Phase57 gap inventory, actual source-aligned supplemental diagnostic words and song/dialogue identification, then target only genuine unresolved lexemes; preserve all original indexed clocks and cache windows."
+}
