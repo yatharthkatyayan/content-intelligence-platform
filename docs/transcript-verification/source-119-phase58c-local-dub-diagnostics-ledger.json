@@ -1,0 +1,233 @@
+{
+  "schema": "source119-phase58c-genuine-local-dub-diagnostics-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "status": "ONE_DIAGNOSTIC_SUCCESSFUL_ONE_PENDING__NO_FINAL_CORRECTION_APPROVAL",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "immutableRawWhisperxOriginalWordCount": 1733,
+  "originalCachedEpisodeWindows": 140,
+  "priorProposals": {
+    "totalDistinct": 68,
+    "includesNinePhase58ANeighbors": true,
+    "nonExecutableStagedTextEdits": 59,
+    "quarantinedFrom68": 9,
+    "distinctHistoricalOnlyIndex766": 1
+  },
+  "diagnostics": [
+    {
+      "githubIssue": 3262,
+      "startTimeSeconds": 662,
+      "endTimeSeconds": 676,
+      "status": "HTTP200",
+      "model": "small.en",
+      "engine": "WHISPER_X",
+      "originalAudioStreamIndex": 1,
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "observedLocalWord": {
+        "word": "Akutsu!",
+        "startTimeSeconds": 669.726,
+        "endTimeSeconds": 670.347,
+        "confidence": 0.565
+      },
+      "rawOriginalWord": {
+        "index": 685,
+        "word": "Kotsu!",
+        "startTimeSeconds": 669.816,
+        "endTimeSeconds": 670.318,
+        "confidence": 0.724
+      },
+      "originalDubClosedCaption": "Okutsu!",
+      "adjudication": "INDEPENDENT_ORIGINAL_SOURCE_ASR_DISAGREES_WITH_MEDIUM_EN; NO_DIRECT_MODEL_AUDIO_HEARING; NEITHER EXACT SPOKEN_PHONETIC_FORM NOR PER_WORD_CLOCK CERTIFIED; HOLD APPROVAL"
+    },
+    {
+      "githubIssue": 3265,
+      "startTimeSeconds": 751,
+      "endTimeSeconds": 763,
+      "status": "PROCESSING_AT_CHECKPOINT",
+      "model": "small.en",
+      "originalAudioStreamIndex": 1,
+      "wordIndexDispute": 766,
+      "rawWord": "own",
+      "captionCandidate": "old",
+      "adjudication": "NO_RESULT_CLAIM; AWAIT_TERMINAL_SOURCE_ALIGNED_EVIDENCE"
+    }
+  ],
+  "riskRows": [
+    {
+      "originalIndex": 195,
+      "originalRaw": "Duck,",
+      "candidate": "Rika,",
+      "originalTime": [
+        112.598,
+        113.04
+      ],
+      "verdict": "BLOCKED_ACTOR_LEXICAL_UNCONFIRMED",
+      "evidence": [
+        "original CC cue24 Rika, knock it down",
+        "scene Rika context"
+      ],
+      "next": "serial original stream1 local audio evidence if source119 issue union still cannot responsibly settle"
+    },
+    {
+      "originalIndex": 211,
+      "originalRaw": "Kudo",
+      "candidate": "Kuro",
+      "originalTime": [
+        135.814,
+        136.034
+      ],
+      "verdict": "TEXT_CANONICAL_SUPPORT_NATIVE_TIMING_UNSAFE",
+      "evidence": [
+        "original CC cue27 Kuro Arushi",
+        "canonical character Kurourushi"
+      ],
+      "next": "confirm speech segmentation with source-aligned evidence"
+    },
+    {
+      "originalIndex": 212,
+      "originalRaw": "Arushi.",
+      "candidate": "Urushi.",
+      "originalTime": [
+        136.154,
+        136.975
+      ],
+      "verdict": "TEXT_CANONICAL_SUPPORT_NATIVE_TIMING_UNSAFE",
+      "evidence": [
+        "original CC cue27 Kuro Arushi",
+        "canonical character Kurourushi"
+      ],
+      "next": "confirm spoken syllables and segmentation"
+    },
+    {
+      "originalIndex": 235,
+      "originalRaw": "Rushi",
+      "candidate": "Urushi",
+      "originalTime": [
+        176.076,
+        176.477
+      ],
+      "verdict": "TEXT_CANONICAL_SUPPORT_NATIVE_TIMING_UNSAFE",
+      "evidence": [
+        "original CC cue30",
+        "source-aligned small.en #3101 says Kuro Rushi near 175–176"
+      ],
+      "next": "preserve split clocks; don't force extra syllable"
+    },
+    {
+      "originalIndex": 280,
+      "originalRaw": "Rushi",
+      "candidate": "Urushi",
+      "originalTime": [
+        207.028,
+        207.428
+      ],
+      "verdict": "TEXT_CANONICAL_SUPPORT_NATIVE_TIMING_UNSAFE",
+      "evidence": [
+        "original CC cue34"
+      ],
+      "next": "native speech evidence needed"
+    },
+    {
+      "originalIndex": 498,
+      "originalRaw": "Kudo,",
+      "candidate": "Kuro,",
+      "originalTime": [
+        460.991,
+        461.352
+      ],
+      "verdict": "TEXT_CANONICAL_SUPPORT_NATIVE_TIMING_UNSAFE",
+      "evidence": [
+        "original CC cue90 says Kudo, Urushi",
+        "canonical Kurourushi"
+      ],
+      "next": "native speech evidence needed"
+    },
+    {
+      "originalIndex": 499,
+      "originalRaw": "Rushi,",
+      "candidate": "Urushi,",
+      "originalTime": [
+        461.432,
+        461.772
+      ],
+      "verdict": "TEXT_CANONICAL_SUPPORT_NATIVE_TIMING_UNSAFE",
+      "evidence": [
+        "original CC cue90 says Kudo, Urushi",
+        "canonical Kurourushi"
+      ],
+      "next": "native speech evidence needed"
+    },
+    {
+      "originalIndex": 685,
+      "originalRaw": "Kotsu!",
+      "candidate": "Okkotsu!",
+      "originalTime": [
+        669.816,
+        670.318
+      ],
+      "verdict": "CONFLICTING_GENUINE_LOCAL_ASR_HYPOTHESES_DO_NOT_APPROVE",
+      "evidence": [
+        "original medium.en Kotsu! confidence0.724",
+        "original dubbed CC cue122 Okutsu!",
+        "source-fingerprint-exact stream1 small.en #3262 Akutsu! confidence0.565 at 669.726–670.347"
+      ],
+      "next": "Do not append syllables from canonical spelling; source actress/actor utterance lexical identity remains uncertain; evaluate additional genuine evidence before final Spring verification"
+    },
+    {
+      "originalIndex": 766,
+      "originalRaw": "own",
+      "candidate": "old",
+      "originalTime": [
+        757.164,
+        757.304
+      ],
+      "verdict": "PENDING_REAL_ORIGINAL_DUB_DIAGNOSTIC",
+      "evidence": [
+        "original medium.en own confidence0.571",
+        "original dubbed CC cue138 old",
+        "both contextually plausible",
+        "one serial local small.en stream1 window 751–763 issued #3265"
+      ],
+      "next": "Read terminal #3265; independently inspect source fingerprint, word timing/confidence; do not stage prematurely"
+    },
+    {
+      "originalIndex": 1008,
+      "originalRaw": "Vluctawala,",
+      "candidate": "Lakdawalla,",
+      "originalTime": [
+        1020.932,
+        1021.872
+      ],
+      "verdict": "CANONICAL_WRITTEN_NAME_SUPPORT_NATIVE_PHONEME_UNCONFIRMED",
+      "evidence": [
+        "original CC cue179 Vlokdawalla",
+        "canonical Dhruv Lakdawalla"
+      ],
+      "next": "text spelling and actor timing are separate authorizations"
+    }
+  ],
+  "trueOmittedSourceAudioStillOpen": [
+    "domain original actor declaration 1102–1110",
+    "displaced 322–360 and499–525",
+    "Domain 1110–1158 caption timing/coverage",
+    "1191–1195 Granite Blast CC gap",
+    "1163–1187 name splits/holds",
+    "1598.570–1604.756 narrator16 missing original-index words separate aligned lane",
+    "1621–1693 credits dialogue ASR/CC conflict",
+    "1693.393–1710.058 unexplained episode tail",
+    "1376–1406 Rika Breaker/seven-severed"
+  ],
+  "fullEpisodeEffectiveCorrectionOverlayApproved": false,
+  "twoTargetedCorrectionPassesFinalIssueAndOmissionClosureComplete": false,
+  "fullEpisodeSpringVerificationSubmitted": false,
+  "springReady": false,
+  "zeroAmbiguitiesIndependentlyReadBack": false,
+  "captionAndRenderAuthorized": false,
+  "directOriginalDubWordListeningPerformedByChatGPT": false,
+  "originalWordsAndTimestampsModified": false,
+  "audioCodeOrWorkerDeploymentChanged": false,
+  "next": "Read serial diagnostic issue #3265; continue focused lexical evidence review and source omission coverage, with no guessing; complete Spring READY/zero ambiguity before creative work. User-only Studio upload."
+}
