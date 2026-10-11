@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
-  "stage": "EXPLICIT_EFFECTIVE_61_INDEXED_WRITTEN_TEXT_PATCHES__WHOLE_EPISODE_DRAFT_NOT_VERIFIED",
+  "stage": "EXPLICIT_EFFECTIVE_63_INDEXED_WRITTEN_TEXT_PATCHES__WHOLE_EPISODE_DRAFT_NOT_VERIFIED",
   "rawIndexedWords": 1733,
   "rawEpisodeCacheWindows": 140,
   "immutableRawIndexesAndWordClocks": true,
@@ -19,10 +19,10 @@
   },
   "derivedCounts": {
     "rawRows": 1733,
-    "actualDraftAppliedTextPatchRows": 61,
+    "actualDraftAppliedTextPatchRows": 63,
     "priorConservativeFormattingNamePatches": 44,
-    "newlyAppliedFromPriorRiskTriageTextOnly": 17,
-    "remainingUnpatchedFromOriginal68RiskItems": 7,
+    "newlyAppliedFromPriorRiskTriageTextOnly": 19,
+    "remainingUnpatchedFromOriginal68RiskItems": 5,
     "original68CandidatesRepresented": 68,
     "pendingAdditionalIndexedOriginal243And766": 2,
     "languageClockApprovalGranted": 0,
@@ -177,6 +177,24 @@
       "originalClock": [
         206.046,
         206.567
+      ],
+      "isSourceAudioNativeWordClockCertified": false
+    },
+    {
+      "index": 280,
+      "raw": "Rushi",
+      "draftEffective": "Urushi",
+      "classification": "CORRECTION_SPRINT_CC_CANONICAL_SPLIT_NAME_TEXT_DRAFT",
+      "evidence": [
+        "ORIGINAL_DUB_CC_STREAM3_CUE34_CONTROL_3083",
+        "OFFICIAL_JJK_KUROURUSHI_NAME_HTTPS_JUJUTSUKAISEN_JP_CHARACTER",
+        "INDEPENDENT_TARGETED_PASS2_160_319_TENTATIVE_URUSHI"
+      ],
+      "confidenceStatus": "NOT_ATTESTED_FOR_SPRING",
+      "reason": "Text spelling Urushi for source actor's split Kuro Rushi/CC Kuro Urushi; official Japanese anime lists Kurourushi as one proper name. Pass1 previously blocked lexical/alignment, Pass2 suggested Urushi; writing-form candidate only. No acoustic one-to-one syllable or word-clock approval.",
+      "originalClock": [
+        207.028,
+        207.428
       ],
       "isSourceAudioNativeWordClockCertified": false
     },
@@ -429,6 +447,24 @@
       "originalClock": [
         467.059,
         467.68
+      ],
+      "isSourceAudioNativeWordClockCertified": false
+    },
+    {
+      "index": 518,
+      "raw": "Now.",
+      "draftEffective": "out.",
+      "classification": "CORRECTION_SPRINT_ORIGINAL_DUB_CC_AND_PRIOR_TWO_PASS_TEXT_DRAFT",
+      "evidence": [
+        "ORIGINAL_DUB_CC_STREAM3_CUE91_CONTROL_3083",
+        "TARGETED_CORRECTION_PASS1_480_639_AND_PASS2_480_639",
+        "EXTERNAL_ENGLISH_SUBTITLE_VARIANT_HTTPS_WWW_SUBTITLECAT_COM_SUBS_1422_JUJUTSU_KAISEN_S03E12_1080P_CR_WEB_DL_HTML"
+      ],
+      "confidenceStatus": "NOT_ATTESTED_FOR_SPRING",
+      "reason": "Source dub English CC completes 'I'll take both him and Okotsu out.' at 465-469s, original Correction Pass1+Pass2 both proposed out. Source raw index518 Now. at467.72-468.421 conflicts with syntax; secondary JP-sub-derived transcript likewise ends with out. Lexical draft only; independent original word-clock certification remains false.",
+      "originalClock": [
+        467.72,
+        468.421
       ],
       "isSourceAudioNativeWordClockCertified": false
     },
@@ -1102,23 +1138,9 @@
       "timestampProvenance": "ORIGINAL_WHISPERX_ONLY_NO_NATIVE_CAPTION_APPROVAL"
     },
     {
-      "index": 518,
-      "raw": "Now.",
-      "candidate": "out.",
-      "disposition": "REQUIRES_COMPLETE_SPOKEN_CONTEXT_AND_TWO_PASS_FINAL_CONSENSUS",
-      "timestampProvenance": "ORIGINAL_WHISPERX_ONLY_NO_NATIVE_CAPTION_APPROVAL"
-    },
-    {
       "index": 685,
       "raw": "Kotsu!",
       "candidate": "Okkotsu!",
-      "disposition": "REQUIRES_COMPLETE_SPOKEN_CONTEXT_AND_TWO_PASS_FINAL_CONSENSUS",
-      "timestampProvenance": "ORIGINAL_WHISPERX_ONLY_NO_NATIVE_CAPTION_APPROVAL"
-    },
-    {
-      "index": 280,
-      "raw": "Rushi",
-      "candidate": "Urushi",
       "disposition": "REQUIRES_COMPLETE_SPOKEN_CONTEXT_AND_TWO_PASS_FINAL_CONSENSUS",
       "timestampProvenance": "ORIGINAL_WHISPERX_ONLY_NO_NATIVE_CAPTION_APPROVAL"
     }
@@ -4536,10 +4558,14 @@
       "s": 207.028,
       "e": 207.428,
       "raw": "Rushi",
-      "text": "Rushi",
+      "text": "Urushi",
       "rawAsrConfidence": 0.71,
-      "textPatchType": "UNCHANGED_RAW_TENTATIVE_PENDING_FINAL_EPISODE_REVIEW",
-      "textSource": [],
+      "textPatchType": "CORRECTION_SPRINT_CC_CANONICAL_SPLIT_NAME_TEXT_DRAFT",
+      "textSource": [
+        "ORIGINAL_DUB_CC_STREAM3_CUE34_CONTROL_3083",
+        "OFFICIAL_JJK_KUROURUSHI_NAME_HTTPS_JUJUTSUKAISEN_JP_CHARACTER",
+        "INDEPENDENT_TARGETED_PASS2_160_319_TENTATIVE_URUSHI"
+      ],
       "lexicalFinalVerified": false,
       "actorWordClockVerified": false
     },
@@ -7434,10 +7460,14 @@
       "s": 467.72,
       "e": 468.421,
       "raw": "Now.",
-      "text": "Now.",
+      "text": "out.",
       "rawAsrConfidence": 0.668,
-      "textPatchType": "UNCHANGED_RAW_TENTATIVE_PENDING_FINAL_EPISODE_REVIEW",
-      "textSource": [],
+      "textPatchType": "CORRECTION_SPRINT_ORIGINAL_DUB_CC_AND_PRIOR_TWO_PASS_TEXT_DRAFT",
+      "textSource": [
+        "ORIGINAL_DUB_CC_STREAM3_CUE91_CONTROL_3083",
+        "TARGETED_CORRECTION_PASS1_480_639_AND_PASS2_480_639",
+        "EXTERNAL_ENGLISH_SUBTITLE_VARIANT_HTTPS_WWW_SUBTITLECAT_COM_SUBS_1422_JUJUTSU_KAISEN_S03E12_1080P_CR_WEB_DL_HTML"
+      ],
       "lexicalFinalVerified": false,
       "actorWordClockVerified": false
     },
