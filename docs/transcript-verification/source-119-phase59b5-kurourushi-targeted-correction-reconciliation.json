@@ -13,7 +13,7 @@
     "originalEnglishDubAudioStream": 1
   },
   "phase": "PHASE59B5_SOURCE_FIRST_VS_CONTRADICTION_FIRST_REVIEW_OF_EXISTING_TARGETED_CORRECTIONS",
-  "status": "BOTH_HISTORIC_PASSES_RECONCILED_FOR239_245__GAP_32_WORD_TEXT_PROPOSAL_BLOCKED__SPRING_NOT_READY",
+  "status": "HISTORIC_TARGETED_PASS1_PASS2_RECONCILED_FOR_FLAGGED239_244__ADJACENT245_CONTEXT_CROSSCHECK__32_WORD_SOURCE_CANDIDATE_BLOCKED__SPRING_NOT_READY",
   "sourceEvidenceIssues": [
     3081,
     3083,
@@ -31,7 +31,16 @@
     "separateHistorical766": 1,
     "extra243PotentialEditedTextCase": 1,
     "distinctCandidateCorrectionPositionUnionIfConfirmed": 70,
-    "source119FlaggedRawIndexReviewUniverseAlreadyContains243": true
+    "source119FlaggedRawIndexReviewUniverseAlreadyContains243": true,
+    "priorHistoricalTargetedPassIndexScopeActuallyRead": [
+      239,
+      240,
+      241,
+      242,
+      243,
+      244
+    ],
+    "rawOriginalIndex245": "Adjacency checked in #3081 raw and #3102 source clock, but 245 not in 0160–0319 shard flagged entries. Do not claim a pass2 flagged-row verdict for it."
   },
   "sourceDedupCorrection": {
     "originalSourceLocalObservations": 58,
@@ -979,5 +988,22 @@
     "sourceDubCaptionTimingCleared": false,
     "renderAuthorized": false
   },
-  "resume": "Use vetted source-aligned evidence for other high-impact genuine actor omissions and lexical disputes. Keep indexed 243 BLOCKED and Spring READY fail-closed until a genuinely different validated evidence method resolves the kill us vs question contradiction, not a duplicate noisy ASR window. Once source119 targeted corrections and all omitted original dialogue truly resolved, prepare final effective overlay and Spring request; actor captions are a distinct downstream gate."
+  "resume": "Use vetted source-aligned evidence for other high-impact genuine actor omissions and lexical disputes. Keep indexed 243 BLOCKED and Spring READY fail-closed until a genuinely different validated evidence method resolves the kill us vs question contradiction, not a duplicate noisy ASR window. Once source119 targeted corrections and all omitted original dialogue truly resolved, prepare final effective overlay and Spring request; actor captions are a distinct downstream gate.",
+  "adjacentRaw245Evidence": {
+    "originalIndex": 245,
+    "text": "but",
+    "rawSourceClockSeconds": [
+      190.462,
+      190.682
+    ],
+    "sourceLocalIssue": 3102,
+    "sourceLocalHypothesis": "but...",
+    "sourceLocalClockSeconds": [
+      190.469,
+      190.729
+    ],
+    "sourceConfidence": 0.974,
+    "sourceNativeWordTimeCertified": false,
+    "decision": "UNFLAGGED_NEIGHBOR_CONTEXT_MATCH__NOT_A_NEW_REQUIRED_CORRECTION"
+  }
 }
