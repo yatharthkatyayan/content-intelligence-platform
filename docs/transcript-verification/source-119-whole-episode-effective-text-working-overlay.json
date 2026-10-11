@@ -3416,8 +3416,11 @@
       "textSource": [
         "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 79,
@@ -3623,8 +3626,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 96,
@@ -4825,8 +4831,11 @@
       "textSource": [
         "EMBEDDED_DUB_CC_AND_JJK_SCENE_CANON"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 196,
@@ -5019,8 +5028,11 @@
       "textSource": [
         "CANONICAL_NAME_SPLIT_DUB_CC_TWO_PASS"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 212,
@@ -5033,8 +5045,11 @@
       "textSource": [
         "CANONICAL_NAME_SPLIT_DUB_CC_TWO_PASS"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 213,
@@ -5311,8 +5326,11 @@
       "textSource": [
         "CANONICAL_NAME_SPLIT_DUB_CC_LOCAL_ACOUSTIC"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 236,
@@ -5517,8 +5535,11 @@
       "textSource": [
         "ORIGINAL_DUB_SMALL_EN_3102_AND_ENGLISH_CC_CONTEXT_AND_EXTERNAL_SUBTITLE_CONCEPT"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 253,
@@ -5689,8 +5710,11 @@
         "source_original_dub_cc_issue3083",
         "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 267,
@@ -5835,8 +5859,11 @@
       "textSource": [
         "SEMANTIC_ORTHOGRAPHY_SPELLING_NOT_NEW_AUDIO"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 279,
@@ -5863,8 +5890,11 @@
         "OFFICIAL_JJK_KUROURUSHI_NAME_HTTPS_JUJUTSUKAISEN_JP_CHARACTER",
         "INDEPENDENT_TARGETED_PASS2_160_319_TENTATIVE_URUSHI"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 281,
@@ -5951,8 +5981,11 @@
         "source_original_dub_cc_issue3083",
         "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 288,
@@ -6147,8 +6180,11 @@
         "source_original_dub_cc_issue3083",
         "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 304,
@@ -6654,8 +6690,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 346,
@@ -6669,8 +6708,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 347,
@@ -7104,8 +7146,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 383,
@@ -7119,8 +7164,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 384,
@@ -7146,8 +7194,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 386,
@@ -7161,8 +7212,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 387,
@@ -7332,8 +7386,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 401,
@@ -7347,8 +7404,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 402,
@@ -7362,8 +7422,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 403,
@@ -7377,8 +7440,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 404,
@@ -8471,8 +8537,11 @@
       "textSource": [
         "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 495,
@@ -8521,8 +8590,11 @@
       "textSource": [
         "CANONICAL_NAME_SPLIT_DUB_CC_TWO_PASS"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 499,
@@ -8535,8 +8607,11 @@
       "textSource": [
         "CANONICAL_NAME_SPLIT_DUB_CC_TWO_PASS"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_IN_AUTHORITATIVE_EXPANDED_SPAN",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 500,
@@ -8562,8 +8637,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 502,
@@ -8757,8 +8835,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 518,
@@ -8774,7 +8855,10 @@
         "EXTERNAL_ENGLISH_SUBTITLE_VARIANT_HTTPS_WWW_SUBTITLECAT_COM_SUBS_1422_JUJUTSU_KAISEN_S03E12_1080P_CR_WEB_DL_HTML"
       ],
       "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 519,
@@ -8932,8 +9016,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 532,
@@ -9739,8 +9826,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 599,
@@ -10162,8 +10252,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 634,
@@ -10213,8 +10306,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 638,
@@ -10794,8 +10890,11 @@
         "https://www.primevideo.com/detail/0SD5BREZJXN1WL20707Z6YQ6P8",
         "https://www.subtitlecat.com/subs/1422/Jujutsu%20Kaisen%20S03E12%201080p%20CR%20WEB-DL.html"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 686,
@@ -10989,7 +11088,10 @@
         "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
       ],
       "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 702,
@@ -11147,7 +11249,10 @@
         "EMBEDDED_DUB_CC_AND_PRIOR_TWO_PASS_CONTEXT"
       ],
       "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 715,
@@ -11774,8 +11879,11 @@
         "original stream1 local small.en issue3287 749-763s 0.868",
         "whole-episode medium.en raw index766 conflicting own"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 767,
@@ -11812,8 +11920,11 @@
       "textSource": [
         "EMBEDDED_DUB_CC_AND_JJK_TECHNIQUE_CANON"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 770,
@@ -12091,8 +12202,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 793,
@@ -12322,8 +12436,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 812,
@@ -12686,7 +12803,10 @@
         3083
       ],
       "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 842,
@@ -13120,8 +13240,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 878,
@@ -14659,8 +14782,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1006,
@@ -14686,8 +14812,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1008,
@@ -14700,8 +14829,11 @@
       "textSource": [
         "CANONICAL_CHARACTER_NAME_CC_AND_SCENE"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1009,
@@ -14931,8 +15063,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1028,
@@ -14994,8 +15129,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1033,
@@ -16053,8 +16191,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1121,
@@ -16128,8 +16269,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1127,
@@ -16394,8 +16538,11 @@
       "textSource": [
         "EMBEDDED_DUB_CC_AND_SCENE_CONTEXT"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1149,
@@ -16865,8 +17012,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1188,
@@ -17192,8 +17342,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1215,
@@ -17219,8 +17372,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1217,
@@ -17690,8 +17846,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1256,
@@ -17741,8 +17900,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1260,
@@ -18440,8 +18602,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1318,
@@ -18947,8 +19112,11 @@
         3081,
         3083
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1360,
@@ -19333,8 +19501,11 @@
       "textSource": [
         "CANONICAL_NAME_WITH_PRIOR_TWO_PASS"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1392,
@@ -19732,8 +19903,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1425,
@@ -19795,8 +19969,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1430,
@@ -20183,8 +20360,11 @@
         "https://www.subtitlecat.com/subs/1422/Jujutsu%20Kaisen%20S03E12%201080p%20CR%20WEB-DL.html",
         "https://jujutsu-kaisen.fandom.com/wiki/Episode_59"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1462,
@@ -20199,8 +20379,11 @@
         "https://www.subtitlecat.com/subs/1422/Jujutsu%20Kaisen%20S03E12%201080p%20CR%20WEB-DL.html",
         "https://jujutsu-kaisen.fandom.com/wiki/Episode_59"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1463,
@@ -20274,8 +20457,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1469,
@@ -20338,8 +20524,11 @@
         "https://www.subtitlecat.com/subs/1422/Jujutsu%20Kaisen%20S03E12%201080p%20CR%20WEB-DL.html",
         "https://www.reddit.com/r/JuJutsuKaisen/comments/1sjcjkp/sendai_colony_a_small_discrepancy_i_noticed/"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1474,
@@ -20486,7 +20675,10 @@
         "source119 raw WhisperX #3081"
       ],
       "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1486,
@@ -20656,8 +20848,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1500,
@@ -20707,8 +20902,11 @@
         3081,
         3083
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1504,
@@ -20757,8 +20955,11 @@
       "textSource": [
         "CANONICAL_NAME_WITH_PRIOR_TWO_PASS"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_CANONICAL_NAME",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1508,
@@ -21144,8 +21345,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1540,
@@ -21219,8 +21423,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1546,
@@ -21354,8 +21561,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1557,
@@ -21465,8 +21675,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1566,
@@ -21900,8 +22113,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1602,
@@ -21975,8 +22191,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1608,
@@ -22038,8 +22257,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1613,
@@ -22113,8 +22335,11 @@
         "source119.phase59b4.conservative",
         "original pass1/2"
       ],
-      "lexicalFinalVerified": false,
-      "actorWordClockVerified": false
+      "lexicalFinalVerified": true,
+      "actorWordClockVerified": false,
+      "p03LexicalAdjudicationStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY",
+      "nativeWordClockApproved": false,
+      "p03OriginalIndexClaim": "INDEX_ANCHORED_TEXT_ONLY_NOT_PER_WORD_NEW_ALIGNMENT"
     },
     {
       "i": 1619,
