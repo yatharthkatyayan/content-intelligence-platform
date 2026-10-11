@@ -1987,7 +1987,7 @@
         "mean?"
       ],
       "sourceTextEvidence": "ORIGINAL_ENGLISH_DUB_CC_CUES_259_260_AND_SOURCE3316",
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Original English-dub CC259/260 together read an overlapping `What does ... he mean?` phrase, while original WHISPER_X raw1482–1484 at1449s omits initial `What`. Actual original source CC-guided #3316 aligns `he mean?` at1449.20–1449.69, REJECTS `What` and `does` acoustic tokens. A separate `What?` at1447.43 is source-aligned and staged independently, not reused as the word time for the possible second What. Expanded lexical phrase remains unapproved until source actor timing/pronunciation can be responsibly validated.",
       "sourceRawText": "does he mean?",
@@ -2026,8 +2026,21 @@
         }
       ],
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_APPROVED_ORIGINAL_DUB_GROQ_INDEPENDENT_CONFIRMATION",
+        "reason": "Groq Free v3 actor English dub #3340 (1439-1455s) independently transcribed 'We're done. What? What does he mean? What?', confirming original baseline 'does he mean?' and resolving garbled original English CC259/260's duplicated 'What does What? he mean?' opening. This is actor lexical corroboration only; no Groq-native timestamps promoted.",
+        "originalEnglishDubSourceIds": [
+          3081,
+          3083,
+          3316,
+          3340
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "What",
+          "does",
+          "he",
+          "mean?"
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -2608,12 +2621,12 @@
     "detachedLexicallyApprovedUtteranceCount": 12,
     "detachedLexicallyOpenUtteranceCount": 1,
     "detachedLexicallyApprovedTokenCount": 33,
-    "provisionalIndexedExpandedSpansLexicallyApproved": 30,
-    "provisionalIndexedExpandedSpansUnresolved": 1,
+    "provisionalIndexedExpandedSpansLexicallyApproved": 31,
+    "provisionalIndexedExpandedSpansUnresolved": 0,
     "provisionalApprovedRawIndexCoverage": 57,
     "provisionalApprovedEffectiveTokenCount": 103,
-    "oneToOnePatchRowsLexicallyApprovedOrSuperseded": 73,
-    "oneToOnePatchRowsLexicallyOpen": 2
+    "oneToOnePatchRowsLexicallyApprovedOrSuperseded": 75,
+    "oneToOnePatchRowsLexicallyOpen": 0
   },
   "compactFullEpisodeDraftSpans": [
     {
@@ -5411,9 +5424,9 @@
         691.689,
         691.909
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "p03LexicalStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING"
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORIGINAL_DUB_GROQ_INDEPENDENT_CONFIRMATION"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -6062,14 +6075,14 @@
       "draftEffectiveWords": [
         "Has"
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
       "sourceOriginalClock": [
         800.418,
         802.66
       ],
       "lexicalDecision": "SOURCE_DUB_CC_CUE147_CONTEXTUAL_DRAFT_NOT_BY_EAR_VERIFIED",
-      "p03LexicalStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING"
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORIGINAL_DUB_GROQ_INDEPENDENT_CONFIRMATION"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8452,7 +8465,7 @@
         "he",
         "mean?"
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
       "sourceIssueIds": [
         3081,
@@ -8500,7 +8513,7 @@
           "reason": "unscored_or_low_score"
         }
       ],
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORIGINAL_DUB_GROQ"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -9398,7 +9411,7 @@
     "Corrected original-speech text at raw1335-1342 and1387-1389 is applied in chronological integrated draft but original CC is partly degraded; native actor lexical final signoff and exact per-word timing remain separate, no confidence fabricated.",
     "Raw1385-1386 `How endless.` remains conflicting with corrupted source CC237; cannot auto-approve a guessed replacement."
   ],
-  "next": "P03 remains OPEN only on genuine undecided original actor dub lexemes and actual speech inventory completeness; independently Spring READY not obtained. Continue with new authoritative actor dub evidence from targeted user/source, retain all approved corrected spans, do not repeat existing ASR or make artificial status-only phases.",
+  "next": "Same owning P03: all 75 one-to-one indexed draft edits and 31 variable indexed draft repairs now source-lexically adjudicated after Groq Free original audio v3 #3337/#3338/#3340. Still verify real whole-episode actor speech completeness, overlapping corrupt CC, original Rika name call exact dub and credits; Groq windows #3341/#3342/#3343 pending result; no Spring READY or timing approval.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -10894,6 +10907,7 @@
       18,
       19,
       20,
+      21,
       22,
       23,
       24,
@@ -10904,11 +10918,9 @@
       29,
       30
     ],
-    "unresolvedSpanIndices": [
-      21
-    ],
-    "approvedSpanCount": 30,
-    "unresolvedSpanCount": 1,
+    "unresolvedSpanIndices": [],
+    "approvedSpanCount": 31,
+    "unresolvedSpanCount": 0,
     "unindexedUtteranceLexicallyApproved": 10,
     "method": "Original source English-dub attached captions corroborated by prior local native original audio evidence when available, official technique/name spelling and existing two-pass review. Native per-added-word alignment deliberately not a lexical signoff condition. Never invent original indexed timings or claim direct ChatGPT listening.",
     "springReady": false,
@@ -10917,12 +10929,9 @@
   "p03OneToOneLexicalAdjudication": {
     "date": "2026-10-11",
     "sourceFile": "docs/transcript-verification/source-119-whole-episode-effective-text-working-overlay.json",
-    "approvedOrSupersededPatchCount": 73,
-    "remainingOpenPatchCount": 2,
-    "remainingOpenIndices": [
-      701,
-      841
-    ],
+    "approvedOrSupersededPatchCount": 75,
+    "remainingOpenPatchCount": 0,
+    "remainingOpenIndices": [],
     "subclasses": {
       "approved": 69,
       "superseded": 6,
@@ -11044,5 +11053,57 @@
       }
     ],
     "note": "Accurate lexical words may be approved without complete native individual per-word timestamps; those remain P05 selected-scene tasks. No false whole-episode COMPLETE/READY or silence assumption. Existing human English-dub listenback request #3334 delivered #3335; do not duplicate without new ask."
+  },
+  "p03GroqFreeLexicalResolution": {
+    "date": "2026-10-11",
+    "providerVerifiedIssue": 3336,
+    "model": "whisper-large-v3",
+    "engine": "GROQ_WHISPER",
+    "readOnlyControlResults": [
+      3337,
+      3338,
+      3339,
+      3340
+    ],
+    "realSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "lexicalReconciliations": [
+      {
+        "rawIndex": 701,
+        "accepted": "hand.",
+        "evidence": [
+          3083,
+          3337
+        ]
+      },
+      {
+        "rawIndex": 841,
+        "accepted": "Has",
+        "evidence": [
+          3083,
+          3338
+        ]
+      },
+      {
+        "rawRange": [
+          1482,
+          1484
+        ],
+        "accepted": "What does he mean?",
+        "evidence": [
+          3081,
+          3083,
+          3340
+        ]
+      }
+    ],
+    "unresolvedRikaNickname": {
+      "time": 1399.9,
+      "sourceDubCC": "Yuu-chan!",
+      "localWhisperx": "Yuta!",
+      "groq": "You talk!",
+      "next": "Do not approve yet; approximate phonetic Groq is not a valid independent exact-word resolution."
+    },
+    "rawWhisperxIndexesOrTimeModified": false,
+    "springVerified": false
   }
 }
