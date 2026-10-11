@@ -1,3 +1,5 @@
+> **2026-10-11 Source119 Phase59B2 read-next:** The active original-dub repair found four corroborating 3–7-word phrase/clock discrepancies of approximately 11.1–11.34 seconds across independent dialogue regions; never apply a blanket time shift. Local ASR of 1411–1423s found no words, while source CC-guided acoustic alignment recovered six words and rejected two. Read [Phase59B2 clock and source alignment](transcript-verification/source-119-phase59b2-clock-correlation-and-guided-alignment.md) and [audio gap checklist](transcript-verification/source-119-phase59b2-source-audio-gap-checklist.json) before continuing source119. No raw baseline retiming, native caption approval or Spring READY; future square/upscale/color still after all audio QA.
+
 # Agent Bootstrap
 
 ## 2026-10-11 SOURCE119 PRIORITY UPDATE — audio before new square, enhancement and scene grades
