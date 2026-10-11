@@ -7739,7 +7739,9 @@
       ],
       "sourceIssueIds": [
         3081,
-        3083
+        3083,
+        3381,
+        3385
       ],
       "sourceClockEnvelope": [
         1293.762,
@@ -7749,8 +7751,30 @@
       "sourceNativeWordClockApproval": false,
       "actorNativeWordClockApproval": false,
       "lexicalDecision": "WRITTEN_CORRECTION_APPLIED_IN_SOURCE_EPISODE_EFFECTIVE_DRAFT;NOT_FINAL_VERIFICATION",
-      "evidenceNote": "Original actor-source WHISPER_X raw1335-1342 `That was some seriously sweet star pecan soup!`, source English-dub CC232 degraded `I was some seriously sweet star for Katsu!`; independently both recognize a seriously sweet phrase and terminal phonetics for Okkotsu. Supplementary web-context fan prose contains exact candidate line, but fanfic is NOT validated English-dub caption provenance and cannot constitute a second independent actor transcript. Applied corrected written lexical candidate; without direct audio / reliable exact spoken-dub track, native lexical and clock final acceptance remain open.",
-      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
+      "evidenceNote": "Original raw1335–1342 heard phonetically by source WhisperX as 'That was some seriously sweet star pecan soup!', source English CC232 corrupt 'I was some seriously sweet star for Katsu!', original actor Groq Free #3381 independently hears this phonetic pattern but mangles words. New actual source English dub actor audio stream1 CC-guided alignment #3385 POSITIVELY matches the seven-word candidate 'That was some seriously sweet stuff, Okkotsu!' at1293.738–1296.642, all7 source token hypotheses scored (.497,.680,.679,.901,.840,.474,.574) and ZERO rejects. Okkotsu is canonical proper name; translated JP subs/fan-written quote is context only, NOT exact original English dub proof. Lexical candidate now defensibly approved across actor source phonetics+CC-guided acoustic and story name; exact individual word-native captions remain P05 if selected. No claim direct ChatGPT hearing or unguided perfect ASR.",
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORIGINAL_NATIVE_SOURCE_CC_GUIDED_7_OF_7_WORDS_PLUS_CANONICAL_CONTEXT",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORIGINAL_NATIVE_SOURCE_CC_GUIDED_7_OF_7_WORDS_PLUS_CANONICAL_CONTEXT",
+        "approvedWording": "That was some seriously sweet stuff, Okkotsu!",
+        "independentNativeTranscriptGroqIssue": 3381,
+        "positiveOriginalDubActorCCGuidedIssue": 3385,
+        "sourceEnglishDubCcIssue": 3083,
+        "originalRawSourceContextIssue": 3364,
+        "sourceAcousticallyAligned7Of7": true,
+        "sourceAcousticRejectedWords": 0,
+        "individualWordScores": [
+          0.497,
+          0.68,
+          0.679,
+          0.901,
+          0.84,
+          0.474,
+          0.574
+        ],
+        "nativeWordTimesP05NotCertified": true,
+        "byEarChatGPTListening": false,
+        "scope": "P03_ACTOR_LEXICAL_APPROVAL_ONLY"
+      }
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -9439,7 +9463,7 @@
     "User-confirmed cursed-spirit mumbling 215–256s is excluded from normal English actor dialogue; ending/credits from1621s user-skipped: raw1683–1732 actual clocks1627.915–1693.393 proven by real Spring #3364 and now explicitly suppressed from story-character lexical draft, NOT evidence of silence or a future global rule.",
     "Original actor native individual word timing for newly recovered utterances belongs to selected-scene P05 only, not whole-episode P03 lexical gate."
   ],
-  "next": "Continue same P03: newly recovered 'Okay!'115s and 'Oh no'873-875s from original dub CC+real audio Groq; total23 omitted actor utterance supplements/54 words, 1906 indexed corrected story words, 1960 current draft. Await independent original source Rika vs raw 'We got it' around870 #3386/#3387; resolve disputed actor exact sweet Okkotsu line near1295 Groq original #3381 and local #3385 / user-scoped dub vs translated script. Source original1733/140 unchanged. Spring no final submission, #3369 HTTP404, no P04/P06 until READY.",
+  "next": "Continue same P03: Ryu line near1295 formerly flagged exact phonetics now 7/7 positively matched on actual original English actor source stream1 CC-guided #3385 with no rejected words, canonical That was some seriously sweet stuff, Okkotsu! retained as approved lexical (not direct by-ear). 23 supplementary genuine actor utterances/54 words, indexed actor1906, chronological1960, original1733/140 caches intact. Check pending source original Rika vs We got it #3386/#3387 and Oh man #3388, reject unproven Come on repeat #3384 zero local words. Then final honest English actor cue inventory and Spring verified lexical payload/readback.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -12262,5 +12286,20 @@
     ],
     "nativeSelectedCaptionWordTimingsNotApproved": true,
     "sourceOriginal1733And140CachedWindowsIntact": true
+  },
+  "p03SweetRyuExactPhraseNativeResolution20261012": {
+    "originalIndexes": [
+      1335,
+      1342
+    ],
+    "rawPhrase": "That was some seriously sweet star pecan soup!",
+    "approvedOriginalDubLexicalText": "That was some seriously sweet stuff, Okkotsu!",
+    "sourceActualActorCCGuidedControl": 3385,
+    "independentActualActorGroqPhoneticControl": 3381,
+    "sourceDubAttachedCcControl": 3083,
+    "sourceNativeAlignedWordCount": 7,
+    "sourceNativeRejectedCount": 0,
+    "sourceOriginalRawWordIndexesAndClocksUnmodified": true,
+    "sourceExactNativePerWordP05Approval": false
   }
 }
