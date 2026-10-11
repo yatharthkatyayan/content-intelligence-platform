@@ -1,0 +1,62 @@
+{
+  "schema": "source119-phase58c-index195-source-dub-corroborated-proposal-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "originalRawIndex": 195,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWord": {
+    "text": "Duck,",
+    "startTimeSeconds": 112.598,
+    "endTimeSeconds": 113.04,
+    "confidence": 0.453
+  },
+  "proposedText": "Rika,",
+  "originalDubCC": {
+    "cue": 24,
+    "seconds": [
+      112,
+      114
+    ],
+    "text": "Rika, knock it down!"
+  },
+  "sourceMatchedAcousticDiagnostic": {
+    "issue": 3266,
+    "httpStatus": 200,
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "originalDubAudioStream": 1,
+    "engine": "WHISPER_X",
+    "model": "small.en",
+    "windowSeconds": [
+      108,
+      120
+    ],
+    "wordText": "Rika,",
+    "wordSeconds": [
+      112.35,
+      112.773
+    ],
+    "confidence": 0.617,
+    "followingWords": [
+      "knock",
+      "it",
+      "down!"
+    ],
+    "sameSentenceContext": true
+  },
+  "timingDifferenceSeconds": {
+    "rawStartMinusDiagnosticStart": 0.248,
+    "rawEndMinusDiagnosticEnd": 0.267
+  },
+  "decision": "STRONGLY_CROSS_SUPPORTED_CONTEXTUAL_AND_SOURCE_LOCAL_ASR__TEXT_ONLY_PROPOSAL_NOT_APPROVED",
+  "nativeCaptionTiming": "SOURCE_AUDIO_CAPTION_UNSAFE_UNTIL_SUPPORTED_WORD_ALIGNED_LANE",
+  "originalSourceWordClockPreserved": true,
+  "originalSourceWordTextPreserved": true,
+  "allUserDeferredDubDirectAudioHeard": false,
+  "finalEffectiveTextOverlayApproved": false,
+  "springFullEpisodeVerificationSubmitted": false,
+  "actualSpringReady": false,
+  "wordOmissionGapsResolved": false,
+  "next": "Keep evidence-sourced Rika candidate in supplementary text proposal. Do not overwrite original 112.598–113.040 clock with new 112.350–112.773 clock or claim native caption-safe until source timing transport is independently validated."
+}
