@@ -1,0 +1,1438 @@
+{
+  "schema": "source119-original-dub-322-361-timed-utterance-recovery-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "originalRawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "sourceAudioStreamIndex": 1,
+  "sourceClockRecoveryIssues": [
+    3085,
+    3088,
+    3087
+  ],
+  "originalFullRawContextIssue": 3081,
+  "originalEnglishDubCcIssue": 3083,
+  "sourceWindowBounds": [
+    {
+      "issue": 3085,
+      "start": 322,
+      "end": 336,
+      "model": "small.en",
+      "wordObservations": 26
+    },
+    {
+      "issue": 3088,
+      "start": 331,
+      "end": 345,
+      "model": "medium.en",
+      "wordObservations": 26
+    },
+    {
+      "issue": 3087,
+      "start": 345,
+      "end": 360,
+      "model": "small.en",
+      "wordObservations": 47
+    }
+  ],
+  "observationsBeforeMerging": 99,
+  "distinctSourceLocalAlignedWordHypotheses": 99,
+  "overlappingDuplicateEventsRemoved": 0,
+  "originalRawCoTimedWords": 5,
+  "originalRawSample": [
+    {
+      "index": 318,
+      "text": "my",
+      "clock": [
+        322.185,
+        322.605
+      ]
+    },
+    {
+      "index": 319,
+      "text": "technique?",
+      "clock": [
+        322.645,
+        323.086
+      ]
+    },
+    {
+      "index": 320,
+      "text": "This",
+      "clock": [
+        356.26,
+        358.604
+      ]
+    },
+    {
+      "index": 321,
+      "text": "little",
+      "clock": [
+        359.124,
+        361.187
+      ]
+    },
+    {
+      "index": 322,
+      "text": "brat.",
+      "clock": [
+        361.328,
+        361.788
+      ]
+    }
+  ],
+  "sourceWordClockEvidence": [
+    {
+      "word": "Her",
+      "sourceStartSeconds": 322.502,
+      "sourceEndSeconds": 322.602,
+      "whisperxLocalConfidence": 0.664,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 0,
+      "originalRawNearClockIndexes": [
+        318,
+        319
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "technique",
+      "sourceStartSeconds": 322.642,
+      "sourceEndSeconds": 323.083,
+      "whisperxLocalConfidence": 0.834,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 1,
+      "originalRawNearClockIndexes": [
+        318,
+        319
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "probably",
+      "sourceStartSeconds": 323.143,
+      "sourceEndSeconds": 323.563,
+      "whisperxLocalConfidence": 0.885,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 2,
+      "originalRawNearClockIndexes": [
+        319
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "manipulates",
+      "sourceStartSeconds": 323.603,
+      "sourceEndSeconds": 324.204,
+      "whisperxLocalConfidence": 0.848,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 3,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "space,",
+      "sourceStartSeconds": 324.304,
+      "sourceEndSeconds": 324.705,
+      "whisperxLocalConfidence": 0.999,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 4,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "but",
+      "sourceStartSeconds": 325.386,
+      "sourceEndSeconds": 325.486,
+      "whisperxLocalConfidence": 0.994,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 5,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "I",
+      "sourceStartSeconds": 325.526,
+      "sourceEndSeconds": 325.566,
+      "whisperxLocalConfidence": 0.999,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 6,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "guess",
+      "sourceStartSeconds": 325.626,
+      "sourceEndSeconds": 325.826,
+      "whisperxLocalConfidence": 0.766,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 7,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "she",
+      "sourceStartSeconds": 325.846,
+      "sourceEndSeconds": 325.967,
+      "whisperxLocalConfidence": 0.7,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 8,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "can't",
+      "sourceStartSeconds": 326.007,
+      "sourceEndSeconds": 326.207,
+      "whisperxLocalConfidence": 0.816,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 9,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "use",
+      "sourceStartSeconds": 326.347,
+      "sourceEndSeconds": 326.487,
+      "whisperxLocalConfidence": 0.889,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 10,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "that",
+      "sourceStartSeconds": 326.527,
+      "sourceEndSeconds": 326.688,
+      "whisperxLocalConfidence": 0.766,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 11,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "space",
+      "sourceStartSeconds": 326.748,
+      "sourceEndSeconds": 327.028,
+      "whisperxLocalConfidence": 0.908,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 12,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "to",
+      "sourceStartSeconds": 327.048,
+      "sourceEndSeconds": 327.128,
+      "whisperxLocalConfidence": 0.866,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 13,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "crush",
+      "sourceStartSeconds": 327.188,
+      "sourceEndSeconds": 327.449,
+      "whisperxLocalConfidence": 0.723,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 14,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "her",
+      "sourceStartSeconds": 327.469,
+      "sourceEndSeconds": 327.569,
+      "whisperxLocalConfidence": 0.727,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 15,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "opponents.",
+      "sourceStartSeconds": 327.609,
+      "sourceEndSeconds": 328.109,
+      "whisperxLocalConfidence": 0.886,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 16,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "It",
+      "sourceStartSeconds": 328.65,
+      "sourceEndSeconds": 328.69,
+      "whisperxLocalConfidence": 0.998,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 17,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "seems",
+      "sourceStartSeconds": 328.73,
+      "sourceEndSeconds": 328.951,
+      "whisperxLocalConfidence": 0.87,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 18,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "to",
+      "sourceStartSeconds": 328.971,
+      "sourceEndSeconds": 329.051,
+      "whisperxLocalConfidence": 0.818,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 19,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "create",
+      "sourceStartSeconds": 329.111,
+      "sourceEndSeconds": 329.411,
+      "whisperxLocalConfidence": 0.791,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 20,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "distortions",
+      "sourceStartSeconds": 329.451,
+      "sourceEndSeconds": 330.072,
+      "whisperxLocalConfidence": 0.867,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 21,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "like",
+      "sourceStartSeconds": 330.132,
+      "sourceEndSeconds": 330.272,
+      "whisperxLocalConfidence": 0.838,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 22,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "a",
+      "sourceStartSeconds": 330.292,
+      "sourceEndSeconds": 330.332,
+      "whisperxLocalConfidence": 0.495,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 23,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "funhouse",
+      "sourceStartSeconds": 330.413,
+      "sourceEndSeconds": 330.893,
+      "whisperxLocalConfidence": 0.923,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 24,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "mirror.",
+      "sourceStartSeconds": 330.973,
+      "sourceEndSeconds": 331.254,
+      "whisperxLocalConfidence": 0.873,
+      "acousticWindowIssue": 3085,
+      "alternativeSourceWindows": [],
+      "rank": 25,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "You're",
+      "sourceStartSeconds": 332.27,
+      "sourceEndSeconds": 332.43,
+      "whisperxLocalConfidence": 0.59,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 26,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "wondering",
+      "sourceStartSeconds": 332.45,
+      "sourceEndSeconds": 332.811,
+      "whisperxLocalConfidence": 0.772,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 27,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "about",
+      "sourceStartSeconds": 332.851,
+      "sourceEndSeconds": 333.071,
+      "whisperxLocalConfidence": 0.86,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 28,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "my",
+      "sourceStartSeconds": 333.111,
+      "sourceEndSeconds": 333.211,
+      "whisperxLocalConfidence": 0.849,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 29,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "technique?",
+      "sourceStartSeconds": 333.271,
+      "sourceEndSeconds": 333.872,
+      "whisperxLocalConfidence": 0.774,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 30,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "It",
+      "sourceStartSeconds": 334.433,
+      "sourceEndSeconds": 334.493,
+      "whisperxLocalConfidence": 0.832,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 31,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "treats",
+      "sourceStartSeconds": 334.533,
+      "sourceEndSeconds": 334.793,
+      "whisperxLocalConfidence": 0.74,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 32,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "the",
+      "sourceStartSeconds": 334.833,
+      "sourceEndSeconds": 334.933,
+      "whisperxLocalConfidence": 0.765,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 33,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "sky",
+      "sourceStartSeconds": 334.993,
+      "sourceEndSeconds": 335.534,
+      "whisperxLocalConfidence": 0.817,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 34,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "as",
+      "sourceStartSeconds": 335.634,
+      "sourceEndSeconds": 335.734,
+      "whisperxLocalConfidence": 0.733,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 35,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "a",
+      "sourceStartSeconds": 335.794,
+      "sourceEndSeconds": 335.835,
+      "whisperxLocalConfidence": 0.497,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 36,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "surface.",
+      "sourceStartSeconds": 335.975,
+      "sourceEndSeconds": 336.555,
+      "whisperxLocalConfidence": 0.93,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 37,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "Here,",
+      "sourceStartSeconds": 338.658,
+      "sourceEndSeconds": 338.898,
+      "whisperxLocalConfidence": 0.765,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 38,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "let",
+      "sourceStartSeconds": 338.918,
+      "sourceEndSeconds": 339.039,
+      "whisperxLocalConfidence": 0.826,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 39,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "me",
+      "sourceStartSeconds": 339.079,
+      "sourceEndSeconds": 339.179,
+      "whisperxLocalConfidence": 0.828,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 40,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "show",
+      "sourceStartSeconds": 339.239,
+      "sourceEndSeconds": 339.459,
+      "whisperxLocalConfidence": 0.932,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 41,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "you.",
+      "sourceStartSeconds": 339.539,
+      "sourceEndSeconds": 339.76,
+      "whisperxLocalConfidence": 0.859,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 42,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "She's",
+      "sourceStartSeconds": 340.601,
+      "sourceEndSeconds": 340.801,
+      "whisperxLocalConfidence": 0.715,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 43,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "revealing",
+      "sourceStartSeconds": 340.841,
+      "sourceEndSeconds": 341.281,
+      "whisperxLocalConfidence": 0.579,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 44,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "her",
+      "sourceStartSeconds": 341.321,
+      "sourceEndSeconds": 341.422,
+      "whisperxLocalConfidence": 0.743,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 45,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "technique.",
+      "sourceStartSeconds": 341.462,
+      "sourceEndSeconds": 341.922,
+      "whisperxLocalConfidence": 0.873,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 46,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "Hurry",
+      "sourceStartSeconds": 342.883,
+      "sourceEndSeconds": 343.224,
+      "whisperxLocalConfidence": 0.84,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 47,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "up",
+      "sourceStartSeconds": 343.324,
+      "sourceEndSeconds": 343.404,
+      "whisperxLocalConfidence": 0.918,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 48,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "and",
+      "sourceStartSeconds": 343.464,
+      "sourceEndSeconds": 343.544,
+      "whisperxLocalConfidence": 0.858,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 49,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "attack",
+      "sourceStartSeconds": 343.624,
+      "sourceEndSeconds": 344.045,
+      "whisperxLocalConfidence": 0.909,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 50,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "already.",
+      "sourceStartSeconds": 344.085,
+      "sourceEndSeconds": 344.526,
+      "whisperxLocalConfidence": 0.864,
+      "acousticWindowIssue": 3088,
+      "alternativeSourceWindows": [],
+      "rank": 51,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "I",
+      "sourceStartSeconds": 345.714,
+      "sourceEndSeconds": 345.794,
+      "whisperxLocalConfidence": 0.763,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 52,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "have",
+      "sourceStartSeconds": 345.834,
+      "sourceEndSeconds": 345.994,
+      "whisperxLocalConfidence": 0.908,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 53,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "to",
+      "sourceStartSeconds": 346.034,
+      "sourceEndSeconds": 346.154,
+      "whisperxLocalConfidence": 0.73,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 54,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "ask,",
+      "sourceStartSeconds": 346.334,
+      "sourceEndSeconds": 346.554,
+      "whisperxLocalConfidence": 0.982,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 55,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "you're",
+      "sourceStartSeconds": 346.794,
+      "sourceEndSeconds": 346.935,
+      "whisperxLocalConfidence": 0.909,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 56,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "not",
+      "sourceStartSeconds": 346.955,
+      "sourceEndSeconds": 347.055,
+      "whisperxLocalConfidence": 0.849,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 57,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "someone",
+      "sourceStartSeconds": 347.095,
+      "sourceEndSeconds": 347.335,
+      "whisperxLocalConfidence": 0.807,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 58,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "who's",
+      "sourceStartSeconds": 347.355,
+      "sourceEndSeconds": 347.495,
+      "whisperxLocalConfidence": 0.96,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 59,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "gonna",
+      "sourceStartSeconds": 347.535,
+      "sourceEndSeconds": 347.695,
+      "whisperxLocalConfidence": 0.365,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 60,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "complain",
+      "sourceStartSeconds": 347.755,
+      "sourceEndSeconds": 348.175,
+      "whisperxLocalConfidence": 0.842,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 61,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "about",
+      "sourceStartSeconds": 348.215,
+      "sourceEndSeconds": 348.415,
+      "whisperxLocalConfidence": 0.913,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 62,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "getting",
+      "sourceStartSeconds": 348.435,
+      "sourceEndSeconds": 348.655,
+      "whisperxLocalConfidence": 0.888,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 63,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "killed,",
+      "sourceStartSeconds": 348.735,
+      "sourceEndSeconds": 349.075,
+      "whisperxLocalConfidence": 0.94,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 64,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "are",
+      "sourceStartSeconds": 349.175,
+      "sourceEndSeconds": 349.276,
+      "whisperxLocalConfidence": 0.869,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 65,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "you?",
+      "sourceStartSeconds": 349.316,
+      "sourceEndSeconds": 349.456,
+      "whisperxLocalConfidence": 0.914,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 66,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "I",
+      "sourceStartSeconds": 350.196,
+      "sourceEndSeconds": 350.236,
+      "whisperxLocalConfidence": 0.998,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 67,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "mean,",
+      "sourceStartSeconds": 350.276,
+      "sourceEndSeconds": 350.436,
+      "whisperxLocalConfidence": 0.991,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 68,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "I",
+      "sourceStartSeconds": 350.456,
+      "sourceEndSeconds": 350.496,
+      "whisperxLocalConfidence": 0.997,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 69,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "can",
+      "sourceStartSeconds": 350.536,
+      "sourceEndSeconds": 350.656,
+      "whisperxLocalConfidence": 0.942,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 70,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "understand",
+      "sourceStartSeconds": 350.696,
+      "sourceEndSeconds": 351.236,
+      "whisperxLocalConfidence": 0.87,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 71,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "powerless",
+      "sourceStartSeconds": 351.316,
+      "sourceEndSeconds": 351.777,
+      "whisperxLocalConfidence": 0.944,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 72,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "people",
+      "sourceStartSeconds": 351.817,
+      "sourceEndSeconds": 352.097,
+      "whisperxLocalConfidence": 0.802,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 73,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "getting",
+      "sourceStartSeconds": 352.137,
+      "sourceEndSeconds": 352.357,
+      "whisperxLocalConfidence": 0.857,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 74,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "desperate",
+      "sourceStartSeconds": 352.417,
+      "sourceEndSeconds": 352.797,
+      "whisperxLocalConfidence": 0.882,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 75,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "for",
+      "sourceStartSeconds": 352.817,
+      "sourceEndSeconds": 352.957,
+      "whisperxLocalConfidence": 0.882,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 76,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "points,",
+      "sourceStartSeconds": 353.017,
+      "sourceEndSeconds": 353.357,
+      "whisperxLocalConfidence": 0.871,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 77,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "but",
+      "sourceStartSeconds": 353.957,
+      "sourceEndSeconds": 354.078,
+      "whisperxLocalConfidence": 0.882,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 78,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "a",
+      "sourceStartSeconds": 354.098,
+      "sourceEndSeconds": 354.138,
+      "whisperxLocalConfidence": 0.523,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 79,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "strong",
+      "sourceStartSeconds": 354.178,
+      "sourceEndSeconds": 354.478,
+      "whisperxLocalConfidence": 0.754,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 80,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "person",
+      "sourceStartSeconds": 354.518,
+      "sourceEndSeconds": 354.818,
+      "whisperxLocalConfidence": 0.949,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 81,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "like",
+      "sourceStartSeconds": 354.858,
+      "sourceEndSeconds": 354.998,
+      "whisperxLocalConfidence": 0.876,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 82,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "you",
+      "sourceStartSeconds": 355.058,
+      "sourceEndSeconds": 355.238,
+      "whisperxLocalConfidence": 0.925,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 83,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "can",
+      "sourceStartSeconds": 355.298,
+      "sourceEndSeconds": 355.418,
+      "whisperxLocalConfidence": 0.977,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 84,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "claim",
+      "sourceStartSeconds": 355.458,
+      "sourceEndSeconds": 355.658,
+      "whisperxLocalConfidence": 0.819,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 85,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "points",
+      "sourceStartSeconds": 355.698,
+      "sourceEndSeconds": 355.938,
+      "whisperxLocalConfidence": 0.832,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 86,
+      "originalRawNearClockIndexes": [],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "whenever",
+      "sourceStartSeconds": 355.958,
+      "sourceEndSeconds": 356.238,
+      "whisperxLocalConfidence": 0.772,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 87,
+      "originalRawNearClockIndexes": [
+        320
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "they",
+      "sourceStartSeconds": 356.258,
+      "sourceEndSeconds": 356.398,
+      "whisperxLocalConfidence": 0.819,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 88,
+      "originalRawNearClockIndexes": [
+        320
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "want.",
+      "sourceStartSeconds": 356.459,
+      "sourceEndSeconds": 356.739,
+      "whisperxLocalConfidence": 0.884,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 89,
+      "originalRawNearClockIndexes": [
+        320
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "So",
+      "sourceStartSeconds": 357.799,
+      "sourceEndSeconds": 357.919,
+      "whisperxLocalConfidence": 0.845,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 90,
+      "originalRawNearClockIndexes": [
+        320
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "what's",
+      "sourceStartSeconds": 357.939,
+      "sourceEndSeconds": 358.119,
+      "whisperxLocalConfidence": 0.819,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 91,
+      "originalRawNearClockIndexes": [
+        320
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "your",
+      "sourceStartSeconds": 358.139,
+      "sourceEndSeconds": 358.259,
+      "whisperxLocalConfidence": 0.891,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 92,
+      "originalRawNearClockIndexes": [
+        320
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "reason",
+      "sourceStartSeconds": 358.319,
+      "sourceEndSeconds": 358.599,
+      "whisperxLocalConfidence": 0.809,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 93,
+      "originalRawNearClockIndexes": [
+        320
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "for",
+      "sourceStartSeconds": 358.639,
+      "sourceEndSeconds": 358.759,
+      "whisperxLocalConfidence": 0.917,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 94,
+      "originalRawNearClockIndexes": [
+        320
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "actively",
+      "sourceStartSeconds": 358.86,
+      "sourceEndSeconds": 359.22,
+      "whisperxLocalConfidence": 0.834,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 95,
+      "originalRawNearClockIndexes": [
+        321
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "seeking",
+      "sourceStartSeconds": 359.28,
+      "sourceEndSeconds": 359.62,
+      "whisperxLocalConfidence": 0.837,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 96,
+      "originalRawNearClockIndexes": [
+        321
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "a",
+      "sourceStartSeconds": 359.66,
+      "sourceEndSeconds": 359.7,
+      "whisperxLocalConfidence": 0.5,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 97,
+      "originalRawNearClockIndexes": [
+        321
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    },
+    {
+      "word": "fight?",
+      "sourceStartSeconds": 359.76,
+      "sourceEndSeconds": 360,
+      "whisperxLocalConfidence": 0.952,
+      "acousticWindowIssue": 3087,
+      "alternativeSourceWindows": [],
+      "rank": 98,
+      "originalRawNearClockIndexes": [
+        321
+      ],
+      "lexicalApprovalStatus": "SOURCE_ACOUSTIC_WORD_HYPOTHESIS_PLUS_DUB_CC_REVIEW_REQUIRED",
+      "actorNativeCaptionClockApproved": false
+    }
+  ],
+  "semanticGroups": [
+    {
+      "name": "Uro space technique first narrative explanation",
+      "sourceSeconds": [
+        322,
+        332
+      ],
+      "wordCount": 26,
+      "previewNotFinalSourceActorCaptionWords": "Her technique probably manipulates space, but I guess she can't use that space to crush her opponents. It seems to create distortions like a funhouse mirror.",
+      "embeddedCc": [
+        {
+          "id": 50,
+          "from": 319,
+          "to": 323,
+          "text": "is back to normal. I feel fine."
+        },
+        {
+          "id": 51,
+          "from": 322,
+          "to": 326,
+          "text": "Her technique probably manipulates space."
+        },
+        {
+          "id": 52,
+          "from": 325,
+          "to": 328,
+          "text": "But I guess she can't use that space to crush her opponents."
+        },
+        {
+          "id": 53,
+          "from": 328,
+          "to": 332,
+          "text": "It seems to create distortions like a funhouse mirror."
+        }
+      ]
+    },
+    {
+      "name": "Technique disclosure: treats sky as surface",
+      "sourceSeconds": [
+        332,
+        345
+      ],
+      "wordCount": 26,
+      "previewNotFinalSourceActorCaptionWords": "You're wondering about my technique? It treats the sky as a surface. Here, let me show you. She's revealing her technique. Hurry up and attack already.",
+      "embeddedCc": [
+        {
+          "id": 54,
+          "from": 332,
+          "to": 335,
+          "text": "You're wondering about my It technique?"
+        },
+        {
+          "id": 55,
+          "from": 334,
+          "to": 337,
+          "text": "treats the sky as a surface."
+        },
+        {
+          "id": 56,
+          "from": 338,
+          "to": 342,
+          "text": "Here, let me show you. She's revealing her technique."
+        },
+        {
+          "id": 57,
+          "from": 342,
+          "to": 345,
+          "text": "Hurry up and attack already."
+        }
+      ]
+    },
+    {
+      "name": "Yuta points/moral argument",
+      "sourceSeconds": [
+        345,
+        361
+      ],
+      "wordCount": 47,
+      "previewNotFinalSourceActorCaptionWords": "I have to ask, you're not someone who's gonna complain about getting killed, are you? I mean, I can understand powerless people getting desperate for points, but a strong person like you can claim points whenever they want. So what's your reason for actively seeking a fight?",
+      "embeddedCc": [
+        {
+          "id": 58,
+          "from": 345,
+          "to": 350,
+          "text": "I have to ask. You're not someone who's going to complain about getting killed, are you?"
+        },
+        {
+          "id": 59,
+          "from": 350,
+          "to": 354,
+          "text": "I mean, I can understand powerless people getting desperate for points."
+        },
+        {
+          "id": 60,
+          "from": 353,
+          "to": 358,
+          "text": "But a strong person like you can claim points whenever they want."
+        },
+        {
+          "id": 61,
+          "from": 357,
+          "to": 361,
+          "text": "So what's your reason for actively seeking a fight?"
+        },
+        {
+          "id": 62,
+          "from": 360,
+          "to": 363,
+          "text": "This little brat."
+        }
+      ]
+    }
+  ],
+  "embeddedOriginalDubCcCueCount": 14,
+  "sourceWithoutWordIntervalsGreaterThan1Point3Seconds": [
+    [
+      336.555,
+      338.658
+    ]
+  ],
+  "externalTranslationDifference": "Public SubtitleCat/Forever Dreaming English subtitle text differs significantly from attached actual English dub CC in Uro's explanation. The dub CC and local stream1 source clock/hypotheses outrank subtitles that may translate Japanese. Online reference is for concept/canon only, NOT actual dubbed spoken wording.",
+  "externalLanguageReferenceUrls": [
+    "https://www.subtitlecat.com/subs/1422/Jujutsu%20Kaisen%20S03E12%201080p%20CR%20WEB-DL.html",
+    "https://transcripts.foreverdreaming.org/viewtopic.php?t=239476"
+  ],
+  "immutableRawIndexedBaseline": true,
+  "sourceNativeCaptionsApproved": false,
+  "actorExactWordsFinalVerified": false,
+  "springSubmitted": false,
+  "status": "SOURCE_TIMED_RECOVERY_STAGED__ACTUAL_LONG_GAP_EVIDENCE_AVAILABLE__FINAL_WORDS_TIMING_AND_LEXICAL_PENDING",
+  "next": "Map source-local aligned words and original English dubbed CC by semantic utterance to existing raw index anchors, propose variable-length Spring spans where source text supported, keep true non-indexed source words separate; do not copy Japanese-audio translated English subtitle phrasing into original dub."
+}
