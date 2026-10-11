@@ -1,0 +1,1844 @@
+{
+  "schema": "source119-targeted-independent-correction-pass2-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "phase": 50,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "status": "PASS2_TARGETED_SCOPE_640_799_REVIEWED_CORRECTIONS_UNAPPROVED_NOT_READY",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "method": "Re-read authoritative imported WhisperX source119 #3081 and attached original English dub CC #3083, original context, names and phrase boundaries, then compared tentative decisions to source119 targeted Correction Pass1. Source-first evidence evaluation is not strict answer-blinded: prior pass work is available as project context. Model did not directly hear actor dub audio. Split GitHub control JSON was reassembled and parsed before per-index identity checking; a first naive regex parse was rejected for incorrectly crossing control parts at raw index799.",
+  "originalIdentity": {
+    "originalIndexScope": [
+      640,
+      799
+    ],
+    "originalIndexedWordsCompared": 160,
+    "authoritativeSourceIssue": 3081,
+    "comparedHistoricContextPass1": true,
+    "exactIndexTextStartEndConfidenceMismatches": 0,
+    "originalIndexesOrClocksChanged": 0
+  },
+  "reviewedFlaggedOriginalIndexes": [
+    640,
+    643,
+    644,
+    648,
+    649,
+    651,
+    652,
+    653,
+    656,
+    672,
+    674,
+    677,
+    678,
+    681,
+    683,
+    685,
+    688,
+    695,
+    696,
+    697,
+    698,
+    699,
+    701,
+    702,
+    710,
+    711,
+    714,
+    718,
+    719,
+    731,
+    732,
+    737,
+    738,
+    740,
+    752,
+    753,
+    764,
+    766,
+    769,
+    776,
+    777,
+    778,
+    787,
+    792,
+    796
+  ],
+  "reviewedFlaggedCount": 45,
+  "wordIssues": [
+    {
+      "originalIndex": 640,
+      "rawText": "I'm",
+      "rawStartSeconds": 586.147,
+      "rawEndSeconds": 586.268,
+      "rawWhisperConfidence": 0.373,
+      "nearbyOriginal": [
+        {
+          "index": 639,
+          "text": "because"
+        },
+        {
+          "index": 641,
+          "text": "not"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 113,
+          "start": 583,
+          "end": 588,
+          "text": "I'm unsatisfied because I'm not fulfilled."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 643,
+      "rawText": "You",
+      "rawStartSeconds": 601.538,
+      "rawEndSeconds": 601.599,
+      "rawWhisperConfidence": 0,
+      "nearbyOriginal": [
+        {
+          "index": 642,
+          "text": "fulfilled!"
+        },
+        {
+          "index": 644,
+          "text": "better"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 114,
+          "start": 598,
+          "end": 603,
+          "text": "You better not be crushed."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 644,
+      "rawText": "better",
+      "rawStartSeconds": 601.619,
+      "rawEndSeconds": 601.741,
+      "rawWhisperConfidence": 0.007,
+      "nearbyOriginal": [
+        {
+          "index": 643,
+          "text": "You"
+        },
+        {
+          "index": 645,
+          "text": "not"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 114,
+          "start": 598,
+          "end": 603,
+          "text": "You better not be crushed."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 648,
+      "rawText": "hair?",
+      "rawStartSeconds": 620.912,
+      "rawEndSeconds": 621.118,
+      "rawWhisperConfidence": 0.839,
+      "nearbyOriginal": [
+        {
+          "index": 647,
+          "text": "crushed!"
+        },
+        {
+          "index": 649,
+          "text": "Not"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 115,
+          "start": 619,
+          "end": 622,
+          "text": "Hey, what's the hair?"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Only isolated 'hair?' in raw; CC115 itself says garbled 'Hey, what's the hair?' so full actor wording/clock remains unresolved.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 649,
+      "rawText": "Not",
+      "rawStartSeconds": 646.402,
+      "rawEndSeconds": 646.562,
+      "rawWhisperConfidence": 0.659,
+      "nearbyOriginal": [
+        {
+          "index": 648,
+          "text": "hair?"
+        },
+        {
+          "index": 650,
+          "text": "calling"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 117,
+          "start": 646,
+          "end": 649,
+          "text": "Not calling your Shikigami?"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "CC117 reads 'Not calling your Shikigami?', raw begins 'Not calling you a shikigami?'; incompatible word boundaries.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 651,
+      "rawText": "you",
+      "rawStartSeconds": 646.923,
+      "rawEndSeconds": 647.003,
+      "rawWhisperConfidence": 0.874,
+      "nearbyOriginal": [
+        {
+          "index": 650,
+          "text": "calling"
+        },
+        {
+          "index": 652,
+          "text": "a"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 117,
+          "start": 646,
+          "end": 649,
+          "text": "Not calling your Shikigami?"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw 'you' plus raw index652 'a' conflicts with single CC 'your'; no source-word alignment to justify merging indexes.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 652,
+      "rawText": "a",
+      "rawStartSeconds": 647.043,
+      "rawEndSeconds": 647.103,
+      "rawWhisperConfidence": 0.467,
+      "nearbyOriginal": [
+        {
+          "index": 651,
+          "text": "you"
+        },
+        {
+          "index": 653,
+          "text": "shikigami?"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 117,
+          "start": 646,
+          "end": 649,
+          "text": "Not calling your Shikigami?"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Isolated raw 'a' may be an ASR segmentation issue; cannot remove or retime on CC alone.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 653,
+      "rawText": "shikigami?",
+      "rawStartSeconds": 647.143,
+      "rawEndSeconds": 647.885,
+      "rawWhisperConfidence": 0.686,
+      "nearbyOriginal": [
+        {
+          "index": 652,
+          "text": "a"
+        },
+        {
+          "index": 654,
+          "text": "I"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 117,
+          "start": 646,
+          "end": 649,
+          "text": "Not calling your Shikigami?"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Canonical technique noun corroborated by context but the preceding speaker phrase is unresolved.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 656,
+      "rawText": "right",
+      "rawStartSeconds": 650.389,
+      "rawEndSeconds": 650.569,
+      "rawWhisperConfidence": 0.428,
+      "nearbyOriginal": [
+        {
+          "index": 655,
+          "text": "can't"
+        },
+        {
+          "index": 657,
+          "text": "now."
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 118,
+          "start": 649,
+          "end": 654,
+          "text": "I can't right now. Not with you going wild."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 672,
+      "rawText": "where",
+      "rawStartSeconds": 660.404,
+      "rawEndSeconds": 660.565,
+      "rawWhisperConfidence": 0.328,
+      "nearbyOriginal": [
+        {
+          "index": 671,
+          "text": "limit"
+        },
+        {
+          "index": 673,
+          "text": "I"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 120,
+          "start": 659,
+          "end": 662,
+          "text": "He's probably trying to limit where I can go."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 674,
+      "rawText": "can",
+      "rawStartSeconds": 660.665,
+      "rawEndSeconds": 660.785,
+      "rawWhisperConfidence": 0.377,
+      "nearbyOriginal": [
+        {
+          "index": 673,
+          "text": "I"
+        },
+        {
+          "index": 675,
+          "text": "go."
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 120,
+          "start": 659,
+          "end": 662,
+          "text": "He's probably trying to limit where I can go."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 677,
+      "rawText": "I'll",
+      "rawStartSeconds": 662.468,
+      "rawEndSeconds": 662.548,
+      "rawWhisperConfidence": 0,
+      "nearbyOriginal": [
+        {
+          "index": 676,
+          "text": "But"
+        },
+        {
+          "index": 678,
+          "text": "break"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 121,
+          "start": 662,
+          "end": 666,
+          "text": "But I'll break through. Head on!"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw 'I'll' has zero ASR confidence; CC121 supports text but not original spoken timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 678,
+      "rawText": "break",
+      "rawStartSeconds": 662.648,
+      "rawEndSeconds": 662.928,
+      "rawWhisperConfidence": 0.42,
+      "nearbyOriginal": [
+        {
+          "index": 677,
+          "text": "I'll"
+        },
+        {
+          "index": 679,
+          "text": "through."
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 121,
+          "start": 662,
+          "end": 666,
+          "text": "But I'll break through. Head on!"
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 681,
+      "rawText": "on!",
+      "rawStartSeconds": 665.432,
+      "rawEndSeconds": 665.533,
+      "rawWhisperConfidence": 0.34,
+      "nearbyOriginal": [
+        {
+          "index": 680,
+          "text": "Head"
+        },
+        {
+          "index": 682,
+          "text": "Sweet!"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 121,
+          "start": 662,
+          "end": 666,
+          "text": "But I'll break through. Head on!"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "CC121 supports 'Head on' but source clock is 0.101s for 'on!', no phonetic certainty.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 683,
+      "rawText": "That's",
+      "rawStartSeconds": 669.034,
+      "rawEndSeconds": 669.315,
+      "rawWhisperConfidence": 0.421,
+      "nearbyOriginal": [
+        {
+          "index": 682,
+          "text": "Sweet!"
+        },
+        {
+          "index": 684,
+          "text": "it,"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 122,
+          "start": 667,
+          "end": 671,
+          "text": "Sweet! That's it, Okutsu!"
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 685,
+      "rawText": "Kotsu!",
+      "rawStartSeconds": 669.816,
+      "rawEndSeconds": 670.318,
+      "rawWhisperConfidence": 0.724,
+      "nearbyOriginal": [
+        {
+          "index": 684,
+          "text": "it,"
+        },
+        {
+          "index": 686,
+          "text": "Keep"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 122,
+          "start": 667,
+          "end": 671,
+          "text": "Sweet! That's it, Okutsu!"
+        },
+        {
+          "cue": 123,
+          "start": 670,
+          "end": 672,
+          "text": "Keep on coming!"
+        }
+      ],
+      "independentContextVerdict": "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT",
+      "provisionalText": "Okkotsu!",
+      "decisionEvidence": "Canonical Yuta Okkotsu provides spelling normalization; attached dub CC122 uses 'Okutsu' and raw 'Kotsu!', so proposal is textual only.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 688,
+      "rawText": "coming!",
+      "rawStartSeconds": 671.441,
+      "rawEndSeconds": 674.691,
+      "rawWhisperConfidence": 0.489,
+      "nearbyOriginal": [
+        {
+          "index": 687,
+          "text": "on"
+        },
+        {
+          "index": 689,
+          "text": "His"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 123,
+          "start": 670,
+          "end": 672,
+          "text": "Keep on coming!"
+        },
+        {
+          "cue": 124,
+          "start": 674,
+          "end": 677,
+          "text": "His cursed energy. So precise!"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw 'coming!' holds 3.250s; crosses conversational transition toward CC124; native source timing unapproved.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 695,
+      "rawText": "your",
+      "rawStartSeconds": 683.087,
+      "rawEndSeconds": 683.207,
+      "rawWhisperConfidence": 0.252,
+      "nearbyOriginal": [
+        {
+          "index": 694,
+          "text": "Here's"
+        },
+        {
+          "index": 696,
+          "text": "reward!"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 125,
+          "start": 682,
+          "end": 684,
+          "text": "Here's your reward."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Low confidence 'your' supported only by CC125; actual actor word clock not independently certified.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 696,
+      "rawText": "reward!",
+      "rawStartSeconds": 683.267,
+      "rawEndSeconds": 683.688,
+      "rawWhisperConfidence": 0.451,
+      "nearbyOriginal": [
+        {
+          "index": 695,
+          "text": "your"
+        },
+        {
+          "index": 697,
+          "text": "Uh-oh."
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 125,
+          "start": 682,
+          "end": 684,
+          "text": "Here's your reward."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "CC125 agrees on 'reward' but actor timing remains unverified at low confidence.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 697,
+      "rawText": "Uh-oh.",
+      "rawStartSeconds": 686.074,
+      "rawEndSeconds": 689.022,
+      "rawWhisperConfidence": 0.474,
+      "nearbyOriginal": [
+        {
+          "index": 696,
+          "text": "reward!"
+        },
+        {
+          "index": 698,
+          "text": "I"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 126,
+          "start": 688,
+          "end": 693,
+          "text": "Uh-oh. I overheated my hand."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw 'Uh-oh.' lasts 2.948s; English CC126 cannot prove source actor phoneme holds this long.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 698,
+      "rawText": "I",
+      "rawStartSeconds": 690.626,
+      "rawEndSeconds": 690.666,
+      "rawWhisperConfidence": 0.492,
+      "nearbyOriginal": [
+        {
+          "index": 697,
+          "text": "Uh-oh."
+        },
+        {
+          "index": 699,
+          "text": "overheated"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 126,
+          "start": 688,
+          "end": 693,
+          "text": "Uh-oh. I overheated my hand."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 699,
+      "rawText": "overheated",
+      "rawStartSeconds": 690.726,
+      "rawEndSeconds": 691.328,
+      "rawWhisperConfidence": 0.393,
+      "nearbyOriginal": [
+        {
+          "index": 698,
+          "text": "I"
+        },
+        {
+          "index": 700,
+          "text": "my"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 126,
+          "start": 688,
+          "end": 693,
+          "text": "Uh-oh. I overheated my hand."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 701,
+      "rawText": "hair.",
+      "rawStartSeconds": 691.689,
+      "rawEndSeconds": 691.909,
+      "rawWhisperConfidence": 0.498,
+      "nearbyOriginal": [
+        {
+          "index": 700,
+          "text": "my"
+        },
+        {
+          "index": 702,
+          "text": "could"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 126,
+          "start": 688,
+          "end": 693,
+          "text": "Uh-oh. I overheated my hand."
+        }
+      ],
+      "independentContextVerdict": "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT",
+      "provisionalText": "hand.",
+      "decisionEvidence": "CC126 says 'I overheated my hand' versus raw 'hair'; context and explicit CC support proposed one-token text change.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 702,
+      "rawText": "could",
+      "rawStartSeconds": 703.146,
+      "rawEndSeconds": 703.347,
+      "rawWhisperConfidence": 0.835,
+      "nearbyOriginal": [
+        {
+          "index": 701,
+          "text": "hair."
+        },
+        {
+          "index": 703,
+          "text": "you"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 127,
+          "start": 700,
+          "end": 703,
+          "text": "You're good, Okotsu."
+        },
+        {
+          "cue": 128,
+          "start": 702,
+          "end": 705,
+          "text": "Could you be the one?"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "CC127 contains the unindexed spoken candidate 'You're good, Okotsu' before indexed CC128 question; source boundary/words not anchored.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 710,
+      "rawText": "dessert?",
+      "rawStartSeconds": 705.689,
+      "rawEndSeconds": 713.583,
+      "rawWhisperConfidence": 0.783,
+      "nearbyOriginal": [
+        {
+          "index": 709,
+          "text": "my"
+        },
+        {
+          "index": 711,
+          "text": "You're"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 129,
+          "start": 704,
+          "end": 707,
+          "text": "Are you my dessert?"
+        },
+        {
+          "cue": 130,
+          "start": 713,
+          "end": 718,
+          "text": "You're great! Best I've seen so far!"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw 'dessert?' unusually holds 7.894s, potentially into next utterance; cannot authorize actor caption hold.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 711,
+      "rawText": "You're",
+      "rawStartSeconds": 713.603,
+      "rawEndSeconds": 713.823,
+      "rawWhisperConfidence": 0.356,
+      "nearbyOriginal": [
+        {
+          "index": 710,
+          "text": "dessert?"
+        },
+        {
+          "index": 712,
+          "text": "great!"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 130,
+          "start": 713,
+          "end": 718,
+          "text": "You're great! Best I've seen so far!"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Next utterance 'You're great!' likely begins near713s; preceding long dessert? clock threatens phrase boundary.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 714,
+      "rawText": "time",
+      "rawStartSeconds": 715.105,
+      "rawEndSeconds": 715.426,
+      "rawWhisperConfidence": 0.618,
+      "nearbyOriginal": [
+        {
+          "index": 713,
+          "text": "Best"
+        },
+        {
+          "index": 715,
+          "text": "seen"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 130,
+          "start": 713,
+          "end": 718,
+          "text": "You're great! Best I've seen so far!"
+        }
+      ],
+      "independentContextVerdict": "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT",
+      "provisionalText": "I've",
+      "decisionEvidence": "CC130 clearly says 'Best I've seen so far', whereas raw 'Best time seen so far' is ungrammatical. Tentative textual one-token substitution.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 718,
+      "rawText": "My",
+      "rawStartSeconds": 721.89,
+      "rawEndSeconds": 721.99,
+      "rawWhisperConfidence": 0.372,
+      "nearbyOriginal": [
+        {
+          "index": 717,
+          "text": "far!"
+        },
+        {
+          "index": 719,
+          "text": "strike"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 131,
+          "start": 721,
+          "end": 726,
+          "text": "What I strike isn't the person, but the surface of the sky."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw 'My strike' differs from original dub CC131 'What I strike'; extra/split words unanchored.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 719,
+      "rawText": "strike",
+      "rawStartSeconds": 722.07,
+      "rawEndSeconds": 722.511,
+      "rawWhisperConfidence": 0.869,
+      "nearbyOriginal": [
+        {
+          "index": 718,
+          "text": "My"
+        },
+        {
+          "index": 720,
+          "text": "isn't"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 131,
+          "start": 721,
+          "end": 726,
+          "text": "What I strike isn't the person, but the surface of the sky."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw 'strike' may be correct but cannot fix beginning 'My' vs 'What I' without actual original dubbed audio.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 731,
+      "rawText": "you",
+      "rawStartSeconds": 732.413,
+      "rawEndSeconds": 732.593,
+      "rawWhisperConfidence": 0.641,
+      "nearbyOriginal": [
+        {
+          "index": 730,
+          "text": "icebreaker!"
+        },
+        {
+          "index": 732,
+          "text": "pile"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 133,
+          "start": 732,
+          "end": 735,
+          "text": "Get lost! You pile of vomit!"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "CC133 'Get lost!' has no matching original raw word before 'you' ~732s.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 732,
+      "rawText": "pile",
+      "rawStartSeconds": 732.653,
+      "rawEndSeconds": 732.973,
+      "rawWhisperConfidence": 0.491,
+      "nearbyOriginal": [
+        {
+          "index": 731,
+          "text": "you"
+        },
+        {
+          "index": 733,
+          "text": "of"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 133,
+          "start": 732,
+          "end": 735,
+          "text": "Get lost! You pile of vomit!"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw 'pile' contextually exists; preceding 'Get lost!' is still unaligned and cannot be dropped.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 737,
+      "rawText": "mouth,",
+      "rawStartSeconds": 738.776,
+      "rawEndSeconds": 739.937,
+      "rawWhisperConfidence": 0.755,
+      "nearbyOriginal": [
+        {
+          "index": 736,
+          "text": "your"
+        },
+        {
+          "index": 738,
+          "text": "Dickcheese!"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 134,
+          "start": 737,
+          "end": 741,
+          "text": "Shut your mouth, Dick Cheese!"
+        },
+        {
+          "cue": 135,
+          "start": 740,
+          "end": 748,
+          "text": "This guy's"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw 'mouth,' holds 1.161s and overlaps approaching CC134/135 transition.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 738,
+      "rawText": "Dickcheese!",
+      "rawStartSeconds": 740.157,
+      "rawEndSeconds": 741.238,
+      "rawWhisperConfidence": 0.516,
+      "nearbyOriginal": [
+        {
+          "index": 737,
+          "text": "mouth,"
+        },
+        {
+          "index": 739,
+          "text": "This"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 134,
+          "start": 737,
+          "end": 741,
+          "text": "Shut your mouth, Dick Cheese!"
+        },
+        {
+          "cue": 135,
+          "start": 740,
+          "end": 748,
+          "text": "This guy's"
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw joined 'Dickcheese!' vs CC 'Dick Cheese!'; lexical/orthographic split cannot fabricate second source time.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 740,
+      "rawText": "guy's",
+      "rawStartSeconds": 747.054,
+      "rawEndSeconds": 747.294,
+      "rawWhisperConfidence": 0.447,
+      "nearbyOriginal": [
+        {
+          "index": 739,
+          "text": "This"
+        },
+        {
+          "index": 741,
+          "text": "resilient."
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 135,
+          "start": 740,
+          "end": 748,
+          "text": "This guy's"
+        },
+        {
+          "cue": 136,
+          "start": 747,
+          "end": 751,
+          "text": "resilient. Glad you're alive."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 752,
+      "rawText": "What",
+      "rawStartSeconds": 753.919,
+      "rawEndSeconds": 754.12,
+      "rawWhisperConfidence": 0.487,
+      "nearbyOriginal": [
+        {
+          "index": 751,
+          "text": "more."
+        },
+        {
+          "index": 753,
+          "text": "a"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 138,
+          "start": 753,
+          "end": 758,
+          "text": "What a hit. That was the first time I've been forced to eat my old technique."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 753,
+      "rawText": "a",
+      "rawStartSeconds": 754.14,
+      "rawEndSeconds": 754.16,
+      "rawWhisperConfidence": 0.011,
+      "nearbyOriginal": [
+        {
+          "index": 752,
+          "text": "What"
+        },
+        {
+          "index": 754,
+          "text": "hit."
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 138,
+          "start": 753,
+          "end": 758,
+          "text": "What a hit. That was the first time I've been forced to eat my old technique."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 764,
+      "rawText": "eat",
+      "rawStartSeconds": 756.824,
+      "rawEndSeconds": 756.964,
+      "rawWhisperConfidence": 0.374,
+      "nearbyOriginal": [
+        {
+          "index": 763,
+          "text": "to"
+        },
+        {
+          "index": 765,
+          "text": "my"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 138,
+          "start": 753,
+          "end": 758,
+          "text": "What a hit. That was the first time I've been forced to eat my old technique."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "CC138 supports 'eat', but neighboring raw 'own' vs CC 'old' remains a genuine meaningful dispute.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 766,
+      "rawText": "own",
+      "rawStartSeconds": 757.164,
+      "rawEndSeconds": 757.304,
+      "rawWhisperConfidence": 0.571,
+      "nearbyOriginal": [
+        {
+          "index": 765,
+          "text": "my"
+        },
+        {
+          "index": 767,
+          "text": "technique."
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 138,
+          "start": 753,
+          "end": 758,
+          "text": "What a hit. That was the first time I've been forced to eat my old technique."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "CC138 has 'old technique'; raw says 'own technique'. Semantic inference cannot determine original actor's vowel; unresolved.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 769,
+      "rawText": "curse",
+      "rawStartSeconds": 759.487,
+      "rawEndSeconds": 759.788,
+      "rawWhisperConfidence": 0.81,
+      "nearbyOriginal": [
+        {
+          "index": 768,
+          "text": "Reverse"
+        },
+        {
+          "index": 770,
+          "text": "technique"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 139,
+          "start": 759,
+          "end": 764,
+          "text": "Reverse cursed technique is a pain to deal with, but it burns cursed energy like crazy."
+        }
+      ],
+      "independentContextVerdict": "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT",
+      "provisionalText": "cursed",
+      "decisionEvidence": "Attached English-dub CC139 and JJK term both say 'Reverse cursed technique'; raw 'curse' is lexically suspicious.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 776,
+      "rawText": "with,",
+      "rawStartSeconds": 761.27,
+      "rawEndSeconds": 761.43,
+      "rawWhisperConfidence": 0.218,
+      "nearbyOriginal": [
+        {
+          "index": 775,
+          "text": "deal"
+        },
+        {
+          "index": 777,
+          "text": "but"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 139,
+          "start": 759,
+          "end": 764,
+          "text": "Reverse cursed technique is a pain to deal with, but it burns cursed energy like crazy."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Low confidence 'with,' supported by CC139 only; no phonetic native-source verification.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 777,
+      "rawText": "but",
+      "rawStartSeconds": 761.751,
+      "rawEndSeconds": 761.811,
+      "rawWhisperConfidence": 0.247,
+      "nearbyOriginal": [
+        {
+          "index": 776,
+          "text": "with,"
+        },
+        {
+          "index": 778,
+          "text": "it"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 139,
+          "start": 759,
+          "end": 764,
+          "text": "Reverse cursed technique is a pain to deal with, but it burns cursed energy like crazy."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Low confidence 'but' supported by CC139 only; source-native word clock not certified.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 778,
+      "rawText": "it",
+      "rawStartSeconds": 761.871,
+      "rawEndSeconds": 761.911,
+      "rawWhisperConfidence": 0.016,
+      "nearbyOriginal": [
+        {
+          "index": 777,
+          "text": "but"
+        },
+        {
+          "index": 779,
+          "text": "burns"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 139,
+          "start": 759,
+          "end": 764,
+          "text": "Reverse cursed technique is a pain to deal with, but it burns cursed energy like crazy."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Near-zero-confidence 'it' supported by CC139 only; source-native word clock not certified.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 787,
+      "rawText": "the",
+      "rawStartSeconds": 767.284,
+      "rawEndSeconds": 767.404,
+      "rawWhisperConfidence": 0.448,
+      "nearbyOriginal": [
+        {
+          "index": 786,
+          "text": "seeing"
+        },
+        {
+          "index": 788,
+          "text": "bottom"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 140,
+          "start": 763,
+          "end": 771,
+          "text": "We're finally seeing the bottom of your reserves, Okotsu."
+        }
+      ],
+      "independentContextVerdict": "CONTEXTUAL_RETAIN_NOT_NATIVE_CERTIFIED",
+      "provisionalText": null,
+      "decisionEvidence": "Source raw word agrees contextually with attached original English-dub CC; CC lexical support is not acoustic verification or source-word timing.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 792,
+      "rawText": "Hokkotsu.",
+      "rawStartSeconds": 769.226,
+      "rawEndSeconds": 769.647,
+      "rawWhisperConfidence": 0.485,
+      "nearbyOriginal": [
+        {
+          "index": 791,
+          "text": "reserves,"
+        },
+        {
+          "index": 793,
+          "text": "No"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 140,
+          "start": 763,
+          "end": 771,
+          "text": "We're finally seeing the bottom of your reserves, Okotsu."
+        },
+        {
+          "cue": 141,
+          "start": 769,
+          "end": 778,
+          "text": "No matter how high end the sweet shop is, seeing the displays empty at closing time is always disappointing."
+        }
+      ],
+      "independentContextVerdict": "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT",
+      "provisionalText": "Okkotsu.",
+      "decisionEvidence": "Canonical spelling Okkotsu and CC140 Okotsu support correcting raw Hokkotsu orthography only.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    },
+    {
+      "originalIndex": 796,
+      "rawText": "high-end",
+      "rawStartSeconds": 770.869,
+      "rawEndSeconds": 771.369,
+      "rawWhisperConfidence": 0.191,
+      "nearbyOriginal": [
+        {
+          "index": 795,
+          "text": "how"
+        },
+        {
+          "index": 797,
+          "text": "the"
+        }
+      ],
+      "originalDubCc": [
+        {
+          "cue": 140,
+          "start": 763,
+          "end": 771,
+          "text": "We're finally seeing the bottom of your reserves, Okotsu."
+        },
+        {
+          "cue": 141,
+          "start": 769,
+          "end": 778,
+          "text": "No matter how high end the sweet shop is, seeing the displays empty at closing time is always disappointing."
+        }
+      ],
+      "independentContextVerdict": "BLOCKED_LEXICAL_OR_NATIVE_CLOCK",
+      "provisionalText": null,
+      "decisionEvidence": "Raw 'high-end' vs CC141 'high end' is an orthographic distinction, not a source-time correction.",
+      "actorAudioListeningPerformed": false,
+      "sourceWordTimeSafe": false,
+      "springApproved": false
+    }
+  ],
+  "unindexedGaps": [
+    {
+      "betweenOriginalIndexes": [
+        642,
+        643
+      ],
+      "sourceWordFreeSeconds": [
+        587.254,
+        601.538
+      ],
+      "durationSeconds": 14.284,
+      "overlappingDubCc": [
+        {
+          "cue": 113,
+          "start": 583,
+          "end": 588,
+          "text": "I'm unsatisfied because I'm not fulfilled."
+        },
+        {
+          "cue": 114,
+          "start": 598,
+          "end": 603,
+          "text": "You better not be crushed."
+        }
+      ],
+      "explanation": "CC114 starts598; speech vs pause unproved",
+      "independentDecision": "WORD_FREE_NOT_CERTIFIED_SILENT_OR_CAPTIONABLE",
+      "nativeSourceSpeechApproved": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        647,
+        648
+      ],
+      "sourceWordFreeSeconds": [
+        602.916,
+        620.912
+      ],
+      "durationSeconds": 17.996,
+      "overlappingDubCc": [
+        {
+          "cue": 114,
+          "start": 598,
+          "end": 603,
+          "text": "You better not be crushed."
+        },
+        {
+          "cue": 115,
+          "start": 619,
+          "end": 622,
+          "text": "Hey, what's the hair?"
+        }
+      ],
+      "explanation": "CC115 longer garbled utterance, only raw hair? indexed",
+      "independentDecision": "WORD_FREE_NOT_CERTIFIED_SILENT_OR_CAPTIONABLE",
+      "nativeSourceSpeechApproved": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        648,
+        649
+      ],
+      "sourceWordFreeSeconds": [
+        621.118,
+        646.402
+      ],
+      "durationSeconds": 25.284,
+      "overlappingDubCc": [
+        {
+          "cue": 115,
+          "start": 619,
+          "end": 622,
+          "text": "Hey, what's the hair?"
+        },
+        {
+          "cue": 116,
+          "start": 628,
+          "end": 640,
+          "text": "Nice."
+        },
+        {
+          "cue": 117,
+          "start": 646,
+          "end": 649,
+          "text": "Not calling your Shikigami?"
+        }
+      ],
+      "explanation": "CC116 Nice. during628–640, unindexed possible speech",
+      "independentDecision": "WORD_FREE_NOT_CERTIFIED_SILENT_OR_CAPTIONABLE",
+      "nativeSourceSpeechApproved": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        666,
+        667
+      ],
+      "sourceWordFreeSeconds": [
+        655.298,
+        659.062
+      ],
+      "durationSeconds": 3.764,
+      "overlappingDubCc": [
+        {
+          "cue": 119,
+          "start": 654,
+          "end": 656,
+          "text": "Oh, that's a shame."
+        },
+        {
+          "cue": 120,
+          "start": 659,
+          "end": 662,
+          "text": "He's probably trying to limit where I can go."
+        }
+      ],
+      "explanation": "No positive extra speech; silence unproved",
+      "independentDecision": "WORD_FREE_NOT_CERTIFIED_SILENT_OR_CAPTIONABLE",
+      "nativeSourceSpeechApproved": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        693,
+        694
+      ],
+      "sourceWordFreeSeconds": [
+        676.596,
+        682.786
+      ],
+      "durationSeconds": 6.19,
+      "overlappingDubCc": [
+        {
+          "cue": 124,
+          "start": 674,
+          "end": 677,
+          "text": "His cursed energy. So precise!"
+        },
+        {
+          "cue": 125,
+          "start": 682,
+          "end": 684,
+          "text": "Here's your reward."
+        }
+      ],
+      "explanation": "CC124–125 action/dialogue break, speech uncertain",
+      "independentDecision": "WORD_FREE_NOT_CERTIFIED_SILENT_OR_CAPTIONABLE",
+      "nativeSourceSpeechApproved": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        701,
+        702
+      ],
+      "sourceWordFreeSeconds": [
+        691.909,
+        703.146
+      ],
+      "durationSeconds": 11.237,
+      "overlappingDubCc": [
+        {
+          "cue": 126,
+          "start": 688,
+          "end": 693,
+          "text": "Uh-oh. I overheated my hand."
+        },
+        {
+          "cue": 127,
+          "start": 700,
+          "end": 703,
+          "text": "You're good, Okotsu."
+        },
+        {
+          "cue": 128,
+          "start": 702,
+          "end": 705,
+          "text": "Could you be the one?"
+        }
+      ],
+      "explanation": "CC127 You're good Okkotsu unindexed near700–703",
+      "independentDecision": "WORD_FREE_NOT_CERTIFIED_SILENT_OR_CAPTIONABLE",
+      "nativeSourceSpeechApproved": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        717,
+        718
+      ],
+      "sourceWordFreeSeconds": [
+        716.909,
+        721.89
+      ],
+      "durationSeconds": 4.981,
+      "overlappingDubCc": [
+        {
+          "cue": 130,
+          "start": 713,
+          "end": 718,
+          "text": "You're great! Best I've seen so far!"
+        },
+        {
+          "cue": 131,
+          "start": 721,
+          "end": 726,
+          "text": "What I strike isn't the person, but the surface of the sky."
+        }
+      ],
+      "explanation": "Raw My strike vs CC What I strike word-count conflict",
+      "independentDecision": "WORD_FREE_NOT_CERTIFIED_SILENT_OR_CAPTIONABLE",
+      "nativeSourceSpeechApproved": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        730,
+        731
+      ],
+      "sourceWordFreeSeconds": [
+        728.726,
+        732.413
+      ],
+      "durationSeconds": 3.687,
+      "overlappingDubCc": [
+        {
+          "cue": 132,
+          "start": 727,
+          "end": 730,
+          "text": "Thin icebreaker!"
+        },
+        {
+          "cue": 133,
+          "start": 732,
+          "end": 735,
+          "text": "Get lost! You pile of vomit!"
+        }
+      ],
+      "explanation": "CC133 Get lost may be missing before raw you",
+      "independentDecision": "WORD_FREE_NOT_CERTIFIED_SILENT_OR_CAPTIONABLE",
+      "nativeSourceSpeechApproved": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        734,
+        735
+      ],
+      "sourceWordFreeSeconds": [
+        734.534,
+        738.016
+      ],
+      "durationSeconds": 3.482,
+      "overlappingDubCc": [
+        {
+          "cue": 133,
+          "start": 732,
+          "end": 735,
+          "text": "Get lost! You pile of vomit!"
+        },
+        {
+          "cue": 134,
+          "start": 737,
+          "end": 741,
+          "text": "Shut your mouth, Dick Cheese!"
+        }
+      ],
+      "explanation": "Action/dialogue gap; silence unverified",
+      "independentDecision": "WORD_FREE_NOT_CERTIFIED_SILENT_OR_CAPTIONABLE",
+      "nativeSourceSpeechApproved": false
+    },
+    {
+      "betweenOriginalIndexes": [
+        738,
+        739
+      ],
+      "sourceWordFreeSeconds": [
+        741.238,
+        746.834
+      ],
+      "durationSeconds": 5.596,
+      "overlappingDubCc": [
+        {
+          "cue": 135,
+          "start": 740,
+          "end": 748,
+          "text": "This guy's"
+        }
+      ],
+      "explanation": "CC135 transition overlaps next raw phrase",
+      "independentDecision": "WORD_FREE_NOT_CERTIFIED_SILENT_OR_CAPTIONABLE",
+      "nativeSourceSpeechApproved": false
+    }
+  ],
+  "reviewedWordFreeGaps": 10,
+  "documentedRisks": [
+    "Source 621–646s contains CC116 'Nice.' while original WhisperX has no words from621.118–646.402; cannot declare silence.",
+    "CC127 'You're good, Okotsu' is not represented as reliably aligned original words in691.909–703.146s; do not burn original native speech captions there.",
+    "CC133 'Get lost!' precedes raw 'you pile of vomit' without original word anchors; original actor speech coverage unsafe.",
+    "Raw708–710 'Are you my dessert?' ends with a 7.894s last word, so native captions need genuine alignment before selection.",
+    "Raw own vs dub CC old at index766 is an unresolved semantic word difference; neither option approved without acoustic evidence.",
+    "Strong provisional text-only candidates: source indices685,701,714,769,792; original timestamps/tokens never mutated."
+  ],
+  "previousTargetedCorrectionPass1Comparison": {
+    "path": "docs/transcript-verification/source-119-correction-pass1-0640-0799.json",
+    "allFlaggedRowsReviewed": 45,
+    "matchingProvisionalEffectiveTextProposals": 5,
+    "disagreeingProposals": [],
+    "noAcousticApproval": true
+  },
+  "sourceOriginalWords": 1733,
+  "originalSourceDubAudioStream": 1,
+  "originalAudioSpeed": 1,
+  "cachedWhisperxWindowsRetained": 140,
+  "windowSeconds": 14,
+  "overlapSeconds": 2,
+  "rawAltered": false,
+  "wordTimingsAltered": false,
+  "newTranscriptionStarted": false,
+  "finalEffectiveOverlayApproved": false,
+  "springVerificationSubmitted": false,
+  "springStatusLastIndependentlyObserved": {
+    "issue": 3236,
+    "httpStatus": 404,
+    "ready": false,
+    "recordNotFound": true
+  },
+  "next": "Phase51 targeted Correction Pass2 index800–959 and all neighboring true original dubbed speech gaps; then remaining through1732, dual-pass issue adjudication, full effective overlay, Spring submit and independent READY/zero ambiguity readback. No creative plan/render/upload before READY."
+}
