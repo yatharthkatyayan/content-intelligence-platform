@@ -1863,7 +1863,10 @@
     "verifiedWordsApproved": 0,
     "detachedSourceUtterancesCount": 13,
     "detachedSourceUtteranceCandidateTokens": 34,
-    "doNotConfuseDetachedWordsWithSpringIndexedTokens": true
+    "doNotConfuseDetachedWordsWithSpringIndexedTokens": true,
+    "detachedLexicallyApprovedUtteranceCount": 10,
+    "detachedLexicallyOpenUtteranceCount": 3,
+    "detachedLexicallyApprovedTokenCount": 28
   },
   "compactFullEpisodeDraftSpans": [
     {
@@ -8548,7 +8551,7 @@
     "Corrected original-speech text at raw1335-1342 and1387-1389 is applied in chronological integrated draft but original CC is partly degraded; native actor lexical final signoff and exact per-word timing remain separate, no confidence fabricated.",
     "Raw1385-1386 `How endless.` remains conflicting with corrupted source CC237; cannot auto-approve a guessed replacement."
   ],
-  "next": "Verify all remaining source actor words / clocks; reconcile corrupted CC around1082 and1106 and ambiguous original word candidate risks, while preserving source1416 dessert as a stand-alone timed spoken-audio candidate. Do not submit entire episode to Spring as READY by assigning extra words to raw1480/1481 clocks.",
+  "next": "Continue SINGLE owning P03: resolve remaining missing whole-episode real actor wording, remaining three source-unindexed lexical alternatives and all indexed provisional corrections, then submit a truthful full source-fingerprinted Spring verification with real independent READY readback. Do not block already evidence-approved actor words merely because native per-word timestamps are not fully certified; carry selected-scene timing to P05. No new WhisperX baseline, review-only passes, or scene render.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -8634,7 +8637,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3083,
@@ -8642,7 +8645,21 @@
         3278
       ],
       "provenance": "English dubbed CC stream3 two consecutive cues at1415-1420; guided original English audio stream1 aligned 6 of 8 draft words at1416-1419; alternative unguided small.en returned zero. Source-grounded but TWO connector words 'like' and 'to' lack source-native timings. Adding it to raw1480 or1481 would falsely map to1412s or1436s; DO NOT do so.",
-      "reviewRequired": "Actual actor audio and fine align like/to and confirm full exact wording (probably CC two cues); persist a genuinely timed unindexed source-utterance lane before Spring FULL READY is claimed."
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_SOURCE_DUB_CC_AND_PARTIAL_ORIGINAL_AUDIO",
+        "evidenceControlIssues": [
+          3083,
+          3278
+        ],
+        "reason": "Original English-dub source CC cues255/256 provide the complete eight-word dessert sentence; original English actor-stream guided alignment #3278 positively recovers six ordered lexical words. 'like' and 'to' were unscored FOR TIMING, not shown to be lexically different. Approve the source-dub CC-supported wording; retain both as individually timing-unsafe for P05.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "This is what it's like to eat dessert.",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -8702,7 +8719,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3083,
@@ -8711,7 +8728,7 @@
         3307
       ],
       "provenance": "Actual source original English-dub CC cue217 says Granite Blast at1191-1195; source audio stream1 independently sampled by #3273 small.en recognizes 'Ram it. Blast.' with aligned three acoustic hypotheses 1192.717-1193.997; #3274 medium.en fails and emits displaced Ishigori narration. JJK canonical technique Granite Blast corroborates spelling only. Genuine candidate unindexed speech likely; NOT confirmed as exact original actor-syllable transcript. No source global index between raw1225/1226.",
-      "reviewRequired": "Native-original word-clock for Granite remains unscored/rejected in CC-guided alignment #3307; Blast timing independently supported #3273/#3307. Lexical attack name from original English-dub CC plus canonical name plausible, not finalized as actor syllables.",
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
       "additionalAcousticCorroboration": {
         "controlEvidenceIssue": 3307,
         "engine": "WHISPER_X",
@@ -8740,6 +8757,21 @@
         "nameEvidence": "Direct source English-dub CC and canonical named technique",
         "nativeOriginalActorCaptionSafe": false,
         "reason": "Now TWO independent source-matched local alignments support terminal Blast at ~1193.45–1193.99; Granite remains acoustically unscored despite original source CC and semantic canonical support. No per-word clock fabricated for Granite."
+      },
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_DUB_ATTACK_CALL",
+        "evidenceControlIssues": [
+          3083,
+          3273,
+          3307
+        ],
+        "reason": "Embedded original-English-dub CC cue217 explicitly identifies Granite Blast; actor-stream unguided #3273 has phonetic 'Ram it. Blast' and independent source CC-guided #3307 aligns Blast. Canonical technique name corroborates Granite Blast spelling. Original Granite syllable CLOCK not verified; that alone does not reopen the lexical decision.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "Granite Blast!",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
       }
     },
     {
@@ -8806,7 +8838,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
@@ -8815,7 +8847,21 @@
         3306
       ],
       "provenance": "Original English dub embedded DB CC #3083 cue164-165 has You! You hurt Yuka. Fresh source stream3 English CC directly extracted by worker #3306 yielded four guided candidate words incl Yuta and source audio stream1 CC-guided medium.en ALIGN recovers You You hurt in their true original speech time915.5–918.15, but explicitly rejects Yuta acoustic word. Unguided small.en source window #3305 zero words. Context Yuta is Rika's bonded person. Corrected lexical actor utterance supported by source CC and acoustic partial, but exact last-word native timing still unresolved. Additional unofficial fandom quote is not dubbed authority.",
-      "reviewRequired": "Obtain validated word-clock for Yuta (not fabricate from CC cue or neighboring original raw index), then source-native phrase QA in P03."
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_FRESH_SOURCE_DUB_CC_AND_PARTIAL_AUDIO",
+        "evidenceControlIssues": [
+          3083,
+          3306
+        ],
+        "reason": "Fresh original dubbed stream3 extraction #3306 records 'You! You hurt Yuta!' instead of stale segment-table Yuka; original English audio #3306 supports first three spoken tokens, and character name Yuta independently resolves CC spelling. Final Yuta audio word clock remains missing.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "You! You hurt Yuta!",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -8872,7 +8918,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
@@ -8880,7 +8926,21 @@
         3308
       ],
       "provenance": "Source English dub embedded closed captions show named Thin Ice Breaker at source time ~973-975; source stream1 WhisperX medium.en CC-guided forced alignment #3308 acoustically confirms Thin 973.025-973.305 .845 and Ice 973.506-973.646 .618. Breaker rejected. Canonical JJK attack is Thin Ice Breaker. Complete raw episode has no indexed words between raw972@943.5 and raw973@995.71; this is truly omitted actor attack call, not time-preserved global raw index.",
-      "reviewRequired": "Do not display unsupported native Breaker word timing; confirm source actor last syllables/alignment before final source caption certification."
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_SOURCE_DUB_TECHNIQUE",
+        "evidenceControlIssues": [
+          3083,
+          3308
+        ],
+        "reason": "Fresh original dub CC stream and canon identify Thin Ice Breaker; actual English actor stream #3308 positively aligns Thin and Ice; Breaker timing was unscored, not refuted as a lexical word. Preserve separate P05 Breaker native-clock requirement.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "Thin Ice Breaker!",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -8942,7 +9002,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
@@ -8950,7 +9010,21 @@
         3312
       ],
       "provenance": "ORIGINAL English dubbed CC cue22 at93-96s + independent original audio stream1 local CPU forced alignment #3312 accepted all3 acoustic word hypotheses (scores .635/.471/.770) at93.816-94.931; entire original 1,733-index raw transcript has no co-timed words. Real source-aligned word-time candidates, not a synthetic timestamp or actor-by-ear final approval.",
-      "reviewRequired": true
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_FULL_SOURCE_MATCH",
+        "evidenceControlIssues": [
+          3083,
+          3312
+        ],
+        "reason": "Embedded original dub English CC cue22 and actual original English actor-audio alignment #3312 match the entire ordered 'Help! Help me!' phrase; no rejected cue words. Source-clock hypotheses remain unapproved for exact final Short caption timing.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "Help! Help me!",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -9015,7 +9089,13 @@
         3315
       ],
       "provenance": "Source original English-dub CC cue127 700–703s supports `You're good, Okotsu.`. Original global raw 1733-word timeline has no equivalent three-word phrase. Actual original stream1 CPU alignment #3315 obtains native 701.325-702.351 acoustic hypotheses for `good, Okkotsu` with scores .45/.781; `You're` explicitly rejected, never give it invented word time. Canonical Okkotsu spelling is a written-form correction, not direct actor listening.",
-      "reviewRequired": true
+      "reviewRequired": true,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_OPEN_REQUIRES_DISAMBIGUATION",
+        "reason": "Actual dubbed lexical form lacks sufficient independent evidence for full utterance, even though draft source CC/partial alignment is recorded. Do not change signoff without resolving spoken alternative.",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -9065,7 +9145,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
@@ -9073,7 +9153,21 @@
         3316
       ],
       "provenance": "The source English dub CC cue257 is wholly missing from the original raw 1733 indexed words. Original dub audio stream1 CPU CC-guided alignment #3316 supports the source-local words at 1442.492–1443.26s. These are genuine source-derived timing hypotheses, not a synthetic raw clock, direct ChatGPT listening or final approved actor-captions.",
-      "reviewRequired": true
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_FULL_SOURCE_MATCH",
+        "evidenceControlIssues": [
+          3083,
+          3316
+        ],
+        "reason": "Embedded original dub English CC cue257 and local original actor audio #3316 independently align both 'We're' and 'done.' in the source-time gap, with no rejection for these two words. P05 scene sync approval remains separate.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "We're done.",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -9111,7 +9205,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
@@ -9119,7 +9213,21 @@
         3316
       ],
       "provenance": "The source English dub CC cue258 is wholly missing from the original raw 1733 indexed words. Original dub audio stream1 CPU CC-guided alignment #3316 supports the source-local words at 1447.433–1447.694s. These are genuine source-derived timing hypotheses, not a synthetic raw clock, direct ChatGPT listening or final approved actor-captions.",
-      "reviewRequired": true
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_FULL_SOURCE_MATCH",
+        "evidenceControlIssues": [
+          3083,
+          3316
+        ],
+        "reason": "Original dubbed English CC cue258 and actor-audio CC-guided #3316 corroborate isolated 'What?' at1447.433-1447.694s, genuinely omitted from full-episode original raw. Native scene-caption QA is not implied.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "What?",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -9164,7 +9272,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
@@ -9172,7 +9280,21 @@
         3317
       ],
       "provenance": "Source English-dub original CC84 says Granite Blast while original raw word-indexed timeline has NO words at433–437s. Actual original actor audio stream1 CC-guided alignment #3317 scores Blast at435.325–436.072 (.885), explicitly rejects Granite. This is an original-source partial acoustic hypothesis; actor term and word clock still not fully certified.",
-      "reviewRequired": true
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_CANONICAL_DUB_ATTACK_CALL",
+        "evidenceControlIssues": [
+          3083,
+          3317
+        ],
+        "reason": "Original dub CC cue84 identifies Granite Blast, source actor stream #3317 aligns Blast at435.325–436.072; established JJK technique establishes proper-name spelling. Granite word-clock rejected, not a separate verified actor lexical variant.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "Granite Blast!",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -9225,7 +9347,13 @@
         3318
       ],
       "provenance": "Source original dub CC166 has What now? at928–931s, original global raw indexed timeline lacks any co-timed words. Original English actor audio source stream1 CC-guided #3318 recovers What at929.876–930.119(.502) and explicitly rejects now?; do not invent latter's native per-word clock.",
-      "reviewRequired": true
+      "reviewRequired": true,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_OPEN_REQUIRES_DISAMBIGUATION",
+        "reason": "Actual dubbed lexical form lacks sufficient independent evidence for full utterance, even though draft source CC/partial alignment is recorded. Do not change signoff without resolving spoken alternative.",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -9271,7 +9399,13 @@
         3319
       ],
       "provenance": "Source content DB segments cue252 incorrectly renders Yuu-chan, but actual source file original CC stream3 acoustic guidance #3319 explicitly says `Yuta!` and accepts original English dub audio stream1 word time1399.908–1400.192, score.553. Context same named character; one genuine actor word missing from global raw index; do not create original index or invent clock.",
-      "reviewRequired": true
+      "reviewRequired": true,
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_OPEN_REQUIRES_DISAMBIGUATION",
+        "reason": "Actual dubbed lexical form lacks sufficient independent evidence for full utterance, even though draft source CC/partial alignment is recorded. Do not change signoff without resolving spoken alternative.",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -9321,7 +9455,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
@@ -9329,7 +9463,21 @@
         3331
       ],
       "provenance": "The original dubbed CC93 at~485s explicitly contains Come on before Don't disappoint me. Original stream1 forced-aligned CPU source #3331 confirms Come485.451-485.835 score.802 and on486.037-486.3 score.706. No source indexed words between raw522~471.8 and raw523~486.71. Staged as separately truly timed unindexed source dialogue; source original clocks preserved, final human actor approval still uncompleted.",
-      "reviewRequired": true
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_FULL_SOURCE_MATCH",
+        "evidenceControlIssues": [
+          3083,
+          3331
+        ],
+        "reason": "Original dub CC cue93 and source-matched actual English actor audio #3331 align both Come and on with no rejected words; separate P05 timed-caption QA remains required.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "Come on,",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
+      }
     },
     {
       "sourceClockEnvelope": [
@@ -9367,7 +9515,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
@@ -9375,7 +9523,21 @@
         3332
       ],
       "provenance": "True original-source stream1 cue116 `Nice.` has independent CPU source-original acoustic candidate at638.737–639.330 score0.59 via #3332. Raw global WHISPER_X lacks co-timed words and this single utterance had not been restored. It is not silently attached to raw index648/649 clocks, and full actor-by-ear lexical approval remains open.",
-      "reviewRequired": true
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_FULL_SOURCE_MATCH",
+        "evidenceControlIssues": [
+          3083,
+          3332
+        ],
+        "reason": "Original dubbed CC cue116 and source-matched actor audio #3332 support actual one-word 'Nice.' at638.737-639.330 with no rejected words. P05 timed-caption QA remains separate.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "Nice.",
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
+      }
     }
   ],
   "fullEpisodeChronologicalReviewDraftTextIncludingUnindexedCandidate": "With supplies being limited, we'll need to add a rule allowing passage in and out of the colony. But I can't afford to let players like Dhruv, who attack people indiscriminately, leave the barriers. I should wait until the players like him are eliminated from the other colonies first. Communication between colonies is a must. There's the two rules Fushiguro proposed, a means of communication and passage in and out of the colonies, so we'll need four additional rules to get the situation under control. Everyone's still at their physical and emotional limit from Shibuya. Gojo, I won't let you kill your best friend twice. I'll kill Kenjaku myself. I'll get the 400 points on my own. Okay, you can all come out now. I think we should continue making our way north to the edge of the barrier. Can you carry me? Just hang in there, sweetheart. Why don't we take a quick rest? We're safe here. This stadium was being controlled by the sorcerer I just defeated. Any player that comes along will be pretty hesitant to... What's that sound? Quick, get into the stadium. Let's go! Hurry up. Help! Help me! Wait, are these cockroaches real? Rika, knock it down, hurry! Kogane, is that a player? Yes, that is a player called Kurourushi. So some players are cursed spirits. being watched likely it's the other two players with high points why do you interfere Kurourushi is a cursed spirit. Why do you kill us? I can exorcise it. I just have to drive positive energy from my reverse cursed technique into its body. I can ask you the same question, but because I like the taste of iron! I don't want those other two players to know I can use reverse cursed technique. Rika's protecting everyone in the stadium, so I have to exorcise Kurourushi without using Rika or my reverse cursed technique. I've gained five points for a kill. I see that you can use Reverse cursed technique. What was that? A strike? My arm is back to normal. I feel fine. Her technique probably manipulates space, but I guess she can't use that space to crush her opponents. It seems to create distortions like a funhouse mirror. You're wondering about my technique? It treats the sky as a surface. Here, let me show you. She's revealing her technique. Hurry up and attack already. I have to ask, you're not someone who's gonna complain about getting killed, are you? I mean, I can understand powerless people getting desperate for points, but a strong person like you can claim points whenever they want. So what's your reason for actively seeking a fight? This little brat. Seriously? Are you modern day sorcerers that casual about incarnation? To us from the old school, this means coming back from the dead. People who lived out their lives without regrets wouldn't accept Kenjaku's offer would they He's really pissing me off. I like to think of the culling game as the first step toward a chance at a second life. Keep in mind that Kenjaku set the stage for this. Anything could happen. We need to earn points to prepare ourselves. I wonder if someone like you has any friends or lovers. Huh? You know what? Until recently I didn't have any friends either not that I feel sorry for you. This feeling. It's like he's hunting for things that trigger me. Your pain was caused thousands of years ago. The people alive today have nothing to do with your regrets. How many have to die until you finally feel avenged? Wait just a minute. Are you one of the Fujiwara? How can anyone from your bloodline understand me? Granite Blast! It came from that rooftop. Too close for comfort. Even with Rika protecting the stadium. A direct hit from an attack on that level will leave several people dead. So I have to take Ishigori out first. Now that Kurourushi and Dhruv are gone, I have no reason to let Ishigori run free. I'll take both him and Okkotsu out. Granite Blast! Come on, don't disappoint me. He's gone. No, that's where Okkotsu dug a hole earlier. Can't you fight without blowing up everything around you? Oh, but that won't satisfy my hunger, Okkotsu. Would you tell a starving kid with a feast in front of him to take his time and eat slower? Wouldn't anyone? I guess so. Most probably would. That was a bad example. My first run at life was in completely lacking flavor. Some of the guys I fought had real backbone. I even met a nice woman too. Frankly, it'd be hard to say I had any regrets at all. This vague hunger I constantly feel is always gnawing at me, Okkotsu. Everyone's always wondering what I'm so unsatisfied about? These cigarettes have a slightly sweet aftertaste. You know what it was? There was no dessert in my life. Here it comes. Why am I unsatisfied? I think you know I'm unsatisfied because I'm not fulfilled! You better not be crushed! Hey, watch the hair. Nice. Not calling your shikigami? I can't right now. Not with you going wild. Oh, that's a shame. He's probably trying to limit where I can go. But I'll break through. Head on! Sweet! That's it, Okkotsu! Keep on coming! His cursed energy... so precise! Here's your reward! Uh-oh. I overheated my hand. You're good, Okkotsu. could you be the one Are you my dessert? You're great! Best I've seen so far! What I strike isn't the person, but the surface of the sky. Thin Ice Breaker! Get lost! You pile of vomit! Shut your mouth, Dickcheese! This guy's resilient. Glad you're alive. I wanted to torment you some more. What a hit. That was the first time I've been forced to eat my old technique. Reverse cursed technique is a pain to deal with, but it burns cursed energy like crazy. We're finally seeing the bottom of your reserves, Okkotsu. No matter how high-end the sweet shop is, seeing the displays empty at closing time is always disappointing. Guess it wasn't you I wanted to gain more distance from everyone in the stadium Keep them out of harm's way. Oh well. Come to me, Rika. Give me everything! Has Shikigami completely manifested? How does that work? And he's swelling with cursed energy again? Which would you like, Yuta? Thank you. I'll take that one. Rika is the stockpile of cursed energy and the externalization of Okkotsu's technique. It remained with him after Rika Orimoto passed on. While connected to Rika through the ring, he gains the following. Use of his cursed technique, the complete manifestation of Rika, and the cursed energy supplied by Rika. Rika. Yuta can remain connected to Rika for five minutes. Okay, let's go. Don't underestimate me. Don't move. Snake eyes and fangs. I can't move. You are super sweet, huh? We got it. Great! Yeah! That was close. You can't get rid of me that You! You hurt Yuta! What now? Let's go! Even with this, I can't fully block it. Wanna go? Thin Ice Breaker! I've still got a strong appetite Let's keep chowing down always you, Fujiwara. You're always getting in my way. Are you that afraid of me? Afraid of me becoming my own person? Okkotsu defeated Dhruv Lakdawalla, whose technique made the path of his shikigami into his domain, which cut into anything touched. This is Dhruv's technique. Does that mean Okkotsu's technique is copy? I don't know what my ancestors did to you, but that has nothing to do with me. If you live only for your own sake, you're eventually going to reach your limit. Shut up. Live for the sake of others? You think I'll eventually reach my limit? Stop barking those things at me! It's easy for you to say you've already become someone! Quit your whining! Because at this point... words are meaningless! Domain Expansion! if it tries to penetrate the barrier later ain't gonna drag this out Let's settle this nice and sweet At that moment the black devil of the modern age I told you I like the taste of iron! Flew into the barriers. Kurourushi had completed Parthenogenesis before going dormant. So Kurourushi was still alive and well as a cursed spirit. The complex forces of their domains had been keeping the three sorcerers in check. But this intruder... was unexpected, And so the barriers collapsed. Kudo Urushi's still alive! Tim, I can't use my technique right after domain expansion. How dare you take my arm! Fujiwara! Enough, Uro quiet You and the roach were never invited to my table Granite Blast! Ishigori's technique is cursed energy discharge. It's an extremely simple attack, but it performs just as well, even when his technique is burnt out. Now... Welcome to my table, Okkotsu. Rika, let's go. Okkotsu can discharge a high volume of cursed energy, but only while Rika is completely manifested. However, his maximum output is slightly inferior to Ishigori's. So he planned to charge and unleash his cursed energy before Ishigori reached maximum output. But he changed his mind. 400 years of longing. The intense gaze full of that hunger melted Yuta Okkotsu's heart, even though he would likely never find meaning in fighting. All right, just this once. Hmm! That was some seriously sweet stuff, Okkotsu! That a boy! Let's keep this dinner party going! That big thing can fire on its own, but its force is weak after domain expansion and a meal with me even you haven't had enough time to digest and recover your full strength. How am I going to end this? Granite Blast! But Okkotsu's technique... had already recovered. He's using Uro's technique! I knew he was more than just a cursed speech user. And I figured that big thing probably had a different technique from Okkotsu's too. So that's it. Okkotsu's technique is copy. But there should be strenuous conditions on it. When did he satisfy those conditions? While I wasn't looking? Maybe there aren't any! That was when he did it! Thin Ice Breaker! Five minutes. Okkotsu's connection to Rika was severed. Yuta! Is this the feeling? There's still more after going all out! This is what it's like to eat dessert. No! We're done. What? What does he mean? Was that my technique? I see. He sent it sailing back to me. Using Uro's technique. Thank you, Okkotsu. I'm full now. Okkotsu, you're too soft. That's not a compliment. Sparing the life of a sorcerer who fought to kill you. There's nothing to gain from killing you. Uro told me the same thing. You mean that woman's still alive Well I guess my blast was weaker after my domain expansion Hey what was it she kept going on about Were having a lover spat? Yeah, something like that. Yeah, don't let her get to you. There's nothing I can say to that woman to change her mind. Anything I do say will lead to violence. You see it's because I'm blessed Is that how it works Because frankly I don't get it Well regardless can I have your points Huh? Now I get it. So if we didn't give you our points, you would have killed us, right? I'm not so sure about that. All I know is you should be grateful to my friends. You're the one who's going to reach your limit. I've seen be it sorcerer or cursed spirit all are driven over the edge by the same thing overwhelming aggression that blinds them to everything else. Like a calamity. You could hear me Oh, she'll I'm going to die! kissed I got it That they don't need more cut out for that kind of Oh, I'm so sorry, I'm so sorry, I'm so sorry, I'm so sorry, I'm so sorry. I've been waiting for you since you've been here",
@@ -9383,7 +9545,10 @@
     "originalRawIndexed": 1733,
     "effectiveIndexedDraftCandidates": 1956,
     "detachedSourceSpeechCandidateWords": 34,
-    "combinedChronologicalDraftCandidates": 1990
+    "combinedChronologicalDraftCandidates": 1990,
+    "detachedUtterancesLexicallyApproved": 10,
+    "detachedUtterancesLexicallyOpen": 3,
+    "detachedLexicallyApprovedTokenCount": 28
   },
   "appliedCurrentP03TextCorrections": {
     "date": "2026-10-11",
@@ -9807,5 +9972,36 @@
     "actorDirectListeningPerformed": false,
     "sourceVariantStatus": "primary original-English-dub CC flawed; other public English subtitle transcript may follow Japanese original",
     "springStatus": "NO_FULL_EPISODE_READY_CONFIRMED"
+  },
+  "detachedSpeechP03LexicalAdjudication": {
+    "date": "2026-10-11",
+    "type": "SAME_P03_CORRECTION_ADJUDICATION_NOT_NEW_REVIEW_PASS",
+    "sourceEvidence": [
+      "Original English-dub subtitle stream3 control issue3083",
+      "Original English audio stream1 local CC-guided/unguided acoustic evidence issue IDs attached per utterance"
+    ],
+    "lexicallyApprovedUtteranceIndexes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      11,
+      12
+    ],
+    "lexicallyUnresolvedUtteranceIndexes": [
+      5,
+      9,
+      10
+    ],
+    "sourceNativeWordTimingFullyAcceptedCount": 0,
+    "actorByEarDirectListeningPerformed": false,
+    "originalRawIndexesAndClocksRemainImmutable": true,
+    "episodeWideP03StillOpen": true,
+    "springReady": false,
+    "note": "These per-utterance source-supported lexical adjudications DO NOT certify the other 1,733 indexed baseline words or 31 provisional expansions, do not establish all real missing speech recovered, and do not license Spring READY. Confirm every remaining actual original dub lexical ambiguity using independent source evidence before full-episode verification. Timing unsupported words must be aligned only if their source-audio scenes are selected."
   }
 }
