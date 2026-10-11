@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
-  "stage": "74_APPLIED_INDEXED_DRAFT_EDITS_22_VARIABLE_LENGTH_PHRASES_P03_OPEN",
+  "stage": "P03_OPEN_74_REAL_APPLIED_INDEXED_TEXT_EDITS_23_PROVISIONAL_PHRASE_SPANS_11_DETACHED_ORIGINAL_DUB_UTTERANCE_CANDIDATES",
   "rawIndexedWords": 1733,
   "rawEpisodeCacheWindows": 140,
   "immutableRawIndexesAndWordClocks": true,
@@ -28,7 +28,12 @@
     "languageClockApprovalGranted": 0,
     "submittedToSpring": false,
     "freshSpringReadbackIssue": 3297,
-    "freshSpringReadbackHttpStatus": 404
+    "freshSpringReadbackHttpStatus": 404,
+    "integratedProvisionalMultiwordPhraseSpans": 23,
+    "integratedIndexedCandidateWords": 1958,
+    "detachedSourceActorUtteranceCandidates": 11,
+    "detachedOriginalDubActorCandidateWords": 31,
+    "integratedChronologicalCandidateWords": 1989
   },
   "externalLexicalReferenceCandidates": [
     {
@@ -22402,7 +22407,7 @@
     "ready": false,
     "zeroAmbiguityCertified": false,
     "canBeSentNow": false,
-    "reason": "74 applied indexed written-form patches and 22 provisional variable-length spans; eight unindexed actor utterances /26 source-based tokens, source dub acoustic hypotheses partial, no complete approved lexical episode or Spring READY."
+    "reason": "Actual same-phase P03 repair checkpoint: 74 indexed one-to-one written corrections; 23 integrated expanded/suppression phrase spans; 11 separately recorded missing original-dub actor-utterance candidates /31 lexical tokens with original audio stream1 native scores when present; original 1733 raw words and 140 caches remain immutable. Several words rejected/unscored in #3312-3319. Genuine whole-episode lexical inventory and two-pass final approvals incomplete; Spring source119 not submitted and latest independently witnessed readback #3309 HTTP404. Do not advance phases."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
   "next": "Reconcile other missing/garbled dubbed actor utterances, especially the four raw indexes519-522 → two-token candidate Granite Blast (see source-119-470s-granite-blast-lexical-repair-candidate.json), and all real gap clusters, with independently checked English dub variant/context, approve lexical overlay and submit actual complete Spring verifier only when justified. Do not retime original raw words."
