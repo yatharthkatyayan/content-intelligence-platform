@@ -704,7 +704,272 @@
       "candidateEffectiveWordCount": 24,
       "rawWordCount": 8,
       "countDelta": 16,
-      "sourceTimingMismatchQuarantined": true
+      "sourceTimingMismatchQuarantined": true,
+      "actorTimingRecovery": {
+        "sourceOriginalAudioEvidenceIssue": 3114,
+        "originalEnglishDubCcCue289": 289,
+        "sourceClockIntervalOriginalOmitted16": [
+          1598.57,
+          1604.756
+        ],
+        "originalGlobalIndexedSuffix8": [
+          1672,
+          1679
+        ],
+        "sourceAlignedCountForFirst16": 16,
+        "clockApprovals": "SOURCE_ALIGNED_HYPOTHESES_RECORDED_NOT_FINAL_ACTOR_CAPTION_APPROVAL",
+        "sourceAudioAlignedWords": [
+          {
+            "positionInEffectiveWords": 0,
+            "text": "be",
+            "sourceOriginalWordASRHypothesis": "be",
+            "originalSourceWordStartSeconds": 1598.57,
+            "originalSourceWordEndSeconds": 1598.69,
+            "localModelConfidence": 0.91,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 1,
+            "text": "it",
+            "sourceOriginalWordASRHypothesis": "it",
+            "originalSourceWordStartSeconds": 1598.77,
+            "originalSourceWordEndSeconds": 1598.91,
+            "localModelConfidence": 0.816,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 2,
+            "text": "sorcerer",
+            "sourceOriginalWordASRHypothesis": "sorcerer",
+            "originalSourceWordStartSeconds": 1599.01,
+            "originalSourceWordEndSeconds": 1599.711,
+            "localModelConfidence": 0.887,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 3,
+            "text": "or",
+            "sourceOriginalWordASRHypothesis": "or",
+            "originalSourceWordStartSeconds": 1599.811,
+            "originalSourceWordEndSeconds": 1599.891,
+            "localModelConfidence": 0.763,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 4,
+            "text": "cursed",
+            "sourceOriginalWordASRHypothesis": "cursed",
+            "originalSourceWordStartSeconds": 1600.011,
+            "originalSourceWordEndSeconds": 1600.412,
+            "localModelConfidence": 0.793,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 5,
+            "text": "spirit",
+            "sourceOriginalWordASRHypothesis": "spirit",
+            "originalSourceWordStartSeconds": 1600.552,
+            "originalSourceWordEndSeconds": 1601.032,
+            "localModelConfidence": 0.851,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 6,
+            "text": "all",
+            "sourceOriginalWordASRHypothesis": "all",
+            "originalSourceWordStartSeconds": 1601.853,
+            "originalSourceWordEndSeconds": 1602.053,
+            "localModelConfidence": 0.797,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 7,
+            "text": "are",
+            "sourceOriginalWordASRHypothesis": "are",
+            "originalSourceWordStartSeconds": 1602.153,
+            "originalSourceWordEndSeconds": 1602.254,
+            "localModelConfidence": 0.689,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 8,
+            "text": "driven",
+            "sourceOriginalWordASRHypothesis": "driven",
+            "originalSourceWordStartSeconds": 1602.314,
+            "originalSourceWordEndSeconds": 1602.674,
+            "localModelConfidence": 0.774,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 9,
+            "text": "over",
+            "sourceOriginalWordASRHypothesis": "over",
+            "originalSourceWordStartSeconds": 1602.814,
+            "originalSourceWordEndSeconds": 1602.994,
+            "localModelConfidence": 0.854,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 10,
+            "text": "the",
+            "sourceOriginalWordASRHypothesis": "the",
+            "originalSourceWordStartSeconds": 1603.034,
+            "originalSourceWordEndSeconds": 1603.154,
+            "localModelConfidence": 0.799,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 11,
+            "text": "edge",
+            "sourceOriginalWordASRHypothesis": "edge",
+            "originalSourceWordStartSeconds": 1603.315,
+            "originalSourceWordEndSeconds": 1603.475,
+            "localModelConfidence": 0.885,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 12,
+            "text": "by",
+            "sourceOriginalWordASRHypothesis": "by",
+            "originalSourceWordStartSeconds": 1603.535,
+            "originalSourceWordEndSeconds": 1603.655,
+            "localModelConfidence": 0.935,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 13,
+            "text": "the",
+            "sourceOriginalWordASRHypothesis": "the",
+            "originalSourceWordStartSeconds": 1603.715,
+            "originalSourceWordEndSeconds": 1603.815,
+            "localModelConfidence": 0.923,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 14,
+            "text": "same",
+            "sourceOriginalWordASRHypothesis": "same",
+            "originalSourceWordStartSeconds": 1603.915,
+            "originalSourceWordEndSeconds": 1604.276,
+            "localModelConfidence": 0.806,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 15,
+            "text": "thing",
+            "sourceOriginalWordASRHypothesis": "thing",
+            "originalSourceWordStartSeconds": 1604.416,
+            "originalSourceWordEndSeconds": 1604.756,
+            "localModelConfidence": 0.634,
+            "originalRawIndex": null,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 16,
+            "text": "overwhelming",
+            "sourceOriginalWordASRHypothesis": "overwhelming",
+            "originalSourceWordStartSeconds": 1605.577,
+            "originalSourceWordEndSeconds": 1606.357,
+            "localModelConfidence": 0.861,
+            "originalRawIndex": 1672,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 17,
+            "text": "aggression",
+            "sourceOriginalWordASRHypothesis": "aggression",
+            "originalSourceWordStartSeconds": 1606.438,
+            "originalSourceWordEndSeconds": 1607.058,
+            "localModelConfidence": 0.879,
+            "originalRawIndex": 1673,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 18,
+            "text": "that",
+            "sourceOriginalWordASRHypothesis": "that",
+            "originalSourceWordStartSeconds": 1607.098,
+            "originalSourceWordEndSeconds": 1607.258,
+            "localModelConfidence": 0.864,
+            "originalRawIndex": 1674,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 19,
+            "text": "blinds",
+            "sourceOriginalWordASRHypothesis": "blinds",
+            "originalSourceWordStartSeconds": 1607.358,
+            "originalSourceWordEndSeconds": 1607.779,
+            "localModelConfidence": 0.894,
+            "originalRawIndex": 1675,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 20,
+            "text": "them",
+            "sourceOriginalWordASRHypothesis": "them",
+            "originalSourceWordStartSeconds": 1607.839,
+            "originalSourceWordEndSeconds": 1608.019,
+            "localModelConfidence": 0.894,
+            "originalRawIndex": 1676,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 21,
+            "text": "to",
+            "sourceOriginalWordASRHypothesis": "to",
+            "originalSourceWordStartSeconds": 1608.059,
+            "originalSourceWordEndSeconds": 1608.199,
+            "localModelConfidence": 0.849,
+            "originalRawIndex": 1677,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 22,
+            "text": "everything",
+            "sourceOriginalWordASRHypothesis": "everything",
+            "originalSourceWordStartSeconds": 1608.399,
+            "originalSourceWordEndSeconds": 1608.88,
+            "localModelConfidence": 0.816,
+            "originalRawIndex": 1678,
+            "actualNativeTimingCertified": false
+          },
+          {
+            "positionInEffectiveWords": 23,
+            "text": "else.",
+            "sourceOriginalWordASRHypothesis": "else",
+            "originalSourceWordStartSeconds": 1608.9,
+            "originalSourceWordEndSeconds": 1609,
+            "localModelConfidence": 0.125,
+            "originalRawIndex": 1679,
+            "actualNativeTimingCertified": false
+          }
+        ],
+        "clockSanity": {
+          "firstMissing16Start": 1598.57,
+          "lastMissing16End": 1604.756,
+          "firstRawSuffixStart": 1605.634,
+          "lastRawSuffixEnd": 1609.329,
+          "deduplicatedFromOriginalRaw": false,
+          "rawOriginalClockMutationCount": 0
+        },
+        "explanation": "Real original-English-dub stream1 source alignment corroborates 16 actor words absent from global WHISPER_X indexes, immediately before already indexed narrator suffix. Source word-times per source #3114 must be stored separately; never assign prefix words to global raw1672 at1605.634."
+      }
     }
   ],
   "sourceLocalRecoveredEvidenceForNewLargeGaps": [
@@ -6480,7 +6745,8 @@
     "Canonical spoken technique Thin Ice Breaker and Rika's five-minute connection severed written corrections (indices1461/1462/1473) remain final dub actor lexical-signoff pending.",
     "New original English dub CC-backed phrase repairs 718/849/1149-1150/1157-1158 and suppressed spurious1392 are incorporated as ACTUAL draft effective transcript edits; their native actor word timings and final Spring lexical signoff remain unapproved.",
     "New source-original Ryu Granite Blast spoken attack candidate in nonindexed raw1190.452-1197.778s gap: attached dubbed CC and source-aligned small.en supports likely attack, but medium.en disagrees; native actor word phonetics / 1192.7-1194s segmentation not approved.",
-    "Source119 Rika unindexed original dub You! You hurt Yuta! ~915.5–919s recovered: #3306 CC-guided original stream1 aligns3 of4 words but rejects Yuta, which local fresh source CC has vs older database cue Yuka. Last word-clock not certified."
+    "Source119 Rika unindexed original dub You! You hurt Yuta! ~915.5–919s recovered: #3306 CC-guided original stream1 aligns3 of4 words but rejects Yuta, which local fresh source CC has vs older database cue Yuka. Last word-clock not certified.",
+    "Original narrator16 absent indexed words now have 16 real source-matched ASR word-time hypotheses explicitly attached to 1672–1679 corrected lexical span. Final source actor caption clock approval still separate."
   ],
   "next": "Verify all remaining source actor words / clocks; reconcile corrupted CC around1082 and1106 and ambiguous original word candidate risks, while preserving source1416 dessert as a stand-alone timed spoken-audio candidate. Do not submit entire episode to Spring as READY by assigning extra words to raw1480/1481 clocks.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
