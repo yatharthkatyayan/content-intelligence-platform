@@ -1,0 +1,3941 @@
+{
+  "schema": "source119-targeted-independent-correction-pass2-v1",
+  "phase": 53,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "episode": "Jujutsu Kaisen S03E12 English dub — Yuta Triple Domain (Kurourushi / barrier collapse)",
+  "status": "TARGETED_CORRECTION_PASS2_RAW_1120_1279_CONTEXTUALLY_CHECKED_FINAL_APPROVAL_AND_SPRING_READY_PENDING",
+  "scope": {
+    "rawIndexRange": [
+      1120,
+      1279
+    ],
+    "rawWordsCompared": 160,
+    "sourceTime": [
+      1114.645,
+      1243.286
+    ],
+    "originalRawWordTotal": 1733,
+    "cumulativeOriginalIndexScope": 1280,
+    "cumulativeReviewPercent": 73.86,
+    "nextOriginalIndex": 1280
+  },
+  "evidenceAndMethod": "Read current branch authoritative Spring issue3081 complete15-part JSON original word/text/clock/confidence, original dubbed English subtitles issue3083 full2-part298 cues and adjacent actor context; independently evaluated source/original CC discrepancy categories and reused prior already-completed original indexed Pass1 and Pass2 and targeted correction Pass1 for comparisons. Direct original actor audio was not supplied in model-readable transport; prior 3108/3109 audio windows are ONLY earlier, nearby but not this batch's verified voice. No direct actor-word listening, no new ASR, no strictly blinded study claim; CC cue wall clocks never treated as word alignments.",
+  "sourceEvidence": {
+    "rawSpringContextIssue": 3081,
+    "originalDubCCIssue": 3083,
+    "historicPass1": "docs/transcript-verification/source-119-pass1-ledger.json",
+    "historicPass2": "docs/transcript-verification/source-119-pass2-1120-1279.json",
+    "targetedCorrectionPass1": "docs/transcript-verification/source-119-correction-pass1-1120-1279.json",
+    "priorAudioDomainEvidence": [
+      3108,
+      3109
+    ]
+  },
+  "immutableRawIdentity": {
+    "originalWordsCompared": 160,
+    "originalIndexTextStartEndConfidenceMismatchCount": 0,
+    "matchedOldContextPass1": true,
+    "matchedOldContextPass2": true,
+    "matchedTargetedCorrectionPass1": true,
+    "wordClockChanges": 0,
+    "rawWordChanges": 0
+  },
+  "allOriginalIndexedWordIdentities": [
+    {
+      "index": 1120,
+      "raw": "let's",
+      "start": 1114.645,
+      "end": 1114.846,
+      "confidence": 0.594,
+      "ccCueIds": [
+        198,
+        199
+      ]
+    },
+    {
+      "index": 1121,
+      "raw": "settle",
+      "start": 1114.966,
+      "end": 1115.266,
+      "confidence": 0.814,
+      "ccCueIds": [
+        198,
+        199
+      ]
+    },
+    {
+      "index": 1122,
+      "raw": "this",
+      "start": 1115.306,
+      "end": 1115.446,
+      "confidence": 0.417,
+      "ccCueIds": [
+        199
+      ]
+    },
+    {
+      "index": 1123,
+      "raw": "nice",
+      "start": 1115.687,
+      "end": 1115.907,
+      "confidence": 0.658,
+      "ccCueIds": [
+        199
+      ]
+    },
+    {
+      "index": 1124,
+      "raw": "and",
+      "start": 1116.027,
+      "end": 1116.127,
+      "confidence": 0.553,
+      "ccCueIds": [
+        199
+      ]
+    },
+    {
+      "index": 1125,
+      "raw": "sweet",
+      "start": 1116.187,
+      "end": 1116.508,
+      "confidence": 0.609,
+      "ccCueIds": [
+        199
+      ]
+    },
+    {
+      "index": 1126,
+      "raw": "at",
+      "start": 1119.552,
+      "end": 1119.652,
+      "confidence": 0.758,
+      "ccCueIds": [
+        200
+      ]
+    },
+    {
+      "index": 1127,
+      "raw": "that",
+      "start": 1119.752,
+      "end": 1119.952,
+      "confidence": 0.857,
+      "ccCueIds": [
+        200
+      ]
+    },
+    {
+      "index": 1128,
+      "raw": "moment",
+      "start": 1120.092,
+      "end": 1120.433,
+      "confidence": 0.872,
+      "ccCueIds": [
+        200
+      ]
+    },
+    {
+      "index": 1129,
+      "raw": "the",
+      "start": 1120.733,
+      "end": 1120.833,
+      "confidence": 0.893,
+      "ccCueIds": [
+        200
+      ]
+    },
+    {
+      "index": 1130,
+      "raw": "black",
+      "start": 1120.893,
+      "end": 1121.174,
+      "confidence": 0.99,
+      "ccCueIds": [
+        200
+      ]
+    },
+    {
+      "index": 1131,
+      "raw": "devil",
+      "start": 1121.294,
+      "end": 1121.654,
+      "confidence": 0.817,
+      "ccCueIds": [
+        200
+      ]
+    },
+    {
+      "index": 1132,
+      "raw": "of",
+      "start": 1121.714,
+      "end": 1121.795,
+      "confidence": 0.828,
+      "ccCueIds": [
+        200
+      ]
+    },
+    {
+      "index": 1133,
+      "raw": "the",
+      "start": 1121.835,
+      "end": 1121.915,
+      "confidence": 0.815,
+      "ccCueIds": [
+        200
+      ]
+    },
+    {
+      "index": 1134,
+      "raw": "modern",
+      "start": 1121.995,
+      "end": 1122.335,
+      "confidence": 0.885,
+      "ccCueIds": [
+        200,
+        201
+      ]
+    },
+    {
+      "index": 1135,
+      "raw": "age",
+      "start": 1122.455,
+      "end": 1122.696,
+      "confidence": 0.75,
+      "ccCueIds": [
+        200,
+        201
+      ]
+    },
+    {
+      "index": 1136,
+      "raw": "I",
+      "start": 1123.397,
+      "end": 1123.557,
+      "confidence": 0.782,
+      "ccCueIds": [
+        200,
+        201
+      ]
+    },
+    {
+      "index": 1137,
+      "raw": "told",
+      "start": 1123.717,
+      "end": 1124.178,
+      "confidence": 0.888,
+      "ccCueIds": [
+        200,
+        201
+      ]
+    },
+    {
+      "index": 1138,
+      "raw": "you",
+      "start": 1124.238,
+      "end": 1124.438,
+      "confidence": 0.935,
+      "ccCueIds": [
+        201
+      ]
+    },
+    {
+      "index": 1139,
+      "raw": "I",
+      "start": 1125.562,
+      "end": 1125.722,
+      "confidence": 0.912,
+      "ccCueIds": [
+        201
+      ]
+    },
+    {
+      "index": 1140,
+      "raw": "like",
+      "start": 1125.823,
+      "end": 1126.043,
+      "confidence": 0.553,
+      "ccCueIds": [
+        201
+      ]
+    },
+    {
+      "index": 1141,
+      "raw": "the",
+      "start": 1126.083,
+      "end": 1126.283,
+      "confidence": 0.798,
+      "ccCueIds": [
+        201
+      ]
+    },
+    {
+      "index": 1142,
+      "raw": "taste",
+      "start": 1126.323,
+      "end": 1126.743,
+      "confidence": 0.785,
+      "ccCueIds": [
+        201
+      ]
+    },
+    {
+      "index": 1143,
+      "raw": "of",
+      "start": 1126.844,
+      "end": 1126.964,
+      "confidence": 0.714,
+      "ccCueIds": [
+        201
+      ]
+    },
+    {
+      "index": 1144,
+      "raw": "iron!",
+      "start": 1127.264,
+      "end": 1127.905,
+      "confidence": 0.345,
+      "ccCueIds": [
+        201
+      ]
+    },
+    {
+      "index": 1145,
+      "raw": "Flew",
+      "start": 1128.445,
+      "end": 1128.685,
+      "confidence": 0.736,
+      "ccCueIds": [
+        201,
+        202
+      ]
+    },
+    {
+      "index": 1146,
+      "raw": "into",
+      "start": 1128.806,
+      "end": 1129.046,
+      "confidence": 0.904,
+      "ccCueIds": [
+        201,
+        202
+      ]
+    },
+    {
+      "index": 1147,
+      "raw": "the",
+      "start": 1129.106,
+      "end": 1129.206,
+      "confidence": 0.825,
+      "ccCueIds": [
+        202
+      ]
+    },
+    {
+      "index": 1148,
+      "raw": "berries.",
+      "start": 1129.266,
+      "end": 1131.869,
+      "confidence": 0.659,
+      "ccCueIds": [
+        202
+      ]
+    },
+    {
+      "index": 1149,
+      "raw": "Kuroo",
+      "start": 1132.569,
+      "end": 1133.01,
+      "confidence": 0.698,
+      "ccCueIds": [
+        203
+      ]
+    },
+    {
+      "index": 1150,
+      "raw": "Urushi",
+      "start": 1133.07,
+      "end": 1133.43,
+      "confidence": 0.51,
+      "ccCueIds": [
+        203
+      ]
+    },
+    {
+      "index": 1151,
+      "raw": "had",
+      "start": 1134.051,
+      "end": 1134.171,
+      "confidence": 0.933,
+      "ccCueIds": [
+        203
+      ]
+    },
+    {
+      "index": 1152,
+      "raw": "completed",
+      "start": 1134.231,
+      "end": 1134.691,
+      "confidence": 0.91,
+      "ccCueIds": [
+        203
+      ]
+    },
+    {
+      "index": 1153,
+      "raw": "Parthenogenesis",
+      "start": 1134.772,
+      "end": 1135.833,
+      "confidence": 0.86,
+      "ccCueIds": [
+        203
+      ]
+    },
+    {
+      "index": 1154,
+      "raw": "before",
+      "start": 1135.893,
+      "end": 1136.173,
+      "confidence": 0.798,
+      "ccCueIds": [
+        203
+      ]
+    },
+    {
+      "index": 1155,
+      "raw": "going",
+      "start": 1136.213,
+      "end": 1136.473,
+      "confidence": 0.682,
+      "ccCueIds": [
+        203
+      ]
+    },
+    {
+      "index": 1156,
+      "raw": "dormant.",
+      "start": 1136.553,
+      "end": 1136.874,
+      "confidence": 0.487,
+      "ccCueIds": [
+        203
+      ]
+    },
+    {
+      "index": 1157,
+      "raw": "Sokuro",
+      "start": 1138.986,
+      "end": 1139.507,
+      "confidence": 0.804,
+      "ccCueIds": [
+        204
+      ]
+    },
+    {
+      "index": 1158,
+      "raw": "Urushi",
+      "start": 1139.567,
+      "end": 1140.068,
+      "confidence": 0.761,
+      "ccCueIds": [
+        204
+      ]
+    },
+    {
+      "index": 1159,
+      "raw": "was",
+      "start": 1140.128,
+      "end": 1140.268,
+      "confidence": 0.889,
+      "ccCueIds": [
+        204
+      ]
+    },
+    {
+      "index": 1160,
+      "raw": "still",
+      "start": 1140.328,
+      "end": 1140.549,
+      "confidence": 0.827,
+      "ccCueIds": [
+        204
+      ]
+    },
+    {
+      "index": 1161,
+      "raw": "alive",
+      "start": 1140.609,
+      "end": 1140.969,
+      "confidence": 0.952,
+      "ccCueIds": [
+        204
+      ]
+    },
+    {
+      "index": 1162,
+      "raw": "and",
+      "start": 1141.01,
+      "end": 1141.11,
+      "confidence": 0.742,
+      "ccCueIds": [
+        204
+      ]
+    },
+    {
+      "index": 1163,
+      "raw": "well",
+      "start": 1141.19,
+      "end": 1141.45,
+      "confidence": 0.941,
+      "ccCueIds": [
+        204
+      ]
+    },
+    {
+      "index": 1164,
+      "raw": "as",
+      "start": 1141.53,
+      "end": 1141.61,
+      "confidence": 0.827,
+      "ccCueIds": [
+        204
+      ]
+    },
+    {
+      "index": 1165,
+      "raw": "a",
+      "start": 1141.65,
+      "end": 1141.67,
+      "confidence": 0.999,
+      "ccCueIds": [
+        204
+      ]
+    },
+    {
+      "index": 1166,
+      "raw": "cursed",
+      "start": 1141.751,
+      "end": 1142.071,
+      "confidence": 0.811,
+      "ccCueIds": [
+        204,
+        205
+      ]
+    },
+    {
+      "index": 1167,
+      "raw": "spirit.",
+      "start": 1142.171,
+      "end": 1142.572,
+      "confidence": 0.953,
+      "ccCueIds": [
+        204,
+        205
+      ]
+    },
+    {
+      "index": 1168,
+      "raw": "The",
+      "start": 1143.153,
+      "end": 1143.273,
+      "confidence": 0.724,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1169,
+      "raw": "complex",
+      "start": 1143.333,
+      "end": 1143.854,
+      "confidence": 0.917,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1170,
+      "raw": "forces",
+      "start": 1143.914,
+      "end": 1144.294,
+      "confidence": 0.791,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1171,
+      "raw": "of",
+      "start": 1144.355,
+      "end": 1144.415,
+      "confidence": 0.75,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1172,
+      "raw": "their",
+      "start": 1144.455,
+      "end": 1144.595,
+      "confidence": 0.825,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1173,
+      "raw": "domains",
+      "start": 1144.635,
+      "end": 1145.156,
+      "confidence": 0.732,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1174,
+      "raw": "had",
+      "start": 1145.196,
+      "end": 1145.316,
+      "confidence": 0.821,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1175,
+      "raw": "been",
+      "start": 1145.336,
+      "end": 1145.496,
+      "confidence": 0.812,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1176,
+      "raw": "keeping",
+      "start": 1145.536,
+      "end": 1145.837,
+      "confidence": 0.885,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1177,
+      "raw": "the",
+      "start": 1145.877,
+      "end": 1145.957,
+      "confidence": 0.831,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1178,
+      "raw": "three",
+      "start": 1146.037,
+      "end": 1146.297,
+      "confidence": 0.871,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1179,
+      "raw": "sorcerers",
+      "start": 1146.398,
+      "end": 1146.998,
+      "confidence": 0.766,
+      "ccCueIds": [
+        205
+      ]
+    },
+    {
+      "index": 1180,
+      "raw": "in",
+      "start": 1147.079,
+      "end": 1147.159,
+      "confidence": 0.984,
+      "ccCueIds": [
+        205,
+        206
+      ]
+    },
+    {
+      "index": 1181,
+      "raw": "check.",
+      "start": 1147.239,
+      "end": 1147.559,
+      "confidence": 0.994,
+      "ccCueIds": [
+        205,
+        206
+      ]
+    },
+    {
+      "index": 1182,
+      "raw": "But",
+      "start": 1148.16,
+      "end": 1148.3,
+      "confidence": 0.861,
+      "ccCueIds": [
+        205,
+        206
+      ]
+    },
+    {
+      "index": 1183,
+      "raw": "this",
+      "start": 1148.34,
+      "end": 1148.521,
+      "confidence": 0.85,
+      "ccCueIds": [
+        205,
+        206
+      ]
+    },
+    {
+      "index": 1184,
+      "raw": "intruder...",
+      "start": 1148.621,
+      "end": 1149.222,
+      "confidence": 0.97,
+      "ccCueIds": [
+        205,
+        206
+      ]
+    },
+    {
+      "index": 1185,
+      "raw": "was",
+      "start": 1149.831,
+      "end": 1150.012,
+      "confidence": 0.854,
+      "ccCueIds": [
+        206
+      ]
+    },
+    {
+      "index": 1186,
+      "raw": "unexpected,",
+      "start": 1150.092,
+      "end": 1150.832,
+      "confidence": 0.878,
+      "ccCueIds": [
+        206
+      ]
+    },
+    {
+      "index": 1187,
+      "raw": "and",
+      "start": 1152.033,
+      "end": 1152.134,
+      "confidence": 0.779,
+      "ccCueIds": [
+        207
+      ]
+    },
+    {
+      "index": 1188,
+      "raw": "so",
+      "start": 1152.214,
+      "end": 1152.394,
+      "confidence": 0.898,
+      "ccCueIds": [
+        207
+      ]
+    },
+    {
+      "index": 1189,
+      "raw": "the",
+      "start": 1152.414,
+      "end": 1152.514,
+      "confidence": 0.683,
+      "ccCueIds": [
+        207
+      ]
+    },
+    {
+      "index": 1190,
+      "raw": "barriers",
+      "start": 1152.594,
+      "end": 1153.335,
+      "confidence": 0.883,
+      "ccCueIds": [
+        207
+      ]
+    },
+    {
+      "index": 1191,
+      "raw": "collapsed.",
+      "start": 1156.517,
+      "end": 1157.218,
+      "confidence": 0.867,
+      "ccCueIds": [
+        208
+      ]
+    },
+    {
+      "index": 1192,
+      "raw": "Kudo",
+      "start": 1163.426,
+      "end": 1163.686,
+      "confidence": 0.815,
+      "ccCueIds": [
+        209
+      ]
+    },
+    {
+      "index": 1193,
+      "raw": "Urushi's",
+      "start": 1163.726,
+      "end": 1164.107,
+      "confidence": 0.603,
+      "ccCueIds": [
+        209
+      ]
+    },
+    {
+      "index": 1194,
+      "raw": "still",
+      "start": 1164.127,
+      "end": 1164.347,
+      "confidence": 0.836,
+      "ccCueIds": [
+        209
+      ]
+    },
+    {
+      "index": 1195,
+      "raw": "alive!",
+      "start": 1164.407,
+      "end": 1164.848,
+      "confidence": 0.832,
+      "ccCueIds": [
+        209
+      ]
+    },
+    {
+      "index": 1196,
+      "raw": "Tim,",
+      "start": 1164.868,
+      "end": 1170.816,
+      "confidence": 0.463,
+      "ccCueIds": [
+        209,
+        210
+      ]
+    },
+    {
+      "index": 1197,
+      "raw": "I",
+      "start": 1171.176,
+      "end": 1171.216,
+      "confidence": 0.998,
+      "ccCueIds": [
+        210
+      ]
+    },
+    {
+      "index": 1198,
+      "raw": "can't",
+      "start": 1171.256,
+      "end": 1171.477,
+      "confidence": 0.879,
+      "ccCueIds": [
+        210
+      ]
+    },
+    {
+      "index": 1199,
+      "raw": "use",
+      "start": 1171.557,
+      "end": 1171.657,
+      "confidence": 0.78,
+      "ccCueIds": [
+        210
+      ]
+    },
+    {
+      "index": 1200,
+      "raw": "my",
+      "start": 1171.697,
+      "end": 1171.797,
+      "confidence": 0.99,
+      "ccCueIds": [
+        210
+      ]
+    },
+    {
+      "index": 1201,
+      "raw": "technique",
+      "start": 1171.837,
+      "end": 1172.278,
+      "confidence": 0.774,
+      "ccCueIds": [
+        210
+      ]
+    },
+    {
+      "index": 1202,
+      "raw": "right",
+      "start": 1172.298,
+      "end": 1172.458,
+      "confidence": 0.353,
+      "ccCueIds": [
+        210
+      ]
+    },
+    {
+      "index": 1203,
+      "raw": "after",
+      "start": 1172.478,
+      "end": 1172.678,
+      "confidence": 0.885,
+      "ccCueIds": [
+        210
+      ]
+    },
+    {
+      "index": 1204,
+      "raw": "domain",
+      "start": 1172.718,
+      "end": 1173.039,
+      "confidence": 0.86,
+      "ccCueIds": [
+        210,
+        211
+      ]
+    },
+    {
+      "index": 1205,
+      "raw": "expansion.",
+      "start": 1173.083,
+      "end": 1173.763,
+      "confidence": 0.839,
+      "ccCueIds": [
+        210,
+        211
+      ]
+    },
+    {
+      "index": 1206,
+      "raw": "How",
+      "start": 1181.05,
+      "end": 1181.21,
+      "confidence": 0.955,
+      "ccCueIds": [
+        212
+      ]
+    },
+    {
+      "index": 1207,
+      "raw": "dare",
+      "start": 1181.33,
+      "end": 1181.57,
+      "confidence": 0.9,
+      "ccCueIds": [
+        212
+      ]
+    },
+    {
+      "index": 1208,
+      "raw": "you",
+      "start": 1181.61,
+      "end": 1181.731,
+      "confidence": 0.975,
+      "ccCueIds": [
+        212
+      ]
+    },
+    {
+      "index": 1209,
+      "raw": "take",
+      "start": 1181.811,
+      "end": 1182.031,
+      "confidence": 0.853,
+      "ccCueIds": [
+        212,
+        213
+      ]
+    },
+    {
+      "index": 1210,
+      "raw": "my",
+      "start": 1182.091,
+      "end": 1182.271,
+      "confidence": 0.983,
+      "ccCueIds": [
+        212,
+        213
+      ]
+    },
+    {
+      "index": 1211,
+      "raw": "arm!",
+      "start": 1182.491,
+      "end": 1182.651,
+      "confidence": 0.943,
+      "ccCueIds": [
+        212,
+        213
+      ]
+    },
+    {
+      "index": 1212,
+      "raw": "Fujiwara!",
+      "start": 1182.671,
+      "end": 1184.353,
+      "confidence": 0.671,
+      "ccCueIds": [
+        212,
+        213,
+        214
+      ]
+    },
+    {
+      "index": 1213,
+      "raw": "Enough,",
+      "start": 1184.533,
+      "end": 1184.893,
+      "confidence": 0.709,
+      "ccCueIds": [
+        213,
+        214
+      ]
+    },
+    {
+      "index": 1214,
+      "raw": "uro",
+      "start": 1184.987,
+      "end": 1185.367,
+      "confidence": 0.75,
+      "ccCueIds": [
+        213,
+        214,
+        215,
+        216
+      ]
+    },
+    {
+      "index": 1215,
+      "raw": "quiet",
+      "start": 1185.827,
+      "end": 1186.348,
+      "confidence": 0.933,
+      "ccCueIds": [
+        214,
+        215,
+        216
+      ]
+    },
+    {
+      "index": 1216,
+      "raw": "you",
+      "start": 1187.95,
+      "end": 1188.09,
+      "confidence": 0.926,
+      "ccCueIds": [
+        216
+      ]
+    },
+    {
+      "index": 1217,
+      "raw": "and",
+      "start": 1188.17,
+      "end": 1188.23,
+      "confidence": 0.688,
+      "ccCueIds": [
+        216
+      ]
+    },
+    {
+      "index": 1218,
+      "raw": "the",
+      "start": 1188.25,
+      "end": 1188.31,
+      "confidence": 0.054,
+      "ccCueIds": [
+        216
+      ]
+    },
+    {
+      "index": 1219,
+      "raw": "roach",
+      "start": 1188.35,
+      "end": 1188.65,
+      "confidence": 0.856,
+      "ccCueIds": [
+        216
+      ]
+    },
+    {
+      "index": 1220,
+      "raw": "were",
+      "start": 1188.69,
+      "end": 1188.871,
+      "confidence": 0.594,
+      "ccCueIds": [
+        216
+      ]
+    },
+    {
+      "index": 1221,
+      "raw": "never",
+      "start": 1188.931,
+      "end": 1189.191,
+      "confidence": 0.977,
+      "ccCueIds": [
+        216
+      ]
+    },
+    {
+      "index": 1222,
+      "raw": "invited",
+      "start": 1189.211,
+      "end": 1189.752,
+      "confidence": 0.507,
+      "ccCueIds": [
+        216
+      ]
+    },
+    {
+      "index": 1223,
+      "raw": "to",
+      "start": 1189.772,
+      "end": 1189.812,
+      "confidence": 0.812,
+      "ccCueIds": [
+        216
+      ]
+    },
+    {
+      "index": 1224,
+      "raw": "my",
+      "start": 1189.892,
+      "end": 1190.112,
+      "confidence": 0.966,
+      "ccCueIds": [
+        216
+      ]
+    },
+    {
+      "index": 1225,
+      "raw": "table",
+      "start": 1190.172,
+      "end": 1190.452,
+      "confidence": 0.514,
+      "ccCueIds": [
+        216
+      ]
+    },
+    {
+      "index": 1226,
+      "raw": "Ishigori's",
+      "start": 1197.778,
+      "end": 1198.419,
+      "confidence": 0.758,
+      "ccCueIds": [
+        218
+      ]
+    },
+    {
+      "index": 1227,
+      "raw": "technique",
+      "start": 1198.479,
+      "end": 1199,
+      "confidence": 0.765,
+      "ccCueIds": [
+        218
+      ]
+    },
+    {
+      "index": 1228,
+      "raw": "is",
+      "start": 1199.1,
+      "end": 1199.2,
+      "confidence": 0.634,
+      "ccCueIds": [
+        218
+      ]
+    },
+    {
+      "index": 1229,
+      "raw": "cursed",
+      "start": 1199.28,
+      "end": 1199.601,
+      "confidence": 0.728,
+      "ccCueIds": [
+        218
+      ]
+    },
+    {
+      "index": 1230,
+      "raw": "energy",
+      "start": 1199.721,
+      "end": 1200.081,
+      "confidence": 0.781,
+      "ccCueIds": [
+        218
+      ]
+    },
+    {
+      "index": 1231,
+      "raw": "discharge.",
+      "start": 1200.162,
+      "end": 1200.903,
+      "confidence": 0.917,
+      "ccCueIds": [
+        218
+      ]
+    },
+    {
+      "index": 1232,
+      "raw": "It's",
+      "start": 1201.423,
+      "end": 1201.543,
+      "confidence": 0.956,
+      "ccCueIds": [
+        218,
+        219
+      ]
+    },
+    {
+      "index": 1233,
+      "raw": "an",
+      "start": 1201.584,
+      "end": 1201.644,
+      "confidence": 0.75,
+      "ccCueIds": [
+        218,
+        219
+      ]
+    },
+    {
+      "index": 1234,
+      "raw": "extremely",
+      "start": 1201.724,
+      "end": 1202.385,
+      "confidence": 0.866,
+      "ccCueIds": [
+        218,
+        219
+      ]
+    },
+    {
+      "index": 1235,
+      "raw": "simple",
+      "start": 1202.565,
+      "end": 1202.885,
+      "confidence": 0.772,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1236,
+      "raw": "attack,",
+      "start": 1202.945,
+      "end": 1203.346,
+      "confidence": 0.995,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1237,
+      "raw": "but",
+      "start": 1203.787,
+      "end": 1203.907,
+      "confidence": 0.889,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1238,
+      "raw": "it",
+      "start": 1203.947,
+      "end": 1204.007,
+      "confidence": 0.804,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1239,
+      "raw": "performs",
+      "start": 1204.067,
+      "end": 1204.628,
+      "confidence": 0.818,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1240,
+      "raw": "just",
+      "start": 1204.708,
+      "end": 1204.948,
+      "confidence": 0.824,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1241,
+      "raw": "as",
+      "start": 1205.028,
+      "end": 1205.109,
+      "confidence": 0.795,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1242,
+      "raw": "well,",
+      "start": 1205.169,
+      "end": 1205.509,
+      "confidence": 0.889,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1243,
+      "raw": "even",
+      "start": 1206.05,
+      "end": 1206.23,
+      "confidence": 0.799,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1244,
+      "raw": "when",
+      "start": 1206.27,
+      "end": 1206.41,
+      "confidence": 0.916,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1245,
+      "raw": "his",
+      "start": 1206.451,
+      "end": 1206.571,
+      "confidence": 0.874,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1246,
+      "raw": "technique",
+      "start": 1206.631,
+      "end": 1207.172,
+      "confidence": 0.796,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1247,
+      "raw": "is",
+      "start": 1207.832,
+      "end": 1207.913,
+      "confidence": 0.705,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1248,
+      "raw": "burnt",
+      "start": 1208.053,
+      "end": 1208.373,
+      "confidence": 0.708,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1249,
+      "raw": "out.",
+      "start": 1208.574,
+      "end": 1208.734,
+      "confidence": 0.999,
+      "ccCueIds": [
+        219
+      ]
+    },
+    {
+      "index": 1250,
+      "raw": "Now...",
+      "start": 1217.398,
+      "end": 1221.64,
+      "confidence": 0.976,
+      "ccCueIds": [
+        220,
+        221
+      ]
+    },
+    {
+      "index": 1251,
+      "raw": "Welcome",
+      "start": 1221.638,
+      "end": 1222.12,
+      "confidence": 0.82,
+      "ccCueIds": [
+        221
+      ]
+    },
+    {
+      "index": 1252,
+      "raw": "to",
+      "start": 1222.16,
+      "end": 1222.26,
+      "confidence": 0.613,
+      "ccCueIds": [
+        221
+      ]
+    },
+    {
+      "index": 1253,
+      "raw": "my",
+      "start": 1222.32,
+      "end": 1222.601,
+      "confidence": 0.89,
+      "ccCueIds": [
+        221
+      ]
+    },
+    {
+      "index": 1254,
+      "raw": "table,",
+      "start": 1222.742,
+      "end": 1223.344,
+      "confidence": 0.846,
+      "ccCueIds": [
+        221
+      ]
+    },
+    {
+      "index": 1255,
+      "raw": "Okotsu.",
+      "start": 1225.33,
+      "end": 1225.952,
+      "confidence": 0.845,
+      "ccCueIds": [
+        222
+      ]
+    },
+    {
+      "index": 1256,
+      "raw": "Rika,",
+      "start": 1227.376,
+      "end": 1227.757,
+      "confidence": 0.878,
+      "ccCueIds": [
+        222
+      ]
+    },
+    {
+      "index": 1257,
+      "raw": "let's",
+      "start": 1228.459,
+      "end": 1228.64,
+      "confidence": 0.901,
+      "ccCueIds": [
+        222
+      ]
+    },
+    {
+      "index": 1258,
+      "raw": "go.",
+      "start": 1228.68,
+      "end": 1228.861,
+      "confidence": 0.869,
+      "ccCueIds": [
+        222
+      ]
+    },
+    {
+      "index": 1259,
+      "raw": "Okotsu",
+      "start": 1233.99,
+      "end": 1234.651,
+      "confidence": 0.901,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1260,
+      "raw": "can",
+      "start": 1234.751,
+      "end": 1234.892,
+      "confidence": 0.951,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1261,
+      "raw": "discharge",
+      "start": 1234.952,
+      "end": 1235.453,
+      "confidence": 0.9,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1262,
+      "raw": "a",
+      "start": 1235.513,
+      "end": 1235.553,
+      "confidence": 0.5,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1263,
+      "raw": "high",
+      "start": 1235.593,
+      "end": 1235.833,
+      "confidence": 0.81,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1264,
+      "raw": "volume",
+      "start": 1235.913,
+      "end": 1236.314,
+      "confidence": 0.671,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1265,
+      "raw": "of",
+      "start": 1236.374,
+      "end": 1236.434,
+      "confidence": 0.751,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1266,
+      "raw": "cursed",
+      "start": 1236.494,
+      "end": 1236.795,
+      "confidence": 0.816,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1267,
+      "raw": "energy,",
+      "start": 1236.895,
+      "end": 1237.256,
+      "confidence": 0.814,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1268,
+      "raw": "but",
+      "start": 1237.737,
+      "end": 1237.877,
+      "confidence": 0.797,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1269,
+      "raw": "only",
+      "start": 1238.037,
+      "end": 1238.278,
+      "confidence": 0.75,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1270,
+      "raw": "while",
+      "start": 1238.318,
+      "end": 1238.538,
+      "confidence": 0.752,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1271,
+      "raw": "Rika",
+      "start": 1238.598,
+      "end": 1238.939,
+      "confidence": 0.868,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1272,
+      "raw": "is",
+      "start": 1239.039,
+      "end": 1239.119,
+      "confidence": 0.577,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1273,
+      "raw": "completely",
+      "start": 1239.159,
+      "end": 1239.7,
+      "confidence": 0.874,
+      "ccCueIds": [
+        223
+      ]
+    },
+    {
+      "index": 1274,
+      "raw": "manifested.",
+      "start": 1239.74,
+      "end": 1240.361,
+      "confidence": 0.908,
+      "ccCueIds": [
+        223,
+        224
+      ]
+    },
+    {
+      "index": 1275,
+      "raw": "However,",
+      "start": 1240.982,
+      "end": 1241.323,
+      "confidence": 0.898,
+      "ccCueIds": [
+        223,
+        224
+      ]
+    },
+    {
+      "index": 1276,
+      "raw": "his",
+      "start": 1241.804,
+      "end": 1241.964,
+      "confidence": 0.782,
+      "ccCueIds": [
+        224
+      ]
+    },
+    {
+      "index": 1277,
+      "raw": "maximum",
+      "start": 1242.064,
+      "end": 1242.565,
+      "confidence": 0.943,
+      "ccCueIds": [
+        224
+      ]
+    },
+    {
+      "index": 1278,
+      "raw": "output",
+      "start": 1242.705,
+      "end": 1243.106,
+      "confidence": 0.975,
+      "ccCueIds": [
+        224
+      ]
+    },
+    {
+      "index": 1279,
+      "raw": "is",
+      "start": 1243.226,
+      "end": 1243.286,
+      "confidence": 0.914,
+      "ccCueIds": [
+        224
+      ]
+    }
+  ],
+  "flaggedOriginalIndexes": [
+    1120,
+    1121,
+    1122,
+    1123,
+    1124,
+    1125,
+    1126,
+    1144,
+    1145,
+    1146,
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153,
+    1154,
+    1155,
+    1156,
+    1157,
+    1158,
+    1159,
+    1187,
+    1189,
+    1190,
+    1191,
+    1192,
+    1193,
+    1194,
+    1195,
+    1196,
+    1202,
+    1211,
+    1212,
+    1213,
+    1214,
+    1216,
+    1217,
+    1218,
+    1219,
+    1220,
+    1221,
+    1222,
+    1223,
+    1224,
+    1225,
+    1226,
+    1250,
+    1251,
+    1255,
+    1256,
+    1257,
+    1258,
+    1259,
+    1260,
+    1261,
+    1275,
+    1276,
+    1277,
+    1278,
+    1279
+  ],
+  "flaggedCount": 62,
+  "flaggedContextualCorrectionVerdicts": [
+    {
+      "originalIndex": 1120,
+      "rawWord": "let's",
+      "sourceTimes": [
+        1114.645,
+        1114.846
+      ],
+      "originalConfidence": 0.594,
+      "originalEnglishDubCues": [
+        {
+          "cue": 198,
+          "start": 1112,
+          "end": 1115,
+          "text": "I ain't gonna drag this Let's out."
+        },
+        {
+          "cue": 199,
+          "start": 1114,
+          "end": 1117,
+          "text": "settle this nice and sweet."
+        }
+      ],
+      "category": "CAPITALIZATION_AND_SPEAKER_HANDOFF_UNVERIFIED",
+      "evidence": "Raw lowercase let's follows phrase out and CC199 begins 'settle this nice and sweet' after an interleaved CC198 'Let's'. Sentence-case only; source speaker boundary unverified.",
+      "provisionalEffective": "Let's",
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1121,
+      "rawWord": "settle",
+      "sourceTimes": [
+        1114.966,
+        1115.266
+      ],
+      "originalConfidence": 0.814,
+      "originalEnglishDubCues": [
+        {
+          "cue": 198,
+          "start": 1112,
+          "end": 1115,
+          "text": "I ain't gonna drag this Let's out."
+        },
+        {
+          "cue": 199,
+          "start": 1114,
+          "end": 1117,
+          "text": "settle this nice and sweet."
+        }
+      ],
+      "category": "SPEAKER_AUDIO_HANDOFF_UNVERIFIED",
+      "evidence": "Original raw word settle contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1122,
+      "rawWord": "this",
+      "sourceTimes": [
+        1115.306,
+        1115.446
+      ],
+      "originalConfidence": 0.417,
+      "originalEnglishDubCues": [
+        {
+          "cue": 199,
+          "start": 1114,
+          "end": 1117,
+          "text": "settle this nice and sweet."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_NATIVE_SOURCE_WORD",
+      "evidence": "Original raw word this contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1123,
+      "rawWord": "nice",
+      "sourceTimes": [
+        1115.687,
+        1115.907
+      ],
+      "originalConfidence": 0.658,
+      "originalEnglishDubCues": [
+        {
+          "cue": 199,
+          "start": 1114,
+          "end": 1117,
+          "text": "settle this nice and sweet."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word nice contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1124,
+      "rawWord": "and",
+      "sourceTimes": [
+        1116.027,
+        1116.127
+      ],
+      "originalConfidence": 0.553,
+      "originalEnglishDubCues": [
+        {
+          "cue": 199,
+          "start": 1114,
+          "end": 1117,
+          "text": "settle this nice and sweet."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word and contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1125,
+      "rawWord": "sweet",
+      "sourceTimes": [
+        1116.187,
+        1116.508
+      ],
+      "originalConfidence": 0.609,
+      "originalEnglishDubCues": [
+        {
+          "cue": 199,
+          "start": 1114,
+          "end": 1117,
+          "text": "settle this nice and sweet."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word sweet contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1126,
+      "rawWord": "at",
+      "sourceTimes": [
+        1119.552,
+        1119.652
+      ],
+      "originalConfidence": 0.758,
+      "originalEnglishDubCues": [
+        {
+          "cue": 200,
+          "start": 1119,
+          "end": 1124,
+          "text": "At that moment, the black devil of the modern age."
+        }
+      ],
+      "category": "NARRATOR_SENTENCE_CASE",
+      "evidence": "After 3.044s raw gap from sweet, narrator starts 'at that moment' at1119.552; CC200 capitalizes 'At'; original word time unchanged and gap not certified silent.",
+      "provisionalEffective": "At",
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1144,
+      "rawWord": "iron!",
+      "sourceTimes": [
+        1127.264,
+        1127.905
+      ],
+      "originalConfidence": 0.345,
+      "originalEnglishDubCues": [
+        {
+          "cue": 201,
+          "start": 1122,
+          "end": 1129,
+          "text": "I told you, I like the taste of iron."
+        }
+      ],
+      "category": "TECHNIQUE_NOUN_LOW_CONFIDENCE",
+      "evidence": "Raw iron! has confidence .345, but English dub CC201 reads 'taste of iron.' Context is compatible; no native word-clock approval.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1145,
+      "rawWord": "Flew",
+      "sourceTimes": [
+        1128.445,
+        1128.685
+      ],
+      "originalConfidence": 0.736,
+      "originalEnglishDubCues": [
+        {
+          "cue": 201,
+          "start": 1122,
+          "end": 1129,
+          "text": "I told you, I like the taste of iron."
+        },
+        {
+          "cue": 202,
+          "start": 1128,
+          "end": 1130,
+          "text": "Flew into the barriers."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word Flew contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1146,
+      "rawWord": "into",
+      "sourceTimes": [
+        1128.806,
+        1129.046
+      ],
+      "originalConfidence": 0.904,
+      "originalEnglishDubCues": [
+        {
+          "cue": 201,
+          "start": 1122,
+          "end": 1129,
+          "text": "I told you, I like the taste of iron."
+        },
+        {
+          "cue": 202,
+          "start": 1128,
+          "end": 1130,
+          "text": "Flew into the barriers."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word into contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1147,
+      "rawWord": "the",
+      "sourceTimes": [
+        1129.106,
+        1129.206
+      ],
+      "originalConfidence": 0.825,
+      "originalEnglishDubCues": [
+        {
+          "cue": 202,
+          "start": 1128,
+          "end": 1130,
+          "text": "Flew into the barriers."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word the contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1148,
+      "rawWord": "berries.",
+      "sourceTimes": [
+        1129.266,
+        1131.869
+      ],
+      "originalConfidence": 0.659,
+      "originalEnglishDubCues": [
+        {
+          "cue": 202,
+          "start": 1128,
+          "end": 1130,
+          "text": "Flew into the barriers."
+        }
+      ],
+      "category": "LEXICAL_BERRIES_BARRIERS_DIFFERENCE_LONG_WORD_HOLD",
+      "evidence": "Raw berries. at1129.266–1131.869 (2.603s held) conflicts with CC202 'flew into the barriers' and barrier-collapse narrative; strong one-word lexical barriers. proposal but raw start/end unsafe.",
+      "provisionalEffective": "barriers.",
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1149,
+      "rawWord": "Kuroo",
+      "sourceTimes": [
+        1132.569,
+        1133.01
+      ],
+      "originalConfidence": 0.698,
+      "originalEnglishDubCues": [
+        {
+          "cue": 203,
+          "start": 1132,
+          "end": 1138,
+          "text": "Kuro-Orushi had completed parthenogenesis before going dormant."
+        }
+      ],
+      "category": "KUR0URUSHI_PROPER_NAME_SPLIT_UNSAFE",
+      "evidence": "Raw Kuroo Urushi is split over indexes1149/1150 while CC203 calls 'Kuro-Orushi' and known anime canon names Kurourushi. Two original clocks cannot be merged into one without aligned phonemes.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1150,
+      "rawWord": "Urushi",
+      "sourceTimes": [
+        1133.07,
+        1133.43
+      ],
+      "originalConfidence": 0.51,
+      "originalEnglishDubCues": [
+        {
+          "cue": 203,
+          "start": 1132,
+          "end": 1138,
+          "text": "Kuro-Orushi had completed parthenogenesis before going dormant."
+        }
+      ],
+      "category": "KUR0URUSHI_PROPER_NAME_SPLIT_UNSAFE",
+      "evidence": "Original raw word Urushi contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1151,
+      "rawWord": "had",
+      "sourceTimes": [
+        1134.051,
+        1134.171
+      ],
+      "originalConfidence": 0.933,
+      "originalEnglishDubCues": [
+        {
+          "cue": 203,
+          "start": 1132,
+          "end": 1138,
+          "text": "Kuro-Orushi had completed parthenogenesis before going dormant."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word had contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1152,
+      "rawWord": "completed",
+      "sourceTimes": [
+        1134.231,
+        1134.691
+      ],
+      "originalConfidence": 0.91,
+      "originalEnglishDubCues": [
+        {
+          "cue": 203,
+          "start": 1132,
+          "end": 1138,
+          "text": "Kuro-Orushi had completed parthenogenesis before going dormant."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word completed contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1153,
+      "rawWord": "Parthenogenesis",
+      "sourceTimes": [
+        1134.772,
+        1135.833
+      ],
+      "originalConfidence": 0.86,
+      "originalEnglishDubCues": [
+        {
+          "cue": 203,
+          "start": 1132,
+          "end": 1138,
+          "text": "Kuro-Orushi had completed parthenogenesis before going dormant."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word Parthenogenesis contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1154,
+      "rawWord": "before",
+      "sourceTimes": [
+        1135.893,
+        1136.173
+      ],
+      "originalConfidence": 0.798,
+      "originalEnglishDubCues": [
+        {
+          "cue": 203,
+          "start": 1132,
+          "end": 1138,
+          "text": "Kuro-Orushi had completed parthenogenesis before going dormant."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word before contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1155,
+      "rawWord": "going",
+      "sourceTimes": [
+        1136.213,
+        1136.473
+      ],
+      "originalConfidence": 0.682,
+      "originalEnglishDubCues": [
+        {
+          "cue": 203,
+          "start": 1132,
+          "end": 1138,
+          "text": "Kuro-Orushi had completed parthenogenesis before going dormant."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word going contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1156,
+      "rawWord": "dormant.",
+      "sourceTimes": [
+        1136.553,
+        1136.874
+      ],
+      "originalConfidence": 0.487,
+      "originalEnglishDubCues": [
+        {
+          "cue": 203,
+          "start": 1132,
+          "end": 1138,
+          "text": "Kuro-Orushi had completed parthenogenesis before going dormant."
+        }
+      ],
+      "category": "LOW_ASR_CONFIDENCE_NARRATOR_WORD",
+      "evidence": "Original raw word dormant. contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1157,
+      "rawWord": "Sokuro",
+      "sourceTimes": [
+        1138.986,
+        1139.507
+      ],
+      "originalConfidence": 0.804,
+      "originalEnglishDubCues": [
+        {
+          "cue": 204,
+          "start": 1138,
+          "end": 1143,
+          "text": "So Kuro-Orushi was still alive and well as a cursed spirit."
+        }
+      ],
+      "category": "SO_KUR0URUSHI_FUSED_WORD_SPAN",
+      "evidence": "Raw Sokuro Urushi at1157/1158 corresponds CC204 'So Kuro-Orushi'; one raw word potentially fuses 'So' with first part of name; no fabricated extra CC word-clock.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1158,
+      "rawWord": "Urushi",
+      "sourceTimes": [
+        1139.567,
+        1140.068
+      ],
+      "originalConfidence": 0.761,
+      "originalEnglishDubCues": [
+        {
+          "cue": 204,
+          "start": 1138,
+          "end": 1143,
+          "text": "So Kuro-Orushi was still alive and well as a cursed spirit."
+        }
+      ],
+      "category": "SO_KUR0URUSHI_FUSED_WORD_SPAN",
+      "evidence": "Original raw word Urushi contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1159,
+      "rawWord": "was",
+      "sourceTimes": [
+        1140.128,
+        1140.268
+      ],
+      "originalConfidence": 0.889,
+      "originalEnglishDubCues": [
+        {
+          "cue": 204,
+          "start": 1138,
+          "end": 1143,
+          "text": "So Kuro-Orushi was still alive and well as a cursed spirit."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word was contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1187,
+      "rawWord": "and",
+      "sourceTimes": [
+        1152.033,
+        1152.134
+      ],
+      "originalConfidence": 0.779,
+      "originalEnglishDubCues": [
+        {
+          "cue": 207,
+          "start": 1151,
+          "end": 1155,
+          "text": "And so the barriers..."
+        }
+      ],
+      "category": "NARRATOR_CAPITALIZATION",
+      "evidence": "CC207 starts 'And so the barriers...' after independent previous narrator statement; lowercase raw and is a text-only capital correction.",
+      "provisionalEffective": "And",
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1189,
+      "rawWord": "the",
+      "sourceTimes": [
+        1152.414,
+        1152.514
+      ],
+      "originalConfidence": 0.683,
+      "originalEnglishDubCues": [
+        {
+          "cue": 207,
+          "start": 1151,
+          "end": 1155,
+          "text": "And so the barriers..."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word the contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1190,
+      "rawWord": "barriers",
+      "sourceTimes": [
+        1152.594,
+        1153.335
+      ],
+      "originalConfidence": 0.883,
+      "originalEnglishDubCues": [
+        {
+          "cue": 207,
+          "start": 1151,
+          "end": 1155,
+          "text": "And so the barriers..."
+        }
+      ],
+      "category": "POSSIBLY_DRAMATIC_SPEECH_PAUSE",
+      "evidence": "Raw barrier-noun ends1153.335, next original collapsed begins1156.517; CC207 and208 separate the ellipsis and payoff. Gap potentially intentional dramatic pause, not proven silent.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1191,
+      "rawWord": "collapsed.",
+      "sourceTimes": [
+        1156.517,
+        1157.218
+      ],
+      "originalConfidence": 0.867,
+      "originalEnglishDubCues": [
+        {
+          "cue": 208,
+          "start": 1156,
+          "end": 1158,
+          "text": "collapsed."
+        }
+      ],
+      "category": "POSSIBLY_DRAMATIC_SPEECH_PAUSE",
+      "evidence": "CC208 collapsed at1156–1158; next native words do not start until1163.426. Pause or further sound not independently established.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1192,
+      "rawWord": "Kudo",
+      "sourceTimes": [
+        1163.426,
+        1163.686
+      ],
+      "originalConfidence": 0.815,
+      "originalEnglishDubCues": [
+        {
+          "cue": 209,
+          "start": 1163,
+          "end": 1166,
+          "text": "How's Kuro-Orushi still alive?"
+        }
+      ],
+      "category": "HOWS_KUR0URUSHI_OPENING_MULTITOKEN_ERROR",
+      "evidence": "Raw Kudo Urushi's still alive while CC209 reads 'How's Kuro-Orushi still alive?'. The CC suggests a missing 'How's' and multi-word Kurourushi correction; cannot fit all into existing first raw word index.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1193,
+      "rawWord": "Urushi's",
+      "sourceTimes": [
+        1163.726,
+        1164.107
+      ],
+      "originalConfidence": 0.603,
+      "originalEnglishDubCues": [
+        {
+          "cue": 209,
+          "start": 1163,
+          "end": 1166,
+          "text": "How's Kuro-Orushi still alive?"
+        }
+      ],
+      "category": "HOWS_KUR0URUSHI_NAME_SPLIT_UNSAFE",
+      "evidence": "Second original fragment Urushi's belongs to phonetic Kurourushi name but raw index/token allocation cannot be trusted without original aligned source.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1194,
+      "rawWord": "still",
+      "sourceTimes": [
+        1164.127,
+        1164.347
+      ],
+      "originalConfidence": 0.836,
+      "originalEnglishDubCues": [
+        {
+          "cue": 209,
+          "start": 1163,
+          "end": 1166,
+          "text": "How's Kuro-Orushi still alive?"
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word still contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1195,
+      "rawWord": "alive!",
+      "sourceTimes": [
+        1164.407,
+        1164.848
+      ],
+      "originalConfidence": 0.832,
+      "originalEnglishDubCues": [
+        {
+          "cue": 209,
+          "start": 1163,
+          "end": 1166,
+          "text": "How's Kuro-Orushi still alive?"
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word alive! contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1196,
+      "rawWord": "Tim,",
+      "sourceTimes": [
+        1164.868,
+        1170.816
+      ],
+      "originalConfidence": 0.463,
+      "originalEnglishDubCues": [
+        {
+          "cue": 209,
+          "start": 1163,
+          "end": 1166,
+          "text": "How's Kuro-Orushi still alive?"
+        },
+        {
+          "cue": 210,
+          "start": 1166,
+          "end": 1174,
+          "text": "Damn, I can't use my technique right after Domain"
+        }
+      ],
+      "category": "SUSPECT_TIM_DAMN_LONG_HELD_WORD",
+      "evidence": "Raw Tim, spans1164.868–1170.816 for5.948s, while CC210 begins 'Damn, I can't use my technique...' in same neighborhood. 'Damn' is plausible lexical replacement but original raw clock/source start and potential overlap unproved.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1202,
+      "rawWord": "right",
+      "sourceTimes": [
+        1172.298,
+        1172.458
+      ],
+      "originalConfidence": 0.353,
+      "originalEnglishDubCues": [
+        {
+          "cue": 210,
+          "start": 1166,
+          "end": 1174,
+          "text": "Damn, I can't use my technique right after Domain"
+        }
+      ],
+      "category": "LOW_ASR_CONFIDENCE_CC_CORROBORATED",
+      "evidence": "Original raw word right contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1211,
+      "rawWord": "arm!",
+      "sourceTimes": [
+        1182.491,
+        1182.651
+      ],
+      "originalConfidence": 0.943,
+      "originalEnglishDubCues": [
+        {
+          "cue": 212,
+          "start": 1181,
+          "end": 1184,
+          "text": "How dare you take my arm!"
+        },
+        {
+          "cue": 213,
+          "start": 1182,
+          "end": 1185,
+          "text": "Fujiwara!"
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word arm! contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1212,
+      "rawWord": "Fujiwara!",
+      "sourceTimes": [
+        1182.671,
+        1184.353
+      ],
+      "originalConfidence": 0.671,
+      "originalEnglishDubCues": [
+        {
+          "cue": 212,
+          "start": 1181,
+          "end": 1184,
+          "text": "How dare you take my arm!"
+        },
+        {
+          "cue": 213,
+          "start": 1182,
+          "end": 1185,
+          "text": "Fujiwara!"
+        },
+        {
+          "cue": 214,
+          "start": 1183,
+          "end": 1186,
+          "text": "Enough, Uro."
+        }
+      ],
+      "category": "SHOUT_TIME_HOLD_AND_SPEAKER_CHANGE",
+      "evidence": "CC213 original voice shouts Fujiwara while raw has1.682s word from1182.671; overlapping 212–214 speaker cues mean native beginning/end should not be inferred.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1213,
+      "rawWord": "Enough,",
+      "sourceTimes": [
+        1184.533,
+        1184.893
+      ],
+      "originalConfidence": 0.709,
+      "originalEnglishDubCues": [
+        {
+          "cue": 213,
+          "start": 1182,
+          "end": 1185,
+          "text": "Fujiwara!"
+        },
+        {
+          "cue": 214,
+          "start": 1183,
+          "end": 1186,
+          "text": "Enough, Uro."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word Enough, contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1214,
+      "rawWord": "uro",
+      "sourceTimes": [
+        1184.987,
+        1185.367
+      ],
+      "originalConfidence": 0.75,
+      "originalEnglishDubCues": [
+        {
+          "cue": 213,
+          "start": 1182,
+          "end": 1185,
+          "text": "Fujiwara!"
+        },
+        {
+          "cue": 214,
+          "start": 1183,
+          "end": 1186,
+          "text": "Enough, Uro."
+        },
+        {
+          "cue": 215,
+          "start": 1185,
+          "end": 1187,
+          "text": "Quiet."
+        },
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "PROPER_NAME_URO_CASE",
+      "evidence": "CC214 uses Uro and canon confirms sorcerer Uro; raw uro lowercase. Case only, not an audio timing edit.",
+      "provisionalEffective": "Uro",
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1216,
+      "rawWord": "you",
+      "sourceTimes": [
+        1187.95,
+        1188.09
+      ],
+      "originalConfidence": 0.926,
+      "originalEnglishDubCues": [
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "UTTERANCE_START_CASE",
+      "evidence": "After quiet CC215, the next speaker says 'You and the Roach...' in CC216; raw lowercase you. New utterance case-only hypothesis, no full actor cut verification.",
+      "provisionalEffective": "You",
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1217,
+      "rawWord": "and",
+      "sourceTimes": [
+        1188.17,
+        1188.23
+      ],
+      "originalConfidence": 0.688,
+      "originalEnglishDubCues": [
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word and contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1218,
+      "rawWord": "the",
+      "sourceTimes": [
+        1188.25,
+        1188.31
+      ],
+      "originalConfidence": 0.054,
+      "originalEnglishDubCues": [
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "VERY_LOW_CONFIDENCE_WORD_0_054",
+      "evidence": "Raw the in 'You and the Roach' at1188.370s has confidence .054 while CC216 supports phrase; actor phoneme not independently confirmed.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1219,
+      "rawWord": "roach",
+      "sourceTimes": [
+        1188.35,
+        1188.65
+      ],
+      "originalConfidence": 0.856,
+      "originalEnglishDubCues": [
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word roach contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1220,
+      "rawWord": "were",
+      "sourceTimes": [
+        1188.69,
+        1188.871
+      ],
+      "originalConfidence": 0.594,
+      "originalEnglishDubCues": [
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word were contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1221,
+      "rawWord": "never",
+      "sourceTimes": [
+        1188.931,
+        1189.191
+      ],
+      "originalConfidence": 0.977,
+      "originalEnglishDubCues": [
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word never contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1222,
+      "rawWord": "invited",
+      "sourceTimes": [
+        1189.211,
+        1189.752
+      ],
+      "originalConfidence": 0.507,
+      "originalEnglishDubCues": [
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word invited contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1223,
+      "rawWord": "to",
+      "sourceTimes": [
+        1189.772,
+        1189.812
+      ],
+      "originalConfidence": 0.812,
+      "originalEnglishDubCues": [
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word to contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1224,
+      "rawWord": "my",
+      "sourceTimes": [
+        1189.892,
+        1190.112
+      ],
+      "originalConfidence": 0.966,
+      "originalEnglishDubCues": [
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word my contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1225,
+      "rawWord": "table",
+      "sourceTimes": [
+        1190.172,
+        1190.452
+      ],
+      "originalConfidence": 0.514,
+      "originalEnglishDubCues": [
+        {
+          "cue": 216,
+          "start": 1185,
+          "end": 1193,
+          "text": "You and the Roach were never invited to my table."
+        }
+      ],
+      "category": "MISSING_GRANITE_BLAST_SOURCE_SPEECH",
+      "evidence": "Original 'table' ends1190.452; CC217 'Granite Blast' at1191–1195 is not represented by any original indexed word until narrator returns1197.778. Must not silently omit potential real shouted attack or allocate CC-derived word clocks.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1226,
+      "rawWord": "Ishigori's",
+      "sourceTimes": [
+        1197.778,
+        1198.419
+      ],
+      "originalConfidence": 0.758,
+      "originalEnglishDubCues": [
+        {
+          "cue": 218,
+          "start": 1196,
+          "end": 1202,
+          "text": "Ishigori's technique is Cursed Energy Discharge."
+        }
+      ],
+      "category": "RESUMED_NARRATOR_AFTER_ATTACK_GAP",
+      "evidence": "Narrator 'Ishigori's technique...' begins1197.778 after unindexed attack cue; intro/source actor handoff needs source audio proof.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1250,
+      "rawWord": "Now...",
+      "sourceTimes": [
+        1217.398,
+        1221.64
+      ],
+      "originalConfidence": 0.976,
+      "originalEnglishDubCues": [
+        {
+          "cue": 220,
+          "start": 1217,
+          "end": 1219,
+          "text": "Now..."
+        },
+        {
+          "cue": 221,
+          "start": 1221,
+          "end": 1225,
+          "text": "Welcome to my table..."
+        }
+      ],
+      "category": "LONG_HELD_NOW_AND_CLOCK_OVERLAP",
+      "evidence": "Raw Now... from1217.398–1221.640 lasts4.242s, while CC220 Now ends1219 and CC221 Welcome starts1221; cannot burn native word over full hold, 2ms next-word overlap.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1251,
+      "rawWord": "Welcome",
+      "sourceTimes": [
+        1221.638,
+        1222.12
+      ],
+      "originalConfidence": 0.82,
+      "originalEnglishDubCues": [
+        {
+          "cue": 221,
+          "start": 1221,
+          "end": 1225,
+          "text": "Welcome to my table..."
+        }
+      ],
+      "category": "CLOCK_OVERLAP_WITH_NOW",
+      "evidence": "Welcome at1221.638 starts0.002s before Now... ends1221.640; source word timestamps must remain immutable and caption collisions guarded.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1255,
+      "rawWord": "Okotsu.",
+      "sourceTimes": [
+        1225.33,
+        1225.952
+      ],
+      "originalConfidence": 0.845,
+      "originalEnglishDubCues": [
+        {
+          "cue": 222,
+          "start": 1225,
+          "end": 1230,
+          "text": "Okotsu. Rika, let's go."
+        }
+      ],
+      "category": "CANONICAL_OKKOTSU_SURNAME",
+      "evidence": "Raw/CC 'Okotsu.' versus canonical 'Okkotsu.', one-token orthography only, retaining source clock.",
+      "provisionalEffective": "Okkotsu.",
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1256,
+      "rawWord": "Rika,",
+      "sourceTimes": [
+        1227.376,
+        1227.757
+      ],
+      "originalConfidence": 0.878,
+      "originalEnglishDubCues": [
+        {
+          "cue": 222,
+          "start": 1225,
+          "end": 1230,
+          "text": "Okotsu. Rika, let's go."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word Rika, contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1257,
+      "rawWord": "let's",
+      "sourceTimes": [
+        1228.459,
+        1228.64
+      ],
+      "originalConfidence": 0.901,
+      "originalEnglishDubCues": [
+        {
+          "cue": 222,
+          "start": 1225,
+          "end": 1230,
+          "text": "Okotsu. Rika, let's go."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word let's contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1258,
+      "rawWord": "go.",
+      "sourceTimes": [
+        1228.68,
+        1228.861
+      ],
+      "originalConfidence": 0.869,
+      "originalEnglishDubCues": [
+        {
+          "cue": 222,
+          "start": 1225,
+          "end": 1230,
+          "text": "Okotsu. Rika, let's go."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word go. contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1259,
+      "rawWord": "Okotsu",
+      "sourceTimes": [
+        1233.99,
+        1234.651
+      ],
+      "originalConfidence": 0.901,
+      "originalEnglishDubCues": [
+        {
+          "cue": 223,
+          "start": 1233,
+          "end": 1241,
+          "text": "Okotsu can discharge a high volume of cursed energy, but only while Rika is completely manifested."
+        }
+      ],
+      "category": "CANONICAL_OKKOTSU_SURNAME",
+      "evidence": "Raw/CC 'Okotsu' versus canonical 'Okkotsu', text normalization only, native voice not heard.",
+      "provisionalEffective": "Okkotsu",
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1260,
+      "rawWord": "can",
+      "sourceTimes": [
+        1234.751,
+        1234.892
+      ],
+      "originalConfidence": 0.951,
+      "originalEnglishDubCues": [
+        {
+          "cue": 223,
+          "start": 1233,
+          "end": 1241,
+          "text": "Okotsu can discharge a high volume of cursed energy, but only while Rika is completely manifested."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word can contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1261,
+      "rawWord": "discharge",
+      "sourceTimes": [
+        1234.952,
+        1235.453
+      ],
+      "originalConfidence": 0.9,
+      "originalEnglishDubCues": [
+        {
+          "cue": 223,
+          "start": 1233,
+          "end": 1241,
+          "text": "Okotsu can discharge a high volume of cursed energy, but only while Rika is completely manifested."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word discharge contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1275,
+      "rawWord": "However,",
+      "sourceTimes": [
+        1240.982,
+        1241.323
+      ],
+      "originalConfidence": 0.898,
+      "originalEnglishDubCues": [
+        {
+          "cue": 223,
+          "start": 1233,
+          "end": 1241,
+          "text": "Okotsu can discharge a high volume of cursed energy, but only while Rika is completely manifested."
+        },
+        {
+          "cue": 224,
+          "start": 1240,
+          "end": 1247,
+          "text": "However, his maximum output is slightly inferior to So Ishigori's."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word However, contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1276,
+      "rawWord": "his",
+      "sourceTimes": [
+        1241.804,
+        1241.964
+      ],
+      "originalConfidence": 0.782,
+      "originalEnglishDubCues": [
+        {
+          "cue": 224,
+          "start": 1240,
+          "end": 1247,
+          "text": "However, his maximum output is slightly inferior to So Ishigori's."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word his contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1277,
+      "rawWord": "maximum",
+      "sourceTimes": [
+        1242.064,
+        1242.565
+      ],
+      "originalConfidence": 0.943,
+      "originalEnglishDubCues": [
+        {
+          "cue": 224,
+          "start": 1240,
+          "end": 1247,
+          "text": "However, his maximum output is slightly inferior to So Ishigori's."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word maximum contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1278,
+      "rawWord": "output",
+      "sourceTimes": [
+        1242.705,
+        1243.106
+      ],
+      "originalConfidence": 0.975,
+      "originalEnglishDubCues": [
+        {
+          "cue": 224,
+          "start": 1240,
+          "end": 1247,
+          "text": "However, his maximum output is slightly inferior to So Ishigori's."
+        }
+      ],
+      "category": "CONTEXTUAL_CC_LEXICAL_MATCH_SOURCE_AUDIO_CLOCK_NOT_CERTIFIED",
+      "evidence": "Original raw word output contextual meaning considered against cited original dubbed CC; no source-phoneme listening or certified actor word time.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    },
+    {
+      "originalIndex": 1279,
+      "rawWord": "is",
+      "sourceTimes": [
+        1243.226,
+        1243.286
+      ],
+      "originalConfidence": 0.914,
+      "originalEnglishDubCues": [
+        {
+          "cue": 224,
+          "start": 1240,
+          "end": 1247,
+          "text": "However, his maximum output is slightly inferior to So Ishigori's."
+        }
+      ],
+      "category": "SENTENCE_CONTINUES_NEXT_BATCH",
+      "evidence": "Raw is at1243.226–1243.286 ends current shard; raw1280 slightly continues same narration clause. No invented missing word or endpoint.",
+      "provisionalEffective": null,
+      "actorWordClockApproved": false,
+      "originalIndexTimeConfidencePreserved": true,
+      "springFinalApproved": false
+    }
+  ],
+  "gapsAtLeast3Seconds": [
+    {
+      "betweenOriginalIndexes": [
+        1125,
+        1126
+      ],
+      "sourceSeconds": [
+        1116.508,
+        1119.552
+      ],
+      "seconds": 3.044,
+      "dubbedCueEvidence": [
+        {
+          "cue": 199,
+          "seconds": [
+            1114,
+            1117
+          ],
+          "text": "settle this nice and sweet."
+        },
+        {
+          "cue": 200,
+          "seconds": [
+            1119,
+            1124
+          ],
+          "text": "At that moment, the black devil of the modern age."
+        }
+      ],
+      "safeToCallSilence": false,
+      "unindexedSpeechConfirmedFromAudio": false,
+      "originalActorNativeCaptionTimingReady": false,
+      "note": "Speech or pause cannot be decided using raw indexed coverage or CC cue timing alone."
+    },
+    {
+      "betweenOriginalIndexes": [
+        1190,
+        1191
+      ],
+      "sourceSeconds": [
+        1153.335,
+        1156.517
+      ],
+      "seconds": 3.182,
+      "dubbedCueEvidence": [
+        {
+          "cue": 207,
+          "seconds": [
+            1151,
+            1155
+          ],
+          "text": "And so the barriers..."
+        },
+        {
+          "cue": 208,
+          "seconds": [
+            1156,
+            1158
+          ],
+          "text": "collapsed."
+        }
+      ],
+      "safeToCallSilence": false,
+      "unindexedSpeechConfirmedFromAudio": false,
+      "originalActorNativeCaptionTimingReady": false,
+      "note": "May be intentional narrator pause around barrier collapse and aftermath; subtitle cue wall clock not native timing."
+    },
+    {
+      "betweenOriginalIndexes": [
+        1191,
+        1192
+      ],
+      "sourceSeconds": [
+        1157.218,
+        1163.426
+      ],
+      "seconds": 6.208,
+      "dubbedCueEvidence": [
+        {
+          "cue": 208,
+          "seconds": [
+            1156,
+            1158
+          ],
+          "text": "collapsed."
+        },
+        {
+          "cue": 209,
+          "seconds": [
+            1163,
+            1166
+          ],
+          "text": "How's Kuro-Orushi still alive?"
+        }
+      ],
+      "safeToCallSilence": false,
+      "unindexedSpeechConfirmedFromAudio": false,
+      "originalActorNativeCaptionTimingReady": false,
+      "note": "May be intentional narrator pause around barrier collapse and aftermath; subtitle cue wall clock not native timing."
+    },
+    {
+      "betweenOriginalIndexes": [
+        1205,
+        1206
+      ],
+      "sourceSeconds": [
+        1173.763,
+        1181.05
+      ],
+      "seconds": 7.287,
+      "dubbedCueEvidence": [
+        {
+          "cue": 210,
+          "seconds": [
+            1166,
+            1174
+          ],
+          "text": "Damn, I can't use my technique right after Domain"
+        },
+        {
+          "cue": 211,
+          "seconds": [
+            1173,
+            1175
+          ],
+          "text": "Expansion."
+        },
+        {
+          "cue": 212,
+          "seconds": [
+            1181,
+            1184
+          ],
+          "text": "How dare you take my arm!"
+        }
+      ],
+      "safeToCallSilence": false,
+      "unindexedSpeechConfirmedFromAudio": false,
+      "originalActorNativeCaptionTimingReady": false,
+      "note": "Speech or pause cannot be decided using raw indexed coverage or CC cue timing alone."
+    },
+    {
+      "betweenOriginalIndexes": [
+        1225,
+        1226
+      ],
+      "sourceSeconds": [
+        1190.452,
+        1197.778
+      ],
+      "seconds": 7.326,
+      "dubbedCueEvidence": [
+        {
+          "cue": 216,
+          "seconds": [
+            1185,
+            1193
+          ],
+          "text": "You and the Roach were never invited to my table."
+        },
+        {
+          "cue": 217,
+          "seconds": [
+            1191,
+            1195
+          ],
+          "text": "Granite Blast."
+        },
+        {
+          "cue": 218,
+          "seconds": [
+            1196,
+            1202
+          ],
+          "text": "Ishigori's technique is Cursed Energy Discharge."
+        }
+      ],
+      "safeToCallSilence": false,
+      "unindexedSpeechConfirmedFromAudio": false,
+      "originalActorNativeCaptionTimingReady": false,
+      "note": "Potential important unindexed attack shout 'Granite Blast' from dub CC217 around1191-1195, without source-original aligned words."
+    },
+    {
+      "betweenOriginalIndexes": [
+        1249,
+        1250
+      ],
+      "sourceSeconds": [
+        1208.734,
+        1217.398
+      ],
+      "seconds": 8.664,
+      "dubbedCueEvidence": [
+        {
+          "cue": 219,
+          "seconds": [
+            1201,
+            1209
+          ],
+          "text": "It's an extremely simple attack, but it performs just as well, even when his technique is burnt out."
+        },
+        {
+          "cue": 220,
+          "seconds": [
+            1217,
+            1219
+          ],
+          "text": "Now..."
+        }
+      ],
+      "safeToCallSilence": false,
+      "unindexedSpeechConfirmedFromAudio": false,
+      "originalActorNativeCaptionTimingReady": false,
+      "note": "Action gap before long-held Now... with CC220 beginning1217; source audio must establish actual actor speech."
+    },
+    {
+      "betweenOriginalIndexes": [
+        1258,
+        1259
+      ],
+      "sourceSeconds": [
+        1228.861,
+        1233.99
+      ],
+      "seconds": 5.129,
+      "dubbedCueEvidence": [
+        {
+          "cue": 222,
+          "seconds": [
+            1225,
+            1230
+          ],
+          "text": "Okotsu. Rika, let's go."
+        },
+        {
+          "cue": 223,
+          "seconds": [
+            1233,
+            1241
+          ],
+          "text": "Okotsu can discharge a high volume of cursed energy, but only while Rika is completely manifested."
+        }
+      ],
+      "safeToCallSilence": false,
+      "unindexedSpeechConfirmedFromAudio": false,
+      "originalActorNativeCaptionTimingReady": false,
+      "note": "Speech or pause cannot be decided using raw indexed coverage or CC cue timing alone."
+    }
+  ],
+  "unindexedDialogueAndAffectedPhrases": [
+    {
+      "seconds": [
+        1110.358,
+        1116.508
+      ],
+      "originalIndexes": [
+        1118,
+        1125
+      ],
+      "cc": [
+        197,
+        198,
+        199
+      ],
+      "issue": "Speaker-overlapped / CC-spliced barrier continuation and `Let's settle...`; raw1119/1120 crossed phase boundary; no full original-acoustic sentence and speaker cut proof.",
+      "type": "UNSAFE_BOUNDARY",
+      "audioEvidenceIssues": [
+        3108,
+        3109
+      ]
+    },
+    {
+      "seconds": [
+        1128.445,
+        1131.869
+      ],
+      "originalIndexes": [
+        1145,
+        1148
+      ],
+      "cc": [
+        202
+      ],
+      "issue": "Narrator lexical ASR `berries` vs original English CC `barriers` and narrative semantics; lexical proposal credible, but2.603s raw timing hold unsafe.",
+      "type": "WORD_LEXICAL_AND_ALIGNMENT"
+    },
+    {
+      "seconds": [
+        1132.569,
+        1140.068
+      ],
+      "originalIndexes": [
+        1149,
+        1158
+      ],
+      "cc": [
+        203,
+        204
+      ],
+      "issue": "Phonetic `Kuroo Urushi` and fused `Sokuro Urushi` versus canonical Kurourushi / `So Kurourushi`; name span normalization plausible, raw word segmentation must not be silently modified.",
+      "type": "CHARACTER_NAME_SPAN"
+    },
+    {
+      "seconds": [
+        1152.594,
+        1157.218
+      ],
+      "originalIndexes": [
+        1190,
+        1191
+      ],
+      "cc": [
+        207,
+        208
+      ],
+      "issue": "Narrator barriers ... collapsed separated by 3.182s raw word-free span, plausible dramatic pause, not evidence of missing word.",
+      "type": "UTTERANCE_PAUSE"
+    },
+    {
+      "seconds": [
+        1163.426,
+        1170.816
+      ],
+      "originalIndexes": [
+        1192,
+        1196
+      ],
+      "cc": [
+        209,
+        210
+      ],
+      "issue": "Raw `Kudo Urushi's still alive! Tim,` vs CC `How's Kuro-Orushi still alive? Damn,`; garbled name/possible missing how's and raw Tim5.948s. No secure single-word correction/timing.",
+      "type": "TRUE_LEXICAL_AMBIGUITY"
+    },
+    {
+      "seconds": [
+        1190.452,
+        1197.778
+      ],
+      "originalIndexes": [
+        1225,
+        1226
+      ],
+      "cc": [
+        217
+      ],
+      "issue": "Original dub CC217 has `Granite Blast` ~1191–1195 with zero corresponding original raw indexed speech. Needs legitimate source-dub aligned evidence if selected; do not copy CC cue clock or assert silent.",
+      "type": "POSSIBLE_GENUINE_UNINDEXED_SPEECH"
+    },
+    {
+      "seconds": [
+        1217.398,
+        1222.12
+      ],
+      "originalIndexes": [
+        1250,
+        1251
+      ],
+      "cc": [
+        220,
+        221
+      ],
+      "issue": "Original Now... very long4.242s and source word overlap with Welcome; lexical phrase credible but precise native timing unsafe.",
+      "type": "OVERLONG_CLOCK"
+    },
+    {
+      "seconds": [
+        1240.982,
+        1243.767
+      ],
+      "originalIndexes": [
+        1275,
+        1280
+      ],
+      "cc": [
+        224
+      ],
+      "issue": "Narrator `However, his maximum output is slightly ...` extends into next shard; do not infer missing speech or truncate.",
+      "type": "BATCH_CONTINUATION"
+    }
+  ],
+  "additionalSourceCaptionUnsafeSpans": [
+    {
+      "source": [
+        1110.358,
+        1116.508
+      ],
+      "ref": [
+        3108,
+        3109,
+        3083
+      ],
+      "risk": "Previously unresolved overlap across previous clip and raw1120 Let's settle; no new acoustic success asserted"
+    },
+    {
+      "source": [
+        1128.445,
+        1131.869
+      ],
+      "ref": [
+        3081,
+        3083
+      ],
+      "risk": "barriers wording strong; raw berries. word-clock hold 2.603s and source spoken phoneme unsupported"
+    },
+    {
+      "source": [
+        1132.569,
+        1140.068
+      ],
+      "ref": [
+        3081,
+        3083
+      ],
+      "risk": "Raw Kuroo Urushi and Sokuro Urushi; canonical Kurourushi requires word regrouping, not one-to-one time substitution"
+    },
+    {
+      "source": [
+        1163.426,
+        1170.816
+      ],
+      "ref": [
+        3081,
+        3083
+      ],
+      "risk": "How's Kurourushi still alive? Damn vs raw Kudo Urushi's ... Tim, held5.948s; raw/CC both flawed"
+    },
+    {
+      "source": [
+        1190.452,
+        1197.778
+      ],
+      "ref": [
+        3081,
+        3083
+      ],
+      "risk": "CC217 Granite Blast unindexed in imported WhisperX; no genuine absolute word alignment"
+    },
+    {
+      "source": [
+        1217.398,
+        1221.643
+      ],
+      "ref": [
+        3081,
+        3083
+      ],
+      "risk": "Now 4.242s held and 0.002s overlaps Welcome; reject raw hold as certified actor word duration"
+    }
+  ],
+  "independentProvisionalTextCorrections": [
+    {
+      "originalIndex": 1120,
+      "raw": "let's",
+      "proposal": "Let's",
+      "originalTime": [
+        1114.645,
+        1114.846
+      ],
+      "source": {
+        "originalSpringWordContextIssue": 3081,
+        "EnglishDubCCIssue": 3083,
+        "earlierSourceMatchedDomainDiagnostics": [
+          3108,
+          3109
+        ],
+        "SpringVerificationReadbackIssue": 3215,
+        "springReadbackStatus": "HTTP_404_NO_VERIFICATION"
+      },
+      "kind": "TEXT_CASE_ONLY",
+      "draftUnapproved": true,
+      "originalClockNeverRetimed": true
+    },
+    {
+      "originalIndex": 1126,
+      "raw": "at",
+      "proposal": "At",
+      "originalTime": [
+        1119.552,
+        1119.652
+      ],
+      "source": {
+        "originalSpringWordContextIssue": 3081,
+        "EnglishDubCCIssue": 3083,
+        "earlierSourceMatchedDomainDiagnostics": [
+          3108,
+          3109
+        ],
+        "SpringVerificationReadbackIssue": 3215,
+        "springReadbackStatus": "HTTP_404_NO_VERIFICATION"
+      },
+      "kind": "TEXT_CASE_ONLY",
+      "draftUnapproved": true,
+      "originalClockNeverRetimed": true
+    },
+    {
+      "originalIndex": 1148,
+      "raw": "berries.",
+      "proposal": "barriers.",
+      "originalTime": [
+        1129.266,
+        1131.869
+      ],
+      "source": {
+        "originalSpringWordContextIssue": 3081,
+        "EnglishDubCCIssue": 3083,
+        "earlierSourceMatchedDomainDiagnostics": [
+          3108,
+          3109
+        ],
+        "SpringVerificationReadbackIssue": 3215,
+        "springReadbackStatus": "HTTP_404_NO_VERIFICATION"
+      },
+      "kind": "CANONICAL_ORTHOGRAPHY",
+      "draftUnapproved": true,
+      "originalClockNeverRetimed": true
+    },
+    {
+      "originalIndex": 1187,
+      "raw": "and",
+      "proposal": "And",
+      "originalTime": [
+        1152.033,
+        1152.134
+      ],
+      "source": {
+        "originalSpringWordContextIssue": 3081,
+        "EnglishDubCCIssue": 3083,
+        "earlierSourceMatchedDomainDiagnostics": [
+          3108,
+          3109
+        ],
+        "SpringVerificationReadbackIssue": 3215,
+        "springReadbackStatus": "HTTP_404_NO_VERIFICATION"
+      },
+      "kind": "TEXT_CASE_ONLY",
+      "draftUnapproved": true,
+      "originalClockNeverRetimed": true
+    },
+    {
+      "originalIndex": 1214,
+      "raw": "uro",
+      "proposal": "Uro",
+      "originalTime": [
+        1184.987,
+        1185.367
+      ],
+      "source": {
+        "originalSpringWordContextIssue": 3081,
+        "EnglishDubCCIssue": 3083,
+        "earlierSourceMatchedDomainDiagnostics": [
+          3108,
+          3109
+        ],
+        "SpringVerificationReadbackIssue": 3215,
+        "springReadbackStatus": "HTTP_404_NO_VERIFICATION"
+      },
+      "kind": "TEXT_CASE_ONLY",
+      "draftUnapproved": true,
+      "originalClockNeverRetimed": true
+    },
+    {
+      "originalIndex": 1216,
+      "raw": "you",
+      "proposal": "You",
+      "originalTime": [
+        1187.95,
+        1188.09
+      ],
+      "source": {
+        "originalSpringWordContextIssue": 3081,
+        "EnglishDubCCIssue": 3083,
+        "earlierSourceMatchedDomainDiagnostics": [
+          3108,
+          3109
+        ],
+        "SpringVerificationReadbackIssue": 3215,
+        "springReadbackStatus": "HTTP_404_NO_VERIFICATION"
+      },
+      "kind": "TEXT_CASE_ONLY",
+      "draftUnapproved": true,
+      "originalClockNeverRetimed": true
+    },
+    {
+      "originalIndex": 1255,
+      "raw": "Okotsu.",
+      "proposal": "Okkotsu.",
+      "originalTime": [
+        1225.33,
+        1225.952
+      ],
+      "source": {
+        "originalSpringWordContextIssue": 3081,
+        "EnglishDubCCIssue": 3083,
+        "earlierSourceMatchedDomainDiagnostics": [
+          3108,
+          3109
+        ],
+        "SpringVerificationReadbackIssue": 3215,
+        "springReadbackStatus": "HTTP_404_NO_VERIFICATION"
+      },
+      "kind": "TEXT_CASE_ONLY",
+      "draftUnapproved": true,
+      "originalClockNeverRetimed": true
+    },
+    {
+      "originalIndex": 1259,
+      "raw": "Okotsu",
+      "proposal": "Okkotsu",
+      "originalTime": [
+        1233.99,
+        1234.651
+      ],
+      "source": {
+        "originalSpringWordContextIssue": 3081,
+        "EnglishDubCCIssue": 3083,
+        "earlierSourceMatchedDomainDiagnostics": [
+          3108,
+          3109
+        ],
+        "SpringVerificationReadbackIssue": 3215,
+        "springReadbackStatus": "HTTP_404_NO_VERIFICATION"
+      },
+      "kind": "TEXT_CASE_ONLY",
+      "draftUnapproved": true,
+      "originalClockNeverRetimed": true
+    }
+  ],
+  "newDisputeDisposition": {
+    "range": [
+      1163.426,
+      1170.816
+    ],
+    "raw": "Kudo Urushi's still alive! Tim,",
+    "caption": "How's Kuro-Orushi still alive? Damn,",
+    "judgment": "STRONG_CONTEXTUAL_DAMN_HYPOTHESIS_BUT_NOT_ONE_TO_ONE_TIMED_CORRECTION; no arbitrary replacement or fake source word duration",
+    "sourceWordClockPreserved": true
+  },
+  "comparisonWithPriorPass1": {
+    "allFlaggedPositionsReviewed": 62,
+    "allSevenGapsReviewed": true,
+    "allEightTextDraftsAgreeContextually": true,
+    "originalAuthoritativeTextIndexTimeConfidenceMatched": 160,
+    "blockingUnanchoredDialogue": [
+      "Kurourushi phrase token segmentation",
+      "Kudo / How's original opening",
+      "Tim vs Damn, long raw hold",
+      "Granite Blast unindexed native speech",
+      "overlong Now and 2ms overlap"
+    ],
+    "noEffectiveOverlayApproved": true
+  },
+  "canonicalPlotFact": "Three simultaneous Domain Expansions are Yuta, Uro, Ryu. Kurourushi intrudes and causes barrier collapse; Kurourushi does not activate a fourth Domain. This is a later editorial constraint, not a verified actor-caption or script approval.",
+  "safety": {
+    "fullOriginalWhisperxLocalWindowsPreserved": 140,
+    "originalAudioStream": 1,
+    "engine": "WHISPER_X",
+    "model": "medium.en",
+    "windowDurationSeconds": 14,
+    "windowOverlapSeconds": 2,
+    "originalActorPlaybackSpeed": 1,
+    "wholeEpisodeRerun": false,
+    "newSourceAudioProbe": false,
+    "paidGpu": false,
+    "stableAudioCodeChanged": false,
+    "renderStarted": false,
+    "creativeLocked": false,
+    "youtubeUploadOrPublication": false,
+    "allProposalsUnapproved": true,
+    "nativeSourceCaptionReady": false
+  },
+  "springVerification": {
+    "latestPreviouslyConfirmedIssue": 3244,
+    "httpStatus": 404,
+    "recordExists": false,
+    "ready": false,
+    "note": "Last successful live Spring readback #3244 reported no current full episode verification. This phase's attempted fresh control create was blocked before issue creation; do not claim new readback or Spring READY."
+  },
+  "next": "Phase54 independent source119-only targeted Correction Pass2 original indexes1280–1439; then1440–1599 and final1600–1732, both targeted correction union/omission adjudication, evidenced effective overlay, full Spring submit and independent READY/zero ambiguities before media/creative/render."
+}
