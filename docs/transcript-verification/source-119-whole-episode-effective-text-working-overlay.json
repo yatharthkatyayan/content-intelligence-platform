@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
-  "stage": "P03_OPEN_74_ONE_TO_ONE_EDITS_27_PROVISIONAL_PHRASES_11_UNINDEXED_ACTOR_1990_CANDIDATE_TOKENS",
+  "stage": "P03_OPEN_74_INDEXED_PATCHES_30_PROVISIONAL_SPANS_11_SOURCE_DETACHED_LINES_1987_CHRONOLOGICAL_CANDIDATES",
   "rawIndexedWords": 1733,
   "rawEpisodeCacheWindows": 140,
   "immutableRawIndexesAndWordClocks": true,
@@ -29,11 +29,11 @@
     "submittedToSpring": false,
     "freshSpringReadbackIssue": 3297,
     "freshSpringReadbackHttpStatus": 404,
-    "integratedProvisionalMultiwordPhraseSpans": 27,
-    "integratedIndexedCandidateWords": 1959,
+    "integratedProvisionalMultiwordPhraseSpans": 30,
+    "integratedIndexedCandidateWords": 1956,
     "detachedSourceActorUtteranceCandidates": 11,
     "detachedOriginalDubActorCandidateWords": 31,
-    "integratedChronologicalCandidateWords": 1990
+    "integratedChronologicalCandidateWords": 1987
   },
   "externalLexicalReferenceCandidates": [
     {
@@ -121,7 +121,10 @@
         135.814,
         136.034
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "supersededByCanonicalPhraseSpan": "211-212",
+      "originalIndexAndNativeClockPreserved": true,
+      "finalActorWordClockApproval": false
     },
     {
       "index": 212,
@@ -137,7 +140,10 @@
         136.154,
         136.975
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "supersededByCanonicalPhraseSpan": "211-212",
+      "originalIndexAndNativeClockPreserved": true,
+      "finalActorWordClockApproval": false
     },
     {
       "index": 235,
@@ -153,7 +159,10 @@
         176.076,
         176.477
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "supersededByCanonicalPhraseSpan": "234-235",
+      "originalIndexAndNativeClockPreserved": true,
+      "finalActorWordClockApproval": false
     },
     {
       "index": 252,
@@ -203,7 +212,10 @@
         207.028,
         207.428
       ],
-      "isSourceAudioNativeWordClockCertified": false
+      "isSourceAudioNativeWordClockCertified": false,
+      "supersededByCanonicalPhraseSpan": "279-280",
+      "originalIndexAndNativeClockPreserved": true,
+      "finalActorWordClockApproval": false
     },
     {
       "index": 345,
@@ -22413,7 +22425,7 @@
     "ready": false,
     "zeroAmbiguityCertified": false,
     "canBeSentNow": false,
-    "reason": "Source119 corrected effective draft still provisional, 74 individual patches, 27 phrase changes, 11 detached actor speech candidates; local source336? actually control3325 aligned missed run and Kurourushi, but whole-episode actor/CC proof incomplete, no Spring submission."
+    "reason": "Canonical Kurourushi unified across original CC/name occurrences; 30 expanded/suppressed phrase spans, 74 existing one-to-one indexes, 11 actor source-omission candidates. Raw1733/140 unchanged. Final Spring full episode not approved or submitted."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
   "next": "Reconcile other missing/garbled dubbed actor utterances, especially the four raw indexes519-522 → two-token candidate Granite Blast (see source-119-470s-granite-blast-lexical-repair-candidate.json), and all real gap clusters, with independently checked English dub variant/context, approve lexical overlay and submit actual complete Spring verifier only when justified. Do not retime original raw words."
