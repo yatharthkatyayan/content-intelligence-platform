@@ -1,5 +1,12 @@
 # Content Platform Agent Instructions
 
+## 2026-10-11 SOURCE119 USER DECISION — square framing + Topaz-style finishing AFTER audio
+
+**Mandatory for anime scene/render/finishing agents.** Read the current [source119 square/Topaz/scene-finish decision](docs/short-production-runs/2026-10-11-source119-square-topaz-scene-finishing-decision.md) and active source119 run before doing creative planning. The user explicitly selected **this next Yuta Triple Domain Short** for an experimentally **larger square active video frame** that better preserves broad anime Domain/group action; knowingly accepts less tall-phone fill from possible native 1:1 output. After the already mandatory source119 audio/caption gates pass, A/B/C compare existing 3:4 portrait-in-9:16 control, **1:1 active footage viewport inside native 9:16**, and actual **1:1 exported square Short**. Do not conflate those formats, switch all future Shorts to square, or promise more views.
+
+Also prioritize **Topaz-Video-AI-inspired visual quality** (cleaner anime edges/detail/gradients, tasteful denoising/dehalo, honest upscale, temporally stable footage). Benchmark locally feasible existing open-source Real-ESRGAN AnimeVideo-v3/Anime4K and clean FFmpeg baseline; Topaz proprietary models are a **reference, not a paid or installed dependency**. Demand **scene/section-specific creative color design**, avoiding gloomy one-grade-for-every-shot presets. Current renderer has one request-wide pictureGrade; square canvas/per-shot grading/AI enhancement are **planned experiments, not deployed features**. Never alter stable audio or launch rendering/paid processing during source119 transcript correction. **Audio FIRST:** final verified lexical/omission overlay, Spring READY/zero ambiguity and safe original-actor/creator caption-TTS/PTS before visual implementations. All source actor speech stays natural1.0×. Maintain user-only manual YouTube Studio publishing. This new creative request does NOT override the caption P0 below.
+
+
 ## 2026-10-11 P0 SUPERSEDING RULE — TWO COMPLETE CAPTION PASSES INCLUDE CORRECTIONS
 
 **Read this before any anime audio, captions, episode intelligence, Short planning or render.** This newer user decision **overrides** the earlier 2026-10-11 wording below that could be read as requiring two whole-episode caption reviews **plus** two routinely separate correction passes for every future episode.
