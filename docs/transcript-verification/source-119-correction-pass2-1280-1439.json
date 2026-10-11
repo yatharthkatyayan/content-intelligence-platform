@@ -1,0 +1,5164 @@
+{
+  "schema": "source119-targeted-independent-correction-pass2-v1",
+  "phase": 54,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "episode": "Jujutsu Kaisen S03E12 — English Dub; Yuta Triple Domain aftermath",
+  "status": "CORRECTION_PASS2_SCOPE_1280_1439_CONTEXTUAL_RISK_REVIEWED_EFFECTIVE_CORRECTIONS_NOT_APPROVED",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "scope": {
+    "startOriginalIndex": 1280,
+    "endOriginalIndex": 1439,
+    "comparedImmutableOriginalWordCount": 160,
+    "priorReviewedCorrectionPass2OriginalThrough": 1279,
+    "newCumulativeReviewedCorrectionPass2OriginalIndexScope": 1440,
+    "originalTotalWordCount": 1733,
+    "scopePercent": 83.09,
+    "nextOriginalIndex": 1440
+  },
+  "evidenceAndMethod": "Read complete authoritative Spring original WHISPER_X words issue3081 (all 15 pieces reconstructed as one JSON) and original English dubbed CC issue3083 (two pieces, 298 source cues), contextual original episode sentences and all index-specific source timing. Re-evaluated flagged discrepancy classes and gaps, compared each original index/text/time/confidence against historic Pass1 and original independent contextual Pass2 and existing targeted correction Pass1. Prior decisions were visible; do not claim strict blinded independence. No ChatGPT direct acoustic hearing and no new source processing. CC time windows never treated as actor-word timing.",
+  "sources": {
+    "originalSpringContextIssue": 3081,
+    "originalEnglishDubCCIssue": 3083,
+    "historicalContextPass1": "docs/transcript-verification/source-119-pass1-ledger.json",
+    "historicalContextPass2": "docs/transcript-verification/source-119-pass2-1280-1439.json",
+    "priorTargetedCorrectionPass1": "docs/transcript-verification/source-119-correction-pass1-1280-1439.json",
+    "priorPass2Checkpoint": "docs/transcript-verification/source-119-correction-pass2-1120-1279.json",
+    "genuineOriginalAudioDiagnosticForThisBatch": null
+  },
+  "originalIdentity": {
+    "originalWordsCrosschecked": 160,
+    "rawIdentityTextStartEndWhisperConfidenceMismatches": 0,
+    "originalWordOrTimeChanges": 0,
+    "originalSourceConfigFingerprintsPreserved": true
+  },
+  "all160IndexedSourceWords": [
+    {
+      "originalIndex": 1280,
+      "originalWord": "slightly",
+      "sourceClock": [
+        1243.346,
+        1243.767
+      ],
+      "sourceWhisperConfidence": 0.872,
+      "originalEnglishDubCCIds": [
+        224
+      ]
+    },
+    {
+      "originalIndex": 1281,
+      "originalWord": "inferior",
+      "sourceClock": [
+        1243.847,
+        1244.388
+      ],
+      "sourceWhisperConfidence": 0.864,
+      "originalEnglishDubCCIds": [
+        224
+      ]
+    },
+    {
+      "originalIndex": 1282,
+      "originalWord": "to",
+      "sourceClock": [
+        1244.448,
+        1244.528
+      ],
+      "sourceWhisperConfidence": 0.716,
+      "originalEnglishDubCCIds": [
+        224
+      ]
+    },
+    {
+      "originalIndex": 1283,
+      "originalWord": "Ishigori's.",
+      "sourceClock": [
+        1244.629,
+        1245.33
+      ],
+      "sourceWhisperConfidence": 0.709,
+      "originalEnglishDubCCIds": [
+        224
+      ]
+    },
+    {
+      "originalIndex": 1284,
+      "originalWord": "So",
+      "sourceClock": [
+        1245.923,
+        1246.064
+      ],
+      "sourceWhisperConfidence": 0.876,
+      "originalEnglishDubCCIds": [
+        224,
+        225
+      ]
+    },
+    {
+      "originalIndex": 1285,
+      "originalWord": "he",
+      "sourceClock": [
+        1246.104,
+        1246.184
+      ],
+      "sourceWhisperConfidence": 0.954,
+      "originalEnglishDubCCIds": [
+        224,
+        225
+      ]
+    },
+    {
+      "originalIndex": 1286,
+      "originalWord": "planned",
+      "sourceClock": [
+        1246.244,
+        1246.545
+      ],
+      "sourceWhisperConfidence": 0.877,
+      "originalEnglishDubCCIds": [
+        224,
+        225
+      ]
+    },
+    {
+      "originalIndex": 1287,
+      "originalWord": "to",
+      "sourceClock": [
+        1246.585,
+        1246.685
+      ],
+      "sourceWhisperConfidence": 0.833,
+      "originalEnglishDubCCIds": [
+        224,
+        225
+      ]
+    },
+    {
+      "originalIndex": 1288,
+      "originalWord": "charge",
+      "sourceClock": [
+        1246.765,
+        1247.166
+      ],
+      "sourceWhisperConfidence": 0.976,
+      "originalEnglishDubCCIds": [
+        224,
+        225
+      ]
+    },
+    {
+      "originalIndex": 1289,
+      "originalWord": "and",
+      "sourceClock": [
+        1247.246,
+        1247.346
+      ],
+      "sourceWhisperConfidence": 0.794,
+      "originalEnglishDubCCIds": [
+        225
+      ]
+    },
+    {
+      "originalIndex": 1290,
+      "originalWord": "unleash",
+      "sourceClock": [
+        1247.546,
+        1247.907
+      ],
+      "sourceWhisperConfidence": 0.795,
+      "originalEnglishDubCCIds": [
+        225
+      ]
+    },
+    {
+      "originalIndex": 1291,
+      "originalWord": "his",
+      "sourceClock": [
+        1247.927,
+        1248.047
+      ],
+      "sourceWhisperConfidence": 0.738,
+      "originalEnglishDubCCIds": [
+        225
+      ]
+    },
+    {
+      "originalIndex": 1292,
+      "originalWord": "cursed",
+      "sourceClock": [
+        1248.127,
+        1248.408
+      ],
+      "sourceWhisperConfidence": 0.861,
+      "originalEnglishDubCCIds": [
+        225
+      ]
+    },
+    {
+      "originalIndex": 1293,
+      "originalWord": "energy",
+      "sourceClock": [
+        1248.508,
+        1248.829
+      ],
+      "sourceWhisperConfidence": 0.832,
+      "originalEnglishDubCCIds": [
+        225
+      ]
+    },
+    {
+      "originalIndex": 1294,
+      "originalWord": "before",
+      "sourceClock": [
+        1249.049,
+        1249.59
+      ],
+      "sourceWhisperConfidence": 0.804,
+      "originalEnglishDubCCIds": [
+        225
+      ]
+    },
+    {
+      "originalIndex": 1295,
+      "originalWord": "Ishigori",
+      "sourceClock": [
+        1249.75,
+        1250.291
+      ],
+      "sourceWhisperConfidence": 0.898,
+      "originalEnglishDubCCIds": [
+        225
+      ]
+    },
+    {
+      "originalIndex": 1296,
+      "originalWord": "reached",
+      "sourceClock": [
+        1250.372,
+        1250.672
+      ],
+      "sourceWhisperConfidence": 0.742,
+      "originalEnglishDubCCIds": [
+        225
+      ]
+    },
+    {
+      "originalIndex": 1297,
+      "originalWord": "maximum",
+      "sourceClock": [
+        1250.752,
+        1251.253
+      ],
+      "sourceWhisperConfidence": 0.988,
+      "originalEnglishDubCCIds": [
+        225
+      ]
+    },
+    {
+      "originalIndex": 1298,
+      "originalWord": "output.",
+      "sourceClock": [
+        1251.393,
+        1251.794
+      ],
+      "sourceWhisperConfidence": 0.63,
+      "originalEnglishDubCCIds": [
+        225
+      ]
+    },
+    {
+      "originalIndex": 1299,
+      "originalWord": "But",
+      "sourceClock": [
+        1252.455,
+        1252.596
+      ],
+      "sourceWhisperConfidence": 0.954,
+      "originalEnglishDubCCIds": [
+        226
+      ]
+    },
+    {
+      "originalIndex": 1300,
+      "originalWord": "he",
+      "sourceClock": [
+        1252.636,
+        1252.736
+      ],
+      "sourceWhisperConfidence": 0.566,
+      "originalEnglishDubCCIds": [
+        226
+      ]
+    },
+    {
+      "originalIndex": 1301,
+      "originalWord": "changed",
+      "sourceClock": [
+        1252.816,
+        1253.237
+      ],
+      "sourceWhisperConfidence": 0.901,
+      "originalEnglishDubCCIds": [
+        226
+      ]
+    },
+    {
+      "originalIndex": 1302,
+      "originalWord": "his",
+      "sourceClock": [
+        1253.297,
+        1253.437
+      ],
+      "sourceWhisperConfidence": 0.731,
+      "originalEnglishDubCCIds": [
+        226
+      ]
+    },
+    {
+      "originalIndex": 1303,
+      "originalWord": "mind.",
+      "sourceClock": [
+        1253.517,
+        1253.878
+      ],
+      "sourceWhisperConfidence": 0.959,
+      "originalEnglishDubCCIds": [
+        226
+      ]
+    },
+    {
+      "originalIndex": 1304,
+      "originalWord": "400",
+      "sourceClock": [
+        1258.134,
+        1258.915
+      ],
+      "sourceWhisperConfidence": 0.694,
+      "originalEnglishDubCCIds": [
+        227
+      ]
+    },
+    {
+      "originalIndex": 1305,
+      "originalWord": "years",
+      "sourceClock": [
+        1258.975,
+        1259.456
+      ],
+      "sourceWhisperConfidence": 0.67,
+      "originalEnglishDubCCIds": [
+        227
+      ]
+    },
+    {
+      "originalIndex": 1306,
+      "originalWord": "of",
+      "sourceClock": [
+        1259.536,
+        1259.597
+      ],
+      "sourceWhisperConfidence": 0.75,
+      "originalEnglishDubCCIds": [
+        227
+      ]
+    },
+    {
+      "originalIndex": 1307,
+      "originalWord": "longing.",
+      "sourceClock": [
+        1259.697,
+        1260.178
+      ],
+      "sourceWhisperConfidence": 0.774,
+      "originalEnglishDubCCIds": [
+        227
+      ]
+    },
+    {
+      "originalIndex": 1308,
+      "originalWord": "The",
+      "sourceClock": [
+        1261.079,
+        1261.199
+      ],
+      "sourceWhisperConfidence": 0.852,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1309,
+      "originalWord": "intense",
+      "sourceClock": [
+        1261.259,
+        1261.66
+      ],
+      "sourceWhisperConfidence": 0.909,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1310,
+      "originalWord": "gaze",
+      "sourceClock": [
+        1261.76,
+        1262.221
+      ],
+      "sourceWhisperConfidence": 0.834,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1311,
+      "originalWord": "full",
+      "sourceClock": [
+        1262.421,
+        1262.782
+      ],
+      "sourceWhisperConfidence": 0.875,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1312,
+      "originalWord": "of",
+      "sourceClock": [
+        1262.862,
+        1262.922
+      ],
+      "sourceWhisperConfidence": 0.752,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1313,
+      "originalWord": "that",
+      "sourceClock": [
+        1262.962,
+        1263.102
+      ],
+      "sourceWhisperConfidence": 0.939,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1314,
+      "originalWord": "hunger",
+      "sourceClock": [
+        1263.183,
+        1263.583
+      ],
+      "sourceWhisperConfidence": 0.8,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1315,
+      "originalWord": "melted",
+      "sourceClock": [
+        1264.345,
+        1264.825
+      ],
+      "sourceWhisperConfidence": 0.843,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1316,
+      "originalWord": "Yuta",
+      "sourceClock": [
+        1264.906,
+        1265.246
+      ],
+      "sourceWhisperConfidence": 0.914,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1317,
+      "originalWord": "Okotsu's",
+      "sourceClock": [
+        1265.326,
+        1265.907
+      ],
+      "sourceWhisperConfidence": 0.849,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1318,
+      "originalWord": "heart,",
+      "sourceClock": [
+        1265.947,
+        1266.248
+      ],
+      "sourceWhisperConfidence": 0.913,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1319,
+      "originalWord": "even",
+      "sourceClock": [
+        1267.089,
+        1267.29
+      ],
+      "sourceWhisperConfidence": 0.855,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1320,
+      "originalWord": "though",
+      "sourceClock": [
+        1267.35,
+        1267.55
+      ],
+      "sourceWhisperConfidence": 0.789,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1321,
+      "originalWord": "he",
+      "sourceClock": [
+        1267.61,
+        1267.69
+      ],
+      "sourceWhisperConfidence": 0.877,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1322,
+      "originalWord": "would",
+      "sourceClock": [
+        1267.73,
+        1267.871
+      ],
+      "sourceWhisperConfidence": 0.87,
+      "originalEnglishDubCCIds": [
+        228
+      ]
+    },
+    {
+      "originalIndex": 1323,
+      "originalWord": "likely",
+      "sourceClock": [
+        1267.911,
+        1268.271
+      ],
+      "sourceWhisperConfidence": 0.882,
+      "originalEnglishDubCCIds": [
+        228,
+        229
+      ]
+    },
+    {
+      "originalIndex": 1324,
+      "originalWord": "never",
+      "sourceClock": [
+        1268.472,
+        1268.752
+      ],
+      "sourceWhisperConfidence": 0.829,
+      "originalEnglishDubCCIds": [
+        228,
+        229
+      ]
+    },
+    {
+      "originalIndex": 1325,
+      "originalWord": "find",
+      "sourceClock": [
+        1268.861,
+        1269.161
+      ],
+      "sourceWhisperConfidence": 0.75,
+      "originalEnglishDubCCIds": [
+        228,
+        229
+      ]
+    },
+    {
+      "originalIndex": 1326,
+      "originalWord": "meaning",
+      "sourceClock": [
+        1269.262,
+        1269.622
+      ],
+      "sourceWhisperConfidence": 0.722,
+      "originalEnglishDubCCIds": [
+        229
+      ]
+    },
+    {
+      "originalIndex": 1327,
+      "originalWord": "in",
+      "sourceClock": [
+        1270.223,
+        1270.323
+      ],
+      "sourceWhisperConfidence": 0.895,
+      "originalEnglishDubCCIds": [
+        229
+      ]
+    },
+    {
+      "originalIndex": 1328,
+      "originalWord": "fighting",
+      "sourceClock": [
+        1270.483,
+        1270.904
+      ],
+      "sourceWhisperConfidence": 0.797,
+      "originalEnglishDubCCIds": [
+        229
+      ]
+    },
+    {
+      "originalIndex": 1329,
+      "originalWord": "all",
+      "sourceClock": [
+        1270.924,
+        1273.287
+      ],
+      "sourceWhisperConfidence": 0.829,
+      "originalEnglishDubCCIds": [
+        229,
+        230
+      ]
+    },
+    {
+      "originalIndex": 1330,
+      "originalWord": "right",
+      "sourceClock": [
+        1273.367,
+        1273.547
+      ],
+      "sourceWhisperConfidence": 0.498,
+      "originalEnglishDubCCIds": [
+        230
+      ]
+    },
+    {
+      "originalIndex": 1331,
+      "originalWord": "just",
+      "sourceClock": [
+        1273.627,
+        1273.827
+      ],
+      "sourceWhisperConfidence": 0.828,
+      "originalEnglishDubCCIds": [
+        230
+      ]
+    },
+    {
+      "originalIndex": 1332,
+      "originalWord": "this",
+      "sourceClock": [
+        1273.867,
+        1274.048
+      ],
+      "sourceWhisperConfidence": 0.803,
+      "originalEnglishDubCCIds": [
+        230
+      ]
+    },
+    {
+      "originalIndex": 1333,
+      "originalWord": "once",
+      "sourceClock": [
+        1274.208,
+        1274.368
+      ],
+      "sourceWhisperConfidence": 0.962,
+      "originalEnglishDubCCIds": [
+        230
+      ]
+    },
+    {
+      "originalIndex": 1334,
+      "originalWord": "Hmm!",
+      "sourceClock": [
+        1282.827,
+        1283.052
+      ],
+      "sourceWhisperConfidence": 0.409,
+      "originalEnglishDubCCIds": [
+        231
+      ]
+    },
+    {
+      "originalIndex": 1335,
+      "originalWord": "That",
+      "sourceClock": [
+        1293.762,
+        1293.963
+      ],
+      "sourceWhisperConfidence": 0.395,
+      "originalEnglishDubCCIds": [
+        232
+      ]
+    },
+    {
+      "originalIndex": 1336,
+      "originalWord": "was",
+      "sourceClock": [
+        1294.003,
+        1294.124
+      ],
+      "sourceWhisperConfidence": 0.407,
+      "originalEnglishDubCCIds": [
+        232
+      ]
+    },
+    {
+      "originalIndex": 1337,
+      "originalWord": "some",
+      "sourceClock": [
+        1294.204,
+        1294.425
+      ],
+      "sourceWhisperConfidence": 0.627,
+      "originalEnglishDubCCIds": [
+        232
+      ]
+    },
+    {
+      "originalIndex": 1338,
+      "originalWord": "seriously",
+      "sourceClock": [
+        1294.546,
+        1295.149
+      ],
+      "sourceWhisperConfidence": 0.881,
+      "originalEnglishDubCCIds": [
+        232
+      ]
+    },
+    {
+      "originalIndex": 1339,
+      "originalWord": "sweet",
+      "sourceClock": [
+        1295.209,
+        1295.652
+      ],
+      "sourceWhisperConfidence": 0.833,
+      "originalEnglishDubCCIds": [
+        232
+      ]
+    },
+    {
+      "originalIndex": 1340,
+      "originalWord": "star",
+      "sourceClock": [
+        1295.672,
+        1295.973
+      ],
+      "sourceWhisperConfidence": 0.511,
+      "originalEnglishDubCCIds": [
+        232
+      ]
+    },
+    {
+      "originalIndex": 1341,
+      "originalWord": "pecan",
+      "sourceClock": [
+        1296.014,
+        1296.456
+      ],
+      "sourceWhisperConfidence": 0.656,
+      "originalEnglishDubCCIds": [
+        232
+      ]
+    },
+    {
+      "originalIndex": 1342,
+      "originalWord": "soup!",
+      "sourceClock": [
+        1296.496,
+        1296.777
+      ],
+      "sourceWhisperConfidence": 0.638,
+      "originalEnglishDubCCIds": [
+        232
+      ]
+    },
+    {
+      "originalIndex": 1343,
+      "originalWord": "That",
+      "sourceClock": [
+        1307.762,
+        1308.323
+      ],
+      "sourceWhisperConfidence": 0.818,
+      "originalEnglishDubCCIds": [
+        233
+      ]
+    },
+    {
+      "originalIndex": 1344,
+      "originalWord": "a",
+      "sourceClock": [
+        1308.363,
+        1308.403
+      ],
+      "sourceWhisperConfidence": 0.693,
+      "originalEnglishDubCCIds": [
+        233
+      ]
+    },
+    {
+      "originalIndex": 1345,
+      "originalWord": "boy!",
+      "sourceClock": [
+        1308.503,
+        1308.863
+      ],
+      "sourceWhisperConfidence": 0.914,
+      "originalEnglishDubCCIds": [
+        233
+      ]
+    },
+    {
+      "originalIndex": 1346,
+      "originalWord": "Let's",
+      "sourceClock": [
+        1308.883,
+        1309.344
+      ],
+      "sourceWhisperConfidence": 0.633,
+      "originalEnglishDubCCIds": [
+        233,
+        234
+      ]
+    },
+    {
+      "originalIndex": 1347,
+      "originalWord": "keep",
+      "sourceClock": [
+        1309.384,
+        1309.584
+      ],
+      "sourceWhisperConfidence": 0.624,
+      "originalEnglishDubCCIds": [
+        233,
+        234
+      ]
+    },
+    {
+      "originalIndex": 1348,
+      "originalWord": "this",
+      "sourceClock": [
+        1309.604,
+        1309.764
+      ],
+      "sourceWhisperConfidence": 0.516,
+      "originalEnglishDubCCIds": [
+        233,
+        234
+      ]
+    },
+    {
+      "originalIndex": 1349,
+      "originalWord": "dinner",
+      "sourceClock": [
+        1309.844,
+        1310.124
+      ],
+      "sourceWhisperConfidence": 0.521,
+      "originalEnglishDubCCIds": [
+        233,
+        234
+      ]
+    },
+    {
+      "originalIndex": 1350,
+      "originalWord": "party",
+      "sourceClock": [
+        1310.144,
+        1310.525
+      ],
+      "sourceWhisperConfidence": 0.64,
+      "originalEnglishDubCCIds": [
+        234
+      ]
+    },
+    {
+      "originalIndex": 1351,
+      "originalWord": "going!",
+      "sourceClock": [
+        1310.565,
+        1310.985
+      ],
+      "sourceWhisperConfidence": 0.463,
+      "originalEnglishDubCCIds": [
+        234
+      ]
+    },
+    {
+      "originalIndex": 1352,
+      "originalWord": "That",
+      "sourceClock": [
+        1314.888,
+        1315.068
+      ],
+      "sourceWhisperConfidence": 0.604,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1353,
+      "originalWord": "big",
+      "sourceClock": [
+        1315.168,
+        1315.429
+      ],
+      "sourceWhisperConfidence": 0.644,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1354,
+      "originalWord": "thing",
+      "sourceClock": [
+        1315.469,
+        1315.649
+      ],
+      "sourceWhisperConfidence": 0.78,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1355,
+      "originalWord": "can",
+      "sourceClock": [
+        1315.669,
+        1315.809
+      ],
+      "sourceWhisperConfidence": 0.459,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1356,
+      "originalWord": "fire",
+      "sourceClock": [
+        1315.889,
+        1316.229
+      ],
+      "sourceWhisperConfidence": 0.679,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1357,
+      "originalWord": "on",
+      "sourceClock": [
+        1316.269,
+        1316.329
+      ],
+      "sourceWhisperConfidence": 0.948,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1358,
+      "originalWord": "its",
+      "sourceClock": [
+        1316.389,
+        1316.51
+      ],
+      "sourceWhisperConfidence": 0.774,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1359,
+      "originalWord": "own?",
+      "sourceClock": [
+        1316.63,
+        1316.79
+      ],
+      "sourceWhisperConfidence": 0.956,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1360,
+      "originalWord": "but",
+      "sourceClock": [
+        1317.94,
+        1318.241
+      ],
+      "sourceWhisperConfidence": 0.732,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1361,
+      "originalWord": "its",
+      "sourceClock": [
+        1320.004,
+        1320.144
+      ],
+      "sourceWhisperConfidence": 0.724,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1362,
+      "originalWord": "force",
+      "sourceClock": [
+        1320.224,
+        1320.525
+      ],
+      "sourceWhisperConfidence": 0.787,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1363,
+      "originalWord": "is",
+      "sourceClock": [
+        1320.605,
+        1320.705
+      ],
+      "sourceWhisperConfidence": 0.661,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1364,
+      "originalWord": "weak",
+      "sourceClock": [
+        1320.865,
+        1322.768
+      ],
+      "sourceWhisperConfidence": 0.77,
+      "originalEnglishDubCCIds": [
+        235
+      ]
+    },
+    {
+      "originalIndex": 1365,
+      "originalWord": "after",
+      "sourceClock": [
+        1323.349,
+        1323.57
+      ],
+      "sourceWhisperConfidence": 0.881,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1366,
+      "originalWord": "domain",
+      "sourceClock": [
+        1323.61,
+        1324.01
+      ],
+      "sourceWhisperConfidence": 0.769,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1367,
+      "originalWord": "expansion",
+      "sourceClock": [
+        1324.07,
+        1324.631
+      ],
+      "sourceWhisperConfidence": 0.923,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1368,
+      "originalWord": "and",
+      "sourceClock": [
+        1324.691,
+        1324.772
+      ],
+      "sourceWhisperConfidence": 0.441,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1369,
+      "originalWord": "a",
+      "sourceClock": [
+        1324.792,
+        1324.812
+      ],
+      "sourceWhisperConfidence": 0.891,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1370,
+      "originalWord": "meal",
+      "sourceClock": [
+        1324.892,
+        1325.192
+      ],
+      "sourceWhisperConfidence": 0.948,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1371,
+      "originalWord": "with",
+      "sourceClock": [
+        1325.232,
+        1325.393
+      ],
+      "sourceWhisperConfidence": 0.871,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1372,
+      "originalWord": "me",
+      "sourceClock": [
+        1325.493,
+        1325.833
+      ],
+      "sourceWhisperConfidence": 0.94,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1373,
+      "originalWord": "even",
+      "sourceClock": [
+        1326.514,
+        1326.755
+      ],
+      "sourceWhisperConfidence": 0.816,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1374,
+      "originalWord": "you",
+      "sourceClock": [
+        1326.795,
+        1326.995
+      ],
+      "sourceWhisperConfidence": 0.957,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1375,
+      "originalWord": "haven't",
+      "sourceClock": [
+        1327.035,
+        1327.256
+      ],
+      "sourceWhisperConfidence": 0.662,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1376,
+      "originalWord": "had",
+      "sourceClock": [
+        1327.296,
+        1327.436
+      ],
+      "sourceWhisperConfidence": 0.735,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1377,
+      "originalWord": "enough",
+      "sourceClock": [
+        1327.496,
+        1327.736
+      ],
+      "sourceWhisperConfidence": 0.922,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1378,
+      "originalWord": "time",
+      "sourceClock": [
+        1327.776,
+        1328.037
+      ],
+      "sourceWhisperConfidence": 0.839,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1379,
+      "originalWord": "to",
+      "sourceClock": [
+        1328.057,
+        1328.117
+      ],
+      "sourceWhisperConfidence": 0.658,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1380,
+      "originalWord": "digest",
+      "sourceClock": [
+        1328.177,
+        1328.618
+      ],
+      "sourceWhisperConfidence": 0.501,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1381,
+      "originalWord": "and",
+      "sourceClock": [
+        1328.698,
+        1328.758
+      ],
+      "sourceWhisperConfidence": 0.007,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1382,
+      "originalWord": "your",
+      "sourceClock": [
+        1329.231,
+        1329.391
+      ],
+      "sourceWhisperConfidence": 0.804,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1383,
+      "originalWord": "full",
+      "sourceClock": [
+        1329.431,
+        1329.731
+      ],
+      "sourceWhisperConfidence": 0.829,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1384,
+      "originalWord": "strength.",
+      "sourceClock": [
+        1329.791,
+        1330.412
+      ],
+      "sourceWhisperConfidence": 0.81,
+      "originalEnglishDubCCIds": [
+        236
+      ]
+    },
+    {
+      "originalIndex": 1385,
+      "originalWord": "How",
+      "sourceClock": [
+        1331.913,
+        1332.193
+      ],
+      "sourceWhisperConfidence": 0.952,
+      "originalEnglishDubCCIds": [
+        237
+      ]
+    },
+    {
+      "originalIndex": 1386,
+      "originalWord": "endless.",
+      "sourceClock": [
+        1332.313,
+        1332.793
+      ],
+      "sourceWhisperConfidence": 0.521,
+      "originalEnglishDubCCIds": [
+        237
+      ]
+    },
+    {
+      "originalIndex": 1387,
+      "originalWord": "Granted",
+      "sourceClock": [
+        1333.594,
+        1334.334
+      ],
+      "sourceWhisperConfidence": 0.713,
+      "originalEnglishDubCCIds": [
+        237
+      ]
+    },
+    {
+      "originalIndex": 1388,
+      "originalWord": "for",
+      "sourceClock": [
+        1334.475,
+        1334.975
+      ],
+      "sourceWhisperConfidence": 0.742,
+      "originalEnglishDubCCIds": [
+        237
+      ]
+    },
+    {
+      "originalIndex": 1389,
+      "originalWord": "last!",
+      "sourceClock": [
+        1335.035,
+        1335.836
+      ],
+      "sourceWhisperConfidence": 0.491,
+      "originalEnglishDubCCIds": [
+        237
+      ]
+    },
+    {
+      "originalIndex": 1390,
+      "originalWord": "But",
+      "sourceClock": [
+        1340.659,
+        1340.799
+      ],
+      "sourceWhisperConfidence": 0.769,
+      "originalEnglishDubCCIds": [
+        238
+      ]
+    },
+    {
+      "originalIndex": 1391,
+      "originalWord": "Akotsu's",
+      "sourceClock": [
+        1340.862,
+        1341.483
+      ],
+      "sourceWhisperConfidence": 0.494,
+      "originalEnglishDubCCIds": [
+        238
+      ]
+    },
+    {
+      "originalIndex": 1392,
+      "originalWord": "a",
+      "sourceClock": [
+        1340.879,
+        1340.899
+      ],
+      "sourceWhisperConfidence": 0.358,
+      "originalEnglishDubCCIds": [
+        238
+      ]
+    },
+    {
+      "originalIndex": 1393,
+      "originalWord": "technique...",
+      "sourceClock": [
+        1341.523,
+        1342.064
+      ],
+      "sourceWhisperConfidence": 0.558,
+      "originalEnglishDubCCIds": [
+        238
+      ]
+    },
+    {
+      "originalIndex": 1394,
+      "originalWord": "had",
+      "sourceClock": [
+        1344.087,
+        1344.247
+      ],
+      "sourceWhisperConfidence": 0.788,
+      "originalEnglishDubCCIds": [
+        238
+      ]
+    },
+    {
+      "originalIndex": 1395,
+      "originalWord": "already",
+      "sourceClock": [
+        1344.427,
+        1344.968
+      ],
+      "sourceWhisperConfidence": 0.921,
+      "originalEnglishDubCCIds": [
+        238
+      ]
+    },
+    {
+      "originalIndex": 1396,
+      "originalWord": "recovered.",
+      "sourceClock": [
+        1345.128,
+        1345.669
+      ],
+      "sourceWhisperConfidence": 0.574,
+      "originalEnglishDubCCIds": [
+        238
+      ]
+    },
+    {
+      "originalIndex": 1397,
+      "originalWord": "He's",
+      "sourceClock": [
+        1348.833,
+        1348.953
+      ],
+      "sourceWhisperConfidence": 0.248,
+      "originalEnglishDubCCIds": [
+        239
+      ]
+    },
+    {
+      "originalIndex": 1398,
+      "originalWord": "using",
+      "sourceClock": [
+        1349.033,
+        1349.314
+      ],
+      "sourceWhisperConfidence": 0.322,
+      "originalEnglishDubCCIds": [
+        239
+      ]
+    },
+    {
+      "originalIndex": 1399,
+      "originalWord": "Uro's",
+      "sourceClock": [
+        1349.474,
+        1349.714
+      ],
+      "sourceWhisperConfidence": 0.384,
+      "originalEnglishDubCCIds": [
+        239
+      ]
+    },
+    {
+      "originalIndex": 1400,
+      "originalWord": "technique!",
+      "sourceClock": [
+        1349.754,
+        1350.315
+      ],
+      "sourceWhisperConfidence": 0.53,
+      "originalEnglishDubCCIds": [
+        239
+      ]
+    },
+    {
+      "originalIndex": 1401,
+      "originalWord": "I",
+      "sourceClock": [
+        1351.537,
+        1351.597
+      ],
+      "sourceWhisperConfidence": 0.729,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1402,
+      "originalWord": "knew",
+      "sourceClock": [
+        1351.637,
+        1351.817
+      ],
+      "sourceWhisperConfidence": 0.878,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1403,
+      "originalWord": "he",
+      "sourceClock": [
+        1351.877,
+        1351.957
+      ],
+      "sourceWhisperConfidence": 0.678,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1404,
+      "originalWord": "was",
+      "sourceClock": [
+        1351.977,
+        1352.077
+      ],
+      "sourceWhisperConfidence": 0.899,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1405,
+      "originalWord": "more",
+      "sourceClock": [
+        1352.158,
+        1352.318
+      ],
+      "sourceWhisperConfidence": 0.97,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1406,
+      "originalWord": "than",
+      "sourceClock": [
+        1352.378,
+        1352.498
+      ],
+      "sourceWhisperConfidence": 0.874,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1407,
+      "originalWord": "just",
+      "sourceClock": [
+        1352.518,
+        1352.678
+      ],
+      "sourceWhisperConfidence": 0.968,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1408,
+      "originalWord": "a",
+      "sourceClock": [
+        1352.758,
+        1352.798
+      ],
+      "sourceWhisperConfidence": 0.269,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1409,
+      "originalWord": "cursed",
+      "sourceClock": [
+        1352.838,
+        1353.079
+      ],
+      "sourceWhisperConfidence": 0.544,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1410,
+      "originalWord": "speech",
+      "sourceClock": [
+        1353.071,
+        1353.371
+      ],
+      "sourceWhisperConfidence": 0.859,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1411,
+      "originalWord": "user.",
+      "sourceClock": [
+        1353.491,
+        1353.771
+      ],
+      "sourceWhisperConfidence": 0.626,
+      "originalEnglishDubCCIds": [
+        240
+      ]
+    },
+    {
+      "originalIndex": 1412,
+      "originalWord": "And",
+      "sourceClock": [
+        1354.632,
+        1354.732
+      ],
+      "sourceWhisperConfidence": 0.817,
+      "originalEnglishDubCCIds": [
+        240,
+        241
+      ]
+    },
+    {
+      "originalIndex": 1413,
+      "originalWord": "I",
+      "sourceClock": [
+        1354.772,
+        1354.812
+      ],
+      "sourceWhisperConfidence": 0.063,
+      "originalEnglishDubCCIds": [
+        240,
+        241
+      ]
+    },
+    {
+      "originalIndex": 1414,
+      "originalWord": "figured",
+      "sourceClock": [
+        1354.932,
+        1355.192
+      ],
+      "sourceWhisperConfidence": 0.764,
+      "originalEnglishDubCCIds": [
+        240,
+        241
+      ]
+    },
+    {
+      "originalIndex": 1415,
+      "originalWord": "that",
+      "sourceClock": [
+        1355.232,
+        1355.372
+      ],
+      "sourceWhisperConfidence": 0.612,
+      "originalEnglishDubCCIds": [
+        241
+      ]
+    },
+    {
+      "originalIndex": 1416,
+      "originalWord": "big",
+      "sourceClock": [
+        1355.472,
+        1355.713
+      ],
+      "sourceWhisperConfidence": 0.633,
+      "originalEnglishDubCCIds": [
+        241
+      ]
+    },
+    {
+      "originalIndex": 1417,
+      "originalWord": "thing",
+      "sourceClock": [
+        1355.773,
+        1355.953
+      ],
+      "sourceWhisperConfidence": 0.866,
+      "originalEnglishDubCCIds": [
+        241
+      ]
+    },
+    {
+      "originalIndex": 1418,
+      "originalWord": "probably",
+      "sourceClock": [
+        1355.993,
+        1356.313
+      ],
+      "sourceWhisperConfidence": 0.736,
+      "originalEnglishDubCCIds": [
+        241
+      ]
+    },
+    {
+      "originalIndex": 1419,
+      "originalWord": "had",
+      "sourceClock": [
+        1356.333,
+        1356.453
+      ],
+      "sourceWhisperConfidence": 0.739,
+      "originalEnglishDubCCIds": [
+        241
+      ]
+    },
+    {
+      "originalIndex": 1420,
+      "originalWord": "a",
+      "sourceClock": [
+        1356.473,
+        1356.513
+      ],
+      "sourceWhisperConfidence": 0.467,
+      "originalEnglishDubCCIds": [
+        241
+      ]
+    },
+    {
+      "originalIndex": 1421,
+      "originalWord": "different",
+      "sourceClock": [
+        1356.573,
+        1356.833
+      ],
+      "sourceWhisperConfidence": 0.962,
+      "originalEnglishDubCCIds": [
+        241
+      ]
+    },
+    {
+      "originalIndex": 1422,
+      "originalWord": "technique",
+      "sourceClock": [
+        1356.873,
+        1357.254
+      ],
+      "sourceWhisperConfidence": 0.307,
+      "originalEnglishDubCCIds": [
+        241
+      ]
+    },
+    {
+      "originalIndex": 1423,
+      "originalWord": "from",
+      "sourceClock": [
+        1357.274,
+        1357.414
+      ],
+      "sourceWhisperConfidence": 0.82,
+      "originalEnglishDubCCIds": [
+        241
+      ]
+    },
+    {
+      "originalIndex": 1424,
+      "originalWord": "Okotsu's",
+      "sourceClock": [
+        1357.454,
+        1357.954
+      ],
+      "sourceWhisperConfidence": 0.53,
+      "originalEnglishDubCCIds": [
+        241
+      ]
+    },
+    {
+      "originalIndex": 1425,
+      "originalWord": "too.",
+      "sourceClock": [
+        1358.054,
+        1358.354
+      ],
+      "sourceWhisperConfidence": 0.889,
+      "originalEnglishDubCCIds": [
+        241,
+        242
+      ]
+    },
+    {
+      "originalIndex": 1426,
+      "originalWord": "So",
+      "sourceClock": [
+        1358.995,
+        1359.155
+      ],
+      "sourceWhisperConfidence": 0.987,
+      "originalEnglishDubCCIds": [
+        241,
+        242
+      ]
+    },
+    {
+      "originalIndex": 1427,
+      "originalWord": "that's",
+      "sourceClock": [
+        1359.195,
+        1359.515
+      ],
+      "sourceWhisperConfidence": 0.785,
+      "originalEnglishDubCCIds": [
+        242
+      ]
+    },
+    {
+      "originalIndex": 1428,
+      "originalWord": "it.",
+      "sourceClock": [
+        1359.635,
+        1359.755
+      ],
+      "sourceWhisperConfidence": 0.985,
+      "originalEnglishDubCCIds": [
+        242
+      ]
+    },
+    {
+      "originalIndex": 1429,
+      "originalWord": "Okotsu's",
+      "sourceClock": [
+        1360.196,
+        1360.696
+      ],
+      "sourceWhisperConfidence": 0.5,
+      "originalEnglishDubCCIds": [
+        242,
+        243
+      ]
+    },
+    {
+      "originalIndex": 1430,
+      "originalWord": "technique",
+      "sourceClock": [
+        1360.756,
+        1361.197
+      ],
+      "sourceWhisperConfidence": 0.579,
+      "originalEnglishDubCCIds": [
+        242,
+        243
+      ]
+    },
+    {
+      "originalIndex": 1431,
+      "originalWord": "is",
+      "sourceClock": [
+        1361.257,
+        1361.357
+      ],
+      "sourceWhisperConfidence": 0.534,
+      "originalEnglishDubCCIds": [
+        243
+      ]
+    },
+    {
+      "originalIndex": 1432,
+      "originalWord": "copy.",
+      "sourceClock": [
+        1361.417,
+        1361.837
+      ],
+      "sourceWhisperConfidence": 0.961,
+      "originalEnglishDubCCIds": [
+        243
+      ]
+    },
+    {
+      "originalIndex": 1433,
+      "originalWord": "But",
+      "sourceClock": [
+        1362.477,
+        1362.578
+      ],
+      "sourceWhisperConfidence": 0.82,
+      "originalEnglishDubCCIds": [
+        243,
+        244
+      ]
+    },
+    {
+      "originalIndex": 1434,
+      "originalWord": "there",
+      "sourceClock": [
+        1362.598,
+        1362.738
+      ],
+      "sourceWhisperConfidence": 0.857,
+      "originalEnglishDubCCIds": [
+        243,
+        244
+      ]
+    },
+    {
+      "originalIndex": 1435,
+      "originalWord": "should",
+      "sourceClock": [
+        1362.778,
+        1362.938
+      ],
+      "sourceWhisperConfidence": 0.785,
+      "originalEnglishDubCCIds": [
+        243,
+        244
+      ]
+    },
+    {
+      "originalIndex": 1436,
+      "originalWord": "be",
+      "sourceClock": [
+        1362.958,
+        1363.058
+      ],
+      "sourceWhisperConfidence": 0.756,
+      "originalEnglishDubCCIds": [
+        243,
+        244
+      ]
+    },
+    {
+      "originalIndex": 1437,
+      "originalWord": "strenuous",
+      "sourceClock": [
+        1363.138,
+        1363.598
+      ],
+      "sourceWhisperConfidence": 0.81,
+      "originalEnglishDubCCIds": [
+        244
+      ]
+    },
+    {
+      "originalIndex": 1438,
+      "originalWord": "conditions",
+      "sourceClock": [
+        1363.638,
+        1364.179
+      ],
+      "sourceWhisperConfidence": 0.889,
+      "originalEnglishDubCCIds": [
+        244,
+        245
+      ]
+    },
+    {
+      "originalIndex": 1439,
+      "originalWord": "on",
+      "sourceClock": [
+        1364.239,
+        1364.319
+      ],
+      "sourceWhisperConfidence": 0.768,
+      "originalEnglishDubCCIds": [
+        244,
+        245
+      ]
+    }
+  ],
+  "flaggedOriginalIndexCount": 95,
+  "flaggedOriginalIndexes": [
+    1280,
+    1281,
+    1282,
+    1283,
+    1284,
+    1303,
+    1304,
+    1316,
+    1317,
+    1318,
+    1328,
+    1329,
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335,
+    1336,
+    1337,
+    1338,
+    1339,
+    1340,
+    1341,
+    1342,
+    1343,
+    1344,
+    1345,
+    1346,
+    1351,
+    1352,
+    1353,
+    1354,
+    1355,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1377,
+    1378,
+    1379,
+    1380,
+    1381,
+    1382,
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390,
+    1391,
+    1392,
+    1393,
+    1394,
+    1395,
+    1396,
+    1397,
+    1398,
+    1399,
+    1400,
+    1408,
+    1409,
+    1410,
+    1411,
+    1412,
+    1413,
+    1414,
+    1415,
+    1416,
+    1417,
+    1418,
+    1419,
+    1420,
+    1421,
+    1422,
+    1423,
+    1424,
+    1425,
+    1426,
+    1427,
+    1428,
+    1429,
+    1430,
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438,
+    1439
+  ],
+  "independentContextualIssueDecisions": [
+    {
+      "index": 1280,
+      "raw": "slightly",
+      "absoluteSourceSeconds": [
+        1243.346,
+        1243.767
+      ],
+      "originalWhisperConfidence": 0.872,
+      "originalCCEvidence": [
+        {
+          "id": 224,
+          "time": [
+            1240,
+            1247
+          ],
+          "text": "However, his maximum output is slightly inferior to So Ishigori's."
+        }
+      ],
+      "category": "PREVIOUS_SENTENCE_CONTINUATION_AND_CC_INTERLEAVING",
+      "reason": "Raw1279 'is' continues to 'slightly inferior to Ishigori’s'; CC224 incorrectly places 'So' before Ishigori, despite source index1284 starting next sentence. Do not insert So into preceding narrator line.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1281,
+      "raw": "inferior",
+      "absoluteSourceSeconds": [
+        1243.847,
+        1244.388
+      ],
+      "originalWhisperConfidence": 0.864,
+      "originalCCEvidence": [
+        {
+          "id": 224,
+          "time": [
+            1240,
+            1247
+          ],
+          "text": "However, his maximum output is slightly inferior to So Ishigori's."
+        }
+      ],
+      "category": "PREVIOUS_SENTENCE_CONTINUATION_AND_CC_INTERLEAVING",
+      "reason": "Raw1279 'is' continues to 'slightly inferior to Ishigori’s'; CC224 incorrectly places 'So' before Ishigori, despite source index1284 starting next sentence. Do not insert So into preceding narrator line.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1282,
+      "raw": "to",
+      "absoluteSourceSeconds": [
+        1244.448,
+        1244.528
+      ],
+      "originalWhisperConfidence": 0.716,
+      "originalCCEvidence": [
+        {
+          "id": 224,
+          "time": [
+            1240,
+            1247
+          ],
+          "text": "However, his maximum output is slightly inferior to So Ishigori's."
+        }
+      ],
+      "category": "PREVIOUS_SENTENCE_CONTINUATION_AND_CC_INTERLEAVING",
+      "reason": "Raw1279 'is' continues to 'slightly inferior to Ishigori’s'; CC224 incorrectly places 'So' before Ishigori, despite source index1284 starting next sentence. Do not insert So into preceding narrator line.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1283,
+      "raw": "Ishigori's.",
+      "absoluteSourceSeconds": [
+        1244.629,
+        1245.33
+      ],
+      "originalWhisperConfidence": 0.709,
+      "originalCCEvidence": [
+        {
+          "id": 224,
+          "time": [
+            1240,
+            1247
+          ],
+          "text": "However, his maximum output is slightly inferior to So Ishigori's."
+        }
+      ],
+      "category": "PREVIOUS_SENTENCE_CONTINUATION_AND_CC_INTERLEAVING",
+      "reason": "Raw1279 'is' continues to 'slightly inferior to Ishigori’s'; CC224 incorrectly places 'So' before Ishigori, despite source index1284 starting next sentence. Do not insert So into preceding narrator line.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1284,
+      "raw": "So",
+      "absoluteSourceSeconds": [
+        1245.923,
+        1246.064
+      ],
+      "originalWhisperConfidence": 0.876,
+      "originalCCEvidence": [
+        {
+          "id": 224,
+          "time": [
+            1240,
+            1247
+          ],
+          "text": "However, his maximum output is slightly inferior to So Ishigori's."
+        },
+        {
+          "id": 225,
+          "time": [
+            1246,
+            1252
+          ],
+          "text": "he planned to charge and unleash his cursed energy before Ishigori reached maximum output."
+        }
+      ],
+      "category": "PREVIOUS_SENTENCE_CONTINUATION_AND_CC_INTERLEAVING",
+      "reason": "Raw1279 'is' continues to 'slightly inferior to Ishigori’s'; CC224 incorrectly places 'So' before Ishigori, despite source index1284 starting next sentence. Do not insert So into preceding narrator line.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1303,
+      "raw": "mind.",
+      "absoluteSourceSeconds": [
+        1253.517,
+        1253.878
+      ],
+      "originalWhisperConfidence": 0.959,
+      "originalCCEvidence": [
+        {
+          "id": 226,
+          "time": [
+            1252,
+            1254
+          ],
+          "text": "But he changed his mind."
+        }
+      ],
+      "category": "SOURCE_WORD_FREE_TRANSITION",
+      "reason": "Between changed his mind and 400 years of longing lies4.256s without original indexed words; CC226/227 separation cannot certify that original dub is silent.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1304,
+      "raw": "400",
+      "absoluteSourceSeconds": [
+        1258.134,
+        1258.915
+      ],
+      "originalWhisperConfidence": 0.694,
+      "originalCCEvidence": [
+        {
+          "id": 227,
+          "time": [
+            1258,
+            1261
+          ],
+          "text": "400 years of longing."
+        }
+      ],
+      "category": "SOURCE_WORD_FREE_TRANSITION",
+      "reason": "Between changed his mind and 400 years of longing lies4.256s without original indexed words; CC226/227 separation cannot certify that original dub is silent.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1316,
+      "raw": "Yuta",
+      "absoluteSourceSeconds": [
+        1264.906,
+        1265.246
+      ],
+      "originalWhisperConfidence": 0.914,
+      "originalCCEvidence": [
+        {
+          "id": 228,
+          "time": [
+            1261,
+            1269
+          ],
+          "text": "The intense gaze full of that hunger melted Yuta Okotsu's heart, even though he would likely never"
+        }
+      ],
+      "category": "CANONICAL_NAME_SURNAME_TEXT_ONLY",
+      "reason": "Yuta Okkotsu is the character identified; raw/CC use Okotsu spelling. Propose one-to-one canonical orthography for original1317 only, no word timing substitution.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1317,
+      "raw": "Okotsu's",
+      "absoluteSourceSeconds": [
+        1265.326,
+        1265.907
+      ],
+      "originalWhisperConfidence": 0.849,
+      "originalCCEvidence": [
+        {
+          "id": 228,
+          "time": [
+            1261,
+            1269
+          ],
+          "text": "The intense gaze full of that hunger melted Yuta Okotsu's heart, even though he would likely never"
+        }
+      ],
+      "category": "CANONICAL_NAME_SURNAME_TEXT_ONLY",
+      "reason": "Yuta Okkotsu is the character identified; raw/CC use Okotsu spelling. Propose one-to-one canonical orthography for original1317 only, no word timing substitution.",
+      "provisionalOneToOneText": "Okkotsu's",
+      "originalHistoricalPass2Assessment": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1318,
+      "raw": "heart,",
+      "absoluteSourceSeconds": [
+        1265.947,
+        1266.248
+      ],
+      "originalWhisperConfidence": 0.913,
+      "originalCCEvidence": [
+        {
+          "id": 228,
+          "time": [
+            1261,
+            1269
+          ],
+          "text": "The intense gaze full of that hunger melted Yuta Okotsu's heart, even though he would likely never"
+        }
+      ],
+      "category": "CANONICAL_NAME_SURNAME_TEXT_ONLY",
+      "reason": "Yuta Okkotsu is the character identified; raw/CC use Okotsu spelling. Propose one-to-one canonical orthography for original1317 only, no word timing substitution.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1328,
+      "raw": "fighting",
+      "absoluteSourceSeconds": [
+        1270.483,
+        1270.904
+      ],
+      "originalWhisperConfidence": 0.797,
+      "originalCCEvidence": [
+        {
+          "id": 229,
+          "time": [
+            1268,
+            1272
+          ],
+          "text": "find meaning in fighting."
+        }
+      ],
+      "category": "ALL_RIGHT_WORD_HOLD_AND_CUE_BOUNDARY",
+      "reason": "Raw all1270.924–1273.287 holds2.363s, separate raw right; CC230 writes Alright. Do not conflate lexical orthography with a two-word-to-one-word timecode.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1329,
+      "raw": "all",
+      "absoluteSourceSeconds": [
+        1270.924,
+        1273.287
+      ],
+      "originalWhisperConfidence": 0.829,
+      "originalCCEvidence": [
+        {
+          "id": 229,
+          "time": [
+            1268,
+            1272
+          ],
+          "text": "find meaning in fighting."
+        },
+        {
+          "id": 230,
+          "time": [
+            1273,
+            1275
+          ],
+          "text": "Alright, just this once."
+        }
+      ],
+      "category": "ALL_RIGHT_WORD_HOLD_AND_CUE_BOUNDARY",
+      "reason": "Raw all1270.924–1273.287 holds2.363s, separate raw right; CC230 writes Alright. Do not conflate lexical orthography with a two-word-to-one-word timecode.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1330,
+      "raw": "right",
+      "absoluteSourceSeconds": [
+        1273.367,
+        1273.547
+      ],
+      "originalWhisperConfidence": 0.498,
+      "originalCCEvidence": [
+        {
+          "id": 230,
+          "time": [
+            1273,
+            1275
+          ],
+          "text": "Alright, just this once."
+        }
+      ],
+      "category": "ALL_RIGHT_WORD_HOLD_AND_CUE_BOUNDARY",
+      "reason": "Raw all1270.924–1273.287 holds2.363s, separate raw right; CC230 writes Alright. Do not conflate lexical orthography with a two-word-to-one-word timecode.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1331,
+      "raw": "just",
+      "absoluteSourceSeconds": [
+        1273.627,
+        1273.827
+      ],
+      "originalWhisperConfidence": 0.828,
+      "originalCCEvidence": [
+        {
+          "id": 230,
+          "time": [
+            1273,
+            1275
+          ],
+          "text": "Alright, just this once."
+        }
+      ],
+      "category": "ALL_RIGHT_WORD_HOLD_AND_CUE_BOUNDARY",
+      "reason": "Raw all1270.924–1273.287 holds2.363s, separate raw right; CC230 writes Alright. Do not conflate lexical orthography with a two-word-to-one-word timecode.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1332,
+      "raw": "this",
+      "absoluteSourceSeconds": [
+        1273.867,
+        1274.048
+      ],
+      "originalWhisperConfidence": 0.803,
+      "originalCCEvidence": [
+        {
+          "id": 230,
+          "time": [
+            1273,
+            1275
+          ],
+          "text": "Alright, just this once."
+        }
+      ],
+      "category": "ALL_RIGHT_WORD_HOLD_AND_CUE_BOUNDARY",
+      "reason": "Raw all1270.924–1273.287 holds2.363s, separate raw right; CC230 writes Alright. Do not conflate lexical orthography with a two-word-to-one-word timecode.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1333,
+      "raw": "once",
+      "absoluteSourceSeconds": [
+        1274.208,
+        1274.368
+      ],
+      "originalWhisperConfidence": 0.962,
+      "originalCCEvidence": [
+        {
+          "id": 230,
+          "time": [
+            1273,
+            1275
+          ],
+          "text": "Alright, just this once."
+        }
+      ],
+      "category": "ALL_RIGHT_WORD_HOLD_AND_CUE_BOUNDARY",
+      "reason": "Raw all1270.924–1273.287 holds2.363s, separate raw right; CC230 writes Alright. Do not conflate lexical orthography with a two-word-to-one-word timecode.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1334,
+      "raw": "Hmm!",
+      "absoluteSourceSeconds": [
+        1282.827,
+        1283.052
+      ],
+      "originalWhisperConfidence": 0.409,
+      "originalCCEvidence": [
+        {
+          "id": 231,
+          "time": [
+            1282,
+            1284
+          ],
+          "text": "Hmm."
+        }
+      ],
+      "category": "SOURCE_GAP_AND_INTERJECTION",
+      "reason": "Before raw Hmm at1282.827 there is8.459s original-index word-free section; another 10.710s follows before raw1335. Neither gap proven silent.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1335,
+      "raw": "That",
+      "absoluteSourceSeconds": [
+        1293.762,
+        1293.963
+      ],
+      "originalWhisperConfidence": 0.395,
+      "originalCCEvidence": [
+        {
+          "id": 232,
+          "time": [
+            1293,
+            1298
+          ],
+          "text": "I was some seriously sweet star for Katsu!"
+        }
+      ],
+      "category": "BOTH_RAW_AND_CC_MALFORMED_LINE",
+      "reason": "Raw actor dialogue 'That was some seriously sweet star pecan soup!' differs CC232 'I was some seriously sweet star for Katsu!'; both are unreliable. No justified replacement or accepted actor-caption phrasing.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1336,
+      "raw": "was",
+      "absoluteSourceSeconds": [
+        1294.003,
+        1294.124
+      ],
+      "originalWhisperConfidence": 0.407,
+      "originalCCEvidence": [
+        {
+          "id": 232,
+          "time": [
+            1293,
+            1298
+          ],
+          "text": "I was some seriously sweet star for Katsu!"
+        }
+      ],
+      "category": "BOTH_RAW_AND_CC_MALFORMED_LINE",
+      "reason": "Raw actor dialogue 'That was some seriously sweet star pecan soup!' differs CC232 'I was some seriously sweet star for Katsu!'; both are unreliable. No justified replacement or accepted actor-caption phrasing.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1337,
+      "raw": "some",
+      "absoluteSourceSeconds": [
+        1294.204,
+        1294.425
+      ],
+      "originalWhisperConfidence": 0.627,
+      "originalCCEvidence": [
+        {
+          "id": 232,
+          "time": [
+            1293,
+            1298
+          ],
+          "text": "I was some seriously sweet star for Katsu!"
+        }
+      ],
+      "category": "BOTH_RAW_AND_CC_MALFORMED_LINE",
+      "reason": "Raw actor dialogue 'That was some seriously sweet star pecan soup!' differs CC232 'I was some seriously sweet star for Katsu!'; both are unreliable. No justified replacement or accepted actor-caption phrasing.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1338,
+      "raw": "seriously",
+      "absoluteSourceSeconds": [
+        1294.546,
+        1295.149
+      ],
+      "originalWhisperConfidence": 0.881,
+      "originalCCEvidence": [
+        {
+          "id": 232,
+          "time": [
+            1293,
+            1298
+          ],
+          "text": "I was some seriously sweet star for Katsu!"
+        }
+      ],
+      "category": "BOTH_RAW_AND_CC_MALFORMED_LINE",
+      "reason": "Raw actor dialogue 'That was some seriously sweet star pecan soup!' differs CC232 'I was some seriously sweet star for Katsu!'; both are unreliable. No justified replacement or accepted actor-caption phrasing.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1339,
+      "raw": "sweet",
+      "absoluteSourceSeconds": [
+        1295.209,
+        1295.652
+      ],
+      "originalWhisperConfidence": 0.833,
+      "originalCCEvidence": [
+        {
+          "id": 232,
+          "time": [
+            1293,
+            1298
+          ],
+          "text": "I was some seriously sweet star for Katsu!"
+        }
+      ],
+      "category": "BOTH_RAW_AND_CC_MALFORMED_LINE",
+      "reason": "Raw actor dialogue 'That was some seriously sweet star pecan soup!' differs CC232 'I was some seriously sweet star for Katsu!'; both are unreliable. No justified replacement or accepted actor-caption phrasing.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1340,
+      "raw": "star",
+      "absoluteSourceSeconds": [
+        1295.672,
+        1295.973
+      ],
+      "originalWhisperConfidence": 0.511,
+      "originalCCEvidence": [
+        {
+          "id": 232,
+          "time": [
+            1293,
+            1298
+          ],
+          "text": "I was some seriously sweet star for Katsu!"
+        }
+      ],
+      "category": "BOTH_RAW_AND_CC_MALFORMED_LINE",
+      "reason": "Raw actor dialogue 'That was some seriously sweet star pecan soup!' differs CC232 'I was some seriously sweet star for Katsu!'; both are unreliable. No justified replacement or accepted actor-caption phrasing.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1341,
+      "raw": "pecan",
+      "absoluteSourceSeconds": [
+        1296.014,
+        1296.456
+      ],
+      "originalWhisperConfidence": 0.656,
+      "originalCCEvidence": [
+        {
+          "id": 232,
+          "time": [
+            1293,
+            1298
+          ],
+          "text": "I was some seriously sweet star for Katsu!"
+        }
+      ],
+      "category": "BOTH_RAW_AND_CC_MALFORMED_LINE",
+      "reason": "Raw actor dialogue 'That was some seriously sweet star pecan soup!' differs CC232 'I was some seriously sweet star for Katsu!'; both are unreliable. No justified replacement or accepted actor-caption phrasing.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1342,
+      "raw": "soup!",
+      "absoluteSourceSeconds": [
+        1296.496,
+        1296.777
+      ],
+      "originalWhisperConfidence": 0.638,
+      "originalCCEvidence": [
+        {
+          "id": 232,
+          "time": [
+            1293,
+            1298
+          ],
+          "text": "I was some seriously sweet star for Katsu!"
+        }
+      ],
+      "category": "BOTH_RAW_AND_CC_MALFORMED_LINE",
+      "reason": "Raw actor dialogue 'That was some seriously sweet star pecan soup!' differs CC232 'I was some seriously sweet star for Katsu!'; both are unreliable. No justified replacement or accepted actor-caption phrasing.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1343,
+      "raw": "That",
+      "absoluteSourceSeconds": [
+        1307.762,
+        1308.323
+      ],
+      "originalWhisperConfidence": 0.818,
+      "originalCCEvidence": [
+        {
+          "id": 233,
+          "time": [
+            1304,
+            1310
+          ],
+          "text": "Aizou, aizou, okurade Yeah, attaboy!"
+        }
+      ],
+      "category": "MISSING_ALIGNED_ACTOR_SPEECH_BEFORE_ATTABOY",
+      "reason": "CC233 contains unintelligible repeated fragments near1304s. Raw 'That a boy!' starts1307.762 after10.985s original word-free gap; could relate to 'attaboy', but no aligned earlier spoken words.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1344,
+      "raw": "a",
+      "absoluteSourceSeconds": [
+        1308.363,
+        1308.403
+      ],
+      "originalWhisperConfidence": 0.693,
+      "originalCCEvidence": [
+        {
+          "id": 233,
+          "time": [
+            1304,
+            1310
+          ],
+          "text": "Aizou, aizou, okurade Yeah, attaboy!"
+        }
+      ],
+      "category": "MISSING_ALIGNED_ACTOR_SPEECH_BEFORE_ATTABOY",
+      "reason": "CC233 contains unintelligible repeated fragments near1304s. Raw 'That a boy!' starts1307.762 after10.985s original word-free gap; could relate to 'attaboy', but no aligned earlier spoken words.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1345,
+      "raw": "boy!",
+      "absoluteSourceSeconds": [
+        1308.503,
+        1308.863
+      ],
+      "originalWhisperConfidence": 0.914,
+      "originalCCEvidence": [
+        {
+          "id": 233,
+          "time": [
+            1304,
+            1310
+          ],
+          "text": "Aizou, aizou, okurade Yeah, attaboy!"
+        }
+      ],
+      "category": "MISSING_ALIGNED_ACTOR_SPEECH_BEFORE_ATTABOY",
+      "reason": "CC233 contains unintelligible repeated fragments near1304s. Raw 'That a boy!' starts1307.762 after10.985s original word-free gap; could relate to 'attaboy', but no aligned earlier spoken words.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1346,
+      "raw": "Let's",
+      "absoluteSourceSeconds": [
+        1308.883,
+        1309.344
+      ],
+      "originalWhisperConfidence": 0.633,
+      "originalCCEvidence": [
+        {
+          "id": 233,
+          "time": [
+            1304,
+            1310
+          ],
+          "text": "Aizou, aizou, okurade Yeah, attaboy!"
+        },
+        {
+          "id": 234,
+          "time": [
+            1309,
+            1312
+          ],
+          "text": "Let's keep this dinner party going!"
+        }
+      ],
+      "category": "MISSING_ALIGNED_ACTOR_SPEECH_BEFORE_ATTABOY",
+      "reason": "CC233 contains unintelligible repeated fragments near1304s. Raw 'That a boy!' starts1307.762 after10.985s original word-free gap; could relate to 'attaboy', but no aligned earlier spoken words.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1351,
+      "raw": "going!",
+      "absoluteSourceSeconds": [
+        1310.565,
+        1310.985
+      ],
+      "originalWhisperConfidence": 0.463,
+      "originalCCEvidence": [
+        {
+          "id": 234,
+          "time": [
+            1309,
+            1312
+          ],
+          "text": "Let's keep this dinner party going!"
+        }
+      ],
+      "category": "UNVERIFIED_ACTION_PAUSE_AND_LEXICAL",
+      "reason": "3.903s gap between raw going and later That; raw can confidence.459, native utterance boundary not validated.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1352,
+      "raw": "That",
+      "absoluteSourceSeconds": [
+        1314.888,
+        1315.068
+      ],
+      "originalWhisperConfidence": 0.604,
+      "originalCCEvidence": [
+        {
+          "id": 235,
+          "time": [
+            1314,
+            1322
+          ],
+          "text": "That big thing can fire on its own, but its force is weak."
+        }
+      ],
+      "category": "UNVERIFIED_ACTION_PAUSE_AND_LEXICAL",
+      "reason": "3.903s gap between raw going and later That; raw can confidence.459, native utterance boundary not validated.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1353,
+      "raw": "big",
+      "absoluteSourceSeconds": [
+        1315.168,
+        1315.429
+      ],
+      "originalWhisperConfidence": 0.644,
+      "originalCCEvidence": [
+        {
+          "id": 235,
+          "time": [
+            1314,
+            1322
+          ],
+          "text": "That big thing can fire on its own, but its force is weak."
+        }
+      ],
+      "category": "UNVERIFIED_ACTION_PAUSE_AND_LEXICAL",
+      "reason": "3.903s gap between raw going and later That; raw can confidence.459, native utterance boundary not validated.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1354,
+      "raw": "thing",
+      "absoluteSourceSeconds": [
+        1315.469,
+        1315.649
+      ],
+      "originalWhisperConfidence": 0.78,
+      "originalCCEvidence": [
+        {
+          "id": 235,
+          "time": [
+            1314,
+            1322
+          ],
+          "text": "That big thing can fire on its own, but its force is weak."
+        }
+      ],
+      "category": "UNVERIFIED_ACTION_PAUSE_AND_LEXICAL",
+      "reason": "3.903s gap between raw going and later That; raw can confidence.459, native utterance boundary not validated.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1355,
+      "raw": "can",
+      "absoluteSourceSeconds": [
+        1315.669,
+        1315.809
+      ],
+      "originalWhisperConfidence": 0.459,
+      "originalCCEvidence": [
+        {
+          "id": 235,
+          "time": [
+            1314,
+            1322
+          ],
+          "text": "That big thing can fire on its own, but its force is weak."
+        }
+      ],
+      "category": "UNVERIFIED_ACTION_PAUSE_AND_LEXICAL",
+      "reason": "3.903s gap between raw going and later That; raw can confidence.459, native utterance boundary not validated.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1364,
+      "raw": "weak",
+      "absoluteSourceSeconds": [
+        1320.865,
+        1322.768
+      ],
+      "originalWhisperConfidence": 0.77,
+      "originalCCEvidence": [
+        {
+          "id": 235,
+          "time": [
+            1314,
+            1322
+          ],
+          "text": "That big thing can fire on its own, but its force is weak."
+        }
+      ],
+      "category": "OVERLONG_WEAK_WORD_AND_PHRASE_CONFIDENCE",
+      "reason": "Raw weak held1.903s and separate 'and' confidence.441; CC235/236 are sentence-level, not per-word clocks.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1365,
+      "raw": "after",
+      "absoluteSourceSeconds": [
+        1323.349,
+        1323.57
+      ],
+      "originalWhisperConfidence": 0.881,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "OVERLONG_WEAK_WORD_AND_PHRASE_CONFIDENCE",
+      "reason": "Raw weak held1.903s and separate 'and' confidence.441; CC235/236 are sentence-level, not per-word clocks.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1366,
+      "raw": "domain",
+      "absoluteSourceSeconds": [
+        1323.61,
+        1324.01
+      ],
+      "originalWhisperConfidence": 0.769,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "OVERLONG_WEAK_WORD_AND_PHRASE_CONFIDENCE",
+      "reason": "Raw weak held1.903s and separate 'and' confidence.441; CC235/236 are sentence-level, not per-word clocks.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1367,
+      "raw": "expansion",
+      "absoluteSourceSeconds": [
+        1324.07,
+        1324.631
+      ],
+      "originalWhisperConfidence": 0.923,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "OVERLONG_WEAK_WORD_AND_PHRASE_CONFIDENCE",
+      "reason": "Raw weak held1.903s and separate 'and' confidence.441; CC235/236 are sentence-level, not per-word clocks.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1368,
+      "raw": "and",
+      "absoluteSourceSeconds": [
+        1324.691,
+        1324.772
+      ],
+      "originalWhisperConfidence": 0.441,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "OVERLONG_WEAK_WORD_AND_PHRASE_CONFIDENCE",
+      "reason": "Raw weak held1.903s and separate 'and' confidence.441; CC235/236 are sentence-level, not per-word clocks.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_LOW_CONFIDENCE_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1377,
+      "raw": "enough",
+      "absoluteSourceSeconds": [
+        1327.496,
+        1327.736
+      ],
+      "originalWhisperConfidence": 0.922,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "CC_RECOVER_MISSING_REAL_SPEECH_UNPROVED",
+      "reason": "Raw time to digest and your full strength versus CC236 and recover your full strength. Suspected omitted recover, raw and confidence .007. No source-timed original recover can be invented.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1378,
+      "raw": "time",
+      "absoluteSourceSeconds": [
+        1327.776,
+        1328.037
+      ],
+      "originalWhisperConfidence": 0.839,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "CC_RECOVER_MISSING_REAL_SPEECH_UNPROVED",
+      "reason": "Raw time to digest and your full strength versus CC236 and recover your full strength. Suspected omitted recover, raw and confidence .007. No source-timed original recover can be invented.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1379,
+      "raw": "to",
+      "absoluteSourceSeconds": [
+        1328.057,
+        1328.117
+      ],
+      "originalWhisperConfidence": 0.658,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "CC_RECOVER_MISSING_REAL_SPEECH_UNPROVED",
+      "reason": "Raw time to digest and your full strength versus CC236 and recover your full strength. Suspected omitted recover, raw and confidence .007. No source-timed original recover can be invented.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1380,
+      "raw": "digest",
+      "absoluteSourceSeconds": [
+        1328.177,
+        1328.618
+      ],
+      "originalWhisperConfidence": 0.501,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "CC_RECOVER_MISSING_REAL_SPEECH_UNPROVED",
+      "reason": "Raw time to digest and your full strength versus CC236 and recover your full strength. Suspected omitted recover, raw and confidence .007. No source-timed original recover can be invented.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1381,
+      "raw": "and",
+      "absoluteSourceSeconds": [
+        1328.698,
+        1328.758
+      ],
+      "originalWhisperConfidence": 0.007,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "CC_RECOVER_MISSING_REAL_SPEECH_UNPROVED",
+      "reason": "Raw time to digest and your full strength versus CC236 and recover your full strength. Suspected omitted recover, raw and confidence .007. No source-timed original recover can be invented.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1382,
+      "raw": "your",
+      "absoluteSourceSeconds": [
+        1329.231,
+        1329.391
+      ],
+      "originalWhisperConfidence": 0.804,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "CC_RECOVER_MISSING_REAL_SPEECH_UNPROVED",
+      "reason": "Raw time to digest and your full strength versus CC236 and recover your full strength. Suspected omitted recover, raw and confidence .007. No source-timed original recover can be invented.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1383,
+      "raw": "full",
+      "absoluteSourceSeconds": [
+        1329.431,
+        1329.731
+      ],
+      "originalWhisperConfidence": 0.829,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "CC_RECOVER_MISSING_REAL_SPEECH_UNPROVED",
+      "reason": "Raw time to digest and your full strength versus CC236 and recover your full strength. Suspected omitted recover, raw and confidence .007. No source-timed original recover can be invented.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1384,
+      "raw": "strength.",
+      "absoluteSourceSeconds": [
+        1329.791,
+        1330.412
+      ],
+      "originalWhisperConfidence": 0.81,
+      "originalCCEvidence": [
+        {
+          "id": 236,
+          "time": [
+            1323,
+            1331
+          ],
+          "text": "After domain expansion and a meal with me, even you haven't had enough time to digest and recover your full strength."
+        }
+      ],
+      "category": "CC_RECOVER_MISSING_REAL_SPEECH_UNPROVED",
+      "reason": "Raw time to digest and your full strength versus CC236 and recover your full strength. Suspected omitted recover, raw and confidence .007. No source-timed original recover can be invented.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1385,
+      "raw": "How",
+      "absoluteSourceSeconds": [
+        1331.913,
+        1332.193
+      ],
+      "originalWhisperConfidence": 0.952,
+      "originalCCEvidence": [
+        {
+          "id": 237,
+          "time": [
+            1331,
+            1336
+          ],
+          "text": "How am I going to end this? Credit for last!"
+        }
+      ],
+      "category": "UNRESOLVED_ENTIRE_ORIGINAL_ACTOR_UTTERANCE",
+      "reason": "Raw 'How endless. Granted for last!' versus CC237 'How am I going to end this? Credit for last!'. Both dubious, don't guess dubbed words.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1386,
+      "raw": "endless.",
+      "absoluteSourceSeconds": [
+        1332.313,
+        1332.793
+      ],
+      "originalWhisperConfidence": 0.521,
+      "originalCCEvidence": [
+        {
+          "id": 237,
+          "time": [
+            1331,
+            1336
+          ],
+          "text": "How am I going to end this? Credit for last!"
+        }
+      ],
+      "category": "UNRESOLVED_ENTIRE_ORIGINAL_ACTOR_UTTERANCE",
+      "reason": "Raw 'How endless. Granted for last!' versus CC237 'How am I going to end this? Credit for last!'. Both dubious, don't guess dubbed words.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1387,
+      "raw": "Granted",
+      "absoluteSourceSeconds": [
+        1333.594,
+        1334.334
+      ],
+      "originalWhisperConfidence": 0.713,
+      "originalCCEvidence": [
+        {
+          "id": 237,
+          "time": [
+            1331,
+            1336
+          ],
+          "text": "How am I going to end this? Credit for last!"
+        }
+      ],
+      "category": "UNRESOLVED_ENTIRE_ORIGINAL_ACTOR_UTTERANCE",
+      "reason": "Raw 'How endless. Granted for last!' versus CC237 'How am I going to end this? Credit for last!'. Both dubious, don't guess dubbed words.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1388,
+      "raw": "for",
+      "absoluteSourceSeconds": [
+        1334.475,
+        1334.975
+      ],
+      "originalWhisperConfidence": 0.742,
+      "originalCCEvidence": [
+        {
+          "id": 237,
+          "time": [
+            1331,
+            1336
+          ],
+          "text": "How am I going to end this? Credit for last!"
+        }
+      ],
+      "category": "UNRESOLVED_ENTIRE_ORIGINAL_ACTOR_UTTERANCE",
+      "reason": "Raw 'How endless. Granted for last!' versus CC237 'How am I going to end this? Credit for last!'. Both dubious, don't guess dubbed words.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1389,
+      "raw": "last!",
+      "absoluteSourceSeconds": [
+        1335.035,
+        1335.836
+      ],
+      "originalWhisperConfidence": 0.491,
+      "originalCCEvidence": [
+        {
+          "id": 237,
+          "time": [
+            1331,
+            1336
+          ],
+          "text": "How am I going to end this? Credit for last!"
+        }
+      ],
+      "category": "UNRESOLVED_ENTIRE_ORIGINAL_ACTOR_UTTERANCE",
+      "reason": "Raw 'How endless. Granted for last!' versus CC237 'How am I going to end this? Credit for last!'. Both dubious, don't guess dubbed words.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1390,
+      "raw": "But",
+      "absoluteSourceSeconds": [
+        1340.659,
+        1340.799
+      ],
+      "originalWhisperConfidence": 0.769,
+      "originalCCEvidence": [
+        {
+          "id": 238,
+          "time": [
+            1340,
+            1346
+          ],
+          "text": "But Okotsu's technique had already recovered."
+        }
+      ],
+      "category": "NAME_AND_OVERLAPPED_EXTRA_A",
+      "reason": "Raw Akotsu's and duplicated a share overlapping clocks (1391:1340.862–1341.483;1392:1340.879–1340.899) with .604s overlap. Canonical one-word name spelling proposal only; do not silently remove extra a.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1391,
+      "raw": "Akotsu's",
+      "absoluteSourceSeconds": [
+        1340.862,
+        1341.483
+      ],
+      "originalWhisperConfidence": 0.494,
+      "originalCCEvidence": [
+        {
+          "id": 238,
+          "time": [
+            1340,
+            1346
+          ],
+          "text": "But Okotsu's technique had already recovered."
+        }
+      ],
+      "category": "NAME_AND_OVERLAPPED_EXTRA_A",
+      "reason": "Raw Akotsu's and duplicated a share overlapping clocks (1391:1340.862–1341.483;1392:1340.879–1340.899) with .604s overlap. Canonical one-word name spelling proposal only; do not silently remove extra a.",
+      "provisionalOneToOneText": "Okkotsu's",
+      "originalHistoricalPass2Assessment": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1392,
+      "raw": "a",
+      "absoluteSourceSeconds": [
+        1340.879,
+        1340.899
+      ],
+      "originalWhisperConfidence": 0.358,
+      "originalCCEvidence": [
+        {
+          "id": 238,
+          "time": [
+            1340,
+            1346
+          ],
+          "text": "But Okotsu's technique had already recovered."
+        }
+      ],
+      "category": "NAME_AND_OVERLAPPED_EXTRA_A",
+      "reason": "Raw Akotsu's and duplicated a share overlapping clocks (1391:1340.862–1341.483;1392:1340.879–1340.899) with .604s overlap. Canonical one-word name spelling proposal only; do not silently remove extra a.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1393,
+      "raw": "technique...",
+      "absoluteSourceSeconds": [
+        1341.523,
+        1342.064
+      ],
+      "originalWhisperConfidence": 0.558,
+      "originalCCEvidence": [
+        {
+          "id": 238,
+          "time": [
+            1340,
+            1346
+          ],
+          "text": "But Okotsu's technique had already recovered."
+        }
+      ],
+      "category": "NAME_AND_OVERLAPPED_EXTRA_A",
+      "reason": "Raw Akotsu's and duplicated a share overlapping clocks (1391:1340.862–1341.483;1392:1340.879–1340.899) with .604s overlap. Canonical one-word name spelling proposal only; do not silently remove extra a.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1394,
+      "raw": "had",
+      "absoluteSourceSeconds": [
+        1344.087,
+        1344.247
+      ],
+      "originalWhisperConfidence": 0.788,
+      "originalCCEvidence": [
+        {
+          "id": 238,
+          "time": [
+            1340,
+            1346
+          ],
+          "text": "But Okotsu's technique had already recovered."
+        }
+      ],
+      "category": "NAME_AND_OVERLAPPED_EXTRA_A",
+      "reason": "Raw Akotsu's and duplicated a share overlapping clocks (1391:1340.862–1341.483;1392:1340.879–1340.899) with .604s overlap. Canonical one-word name spelling proposal only; do not silently remove extra a.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1395,
+      "raw": "already",
+      "absoluteSourceSeconds": [
+        1344.427,
+        1344.968
+      ],
+      "originalWhisperConfidence": 0.921,
+      "originalCCEvidence": [
+        {
+          "id": 238,
+          "time": [
+            1340,
+            1346
+          ],
+          "text": "But Okotsu's technique had already recovered."
+        }
+      ],
+      "category": "NAME_AND_OVERLAPPED_EXTRA_A",
+      "reason": "Raw Akotsu's and duplicated a share overlapping clocks (1391:1340.862–1341.483;1392:1340.879–1340.899) with .604s overlap. Canonical one-word name spelling proposal only; do not silently remove extra a.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1396,
+      "raw": "recovered.",
+      "absoluteSourceSeconds": [
+        1345.128,
+        1345.669
+      ],
+      "originalWhisperConfidence": 0.574,
+      "originalCCEvidence": [
+        {
+          "id": 238,
+          "time": [
+            1340,
+            1346
+          ],
+          "text": "But Okotsu's technique had already recovered."
+        }
+      ],
+      "category": "NAME_AND_OVERLAPPED_EXTRA_A",
+      "reason": "Raw Akotsu's and duplicated a share overlapping clocks (1391:1340.862–1341.483;1392:1340.879–1340.899) with .604s overlap. Canonical one-word name spelling proposal only; do not silently remove extra a.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1397,
+      "raw": "He's",
+      "absoluteSourceSeconds": [
+        1348.833,
+        1348.953
+      ],
+      "originalWhisperConfidence": 0.248,
+      "originalCCEvidence": [
+        {
+          "id": 239,
+          "time": [
+            1348,
+            1351
+          ],
+          "text": "He's using Uro's technique."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_URO_COPY_TECHNIQUE",
+      "reason": "Source CC239 matches He's using Uro's technique, but index1397–1399 ASR confidences .248,.322,.384; no phoneme or exact word-time approval.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1398,
+      "raw": "using",
+      "absoluteSourceSeconds": [
+        1349.033,
+        1349.314
+      ],
+      "originalWhisperConfidence": 0.322,
+      "originalCCEvidence": [
+        {
+          "id": 239,
+          "time": [
+            1348,
+            1351
+          ],
+          "text": "He's using Uro's technique."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_URO_COPY_TECHNIQUE",
+      "reason": "Source CC239 matches He's using Uro's technique, but index1397–1399 ASR confidences .248,.322,.384; no phoneme or exact word-time approval.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1399,
+      "raw": "Uro's",
+      "absoluteSourceSeconds": [
+        1349.474,
+        1349.714
+      ],
+      "originalWhisperConfidence": 0.384,
+      "originalCCEvidence": [
+        {
+          "id": 239,
+          "time": [
+            1348,
+            1351
+          ],
+          "text": "He's using Uro's technique."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_URO_COPY_TECHNIQUE",
+      "reason": "Source CC239 matches He's using Uro's technique, but index1397–1399 ASR confidences .248,.322,.384; no phoneme or exact word-time approval.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1400,
+      "raw": "technique!",
+      "absoluteSourceSeconds": [
+        1349.754,
+        1350.315
+      ],
+      "originalWhisperConfidence": 0.53,
+      "originalCCEvidence": [
+        {
+          "id": 239,
+          "time": [
+            1348,
+            1351
+          ],
+          "text": "He's using Uro's technique."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_URO_COPY_TECHNIQUE",
+      "reason": "Source CC239 matches He's using Uro's technique, but index1397–1399 ASR confidences .248,.322,.384; no phoneme or exact word-time approval.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1408,
+      "raw": "a",
+      "absoluteSourceSeconds": [
+        1352.758,
+        1352.798
+      ],
+      "originalWhisperConfidence": 0.269,
+      "originalCCEvidence": [
+        {
+          "id": 240,
+          "time": [
+            1351,
+            1355
+          ],
+          "text": "I knew he was more than just a cursed speech user."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_CURSED_SPEECH_USER_THOUGHT",
+      "reason": "Low-confidence nearby tokens a(.269), I(.063); dialogue context matches CC but exact source actor timing unproven.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1409,
+      "raw": "cursed",
+      "absoluteSourceSeconds": [
+        1352.838,
+        1353.079
+      ],
+      "originalWhisperConfidence": 0.544,
+      "originalCCEvidence": [
+        {
+          "id": 240,
+          "time": [
+            1351,
+            1355
+          ],
+          "text": "I knew he was more than just a cursed speech user."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_CURSED_SPEECH_USER_THOUGHT",
+      "reason": "Low-confidence nearby tokens a(.269), I(.063); dialogue context matches CC but exact source actor timing unproven.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1410,
+      "raw": "speech",
+      "absoluteSourceSeconds": [
+        1353.071,
+        1353.371
+      ],
+      "originalWhisperConfidence": 0.859,
+      "originalCCEvidence": [
+        {
+          "id": 240,
+          "time": [
+            1351,
+            1355
+          ],
+          "text": "I knew he was more than just a cursed speech user."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_CURSED_SPEECH_USER_THOUGHT",
+      "reason": "Low-confidence nearby tokens a(.269), I(.063); dialogue context matches CC but exact source actor timing unproven.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1411,
+      "raw": "user.",
+      "absoluteSourceSeconds": [
+        1353.491,
+        1353.771
+      ],
+      "originalWhisperConfidence": 0.626,
+      "originalCCEvidence": [
+        {
+          "id": 240,
+          "time": [
+            1351,
+            1355
+          ],
+          "text": "I knew he was more than just a cursed speech user."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_CURSED_SPEECH_USER_THOUGHT",
+      "reason": "Low-confidence nearby tokens a(.269), I(.063); dialogue context matches CC but exact source actor timing unproven.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1412,
+      "raw": "And",
+      "absoluteSourceSeconds": [
+        1354.632,
+        1354.732
+      ],
+      "originalWhisperConfidence": 0.817,
+      "originalCCEvidence": [
+        {
+          "id": 240,
+          "time": [
+            1351,
+            1355
+          ],
+          "text": "I knew he was more than just a cursed speech user."
+        },
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_CURSED_SPEECH_USER_THOUGHT",
+      "reason": "Low-confidence nearby tokens a(.269), I(.063); dialogue context matches CC but exact source actor timing unproven.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1413,
+      "raw": "I",
+      "absoluteSourceSeconds": [
+        1354.772,
+        1354.812
+      ],
+      "originalWhisperConfidence": 0.063,
+      "originalCCEvidence": [
+        {
+          "id": 240,
+          "time": [
+            1351,
+            1355
+          ],
+          "text": "I knew he was more than just a cursed speech user."
+        },
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_CURSED_SPEECH_USER_THOUGHT",
+      "reason": "Low-confidence nearby tokens a(.269), I(.063); dialogue context matches CC but exact source actor timing unproven.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1414,
+      "raw": "figured",
+      "absoluteSourceSeconds": [
+        1354.932,
+        1355.192
+      ],
+      "originalWhisperConfidence": 0.764,
+      "originalCCEvidence": [
+        {
+          "id": 240,
+          "time": [
+            1351,
+            1355
+          ],
+          "text": "I knew he was more than just a cursed speech user."
+        },
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_CURSED_SPEECH_USER_THOUGHT",
+      "reason": "Low-confidence nearby tokens a(.269), I(.063); dialogue context matches CC but exact source actor timing unproven.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1415,
+      "raw": "that",
+      "absoluteSourceSeconds": [
+        1355.232,
+        1355.372
+      ],
+      "originalWhisperConfidence": 0.612,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "LOW_CONFIDENCE_CURSED_SPEECH_USER_THOUGHT",
+      "reason": "Low-confidence nearby tokens a(.269), I(.063); dialogue context matches CC but exact source actor timing unproven.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1416,
+      "raw": "big",
+      "absoluteSourceSeconds": [
+        1355.472,
+        1355.713
+      ],
+      "originalWhisperConfidence": 0.633,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1417,
+      "raw": "thing",
+      "absoluteSourceSeconds": [
+        1355.773,
+        1355.953
+      ],
+      "originalWhisperConfidence": 0.866,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1418,
+      "raw": "probably",
+      "absoluteSourceSeconds": [
+        1355.993,
+        1356.313
+      ],
+      "originalWhisperConfidence": 0.736,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1419,
+      "raw": "had",
+      "absoluteSourceSeconds": [
+        1356.333,
+        1356.453
+      ],
+      "originalWhisperConfidence": 0.739,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1420,
+      "raw": "a",
+      "absoluteSourceSeconds": [
+        1356.473,
+        1356.513
+      ],
+      "originalWhisperConfidence": 0.467,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1421,
+      "raw": "different",
+      "absoluteSourceSeconds": [
+        1356.573,
+        1356.833
+      ],
+      "originalWhisperConfidence": 0.962,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1422,
+      "raw": "technique",
+      "absoluteSourceSeconds": [
+        1356.873,
+        1357.254
+      ],
+      "originalWhisperConfidence": 0.307,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1423,
+      "raw": "from",
+      "absoluteSourceSeconds": [
+        1357.274,
+        1357.414
+      ],
+      "originalWhisperConfidence": 0.82,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1424,
+      "raw": "Okotsu's",
+      "absoluteSourceSeconds": [
+        1357.454,
+        1357.954
+      ],
+      "originalWhisperConfidence": 0.53,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": "Okkotsu's",
+      "originalHistoricalPass2Assessment": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1425,
+      "raw": "too.",
+      "absoluteSourceSeconds": [
+        1358.054,
+        1358.354
+      ],
+      "originalWhisperConfidence": 0.889,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        },
+        {
+          "id": 242,
+          "time": [
+            1358,
+            1361
+          ],
+          "text": "So that's it."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1426,
+      "raw": "So",
+      "absoluteSourceSeconds": [
+        1358.995,
+        1359.155
+      ],
+      "originalWhisperConfidence": 0.987,
+      "originalCCEvidence": [
+        {
+          "id": 241,
+          "time": [
+            1354,
+            1359
+          ],
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        },
+        {
+          "id": 242,
+          "time": [
+            1358,
+            1361
+          ],
+          "text": "So that's it."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1427,
+      "raw": "that's",
+      "absoluteSourceSeconds": [
+        1359.195,
+        1359.515
+      ],
+      "originalWhisperConfidence": 0.785,
+      "originalCCEvidence": [
+        {
+          "id": 242,
+          "time": [
+            1358,
+            1361
+          ],
+          "text": "So that's it."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1428,
+      "raw": "it.",
+      "absoluteSourceSeconds": [
+        1359.635,
+        1359.755
+      ],
+      "originalWhisperConfidence": 0.985,
+      "originalCCEvidence": [
+        {
+          "id": 242,
+          "time": [
+            1358,
+            1361
+          ],
+          "text": "So that's it."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1429,
+      "raw": "Okotsu's",
+      "absoluteSourceSeconds": [
+        1360.196,
+        1360.696
+      ],
+      "originalWhisperConfidence": 0.5,
+      "originalCCEvidence": [
+        {
+          "id": 242,
+          "time": [
+            1358,
+            1361
+          ],
+          "text": "So that's it."
+        },
+        {
+          "id": 243,
+          "time": [
+            1360,
+            1363
+          ],
+          "text": "Okotsu's technique is But copy."
+        }
+      ],
+      "category": "NAME_CANONICAL_WITH_MIXED_WEAK_TIMING",
+      "reason": "Uro/Yuta interpretation fits CC241–243; low-confidence technique words. For indexes1424,1429 propose canonical Okkotsu orthography; do not rewrite timings or trust CC243's misplaced But.",
+      "provisionalOneToOneText": "Okkotsu's",
+      "originalHistoricalPass2Assessment": "PASS2_PROVISIONAL_UNAPPROVED_CORRECTION",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1430,
+      "raw": "technique",
+      "absoluteSourceSeconds": [
+        1360.756,
+        1361.197
+      ],
+      "originalWhisperConfidence": 0.579,
+      "originalCCEvidence": [
+        {
+          "id": 242,
+          "time": [
+            1358,
+            1361
+          ],
+          "text": "So that's it."
+        },
+        {
+          "id": 243,
+          "time": [
+            1360,
+            1363
+          ],
+          "text": "Okotsu's technique is But copy."
+        }
+      ],
+      "category": "CROSS_CUE_SENTENCE_CONTINUATION",
+      "reason": "Raw copy. completes one sentence before But begins next; original index1439 on continues into original1440 it. CC243/244 splice and must not be treated as source cuts.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1431,
+      "raw": "is",
+      "absoluteSourceSeconds": [
+        1361.257,
+        1361.357
+      ],
+      "originalWhisperConfidence": 0.534,
+      "originalCCEvidence": [
+        {
+          "id": 243,
+          "time": [
+            1360,
+            1363
+          ],
+          "text": "Okotsu's technique is But copy."
+        }
+      ],
+      "category": "CROSS_CUE_SENTENCE_CONTINUATION",
+      "reason": "Raw copy. completes one sentence before But begins next; original index1439 on continues into original1440 it. CC243/244 splice and must not be treated as source cuts.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1432,
+      "raw": "copy.",
+      "absoluteSourceSeconds": [
+        1361.417,
+        1361.837
+      ],
+      "originalWhisperConfidence": 0.961,
+      "originalCCEvidence": [
+        {
+          "id": 243,
+          "time": [
+            1360,
+            1363
+          ],
+          "text": "Okotsu's technique is But copy."
+        }
+      ],
+      "category": "CROSS_CUE_SENTENCE_CONTINUATION",
+      "reason": "Raw copy. completes one sentence before But begins next; original index1439 on continues into original1440 it. CC243/244 splice and must not be treated as source cuts.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1433,
+      "raw": "But",
+      "absoluteSourceSeconds": [
+        1362.477,
+        1362.578
+      ],
+      "originalWhisperConfidence": 0.82,
+      "originalCCEvidence": [
+        {
+          "id": 243,
+          "time": [
+            1360,
+            1363
+          ],
+          "text": "Okotsu's technique is But copy."
+        },
+        {
+          "id": 244,
+          "time": [
+            1362,
+            1365
+          ],
+          "text": "there should be strenuous conditions on it."
+        }
+      ],
+      "category": "CROSS_CUE_SENTENCE_CONTINUATION",
+      "reason": "Raw copy. completes one sentence before But begins next; original index1439 on continues into original1440 it. CC243/244 splice and must not be treated as source cuts.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1434,
+      "raw": "there",
+      "absoluteSourceSeconds": [
+        1362.598,
+        1362.738
+      ],
+      "originalWhisperConfidence": 0.857,
+      "originalCCEvidence": [
+        {
+          "id": 243,
+          "time": [
+            1360,
+            1363
+          ],
+          "text": "Okotsu's technique is But copy."
+        },
+        {
+          "id": 244,
+          "time": [
+            1362,
+            1365
+          ],
+          "text": "there should be strenuous conditions on it."
+        }
+      ],
+      "category": "CROSS_CUE_SENTENCE_CONTINUATION",
+      "reason": "Raw copy. completes one sentence before But begins next; original index1439 on continues into original1440 it. CC243/244 splice and must not be treated as source cuts.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1435,
+      "raw": "should",
+      "absoluteSourceSeconds": [
+        1362.778,
+        1362.938
+      ],
+      "originalWhisperConfidence": 0.785,
+      "originalCCEvidence": [
+        {
+          "id": 243,
+          "time": [
+            1360,
+            1363
+          ],
+          "text": "Okotsu's technique is But copy."
+        },
+        {
+          "id": 244,
+          "time": [
+            1362,
+            1365
+          ],
+          "text": "there should be strenuous conditions on it."
+        }
+      ],
+      "category": "CROSS_CUE_SENTENCE_CONTINUATION",
+      "reason": "Raw copy. completes one sentence before But begins next; original index1439 on continues into original1440 it. CC243/244 splice and must not be treated as source cuts.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1436,
+      "raw": "be",
+      "absoluteSourceSeconds": [
+        1362.958,
+        1363.058
+      ],
+      "originalWhisperConfidence": 0.756,
+      "originalCCEvidence": [
+        {
+          "id": 243,
+          "time": [
+            1360,
+            1363
+          ],
+          "text": "Okotsu's technique is But copy."
+        },
+        {
+          "id": 244,
+          "time": [
+            1362,
+            1365
+          ],
+          "text": "there should be strenuous conditions on it."
+        }
+      ],
+      "category": "CROSS_CUE_SENTENCE_CONTINUATION",
+      "reason": "Raw copy. completes one sentence before But begins next; original index1439 on continues into original1440 it. CC243/244 splice and must not be treated as source cuts.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1437,
+      "raw": "strenuous",
+      "absoluteSourceSeconds": [
+        1363.138,
+        1363.598
+      ],
+      "originalWhisperConfidence": 0.81,
+      "originalCCEvidence": [
+        {
+          "id": 244,
+          "time": [
+            1362,
+            1365
+          ],
+          "text": "there should be strenuous conditions on it."
+        }
+      ],
+      "category": "CROSS_CUE_SENTENCE_CONTINUATION",
+      "reason": "Raw copy. completes one sentence before But begins next; original index1439 on continues into original1440 it. CC243/244 splice and must not be treated as source cuts.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_CONTEXTUAL_CC_CORROBORATED",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1438,
+      "raw": "conditions",
+      "absoluteSourceSeconds": [
+        1363.638,
+        1364.179
+      ],
+      "originalWhisperConfidence": 0.889,
+      "originalCCEvidence": [
+        {
+          "id": 244,
+          "time": [
+            1362,
+            1365
+          ],
+          "text": "there should be strenuous conditions on it."
+        },
+        {
+          "id": 245,
+          "time": [
+            1364,
+            1367
+          ],
+          "text": "When did he satisfy those conditions?"
+        }
+      ],
+      "category": "CROSS_CUE_SENTENCE_CONTINUATION",
+      "reason": "Raw copy. completes one sentence before But begins next; original index1439 on continues into original1440 it. CC243/244 splice and must not be treated as source cuts.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    },
+    {
+      "index": 1439,
+      "raw": "on",
+      "absoluteSourceSeconds": [
+        1364.239,
+        1364.319
+      ],
+      "originalWhisperConfidence": 0.768,
+      "originalCCEvidence": [
+        {
+          "id": 244,
+          "time": [
+            1362,
+            1365
+          ],
+          "text": "there should be strenuous conditions on it."
+        },
+        {
+          "id": 245,
+          "time": [
+            1364,
+            1367
+          ],
+          "text": "When did he satisfy those conditions?"
+        }
+      ],
+      "category": "CROSS_CUE_SENTENCE_CONTINUATION",
+      "reason": "Raw copy. completes one sentence before But begins next; original index1439 on continues into original1440 it. CC243/244 splice and must not be treated as source cuts.",
+      "provisionalOneToOneText": null,
+      "originalHistoricalPass2Assessment": "PASS2_SOURCE_AUDIO_CAPTION_UNSAFE",
+      "rawWordClockPreserved": true,
+      "finalEffectiveWordApproved": false,
+      "actorNativeCaptionApproved": false
+    }
+  ],
+  "wordFreeGapCountAtLeast3Seconds": 7,
+  "wordFreeGapDecisions": [
+    {
+      "betweenOriginalIndexes": [
+        1303,
+        1304
+      ],
+      "sourceSeconds": [
+        1253.878,
+        1258.134
+      ],
+      "durationSeconds": 4.256,
+      "coTimedOriginalCC": [
+        {
+          "id": 226,
+          "time": [
+            1252,
+            1254
+          ],
+          "text": "But he changed his mind."
+        },
+        {
+          "id": 227,
+          "time": [
+            1258,
+            1261
+          ],
+          "text": "400 years of longing."
+        }
+      ],
+      "adjudication": "ORIGINAL_WORD_FREE_SPEECH_OR_PAUSE_UNPROVED_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionReady": false,
+      "requiresSoundEvidenceForSpokenContent": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1333,
+        1334
+      ],
+      "sourceSeconds": [
+        1274.368,
+        1282.827
+      ],
+      "durationSeconds": 8.459,
+      "coTimedOriginalCC": [
+        {
+          "id": 230,
+          "time": [
+            1273,
+            1275
+          ],
+          "text": "Alright, just this once."
+        },
+        {
+          "id": 231,
+          "time": [
+            1282,
+            1284
+          ],
+          "text": "Hmm."
+        }
+      ],
+      "adjudication": "ORIGINAL_WORD_FREE_SPEECH_OR_PAUSE_UNPROVED_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionReady": false,
+      "requiresSoundEvidenceForSpokenContent": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1334,
+        1335
+      ],
+      "sourceSeconds": [
+        1283.052,
+        1293.762
+      ],
+      "durationSeconds": 10.71,
+      "coTimedOriginalCC": [
+        {
+          "id": 231,
+          "time": [
+            1282,
+            1284
+          ],
+          "text": "Hmm."
+        },
+        {
+          "id": 232,
+          "time": [
+            1293,
+            1298
+          ],
+          "text": "I was some seriously sweet star for Katsu!"
+        }
+      ],
+      "adjudication": "ORIGINAL_WORD_FREE_SPEECH_OR_PAUSE_UNPROVED_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionReady": false,
+      "requiresSoundEvidenceForSpokenContent": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1342,
+        1343
+      ],
+      "sourceSeconds": [
+        1296.777,
+        1307.762
+      ],
+      "durationSeconds": 10.985,
+      "coTimedOriginalCC": [
+        {
+          "id": 232,
+          "time": [
+            1293,
+            1298
+          ],
+          "text": "I was some seriously sweet star for Katsu!"
+        },
+        {
+          "id": 233,
+          "time": [
+            1304,
+            1310
+          ],
+          "text": "Aizou, aizou, okurade Yeah, attaboy!"
+        }
+      ],
+      "adjudication": "ORIGINAL_WORD_FREE_SPEECH_OR_PAUSE_UNPROVED_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionReady": false,
+      "requiresSoundEvidenceForSpokenContent": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1351,
+        1352
+      ],
+      "sourceSeconds": [
+        1310.985,
+        1314.888
+      ],
+      "durationSeconds": 3.903,
+      "coTimedOriginalCC": [
+        {
+          "id": 234,
+          "time": [
+            1309,
+            1312
+          ],
+          "text": "Let's keep this dinner party going!"
+        },
+        {
+          "id": 235,
+          "time": [
+            1314,
+            1322
+          ],
+          "text": "That big thing can fire on its own, but its force is weak."
+        }
+      ],
+      "adjudication": "ORIGINAL_WORD_FREE_SPEECH_OR_PAUSE_UNPROVED_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionReady": false,
+      "requiresSoundEvidenceForSpokenContent": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1389,
+        1390
+      ],
+      "sourceSeconds": [
+        1335.836,
+        1340.659
+      ],
+      "durationSeconds": 4.823,
+      "coTimedOriginalCC": [
+        {
+          "id": 237,
+          "time": [
+            1331,
+            1336
+          ],
+          "text": "How am I going to end this? Credit for last!"
+        },
+        {
+          "id": 238,
+          "time": [
+            1340,
+            1346
+          ],
+          "text": "But Okotsu's technique had already recovered."
+        }
+      ],
+      "adjudication": "ORIGINAL_WORD_FREE_SPEECH_OR_PAUSE_UNPROVED_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionReady": false,
+      "requiresSoundEvidenceForSpokenContent": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1396,
+        1397
+      ],
+      "sourceSeconds": [
+        1345.669,
+        1348.833
+      ],
+      "durationSeconds": 3.164,
+      "coTimedOriginalCC": [
+        {
+          "id": 238,
+          "time": [
+            1340,
+            1346
+          ],
+          "text": "But Okotsu's technique had already recovered."
+        },
+        {
+          "id": 239,
+          "time": [
+            1348,
+            1351
+          ],
+          "text": "He's using Uro's technique."
+        }
+      ],
+      "adjudication": "ORIGINAL_WORD_FREE_SPEECH_OR_PAUSE_UNPROVED_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionReady": false,
+      "requiresSoundEvidenceForSpokenContent": true
+    }
+  ],
+  "originalOverlappingClockRisks": [
+    {
+      "betweenOriginalIndexes": [
+        1391,
+        1392
+      ],
+      "overlapSeconds": 0.604,
+      "originalSeconds": [
+        [
+          1340.862,
+          1341.483
+        ],
+        [
+          1340.879,
+          1340.899
+        ]
+      ],
+      "nativeCaptionReady": false,
+      "wordTimesAreOriginal": true,
+      "sourceCaptionsBlocked": true
+    },
+    {
+      "betweenOriginalIndexes": [
+        1409,
+        1410
+      ],
+      "overlapSeconds": 0.008,
+      "originalSeconds": [
+        [
+          1352.838,
+          1353.079
+        ],
+        [
+          1353.071,
+          1353.371
+        ]
+      ],
+      "nativeCaptionReady": false,
+      "wordTimesAreOriginal": true,
+      "sourceCaptionsBlocked": true
+    }
+  ],
+  "provisionalSingleWordOrthographicCorrections": [
+    {
+      "originalIndex": 1317,
+      "raw": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "originalSeconds": [
+        1265.326,
+        1265.907
+      ],
+      "canonicalTextEvidence": "Yuta Okkotsu character identity; text-only one-to-one spelling; actor phoneme and original alignment unapproved",
+      "correctionPass1Agreement": true,
+      "priorHistoricalPass2Agreement": true,
+      "finalApproval": false
+    },
+    {
+      "originalIndex": 1391,
+      "raw": "Akotsu's",
+      "proposed": "Okkotsu's",
+      "originalSeconds": [
+        1340.862,
+        1341.483
+      ],
+      "canonicalTextEvidence": "Yuta Okkotsu character identity; text-only one-to-one spelling; actor phoneme and original alignment unapproved",
+      "correctionPass1Agreement": true,
+      "priorHistoricalPass2Agreement": true,
+      "finalApproval": false
+    },
+    {
+      "originalIndex": 1424,
+      "raw": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "originalSeconds": [
+        1357.454,
+        1357.954
+      ],
+      "canonicalTextEvidence": "Yuta Okkotsu character identity; text-only one-to-one spelling; actor phoneme and original alignment unapproved",
+      "correctionPass1Agreement": true,
+      "priorHistoricalPass2Agreement": true,
+      "finalApproval": false
+    },
+    {
+      "originalIndex": 1429,
+      "raw": "Okotsu's",
+      "proposed": "Okkotsu's",
+      "originalSeconds": [
+        1360.196,
+        1360.696
+      ],
+      "canonicalTextEvidence": "Yuta Okkotsu character identity; text-only one-to-one spelling; actor phoneme and original alignment unapproved",
+      "correctionPass1Agreement": true,
+      "priorHistoricalPass2Agreement": true,
+      "finalApproval": false
+    }
+  ],
+  "additionalTrueSpokenOmissionsAndUncertainDialogue": [
+    {
+      "sourceSeconds": [
+        1253.878,
+        1258.134
+      ],
+      "cueIDs": [
+        226,
+        227
+      ],
+      "type": "NONINDEXED_INTERVAL",
+      "issue": "4.256s gap between narration `changed his mind` and `400 years of longing`, no source CC text; action or music possible, not proof of silence or omitted voice."
+    },
+    {
+      "sourceSeconds": [
+        1270.924,
+        1274.368
+      ],
+      "cueIDs": [
+        229,
+        230
+      ],
+      "type": "OVERLONG_WORD_HOLD_PUNCTUATION",
+      "issue": "Raw all (2.363s) then right vs CC230 Alright; cannot force merge or assume whole 2.363s word was spoken."
+    },
+    {
+      "sourceSeconds": [
+        1274.368,
+        1293.762
+      ],
+      "cueIDs": [
+        230,
+        231,
+        232
+      ],
+      "type": "TWO_SEPARATE_MAJOR_GAPS",
+      "issue": "8.459s after once, then Hmm, then10.710s to later garbled line. CC no comprehensive voice coverage; do not infer absent audio."
+    },
+    {
+      "sourceSeconds": [
+        1293.762,
+        1296.777
+      ],
+      "cueIDs": [
+        232
+      ],
+      "type": "LEXICAL_AMBIGUITY",
+      "issue": "Raw `That was some seriously sweet star pecan soup!` vs CC `I was some seriously sweet star for Katsu!` both garbled. No supported effective dub phrase; cannot certify or replace."
+    },
+    {
+      "sourceSeconds": [
+        1296.777,
+        1308.863
+      ],
+      "cueIDs": [
+        233
+      ],
+      "type": "UNINDEXED_POSSIBLE_ACTOR_WORDS",
+      "issue": "10.985s gap to That a boy!; CC233 has garbled repeated names/attaboy. No genuine indexed aligned words for majority of cue; source-timed native caption unsafe."
+    },
+    {
+      "sourceSeconds": [
+        1327.776,
+        1330.412
+      ],
+      "cueIDs": [
+        236
+      ],
+      "type": "MISSING_POSSIBLE_RECOVER",
+      "issue": "Raw time to digest and your full strength vs original English dubbed CC and recover your full strength. Strong missing lexical clue, raw and has confidence0.007; no source-timed recover word."
+    },
+    {
+      "sourceSeconds": [
+        1331.913,
+        1335.836
+      ],
+      "cueIDs": [
+        237
+      ],
+      "type": "UNRESOLVED_WHOLE_UTTERANCE",
+      "issue": "Raw `How endless. Granted for last!` vs CC `How am I going to end this? Credit for last!`; both unreliable. Do not assert lexical solution from narrative alone."
+    },
+    {
+      "sourceSeconds": [
+        1340.659,
+        1342.064
+      ],
+      "cueIDs": [
+        238
+      ],
+      "type": "OVERLAPPING_DUPLICATE_TOKEN",
+      "issue": "Original surname Akotsu's overlaps raw a by0.604s; CC says Okotsu's without article. Candidate canonical Okkotsu's orthography supported, suppression of a needs audio proof."
+    },
+    {
+      "sourceSeconds": [
+        1348.833,
+        1357.254
+      ],
+      "cueIDs": [
+        239,
+        240,
+        241
+      ],
+      "type": "LOW_CONFIDENCE_CONSECUTIVE_DIALOGUE",
+      "issue": "He's using Uro's technique; name/pronouns/technique words have confidence0.248,0.322,0.384,0.063,0.307 in nearby line. Co-timed CC corroboration not acoustic word-boundary proof."
+    },
+    {
+      "sourceSeconds": [
+        1360.196,
+        1364.599
+      ],
+      "cueIDs": [
+        242,
+        243,
+        244,
+        245
+      ],
+      "type": "CUE_SPLICING_AND_SHARD_BOUNDARY",
+      "issue": "Source CC243 splices But into copy line; original index1439 on continues to next shard index1440 it. (1364.379–1364.599), not safe to end clip here."
+    }
+  ],
+  "contextOnlyInterpretationsNotSafeToBurn": [
+    "source ASR actor line near1294s and CC232 both garbled; no final effective phrase chosen",
+    "source CC236 hints omitted recover near1328s, but no original aligned word exists",
+    "source original 1391 Akotsu's and 1392 a overlap; no deletion of a without genuine source support",
+    "original raw and CC237 differ on entire actor utterance; no arbitrary guessed text",
+    "original raw1333–1335 gaps8.459s+10.710s and raw1342–1343 gap10.985s not proved silent"
+  ],
+  "plotGuardrail": "Three domains by Yuta, Uro and Ryu; Kurourushi intrudes and barriers collapse. Kurourushi is not a fourth Domain user. Context only; not render approval.",
+  "qualityAndSafety": {
+    "originalAudioStreamIndex": 1,
+    "actorOriginalAudioRate": 1,
+    "fullEpisodeWhisperxCacheCount": 140,
+    "windowSeconds": 14,
+    "overlapSeconds": 2,
+    "model": "medium.en",
+    "wholeEpisodeRerun": false,
+    "newAsr": false,
+    "newAudioInference": false,
+    "paidCompute": false,
+    "originalWordOrTimeEdited": false,
+    "stabilizedAudioCodeChanged": false,
+    "springVerificationSubmitted": false,
+    "finalCorrectionsApproved": false,
+    "nativeSourceCaptionsApproved": false,
+    "scriptOrCreativePlanLocked": false,
+    "renderQueued": false,
+    "youtubeWrite": false
+  },
+  "springState": {
+    "latestIndependentConfirmedIssue": 3244,
+    "status": "HTTP404_NO_ACCEPTED_FULL_EPISODE_VERIFICATION",
+    "notFreshlyRecheckedThisPhase": true,
+    "ready": false,
+    "zeroAmbiguityReadback": false
+  },
+  "next": "Phase55 source119 independent targeted Correction Pass2 original indexes1440–1599; then final1600–1732 and independently reconcile original ASR errors, missing source dubbing, timing-sensitive native captions and both passes, submit evidence-backed full Spring verification and independently observe READY/zero ambiguities before short creative/render. Future episodes need two correction-integrated full passes, not source119 extra remediation."
+}
