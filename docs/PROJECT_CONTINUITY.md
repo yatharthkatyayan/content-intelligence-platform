@@ -1,5 +1,8 @@
 # Project Continuity Contract
 
+> **2026-10-11 new agent continuity/phase ownership:** An agent must read `AGENTS.md`, `docs/AGENT_BOOTSTRAP.md`, [phase INDEX](PHASE_RULES/INDEX.md), [global phase execution contract](PHASE_RULES/00_GLOBAL_EXECUTION_CONTRACT.md) and ENTIRE active phase contract with ALL related required current manuals/run/source evidence. See [documentation map](DOCUMENTATION_MAP.md)/[exhaustive inventory](DOCUMENT_INVENTORY.md). Durable run must include phaseId, real exit state, read manifest and persistent loopCount. **At the third failed phase-loop explain cause/options to user BEFORE a fourth**; no inventing a new phase or moving unfinished corrections to another phase; resume without discarding completed work. No review-only completion, no unstated Spring READY. Update the same active run and focused canonical documents before replying. Existing earlier two-doc lightweight startup is only the opening discovery, not complete authorized phase reading.
+
+
 Updated: 2026-10-04
 
 This file defines how Content Platform work must be preserved so a new chat,
