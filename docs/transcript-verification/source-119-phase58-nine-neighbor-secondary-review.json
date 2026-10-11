@@ -1,0 +1,240 @@
+{
+  "schema": "source119-phase58-nine-neighbor-secondary-source-first-review-v1",
+  "phase": 58,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "sourceReviewMethod": "Re-read canonical authoritative original source119 indexed words #3081 and exact English dub CC segments #3083 FIRST; produce candidate punctuation/initial case, then compare with saved Phase58 pass1. The same assistant has already seen Pass1, so NOT an independent blind auditor or direct original actor acoustic review.",
+  "originalNineSourceRowReview": [
+    {
+      "index": 345,
+      "rawOriginalText": "dead",
+      "rawSourceSeconds": [
+        369.808,
+        370.148
+      ],
+      "whisperConfidence": 0.901,
+      "cue": 64,
+      "cueText": "To us from the old school, this means coming back from the dead.",
+      "secondarySourceFirstTextProposal": "dead.",
+      "tokenIdentityUnchanged": true,
+      "originalWordTimingPreserved": true,
+      "CCOnlySupportsSentenceBoundaryNotNativeClock": true,
+      "contextualTextEvidenceStatus": "TWO_EVIDENCE_REVIEWS_CONSISTENT_NOT_AUDIO_HEARD",
+      "sourceDubDirectListening": false,
+      "approvedForFinalSpringOverlay": false
+    },
+    {
+      "index": 346,
+      "rawOriginalText": "people",
+      "rawSourceSeconds": [
+        370.769,
+        371.009
+      ],
+      "whisperConfidence": 0.828,
+      "cue": 65,
+      "cueText": "People who lived out their lives without regrets wouldn't accept Kenjaku's offer, would they?",
+      "secondarySourceFirstTextProposal": "People",
+      "tokenIdentityUnchanged": true,
+      "originalWordTimingPreserved": true,
+      "CCOnlySupportsSentenceBoundaryNotNativeClock": true,
+      "contextualTextEvidenceStatus": "TWO_EVIDENCE_REVIEWS_CONSISTENT_NOT_AUDIO_HEARD",
+      "sourceDubDirectListening": false,
+      "approvedForFinalSpringOverlay": false
+    },
+    {
+      "index": 383,
+      "rawOriginalText": "you",
+      "rawSourceSeconds": [
+        397.109,
+        397.229
+      ],
+      "whisperConfidence": 0.921,
+      "cue": 72,
+      "cueText": "You know what? Until recently, I didn't have any friends either.",
+      "secondarySourceFirstTextProposal": "You",
+      "tokenIdentityUnchanged": true,
+      "originalWordTimingPreserved": true,
+      "CCOnlySupportsSentenceBoundaryNotNativeClock": true,
+      "contextualTextEvidenceStatus": "TWO_EVIDENCE_REVIEWS_CONSISTENT_NOT_AUDIO_HEARD",
+      "sourceDubDirectListening": false,
+      "approvedForFinalSpringOverlay": false
+    },
+    {
+      "index": 385,
+      "rawOriginalText": "what",
+      "rawSourceSeconds": [
+        397.489,
+        397.689
+      ],
+      "whisperConfidence": 0.872,
+      "cue": 72,
+      "cueText": "You know what? Until recently, I didn't have any friends either.",
+      "secondarySourceFirstTextProposal": "what?",
+      "tokenIdentityUnchanged": true,
+      "originalWordTimingPreserved": true,
+      "CCOnlySupportsSentenceBoundaryNotNativeClock": true,
+      "contextualTextEvidenceStatus": "TWO_EVIDENCE_REVIEWS_CONSISTENT_NOT_AUDIO_HEARD",
+      "sourceDubDirectListening": false,
+      "approvedForFinalSpringOverlay": false
+    },
+    {
+      "index": 386,
+      "rawOriginalText": "until",
+      "rawSourceSeconds": [
+        398.03,
+        398.29
+      ],
+      "whisperConfidence": 0.888,
+      "cue": 72,
+      "cueText": "You know what? Until recently, I didn't have any friends either.",
+      "secondarySourceFirstTextProposal": "Until",
+      "tokenIdentityUnchanged": true,
+      "originalWordTimingPreserved": true,
+      "CCOnlySupportsSentenceBoundaryNotNativeClock": true,
+      "contextualTextEvidenceStatus": "TWO_EVIDENCE_REVIEWS_CONSISTENT_NOT_AUDIO_HEARD",
+      "sourceDubDirectListening": false,
+      "approvedForFinalSpringOverlay": false
+    },
+    {
+      "index": 400,
+      "rawOriginalText": "you",
+      "rawSourceSeconds": [
+        401.554,
+        401.694
+      ],
+      "whisperConfidence": 0.751,
+      "cue": 73,
+      "cueText": "Not that I feel sorry for you. This feeling.",
+      "secondarySourceFirstTextProposal": "you.",
+      "tokenIdentityUnchanged": true,
+      "originalWordTimingPreserved": true,
+      "CCOnlySupportsSentenceBoundaryNotNativeClock": true,
+      "contextualTextEvidenceStatus": "TWO_EVIDENCE_REVIEWS_CONSISTENT_NOT_AUDIO_HEARD",
+      "sourceDubDirectListening": false,
+      "approvedForFinalSpringOverlay": false
+    },
+    {
+      "index": 401,
+      "rawOriginalText": "this",
+      "rawSourceSeconds": [
+        402.776,
+        402.956
+      ],
+      "whisperConfidence": 0.836,
+      "cue": 73,
+      "cueText": "Not that I feel sorry for you. This feeling.",
+      "secondarySourceFirstTextProposal": "This",
+      "tokenIdentityUnchanged": true,
+      "originalWordTimingPreserved": true,
+      "CCOnlySupportsSentenceBoundaryNotNativeClock": true,
+      "contextualTextEvidenceStatus": "TWO_EVIDENCE_REVIEWS_CONSISTENT_NOT_AUDIO_HEARD",
+      "sourceDubDirectListening": false,
+      "approvedForFinalSpringOverlay": false
+    },
+    {
+      "index": 402,
+      "rawOriginalText": "feeling",
+      "rawSourceSeconds": [
+        403.176,
+        403.597
+      ],
+      "whisperConfidence": 0.751,
+      "cue": 73,
+      "cueText": "Not that I feel sorry for you. This feeling.",
+      "secondarySourceFirstTextProposal": "feeling.",
+      "tokenIdentityUnchanged": true,
+      "originalWordTimingPreserved": true,
+      "CCOnlySupportsSentenceBoundaryNotNativeClock": true,
+      "contextualTextEvidenceStatus": "TWO_EVIDENCE_REVIEWS_CONSISTENT_NOT_AUDIO_HEARD",
+      "sourceDubDirectListening": false,
+      "approvedForFinalSpringOverlay": false
+    },
+    {
+      "index": 403,
+      "rawOriginalText": "it's",
+      "rawSourceSeconds": [
+        404.118,
+        404.238
+      ],
+      "whisperConfidence": 0.79,
+      "cue": 74,
+      "cueText": "It's like he's hunting for things that trigger me.",
+      "secondarySourceFirstTextProposal": "It's",
+      "tokenIdentityUnchanged": true,
+      "originalWordTimingPreserved": true,
+      "CCOnlySupportsSentenceBoundaryNotNativeClock": true,
+      "contextualTextEvidenceStatus": "TWO_EVIDENCE_REVIEWS_CONSISTENT_NOT_AUDIO_HEARD",
+      "sourceDubDirectListening": false,
+      "approvedForFinalSpringOverlay": false
+    }
+  ],
+  "sourceFirstProposalsComparedWithPass1": [
+    {
+      "index": 345,
+      "pass1": "dead.",
+      "secondary": "dead.",
+      "match": true
+    },
+    {
+      "index": 346,
+      "pass1": "People",
+      "secondary": "People",
+      "match": true
+    },
+    {
+      "index": 383,
+      "pass1": "You",
+      "secondary": "You",
+      "match": true
+    },
+    {
+      "index": 385,
+      "pass1": "what?",
+      "secondary": "what?",
+      "match": true
+    },
+    {
+      "index": 386,
+      "pass1": "Until",
+      "secondary": "Until",
+      "match": true
+    },
+    {
+      "index": 400,
+      "pass1": "you.",
+      "secondary": "you.",
+      "match": true
+    },
+    {
+      "index": 401,
+      "pass1": "This",
+      "secondary": "This",
+      "match": true
+    },
+    {
+      "index": 402,
+      "pass1": "feeling.",
+      "secondary": "feeling.",
+      "match": true
+    },
+    {
+      "index": 403,
+      "pass1": "It's",
+      "secondary": "It's",
+      "match": true
+    }
+  ],
+  "allNineTextOnlyProposalsAgree": true,
+  "allNineMeaningBearingWordsUnchanged": true,
+  "nineOriginalWordClocksUnchanged": true,
+  "updatedEffectiveTextOnlyProposedNotApplied": true,
+  "missingOriginalIndexCount": 0,
+  "additionalLexicalOrTimingFixesFromThisNineCaseScope": 0,
+  "full68CandidatesFinalAdjudicationComplete": false,
+  "allMissingSpeechResolved": false,
+  "episodeSpringReady": false,
+  "nextAction": "Continue Phase58: adjudicate 68 preexisting candidate corrections including substantive word substitutions and 20 historical disagreements; resolve material source-gap omissions and exact real source native clock separately. Submit zero-ambiguity Spring only after all lexical correction disputes are closed."
+}
