@@ -27,13 +27,13 @@
 | `docs/episode-intelligence/` | Structured source episode understanding artifacts | **P04 relevant episode** |
 | `docs/PROJECT_CONTEXT.md`, `PROJECT_CONTINUITY.md`, `FUTURE_CHAT_HANDOFF.md`, `FUTURE_SCOPE.md` | Long history, repository same-turn durability, detailed handoffs, deferred future architecture | **Read when changing cross-stage policy, history, future work, architecture or handing off** |
 | `docs/CHATGPT_MEDIA_BRIDGE.md`, `RENDERED_SHORT_ACCESS.md`, `PLATFORM_NOTIFICATIONS.md` | How source/render media can and cannot be accessed; tool limitations and delivery | **When that media/control route is used** |
-| `docs/DOCUMENT_INVENTORY.md` | Complete per-file catalog with path and purpose; 241 original tracked Markdown/JSON docs at initial snapshot | **When finding an unfamiliar document; not a list of universal startup reads** |
+| `docs/DOCUMENT_INVENTORY.md` | Complete per-file catalog with path and purpose; 246 tracked Markdown/JSON docs at initial snapshot | **When finding an unfamiliar document; not a list of universal startup reads** |
 
 The above is a map of **ALL document groups**. Consult the exhaustive inventory for each of the 86 source-verification and 117 run-history filenames. No existing documents are deleted. Old claims such as four-pass audio by default, selected-clips-only Spring bypass, universal gloomy grading or automated publishing are **not current authority**.
 
 ## Current production process — one phase owns one kind of work
 
-<escape> P01 idea/selection → P02 source/full episode preprocessing → P03 two corrective whole-dub verification passes and Spring READY → P04 episode story/script → P05 shots, original/native audio, captions and CreativePlan → P06 render/finish/actual output QA → P07 user-only Studio handoff/analytics </escape>
+**P01 idea/selection → P02 source/full-episode preprocessing → P03 two corrective whole-dub verification passes and Spring READY → P04 episode story/script → P05 shots, original/native audio, captions and CreativePlan → P06 render/finish/output QA → P07 user-only Studio handoff and analytics.**
 
 Do not reinterpret this as requiring consecutive chats. Phase is defined by **the deliverable and gate**, not by calendar day, number of user messages, file names or CPU tool invocations. Batching 1,733 words within two genuine corrective passes is in P03; review-only third/fourth pass is **not allowed** to pass as progress. P03 owns all omitted original dub spoken words even if WhisperX failed to index them.
 
@@ -59,4 +59,4 @@ Do not reinterpret this as requiring consecutive chats. Phase is defined by **th
 
 ### Important enforcement limitation
 
-This is a **mandatory repository agent operating policy and documented read/acceptance attestation**, not a claim that an LLM's actual file reading can be proven cryptographically or that Spring currently hard-enforces the read-manifest and three-loop counters. Production code's own business validators still enforce real Spring READY for source119. Machine enforcement of read/loop attestations would require separately designed, implemented and tested tool/controller checks; no such runtime code has been altered by this documentation-only change.
+Directory-level `docs/AGENTS.md`, `docs/transcript-verification/AGENTS.md` and `docs/short-production-runs/AGENTS.md` additionally deliver these instructions in relevant filesystem scopes for agents that respect scoped AGENTS rules. This is a **mandatory repository agent operating policy and documented read/acceptance attestation**, not a claim that an LLM's actual file reading can be proven cryptographically or that Spring currently hard-enforces the read-manifest and three-loop counters. Production code's own business validators still enforce real Spring READY for source119. Machine enforcement of read/loop attestations would require separately designed, implemented and tested tool/controller checks; no such runtime code has been altered by this documentation-only change.
