@@ -636,7 +636,22 @@
       "coTimedRawIndexedWordCount": 0,
       "rawIndexedSourceClockMatches": [],
       "coveredByAnyProvisionalExpandedSpan": [],
-      "coveredByAnyDetachedUtteranceDraft": false
+      "coveredByAnyDetachedUtteranceDraft": true,
+      "latestActorLexicalReconciliation": {
+        "status": "GENUINE_EARLIER_FUJIWARA_VOICE_MISSING_FROM_GLOBAL_RAW_RESTORED",
+        "originalEnglishDubCCCue172SourceIssue": 3083,
+        "independentUnguidedSmallEnOmittedIssue": 3367,
+        "originalSourceEnglishActorAcousticPositiveIssue": 3368,
+        "lexicalWord": "Fujiwara!",
+        "originalSourceNativeWindow": [
+          993.424,
+          994.872
+        ],
+        "acousticScore": 0.814,
+        "sourceNativeCaptionClockNotFinal": true,
+        "distinctFromLaterIndexedFujiwara": true,
+        "newDetachedUtteranceIndex": 18
+      }
     },
     {
       "ccCue": 189,
@@ -1028,7 +1043,7 @@
   "evidenceContext": "Original indexed transcript 1733 words was often displaced by >10s, so index-time comparison may flag a displaced word rather than a fully absent actor word. No actor speech, CC cue, or word-clock APPROVED merely due membership.",
   "springSubmitted": false,
   "springReady": false,
-  "next": "Same P03: 8 evac words source CC+Groq #3359 + recovered There. from already cached CC251/Groq #3339 => 17 original actor sidecars/47 words. Spring original-index context #3364 proves credits raw1683-1732 after1621 and user skips for this Short; suppress only them from current actor text, preserving raw indexed clocks. Current 1906 indexed story words+47 extras=1953 lexical draft words; raw 1733 validated exact identity (zero mismatches). Check genuine easy! source CC163 around885 via #3365/#3366 and separate earlier Fujiwara! source CC172 via #3367/#3368; Domain 3 sorcerers+Rika speaker overlap; then real source-fingerprinted full Spring submit and independent READY, zero ambiguous. No full duplicate ASR or paid.",
+  "next": "P03 still open despite full1733 original source word identity pass. Real source actors recovered new 11 lexical words this session from 5 omitted short utterances (8 evac, There, easy, Fujiwara), source raw indexes and all source clocks preserved; user-excluded 50 credit raw music indexes. Current integrated source draft1906 indexed story words +49 genuine actor supplementary words=1955. P03 final verification still lacks approved 1733-index submission, last Spring #3369 actual HTTP404. Check source original actor extra 'it' near1593 #3371, 'It's' near1004 #3372, Kurourushi is alive question #3373; use original CC+actual local source, NOT another review pass. Domain 3 activating sorcerers+Rika represented explicitly with one shared acoustic Domain Expansion source lexeme, no fake duplicate word clocks.",
   "p03ExactGroqAndOriginalCcAudioReconciliation": {
     "date": "2026-10-11",
     "provider": "GROQ_WHISPER whisper-large-v3 (source English actor dub stream1; lexical-only)",
@@ -1191,5 +1206,88 @@
     "scope": "ONLY_CURRENT_SHORT_CHARACTER_SPEECH_CREDITS_AND_THEME_EXCLUDED_NOT_SILENCE_CLAIM",
     "raw1733IndexBaselineAnd140WindowsUnchanged": true,
     "springStillNotSubmittedOrReady": true
+  },
+  "p03ShortMissingGenuineActorEvidence20261011": {
+    "actualOriginalEnglishDubCcControl": 3083,
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "sourceContextOriginalImmutable1733": 3364,
+    "sourceActorRecoveredLexemes": [
+      {
+        "lexicalText": "Let's get out of here!",
+        "wordCount": 5,
+        "seconds": [
+          85,
+          87
+        ],
+        "evidence": [
+          3083,
+          3359
+        ],
+        "detachedIndex": 14
+      },
+      {
+        "lexicalText": "No! No! No!",
+        "wordCount": 3,
+        "seconds": [
+          85.88,
+          90
+        ],
+        "evidence": [
+          3083,
+          3359
+        ],
+        "detachedIndex": 15
+      },
+      {
+        "lexicalText": "There.",
+        "wordCount": 1,
+        "seconds": [
+          1394,
+          1396
+        ],
+        "evidence": [
+          3083,
+          3339
+        ],
+        "detachedIndex": 16
+      },
+      {
+        "lexicalText": "easy!",
+        "wordCount": 1,
+        "seconds": [
+          884.882,
+          885.102
+        ],
+        "evidence": [
+          3083,
+          3365,
+          3366
+        ],
+        "detachedIndex": 17
+      },
+      {
+        "lexicalText": "Fujiwara!",
+        "wordCount": 1,
+        "seconds": [
+          993.424,
+          994.872
+        ],
+        "evidence": [
+          3083,
+          3367,
+          3368
+        ],
+        "detachedIndex": 18
+      }
+    ],
+    "actualNewActorWordsThisSession": 11,
+    "previouslyRecoveredHelpSidecarKeptOnce": true,
+    "actualOriginalActorSourceClocksDifferentFromGlobalRawPreserved": true,
+    "currentEffectiveIndexedStoryWords": 1906,
+    "currentGenuineDetachedOriginalActorUtterances": 19,
+    "currentSupplementaryActorWords": 49,
+    "currentCombinedStoryWordsDraft": 1955,
+    "lastIndependentSpringVerificationIssue": 3369,
+    "lastIndependentSpringStatus": "HTTP404_NOT_SUBMITTED_NOT_READY"
   }
 }
