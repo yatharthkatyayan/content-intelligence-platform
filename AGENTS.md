@@ -1,5 +1,9 @@
 # Content Platform Agent Instructions
 
+## 2026-10-11 USER TELEGRAM UI RULE — DISTINCT HELP / ASK / PERMISSION SECTION
+
+**Every Telegram-bot milestone notification MUST follow [the visually separated help/decision format](docs/TELEGRAM_ACTION_REQUEST_VISUAL_FORMAT.md).** Put actual requests for information, help, decisions, paid/deploy/publication permissions in a dedicated visually bounded **🟧 HELP / ASK / PERMISSION** section with explicit action/request/reason; when no help is needed, display a distinct **🟩 HELP / ASK / PERMISSION — No action required** section. Do not bury user requests among progress text, invent approvals, or mistake the user's ordinary `continue` for a consequential permission. Correctly distinguish queued HTTP202 notifications from independently verified DELIVERED. This is a global rule for ALL chats and content-platform agents.
+
 ## 2026-10-11 LATEST USER REAFFIRMATION — FULL EPISODE FIRST; TWO PASSES MUST FIX WORDS WITH WEB + CANON, WHISPER FOR TIME
 
 **CRITICAL P0 FOR EVERY ANIME AUDIO/CAPTION AGENT — READ FULL [SOURCE119 EXECUTION CONTRACT](docs/transcript-verification/source-119-full-episode-correction-closure-execution-plan.md), [canonical transcript workflow](docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md) and current active run BEFORE acting.** This explicit user decision SUPERSEDES the previously considered “selected-clips-only production gate” option. **Do NOT propose or use a selected-clip-only bypass.** User intentionally requires *entire original dubbed episode* text corrected and Spring episode verifier actually `READY` with **zero ambiguous lexical spans** BEFORE candidate intelligence, script lock or Short production, so future Shorts from that episode reuse the approved transcript without repeating audio processing. Selected original-audio caption/PTS QA still happens after whole-episode READY as additive QA.
