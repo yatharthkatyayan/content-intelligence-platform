@@ -96,7 +96,21 @@
         "pass2NewIndexRisks": []
       }
     ],
-    "newRisksOutsidePass1Flags": []
+    "newRisksOutsidePass1Flags": [],
+    "perShardPrevious629FlagSubsetVerified": true,
+    "newMaterialPass2OnlyNeighborsBeyondOriginalFlagSet": [
+      345,
+      346,
+      383,
+      385,
+      386,
+      400,
+      401,
+      402,
+      403
+    ],
+    "expandedTrackedRiskIndexCount": 638,
+    "expandedUnionFullyDoubleReviewed": false
   },
   "historicalDisagreements": {
     "pass1NonNull": 44,
@@ -29149,5 +29163,254 @@
   "actualSpringReady": false,
   "zeroAmbiguousSpansVerified": false,
   "renderOrPublishAllowed": false,
-  "nextAction": "Enrich manifest with Pass1 textual proposals and actual contradictory evidence. Explicitly adjudicate only truly supported corrections, defer/mark unsafe all unresolved genuine dubbed speech and original native timing, obtain final source transcript lexical approval and Spring READY before any render."
+  "nextAction": "Enrich manifest with Pass1 textual proposals and actual contradictory evidence. Explicitly adjudicate only truly supported corrections, defer/mark unsafe all unresolved genuine dubbed speech and original native timing, obtain final source transcript lexical approval and Spring READY before any render.",
+  "additionalNeighboringSourceFirstEvidence": [
+    {
+      "index": 345,
+      "rawText": "dead",
+      "proposedText": "dead.",
+      "rawSeconds": [
+        369.808,
+        370.148
+      ],
+      "whisperConfidence": 0.901,
+      "originalPass1Flagged": false,
+      "originalContext": "[342]back [343]from [344]the [345]dead [346]people [347]who [348]lived",
+      "supportingEnglishDubCC": [
+        {
+          "cue": 64,
+          "start": 367,
+          "end": 371,
+          "text": "To us from the old school, this means coming back from the dead."
+        },
+        {
+          "cue": 65,
+          "start": 370,
+          "end": 377,
+          "text": "People who lived out their lives without regrets wouldn't accept Kenjaku's offer, would they?"
+        }
+      ],
+      "proposalFrom": "supplemental-not-index-flagged",
+      "lexicalDisposition": "CONTEXTUAL_PROPOSAL_NOT_FINAL_APPROVAL",
+      "wordClockChanged": false,
+      "sourceActorCaptionsReady": false
+    },
+    {
+      "index": 346,
+      "rawText": "people",
+      "proposedText": "People",
+      "rawSeconds": [
+        370.769,
+        371.009
+      ],
+      "whisperConfidence": 0.828,
+      "originalPass1Flagged": false,
+      "originalContext": "[343]from [344]the [345]dead [346]people [347]who [348]lived [349]out",
+      "supportingEnglishDubCC": [
+        {
+          "cue": 64,
+          "start": 367,
+          "end": 371,
+          "text": "To us from the old school, this means coming back from the dead."
+        },
+        {
+          "cue": 65,
+          "start": 370,
+          "end": 377,
+          "text": "People who lived out their lives without regrets wouldn't accept Kenjaku's offer, would they?"
+        }
+      ],
+      "proposalFrom": "supplemental-not-index-flagged",
+      "lexicalDisposition": "CONTEXTUAL_PROPOSAL_NOT_FINAL_APPROVAL",
+      "wordClockChanged": false,
+      "sourceActorCaptionsReady": false
+    },
+    {
+      "index": 383,
+      "rawText": "you",
+      "proposedText": "You",
+      "rawSeconds": [
+        397.109,
+        397.229
+      ],
+      "whisperConfidence": 0.921,
+      "originalPass1Flagged": false,
+      "originalContext": "[380]or [381]lovers. [382]huh [383]you [384]know [385]what [386]until",
+      "supportingEnglishDubCC": [
+        {
+          "cue": 72,
+          "start": 396,
+          "end": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        }
+      ],
+      "proposalFrom": "supplemental-not-index-flagged",
+      "lexicalDisposition": "CONTEXTUAL_PROPOSAL_NOT_FINAL_APPROVAL",
+      "wordClockChanged": false,
+      "sourceActorCaptionsReady": false
+    },
+    {
+      "index": 385,
+      "rawText": "what",
+      "proposedText": "what?",
+      "rawSeconds": [
+        397.489,
+        397.689
+      ],
+      "whisperConfidence": 0.872,
+      "originalPass1Flagged": false,
+      "originalContext": "[382]huh [383]you [384]know [385]what [386]until [387]recently [388]I",
+      "supportingEnglishDubCC": [
+        {
+          "cue": 72,
+          "start": 396,
+          "end": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        }
+      ],
+      "proposalFrom": "supplemental-not-index-flagged",
+      "lexicalDisposition": "CONTEXTUAL_PROPOSAL_NOT_FINAL_APPROVAL",
+      "wordClockChanged": false,
+      "sourceActorCaptionsReady": false
+    },
+    {
+      "index": 386,
+      "rawText": "until",
+      "proposedText": "Until",
+      "rawSeconds": [
+        398.03,
+        398.29
+      ],
+      "whisperConfidence": 0.888,
+      "originalPass1Flagged": false,
+      "originalContext": "[383]you [384]know [385]what [386]until [387]recently [388]I [389]didn't",
+      "supportingEnglishDubCC": [
+        {
+          "cue": 72,
+          "start": 396,
+          "end": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        }
+      ],
+      "proposalFrom": "supplemental-not-index-flagged",
+      "lexicalDisposition": "CONTEXTUAL_PROPOSAL_NOT_FINAL_APPROVAL",
+      "wordClockChanged": false,
+      "sourceActorCaptionsReady": false
+    },
+    {
+      "index": 400,
+      "rawText": "you",
+      "proposedText": "you.",
+      "rawSeconds": [
+        401.554,
+        401.694
+      ],
+      "whisperConfidence": 0.751,
+      "originalPass1Flagged": false,
+      "originalContext": "[397]feel [398]sorry [399]for [400]you [401]this [402]feeling [403]it's",
+      "supportingEnglishDubCC": [
+        {
+          "cue": 72,
+          "start": 396,
+          "end": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        },
+        {
+          "cue": 73,
+          "start": 400,
+          "end": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        }
+      ],
+      "proposalFrom": "supplemental-not-index-flagged",
+      "lexicalDisposition": "CONTEXTUAL_PROPOSAL_NOT_FINAL_APPROVAL",
+      "wordClockChanged": false,
+      "sourceActorCaptionsReady": false
+    },
+    {
+      "index": 401,
+      "rawText": "this",
+      "proposedText": "This",
+      "rawSeconds": [
+        402.776,
+        402.956
+      ],
+      "whisperConfidence": 0.836,
+      "originalPass1Flagged": false,
+      "originalContext": "[398]sorry [399]for [400]you [401]this [402]feeling [403]it's [404]like",
+      "supportingEnglishDubCC": [
+        {
+          "cue": 73,
+          "start": 400,
+          "end": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        }
+      ],
+      "proposalFrom": "supplemental-not-index-flagged",
+      "lexicalDisposition": "CONTEXTUAL_PROPOSAL_NOT_FINAL_APPROVAL",
+      "wordClockChanged": false,
+      "sourceActorCaptionsReady": false
+    },
+    {
+      "index": 402,
+      "rawText": "feeling",
+      "proposedText": "feeling.",
+      "rawSeconds": [
+        403.176,
+        403.597
+      ],
+      "whisperConfidence": 0.751,
+      "originalPass1Flagged": false,
+      "originalContext": "[399]for [400]you [401]this [402]feeling [403]it's [404]like [405]he's",
+      "supportingEnglishDubCC": [
+        {
+          "cue": 73,
+          "start": 400,
+          "end": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        },
+        {
+          "cue": 74,
+          "start": 404,
+          "end": 407,
+          "text": "It's like he's hunting for things that trigger me."
+        }
+      ],
+      "proposalFrom": "supplemental-not-index-flagged",
+      "lexicalDisposition": "CONTEXTUAL_PROPOSAL_NOT_FINAL_APPROVAL",
+      "wordClockChanged": false,
+      "sourceActorCaptionsReady": false
+    },
+    {
+      "index": 403,
+      "rawText": "it's",
+      "proposedText": "It's",
+      "rawSeconds": [
+        404.118,
+        404.238
+      ],
+      "whisperConfidence": 0.79,
+      "originalPass1Flagged": false,
+      "originalContext": "[400]you [401]this [402]feeling [403]it's [404]like [405]he's [406]hunting",
+      "supportingEnglishDubCC": [
+        {
+          "cue": 73,
+          "start": 400,
+          "end": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        },
+        {
+          "cue": 74,
+          "start": 404,
+          "end": 407,
+          "text": "It's like he's hunting for things that trigger me."
+        }
+      ],
+      "proposalFrom": "supplemental-not-index-flagged",
+      "lexicalDisposition": "CONTEXTUAL_PROPOSAL_NOT_FINAL_APPROVAL",
+      "wordClockChanged": false,
+      "sourceActorCaptionsReady": false
+    }
+  ],
+  "flaggedReviewCoverageClarification": "All 629 originally flagged positions present in both targeted passes; nine new neighboring capitalization/punctuation text issues outside the 629 set were additionally identified in targeted Pass2. Distinguish 629 shared-pass risk-review coverage from an expanded 638-position risk union requiring additional targeted dual-pass rechecks."
 }
