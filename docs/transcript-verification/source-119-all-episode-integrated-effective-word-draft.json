@@ -9411,7 +9411,7 @@
     "Corrected original-speech text at raw1335-1342 and1387-1389 is applied in chronological integrated draft but original CC is partly degraded; native actor lexical final signoff and exact per-word timing remain separate, no confidence fabricated.",
     "Raw1385-1386 `How endless.` remains conflicting with corrupted source CC237; cannot auto-approve a guessed replacement."
   ],
-  "next": "Same owning P03: all 75 one-to-one indexed draft edits and 31 variable indexed draft repairs now source-lexically adjudicated after Groq Free original audio v3 #3337/#3338/#3340. Still verify real whole-episode actor speech completeness, overlapping corrupt CC, original Rika name call exact dub and credits; Groq windows #3341/#3342/#3343 pending result; no Spring READY or timing approval.",
+  "next": "P03 remains open: all 75 indexed patches/31 expanded phrase spans source-lexically adjudicated using original English-dub CC + Groq Free read-only #3337/#3338/#3340; 12 of 13 unindexed actor phrases approved. #3339 Rika name call did not clarify; #3341 repeated suspect blind-date CC, #3342 mixed correct Rika/damaged Domain, #3343 apparent ED lyrics. Conclude remaining actual dubbed real-spoken-word coverage before truthful fingerprinted Spring READY. No Groq word clocks for P05; do not rerun this seven-window diagnostic set identical.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -11063,7 +11063,10 @@
       3337,
       3338,
       3339,
-      3340
+      3340,
+      3341,
+      3342,
+      3343
     ],
     "realSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
     "lexicalReconciliations": [
@@ -11104,6 +11107,117 @@
       "next": "Do not approve yet; approximate phonetic Groq is not a valid independent exact-word resolution."
     },
     "rawWhisperxIndexesOrTimeModified": false,
-    "springVerified": false
+    "springVerified": false,
+    "diagnosticResults": [
+      {
+        "issue": 3337,
+        "sec": [
+          682,
+          701
+        ],
+        "engine": "GROQ_WHISPER",
+        "sourceAudioStream": 1,
+        "text": "Here's your reward. Uh-oh. I overheated my hand. Grr!",
+        "disposition": "SUPPORTS_ADJUDICATED_ORIGINAL_RAW_701_HAND_LEXICAL_ONLY",
+        "originalEnglishDubCc": 3083,
+        "rawWhisperx": "hair.",
+        "corrected": "hand.",
+        "nativeWordTimingApproved": false
+      },
+      {
+        "issue": 3338,
+        "sec": [
+          794,
+          812
+        ],
+        "engine": "GROQ_WHISPER",
+        "sourceAudioStream": 1,
+        "text": "Come to me, Rika. Give me everything. Has Shikigami completely manifested? How does that work? And he's swelling with cursed energy again. Which would you like?",
+        "disposition": "SUPPORTS_ADJUDICATED_ORIGINAL_RAW_841_HAS_LEXICAL_ONLY",
+        "originalEnglishDubCc": 3083,
+        "rawWhisperx": "Is",
+        "corrected": "Has",
+        "nativeWordTimingApproved": false
+      },
+      {
+        "issue": 3339,
+        "sec": [
+          1392,
+          1405
+        ],
+        "engine": "GROQ_WHISPER",
+        "sourceAudioStream": 1,
+        "text": "was seven. There. You talk! Stop!",
+        "disposition": "CANNOT_RESOLVE_NICKNAME_SOURCE_GROQ_PHONETIC_MISRECOGNITION",
+        "competingSourceDubCc": "Yuu-chan!",
+        "localWhisperx": "Yuta!",
+        "nativeWordTimingApproved": false
+      },
+      {
+        "issue": 3340,
+        "sec": [
+          1439,
+          1455
+        ],
+        "engine": "GROQ_WHISPER",
+        "sourceAudioStream": 1,
+        "text": "We're done. What? What does he mean? What?",
+        "disposition": "SUPPORTS_ADJUDICATED_ORIGINAL_RAW_1482_1484_WHAT_DOES_HE_MEAN_LEXICAL_ONLY",
+        "originalEnglishDubCc": 3083,
+        "corrected": "What does he mean?",
+        "nativeWordTimingApproved": false
+      },
+      {
+        "issue": 3341,
+        "sec": [
+          211,
+          257
+        ],
+        "engine": "GROQ_WHISPER",
+        "sourceAudioStream": 1,
+        "text": "Blind date. Blind date. Blind date. I'm sorry.",
+        "disposition": "REPEATS_SUSPECT_DUB_CC_FRAGMENT_AND_DIFFERS_FROM_LOCAL_ZERO_ASR; NOT_PROOF_OF_ACTOR_VERBATIM_OR_SILENCE",
+        "originalEnglishDubCc": 3083,
+        "otherEnglishJapaneseSubtitleMeaning": "Blind/Blinding and five points notification",
+        "nativeWordTimingApproved": false
+      },
+      {
+        "issue": 3342,
+        "sec": [
+          1079,
+          1116
+        ],
+        "engine": "GROQ_WHISPER",
+        "sourceAudioStream": 1,
+        "text": "Quit your whining, because at this point, words are meaningless! Don't wait an expansion! Yuu-chan, give him back! Even if it tries to penetrate the barrier later. I ain't gonna drag this out. Let's settle this nicely.",
+        "disposition": "CORROBORATES_SOURCE_DUB_CC_RIKA_YUU_CHAN_GIVE_HIM_BACK_BUT_MISDECODES_DOMAIN_EXPANSION; EXACT_MULTISPEAKER_AND_OVERLAP_STILL_REQUIRE_CHECK",
+        "originalEnglishDubCc": 3083,
+        "nativeWordTimingApproved": false
+      },
+      {
+        "issue": 3343,
+        "sec": [
+          1620,
+          1685
+        ],
+        "engine": "GROQ_WHISPER",
+        "sourceAudioStream": 1,
+        "text": "Japanese script at ~1620 followed by poetic 'swallowed by the waves that push me forward' and other apparent theme-song verses",
+        "disposition": "EVIDENCE_SUPPORTS_SONG_LYRICS_OR_OTHER_NON_ACTOR_CONTENT; DO_NOT_PROMOTE_TO_CHARACTER_DIALOGUE; CONFIRM_AUDIO_VISUAL_CREDITS",
+        "originalEnglishDubCc": 3083,
+        "existingContradictions": [
+          3330
+        ],
+        "nativeWordTimingApproved": false
+      }
+    ],
+    "qualityWarnings": [
+      "Groq Free whisper-large-v3 result has nullable/no word confidence and unreliable per-word native timing: some words span many seconds, so do NOT use these clocks in source captions.",
+      "Groq returned `You talk!` at the Rika call ~1400 and 'Don't wait an expansion!' for Domain Expansion ~1103; model lexical output remains fallible, actor-dub CC and local source evidence need reconciliation.",
+      "Groq transcribed credits/music into Japanese and poetic English lyrics; raw ASR and stored CC also disagree; this is not a source-actor verified dialogue transcript.",
+      "Source ~215-256 Groq repeated 'Blind date' like corrupted original CC whereas local small.en returned zero and Japanese-source English subtitles read Blind/Blinding; neither exact word nor silence is proved.",
+      "Any Groq correction is an independent lexical second opinion only, never replaces immutable source WHISPER_X 1733 original indexes, timestamps, 140 cache windows, nor establishes Spring READY."
+    ],
+    "sourceWideActorSpeechFullyAccepted": false
   }
 }
