@@ -1828,3 +1828,17 @@ The complete evidence, exact embedded original-English-dub CC phrases/time windo
 - 1621–1680s: original CC “I'm sorry... I'm not sure if I can do it” conflicts with low-confidence source raw and local repeated-ASR hallucination; online sub text ends with calamity scene and credits; possible ED/music cannot be assumed silent without source evidence.
 
 **No new Spring submit/READY, no rerun or render or Telegram repeat.** Continue existing source119 P03 only using source-specific actual dubbed lexical evidence and verified completeness; native word timings remain selected-scene P05.
+
+
+## 2026-10-11 — Groq Free independent lexical check, source119 (same P03, no WhisperX reset)
+
+**Why:** User asked whether Groq had been tried before requesting exact human English-dub listenback. Answer: as of the preceding correction rounds, there was **no documented source119 targeted Groq trial of the remaining lexical disputes**. Groq Free `whisper-large-v3` had been benchmarked on **source87** and its word timing is NOT caption-authoritative; an earlier generic source119 audio-preprocessing completion while Groq was globally configured is not proof the four disputed source119 utterances were resolved with Groq. It was a missed available independent second-opinion option.
+
+**Actual action now performed:** Read-only provider inspection via [control issue #3336](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3336) returned **HTTP200**, original source fingerprint `068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc`, `provider=groq`, `fullEpisodePreferred=true`. Therefore targeted `local-media.dub-transcript-window` **without** `localWhisperxOnly` runs the currently configured Groq Free remote ASR and MUST be accepted only if the returned engine is `GROQ_WHISPER`, original source/English audio fingerprints and text are checked.
+
+**Three actual no-persistence, bounded original English-audio Groq Free lexical diagnoses requested (distinct fresh windows, no duplicate local CPU inference):**
+- [#3337](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3337) actor source seconds **682–701**, raw701 `hair` vs dubbed CC126 `hand`.
+- [#3338](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3338) **794–812**, raw841 `Is` vs source English dub CC147 `Has`.
+- [#3339](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3339) **1392–1405**, original-English-actor name call `Yuta` versus stored CC `Yuu-chan`.
+
+**Important QA:** These control issues are **requests, not transcripts or completed evidence** until GitHub control executor posts a terminal `CONTENT CONTROL RESULT`; do not infer any answer, engine, spoken words, HTTP200 or approval from an open/PROCESSING issue. Re-read actual results and compare verbatim against original English dub CC and local `WHISPER_X` on each region; if Groq returns blank/conflicted/hallucinated text, log that and do not silently force lexical approval or keep retrying identical probes. Run further targeted Groq only if materially helpful and within Free-tier, never billing. Original whole-episode 1733 raw indexes/times, 140 WhisperX cached windows and existing two correction passes are immutable; Groq words are secondary LEXICAL evidence, never accepted new word clocks. Spring verification source119 remains P03 OPEN/not READY; no render, deploy or publish.
