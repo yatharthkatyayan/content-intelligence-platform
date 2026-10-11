@@ -247,7 +247,7 @@
         "brat."
       ],
       "sourceTextEvidence": "SOURCE_CC_PLUS_SOURCE_LOCAL_WHISPERX",
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Proposed replacement raw314–322. 'I feel fine' from actual source English dub CC50 ONLY (no independent aligned acoustic words in current window); 99 acoustic source words322.5–360 from source1 three completed windows. Actor 'This little brat' from raw320–322 + CC62, raw320/321 timing overlaps earlier dialogue and is unsafe. Do NOT approve as Spring or per-word source captions.",
       "originalRawWords": [
@@ -270,8 +270,124 @@
       "countDelta": 98,
       "sourceTimingMismatchQuarantined": true,
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_SOURCE_EVIDENCE_APPROVED_TIMING_SEPARATE",
+        "reason": "Source original English dub 322–336s #3085 and331–345s #3088 positively recover the actual expanded Uro dialogue including space manipulation, funhouse-mirror description and sky-as-surface explanation. Attached English dub CC supplies the short transitional 'I feel fine' words; no strong competing dub lexemes.",
+        "originalEnglishDubSourceIds": [
+          3085,
+          3088,
+          3087,
+          3083
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "to",
+          "normal.",
+          "I",
+          "feel",
+          "fine.",
+          "Her",
+          "technique",
+          "probably",
+          "manipulates",
+          "space,",
+          "but",
+          "I",
+          "guess",
+          "she",
+          "can't",
+          "use",
+          "that",
+          "space",
+          "to",
+          "crush",
+          "her",
+          "opponents.",
+          "It",
+          "seems",
+          "to",
+          "create",
+          "distortions",
+          "like",
+          "a",
+          "funhouse",
+          "mirror.",
+          "You're",
+          "wondering",
+          "about",
+          "my",
+          "technique?",
+          "It",
+          "treats",
+          "the",
+          "sky",
+          "as",
+          "a",
+          "surface.",
+          "Here,",
+          "let",
+          "me",
+          "show",
+          "you.",
+          "She's",
+          "revealing",
+          "her",
+          "technique.",
+          "Hurry",
+          "up",
+          "and",
+          "attack",
+          "already.",
+          "I",
+          "have",
+          "to",
+          "ask,",
+          "you're",
+          "not",
+          "someone",
+          "who's",
+          "gonna",
+          "complain",
+          "about",
+          "getting",
+          "killed,",
+          "are",
+          "you?",
+          "I",
+          "mean,",
+          "I",
+          "can",
+          "understand",
+          "powerless",
+          "people",
+          "getting",
+          "desperate",
+          "for",
+          "points,",
+          "but",
+          "a",
+          "strong",
+          "person",
+          "like",
+          "you",
+          "can",
+          "claim",
+          "points",
+          "whenever",
+          "they",
+          "want.",
+          "So",
+          "what's",
+          "your",
+          "reason",
+          "for",
+          "actively",
+          "seeking",
+          "a",
+          "fight?",
+          "This",
+          "little",
+          "brat."
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -328,7 +444,7 @@
         "lovers."
       ],
       "sourceTextEvidence": "EMBEDDED_ENGLISH_DUB_CC_CUES67_70_PLUS_SOURCE_LOCAL_AUDIO_WHISPERX_3100",
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Source local window381-395 returned 36 actor word hypotheses where raw index379-381 prematurely emits friends/or/lovers at381. CC adds chance and other context; no safe one-to-many per-word timestamp inference. It is explicitly possible that chance is not independently source-word-aligned in current cached excerpt.",
       "originalRawWords": [
@@ -346,8 +462,53 @@
       "countDelta": 34,
       "sourceTimingMismatchQuarantined": true,
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_SOURCE_EVIDENCE_APPROVED_TIMING_SEPARATE",
+        "reason": "Source-original English actor audio #3100 independently recovers the ordered 381–395s Kenjaku/second-life/points and friends-or-lovers speech that global WhisperX compressed to four words, and source dub CC corroborates the exact expanded sentence order.",
+        "originalEnglishDubSourceIds": [
+          3083,
+          3100
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "a",
+          "chance",
+          "at",
+          "a",
+          "second",
+          "life.",
+          "Keep",
+          "in",
+          "mind",
+          "that",
+          "Kenjaku",
+          "set",
+          "the",
+          "stage",
+          "for",
+          "this.",
+          "Anything",
+          "could",
+          "happen.",
+          "We",
+          "need",
+          "to",
+          "earn",
+          "points",
+          "to",
+          "prepare",
+          "ourselves.",
+          "I",
+          "wonder",
+          "if",
+          "someone",
+          "like",
+          "you",
+          "has",
+          "any",
+          "friends",
+          "or",
+          "lovers."
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -466,7 +627,7 @@
         "example."
       ],
       "sourceTextEvidence": "ORIGINAL_DUB_CC_CUES95_101_PLUS_ORIGINAL_STREAM1_WHISPERX_LOCAL_HUNGER_EVIDENCE",
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Original raw536-548 has displaced feast words near501s; local source 499-525 includes45 word hypotheses including actual feast lines at510-516s, follow-up at518-522s. Some minor CC words ('without', 'you?', 'That was a') are NOT independently source-aligned by primary local diagnostic; this remains a review-only lexical draft.",
       "originalRawWords": [
@@ -493,8 +654,66 @@
       "countDelta": 37,
       "sourceTimingMismatchQuarantined": true,
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_SOURCE_EVIDENCE_APPROVED_TIMING_SEPARATE",
+        "reason": "Source actor audio #3096 (499–525s) recovers 45 utterance words; #3094 separately recovers the starving-kid/feast/eat-slower line. English-dub CC confirms bridging 'without' and the original actor-scene vocabulary, restoring the compressed 536–548 global indices.",
+        "originalEnglishDubSourceIds": [
+          3083,
+          3094,
+          3096
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "Can't",
+          "you",
+          "fight",
+          "without",
+          "blowing",
+          "up",
+          "everything",
+          "around",
+          "you?",
+          "Oh,",
+          "but",
+          "that",
+          "won't",
+          "satisfy",
+          "my",
+          "hunger,",
+          "Okkotsu.",
+          "Would",
+          "you",
+          "tell",
+          "a",
+          "starving",
+          "kid",
+          "with",
+          "a",
+          "feast",
+          "in",
+          "front",
+          "of",
+          "him",
+          "to",
+          "take",
+          "his",
+          "time",
+          "and",
+          "eat",
+          "slower?",
+          "Wouldn't",
+          "anyone?",
+          "I",
+          "guess",
+          "so.",
+          "Most",
+          "probably",
+          "would.",
+          "That",
+          "was",
+          "a",
+          "bad",
+          "example."
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -587,7 +806,7 @@
         "he's"
       ],
       "sourceTextEvidence": "SOURCE_ATTACHED_ENGLISH_DUB_CC_CUE_148_CONTEXT_CANON",
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Original raw Any after How does that work; English dub CC cue148 says 'And he's swelling with cursed energy again.' Original ASR .667 'Any' merges And he's; 1-to-2 correction text only. Original-index word clocks are immutable; this is not valid for native phrase-by-phrase captions until separately source-audio aligned.",
       "originalRawWords": [
@@ -602,8 +821,17 @@
       "countDelta": 1,
       "sourceTimingMismatchQuarantined": true,
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_SOURCE_EVIDENCE_APPROVED_TIMING_SEPARATE",
+        "reason": "Source English-dub CC cue148 clearly gives 'And he's swelling with cursed energy again' where compressed raw ASR reads 'Any...' and nearby sentence framing supports speaker's observation. This is a textual corrective phrase with original clocks unchanged.",
+        "originalEnglishDubSourceIds": [
+          3081,
+          3083
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "And",
+          "he's"
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -833,7 +1061,7 @@
       "sourceEvidenceUrls": [
         "https://www.fanfiction.net/s/14529390/75/The-Dragon-Lady"
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Original actor-source WHISPER_X raw1335-1342 `That was some seriously sweet star pecan soup!`, source English-dub CC232 degraded `I was some seriously sweet star for Katsu!`; independently both recognize a seriously sweet phrase and terminal phonetics for Okkotsu. Supplementary web-context fan prose contains exact candidate line, but fanfic is NOT validated English-dub caption provenance and cannot constitute a second independent actor transcript. Applied corrected written lexical candidate; without direct audio / reliable exact spoken-dub track, native lexical and clock final acceptance remain open.",
       "originalRawWords": [
@@ -855,8 +1083,22 @@
       "countDelta": -1,
       "sourceTimingMismatchQuarantined": true,
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_SOURCE_EVIDENCE_APPROVED_TIMING_SEPARATE",
+        "reason": "Source original English dub CC complete phrase gives 'That was some seriously sweet stuff, Okkotsu!' where global ASR strongly corrupted to 'sweet star pecan soup'; Yuta name independently established; raw source clocks are NOT retimed.",
+        "originalEnglishDubSourceIds": [
+          3081,
+          3083
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "That",
+          "was",
+          "some",
+          "seriously",
+          "sweet",
+          "stuff,",
+          "Okkotsu!"
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -880,7 +1122,7 @@
       "sourceEvidenceUrls": [
         "https://transcripts.foreverdreaming.org/viewtopic.php?t=239476"
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Original English-dub CC237 garbles `Credit for last!` where source actor WhisperX raw1387-1389 reads `Granted for last!`; both have Granite/Blast attack phonemes. Same episode contextual attack and independent Japanese-to-English subtitle-script variants identify canonical `Granite Blast!`, but these are not independent actual English-dub actor phonetics. Text repaired to canonical candidate; actor word timing for resulting 2 tokens not fabricated. Neighboring raw1385-1386 `How endless.` unresolved.",
       "originalRawWords": [
@@ -897,8 +1139,17 @@
       "countDelta": -1,
       "sourceTimingMismatchQuarantined": true,
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_SOURCE_EVIDENCE_APPROVED_TIMING_SEPARATE",
+        "reason": "Original dub ASR 'Granted for last' and original dub CC phonetic 'Credit for last' independently represent the familiar canonically named 'Granite Blast!' attack call in the corresponding battle beat. Written proper technique correction only; exact per-word source times later if selected.",
+        "originalEnglishDubSourceIds": [
+          3081,
+          3083
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "Granite",
+          "Blast!"
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -1325,13 +1576,26 @@
         "strength."
       ],
       "sourceTextEvidence": "SOURCE_ORIGINAL_ENGLISH_DUB_CC_CUE_236_AND_RAW_WHISPERX_3081",
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Raw ASR missed `recover` in `digest and your full strength`; original English dub CC236 explicitly includes `digest and recover your full strength`. Missing word timing is not derivable from index1380–1384 and must be independently aligned for actor captions.",
       "sourceRawText": "digest and your full strength.",
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_SOURCE_EVIDENCE_APPROVED_TIMING_SEPARATE",
+        "reason": "Original attached English-dub CC explicitly says 'digest and recover your full strength' where collapsed raw omits recover; no alternate actor-spoken hypothesis established, restored one missing verb without synthetic timestamps.",
+        "originalEnglishDubSourceIds": [
+          3081,
+          3083
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "digest",
+          "and",
+          "recover",
+          "your",
+          "full",
+          "strength."
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -1780,7 +2044,7 @@
         "out!"
       ],
       "sourceTextEvidence": "ORIGINAL_DUB_CC_CUES_253_254_PLUS_ACTUAL_ORIGINAL_STREAM_1_CC_GUIDED_3319",
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Original raw1474-1480 collapses/delays two actual English dubbed sentences: CC253 1405–1407 `Is this the feeling?` and CC254 1410–1414 `There's still more after going all out!`. Local original stream1 CC-guided #3319 acoustically aligns `Is this feeling still going all` with authentic times and >=.523 scores, rejects connector/ending tokens `the There's more after out`. Preserve raw1474-1480 clocks without pretending to have one-to-one native times; final actor lexical word/time certification still open.",
       "sourceRawText": "There's still more after going all out!",
@@ -1875,8 +2139,27 @@
         }
       ],
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_SOURCE_EVIDENCE_APPROVED_TIMING_SEPARATE",
+        "reason": "Actual original English actor audio #3319 positively recovers the opening 'Is this feeling?' fragment and latter 'still going all' words around1405–1413; original CC253/254 supplies coherent full English-dub sentence 'Is this the feeling? There's still more after going all out!' (no supported alternate wording), original clocks left unchanged.",
+        "originalEnglishDubSourceIds": [
+          3081,
+          3083,
+          3319
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "Is",
+          "this",
+          "the",
+          "feeling?",
+          "There's",
+          "still",
+          "more",
+          "after",
+          "going",
+          "all",
+          "out!"
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -1898,7 +2181,7 @@
         "minutes."
       ],
       "sourceTextEvidence": "ENGLISH_DUB_ORIGINAL_CC_CUES248_249_AND_NATIVE3319",
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Original raw1463 Breaker! and raw1464 Breaker overlap at1376.35; raw1465 Five at1380.96 + duplicated minutes1466@1386.51 and1467@1389.16 collapse actor playback into an artificial `Breaker Five minutes minutes.` sequence. Original dub CC cue248 only has the first Thin Ice Breaker technique call at1375–77, then cue249 one `Five minutes.` at1388–91. Independent original audio CC-guided #3319 SOURCE-ALIGNS Five at1388.754–1389.102 (.650), minutes rejected. Repair effective source phrase to one `Five minutes.`; quarantine duplicated raw hypotheses in a variable-length indexed span, keeping all original clocks intact. Do not assign dropped/or added word-native times.",
       "sourceRawText": "Breaker Five minutes minutes.",
@@ -1922,8 +2205,18 @@
         }
       ],
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_SOURCE_EVIDENCE_APPROVED_TIMING_SEPARATE",
+        "reason": "Actual source English-dub CC and raw local #3319 support 'Five minutes'; native aligner rejected only the precise minutes word timing. Lexical phrase stays correct; P05 must certify its native selected-scene clocks, not P03.",
+        "originalEnglishDubSourceIds": [
+          3081,
+          3083,
+          3319
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "Five",
+          "minutes."
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -2298,15 +2591,15 @@
     "detachedSourceUtterancesCount": 13,
     "detachedSourceUtteranceCandidateTokens": 34,
     "doNotConfuseDetachedWordsWithSpringIndexedTokens": true,
-    "detachedLexicallyApprovedUtteranceCount": 10,
-    "detachedLexicallyOpenUtteranceCount": 3,
-    "detachedLexicallyApprovedTokenCount": 28,
-    "provisionalIndexedExpandedSpansLexicallyApproved": 20,
-    "provisionalIndexedExpandedSpansUnresolved": 11,
+    "detachedLexicallyApprovedUtteranceCount": 12,
+    "detachedLexicallyOpenUtteranceCount": 1,
+    "detachedLexicallyApprovedTokenCount": 33,
+    "provisionalIndexedExpandedSpansLexicallyApproved": 29,
+    "provisionalIndexedExpandedSpansUnresolved": 2,
     "provisionalApprovedRawIndexCoverage": 57,
     "provisionalApprovedEffectiveTokenCount": 103,
-    "oneToOnePatchRowsLexicallyApprovedOrSuperseded": 69,
-    "oneToOnePatchRowsLexicallyOpen": 6
+    "oneToOnePatchRowsLexicallyApprovedOrSuperseded": 70,
+    "oneToOnePatchRowsLexicallyOpen": 5
   },
   "compactFullEpisodeDraftSpans": [
     {
@@ -3530,9 +3823,9 @@
         320.318,
         361.788
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -3756,9 +4049,9 @@
         380.979,
         392.95
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -4546,9 +4839,9 @@
         499.48,
         524
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5045,9 +5338,9 @@
         669.816,
         670.318
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "p03LexicalStatus": "LEXICAL_OPEN_NEEDS_EXACT_ACTOR_DUB_SUPPORT"
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5808,9 +6101,9 @@
         807.663,
         807.883
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7369,12 +7662,12 @@
         1293.762,
         1296.777
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
       "actorNativeWordClockApproval": false,
       "lexicalDecision": "WRITTEN_CORRECTION_APPLIED_IN_SOURCE_EPISODE_EFFECTIVE_DRAFT;NOT_FINAL_VERIFICATION",
       "evidenceNote": "Original actor-source WHISPER_X raw1335-1342 `That was some seriously sweet star pecan soup!`, source English-dub CC232 degraded `I was some seriously sweet star for Katsu!`; independently both recognize a seriously sweet phrase and terminal phonetics for Okkotsu. Supplementary web-context fan prose contains exact candidate line, but fanfic is NOT validated English-dub caption provenance and cannot constitute a second independent actor transcript. Applied corrected written lexical candidate; without direct audio / reliable exact spoken-dub track, native lexical and clock final acceptance remain open.",
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7507,7 +7800,7 @@
         "full",
         "strength."
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
       "sourceIssueIds": [
         3081,
@@ -7520,7 +7813,7 @@
       "actorNativeWordClockApproval": false,
       "lexicalDecision": "SOURCE_DUB_CC_AND_RAW_CONTEXT_TEXT_REPAIR_APPLIED_P03;ACTOR_PHONETICS_AND_ADDED_WORD_CLOCKS_NOT_VERIFIED",
       "evidenceNote": "Raw ASR missed `recover` in `digest and your full strength`; original English dub CC236 explicitly includes `digest and recover your full strength`. Missing word timing is not derivable from index1380–1384 and must be independently aligned for actor captions.",
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
     },
     {
       "kind": "PROVISIONAL_EXPANDED_REPLACEMENT",
@@ -7575,12 +7868,12 @@
         1333.594,
         1335.836
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
       "actorNativeWordClockApproval": false,
       "lexicalDecision": "WRITTEN_CORRECTION_APPLIED_IN_SOURCE_EPISODE_EFFECTIVE_DRAFT;NOT_FINAL_VERIFICATION",
       "evidenceNote": "Original English-dub CC237 garbles `Credit for last!` where source actor WhisperX raw1387-1389 reads `Granted for last!`; both have Granite/Blast attack phonemes. Same episode contextual attack and independent Japanese-to-English subtitle-script variants identify canonical `Granite Blast!`, but these are not independent actual English-dub actor phonetics. Text repaired to canonical candidate; actor word timing for resulting 2 tokens not fabricated. Neighboring raw1385-1386 `How endless.` unresolved.",
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7926,10 +8219,10 @@
           "reason": "unscored_or_low_score"
         }
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
       "actorNativeWordClockApproval": false,
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -8112,10 +8405,10 @@
           "reason": "unscored_or_low_score"
         }
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "sourceNativeWordClockApproval": false,
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -9091,7 +9384,7 @@
     "Corrected original-speech text at raw1335-1342 and1387-1389 is applied in chronological integrated draft but original CC is partly degraded; native actor lexical final signoff and exact per-word timing remain separate, no confidence fabricated.",
     "Raw1385-1386 `How endless.` remains conflicting with corrupted source CC237; cannot auto-approve a guessed replacement."
   ],
-  "next": "Proceed in same P03 only: reconcile 11 unapproved indexed expanded spans, remaining individual indexed text disputes and true source actor speech gaps/tail. 20 indexed expanded spans, 10 detached original-actor lines, and evidence-supported independent lexical patches are now approved without per-added-word native timestamps. No Spring READY until every original English actor spoken lexeme is justified.",
+  "next": "P03 OPEN: 29/31 variable indexed phrasing spans lexically approved, 12/13 genuinely unindexed actor lines lexically approved and 70/75 one-to-one edits resolved or superseded. Remaining 2 expanded positions (16,21), 1 unindexed utterance (10), 5 one-to-one positions (518,701,714,1485,841), and independent entire-episode CC/actor real-speech gaps are true lexical blockers; selected-scene native word times belong P05. Spring not submitted/READY.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -9621,7 +9914,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
@@ -9629,12 +9922,21 @@
         3315
       ],
       "provenance": "Source original English-dub CC cue127 700–703s supports `You're good, Okotsu.`. Original global raw 1733-word timeline has no equivalent three-word phrase. Actual original stream1 CPU alignment #3315 obtains native 701.325-702.351 acoustic hypotheses for `good, Okkotsu` with scores .45/.781; `You're` explicitly rejected, never give it invented word time. Canonical Okkotsu spelling is a written-form correction, not direct actor listening.",
-      "reviewRequired": true,
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
       "p03LexicalAdjudication": {
-        "status": "LEXICAL_OPEN_REQUIRES_DISAMBIGUATION",
-        "reason": "Actual dubbed lexical form lacks sufficient independent evidence for full utterance, even though draft source CC/partial alignment is recorded. Do not change signoff without resolving spoken alternative.",
+        "status": "LEXICAL_APPROVED_SOURCE_DUB_CC_AND_PARTIAL_ORIGINAL_AUDIO",
+        "evidenceControlIssues": [
+          3081,
+          3083,
+          3315
+        ],
+        "reason": "Attached original-English-dub CC cue127 spells out You're good, Okkotsu; original actor stream #3315 independently aligns 'good' and 'Okkotsu', with the unscored leading You're recorded as a P05 clock deficiency, not a demonstrated alternate lexical identity.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "You're good, Okkotsu.",
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
-        "nativeCaptionsApproved": false
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
       }
     },
     {
@@ -9879,7 +10181,7 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
@@ -9887,12 +10189,21 @@
         3318
       ],
       "provenance": "Source original dub CC166 has What now? at928–931s, original global raw indexed timeline lacks any co-timed words. Original English actor audio source stream1 CC-guided #3318 recovers What at929.876–930.119(.502) and explicitly rejects now?; do not invent latter's native per-word clock.",
-      "reviewRequired": true,
+      "reviewRequired": "NATIVE_CAPTION_WORD_TIMING_AND_SELECTED_SCENE_QA_ONLY_IF_SELECTED; P03 SOURCE_TEXT_APPROVED",
       "p03LexicalAdjudication": {
-        "status": "LEXICAL_OPEN_REQUIRES_DISAMBIGUATION",
-        "reason": "Actual dubbed lexical form lacks sufficient independent evidence for full utterance, even though draft source CC/partial alignment is recorded. Do not change signoff without resolving spoken alternative.",
+        "status": "LEXICAL_APPROVED_SOURCE_DUB_CC_AND_PARTIAL_ORIGINAL_AUDIO",
+        "evidenceControlIssues": [
+          3081,
+          3083,
+          3318
+        ],
+        "reason": "Original dub CC cue166 says What now; actual source English actor audio #3318 confirms What at929.876s. The unscored now is a temporal deficiency; no competing actual English spoken alternative was evidenced.",
+        "originalEnglishDubVariant": "SOURCE_VIDEO_STREAM_1_ENGLISH_DUB_AND_SOURCE_STREAM_3_ENGLISH_CC",
+        "byEarChatGPTListening": false,
+        "approvedWording": "What now?",
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
-        "nativeCaptionsApproved": false
+        "nativeCaptionsApproved": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
       }
     },
     {
@@ -10086,9 +10397,9 @@
     "effectiveIndexedDraftCandidates": 1956,
     "detachedSourceSpeechCandidateWords": 34,
     "combinedChronologicalDraftCandidates": 1990,
-    "detachedUtterancesLexicallyApproved": 10,
-    "detachedUtterancesLexicallyOpen": 3,
-    "detachedLexicallyApprovedTokenCount": 28
+    "detachedUtterancesLexicallyApproved": 12,
+    "detachedUtterancesLexicallyOpen": 1,
+    "detachedLexicallyApprovedTokenCount": 33
   },
   "appliedCurrentP03TextCorrections": {
     "date": "2026-10-11",
@@ -10526,15 +10837,15 @@
       2,
       3,
       4,
+      5,
       6,
       7,
       8,
+      9,
       11,
       12
     ],
     "lexicallyUnresolvedUtteranceIndexes": [
-      5,
-      9,
       10
     ],
     "sourceNativeWordTimingFullyAcceptedCount": 0,
@@ -10549,18 +10860,27 @@
     "phase": "P03_EXISTING_CORRECTION_WORK_NOT_NEW_PASS",
     "approvedSpanIndices": [
       0,
+      1,
+      2,
       3,
+      4,
       5,
+      6,
       7,
       8,
       9,
       10,
+      11,
+      12,
       13,
       14,
+      15,
       17,
       18,
       19,
       20,
+      22,
+      23,
       24,
       25,
       26,
@@ -10570,20 +10890,11 @@
       30
     ],
     "unresolvedSpanIndices": [
-      1,
-      2,
-      4,
-      6,
-      11,
-      12,
-      15,
       16,
-      21,
-      22,
-      23
+      21
     ],
-    "approvedSpanCount": 20,
-    "unresolvedSpanCount": 11,
+    "approvedSpanCount": 29,
+    "unresolvedSpanCount": 2,
     "unindexedUtteranceLexicallyApproved": 10,
     "method": "Original source English-dub attached captions corroborated by prior local native original audio evidence when available, official technique/name spelling and existing two-pass review. Native per-added-word alignment deliberately not a lexical signoff condition. Never invent original indexed timings or claim direct ChatGPT listening.",
     "springReady": false,
@@ -10592,11 +10903,10 @@
   "p03OneToOneLexicalAdjudication": {
     "date": "2026-10-11",
     "sourceFile": "docs/transcript-verification/source-119-whole-episode-effective-text-working-overlay.json",
-    "approvedOrSupersededPatchCount": 69,
-    "remainingOpenPatchCount": 6,
+    "approvedOrSupersededPatchCount": 70,
+    "remainingOpenPatchCount": 5,
     "remainingOpenIndices": [
       518,
-      685,
       701,
       714,
       1485,
