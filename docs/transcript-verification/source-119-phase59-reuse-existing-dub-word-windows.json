@@ -185,6 +185,38 @@
         1609
       ],
       "fragment": "be it sorcerer or cursed spirit all are driven over the edge by the same thing overwhelming aggression that blinds them to everything else"
+    },
+    {
+      "issue": 3115,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        1079,
+        1093
+      ],
+      "alignedWordCount": 3,
+      "alignedSourceSpan": [
+        1090.831,
+        1092.84
+      ],
+      "fragment": "you're whining because"
+    },
+    {
+      "issue": 3116,
+      "status": "HTTP200",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "originalAudioStreamIndex": 1,
+      "window": [
+        1081,
+        1095
+      ],
+      "alignedWordCount": 7,
+      "alignedSourceSpan": [
+        1090.746,
+        1093.881
+      ],
+      "fragment": "Quit your whining! Because at this point..."
     }
   ],
   "sourceDubCoverageGroups": [
@@ -278,9 +310,12 @@
         190,
         191
       ],
-      "matchedGenuineSourceAlignedIssueNumbers": [],
-      "overlappingSourceAlignedWordCountBeforeDeduplication": 0,
-      "currentLexicalAndTimingDisposition": "NO_IDENTIFIED_ARCHIVED_DIAGNOSTIC_WITH_SUFFICIENT_WORD_COVERAGE",
+      "matchedGenuineSourceAlignedIssueNumbers": [
+        3115,
+        3116
+      ],
+      "overlappingSourceAlignedWordCountBeforeDeduplication": 10,
+      "currentLexicalAndTimingDisposition": "LOCAL_ASR_3115_3116_RECOVERS_ONLY_AROUND_1090_1094_NOT_1082_1090; CC repetitive duplicated speaker text not proof of omitted actor passage; native caption clocks unapproved",
       "canUseAsVerifiedNativeActorCaptions": false
     },
     {
@@ -329,5 +364,7 @@
   "fullEpisodeSpringVerificationSubmitted": false,
   "actualSpringReady": false,
   "nativeActorCaptionSafe": false,
-  "next": "First reuse cached speaker/gap diagnostics #3085/#3088/#3087/#3100/#3096/#3094/#3101/#3102/#3114 and evaluate still missing CC coverage at 1082–1093, 1106–1110, 1415–1419 plus tail 1693.393–1710.058 before any new local window. Do not treat corrupt/repeated English CC as authoritative audio."
+  "next": "Use13 archived local windows first; #3115/3116 support Quit your whining! because at this point around 1090, while duplicated CC 1082-1090 remains uncertain. Other gaps and native captions still blocked.",
+  "originalDubEvidenceReuseCountUpdated": 13,
+  "correctionNotice": "Phase59A found two genuine cached sources #3115/#3116 overlooked by initial 11-issue preflight. Total reusable original-dub issues is now 13, but #3115/3116 overlap and add no verified 1082-1090 words."
 }
