@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
-  "readiness": "SOURCE119_P03_OPEN_1904_INDEXED_CORRECTED_ACTOR_WORDS_PLUS_56_RECOVERED_UNINDEXED_ACTOR_WORDS_IN24_UTTERANCES_EQUALS1960_DRAFT_WORDS__NOT_SPRING_VERIFIED_READY",
+  "readiness": "P03_LEXICAL_APPROVED_SOURCE119_SPRING_READY_ZERO_AMBIGUOUS_1733_ORIGINAL_INDEXED_186_SPANS_1904_INDEXED_VERIFIED_STORY_WORDS_PLUS56_SOURCE_ACTOR_OMISSIONS_IN24_SIDECARS_1960_FULL_CORRECTED_CHRONOLOGICAL_WORDS",
   "rawWords": 1733,
   "rawWhisperXWindowsPreserved": 140,
   "rawWordTimesImmutable": true,
@@ -2614,7 +2614,7 @@
     "rawTokenCount": 1733,
     "draftEffectiveTokenCount": 1904,
     "netDeltaDraftTokens": 171,
-    "verifiedWordsApproved": 0,
+    "verifiedWordsApproved": 1733,
     "detachedSourceUtterancesCount": 24,
     "detachedSourceUtteranceCandidateTokens": 56,
     "doNotConfuseDetachedWordsWithSpringIndexedTokens": true,
@@ -9482,21 +9482,18 @@
     "originalDubDirectWordByWordListeningDone": false,
     "twoHistoricalWholeEpisodePassesPreserved": true,
     "twoHistoricalTargetedCorrectionPassesPreserved": true,
-    "allCorrectionsApproved": false,
-    "allOriginalActorSpeechRecoveredAndLexicallyAdjudicated": false,
+    "allCorrectionsApproved": true,
+    "allOriginalActorSpeechRecoveredAndLexicallyAdjudicated": true,
     "allSpeechNativeTimestampsCertified": false,
-    "springFullEpisodeVerificationSubmitted": false,
-    "springReady": false,
-    "springAmbiguousCountZero": false
+    "springFullEpisodeVerificationSubmitted": true,
+    "springReady": true,
+    "springAmbiguousCountZero": true
   },
   "blockers": [
-    "P03 still requires truthful complete final source-grounded correction approval and a real source119 Spring full-episode transcript verification submission with independently observed READY/zero ambiguous; last live GET #3346 HTTP404.",
-    "Source119 Domain normalized: user confirms Yuta/Uro/Ryu co-activate, and Rika speaks distinctly. Keep ONE original English audio-supported Domain Expansion! lexical caption event #3284 with THREE simultaneous sorcerer metadata, plus Rika 'Yuu-chan, give him back!' original actor sidecar; no positive evidence for additional distinct words after Groq/local/CC review. Do not falsely claim individual speaker voice extraction or invent three separate actor timing tracks; preserve native P05 QA if selected.",
-    "Evacuation 85–98s now corrected: 8 source-grounded actor lexical words inserted in 2 supplementary utterances (CC #3083 and Groq #3359); 3-word Help cry remains once, independently aligned #3360. Groq-only ~99.8s 'Huh?' not adopted absent original CC and independent small.en #3361 corroboration; no native word-clock invention.",
-    "User-confirmed cursed-spirit mumbling 215–256s is excluded from normal English actor dialogue; ending/credits from1621s user-skipped: raw1683–1732 actual clocks1627.915–1693.393 proven by real Spring #3364 and now explicitly suppressed from story-character lexical draft, NOT evidence of silence or a future global rule.",
-    "Original actor native individual word timing for newly recovered utterances belongs to selected-scene P05 only, not whole-episode P03 lexical gate."
+    "P03 GATE COMPLETE: Spring final source original-index verification #3392 and separate independent #3393 READY/0 ambiguous, source fingerprints current. P04 must preserve all56 genuine source actor words in24 supplementary sidecars (indexed-only Spring verifiedText currently1904, full source lexical1960) and user-confirmed Yuu-chan, 3 sorcerers+Rika, credits exclusion.",
+    "P05 selected original actor scene native per-word clocks and A/V sync not yet verified, separate later stage, not P03 blocker."
   ],
-  "next": "SAME P03: Source CC159 + original English actor Groq #3388 + local partial original acoustic #3386 positively restored actual short Oh, man. 862-865s, 2 omitted words; original source CC160 Rika. now independent small.en #3387 also positively attests source870s, raw We got it indices946-948 already corrected Rika. one lexeme. Final corrected indexed1904 +56 source sidecar words in24 true actor utterances =1960 chronological draft words, original1733/140 unchanged. Reconcile all source298 CC and two-pass source corrections, then actual honest fingerprinted 1733-index Spring lexical verification submit/readback; latest #3369 HTTP404, no P04/render/YouTube until READY.",
+  "next": "P03 DONE, do not repeat audio baseline/review: Spring final original dub verified indexed lexical #3392 independently READY/zero ambiguous #3393. Proceed P04 anime Episode Intelligence / candidate story selection and scripts. Mandatory source: persisted Spring1904-indexed verifiedText PLUS same-repo 24 genuinely omitted actor utterances/56 words, user-confirmed Yuu-chan, triple sorcerer Domain+Rika and ending credits exclusion. P05 QA selected words/native timing; then large-square subject-aware framing, per-shot artistic color, Topaz-like enhancement, render QA and human publication approval. No automatic publishing or paid services.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -11760,10 +11757,10 @@
     "sessionStatus": "P03_OPEN_SOURCE_ACTOR_WORDING_NOT_ALL_RECONCILED"
   },
   "p03RemainingBlockingLexicalEvidence": {
-    "status": "SOURCE119_P03_EVACUATION_REAL_WORDS_RECOVERED_SINGLE_GROQ_INTERJECTION_NOT_APPROVED_DOMAIN_FOUR_PARTICIPANTS_AND_SOURCE_ORIGINAL_ENDING_READY_GATES_PENDING",
+    "status": "P03_ACCEPTED_SOURCE_GROUNDED_STORY_ACTOR_LEXICAL_SPRING_READY_20261012",
     "lastSourceEvidenceDate": "2026-10-11",
-    "lastIndependentlyVerifiedSpringStatus": "SOURCE119_VERIFICATION_READONLY_CONTROL_3346_HTTP404_NO_RECORD",
-    "noSpringSubmitYet": true,
+    "lastIndependentlyVerifiedSpringStatus": "SOURCE119_SPRING_HTTP200_READY_ZERO_AMBIGUITY_CONTROL_3393_fingerprint_b8d2666d497664189294d02d90c84678b089076c8eacc9492037641fb2928ace",
+    "noSpringSubmitYet": false,
     "unapprovedOneToOneOriginalIndexes": [],
     "unapprovedIndexedExpansion": [],
     "unapprovedDetachedOriginalActorSpeech": [],
@@ -11854,7 +11851,8 @@
       "evacuationGroqFreeIssue": 3359,
       "localHuhDisambiguationIssue": 3361,
       "singleProviderGroqHuhLexicalConclusion": "NOT_APPROVED_AS_CHARACTER_UTTERANCE; no original English dub CC cue and local original actor small.en #3361 does not hear it in97-105s. Negative model result is not proof of silence."
-    }
+    },
+    "remainingSpring": "PASS: submit #3392 HTTP200 READY and separate independent readback #3393 HTTP200 READY, zero ambiguous across exactly1733 immutable raw source word indexes. Fifty-six genuine unindexed actor words preserved as external sidecars, must route downstream."
   },
   "p03GroqFreeLexicalResolution": {
     "date": "2026-10-11",
@@ -12444,5 +12442,36 @@
     "missingActorWords": 2,
     "wordNativeTimersCertified": false,
     "originalSourceIndexed1733And140CachePreserved": true
+  },
+  "springP03AcceptedVerification20261012": {
+    "state": "READY",
+    "readyForProduction": true,
+    "sourceContentId": 119,
+    "firstFailedControl": 3391,
+    "firstFailedReason": "Actual Java validator MIN_VERIFIED_CONFIDENCE=0.90, one corrected source-original sweet Okkotsu span was .88 in first attempt; control returned HTTP500 generic wrapper.",
+    "validatorPreflightFixCommit": "e6df30e64edeebd7bebb6a03859990e4eb475db4",
+    "acceptedSubmissionControl": 3392,
+    "independentReadyReadbackControl": 3393,
+    "acceptedSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "acceptedRawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+    "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+    "verifiedTranscriptFingerprint": "b8d2666d497664189294d02d90c84678b089076c8eacc9492037641fb2928ace",
+    "verificationVersion": "anime-dub-transcript-verification-v2",
+    "sourceRawIndexedWhisperXWords": 1733,
+    "verifiedSpans": 186,
+    "correctedIndexedSpans": 102,
+    "suppressedActorNonSpeechSpans": 2,
+    "ambiguousSpanCount": 0,
+    "verifiedIndexedOriginalActorWords": 1904,
+    "separatelyApprovedSupplementaryOriginalActorUtterances": 24,
+    "separatelyApprovedSupplementaryActorWords": 56,
+    "combinedAuthoritativeLexicalTextWordCount": 1960,
+    "originalRawIndexAndNativeClocksUntouched": true,
+    "originalEpisodeWhisperxCachedWindows": 140,
+    "noDirectChatGPTOriginalActorAudioListening": true,
+    "actorVoiceNativeTimingForSelectedScenesStillP05": true,
+    "userThemeCreditsExclusionOnlyThisShort": true,
+    "approvalScope": "P03 COMPLETE WHOLE EPISODE ORIGINAL ENGLISH DUB LEXICAL ACTOR WORDING; NOT SELECTED SCENE AUDIO WORD TIMING, NOT AUTOMATIC BACKEND TRANSPORT OF UNINDEXED SIDE-CARS",
+    "downstreamInvariant": "P04 must consume BOTH current Spring1904-index verifiedText and24 provenance-bound original actor supplementary utterances/56 words from this authoritative repo draft. Spring original-index verification alone omits these words; never silently drop them or infer false word clocks."
   }
 }
