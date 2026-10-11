@@ -17,12 +17,16 @@
 | --- | --- | --- | --- |
 | P01 Discover and choose | 1–8 | [01_DISCOVERY_AND_IDEA.md](01_DISCOVERY_AND_IDEA.md) | Evidence-backed idea choice, source identification, backlog/tone saved |
 | P02 Prepare source | 9–10 | [02_SOURCE_AND_PREPROCESSING.md](02_SOURCE_AND_PREPROCESSING.md) | Reusable preprocessing/cache complete and source fingerprinted |
-| P03 Correct original dub | 11 | [03_ORIGINAL_DUB_TRANSCRIPT_CORRECTION.md](03_ORIGINAL_DUB_TRANSCRIPT_CORRECTION.md) | Two integrated corrective passes, all spoken words/omissions adjudicated, truthful Spring full-episode READY / 0 ambiguous |
+| P03 Correct original dub | 11 | [03_ORIGINAL_DUB_TRANSCRIPT_CORRECTION.md](03_ORIGINAL_DUB_TRANSCRIPT_CORRECTION.md) | **WHOLE-EPISODE LEXICAL**: two correcting passes; all actual dubbed words/omissions resolved; fingerprinted Spring READY / 0 ambiguous. **No episode-wide per-inserted-word clock requirement** |
 | P04 Decide story/script | 12–15 | [04_EDITORIAL_AND_SCRIPT.md](04_EDITORIAL_AND_SCRIPT.md) | Source-evidenced coherent, engaging story and locked script |
-| P05 Design shot/audio | 16–20 | [05_SHOT_AUDIO_AND_PLAN.md](05_SHOT_AUDIO_AND_PLAN.md) | Shot/audio/caption timeline, measured source/TTS timing and passed pre-render QA |
+| P05 Design shot/audio | 16–20 | [05_SHOT_AUDIO_AND_PLAN.md](05_SHOT_AUDIO_AND_PLAN.md) | **SELECTED-SCENE NATIVE TIMING**: every actual selected source-audio word source-timed and captioned; genuine A/V-PTS/sync QA; source/TTS timing and pre-render PASS |
 | P06 Render, finish, review | 21–26A | [06_RENDER_FINISH_QA.md](06_RENDER_FINISH_QA.md) | One QA-accepted output master, revision and final file manifest |
 | P07 Manual publish and learn | 26–27 | [07_MANUAL_PUBLICATION_AND_FEEDBACK.md](07_MANUAL_PUBLICATION_AND_FEEDBACK.md) | Handed-off final file, user-only upload, then read-only analytics/lessons |
 | Cross-cutting operation | Any step with control, deployment, notifications, GitHub Actions, media access | [OPERATIONS_AND_CONTROL_SAFETY.md](OPERATIONS_AND_CONTROL_SAFETY.md) | Authorized/reconciled tool behavior; not an eighth production phase |
+
+## Mandatory two-gate audio handoff (all future Shorts)
+
+**P03 answers "What did the actors say across the entire dubbed episode?" P05 answers "Exactly when is every word spoken in each selected original-audio scene, and is the rendered caption synchronized?"** Spring's original-index-bounded `verifiedWords` can expand corrected wording without native clocks for each expansion word. This is allowed for P03 lexical READY **only** where the words are credibly verified and real missing actor speech is independently inventoried. Missing precise clocks alone are carried as honest P05 timing tasks for *selected scenes*. Unresolved real spoken wording **cannot** be moved into P05 or masked as clock-unsafe. Never require whole-episode native per-word realignment before Spring; never consider Spring READY enough to approve `PLAY_SOURCE` caption timing. See P03/P05 contracts, [whole-episode workflow](../ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md) and [source94/95 precedent recorded for source119](../transcript-verification/source-119-full-episode-correction-closure-execution-plan.md).
 
 ## Policies versus historical records
 
