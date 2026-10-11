@@ -3,7 +3,7 @@
   "sourceContentId": 119,
   "workflowId": 35,
   "branch": "feature/engagement-bait-cross-episode-render",
-  "status": "THREE_SOURCE_DUB_DIAGNOSTICS_COMPLETE_ONE_KURORUSHI_PROCESSING__NO_FINAL_VERIFY",
+  "status": "FOUR_SERIAL_LOCAL_SOURCE_DUB_DIAGNOSTICS_HTTP200__61_NONFINAL_TEXT_PROPOSALS_EIGHT_QUARANTINED",
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
@@ -106,7 +106,7 @@
       "githubIssue": 3267,
       "startTimeSeconds": 130,
       "endTimeSeconds": 142,
-      "status": "PROCESSING_AT_CHECKPOINT",
+      "status": "HTTP200",
       "engine": "WHISPER_X",
       "model": "small.en",
       "originalAudioStreamIndex": 1,
@@ -116,7 +116,33 @@
       ],
       "rawPhrase": "Kudo Arushi.",
       "canonName": "Kurourushi",
-      "adjudication": "NO_RESULT_YET; do not assume actual dub phonetics or split-word alignment"
+      "adjudication": "SOURCE_MATCHED SMALL_EN RECOGNIZES_ONE_LOW_CONFIDENCE_NAME_TOKEN, BUT_RAW_MEDIUM_EN HAS TWO_INDEXES; CANONICAL_PERSON_IDENTITY_LIKELY_KUROURUSHI, EXACT_DUB_PHONEMES_AND_SPLIT_WORD_TIMES_NOT_VERIFIED, DO_NOT_APPROVE_211_212_YET",
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "audioStreamIndex": 1,
+      "observedLocalWord": {
+        "word": "Kuroadushi.",
+        "startTimeSeconds": 135.722,
+        "endTimeSeconds": 136.923,
+        "confidence": 0.502,
+        "tokenCount": 1
+      },
+      "rawOriginalWords": [
+        {
+          "index": 211,
+          "word": "Kudo",
+          "startTimeSeconds": 135.814,
+          "endTimeSeconds": 136.034,
+          "confidence": 0.54
+        },
+        {
+          "index": 212,
+          "word": "Arushi.",
+          "startTimeSeconds": 136.154,
+          "endTimeSeconds": 136.975,
+          "confidence": 0.626
+        }
+      ],
+      "originalDubClosedCaption": "Kuro Arushi."
     }
   ],
   "riskRows": [
@@ -147,9 +173,10 @@
       "verdict": "TEXT_CANONICAL_SUPPORT_NATIVE_TIMING_UNSAFE",
       "evidence": [
         "original CC cue27 Kuro Arushi",
-        "canonical character Kurourushi"
+        "canonical character Kurourushi",
+        "Genuine original dub small.en #3267 135.722–136.923 reads one token Kuroadushi. confidence0.502 over both original medium.en split indexes211–212; original English CC Kuro Arushi; cannot transfer one word time into two raw index clocks"
       ],
-      "next": "confirm speech segmentation with source-aligned evidence"
+      "next": "Keep canonical name hypothesis quarantined from final verifiedWords until source phonetics and selected source-native caption strategy are proven; do not fabricate syllable timing"
     },
     {
       "originalIndex": 212,
@@ -162,9 +189,10 @@
       "verdict": "TEXT_CANONICAL_SUPPORT_NATIVE_TIMING_UNSAFE",
       "evidence": [
         "original CC cue27 Kuro Arushi",
-        "canonical character Kurourushi"
+        "canonical character Kurourushi",
+        "Genuine original dub small.en #3267 135.722–136.923 reads one token Kuroadushi. confidence0.502 over both original medium.en split indexes211–212; original English CC Kuro Arushi; cannot transfer one word time into two raw index clocks"
       ],
-      "next": "confirm spoken syllables and segmentation"
+      "next": "Keep canonical name hypothesis quarantined from final verifiedWords until source phonetics and selected source-native caption strategy are proven; do not fabricate syllable timing"
     },
     {
       "originalIndex": 235,
@@ -295,5 +323,8 @@
   "directOriginalDubWordListeningPerformedByChatGPT": false,
   "originalWordsAndTimestampsModified": false,
   "audioCodeOrWorkerDeploymentChanged": false,
-  "next": "Read #3267 terminal, update Kurourushi split-word lexical verdicts and do not overwrite raw word clock; Phase59 preflight audit discovered23 CC cue time-coverage warnings across9 adjacent groups, 11 cached existing aligned diagnostic windows are indexed in new repo docs. Spring READY still blocked."
+  "next": "Source119 Phase58C four serial original-dub probes complete; refresh Spring read-only issue #3268, then Phase59 reconcile nine clock-warning clusters with 11 saved original source audio diagnostic windows (plus 1693.393–1710.058 tail) before final Spring submit. No further duplicate whole-episode ASR.",
+  "actualSpringReadbackIssue": 3268,
+  "actualSpringReadbackStatus": "CONTROL_ISSUED_STATUS_PENDING_TERMINAL_AT_EVIDENCE_FILE_UPDATE",
+  "nativeDubAudioWordTimingsProven": false
 }
