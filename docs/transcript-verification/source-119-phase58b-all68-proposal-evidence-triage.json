@@ -1,0 +1,3705 @@
+{
+  "schemaVersion": 1,
+  "phase": "PHASE58B_ALL68_TEXT_PROPOSAL_EVIDENCE_TRIAGE",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "status": "ALL_68_CANDIDATES_TRIAGED_NOT_FINAL_APPROVAL",
+  "preservation": {
+    "rawWordCount": 1733,
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+    "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+    "sourceWordIndexesTextClocksConfidencesUnchanged": true,
+    "originalCachedWindowCountPreserved": 140,
+    "originalDubAudioStream": 1
+  },
+  "method": "Compare prior two targeted correction records with immutable original Spring word row, exact original English dubbed CC context, canonical names, and actual saved small.en stream1 source-aligned local diagnostic words #3101/#3102 where present. No direct actor dubbing heard by ChatGPT; these are text-first adjudications, NOT an independently audible two-pass certification.",
+  "originalCorrectionDraftCount": 52,
+  "newPass2OnlyCandidateCount": 16,
+  "newNeighborIndicesPreviouslyContextReviewed": [
+    345,
+    346,
+    383,
+    385,
+    386,
+    400,
+    401,
+    402,
+    403
+  ],
+  "uniqueCandidateCount": 68,
+  "kindCounts": {
+    "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION": 8,
+    "CANONICAL_CHARACTER_NAME": 29,
+    "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION": 5,
+    "ORTHOGRAPHIC_CASE_PUNCTUATION": 26
+  },
+  "decisionStatusCounts": {
+    "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY": 59,
+    "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE": 6,
+    "LEXICAL_FORM_UNRESOLVED_REQUIRES_ACTUAL_AUDIO_OR_STRONGER_EVIDENCE": 1,
+    "CANONICAL_WRITTEN_NAME_SUPPORTED_DUB_PRONUNCIATION_UNCERTAIN": 1,
+    "STRONG_CONTEXT_CC_LEXICAL_CANDIDATE_NATIVE_AUDIO_UNHEARD": 1
+  },
+  "knownHighRiskCandidateIndices": [
+    {
+      "idx": 211,
+      "status": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "blocker": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    },
+    {
+      "idx": 685,
+      "status": "LEXICAL_FORM_UNRESOLVED_REQUIRES_ACTUAL_AUDIO_OR_STRONGER_EVIDENCE",
+      "blocker": "Source dub may say the shortened name Kotsu; upgrading to full Okkotsu adds syllables, CC 'Okutsu' is only a transcription clue. Do not certify actor wording from canon spelling."
+    },
+    {
+      "idx": 1008,
+      "status": "CANONICAL_WRITTEN_NAME_SUPPORTED_DUB_PRONUNCIATION_UNCERTAIN",
+      "blocker": "Canon Lakdawalla supports text spelling while ASR/CC differ in phonetic rendering."
+    },
+    {
+      "idx": 1148,
+      "status": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "blocker": "Timed original ASR overlap/hold or neighboring raw gap exists; lexical source correction does not certify safe original voice caption clocks."
+    },
+    {
+      "idx": 1391,
+      "status": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "blocker": "Timed original ASR overlap/hold or neighboring raw gap exists; lexical source correction does not certify safe original voice caption clocks."
+    },
+    {
+      "idx": 1507,
+      "status": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "blocker": "Timed original ASR overlap/hold or neighboring raw gap exists; lexical source correction does not certify safe original voice caption clocks."
+    },
+    {
+      "idx": 1565,
+      "status": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "blocker": "CC includes 'you' after 'Were' but raw lacks matching extra original word; one-word capitalization does NOT close omitted dub dialogue."
+    },
+    {
+      "idx": 195,
+      "status": "STRONG_CONTEXT_CC_LEXICAL_CANDIDATE_NATIVE_AUDIO_UNHEARD",
+      "blocker": "Raw Duck vs CC Rika, named summon and scene strongly suggest Rika, but acoustic word directly not auditioned."
+    },
+    {
+      "idx": 212,
+      "status": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "blocker": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    },
+    {
+      "idx": 235,
+      "status": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "blocker": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    },
+    {
+      "idx": 280,
+      "status": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "blocker": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    },
+    {
+      "idx": 498,
+      "status": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "blocker": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    },
+    {
+      "idx": 499,
+      "status": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "blocker": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage."
+    }
+  ],
+  "historicalTwoPassDisagreementCount": 20,
+  "historicalDisagreementReconciliation": [
+    {
+      "originalIndex": 195,
+      "originalText": "Duck,",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "Rika,",
+      "historicalRawSeconds": [
+        112.598,
+        113.04
+      ],
+      "currentTargetedCandidate": "Rika,",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 211,
+      "originalText": "Kudo",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "Kuro",
+      "historicalRawSeconds": [
+        135.814,
+        136.034
+      ],
+      "currentTargetedCandidate": "Kuro",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 212,
+      "originalText": "Arushi.",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "Urushi.",
+      "historicalRawSeconds": [
+        136.154,
+        136.975
+      ],
+      "currentTargetedCandidate": "Urushi.",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 239,
+      "originalText": "ask",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "spirit.",
+      "historicalRawSeconds": [
+        177.062,
+        177.562
+      ],
+      "currentTargetedCandidate": "spirit.",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 240,
+      "originalText": "you",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "Why",
+      "historicalRawSeconds": [
+        177.823,
+        178.284
+      ],
+      "currentTargetedCandidate": "Why",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 241,
+      "originalText": "the",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "do",
+      "historicalRawSeconds": [
+        178.384,
+        178.504
+      ],
+      "currentTargetedCandidate": "do",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 242,
+      "originalText": "same",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "you",
+      "historicalRawSeconds": [
+        178.544,
+        178.824
+      ],
+      "currentTargetedCandidate": "you",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 252,
+      "originalText": "higher.",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "iron!",
+      "historicalRawSeconds": [
+        193.546,
+        194.528
+      ],
+      "currentTargetedCandidate": "iron!",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 498,
+      "originalText": "Kudo,",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "Kuro,",
+      "historicalRawSeconds": [
+        460.991,
+        461.352
+      ],
+      "currentTargetedCandidate": "Kuro,",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 499,
+      "originalText": "Rushi,",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "Urushi,",
+      "historicalRawSeconds": [
+        461.432,
+        461.772
+      ],
+      "currentTargetedCandidate": "Urushi,",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 811,
+      "originalText": "guess",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "Guess",
+      "historicalRawSeconds": [
+        778.528,
+        778.769
+      ],
+      "currentTargetedCandidate": "Guess",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 1601,
+      "originalText": "you",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "You",
+      "historicalRawSeconds": [
+        1545.681,
+        1545.821
+      ],
+      "currentTargetedCandidate": "You",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 1607,
+      "originalText": "is",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "Is",
+      "historicalRawSeconds": [
+        1548.662,
+        1549.182
+      ],
+      "currentTargetedCandidate": "Is",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 1612,
+      "originalText": "because",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "Because",
+      "historicalRawSeconds": [
+        1550.463,
+        1550.703
+      ],
+      "currentTargetedCandidate": "Because",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 1618,
+      "originalText": "well",
+      "historicalClass": "HISTORICAL_PASS1_ONLY",
+      "historicalCandidate": "Well",
+      "historicalRawSeconds": [
+        1553.924,
+        1554.204
+      ],
+      "currentTargetedCandidate": "Well",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 517,
+      "originalText": "Okotsu.",
+      "historicalClass": "HISTORICAL_PASS2_ONLY",
+      "historicalCandidate": "Okkotsu.",
+      "historicalRawSeconds": [
+        467.059,
+        467.68
+      ],
+      "currentTargetedCandidate": "Okkotsu.",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 531,
+      "originalText": "Okotsu",
+      "historicalClass": "HISTORICAL_PASS2_ONLY",
+      "historicalCandidate": "Okkotsu",
+      "historicalRawSeconds": [
+        492.629,
+        493.049
+      ],
+      "currentTargetedCandidate": "Okkotsu",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 598,
+      "originalText": "Okotsu.",
+      "historicalClass": "HISTORICAL_PASS2_ONLY",
+      "historicalCandidate": "Okkotsu.",
+      "historicalRawSeconds": [
+        545.322,
+        546.003
+      ],
+      "currentTargetedCandidate": "Okkotsu.",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 766,
+      "originalText": "own",
+      "historicalClass": "HISTORICAL_PASS2_ONLY",
+      "historicalCandidate": "old",
+      "historicalRawSeconds": [
+        757.164,
+        757.304
+      ],
+      "currentTargetedCandidate": null,
+      "currentDisposition": "SEPARATE_HISTORICAL_WORD_PROPOSAL_NEEDS_RECONCILIATION",
+      "sourceCCContext": [
+        {
+          "id": 138,
+          "start": 753,
+          "end": 758,
+          "text": "What a hit. That was the first time I've been forced to eat my old technique."
+        },
+        {
+          "id": 139,
+          "start": 759,
+          "end": 764,
+          "text": "Reverse cursed technique is a pain to deal with, but it burns cursed energy like crazy."
+        }
+      ],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    },
+    {
+      "originalIndex": 1214,
+      "originalText": "uro",
+      "historicalClass": "HISTORICAL_PASS2_ONLY",
+      "historicalCandidate": "Uro",
+      "historicalRawSeconds": [
+        1184.987,
+        1185.367
+      ],
+      "currentTargetedCandidate": "Uro",
+      "currentDisposition": "RECONCILED_IN_TARGETED_DRAFT_NOT_FINAL",
+      "sourceCCContext": [],
+      "sourceClockUnchanged": true,
+      "finalApproved": false
+    }
+  ],
+  "allCandidates": [
+    {
+      "originalIndex": 78,
+      "originalRawText": "wolves",
+      "proposedEffectiveText": "rules",
+      "originalSourceSeconds": [
+        31.231,
+        31.471
+      ],
+      "immutableOriginalConfidence": 0.452,
+      "kind": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 4,
+          "startSeconds": 24,
+          "endSeconds": 30,
+          "text": "There's the two rules Fushiguro proposed, a means of communication and passage in and out of the colonies."
+        },
+        {
+          "cue": 5,
+          "startSeconds": 29,
+          "endSeconds": 34,
+          "text": "so we'll need four additional rules to get the situation under control."
+        },
+        {
+          "cue": 6,
+          "startSeconds": 33,
+          "endSeconds": 38,
+          "text": "Everyone's still at their physical and emotional limit from Shibuya."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Raw wolves contradicts original CC5 four additional rules, and refers back to two rules Fushiguro proposed in cue4; wolves makes no semantic sense in this source line. One lexical replacement on original index and timing; no invented time.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 95,
+      "originalRawText": "Kojo,",
+      "proposedEffectiveText": "Gojo,",
+      "originalSourceSeconds": [
+        39.214,
+        39.714
+      ],
+      "immutableOriginalConfidence": 0.798,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 6,
+          "startSeconds": 33,
+          "endSeconds": 38,
+          "text": "Everyone's still at their physical and emotional limit from Shibuya."
+        },
+        {
+          "cue": 7,
+          "startSeconds": 39,
+          "endSeconds": 43,
+          "text": "Kojo, I won't let you kill your best friend twice."
+        },
+        {
+          "cue": 8,
+          "startSeconds": 44,
+          "endSeconds": 47,
+          "text": "I'll kill Kenjaku myself."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Both raw and dub CC7 write Kojo, but the canonical character is Satoru Gojo; best friend twice addresses his past tragedy. Orthographic canonical correction only; not independent phoneme evidence.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 211,
+      "originalRawText": "Kudo",
+      "proposedEffectiveText": "Kuro",
+      "originalSourceSeconds": [
+        135.814,
+        136.034
+      ],
+      "immutableOriginalConfidence": 0.54,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 26,
+          "startSeconds": 130,
+          "endSeconds": 134,
+          "text": "Kogane, is that a player?"
+        },
+        {
+          "cue": 27,
+          "startSeconds": 133,
+          "endSeconds": 137,
+          "text": "Yes, that is a player called Kuro Arushi."
+        },
+        {
+          "cue": 28,
+          "startSeconds": 138,
+          "endSeconds": 141,
+          "text": "So some players are cursed spirits."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 211,
+          "original": "Kudo",
+          "pass1": "Kuro",
+          "pass2": null,
+          "originalStartSeconds": 135.814,
+          "originalEndSeconds": 136.034,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "PROPOSE_NAME_ORTHOGRAPHY_ONLY",
+        "WhisperX raw 'Kudo', dubbed CC27 'Kuro'; named cursed spirit is Kurourushi, but two-original-index split and clock must remain until safely aligned.",
+        "PROVISIONAL_OR_BLOCKED"
+      ],
+      "textDecision": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "wordCoreChanged": true,
+      "remainingRisk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 239,
+      "originalRawText": "ask",
+      "proposedEffectiveText": "spirit.",
+      "originalSourceSeconds": [
+        177.062,
+        177.562
+      ],
+      "immutableOriginalConfidence": 0.69,
+      "kind": "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 29,
+          "startSeconds": 168,
+          "endSeconds": 176,
+          "text": "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+        },
+        {
+          "cue": 30,
+          "startSeconds": 175,
+          "endSeconds": 184,
+          "text": "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": {
+        "evidenceIssue": 3101,
+        "word": "spirit.",
+        "alignedSourceSeconds": [
+          177.147,
+          177.567
+        ],
+        "acousticConfidence": 0.859,
+        "originalBaselineStartsAt": 177.062,
+        "sourceStartDeltaSeconds": 0.085,
+        "originalSourceClockReplaced": false
+      },
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 239,
+          "original": "ask",
+          "pass1": "spirit.",
+          "pass2": null,
+          "originalStartSeconds": 177.062,
+          "originalEndSeconds": 177.562,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+        "Source-matched original dub #3101 aligns 'spirit.' 177.147–177.567 where raw 'ask' 177.062–177.562; raw has mistaken word and ~85ms start discrepancy. Don't promote raw native clock as accurate.",
+        "PROVISIONAL_OR_BLOCKED"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 240,
+      "originalRawText": "you",
+      "proposedEffectiveText": "Why",
+      "originalSourceSeconds": [
+        177.823,
+        178.284
+      ],
+      "immutableOriginalConfidence": 0.855,
+      "kind": "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 29,
+          "startSeconds": 168,
+          "endSeconds": 176,
+          "text": "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+        },
+        {
+          "cue": 30,
+          "startSeconds": 175,
+          "endSeconds": 184,
+          "text": "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+        },
+        {
+          "cue": 31,
+          "startSeconds": 183,
+          "endSeconds": 191,
+          "text": "energy from my reverse curse technique into its body i can ask you the same question but"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": {
+        "evidenceIssue": 3101,
+        "word": "Why",
+        "alignedSourceSeconds": [
+          177.807,
+          178.288
+        ],
+        "acousticConfidence": 0.702,
+        "originalBaselineStartsAt": 177.823,
+        "sourceStartDeltaSeconds": -0.016,
+        "originalSourceClockReplaced": false
+      },
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 240,
+          "original": "you",
+          "pass1": "Why",
+          "pass2": null,
+          "originalStartSeconds": 177.823,
+          "originalEndSeconds": 178.284,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+        "Source original-dub #3101 aligns 'Why' 177.807–178.288 instead of raw 'you' 177.823–178.284.",
+        "PROVISIONAL_OR_BLOCKED"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 241,
+      "originalRawText": "the",
+      "proposedEffectiveText": "do",
+      "originalSourceSeconds": [
+        178.384,
+        178.504
+      ],
+      "immutableOriginalConfidence": 0.685,
+      "kind": "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 29,
+          "startSeconds": 168,
+          "endSeconds": 176,
+          "text": "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+        },
+        {
+          "cue": 30,
+          "startSeconds": 175,
+          "endSeconds": 184,
+          "text": "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+        },
+        {
+          "cue": 31,
+          "startSeconds": 183,
+          "endSeconds": 191,
+          "text": "energy from my reverse curse technique into its body i can ask you the same question but"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": {
+        "evidenceIssue": 3101,
+        "word": "do",
+        "alignedSourceSeconds": [
+          178.388,
+          178.508
+        ],
+        "acousticConfidence": 0.831,
+        "originalBaselineStartsAt": 178.384,
+        "sourceStartDeltaSeconds": 0.004,
+        "originalSourceClockReplaced": false
+      },
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 241,
+          "original": "the",
+          "pass1": "do",
+          "pass2": null,
+          "originalStartSeconds": 178.384,
+          "originalEndSeconds": 178.504,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+        "Source original-dub #3101 aligns 'do'178.388–178.508 instead of raw 'the'.",
+        "PROVISIONAL_OR_BLOCKED"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 242,
+      "originalRawText": "same",
+      "proposedEffectiveText": "you",
+      "originalSourceSeconds": [
+        178.544,
+        178.824
+      ],
+      "immutableOriginalConfidence": 0.485,
+      "kind": "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 29,
+          "startSeconds": 168,
+          "endSeconds": 176,
+          "text": "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+        },
+        {
+          "cue": 30,
+          "startSeconds": 175,
+          "endSeconds": 184,
+          "text": "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+        },
+        {
+          "cue": 31,
+          "startSeconds": 183,
+          "endSeconds": 191,
+          "text": "energy from my reverse curse technique into its body i can ask you the same question but"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": {
+        "evidenceIssue": 3101,
+        "word": "you",
+        "alignedSourceSeconds": [
+          178.569,
+          178.829
+        ],
+        "acousticConfidence": 0.588,
+        "originalBaselineStartsAt": 178.544,
+        "sourceStartDeltaSeconds": 0.025,
+        "originalSourceClockReplaced": false
+      },
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 242,
+          "original": "same",
+          "pass1": "you",
+          "pass2": null,
+          "originalStartSeconds": 178.544,
+          "originalEndSeconds": 178.824,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+        "Source original-dub #3101 aligns 'you'178.569–178.829 instead of raw 'same'.",
+        "PROVISIONAL_OR_BLOCKED"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 252,
+      "originalRawText": "higher.",
+      "proposedEffectiveText": "iron!",
+      "originalSourceSeconds": [
+        193.546,
+        194.528
+      ],
+      "immutableOriginalConfidence": 0.503,
+      "kind": "LOCAL_ORIGINAL_DUB_ASR_LEXICAL_CONTRADICTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 31,
+          "startSeconds": 183,
+          "endSeconds": 191,
+          "text": "energy from my reverse curse technique into its body i can ask you the same question but"
+        },
+        {
+          "cue": 32,
+          "startSeconds": 190,
+          "endSeconds": 199,
+          "text": "because i like the taste of I don't want"
+        },
+        {
+          "cue": 33,
+          "startSeconds": 198,
+          "endSeconds": 203,
+          "text": "those other two players to know I can use reverse curse technique."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": {
+        "evidenceIssue": 3102,
+        "word": "iron!",
+        "alignedSourceSeconds": [
+          193.853,
+          194.494
+        ],
+        "acousticConfidence": 0.571,
+        "originalBaselineStartsAt": 193.546,
+        "sourceStartDeltaSeconds": 0.307,
+        "originalSourceClockReplaced": false
+      },
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 252,
+          "original": "higher.",
+          "pass1": "iron!",
+          "pass2": null,
+          "originalStartSeconds": 193.546,
+          "originalEndSeconds": 194.528,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+        "Original-dub #3102 genuinely aligns 'iron!'193.853–194.494; raw 'higher.'193.546–194.528 is wrong, with source start difference307ms. Lexical fix does NOT certify original indexed word clock.",
+        "PROVISIONAL_OR_BLOCKED"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 278,
+      "originalRawText": "exercise",
+      "proposedEffectiveText": "exorcise",
+      "originalSourceSeconds": [
+        206.046,
+        206.567
+      ],
+      "immutableOriginalConfidence": 0.871,
+      "kind": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 33,
+          "startSeconds": 198,
+          "endSeconds": 203,
+          "text": "those other two players to know I can use reverse curse technique."
+        },
+        {
+          "cue": 34,
+          "startSeconds": 203,
+          "endSeconds": 211,
+          "text": "Rika's protecting everyone in the stadium, so I have to exercise Kuro Urushi without using Rika or my reverse curse technique."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "PROPOSE_CANONICAL_TECHNIQUE_SPELLING_ONLY",
+        "Spirit-elimination context 'exorcise Kurourushi'; original CC34 also spells 'exercise', a homophone-like transcription mistake. Canonical English semantic spelling exorcise; not a claim of hearing a phonetic distinction.",
+        "PROVISIONAL_OR_BLOCKED"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 494,
+      "originalRawText": "up",
+      "proposedEffectiveText": "out",
+      "originalSourceSeconds": [
+        459.649,
+        459.749
+      ],
+      "immutableOriginalConfidence": 0.368,
+      "kind": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 88,
+          "startSeconds": 451,
+          "endSeconds": 459,
+          "text": "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead."
+        },
+        {
+          "cue": 89,
+          "startSeconds": 458,
+          "endSeconds": 461,
+          "text": "So I have to take Ishigori out first."
+        },
+        {
+          "cue": 90,
+          "startSeconds": 460,
+          "endSeconds": 466,
+          "text": "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "ASR up conflicts original CC89 'take Ishigori out first'; plausible simple phonetic substitution, low raw confidence0.368; do NOT claim direct audio listening.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 501,
+      "originalRawText": "Drew",
+      "proposedEffectiveText": "Dhruv",
+      "originalSourceSeconds": [
+        461.933,
+        462.193
+      ],
+      "immutableOriginalConfidence": 0.554,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 88,
+          "startSeconds": 451,
+          "endSeconds": 459,
+          "text": "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead."
+        },
+        {
+          "cue": 89,
+          "startSeconds": 458,
+          "endSeconds": 461,
+          "text": "So I have to take Ishigori out first."
+        },
+        {
+          "cue": 90,
+          "startSeconds": 460,
+          "endSeconds": 466,
+          "text": "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+        },
+        {
+          "cue": 91,
+          "startSeconds": 465,
+          "endSeconds": 469,
+          "text": "I'll take both him and Okotsu out."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Raw Drew and CC90 Druve represent canon character Dhruv Lakdawalla; spelling only, not guaranteed audible orthography.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 517,
+      "originalRawText": "Okotsu.",
+      "proposedEffectiveText": "Okkotsu.",
+      "originalSourceSeconds": [
+        467.059,
+        467.68
+      ],
+      "immutableOriginalConfidence": 0.604,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 90,
+          "startSeconds": 460,
+          "endSeconds": 466,
+          "text": "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+        },
+        {
+          "cue": 91,
+          "startSeconds": 465,
+          "endSeconds": 469,
+          "text": "I'll take both him and Okotsu out."
+        },
+        {
+          "cue": 92,
+          "startSeconds": 470,
+          "endSeconds": 473,
+          "text": "Grenade blast!"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 517,
+          "original": "Okotsu.",
+          "pass1": null,
+          "pass2": "Okkotsu.",
+          "historicalClass": "HISTORICAL_PASS2_ONLY"
+        }
+      ],
+      "reviewReason": "Raw Okotsu. and CC91 Okotsu refer to canonical Yuta Okkotsu; orthographic correction only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 518,
+      "originalRawText": "Now.",
+      "proposedEffectiveText": "out.",
+      "originalSourceSeconds": [
+        467.72,
+        468.421
+      ],
+      "immutableOriginalConfidence": 0.668,
+      "kind": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 90,
+          "startSeconds": 460,
+          "endSeconds": 466,
+          "text": "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+        },
+        {
+          "cue": 91,
+          "startSeconds": 465,
+          "endSeconds": 469,
+          "text": "I'll take both him and Okotsu out."
+        },
+        {
+          "cue": 92,
+          "startSeconds": 470,
+          "endSeconds": 473,
+          "text": "Grenade blast!"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Raw Now. after 'I'll take both him and Okotsu' conflicts CC91 '...Okkotsu out'; context strongly favors out, same raw word clock preserved as proposal.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 531,
+      "originalRawText": "Okotsu",
+      "proposedEffectiveText": "Okkotsu",
+      "originalSourceSeconds": [
+        492.629,
+        493.049
+      ],
+      "immutableOriginalConfidence": 0.543,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 93,
+          "startSeconds": 483,
+          "endSeconds": 489,
+          "text": "Come on, don't disappoint me."
+        },
+        {
+          "cue": 94,
+          "startSeconds": 490,
+          "endSeconds": 494,
+          "text": "He's gone. No, that's where Okotsu dug a hole earlier."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 531,
+          "original": "Okotsu",
+          "pass1": null,
+          "pass2": "Okkotsu",
+          "historicalClass": "HISTORICAL_PASS2_ONLY"
+        }
+      ],
+      "reviewReason": "Raw/CC94 Okotsu name corrected in writing to Yuta Okkotsu, no new timing.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 598,
+      "originalRawText": "Okotsu.",
+      "proposedEffectiveText": "Okkotsu.",
+      "originalSourceSeconds": [
+        545.322,
+        546.003
+      ],
+      "immutableOriginalConfidence": 0.68,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 105,
+          "startSeconds": 541,
+          "endSeconds": 546,
+          "text": "This vague hunger I constantly feel is always gnawing at me, Okotsu."
+        },
+        {
+          "cue": 106,
+          "startSeconds": 546,
+          "endSeconds": 550,
+          "text": "Everyone's always wondering what I'm so unsatisfied about."
+        },
+        {
+          "cue": 107,
+          "startSeconds": 551,
+          "endSeconds": 556,
+          "text": "These cigarettes have a slightly sweet aftertaste."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 598,
+          "original": "Okotsu.",
+          "pass1": null,
+          "pass2": "Okkotsu.",
+          "historicalClass": "HISTORICAL_PASS2_ONLY"
+        }
+      ],
+      "reviewReason": "Raw and CC105 Okotsu, canonical character name Okkotsu; one original word spelling normalization only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 633,
+      "originalRawText": "i",
+      "proposedEffectiveText": "I",
+      "originalSourceSeconds": [
+        574.724,
+        574.804
+      ],
+      "immutableOriginalConfidence": 0.996,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 110,
+          "startSeconds": 564,
+          "endSeconds": 573,
+          "text": "Why am am I"
+        },
+        {
+          "cue": 111,
+          "startSeconds": 572,
+          "endSeconds": 574,
+          "text": "unsatisfied?"
+        },
+        {
+          "cue": 112,
+          "startSeconds": 574,
+          "endSeconds": 577,
+          "text": "I think you know."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Original i starts independent sentence 'I think you know', CC112 capitalizes I; casing only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 637,
+      "originalRawText": "i'm",
+      "proposedEffectiveText": "I'm",
+      "originalSourceSeconds": [
+        584.136,
+        584.277
+      ],
+      "immutableOriginalConfidence": 0.599,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 113,
+          "startSeconds": 583,
+          "endSeconds": 588,
+          "text": "I'm unsatisfied because I'm not fulfilled."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Original i'm at 584s, CC113 capitalizes I'm, orthography only; word clock unchanged.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 685,
+      "originalRawText": "Kotsu!",
+      "proposedEffectiveText": "Okkotsu!",
+      "originalSourceSeconds": [
+        669.816,
+        670.318
+      ],
+      "immutableOriginalConfidence": 0.724,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 121,
+          "startSeconds": 662,
+          "endSeconds": 666,
+          "text": "But I'll break through. Head on!"
+        },
+        {
+          "cue": 122,
+          "startSeconds": 667,
+          "endSeconds": 671,
+          "text": "Sweet! That's it, Okutsu!"
+        },
+        {
+          "cue": 123,
+          "startSeconds": 670,
+          "endSeconds": 672,
+          "text": "Keep on coming!"
+        },
+        {
+          "cue": 124,
+          "startSeconds": 674,
+          "endSeconds": 677,
+          "text": "His cursed energy. So precise!"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT",
+        "Canonical Yuta Okkotsu provides spelling normalization; attached dub CC122 uses 'Okutsu' and raw 'Kotsu!', so proposal is textual only."
+      ],
+      "textDecision": "LEXICAL_FORM_UNRESOLVED_REQUIRES_ACTUAL_AUDIO_OR_STRONGER_EVIDENCE",
+      "wordCoreChanged": true,
+      "remainingRisk": "Source dub may say the shortened name Kotsu; upgrading to full Okkotsu adds syllables, CC 'Okutsu' is only a transcription clue. Do not certify actor wording from canon spelling.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 701,
+      "originalRawText": "hair.",
+      "proposedEffectiveText": "hand.",
+      "originalSourceSeconds": [
+        691.689,
+        691.909
+      ],
+      "immutableOriginalConfidence": 0.498,
+      "kind": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 126,
+          "startSeconds": 688,
+          "endSeconds": 693,
+          "text": "Uh-oh. I overheated my hand."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT",
+        "CC126 says 'I overheated my hand' versus raw 'hair'; context and explicit CC support proposed one-token text change."
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 714,
+      "originalRawText": "time",
+      "proposedEffectiveText": "I've",
+      "originalSourceSeconds": [
+        715.105,
+        715.426
+      ],
+      "immutableOriginalConfidence": 0.618,
+      "kind": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 130,
+          "startSeconds": 713,
+          "endSeconds": 718,
+          "text": "You're great! Best I've seen so far!"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT",
+        "CC130 clearly says 'Best I've seen so far', whereas raw 'Best time seen so far' is ungrammatical. Tentative textual one-token substitution."
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 769,
+      "originalRawText": "curse",
+      "proposedEffectiveText": "cursed",
+      "originalSourceSeconds": [
+        759.487,
+        759.788
+      ],
+      "immutableOriginalConfidence": 0.81,
+      "kind": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 138,
+          "startSeconds": 753,
+          "endSeconds": 758,
+          "text": "What a hit. That was the first time I've been forced to eat my old technique."
+        },
+        {
+          "cue": 139,
+          "startSeconds": 759,
+          "endSeconds": 764,
+          "text": "Reverse cursed technique is a pain to deal with, but it burns cursed energy like crazy."
+        },
+        {
+          "cue": 140,
+          "startSeconds": 763,
+          "endSeconds": 771,
+          "text": "We're finally seeing the bottom of your reserves, Okotsu."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT",
+        "Attached English-dub CC139 and JJK term both say 'Reverse cursed technique'; raw 'curse' is lexically suspicious."
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 792,
+      "originalRawText": "Hokkotsu.",
+      "proposedEffectiveText": "Okkotsu.",
+      "originalSourceSeconds": [
+        769.226,
+        769.647
+      ],
+      "immutableOriginalConfidence": 0.485,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 140,
+          "startSeconds": 763,
+          "endSeconds": 771,
+          "text": "We're finally seeing the bottom of your reserves, Okotsu."
+        },
+        {
+          "cue": 141,
+          "startSeconds": 769,
+          "endSeconds": 778,
+          "text": "No matter how high end the sweet shop is, seeing the displays empty at closing time is always disappointing."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "PROVISIONAL_ONE_TO_ONE_EFFECTIVE_TEXT",
+        "Canonical spelling Okkotsu and CC140 Okotsu support correcting raw Hokkotsu orthography only."
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 811,
+      "originalRawText": "guess",
+      "proposedEffectiveText": "Guess",
+      "originalSourceSeconds": [
+        778.528,
+        778.769
+      ],
+      "immutableOriginalConfidence": 0.392,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 141,
+          "startSeconds": 769,
+          "endSeconds": 778,
+          "text": "No matter how high end the sweet shop is, seeing the displays empty at closing time is always disappointing."
+        },
+        {
+          "cue": 142,
+          "startSeconds": 778,
+          "endSeconds": 782,
+          "text": "Guess it wasn't you."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 811,
+          "original": "guess",
+          "pass1": "Guess",
+          "pass2": null,
+          "originalStartSeconds": 778.528,
+          "originalEndSeconds": 778.769,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "PROVISIONAL_CANONICAL_OR_CASE_EDIT",
+        "Original CC142 begins 'Guess it wasn't you'; raw lowercase guess starts an utterance after disappointing; propose sentence-case only."
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 877,
+      "originalRawText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "originalSourceSeconds": [
+        822.818,
+        823.359
+      ],
+      "immutableOriginalConfidence": 0.74,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 150,
+          "startSeconds": 814,
+          "endSeconds": 818,
+          "text": "Thank you. I'll take that one."
+        },
+        {
+          "cue": 151,
+          "startSeconds": 816,
+          "endSeconds": 825,
+          "text": "Rika is the stockpile of cursed energy and the externalization of Okotsu's It technique"
+        },
+        {
+          "cue": 152,
+          "startSeconds": 824,
+          "endSeconds": 833,
+          "text": "remained with him after Rika Orimoto passed on While connected to Rika through the ring, he gains the Use following of his cursed"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "PROVISIONAL_CANONICAL_OR_CASE_EDIT",
+        "Raw 'Okotsu's' and original CC151 share phonetic spelling, but canonical surname is 'Okkotsu'; source-safe one-word orthographic candidate with original clock unchanged."
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1005,
+      "originalRawText": "Mokotsu",
+      "proposedEffectiveText": "Okkotsu",
+      "originalSourceSeconds": [
+        1019.33,
+        1019.991
+      ],
+      "immutableOriginalConfidence": 0.623,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 179,
+          "startSeconds": 1019,
+          "endSeconds": 1027,
+          "text": "Okotsu defeated Drew Vlokdawalla, whose technique made the path of his Shikigami into his domain,"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1007,
+      "originalRawText": "Drew",
+      "proposedEffectiveText": "Dhruv",
+      "originalSourceSeconds": [
+        1020.531,
+        1020.871
+      ],
+      "immutableOriginalConfidence": 0.488,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 179,
+          "startSeconds": 1019,
+          "endSeconds": 1027,
+          "text": "Okotsu defeated Drew Vlokdawalla, whose technique made the path of his Shikigami into his domain,"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1008,
+      "originalRawText": "Vluctawala,",
+      "proposedEffectiveText": "Lakdawalla,",
+      "originalSourceSeconds": [
+        1020.932,
+        1021.872
+      ],
+      "immutableOriginalConfidence": 0.644,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 179,
+          "startSeconds": 1019,
+          "endSeconds": 1027,
+          "text": "Okotsu defeated Drew Vlokdawalla, whose technique made the path of his Shikigami into his domain,"
+        },
+        {
+          "cue": 180,
+          "startSeconds": 1026,
+          "endSeconds": 1031,
+          "text": "which cut into anything it touched."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "textDecision": "CANONICAL_WRITTEN_NAME_SUPPORTED_DUB_PRONUNCIATION_UNCERTAIN",
+      "wordCoreChanged": true,
+      "remainingRisk": "Canon Lakdawalla supports text spelling while ASR/CC differ in phonetic rendering.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1027,
+      "originalRawText": "Drew's",
+      "proposedEffectiveText": "Dhruv's",
+      "originalSourceSeconds": [
+        1034.626,
+        1035.046
+      ],
+      "immutableOriginalConfidence": 0.635,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 180,
+          "startSeconds": 1026,
+          "endSeconds": 1031,
+          "text": "which cut into anything it touched."
+        },
+        {
+          "cue": 181,
+          "startSeconds": 1033,
+          "endSeconds": 1036,
+          "text": "This is Dru's technique."
+        },
+        {
+          "cue": 182,
+          "startSeconds": 1037,
+          "endSeconds": 1042,
+          "text": "Does that mean Okotsu's technique is copy?"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1032,
+      "originalRawText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "originalSourceSeconds": [
+        1038.889,
+        1039.249
+      ],
+      "immutableOriginalConfidence": 0.384,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 181,
+          "startSeconds": 1033,
+          "endSeconds": 1036,
+          "text": "This is Dru's technique."
+        },
+        {
+          "cue": 182,
+          "startSeconds": 1037,
+          "endSeconds": 1042,
+          "text": "Does that mean Okotsu's technique is copy?"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "CANONICAL_ORTHOGRAPHY_PROPOSED_NOT_YET_APPROVED",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1120,
+      "originalRawText": "let's",
+      "proposedEffectiveText": "Let's",
+      "originalSourceSeconds": [
+        1114.645,
+        1114.846
+      ],
+      "immutableOriginalConfidence": 0.594,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 196,
+          "startSeconds": 1106,
+          "endSeconds": 1110,
+          "text": "Yu-chan, Yu-chan, give give him him back!"
+        },
+        {
+          "cue": 197,
+          "startSeconds": 1108,
+          "endSeconds": 1114,
+          "text": "back! if it tries to penetrate the barrier later."
+        },
+        {
+          "cue": 198,
+          "startSeconds": 1112,
+          "endSeconds": 1115,
+          "text": "I ain't gonna drag this Let's out."
+        },
+        {
+          "cue": 199,
+          "startSeconds": 1114,
+          "endSeconds": 1117,
+          "text": "settle this nice and sweet."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Source line transitions `...out. Let's settle this nice and sweet` and CC199 sentence opening; only capitalization, no phoneme/timestamp change.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1126,
+      "originalRawText": "at",
+      "proposedEffectiveText": "At",
+      "originalSourceSeconds": [
+        1119.552,
+        1119.652
+      ],
+      "immutableOriginalConfidence": 0.758,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 198,
+          "startSeconds": 1112,
+          "endSeconds": 1115,
+          "text": "I ain't gonna drag this Let's out."
+        },
+        {
+          "cue": 199,
+          "startSeconds": 1114,
+          "endSeconds": 1117,
+          "text": "settle this nice and sweet."
+        },
+        {
+          "cue": 200,
+          "startSeconds": 1119,
+          "endSeconds": 1124,
+          "text": "At that moment, the black devil of the modern age."
+        },
+        {
+          "cue": 201,
+          "startSeconds": 1122,
+          "endSeconds": 1129,
+          "text": "I told you, I like the taste of iron."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Narrator sentence starts at cue200 `At that moment` after sweet. Capitalization only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1148,
+      "originalRawText": "berries.",
+      "proposedEffectiveText": "barriers.",
+      "originalSourceSeconds": [
+        1129.266,
+        1131.869
+      ],
+      "immutableOriginalConfidence": 0.659,
+      "kind": "CC_AND_CONTEXT_LEXICAL_SUBSTITUTION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 201,
+          "startSeconds": 1122,
+          "endSeconds": 1129,
+          "text": "I told you, I like the taste of iron."
+        },
+        {
+          "cue": 202,
+          "startSeconds": 1128,
+          "endSeconds": 1130,
+          "text": "Flew into the barriers."
+        },
+        {
+          "cue": 203,
+          "startSeconds": 1132,
+          "endSeconds": 1138,
+          "text": "Kuro-Orushi had completed parthenogenesis before going dormant."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Both canonical episode narration context `flew into the barriers` and dubbed CC202 `barriers`; raw `berries.` is likely phonetic ASR error. Raw word duration2.603s remains timing-unsafe.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": "Timed original ASR overlap/hold or neighboring raw gap exists; lexical source correction does not certify safe original voice caption clocks.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1187,
+      "originalRawText": "and",
+      "proposedEffectiveText": "And",
+      "originalSourceSeconds": [
+        1152.033,
+        1152.134
+      ],
+      "immutableOriginalConfidence": 0.779,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 205,
+          "startSeconds": 1142,
+          "endSeconds": 1149,
+          "text": "The complex forces of their domains had been keeping the three sorcerers in check."
+        },
+        {
+          "cue": 206,
+          "startSeconds": 1147,
+          "endSeconds": 1152,
+          "text": "But this intruder was unexpected."
+        },
+        {
+          "cue": 207,
+          "startSeconds": 1151,
+          "endSeconds": 1155,
+          "text": "And so the barriers..."
+        },
+        {
+          "cue": 208,
+          "startSeconds": 1156,
+          "endSeconds": 1158,
+          "text": "collapsed."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "New narrator clause CC207 `And so the barriers...`; capitalize only, no clock edit.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1214,
+      "originalRawText": "uro",
+      "proposedEffectiveText": "Uro",
+      "originalSourceSeconds": [
+        1184.987,
+        1185.367
+      ],
+      "immutableOriginalConfidence": 0.75,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 212,
+          "startSeconds": 1181,
+          "endSeconds": 1184,
+          "text": "How dare you take my arm!"
+        },
+        {
+          "cue": 213,
+          "startSeconds": 1182,
+          "endSeconds": 1185,
+          "text": "Fujiwara!"
+        },
+        {
+          "cue": 214,
+          "startSeconds": 1183,
+          "endSeconds": 1186,
+          "text": "Enough, Uro."
+        },
+        {
+          "cue": 215,
+          "startSeconds": 1185,
+          "endSeconds": 1187,
+          "text": "Quiet."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 1214,
+          "original": "uro",
+          "pass1": null,
+          "pass2": "Uro",
+          "historicalClass": "HISTORICAL_PASS2_ONLY"
+        }
+      ],
+      "reviewReason": "Named sorcerer Uro in context and CC214; raw `uro` lowercase, no phonetic substitution.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1216,
+      "originalRawText": "you",
+      "proposedEffectiveText": "You",
+      "originalSourceSeconds": [
+        1187.95,
+        1188.09
+      ],
+      "immutableOriginalConfidence": 0.926,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 212,
+          "startSeconds": 1181,
+          "endSeconds": 1184,
+          "text": "How dare you take my arm!"
+        },
+        {
+          "cue": 213,
+          "startSeconds": 1182,
+          "endSeconds": 1185,
+          "text": "Fujiwara!"
+        },
+        {
+          "cue": 214,
+          "startSeconds": 1183,
+          "endSeconds": 1186,
+          "text": "Enough, Uro."
+        },
+        {
+          "cue": 215,
+          "startSeconds": 1185,
+          "endSeconds": 1187,
+          "text": "Quiet."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Begins next dialogue clause after CC215 `Quiet.`; CC216 `You and the Roach...`; case only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1255,
+      "originalRawText": "Okotsu.",
+      "proposedEffectiveText": "Okkotsu.",
+      "originalSourceSeconds": [
+        1225.33,
+        1225.952
+      ],
+      "immutableOriginalConfidence": 0.845,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 221,
+          "startSeconds": 1221,
+          "endSeconds": 1225,
+          "text": "Welcome to my table..."
+        },
+        {
+          "cue": 222,
+          "startSeconds": 1225,
+          "endSeconds": 1230,
+          "text": "Okotsu. Rika, let's go."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Canonical spelling of Yuta Okkotsu, raw and CC222 have Okotsu; name orthography only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1259,
+      "originalRawText": "Okotsu",
+      "proposedEffectiveText": "Okkotsu",
+      "originalSourceSeconds": [
+        1233.99,
+        1234.651
+      ],
+      "immutableOriginalConfidence": 0.901,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 222,
+          "startSeconds": 1225,
+          "endSeconds": 1230,
+          "text": "Okotsu. Rika, let's go."
+        },
+        {
+          "cue": 223,
+          "startSeconds": 1233,
+          "endSeconds": 1241,
+          "text": "Okotsu can discharge a high volume of cursed energy, but only while Rika is completely manifested."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Canonical spelling of Yuta Okkotsu, raw and CC223 have Okotsu; name orthography only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1317,
+      "originalRawText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "originalSourceSeconds": [
+        1265.326,
+        1265.907
+      ],
+      "immutableOriginalConfidence": 0.849,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 227,
+          "startSeconds": 1258,
+          "endSeconds": 1261,
+          "text": "400 years of longing."
+        },
+        {
+          "cue": 228,
+          "startSeconds": 1261,
+          "endSeconds": 1269,
+          "text": "The intense gaze full of that hunger melted Yuta Okotsu's heart, even though he would likely never"
+        },
+        {
+          "cue": 229,
+          "startSeconds": 1268,
+          "endSeconds": 1272,
+          "text": "find meaning in fighting."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Narrator names Yuta Okkotsu in context; original ASR and dubbed CC228 spell Okotsu's. Canonical Yuta surname orthography only, original clock unchanged.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1391,
+      "originalRawText": "Akotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "originalSourceSeconds": [
+        1340.862,
+        1341.483
+      ],
+      "immutableOriginalConfidence": 0.494,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 237,
+          "startSeconds": 1331,
+          "endSeconds": 1336,
+          "text": "How am I going to end this? Credit for last!"
+        },
+        {
+          "cue": 238,
+          "startSeconds": 1340,
+          "endSeconds": 1346,
+          "text": "But Okotsu's technique had already recovered."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Raw Akotsu's and dubbed CC238 Okotsu's refer to Yuta Okkotsu; source word1391 clock overlaps suspect index1392 a by 0.604s. Orthography is contextual only; phonemes and duplicate-a correction blocked.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": "Timed original ASR overlap/hold or neighboring raw gap exists; lexical source correction does not certify safe original voice caption clocks.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1424,
+      "originalRawText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "originalSourceSeconds": [
+        1357.454,
+        1357.954
+      ],
+      "immutableOriginalConfidence": 0.53,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 240,
+          "startSeconds": 1351,
+          "endSeconds": 1355,
+          "text": "I knew he was more than just a cursed speech user."
+        },
+        {
+          "cue": 241,
+          "startSeconds": 1354,
+          "endSeconds": 1359,
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        },
+        {
+          "cue": 242,
+          "startSeconds": 1358,
+          "endSeconds": 1361,
+          "text": "So that's it."
+        },
+        {
+          "cue": 243,
+          "startSeconds": 1360,
+          "endSeconds": 1363,
+          "text": "Okotsu's technique is But copy."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Raw and CC241 Okotsu's identify Yuta Okkotsu; canonical spelling only, cannot certify dubbed phoneme or native clock.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1429,
+      "originalRawText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "originalSourceSeconds": [
+        1360.196,
+        1360.696
+      ],
+      "immutableOriginalConfidence": 0.5,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 241,
+          "startSeconds": 1354,
+          "endSeconds": 1359,
+          "text": "And I figured that big thing probably had a different technique from Okotsu's too."
+        },
+        {
+          "cue": 242,
+          "startSeconds": 1358,
+          "endSeconds": 1361,
+          "text": "So that's it."
+        },
+        {
+          "cue": 243,
+          "startSeconds": 1360,
+          "endSeconds": 1363,
+          "text": "Okotsu's technique is But copy."
+        },
+        {
+          "cue": 244,
+          "startSeconds": 1362,
+          "endSeconds": 1365,
+          "text": "there should be strenuous conditions on it."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Raw/CC242-243 Okotsu's refer to Yuta Okkotsu; spelling normalization only. CC243 incorrectly splices next But; preserve sentence boundary.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1468,
+      "originalRawText": "Okotsu's",
+      "proposedEffectiveText": "Okkotsu's",
+      "originalSourceSeconds": [
+        1390.3,
+        1390.86
+      ],
+      "immutableOriginalConfidence": 0.563,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 249,
+          "startSeconds": 1388,
+          "endSeconds": 1391,
+          "text": "Five minutes."
+        },
+        {
+          "cue": 250,
+          "startSeconds": 1390,
+          "endSeconds": 1394,
+          "text": "Okotsu's connection to Rika was seven."
+        },
+        {
+          "cue": 251,
+          "startSeconds": 1394,
+          "endSeconds": 1396,
+          "text": "There."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Dub CC250 and raw spell Okotsu's; canonical Yuta Okkotsu orthography. Five-minute Rika connection sentence is semantically suspect, so surname spelling is the only safe text-only proposal.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1499,
+      "originalRawText": "Uwo's",
+      "proposedEffectiveText": "Uro's",
+      "originalSourceSeconds": [
+        1476.501,
+        1476.821
+      ],
+      "immutableOriginalConfidence": 0.586,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 262,
+          "startSeconds": 1469,
+          "endSeconds": 1474,
+          "text": "I see."
+        },
+        {
+          "cue": 263,
+          "startSeconds": 1473,
+          "endSeconds": 1478,
+          "text": "You sent it sailing back to using me Uro's technique."
+        },
+        {
+          "cue": 264,
+          "startSeconds": 1481,
+          "endSeconds": 1483,
+          "text": "Thank you, Okunso."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Raw `Uwo's` vs attached CC263 `Uro's`; canonical Takako Uro, no word-clock adjustment.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1507,
+      "originalRawText": "Okotsu,",
+      "proposedEffectiveText": "Okkotsu,",
+      "originalSourceSeconds": [
+        1509.566,
+        1510.247
+      ],
+      "immutableOriginalConfidence": 0.742,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 266,
+          "startSeconds": 1499,
+          "endSeconds": 1510,
+          "text": "Oh,"
+        },
+        {
+          "cue": 267,
+          "startSeconds": 1509,
+          "endSeconds": 1513,
+          "text": "Gotsu. You're too soft."
+        },
+        {
+          "cue": 268,
+          "startSeconds": 1512,
+          "endSeconds": 1515,
+          "text": "That's not a compliment."
+        },
+        {
+          "cue": 269,
+          "startSeconds": 1514,
+          "endSeconds": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Raw `Okotsu,` vs fragmented CC266–267 `Oh, Gotsu` and canonical Yuta Okkotsu. Orthographic spelling only; speaker/native word cut and possible missing speech remain unverified.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": true,
+      "remainingRisk": "Timed original ASR overlap/hold or neighboring raw gap exists; lexical source correction does not certify safe original voice caption clocks.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1539,
+      "originalRawText": "you",
+      "proposedEffectiveText": "You",
+      "originalSourceSeconds": [
+        1521.495,
+        1521.635
+      ],
+      "immutableOriginalConfidence": 0.954,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 269,
+          "startSeconds": 1514,
+          "endSeconds": 1518,
+          "text": "Sparing the life of a sorcerer who fought There's to kill you..."
+        },
+        {
+          "cue": 270,
+          "startSeconds": 1517,
+          "endSeconds": 1521,
+          "text": "nothing to gain from killing you. Uro told me the same thing."
+        },
+        {
+          "cue": 271,
+          "startSeconds": 1521,
+          "endSeconds": 1524,
+          "text": "You mean that woman's still alive?"
+        },
+        {
+          "cue": 272,
+          "startSeconds": 1525,
+          "endSeconds": 1530,
+          "text": "Well, I guess my blast was weaker after my domain expansion."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Original English-dub CC271 starts `You mean that woman's still alive?`; raw beginning `you` is only case change, preserve raw token and timestamp.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1545,
+      "originalRawText": "well",
+      "proposedEffectiveText": "Well",
+      "originalSourceSeconds": [
+        1525.216,
+        1525.496
+      ],
+      "immutableOriginalConfidence": 0.927,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 270,
+          "startSeconds": 1517,
+          "endSeconds": 1521,
+          "text": "nothing to gain from killing you. Uro told me the same thing."
+        },
+        {
+          "cue": 271,
+          "startSeconds": 1521,
+          "endSeconds": 1524,
+          "text": "You mean that woman's still alive?"
+        },
+        {
+          "cue": 272,
+          "startSeconds": 1525,
+          "endSeconds": 1530,
+          "text": "Well, I guess my blast was weaker after my domain expansion."
+        },
+        {
+          "cue": 273,
+          "startSeconds": 1529,
+          "endSeconds": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Dub CC272 starts `Well, I guess ...` and raw source well begins next sentence, case only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1556,
+      "originalRawText": "hey",
+      "proposedEffectiveText": "Hey",
+      "originalSourceSeconds": [
+        1529.918,
+        1530.138
+      ],
+      "immutableOriginalConfidence": 0.747,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 272,
+          "startSeconds": 1525,
+          "endSeconds": 1530,
+          "text": "Well, I guess my blast was weaker after my domain expansion."
+        },
+        {
+          "cue": 273,
+          "startSeconds": 1529,
+          "endSeconds": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        },
+        {
+          "cue": 274,
+          "startSeconds": 1532,
+          "endSeconds": 1535,
+          "text": "Were you having a lover spat?"
+        },
+        {
+          "cue": 275,
+          "startSeconds": 1534,
+          "endSeconds": 1537,
+          "text": "Yeah, something like that."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Dub CC273 starts `Hey, what was it she kept going on about?` and original `hey` starts new turn, case only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1565,
+      "originalRawText": "were",
+      "proposedEffectiveText": "Were",
+      "originalSourceSeconds": [
+        1532.779,
+        1532.94
+      ],
+      "immutableOriginalConfidence": 0.525,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 272,
+          "startSeconds": 1525,
+          "endSeconds": 1530,
+          "text": "Well, I guess my blast was weaker after my domain expansion."
+        },
+        {
+          "cue": 273,
+          "startSeconds": 1529,
+          "endSeconds": 1533,
+          "text": "Hey, what was it she kept going on about?"
+        },
+        {
+          "cue": 274,
+          "startSeconds": 1532,
+          "endSeconds": 1535,
+          "text": "Were you having a lover spat?"
+        },
+        {
+          "cue": 275,
+          "startSeconds": 1534,
+          "endSeconds": 1537,
+          "text": "Yeah, something like that."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": "Raw `were having a lover spat?` opens new clause, CC274 `Were you having a lover spat?` supports case-only; the possibly missing `you` is separately blocked with no native clock.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": "CC includes 'you' after 'Were' but raw lacks matching extra original word; one-word capitalization does NOT close omitted dub dialogue.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1601,
+      "originalRawText": "you",
+      "proposedEffectiveText": "You",
+      "originalSourceSeconds": [
+        1545.681,
+        1545.821
+      ],
+      "immutableOriginalConfidence": 0.96,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 277,
+          "startSeconds": 1538,
+          "endSeconds": 1542,
+          "text": "There's nothing I can say to that woman to change her mind."
+        },
+        {
+          "cue": 278,
+          "startSeconds": 1542,
+          "endSeconds": 1546,
+          "text": "Anything I do say will lead to violence."
+        },
+        {
+          "cue": 279,
+          "startSeconds": 1545,
+          "endSeconds": 1549,
+          "text": "You see, it's because I'm blessed."
+        },
+        {
+          "cue": 280,
+          "startSeconds": 1548,
+          "endSeconds": 1551,
+          "text": "Is that how it works?"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 1601,
+          "original": "you",
+          "pass1": "You",
+          "pass2": null,
+          "originalStartSeconds": 1545.681,
+          "originalEndSeconds": 1545.821,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": "Raw you opens CC279 You see, it's because I'm blessed; preceding index1600 completes violence. Do not retime.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1607,
+      "originalRawText": "is",
+      "proposedEffectiveText": "Is",
+      "originalSourceSeconds": [
+        1548.662,
+        1549.182
+      ],
+      "immutableOriginalConfidence": 0.966,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 278,
+          "startSeconds": 1542,
+          "endSeconds": 1546,
+          "text": "Anything I do say will lead to violence."
+        },
+        {
+          "cue": 279,
+          "startSeconds": 1545,
+          "endSeconds": 1549,
+          "text": "You see, it's because I'm blessed."
+        },
+        {
+          "cue": 280,
+          "startSeconds": 1548,
+          "endSeconds": 1551,
+          "text": "Is that how it works?"
+        },
+        {
+          "cue": 281,
+          "startSeconds": 1550,
+          "endSeconds": 1552,
+          "text": "Because frankly, I don't get it."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 1607,
+          "original": "is",
+          "pass1": "Is",
+          "pass2": null,
+          "originalStartSeconds": 1548.662,
+          "originalEndSeconds": 1549.182,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": "Raw is at1548.662 opens CC280 Is that how it works? Capitalization only, low-conf phrase not acoustically certified.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1612,
+      "originalRawText": "because",
+      "proposedEffectiveText": "Because",
+      "originalSourceSeconds": [
+        1550.463,
+        1550.703
+      ],
+      "immutableOriginalConfidence": 0.751,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 278,
+          "startSeconds": 1542,
+          "endSeconds": 1546,
+          "text": "Anything I do say will lead to violence."
+        },
+        {
+          "cue": 279,
+          "startSeconds": 1545,
+          "endSeconds": 1549,
+          "text": "You see, it's because I'm blessed."
+        },
+        {
+          "cue": 280,
+          "startSeconds": 1548,
+          "endSeconds": 1551,
+          "text": "Is that how it works?"
+        },
+        {
+          "cue": 281,
+          "startSeconds": 1550,
+          "endSeconds": 1552,
+          "text": "Because frankly, I don't get it."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 1612,
+          "original": "because",
+          "pass1": "Because",
+          "pass2": null,
+          "originalStartSeconds": 1550.463,
+          "originalEndSeconds": 1550.703,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": "Raw because at1550.463 opens separate cue281 Because frankly I don't get it; sentence-case only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 1618,
+      "originalRawText": "well",
+      "proposedEffectiveText": "Well",
+      "originalSourceSeconds": [
+        1553.924,
+        1554.204
+      ],
+      "immutableOriginalConfidence": 0.914,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS1_AND_PASS2_MATCH",
+      "originalEnglishDubCC": [
+        {
+          "cue": 279,
+          "startSeconds": 1545,
+          "endSeconds": 1549,
+          "text": "You see, it's because I'm blessed."
+        },
+        {
+          "cue": 280,
+          "startSeconds": 1548,
+          "endSeconds": 1551,
+          "text": "Is that how it works?"
+        },
+        {
+          "cue": 281,
+          "startSeconds": 1550,
+          "endSeconds": 1552,
+          "text": "Because frankly, I don't get it."
+        },
+        {
+          "cue": 282,
+          "startSeconds": 1553,
+          "endSeconds": 1558,
+          "text": "Well, regardless... Can I have your points?"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 1618,
+          "original": "well",
+          "pass1": "Well",
+          "pass2": null,
+          "originalStartSeconds": 1553.924,
+          "originalEndSeconds": 1554.204,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": "Raw well at1553.924 opens cue282 Well, regardless; sentence-case only.",
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 195,
+      "originalRawText": "Duck,",
+      "proposedEffectiveText": "Rika,",
+      "originalSourceSeconds": [
+        112.598,
+        113.04
+      ],
+      "immutableOriginalConfidence": 0.453,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS2_ONLY",
+      "originalEnglishDubCC": [
+        {
+          "cue": 24,
+          "startSeconds": 112,
+          "endSeconds": 114,
+          "text": "Rika, knock it down!"
+        },
+        {
+          "cue": 25,
+          "startSeconds": 113,
+          "endSeconds": 117,
+          "text": "Hurry! Okay!"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 195,
+          "original": "Duck,",
+          "pass1": "Rika,",
+          "pass2": null,
+          "originalStartSeconds": 112.598,
+          "originalEndSeconds": 113.04,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "[192]is [193]it [194]real? [195]Duck, [196]knock [197]it [198]down,"
+      ],
+      "textDecision": "STRONG_CONTEXT_CC_LEXICAL_CANDIDATE_NATIVE_AUDIO_UNHEARD",
+      "wordCoreChanged": true,
+      "remainingRisk": "Raw Duck vs CC Rika, named summon and scene strongly suggest Rika, but acoustic word directly not auditioned.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 212,
+      "originalRawText": "Arushi.",
+      "proposedEffectiveText": "Urushi.",
+      "originalSourceSeconds": [
+        136.154,
+        136.975
+      ],
+      "immutableOriginalConfidence": 0.626,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS2_ONLY",
+      "originalEnglishDubCC": [
+        {
+          "cue": 26,
+          "startSeconds": 130,
+          "endSeconds": 134,
+          "text": "Kogane, is that a player?"
+        },
+        {
+          "cue": 27,
+          "startSeconds": 133,
+          "endSeconds": 137,
+          "text": "Yes, that is a player called Kuro Arushi."
+        },
+        {
+          "cue": 28,
+          "startSeconds": 138,
+          "endSeconds": 141,
+          "text": "So some players are cursed spirits."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 212,
+          "original": "Arushi.",
+          "pass1": "Urushi.",
+          "pass2": null,
+          "originalStartSeconds": 136.154,
+          "originalEndSeconds": 136.975,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "[209]player [210]called [211]Kudo [212]Arushi. [213]So [214]some [215]players"
+      ],
+      "textDecision": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "wordCoreChanged": true,
+      "remainingRisk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 235,
+      "originalRawText": "Rushi",
+      "proposedEffectiveText": "Urushi",
+      "originalSourceSeconds": [
+        176.076,
+        176.477
+      ],
+      "immutableOriginalConfidence": 0.812,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS2_ONLY",
+      "originalEnglishDubCC": [
+        {
+          "cue": 29,
+          "startSeconds": 168,
+          "endSeconds": 176,
+          "text": "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+        },
+        {
+          "cue": 30,
+          "startSeconds": 175,
+          "endSeconds": 184,
+          "text": "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[232]you [233]interfere [234]Kuro [235]Rushi [236]is [237]a [238]cursed"
+      ],
+      "textDecision": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "wordCoreChanged": true,
+      "remainingRisk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 280,
+      "originalRawText": "Rushi",
+      "proposedEffectiveText": "Urushi",
+      "originalSourceSeconds": [
+        207.028,
+        207.428
+      ],
+      "immutableOriginalConfidence": 0.71,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS2_ONLY",
+      "originalEnglishDubCC": [
+        {
+          "cue": 33,
+          "startSeconds": 198,
+          "endSeconds": 203,
+          "text": "those other two players to know I can use reverse curse technique."
+        },
+        {
+          "cue": 34,
+          "startSeconds": 203,
+          "endSeconds": 211,
+          "text": "Rika's protecting everyone in the stadium, so I have to exercise Kuro Urushi without using Rika or my reverse curse technique."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[277]to [278]exercise [279]Kuro [280]Rushi [281]without [282]using [283]Rika"
+      ],
+      "textDecision": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "wordCoreChanged": true,
+      "remainingRisk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 382,
+      "originalRawText": "huh",
+      "proposedEffectiveText": "Huh?",
+      "originalSourceSeconds": [
+        395.306,
+        395.647
+      ],
+      "immutableOriginalConfidence": 0.707,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "TARGETED_PASS2_ONLY",
+      "originalEnglishDubCC": [
+        {
+          "cue": 69,
+          "startSeconds": 386,
+          "endSeconds": 391,
+          "text": "Anything could happen. We need to earn points to prepare ourselves."
+        },
+        {
+          "cue": 70,
+          "startSeconds": 390,
+          "endSeconds": 393,
+          "text": "I wonder if someone like you has any friends or lovers."
+        },
+        {
+          "cue": 71,
+          "startSeconds": 395,
+          "endSeconds": 396,
+          "text": "Huh?"
+        },
+        {
+          "cue": 72,
+          "startSeconds": 396,
+          "endSeconds": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[379]friends [380]or [381]lovers. [382]huh [383]you [384]know [385]what"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 345,
+      "originalRawText": "dead",
+      "proposedEffectiveText": "dead.",
+      "originalSourceSeconds": [
+        369.808,
+        370.148
+      ],
+      "immutableOriginalConfidence": 0.901,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "PASS2_NEW_NEIGHBOR_RECHECKED_IN_PHASE58A",
+      "originalEnglishDubCC": [
+        {
+          "cue": 63,
+          "startSeconds": 362,
+          "endSeconds": 367,
+          "text": "Seriously? Are you modern-day sorcerers that casual about incarnation?"
+        },
+        {
+          "cue": 64,
+          "startSeconds": 367,
+          "endSeconds": 371,
+          "text": "To us from the old school, this means coming back from the dead."
+        },
+        {
+          "cue": 65,
+          "startSeconds": 370,
+          "endSeconds": 377,
+          "text": "People who lived out their lives without regrets wouldn't accept Kenjaku's offer, would they?"
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[342]back [343]from [344]the [345]dead [346]people [347]who [348]lived"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 346,
+      "originalRawText": "people",
+      "proposedEffectiveText": "People",
+      "originalSourceSeconds": [
+        370.769,
+        371.009
+      ],
+      "immutableOriginalConfidence": 0.828,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "PASS2_NEW_NEIGHBOR_RECHECKED_IN_PHASE58A",
+      "originalEnglishDubCC": [
+        {
+          "cue": 63,
+          "startSeconds": 362,
+          "endSeconds": 367,
+          "text": "Seriously? Are you modern-day sorcerers that casual about incarnation?"
+        },
+        {
+          "cue": 64,
+          "startSeconds": 367,
+          "endSeconds": 371,
+          "text": "To us from the old school, this means coming back from the dead."
+        },
+        {
+          "cue": 65,
+          "startSeconds": 370,
+          "endSeconds": 377,
+          "text": "People who lived out their lives without regrets wouldn't accept Kenjaku's offer, would they?"
+        },
+        {
+          "cue": 66,
+          "startSeconds": 376,
+          "endSeconds": 378,
+          "text": "He's really pissing me off."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[343]from [344]the [345]dead [346]people [347]who [348]lived [349]out"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 383,
+      "originalRawText": "you",
+      "proposedEffectiveText": "You",
+      "originalSourceSeconds": [
+        397.109,
+        397.229
+      ],
+      "immutableOriginalConfidence": 0.921,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "PASS2_NEW_NEIGHBOR_RECHECKED_IN_PHASE58A",
+      "originalEnglishDubCC": [
+        {
+          "cue": 70,
+          "startSeconds": 390,
+          "endSeconds": 393,
+          "text": "I wonder if someone like you has any friends or lovers."
+        },
+        {
+          "cue": 71,
+          "startSeconds": 395,
+          "endSeconds": 396,
+          "text": "Huh?"
+        },
+        {
+          "cue": 72,
+          "startSeconds": 396,
+          "endSeconds": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        },
+        {
+          "cue": 73,
+          "startSeconds": 400,
+          "endSeconds": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[380]or [381]lovers. [382]huh [383]you [384]know [385]what [386]until"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 385,
+      "originalRawText": "what",
+      "proposedEffectiveText": "what?",
+      "originalSourceSeconds": [
+        397.489,
+        397.689
+      ],
+      "immutableOriginalConfidence": 0.872,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "PASS2_NEW_NEIGHBOR_RECHECKED_IN_PHASE58A",
+      "originalEnglishDubCC": [
+        {
+          "cue": 70,
+          "startSeconds": 390,
+          "endSeconds": 393,
+          "text": "I wonder if someone like you has any friends or lovers."
+        },
+        {
+          "cue": 71,
+          "startSeconds": 395,
+          "endSeconds": 396,
+          "text": "Huh?"
+        },
+        {
+          "cue": 72,
+          "startSeconds": 396,
+          "endSeconds": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        },
+        {
+          "cue": 73,
+          "startSeconds": 400,
+          "endSeconds": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[382]huh [383]you [384]know [385]what [386]until [387]recently [388]I"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 386,
+      "originalRawText": "until",
+      "proposedEffectiveText": "Until",
+      "originalSourceSeconds": [
+        398.03,
+        398.29
+      ],
+      "immutableOriginalConfidence": 0.888,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "PASS2_NEW_NEIGHBOR_RECHECKED_IN_PHASE58A",
+      "originalEnglishDubCC": [
+        {
+          "cue": 71,
+          "startSeconds": 395,
+          "endSeconds": 396,
+          "text": "Huh?"
+        },
+        {
+          "cue": 72,
+          "startSeconds": 396,
+          "endSeconds": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        },
+        {
+          "cue": 73,
+          "startSeconds": 400,
+          "endSeconds": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[383]you [384]know [385]what [386]until [387]recently [388]I [389]didn't"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 400,
+      "originalRawText": "you",
+      "proposedEffectiveText": "you.",
+      "originalSourceSeconds": [
+        401.554,
+        401.694
+      ],
+      "immutableOriginalConfidence": 0.751,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "PASS2_NEW_NEIGHBOR_RECHECKED_IN_PHASE58A",
+      "originalEnglishDubCC": [
+        {
+          "cue": 72,
+          "startSeconds": 396,
+          "endSeconds": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        },
+        {
+          "cue": 73,
+          "startSeconds": 400,
+          "endSeconds": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        },
+        {
+          "cue": 74,
+          "startSeconds": 404,
+          "endSeconds": 407,
+          "text": "It's like he's hunting for things that trigger me."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[397]feel [398]sorry [399]for [400]you [401]this [402]feeling [403]it's"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 401,
+      "originalRawText": "this",
+      "proposedEffectiveText": "This",
+      "originalSourceSeconds": [
+        402.776,
+        402.956
+      ],
+      "immutableOriginalConfidence": 0.836,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "PASS2_NEW_NEIGHBOR_RECHECKED_IN_PHASE58A",
+      "originalEnglishDubCC": [
+        {
+          "cue": 72,
+          "startSeconds": 396,
+          "endSeconds": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        },
+        {
+          "cue": 73,
+          "startSeconds": 400,
+          "endSeconds": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        },
+        {
+          "cue": 74,
+          "startSeconds": 404,
+          "endSeconds": 407,
+          "text": "It's like he's hunting for things that trigger me."
+        },
+        {
+          "cue": 75,
+          "startSeconds": 407,
+          "endSeconds": 411,
+          "text": "Your pain was caused thousands of years ago."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[398]sorry [399]for [400]you [401]this [402]feeling [403]it's [404]like"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 402,
+      "originalRawText": "feeling",
+      "proposedEffectiveText": "feeling.",
+      "originalSourceSeconds": [
+        403.176,
+        403.597
+      ],
+      "immutableOriginalConfidence": 0.751,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "PASS2_NEW_NEIGHBOR_RECHECKED_IN_PHASE58A",
+      "originalEnglishDubCC": [
+        {
+          "cue": 72,
+          "startSeconds": 396,
+          "endSeconds": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        },
+        {
+          "cue": 73,
+          "startSeconds": 400,
+          "endSeconds": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        },
+        {
+          "cue": 74,
+          "startSeconds": 404,
+          "endSeconds": 407,
+          "text": "It's like he's hunting for things that trigger me."
+        },
+        {
+          "cue": 75,
+          "startSeconds": 407,
+          "endSeconds": 411,
+          "text": "Your pain was caused thousands of years ago."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[399]for [400]you [401]this [402]feeling [403]it's [404]like [405]he's"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 403,
+      "originalRawText": "it's",
+      "proposedEffectiveText": "It's",
+      "originalSourceSeconds": [
+        404.118,
+        404.238
+      ],
+      "immutableOriginalConfidence": 0.79,
+      "kind": "ORTHOGRAPHIC_CASE_PUNCTUATION",
+      "provenance": "PASS2_NEW_NEIGHBOR_RECHECKED_IN_PHASE58A",
+      "originalEnglishDubCC": [
+        {
+          "cue": 72,
+          "startSeconds": 396,
+          "endSeconds": 401,
+          "text": "You know what? Until recently, I didn't have any friends either."
+        },
+        {
+          "cue": 73,
+          "startSeconds": 400,
+          "endSeconds": 404,
+          "text": "Not that I feel sorry for you. This feeling."
+        },
+        {
+          "cue": 74,
+          "startSeconds": 404,
+          "endSeconds": 407,
+          "text": "It's like he's hunting for things that trigger me."
+        },
+        {
+          "cue": 75,
+          "startSeconds": 407,
+          "endSeconds": 411,
+          "text": "Your pain was caused thousands of years ago."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [],
+      "reviewReason": [
+        "[400]you [401]this [402]feeling [403]it's [404]like [405]he's [406]hunting"
+      ],
+      "textDecision": "TEXT_EVIDENCE_SUPPORTED_PENDING_FINAL_GLOBAL_OVERLAY",
+      "wordCoreChanged": false,
+      "remainingRisk": null,
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 498,
+      "originalRawText": "Kudo,",
+      "proposedEffectiveText": "Kuro,",
+      "originalSourceSeconds": [
+        460.991,
+        461.352
+      ],
+      "immutableOriginalConfidence": 0.841,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS2_ONLY",
+      "originalEnglishDubCC": [
+        {
+          "cue": 88,
+          "startSeconds": 451,
+          "endSeconds": 459,
+          "text": "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead."
+        },
+        {
+          "cue": 89,
+          "startSeconds": 458,
+          "endSeconds": 461,
+          "text": "So I have to take Ishigori out first."
+        },
+        {
+          "cue": 90,
+          "startSeconds": 460,
+          "endSeconds": 466,
+          "text": "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+        },
+        {
+          "cue": 91,
+          "startSeconds": 465,
+          "endSeconds": 469,
+          "text": "I'll take both him and Okotsu out."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": false,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 498,
+          "original": "Kudo,",
+          "pass1": "Kuro,",
+          "pass2": null,
+          "originalStartSeconds": 460.991,
+          "originalEndSeconds": 461.352,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "[495]first. [496]Now [497]that [498]Kudo, [499]Rushi, [500]and [501]Drew"
+      ],
+      "textDecision": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "wordCoreChanged": true,
+      "remainingRisk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    },
+    {
+      "originalIndex": 499,
+      "originalRawText": "Rushi,",
+      "proposedEffectiveText": "Urushi,",
+      "originalSourceSeconds": [
+        461.432,
+        461.772
+      ],
+      "immutableOriginalConfidence": 0.741,
+      "kind": "CANONICAL_CHARACTER_NAME",
+      "provenance": "TARGETED_PASS2_ONLY",
+      "originalEnglishDubCC": [
+        {
+          "cue": 88,
+          "startSeconds": 451,
+          "endSeconds": 459,
+          "text": "Even with Rika protecting the stadium, A direct hit from an attack on that level will leave several people dead."
+        },
+        {
+          "cue": 89,
+          "startSeconds": 458,
+          "endSeconds": 461,
+          "text": "So I have to take Ishigori out first."
+        },
+        {
+          "cue": 90,
+          "startSeconds": 460,
+          "endSeconds": 466,
+          "text": "Now that Kudo, Urushi, and Druve are gone, I have no reason to let Ishigori run free."
+        },
+        {
+          "cue": 91,
+          "startSeconds": 465,
+          "endSeconds": 469,
+          "text": "I'll take both him and Okotsu out."
+        }
+      ],
+      "nearestCCContainsCandidateExactNormalized": true,
+      "savedSourceMatchedDiagnostic": null,
+      "historicalPassDisagreementRecords": [
+        {
+          "index": 499,
+          "original": "Rushi,",
+          "pass1": "Urushi,",
+          "pass2": null,
+          "originalStartSeconds": 461.432,
+          "originalEndSeconds": 461.772,
+          "historicalClass": "HISTORICAL_PASS1_ONLY"
+        }
+      ],
+      "reviewReason": [
+        "[496]Now [497]that [498]Kudo, [499]Rushi, [500]and [501]Drew [502]are"
+      ],
+      "textDecision": "TEXT_CANONICAL_SUPPORTED_SPLIT_NAME_NATIVE_AUDIO_UNSAFE",
+      "wordCoreChanged": true,
+      "remainingRisk": "Split source indexes and adjacent dubbed name syllables may not correspond one-to-one to spoken pronunciation; preserve original source clocks and require selected native-word coverage.",
+      "actorAudioDirectlyHeardByChatGPT": false,
+      "sourceWordClockApproved": false,
+      "globalCorrectionOverlayApplied": false,
+      "finalSpringVerified": false
+    }
+  ],
+  "importantDisambiguation": "The original 68 count includes the nine Phase58A sentence-boundary edits, NOT 68 plus nine; there are 59 other text candidate indexes. One historical original index 766 own->old exists outside the 68, bringing possible text candidates to 69 if independently confirmed. Twenty historical disagreements overlap targeted changes in 19 positions plus index 766; never count them as20 additional transcription errors.",
+  "sourceDubAcousticCorrectionStatus": "Saved local #3101 and #3102 support five semantic substitutions but their source-specific times differ from immutable global raw word clocks; preserve separate alignment lanes, not mutable replacement.",
+  "allMissingSourceSpeechAndClockOverlapsResolved": false,
+  "allDisputedRealSourcePhoneticsResolved": false,
+  "fullEpisodeEffectiveCorrectionOverlayApproved": false,
+  "finalSpringSubmitted": false,
+  "actualSpringReady": false,
+  "renderAuthorized": false,
+  "nextAction": "Phase58C: adjudicate original index766 own vs old and separate high-risk lexical uncertainties with genuine source evidence, consolidate overlay only for genuinely supportable words; source-wide missing original-dub lexical passages and word-clock safety still Phase59. Never submit Spring before lexical ambiguity zero."
+}
