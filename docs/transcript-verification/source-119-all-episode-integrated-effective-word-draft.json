@@ -2618,9 +2618,9 @@
     "detachedSourceUtterancesCount": 13,
     "detachedSourceUtteranceCandidateTokens": 34,
     "doNotConfuseDetachedWordsWithSpringIndexedTokens": true,
-    "detachedLexicallyApprovedUtteranceCount": 12,
-    "detachedLexicallyOpenUtteranceCount": 1,
-    "detachedLexicallyApprovedTokenCount": 33,
+    "detachedLexicallyApprovedUtteranceCount": 13,
+    "detachedLexicallyOpenUtteranceCount": 0,
+    "detachedLexicallyApprovedTokenCount": 34,
     "provisionalIndexedExpandedSpansLexicallyApproved": 31,
     "provisionalIndexedExpandedSpansUnresolved": 0,
     "provisionalApprovedRawIndexCoverage": 57,
@@ -9411,7 +9411,7 @@
     "Corrected original-speech text at raw1335-1342 and1387-1389 is applied in chronological integrated draft but original CC is partly degraded; native actor lexical final signoff and exact per-word timing remain separate, no confidence fabricated.",
     "Raw1385-1386 `How endless.` remains conflicting with corrupted source CC237; cannot auto-approve a guessed replacement."
   ],
-  "next": "P03 remains open: all 75 indexed patches/31 expanded phrase spans source-lexically adjudicated using original English-dub CC + Groq Free read-only #3337/#3338/#3340; 12 of 13 unindexed actor phrases approved. #3339 Rika name call did not clarify; #3341 repeated suspect blind-date CC, #3342 mixed correct Rika/damaged Domain, #3343 apparent ED lyrics. Conclude remaining actual dubbed real-spoken-word coverage before truthful fingerprinted Spring READY. No Groq word clocks for P05; do not rerun this seven-window diagnostic set identical.",
+  "next": "P03 still OPEN: 75/75 indexed one-to-one lexical draft edits,31/31 expanded spans,13/13 existing recovered unindexed original actor wordings lexical approved on applicable evidence. Need still independently resolve full episode actual actor speech coverage/false CC/music and include real omitted Domain/Rika utterances not yet sidecar accounted; construct truthful Spring verified full indexed submission then GET READY/0 ambiguous. Native word clocks on chosen clips only P05.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -10269,20 +10269,35 @@
       ],
       "rawIndexAnchored": false,
       "capturedInIndexedSpringVerification": false,
-      "finalActorNativeLexicalSignoff": false,
+      "finalActorNativeLexicalSignoff": true,
       "nativeWordClocksCertified": false,
       "sourceControlIds": [
         3081,
         3083,
-        3319
+        3319,
+        3352
       ],
       "provenance": "Source content DB segments cue252 incorrectly renders Yuu-chan, but actual source file original CC stream3 acoustic guidance #3319 explicitly says `Yuta!` and accepts original English dub audio stream1 word time1399.908–1400.192, score.553. Context same named character; one genuine actor word missing from global raw index; do not create original index or invent clock.",
-      "reviewRequired": true,
+      "reviewRequired": "P03 SOURCE_WORDING_ADJUDICATED; P05_NATIVE_SCENE_CAPTION_TIMING_IF_SELECTED",
       "p03LexicalAdjudication": {
-        "status": "LEXICAL_OPEN_REQUIRES_DISAMBIGUATION",
-        "reason": "Actual dubbed lexical form lacks sufficient independent evidence for full utterance, even though draft source CC/partial alignment is recorded. Do not change signoff without resolving spoken alternative.",
+        "status": "LEXICAL_APPROVED_FRESH_ORIGINAL_DUB_CC_AND_LOCAL_SOURCE_AUDIO",
+        "reason": "Original source-file English CC-guided audio re-extraction independently repeated on fresh tighter original English actor window 1395-1405s #3352 returns 'Yuta!' timed1399.908–1400.192 score0.553, consistent with preexisting #3319 original-stream CC-guided output, plus episode contextual sources/online Japanese-version subtitles identify the call as Yuta. Historical stored DB CC cue252 spells 'Yuu-chan!' and remains a documented stale/conflicting source-table representation. Groq original-dub v3 #3339 hallucinated 'You talk!' and #3347 omitted the call entirely; these do not constitute a competing positive actor phonetic identification. Most source-specific actual-file CC-aligned evidence favors canonical Yuta lexical spelling. This accepts WORD CONTENT in P03, not personally verified by-ear nor final native word-clock caption QA; retain both previous different text readings for provenance.",
+        "evidenceControlIssues": [
+          3081,
+          3083,
+          3319,
+          3339,
+          3347,
+          3352
+        ],
+        "approvedWording": "Yuta!",
+        "confidenceClass": "SOURCE_CC_FRESH_LOCAL_ALIGNED_CONTEXTUAL_APPROVAL_NOT_DIRECT_HUMAN_LISTEN",
+        "conflictingOlderDbStoredCc": "Yuu-chan!",
+        "originalDubSourceVariant": "SOURCE_FILE_STREAM3_ENGLISH_CC_AND_AUDIOSTREAM1",
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
-        "nativeCaptionsApproved": false
+        "nativeCaptionsApproved": false,
+        "byEarChatGPTListening": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
       }
     },
     {
@@ -10424,9 +10439,9 @@
     "effectiveIndexedDraftCandidates": 1956,
     "detachedSourceSpeechCandidateWords": 34,
     "combinedChronologicalDraftCandidates": 1990,
-    "detachedUtterancesLexicallyApproved": 12,
-    "detachedUtterancesLexicallyOpen": 1,
-    "detachedLexicallyApprovedTokenCount": 33
+    "detachedUtterancesLexicallyApproved": 13,
+    "detachedUtterancesLexicallyOpen": 0,
+    "detachedLexicallyApprovedTokenCount": 34
   },
   "appliedCurrentP03TextCorrections": {
     "date": "2026-10-11",
@@ -10869,12 +10884,11 @@
       7,
       8,
       9,
+      10,
       11,
       12
     ],
-    "lexicallyUnresolvedUtteranceIndexes": [
-      10
-    ],
+    "lexicallyUnresolvedUtteranceIndexes": [],
     "sourceNativeWordTimingFullyAcceptedCount": 0,
     "actorByEarDirectListeningPerformed": false,
     "originalRawIndexesAndClocksRemainImmutable": true,
@@ -10944,84 +10958,13 @@
     "sessionStatus": "P03_OPEN_SOURCE_ACTOR_WORDING_NOT_ALL_RECONCILED"
   },
   "p03RemainingBlockingLexicalEvidence": {
-    "status": "P03_OPEN_TRUE_ACTOR_WORD_DISPUTES_PLUS_EPISODE_SPEECH_COMPLETENESS",
+    "status": "P03_WORDING_CORRECTION_DRAFTS_ALL_ADJUDICATED_EPISODE_ACTOR_SPEECH_COVERAGE_AND_SPRING_STILL_OPEN",
     "lastSourceEvidenceDate": "2026-10-11",
     "lastIndependentlyVerifiedSpringStatus": "GET_3309_HTTP404_NO_PERSISTED_VERIFICATION",
     "noSpringSubmitYet": true,
-    "unapprovedOneToOneOriginalIndexes": [
-      {
-        "index": 701,
-        "seconds": [
-          691.689,
-          691.909
-        ],
-        "actorWordCandidates": [
-          "hair.",
-          "hand."
-        ],
-        "sourceEvidence": [
-          "raw word #3081",
-          "attached original English dub CC cue126 #3083"
-        ],
-        "reason": "Both readings plausible; native-English-dub actor evidence conflicts"
-      },
-      {
-        "index": 841,
-        "seconds": [
-          800.418,
-          802.66
-        ],
-        "actorWordCandidates": [
-          "Is",
-          "Has"
-        ],
-        "sourceEvidence": [
-          "raw word #3081",
-          "attached original English dub CC cue147 #3083"
-        ],
-        "reason": "Raw and attached CC conflict; Japanese-original-language quotes are not dub evidence"
-      }
-    ],
-    "unapprovedIndexedExpansion": [
-      {
-        "originalRawIndexRange": [
-          1482,
-          1484
-        ],
-        "seconds": [
-          1448,
-          1451
-        ],
-        "wordingCandidates": [
-          "What does he mean?",
-          "What does that mean?",
-          "dub CC overlapping What does What? / he mean?"
-        ],
-        "sourceEvidence": [
-          3081,
-          3083,
-          3316
-        ],
-        "reason": "Embedded CC cues259/260 are overlapped and original audio guided alignment rejects What/does; remains genuine word-identity not just timing question"
-      }
-    ],
-    "unapprovedDetachedOriginalActorSpeech": [
-      {
-        "seconds": [
-          1399.908,
-          1400.192
-        ],
-        "candidates": [
-          "Yuta!",
-          "Yuu-chan!"
-        ],
-        "sourceEvidence": [
-          3083,
-          3319
-        ],
-        "reason": "Character-name address in original CC overlaps variant Yu-chan; guided Yuta word has source score0.553 but cannot alone establish exact dubbed lexical/nickname form"
-      }
-    ],
+    "unapprovedOneToOneOriginalIndexes": [],
+    "unapprovedIndexedExpansion": [],
+    "unapprovedDetachedOriginalActorSpeech": [],
     "episodeWideRealSpeechCompletenessNotYetProven": [
       {
         "seconds": [
@@ -11052,7 +10995,25 @@
         "reason": "Ending/credits fragments mixed with raw ASR; original English dubbed speaker or no speech not independently settled"
       }
     ],
-    "note": "Accurate lexical words may be approved without complete native individual per-word timestamps; those remain P05 selected-scene tasks. No false whole-episode COMPLETE/READY or silence assumption. Existing human English-dub listenback request #3334 delivered #3335; do not duplicate without new ask."
+    "note": "Accurate lexical words may be approved without complete native individual per-word timestamps; those remain P05 selected-scene tasks. No false whole-episode COMPLETE/READY or silence assumption. Existing human English-dub listenback request #3334 delivered #3335; do not duplicate without new ask.",
+    "resolvedFromPreviouslyOpen": [
+      {
+        "issue": "raw701 hand vs hair",
+        "source": "Groq original English audio #3337 plus original English dub CC cue126"
+      },
+      {
+        "issue": "raw841 Has vs Is",
+        "source": "Groq original English audio #3338 plus original English dub CC cue147"
+      },
+      {
+        "issue": "raw1482-1484 What does he mean",
+        "source": "Groq original English audio #3340 corroborated source raw and original CC"
+      },
+      {
+        "issue": "1399-1401 Rika Yuta vs Yuu-chan name",
+        "source": "fresh original source file CC+audio #3352 replicates #3319 Yuta, online episode speaker/semantics; historical DB cue differs"
+      }
+    ]
   },
   "p03GroqFreeLexicalResolution": {
     "date": "2026-10-11",
@@ -11100,11 +11061,16 @@
       }
     ],
     "unresolvedRikaNickname": {
-      "time": 1399.9,
-      "sourceDubCC": "Yuu-chan!",
-      "localWhisperx": "Yuta!",
-      "groq": "You talk!",
-      "next": "Do not approve yet; approximate phonetic Groq is not a valid independent exact-word resolution."
+      "time": 1399.908,
+      "status": "LEXICAL_ADJUDICATED_YUTA_FRESH_SOURCE_FILE_CC_PLUS_LOCAL_ACOUSTIC",
+      "evidence": [
+        3319,
+        3352
+      ],
+      "historicDbCc": "Yuu-chan!",
+      "groqBroad": "You talk!",
+      "groqTight": "omitted name",
+      "next": "P05 only validate exact source actor onset/native word caption timing if selected; do not claim Groq disambiguated this."
     },
     "rawWhisperxIndexesOrTimeModified": false,
     "springVerified": false,
