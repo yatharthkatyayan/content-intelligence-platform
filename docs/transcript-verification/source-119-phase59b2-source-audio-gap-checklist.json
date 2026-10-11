@@ -85,7 +85,7 @@
         3109,
         3284
       ],
-      "status": "CC_GUIDED_SOURCE_AUDIO_ALIGNMENT_IN_PROGRESS_NOT_AUTHORITATIVE"
+      "status": "CC_GUIDED_TERMINAL_11_WORD_HYPOTHESES_4_REJECTED_DOMAIN_LEXICAL_CONFLICT_UNSAFE"
     },
     {
       "seconds": [
@@ -162,19 +162,8 @@
   "finalSpringSubmitted": false,
   "actorNativeCaptionsCertified": false,
   "renderAuthorized": false,
-  "nextAction": "Read #3284 actual terminal guided original-Domain acoustic result before any other probe. #3281 independent medium.en returned only 'Can you' near1687, did NOT corroborate #3280 repeated 'I'm a mother' near1693: quarantine both as incomplete/unverified actor speech; do not declare episode tail silence. Continue source119 targeted correction-pass and omitted-speech consensus, final Spring READY still blocked.",
-  "newDiagnosticInProgress": {
-    "issue": 3284,
-    "action": "local-media.dub-cc-forced-align-window",
-    "seconds": [
-      1099,
-      1114
-    ],
-    "audioStream": 1,
-    "subtitleStream": 3,
-    "initialStatus": "PROCESSING_AT_CHECKPOINT",
-    "report": "docs/transcript-verification/source-119-phase59b3-tail-crossmodel-and-domain-check.md"
-  },
+  "nextAction": "Begin Phase59B4 scoped two-pass corrective consensus and genuine omissions/clock reconciliation from existing evidence; #3284 terminal medium.en CC-guided 11 hypotheses include Domain Expansion! but clash with global raw Even and unguided Even if. Four CC words rejected. None of disputed Domain/actor lines is native-caption approved; do not rerun near-identical diagnostics. Complete evidenced overlay and Spring READY before selected source/creator audio QA or visuals.",
+  "newDiagnosticInProgress": null,
   "phase59B2Result": {
     "smallEn": {
       "issue": 3277,
@@ -274,5 +263,42 @@
     ],
     "originalGlobalLastIndexedPhrase": "since you've been here",
     "rawOriginalWordClocksChanged": false
+  },
+  "lastDiagnosticResult": {
+    "issue": 3284,
+    "httpStatus": 200,
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "sourceTimeSeconds": [
+      1099,
+      1114
+    ],
+    "alignedWordHypotheses": 11,
+    "rejectedWordCount": 4,
+    "rejectedWords": [
+      "back!",
+      "Even",
+      "if",
+      "it"
+    ],
+    "domainHypothesis": {
+      "text": "Domain Expansion!",
+      "times": [
+        1102.905,
+        1104.357
+      ],
+      "confidences": [
+        0.647,
+        0.628
+      ]
+    },
+    "rawIndex1106": {
+      "text": "Even",
+      "times": [
+        1103.294,
+        1104.435
+      ]
+    },
+    "requiresReview": true,
+    "nativeDialogueCaptionSafe": false
   }
 }
