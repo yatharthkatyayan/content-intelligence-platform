@@ -26,7 +26,9 @@
     "original68CandidatesRepresented": 68,
     "pendingAdditionalIndexedOriginal243And766": 2,
     "languageClockApprovalGranted": 0,
-    "submittedToSpring": false
+    "submittedToSpring": false,
+    "freshSpringReadbackIssue": 3297,
+    "freshSpringReadbackHttpStatus": 404
   },
   "externalLexicalReferenceCandidates": [
     {
@@ -22152,8 +22154,8 @@
     "ready": false,
     "zeroAmbiguityCertified": false,
     "canBeSentNow": false,
-    "reason": "Missing original dubbing actor dialogue and unresolved lexical/clock conflicts; even patched 61 are text-only proposals not all verified by ear."
+    "reason": "Still missing genuinely spoken original-dub dialogue and unresolved lexical/word-clock conflicts; 63 patched indexed text rows are explicitly DRAFT, not full verified episode words. Fresh Spring readback control#3297 at2026-10-11T11:41:57Z returned HTTP404: no full-episode verification exists."
   },
   "sourceAuthority": "Original raw and CC from user's source fingerprint; internet transcript mirrors are auxiliary hypotheses not actor transcript proof",
-  "next": "Complete true omitted source utterance expansions with authentic source clocks; research remaining text uncertainties; independently finalize both reviewing-pass adjudications; create actual complete Spring verified submission only once lexically and evidentially justified."
+  "next": "Reconcile other missing/garbled dubbed actor utterances, especially the four raw indexes519-522 → two-token candidate Granite Blast (see source-119-470s-granite-blast-lexical-repair-candidate.json), and all real gap clusters, with independently checked English dub variant/context, approve lexical overlay and submit actual complete Spring verifier only when justified. Do not retime original raw words."
 }
