@@ -1337,3 +1337,24 @@ User requested a detailed plan of **all next phases**, not execution or bypass o
 User also asks us to learn from **Topaz Video AI enhanced anime** as a quality target: faithfully recover scene detail/lines/gradients, less compression/banding/halo/noise, deliberate controlled upscale with genuine frame-to-frame consistency. Compare clean non-AI output vs feasible local **Real-ESRGAN AnimeVideo-v3** and **Anime4K** rather than automatically paying for proprietary Topaz; do not assume those enhancement runtimes are installed or guaranteed to equal Topaz. Every scene/section should be captivating, not uniformly dark/G9; evaluate source-specific bright Domain FX, character faces, shadows, and section grading, with coherent shot-to-shot palette. **Current pictureGrade is request-wide; no per-scene grade transport is deployed/proven yet.** Reference [full source119 creative decision](2026-10-11-source119-square-topaz-scene-finishing-decision.md) and [revised Phase58-through-final roadmap](2026-10-11-source119-phase58-to-final-roadmap.md).
 
 **Binding phase order:** finish **actual source119 Phase58–61 WORD corrections, omitted dubbed words, final Spring READY/zero ambiguities** and then **selected native actor/creator TTS-caption/PTS sync safety (Phase64 audio gate)** before *any* source119 new format/upscale/grade engineering or test renders. Read verified actor dialogue 1.0x, keep 1733 indexed original WhisperX clocks,140 already cached windows and working audio code intact. No paid compute, new ASR/worker restart/render/YouTube upload or write in this decision-only checkpoint. Previous Phase57 issue count638 tracked positions,68 draft corrections,20 historical disagreements and latest Spring HTTP404 remain the current audio-work starting point. User manual YouTube Studio upload only, final MP4 QA required.
+
+
+## 2026-10-11 Phase58A — nine newly discovered original-word punctuation/utterance-boundary cases CORRECTION-STAGED, NOT SPRING APPROVED
+
+After saving the [source119 square/Topaz-style/scene-grade audio-first decision](2026-10-11-source119-square-topaz-scene-finishing-decision.md), resumed actual caption work **without changing audio/renderer code**. Re-read authoritative original raw source119 #3081 and original-English-dub CC cues #3083 for **new original word indices 345,346,383,385,386,400,401,402,403**, including preceding and following raw word context. Saved [Phase58 evidence-first text corrections](../transcript-verification/source-119-phase58-nine-neighbor-pass1-adjudication.json) and [secondary raw/CC source-first recheck](../transcript-verification/source-119-phase58-nine-neighbor-secondary-review.json). **All 9 contextual sentence case/punctuation text changes agree across these two source-evidence rechecks, while original lexical word identities remain unchanged**:
+
+| Original index | Raw → candidate effective text | Original dubbed CC cue |
+|---|---|---|
+|345|`dead` → `dead.`|#64 ends “coming back from the dead.”|
+|346|`people` → `People`|#65 next independent sentence|
+|383|`you` → `You`|#72 “You know what?”|
+|385|`what` → `what?`|#72 question boundary|
+|386|`until` → `Until`|#72 separate sentence|
+|400|`you` → `you.`|#73 “feel sorry for you.”|
+|401|`this` → `This`|#73 “This feeling.”|
+|402|`feeling` → `feeling.`|#73 phrase ending|
+|403|`it's` → `It's`|#74 “It's like...”|
+
+**Important provenance:** This is a repeat source-first contextual check by the **same ChatGPT operator, not a fully independent blind second human/audio listen**. The original CC is evidence for text punctuation/case, **not a genuine source-word timecode**. Original nine source words' actual indexes/start/end/WhisperX confidences and full episode 1733-word baseline unchanged; do not claim the final corrected effective overlay was applied, true actor-native word clocks are certified, or Spring is READY. Existing **68** previously proposed changes and **20** historic discrepancies remain for comprehensive final evidence adjudication, along with unindexed dubbed speech and source-clock safety. These nine are text-only *additional* proposed changes tracked outside original629 and can be proposed for the final overlay only when global correction approval occurs. The 638-position risk scope is now context-reviewed through two evidence checks, **not automatically closed as lexical/audio certification**.
+
+**Next in Phase58B:** auditable decision for all68 earlier token changes and 20 older disagreements, with genuine source-aligned diagnostic evidence for conflicting spoken words; resolve source119 omitted-speech regions/clock risks in Phase59, then full Spring `READY` only when complete. The square/Topaz-inspired/per-shot grading implementation and any render remain deferred until transcript and selected actor/creator audio QA have passed. No paid compute, new ASR, media worker restart, audio code changes or YouTube writes in Phase58A.
