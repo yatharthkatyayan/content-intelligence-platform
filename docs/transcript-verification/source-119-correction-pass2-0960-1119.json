@@ -1,0 +1,3783 @@
+{
+  "schema": "source119-targeted-independent-correction-pass2-v1",
+  "phase": 52,
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "branch": "feature/engagement-bait-cross-episode-render",
+  "episode": "Jujutsu Kaisen S03E12 original English dub — Yuta Triple Domain",
+  "status": "PHASE52_CONTEXTUAL_AND_SOURCE_DIAGNOSTIC_REVIEW_COMPLETE_LEXICAL_CLOSURE_NOT_APPROVED",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "method": "Reconstructed original Spring #3081 15-part complete JSON and original dub CC #3083 298 cues, checked each original immutable index960–1119/text/start/end/confidence against original contextual Pass1, original independent contextual Pass2, and targeted Correction Pass1. Independently reasoned contextual/lexical original-evidence dispositions and reused genuine same-source preexisting original English dubbed WHISPER_X local windows #3115/#3116/#3108/#3109, not new inference. Previous project work was visible, so strictly blinded independent review is not claimed; current actor dubbed audio was not directly heard by the model. CC text/cue clocks never substituted for genuine word timing.",
+  "scope": {
+    "indexed": [
+      960,
+      1119
+    ],
+    "indexedWords": 160,
+    "cumulativeCorrectionPass2OriginalIndexScope": 1120,
+    "originalEpisodeWordCount": 1733,
+    "coveragePct": 64.63,
+    "nextOriginalIndex": 1120,
+    "mediaSourceTime": [
+      884.572,
+      1114.405
+    ]
+  },
+  "originalIdentity": {
+    "authoritativeIssue": 3081,
+    "historicalPass1": "docs/transcript-verification/source-119-pass1-ledger.json",
+    "historicalPass2": "docs/transcript-verification/source-119-pass2-960-1119.json",
+    "priorCorrectionPass1": "docs/transcript-verification/source-119-correction-pass1-0960-1119.json",
+    "exactWordIndexTextStartEndConfidenceComparisons": 160,
+    "mismatches": 0,
+    "rawChanges": 0
+  },
+  "allOriginalWordsSourceIdentity": [
+    {
+      "index": 960,
+      "original": "that",
+      "start": 884.572,
+      "end": 884.852,
+      "asrConfidence": 0.481,
+      "sourceCc": [
+        163
+      ]
+    },
+    {
+      "index": 961,
+      "original": "Let's",
+      "start": 932.65,
+      "end": 935.993,
+      "asrConfidence": 0.68,
+      "sourceCc": [
+        167,
+        168
+      ]
+    },
+    {
+      "index": 962,
+      "original": "go!",
+      "start": 936.153,
+      "end": 936.293,
+      "asrConfidence": 0.659,
+      "sourceCc": [
+        168
+      ]
+    },
+    {
+      "index": 963,
+      "original": "Even",
+      "start": 936.913,
+      "end": 937.133,
+      "asrConfidence": 0.848,
+      "sourceCc": [
+        168
+      ]
+    },
+    {
+      "index": 964,
+      "original": "with",
+      "start": 937.153,
+      "end": 937.313,
+      "asrConfidence": 0.891,
+      "sourceCc": [
+        168
+      ]
+    },
+    {
+      "index": 965,
+      "original": "this,",
+      "start": 937.353,
+      "end": 937.554,
+      "asrConfidence": 0.919,
+      "sourceCc": [
+        168
+      ]
+    },
+    {
+      "index": 966,
+      "original": "I",
+      "start": 937.634,
+      "end": 937.694,
+      "asrConfidence": 0.698,
+      "sourceCc": [
+        168
+      ]
+    },
+    {
+      "index": 967,
+      "original": "can't",
+      "start": 937.714,
+      "end": 937.914,
+      "asrConfidence": 0.378,
+      "sourceCc": [
+        168
+      ]
+    },
+    {
+      "index": 968,
+      "original": "fully",
+      "start": 937.934,
+      "end": 938.194,
+      "asrConfidence": 0.849,
+      "sourceCc": [
+        168
+      ]
+    },
+    {
+      "index": 969,
+      "original": "block",
+      "start": 938.254,
+      "end": 938.574,
+      "asrConfidence": 0.938,
+      "sourceCc": [
+        168
+      ]
+    },
+    {
+      "index": 970,
+      "original": "it.",
+      "start": 938.654,
+      "end": 938.774,
+      "asrConfidence": 0.47,
+      "sourceCc": [
+        168
+      ]
+    },
+    {
+      "index": 971,
+      "original": "Wanna",
+      "start": 942.817,
+      "end": 943.217,
+      "asrConfidence": 0.764,
+      "sourceCc": [
+        169
+      ]
+    },
+    {
+      "index": 972,
+      "original": "go?",
+      "start": 943.237,
+      "end": 943.517,
+      "asrConfidence": 0.893,
+      "sourceCc": [
+        169
+      ]
+    },
+    {
+      "index": 973,
+      "original": "I've",
+      "start": 995.712,
+      "end": 995.892,
+      "asrConfidence": 0.622,
+      "sourceCc": [
+        173
+      ]
+    },
+    {
+      "index": 974,
+      "original": "still",
+      "start": 995.972,
+      "end": 996.312,
+      "asrConfidence": 0.591,
+      "sourceCc": [
+        173
+      ]
+    },
+    {
+      "index": 975,
+      "original": "got",
+      "start": 996.332,
+      "end": 996.532,
+      "asrConfidence": 0.793,
+      "sourceCc": [
+        173
+      ]
+    },
+    {
+      "index": 976,
+      "original": "a",
+      "start": 996.572,
+      "end": 996.652,
+      "asrConfidence": 0.576,
+      "sourceCc": [
+        173
+      ]
+    },
+    {
+      "index": 977,
+      "original": "strong",
+      "start": 996.773,
+      "end": 997.533,
+      "asrConfidence": 0.716,
+      "sourceCc": [
+        173
+      ]
+    },
+    {
+      "index": 978,
+      "original": "appetite",
+      "start": 997.673,
+      "end": 998.214,
+      "asrConfidence": 0.523,
+      "sourceCc": [
+        173
+      ]
+    },
+    {
+      "index": 979,
+      "original": "Let's",
+      "start": 1000.576,
+      "end": 1000.936,
+      "asrConfidence": 0.317,
+      "sourceCc": [
+        174
+      ]
+    },
+    {
+      "index": 980,
+      "original": "keep",
+      "start": 1001.056,
+      "end": 1001.456,
+      "asrConfidence": 0.718,
+      "sourceCc": [
+        174
+      ]
+    },
+    {
+      "index": 981,
+      "original": "chowing",
+      "start": 1001.556,
+      "end": 1002.037,
+      "asrConfidence": 0.332,
+      "sourceCc": [
+        174
+      ]
+    },
+    {
+      "index": 982,
+      "original": "down",
+      "start": 1002.077,
+      "end": 1002.557,
+      "asrConfidence": 0.382,
+      "sourceCc": [
+        174
+      ]
+    },
+    {
+      "index": 983,
+      "original": "always",
+      "start": 1004.875,
+      "end": 1005.155,
+      "asrConfidence": 0.548,
+      "sourceCc": [
+        175
+      ]
+    },
+    {
+      "index": 984,
+      "original": "you,",
+      "start": 1005.216,
+      "end": 1005.496,
+      "asrConfidence": 0.928,
+      "sourceCc": [
+        175
+      ]
+    },
+    {
+      "index": 985,
+      "original": "Fujiwara.",
+      "start": 1005.536,
+      "end": 1006.178,
+      "asrConfidence": 0.422,
+      "sourceCc": [
+        175,
+        176
+      ]
+    },
+    {
+      "index": 986,
+      "original": "You're",
+      "start": 1006.599,
+      "end": 1006.799,
+      "asrConfidence": 0.658,
+      "sourceCc": [
+        175,
+        176
+      ]
+    },
+    {
+      "index": 987,
+      "original": "always",
+      "start": 1006.98,
+      "end": 1007.32,
+      "asrConfidence": 0.967,
+      "sourceCc": [
+        175,
+        176
+      ]
+    },
+    {
+      "index": 988,
+      "original": "getting",
+      "start": 1007.38,
+      "end": 1007.621,
+      "asrConfidence": 0.929,
+      "sourceCc": [
+        176
+      ]
+    },
+    {
+      "index": 989,
+      "original": "in",
+      "start": 1007.681,
+      "end": 1007.761,
+      "asrConfidence": 0.455,
+      "sourceCc": [
+        176
+      ]
+    },
+    {
+      "index": 990,
+      "original": "my",
+      "start": 1007.781,
+      "end": 1007.942,
+      "asrConfidence": 0.588,
+      "sourceCc": [
+        176,
+        177
+      ]
+    },
+    {
+      "index": 991,
+      "original": "way.",
+      "start": 1008.022,
+      "end": 1008.423,
+      "asrConfidence": 0.861,
+      "sourceCc": [
+        176,
+        177
+      ]
+    },
+    {
+      "index": 992,
+      "original": "Are",
+      "start": 1009.084,
+      "end": 1009.164,
+      "asrConfidence": 0.954,
+      "sourceCc": [
+        176,
+        177
+      ]
+    },
+    {
+      "index": 993,
+      "original": "you",
+      "start": 1009.185,
+      "end": 1009.325,
+      "asrConfidence": 0.776,
+      "sourceCc": [
+        177
+      ]
+    },
+    {
+      "index": 994,
+      "original": "that",
+      "start": 1009.365,
+      "end": 1009.565,
+      "asrConfidence": 0.802,
+      "sourceCc": [
+        177
+      ]
+    },
+    {
+      "index": 995,
+      "original": "afraid",
+      "start": 1009.626,
+      "end": 1010.087,
+      "asrConfidence": 0.848,
+      "sourceCc": [
+        177,
+        178
+      ]
+    },
+    {
+      "index": 996,
+      "original": "of",
+      "start": 1010.147,
+      "end": 1010.187,
+      "asrConfidence": 0.034,
+      "sourceCc": [
+        177,
+        178
+      ]
+    },
+    {
+      "index": 997,
+      "original": "me?",
+      "start": 1010.267,
+      "end": 1010.668,
+      "asrConfidence": 0.847,
+      "sourceCc": [
+        177,
+        178
+      ]
+    },
+    {
+      "index": 998,
+      "original": "Afraid",
+      "start": 1011.049,
+      "end": 1011.41,
+      "asrConfidence": 0.808,
+      "sourceCc": [
+        177,
+        178
+      ]
+    },
+    {
+      "index": 999,
+      "original": "of",
+      "start": 1011.45,
+      "end": 1011.49,
+      "asrConfidence": 0.978,
+      "sourceCc": [
+        178
+      ]
+    },
+    {
+      "index": 1000,
+      "original": "me",
+      "start": 1011.53,
+      "end": 1011.65,
+      "asrConfidence": 0.845,
+      "sourceCc": [
+        178
+      ]
+    },
+    {
+      "index": 1001,
+      "original": "becoming",
+      "start": 1011.67,
+      "end": 1012.051,
+      "asrConfidence": 0.862,
+      "sourceCc": [
+        178
+      ]
+    },
+    {
+      "index": 1002,
+      "original": "my",
+      "start": 1012.091,
+      "end": 1012.211,
+      "asrConfidence": 0.845,
+      "sourceCc": [
+        178
+      ]
+    },
+    {
+      "index": 1003,
+      "original": "own",
+      "start": 1012.272,
+      "end": 1012.392,
+      "asrConfidence": 0.742,
+      "sourceCc": [
+        178
+      ]
+    },
+    {
+      "index": 1004,
+      "original": "person?",
+      "start": 1012.472,
+      "end": 1012.953,
+      "asrConfidence": 0.735,
+      "sourceCc": [
+        178
+      ]
+    },
+    {
+      "index": 1005,
+      "original": "Mokotsu",
+      "start": 1019.33,
+      "end": 1019.991,
+      "asrConfidence": 0.623,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1006,
+      "original": "defeated",
+      "start": 1020.051,
+      "end": 1020.511,
+      "asrConfidence": 0.905,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1007,
+      "original": "Drew",
+      "start": 1020.531,
+      "end": 1020.871,
+      "asrConfidence": 0.488,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1008,
+      "original": "Vluctawala,",
+      "start": 1020.932,
+      "end": 1021.872,
+      "asrConfidence": 0.644,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1009,
+      "original": "whose",
+      "start": 1022.613,
+      "end": 1022.793,
+      "asrConfidence": 0.95,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1010,
+      "original": "technique",
+      "start": 1022.833,
+      "end": 1023.394,
+      "asrConfidence": 0.756,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1011,
+      "original": "made",
+      "start": 1023.474,
+      "end": 1023.634,
+      "asrConfidence": 0.859,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1012,
+      "original": "the",
+      "start": 1023.694,
+      "end": 1023.774,
+      "asrConfidence": 0.479,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1013,
+      "original": "path",
+      "start": 1023.834,
+      "end": 1024.114,
+      "asrConfidence": 0.744,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1014,
+      "original": "of",
+      "start": 1024.155,
+      "end": 1024.215,
+      "asrConfidence": 0.744,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1015,
+      "original": "his",
+      "start": 1024.275,
+      "end": 1024.395,
+      "asrConfidence": 0.783,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1016,
+      "original": "shikigami",
+      "start": 1024.455,
+      "end": 1025.135,
+      "asrConfidence": 0.575,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1017,
+      "original": "into",
+      "start": 1025.616,
+      "end": 1025.836,
+      "asrConfidence": 0.856,
+      "sourceCc": [
+        179
+      ]
+    },
+    {
+      "index": 1018,
+      "original": "his",
+      "start": 1025.896,
+      "end": 1026.016,
+      "asrConfidence": 0.845,
+      "sourceCc": [
+        179,
+        180
+      ]
+    },
+    {
+      "index": 1019,
+      "original": "domain,",
+      "start": 1026.076,
+      "end": 1026.497,
+      "asrConfidence": 0.844,
+      "sourceCc": [
+        179,
+        180
+      ]
+    },
+    {
+      "index": 1020,
+      "original": "which",
+      "start": 1027.277,
+      "end": 1027.458,
+      "asrConfidence": 0.756,
+      "sourceCc": [
+        180
+      ]
+    },
+    {
+      "index": 1021,
+      "original": "cut",
+      "start": 1027.558,
+      "end": 1027.758,
+      "asrConfidence": 0.743,
+      "sourceCc": [
+        180
+      ]
+    },
+    {
+      "index": 1022,
+      "original": "into",
+      "start": 1027.918,
+      "end": 1028.138,
+      "asrConfidence": 0.88,
+      "sourceCc": [
+        180
+      ]
+    },
+    {
+      "index": 1023,
+      "original": "anything",
+      "start": 1028.298,
+      "end": 1028.739,
+      "asrConfidence": 0.799,
+      "sourceCc": [
+        180
+      ]
+    },
+    {
+      "index": 1024,
+      "original": "touched.",
+      "start": 1029.563,
+      "end": 1029.983,
+      "asrConfidence": 0.507,
+      "sourceCc": [
+        180
+      ]
+    },
+    {
+      "index": 1025,
+      "original": "This",
+      "start": 1033.906,
+      "end": 1034.106,
+      "asrConfidence": 0.871,
+      "sourceCc": [
+        181
+      ]
+    },
+    {
+      "index": 1026,
+      "original": "is",
+      "start": 1034.166,
+      "end": 1034.286,
+      "asrConfidence": 0.792,
+      "sourceCc": [
+        181
+      ]
+    },
+    {
+      "index": 1027,
+      "original": "Drew's",
+      "start": 1034.626,
+      "end": 1035.046,
+      "asrConfidence": 0.635,
+      "sourceCc": [
+        181
+      ]
+    },
+    {
+      "index": 1028,
+      "original": "technique.",
+      "start": 1035.126,
+      "end": 1035.527,
+      "asrConfidence": 0.399,
+      "sourceCc": [
+        181
+      ]
+    },
+    {
+      "index": 1029,
+      "original": "Does",
+      "start": 1037.348,
+      "end": 1037.468,
+      "asrConfidence": 0.289,
+      "sourceCc": [
+        182
+      ]
+    },
+    {
+      "index": 1030,
+      "original": "that",
+      "start": 1037.548,
+      "end": 1037.768,
+      "asrConfidence": 0.673,
+      "sourceCc": [
+        182
+      ]
+    },
+    {
+      "index": 1031,
+      "original": "mean",
+      "start": 1037.828,
+      "end": 1038.808,
+      "asrConfidence": 0.674,
+      "sourceCc": [
+        182
+      ]
+    },
+    {
+      "index": 1032,
+      "original": "Okotsu's",
+      "start": 1038.889,
+      "end": 1039.249,
+      "asrConfidence": 0.384,
+      "sourceCc": [
+        182
+      ]
+    },
+    {
+      "index": 1033,
+      "original": "technique",
+      "start": 1039.309,
+      "end": 1039.729,
+      "asrConfidence": 0.421,
+      "sourceCc": [
+        182
+      ]
+    },
+    {
+      "index": 1034,
+      "original": "is",
+      "start": 1040.429,
+      "end": 1040.55,
+      "asrConfidence": 0.598,
+      "sourceCc": [
+        182
+      ]
+    },
+    {
+      "index": 1035,
+      "original": "copy?",
+      "start": 1040.63,
+      "end": 1041.11,
+      "asrConfidence": 0.844,
+      "sourceCc": [
+        182
+      ]
+    },
+    {
+      "index": 1036,
+      "original": "I",
+      "start": 1054.498,
+      "end": 1054.518,
+      "asrConfidence": 0,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1037,
+      "original": "don't",
+      "start": 1054.538,
+      "end": 1054.638,
+      "asrConfidence": 0.001,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1038,
+      "original": "know",
+      "start": 1054.658,
+      "end": 1054.818,
+      "asrConfidence": 0.936,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1039,
+      "original": "what",
+      "start": 1054.899,
+      "end": 1055.079,
+      "asrConfidence": 0.789,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1040,
+      "original": "my",
+      "start": 1055.139,
+      "end": 1055.279,
+      "asrConfidence": 0.83,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1041,
+      "original": "ancestors",
+      "start": 1055.339,
+      "end": 1055.86,
+      "asrConfidence": 0.854,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1042,
+      "original": "did",
+      "start": 1055.9,
+      "end": 1056.08,
+      "asrConfidence": 0.99,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1043,
+      "original": "to",
+      "start": 1056.12,
+      "end": 1056.16,
+      "asrConfidence": 0.42,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1044,
+      "original": "you,",
+      "start": 1056.18,
+      "end": 1056.281,
+      "asrConfidence": 0.464,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1045,
+      "original": "but",
+      "start": 1056.841,
+      "end": 1056.941,
+      "asrConfidence": 0.909,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1046,
+      "original": "that",
+      "start": 1056.981,
+      "end": 1057.102,
+      "asrConfidence": 0.807,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1047,
+      "original": "has",
+      "start": 1057.142,
+      "end": 1057.262,
+      "asrConfidence": 0.872,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1048,
+      "original": "nothing",
+      "start": 1057.322,
+      "end": 1057.602,
+      "asrConfidence": 0.876,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1049,
+      "original": "to",
+      "start": 1057.662,
+      "end": 1057.743,
+      "asrConfidence": 0.993,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1050,
+      "original": "do",
+      "start": 1057.803,
+      "end": 1057.943,
+      "asrConfidence": 0.993,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1051,
+      "original": "with",
+      "start": 1057.983,
+      "end": 1058.143,
+      "asrConfidence": 0.733,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1052,
+      "original": "me.",
+      "start": 1058.203,
+      "end": 1058.383,
+      "asrConfidence": 0.971,
+      "sourceCc": [
+        183
+      ]
+    },
+    {
+      "index": 1053,
+      "original": "If",
+      "start": 1059.004,
+      "end": 1059.104,
+      "asrConfidence": 0.444,
+      "sourceCc": [
+        183,
+        184
+      ]
+    },
+    {
+      "index": 1054,
+      "original": "you",
+      "start": 1059.145,
+      "end": 1059.285,
+      "asrConfidence": 0.941,
+      "sourceCc": [
+        183,
+        184
+      ]
+    },
+    {
+      "index": 1055,
+      "original": "live",
+      "start": 1059.325,
+      "end": 1059.505,
+      "asrConfidence": 0.91,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1056,
+      "original": "only",
+      "start": 1059.565,
+      "end": 1059.745,
+      "asrConfidence": 0.823,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1057,
+      "original": "for",
+      "start": 1059.805,
+      "end": 1059.926,
+      "asrConfidence": 0.885,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1058,
+      "original": "your",
+      "start": 1059.966,
+      "end": 1060.106,
+      "asrConfidence": 0.871,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1059,
+      "original": "own",
+      "start": 1060.146,
+      "end": 1060.286,
+      "asrConfidence": 0.841,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1060,
+      "original": "sake,",
+      "start": 1060.386,
+      "end": 1060.627,
+      "asrConfidence": 0.866,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1061,
+      "original": "you're",
+      "start": 1060.887,
+      "end": 1061.087,
+      "asrConfidence": 0.758,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1062,
+      "original": "eventually",
+      "start": 1061.127,
+      "end": 1061.648,
+      "asrConfidence": 0.792,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1063,
+      "original": "going",
+      "start": 1061.688,
+      "end": 1061.888,
+      "asrConfidence": 0.679,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1064,
+      "original": "to",
+      "start": 1061.928,
+      "end": 1061.989,
+      "asrConfidence": 0.75,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1065,
+      "original": "reach",
+      "start": 1062.049,
+      "end": 1062.269,
+      "asrConfidence": 0.803,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1066,
+      "original": "your",
+      "start": 1062.289,
+      "end": 1062.429,
+      "asrConfidence": 0.771,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1067,
+      "original": "limit.",
+      "start": 1062.509,
+      "end": 1062.81,
+      "asrConfidence": 0.732,
+      "sourceCc": [
+        184
+      ]
+    },
+    {
+      "index": 1068,
+      "original": "Shut",
+      "start": 1063.11,
+      "end": 1063.631,
+      "asrConfidence": 0.77,
+      "sourceCc": [
+        184,
+        185
+      ]
+    },
+    {
+      "index": 1069,
+      "original": "up.",
+      "start": 1063.971,
+      "end": 1064.192,
+      "asrConfidence": 0.685,
+      "sourceCc": [
+        185
+      ]
+    },
+    {
+      "index": 1070,
+      "original": "Live",
+      "start": 1064.232,
+      "end": 1064.412,
+      "asrConfidence": 0.885,
+      "sourceCc": [
+        185
+      ]
+    },
+    {
+      "index": 1071,
+      "original": "for",
+      "start": 1064.452,
+      "end": 1064.572,
+      "asrConfidence": 0.889,
+      "sourceCc": [
+        185
+      ]
+    },
+    {
+      "index": 1072,
+      "original": "the",
+      "start": 1064.612,
+      "end": 1064.712,
+      "asrConfidence": 0.892,
+      "sourceCc": [
+        185
+      ]
+    },
+    {
+      "index": 1073,
+      "original": "sake",
+      "start": 1064.793,
+      "end": 1065.053,
+      "asrConfidence": 0.828,
+      "sourceCc": [
+        185
+      ]
+    },
+    {
+      "index": 1074,
+      "original": "of",
+      "start": 1065.095,
+      "end": 1065.155,
+      "asrConfidence": 0.749,
+      "sourceCc": [
+        185
+      ]
+    },
+    {
+      "index": 1075,
+      "original": "others?",
+      "start": 1065.336,
+      "end": 1065.636,
+      "asrConfidence": 0.731,
+      "sourceCc": [
+        185
+      ]
+    },
+    {
+      "index": 1076,
+      "original": "You",
+      "start": 1066.217,
+      "end": 1066.357,
+      "asrConfidence": 0.921,
+      "sourceCc": [
+        185,
+        186
+      ]
+    },
+    {
+      "index": 1077,
+      "original": "think",
+      "start": 1066.397,
+      "end": 1066.597,
+      "asrConfidence": 0.845,
+      "sourceCc": [
+        185,
+        186
+      ]
+    },
+    {
+      "index": 1078,
+      "original": "I'll",
+      "start": 1066.637,
+      "end": 1066.758,
+      "asrConfidence": 0.84,
+      "sourceCc": [
+        185,
+        186
+      ]
+    },
+    {
+      "index": 1079,
+      "original": "eventually",
+      "start": 1066.818,
+      "end": 1067.398,
+      "asrConfidence": 0.647,
+      "sourceCc": [
+        185,
+        186
+      ]
+    },
+    {
+      "index": 1080,
+      "original": "reach",
+      "start": 1067.438,
+      "end": 1067.699,
+      "asrConfidence": 0.817,
+      "sourceCc": [
+        186
+      ]
+    },
+    {
+      "index": 1081,
+      "original": "my",
+      "start": 1067.739,
+      "end": 1067.899,
+      "asrConfidence": 0.846,
+      "sourceCc": [
+        186
+      ]
+    },
+    {
+      "index": 1082,
+      "original": "limit?",
+      "start": 1068.019,
+      "end": 1068.42,
+      "asrConfidence": 0.853,
+      "sourceCc": [
+        186
+      ]
+    },
+    {
+      "index": 1083,
+      "original": "Stop",
+      "start": 1070.122,
+      "end": 1070.342,
+      "asrConfidence": 0.482,
+      "sourceCc": [
+        187
+      ]
+    },
+    {
+      "index": 1084,
+      "original": "barking",
+      "start": 1070.483,
+      "end": 1070.803,
+      "asrConfidence": 0.643,
+      "sourceCc": [
+        187
+      ]
+    },
+    {
+      "index": 1085,
+      "original": "those",
+      "start": 1070.863,
+      "end": 1071.043,
+      "asrConfidence": 0.319,
+      "sourceCc": [
+        187
+      ]
+    },
+    {
+      "index": 1086,
+      "original": "things",
+      "start": 1071.103,
+      "end": 1071.344,
+      "asrConfidence": 0.76,
+      "sourceCc": [
+        187
+      ]
+    },
+    {
+      "index": 1087,
+      "original": "at",
+      "start": 1071.444,
+      "end": 1071.524,
+      "asrConfidence": 0.628,
+      "sourceCc": [
+        187
+      ]
+    },
+    {
+      "index": 1088,
+      "original": "me!",
+      "start": 1071.564,
+      "end": 1071.784,
+      "asrConfidence": 0.897,
+      "sourceCc": [
+        187
+      ]
+    },
+    {
+      "index": 1089,
+      "original": "It's",
+      "start": 1072.445,
+      "end": 1072.565,
+      "asrConfidence": 0.86,
+      "sourceCc": [
+        188
+      ]
+    },
+    {
+      "index": 1090,
+      "original": "easy",
+      "start": 1072.626,
+      "end": 1072.806,
+      "asrConfidence": 0.919,
+      "sourceCc": [
+        188
+      ]
+    },
+    {
+      "index": 1091,
+      "original": "for",
+      "start": 1072.846,
+      "end": 1072.966,
+      "asrConfidence": 0.884,
+      "sourceCc": [
+        188
+      ]
+    },
+    {
+      "index": 1092,
+      "original": "you",
+      "start": 1073.006,
+      "end": 1073.146,
+      "asrConfidence": 0.932,
+      "sourceCc": [
+        188
+      ]
+    },
+    {
+      "index": 1093,
+      "original": "to",
+      "start": 1073.186,
+      "end": 1073.266,
+      "asrConfidence": 0.754,
+      "sourceCc": [
+        188
+      ]
+    },
+    {
+      "index": 1094,
+      "original": "say",
+      "start": 1073.306,
+      "end": 1073.467,
+      "asrConfidence": 0.955,
+      "sourceCc": [
+        188
+      ]
+    },
+    {
+      "index": 1095,
+      "original": "you've",
+      "start": 1073.487,
+      "end": 1073.647,
+      "asrConfidence": 0.434,
+      "sourceCc": [
+        188
+      ]
+    },
+    {
+      "index": 1096,
+      "original": "already",
+      "start": 1073.727,
+      "end": 1073.967,
+      "asrConfidence": 0.582,
+      "sourceCc": [
+        188
+      ]
+    },
+    {
+      "index": 1097,
+      "original": "become",
+      "start": 1073.987,
+      "end": 1074.428,
+      "asrConfidence": 0.915,
+      "sourceCc": [
+        188
+      ]
+    },
+    {
+      "index": 1098,
+      "original": "someone!",
+      "start": 1074.468,
+      "end": 1075.009,
+      "asrConfidence": 0.681,
+      "sourceCc": [
+        188
+      ]
+    },
+    {
+      "index": 1099,
+      "original": "Because",
+      "start": 1092.395,
+      "end": 1092.857,
+      "asrConfidence": 0.935,
+      "sourceCc": [
+        191,
+        192
+      ]
+    },
+    {
+      "index": 1100,
+      "original": "at",
+      "start": 1092.977,
+      "end": 1093.118,
+      "asrConfidence": 0.838,
+      "sourceCc": [
+        191,
+        192
+      ]
+    },
+    {
+      "index": 1101,
+      "original": "this",
+      "start": 1093.218,
+      "end": 1093.419,
+      "asrConfidence": 0.615,
+      "sourceCc": [
+        192
+      ]
+    },
+    {
+      "index": 1102,
+      "original": "point,",
+      "start": 1093.539,
+      "end": 1093.88,
+      "asrConfidence": 0.538,
+      "sourceCc": [
+        192,
+        193
+      ]
+    },
+    {
+      "index": 1103,
+      "original": "words",
+      "start": 1095.526,
+      "end": 1096.008,
+      "asrConfidence": 0.455,
+      "sourceCc": [
+        194
+      ]
+    },
+    {
+      "index": 1104,
+      "original": "are",
+      "start": 1096.309,
+      "end": 1096.469,
+      "asrConfidence": 0.63,
+      "sourceCc": [
+        194
+      ]
+    },
+    {
+      "index": 1105,
+      "original": "meaningless!",
+      "start": 1096.63,
+      "end": 1097.673,
+      "asrConfidence": 0.68,
+      "sourceCc": [
+        194
+      ]
+    },
+    {
+      "index": 1106,
+      "original": "Even",
+      "start": 1103.294,
+      "end": 1104.435,
+      "asrConfidence": 0.737,
+      "sourceCc": [
+        195
+      ]
+    },
+    {
+      "index": 1107,
+      "original": "if",
+      "start": 1107.256,
+      "end": 1107.917,
+      "asrConfidence": 0.813,
+      "sourceCc": [
+        196,
+        197
+      ]
+    },
+    {
+      "index": 1108,
+      "original": "it",
+      "start": 1110.358,
+      "end": 1110.658,
+      "asrConfidence": 0.538,
+      "sourceCc": [
+        197
+      ]
+    },
+    {
+      "index": 1109,
+      "original": "tries",
+      "start": 1110.798,
+      "end": 1111.038,
+      "asrConfidence": 0.54,
+      "sourceCc": [
+        197
+      ]
+    },
+    {
+      "index": 1110,
+      "original": "to",
+      "start": 1111.078,
+      "end": 1111.178,
+      "asrConfidence": 0.652,
+      "sourceCc": [
+        197
+      ]
+    },
+    {
+      "index": 1111,
+      "original": "penetrate",
+      "start": 1111.218,
+      "end": 1111.679,
+      "asrConfidence": 0.819,
+      "sourceCc": [
+        197
+      ]
+    },
+    {
+      "index": 1112,
+      "original": "the",
+      "start": 1111.699,
+      "end": 1111.799,
+      "asrConfidence": 0.693,
+      "sourceCc": [
+        197
+      ]
+    },
+    {
+      "index": 1113,
+      "original": "barrier",
+      "start": 1111.819,
+      "end": 1112.239,
+      "asrConfidence": 0.634,
+      "sourceCc": [
+        197,
+        198
+      ]
+    },
+    {
+      "index": 1114,
+      "original": "later",
+      "start": 1112.299,
+      "end": 1112.599,
+      "asrConfidence": 0.532,
+      "sourceCc": [
+        197,
+        198
+      ]
+    },
+    {
+      "index": 1115,
+      "original": "ain't",
+      "start": 1112.643,
+      "end": 1113.404,
+      "asrConfidence": 0.582,
+      "sourceCc": [
+        197,
+        198
+      ]
+    },
+    {
+      "index": 1116,
+      "original": "gonna",
+      "start": 1113.444,
+      "end": 1113.624,
+      "asrConfidence": 0.471,
+      "sourceCc": [
+        197,
+        198
+      ]
+    },
+    {
+      "index": 1117,
+      "original": "drag",
+      "start": 1113.644,
+      "end": 1113.924,
+      "asrConfidence": 0.685,
+      "sourceCc": [
+        197,
+        198,
+        199
+      ]
+    },
+    {
+      "index": 1118,
+      "original": "this",
+      "start": 1113.965,
+      "end": 1114.145,
+      "asrConfidence": 0.455,
+      "sourceCc": [
+        197,
+        198,
+        199
+      ]
+    },
+    {
+      "index": 1119,
+      "original": "out",
+      "start": 1114.245,
+      "end": 1114.405,
+      "asrConfidence": 0.461,
+      "sourceCc": [
+        198,
+        199
+      ]
+    }
+  ],
+  "flaggedOriginalIndexes": [
+    960,
+    961,
+    962,
+    967,
+    970,
+    973,
+    979,
+    981,
+    982,
+    983,
+    985,
+    989,
+    996,
+    1005,
+    1007,
+    1008,
+    1012,
+    1024,
+    1027,
+    1028,
+    1029,
+    1032,
+    1033,
+    1036,
+    1037,
+    1043,
+    1044,
+    1053,
+    1083,
+    1085,
+    1095,
+    1098,
+    1099,
+    1103,
+    1106,
+    1107,
+    1108,
+    1109,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119
+  ],
+  "flaggedCount": 44,
+  "independentCorrectionDecisions": [
+    {
+      "originalIndex": 960,
+      "rawOriginalWord": "that",
+      "absoluteSourceTimingSeconds": [
+        884.572,
+        884.852
+      ],
+      "rawWhisperConfidence": 0.481,
+      "ccEvidence": [
+        {
+          "cue": 163,
+          "time": [
+            881,
+            886
+          ],
+          "text": "close. You can't get rid of me that easy!"
+        }
+      ],
+      "independentContextEvidence": "CC163 'that easy!' may require an unindexed concluding 'easy!'. Raw index960 ends884.852s and next raw961 starts932.650s; no legitimate original word timing for 'easy!'.",
+      "decision": "POSSIBLY_MISSING_FINAL_EASY_IN_CC163",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 961,
+      "rawOriginalWord": "Let's",
+      "absoluteSourceTimingSeconds": [
+        932.65,
+        935.993
+      ],
+      "rawWhisperConfidence": 0.68,
+      "ccEvidence": [
+        {
+          "cue": 167,
+          "time": [
+            931,
+            934
+          ],
+          "text": "Let's go!"
+        },
+        {
+          "cue": 168,
+          "time": [
+            934,
+            939
+          ],
+          "text": "Even with this, I can't fully block it."
+        }
+      ],
+      "independentContextEvidence": "Global 47.798s gap after raw960 contains CC164–166 'You!', 'You hurt Yuka!', 'What now?' at904–931s. Raw 'Let's' spans932.650–935.993, 3.343s; CC167 931–934 broad only.",
+      "decision": "MISSING_DIALOGUE_AND_OVERLONG_SOURCE_WORD",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 962,
+      "rawOriginalWord": "go!",
+      "absoluteSourceTimingSeconds": [
+        936.153,
+        936.293
+      ],
+      "rawWhisperConfidence": 0.659,
+      "ccEvidence": [
+        {
+          "cue": 168,
+          "time": [
+            934,
+            939
+          ],
+          "text": "Even with this, I can't fully block it."
+        }
+      ],
+      "independentContextEvidence": "Raw 'go!' starts936.153s overlapping CC168 (new speech); the 'Let's go' original utterance boundary is not authenticated.",
+      "decision": "SOURCE_CC_UTTERANCE_BOUNDARY_MISMATCH",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 967,
+      "rawOriginalWord": "can't",
+      "absoluteSourceTimingSeconds": [
+        937.714,
+        937.914
+      ],
+      "rawWhisperConfidence": 0.378,
+      "ccEvidence": [
+        {
+          "cue": 168,
+          "time": [
+            934,
+            939
+          ],
+          "text": "Even with this, I can't fully block it."
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word can't is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_NATIVE_TIME_UNVERIFIED",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 970,
+      "rawOriginalWord": "it.",
+      "absoluteSourceTimingSeconds": [
+        938.654,
+        938.774
+      ],
+      "rawWhisperConfidence": 0.47,
+      "ccEvidence": [
+        {
+          "cue": 168,
+          "time": [
+            934,
+            939
+          ],
+          "text": "Even with this, I can't fully block it."
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word it. is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_NATIVE_TIME_UNVERIFIED",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 973,
+      "rawOriginalWord": "I've",
+      "absoluteSourceTimingSeconds": [
+        995.712,
+        995.892
+      ],
+      "rawWhisperConfidence": 0.622,
+      "ccEvidence": [
+        {
+          "cue": 173,
+          "time": [
+            994,
+            999
+          ],
+          "text": "I've still got a strong appetite!"
+        }
+      ],
+      "independentContextEvidence": "Global raw word-free interval943.517–995.712s contains CC170–172 'Then', 'icebreaker!', 'Fujiwara!'. CC cues suggest speech, but original word clocks absent.",
+      "decision": "MISSING_CC_SHOUTS_ACROSS_52_SECOND_RAW_GAP",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 979,
+      "rawOriginalWord": "Let's",
+      "absoluteSourceTimingSeconds": [
+        1000.576,
+        1000.936
+      ],
+      "rawWhisperConfidence": 0.317,
+      "ccEvidence": [
+        {
+          "cue": 174,
+          "time": [
+            1000,
+            1003
+          ],
+          "text": "Let's keep chowing down!"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word Let's is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 981,
+      "rawOriginalWord": "chowing",
+      "absoluteSourceTimingSeconds": [
+        1001.556,
+        1002.037
+      ],
+      "rawWhisperConfidence": 0.332,
+      "ccEvidence": [
+        {
+          "cue": 174,
+          "time": [
+            1000,
+            1003
+          ],
+          "text": "Let's keep chowing down!"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word chowing is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 982,
+      "rawOriginalWord": "down",
+      "absoluteSourceTimingSeconds": [
+        1002.077,
+        1002.557
+      ],
+      "rawWhisperConfidence": 0.382,
+      "ccEvidence": [
+        {
+          "cue": 174,
+          "time": [
+            1000,
+            1003
+          ],
+          "text": "Let's keep chowing down!"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word down is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 983,
+      "rawOriginalWord": "always",
+      "absoluteSourceTimingSeconds": [
+        1004.875,
+        1005.155
+      ],
+      "rawWhisperConfidence": 0.548,
+      "ccEvidence": [
+        {
+          "cue": 175,
+          "time": [
+            1004,
+            1007
+          ],
+          "text": "It's always you, Fujiwara!"
+        }
+      ],
+      "independentContextEvidence": "CC175 starts 'It's always you, Fujiwara!' but raw983 'always' starts1004.875; hypothesized 'It's' is unindexed, do not invent time.",
+      "decision": "UNINDEXED_ITS_PREFIX_POSSIBLE",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 985,
+      "rawOriginalWord": "Fujiwara.",
+      "absoluteSourceTimingSeconds": [
+        1005.536,
+        1006.178
+      ],
+      "rawWhisperConfidence": 0.422,
+      "ccEvidence": [
+        {
+          "cue": 175,
+          "time": [
+            1004,
+            1007
+          ],
+          "text": "It's always you, Fujiwara!"
+        },
+        {
+          "cue": 176,
+          "time": [
+            1006,
+            1009
+          ],
+          "text": "You're always getting in my way!"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word Fujiwara. is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_ACTOR_WORD",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 989,
+      "rawOriginalWord": "in",
+      "absoluteSourceTimingSeconds": [
+        1007.681,
+        1007.761
+      ],
+      "rawWhisperConfidence": 0.455,
+      "ccEvidence": [
+        {
+          "cue": 176,
+          "time": [
+            1006,
+            1009
+          ],
+          "text": "You're always getting in my way!"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word in is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_ACTOR_WORD",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 996,
+      "rawOriginalWord": "of",
+      "absoluteSourceTimingSeconds": [
+        1010.147,
+        1010.187
+      ],
+      "rawWhisperConfidence": 0.034,
+      "ccEvidence": [
+        {
+          "cue": 177,
+          "time": [
+            1008,
+            1011
+          ],
+          "text": "Are you that afraid of me?"
+        },
+        {
+          "cue": 178,
+          "time": [
+            1010,
+            1013
+          ],
+          "text": "Afraid of me becoming my own person?"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word of is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_ACTOR_WORD",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1005,
+      "rawOriginalWord": "Mokotsu",
+      "absoluteSourceTimingSeconds": [
+        1019.33,
+        1019.991
+      ],
+      "rawWhisperConfidence": 0.623,
+      "ccEvidence": [
+        {
+          "cue": 179,
+          "time": [
+            1019,
+            1027
+          ],
+          "text": "Okotsu defeated Drew Vlokdawalla, whose technique made the path of his Shikigami into his domain,"
+        }
+      ],
+      "independentContextEvidence": "Canonical Yuta Okkotsu, raw 'Mokotsu', CC179 'Okotsu': one-token spelling normalization, original actor phoneme/time not independently listened to.",
+      "decision": "DRAFT_CANONICAL_EFFECTIVE_WORD_TEXT_ONLY",
+      "provisionalEffectiveWord": "Okkotsu",
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1007,
+      "rawOriginalWord": "Drew",
+      "absoluteSourceTimingSeconds": [
+        1020.531,
+        1020.871
+      ],
+      "rawWhisperConfidence": 0.488,
+      "ccEvidence": [
+        {
+          "cue": 179,
+          "time": [
+            1019,
+            1027
+          ],
+          "text": "Okotsu defeated Drew Vlokdawalla, whose technique made the path of his Shikigami into his domain,"
+        }
+      ],
+      "independentContextEvidence": "Canon Dhruv Lakdawalla, raw/CC 'Drew': text spelling proposal only; preserve original timed index.",
+      "decision": "DRAFT_CANONICAL_EFFECTIVE_WORD_TEXT_ONLY",
+      "provisionalEffectiveWord": "Dhruv",
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1008,
+      "rawOriginalWord": "Vluctawala,",
+      "absoluteSourceTimingSeconds": [
+        1020.932,
+        1021.872
+      ],
+      "rawWhisperConfidence": 0.644,
+      "ccEvidence": [
+        {
+          "cue": 179,
+          "time": [
+            1019,
+            1027
+          ],
+          "text": "Okotsu defeated Drew Vlokdawalla, whose technique made the path of his Shikigami into his domain,"
+        }
+      ],
+      "independentContextEvidence": "Canon Lakdawalla, CC179 'Vlokdawalla' and raw 'Vluctawala': spelling proposal with uncertainty about dub pronunciation.",
+      "decision": "DRAFT_CANONICAL_EFFECTIVE_WORD_TEXT_ONLY",
+      "provisionalEffectiveWord": "Lakdawalla,",
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1012,
+      "rawOriginalWord": "the",
+      "absoluteSourceTimingSeconds": [
+        1023.694,
+        1023.774
+      ],
+      "rawWhisperConfidence": 0.479,
+      "ccEvidence": [
+        {
+          "cue": 179,
+          "time": [
+            1019,
+            1027
+          ],
+          "text": "Okotsu defeated Drew Vlokdawalla, whose technique made the path of his Shikigami into his domain,"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word the is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1024,
+      "rawOriginalWord": "touched.",
+      "absoluteSourceTimingSeconds": [
+        1029.563,
+        1029.983
+      ],
+      "rawWhisperConfidence": 0.507,
+      "ccEvidence": [
+        {
+          "cue": 180,
+          "time": [
+            1026,
+            1031
+          ],
+          "text": "which cut into anything it touched."
+        }
+      ],
+      "independentContextEvidence": "CC180 has 'which cut into anything it touched', raw1023 'anything' followed by1024 'touched.'; possible genuine extra 'it' cannot inherit a fabricated word clock.",
+      "decision": "POSSIBLY_MISSING_IT_WORD_IN_CC180",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1027,
+      "rawOriginalWord": "Drew's",
+      "absoluteSourceTimingSeconds": [
+        1034.626,
+        1035.046
+      ],
+      "rawWhisperConfidence": 0.635,
+      "ccEvidence": [
+        {
+          "cue": 181,
+          "time": [
+            1033,
+            1036
+          ],
+          "text": "This is Dru's technique."
+        }
+      ],
+      "independentContextEvidence": "CC181 says 'Dru's technique', raw 'Drew's', canonical Dhruv's; one-to-one spelling candidate.",
+      "decision": "DRAFT_CANONICAL_EFFECTIVE_WORD_TEXT_ONLY",
+      "provisionalEffectiveWord": "Dhruv's",
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1028,
+      "rawOriginalWord": "technique.",
+      "absoluteSourceTimingSeconds": [
+        1035.126,
+        1035.527
+      ],
+      "rawWhisperConfidence": 0.399,
+      "ccEvidence": [
+        {
+          "cue": 181,
+          "time": [
+            1033,
+            1036
+          ],
+          "text": "This is Dru's technique."
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word technique. is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1029,
+      "rawOriginalWord": "Does",
+      "absoluteSourceTimingSeconds": [
+        1037.348,
+        1037.468
+      ],
+      "rawWhisperConfidence": 0.289,
+      "ccEvidence": [
+        {
+          "cue": 182,
+          "time": [
+            1037,
+            1042
+          ],
+          "text": "Does that mean Okotsu's technique is copy?"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word Does is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_ACTOR_WORD",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1032,
+      "rawOriginalWord": "Okotsu's",
+      "absoluteSourceTimingSeconds": [
+        1038.889,
+        1039.249
+      ],
+      "rawWhisperConfidence": 0.384,
+      "ccEvidence": [
+        {
+          "cue": 182,
+          "time": [
+            1037,
+            1042
+          ],
+          "text": "Does that mean Okotsu's technique is copy?"
+        }
+      ],
+      "independentContextEvidence": "CC182 'Okotsu's', raw same, canonical Okkotsu's; spelling candidate only.",
+      "decision": "DRAFT_CANONICAL_EFFECTIVE_WORD_TEXT_ONLY",
+      "provisionalEffectiveWord": "Okkotsu's",
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1033,
+      "rawOriginalWord": "technique",
+      "absoluteSourceTimingSeconds": [
+        1039.309,
+        1039.729
+      ],
+      "rawWhisperConfidence": 0.421,
+      "ccEvidence": [
+        {
+          "cue": 182,
+          "time": [
+            1037,
+            1042
+          ],
+          "text": "Does that mean Okotsu's technique is copy?"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word technique is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_ACTOR_WORD",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1036,
+      "rawOriginalWord": "I",
+      "absoluteSourceTimingSeconds": [
+        1054.498,
+        1054.518
+      ],
+      "rawWhisperConfidence": 0,
+      "ccEvidence": [
+        {
+          "cue": 183,
+          "time": [
+            1052,
+            1059
+          ],
+          "text": "I don't know what my ancestors did to you, but that has nothing to do with me."
+        }
+      ],
+      "independentContextEvidence": "Raw 'I' starts1054.498 (ASR confidence0.0) after 13.388s raw no-word gap; CC183 covers1052–1059 and does not source-align speaker start.",
+      "decision": "ZERO_CONFIDENCE_WORD_AFTER_GAP",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1037,
+      "rawOriginalWord": "don't",
+      "absoluteSourceTimingSeconds": [
+        1054.538,
+        1054.638
+      ],
+      "rawWhisperConfidence": 0.001,
+      "ccEvidence": [
+        {
+          "cue": 183,
+          "time": [
+            1052,
+            1059
+          ],
+          "text": "I don't know what my ancestors did to you, but that has nothing to do with me."
+        }
+      ],
+      "independentContextEvidence": "Raw 'don't' low .001 follows index1036 and CC183 supports phrase only, no direct original dub actor timing.",
+      "decision": "NEAR_ZERO_CONFIDENCE_WORD_AFTER_GAP",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1043,
+      "rawOriginalWord": "to",
+      "absoluteSourceTimingSeconds": [
+        1056.12,
+        1056.16
+      ],
+      "rawWhisperConfidence": 0.42,
+      "ccEvidence": [
+        {
+          "cue": 183,
+          "time": [
+            1052,
+            1059
+          ],
+          "text": "I don't know what my ancestors did to you, but that has nothing to do with me."
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word to is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1044,
+      "rawOriginalWord": "you,",
+      "absoluteSourceTimingSeconds": [
+        1056.18,
+        1056.281
+      ],
+      "rawWhisperConfidence": 0.464,
+      "ccEvidence": [
+        {
+          "cue": 183,
+          "time": [
+            1052,
+            1059
+          ],
+          "text": "I don't know what my ancestors did to you, but that has nothing to do with me."
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word you, is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1053,
+      "rawOriginalWord": "If",
+      "absoluteSourceTimingSeconds": [
+        1059.004,
+        1059.104
+      ],
+      "rawWhisperConfidence": 0.444,
+      "ccEvidence": [
+        {
+          "cue": 183,
+          "time": [
+            1052,
+            1059
+          ],
+          "text": "I don't know what my ancestors did to you, but that has nothing to do with me."
+        },
+        {
+          "cue": 184,
+          "time": [
+            1059,
+            1063
+          ],
+          "text": "If you live only for your own sake, you're eventually going to reach your limit."
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word If is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1083,
+      "rawOriginalWord": "Stop",
+      "absoluteSourceTimingSeconds": [
+        1070.122,
+        1070.342
+      ],
+      "rawWhisperConfidence": 0.482,
+      "ccEvidence": [
+        {
+          "cue": 187,
+          "time": [
+            1070,
+            1072
+          ],
+          "text": "Stop barking those things at me!"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word Stop is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1085,
+      "rawOriginalWord": "those",
+      "absoluteSourceTimingSeconds": [
+        1070.863,
+        1071.043
+      ],
+      "rawWhisperConfidence": 0.319,
+      "ccEvidence": [
+        {
+          "cue": 187,
+          "time": [
+            1070,
+            1072
+          ],
+          "text": "Stop barking those things at me!"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word those is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1095,
+      "rawOriginalWord": "you've",
+      "absoluteSourceTimingSeconds": [
+        1073.487,
+        1073.647
+      ],
+      "rawWhisperConfidence": 0.434,
+      "ccEvidence": [
+        {
+          "cue": 188,
+          "time": [
+            1072,
+            1075
+          ],
+          "text": "It's easy for you to say you've already become someone!"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word you've is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "LOW_ASR_CONFIDENCE_CC_CONTEXT_ONLY",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1098,
+      "rawOriginalWord": "someone!",
+      "absoluteSourceTimingSeconds": [
+        1074.468,
+        1075.009
+      ],
+      "rawWhisperConfidence": 0.681,
+      "ccEvidence": [
+        {
+          "cue": 188,
+          "time": [
+            1072,
+            1075
+          ],
+          "text": "It's easy for you to say you've already become someone!"
+        }
+      ],
+      "independentContextEvidence": "Global raw index1098 'someone!' ends1075.009; raw1099 'Because' begins1092.395 after17.386s; previous original audio diagnostics #3115/#3116 recover conflicting 'you're' vs 'Quit your' before 'whining'. Do not drop genuine speech.",
+      "decision": "CROSSES_REAL_MISSING_SOURCE_AUDIO_GAP",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1099,
+      "rawOriginalWord": "Because",
+      "absoluteSourceTimingSeconds": [
+        1092.395,
+        1092.857
+      ],
+      "rawWhisperConfidence": 0.935,
+      "ccEvidence": [
+        {
+          "cue": 191,
+          "time": [
+            1090,
+            1093
+          ],
+          "text": "Quit I'm your going to let you go. whining!"
+        },
+        {
+          "cue": 192,
+          "time": [
+            1092,
+            1095
+          ],
+          "text": "Quit your whining! Because at this point, Quit your whining!"
+        }
+      ],
+      "independentContextEvidence": "Local English dubbed medium.en #3116 source-fingerprinted 'Because'1092.394–1092.856 matches global raw1099 start1092.395; supports THIS word's original timing but not earlier ambiguous 'Quit your whining' wording.",
+      "decision": "SOURCE_DIAGNOSTIC_CONFIRMS_BECAUSE_LATE",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1103,
+      "rawOriginalWord": "words",
+      "absoluteSourceTimingSeconds": [
+        1095.526,
+        1096.008
+      ],
+      "rawWhisperConfidence": 0.455,
+      "ccEvidence": [
+        {
+          "cue": 194,
+          "time": [
+            1096,
+            1098
+          ],
+          "text": "Words are meaningless!"
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word words is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "CC_SUPPORTED_BUT_ORIGINAL_TIMING_UNVERIFIED",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1106,
+      "rawOriginalWord": "Even",
+      "absoluteSourceTimingSeconds": [
+        1103.294,
+        1104.435
+      ],
+      "rawWhisperConfidence": 0.737,
+      "ccEvidence": [
+        {
+          "cue": 195,
+          "time": [
+            1102,
+            1105
+          ],
+          "text": "Don't wait expansion!"
+        }
+      ],
+      "independentContextEvidence": "Original 'Even' global1103.294–1104.435 (1.141s); local #3108 aligns Even1103.546–1104.407, #3109 Even1103.058–1103.619. CC195 garbles Domain shout 'Don't wait expansion!', neither genuine local probe recovers it.",
+      "decision": "MISALIGNED_EVEN_PLUS_UNVERIFIED_DOMAIN_DECLARATION",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1107,
+      "rawOriginalWord": "if",
+      "absoluteSourceTimingSeconds": [
+        1107.256,
+        1107.917
+      ],
+      "rawWhisperConfidence": 0.813,
+      "ccEvidence": [
+        {
+          "cue": 196,
+          "time": [
+            1106,
+            1110
+          ],
+          "text": "Yu-chan, Yu-chan, give give him him back!"
+        },
+        {
+          "cue": 197,
+          "time": [
+            1108,
+            1114
+          ],
+          "text": "back! if it tries to penetrate the barrier later."
+        }
+      ],
+      "independentContextEvidence": "Raw 'if' at1107.256–1107.917 conflicts with local #3108 'if'1110.372–1110.572 and #3109 'if'1103.840–1104.441; cannot certify native word timeline.",
+      "decision": "CONFLICTING_SOURCE_ALIGNED_IF_TIME",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1108,
+      "rawOriginalWord": "it",
+      "absoluteSourceTimingSeconds": [
+        1110.358,
+        1110.658
+      ],
+      "rawWhisperConfidence": 0.538,
+      "ccEvidence": [
+        {
+          "cue": 197,
+          "time": [
+            1108,
+            1114
+          ],
+          "text": "back! if it tries to penetrate the barrier later."
+        }
+      ],
+      "independentContextEvidence": "#3108 and #3109 both align 'it' at ~1110.6s compatible with global index1108 1110.358–1110.658; CC196–197 speaker interleaving remains unproven.",
+      "decision": "SOURCE_TIME_CONFIRMED_APPROXIMATELY_BY_BOTH_DIAGNOSTICS",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1109,
+      "rawOriginalWord": "tries",
+      "absoluteSourceTimingSeconds": [
+        1110.798,
+        1111.038
+      ],
+      "rawWhisperConfidence": 0.54,
+      "ccEvidence": [
+        {
+          "cue": 197,
+          "time": [
+            1108,
+            1114
+          ],
+          "text": "back! if it tries to penetrate the barrier later."
+        }
+      ],
+      "independentContextEvidence": "#3108/#3109 both align 'tries' near1110.8–1111.05s, broadly compatible with raw index1109 1110.798–1111.038; not whole phrase actor approval.",
+      "decision": "SOURCE_TIME_CONFIRMED_APPROXIMATELY_BY_BOTH_DIAGNOSTICS",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1114,
+      "rawOriginalWord": "later",
+      "absoluteSourceTimingSeconds": [
+        1112.299,
+        1112.599
+      ],
+      "rawWhisperConfidence": 0.532,
+      "ccEvidence": [
+        {
+          "cue": 197,
+          "time": [
+            1108,
+            1114
+          ],
+          "text": "back! if it tries to penetrate the barrier later."
+        },
+        {
+          "cue": 198,
+          "time": [
+            1112,
+            1115
+          ],
+          "text": "I ain't gonna drag this Let's out."
+        }
+      ],
+      "independentContextEvidence": "Both real diagnostics agree on 'later' around1112.3–1112.6; CC196–199 spliced and phrase/cut endpoints still unsafe.",
+      "decision": "SOURCE_TIMED_LATER_CONTEXT_PARTIAL",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1115,
+      "rawOriginalWord": "ain't",
+      "absoluteSourceTimingSeconds": [
+        1112.643,
+        1113.404
+      ],
+      "rawWhisperConfidence": 0.582,
+      "ccEvidence": [
+        {
+          "cue": 197,
+          "time": [
+            1108,
+            1114
+          ],
+          "text": "back! if it tries to penetrate the barrier later."
+        },
+        {
+          "cue": 198,
+          "time": [
+            1112,
+            1115
+          ],
+          "text": "I ain't gonna drag this Let's out."
+        }
+      ],
+      "independentContextEvidence": "Raw 'ain't' begins1112.643 but source CC198 has 'I ain't gonna drag this ...'; first word might be missing/merged, no source clock for CC-only I.",
+      "decision": "NATIVE_UTTERANCE_BOUNDARY_UNVERIFIED",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1116,
+      "rawOriginalWord": "gonna",
+      "absoluteSourceTimingSeconds": [
+        1113.444,
+        1113.624
+      ],
+      "rawWhisperConfidence": 0.471,
+      "ccEvidence": [
+        {
+          "cue": 197,
+          "time": [
+            1108,
+            1114
+          ],
+          "text": "back! if it tries to penetrate the barrier later."
+        },
+        {
+          "cue": 198,
+          "time": [
+            1112,
+            1115
+          ],
+          "text": "I ain't gonna drag this Let's out."
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word gonna is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "NATIVE_UTTERANCE_BOUNDARY_UNVERIFIED",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1117,
+      "rawOriginalWord": "drag",
+      "absoluteSourceTimingSeconds": [
+        1113.644,
+        1113.924
+      ],
+      "rawWhisperConfidence": 0.685,
+      "ccEvidence": [
+        {
+          "cue": 197,
+          "time": [
+            1108,
+            1114
+          ],
+          "text": "back! if it tries to penetrate the barrier later."
+        },
+        {
+          "cue": 198,
+          "time": [
+            1112,
+            1115
+          ],
+          "text": "I ain't gonna drag this Let's out."
+        },
+        {
+          "cue": 199,
+          "time": [
+            1114,
+            1117
+          ],
+          "text": "settle this nice and sweet."
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word drag is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "NATIVE_UTTERANCE_BOUNDARY_UNVERIFIED",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1118,
+      "rawOriginalWord": "this",
+      "absoluteSourceTimingSeconds": [
+        1113.965,
+        1114.145
+      ],
+      "rawWhisperConfidence": 0.455,
+      "ccEvidence": [
+        {
+          "cue": 197,
+          "time": [
+            1108,
+            1114
+          ],
+          "text": "back! if it tries to penetrate the barrier later."
+        },
+        {
+          "cue": 198,
+          "time": [
+            1112,
+            1115
+          ],
+          "text": "I ain't gonna drag this Let's out."
+        },
+        {
+          "cue": 199,
+          "time": [
+            1114,
+            1117
+          ],
+          "text": "settle this nice and sweet."
+        }
+      ],
+      "independentContextEvidence": "Raw imported original word this is contextually consistent or low-confidence against original dubbed CC cue(s), but CC is not an actor-phoneme clock.",
+      "decision": "NATIVE_UTTERANCE_BOUNDARY_UNVERIFIED",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    },
+    {
+      "originalIndex": 1119,
+      "rawOriginalWord": "out",
+      "absoluteSourceTimingSeconds": [
+        1114.245,
+        1114.405
+      ],
+      "rawWhisperConfidence": 0.461,
+      "ccEvidence": [
+        {
+          "cue": 198,
+          "time": [
+            1112,
+            1115
+          ],
+          "text": "I ain't gonna drag this Let's out."
+        },
+        {
+          "cue": 199,
+          "time": [
+            1114,
+            1117
+          ],
+          "text": "settle this nice and sweet."
+        }
+      ],
+      "independentContextEvidence": "Original phrase raw index1119 'out' ends1114.405 and continues next original index1120 'let's'; don't cut at batch boundary.",
+      "decision": "CONTINUES_IN_NEXT_SHARD",
+      "provisionalEffectiveWord": null,
+      "directOriginalAudioWordListening": false,
+      "originalClockChanged": false,
+      "sourceNativeCaptionAllowed": false,
+      "finalLexicalApproval": false
+    }
+  ],
+  "originalWordFreeGapsAtLeast3s": [
+    {
+      "originalIndexBoundary": [
+        960,
+        961
+      ],
+      "seconds": [
+        884.852,
+        932.65
+      ],
+      "durationSeconds": 47.798,
+      "adjacentOriginalEnglishDubCc": [
+        {
+          "cue": 163,
+          "time": [
+            881,
+            886
+          ],
+          "text": "close. You can't get rid of me that easy!"
+        },
+        {
+          "cue": 164,
+          "time": [
+            904,
+            912
+          ],
+          "text": "You!"
+        },
+        {
+          "cue": 165,
+          "time": [
+            911,
+            919
+          ],
+          "text": "You hurt Yuka!"
+        },
+        {
+          "cue": 166,
+          "time": [
+            928,
+            931
+          ],
+          "text": "What now?"
+        },
+        {
+          "cue": 167,
+          "time": [
+            931,
+            934
+          ],
+          "text": "Let's go!"
+        }
+      ],
+      "classification": "UNINDEXED_SPEECH_OR_PAUSE_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionsAllowed": false,
+      "requiresGenuineAcousticOrEvidenceAdjudication": true
+    },
+    {
+      "originalIndexBoundary": [
+        970,
+        971
+      ],
+      "seconds": [
+        938.774,
+        942.817
+      ],
+      "durationSeconds": 4.043,
+      "adjacentOriginalEnglishDubCc": [
+        {
+          "cue": 168,
+          "time": [
+            934,
+            939
+          ],
+          "text": "Even with this, I can't fully block it."
+        },
+        {
+          "cue": 169,
+          "time": [
+            942,
+            944
+          ],
+          "text": "Wanna go?"
+        }
+      ],
+      "classification": "UNINDEXED_SPEECH_OR_PAUSE_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionsAllowed": false,
+      "requiresGenuineAcousticOrEvidenceAdjudication": true
+    },
+    {
+      "originalIndexBoundary": [
+        972,
+        973
+      ],
+      "seconds": [
+        943.517,
+        995.712
+      ],
+      "durationSeconds": 52.195,
+      "adjacentOriginalEnglishDubCc": [
+        {
+          "cue": 169,
+          "time": [
+            942,
+            944
+          ],
+          "text": "Wanna go?"
+        },
+        {
+          "cue": 170,
+          "time": [
+            964,
+            974
+          ],
+          "text": "Then"
+        },
+        {
+          "cue": 171,
+          "time": [
+            973,
+            975
+          ],
+          "text": "icebreaker!"
+        },
+        {
+          "cue": 172,
+          "time": [
+            992,
+            995
+          ],
+          "text": "Fujiwara!"
+        },
+        {
+          "cue": 173,
+          "time": [
+            994,
+            999
+          ],
+          "text": "I've still got a strong appetite!"
+        }
+      ],
+      "classification": "UNINDEXED_SPEECH_OR_PAUSE_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionsAllowed": false,
+      "requiresGenuineAcousticOrEvidenceAdjudication": true
+    },
+    {
+      "originalIndexBoundary": [
+        1004,
+        1005
+      ],
+      "seconds": [
+        1012.953,
+        1019.33
+      ],
+      "durationSeconds": 6.377,
+      "adjacentOriginalEnglishDubCc": [
+        {
+          "cue": 178,
+          "time": [
+            1010,
+            1013
+          ],
+          "text": "Afraid of me becoming my own person?"
+        },
+        {
+          "cue": 179,
+          "time": [
+            1019,
+            1027
+          ],
+          "text": "Okotsu defeated Drew Vlokdawalla, whose technique made the path of his Shikigami into his domain,"
+        }
+      ],
+      "classification": "UNINDEXED_SPEECH_OR_PAUSE_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionsAllowed": false,
+      "requiresGenuineAcousticOrEvidenceAdjudication": true
+    },
+    {
+      "originalIndexBoundary": [
+        1024,
+        1025
+      ],
+      "seconds": [
+        1029.983,
+        1033.906
+      ],
+      "durationSeconds": 3.923,
+      "adjacentOriginalEnglishDubCc": [
+        {
+          "cue": 180,
+          "time": [
+            1026,
+            1031
+          ],
+          "text": "which cut into anything it touched."
+        },
+        {
+          "cue": 181,
+          "time": [
+            1033,
+            1036
+          ],
+          "text": "This is Dru's technique."
+        }
+      ],
+      "classification": "UNINDEXED_SPEECH_OR_PAUSE_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionsAllowed": false,
+      "requiresGenuineAcousticOrEvidenceAdjudication": true
+    },
+    {
+      "originalIndexBoundary": [
+        1035,
+        1036
+      ],
+      "seconds": [
+        1041.11,
+        1054.498
+      ],
+      "durationSeconds": 13.388,
+      "adjacentOriginalEnglishDubCc": [
+        {
+          "cue": 182,
+          "time": [
+            1037,
+            1042
+          ],
+          "text": "Does that mean Okotsu's technique is copy?"
+        },
+        {
+          "cue": 183,
+          "time": [
+            1052,
+            1059
+          ],
+          "text": "I don't know what my ancestors did to you, but that has nothing to do with me."
+        }
+      ],
+      "classification": "UNINDEXED_SPEECH_OR_PAUSE_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionsAllowed": false,
+      "requiresGenuineAcousticOrEvidenceAdjudication": true
+    },
+    {
+      "originalIndexBoundary": [
+        1098,
+        1099
+      ],
+      "seconds": [
+        1075.009,
+        1092.395
+      ],
+      "durationSeconds": 17.386,
+      "adjacentOriginalEnglishDubCc": [
+        {
+          "cue": 189,
+          "time": [
+            1082,
+            1086
+          ],
+          "text": "I'm I'm not going to let you go."
+        },
+        {
+          "cue": 190,
+          "time": [
+            1085,
+            1089
+          ],
+          "text": "going to let you go. I'm going to let you go."
+        },
+        {
+          "cue": 191,
+          "time": [
+            1090,
+            1093
+          ],
+          "text": "Quit I'm your going to let you go. whining!"
+        },
+        {
+          "cue": 192,
+          "time": [
+            1092,
+            1095
+          ],
+          "text": "Quit your whining! Because at this point, Quit your whining!"
+        }
+      ],
+      "classification": "UNINDEXED_SPEECH_OR_PAUSE_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionsAllowed": false,
+      "requiresGenuineAcousticOrEvidenceAdjudication": true
+    },
+    {
+      "originalIndexBoundary": [
+        1105,
+        1106
+      ],
+      "seconds": [
+        1097.673,
+        1103.294
+      ],
+      "durationSeconds": 5.621,
+      "adjacentOriginalEnglishDubCc": [
+        {
+          "cue": 194,
+          "time": [
+            1096,
+            1098
+          ],
+          "text": "Words are meaningless!"
+        },
+        {
+          "cue": 195,
+          "time": [
+            1102,
+            1105
+          ],
+          "text": "Don't wait expansion!"
+        }
+      ],
+      "classification": "UNINDEXED_SPEECH_OR_PAUSE_NOT_SILENCE_CERTIFIED",
+      "nativeCaptionsAllowed": false,
+      "requiresGenuineAcousticOrEvidenceAdjudication": true
+    }
+  ],
+  "wordFreeGapCount": 8,
+  "semanticOriginalAudioOmissions": [
+    {
+      "sourceSeconds": [
+        884.852,
+        932.65
+      ],
+      "originalCC": [
+        163,
+        164,
+        165,
+        166
+      ],
+      "issue": "CC163 completes `that easy!` after raw 960 `that`, CC164–166 contains `You!`, `You hurt Yuka!`, `What now?`, absent from original raw. No word-clock imported, preserve lexical ambiguity.",
+      "sourceAlignedAudioReceipt": null
+    },
+    {
+      "sourceSeconds": [
+        943.517,
+        995.712
+      ],
+      "originalCC": [
+        170,
+        171,
+        172
+      ],
+      "issue": "Original English-dub CC includes Then, icebreaker!, Fujiwara! between original raw972 and raw973; cannot align from cue wall clocks or invent missing tokens.",
+      "sourceAlignedAudioReceipt": null
+    },
+    {
+      "sourceSeconds": [
+        1004.1,
+        1004.875
+      ],
+      "originalCC": [
+        175
+      ],
+      "issue": "CC phrase It's always you, Fujiwara includes possible missing `It's` ahead of raw983; requires real source audio word presence/time.",
+      "sourceAlignedAudioReceipt": null
+    },
+    {
+      "sourceSeconds": [
+        1028.739,
+        1029.563
+      ],
+      "originalCC": [
+        180
+      ],
+      "issue": "CC which cut into anything it touched contains possible unindexed `it` before raw1024 `touched.`; CC is non-authoritative.",
+      "sourceAlignedAudioReceipt": null
+    },
+    {
+      "sourceSeconds": [
+        1075.009,
+        1092.395
+      ],
+      "originalCC": [
+        189,
+        190,
+        191,
+        192
+      ],
+      "issue": "CC189–192 spliced, original raw has17.386s gap. Genuine original stream1 medium.en #3116 aligned `Quit your whining!` 1090.746–1091.450 and Because from1092.394. Independent small.en #3115 yielded `you're whining because` 1090.831–1092.840. Conflicting first word, low confidence, so stage independent acoustic candidate, not immutable-global insert or certified native captions.",
+      "sourceAlignedAudioReceipts": [
+        3115,
+        3116
+      ],
+      "candidateWords": [
+        {
+          "text": "Quit",
+          "seconds": [
+            1090.746,
+            1090.867
+          ],
+          "confidence": 0.245
+        },
+        {
+          "text": "your",
+          "seconds": [
+            1090.887,
+            1091.068
+          ],
+          "confidence": 0.45
+        },
+        {
+          "text": "whining!",
+          "seconds": [
+            1091.108,
+            1091.45
+          ],
+          "confidence": 0.428
+        }
+      ]
+    },
+    {
+      "sourceSeconds": [
+        1097.673,
+        1110.36
+      ],
+      "originalCC": [
+        195,
+        196,
+        197
+      ],
+      "issue": "Original dubbed CC195 is garbled Domain declaration; original stream1 #3108 small.en and #3109 medium.en did NOT recover declaration, and place `if` at inconsistent times. No Domain-phrase caption or exact source cut allowed.",
+      "sourceAlignedAudioReceipts": [
+        3108,
+        3109
+      ]
+    }
+  ],
+  "sourceAudioDiagnosticEvidenceReadOnly": [
+    {
+      "issue": 3115,
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "stream": 1,
+      "engine": "WHISPER_X",
+      "model": "small.en",
+      "window": [
+        1079,
+        1093
+      ],
+      "timedWords": [
+        {
+          "text": "you're",
+          "sourceSeconds": [
+            1090.831,
+            1091.072
+          ],
+          "confidence": 0.362
+        },
+        {
+          "text": "whining",
+          "sourceSeconds": [
+            1091.132,
+            1091.474
+          ],
+          "confidence": 0.367
+        },
+        {
+          "text": "because",
+          "sourceSeconds": [
+            1092.398,
+            1092.84
+          ],
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "issue": 3116,
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "stream": 1,
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "window": [
+        1081,
+        1095
+      ],
+      "timedWords": [
+        {
+          "text": "Quit",
+          "sourceSeconds": [
+            1090.746,
+            1090.867
+          ],
+          "confidence": 0.245
+        },
+        {
+          "text": "your",
+          "sourceSeconds": [
+            1090.887,
+            1091.068
+          ],
+          "confidence": 0.45
+        },
+        {
+          "text": "whining!",
+          "sourceSeconds": [
+            1091.108,
+            1091.45
+          ],
+          "confidence": 0.428
+        },
+        {
+          "text": "Because",
+          "sourceSeconds": [
+            1092.394,
+            1092.856
+          ],
+          "confidence": 0.954
+        },
+        {
+          "text": "at",
+          "sourceSeconds": [
+            1092.977,
+            1093.137
+          ],
+          "confidence": 0.77
+        },
+        {
+          "text": "this",
+          "sourceSeconds": [
+            1093.218,
+            1093.439
+          ],
+          "confidence": 0.71
+        },
+        {
+          "text": "point...",
+          "sourceSeconds": [
+            1093.539,
+            1093.881
+          ],
+          "confidence": 0.514
+        }
+      ]
+    },
+    {
+      "issue": 3108,
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "stream": 1,
+      "engine": "WHISPER_X",
+      "model": "small.en",
+      "window": [
+        1099,
+        1113
+      ],
+      "timedWords": [
+        {
+          "text": "Even",
+          "sourceSeconds": [
+            1103.546,
+            1104.407
+          ],
+          "confidence": 0.718
+        },
+        {
+          "text": "if",
+          "sourceSeconds": [
+            1110.372,
+            1110.572
+          ],
+          "confidence": 0.534
+        },
+        {
+          "text": "it",
+          "sourceSeconds": [
+            1110.612,
+            1110.772
+          ],
+          "confidence": 0.535
+        },
+        {
+          "text": "tries",
+          "sourceSeconds": [
+            1110.792,
+            1111.053
+          ],
+          "confidence": 0.598
+        },
+        {
+          "text": "to",
+          "sourceSeconds": [
+            1111.073,
+            1111.173
+          ],
+          "confidence": 0.75
+        },
+        {
+          "text": "penetrate",
+          "sourceSeconds": [
+            1111.233,
+            1111.673
+          ],
+          "confidence": 0.949
+        },
+        {
+          "text": "the",
+          "sourceSeconds": [
+            1111.713,
+            1111.793
+          ],
+          "confidence": 0.847
+        },
+        {
+          "text": "barrier",
+          "sourceSeconds": [
+            1111.833,
+            1112.233
+          ],
+          "confidence": 0.705
+        },
+        {
+          "text": "later",
+          "sourceSeconds": [
+            1112.294,
+            1112.594
+          ],
+          "confidence": 0.779
+        }
+      ]
+    },
+    {
+      "issue": 3109,
+      "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "stream": 1,
+      "engine": "WHISPER_X",
+      "model": "medium.en",
+      "window": [
+        1098,
+        1112
+      ],
+      "timedWords": [
+        {
+          "text": "Even",
+          "sourceSeconds": [
+            1103.058,
+            1103.619
+          ],
+          "confidence": 0.68
+        },
+        {
+          "text": "if",
+          "sourceSeconds": [
+            1103.84,
+            1104.441
+          ],
+          "confidence": 0.697
+        },
+        {
+          "text": "it",
+          "sourceSeconds": [
+            1110.375,
+            1110.776
+          ],
+          "confidence": 0.505
+        },
+        {
+          "text": "tries",
+          "sourceSeconds": [
+            1110.816,
+            1111.057
+          ],
+          "confidence": 0.684
+        },
+        {
+          "text": "to",
+          "sourceSeconds": [
+            1111.077,
+            1111.197
+          ],
+          "confidence": 0.753
+        },
+        {
+          "text": "penetrate",
+          "sourceSeconds": [
+            1111.237,
+            1111.678
+          ],
+          "confidence": 0.904
+        },
+        {
+          "text": "the",
+          "sourceSeconds": [
+            1111.718,
+            1111.799
+          ],
+          "confidence": 0.93
+        },
+        {
+          "text": "barrier",
+          "sourceSeconds": [
+            1111.839,
+            1111.999
+          ],
+          "confidence": 0.285
+        }
+      ]
+    }
+  ],
+  "pass1ComparisonAfterSourceEvidence": {
+    "proposedSingleTokenTextChanges": [
+      {
+        "originalIndex": 1005,
+        "rawOriginal": "Mokotsu",
+        "provisionalEffective": "Okkotsu",
+        "priorPass1Agreement": true,
+        "approved": false,
+        "sourceActorWordClockApproved": false
+      },
+      {
+        "originalIndex": 1007,
+        "rawOriginal": "Drew",
+        "provisionalEffective": "Dhruv",
+        "priorPass1Agreement": true,
+        "approved": false,
+        "sourceActorWordClockApproved": false
+      },
+      {
+        "originalIndex": 1008,
+        "rawOriginal": "Vluctawala,",
+        "provisionalEffective": "Lakdawalla,",
+        "priorPass1Agreement": true,
+        "approved": false,
+        "sourceActorWordClockApproved": false
+      },
+      {
+        "originalIndex": 1027,
+        "rawOriginal": "Drew's",
+        "provisionalEffective": "Dhruv's",
+        "priorPass1Agreement": true,
+        "approved": false,
+        "sourceActorWordClockApproved": false
+      },
+      {
+        "originalIndex": 1032,
+        "rawOriginal": "Okotsu's",
+        "provisionalEffective": "Okkotsu's",
+        "priorPass1Agreement": true,
+        "approved": false,
+        "sourceActorWordClockApproved": false
+      }
+    ],
+    "pass1IdentifiedIndexRiskCount": 44,
+    "pass1GapRiskCount": 8,
+    "lexicalDisagreementsRequiringAcousticSource": "CC163 easy!, CC164–166 speech, CC170–172 speech, missing It's near1004s, CC180 it, CC195 Domain Expansion, CC198 leading I, raw1107 if drift, 1082–1092 layered speech."
+  },
+  "highRiskNoNativeCaption": [
+    {
+      "seconds": [
+        884.852,
+        932.65
+      ],
+      "reason": "47.798s word-free raw; CC164–166 actor shouts and reactions not source-word aligned."
+    },
+    {
+      "seconds": [
+        943.517,
+        995.712
+      ],
+      "reason": "52.195s word-free raw; CC170–172 may have real speech but no source-original timed word anchors."
+    },
+    {
+      "seconds": [
+        1075.009,
+        1092.395
+      ],
+      "reason": "17.386s word-free raw; same-source #3115/#3116 lexical wording differs for recovered late 'whining' speech."
+    },
+    {
+      "seconds": [
+        1097.673,
+        1110.36
+      ],
+      "reason": "Garbled Domain expansion cue195; two source-aligned original-dub diagnostics do not recover Domain declaration and raw if alignment conflicts."
+    }
+  ],
+  "safety": {
+    "originalDubStreamIndex": 1,
+    "originalDubRate": 1,
+    "originalWhisperxModel": "medium.en",
+    "originalCachedWindows": 140,
+    "windowLengthSeconds": 14,
+    "overlapSeconds": 2,
+    "originalWordsAndTimesUnchanged": true,
+    "newASR": false,
+    "paidGpu": false,
+    "rendererChanges": false,
+    "videoRender": false,
+    "youtubeUploadOrPublication": false,
+    "sourceNativeCaptionsApproved": false,
+    "fullDirectOriginalAudioListeningClaimed": false,
+    "correctedOverlayApproved": false,
+    "springVerificationSubmitted": false
+  },
+  "freshSpringVerification": {
+    "issue": 3244,
+    "httpStatus": 404,
+    "message": "No current full-episode transcript verification exists for sourceContentId=119",
+    "ready": false,
+    "verifiedAmbiguousSpansZero": false
+  },
+  "next": "Phase53 independent targeted Correction Pass2 raw original indexes1120–1279 and full omitted/spliced source actor speech, then1280–1732; adjudicate every unioned issue and genuine omission, apply final evidenced correction overlay and full source-fingerprinted Spring submit/readback READY with zero ambiguous spans. Selected native source timing, creator TTS captions, sync and final render are downstream mandatory QA."
+}
