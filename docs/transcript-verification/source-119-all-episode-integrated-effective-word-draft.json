@@ -2304,7 +2304,9 @@
     "provisionalIndexedExpandedSpansLexicallyApproved": 20,
     "provisionalIndexedExpandedSpansUnresolved": 11,
     "provisionalApprovedRawIndexCoverage": 57,
-    "provisionalApprovedEffectiveTokenCount": 103
+    "provisionalApprovedEffectiveTokenCount": 103,
+    "oneToOnePatchRowsLexicallyApprovedOrSuperseded": 69,
+    "oneToOnePatchRowsLexicallyOpen": 6
   },
   "compactFullEpisodeDraftSpans": [
     {
@@ -2488,8 +2490,9 @@
         31.231,
         31.471
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -2548,8 +2551,9 @@
         39.214,
         39.714
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -2857,8 +2861,9 @@
         112.598,
         113.04
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -3121,8 +3126,9 @@
         193.546,
         194.528
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -3175,9 +3181,10 @@
         201.337,
         201.597
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "sourceTermEvidenceUrl": "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+      "sourceTermEvidenceUrl": "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique",
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -3226,8 +3233,9 @@
         206.046,
         206.567
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "PROVISIONAL_EXPANDED_REPLACEMENT",
@@ -3292,9 +3300,10 @@
         209.432,
         209.653
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "sourceTermEvidenceUrl": "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+      "sourceTermEvidenceUrl": "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique",
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -3351,9 +3360,10 @@
         297.642,
         297.963
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "sourceTermEvidenceUrl": "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique"
+      "sourceTermEvidenceUrl": "https://jujutsu-kaisen.fandom.com/wiki/Reverse_Cursed_Technique",
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -3593,8 +3603,9 @@
         369.808,
         370.148
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -3610,8 +3621,9 @@
         370.769,
         371.009
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -3762,8 +3774,9 @@
         395.306,
         395.647
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -3779,8 +3792,9 @@
         397.109,
         397.229
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -3809,8 +3823,9 @@
         397.489,
         397.689
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -3826,8 +3841,9 @@
         398.03,
         398.29
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -3880,8 +3896,9 @@
         401.554,
         401.694
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -3897,8 +3914,9 @@
         402.776,
         402.956
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -3914,8 +3932,9 @@
         403.176,
         403.597
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -3931,8 +3950,9 @@
         404.118,
         404.238
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -4139,8 +4159,9 @@
         459.649,
         459.749
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -4225,8 +4246,9 @@
         461.933,
         462.193
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -4332,8 +4354,9 @@
         467.059,
         467.68
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -4350,7 +4373,8 @@
         468.421
       ],
       "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING"
     },
     {
       "kind": "PROVISIONAL_EXPANDED_REPLACEMENT",
@@ -4419,8 +4443,9 @@
         492.629,
         493.049
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -4648,8 +4673,9 @@
         545.322,
         546.003
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -4744,8 +4770,9 @@
         574.724,
         574.804
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -4778,8 +4805,9 @@
         584.136,
         584.277
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5018,7 +5046,8 @@
         670.318
       ],
       "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_OPEN_NEEDS_EXACT_ACTOR_DUB_SUPPORT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5076,7 +5105,8 @@
         691.909
       ],
       "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5128,7 +5158,8 @@
         715.426
       ],
       "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5470,8 +5501,9 @@
         757.164,
         757.304
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5502,8 +5534,9 @@
         759.487,
         759.788
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5574,8 +5607,9 @@
         769.226,
         769.647
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5638,8 +5672,9 @@
         778.528,
         778.769
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5726,7 +5761,8 @@
         800.418,
         802.66
       ],
-      "lexicalDecision": "SOURCE_DUB_CC_CUE147_CONTEXTUAL_DRAFT_NOT_BY_EAR_VERIFIED"
+      "lexicalDecision": "SOURCE_DUB_CC_CUE147_CONTEXTUAL_DRAFT_NOT_BY_EAR_VERIFIED",
+      "p03LexicalStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -5855,8 +5891,9 @@
         822.818,
         823.359
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -6137,8 +6174,9 @@
         1019.33,
         1019.991
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -6167,8 +6205,9 @@
         1020.531,
         1020.871
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -6184,8 +6223,9 @@
         1020.932,
         1021.872
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -6248,8 +6288,9 @@
         1034.626,
         1035.046
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -6284,8 +6325,9 @@
         1038.889,
         1039.249
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -6554,8 +6596,9 @@
         1114.645,
         1114.846
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -6592,8 +6635,9 @@
         1119.552,
         1119.652
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -6662,8 +6706,9 @@
         1129.266,
         1131.869
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "PROVISIONAL_EXPANDED_REPLACEMENT",
@@ -6816,8 +6861,9 @@
         1152.033,
         1152.134
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -6896,8 +6942,9 @@
         1184.987,
         1185.367
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -6926,8 +6973,9 @@
         1187.95,
         1188.09
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7030,8 +7078,9 @@
         1225.33,
         1225.952
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7064,8 +7113,9 @@
         1233.99,
         1234.651
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7206,8 +7256,9 @@
         1265.326,
         1265.907
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7382,8 +7433,9 @@
         1316.63,
         1316.79
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7557,8 +7609,9 @@
         1340.862,
         1341.483
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "PROVISIONAL_TEXT_SUPPRESSION",
@@ -7667,8 +7720,9 @@
         1357.454,
         1357.954
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7703,8 +7757,9 @@
         1360.196,
         1360.696
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7793,8 +7848,9 @@
         1375.813,
         1376.073
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "INDEXED_TEXT_PATCH_DRAFT",
@@ -7810,8 +7866,9 @@
         1376.093,
         1376.253
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7888,8 +7945,9 @@
         1390.3,
         1390.86
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7924,8 +7982,9 @@
         1392.602,
         1392.963
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_AND_CONTEXT"
     },
     {
       "kind": "PROVISIONAL_EXPANDED_REPLACEMENT",
@@ -8151,7 +8210,8 @@
         1467.827
       ],
       "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8204,8 +8264,9 @@
         1476.501,
         1476.821
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8234,13 +8295,14 @@
       "draftEffectiveWords": [
         "Okkotsu."
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
       "sourceOriginalClock": [
         1481.885,
         1482.406
       ],
-      "lexicalDecision": "ORIGINAL_ENGLISH_DUB_CC_264_DEGRADED_NAME_CANONICAL_OKKOTSU_APPLIED_DRAFT"
+      "lexicalDecision": "ORIGINAL_ENGLISH_DUB_CC_264_DEGRADED_NAME_CANONICAL_OKKOTSU_APPLIED_DRAFT",
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8273,8 +8335,9 @@
         1509.566,
         1510.247
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_CANONICAL_NAME"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8363,8 +8426,9 @@
         1521.495,
         1521.635
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8401,8 +8465,9 @@
         1525.216,
         1525.496
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8449,8 +8514,9 @@
         1529.918,
         1530.138
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8493,8 +8559,9 @@
         1532.779,
         1532.94
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8591,8 +8658,9 @@
         1545.681,
         1545.821
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8629,8 +8697,9 @@
         1548.662,
         1549.182
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8665,8 +8734,9 @@
         1550.463,
         1550.703
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -8703,8 +8773,9 @@
         1553.924,
         1554.204
       ],
-      "finalLexicalApproval": false,
-      "sourceNativeWordClockApproval": false
+      "finalLexicalApproval": true,
+      "sourceNativeWordClockApproval": false,
+      "p03LexicalStatus": "LEXICAL_APPROVED_ORTHOGRAPHIC_ONLY"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -9020,7 +9091,7 @@
     "Corrected original-speech text at raw1335-1342 and1387-1389 is applied in chronological integrated draft but original CC is partly degraded; native actor lexical final signoff and exact per-word timing remain separate, no confidence fabricated.",
     "Raw1385-1386 `How endless.` remains conflicting with corrupted source CC237; cannot auto-approve a guessed replacement."
   ],
-  "next": "P03 continues: keep 19/31 indexed expanded source-backed lexical approvals and 10/13 unindexed actor lexical approvals without actor-word-clock requirement. Resolve remaining 12 provisional spans, 3 independent utterance lexical alternatives, uncertain indexed text and remaining real spoken-word inventory across whole source. Submit only an honest full-episode Spring verification when independently verified genuine actor words are closed. Scene word clocks belong P05.",
+  "next": "Proceed in same P03 only: reconcile 11 unapproved indexed expanded spans, remaining individual indexed text disputes and true source actor speech gaps/tail. 20 indexed expanded spans, 10 detached original-actor lines, and evidence-supported independent lexical patches are now approved without per-added-word native timestamps. No Spring READY until every original English actor spoken lexeme is justified.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -10517,5 +10588,29 @@
     "method": "Original source English-dub attached captions corroborated by prior local native original audio evidence when available, official technique/name spelling and existing two-pass review. Native per-added-word alignment deliberately not a lexical signoff condition. Never invent original indexed timings or claim direct ChatGPT listening.",
     "springReady": false,
     "stillNeeds": "Resolve remaining original English-dub lexical conflicts, audit missed actor speech and final 1:1 index edits, and verify exact fingerprinted Spring submission."
+  },
+  "p03OneToOneLexicalAdjudication": {
+    "date": "2026-10-11",
+    "sourceFile": "docs/transcript-verification/source-119-whole-episode-effective-text-working-overlay.json",
+    "approvedOrSupersededPatchCount": 69,
+    "remainingOpenPatchCount": 6,
+    "remainingOpenIndices": [
+      518,
+      685,
+      701,
+      714,
+      1485,
+      841
+    ],
+    "subclasses": {
+      "approved": 69,
+      "superseded": 6,
+      "open": 6,
+      "caseOrPunct": 27,
+      "name": 22,
+      "supportedLexical": 14
+    },
+    "rawOriginalWordClocksChanged": false,
+    "sessionStatus": "P03_OPEN_SOURCE_ACTOR_WORDING_NOT_ALL_RECONCILED"
   }
 }
