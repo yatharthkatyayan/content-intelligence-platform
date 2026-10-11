@@ -1,0 +1,3507 @@
+{
+  "schemaVersion": 1,
+  "document": "source119-phase59a-primary-source-aligned-supplemental-word-evidence-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "immutableOriginalGlobalWordCount": 1733,
+  "immutableGlobalWordClocksPreserved": true,
+  "originalCachedEpisodeWindowsPreserved": 140,
+  "originalEnglishDubAudioStreamIndex": 1,
+  "status": "SOURCE_ORIGINAL_LOCAL_ASR_HYPOTHESES_STAGED_SEPARATELY__NO_OVERWRITE__NOT_FINAL_VERIFICATION",
+  "method": "Select separately cached source-fingerprint-matched WHISPER_X original stream1 word records for five known material time ranges, retain real returned word start/end/confidence and issue provenance, choose one primary observation where a recovered time range overlaps to avoid stacking duplicate ASR words; log alternative hypotheses separately, and do not treat CC or ASR text as audiophile ground truth.",
+  "passLabels": "Phase59A evidence staging, not a third global caption pass",
+  "ranges": [
+    {
+      "key": "KURORUSHI_EXORCISM_CONTEXT",
+      "sourceRangeSeconds": [
+        173,
+        199
+      ],
+      "sourceIssueIds": [
+        3101,
+        3102
+      ],
+      "primaryObservationCount": 53,
+      "rawGlobalWhisperxWordCountInRange": 28,
+      "rawGlobalWhisperxOriginalIndexSample": [
+        {
+          "originalWordIndex": 230,
+          "text": "why",
+          "seconds": [
+            173.349,
+            173.79
+          ]
+        },
+        {
+          "originalWordIndex": 231,
+          "text": "do",
+          "seconds": [
+            173.831,
+            173.971
+          ]
+        },
+        {
+          "originalWordIndex": 232,
+          "text": "you",
+          "seconds": [
+            174.031,
+            174.171
+          ]
+        },
+        {
+          "originalWordIndex": 233,
+          "text": "interfere",
+          "seconds": [
+            174.332,
+            175.274
+          ]
+        },
+        {
+          "originalWordIndex": 234,
+          "text": "Kuro",
+          "seconds": [
+            175.554,
+            175.955
+          ]
+        },
+        {
+          "originalWordIndex": 235,
+          "text": "Rushi",
+          "seconds": [
+            176.076,
+            176.477
+          ]
+        },
+        {
+          "originalWordIndex": 236,
+          "text": "is",
+          "seconds": [
+            176.517,
+            176.597
+          ]
+        },
+        {
+          "originalWordIndex": 237,
+          "text": "a",
+          "seconds": [
+            176.657,
+            176.677
+          ]
+        },
+        {
+          "originalWordIndex": 238,
+          "text": "cursed",
+          "seconds": [
+            176.737,
+            177.058
+          ]
+        },
+        {
+          "originalWordIndex": 239,
+          "text": "ask",
+          "seconds": [
+            177.062,
+            177.562
+          ]
+        },
+        {
+          "originalWordIndex": 240,
+          "text": "you",
+          "seconds": [
+            177.823,
+            178.284
+          ]
+        },
+        {
+          "originalWordIndex": 241,
+          "text": "the",
+          "seconds": [
+            178.384,
+            178.504
+          ]
+        },
+        {
+          "originalWordIndex": 242,
+          "text": "same",
+          "seconds": [
+            178.544,
+            178.824
+          ]
+        },
+        {
+          "originalWordIndex": 243,
+          "text": "question.",
+          "seconds": [
+            178.885,
+            179.445
+          ]
+        },
+        {
+          "originalWordIndex": 244,
+          "text": "question,",
+          "seconds": [
+            189.18,
+            189.62
+          ]
+        },
+        {
+          "originalWordIndex": 245,
+          "text": "but",
+          "seconds": [
+            190.462,
+            190.682
+          ]
+        }
+      ],
+      "relevantDubCCCues": [
+        {
+          "cue": 29,
+          "span": [
+            168,
+            176
+          ],
+          "dubCCText": "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+        },
+        {
+          "cue": 30,
+          "span": [
+            175,
+            184
+          ],
+          "dubCCText": "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+        },
+        {
+          "cue": 31,
+          "span": [
+            183,
+            191
+          ],
+          "dubCCText": "energy from my reverse curse technique into its body i can ask you the same question but"
+        },
+        {
+          "cue": 32,
+          "span": [
+            190,
+            199
+          ],
+          "dubCCText": "because i like the taste of I don't want"
+        },
+        {
+          "cue": 33,
+          "span": [
+            198,
+            203
+          ],
+          "dubCCText": "those other two players to know I can use reverse curse technique."
+        }
+      ],
+      "observedPausesOverPoint7Seconds": [
+        {
+          "afterWordIndex": 14,
+          "gapSeconds": 1.322,
+          "left": "us?",
+          "right": "I"
+        },
+        {
+          "afterWordIndex": 33,
+          "gapSeconds": 1.326,
+          "left": "body.",
+          "right": "I"
+        },
+        {
+          "afterWordIndex": 40,
+          "gapSeconds": 0.841,
+          "left": "question,",
+          "right": "but..."
+        },
+        {
+          "afterWordIndex": 41,
+          "gapSeconds": 0.701,
+          "left": "but...",
+          "right": "Because"
+        },
+        {
+          "afterWordIndex": 48,
+          "gapSeconds": 3.865,
+          "left": "iron!",
+          "right": "I"
+        }
+      ],
+      "alternateOverlappingASRHypothesesNotMerged": [],
+      "sourceTimedLocalAsrWordHypotheses": [
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 0,
+          "text": "What",
+          "startTimeSeconds": 173.842,
+          "endTimeSeconds": 173.942,
+          "sourceASRConfidence": 0.123,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 1,
+          "text": "do",
+          "startTimeSeconds": 173.962,
+          "endTimeSeconds": 174.002,
+          "sourceASRConfidence": 0,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 2,
+          "text": "you",
+          "startTimeSeconds": 174.022,
+          "endTimeSeconds": 174.283,
+          "sourceASRConfidence": 0.841,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 3,
+          "text": "interfere?",
+          "startTimeSeconds": 174.303,
+          "endTimeSeconds": 175.304,
+          "sourceASRConfidence": 0.837,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 4,
+          "text": "Kuro",
+          "startTimeSeconds": 175.524,
+          "endTimeSeconds": 175.945,
+          "sourceASRConfidence": 0.706,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 5,
+          "text": "Rushi",
+          "startTimeSeconds": 176.045,
+          "endTimeSeconds": 176.446,
+          "sourceASRConfidence": 0.825,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 6,
+          "text": "is",
+          "startTimeSeconds": 176.506,
+          "endTimeSeconds": 176.586,
+          "sourceASRConfidence": 0.657,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 7,
+          "text": "a",
+          "startTimeSeconds": 176.646,
+          "endTimeSeconds": 176.666,
+          "sourceASRConfidence": 0.997,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 8,
+          "text": "cursed",
+          "startTimeSeconds": 176.726,
+          "endTimeSeconds": 177.046,
+          "sourceASRConfidence": 0.905,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 9,
+          "text": "spirit.",
+          "startTimeSeconds": 177.147,
+          "endTimeSeconds": 177.567,
+          "sourceASRConfidence": 0.859,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 10,
+          "text": "Why",
+          "startTimeSeconds": 177.807,
+          "endTimeSeconds": 178.288,
+          "sourceASRConfidence": 0.702,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 11,
+          "text": "do",
+          "startTimeSeconds": 178.388,
+          "endTimeSeconds": 178.508,
+          "sourceASRConfidence": 0.831,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 12,
+          "text": "you",
+          "startTimeSeconds": 178.569,
+          "endTimeSeconds": 178.829,
+          "sourceASRConfidence": 0.588,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 13,
+          "text": "kill",
+          "startTimeSeconds": 178.889,
+          "endTimeSeconds": 179.109,
+          "sourceASRConfidence": 0.486,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 14,
+          "text": "us?",
+          "startTimeSeconds": 179.39,
+          "endTimeSeconds": 179.63,
+          "sourceASRConfidence": 0.818,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 15,
+          "text": "I",
+          "startTimeSeconds": 180.952,
+          "endTimeSeconds": 181.012,
+          "sourceASRConfidence": 0.913,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 16,
+          "text": "can",
+          "startTimeSeconds": 181.052,
+          "endTimeSeconds": 181.192,
+          "sourceASRConfidence": 0.947,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 17,
+          "text": "exercise",
+          "startTimeSeconds": 181.272,
+          "endTimeSeconds": 181.833,
+          "sourceASRConfidence": 0.91,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 18,
+          "text": "it.",
+          "startTimeSeconds": 181.913,
+          "endTimeSeconds": 181.973,
+          "sourceASRConfidence": 0.975,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 19,
+          "text": "I",
+          "startTimeSeconds": 182.434,
+          "endTimeSeconds": 182.514,
+          "sourceASRConfidence": 0.818,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 20,
+          "text": "just",
+          "startTimeSeconds": 182.554,
+          "endTimeSeconds": 182.714,
+          "sourceASRConfidence": 0.886,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 21,
+          "text": "have",
+          "startTimeSeconds": 182.734,
+          "endTimeSeconds": 182.874,
+          "sourceASRConfidence": 0.856,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 22,
+          "text": "to",
+          "startTimeSeconds": 182.894,
+          "endTimeSeconds": 182.995,
+          "sourceASRConfidence": 0.598,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 23,
+          "text": "drive",
+          "startTimeSeconds": 183.015,
+          "endTimeSeconds": 183.255,
+          "sourceASRConfidence": 0.882,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 24,
+          "text": "positive",
+          "startTimeSeconds": 183.315,
+          "endTimeSeconds": 183.756,
+          "sourceASRConfidence": 0.838,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 25,
+          "text": "energy",
+          "startTimeSeconds": 183.816,
+          "endTimeSeconds": 184.156,
+          "sourceASRConfidence": 0.83,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 26,
+          "text": "from",
+          "startTimeSeconds": 184.196,
+          "endTimeSeconds": 184.336,
+          "sourceASRConfidence": 0.881,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 27,
+          "text": "my",
+          "startTimeSeconds": 184.396,
+          "endTimeSeconds": 184.517,
+          "sourceASRConfidence": 0.832,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 28,
+          "text": "reverse",
+          "startTimeSeconds": 184.557,
+          "endTimeSeconds": 184.937,
+          "sourceASRConfidence": 0.797,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 29,
+          "text": "curse",
+          "startTimeSeconds": 184.997,
+          "endTimeSeconds": 185.258,
+          "sourceASRConfidence": 0.913,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 30,
+          "text": "technique",
+          "startTimeSeconds": 185.298,
+          "endTimeSeconds": 185.778,
+          "sourceASRConfidence": 0.873,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 31,
+          "text": "into",
+          "startTimeSeconds": 185.959,
+          "endTimeSeconds": 186.259,
+          "sourceASRConfidence": 0.916,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 32,
+          "text": "its",
+          "startTimeSeconds": 186.299,
+          "endTimeSeconds": 186.419,
+          "sourceASRConfidence": 0.655,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3101,
+          "windowLocalWordIndex": 33,
+          "text": "body.",
+          "startTimeSeconds": 186.479,
+          "endTimeSeconds": 186.78,
+          "sourceASRConfidence": 0.997,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 5,
+          "text": "I",
+          "startTimeSeconds": 188.106,
+          "endTimeSeconds": 188.146,
+          "sourceASRConfidence": 0.999,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 6,
+          "text": "can",
+          "startTimeSeconds": 188.186,
+          "endTimeSeconds": 188.306,
+          "sourceASRConfidence": 0.997,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 7,
+          "text": "ask",
+          "startTimeSeconds": 188.386,
+          "endTimeSeconds": 188.547,
+          "sourceASRConfidence": 0.915,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 8,
+          "text": "you",
+          "startTimeSeconds": 188.607,
+          "endTimeSeconds": 188.727,
+          "sourceASRConfidence": 0.887,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 9,
+          "text": "the",
+          "startTimeSeconds": 188.767,
+          "endTimeSeconds": 188.867,
+          "sourceASRConfidence": 0.836,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 10,
+          "text": "same",
+          "startTimeSeconds": 188.887,
+          "endTimeSeconds": 189.087,
+          "sourceASRConfidence": 0.882,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 11,
+          "text": "question,",
+          "startTimeSeconds": 189.167,
+          "endTimeSeconds": 189.628,
+          "sourceASRConfidence": 0.848,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 12,
+          "text": "but...",
+          "startTimeSeconds": 190.469,
+          "endTimeSeconds": 190.729,
+          "sourceASRConfidence": 0.974,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 13,
+          "text": "Because",
+          "startTimeSeconds": 191.43,
+          "endTimeSeconds": 191.891,
+          "sourceASRConfidence": 0.517,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 14,
+          "text": "I",
+          "startTimeSeconds": 192.051,
+          "endTimeSeconds": 192.331,
+          "sourceASRConfidence": 0.796,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 15,
+          "text": "like",
+          "startTimeSeconds": 192.412,
+          "endTimeSeconds": 192.652,
+          "sourceASRConfidence": 0.468,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 16,
+          "text": "the",
+          "startTimeSeconds": 192.692,
+          "endTimeSeconds": 192.892,
+          "sourceASRConfidence": 0.813,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 17,
+          "text": "taste",
+          "startTimeSeconds": 192.912,
+          "endTimeSeconds": 193.213,
+          "sourceASRConfidence": 0.506,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 18,
+          "text": "of",
+          "startTimeSeconds": 193.413,
+          "endTimeSeconds": 193.573,
+          "sourceASRConfidence": 0.469,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 19,
+          "text": "iron!",
+          "startTimeSeconds": 193.853,
+          "endTimeSeconds": 194.494,
+          "sourceASRConfidence": 0.571,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 20,
+          "text": "I",
+          "startTimeSeconds": 198.359,
+          "endTimeSeconds": 198.399,
+          "sourceASRConfidence": 0.991,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 21,
+          "text": "don't",
+          "startTimeSeconds": 198.439,
+          "endTimeSeconds": 198.559,
+          "sourceASRConfidence": 0.899,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 22,
+          "text": "want",
+          "startTimeSeconds": 198.599,
+          "endTimeSeconds": 198.74,
+          "sourceASRConfidence": 0.486,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3102,
+          "windowLocalWordIndex": 23,
+          "text": "those",
+          "startTimeSeconds": 198.78,
+          "endTimeSeconds": 198.92,
+          "sourceASRConfidence": 0.912,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        }
+      ],
+      "sourceOnlyNotNativeCaptionApproved": true,
+      "sourceLexicalFinalApproval": false,
+      "remainingWarnings": [
+        "#3101/#3102 185–187 cross-window overlap; retained source range split at 187",
+        "Original indexed words239–242 and252 contradict source-matched dialogue; only exact-match aligned lanes can be considered native-caption candidates after validation"
+      ]
+    },
+    {
+      "key": "URO_SPACE_AND_MOTIVATION",
+      "sourceRangeSeconds": [
+        322,
+        361
+      ],
+      "sourceIssueIds": [
+        3085,
+        3088,
+        3087
+      ],
+      "primaryObservationCount": 99,
+      "rawGlobalWhisperxWordCountInRange": 5,
+      "rawGlobalWhisperxOriginalIndexSample": [
+        {
+          "originalWordIndex": 317,
+          "text": "about",
+          "seconds": [
+            321.744,
+            322.165
+          ]
+        },
+        {
+          "originalWordIndex": 318,
+          "text": "my",
+          "seconds": [
+            322.185,
+            322.605
+          ]
+        },
+        {
+          "originalWordIndex": 319,
+          "text": "technique?",
+          "seconds": [
+            322.645,
+            323.086
+          ]
+        },
+        {
+          "originalWordIndex": 320,
+          "text": "This",
+          "seconds": [
+            356.26,
+            358.604
+          ]
+        },
+        {
+          "originalWordIndex": 321,
+          "text": "little",
+          "seconds": [
+            359.124,
+            361.187
+          ]
+        }
+      ],
+      "relevantDubCCCues": [
+        {
+          "cue": 50,
+          "span": [
+            319,
+            323
+          ],
+          "dubCCText": "is back to normal. I feel fine."
+        },
+        {
+          "cue": 51,
+          "span": [
+            322,
+            326
+          ],
+          "dubCCText": "Her technique probably manipulates space."
+        },
+        {
+          "cue": 52,
+          "span": [
+            325,
+            328
+          ],
+          "dubCCText": "But I guess she can't use that space to crush her opponents."
+        },
+        {
+          "cue": 53,
+          "span": [
+            328,
+            332
+          ],
+          "dubCCText": "It seems to create distortions like a funhouse mirror."
+        },
+        {
+          "cue": 54,
+          "span": [
+            332,
+            335
+          ],
+          "dubCCText": "You're wondering about my It technique?"
+        },
+        {
+          "cue": 55,
+          "span": [
+            334,
+            337
+          ],
+          "dubCCText": "treats the sky as a surface."
+        },
+        {
+          "cue": 56,
+          "span": [
+            338,
+            342
+          ],
+          "dubCCText": "Here, let me show you. She's revealing her technique."
+        },
+        {
+          "cue": 57,
+          "span": [
+            342,
+            345
+          ],
+          "dubCCText": "Hurry up and attack already."
+        },
+        {
+          "cue": 58,
+          "span": [
+            345,
+            350
+          ],
+          "dubCCText": "I have to ask. You're not someone who's going to complain about getting killed, are you?"
+        },
+        {
+          "cue": 59,
+          "span": [
+            350,
+            354
+          ],
+          "dubCCText": "I mean, I can understand powerless people getting desperate for points."
+        },
+        {
+          "cue": 60,
+          "span": [
+            353,
+            358
+          ],
+          "dubCCText": "But a strong person like you can claim points whenever they want."
+        },
+        {
+          "cue": 61,
+          "span": [
+            357,
+            361
+          ],
+          "dubCCText": "So what's your reason for actively seeking a fight?"
+        },
+        {
+          "cue": 62,
+          "span": [
+            360,
+            363
+          ],
+          "dubCCText": "This little brat."
+        }
+      ],
+      "observedPausesOverPoint7Seconds": [
+        {
+          "afterWordIndex": 25,
+          "gapSeconds": 1.016,
+          "left": "mirror.",
+          "right": "You're"
+        },
+        {
+          "afterWordIndex": 37,
+          "gapSeconds": 2.103,
+          "left": "surface.",
+          "right": "Here,"
+        },
+        {
+          "afterWordIndex": 42,
+          "gapSeconds": 0.841,
+          "left": "you.",
+          "right": "She's"
+        },
+        {
+          "afterWordIndex": 46,
+          "gapSeconds": 0.961,
+          "left": "technique.",
+          "right": "Hurry"
+        },
+        {
+          "afterWordIndex": 51,
+          "gapSeconds": 1.188,
+          "left": "already.",
+          "right": "I"
+        },
+        {
+          "afterWordIndex": 66,
+          "gapSeconds": 0.74,
+          "left": "you?",
+          "right": "I"
+        },
+        {
+          "afterWordIndex": 89,
+          "gapSeconds": 1.06,
+          "left": "want.",
+          "right": "So"
+        }
+      ],
+      "alternateOverlappingASRHypothesesNotMerged": [],
+      "sourceTimedLocalAsrWordHypotheses": [
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 0,
+          "text": "Her",
+          "startTimeSeconds": 322.502,
+          "endTimeSeconds": 322.602,
+          "sourceASRConfidence": 0.664,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 1,
+          "text": "technique",
+          "startTimeSeconds": 322.642,
+          "endTimeSeconds": 323.083,
+          "sourceASRConfidence": 0.834,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 2,
+          "text": "probably",
+          "startTimeSeconds": 323.143,
+          "endTimeSeconds": 323.563,
+          "sourceASRConfidence": 0.885,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 3,
+          "text": "manipulates",
+          "startTimeSeconds": 323.603,
+          "endTimeSeconds": 324.204,
+          "sourceASRConfidence": 0.848,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 4,
+          "text": "space,",
+          "startTimeSeconds": 324.304,
+          "endTimeSeconds": 324.705,
+          "sourceASRConfidence": 0.999,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 5,
+          "text": "but",
+          "startTimeSeconds": 325.386,
+          "endTimeSeconds": 325.486,
+          "sourceASRConfidence": 0.994,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 6,
+          "text": "I",
+          "startTimeSeconds": 325.526,
+          "endTimeSeconds": 325.566,
+          "sourceASRConfidence": 0.999,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 7,
+          "text": "guess",
+          "startTimeSeconds": 325.626,
+          "endTimeSeconds": 325.826,
+          "sourceASRConfidence": 0.766,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 8,
+          "text": "she",
+          "startTimeSeconds": 325.846,
+          "endTimeSeconds": 325.967,
+          "sourceASRConfidence": 0.7,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 9,
+          "text": "can't",
+          "startTimeSeconds": 326.007,
+          "endTimeSeconds": 326.207,
+          "sourceASRConfidence": 0.816,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 10,
+          "text": "use",
+          "startTimeSeconds": 326.347,
+          "endTimeSeconds": 326.487,
+          "sourceASRConfidence": 0.889,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 11,
+          "text": "that",
+          "startTimeSeconds": 326.527,
+          "endTimeSeconds": 326.688,
+          "sourceASRConfidence": 0.766,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 12,
+          "text": "space",
+          "startTimeSeconds": 326.748,
+          "endTimeSeconds": 327.028,
+          "sourceASRConfidence": 0.908,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 13,
+          "text": "to",
+          "startTimeSeconds": 327.048,
+          "endTimeSeconds": 327.128,
+          "sourceASRConfidence": 0.866,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 14,
+          "text": "crush",
+          "startTimeSeconds": 327.188,
+          "endTimeSeconds": 327.449,
+          "sourceASRConfidence": 0.723,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 15,
+          "text": "her",
+          "startTimeSeconds": 327.469,
+          "endTimeSeconds": 327.569,
+          "sourceASRConfidence": 0.727,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 16,
+          "text": "opponents.",
+          "startTimeSeconds": 327.609,
+          "endTimeSeconds": 328.109,
+          "sourceASRConfidence": 0.886,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 17,
+          "text": "It",
+          "startTimeSeconds": 328.65,
+          "endTimeSeconds": 328.69,
+          "sourceASRConfidence": 0.998,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 18,
+          "text": "seems",
+          "startTimeSeconds": 328.73,
+          "endTimeSeconds": 328.951,
+          "sourceASRConfidence": 0.87,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 19,
+          "text": "to",
+          "startTimeSeconds": 328.971,
+          "endTimeSeconds": 329.051,
+          "sourceASRConfidence": 0.818,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 20,
+          "text": "create",
+          "startTimeSeconds": 329.111,
+          "endTimeSeconds": 329.411,
+          "sourceASRConfidence": 0.791,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 21,
+          "text": "distortions",
+          "startTimeSeconds": 329.451,
+          "endTimeSeconds": 330.072,
+          "sourceASRConfidence": 0.867,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 22,
+          "text": "like",
+          "startTimeSeconds": 330.132,
+          "endTimeSeconds": 330.272,
+          "sourceASRConfidence": 0.838,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 23,
+          "text": "a",
+          "startTimeSeconds": 330.292,
+          "endTimeSeconds": 330.332,
+          "sourceASRConfidence": 0.495,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 24,
+          "text": "funhouse",
+          "startTimeSeconds": 330.413,
+          "endTimeSeconds": 330.893,
+          "sourceASRConfidence": 0.923,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3085,
+          "windowLocalWordIndex": 25,
+          "text": "mirror.",
+          "startTimeSeconds": 330.973,
+          "endTimeSeconds": 331.254,
+          "sourceASRConfidence": 0.873,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 0,
+          "text": "You're",
+          "startTimeSeconds": 332.27,
+          "endTimeSeconds": 332.43,
+          "sourceASRConfidence": 0.59,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 1,
+          "text": "wondering",
+          "startTimeSeconds": 332.45,
+          "endTimeSeconds": 332.811,
+          "sourceASRConfidence": 0.772,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 2,
+          "text": "about",
+          "startTimeSeconds": 332.851,
+          "endTimeSeconds": 333.071,
+          "sourceASRConfidence": 0.86,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 3,
+          "text": "my",
+          "startTimeSeconds": 333.111,
+          "endTimeSeconds": 333.211,
+          "sourceASRConfidence": 0.849,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 4,
+          "text": "technique?",
+          "startTimeSeconds": 333.271,
+          "endTimeSeconds": 333.872,
+          "sourceASRConfidence": 0.774,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 5,
+          "text": "It",
+          "startTimeSeconds": 334.433,
+          "endTimeSeconds": 334.493,
+          "sourceASRConfidence": 0.832,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 6,
+          "text": "treats",
+          "startTimeSeconds": 334.533,
+          "endTimeSeconds": 334.793,
+          "sourceASRConfidence": 0.74,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 7,
+          "text": "the",
+          "startTimeSeconds": 334.833,
+          "endTimeSeconds": 334.933,
+          "sourceASRConfidence": 0.765,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 8,
+          "text": "sky",
+          "startTimeSeconds": 334.993,
+          "endTimeSeconds": 335.534,
+          "sourceASRConfidence": 0.817,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 9,
+          "text": "as",
+          "startTimeSeconds": 335.634,
+          "endTimeSeconds": 335.734,
+          "sourceASRConfidence": 0.733,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 10,
+          "text": "a",
+          "startTimeSeconds": 335.794,
+          "endTimeSeconds": 335.835,
+          "sourceASRConfidence": 0.497,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 11,
+          "text": "surface.",
+          "startTimeSeconds": 335.975,
+          "endTimeSeconds": 336.555,
+          "sourceASRConfidence": 0.93,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 12,
+          "text": "Here,",
+          "startTimeSeconds": 338.658,
+          "endTimeSeconds": 338.898,
+          "sourceASRConfidence": 0.765,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 13,
+          "text": "let",
+          "startTimeSeconds": 338.918,
+          "endTimeSeconds": 339.039,
+          "sourceASRConfidence": 0.826,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 14,
+          "text": "me",
+          "startTimeSeconds": 339.079,
+          "endTimeSeconds": 339.179,
+          "sourceASRConfidence": 0.828,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 15,
+          "text": "show",
+          "startTimeSeconds": 339.239,
+          "endTimeSeconds": 339.459,
+          "sourceASRConfidence": 0.932,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 16,
+          "text": "you.",
+          "startTimeSeconds": 339.539,
+          "endTimeSeconds": 339.76,
+          "sourceASRConfidence": 0.859,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 17,
+          "text": "She's",
+          "startTimeSeconds": 340.601,
+          "endTimeSeconds": 340.801,
+          "sourceASRConfidence": 0.715,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 18,
+          "text": "revealing",
+          "startTimeSeconds": 340.841,
+          "endTimeSeconds": 341.281,
+          "sourceASRConfidence": 0.579,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 19,
+          "text": "her",
+          "startTimeSeconds": 341.321,
+          "endTimeSeconds": 341.422,
+          "sourceASRConfidence": 0.743,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 20,
+          "text": "technique.",
+          "startTimeSeconds": 341.462,
+          "endTimeSeconds": 341.922,
+          "sourceASRConfidence": 0.873,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 21,
+          "text": "Hurry",
+          "startTimeSeconds": 342.883,
+          "endTimeSeconds": 343.224,
+          "sourceASRConfidence": 0.84,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 22,
+          "text": "up",
+          "startTimeSeconds": 343.324,
+          "endTimeSeconds": 343.404,
+          "sourceASRConfidence": 0.918,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 23,
+          "text": "and",
+          "startTimeSeconds": 343.464,
+          "endTimeSeconds": 343.544,
+          "sourceASRConfidence": 0.858,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 24,
+          "text": "attack",
+          "startTimeSeconds": 343.624,
+          "endTimeSeconds": 344.045,
+          "sourceASRConfidence": 0.909,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3088,
+          "windowLocalWordIndex": 25,
+          "text": "already.",
+          "startTimeSeconds": 344.085,
+          "endTimeSeconds": 344.526,
+          "sourceASRConfidence": 0.864,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 0,
+          "text": "I",
+          "startTimeSeconds": 345.714,
+          "endTimeSeconds": 345.794,
+          "sourceASRConfidence": 0.763,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 1,
+          "text": "have",
+          "startTimeSeconds": 345.834,
+          "endTimeSeconds": 345.994,
+          "sourceASRConfidence": 0.908,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 2,
+          "text": "to",
+          "startTimeSeconds": 346.034,
+          "endTimeSeconds": 346.154,
+          "sourceASRConfidence": 0.73,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 3,
+          "text": "ask,",
+          "startTimeSeconds": 346.334,
+          "endTimeSeconds": 346.554,
+          "sourceASRConfidence": 0.982,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 4,
+          "text": "you're",
+          "startTimeSeconds": 346.794,
+          "endTimeSeconds": 346.935,
+          "sourceASRConfidence": 0.909,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 5,
+          "text": "not",
+          "startTimeSeconds": 346.955,
+          "endTimeSeconds": 347.055,
+          "sourceASRConfidence": 0.849,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 6,
+          "text": "someone",
+          "startTimeSeconds": 347.095,
+          "endTimeSeconds": 347.335,
+          "sourceASRConfidence": 0.807,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 7,
+          "text": "who's",
+          "startTimeSeconds": 347.355,
+          "endTimeSeconds": 347.495,
+          "sourceASRConfidence": 0.96,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 8,
+          "text": "gonna",
+          "startTimeSeconds": 347.535,
+          "endTimeSeconds": 347.695,
+          "sourceASRConfidence": 0.365,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 9,
+          "text": "complain",
+          "startTimeSeconds": 347.755,
+          "endTimeSeconds": 348.175,
+          "sourceASRConfidence": 0.842,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 10,
+          "text": "about",
+          "startTimeSeconds": 348.215,
+          "endTimeSeconds": 348.415,
+          "sourceASRConfidence": 0.913,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 11,
+          "text": "getting",
+          "startTimeSeconds": 348.435,
+          "endTimeSeconds": 348.655,
+          "sourceASRConfidence": 0.888,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 12,
+          "text": "killed,",
+          "startTimeSeconds": 348.735,
+          "endTimeSeconds": 349.075,
+          "sourceASRConfidence": 0.94,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 13,
+          "text": "are",
+          "startTimeSeconds": 349.175,
+          "endTimeSeconds": 349.276,
+          "sourceASRConfidence": 0.869,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 14,
+          "text": "you?",
+          "startTimeSeconds": 349.316,
+          "endTimeSeconds": 349.456,
+          "sourceASRConfidence": 0.914,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 15,
+          "text": "I",
+          "startTimeSeconds": 350.196,
+          "endTimeSeconds": 350.236,
+          "sourceASRConfidence": 0.998,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 16,
+          "text": "mean,",
+          "startTimeSeconds": 350.276,
+          "endTimeSeconds": 350.436,
+          "sourceASRConfidence": 0.991,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 17,
+          "text": "I",
+          "startTimeSeconds": 350.456,
+          "endTimeSeconds": 350.496,
+          "sourceASRConfidence": 0.997,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 18,
+          "text": "can",
+          "startTimeSeconds": 350.536,
+          "endTimeSeconds": 350.656,
+          "sourceASRConfidence": 0.942,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 19,
+          "text": "understand",
+          "startTimeSeconds": 350.696,
+          "endTimeSeconds": 351.236,
+          "sourceASRConfidence": 0.87,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 20,
+          "text": "powerless",
+          "startTimeSeconds": 351.316,
+          "endTimeSeconds": 351.777,
+          "sourceASRConfidence": 0.944,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 21,
+          "text": "people",
+          "startTimeSeconds": 351.817,
+          "endTimeSeconds": 352.097,
+          "sourceASRConfidence": 0.802,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 22,
+          "text": "getting",
+          "startTimeSeconds": 352.137,
+          "endTimeSeconds": 352.357,
+          "sourceASRConfidence": 0.857,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 23,
+          "text": "desperate",
+          "startTimeSeconds": 352.417,
+          "endTimeSeconds": 352.797,
+          "sourceASRConfidence": 0.882,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 24,
+          "text": "for",
+          "startTimeSeconds": 352.817,
+          "endTimeSeconds": 352.957,
+          "sourceASRConfidence": 0.882,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 25,
+          "text": "points,",
+          "startTimeSeconds": 353.017,
+          "endTimeSeconds": 353.357,
+          "sourceASRConfidence": 0.871,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 26,
+          "text": "but",
+          "startTimeSeconds": 353.957,
+          "endTimeSeconds": 354.078,
+          "sourceASRConfidence": 0.882,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 27,
+          "text": "a",
+          "startTimeSeconds": 354.098,
+          "endTimeSeconds": 354.138,
+          "sourceASRConfidence": 0.523,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 28,
+          "text": "strong",
+          "startTimeSeconds": 354.178,
+          "endTimeSeconds": 354.478,
+          "sourceASRConfidence": 0.754,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 29,
+          "text": "person",
+          "startTimeSeconds": 354.518,
+          "endTimeSeconds": 354.818,
+          "sourceASRConfidence": 0.949,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 30,
+          "text": "like",
+          "startTimeSeconds": 354.858,
+          "endTimeSeconds": 354.998,
+          "sourceASRConfidence": 0.876,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 31,
+          "text": "you",
+          "startTimeSeconds": 355.058,
+          "endTimeSeconds": 355.238,
+          "sourceASRConfidence": 0.925,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 32,
+          "text": "can",
+          "startTimeSeconds": 355.298,
+          "endTimeSeconds": 355.418,
+          "sourceASRConfidence": 0.977,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 33,
+          "text": "claim",
+          "startTimeSeconds": 355.458,
+          "endTimeSeconds": 355.658,
+          "sourceASRConfidence": 0.819,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 34,
+          "text": "points",
+          "startTimeSeconds": 355.698,
+          "endTimeSeconds": 355.938,
+          "sourceASRConfidence": 0.832,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 35,
+          "text": "whenever",
+          "startTimeSeconds": 355.958,
+          "endTimeSeconds": 356.238,
+          "sourceASRConfidence": 0.772,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 36,
+          "text": "they",
+          "startTimeSeconds": 356.258,
+          "endTimeSeconds": 356.398,
+          "sourceASRConfidence": 0.819,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 37,
+          "text": "want.",
+          "startTimeSeconds": 356.459,
+          "endTimeSeconds": 356.739,
+          "sourceASRConfidence": 0.884,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 38,
+          "text": "So",
+          "startTimeSeconds": 357.799,
+          "endTimeSeconds": 357.919,
+          "sourceASRConfidence": 0.845,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 39,
+          "text": "what's",
+          "startTimeSeconds": 357.939,
+          "endTimeSeconds": 358.119,
+          "sourceASRConfidence": 0.819,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 40,
+          "text": "your",
+          "startTimeSeconds": 358.139,
+          "endTimeSeconds": 358.259,
+          "sourceASRConfidence": 0.891,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 41,
+          "text": "reason",
+          "startTimeSeconds": 358.319,
+          "endTimeSeconds": 358.599,
+          "sourceASRConfidence": 0.809,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 42,
+          "text": "for",
+          "startTimeSeconds": 358.639,
+          "endTimeSeconds": 358.759,
+          "sourceASRConfidence": 0.917,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 43,
+          "text": "actively",
+          "startTimeSeconds": 358.86,
+          "endTimeSeconds": 359.22,
+          "sourceASRConfidence": 0.834,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 44,
+          "text": "seeking",
+          "startTimeSeconds": 359.28,
+          "endTimeSeconds": 359.62,
+          "sourceASRConfidence": 0.837,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 45,
+          "text": "a",
+          "startTimeSeconds": 359.66,
+          "endTimeSeconds": 359.7,
+          "sourceASRConfidence": 0.5,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3087,
+          "windowLocalWordIndex": 46,
+          "text": "fight?",
+          "startTimeSeconds": 359.76,
+          "endTimeSeconds": 360,
+          "sourceASRConfidence": 0.952,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        }
+      ],
+      "sourceOnlyNotNativeCaptionApproved": true,
+      "sourceLexicalFinalApproval": false,
+      "remainingWarnings": [
+        "Original word320 This and321 little near356–359 are displaced or semantically contradicted by full sentences",
+        "Gaps between diagnostic aligned words are not automatically silence; words 'gonna' vs CC 'going to' need correction pass context"
+      ]
+    },
+    {
+      "key": "KENJAKU_FRIENDS_AND_LOVERS",
+      "sourceRangeSeconds": [
+        381,
+        395
+      ],
+      "sourceIssueIds": [
+        3100
+      ],
+      "primaryObservationCount": 36,
+      "rawGlobalWhisperxWordCountInRange": 4,
+      "rawGlobalWhisperxOriginalIndexSample": [
+        {
+          "originalWordIndex": 378,
+          "text": "a",
+          "seconds": [
+            380.979,
+            381.019
+          ]
+        },
+        {
+          "originalWordIndex": 379,
+          "text": "friends",
+          "seconds": [
+            381.067,
+            381.388
+          ]
+        },
+        {
+          "originalWordIndex": 380,
+          "text": "or",
+          "seconds": [
+            381.448,
+            381.508
+          ]
+        },
+        {
+          "originalWordIndex": 381,
+          "text": "lovers.",
+          "seconds": [
+            381.528,
+            381.708
+          ]
+        }
+      ],
+      "relevantDubCCCues": [
+        {
+          "cue": 67,
+          "span": [
+            378,
+            383
+          ],
+          "dubCCText": "I like to think of the culling game as the first step toward a chance at a second life."
+        },
+        {
+          "cue": 68,
+          "span": [
+            382,
+            387
+          ],
+          "dubCCText": "Keep in mind that Kenjaku set the stage for this."
+        },
+        {
+          "cue": 69,
+          "span": [
+            386,
+            391
+          ],
+          "dubCCText": "Anything could happen. We need to earn points to prepare ourselves."
+        },
+        {
+          "cue": 70,
+          "span": [
+            390,
+            393
+          ],
+          "dubCCText": "I wonder if someone like you has any friends or lovers."
+        }
+      ],
+      "observedPausesOverPoint7Seconds": [],
+      "alternateOverlappingASRHypothesesNotMerged": [],
+      "sourceTimedLocalAsrWordHypotheses": [
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 0,
+          "text": "at",
+          "startTimeSeconds": 381.194,
+          "endTimeSeconds": 381.535,
+          "sourceASRConfidence": 0.588,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 1,
+          "text": "a",
+          "startTimeSeconds": 381.555,
+          "endTimeSeconds": 381.595,
+          "sourceASRConfidence": 0.493,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 2,
+          "text": "second",
+          "startTimeSeconds": 381.675,
+          "endTimeSeconds": 381.996,
+          "sourceASRConfidence": 0.862,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 3,
+          "text": "life.",
+          "startTimeSeconds": 382.096,
+          "endTimeSeconds": 382.417,
+          "sourceASRConfidence": 0.983,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 4,
+          "text": "Keep",
+          "startTimeSeconds": 382.918,
+          "endTimeSeconds": 383.138,
+          "sourceASRConfidence": 0.86,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 5,
+          "text": "in",
+          "startTimeSeconds": 383.178,
+          "endTimeSeconds": 383.258,
+          "sourceASRConfidence": 0.813,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 6,
+          "text": "mind",
+          "startTimeSeconds": 383.318,
+          "endTimeSeconds": 383.659,
+          "sourceASRConfidence": 0.804,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 7,
+          "text": "that",
+          "startTimeSeconds": 383.719,
+          "endTimeSeconds": 383.839,
+          "sourceASRConfidence": 0.874,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 8,
+          "text": "Kenjaku",
+          "startTimeSeconds": 383.88,
+          "endTimeSeconds": 384.461,
+          "sourceASRConfidence": 0.675,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 9,
+          "text": "set",
+          "startTimeSeconds": 384.541,
+          "endTimeSeconds": 384.741,
+          "sourceASRConfidence": 0.506,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 10,
+          "text": "the",
+          "startTimeSeconds": 384.761,
+          "endTimeSeconds": 384.882,
+          "sourceASRConfidence": 0.829,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 11,
+          "text": "stage",
+          "startTimeSeconds": 384.922,
+          "endTimeSeconds": 385.282,
+          "sourceASRConfidence": 0.727,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 12,
+          "text": "for",
+          "startTimeSeconds": 385.322,
+          "endTimeSeconds": 385.443,
+          "sourceASRConfidence": 0.822,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 13,
+          "text": "this.",
+          "startTimeSeconds": 385.483,
+          "endTimeSeconds": 385.823,
+          "sourceASRConfidence": 0.916,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 14,
+          "text": "Anything",
+          "startTimeSeconds": 386.425,
+          "endTimeSeconds": 386.745,
+          "sourceASRConfidence": 0.86,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 15,
+          "text": "could",
+          "startTimeSeconds": 386.785,
+          "endTimeSeconds": 386.926,
+          "sourceASRConfidence": 0.844,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 16,
+          "text": "happen.",
+          "startTimeSeconds": 386.986,
+          "endTimeSeconds": 387.346,
+          "sourceASRConfidence": 0.879,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 17,
+          "text": "We",
+          "startTimeSeconds": 387.767,
+          "endTimeSeconds": 387.867,
+          "sourceASRConfidence": 0.748,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 18,
+          "text": "need",
+          "startTimeSeconds": 387.887,
+          "endTimeSeconds": 388.028,
+          "sourceASRConfidence": 0.476,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 19,
+          "text": "to",
+          "startTimeSeconds": 388.048,
+          "endTimeSeconds": 388.128,
+          "sourceASRConfidence": 0.896,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 20,
+          "text": "earn",
+          "startTimeSeconds": 388.168,
+          "endTimeSeconds": 388.348,
+          "sourceASRConfidence": 0.618,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 21,
+          "text": "points",
+          "startTimeSeconds": 388.408,
+          "endTimeSeconds": 388.729,
+          "sourceASRConfidence": 0.853,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 22,
+          "text": "to",
+          "startTimeSeconds": 388.769,
+          "endTimeSeconds": 388.849,
+          "sourceASRConfidence": 0.994,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 23,
+          "text": "prepare",
+          "startTimeSeconds": 388.889,
+          "endTimeSeconds": 389.31,
+          "sourceASRConfidence": 0.958,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 24,
+          "text": "ourselves.",
+          "startTimeSeconds": 389.37,
+          "endTimeSeconds": 389.931,
+          "sourceASRConfidence": 0.801,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 25,
+          "text": "I",
+          "startTimeSeconds": 390.372,
+          "endTimeSeconds": 390.432,
+          "sourceASRConfidence": 0.802,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 26,
+          "text": "wonder",
+          "startTimeSeconds": 390.492,
+          "endTimeSeconds": 390.773,
+          "sourceASRConfidence": 0.778,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 27,
+          "text": "if",
+          "startTimeSeconds": 390.833,
+          "endTimeSeconds": 390.893,
+          "sourceASRConfidence": 0.75,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 28,
+          "text": "someone",
+          "startTimeSeconds": 390.953,
+          "endTimeSeconds": 391.234,
+          "sourceASRConfidence": 0.913,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 29,
+          "text": "like",
+          "startTimeSeconds": 391.274,
+          "endTimeSeconds": 391.414,
+          "sourceASRConfidence": 0.901,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 30,
+          "text": "you",
+          "startTimeSeconds": 391.454,
+          "endTimeSeconds": 391.635,
+          "sourceASRConfidence": 0.994,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 31,
+          "text": "has",
+          "startTimeSeconds": 391.695,
+          "endTimeSeconds": 391.895,
+          "sourceASRConfidence": 0.955,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 32,
+          "text": "any",
+          "startTimeSeconds": 391.955,
+          "endTimeSeconds": 392.096,
+          "sourceASRConfidence": 0.764,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 33,
+          "text": "friends",
+          "startTimeSeconds": 392.176,
+          "endTimeSeconds": 392.456,
+          "sourceASRConfidence": 0.773,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 34,
+          "text": "or",
+          "startTimeSeconds": 392.536,
+          "endTimeSeconds": 392.617,
+          "sourceASRConfidence": 0.829,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3100,
+          "windowLocalWordIndex": 35,
+          "text": "lovers.",
+          "startTimeSeconds": 392.677,
+          "endTimeSeconds": 393.037,
+          "sourceASRConfidence": 0.936,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        }
+      ],
+      "sourceOnlyNotNativeCaptionApproved": true,
+      "sourceLexicalFinalApproval": false,
+      "remainingWarnings": [
+        "Original raw 378–381 friends or lovers at380–381 precedes diagnostic friends or lovers around392–393, indicating serious clock displacement; preserve both records"
+      ]
+    },
+    {
+      "key": "ISHIGORI_HUNGER_AND_FEAST",
+      "sourceRangeSeconds": [
+        499,
+        525
+      ],
+      "sourceIssueIds": [
+        3096
+      ],
+      "primaryObservationCount": 45,
+      "rawGlobalWhisperxWordCountInRange": 13,
+      "rawGlobalWhisperxOriginalIndexSample": [
+        {
+          "originalWordIndex": 536,
+          "text": "Can't",
+          "seconds": [
+            499.477,
+            499.717
+          ]
+        },
+        {
+          "originalWordIndex": 537,
+          "text": "you",
+          "seconds": [
+            499.757,
+            499.877
+          ]
+        },
+        {
+          "originalWordIndex": 538,
+          "text": "fight",
+          "seconds": [
+            499.938,
+            500.138
+          ]
+        },
+        {
+          "originalWordIndex": 539,
+          "text": "without",
+          "seconds": [
+            500.158,
+            500.418
+          ]
+        },
+        {
+          "originalWordIndex": 540,
+          "text": "blowing",
+          "seconds": [
+            500.458,
+            500.779
+          ]
+        },
+        {
+          "originalWordIndex": 541,
+          "text": "up",
+          "seconds": [
+            500.859,
+            500.919
+          ]
+        },
+        {
+          "originalWordIndex": 542,
+          "text": "feast",
+          "seconds": [
+            501.001,
+            501.182
+          ]
+        },
+        {
+          "originalWordIndex": 543,
+          "text": "in",
+          "seconds": [
+            501.202,
+            501.302
+          ]
+        },
+        {
+          "originalWordIndex": 544,
+          "text": "front",
+          "seconds": [
+            501.322,
+            501.642
+          ]
+        },
+        {
+          "originalWordIndex": 545,
+          "text": "of",
+          "seconds": [
+            501.742,
+            501.823
+          ]
+        },
+        {
+          "originalWordIndex": 546,
+          "text": "him",
+          "seconds": [
+            502.283,
+            502.423
+          ]
+        },
+        {
+          "originalWordIndex": 547,
+          "text": "to",
+          "seconds": [
+            502.484,
+            502.544
+          ]
+        },
+        {
+          "originalWordIndex": 548,
+          "text": "take",
+          "seconds": [
+            502.564,
+            502.804
+          ]
+        }
+      ],
+      "relevantDubCCCues": [
+        {
+          "cue": 95,
+          "span": [
+            499,
+            503
+          ],
+          "dubCCText": "Can't you fight without blowing up everything around you?"
+        },
+        {
+          "cue": 96,
+          "span": [
+            502,
+            506
+          ],
+          "dubCCText": "Oh, but that won't satisfy my hunger, Okotsu."
+        },
+        {
+          "cue": 97,
+          "span": [
+            505,
+            514
+          ],
+          "dubCCText": "Would you tell a starving kid with a feast in front of him"
+        },
+        {
+          "cue": 98,
+          "span": [
+            513,
+            517
+          ],
+          "dubCCText": "to take his time and eat slower?"
+        },
+        {
+          "cue": 99,
+          "span": [
+            517,
+            519
+          ],
+          "dubCCText": "Wouldn't anyone?"
+        },
+        {
+          "cue": 100,
+          "span": [
+            520,
+            523
+          ],
+          "dubCCText": "I guess so. Most probably would."
+        },
+        {
+          "cue": 101,
+          "span": [
+            522,
+            530
+          ],
+          "dubCCText": "That was a bad example. My first run at life was in completely lacking flavor."
+        }
+      ],
+      "observedPausesOverPoint7Seconds": [
+        {
+          "afterWordIndex": 6,
+          "gapSeconds": 0.715,
+          "left": "around",
+          "right": "Oh,"
+        },
+        {
+          "afterWordIndex": 14,
+          "gapSeconds": 4.736,
+          "left": "Okkotsu.",
+          "right": "Would"
+        },
+        {
+          "afterWordIndex": 34,
+          "gapSeconds": 1.781,
+          "left": "slower?",
+          "right": "Wouldn't"
+        },
+        {
+          "afterWordIndex": 36,
+          "gapSeconds": 1.882,
+          "left": "anyone?",
+          "right": "I"
+        },
+        {
+          "afterWordIndex": 42,
+          "gapSeconds": 0.808,
+          "left": "would.",
+          "right": "bad"
+        }
+      ],
+      "alternateOverlappingASRHypothesesNotMerged": [
+        {
+          "issue": 3094,
+          "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+          "originalDubAudioStreamIndex": 1,
+          "window": [
+            511,
+            525
+          ],
+          "text": "Starving kid with a feast in front of him to take his time and eat slower Wouldn't anyone I? Guess so most probably would that was a bad example",
+          "wordCount": 29,
+          "excludedFromPrimaryWordsToAvoidDoubleCount": true
+        }
+      ],
+      "sourceTimedLocalAsrWordHypotheses": [
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 0,
+          "text": "Can't",
+          "startTimeSeconds": 499.492,
+          "endTimeSeconds": 499.716,
+          "sourceASRConfidence": 0.906,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 1,
+          "text": "you",
+          "startTimeSeconds": 499.737,
+          "endTimeSeconds": 499.859,
+          "sourceASRConfidence": 0.818,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 2,
+          "text": "fight",
+          "startTimeSeconds": 499.941,
+          "endTimeSeconds": 500.125,
+          "sourceASRConfidence": 0.805,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 3,
+          "text": "blowing",
+          "startTimeSeconds": 500.454,
+          "endTimeSeconds": 500.798,
+          "sourceASRConfidence": 0.457,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 4,
+          "text": "up",
+          "startTimeSeconds": 500.818,
+          "endTimeSeconds": 500.92,
+          "sourceASRConfidence": 0.763,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 5,
+          "text": "everything",
+          "startTimeSeconds": 500.98,
+          "endTimeSeconds": 501.284,
+          "sourceASRConfidence": 0.687,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 6,
+          "text": "around",
+          "startTimeSeconds": 501.365,
+          "endTimeSeconds": 501.608,
+          "sourceASRConfidence": 0.799,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 7,
+          "text": "Oh,",
+          "startTimeSeconds": 502.323,
+          "endTimeSeconds": 502.444,
+          "sourceASRConfidence": 0.711,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 8,
+          "text": "but",
+          "startTimeSeconds": 502.464,
+          "endTimeSeconds": 502.565,
+          "sourceASRConfidence": 0.55,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 9,
+          "text": "that",
+          "startTimeSeconds": 502.585,
+          "endTimeSeconds": 502.806,
+          "sourceASRConfidence": 0.493,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 10,
+          "text": "won't",
+          "startTimeSeconds": 502.866,
+          "endTimeSeconds": 503.188,
+          "sourceASRConfidence": 0.623,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 11,
+          "text": "satisfy",
+          "startTimeSeconds": 503.348,
+          "endTimeSeconds": 503.951,
+          "sourceASRConfidence": 0.963,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 12,
+          "text": "my",
+          "startTimeSeconds": 503.991,
+          "endTimeSeconds": 504.172,
+          "sourceASRConfidence": 0.848,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 13,
+          "text": "hunger,",
+          "startTimeSeconds": 504.273,
+          "endTimeSeconds": 504.755,
+          "sourceASRConfidence": 0.755,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 14,
+          "text": "Okkotsu.",
+          "startTimeSeconds": 505.056,
+          "endTimeSeconds": 505.659,
+          "sourceASRConfidence": 0.636,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 15,
+          "text": "Would",
+          "startTimeSeconds": 510.395,
+          "endTimeSeconds": 510.555,
+          "sourceASRConfidence": 0.809,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 16,
+          "text": "you",
+          "startTimeSeconds": 510.575,
+          "endTimeSeconds": 510.676,
+          "sourceASRConfidence": 0.999,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 17,
+          "text": "tell",
+          "startTimeSeconds": 510.716,
+          "endTimeSeconds": 510.937,
+          "sourceASRConfidence": 0.914,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 18,
+          "text": "a",
+          "startTimeSeconds": 510.978,
+          "endTimeSeconds": 511.018,
+          "sourceASRConfidence": 0.947,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 19,
+          "text": "starving",
+          "startTimeSeconds": 511.138,
+          "endTimeSeconds": 511.641,
+          "sourceASRConfidence": 0.918,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 20,
+          "text": "kid",
+          "startTimeSeconds": 511.701,
+          "endTimeSeconds": 511.983,
+          "sourceASRConfidence": 0.78,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 21,
+          "text": "with",
+          "startTimeSeconds": 512.003,
+          "endTimeSeconds": 512.123,
+          "sourceASRConfidence": 0.928,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 22,
+          "text": "a",
+          "startTimeSeconds": 512.184,
+          "endTimeSeconds": 512.224,
+          "sourceASRConfidence": 0.48,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 23,
+          "text": "feast",
+          "startTimeSeconds": 512.344,
+          "endTimeSeconds": 512.686,
+          "sourceASRConfidence": 0.887,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 24,
+          "text": "in",
+          "startTimeSeconds": 512.726,
+          "endTimeSeconds": 512.807,
+          "sourceASRConfidence": 0.856,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 25,
+          "text": "front",
+          "startTimeSeconds": 512.907,
+          "endTimeSeconds": 513.108,
+          "sourceASRConfidence": 0.947,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 26,
+          "text": "of",
+          "startTimeSeconds": 513.149,
+          "endTimeSeconds": 513.209,
+          "sourceASRConfidence": 0.75,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 27,
+          "text": "him",
+          "startTimeSeconds": 513.269,
+          "endTimeSeconds": 513.329,
+          "sourceASRConfidence": 0.99,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 28,
+          "text": "to",
+          "startTimeSeconds": 513.654,
+          "endTimeSeconds": 513.775,
+          "sourceASRConfidence": 0.72,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 29,
+          "text": "take",
+          "startTimeSeconds": 513.896,
+          "endTimeSeconds": 514.138,
+          "sourceASRConfidence": 0.85,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 30,
+          "text": "his",
+          "startTimeSeconds": 514.179,
+          "endTimeSeconds": 514.34,
+          "sourceASRConfidence": 0.617,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 31,
+          "text": "time",
+          "startTimeSeconds": 514.461,
+          "endTimeSeconds": 514.865,
+          "sourceASRConfidence": 0.909,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 32,
+          "text": "and",
+          "startTimeSeconds": 515.168,
+          "endTimeSeconds": 515.249,
+          "sourceASRConfidence": 0.916,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 33,
+          "text": "eat",
+          "startTimeSeconds": 515.35,
+          "endTimeSeconds": 515.572,
+          "sourceASRConfidence": 0.887,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 34,
+          "text": "slower?",
+          "startTimeSeconds": 515.592,
+          "endTimeSeconds": 515.996,
+          "sourceASRConfidence": 0.917,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 35,
+          "text": "Wouldn't",
+          "startTimeSeconds": 517.777,
+          "endTimeSeconds": 518.12,
+          "sourceASRConfidence": 0.852,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 36,
+          "text": "anyone?",
+          "startTimeSeconds": 518.262,
+          "endTimeSeconds": 518.625,
+          "sourceASRConfidence": 0.952,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 37,
+          "text": "I",
+          "startTimeSeconds": 520.507,
+          "endTimeSeconds": 520.648,
+          "sourceASRConfidence": 0.738,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 38,
+          "text": "guess",
+          "startTimeSeconds": 520.748,
+          "endTimeSeconds": 520.969,
+          "sourceASRConfidence": 0.882,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 39,
+          "text": "so.",
+          "startTimeSeconds": 520.989,
+          "endTimeSeconds": 521.13,
+          "sourceASRConfidence": 0.741,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 40,
+          "text": "Most",
+          "startTimeSeconds": 521.576,
+          "endTimeSeconds": 521.758,
+          "sourceASRConfidence": 0.986,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 41,
+          "text": "probably",
+          "startTimeSeconds": 521.819,
+          "endTimeSeconds": 522.122,
+          "sourceASRConfidence": 0.905,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 42,
+          "text": "would.",
+          "startTimeSeconds": 522.183,
+          "endTimeSeconds": 522.406,
+          "sourceASRConfidence": 0.885,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 43,
+          "text": "bad",
+          "startTimeSeconds": 523.214,
+          "endTimeSeconds": 523.396,
+          "sourceASRConfidence": 0.765,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3096,
+          "windowLocalWordIndex": 44,
+          "text": "example.",
+          "startTimeSeconds": 523.436,
+          "endTimeSeconds": 523.88,
+          "sourceASRConfidence": 0.935,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        }
+      ],
+      "sourceOnlyNotNativeCaptionApproved": true,
+      "sourceLexicalFinalApproval": false,
+      "remainingWarnings": [
+        "#3094 alternative speech evidence511–525 not blindly added to #3096; comparisons around 'I guess so' and 'that was a bad example' differ",
+        "Original raw ~501–503 feud transcript overlaps words spoken at ~512; original source timestamp unsafe",
+        "Original CC has 'without' after fight while #3096 words omit it; verify true audio instead of inserting with a fabricated clock"
+      ]
+    },
+    {
+      "key": "NARRATOR_OMITTED_PREFIX",
+      "sourceRangeSeconds": [
+        1595,
+        1609.5
+      ],
+      "sourceIssueIds": [
+        3114
+      ],
+      "primaryObservationCount": 24,
+      "rawGlobalWhisperxWordCountInRange": 8,
+      "rawGlobalWhisperxOriginalIndexSample": [
+        {
+          "originalWordIndex": 1672,
+          "text": "overwhelming",
+          "seconds": [
+            1605.634,
+            1606.357
+          ]
+        },
+        {
+          "originalWordIndex": 1673,
+          "text": "aggression",
+          "seconds": [
+            1606.437,
+            1607.04
+          ]
+        },
+        {
+          "originalWordIndex": 1674,
+          "text": "that",
+          "seconds": [
+            1607.1,
+            1607.241
+          ]
+        },
+        {
+          "originalWordIndex": 1675,
+          "text": "blinds",
+          "seconds": [
+            1607.361,
+            1607.783
+          ]
+        },
+        {
+          "originalWordIndex": 1676,
+          "text": "them",
+          "seconds": [
+            1607.843,
+            1608.024
+          ]
+        },
+        {
+          "originalWordIndex": 1677,
+          "text": "to",
+          "seconds": [
+            1608.064,
+            1608.184
+          ]
+        },
+        {
+          "originalWordIndex": 1678,
+          "text": "everything",
+          "seconds": [
+            1608.425,
+            1608.907
+          ]
+        },
+        {
+          "originalWordIndex": 1679,
+          "text": "else.",
+          "seconds": [
+            1609.048,
+            1609.329
+          ]
+        }
+      ],
+      "relevantDubCCCues": [
+        {
+          "cue": 288,
+          "span": [
+            1593,
+            1596
+          ],
+          "dubCCText": "I've seen it."
+        },
+        {
+          "cue": 289,
+          "span": [
+            1598,
+            1605
+          ],
+          "dubCCText": "Be it sorcerer or cursed spirit, all are driven over the edge by the same thing."
+        },
+        {
+          "cue": 290,
+          "span": [
+            1605,
+            1610
+          ],
+          "dubCCText": "Overwhelming aggression that blinds them to everything else."
+        }
+      ],
+      "observedPausesOverPoint7Seconds": [
+        {
+          "afterWordIndex": 5,
+          "gapSeconds": 0.821,
+          "left": "spirit",
+          "right": "all"
+        },
+        {
+          "afterWordIndex": 15,
+          "gapSeconds": 0.821,
+          "left": "thing",
+          "right": "overwhelming"
+        }
+      ],
+      "alternateOverlappingASRHypothesesNotMerged": [],
+      "sourceTimedLocalAsrWordHypotheses": [
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 0,
+          "text": "be",
+          "startTimeSeconds": 1598.57,
+          "endTimeSeconds": 1598.69,
+          "sourceASRConfidence": 0.91,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 1,
+          "text": "it",
+          "startTimeSeconds": 1598.77,
+          "endTimeSeconds": 1598.91,
+          "sourceASRConfidence": 0.816,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 2,
+          "text": "sorcerer",
+          "startTimeSeconds": 1599.01,
+          "endTimeSeconds": 1599.711,
+          "sourceASRConfidence": 0.887,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 3,
+          "text": "or",
+          "startTimeSeconds": 1599.811,
+          "endTimeSeconds": 1599.891,
+          "sourceASRConfidence": 0.763,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 4,
+          "text": "cursed",
+          "startTimeSeconds": 1600.011,
+          "endTimeSeconds": 1600.412,
+          "sourceASRConfidence": 0.793,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 5,
+          "text": "spirit",
+          "startTimeSeconds": 1600.552,
+          "endTimeSeconds": 1601.032,
+          "sourceASRConfidence": 0.851,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 6,
+          "text": "all",
+          "startTimeSeconds": 1601.853,
+          "endTimeSeconds": 1602.053,
+          "sourceASRConfidence": 0.797,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 7,
+          "text": "are",
+          "startTimeSeconds": 1602.153,
+          "endTimeSeconds": 1602.254,
+          "sourceASRConfidence": 0.689,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 8,
+          "text": "driven",
+          "startTimeSeconds": 1602.314,
+          "endTimeSeconds": 1602.674,
+          "sourceASRConfidence": 0.774,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 9,
+          "text": "over",
+          "startTimeSeconds": 1602.814,
+          "endTimeSeconds": 1602.994,
+          "sourceASRConfidence": 0.854,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 10,
+          "text": "the",
+          "startTimeSeconds": 1603.034,
+          "endTimeSeconds": 1603.154,
+          "sourceASRConfidence": 0.799,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 11,
+          "text": "edge",
+          "startTimeSeconds": 1603.315,
+          "endTimeSeconds": 1603.475,
+          "sourceASRConfidence": 0.885,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 12,
+          "text": "by",
+          "startTimeSeconds": 1603.535,
+          "endTimeSeconds": 1603.655,
+          "sourceASRConfidence": 0.935,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 13,
+          "text": "the",
+          "startTimeSeconds": 1603.715,
+          "endTimeSeconds": 1603.815,
+          "sourceASRConfidence": 0.923,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 14,
+          "text": "same",
+          "startTimeSeconds": 1603.915,
+          "endTimeSeconds": 1604.276,
+          "sourceASRConfidence": 0.806,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 15,
+          "text": "thing",
+          "startTimeSeconds": 1604.416,
+          "endTimeSeconds": 1604.756,
+          "sourceASRConfidence": 0.634,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 16,
+          "text": "overwhelming",
+          "startTimeSeconds": 1605.577,
+          "endTimeSeconds": 1606.357,
+          "sourceASRConfidence": 0.861,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 17,
+          "text": "aggression",
+          "startTimeSeconds": 1606.438,
+          "endTimeSeconds": 1607.058,
+          "sourceASRConfidence": 0.879,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 18,
+          "text": "that",
+          "startTimeSeconds": 1607.098,
+          "endTimeSeconds": 1607.258,
+          "sourceASRConfidence": 0.864,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 19,
+          "text": "blinds",
+          "startTimeSeconds": 1607.358,
+          "endTimeSeconds": 1607.779,
+          "sourceASRConfidence": 0.894,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 20,
+          "text": "them",
+          "startTimeSeconds": 1607.839,
+          "endTimeSeconds": 1608.019,
+          "sourceASRConfidence": 0.894,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 21,
+          "text": "to",
+          "startTimeSeconds": 1608.059,
+          "endTimeSeconds": 1608.199,
+          "sourceASRConfidence": 0.849,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 22,
+          "text": "everything",
+          "startTimeSeconds": 1608.399,
+          "endTimeSeconds": 1608.88,
+          "sourceASRConfidence": 0.816,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        },
+        {
+          "originalDubLocalIssue": 3114,
+          "windowLocalWordIndex": 23,
+          "text": "else",
+          "startTimeSeconds": 1608.9,
+          "endTimeSeconds": 1609,
+          "sourceASRConfidence": 0.125,
+          "sourceTimedASRHypothesisOnly": true,
+          "unmodifiedOriginalIndexedWordClock": true
+        }
+      ],
+      "sourceOnlyNotNativeCaptionApproved": true,
+      "sourceLexicalFinalApproval": false,
+      "remainingWarnings": [
+        "First 16 aligned words 1598.570–1604.756 not represented in original episode word indexes",
+        "Retain separate source aligned lane and compare overlapping 'overwhelming aggression...' with original baseline; no reindexing"
+      ]
+    }
+  ],
+  "summary": {
+    "rangeCount": 5,
+    "selectedPrimarySourceTimedWordObservations": 257,
+    "distinctPrimarySourceIssues": [
+      3101,
+      3102,
+      3085,
+      3088,
+      3087,
+      3100,
+      3096,
+      3114
+    ],
+    "overlappingSourceIssueKeptAlternate": [
+      3094
+    ],
+    "allClocksAreDiagnosticASRNotApprovedNativeCaptions": true,
+    "remainingHighPriority": [
+      "1102–1110 triple Domain activation unsupported actor word align despite two local original dub diagnostics",
+      "1082–1093 contradictory English CC duplicates and no convincing aligned words",
+      "1415–1419 brief CC-only phrase",
+      "1693.393–1710.058 episode tail no CC or raw speech",
+      "other low-count CC cues such as Granite Blast ~1191–1195, 904–919 and 425–437 remain distinct potential gaps",
+      "raw319/320/321 and raw536–548 clock displacement; no raw retiming",
+      "source-caption Java-to-worker supplementary aligned transport not yet certified"
+    ]
+  },
+  "springFullEpisodeVerificationSubmitted": false,
+  "actualSpringReady": false,
+  "ambiguousSpanCountVerifiedZero": false,
+  "sourceNativeCaptionAuthorization": false,
+  "next": "Independent word/phrase reconciliation against original dub and CC for each source-aligned staged lane; de-duplicate same utterances and identify observed vs omitted vs uncertain dialogue without assuming silence. Source119 correction overlays and all genuine omissions must be closed before Spring READY."
+}
