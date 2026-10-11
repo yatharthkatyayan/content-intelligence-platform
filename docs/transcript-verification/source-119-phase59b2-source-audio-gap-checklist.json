@@ -149,7 +149,11 @@
         1693.393,
         1710.058
       ],
-      "status": "ACTUAL_AUDIO_TAIL_UNKNOWN"
+      "status": "SOURCE_MATCHED_LOCAL_ASR_POSSIBLE_REPEATED_VOICE_1692_1695_NO_CC_SECOND_MODEL_PENDING",
+      "evidenceIssues": [
+        3280,
+        3281
+      ]
     }
   ],
   "originalRawWordTimesChanged": false,
@@ -157,7 +161,7 @@
   "finalSpringSubmitted": false,
   "actorNativeCaptionsCertified": false,
   "renderAuthorized": false,
-  "nextAction": "Inspect terminal original-English-dub control #3277 before deciding if its phrase is lexical evidence; continue omission review with original dub source, never fabricate native clocks, then complete source119-only two correcting-pass reconciliation before Spring READY.",
+  "nextAction": "Read #3281 actual independent tail acoustic result then adjudicate repeated phrase/actor speech vs noise; 1416-1420 guided six words remain lexical/timing partial with two rejected words, four phrase-clock offsets must not globally retime raw, Spring READY blocked.",
   "newDiagnosticInProgress": null,
   "phase59B2Result": {
     "smallEn": {
@@ -187,5 +191,54 @@
     11.109,
     11.343
   ],
-  "clockOffsetWarning": "Four separate exact multiword source/raw matches indicate raw time placement about 11.1–11.34s early. Do not apply uniform offset."
+  "clockOffsetWarning": "Four separate exact multiword source/raw matches indicate raw time placement about 11.1–11.34s early. Do not apply uniform offset.",
+  "episodeTail": {
+    "smallEnIssue": 3280,
+    "status": "HTTP200",
+    "hypothesis": "I'm a mother. I'm a mother.",
+    "sourceWords": [
+      {
+        "text": "I'm",
+        "start": 1692.554,
+        "end": 1692.674,
+        "confidence": 0.357
+      },
+      {
+        "text": "a",
+        "start": 1692.734,
+        "end": 1692.815,
+        "confidence": 0.576
+      },
+      {
+        "text": "mother.",
+        "start": 1692.855,
+        "end": 1693.455,
+        "confidence": 0.655
+      },
+      {
+        "text": "I'm",
+        "start": 1693.676,
+        "end": 1693.796,
+        "confidence": 0.611
+      },
+      {
+        "text": "a",
+        "start": 1693.956,
+        "end": 1694.036,
+        "confidence": 0.692
+      },
+      {
+        "text": "mother.",
+        "start": 1694.056,
+        "end": 1694.657,
+        "confidence": 0.643
+      }
+    ],
+    "independentMediumEnIssue": 3281,
+    "independentStatus": "PROCESSING_AT_CHECKPOINT",
+    "originalDubCC": "NONE_AFTER_1693_393",
+    "originalFullRawAlignedWords": "NONE_AFTER_1693_393",
+    "interpretation": "Potential original dubbed speech or ASR hallucinated repetition; absence of model words after1694.657 cannot prove silence",
+    "verifiedActorDialogue": false
+  }
 }
