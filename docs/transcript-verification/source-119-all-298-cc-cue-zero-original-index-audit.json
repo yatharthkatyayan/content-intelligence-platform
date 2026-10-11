@@ -1011,27 +1011,27 @@
           1399.908,
           1400.192
         ],
-        "wording": "Yuta!",
-        "status": "LEXICALLY_ACCEPTED_SOURCE_FILE_CC_GUIDED",
+        "wording": "Yuu-chan! (user-confirmed original dub at 23:19)",
+        "status": "SUPERSEDED_BY_USER_CONFIRMED_ORIGINAL_DUB_YUU_CHAN",
         "evidence": [
           3319,
           3352
         ],
-        "caveat": "Older DB CC Yuu-chan conflicting; Groq didn't resolve at this timestamp; source-file acoustic guidance and canonical exact character address support Yuta; not by-ear verified"
+        "caveat": "Earlier prompted source CC-guided #3319/#3352 returned Yuta!, but user explicitly corrected actor spoken nickname; original source stored CC252 also spells Yuu-chan. Those prompted model outputs remain historical, NOT the current lexical answer. P05 native word timing for user-confirmed phrase still pending."
       },
       {
         "seconds": [
           215,
           223
         ],
-        "wording": "Blinding/Blinded repeated auditory impression; exact original actor-vs-music not established",
-        "status": "EXPLICITLY_REJECT_CORRUPTED_STORED_CC_BLIND_DATE",
+        "wording": "Unintelligible cursed-spirit muttering, ignore blinded/blinding for English actor captions",
+        "status": "USER_CONFIRMED_CURSED_SPIRIT_MUTTERING_EXCLUDED_FROM_HUMAN_ACTOR_WORDS",
         "evidence": [
           3341,
           3348,
           3353
         ],
-        "caveat": "Original-English source file CC-guided alignment supports Blinding once; OST titled Blinding covering this interval"
+        "caveat": "User explicitly resolved acoustic source category; do not transcribe mumbles as intelligible actor English words or interpret as absolute silence."
       },
       {
         "seconds": [
@@ -1054,14 +1054,14 @@
           1090
         ],
         "wording": "Repeated I'm not going to let you go unsupported",
-        "status": "UNSUPPORTED_DUPLICATE_CC_NOT_APPROVED_AS_ACTOR",
+        "status": "FOUR_SPEAKER_DOMAIN_CLASH_MAIN_WORDS_RECOVERED_SPEAKER_COMPLETENESS_STILL_AUDIT",
         "evidence": [
           3115,
           3116,
           3342,
           3350
         ],
-        "caveat": "Tight Groq I'm sorry at1082 not corroborated; no affirmative source actor evidence of this long repeated dialogue"
+        "caveat": "Scene has three Domain sorcerers Yuta Uro Ryu PLUS Rika. Do not conflate duplicate/overlap into one caller. Main recovered lines include Rika's Yuu-chan give him back; exact voices/cuts to be sourced from saved original track."
       },
       {
         "seconds": [
@@ -1087,12 +1087,12 @@
           1685
         ],
         "wording": "Ending theme / music lyrics, not authenticated actor dialogue",
-        "status": "NO_CREDIBLE_CHARACTER_SPEECH_FROM_CURRENT_EVIDENCE",
+        "status": "USER_SKIP_ENDING_CREDITS_AS_CHARACTER_DIALOGUE_FOR_NOW",
         "evidence": [
           3330,
           3343
         ],
-        "caveat": "External soundtrack listing names the ending theme starting 27:00 and supports not treating its lyrics as actor speech"
+        "caveat": "User excludes ending music/credits spoken actor transcription from current production for now; preserve archival song cues."
       }
     ],
     "externalReferences": [
