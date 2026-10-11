@@ -1621,13 +1621,27 @@
         "this?"
       ],
       "sourceTextEvidence": "SOURCE_ORIGINAL_ENGLISH_DUB_CC_CUE_237_AND_RAW_WHISPERX_3081",
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "actorNativeWordClockApproval": false,
       "risk": "Raw ASR collapsed full question into `How endless.`; original attached English dub CC237 explicitly reads `How am I going to end this?` followed by attack callout. This is a supported written replacement hypothesis, not independent verified actor phonetics. Additional actor-native word times not asserted.",
       "sourceRawText": "How endless.",
       "p03Adjudication": {
-        "status": "LEXICAL_UNRESOLVED_REQUIRE_ACTUAL_SOURCE_DUB_ADJUDICATION",
-        "reason": "Evidence in existing draft insufficient to declare exact full original English actor wording accepted yet. Do not confuse native word-clock uncertainty with the separately unresolved original lexical text.",
+        "status": "LEXICAL_SOURCE_EVIDENCE_APPROVED_TIMING_SEPARATE",
+        "reason": "Original English dubbed CC cue237 supplies complete 'How am I going to end this?' spoken sentence in exactly 1331-1333s; low-confidence global raw 1385-1386 has collapsed 'How endless.' and cannot safely supply native individual word times. The English dubbed CC is the available positive source lexical evidence, while the neighboring Granite Blast is a separate utterance.",
+        "originalEnglishDubSourceIds": [
+          3083,
+          3081
+        ],
+        "directChatGPTListeningPerformed": false,
+        "verifiedEffectiveWords": [
+          "How",
+          "am",
+          "I",
+          "going",
+          "to",
+          "end",
+          "this?"
+        ],
         "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
         "actorCaptionQaPassed": false
       }
@@ -2594,12 +2608,12 @@
     "detachedLexicallyApprovedUtteranceCount": 12,
     "detachedLexicallyOpenUtteranceCount": 1,
     "detachedLexicallyApprovedTokenCount": 33,
-    "provisionalIndexedExpandedSpansLexicallyApproved": 29,
-    "provisionalIndexedExpandedSpansUnresolved": 2,
+    "provisionalIndexedExpandedSpansLexicallyApproved": 30,
+    "provisionalIndexedExpandedSpansUnresolved": 1,
     "provisionalApprovedRawIndexCoverage": 57,
     "provisionalApprovedEffectiveTokenCount": 103,
-    "oneToOnePatchRowsLexicallyApprovedOrSuperseded": 70,
-    "oneToOnePatchRowsLexicallyOpen": 5
+    "oneToOnePatchRowsLexicallyApprovedOrSuperseded": 73,
+    "oneToOnePatchRowsLexicallyOpen": 2
   },
   "compactFullEpisodeDraftSpans": [
     {
@@ -4665,9 +4679,9 @@
         467.72,
         468.421
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "p03LexicalStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING"
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_DUB_CC_CONTEXT"
     },
     {
       "kind": "PROVISIONAL_EXPANDED_REPLACEMENT",
@@ -5450,9 +5464,9 @@
         715.105,
         715.426
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "p03LexicalStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING"
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_DUB_CC_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -7832,7 +7846,7 @@
         "end",
         "this?"
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
       "sourceIssueIds": [
         3081,
@@ -7845,7 +7859,7 @@
       "actorNativeWordClockApproval": false,
       "lexicalDecision": "SOURCE_DUB_CC_AND_RAW_CONTEXT_TEXT_REPAIR_APPLIED_P03;ACTOR_PHONETICS_AND_ADDED_WORD_CLOCKS_NOT_VERIFIED",
       "evidenceNote": "Raw ASR collapsed full question into `How endless.`; original attached English dub CC237 explicitly reads `How am I going to end this?` followed by attack callout. This is a supported written replacement hypothesis, not independent verified actor phonetics. Additional actor-native word times not asserted.",
-      "p03LexicalStatus": "OPEN_SOURCE_ACTOR_LEXICAL"
+      "p03LexicalStatus": "SOURCE_SUPPORTED_LEXICAL_APPROVED"
     },
     {
       "kind": "PROVISIONAL_EXPANDED_REPLACEMENT",
@@ -8502,9 +8516,9 @@
         1467.666,
         1467.827
       ],
-      "finalLexicalApproval": false,
+      "finalLexicalApproval": true,
       "sourceNativeWordClockApproval": false,
-      "p03LexicalStatus": "LEXICAL_OPEN_ACTOR_DUB_WORDING"
+      "p03LexicalStatus": "LEXICAL_APPROVED_SOURCE_DUB_CC_CONTEXT"
     },
     {
       "kind": "UNPATCHED_ORIGINAL_LEXICAL_DRAFT_NOT_ATTESTED",
@@ -9384,7 +9398,7 @@
     "Corrected original-speech text at raw1335-1342 and1387-1389 is applied in chronological integrated draft but original CC is partly degraded; native actor lexical final signoff and exact per-word timing remain separate, no confidence fabricated.",
     "Raw1385-1386 `How endless.` remains conflicting with corrupted source CC237; cannot auto-approve a guessed replacement."
   ],
-  "next": "P03 OPEN: 29/31 variable indexed phrasing spans lexically approved, 12/13 genuinely unindexed actor lines lexically approved and 70/75 one-to-one edits resolved or superseded. Remaining 2 expanded positions (16,21), 1 unindexed utterance (10), 5 one-to-one positions (518,701,714,1485,841), and independent entire-episode CC/actor real-speech gaps are true lexical blockers; selected-scene native word times belong P05. Spring not submitted/READY.",
+  "next": "P03 OPEN: 30/31 expanded phrase lexical corrections, 12/13 original unindexed actor phrases, and 73/75 one-to-one indexed edits reconciled as text. Remaining span index21 ('What does he mean?'), detached index10 ('Yuta' vs original Yu-chan), and 1:1 raw701 ('hair' vs 'hand') / raw841 ('Is' vs 'Has'), PLUS real speech gaps/credits/corrupted CC, must be responsibly disambiguated. No native per-added-word clock prerequisite to P03. Spring never submitted/READY.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -10875,6 +10889,7 @@
       13,
       14,
       15,
+      16,
       17,
       18,
       19,
@@ -10890,11 +10905,10 @@
       30
     ],
     "unresolvedSpanIndices": [
-      16,
       21
     ],
-    "approvedSpanCount": 29,
-    "unresolvedSpanCount": 2,
+    "approvedSpanCount": 30,
+    "unresolvedSpanCount": 1,
     "unindexedUtteranceLexicallyApproved": 10,
     "method": "Original source English-dub attached captions corroborated by prior local native original audio evidence when available, official technique/name spelling and existing two-pass review. Native per-added-word alignment deliberately not a lexical signoff condition. Never invent original indexed timings or claim direct ChatGPT listening.",
     "springReady": false,
@@ -10903,13 +10917,10 @@
   "p03OneToOneLexicalAdjudication": {
     "date": "2026-10-11",
     "sourceFile": "docs/transcript-verification/source-119-whole-episode-effective-text-working-overlay.json",
-    "approvedOrSupersededPatchCount": 70,
-    "remainingOpenPatchCount": 5,
+    "approvedOrSupersededPatchCount": 73,
+    "remainingOpenPatchCount": 2,
     "remainingOpenIndices": [
-      518,
       701,
-      714,
-      1485,
       841
     ],
     "subclasses": {
