@@ -6,7 +6,7 @@
   "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
   "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
   "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
-  "readiness": "P03_OPEN_75_INDEXED_TEXT_PATCHES_31_PROVISIONAL_PHRASE_SPANS_13_UNINDEXED_SOURCE_ACTOR_1990_FULL_CHRONOLOGICAL_TEXT_NOT_SPRING_READY",
+  "readiness": "P03_OPEN_75_INDEXED_TEXT_PATCHES_31_LEXICALLY_APPROVED_INDEXED_PHRASE_SPANS_14_UNINDEXED_SOURCE_ACTOR_1994_FULL_CHRONOLOGICAL_DRAFT_WORDS_NOT_SPRING_READY",
   "rawWords": 1733,
   "rawWhisperXWindowsPreserved": 140,
   "rawWordTimesImmutable": true,
@@ -2615,12 +2615,12 @@
     "draftEffectiveTokenCount": 1956,
     "netDeltaDraftTokens": 223,
     "verifiedWordsApproved": 0,
-    "detachedSourceUtterancesCount": 13,
-    "detachedSourceUtteranceCandidateTokens": 34,
+    "detachedSourceUtterancesCount": 14,
+    "detachedSourceUtteranceCandidateTokens": 38,
     "doNotConfuseDetachedWordsWithSpringIndexedTokens": true,
-    "detachedLexicallyApprovedUtteranceCount": 13,
+    "detachedLexicallyApprovedUtteranceCount": 14,
     "detachedLexicallyOpenUtteranceCount": 0,
-    "detachedLexicallyApprovedTokenCount": 34,
+    "detachedLexicallyApprovedTokenCount": 38,
     "provisionalIndexedExpandedSpansLexicallyApproved": 31,
     "provisionalIndexedExpandedSpansUnresolved": 0,
     "provisionalApprovedRawIndexCoverage": 57,
@@ -9411,7 +9411,7 @@
     "Corrected original-speech text at raw1335-1342 and1387-1389 is applied in chronological integrated draft but original CC is partly degraded; native actor lexical final signoff and exact per-word timing remain separate, no confidence fabricated.",
     "Raw1385-1386 `How endless.` remains conflicting with corrupted source CC237; cannot auto-approve a guessed replacement."
   ],
-  "next": "P03 still OPEN: 75/75 indexed one-to-one lexical draft edits,31/31 expanded spans,13/13 existing recovered unindexed original actor wordings lexical approved on applicable evidence. Need still independently resolve full episode actual actor speech coverage/false CC/music and include real omitted Domain/Rika utterances not yet sidecar accounted; construct truthful Spring verified full indexed submission then GET READY/0 ambiguous. Native word clocks on chosen clips only P05.",
+  "next": "P03 still OPEN: 75 indexed source text edits+31 indexed expanded phrases+14 true original-dub actor omissions (38 words) are now lexically source-corroborated; phrase around 1107 Rika's 'Yuu-chan, give him back!' is newly restored to chronological draft. Reconcile actual spoken-actor sound versus backing music around215–256/1082–1089, evacuation short shouts85–98, and original ending theme (confirmed by episode OST credits). No duplicated CC actor words, no invented clocks; prepare exact raw1733-index Spring lexical verification only when source completeness substantiated and independently GET READY.",
   "detachedOriginalDubSpokenUtteranceCandidates": [
     {
       "sourceClockEnvelope": [
@@ -10431,17 +10431,114 @@
         "nativeCaptionsApproved": false,
         "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
       }
+    },
+    {
+      "sourceClockEnvelope": [
+        1106.9,
+        1109.5
+      ],
+      "originalDubCcCues": [
+        196,
+        197
+      ],
+      "originalEnglishDubCcText": "Yu-chan, Yu-chan, give give him him back! [original source DB CC duplicated]; source CC-guided original dubbed audio #3284 returns Yuta!, Give, him and rejects native back clock; Groq Free original English dub #3342 returns 'Yuu-chan, give him back!'",
+      "lexicalDraftWords": [
+        "Yuu-chan,",
+        "give",
+        "him",
+        "back!"
+      ],
+      "sourceNativeClockHypotheses": [
+        {
+          "word": "Yuta!",
+          "seconds": [
+            1107.138,
+            1107.521
+          ],
+          "score": 0.534,
+          "sourceControlIssue": 3284,
+          "alignmentMethod": "SOURCE_ORIGINAL_CC_GUIDED",
+          "actorByEarApproved": false,
+          "note": "Canonical name hypothesis not native lexical proof of exact suffix"
+        },
+        {
+          "word": "Give",
+          "seconds": [
+            1107.602,
+            1107.784
+          ],
+          "score": 0.484,
+          "sourceControlIssue": 3284,
+          "alignmentMethod": "SOURCE_ORIGINAL_CC_GUIDED",
+          "actorByEarApproved": false
+        },
+        {
+          "word": "him",
+          "seconds": [
+            1108.328,
+            1108.59
+          ],
+          "score": 0.708,
+          "sourceControlIssue": 3284,
+          "alignmentMethod": "SOURCE_ORIGINAL_CC_GUIDED",
+          "actorByEarApproved": false
+        }
+      ],
+      "sourceWordClockRejects": [
+        {
+          "word": "back!",
+          "reason": "Original CC-guided #3284 did not certify native word clock; Groq #3342/#3351 lexical text supports 'back!' but native word clocks cannot be promoted."
+        }
+      ],
+      "originalRawNeighborIndices": [
+        1106,
+        1107
+      ],
+      "originalRawNeighborSeconds": [
+        1103.327,
+        1107.306
+      ],
+      "rawIndexAnchored": false,
+      "capturedInIndexedSpringVerification": false,
+      "finalActorNativeLexicalSignoff": true,
+      "nativeWordClocksCertified": false,
+      "sourceControlIds": [
+        3081,
+        3083,
+        3115,
+        3116,
+        3284,
+        3342,
+        3351
+      ],
+      "provenance": "Genuine original English dub Rika cry near the Domain clash, entirely omitted/merged into full source WhisperX raw1106 ('Even') ->1107 ('if') although 1106 is already evidence-corrected to Domain Expansion. Original attached CC cue196 independently says Yu-chan/give/him/back with word repetitions artefacts; actual English actor audio-guided #3284 supports name, Give, him; Groq Free #3342 independently transcribes 'Yuu-chan, give him back!', narrow #3351 phonetically misrenders name 'Future' but keeps give him back. One real four-word utterance is the lexically justified effective phrase; preserve Yuta/Yuu-chan form ambiguity in provenance rather than asserting direct ChatGPT listening. Apply scene-specific native clock QA only if selected.",
+      "reviewRequired": "P05_NATIVE_CAPTION_WORD_CLOCK_ALIGNMENT_ONLY_IF_SELECTED",
+      "p03LexicalAdjudication": {
+        "status": "LEXICAL_APPROVED_ORIGINAL_DUB_CC_AND_INDEPENDENT_GROQ_PHRASE",
+        "approvedWording": "Yuu-chan, give him back!",
+        "reason": "Actor speaker Rika + original dubbed CC cue196 + 1079-1116s Groq Free #3342 support exact lexical phrase, with adjacent local original actor word alignments #3284. Narrow Groq misrecognizes 'Yuu-chan' as 'Future', not reliable contrary lexical evidence. 'Yuta!' canonical name alternative remains recorded for later caption check; no two repeated 'Yu-chan' or 'give give' are accepted as duplicate actor words.",
+        "evidenceControlIssues": [
+          3083,
+          3284,
+          3342,
+          3351
+        ],
+        "nativeWordTimeStatus": "PENDING_SELECTED_SCENE_QA",
+        "nativeCaptionsApproved": false,
+        "byEarChatGPTListening": false,
+        "scope": "LEXICAL_ONLY_P03_NOT_TIMING_P05"
+      }
     }
   ],
-  "fullEpisodeChronologicalReviewDraftTextIncludingUnindexedCandidate": "With supplies being limited, we'll need to add a rule allowing passage in and out of the colony. But I can't afford to let players like Dhruv, who attack people indiscriminately, leave the barriers. I should wait until the players like him are eliminated from the other colonies first. Communication between colonies is a must. There's the two rules Fushiguro proposed, a means of communication and passage in and out of the colonies, so we'll need four additional rules to get the situation under control. Everyone's still at their physical and emotional limit from Shibuya. Gojo, I won't let you kill your best friend twice. I'll kill Kenjaku myself. I'll get the 400 points on my own. Okay, you can all come out now. I think we should continue making our way north to the edge of the barrier. Can you carry me? Just hang in there, sweetheart. Why don't we take a quick rest? We're safe here. This stadium was being controlled by the sorcerer I just defeated. Any player that comes along will be pretty hesitant to... What's that sound? Quick, get into the stadium. Let's go! Hurry up. Help! Help me! Wait, are these cockroaches real? Rika, knock it down, hurry! Kogane, is that a player? Yes, that is a player called Kurourushi. So some players are cursed spirits. being watched likely it's the other two players with high points why do you interfere Kurourushi is a cursed spirit. Why do you kill us? I can exorcise it. I just have to drive positive energy from my reverse cursed technique into its body. I can ask you the same question, but because I like the taste of iron! I don't want those other two players to know I can use reverse cursed technique. Rika's protecting everyone in the stadium, so I have to exorcise Kurourushi without using Rika or my reverse cursed technique. I've gained five points for a kill. I see that you can use Reverse cursed technique. What was that? A strike? My arm is back to normal. I feel fine. Her technique probably manipulates space, but I guess she can't use that space to crush her opponents. It seems to create distortions like a funhouse mirror. You're wondering about my technique? It treats the sky as a surface. Here, let me show you. She's revealing her technique. Hurry up and attack already. I have to ask, you're not someone who's gonna complain about getting killed, are you? I mean, I can understand powerless people getting desperate for points, but a strong person like you can claim points whenever they want. So what's your reason for actively seeking a fight? This little brat. Seriously? Are you modern day sorcerers that casual about incarnation? To us from the old school, this means coming back from the dead. People who lived out their lives without regrets wouldn't accept Kenjaku's offer would they He's really pissing me off. I like to think of the culling game as the first step toward a chance at a second life. Keep in mind that Kenjaku set the stage for this. Anything could happen. We need to earn points to prepare ourselves. I wonder if someone like you has any friends or lovers. Huh? You know what? Until recently I didn't have any friends either not that I feel sorry for you. This feeling. It's like he's hunting for things that trigger me. Your pain was caused thousands of years ago. The people alive today have nothing to do with your regrets. How many have to die until you finally feel avenged? Wait just a minute. Are you one of the Fujiwara? How can anyone from your bloodline understand me? Granite Blast! It came from that rooftop. Too close for comfort. Even with Rika protecting the stadium. A direct hit from an attack on that level will leave several people dead. So I have to take Ishigori out first. Now that Kurourushi and Dhruv are gone, I have no reason to let Ishigori run free. I'll take both him and Okkotsu out. Granite Blast! Come on, don't disappoint me. He's gone. No, that's where Okkotsu dug a hole earlier. Can't you fight without blowing up everything around you? Oh, but that won't satisfy my hunger, Okkotsu. Would you tell a starving kid with a feast in front of him to take his time and eat slower? Wouldn't anyone? I guess so. Most probably would. That was a bad example. My first run at life was in completely lacking flavor. Some of the guys I fought had real backbone. I even met a nice woman too. Frankly, it'd be hard to say I had any regrets at all. This vague hunger I constantly feel is always gnawing at me, Okkotsu. Everyone's always wondering what I'm so unsatisfied about? These cigarettes have a slightly sweet aftertaste. You know what it was? There was no dessert in my life. Here it comes. Why am I unsatisfied? I think you know I'm unsatisfied because I'm not fulfilled! You better not be crushed! Hey, watch the hair. Nice. Not calling your shikigami? I can't right now. Not with you going wild. Oh, that's a shame. He's probably trying to limit where I can go. But I'll break through. Head on! Sweet! That's it, Okkotsu! Keep on coming! His cursed energy... so precise! Here's your reward! Uh-oh. I overheated my hand. You're good, Okkotsu. could you be the one Are you my dessert? You're great! Best I've seen so far! What I strike isn't the person, but the surface of the sky. Thin Ice Breaker! Get lost! You pile of vomit! Shut your mouth, Dickcheese! This guy's resilient. Glad you're alive. I wanted to torment you some more. What a hit. That was the first time I've been forced to eat my old technique. Reverse cursed technique is a pain to deal with, but it burns cursed energy like crazy. We're finally seeing the bottom of your reserves, Okkotsu. No matter how high-end the sweet shop is, seeing the displays empty at closing time is always disappointing. Guess it wasn't you I wanted to gain more distance from everyone in the stadium Keep them out of harm's way. Oh well. Come to me, Rika. Give me everything! Has Shikigami completely manifested? How does that work? And he's swelling with cursed energy again? Which would you like, Yuta? Thank you. I'll take that one. Rika is the stockpile of cursed energy and the externalization of Okkotsu's technique. It remained with him after Rika Orimoto passed on. While connected to Rika through the ring, he gains the following. Use of his cursed technique, the complete manifestation of Rika, and the cursed energy supplied by Rika. Rika. Yuta can remain connected to Rika for five minutes. Okay, let's go. Don't underestimate me. Don't move. Snake eyes and fangs. I can't move. You are super sweet, huh? We got it. Great! Yeah! That was close. You can't get rid of me that You! You hurt Yuta! What now? Let's go! Even with this, I can't fully block it. Wanna go? Thin Ice Breaker! I've still got a strong appetite Let's keep chowing down always you, Fujiwara. You're always getting in my way. Are you that afraid of me? Afraid of me becoming my own person? Okkotsu defeated Dhruv Lakdawalla, whose technique made the path of his shikigami into his domain, which cut into anything touched. This is Dhruv's technique. Does that mean Okkotsu's technique is copy? I don't know what my ancestors did to you, but that has nothing to do with me. If you live only for your own sake, you're eventually going to reach your limit. Shut up. Live for the sake of others? You think I'll eventually reach my limit? Stop barking those things at me! It's easy for you to say you've already become someone! Quit your whining! Because at this point... words are meaningless! Domain Expansion! if it tries to penetrate the barrier later ain't gonna drag this out Let's settle this nice and sweet At that moment the black devil of the modern age I told you I like the taste of iron! Flew into the barriers. Kurourushi had completed Parthenogenesis before going dormant. So Kurourushi was still alive and well as a cursed spirit. The complex forces of their domains had been keeping the three sorcerers in check. But this intruder... was unexpected, And so the barriers collapsed. Kudo Urushi's still alive! Tim, I can't use my technique right after domain expansion. How dare you take my arm! Fujiwara! Enough, Uro quiet You and the roach were never invited to my table Granite Blast! Ishigori's technique is cursed energy discharge. It's an extremely simple attack, but it performs just as well, even when his technique is burnt out. Now... Welcome to my table, Okkotsu. Rika, let's go. Okkotsu can discharge a high volume of cursed energy, but only while Rika is completely manifested. However, his maximum output is slightly inferior to Ishigori's. So he planned to charge and unleash his cursed energy before Ishigori reached maximum output. But he changed his mind. 400 years of longing. The intense gaze full of that hunger melted Yuta Okkotsu's heart, even though he would likely never find meaning in fighting. All right, just this once. Hmm! That was some seriously sweet stuff, Okkotsu! That a boy! Let's keep this dinner party going! That big thing can fire on its own, but its force is weak after domain expansion and a meal with me even you haven't had enough time to digest and recover your full strength. How am I going to end this? Granite Blast! But Okkotsu's technique... had already recovered. He's using Uro's technique! I knew he was more than just a cursed speech user. And I figured that big thing probably had a different technique from Okkotsu's too. So that's it. Okkotsu's technique is copy. But there should be strenuous conditions on it. When did he satisfy those conditions? While I wasn't looking? Maybe there aren't any! That was when he did it! Thin Ice Breaker! Five minutes. Okkotsu's connection to Rika was severed. Yuta! Is this the feeling? There's still more after going all out! This is what it's like to eat dessert. No! We're done. What? What does he mean? Was that my technique? I see. He sent it sailing back to me. Using Uro's technique. Thank you, Okkotsu. I'm full now. Okkotsu, you're too soft. That's not a compliment. Sparing the life of a sorcerer who fought to kill you. There's nothing to gain from killing you. Uro told me the same thing. You mean that woman's still alive Well I guess my blast was weaker after my domain expansion Hey what was it she kept going on about Were having a lover spat? Yeah, something like that. Yeah, don't let her get to you. There's nothing I can say to that woman to change her mind. Anything I do say will lead to violence. You see it's because I'm blessed Is that how it works Because frankly I don't get it Well regardless can I have your points Huh? Now I get it. So if we didn't give you our points, you would have killed us, right? I'm not so sure about that. All I know is you should be grateful to my friends. You're the one who's going to reach your limit. I've seen be it sorcerer or cursed spirit all are driven over the edge by the same thing overwhelming aggression that blinds them to everything else. Like a calamity. You could hear me Oh, she'll I'm going to die! kissed I got it That they don't need more cut out for that kind of Oh, I'm so sorry, I'm so sorry, I'm so sorry, I'm so sorry, I'm so sorry. I've been waiting for you since you've been here",
+  "fullEpisodeChronologicalReviewDraftTextIncludingUnindexedCandidate": "With supplies being limited, we'll need to add a rule allowing passage in and out of the colony. But I can't afford to let players like Dhruv, who attack people indiscriminately, leave the barriers. I should wait until the players like him are eliminated from the other colonies first. Communication between colonies is a must. There's the two rules Fushiguro proposed, a means of communication and passage in and out of the colonies, so we'll need four additional rules to get the situation under control. Everyone's still at their physical and emotional limit from Shibuya. Gojo, I won't let you kill your best friend twice. I'll kill Kenjaku myself. I'll get the 400 points on my own. Okay, you can all come out now. I think we should continue making our way north to the edge of the barrier. Can you carry me? Just hang in there, sweetheart. Why don't we take a quick rest? We're safe here. This stadium was being controlled by the sorcerer I just defeated. Any player that comes along will be pretty hesitant to... What's that sound? Quick, get into the stadium. Let's go! Hurry up. Help! Help me! Wait, are these cockroaches real? Rika, knock it down, hurry! Kogane, is that a player? Yes, that is a player called Kurourushi. So some players are cursed spirits. being watched likely it's the other two players with high points why do you interfere Kurourushi is a cursed spirit. Why do you kill us? I can exorcise it. I just have to drive positive energy from my reverse cursed technique into its body. I can ask you the same question, but because I like the taste of iron! I don't want those other two players to know I can use reverse cursed technique. Rika's protecting everyone in the stadium, so I have to exorcise Kurourushi without using Rika or my reverse cursed technique. I've gained five points for a kill. I see that you can use Reverse cursed technique. What was that? A strike? My arm is back to normal. I feel fine. Her technique probably manipulates space, but I guess she can't use that space to crush her opponents. It seems to create distortions like a funhouse mirror. You're wondering about my technique? It treats the sky as a surface. Here, let me show you. She's revealing her technique. Hurry up and attack already. I have to ask, you're not someone who's gonna complain about getting killed, are you? I mean, I can understand powerless people getting desperate for points, but a strong person like you can claim points whenever they want. So what's your reason for actively seeking a fight? This little brat. Seriously? Are you modern day sorcerers that casual about incarnation? To us from the old school, this means coming back from the dead. People who lived out their lives without regrets wouldn't accept Kenjaku's offer would they He's really pissing me off. I like to think of the culling game as the first step toward a chance at a second life. Keep in mind that Kenjaku set the stage for this. Anything could happen. We need to earn points to prepare ourselves. I wonder if someone like you has any friends or lovers. Huh? You know what? Until recently I didn't have any friends either not that I feel sorry for you. This feeling. It's like he's hunting for things that trigger me. Your pain was caused thousands of years ago. The people alive today have nothing to do with your regrets. How many have to die until you finally feel avenged? Wait just a minute. Are you one of the Fujiwara? How can anyone from your bloodline understand me? Granite Blast! It came from that rooftop. Too close for comfort. Even with Rika protecting the stadium. A direct hit from an attack on that level will leave several people dead. So I have to take Ishigori out first. Now that Kurourushi and Dhruv are gone, I have no reason to let Ishigori run free. I'll take both him and Okkotsu out. Granite Blast! Come on, don't disappoint me. He's gone. No, that's where Okkotsu dug a hole earlier. Can't you fight without blowing up everything around you? Oh, but that won't satisfy my hunger, Okkotsu. Would you tell a starving kid with a feast in front of him to take his time and eat slower? Wouldn't anyone? I guess so. Most probably would. That was a bad example. My first run at life was in completely lacking flavor. Some of the guys I fought had real backbone. I even met a nice woman too. Frankly, it'd be hard to say I had any regrets at all. This vague hunger I constantly feel is always gnawing at me, Okkotsu. Everyone's always wondering what I'm so unsatisfied about? These cigarettes have a slightly sweet aftertaste. You know what it was? There was no dessert in my life. Here it comes. Why am I unsatisfied? I think you know I'm unsatisfied because I'm not fulfilled! You better not be crushed! Hey, watch the hair. Nice. Not calling your shikigami? I can't right now. Not with you going wild. Oh, that's a shame. He's probably trying to limit where I can go. But I'll break through. Head on! Sweet! That's it, Okkotsu! Keep on coming! His cursed energy... so precise! Here's your reward! Uh-oh. I overheated my hand. You're good, Okkotsu. could you be the one Are you my dessert? You're great! Best I've seen so far! What I strike isn't the person, but the surface of the sky. Thin Ice Breaker! Get lost! You pile of vomit! Shut your mouth, Dickcheese! This guy's resilient. Glad you're alive. I wanted to torment you some more. What a hit. That was the first time I've been forced to eat my old technique. Reverse cursed technique is a pain to deal with, but it burns cursed energy like crazy. We're finally seeing the bottom of your reserves, Okkotsu. No matter how high-end the sweet shop is, seeing the displays empty at closing time is always disappointing. Guess it wasn't you I wanted to gain more distance from everyone in the stadium Keep them out of harm's way. Oh well. Come to me, Rika. Give me everything! Has Shikigami completely manifested? How does that work? And he's swelling with cursed energy again? Which would you like, Yuta? Thank you. I'll take that one. Rika is the stockpile of cursed energy and the externalization of Okkotsu's technique. It remained with him after Rika Orimoto passed on. While connected to Rika through the ring, he gains the following. Use of his cursed technique, the complete manifestation of Rika, and the cursed energy supplied by Rika. Rika. Yuta can remain connected to Rika for five minutes. Okay, let's go. Don't underestimate me. Don't move. Snake eyes and fangs. I can't move. You are super sweet, huh? We got it. Great! Yeah! That was close. You can't get rid of me that You! You hurt Yuta! What now? Let's go! Even with this, I can't fully block it. Wanna go? Thin Ice Breaker! I've still got a strong appetite Let's keep chowing down always you, Fujiwara. You're always getting in my way. Are you that afraid of me? Afraid of me becoming my own person? Okkotsu defeated Dhruv Lakdawalla, whose technique made the path of his shikigami into his domain, which cut into anything touched. This is Dhruv's technique. Does that mean Okkotsu's technique is copy? I don't know what my ancestors did to you, but that has nothing to do with me. If you live only for your own sake, you're eventually going to reach your limit. Shut up. Live for the sake of others? You think I'll eventually reach my limit? Stop barking those things at me! It's easy for you to say you've already become someone! Quit your whining! Because at this point... words are meaningless! Domain Expansion! Yuu-chan, give him back! if it tries to penetrate the barrier later ain't gonna drag this out Let's settle this nice and sweet At that moment the black devil of the modern age I told you I like the taste of iron! Flew into the barriers. Kurourushi had completed Parthenogenesis before going dormant. So Kurourushi was still alive and well as a cursed spirit. The complex forces of their domains had been keeping the three sorcerers in check. But this intruder... was unexpected, And so the barriers collapsed. Kudo Urushi's still alive! Tim, I can't use my technique right after domain expansion. How dare you take my arm! Fujiwara! Enough, Uro quiet You and the roach were never invited to my table Granite Blast! Ishigori's technique is cursed energy discharge. It's an extremely simple attack, but it performs just as well, even when his technique is burnt out. Now... Welcome to my table, Okkotsu. Rika, let's go. Okkotsu can discharge a high volume of cursed energy, but only while Rika is completely manifested. However, his maximum output is slightly inferior to Ishigori's. So he planned to charge and unleash his cursed energy before Ishigori reached maximum output. But he changed his mind. 400 years of longing. The intense gaze full of that hunger melted Yuta Okkotsu's heart, even though he would likely never find meaning in fighting. All right, just this once. Hmm! That was some seriously sweet stuff, Okkotsu! That a boy! Let's keep this dinner party going! That big thing can fire on its own, but its force is weak after domain expansion and a meal with me even you haven't had enough time to digest and recover your full strength. How am I going to end this? Granite Blast! But Okkotsu's technique... had already recovered. He's using Uro's technique! I knew he was more than just a cursed speech user. And I figured that big thing probably had a different technique from Okkotsu's too. So that's it. Okkotsu's technique is copy. But there should be strenuous conditions on it. When did he satisfy those conditions? While I wasn't looking? Maybe there aren't any! That was when he did it! Thin Ice Breaker! Five minutes. Okkotsu's connection to Rika was severed. Yuta! Is this the feeling? There's still more after going all out! This is what it's like to eat dessert. No! We're done. What? What does he mean? Was that my technique? I see. He sent it sailing back to me. Using Uro's technique. Thank you, Okkotsu. I'm full now. Okkotsu, you're too soft. That's not a compliment. Sparing the life of a sorcerer who fought to kill you. There's nothing to gain from killing you. Uro told me the same thing. You mean that woman's still alive Well I guess my blast was weaker after my domain expansion Hey what was it she kept going on about Were having a lover spat? Yeah, something like that. Yeah, don't let her get to you. There's nothing I can say to that woman to change her mind. Anything I do say will lead to violence. You see it's because I'm blessed Is that how it works Because frankly I don't get it Well regardless can I have your points Huh? Now I get it. So if we didn't give you our points, you would have killed us, right? I'm not so sure about that. All I know is you should be grateful to my friends. You're the one who's going to reach your limit. I've seen be it sorcerer or cursed spirit all are driven over the edge by the same thing overwhelming aggression that blinds them to everything else. Like a calamity. You could hear me Oh, she'll I'm going to die! kissed I got it That they don't need more cut out for that kind of Oh, I'm so sorry, I'm so sorry, I'm so sorry, I'm so sorry, I'm so sorry. I've been waiting for you since you've been here",
   "reviewWordCounts": {
     "originalRawIndexed": 1733,
     "effectiveIndexedDraftCandidates": 1956,
-    "detachedSourceSpeechCandidateWords": 34,
-    "combinedChronologicalDraftCandidates": 1990,
-    "detachedUtterancesLexicallyApproved": 13,
+    "detachedSourceSpeechCandidateWords": 38,
+    "combinedChronologicalDraftCandidates": 1994,
+    "detachedUtterancesLexicallyApproved": 14,
     "detachedUtterancesLexicallyOpen": 0,
-    "detachedLexicallyApprovedTokenCount": 34
+    "detachedLexicallyApprovedTokenCount": 38
   },
   "appliedCurrentP03TextCorrections": {
     "date": "2026-10-11",
@@ -10886,7 +10983,8 @@
       9,
       10,
       11,
-      12
+      12,
+      13
     ],
     "lexicallyUnresolvedUtteranceIndexes": [],
     "sourceNativeWordTimingFullyAcceptedCount": 0,
@@ -11184,6 +11282,27 @@
       "Source ~215-256 Groq repeated 'Blind date' like corrupted original CC whereas local small.en returned zero and Japanese-source English subtitles read Blind/Blinding; neither exact word nor silence is proved.",
       "Any Groq correction is an independent lexical second opinion only, never replaces immutable source WHISPER_X 1733 original indexes, timestamps, 140 cache windows, nor establishes Spring READY."
     ],
-    "sourceWideActorSpeechFullyAccepted": false
+    "sourceWideActorSpeechFullyAccepted": false,
+    "p03DomainRikaMissingSpeechRecovery": {
+      "actor": "Rika",
+      "seconds": [
+        1106.9,
+        1109.5
+      ],
+      "words": [
+        "Yuu-chan,",
+        "give",
+        "him",
+        "back!"
+      ],
+      "evidence": [
+        3083,
+        3284,
+        3342,
+        3351
+      ],
+      "nativeCaptionTimes": "PENDING_SELECTED_SCENE_QA",
+      "springOriginalRawIndexRange": null
+    }
   }
 }
