@@ -1,0 +1,61 @@
+{
+  "schema": "source119-phase58c-index766-context-and-source-audio-corroborated-proposal-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "originalRawWordIndex": 766,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "originalWord": {
+    "text": "own",
+    "startTimeSeconds": 757.164,
+    "endTimeSeconds": 757.304,
+    "confidence": 0.571
+  },
+  "proposedEffectiveText": "old",
+  "actualEnglishDubClosedCaption": {
+    "cueIndex": 138,
+    "text": "What a hit. That was the first time I've been forced to eat my old technique.",
+    "cueSeconds": [
+      753,
+      758
+    ]
+  },
+  "genuineLocalOriginalDubDiagnostic": {
+    "issue": 3265,
+    "httpStatus": 200,
+    "engine": "WHISPER_X",
+    "model": "small.en",
+    "windowSeconds": [
+      751,
+      763
+    ],
+    "audioStreamIndex": 1,
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "spokenWordHypothesis": "old",
+    "sourceAlignedSeconds": [
+      757.177,
+      757.297
+    ],
+    "confidence": 0.837
+  },
+  "provenance": "Original full model ASR says own; original English dub CC independently says old, and actual separately aligned original-stream local small.en ASR says old. Audibly consumed model-original-dub audio? No. Do not equate text evidence with model-human phonetic hearing.",
+  "evidenceDecision": "STRONGLY_CORROBORATED_TEXT_ONLY_WORD_766_PROPOSE_OLD_NOT_FINAL",
+  "originalTimestampRetained": true,
+  "rawWhisperxRewritten": false,
+  "alreadySubmittedToSpring": false,
+  "finalEffectiveVerifiedWordApproved": false,
+  "originalDubEntireEpisodeAcousticallyVerified": false,
+  "nativeDubCaptionWordTimingCertified": false,
+  "allOriginalDubOmissionsReconciled": false,
+  "captionReadiness": "BLOCKED",
+  "countAccounting": {
+    "previousPhase58BOriginalCandidateCount": 68,
+    "previousStageCount": 59,
+    "additionalHistoricalCandidateIndex": 766,
+    "nowEvidenceSupportedStagedCandidateCountIncluding766": 60,
+    "totalPotentialDistinctIndexedCandidatesIncluding766": 69,
+    "originalNineStillQuarantined": true
+  },
+  "next": "Include index766 one-word old proposal in final evidence approval if both targeted correction passes and true omitted speech source evidence are reconciled; preserve exact original start/end word times; Spring verification READY must be separately submitted and read back with zero ambiguities."
+}
