@@ -92,9 +92,10 @@
         1419
       ],
       "evidenceIssues": [
-        3277
+        3277,
+        3278
       ],
-      "status": "NEW_LOCAL_DIAGNOSTIC_PROCESSING_AT_CHECKPOINT"
+      "status": "INDEPENDENT_GUIDED_ACOUSTIC_PARTIAL_SIX_WORDS_TWO_UNALIGNED"
     },
     {
       "seconds": [
@@ -156,5 +157,35 @@
   "finalSpringSubmitted": false,
   "actorNativeCaptionsCertified": false,
   "renderAuthorized": false,
-  "nextAction": "Inspect terminal original-English-dub control #3277 before deciding if its phrase is lexical evidence; continue omission review with original dub source, never fabricate native clocks, then complete source119-only two correcting-pass reconciliation before Spring READY."
+  "nextAction": "Inspect terminal original-English-dub control #3277 before deciding if its phrase is lexical evidence; continue omission review with original dub source, never fabricate native clocks, then complete source119-only two correcting-pass reconciliation before Spring READY.",
+  "newDiagnosticInProgress": null,
+  "phase59B2Result": {
+    "smallEn": {
+      "issue": 3277,
+      "httpStatus": 200,
+      "words": 0
+    },
+    "guided": {
+      "issue": 3278,
+      "httpStatus": 200,
+      "acceptedWords": 6,
+      "rejectedWords": [
+        "like",
+        "to"
+      ],
+      "alignedSeconds": [
+        1416.599,
+        1419.883
+      ],
+      "reviewRequired": true
+    },
+    "rawClockStatus": "UNCHANGED"
+  },
+  "clockOffsetObservations": [
+    11.324,
+    11.107,
+    11.109,
+    11.343
+  ],
+  "clockOffsetWarning": "Four separate exact multiword source/raw matches indicate raw time placement about 11.1–11.34s early. Do not apply uniform offset."
 }
