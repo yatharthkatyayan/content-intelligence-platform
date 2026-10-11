@@ -1,0 +1,2030 @@
+{
+  "schema": "source119-phase59b4-original-dub-source-clock-recovery-v1",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+  "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+  "sourceAudioStream": 1,
+  "sourceWindowIssues": [
+    3101,
+    3102
+  ],
+  "originalTranscriptContextIssue": 3081,
+  "embeddedOriginalDubCCIssue": 3083,
+  "examinedRangeSeconds": [
+    173,
+    199
+  ],
+  "status": "SOURCE_MATCHED_DIALOGUE_GAP_RECOVERY_STAGED__NOT_FINAL_EFFECTIVE_TEXT__SPRING_NOT_READY",
+  "extraction": "Reuse completed existing original audio stream1 small.en diagnostics #3101 (173–187s) and #3102 (185–199s) and exact unchanged imported #3081 raw original words. Merge only identically spelled nearby source events at <=80ms start and <=150ms end into a common evidence entry; retain both source issue alignments. Proximity classes are diagnostics, not verified actor phonemes or a native per-word timing certificate. Include overlapping raw neighbors, retain CC approximate cues separately.",
+  "counts": {
+    "rawWordsIn173to199": 28,
+    "sourceLocalEventsAfterSimpleDedup": 58,
+    "rawSameWordNearby": 20,
+    "rawLexicalOrClockCollision": 9,
+    "rawWordClockGap": 29
+  },
+  "sourceOriginalIndexedWords": [
+    {
+      "originalIndex": 230,
+      "text": "why",
+      "start": 173.349,
+      "end": 173.79,
+      "confidence": 0.902
+    },
+    {
+      "originalIndex": 231,
+      "text": "do",
+      "start": 173.831,
+      "end": 173.971,
+      "confidence": 0.756
+    },
+    {
+      "originalIndex": 232,
+      "text": "you",
+      "start": 174.031,
+      "end": 174.171,
+      "confidence": 0.89
+    },
+    {
+      "originalIndex": 233,
+      "text": "interfere",
+      "start": 174.332,
+      "end": 175.274,
+      "confidence": 0.605
+    },
+    {
+      "originalIndex": 234,
+      "text": "Kuro",
+      "start": 175.554,
+      "end": 175.955,
+      "confidence": 0.745
+    },
+    {
+      "originalIndex": 235,
+      "text": "Rushi",
+      "start": 176.076,
+      "end": 176.477,
+      "confidence": 0.812
+    },
+    {
+      "originalIndex": 236,
+      "text": "is",
+      "start": 176.517,
+      "end": 176.597,
+      "confidence": 0.616
+    },
+    {
+      "originalIndex": 237,
+      "text": "a",
+      "start": 176.657,
+      "end": 176.677,
+      "confidence": 0.997
+    },
+    {
+      "originalIndex": 238,
+      "text": "cursed",
+      "start": 176.737,
+      "end": 177.058,
+      "confidence": 0.824
+    },
+    {
+      "originalIndex": 239,
+      "text": "ask",
+      "start": 177.062,
+      "end": 177.562,
+      "confidence": 0.69
+    },
+    {
+      "originalIndex": 240,
+      "text": "you",
+      "start": 177.823,
+      "end": 178.284,
+      "confidence": 0.855
+    },
+    {
+      "originalIndex": 241,
+      "text": "the",
+      "start": 178.384,
+      "end": 178.504,
+      "confidence": 0.685
+    },
+    {
+      "originalIndex": 242,
+      "text": "same",
+      "start": 178.544,
+      "end": 178.824,
+      "confidence": 0.485
+    },
+    {
+      "originalIndex": 243,
+      "text": "question.",
+      "start": 178.885,
+      "end": 179.445,
+      "confidence": 0.482
+    },
+    {
+      "originalIndex": 244,
+      "text": "question,",
+      "start": 189.18,
+      "end": 189.62,
+      "confidence": 0.899
+    },
+    {
+      "originalIndex": 245,
+      "text": "but",
+      "start": 190.462,
+      "end": 190.682,
+      "confidence": 0.837
+    },
+    {
+      "originalIndex": 246,
+      "text": "because",
+      "start": 191.423,
+      "end": 191.884,
+      "confidence": 0.53
+    },
+    {
+      "originalIndex": 247,
+      "text": "I",
+      "start": 192.064,
+      "end": 192.264,
+      "confidence": 0.713
+    },
+    {
+      "originalIndex": 248,
+      "text": "like",
+      "start": 192.384,
+      "end": 192.625,
+      "confidence": 0.57
+    },
+    {
+      "originalIndex": 249,
+      "text": "the",
+      "start": 192.685,
+      "end": 192.905,
+      "confidence": 0.776
+    },
+    {
+      "originalIndex": 250,
+      "text": "taste",
+      "start": 192.925,
+      "end": 193.186,
+      "confidence": 0.478
+    },
+    {
+      "originalIndex": 251,
+      "text": "of",
+      "start": 193.406,
+      "end": 193.526,
+      "confidence": 0.847
+    },
+    {
+      "originalIndex": 252,
+      "text": "higher.",
+      "start": 193.546,
+      "end": 194.528,
+      "confidence": 0.503
+    },
+    {
+      "originalIndex": 253,
+      "text": "I",
+      "start": 198.353,
+      "end": 198.394,
+      "confidence": 0.919
+    },
+    {
+      "originalIndex": 254,
+      "text": "don't",
+      "start": 198.434,
+      "end": 198.554,
+      "confidence": 0.903
+    },
+    {
+      "originalIndex": 255,
+      "text": "want",
+      "start": 198.594,
+      "end": 198.754,
+      "confidence": 0.779
+    },
+    {
+      "originalIndex": 256,
+      "text": "those",
+      "start": 198.774,
+      "end": 198.934,
+      "confidence": 0.813
+    },
+    {
+      "originalIndex": 257,
+      "text": "other",
+      "start": 198.994,
+      "end": 199.195,
+      "confidence": 0.792
+    }
+  ],
+  "sourceCCContext": [
+    {
+      "id": 29,
+      "start": 168,
+      "end": 176,
+      "text": "I'm being watched. likely it's the other two players with high points why do you interfere kuro"
+    },
+    {
+      "id": 30,
+      "start": 175,
+      "end": 184,
+      "text": "urushi is a cursed spirit why do you kill us i can exercise it i just have to drive positive"
+    },
+    {
+      "id": 31,
+      "start": 183,
+      "end": 191,
+      "text": "energy from my reverse curse technique into its body i can ask you the same question but"
+    },
+    {
+      "id": 32,
+      "start": 190,
+      "end": 199,
+      "text": "because i like the taste of I don't want"
+    }
+  ],
+  "provisionalOriginalDubEvents": [
+    {
+      "ordinal": 0,
+      "spokenHypothesis": "What",
+      "start": 173.842,
+      "end": 173.942,
+      "localConfidence": 0.123,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 173.842,
+          "end": 173.942,
+          "confidence": 0.123
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 230,
+          "text": "why",
+          "start": 173.349,
+          "end": 173.79
+        },
+        {
+          "idx": 231,
+          "text": "do",
+          "start": 173.831,
+          "end": 173.971
+        },
+        {
+          "idx": 232,
+          "text": "you",
+          "start": 174.031,
+          "end": 174.171
+        }
+      ],
+      "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 1,
+      "spokenHypothesis": "do",
+      "start": 173.962,
+      "end": 174.002,
+      "localConfidence": 0,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 173.962,
+          "end": 174.002,
+          "confidence": 0
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 231,
+          "text": "do",
+          "start": 173.831,
+          "end": 173.971
+        },
+        {
+          "idx": 232,
+          "text": "you",
+          "start": 174.031,
+          "end": 174.171
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 2,
+      "spokenHypothesis": "you",
+      "start": 174.022,
+      "end": 174.283,
+      "localConfidence": 0.841,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 174.022,
+          "end": 174.283,
+          "confidence": 0.841
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 231,
+          "text": "do",
+          "start": 173.831,
+          "end": 173.971
+        },
+        {
+          "idx": 232,
+          "text": "you",
+          "start": 174.031,
+          "end": 174.171
+        },
+        {
+          "idx": 233,
+          "text": "interfere",
+          "start": 174.332,
+          "end": 175.274
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 3,
+      "spokenHypothesis": "interfere?",
+      "start": 174.303,
+      "end": 175.304,
+      "localConfidence": 0.837,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 174.303,
+          "end": 175.304,
+          "confidence": 0.837
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 232,
+          "text": "you",
+          "start": 174.031,
+          "end": 174.171
+        },
+        {
+          "idx": 233,
+          "text": "interfere",
+          "start": 174.332,
+          "end": 175.274
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 4,
+      "spokenHypothesis": "Kuro",
+      "start": 175.524,
+      "end": 175.945,
+      "localConfidence": 0.706,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 175.524,
+          "end": 175.945,
+          "confidence": 0.706
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 234,
+          "text": "Kuro",
+          "start": 175.554,
+          "end": 175.955
+        },
+        {
+          "idx": 235,
+          "text": "Rushi",
+          "start": 176.076,
+          "end": 176.477
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 5,
+      "spokenHypothesis": "Rushi",
+      "start": 176.045,
+      "end": 176.446,
+      "localConfidence": 0.825,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 176.045,
+          "end": 176.446,
+          "confidence": 0.825
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 234,
+          "text": "Kuro",
+          "start": 175.554,
+          "end": 175.955
+        },
+        {
+          "idx": 235,
+          "text": "Rushi",
+          "start": 176.076,
+          "end": 176.477
+        },
+        {
+          "idx": 236,
+          "text": "is",
+          "start": 176.517,
+          "end": 176.597
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 6,
+      "spokenHypothesis": "is",
+      "start": 176.506,
+      "end": 176.586,
+      "localConfidence": 0.657,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 176.506,
+          "end": 176.586,
+          "confidence": 0.657
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 235,
+          "text": "Rushi",
+          "start": 176.076,
+          "end": 176.477
+        },
+        {
+          "idx": 236,
+          "text": "is",
+          "start": 176.517,
+          "end": 176.597
+        },
+        {
+          "idx": 237,
+          "text": "a",
+          "start": 176.657,
+          "end": 176.677
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 7,
+      "spokenHypothesis": "a",
+      "start": 176.646,
+      "end": 176.666,
+      "localConfidence": 0.997,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 176.646,
+          "end": 176.666,
+          "confidence": 0.997
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 236,
+          "text": "is",
+          "start": 176.517,
+          "end": 176.597
+        },
+        {
+          "idx": 237,
+          "text": "a",
+          "start": 176.657,
+          "end": 176.677
+        },
+        {
+          "idx": 238,
+          "text": "cursed",
+          "start": 176.737,
+          "end": 177.058
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 8,
+      "spokenHypothesis": "cursed",
+      "start": 176.726,
+      "end": 177.046,
+      "localConfidence": 0.905,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 176.726,
+          "end": 177.046,
+          "confidence": 0.905
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 236,
+          "text": "is",
+          "start": 176.517,
+          "end": 176.597
+        },
+        {
+          "idx": 237,
+          "text": "a",
+          "start": 176.657,
+          "end": 176.677
+        },
+        {
+          "idx": 238,
+          "text": "cursed",
+          "start": 176.737,
+          "end": 177.058
+        },
+        {
+          "idx": 239,
+          "text": "ask",
+          "start": 177.062,
+          "end": 177.562
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 9,
+      "spokenHypothesis": "spirit.",
+      "start": 177.147,
+      "end": 177.567,
+      "localConfidence": 0.859,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 177.147,
+          "end": 177.567,
+          "confidence": 0.859
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 238,
+          "text": "cursed",
+          "start": 176.737,
+          "end": 177.058
+        },
+        {
+          "idx": 239,
+          "text": "ask",
+          "start": 177.062,
+          "end": 177.562
+        }
+      ],
+      "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 10,
+      "spokenHypothesis": "Why",
+      "start": 177.807,
+      "end": 178.288,
+      "localConfidence": 0.702,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 177.807,
+          "end": 178.288,
+          "confidence": 0.702
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 240,
+          "text": "you",
+          "start": 177.823,
+          "end": 178.284
+        },
+        {
+          "idx": 241,
+          "text": "the",
+          "start": 178.384,
+          "end": 178.504
+        }
+      ],
+      "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 11,
+      "spokenHypothesis": "do",
+      "start": 178.388,
+      "end": 178.508,
+      "localConfidence": 0.831,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 178.388,
+          "end": 178.508,
+          "confidence": 0.831
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 240,
+          "text": "you",
+          "start": 177.823,
+          "end": 178.284
+        },
+        {
+          "idx": 241,
+          "text": "the",
+          "start": 178.384,
+          "end": 178.504
+        },
+        {
+          "idx": 242,
+          "text": "same",
+          "start": 178.544,
+          "end": 178.824
+        }
+      ],
+      "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 12,
+      "spokenHypothesis": "you",
+      "start": 178.569,
+      "end": 178.829,
+      "localConfidence": 0.588,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 178.569,
+          "end": 178.829,
+          "confidence": 0.588
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 241,
+          "text": "the",
+          "start": 178.384,
+          "end": 178.504
+        },
+        {
+          "idx": 242,
+          "text": "same",
+          "start": 178.544,
+          "end": 178.824
+        },
+        {
+          "idx": 243,
+          "text": "question.",
+          "start": 178.885,
+          "end": 179.445
+        }
+      ],
+      "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 13,
+      "spokenHypothesis": "kill",
+      "start": 178.889,
+      "end": 179.109,
+      "localConfidence": 0.486,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 178.889,
+          "end": 179.109,
+          "confidence": 0.486
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 242,
+          "text": "same",
+          "start": 178.544,
+          "end": 178.824
+        },
+        {
+          "idx": 243,
+          "text": "question.",
+          "start": 178.885,
+          "end": 179.445
+        }
+      ],
+      "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 14,
+      "spokenHypothesis": "us?",
+      "start": 179.39,
+      "end": 179.63,
+      "localConfidence": 0.818,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 179.39,
+          "end": 179.63,
+          "confidence": 0.818
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 243,
+          "text": "question.",
+          "start": 178.885,
+          "end": 179.445
+        }
+      ],
+      "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 15,
+      "spokenHypothesis": "I",
+      "start": 180.952,
+      "end": 181.012,
+      "localConfidence": 0.913,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 180.952,
+          "end": 181.012,
+          "confidence": 0.913
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 16,
+      "spokenHypothesis": "can",
+      "start": 181.052,
+      "end": 181.192,
+      "localConfidence": 0.947,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 181.052,
+          "end": 181.192,
+          "confidence": 0.947
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 17,
+      "spokenHypothesis": "exercise",
+      "start": 181.272,
+      "end": 181.833,
+      "localConfidence": 0.91,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 181.272,
+          "end": 181.833,
+          "confidence": 0.91
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 18,
+      "spokenHypothesis": "it.",
+      "start": 181.913,
+      "end": 181.973,
+      "localConfidence": 0.975,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 181.913,
+          "end": 181.973,
+          "confidence": 0.975
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 19,
+      "spokenHypothesis": "I",
+      "start": 182.434,
+      "end": 182.514,
+      "localConfidence": 0.818,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 182.434,
+          "end": 182.514,
+          "confidence": 0.818
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 20,
+      "spokenHypothesis": "just",
+      "start": 182.554,
+      "end": 182.714,
+      "localConfidence": 0.886,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 182.554,
+          "end": 182.714,
+          "confidence": 0.886
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 21,
+      "spokenHypothesis": "have",
+      "start": 182.734,
+      "end": 182.874,
+      "localConfidence": 0.856,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 182.734,
+          "end": 182.874,
+          "confidence": 0.856
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 22,
+      "spokenHypothesis": "to",
+      "start": 182.894,
+      "end": 182.995,
+      "localConfidence": 0.598,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 182.894,
+          "end": 182.995,
+          "confidence": 0.598
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 23,
+      "spokenHypothesis": "drive",
+      "start": 183.015,
+      "end": 183.255,
+      "localConfidence": 0.882,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 183.015,
+          "end": 183.255,
+          "confidence": 0.882
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 24,
+      "spokenHypothesis": "positive",
+      "start": 183.315,
+      "end": 183.756,
+      "localConfidence": 0.838,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 183.315,
+          "end": 183.756,
+          "confidence": 0.838
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 25,
+      "spokenHypothesis": "energy",
+      "start": 183.816,
+      "end": 184.156,
+      "localConfidence": 0.83,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 183.816,
+          "end": 184.156,
+          "confidence": 0.83
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 26,
+      "spokenHypothesis": "from",
+      "start": 184.196,
+      "end": 184.336,
+      "localConfidence": 0.881,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 184.196,
+          "end": 184.336,
+          "confidence": 0.881
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 27,
+      "spokenHypothesis": "my",
+      "start": 184.396,
+      "end": 184.517,
+      "localConfidence": 0.832,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 184.396,
+          "end": 184.517,
+          "confidence": 0.832
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 28,
+      "spokenHypothesis": "reverse",
+      "start": 184.557,
+      "end": 184.937,
+      "localConfidence": 0.797,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 184.557,
+          "end": 184.937,
+          "confidence": 0.797
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 29,
+      "spokenHypothesis": "curse",
+      "start": 184.997,
+      "end": 185.258,
+      "localConfidence": 0.913,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 184.997,
+          "end": 185.258,
+          "confidence": 0.913
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 30,
+      "spokenHypothesis": "curse",
+      "start": 185.002,
+      "end": 185.242,
+      "localConfidence": 0.738,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 185.002,
+          "end": 185.242,
+          "confidence": 0.738
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 31,
+      "spokenHypothesis": "technique",
+      "start": 185.298,
+      "end": 185.778,
+      "localConfidence": 0.873,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 185.298,
+          "end": 185.778,
+          "confidence": 0.873
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 32,
+      "spokenHypothesis": "technique",
+      "start": 185.302,
+      "end": 185.763,
+      "localConfidence": 0.791,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 185.302,
+          "end": 185.763,
+          "confidence": 0.791
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 33,
+      "spokenHypothesis": "into",
+      "start": 185.943,
+      "end": 186.244,
+      "localConfidence": 0.899,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 185.943,
+          "end": 186.244,
+          "confidence": 0.899
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 34,
+      "spokenHypothesis": "into",
+      "start": 185.959,
+      "end": 186.259,
+      "localConfidence": 0.916,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 185.959,
+          "end": 186.259,
+          "confidence": 0.916
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 35,
+      "spokenHypothesis": "its",
+      "start": 186.284,
+      "end": 186.384,
+      "localConfidence": 0.808,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 186.284,
+          "end": 186.384,
+          "confidence": 0.808
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 36,
+      "spokenHypothesis": "its",
+      "start": 186.299,
+      "end": 186.419,
+      "localConfidence": 0.655,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 186.299,
+          "end": 186.419,
+          "confidence": 0.655
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 37,
+      "spokenHypothesis": "body.",
+      "start": 186.464,
+      "end": 186.784,
+      "localConfidence": 0.898,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 186.464,
+          "end": 186.784,
+          "confidence": 0.898
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 38,
+      "spokenHypothesis": "body.",
+      "start": 186.479,
+      "end": 186.78,
+      "localConfidence": 0.997,
+      "corrobIssues": [
+        3101
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3101,
+          "start": 186.479,
+          "end": 186.78,
+          "confidence": 0.997
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 39,
+      "spokenHypothesis": "I",
+      "start": 188.106,
+      "end": 188.146,
+      "localConfidence": 0.999,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 188.106,
+          "end": 188.146,
+          "confidence": 0.999
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 40,
+      "spokenHypothesis": "can",
+      "start": 188.186,
+      "end": 188.306,
+      "localConfidence": 0.997,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 188.186,
+          "end": 188.306,
+          "confidence": 0.997
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 41,
+      "spokenHypothesis": "ask",
+      "start": 188.386,
+      "end": 188.547,
+      "localConfidence": 0.915,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 188.386,
+          "end": 188.547,
+          "confidence": 0.915
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 42,
+      "spokenHypothesis": "you",
+      "start": 188.607,
+      "end": 188.727,
+      "localConfidence": 0.887,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 188.607,
+          "end": 188.727,
+          "confidence": 0.887
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 43,
+      "spokenHypothesis": "the",
+      "start": 188.767,
+      "end": 188.867,
+      "localConfidence": 0.836,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 188.767,
+          "end": 188.867,
+          "confidence": 0.836
+        }
+      ],
+      "rawCoTimed": [],
+      "class": "RAW_WORD_CLOCK_GAP",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 44,
+      "spokenHypothesis": "same",
+      "start": 188.887,
+      "end": 189.087,
+      "localConfidence": 0.882,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 188.887,
+          "end": 189.087,
+          "confidence": 0.882
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 244,
+          "text": "question,",
+          "start": 189.18,
+          "end": 189.62
+        }
+      ],
+      "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 45,
+      "spokenHypothesis": "question,",
+      "start": 189.167,
+      "end": 189.628,
+      "localConfidence": 0.848,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 189.167,
+          "end": 189.628,
+          "confidence": 0.848
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 244,
+          "text": "question,",
+          "start": 189.18,
+          "end": 189.62
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 46,
+      "spokenHypothesis": "but...",
+      "start": 190.469,
+      "end": 190.729,
+      "localConfidence": 0.974,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 190.469,
+          "end": 190.729,
+          "confidence": 0.974
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 245,
+          "text": "but",
+          "start": 190.462,
+          "end": 190.682
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 47,
+      "spokenHypothesis": "Because",
+      "start": 191.43,
+      "end": 191.891,
+      "localConfidence": 0.517,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 191.43,
+          "end": 191.891,
+          "confidence": 0.517
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 246,
+          "text": "because",
+          "start": 191.423,
+          "end": 191.884
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 48,
+      "spokenHypothesis": "I",
+      "start": 192.051,
+      "end": 192.331,
+      "localConfidence": 0.796,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 192.051,
+          "end": 192.331,
+          "confidence": 0.796
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 247,
+          "text": "I",
+          "start": 192.064,
+          "end": 192.264
+        },
+        {
+          "idx": 248,
+          "text": "like",
+          "start": 192.384,
+          "end": 192.625
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 49,
+      "spokenHypothesis": "like",
+      "start": 192.412,
+      "end": 192.652,
+      "localConfidence": 0.468,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 192.412,
+          "end": 192.652,
+          "confidence": 0.468
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 247,
+          "text": "I",
+          "start": 192.064,
+          "end": 192.264
+        },
+        {
+          "idx": 248,
+          "text": "like",
+          "start": 192.384,
+          "end": 192.625
+        },
+        {
+          "idx": 249,
+          "text": "the",
+          "start": 192.685,
+          "end": 192.905
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 50,
+      "spokenHypothesis": "the",
+      "start": 192.692,
+      "end": 192.892,
+      "localConfidence": 0.813,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 192.692,
+          "end": 192.892,
+          "confidence": 0.813
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 248,
+          "text": "like",
+          "start": 192.384,
+          "end": 192.625
+        },
+        {
+          "idx": 249,
+          "text": "the",
+          "start": 192.685,
+          "end": 192.905
+        },
+        {
+          "idx": 250,
+          "text": "taste",
+          "start": 192.925,
+          "end": 193.186
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 51,
+      "spokenHypothesis": "taste",
+      "start": 192.912,
+      "end": 193.213,
+      "localConfidence": 0.506,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 192.912,
+          "end": 193.213,
+          "confidence": 0.506
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 249,
+          "text": "the",
+          "start": 192.685,
+          "end": 192.905
+        },
+        {
+          "idx": 250,
+          "text": "taste",
+          "start": 192.925,
+          "end": 193.186
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 52,
+      "spokenHypothesis": "of",
+      "start": 193.413,
+      "end": 193.573,
+      "localConfidence": 0.469,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 193.413,
+          "end": 193.573,
+          "confidence": 0.469
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 251,
+          "text": "of",
+          "start": 193.406,
+          "end": 193.526
+        },
+        {
+          "idx": 252,
+          "text": "higher.",
+          "start": 193.546,
+          "end": 194.528
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 53,
+      "spokenHypothesis": "iron!",
+      "start": 193.853,
+      "end": 194.494,
+      "localConfidence": 0.571,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 193.853,
+          "end": 194.494,
+          "confidence": 0.571
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 252,
+          "text": "higher.",
+          "start": 193.546,
+          "end": 194.528
+        }
+      ],
+      "class": "RAW_LEXICAL_OR_CLOCK_COLLISION",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 54,
+      "spokenHypothesis": "I",
+      "start": 198.359,
+      "end": 198.399,
+      "localConfidence": 0.991,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 198.359,
+          "end": 198.399,
+          "confidence": 0.991
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 253,
+          "text": "I",
+          "start": 198.353,
+          "end": 198.394
+        },
+        {
+          "idx": 254,
+          "text": "don't",
+          "start": 198.434,
+          "end": 198.554
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 55,
+      "spokenHypothesis": "don't",
+      "start": 198.439,
+      "end": 198.559,
+      "localConfidence": 0.899,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 198.439,
+          "end": 198.559,
+          "confidence": 0.899
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 253,
+          "text": "I",
+          "start": 198.353,
+          "end": 198.394
+        },
+        {
+          "idx": 254,
+          "text": "don't",
+          "start": 198.434,
+          "end": 198.554
+        },
+        {
+          "idx": 255,
+          "text": "want",
+          "start": 198.594,
+          "end": 198.754
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 56,
+      "spokenHypothesis": "want",
+      "start": 198.599,
+      "end": 198.74,
+      "localConfidence": 0.486,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 198.599,
+          "end": 198.74,
+          "confidence": 0.486
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 254,
+          "text": "don't",
+          "start": 198.434,
+          "end": 198.554
+        },
+        {
+          "idx": 255,
+          "text": "want",
+          "start": 198.594,
+          "end": 198.754
+        },
+        {
+          "idx": 256,
+          "text": "those",
+          "start": 198.774,
+          "end": 198.934
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    },
+    {
+      "ordinal": 57,
+      "spokenHypothesis": "those",
+      "start": 198.78,
+      "end": 198.92,
+      "localConfidence": 0.912,
+      "corrobIssues": [
+        3102
+      ],
+      "independentAlignments": [
+        {
+          "issue": 3102,
+          "start": 198.78,
+          "end": 198.92,
+          "confidence": 0.912
+        }
+      ],
+      "rawCoTimed": [
+        {
+          "idx": 255,
+          "text": "want",
+          "start": 198.594,
+          "end": 198.754
+        },
+        {
+          "idx": 256,
+          "text": "those",
+          "start": 198.774,
+          "end": 198.934
+        },
+        {
+          "idx": 257,
+          "text": "other",
+          "start": 198.994,
+          "end": 199.195
+        }
+      ],
+      "class": "RAW_SAME_WORD_NEARBY",
+      "sourceCaptionSafe": false,
+      "lexicalFinalApproved": false
+    }
+  ],
+  "keyFindings": [
+    {
+      "scope": [
+        177.062,
+        179.63
+      ],
+      "raw": "original raw239–243 'ask you the same question.'",
+      "source": "independent original stream1 #3101 'spirit. Why do you kill us?'",
+      "decision": "Raw239–242 proposals already in68 must remain text-stage only. NEW original raw243 'question.' at178.885–179.445 collides with source 'kill'178.889–179.109 and 'us?'179.390–179.630, so an additional original indexed lexical/word-count conflict exists. DO NOT simply map two source words onto index243 or retime index243; this is non-one-to-one source discrepancy requiring both targeted correction re-review and separate source-word lane."
+    },
+    {
+      "scope": [
+        179.63,
+        186.78
+      ],
+      "raw": "No full-episode original indexed words in this interval",
+      "source": "#3101 original dub source-aligned 'I can exercise it. I just have to drive positive energy from my reverse curse technique into its body.'",
+      "decision": "Material contiguous source-spoken lexical omission from original 1733 index timeline; semantic 'exorcise' could be written editor correction because exercise/exorcise share phonetics. Keep source word-times as separate candidate lane, not fabricated original index rows."
+    },
+    {
+      "scope": [
+        188.106,
+        189.628
+      ],
+      "raw": "Only raw244 'question.' around189.18s",
+      "source": "#3102 source-aligned 'I can ask you the same question,' at188.106–189.628",
+      "decision": "Distinct later utterance supports interpreting earlier indexed 'ask you the same question' as a misplaced transcript phrase. Supplement missing later 'I can ask you the same' with exact local source-clocks as provisional evidence, retain existing raw244 question and original timing."
+    },
+    {
+      "scope": [
+        193.546,
+        194.528
+      ],
+      "raw": "raw252 'higher.'",
+      "source": "#3102 'iron!' at193.853–194.494",
+      "decision": "Prior candidate #252 is acoustically supported but clock differs; no silent original timestamp rewrite or actor-caption approval."
+    }
+  ],
+  "pendingPass1RecheckOriginalIndexes": [
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252
+  ],
+  "pendingPass2IndependentRecheckOriginalIndexes": [
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252
+  ],
+  "nativeCaptionAuthorized": false,
+  "baselineMutated": false,
+  "newWordIndexedInRaw": false,
+  "note": "New #243 is NOT counted as another approved correction or merged into existing 68 until both targeted correction rechecks and full final source-evidence reconciliation complete. These source-ASR hypotheses and CC are not direct ChatGPT listening.",
+  "nextAction": "Re-review new index243 and affected neighboring original indexes through source119 targeted Correction Pass1 and independent Pass2; resolve omitted source phrase lexically and original clock provenance, compare other source regions, then final overlay plus Spring READY only if all lexical and omission ambiguity closed."
+}
