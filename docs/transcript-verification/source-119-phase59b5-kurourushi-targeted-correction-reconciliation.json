@@ -1,0 +1,983 @@
+{
+  "schema": "source119-phase59b5-targeted-reconciliation-v1",
+  "date": "2026-10-11",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "baseline": {
+    "fingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "rawTranscriptFingerprint": "13a19ccd2be8d81388a69cafca065f44c61e7b0ddf5770a9b22a484b63b3375f",
+    "configFingerprint": "e869823c62ad4146a010e79bc09c21f12739790301397e70258565a26a7ce89b",
+    "indexedOriginalWordCount": 1733,
+    "cachedEpisodeWindowsPreserved": 140,
+    "rawClockMutation": false,
+    "originalEnglishDubAudioStream": 1
+  },
+  "phase": "PHASE59B5_SOURCE_FIRST_VS_CONTRADICTION_FIRST_REVIEW_OF_EXISTING_TARGETED_CORRECTIONS",
+  "status": "BOTH_HISTORIC_PASSES_RECONCILED_FOR239_245__GAP_32_WORD_TEXT_PROPOSAL_BLOCKED__SPRING_NOT_READY",
+  "sourceEvidenceIssues": [
+    3081,
+    3083,
+    3101,
+    3102,
+    3288
+  ],
+  "reviewMethod": "Reuse ACTUAL original stream1 small.en windows3101/3102, original whole-source raw3081, original English caption cues3083 and independent medium.en3288; compare the prior source-first targeted correction Pass1 and independently authored Pass2 shard decisions. This is targeted reconciliation of previously completed review evidence; NOT claiming new direct-audio audition, two NEW independent full-episode passes, or ultimate lexical closure.",
+  "existingPassCoverageClarification": {
+    "originalIndex243WasAlreadyFlaggedInPass1": true,
+    "originalIndex243WasAlreadyReviewedAndBlockedInPass2": true,
+    "originalIndex243NotAmong68ProposedTextReplacements": true,
+    "newInfo": "Phase59B4 identified a specific missing one-to-many proposed text change at this already flagged raw index. Do not say that 243 was overlooked entirely or unreviewed.",
+    "original68TextProposals": 68,
+    "separateHistorical766": 1,
+    "extra243PotentialEditedTextCase": 1,
+    "distinctCandidateCorrectionPositionUnionIfConfirmed": 70,
+    "source119FlaggedRawIndexReviewUniverseAlreadyContains243": true
+  },
+  "sourceDedupCorrection": {
+    "originalSourceLocalObservations": 58,
+    "distinctTimedHypothesisEvents": 53,
+    "overlapDuplicationRemoved": 5,
+    "overlapWords": [
+      "curse",
+      "technique",
+      "into",
+      "its",
+      "body."
+    ],
+    "sameWhisperxSmallModelBothWindows": true,
+    "notSeparateModelVotes": true,
+    "correctedSourcePath": "docs/transcript-verification/source-119-phase59b4-kurourushi-173-199-omitted-actor-speech.json"
+  },
+  "existingPassPerWordReconciliation": [
+    {
+      "originalIndex": 239,
+      "immutableOriginalWord": "ask",
+      "sourceTimeSeconds": [
+        177.062,
+        177.562
+      ],
+      "rawWhisperConfidence": 0.69,
+      "priorHistoricalTargetedPass1": {
+        "decision": "PROPOSE_CORRECTION",
+        "proposal": "spirit.",
+        "open": false
+      },
+      "priorHistoricalIndependentTargetedPass2": {
+        "sourceFirstVerdict": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+        "proposal": "spirit.",
+        "approvedForSpring": false
+      },
+      "currentPhase59B5ReconciliationStatus": "SUPPORTED_PROVISIONAL_TEXT_CORRECTION_NOT_APPROVED",
+      "actorWordClockApproved": false,
+      "immutableRawWordIndexAndTimeMaintained": true
+    },
+    {
+      "originalIndex": 240,
+      "immutableOriginalWord": "you",
+      "sourceTimeSeconds": [
+        177.823,
+        178.284
+      ],
+      "rawWhisperConfidence": 0.855,
+      "priorHistoricalTargetedPass1": {
+        "decision": "PROPOSE_CORRECTION",
+        "proposal": "Why",
+        "open": false
+      },
+      "priorHistoricalIndependentTargetedPass2": {
+        "sourceFirstVerdict": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+        "proposal": "Why",
+        "approvedForSpring": false
+      },
+      "currentPhase59B5ReconciliationStatus": "SUPPORTED_PROVISIONAL_TEXT_CORRECTION_NOT_APPROVED",
+      "actorWordClockApproved": false,
+      "immutableRawWordIndexAndTimeMaintained": true
+    },
+    {
+      "originalIndex": 241,
+      "immutableOriginalWord": "the",
+      "sourceTimeSeconds": [
+        178.384,
+        178.504
+      ],
+      "rawWhisperConfidence": 0.685,
+      "priorHistoricalTargetedPass1": {
+        "decision": "PROPOSE_CORRECTION",
+        "proposal": "do",
+        "open": false
+      },
+      "priorHistoricalIndependentTargetedPass2": {
+        "sourceFirstVerdict": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+        "proposal": "do",
+        "approvedForSpring": false
+      },
+      "currentPhase59B5ReconciliationStatus": "SUPPORTED_PROVISIONAL_TEXT_CORRECTION_NOT_APPROVED",
+      "actorWordClockApproved": false,
+      "immutableRawWordIndexAndTimeMaintained": true
+    },
+    {
+      "originalIndex": 242,
+      "immutableOriginalWord": "same",
+      "sourceTimeSeconds": [
+        178.544,
+        178.824
+      ],
+      "rawWhisperConfidence": 0.485,
+      "priorHistoricalTargetedPass1": {
+        "decision": "PROPOSE_CORRECTION",
+        "proposal": "you",
+        "open": false
+      },
+      "priorHistoricalIndependentTargetedPass2": {
+        "sourceFirstVerdict": "PROPOSE_DIAGNOSTIC_CORRECTION_CLOCK_UNSAFE",
+        "proposal": "you",
+        "approvedForSpring": false
+      },
+      "currentPhase59B5ReconciliationStatus": "SUPPORTED_PROVISIONAL_TEXT_CORRECTION_NOT_APPROVED",
+      "actorWordClockApproved": false,
+      "immutableRawWordIndexAndTimeMaintained": true
+    },
+    {
+      "originalIndex": 243,
+      "immutableOriginalWord": "question.",
+      "sourceTimeSeconds": [
+        178.885,
+        179.445
+      ],
+      "rawWhisperConfidence": 0.482,
+      "priorHistoricalTargetedPass1": {
+        "decision": "BLOCKED_LEXICAL_OR_ALIGNMENT",
+        "proposal": null,
+        "open": true
+      },
+      "priorHistoricalIndependentTargetedPass2": {
+        "sourceFirstVerdict": "BLOCKED_NON_BIJECTIVE_SPOKEN_PHRASE",
+        "proposal": "question.",
+        "approvedForSpring": false
+      },
+      "currentPhase59B5ReconciliationStatus": "EXPLICIT_EARLIER_FLAG_CONFIRMATION_AND_ONE_TO_MANY_POTENTIAL_REPAIR__BLOCKED",
+      "actorWordClockApproved": false,
+      "immutableRawWordIndexAndTimeMaintained": true
+    },
+    {
+      "originalIndex": 244,
+      "immutableOriginalWord": "question,",
+      "sourceTimeSeconds": [
+        189.18,
+        189.62
+      ],
+      "rawWhisperConfidence": 0.899,
+      "priorHistoricalTargetedPass1": {
+        "decision": "RETAIN_CONTEXTUAL_OR_DIAGNOSTIC",
+        "proposal": null,
+        "open": false
+      },
+      "priorHistoricalIndependentTargetedPass2": {
+        "sourceFirstVerdict": "CONTEXTUAL_RETAIN_WITH_OMISSION_RISK",
+        "proposal": "question,",
+        "approvedForSpring": false
+      },
+      "currentPhase59B5ReconciliationStatus": "RETAIN_RAW_WORD_NEAR_SOURCE190_BUT_PRECEDING_PHRASE_MISSING",
+      "actorWordClockApproved": false,
+      "immutableRawWordIndexAndTimeMaintained": true
+    }
+  ],
+  "originalSourcePhraseBeats": [
+    {
+      "beatId": "A",
+      "sourceStartTimeSeconds": 177.147,
+      "sourceEndTimeSeconds": 179.63,
+      "sourceHypothesizedWords": [
+        "spirit.",
+        "Why",
+        "do",
+        "you",
+        "kill",
+        "us?"
+      ],
+      "evidenceIssueIds": [
+        3101
+      ],
+      "perWordAcousticEvidence": [
+        {
+          "word": "spirit.",
+          "originalDubSourceLocalTimeSeconds": [
+            177.147,
+            177.567
+          ],
+          "recordedModelConfidence": 0.859,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 177.147,
+              "end": 177.567,
+              "confidence": 0.859
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "Why",
+          "originalDubSourceLocalTimeSeconds": [
+            177.807,
+            178.288
+          ],
+          "recordedModelConfidence": 0.702,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 177.807,
+              "end": 178.288,
+              "confidence": 0.702
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "do",
+          "originalDubSourceLocalTimeSeconds": [
+            178.388,
+            178.508
+          ],
+          "recordedModelConfidence": 0.831,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 178.388,
+              "end": 178.508,
+              "confidence": 0.831
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "you",
+          "originalDubSourceLocalTimeSeconds": [
+            178.569,
+            178.829
+          ],
+          "recordedModelConfidence": 0.588,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 178.569,
+              "end": 178.829,
+              "confidence": 0.588
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "kill",
+          "originalDubSourceLocalTimeSeconds": [
+            178.889,
+            179.109
+          ],
+          "recordedModelConfidence": 0.486,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 178.889,
+              "end": 179.109,
+              "confidence": 0.486
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "us?",
+          "originalDubSourceLocalTimeSeconds": [
+            179.39,
+            179.63
+          ],
+          "recordedModelConfidence": 0.818,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 179.39,
+              "end": 179.63,
+              "confidence": 0.818
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        }
+      ],
+      "timingDisposition": "SOURCE_LOCAL_DIAGNOSTIC_ONLY_NOT_ACTOR_CAPTION_CERTIFIED",
+      "lexicalDisposition": "TWO_MODEL_ASR_RAW_COLLISION_PENDING_ADJUDICATION"
+    },
+    {
+      "beatId": "B",
+      "sourceStartTimeSeconds": 180.952,
+      "sourceEndTimeSeconds": 186.784,
+      "sourceHypothesizedWords": [
+        "I",
+        "can",
+        "exercise",
+        "it.",
+        "I",
+        "just",
+        "have",
+        "to",
+        "drive",
+        "positive",
+        "energy",
+        "from",
+        "my",
+        "reverse",
+        "curse",
+        "technique",
+        "into",
+        "its",
+        "body."
+      ],
+      "evidenceIssueIds": [
+        3101,
+        3102
+      ],
+      "perWordAcousticEvidence": [
+        {
+          "word": "I",
+          "originalDubSourceLocalTimeSeconds": [
+            180.952,
+            181.012
+          ],
+          "recordedModelConfidence": 0.913,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 180.952,
+              "end": 181.012,
+              "confidence": 0.913
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "can",
+          "originalDubSourceLocalTimeSeconds": [
+            181.052,
+            181.192
+          ],
+          "recordedModelConfidence": 0.947,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 181.052,
+              "end": 181.192,
+              "confidence": 0.947
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "exercise",
+          "originalDubSourceLocalTimeSeconds": [
+            181.272,
+            181.833
+          ],
+          "recordedModelConfidence": 0.91,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 181.272,
+              "end": 181.833,
+              "confidence": 0.91
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "it.",
+          "originalDubSourceLocalTimeSeconds": [
+            181.913,
+            181.973
+          ],
+          "recordedModelConfidence": 0.975,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 181.913,
+              "end": 181.973,
+              "confidence": 0.975
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "I",
+          "originalDubSourceLocalTimeSeconds": [
+            182.434,
+            182.514
+          ],
+          "recordedModelConfidence": 0.818,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 182.434,
+              "end": 182.514,
+              "confidence": 0.818
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "just",
+          "originalDubSourceLocalTimeSeconds": [
+            182.554,
+            182.714
+          ],
+          "recordedModelConfidence": 0.886,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 182.554,
+              "end": 182.714,
+              "confidence": 0.886
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "have",
+          "originalDubSourceLocalTimeSeconds": [
+            182.734,
+            182.874
+          ],
+          "recordedModelConfidence": 0.856,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 182.734,
+              "end": 182.874,
+              "confidence": 0.856
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "to",
+          "originalDubSourceLocalTimeSeconds": [
+            182.894,
+            182.995
+          ],
+          "recordedModelConfidence": 0.598,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 182.894,
+              "end": 182.995,
+              "confidence": 0.598
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "drive",
+          "originalDubSourceLocalTimeSeconds": [
+            183.015,
+            183.255
+          ],
+          "recordedModelConfidence": 0.882,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 183.015,
+              "end": 183.255,
+              "confidence": 0.882
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "positive",
+          "originalDubSourceLocalTimeSeconds": [
+            183.315,
+            183.756
+          ],
+          "recordedModelConfidence": 0.838,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 183.315,
+              "end": 183.756,
+              "confidence": 0.838
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "energy",
+          "originalDubSourceLocalTimeSeconds": [
+            183.816,
+            184.156
+          ],
+          "recordedModelConfidence": 0.83,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 183.816,
+              "end": 184.156,
+              "confidence": 0.83
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "from",
+          "originalDubSourceLocalTimeSeconds": [
+            184.196,
+            184.336
+          ],
+          "recordedModelConfidence": 0.881,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 184.196,
+              "end": 184.336,
+              "confidence": 0.881
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "my",
+          "originalDubSourceLocalTimeSeconds": [
+            184.396,
+            184.517
+          ],
+          "recordedModelConfidence": 0.832,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 184.396,
+              "end": 184.517,
+              "confidence": 0.832
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "reverse",
+          "originalDubSourceLocalTimeSeconds": [
+            184.557,
+            184.937
+          ],
+          "recordedModelConfidence": 0.797,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 184.557,
+              "end": 184.937,
+              "confidence": 0.797
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "curse",
+          "originalDubSourceLocalTimeSeconds": [
+            184.997,
+            185.258
+          ],
+          "recordedModelConfidence": 0.913,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 184.997,
+              "end": 185.258,
+              "confidence": 0.913
+            },
+            {
+              "issue": 3102,
+              "start": 185.002,
+              "end": 185.242,
+              "confidence": 0.738
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "technique",
+          "originalDubSourceLocalTimeSeconds": [
+            185.298,
+            185.778
+          ],
+          "recordedModelConfidence": 0.873,
+          "sourceWindowObservations": [
+            {
+              "issue": 3101,
+              "start": 185.298,
+              "end": 185.778,
+              "confidence": 0.873
+            },
+            {
+              "issue": 3102,
+              "start": 185.302,
+              "end": 185.763,
+              "confidence": 0.791
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "into",
+          "originalDubSourceLocalTimeSeconds": [
+            185.943,
+            186.244
+          ],
+          "recordedModelConfidence": 0.899,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 185.943,
+              "end": 186.244,
+              "confidence": 0.899
+            },
+            {
+              "issue": 3101,
+              "start": 185.959,
+              "end": 186.259,
+              "confidence": 0.916
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "its",
+          "originalDubSourceLocalTimeSeconds": [
+            186.284,
+            186.384
+          ],
+          "recordedModelConfidence": 0.808,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 186.284,
+              "end": 186.384,
+              "confidence": 0.808
+            },
+            {
+              "issue": 3101,
+              "start": 186.299,
+              "end": 186.419,
+              "confidence": 0.655
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "body.",
+          "originalDubSourceLocalTimeSeconds": [
+            186.464,
+            186.784
+          ],
+          "recordedModelConfidence": 0.898,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 186.464,
+              "end": 186.784,
+              "confidence": 0.898
+            },
+            {
+              "issue": 3101,
+              "start": 186.479,
+              "end": 186.78,
+              "confidence": 0.997
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        }
+      ],
+      "timingDisposition": "SOURCE_LOCAL_DIAGNOSTIC_ONLY_NOT_ACTOR_CAPTION_CERTIFIED",
+      "lexicalDisposition": "REAL_SOURCE_ASR_EVIDENCE_FOR_UNINDEXED_UTTERANCE_LEXICAL_PENDING"
+    },
+    {
+      "beatId": "C",
+      "sourceStartTimeSeconds": 188.106,
+      "sourceEndTimeSeconds": 189.628,
+      "sourceHypothesizedWords": [
+        "I",
+        "can",
+        "ask",
+        "you",
+        "the",
+        "same",
+        "question,"
+      ],
+      "evidenceIssueIds": [
+        3102
+      ],
+      "perWordAcousticEvidence": [
+        {
+          "word": "I",
+          "originalDubSourceLocalTimeSeconds": [
+            188.106,
+            188.146
+          ],
+          "recordedModelConfidence": 0.999,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 188.106,
+              "end": 188.146,
+              "confidence": 0.999
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "can",
+          "originalDubSourceLocalTimeSeconds": [
+            188.186,
+            188.306
+          ],
+          "recordedModelConfidence": 0.997,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 188.186,
+              "end": 188.306,
+              "confidence": 0.997
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "ask",
+          "originalDubSourceLocalTimeSeconds": [
+            188.386,
+            188.547
+          ],
+          "recordedModelConfidence": 0.915,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 188.386,
+              "end": 188.547,
+              "confidence": 0.915
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "you",
+          "originalDubSourceLocalTimeSeconds": [
+            188.607,
+            188.727
+          ],
+          "recordedModelConfidence": 0.887,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 188.607,
+              "end": 188.727,
+              "confidence": 0.887
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "the",
+          "originalDubSourceLocalTimeSeconds": [
+            188.767,
+            188.867
+          ],
+          "recordedModelConfidence": 0.836,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 188.767,
+              "end": 188.867,
+              "confidence": 0.836
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "same",
+          "originalDubSourceLocalTimeSeconds": [
+            188.887,
+            189.087
+          ],
+          "recordedModelConfidence": 0.882,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 188.887,
+              "end": 189.087,
+              "confidence": 0.882
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        },
+        {
+          "word": "question,",
+          "originalDubSourceLocalTimeSeconds": [
+            189.167,
+            189.628
+          ],
+          "recordedModelConfidence": 0.848,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 189.167,
+              "end": 189.628,
+              "confidence": 0.848
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        }
+      ],
+      "timingDisposition": "SOURCE_LOCAL_DIAGNOSTIC_ONLY_NOT_ACTOR_CAPTION_CERTIFIED",
+      "lexicalDisposition": "MISSING_PREFIX_TEXT_SUPPORTED_BUT_NOT_FULL_COVERAGE_SIGNOFF"
+    },
+    {
+      "beatId": "D",
+      "sourceStartTimeSeconds": 190.469,
+      "sourceEndTimeSeconds": 190.729,
+      "sourceHypothesizedWords": [
+        "but..."
+      ],
+      "evidenceIssueIds": [
+        3102
+      ],
+      "perWordAcousticEvidence": [
+        {
+          "word": "but...",
+          "originalDubSourceLocalTimeSeconds": [
+            190.469,
+            190.729
+          ],
+          "recordedModelConfidence": 0.974,
+          "sourceWindowObservations": [
+            {
+              "issue": 3102,
+              "start": 190.469,
+              "end": 190.729,
+              "confidence": 0.974
+            }
+          ],
+          "lexicallyCertified": false,
+          "nativeCaptionClockCertified": false
+        }
+      ],
+      "timingDisposition": "SOURCE_LOCAL_DIAGNOSTIC_ONLY_NOT_ACTOR_CAPTION_CERTIFIED",
+      "lexicalDisposition": "RAW245_NEIGHBOR_TEXT_SUPPORTED_NO_NEW_INSERTION"
+    }
+  ],
+  "candidateSpringSpanPreviewNOTSUBMIT": {
+    "startWordIndex": 239,
+    "endWordIndex": 244,
+    "originalWords": [
+      "ask",
+      "you",
+      "the",
+      "same",
+      "question.",
+      "question,"
+    ],
+    "candidateVerifiedWords": [
+      "spirit.",
+      "Why",
+      "do",
+      "you",
+      "kill",
+      "us?",
+      "I",
+      "can",
+      "exercise",
+      "it.",
+      "I",
+      "just",
+      "have",
+      "to",
+      "drive",
+      "positive",
+      "energy",
+      "from",
+      "my",
+      "reverse",
+      "curse",
+      "technique",
+      "into",
+      "its",
+      "body.",
+      "I",
+      "can",
+      "ask",
+      "you",
+      "the",
+      "same",
+      "question,"
+    ],
+    "candidateVerifiedWordsCount": 32,
+    "reason": "Tentative 177–189 original-dub word sequence from source local small.en #3101/#3102 plus CC30–31. A single original raw243 question. cannot be mapped to distinct kill and us clocks; source-only words180–186 and188–189 precede original raw244. Low original acoustic confidence and conflicting medium.en clock prevent truthful >=.90 Spring sign-off.",
+    "semanticCanonicalSpellingVariant": {
+      "rawLocalWord": "exercise",
+      "editorialCaptionSpelling": "exorcise",
+      "why": "JJK spirit-exorcism usage; model and embedded CC phonetic transcript say exercise; this is a written semantic spelling proposal, not additional spoken syllables."
+    },
+    "springStatus": "DRAFT_ONLY__BLOCKED_NOT_VERIFIED_CORRECTED",
+    "confidenceMeetsSpringVerifiedThreshold": false,
+    "sourceNativePerWordTimeIsCertified": false,
+    "expandVerifiedWordsPermittedByExistingSpringSchema": true,
+    "extraWordTimesProvidedBySpring": false,
+    "mustNotCallEpisodeTranscriptVerificationSubmit": true
+  },
+  "independentSecondDiagnosticDisagreement": {
+    "issue": 3288,
+    "model": "medium.en",
+    "window": [
+      176,
+      191
+    ],
+    "usefulLexicalSignal": "Why do you kill us? appears in output as text only",
+    "rejectedNativeClocks": true,
+    "reason": "Low confidence first words at forced left window boundary, I can ask you the same question placed ~11s ahead of source local #3102, central 180.952–186.784s text dropped.",
+    "unknownIfLocalWindowIsCompletelyAuthoritative": true
+  },
+  "finalQualityGates": {
+    "completeSource119TargetedCorrectionAgreement": false,
+    "allOmittedActorSpeechLexicallyResolved": false,
+    "actorWordTimesVerified": false,
+    "fullSpringVerificationSubmitted": false,
+    "springReady": false,
+    "ambiguousSpanCountZeroIndependentlyVerified": false,
+    "sourceDubCaptionTimingCleared": false,
+    "renderAuthorized": false
+  },
+  "resume": "Use vetted source-aligned evidence for other high-impact genuine actor omissions and lexical disputes. Keep indexed 243 BLOCKED and Spring READY fail-closed until a genuinely different validated evidence method resolves the kill us vs question contradiction, not a duplicate noisy ASR window. Once source119 targeted corrections and all omitted original dialogue truly resolved, prepare final effective overlay and Spring request; actor captions are a distinct downstream gate."
+}
