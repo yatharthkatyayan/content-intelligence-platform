@@ -143,6 +143,19 @@ function Invoke-CheckedLogged {
     }
 
     if ($exitCode -ne 0) {
+        # The control-agent exposes only the last 40 updater log lines.
+        # Maven's decisive failing test is usually printed earlier than the
+        # Maven help/footer, so re-append a bounded actionable failure digest.
+        $failureLines = @(
+            $output | ForEach-Object { [string]$_ } |
+                Where-Object {
+                    $_ -match '(?i)(<<< FAILURE!|<<< ERROR!|Tests run:.*Failures: [1-9]|There are test failures|Failed tests:|Failures:|expected:|but was:|AssertionFailedError|ComparisonFailure|Failed to execute goal)'
+                } | Select-Object -Last 25
+        )
+        Write-UpdaterLog "FAILED COMMAND DIAGNOSTICS (bounded extracted assertions)"
+        foreach ($line in $failureLines) {
+            Add-UpdaterLogText ("[UPDATER_FAILURE] " + $line)
+        }
         throw "$FilePath failed with exit code $exitCode"
     }
 }
@@ -619,7 +632,7 @@ Invoke-Checked "docker" @(
 
 Invoke-CheckedLogged (Join-Path $deployRepo "mvnw.cmd") @(
     "-f", (Join-Path $deployRepo "pom.xml"),
-    "-Dtest=MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaJobNotificationPollerTests,TelegramMediaJobNotificationSenderTests,MediaProcessingJobNotificationWiringTests,MediaProcessingJobServiceTests,MediaProcessingJobProcessorTests,AnimeEpisodeWorkflowNotificationServiceTests,AnimeEpisodeWorkflowServiceTests,AnimeEpisodeWorkflowProcessorTests,AnimeDubTranscriptVerificationServiceTests,AnimeDubTranscriptVerificationContextServiceTests,ApprovedSupplementalSourceCaptionRegistryTests,AnimeMomentHookFinalEditorialCaptionQualityTests,AnimeMomentHookFinalEditorialPlanServiceTests,AnimeMomentHookReactionTransportTests,RenderedShortArtifactServiceTests,R2RenderedShortStorageTests,R2OperationBudgetServiceTests,PlatformCapabilitiesDocumentationTests,YouTubeOAuthServiceScopesTests,YouTubeVideoMetricsTests,YouTubeAnalyticsSyncServiceTests,YouTubeReachReportingServiceTests,YouTubeReadOnlyPublicationGuardTests,ReviewOnlyUploadPolicyTests,ReviewMetadataSafetyTests,ReviewSchedulingSafetyTests,YouTubeReleaseSlotPolicyTests",
+    "-Dtest=MediaJobNotificationOutboxServiceTests,MediaJobNotificationDispatcherTests,MediaJobNotificationPollerTests,TelegramMediaJobNotificationSenderTests,MediaProcessingJobNotificationWiringTests,MediaProcessingJobServiceTests,MediaProcessingJobProcessorTests,AnimeEpisodeWorkflowNotificationServiceTests,AnimeEpisodeWorkflowServiceTests,AnimeEpisodeWorkflowProcessorTests,AnimeDubTranscriptVerificationServiceTests,AnimeDubTranscriptVerificationContextServiceTests,ApprovedSupplementalSourceCaptionRegistryTests,AnimeMomentHookPipelineServiceTests,AnimeMomentHookFinalEditorialCaptionQualityTests,AnimeMomentHookFinalEditorialPlanServiceTests,AnimeMomentHookReactionTransportTests,RenderedShortArtifactServiceTests,R2RenderedShortStorageTests,R2OperationBudgetServiceTests,PlatformCapabilitiesDocumentationTests,YouTubeOAuthServiceScopesTests,YouTubeVideoMetricsTests,YouTubeAnalyticsSyncServiceTests,YouTubeReachReportingServiceTests,YouTubeReadOnlyPublicationGuardTests,ReviewOnlyUploadPolicyTests,ReviewMetadataSafetyTests,ReviewSchedulingSafetyTests,YouTubeReleaseSlotPolicyTests",
     "test"
 ) "running media job notification unit tests"
 
