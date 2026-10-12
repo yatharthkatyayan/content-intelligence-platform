@@ -6,7 +6,7 @@
   "storyStartSeconds": 100,
   "storyEndSeconds": 1192,
   "editorialSummary": "Locked transformative JJK triple-Domain roach interruption argument; original three-way pose, flashback to Yuta defeating Kurourushi, resurrection interruption, original narrator's factual 24-word barrier explanation, Ryu's reaction and honest hypothetical; no fabricated fourth Domain.",
-  "revisionReason": "P05 selected original source caption safety and original frame audit; two native source original-English-dub receipts, other original scene audio muted and replaced by exact locked creator narration; scene source/PTS and TTS measured preview pending. Larger square/scene-grading not yet deployed.",
+  "revisionReason": "P05 shot semantic correction after 2026-10-12 exact source proxy frames controls #3467-#3471: preserved all ten locked audio/script beats and native 34 actor words while moving N4 picture to true Kurourushi parthenogenesis visuals (1135-1142.5), closing question to three competing Domain sigils (1113.9-1119.4). Creator1.5x source1.0x deployment c1114fc2 confirmed, no new clip/render. P06 square/section-grade still deliberately later.",
   "scenes": [
     {
       "order": 0,
@@ -111,22 +111,22 @@
     {
       "order": 4,
       "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 1120.5,
-      "sourceEndTimeSeconds": 1128,
+      "sourceStartTimeSeconds": 1135,
+      "sourceEndTimeSeconds": 1142.5,
       "sourceFrameTimeSeconds": null,
       "durationSeconds": 7,
       "narrationText": "Except Kurourushi had reproduced before going dormant. So the worst possible gate-crasher was still alive.",
       "captionStyle": "NORMAL",
       "framing": "FIT_BLUR",
-      "storyPurpose": "Original red cockroach eyes t1123.789, unexpected recurrence; dubbed episode narrator masked under creator N4.",
+      "storyPurpose": "Original source t1136.469 shows two cockroaches visually illustrating parthenogenesis, and ~1142.8 a full roach intrusion; use this source-backed semantically matched 7s action under muted English dub N4 instead of unrelated early Domain orb.",
       "intentionalPartialStart": false,
       "intentionalPartialEnd": false,
       "sourceDialogueWords": [],
       "videoReactionInsert": null,
       "videoShotEdits": [
         {
-          "startTimeSeconds": 1120.5,
-          "endTimeSeconds": 1127.5,
+          "startTimeSeconds": 1135,
+          "endTimeSeconds": 1142,
           "framing": "FIT_BLUR",
           "focusX": null,
           "motion": "STATIC"
@@ -578,22 +578,22 @@
     {
       "order": 9,
       "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 1152.15,
-      "sourceEndTimeSeconds": 1157.65,
+      "sourceStartTimeSeconds": 1113.9,
+      "sourceEndTimeSeconds": 1119.4,
       "sourceFrameTimeSeconds": null,
       "durationSeconds": 5,
       "narrationText": "Or do the three Domains still cancel each other out?",
       "captionStyle": "QUESTION",
       "framing": "FIT_BLUR",
-      "storyPurpose": "Finish counterfactual over authentic barrier-collapse picture/impact, not false fourth Domain.",
+      "storyPurpose": "Counterfactual final question over authentic visually distinct three competing Domain sigil circles at source1118.16, rather than replaying the previously shown 1152-1157 cockroach/barrier collapse narration shot.",
       "intentionalPartialStart": false,
       "intentionalPartialEnd": false,
       "sourceDialogueWords": [],
       "videoReactionInsert": null,
       "videoShotEdits": [
         {
-          "startTimeSeconds": 1152.15,
-          "endTimeSeconds": 1157.15,
+          "startTimeSeconds": 1113.9,
+          "endTimeSeconds": 1118.9,
           "framing": "FIT_BLUR",
           "focusX": null,
           "motion": "STATIC"
