@@ -1,0 +1,1088 @@
+{
+  "schema": "source119-p05-selected-native-audio-caption-evidence-audit-v1",
+  "status": "IN_PROGRESS_NOT_A_P05_AUDIO_PASS",
+  "sourceContentId": 119,
+  "workflowId": 35,
+  "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "verifiedEpisodeContextFingerprint": "85ad4613a45004004a46b026f7c6f2f110955fbce004a78911b87f327fdfb677",
+  "springVerifiedTranscriptFingerprint": "b8d2666d497664189294d02d90c84678b089076c8eacc9492037641fb2928ace",
+  "originalIndexedWordCount": 1733,
+  "verifiedIndexedEffectiveWords": 1904,
+  "extraLexicallyApprovedActorWords": 56,
+  "supplementaryUtteranceCount": 24,
+  "sourceVoice1x": true,
+  "creatorVoiceSeparate": true,
+  "originalRawIndexesAndClocksImmutable": true,
+  "nativeWordTimeCertification": "PENDING_SELECTED_SCENE_AUDIO_EVIDENCE",
+  "directChatGPTDubListeningPerformed": false,
+  "phaseDocumentsRead": [
+    "docs/PHASE_RULES/05_SHOT_AUDIO_AND_PLAN.md",
+    "docs/ANIME_TRANSCRIPT_VERIFICATION_WORKFLOW.md",
+    "docs/FINAL_VISUAL_FINISHING_PIPELINE.md"
+  ],
+  "controls": {
+    "originalPreviewStatus": 3399,
+    "intelligenceSubmit": 3404,
+    "intelligenceIndependentReady": 3405,
+    "originalProxies": [
+      3400,
+      3401,
+      3402,
+      3403
+    ],
+    "nativeCCAlignmentPending": [
+      3408,
+      3409
+    ]
+  },
+  "selectedNativeAudioScenes": [
+    {
+      "id": "SOURCE_DOMAIN_CALL_TRIPTYCH",
+      "role": "HOOK_SOURCE_AUDIO_PRIORITY_IF_NATIVE_SAFE",
+      "start": 1097.6,
+      "end": 1109.95,
+      "frameEvidence": "control #3400 source frame t1100.203; triple Domain pose; 3 casters + Rika actor sidecar",
+      "audioCutRule": "Require independent four-participant/overlapping-dub word coverage or deliberately use the image only with muted source underneath creator VO; no half-captioned original dialogue.",
+      "audioAlignmentControlIssue": 3409,
+      "approval": "P05_NOT_YET_PASSED",
+      "actorSourceSpeed": 1,
+      "wordRows": [
+        {
+          "originalIndex": 1105,
+          "start": 1096.63,
+          "end": 1097.673,
+          "rawOriginal": "meaningless!",
+          "effective": "meaningless!",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.68,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1106,
+          "start": 1103.294,
+          "end": 1104.435,
+          "rawOriginal": "Even",
+          "effective": "Domain Expansion!",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.737,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1107,
+          "start": 1107.256,
+          "end": 1107.917,
+          "rawOriginal": "if",
+          "effective": "if",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.813,
+          "rawClockOnlyNotNativeCertified": false
+        }
+      ],
+      "supplementaryActorUtterances": [
+        {
+          "sourceClockEnvelope": [
+            1106.9,
+            1109.5
+          ],
+          "approvedLexemes": [
+            "Yuu-chan,",
+            "give",
+            "him",
+            "back!"
+          ],
+          "sourceControlIds": [
+            3081,
+            3083,
+            3115,
+            3116,
+            3284,
+            3342,
+            3351
+          ],
+          "lexicalApproved": true,
+          "nativeWordClocksCertified": false,
+          "provenance": "Genuine original English dub Rika cry near the Domain clash, entirely omitted/merged into full source WhisperX raw1106 ('Even') ->1107 ('if') although 1106 is already evidence-corrected to Domain Expansion. Original attached CC cue196 independently says Yu-chan/give/him/back with word repetitions artefacts; actual English actor audio-guided #3284 supports name, Give, him; Groq Free #3342 independently transcribes 'Yuu-chan, give him back!', narrow #3351 phonetically misrenders name 'Future' but keeps give him back. One real four-word utterance is the lexically justified effective phrase; preserve Yuta/Yuu-chan form ambiguity in provenance rather than asserting direct ChatGPT listening. Apply scene-specific native clock QA only if selected."
+        }
+      ],
+      "safety": {
+        "sourceIndexedRows": 3,
+        "indexedCorrections": 1,
+        "multiTokenOrLongRawClock": 1,
+        "supplementaryUtterances": 1,
+        "supplementaryWords": 4
+      },
+      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+    },
+    {
+      "id": "SOURCE_KUROURUSHI_RETURN_EXPLANATION",
+      "role": "PROVENANCE_OPTIONAL_SOURCE_AUDIO",
+      "start": 1132.35,
+      "end": 1142.75,
+      "frameEvidence": "controls #3400 dark intruder t1133.778 + 1148.564 multi-roach",
+      "audioCutRule": "Preserve whole actor narrator sentence(s). Consolidate original raw Kuroo/Urushi split into one lexical Kurourushi with true source native word boundary; no double caption.",
+      "audioAlignmentControlIssue": null,
+      "approval": "P05_NOT_YET_PASSED",
+      "actorSourceSpeed": 1,
+      "wordRows": [
+        {
+          "originalIndex": 1149,
+          "start": 1132.569,
+          "end": 1133.01,
+          "rawOriginal": "Kuroo",
+          "effective": "Kurourushi",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.698,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1150,
+          "start": 1133.07,
+          "end": 1133.43,
+          "rawOriginal": "Urushi",
+          "effective": "",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.51,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1151,
+          "start": 1134.051,
+          "end": 1134.171,
+          "rawOriginal": "had",
+          "effective": "had",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.933,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1152,
+          "start": 1134.231,
+          "end": 1134.691,
+          "rawOriginal": "completed",
+          "effective": "completed",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.91,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1153,
+          "start": 1134.772,
+          "end": 1135.833,
+          "rawOriginal": "Parthenogenesis",
+          "effective": "Parthenogenesis",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.86,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1154,
+          "start": 1135.893,
+          "end": 1136.173,
+          "rawOriginal": "before",
+          "effective": "before",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.798,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1155,
+          "start": 1136.213,
+          "end": 1136.473,
+          "rawOriginal": "going",
+          "effective": "going",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.682,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1156,
+          "start": 1136.553,
+          "end": 1136.874,
+          "rawOriginal": "dormant.",
+          "effective": "dormant.",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.487,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1157,
+          "start": 1138.986,
+          "end": 1139.507,
+          "rawOriginal": "Sokuro",
+          "effective": "So",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.804,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1158,
+          "start": 1139.567,
+          "end": 1140.068,
+          "rawOriginal": "Urushi",
+          "effective": "Kurourushi",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.761,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1159,
+          "start": 1140.128,
+          "end": 1140.268,
+          "rawOriginal": "was",
+          "effective": "was",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.889,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1160,
+          "start": 1140.328,
+          "end": 1140.549,
+          "rawOriginal": "still",
+          "effective": "still",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.827,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1161,
+          "start": 1140.609,
+          "end": 1140.969,
+          "rawOriginal": "alive",
+          "effective": "alive",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.952,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1162,
+          "start": 1141.01,
+          "end": 1141.11,
+          "rawOriginal": "and",
+          "effective": "and",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.742,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1163,
+          "start": 1141.19,
+          "end": 1141.45,
+          "rawOriginal": "well",
+          "effective": "well",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.941,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1164,
+          "start": 1141.53,
+          "end": 1141.61,
+          "rawOriginal": "as",
+          "effective": "as",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.827,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1165,
+          "start": 1141.65,
+          "end": 1141.67,
+          "rawOriginal": "a",
+          "effective": "a",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.999,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1166,
+          "start": 1141.751,
+          "end": 1142.071,
+          "rawOriginal": "cursed",
+          "effective": "cursed",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.811,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1167,
+          "start": 1142.171,
+          "end": 1142.572,
+          "rawOriginal": "spirit.",
+          "effective": "spirit.",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.953,
+          "rawClockOnlyNotNativeCertified": false
+        }
+      ],
+      "supplementaryActorUtterances": [],
+      "safety": {
+        "sourceIndexedRows": 19,
+        "indexedCorrections": 4,
+        "multiTokenOrLongRawClock": 4,
+        "supplementaryUtterances": 0,
+        "supplementaryWords": 0
+      },
+      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+    },
+    {
+      "id": "SOURCE_DOMAIN_BARRIER_COLLAPSE_NARRATOR",
+      "role": "MANDATORY_SOURCE_AUDIO_ANCHOR",
+      "start": 1143,
+      "end": 1157.5,
+      "frameEvidence": "control #3400 visual cockroaches t1148.564 + afterwards smoke t1162.661",
+      "audioCutRule": "Keep entire narrator clause sequence from The complex forces... to ...barriers collapsed; no cut at raw ASR internal pauses; white captions each word native timed.",
+      "audioAlignmentControlIssue": 3408,
+      "approval": "P05_NOT_YET_PASSED",
+      "actorSourceSpeed": 1,
+      "wordRows": [
+        {
+          "originalIndex": 1168,
+          "start": 1143.153,
+          "end": 1143.273,
+          "rawOriginal": "The",
+          "effective": "The",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.724,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1169,
+          "start": 1143.333,
+          "end": 1143.854,
+          "rawOriginal": "complex",
+          "effective": "complex",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.917,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1170,
+          "start": 1143.914,
+          "end": 1144.294,
+          "rawOriginal": "forces",
+          "effective": "forces",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.791,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1171,
+          "start": 1144.355,
+          "end": 1144.415,
+          "rawOriginal": "of",
+          "effective": "of",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.75,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1172,
+          "start": 1144.455,
+          "end": 1144.595,
+          "rawOriginal": "their",
+          "effective": "their",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.825,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1173,
+          "start": 1144.635,
+          "end": 1145.156,
+          "rawOriginal": "domains",
+          "effective": "domains",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.732,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1174,
+          "start": 1145.196,
+          "end": 1145.316,
+          "rawOriginal": "had",
+          "effective": "had",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.821,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1175,
+          "start": 1145.336,
+          "end": 1145.496,
+          "rawOriginal": "been",
+          "effective": "been",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.812,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1176,
+          "start": 1145.536,
+          "end": 1145.837,
+          "rawOriginal": "keeping",
+          "effective": "keeping",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.885,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1177,
+          "start": 1145.877,
+          "end": 1145.957,
+          "rawOriginal": "the",
+          "effective": "the",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.831,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1178,
+          "start": 1146.037,
+          "end": 1146.297,
+          "rawOriginal": "three",
+          "effective": "three",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.871,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1179,
+          "start": 1146.398,
+          "end": 1146.998,
+          "rawOriginal": "sorcerers",
+          "effective": "sorcerers",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.766,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1180,
+          "start": 1147.079,
+          "end": 1147.159,
+          "rawOriginal": "in",
+          "effective": "in",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.984,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1181,
+          "start": 1147.239,
+          "end": 1147.559,
+          "rawOriginal": "check.",
+          "effective": "check.",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.994,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1182,
+          "start": 1148.16,
+          "end": 1148.3,
+          "rawOriginal": "But",
+          "effective": "But",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.861,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1183,
+          "start": 1148.34,
+          "end": 1148.521,
+          "rawOriginal": "this",
+          "effective": "this",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.85,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1184,
+          "start": 1148.621,
+          "end": 1149.222,
+          "rawOriginal": "intruder...",
+          "effective": "intruder...",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.97,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1185,
+          "start": 1149.831,
+          "end": 1150.012,
+          "rawOriginal": "was",
+          "effective": "was",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.854,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1186,
+          "start": 1150.092,
+          "end": 1150.832,
+          "rawOriginal": "unexpected,",
+          "effective": "unexpected,",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.878,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1187,
+          "start": 1152.033,
+          "end": 1152.134,
+          "rawOriginal": "and",
+          "effective": "And",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.779,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1188,
+          "start": 1152.214,
+          "end": 1152.394,
+          "rawOriginal": "so",
+          "effective": "so",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.898,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1189,
+          "start": 1152.414,
+          "end": 1152.514,
+          "rawOriginal": "the",
+          "effective": "the",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.683,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1190,
+          "start": 1152.594,
+          "end": 1153.335,
+          "rawOriginal": "barriers",
+          "effective": "barriers",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.883,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1191,
+          "start": 1156.517,
+          "end": 1157.218,
+          "rawOriginal": "collapsed.",
+          "effective": "collapsed.",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.867,
+          "rawClockOnlyNotNativeCertified": false
+        }
+      ],
+      "supplementaryActorUtterances": [],
+      "safety": {
+        "sourceIndexedRows": 24,
+        "indexedCorrections": 1,
+        "multiTokenOrLongRawClock": 1,
+        "supplementaryUtterances": 0,
+        "supplementaryWords": 0
+      },
+      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+    },
+    {
+      "id": "SOURCE_POST_COLLAPSE_REACTION",
+      "role": "ORIGINAL_ACTOR_REACTION_OPTION",
+      "start": 1162.9,
+      "end": 1174,
+      "frameEvidence": "control #3403 early post-collapse frames t1162.478/t1185.6",
+      "audioCutRule": "Choose source complete utterance(s) without clipping; original raw Damn 1164.87–1170.82 spans multi-second silence and isn't safe just because indexed.",
+      "audioAlignmentControlIssue": null,
+      "approval": "P05_NOT_YET_PASSED",
+      "actorSourceSpeed": 1,
+      "wordRows": [
+        {
+          "originalIndex": 1192,
+          "start": 1163.426,
+          "end": 1163.686,
+          "rawOriginal": "Kudo",
+          "effective": "How's",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.815,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1193,
+          "start": 1163.726,
+          "end": 1164.107,
+          "rawOriginal": "Urushi's",
+          "effective": "Kurourushi",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.603,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1194,
+          "start": 1164.127,
+          "end": 1164.347,
+          "rawOriginal": "still",
+          "effective": "still",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.836,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1195,
+          "start": 1164.407,
+          "end": 1164.848,
+          "rawOriginal": "alive!",
+          "effective": "alive?",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.832,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1196,
+          "start": 1164.868,
+          "end": 1170.816,
+          "rawOriginal": "Tim,",
+          "effective": "Damn,",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.463,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1197,
+          "start": 1171.176,
+          "end": 1171.216,
+          "rawOriginal": "I",
+          "effective": "I",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.998,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1198,
+          "start": 1171.256,
+          "end": 1171.477,
+          "rawOriginal": "can't",
+          "effective": "can't",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.879,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1199,
+          "start": 1171.557,
+          "end": 1171.657,
+          "rawOriginal": "use",
+          "effective": "use",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.78,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1200,
+          "start": 1171.697,
+          "end": 1171.797,
+          "rawOriginal": "my",
+          "effective": "my",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.99,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1201,
+          "start": 1171.837,
+          "end": 1172.278,
+          "rawOriginal": "technique",
+          "effective": "technique",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.774,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1202,
+          "start": 1172.298,
+          "end": 1172.458,
+          "rawOriginal": "right",
+          "effective": "right",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.353,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1203,
+          "start": 1172.478,
+          "end": 1172.678,
+          "rawOriginal": "after",
+          "effective": "after",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.885,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1204,
+          "start": 1172.718,
+          "end": 1173.039,
+          "rawOriginal": "domain",
+          "effective": "domain",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.86,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1205,
+          "start": 1173.083,
+          "end": 1173.763,
+          "rawOriginal": "expansion.",
+          "effective": "expansion.",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.839,
+          "rawClockOnlyNotNativeCertified": false
+        }
+      ],
+      "supplementaryActorUtterances": [],
+      "safety": {
+        "sourceIndexedRows": 14,
+        "indexedCorrections": 4,
+        "multiTokenOrLongRawClock": 4,
+        "supplementaryUtterances": 0,
+        "supplementaryWords": 0
+      },
+      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+    },
+    {
+      "id": "SOURCE_RYU_UNINVITED_TABLE",
+      "role": "SHORT_PUNCHLINE_OPTION",
+      "start": 1187.75,
+      "end": 1190.95,
+      "frameEvidence": "control #3403 source near 1185.6 and shot analysis; source voice scene requires exact image and speaker identity",
+      "audioCutRule": "Full source-dub actor line 'You and the roach were never invited to my table' and safe adjacent boundary, not orphaned You.",
+      "audioAlignmentControlIssue": null,
+      "approval": "P05_NOT_YET_PASSED",
+      "actorSourceSpeed": 1,
+      "wordRows": [
+        {
+          "originalIndex": 1216,
+          "start": 1187.95,
+          "end": 1188.09,
+          "rawOriginal": "you",
+          "effective": "You",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.926,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 1217,
+          "start": 1188.17,
+          "end": 1188.23,
+          "rawOriginal": "and",
+          "effective": "and",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.688,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1218,
+          "start": 1188.25,
+          "end": 1188.31,
+          "rawOriginal": "the",
+          "effective": "the",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.054,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1219,
+          "start": 1188.35,
+          "end": 1188.65,
+          "rawOriginal": "roach",
+          "effective": "roach",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.856,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1220,
+          "start": 1188.69,
+          "end": 1188.871,
+          "rawOriginal": "were",
+          "effective": "were",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.594,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1221,
+          "start": 1188.931,
+          "end": 1189.191,
+          "rawOriginal": "never",
+          "effective": "never",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.977,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1222,
+          "start": 1189.211,
+          "end": 1189.752,
+          "rawOriginal": "invited",
+          "effective": "invited",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.507,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1223,
+          "start": 1189.772,
+          "end": 1189.812,
+          "rawOriginal": "to",
+          "effective": "to",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.812,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1224,
+          "start": 1189.892,
+          "end": 1190.112,
+          "rawOriginal": "my",
+          "effective": "my",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.966,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 1225,
+          "start": 1190.172,
+          "end": 1190.452,
+          "rawOriginal": "table",
+          "effective": "table",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.514,
+          "rawClockOnlyNotNativeCertified": false
+        }
+      ],
+      "supplementaryActorUtterances": [],
+      "safety": {
+        "sourceIndexedRows": 10,
+        "indexedCorrections": 1,
+        "multiTokenOrLongRawClock": 1,
+        "supplementaryUtterances": 0,
+        "supplementaryWords": 0
+      },
+      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+    },
+    {
+      "id": "SOURCE_INITIAL_KUROURUSHI_ID",
+      "role": "FLASHBACK_OPTION",
+      "start": 131,
+      "end": 140.9,
+      "frameEvidence": "control #3401 around 111.153/132.7 + original transcript 131–141s",
+      "audioCutRule": "Optional first Kurourushi ID / Kogane actor line, after genuine name source clock recovery; otherwise narration over moving silent source",
+      "audioAlignmentControlIssue": null,
+      "approval": "P05_NOT_YET_PASSED",
+      "actorSourceSpeed": 1,
+      "wordRows": [
+        {
+          "originalIndex": 200,
+          "start": 130.85,
+          "end": 131.45,
+          "rawOriginal": "Kogane,",
+          "effective": "Kogane,",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.885,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 201,
+          "start": 132.011,
+          "end": 132.111,
+          "rawOriginal": "is",
+          "effective": "is",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.824,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 202,
+          "start": 132.211,
+          "end": 132.431,
+          "rawOriginal": "that",
+          "effective": "that",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.995,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 203,
+          "start": 132.611,
+          "end": 132.671,
+          "rawOriginal": "a",
+          "effective": "a",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.897,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 204,
+          "start": 132.772,
+          "end": 133.312,
+          "rawOriginal": "player?",
+          "effective": "player?",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.911,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 205,
+          "start": 133.392,
+          "end": 133.632,
+          "rawOriginal": "Yes,",
+          "effective": "Yes,",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.74,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 206,
+          "start": 134.253,
+          "end": 134.533,
+          "rawOriginal": "that",
+          "effective": "that",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.88,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 207,
+          "start": 134.693,
+          "end": 134.793,
+          "rawOriginal": "is",
+          "effective": "is",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.937,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 208,
+          "start": 134.873,
+          "end": 134.953,
+          "rawOriginal": "a",
+          "effective": "a",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.55,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 209,
+          "start": 134.993,
+          "end": 135.374,
+          "rawOriginal": "player",
+          "effective": "player",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.553,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 210,
+          "start": 135.414,
+          "end": 135.734,
+          "rawOriginal": "called",
+          "effective": "called",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.363,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 211,
+          "start": 135.814,
+          "end": 136.034,
+          "rawOriginal": "Kudo",
+          "effective": "Kurourushi.",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.54,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 212,
+          "start": 136.154,
+          "end": 136.975,
+          "rawOriginal": "Arushi.",
+          "effective": "",
+          "sourceIndexedCorrected": true,
+          "whisperConfidence": 0.626,
+          "rawClockOnlyNotNativeCertified": true
+        },
+        {
+          "originalIndex": 213,
+          "start": 138.236,
+          "end": 138.416,
+          "rawOriginal": "So",
+          "effective": "So",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.902,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 214,
+          "start": 138.496,
+          "end": 138.736,
+          "rawOriginal": "some",
+          "effective": "some",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.924,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 215,
+          "start": 138.816,
+          "end": 139.237,
+          "rawOriginal": "players",
+          "effective": "players",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.736,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 216,
+          "start": 139.317,
+          "end": 139.417,
+          "rawOriginal": "are",
+          "effective": "are",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.776,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 217,
+          "start": 139.477,
+          "end": 139.857,
+          "rawOriginal": "cursed",
+          "effective": "cursed",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.84,
+          "rawClockOnlyNotNativeCertified": false
+        },
+        {
+          "originalIndex": 218,
+          "start": 139.957,
+          "end": 140.538,
+          "rawOriginal": "spirits.",
+          "effective": "spirits.",
+          "sourceIndexedCorrected": false,
+          "whisperConfidence": 0.894,
+          "rawClockOnlyNotNativeCertified": false
+        }
+      ],
+      "supplementaryActorUtterances": [],
+      "safety": {
+        "sourceIndexedRows": 19,
+        "indexedCorrections": 2,
+        "multiTokenOrLongRawClock": 2,
+        "supplementaryUtterances": 0,
+        "supplementaryWords": 0
+      },
+      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+    }
+  ],
+  "requiredNext": "Consume original native CC align results, recover source-actor word onset/end for each actually selected unindexed or expanded word only, compare real native source audio and source shot frames, then measure Kokoro narration/caption timing and build final CreativePlan. Do not submit empty sourceDialogueWords or mark P05 PASS from text-only rows."
+}
