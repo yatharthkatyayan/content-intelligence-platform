@@ -1,5 +1,7 @@
 # Generated Short Viewer Scores
 
+> **2026-10-12 current P06 capability update:** Historical notes below saying per-scene grading is “not implemented” describe older code. Optional persisted `FinalPlan.Scene.pictureGrade` -> Java CreativeVisual -> media-worker pre-ASS source-scene grade IS now implemented and locally deployed SHA `274e9d33c67b06ca0e41133944a269c10b328c9f`, with Spring165/165 + media/agent tests passing. Actual 24.42sec source119 A/B preview #3566 (QA #3569–#3574) preserves source audio and captions, and the full Short graded production revision **job41** is currently `PROCESSING` as of the recorded #3580 status. No final QA score, acceptance or `generated/final/` promotion has been given for source119. [Authoritative active P06 run](short-production-runs/2026-10-12-source119-p06-owner-render-finishing-run.md). Prior source94/source95 ratings remain unchanged.
+
 Updated: 2026-10-10
 
 ## 2026-10-10 post-QA final-artifact promotion rule
