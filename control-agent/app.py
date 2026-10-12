@@ -4060,6 +4060,12 @@ def command_to_call(
             raise ValueError(
                 "review.frames maxSamples must be between 1 and 60"
             )
+        max_width = args.get("maxWidth")
+        if max_width is not None:
+            if type(max_width) is not int or not (240 <= max_width <= 720):
+                raise ValueError(
+                    "review.frames maxWidth must be an integer 240..720"
+                )
         return HttpCall(
             "POST",
             (
@@ -4072,6 +4078,7 @@ def command_to_call(
                 "startTimeSeconds": start_time,
                 "endTimeSeconds": end_time,
                 "maxSamples": max_samples,
+                **({"maxWidth": max_width} if max_width is not None else {}),
             },
         )
 
