@@ -1,0 +1,64 @@
+{
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "contextFingerprint": "85ad4613a45004004a46b026f7c6f2f110955fbce004a78911b87f327fdfb677",
+  "candidates": [
+    {
+      "candidateKey": "source119-three-domains-kurourushi",
+      "title": "Three Domain Expansions. One Cockroach. Everyone's Plan Collapsed.",
+      "hook": "Three Domain Expansions. One cockroach. And somehow, the cockroach crashed the entire show.",
+      "storyStartSeconds": 100,
+      "storyEndSeconds": 1192,
+      "storySummary": "Yuta, Takako Uro and Ryu Ishigori attempt simultaneous Domains while fighting in Sendai. Yuta previously took down Kurourushi, but the cursed spirit reproduced before going dormant. Its surprise intrusion interrupts the already competing Domain barriers; a canonical narrator explains their collapse. The audience debates a hypothetical victor without the interruption.",
+      "editorialAngle": "Visual first on the three-way Domain pose, then ironic Kurourushi flashback, factual narrator proof of barrier collapse and open hypothetical; do not imply a fourth Domain or confirmed winner.",
+      "whyThisWorks": "Clear instantly striking three-way power pose, uninvited enemy reversal, source-grounded surprise and true fandom disagreement with no invented power feat.",
+      "targetShortSeconds": 100,
+      "anchors": [
+        {
+          "anchorKey": "triple-domain-picture",
+          "role": "SETUP",
+          "startTimeSeconds": 1097.6,
+          "endTimeSeconds": 1104.6,
+          "description": "Wide three-person Domain pose: source visual preserved as essential three-subject opening evidence. Dub Domain/Rika overlap original audio not selected pending native word caption safety.",
+          "importance": "SUPPORTING",
+          "preserveOriginalAudio": false,
+          "mustExperience": false
+        },
+        {
+          "anchorKey": "barriers-original-narrator",
+          "role": "PAYOFF",
+          "startTimeSeconds": 1143.1,
+          "endTimeSeconds": 1157.5,
+          "description": "Entire original English dubbed narrator explanation of the competing Domains, unexpected intruder and collapsed barriers, independently source word aligned 24/24 in control #3408; P05 final runtime caption QA still pending.",
+          "importance": "REQUIRED",
+          "preserveOriginalAudio": true,
+          "mustExperience": true
+        },
+        {
+          "anchorKey": "ryu-roach-reaction",
+          "role": "REACTION",
+          "startTimeSeconds": 1187.8,
+          "endTimeSeconds": 1190.85,
+          "description": "Ryu says You and the roach were never invited to my table; optional if exact source-native 'the' caption timing can be validated; not mandatory or used to bypass caption gate.",
+          "importance": "OPTIONAL",
+          "preserveOriginalAudio": true,
+          "mustExperience": false
+        }
+      ],
+      "compressibleSections": [
+        {
+          "afterAnchorKey": "triple-domain-picture",
+          "beforeAnchorKey": "barriers-original-narrator",
+          "storyPurpose": "Explain the apparent earlier Kurourushi defeat and his unexpected return using moving flashback and original intruder imagery, followed by the pristine original narrator proof of collapse."
+        },
+        {
+          "afterAnchorKey": "barriers-original-narrator",
+          "beforeAnchorKey": "ryu-roach-reaction",
+          "storyPurpose": "Explain the three-domain instability in original creator language and set up a brief native Ryu reaction without dialogue collision."
+        }
+      ],
+      "protectedAnchorKeys": [
+        "barriers-original-narrator"
+      ]
+    }
+  ]
+}
