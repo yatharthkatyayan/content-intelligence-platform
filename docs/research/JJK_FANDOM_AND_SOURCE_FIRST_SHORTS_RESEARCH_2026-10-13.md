@@ -1,7 +1,7 @@
 # JJK fandom intelligence and source-first anime Shorts research — 2026-10-13
 
 > **STATUS: RESEARCH / EDITORIAL DECISIONS RECORDED, NOT P04 IMPLEMENTATION.**
-> **MANDATORY BEFORE NEW JJK IDEA SELECTION:** Read this file alongside \`docs/SHORT_IDEA_BACKLOG.md\`, \`docs/ANIME_FIRST_MOMENT_EDITORIAL_DIRECTION_2026-10-13.md\`, source-specific episode run, and existing audience/tone strategy. **Do not treat popularity, Reddit votes, isolated visual stills, polls or manga hype as proof of usable moving anime footage.** 
+> **MANDATORY BEFORE NEW JJK IDEA SELECTION:** Read this file alongside `docs/SHORT_IDEA_BACKLOG.md`, `docs/ANIME_FIRST_MOMENT_EDITORIAL_DIRECTION_2026-10-13.md`, source-specific episode run, and existing audience/tone strategy. **Do not treat popularity, Reddit votes, isolated visual stills, polls or manga hype as proof of usable moving anime footage.** 
 >
 > **User decision (2026-10-13):** Keep broad ideation informed by what JJK fandom loves, dislikes, debates, and shares; THEN independently examine *what the actual animated episode does* (moving source footage + native audio), verify the self-contained action/character payoff exists, and only THEN write/select the angle and script. The prior selection of the three-way Domain clash was high concept but source-poor for an **action-led** Short. Record research now; no generic P04 script-writer edits, new render, publication, paid media or Youtube mutations requested.
 
@@ -72,4 +72,4 @@ These are **leads for the next original episode source audit**, not a queue, ran
 
 ### Explicit approval boundary
 
-As of 2026-10-13 this is a **research-only decision**. Do not modify \`docs/PHASE_RULES/04_EDITORIAL_AND_SCRIPT.md\`, \`AnimeMomentHookScriptWriter\`, CreativeDirector, prompts, media worker, framing/export configuration, jobs40/41, or source119 v2/v3 prototype. No scheduled research notification, Telegram send, YouTube API upload/publication, or paid GPU action. The owner registry [#3486](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3486) remains binding; separate user instruction is required to start the next source-scene audit and implement the reusable script-stage gates.
+As of 2026-10-13 this is a **research-only decision**. Do not modify `docs/PHASE_RULES/04_EDITORIAL_AND_SCRIPT.md`, `AnimeMomentHookScriptWriter`, CreativeDirector, prompts, media worker, framing/export configuration, jobs40/41, or source119 v2/v3 prototype. No scheduled research notification, Telegram send, YouTube API upload/publication, or paid GPU action. The owner registry [#3486](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3486) remains binding; separate user instruction is required to start the next source-scene audit and implement the reusable script-stage gates.
