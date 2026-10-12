@@ -1,5 +1,7 @@
 # YouTube Audience & Tone Strategy — separate pre-script editorial gate
 
+> **2026-10-13 JJK FANDOM RESEARCH (READ BEFORE IDEATION):** [Source-grounded fandom study](research/JJK_FANDOM_AND_SOURCE_FIRST_SHORTS_RESEARCH_2026-10-13.md) records different positive audience motivations (action, drama, character presence, original dub, humor, grounded rivalries) and dislikes (redundant exposition, untagged manga spoilers, unwatchable action and low-effort edits). Discovery based on fan interests is encouraged but **must be followed by proof of real animated source action/reaction and natural English dub** before scripting. Interest or fan-vote totals do not mean enough footage exists. This turn requests documentation only; no script/tone code, render or YouTube changes.
+
 ## 2026-10-10 publication override
 
 YouTube audience research, script strategy and **read-only** channel analytics are still required. All older historical text about ChatGPT uploading, 2–3 daily releases, choosing scheduled slots or publishing experiments is **superseded**: no ChatGPT/API YouTube upload, even unlisted, and no automated/public schedule or remote metadata writes. The user uploads/publishes manually in Studio. The previous source94 Maki API-upload reach restriction is user-suspected, not proven algorithmic suppression. Any experiment requires a separately manually uploaded video and real postpublication viewer evidence.
