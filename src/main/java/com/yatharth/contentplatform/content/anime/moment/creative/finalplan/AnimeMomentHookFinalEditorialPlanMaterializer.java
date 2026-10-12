@@ -93,7 +93,7 @@ public class AnimeMomentHookFinalEditorialPlanMaterializer {
                         null,
                         null,
                         null,
-                        videoVisual(framing)
+                        videoVisual(framing, scene.pictureGrade())
                 ));
             } else if (NARRATION_OVER_SOURCE.equals(type)) {
                 double effectiveEnd = scene.sourceStartTimeSeconds()
@@ -130,7 +130,7 @@ public class AnimeMomentHookFinalEditorialPlanMaterializer {
                         null,
                         null,
                         null,
-                        videoVisual(framing)
+                        videoVisual(framing, scene.pictureGrade())
                 ));
             } else if (NARRATION_STATIC.equals(type)) {
                 segmentIds = segmentIdsForFrame(
@@ -164,7 +164,7 @@ public class AnimeMomentHookFinalEditorialPlanMaterializer {
                         null,
                         null,
                         scene.sourceFrameTimeSeconds(),
-                        videoVisual(framing)
+                        videoVisual(framing, scene.pictureGrade())
                 ));
             } else {
                 throw new IllegalStateException(
@@ -280,12 +280,16 @@ public class AnimeMomentHookFinalEditorialPlanMaterializer {
         return normalized.isBlank() ? "NORMAL" : normalized;
     }
 
-    private CreativeVisual videoVisual(CreativeFramingMode framing) {
+    private CreativeVisual videoVisual(
+            CreativeFramingMode framing,
+            String pictureGrade
+    ) {
         return new CreativeVisual(
                 CreativeVisualType.VIDEO,
                 null,
                 framing,
-                CreativeImageMotion.STATIC
+                CreativeImageMotion.STATIC,
+                pictureGrade
         );
     }
 
