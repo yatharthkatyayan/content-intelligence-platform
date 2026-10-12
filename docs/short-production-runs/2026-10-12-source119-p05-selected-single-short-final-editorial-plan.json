@@ -6,7 +6,7 @@
   "storyStartSeconds": 100,
   "storyEndSeconds": 1192,
   "editorialSummary": "Locked transformative JJK triple-Domain roach interruption argument; original three-way pose, flashback to Yuta defeating Kurourushi, resurrection interruption, original narrator's factual 24-word barrier explanation, Ryu's reaction and honest hypothetical; no fabricated fourth Domain.",
-  "revisionReason": "P05 correction for real runtime moment.plan #3479 HTTP500 after editorial source windows overlapped: scene2 284.7–290.7 overlapped scene3 289.8–294.8. Java AnimeCreativePlanNormalizer.preventMovingSourceOverlap silently advanced scene3 start but approved edit remained earlier; withFinalEditorialShotEdits rejected mismatch. Scene2 now284.5–289.75, scene3 starts289.8. All source picture/locked text/native source clocks retained, clip includes exact t288 Kurourushi KO and measured-paced narration. No worker/audio changes.",
+  "revisionReason": "Corrected two independently discovered P05 runtime preflight errors: (1) source2 source video overlapped source3, making AnimeCreativePlanNormalizer rewrite scene3 start while manual edits became stale (moment.plan #3479 HTTP500); (2) the first overlap correction left 5.25sec selected video for integer scene duration6, rejected by AnimeMomentHookFinalEditorialPlanService.validateSubmission (submit #3480 HTTP500). Original source2 now284.5–289.75, integer duration5, approved edit284.5–289.5; source3 starts289.8, no overlap. At measured Kokoro creator1.5x sample 139 chars/6.43s, N3 79chars projects3.65s, conservative30%4.75s < five-second scene, source image t288 KO appears before narration ends. All other voice/script/source native word clocks unchanged; no MP4 rendered.",
   "scenes": [
     {
       "order": 0,
@@ -64,7 +64,7 @@
       "sourceStartTimeSeconds": 284.5,
       "sourceEndTimeSeconds": 289.75,
       "sourceFrameTimeSeconds": null,
-      "durationSeconds": 6,
+      "durationSeconds": 5,
       "narrationText": "But here's the ridiculous part: Yuta had already taken Kurourushi down earlier.",
       "captionStyle": "NORMAL",
       "framing": "FIT_BLUR",
@@ -76,7 +76,7 @@
       "videoShotEdits": [
         {
           "startTimeSeconds": 284.5,
-          "endTimeSeconds": 289.75,
+          "endTimeSeconds": 289.5,
           "framing": "FIT_BLUR",
           "focusX": null,
           "motion": "STATIC"
