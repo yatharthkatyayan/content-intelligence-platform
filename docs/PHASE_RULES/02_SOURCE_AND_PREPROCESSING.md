@@ -1,5 +1,7 @@
 # P02 — Source acquisition, episode preprocessing and cache
 
+> **2026-10-13 WHOLE-EPISODE CINEMATIC DISCOVERY P02:** For single-episode mode, the user now chooses one promising EPISODE in P01; do not require a locked Short yet. Prepare/reuse one fingerprinted watchable analysis proxy, available original synced English-dub audio, useful shot/scene indexes and full-episode corrected-audio inputs for **all** later candidates. Exact proxy and audio availability are P02 artifacts. **Only P04 may declare complete start-to-finish cinematic review, not P02 from proxy existence**; do not repeat heavy preprocessing for each Short. See [episode discovery rule](../SINGLE_EPISODE_WHOLE_PROXY_CINEMATIC_DISCOVERY.md).
+
 **SOP:** steps 9–10. **Owner:** source-readiness and one reusable original-audio/visual preprocessing pipeline per source fingerprint.
 
 ## Mandatory reading
