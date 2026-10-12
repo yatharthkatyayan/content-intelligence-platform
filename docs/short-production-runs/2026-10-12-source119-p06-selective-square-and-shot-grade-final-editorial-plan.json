@@ -1,0 +1,614 @@
+{
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "contextFingerprint": "85ad4613a45004004a46b026f7c6f2f110955fbce004a78911b87f327fdfb677",
+  "candidateKey": "source119-three-domains-kurourushi",
+  "targetShortSeconds": 90,
+  "storyStartSeconds": 100,
+  "storyEndSeconds": 1192,
+  "editorialSummary": "Locked transformative JJK triple-Domain roach interruption argument; original three-way pose, flashback to Yuta defeating Kurourushi, resurrection interruption, original narrator's factual 24-word barrier explanation, Ryu's reaction and honest hypothetical; no fabricated fourth Domain.",
+  "revisionReason": "Corrected two independently discovered P05 runtime preflight errors: (1) source2 source video overlapped source3, making AnimeCreativePlanNormalizer rewrite scene3 start while manual edits became stale (moment.plan #3479 HTTP500); (2) the first overlap correction left 5.25sec selected video for integer scene duration6, rejected by AnimeMomentHookFinalEditorialPlanService.validateSubmission (submit #3480 HTTP500). Original source2 now284.5–289.75, integer duration5, approved edit284.5–289.5; source3 starts289.8, no overlap. At measured Kokoro creator1.5x sample 139 chars/6.43s, N3 79chars projects3.65s, conservative30%4.75s < five-second scene, source image t288 KO appears before narration ends. All other voice/script/source native word clocks unchanged; no MP4 rendered.\nP06 visual-only edit after verified square-vs-FIT_BLUR A/B sample #3506: scenes 2 (centered defeat impact) and 4 (central twin Kurourushi reproduction) use full-scene static square active viewport with focusX0.5; critical triple-domain multiple subjects, the source narrator's moving multi-roach scene, separated aftermath characters, final domain rings preserve FIT_BLUR; Ryu face stays portrait. All P05 original source clocks, narration, subtitle verified words, story order, audio and pacing unchanged. This is NOT QA approval or publication.\nP06 COLOR-ONLY REVISION: Preserve 10-scene original, P03/P05 words/timing, 1x original dub + Kokoro 1.5x narration, existing approved square/wide scene framing and caption styles; choose local deterministic per-scene/section grades BEFORE ASS captions: cinematic for triptych/Domain optical effects (orders0,5,8,9), light for bright/skin/gold fight and red-roach FX (1,2,3,4,6,7) to retain highlights, contrast and facial linework; no global MAX_RICH treatment when explicit per-scene grade is available. All pictures subject to actual B-vs-A test and full render QA; no acceptance or publication implied.",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1097,
+      "sourceEndTimeSeconds": 1103.5,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 6,
+      "narrationText": "Three Domain Expansions. One cockroach. And somehow, the cockroach crashed the entire show.",
+      "captionStyle": "EMPHASIS",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Visual fact t1100.203: simultaneous pose of Yuta, Uro and Ryu; original overlapping actor audio MUTED under creator hook; 9:16 with full-source wide-safe pre-square benchmark.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1097,
+          "endTimeSeconds": 1103,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        }
+      ],
+      "pictureGrade": "PREMIUM_SDR_CINEMATIC"
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1087.6,
+      "sourceEndTimeSeconds": 1097.1,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 9,
+      "narrationText": "Yuta, Uro, and Ryu were about to open their Domains at the same time. This was supposed to be the big one.",
+      "captionStyle": "NORMAL",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Ryu/Yuta/Uro hand gestures and pre-domain reactions; original dub muted to avoid uncaptioned overlapping voices.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1087.6,
+          "endTimeSeconds": 1096.6,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        }
+      ],
+      "pictureGrade": "PREMIUM_SDR_LIGHT"
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 284.5,
+      "sourceEndTimeSeconds": 289.75,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 5,
+      "narrationText": "But here's the ridiculous part: Yuta had already taken Kurourushi down earlier.",
+      "captionStyle": "NORMAL",
+      "framing": "SQUARE_CINEMA",
+      "storyPurpose": "Source-true Yuta earlier defeats Kurourushi around t288.038; adjusted clip284.5–289.75 to contain KO within Kokoro1.5x spoken beat while leaving positive source-time gap before next scene t289.8. Prevent overlapping adjacent NARRATION_OVER_SOURCE runs which cause normalizer to change next sourceStart without shifting manually approved videoShotEdits.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 284.5,
+          "endTimeSeconds": 289.5,
+          "framing": "SQUARE_CINEMA",
+          "focusX": 0.5,
+          "motion": "STATIC"
+        }
+      ],
+      "pictureGrade": "PREMIUM_SDR_LIGHT"
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 289.8,
+      "sourceEndTimeSeconds": 295.3,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 5,
+      "narrationText": "The roach was supposed to be out of the picture.",
+      "captionStyle": "NORMAL",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Actual original shot t292.626: Yuta standing and fallen/defeated roach in field, early outcome for reversal.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 289.8,
+          "endTimeSeconds": 294.8,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        }
+      ],
+      "pictureGrade": "PREMIUM_SDR_LIGHT"
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1135,
+      "sourceEndTimeSeconds": 1142.5,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 7,
+      "narrationText": "Except Kurourushi had reproduced before going dormant. So the worst possible gate-crasher was still alive.",
+      "captionStyle": "NORMAL",
+      "framing": "SQUARE_CINEMA",
+      "storyPurpose": "Original source t1136.469 shows two cockroaches visually illustrating parthenogenesis, and ~1142.8 a full roach intrusion; use this source-backed semantically matched 7s action under muted English dub N4 instead of unrelated early Domain orb.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1135,
+          "endTimeSeconds": 1142,
+          "framing": "SQUARE_CINEMA",
+          "focusX": 0.5,
+          "motion": "STATIC"
+        }
+      ],
+      "pictureGrade": "PREMIUM_SDR_LIGHT"
+    },
+    {
+      "order": 5,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1143.04,
+      "sourceEndTimeSeconds": 1157.43,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 15,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "REQUIRED original English-dub narrator complete24-word explanation that 3 competing Domain forces and Kurourushi intrusion led to barrier collapse; no creator VO, must display every indexed word from P03; preserved original at1.0x.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1168,
+          "originalText": "The",
+          "verifiedText": "The",
+          "startTimeSeconds": 1143.153,
+          "endTimeSeconds": 1143.273,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1169,
+          "originalText": "complex",
+          "verifiedText": "complex",
+          "startTimeSeconds": 1143.333,
+          "endTimeSeconds": 1143.854,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1170,
+          "originalText": "forces",
+          "verifiedText": "forces",
+          "startTimeSeconds": 1143.914,
+          "endTimeSeconds": 1144.294,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1171,
+          "originalText": "of",
+          "verifiedText": "of",
+          "startTimeSeconds": 1144.355,
+          "endTimeSeconds": 1144.415,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1172,
+          "originalText": "their",
+          "verifiedText": "their",
+          "startTimeSeconds": 1144.455,
+          "endTimeSeconds": 1144.595,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1173,
+          "originalText": "domains",
+          "verifiedText": "domains",
+          "startTimeSeconds": 1144.635,
+          "endTimeSeconds": 1145.156,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1174,
+          "originalText": "had",
+          "verifiedText": "had",
+          "startTimeSeconds": 1145.196,
+          "endTimeSeconds": 1145.316,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1175,
+          "originalText": "been",
+          "verifiedText": "been",
+          "startTimeSeconds": 1145.336,
+          "endTimeSeconds": 1145.496,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1176,
+          "originalText": "keeping",
+          "verifiedText": "keeping",
+          "startTimeSeconds": 1145.536,
+          "endTimeSeconds": 1145.837,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1177,
+          "originalText": "the",
+          "verifiedText": "the",
+          "startTimeSeconds": 1145.877,
+          "endTimeSeconds": 1145.957,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1178,
+          "originalText": "three",
+          "verifiedText": "three",
+          "startTimeSeconds": 1146.037,
+          "endTimeSeconds": 1146.297,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1179,
+          "originalText": "sorcerers",
+          "verifiedText": "sorcerers",
+          "startTimeSeconds": 1146.398,
+          "endTimeSeconds": 1146.998,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1180,
+          "originalText": "in",
+          "verifiedText": "in",
+          "startTimeSeconds": 1147.079,
+          "endTimeSeconds": 1147.159,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1181,
+          "originalText": "check.",
+          "verifiedText": "check.",
+          "startTimeSeconds": 1147.239,
+          "endTimeSeconds": 1147.559,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1182,
+          "originalText": "But",
+          "verifiedText": "But",
+          "startTimeSeconds": 1148.16,
+          "endTimeSeconds": 1148.3,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1183,
+          "originalText": "this",
+          "verifiedText": "this",
+          "startTimeSeconds": 1148.34,
+          "endTimeSeconds": 1148.521,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1184,
+          "originalText": "intruder...",
+          "verifiedText": "intruder...",
+          "startTimeSeconds": 1148.621,
+          "endTimeSeconds": 1149.222,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1185,
+          "originalText": "was",
+          "verifiedText": "was",
+          "startTimeSeconds": 1149.831,
+          "endTimeSeconds": 1150.012,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1186,
+          "originalText": "unexpected,",
+          "verifiedText": "unexpected,",
+          "startTimeSeconds": 1150.092,
+          "endTimeSeconds": 1150.832,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1187,
+          "originalText": "and",
+          "verifiedText": "And",
+          "startTimeSeconds": 1152.033,
+          "endTimeSeconds": 1152.134,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1188,
+          "originalText": "so",
+          "verifiedText": "so",
+          "startTimeSeconds": 1152.214,
+          "endTimeSeconds": 1152.394,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1189,
+          "originalText": "the",
+          "verifiedText": "the",
+          "startTimeSeconds": 1152.414,
+          "endTimeSeconds": 1152.514,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1190,
+          "originalText": "barriers",
+          "verifiedText": "barriers",
+          "startTimeSeconds": 1152.594,
+          "endTimeSeconds": 1153.335,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1191,
+          "originalText": "collapsed.",
+          "verifiedText": "collapsed.",
+          "startTimeSeconds": 1156.517,
+          "endTimeSeconds": 1157.218,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        }
+      ],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1143.04,
+          "endTimeSeconds": 1157.43,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        }
+      ],
+      "pictureGrade": "PREMIUM_SDR_CINEMATIC"
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1160.2,
+      "sourceEndTimeSeconds": 1169.7,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 9,
+      "narrationText": "Three Domains were already pushing against each other. Kurourushi didn't cast a fourth one. It just showed up at the absolute worst moment.",
+      "captionStyle": "NORMAL",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Original source aftermath and Uro reaction t1162.5+, native actor lines muted under creator context.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1160.2,
+          "endTimeSeconds": 1169.2,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        }
+      ],
+      "pictureGrade": "PREMIUM_SDR_LIGHT"
+    },
+    {
+      "order": 7,
+      "type": "SOURCE_AUDIO",
+      "sourceStartTimeSeconds": 1187.8,
+      "sourceEndTimeSeconds": 1191.4,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 4,
+      "narrationText": null,
+      "captionStyle": "NORMAL",
+      "framing": "PORTRAIT_CENTER",
+      "storyPurpose": "Ryu original complete line You and the roach were never invited to my table; source original P03 + independent Groq corroboration lexical and source time; preserve actor at1.0x. Source frame t1188.875 Ryu face, t1190.919 blast buildup.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [
+        {
+          "wordIndex": 1216,
+          "originalText": "you",
+          "verifiedText": "You",
+          "startTimeSeconds": 1187.95,
+          "endTimeSeconds": 1188.09,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1217,
+          "originalText": "and",
+          "verifiedText": "and",
+          "startTimeSeconds": 1188.17,
+          "endTimeSeconds": 1188.23,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1218,
+          "originalText": "the",
+          "verifiedText": "the",
+          "startTimeSeconds": 1188.25,
+          "endTimeSeconds": 1188.31,
+          "confidence": 0.91,
+          "display": true,
+          "reason": "P03 indexed verbatim lexeme and raw WhisperX source clock supported by original English CC, independent Groq Free original dub word t1188.24-1188.40 control #3420; forced align twice rejected low-acoustic function word (#3411/#3417). Actor scene cut/PTS still subject P05 final test."
+        },
+        {
+          "wordIndex": 1219,
+          "originalText": "roach",
+          "verifiedText": "roach",
+          "startTimeSeconds": 1188.35,
+          "endTimeSeconds": 1188.65,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1220,
+          "originalText": "were",
+          "verifiedText": "were",
+          "startTimeSeconds": 1188.69,
+          "endTimeSeconds": 1188.871,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1221,
+          "originalText": "never",
+          "verifiedText": "never",
+          "startTimeSeconds": 1188.931,
+          "endTimeSeconds": 1189.191,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1222,
+          "originalText": "invited",
+          "verifiedText": "invited",
+          "startTimeSeconds": 1189.211,
+          "endTimeSeconds": 1189.752,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1223,
+          "originalText": "to",
+          "verifiedText": "to",
+          "startTimeSeconds": 1189.772,
+          "endTimeSeconds": 1189.812,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1224,
+          "originalText": "my",
+          "verifiedText": "my",
+          "startTimeSeconds": 1189.892,
+          "endTimeSeconds": 1190.112,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+        },
+        {
+          "wordIndex": 1225,
+          "originalText": "table",
+          "verifiedText": "table.",
+          "startTimeSeconds": 1190.172,
+          "endTimeSeconds": 1190.452,
+          "confidence": 0.94,
+          "display": true,
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending. Natural complete utterance punctuation corroborated by original English dub CC and independent Groq #3420; index, raw original and original source times unchanged."
+        }
+      ],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1187.8,
+          "endTimeSeconds": 1191.4,
+          "framing": "PORTRAIT_CENTER",
+          "focusX": 0.5,
+          "motion": "STATIC"
+        }
+      ],
+      "pictureGrade": "PREMIUM_SDR_LIGHT"
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1098.1,
+      "sourceEndTimeSeconds": 1106.4,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 8,
+      "narrationText": "So who actually wins if that cockroach never interrupts them: Yuta, Uro, or Ryu?",
+      "captionStyle": "QUESTION",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Audience hypothetical re-enters actual three Domain split at t1100.203 and attack montage t1101.997; 1.5x VO estimated3.70s starting1098.1 should show the center three-way triptych instead of ending before it. Original dubbed audio muted, captioned creator VO unchanged.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1098.1,
+          "endTimeSeconds": 1106.1,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        }
+      ],
+      "pictureGrade": "PREMIUM_SDR_CINEMATIC"
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1116.4,
+      "sourceEndTimeSeconds": 1122,
+      "sourceFrameTimeSeconds": null,
+      "durationSeconds": 5,
+      "narrationText": "Or do the three Domains still cancel each other out?",
+      "captionStyle": "QUESTION",
+      "framing": "FIT_BLUR",
+      "storyPurpose": "Final hypothetical captures competing Domain sigil circles at source1118.16 during measured-paced approx2.41s last narration; footage does not end before the actual iconic Domain geometry. Original dubbed audio muted, captioned creator VO unchanged.",
+      "intentionalPartialStart": false,
+      "intentionalPartialEnd": false,
+      "sourceDialogueWords": [],
+      "videoReactionInsert": null,
+      "videoShotEdits": [
+        {
+          "startTimeSeconds": 1116.4,
+          "endTimeSeconds": 1121.4,
+          "framing": "FIT_BLUR",
+          "focusX": null,
+          "motion": "STATIC"
+        }
+      ],
+      "pictureGrade": "PREMIUM_SDR_CINEMATIC"
+    }
+  ]
+}
