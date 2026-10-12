@@ -474,6 +474,61 @@ class CreativeRendererTest(unittest.TestCase):
         self.assertIn("scale=1080:1440", portrait_filter)
         self.assertIn("boxblur", portrait_filter)
 
+    def test_square_cinema_is_a_square_active_window_inside_vertical_canvas(self):
+        scene = CreativeScene(
+            order=2,
+            type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=1135.0,
+            sourceEndTimeSeconds=1142.0,
+            visual=CreativeVisual(
+                type="VIDEO",
+                framing="SQUARE_CINEMA",
+                motion="STATIC",
+            ),
+        )
+        validate_creative_scene(scene)
+        self.assertEqual(
+            "SQUARE_CINEMA", resolve_video_framing(scene, "SCENE")
+        )
+        graph = _vertical_video_filter("SQUARE_CINEMA")
+        self.assertIn("split=2[bg][fg]", graph)
+        self.assertIn("crop='min(iw,ih)'", graph)
+        self.assertIn("scale=1080:1080", graph)
+        self.assertIn("boxblur", graph)
+        self.assertIn("overlay=(W-w)/2:(H-h)/2", graph)
+        self.assertIn("format=yuv420p[video]", graph)
+
+    def test_square_cinema_keeps_source_focus_and_rejects_mixed_edits(self):
+        square = VideoShotEdit(
+            sceneOrder=4,
+            startTimeSeconds=20.0,
+            endTimeSeconds=25.0,
+            framing="SQUARE_CINEMA",
+            motion="STATIC",
+            focusX=0.67,
+        )
+        graph = main._vertical_video_filter_with_shot_edits(
+            20.0, 4.0, [square],
+        )
+        self.assertIn("iw*0.670000", graph)
+        self.assertIn("scale=1080:1080", graph)
+        self.assertNotIn("[widebase]", graph)
+
+        portrait = VideoShotEdit(
+            sceneOrder=4,
+            startTimeSeconds=22.0,
+            endTimeSeconds=25.0,
+            framing="PORTRAIT_CENTER",
+            motion="STATIC",
+            focusX=0.5,
+        )
+        with self.assertRaises(HTTPException):
+            main._vertical_video_filter_with_shot_edits(
+                20.0, 5.0, [square, portrait],
+            )
+        with self.assertRaises(HTTPException):
+            _vertical_video_filter("SQUARE_CINEMA", motion="PAN_LEFT")
+
     def test_video_pan_requires_portrait_framing(self):
         invalid_scene = CreativeScene(
             order=1,
