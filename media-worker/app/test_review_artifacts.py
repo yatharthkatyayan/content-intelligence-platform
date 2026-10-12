@@ -32,6 +32,57 @@ class ReviewArtifactTests(unittest.TestCase):
                 maxSamples=61,
             )
 
+    def test_review_thumbnail_width_is_optional_and_does_not_modify_full_frame(self):
+        import base64
+        import cv2
+        import numpy as np
+
+        frame = np.zeros((960, 540, 3), dtype=np.uint8)
+        cv2.rectangle(frame, (40, 40), (500, 900), (30, 90, 220), -1)
+        ok, original_bytes = cv2.imencode(".jpg", frame)
+        self.assertTrue(ok)
+        original = base64.b64encode(original_bytes.tobytes()).decode("ascii")
+        self.assertEqual(
+            original, review_artifacts._review_frame_thumbnail(original, None)
+        )
+        smaller = review_artifacts._review_frame_thumbnail(original, 320)
+        preview = cv2.imdecode(
+            np.frombuffer(base64.b64decode(smaller), dtype=np.uint8),
+            cv2.IMREAD_COLOR,
+        )
+        self.assertEqual(320, preview.shape[1])
+        self.assertEqual(569, preview.shape[0])
+        self.assertLess(len(smaller), len(original))
+
+        with self.assertRaises(ValidationError):
+            review_artifacts.ReviewFramesRequest(
+                artifactType="GENERATED_VIDEO",
+                artifactId="final-short.mp4",
+                startTimeSeconds=1, endTimeSeconds=2, maxWidth=721,
+            )
+
+    def test_full_short_audio_packet_qa_allows_53_seconds_but_not_long_episode(self):
+        metadata = review_artifacts.ReviewArtifactMetadata(
+            artifactType="GENERATED_VIDEO", artifactId="short.mp4",
+            artifactFingerprint="test-sha", sizeBytes=500,
+            durationSeconds=52.615, width=1080, height=1920,
+            frameRate="24000/1001", audioPresent=True,
+        )
+        with (
+            patch.object(review_artifacts, "resolve_review_artifact",
+                         return_value=Path("/approved/short.mp4")),
+            patch.object(review_artifacts, "_metadata_for", return_value=metadata),
+            patch.object(review_artifacts, "run_command",
+                         side_effect=RuntimeError("bounded-probe-reached")) as cmd,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "bounded-probe-reached"):
+                review_artifacts.review_audio_packet_timing(
+                    review_artifacts.ReviewArtifactRef(
+                        artifactType="GENERATED_VIDEO", artifactId="short.mp4",
+                    )
+                )
+            cmd.assert_called_once()
+
     def test_analysis_proxy_resolution_is_confined_to_proxy_root(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir).resolve()
@@ -378,7 +429,7 @@ class ReviewArtifactTests(unittest.TestCase):
             )
         metadata = review_artifacts.ReviewArtifactMetadata(
             artifactType="GENERATED_VIDEO", artifactId="long.mp4",
-            artifactFingerprint="fp", sizeBytes=100, durationSeconds=90.0,
+            artifactFingerprint="fp", sizeBytes=100, durationSeconds=180.1,
             width=1080, height=1920, frameRate="24000/1001",
             audioPresent=True,
         )
