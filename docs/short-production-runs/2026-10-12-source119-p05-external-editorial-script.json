@@ -1,0 +1,66 @@
+{
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "contextFingerprint": "85ad4613a45004004a46b026f7c6f2f110955fbce004a78911b87f327fdfb677",
+  "candidateKey": "source119-three-domains-kurourushi",
+  "title": "Three Domain Expansions. One Cockroach. Everyone's Plan Collapsed.",
+  "openingStrategy": "Immediate real source three-sorcerer Domain pose, three creator narration segments, early roach flashback; mute original actor overlap for unsafely aligned native source captions.",
+  "spoilerPolicy": "Do not reveal or imply a hypothetical victor. The verified original narrator's barrier-collapse sentence is the factual payoff; user conversation question is opinion only.",
+  "targetShortSeconds": 100,
+  "beats": [
+    {
+      "order": 0,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": null,
+      "beforeAnchorKey": "triple-domain-picture",
+      "narrationText": "Three Domain Expansions. One cockroach. And somehow, the cockroach crashed the entire show. Yuta, Uro, and Ryu were about to open their Domains at the same time. This was supposed to be the big one. But here's the ridiculous part: Yuta had already taken Kurourushi down earlier. The roach was supposed to be out of the picture.",
+      "storyPurpose": "Present the three sorcerers' intended Domain clash, then cut backwards visually to establish why Kurourushi's return is a reversal."
+    },
+    {
+      "order": 1,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "triple-domain-picture",
+      "beforeAnchorKey": "barriers-original-narrator",
+      "narrationText": "Except Kurourushi had reproduced before going dormant. So the worst possible gate-crasher was still alive.",
+      "storyPurpose": "Establish Kurourushi's source-proven reproduction and return, deliberately muting source dialogue under creator voice."
+    },
+    {
+      "order": 2,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "barriers-original-narrator",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Entire original English dubbed narrator explains competing three Domains, intruder and barrier collapse. Required 24 word native caption timing and source audio preserved."
+    },
+    {
+      "order": 3,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "barriers-original-narrator",
+      "beforeAnchorKey": "ryu-roach-reaction",
+      "narrationText": "Three Domains were already pushing against each other. Kurourushi didn't cast a fourth one. It just showed up at the absolute worst moment.",
+      "storyPurpose": "Interpret (not paraphrase instead of) the real dubbed collapse after its original source statement."
+    },
+    {
+      "order": 4,
+      "type": "SOURCE_AUDIO",
+      "anchorKey": "ryu-roach-reaction",
+      "afterAnchorKey": null,
+      "beforeAnchorKey": null,
+      "narrationText": null,
+      "storyPurpose": "Optional Ryu original reaction 'You and the roach were never invited to my table' only with source-true native clock for 'the'."
+    },
+    {
+      "order": 5,
+      "type": "NARRATION",
+      "anchorKey": null,
+      "afterAnchorKey": "ryu-roach-reaction",
+      "beforeAnchorKey": null,
+      "narrationText": "So who actually wins if that cockroach never interrupts them: Yuta, Uro, or Ryu? Or do the three Domains still cancel each other out?",
+      "storyPurpose": "Open-ended fandom debate; counterfactual question only, no definitive Domain winner claimed."
+    }
+  ],
+  "closingStrategy": "Original creator counterfactual; cut to the triple Domain pose or atmospheric aftermath and end on unanswered Yuta/Uro/Ryu debate."
+}
