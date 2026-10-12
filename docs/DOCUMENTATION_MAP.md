@@ -1,5 +1,7 @@
 # Project documentation structure and exact new-agent navigation
 
+> **2026-10-13 creative decision and deferred implementation:** Before future anime Moment Hook scripts, source-anchor plans or square framing changes, read [ANIME_FIRST_MOMENT_EDITORIAL_DIRECTION_2026-10-13.md](ANIME_FIRST_MOMENT_EDITORIAL_DIRECTION_2026-10-13.md). It documents actual source119 viewer-feedback failures and the user's **anime-source footage/native dubbed audio first, generated narrator second** direction; also notes the **native 1:1 square output was NOT implemented** by the existing 9:16 square-window feature. This is **DOCUMENTATION ONLY**: do not alter the P04 phase contract/script-writing implementation until user instructs. Active source119 ownership remains [issue #3486](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3486).
+
 **Mandatory router:** [PHASE_RULES/INDEX.md](PHASE_RULES/INDEX.md) and [PHASE_RULES/00_GLOBAL_EXECUTION_CONTRACT.md](PHASE_RULES/00_GLOBAL_EXECUTION_CONTRACT.md). **Complete file inventory:** [DOCUMENT_INVENTORY.md](DOCUMENT_INVENTORY.md). Active GitHub feature branch is source of truth; main may be older. Created to enforce the user's 2026-10-11 phase ownership, compulsory in-phase reading, and **explain after three unsuccessful loops** rules without loading all historical documents into every new chat.
 
 ## Documentation architecture
