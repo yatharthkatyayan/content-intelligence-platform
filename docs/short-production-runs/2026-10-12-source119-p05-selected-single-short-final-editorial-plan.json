@@ -6,7 +6,7 @@
   "storyStartSeconds": 100,
   "storyEndSeconds": 1192,
   "editorialSummary": "Locked transformative JJK triple-Domain roach interruption argument; original three-way pose, flashback to Yuta defeating Kurourushi, resurrection interruption, original narrator's factual 24-word barrier explanation, Ryu's reaction and honest hypothetical; no fabricated fourth Domain.",
-  "revisionReason": "P05 shot semantic correction after 2026-10-12 exact source proxy frames controls #3467-#3471: preserved all ten locked audio/script beats and native 34 actor words while moving N4 picture to true Kurourushi parthenogenesis visuals (1135-1142.5), closing question to three competing Domain sigils (1113.9-1119.4). Creator1.5x source1.0x deployment c1114fc2 confirmed, no new clip/render. P06 square/section-grade still deliberately later.",
+  "revisionReason": "P05 2026-10-12 measured-voice pacing shot fix: source-facing meaningful frames must occur BEFORE predicted narration end, not merely somewhere in nominal 5-9 second source budget. Using actual Kokoro creator N5 sample 139 characters /6.43s at1.5x, applied shot anchors #3467-#3471 and prioritized Yuta's roach defeat at t288, three-Domain composition at1100 and animated three-Domain circles at1118. All 10 scene order and narration text unchanged, 24 narrator +10 Ryu real native words and original-speaker natural speed unchanged. Final P06 requires actual full media A/V QA; no square/color/Topaz assertion.",
   "scenes": [
     {
       "order": 0,
@@ -61,22 +61,22 @@
     {
       "order": 2,
       "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 283.2,
-      "sourceEndTimeSeconds": 289.7,
+      "sourceStartTimeSeconds": 284.7,
+      "sourceEndTimeSeconds": 291,
       "sourceFrameTimeSeconds": null,
       "durationSeconds": 6,
       "narrationText": "But here's the ridiculous part: Yuta had already taken Kurourushi down earlier.",
       "captionStyle": "NORMAL",
       "framing": "FIT_BLUR",
-      "storyPurpose": "Original roach battle culminating around285-290, so claim Yuta had earlier taken the roach down is visually supported rather than displaying the later revival.",
+      "storyPurpose": "Real source t286.37 cockroach grapples Yuta, t288.04 enemy disintegration; 1.5x VO estimated3.65s starts at284.7, reaches t288.35 payoff without accidentally ending before the KO. Original dubbed audio muted, captioned creator VO unchanged.",
       "intentionalPartialStart": false,
       "intentionalPartialEnd": false,
       "sourceDialogueWords": [],
       "videoReactionInsert": null,
       "videoShotEdits": [
         {
-          "startTimeSeconds": 283.2,
-          "endTimeSeconds": 289.2,
+          "startTimeSeconds": 284.7,
+          "endTimeSeconds": 290.7,
           "framing": "FIT_BLUR",
           "focusX": null,
           "motion": "STATIC"
@@ -553,22 +553,22 @@
     {
       "order": 8,
       "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 1096.5,
-      "sourceEndTimeSeconds": 1105,
+      "sourceStartTimeSeconds": 1098.1,
+      "sourceEndTimeSeconds": 1106.4,
       "sourceFrameTimeSeconds": null,
       "durationSeconds": 8,
       "narrationText": "So who actually wins if that cockroach never interrupts them: Yuta, Uro, or Ryu?",
       "captionStyle": "QUESTION",
       "framing": "FIT_BLUR",
-      "storyPurpose": "Open fandom debate visually returns to same three-way pose now explicitly as editorial callback; original Domain/Rika speech muted.",
+      "storyPurpose": "Audience hypothetical re-enters actual three Domain split at t1100.203 and attack montage t1101.997; 1.5x VO estimated3.70s starting1098.1 should show the center three-way triptych instead of ending before it. Original dubbed audio muted, captioned creator VO unchanged.",
       "intentionalPartialStart": false,
       "intentionalPartialEnd": false,
       "sourceDialogueWords": [],
       "videoReactionInsert": null,
       "videoShotEdits": [
         {
-          "startTimeSeconds": 1096.5,
-          "endTimeSeconds": 1104.5,
+          "startTimeSeconds": 1098.1,
+          "endTimeSeconds": 1106.1,
           "framing": "FIT_BLUR",
           "focusX": null,
           "motion": "STATIC"
@@ -578,22 +578,22 @@
     {
       "order": 9,
       "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 1113.9,
-      "sourceEndTimeSeconds": 1119.4,
+      "sourceStartTimeSeconds": 1116.4,
+      "sourceEndTimeSeconds": 1122,
       "sourceFrameTimeSeconds": null,
       "durationSeconds": 5,
       "narrationText": "Or do the three Domains still cancel each other out?",
       "captionStyle": "QUESTION",
       "framing": "FIT_BLUR",
-      "storyPurpose": "Counterfactual final question over authentic visually distinct three competing Domain sigil circles at source1118.16, rather than replaying the previously shown 1152-1157 cockroach/barrier collapse narration shot.",
+      "storyPurpose": "Final hypothetical captures competing Domain sigil circles at source1118.16 during measured-paced approx2.41s last narration; footage does not end before the actual iconic Domain geometry. Original dubbed audio muted, captioned creator VO unchanged.",
       "intentionalPartialStart": false,
       "intentionalPartialEnd": false,
       "sourceDialogueWords": [],
       "videoReactionInsert": null,
       "videoShotEdits": [
         {
-          "startTimeSeconds": 1113.9,
-          "endTimeSeconds": 1118.9,
+          "startTimeSeconds": 1116.4,
+          "endTimeSeconds": 1121.4,
           "framing": "FIT_BLUR",
           "focusX": null,
           "motion": "STATIC"
