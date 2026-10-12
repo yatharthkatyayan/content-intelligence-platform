@@ -1,0 +1,386 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1099.6,
+      "sourceEndTimeSeconds": 1106.5,
+      "durationSeconds": 6.9,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1117.5,
+      "sourceEndTimeSeconds": 1119.3,
+      "durationSeconds": 1.8,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStartTimeSeconds": 1124.7,
+      "sourceEndTimeSeconds": 1128.3,
+      "durationSeconds": 3,
+      "voiceoverText": "Worst third-party entrance in JJK.",
+      "captionText": "Worst third-party entrance in JJK.",
+      "captionStyle": "EMPHASIS",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1148.16,
+      "sourceEndTimeSeconds": 1152,
+      "durationSeconds": 3.84,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 4,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1152,
+      "sourceEndTimeSeconds": 1157.43,
+      "durationSeconds": 5.43,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "FIT_BLUR",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 5,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1162.95,
+      "sourceEndTimeSeconds": 1164.9,
+      "durationSeconds": 1.95,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 6,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1170.3,
+      "sourceEndTimeSeconds": 1174,
+      "durationSeconds": 3.7,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 7,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1187.8,
+      "sourceEndTimeSeconds": 1191.4,
+      "durationSeconds": 3.6,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 8,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1192.5,
+      "sourceEndTimeSeconds": 1195.7,
+      "durationSeconds": 3.2,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC"
+      }
+    }
+  ],
+  "outputName": "source119-anime-first-raw-actor-moment-preview-v3.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 1106,
+      "originalText": "Domain Expansion!",
+      "verifiedText": "Domain Expansion!",
+      "startTimeSeconds": 1102.905,
+      "endTimeSeconds": 1104.357,
+      "confidence": 0.9,
+      "display": true,
+      "reason": "P03 approved shared overlapping-domain lexical phrase and source-aligned envelope (source evidence 3284/3342/3351); P05 per-word/per-speaker timing NOT verified. Internal visual/audio experiment only, not release.",
+      "text": "Domain Expansion!"
+    },
+    {
+      "wordIndex": 1182,
+      "text": "But",
+      "startTimeSeconds": 1148.16,
+      "endTimeSeconds": 1148.3,
+      "confidence": 0.861,
+      "verified": true
+    },
+    {
+      "wordIndex": 1183,
+      "text": "this",
+      "startTimeSeconds": 1148.34,
+      "endTimeSeconds": 1148.521,
+      "confidence": 0.85,
+      "verified": true
+    },
+    {
+      "wordIndex": 1184,
+      "text": "intruder...",
+      "startTimeSeconds": 1148.621,
+      "endTimeSeconds": 1149.222,
+      "confidence": 0.97,
+      "verified": true
+    },
+    {
+      "wordIndex": 1185,
+      "text": "was",
+      "startTimeSeconds": 1149.831,
+      "endTimeSeconds": 1150.012,
+      "confidence": 0.854,
+      "verified": true
+    },
+    {
+      "wordIndex": 1186,
+      "text": "unexpected,",
+      "startTimeSeconds": 1150.092,
+      "endTimeSeconds": 1150.832,
+      "confidence": 0.878,
+      "verified": true
+    },
+    {
+      "wordIndex": 1187,
+      "text": "And",
+      "startTimeSeconds": 1152.033,
+      "endTimeSeconds": 1152.134,
+      "confidence": 0.779,
+      "verified": true
+    },
+    {
+      "wordIndex": 1188,
+      "text": "so",
+      "startTimeSeconds": 1152.214,
+      "endTimeSeconds": 1152.394,
+      "confidence": 0.898,
+      "verified": true
+    },
+    {
+      "wordIndex": 1189,
+      "text": "the",
+      "startTimeSeconds": 1152.414,
+      "endTimeSeconds": 1152.514,
+      "confidence": 0.683,
+      "verified": true
+    },
+    {
+      "wordIndex": 1190,
+      "text": "barriers",
+      "startTimeSeconds": 1152.594,
+      "endTimeSeconds": 1153.335,
+      "confidence": 0.883,
+      "verified": true
+    },
+    {
+      "wordIndex": 1191,
+      "text": "collapsed.",
+      "startTimeSeconds": 1156.517,
+      "endTimeSeconds": 1157.218,
+      "confidence": 0.867,
+      "verified": true
+    },
+    {
+      "wordIndex": 1192,
+      "originalText": "How's Kurourushi still alive?",
+      "verifiedText": "How's Kurourushi still alive?",
+      "startTimeSeconds": 1163.132,
+      "endTimeSeconds": 1164.791,
+      "confidence": 0.9,
+      "display": true,
+      "reason": "P03 approved reaction phrase and source-envelope; original indexed expansion/native individual word clocks NOT P05 approved, internal visual/audio experiment only.",
+      "text": "How's Kurourushi still alive?"
+    },
+    {
+      "wordIndex": 1216,
+      "text": "You",
+      "startTimeSeconds": 1187.95,
+      "endTimeSeconds": 1188.09,
+      "confidence": 0.926,
+      "verified": true
+    },
+    {
+      "wordIndex": 1217,
+      "text": "and",
+      "startTimeSeconds": 1188.17,
+      "endTimeSeconds": 1188.23,
+      "confidence": 0.688,
+      "verified": true
+    },
+    {
+      "wordIndex": 1218,
+      "text": "the",
+      "startTimeSeconds": 1188.25,
+      "endTimeSeconds": 1188.31,
+      "confidence": 0.054,
+      "verified": true
+    },
+    {
+      "wordIndex": 1219,
+      "text": "roach",
+      "startTimeSeconds": 1188.35,
+      "endTimeSeconds": 1188.65,
+      "confidence": 0.856,
+      "verified": true
+    },
+    {
+      "wordIndex": 1220,
+      "text": "were",
+      "startTimeSeconds": 1188.69,
+      "endTimeSeconds": 1188.871,
+      "confidence": 0.594,
+      "verified": true
+    },
+    {
+      "wordIndex": 1221,
+      "text": "never",
+      "startTimeSeconds": 1188.931,
+      "endTimeSeconds": 1189.191,
+      "confidence": 0.977,
+      "verified": true
+    },
+    {
+      "wordIndex": 1222,
+      "text": "invited",
+      "startTimeSeconds": 1189.211,
+      "endTimeSeconds": 1189.752,
+      "confidence": 0.507,
+      "verified": true
+    },
+    {
+      "wordIndex": 1223,
+      "text": "to",
+      "startTimeSeconds": 1189.772,
+      "endTimeSeconds": 1189.812,
+      "confidence": 0.812,
+      "verified": true
+    },
+    {
+      "wordIndex": 1224,
+      "text": "my",
+      "startTimeSeconds": 1189.892,
+      "endTimeSeconds": 1190.112,
+      "confidence": 0.966,
+      "verified": true
+    },
+    {
+      "wordIndex": 1225,
+      "text": "table.",
+      "startTimeSeconds": 1190.172,
+      "endTimeSeconds": 1190.452,
+      "confidence": 0.514,
+      "verified": true
+    }
+  ],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1099.6,
+      "endTimeSeconds": 1106.5,
+      "framing": "FIT_BLUR",
+      "motion": "STATIC"
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 1117.5,
+      "endTimeSeconds": 1119.3,
+      "framing": "FIT_BLUR",
+      "motion": "STATIC"
+    },
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 1124.7,
+      "endTimeSeconds": 1127.7,
+      "framing": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "motion": "STATIC"
+    },
+    {
+      "sceneOrder": 3,
+      "startTimeSeconds": 1148.16,
+      "endTimeSeconds": 1152,
+      "framing": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "motion": "STATIC"
+    },
+    {
+      "sceneOrder": 4,
+      "startTimeSeconds": 1152,
+      "endTimeSeconds": 1157.43,
+      "framing": "FIT_BLUR",
+      "motion": "STATIC"
+    },
+    {
+      "sceneOrder": 5,
+      "startTimeSeconds": 1162.95,
+      "endTimeSeconds": 1164.9,
+      "framing": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "motion": "STATIC"
+    },
+    {
+      "sceneOrder": 6,
+      "startTimeSeconds": 1170.3,
+      "endTimeSeconds": 1174,
+      "framing": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "motion": "STATIC"
+    },
+    {
+      "sceneOrder": 7,
+      "startTimeSeconds": 1187.8,
+      "endTimeSeconds": 1191.4,
+      "framing": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "motion": "STATIC"
+    },
+    {
+      "sceneOrder": 8,
+      "startTimeSeconds": 1192.5,
+      "endTimeSeconds": 1195.7,
+      "framing": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "motion": "STATIC"
+    }
+  ],
+  "pictureGrade": "NONE",
+  "renderProfile": "STANDARD_1080"
+}
