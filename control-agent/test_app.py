@@ -1081,6 +1081,21 @@ class ContentControlAgentTest(unittest.TestCase):
                 },
             )
 
+    def test_review_frames_forwards_only_validated_optional_thumbnail_width(self):
+        args = {
+            "artifactType": "GENERATED_VIDEO",
+            "artifactId": "source119-short.mp4",
+            "startTimeSeconds": 13.0,
+            "endTimeSeconds": 14.0,
+            "maxSamples": 1,
+            "maxWidth": 320,
+        }
+        request = app.command_to_call("review.frames", args)
+        self.assertEqual(320, request.body["maxWidth"])
+        for invalid in (239, 721, 320.5, True, "320"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                app.command_to_call("review.frames", {**args, "maxWidth": invalid})
+
     def test_review_shots_maps_to_media_worker(self):
         scenes = [
             {
