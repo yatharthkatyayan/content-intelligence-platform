@@ -1,5 +1,7 @@
 # P01 — Discovery, audience research, idea selection
 
+> **2026-10-13 SINGLE-EPISODE MODE P01 RULE (supersedes one-Short lock only for this mode):** Read [whole-episode cinematic discovery contract](../SINGLE_EPISODE_WHOLE_PROXY_CINEMATIC_DISCOVERY.md). When the deliverable is **one source episode → all eligible independent Shorts**, P01 chooses the *EPISODE*, identifies native-dub availability, fandom/analytics opportunity, spoiler scope and a range of candidate hypotheses. **Do not lock one "winner" from fandom signals, manga lore, transcript summaries or a few stills.** P02 prepares/caches the episode, P03 corrects episode-native actor words, and **P04 owns full sequential moving-proxy + dubbed-audio viewing, all potential source-scene discovery, evidence scores and an episode-wide qualified Short catalog**. P01 exit is one source/fingerprint plus research and source dependencies; multiple episodes/crossovers retain their existing P01 candidate-selection rules. If only speculative ideas exist, label them HYPOTHESES; never claim a full cinematic quality score before footage. Source119 Triple Domain is the counterexample. No default requirement of exactly three ideas or one video per episode.
+
 **SOP:** steps 1–8. **Owner:** one discovery/idea phase per Short. Read [global contract](00_GLOBAL_EXECUTION_CONTRACT.md) first.
 
 ## Mandatory reading before any work
