@@ -60,7 +60,9 @@ import java.util.Set;
 @Slf4j
 public class AnimeMomentHookPipelineService {
 
-    private static final double MOMENT_HOOK_NARRATION_PLAYBACK_RATE = 1.0;
+    // Anime creator narration only; original PLAY_SOURCE audio remains natural 1.0x.
+    // Match the source119 measured P05 worker proof and established anime policy.
+    static final double MOMENT_HOOK_NARRATION_PLAYBACK_RATE = 1.5;
 
     private static final double TRANSCRIPT_DUPLICATE_SCAN_BACK_SECONDS = 0.75;
     private static final double TRANSCRIPT_DUPLICATE_START_TOLERANCE_SECONDS = 0.20;
