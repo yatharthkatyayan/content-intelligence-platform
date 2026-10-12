@@ -48,7 +48,13 @@ class AnimeMomentHookFinalEditorialPlanMaterializerTests {
                                         "Bridge the two threats.",
                                         "NORMAL",
                                         "PORTRAIT_CENTER",
-                                        "Compress connective material"
+                                        "Compress connective material",
+                                        false,
+                                        false,
+                                        List.of(),
+                                        null,
+                                        null,
+                                        "PREMIUM_SDR_LIGHT"
                                 ),
                                 new AnimeMomentHookFinalEditorialPlanSubmission.Scene(
                                         2,
@@ -111,6 +117,11 @@ class AnimeMomentHookFinalEditorialPlanMaterializerTests {
                 .isEqualTo(5.0);
         assertThat(result.creativePlan().scenes().get(1).sourceEndTimeSeconds())
                 .isEqualTo(10.0);
+        assertThat(result.creativePlan().scenes().get(1).visual().pictureGrade())
+                .isEqualTo("PREMIUM_SDR_LIGHT");
+        assertThat(result.creativePlan().scenes().get(0).visual().pictureGrade())
+                .isNull(); // Backward-compatible old final plan.
+
     }
 
     private SourceSegment segment(long id, int start, int end) {
