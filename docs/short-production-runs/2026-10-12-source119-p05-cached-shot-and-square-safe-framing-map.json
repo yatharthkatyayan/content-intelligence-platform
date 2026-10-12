@@ -1,0 +1,154 @@
+{
+  "schema": "source119-p05-cached-episode-shot-framing-map-v1",
+  "sourceContentId": 119,
+  "candidateKey": "source119-three-domains-kurourushi",
+  "contextFingerprint": "85ad4613a45004004a46b026f7c6f2f110955fbce004a78911b87f327fdfb677",
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "source": "Independent real source119 episode editorial context #3397, videoAnalysis has 455 source-fingerprinted detected shot edits, plus actual picture receipts #3400-3403 and generated P05 preview #3437/#3442/#3443",
+  "coverageMethod": "Overlap each persisted P05 selected exact source scene range with cached full-episode source shot edits; no fresh computer vision or rerender needed",
+  "sceneCount": 10,
+  "sourceShotEditsTotal": 455,
+  "scenes": [
+    {
+      "order": 0,
+      "sourceInterval": [
+        1097,
+        1103.5
+      ],
+      "actualPersistedFraming": "FIT_BLUR",
+      "originalShotEdits": 3,
+      "sourceSeconds": 6.5,
+      "faceDetectedSeconds": 5.13,
+      "noFaceDetectedSeconds": 1.37,
+      "editorialFramingDecision": "Three-source-character triptych at t1100.203 must retain ALL Yuta/Uro/Ryu columns; no automatic center portrait crop. FIT_BLUR now, larger square-safe strategy in later controlled visual benchmark.",
+      "existingCurrentWorkerOutputExperiment": "9:16 FIT_BLUR/portrait only; square output/active square not yet validated/deployed"
+    },
+    {
+      "order": 1,
+      "sourceInterval": [
+        1087.6,
+        1097.1
+      ],
+      "actualPersistedFraming": "FIT_BLUR",
+      "originalShotEdits": 3,
+      "sourceSeconds": 9.5,
+      "faceDetectedSeconds": 2.837,
+      "noFaceDetectedSeconds": 6.663,
+      "editorialFramingDecision": "Mostly abstract pre-Domain reaction/action with 6.66s no detected face; keep coherent whole image, avoid automatic face-only crop.",
+      "existingCurrentWorkerOutputExperiment": "9:16 FIT_BLUR/portrait only; square output/active square not yet validated/deployed"
+    },
+    {
+      "order": 2,
+      "sourceInterval": [
+        283.2,
+        289.7
+      ],
+      "actualPersistedFraming": "FIT_BLUR",
+      "originalShotEdits": 3,
+      "sourceSeconds": 6.5,
+      "faceDetectedSeconds": 0,
+      "noFaceDetectedSeconds": 6.5,
+      "editorialFramingDecision": "Kurourushi earlier defeat action and effects with no face detection; select wide-preserving coverage rather than center face crop.",
+      "existingCurrentWorkerOutputExperiment": "9:16 FIT_BLUR/portrait only; square output/active square not yet validated/deployed"
+    },
+    {
+      "order": 3,
+      "sourceInterval": [
+        289.8,
+        295.3
+      ],
+      "actualPersistedFraming": "FIT_BLUR",
+      "originalShotEdits": 1,
+      "sourceSeconds": 5.5,
+      "faceDetectedSeconds": 0,
+      "noFaceDetectedSeconds": 5.5,
+      "editorialFramingDecision": "Yuta/defeated Kurourushi field shot t292.626: no face detected; preserve entire field spatial relationship.",
+      "existingCurrentWorkerOutputExperiment": "9:16 FIT_BLUR/portrait only; square output/active square not yet validated/deployed"
+    },
+    {
+      "order": 4,
+      "sourceInterval": [
+        1120.5,
+        1128
+      ],
+      "actualPersistedFraming": "FIT_BLUR",
+      "originalShotEdits": 3,
+      "sourceSeconds": 7.5,
+      "faceDetectedSeconds": 0,
+      "noFaceDetectedSeconds": 7.5,
+      "editorialFramingDecision": "Red cockroach eyes t1123.789 and intrusion action: no face detection; keep full image and FX contours.",
+      "existingCurrentWorkerOutputExperiment": "9:16 FIT_BLUR/portrait only; square output/active square not yet validated/deployed"
+    },
+    {
+      "order": 5,
+      "sourceInterval": [
+        1143.04,
+        1157.43
+      ],
+      "actualPersistedFraming": "FIT_BLUR",
+      "originalShotEdits": 6,
+      "sourceSeconds": 14.39,
+      "faceDetectedSeconds": 3.253,
+      "noFaceDetectedSeconds": 11.137,
+      "editorialFramingDecision": "Factual source narrator 24-word barrier explanation over 6 original shots: predominantly no faces, preserve visual evidence of interference and collapse, do not crop to a random face.",
+      "existingCurrentWorkerOutputExperiment": "9:16 FIT_BLUR/portrait only; square output/active square not yet validated/deployed"
+    },
+    {
+      "order": 6,
+      "sourceInterval": [
+        1160.2,
+        1169.7
+      ],
+      "actualPersistedFraming": "FIT_BLUR",
+      "originalShotEdits": 3,
+      "sourceSeconds": 9.5,
+      "faceDetectedSeconds": 0,
+      "noFaceDetectedSeconds": 9.5,
+      "editorialFramingDecision": "Triple aftermath/fight strip composition with no faces by analyzer; original source picture includes group arrangement; preserve whole frame under creator orange captions.",
+      "existingCurrentWorkerOutputExperiment": "9:16 FIT_BLUR/portrait only; square output/active square not yet validated/deployed"
+    },
+    {
+      "order": 7,
+      "sourceInterval": [
+        1187.8,
+        1191.4
+      ],
+      "actualPersistedFraming": "PORTRAIT_CENTER",
+      "originalShotEdits": 2,
+      "sourceSeconds": 3.6,
+      "faceDetectedSeconds": 2.515,
+      "noFaceDetectedSeconds": 1.085,
+      "editorialFramingDecision": "Ryu close-up original voice 'You and the roach...' needs portrait close center; 2.52s detected face and original t1188.875 face, t1190.919 blast; confirm source square shows face before effect.",
+      "existingCurrentWorkerOutputExperiment": "9:16 FIT_BLUR/portrait only; square output/active square not yet validated/deployed"
+    },
+    {
+      "order": 8,
+      "sourceInterval": [
+        1096.5,
+        1105
+      ],
+      "actualPersistedFraming": "FIT_BLUR",
+      "originalShotEdits": 3,
+      "sourceSeconds": 8.5,
+      "faceDetectedSeconds": 5.13,
+      "noFaceDetectedSeconds": 3.37,
+      "editorialFramingDecision": "Visual callback to three-sorcerer Domain pose (same source window used as opening intentionally); repeat only as clearly framed final question, no unmotivated rewind.",
+      "existingCurrentWorkerOutputExperiment": "9:16 FIT_BLUR/portrait only; square output/active square not yet validated/deployed"
+    },
+    {
+      "order": 9,
+      "sourceInterval": [
+        1152.15,
+        1157.65
+      ],
+      "actualPersistedFraming": "FIT_BLUR",
+      "originalShotEdits": 3,
+      "sourceSeconds": 5.5,
+      "faceDetectedSeconds": 0,
+      "noFaceDetectedSeconds": 5.5,
+      "editorialFramingDecision": "Final barrier collapse image, no detected face; preserve full blast/projected visual effect and safe question captions.",
+      "existingCurrentWorkerOutputExperiment": "9:16 FIT_BLUR/portrait only; square output/active square not yet validated/deployed"
+    }
+  ],
+  "caution": "Automatic face detection cannot know all 3 characters in the t1100 triptych, framed attack or effects; AI/editorial source frame receipts win over focusX. No FACE can still be highly relevant visual evidence. Enlarged square-active viewport and native1:1 tests remain user-selected P06 research after audio, not deployed claim."
+}
