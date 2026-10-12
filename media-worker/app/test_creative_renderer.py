@@ -531,6 +531,37 @@ class CreativeRendererTest(unittest.TestCase):
         with self.assertRaises(HTTPException):
             _vertical_video_filter("SQUARE_CINEMA", motion="PAN_LEFT")
 
+    def test_square_cinema_permits_only_normalized_narration_lead_in(self):
+        square = VideoShotEdit(
+            sceneOrder=1,
+            startTimeSeconds=1160.2,
+            endTimeSeconds=1169.2,
+            framing="SQUARE_CINEMA",
+            motion="STATIC",
+            focusX=0.5,
+        )
+        # The unverified NARRATION_OVER_SOURCE visual gets 0.20s of
+        # leading source padding; its approved edit does not move.
+        graph = main._vertical_video_filter_with_shot_edits(
+            1160.0, 6.43, [square]
+        )
+        self.assertIn("scale=1080:1080", graph)
+
+        # A longer unmatched leading interval is not a safe normalization
+        # handle, and a trim past an approved edit must not silently pass.
+        with self.assertRaises(HTTPException):
+            main._vertical_video_filter_with_shot_edits(
+                1159.9, 6.43, [square]
+            )
+        with self.assertRaises(HTTPException):
+            main._vertical_video_filter_with_shot_edits(
+                1160.3, 6.43, [square]
+            )
+        with self.assertRaises(HTTPException):
+            main._vertical_video_filter_with_shot_edits(
+                1160.0, 9.4, [square]
+            )
+
     def test_video_pan_requires_portrait_framing(self):
         invalid_scene = CreativeScene(
             order=1,
