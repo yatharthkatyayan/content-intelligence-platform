@@ -6,7 +6,7 @@
   "storyStartSeconds": 100,
   "storyEndSeconds": 1192,
   "editorialSummary": "Locked transformative JJK triple-Domain roach interruption argument; original three-way pose, flashback to Yuta defeating Kurourushi, resurrection interruption, original narrator's factual 24-word barrier explanation, Ryu's reaction and honest hypothetical; no fabricated fourth Domain.",
-  "revisionReason": "P05 2026-10-12 measured-voice pacing shot fix: source-facing meaningful frames must occur BEFORE predicted narration end, not merely somewhere in nominal 5-9 second source budget. Using actual Kokoro creator N5 sample 139 characters /6.43s at1.5x, applied shot anchors #3467-#3471 and prioritized Yuta's roach defeat at t288, three-Domain composition at1100 and animated three-Domain circles at1118. All 10 scene order and narration text unchanged, 24 narrator +10 Ryu real native words and original-speaker natural speed unchanged. Final P06 requires actual full media A/V QA; no square/color/Topaz assertion.",
+  "revisionReason": "P05 correction for real runtime moment.plan #3479 HTTP500 after editorial source windows overlapped: scene2 284.7–290.7 overlapped scene3 289.8–294.8. Java AnimeCreativePlanNormalizer.preventMovingSourceOverlap silently advanced scene3 start but approved edit remained earlier; withFinalEditorialShotEdits rejected mismatch. Scene2 now284.5–289.75, scene3 starts289.8. All source picture/locked text/native source clocks retained, clip includes exact t288 Kurourushi KO and measured-paced narration. No worker/audio changes.",
   "scenes": [
     {
       "order": 0,
@@ -61,22 +61,22 @@
     {
       "order": 2,
       "type": "NARRATION_OVER_SOURCE",
-      "sourceStartTimeSeconds": 284.7,
-      "sourceEndTimeSeconds": 291,
+      "sourceStartTimeSeconds": 284.5,
+      "sourceEndTimeSeconds": 289.75,
       "sourceFrameTimeSeconds": null,
       "durationSeconds": 6,
       "narrationText": "But here's the ridiculous part: Yuta had already taken Kurourushi down earlier.",
       "captionStyle": "NORMAL",
       "framing": "FIT_BLUR",
-      "storyPurpose": "Real source t286.37 cockroach grapples Yuta, t288.04 enemy disintegration; 1.5x VO estimated3.65s starts at284.7, reaches t288.35 payoff without accidentally ending before the KO. Original dubbed audio muted, captioned creator VO unchanged.",
+      "storyPurpose": "Source-true Yuta earlier defeats Kurourushi around t288.038; adjusted clip284.5–289.75 to contain KO within Kokoro1.5x spoken beat while leaving positive source-time gap before next scene t289.8. Prevent overlapping adjacent NARRATION_OVER_SOURCE runs which cause normalizer to change next sourceStart without shifting manually approved videoShotEdits.",
       "intentionalPartialStart": false,
       "intentionalPartialEnd": false,
       "sourceDialogueWords": [],
       "videoReactionInsert": null,
       "videoShotEdits": [
         {
-          "startTimeSeconds": 284.7,
-          "endTimeSeconds": 290.7,
+          "startTimeSeconds": 284.5,
+          "endTimeSeconds": 289.75,
           "framing": "FIT_BLUR",
           "focusX": null,
           "motion": "STATIC"
