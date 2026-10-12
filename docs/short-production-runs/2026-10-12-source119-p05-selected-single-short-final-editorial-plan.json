@@ -531,12 +531,12 @@
         {
           "wordIndex": 1225,
           "originalText": "table",
-          "verifiedText": "table",
+          "verifiedText": "table.",
           "startTimeSeconds": 1190.172,
           "endTimeSeconds": 1190.452,
           "confidence": 0.94,
           "display": true,
-          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending."
+          "reason": "P03 Spring READY source indexed lexeme + local original-CC-guided word alignment, narrator control #3408 or Ryu #3411, with independent dub Groq #3420 for Ryu; native raw source clock preserved, final clip QA pending. Natural complete utterance punctuation corroborated by original English dub CC and independent Groq #3420; index, raw original and original source times unchanged."
         }
       ],
       "videoReactionInsert": null,
