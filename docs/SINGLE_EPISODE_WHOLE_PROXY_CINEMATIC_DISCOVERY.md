@@ -59,6 +59,22 @@ Store an episode-scoped catalog covering **all** candidates evaluated, with stab
 
 **Quantity:** zero, one, five or more Short candidates may qualify from an episode. Do not predetermine counts. One episode can provide multiple Yuta/Rika/Uro and noncombat aura/emotional Shorts if each is independently coherent and proven. Reusing a clip is allowed; duplication of *the same viewer experience* should be tracked as a genuine collision.
 
+## Proposed 10-point source-based discovery rubric (genre-neutral)
+
+**Important:** This is a proposed operational default for future actual candidates, not a retrospectively verified rating of source119 or a human Shorts retention prediction. It may be tuned using real published retention/rewatches. Do not award scores when actual continuous original audiovisual source evidence is inaccessible.
+
+| Dimension | Weight | What excellent looks like — equally for action or quiet cinema |
+| --- | ---: | --- |
+| Real cinematic/aesthetic pull | **3.0** | Strong experienced mood or movement, expressive composition/acting/music/silence, memorable image or emotion sustained on the actual episode timeline — **no motion/action quota** |
+| Character/emotional resonance | **2.0** | A meaningful character, relationship, thematic contrast, revelation, dread, tenderness, humor or spectacular power; visible/audible rather than wholly inferred from fandom lore |
+| Self-contained moment and payoff | **2.0** | Clear mini-arc with setup/change/resonance; meditative scenes may intentionally resolve through a held feeling rather than explosive climax |
+| Usable native media/clarity | **2.0** | Enough high-quality moving footage, source audio, legible expressions, non-truncated actor lines, editorial cut/portrait-safe framing; genuinely necessary wides allowed |
+| Distinct Short promise/editorial originality | **1.0** | Truthful hook and perspective, adds value without unnecessary explanation, meaningfully distinct from sibling Shorts that share footage |
+
+**Initial configurable qualification recommendation:** **8.5/10** (and credible watch-evidence confidence), keeping all other candidates in the backlog. Reject/HOLD regardless of sum if actual promised scene is missing, episode spoofed/cross-episode leakage, essential audio/visual cannot be reviewed, severe spoiler/rights issue, or no workable standalone experience. Score relevant domain quality rather than counting punches, cuts, creator words, or length; the goal is *absolute cinema*. **Post-render viewer score is independent** and may differ markedly from discovery estimate. A candidate may pass and then fail after watching the rendered edit.
+
+**Example of a candidate record** (fields, not a real graded candidate): `episodeFingerprint`, `coverageReceipt`, `candidateId`, `characterAndAudienceMotivation`, `genre`, `timestampsAndShotIds`, `actualAnimatedMoment`, `originalAudioMoments`, `hookAndPayoff`, `scoreBreakdown`, `evidenceConfidence`, `threshold`, `status`, `overlapsWithAndWhyDistinct`, `P03LexicalState`, `P05SelectedSceneCaptionState`, `productionState`.
+
 ## Phase ownership and acceptance rules
 
 - This is **single-episode mode**, not multi-episode crossover/cross-anime collection. Do not combine scenes from other episodes to rescue a weak episode candidate under this contract. Multi-episode crossovers have their own idea/source workflow.
