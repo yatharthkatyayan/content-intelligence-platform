@@ -480,6 +480,8 @@ class CreativeRendererTest(unittest.TestCase):
             type="NARRATION_OVER_SOURCE",
             sourceStartTimeSeconds=1135.0,
             sourceEndTimeSeconds=1142.0,
+            voiceoverText="A valid square narration test.",
+            captionText="A valid square narration test.",
             visual=CreativeVisual(
                 type="VIDEO",
                 framing="SQUARE_CINEMA",
