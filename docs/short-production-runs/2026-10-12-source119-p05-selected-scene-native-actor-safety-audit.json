@@ -30,9 +30,12 @@
       3402,
       3403
     ],
-    "nativeCCAlignmentPending": [
+    "nativeCCAlignmentPending": [],
+    "nativeCCAlignmentCompleted": [
       3408,
-      3409
+      3409,
+      3410,
+      3411
     ]
   },
   "selectedNativeAudioScenes": [
@@ -44,7 +47,7 @@
       "frameEvidence": "control #3400 source frame t1100.203; triple Domain pose; 3 casters + Rika actor sidecar",
       "audioCutRule": "Require independent four-participant/overlapping-dub word coverage or deliberately use the image only with muted source underneath creator VO; no half-captioned original dialogue.",
       "audioAlignmentControlIssue": 3409,
-      "approval": "P05_NOT_YET_PASSED",
+      "approval": "SOURCE_DIALOGUE_UNSAFE_RIKA_OVERLAP",
       "actorSourceSpeed": 1,
       "wordRows": [
         {
@@ -111,7 +114,8 @@
         "supplementaryUtterances": 1,
         "supplementaryWords": 4
       },
-      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "reviewResult": "Full 1100–1119.5 source CC forced-alignment dropped Give and incorrectly substituted Yuta for user-approved Yuu-chan; limited 2-word Domain Expansion clock independently proposed only; if selecting full native scene, restore all four-speaker words with genuine clocks; no wrong white captions."
     },
     {
       "id": "SOURCE_KUROURUSHI_RETURN_EXPLANATION",
@@ -120,8 +124,8 @@
       "end": 1142.75,
       "frameEvidence": "controls #3400 dark intruder t1133.778 + 1148.564 multi-roach",
       "audioCutRule": "Preserve whole actor narrator sentence(s). Consolidate original raw Kuroo/Urushi split into one lexical Kurourushi with true source native word boundary; no double caption.",
-      "audioAlignmentControlIssue": null,
-      "approval": "P05_NOT_YET_PASSED",
+      "audioAlignmentControlIssue": 3410,
+      "approval": "NEEDS_ONE_REJECTED_WELL_WORD_NATIVE_CHECK",
       "actorSourceSpeed": 1,
       "wordRows": [
         {
@@ -323,7 +327,8 @@
         "supplementaryUtterances": 0,
         "supplementaryWords": 0
       },
-      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "reviewResult": "Local CC guided forced align recognized 17 narrator words, rejected genuine 'well'; may use muted moving images with already LOCKED creator N4 instead of incomplete original native captions."
     },
     {
       "id": "SOURCE_DOMAIN_BARRIER_COLLAPSE_NARRATOR",
@@ -333,7 +338,7 @@
       "frameEvidence": "control #3400 visual cockroaches t1148.564 + afterwards smoke t1162.661",
       "audioCutRule": "Keep entire narrator clause sequence from The complex forces... to ...barriers collapsed; no cut at raw ASR internal pauses; white captions each word native timed.",
       "audioAlignmentControlIssue": 3408,
-      "approval": "P05_NOT_YET_PASSED",
+      "approval": "24_WORD_SOURCE_NATIVE_ALIGNMENT_CANDIDATE_NOT_FINAL_P05_PASS",
       "actorSourceSpeed": 1,
       "wordRows": [
         {
@@ -585,7 +590,8 @@
         "supplementaryUtterances": 0,
         "supplementaryWords": 0
       },
-      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "reviewResult": "24/24 verified actor words in true audio source aligned independently with max 178ms difference from Spring cached raw clock; safe candidate, but final cut/PTS/caption transport untested."
     },
     {
       "id": "SOURCE_POST_COLLAPSE_REACTION",
@@ -756,8 +762,8 @@
       "end": 1190.95,
       "frameEvidence": "control #3403 source near 1185.6 and shot analysis; source voice scene requires exact image and speaker identity",
       "audioCutRule": "Full source-dub actor line 'You and the roach were never invited to my table' and safe adjacent boundary, not orphaned You.",
-      "audioAlignmentControlIssue": null,
-      "approval": "P05_NOT_YET_PASSED",
+      "audioAlignmentControlIssue": 3411,
+      "approval": "PENDING_SOURCE_NATIVE_THE_CLOCK",
       "actorSourceSpeed": 1,
       "wordRows": [
         {
@@ -869,7 +875,8 @@
         "supplementaryUtterances": 0,
         "supplementaryWords": 0
       },
-      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
+      "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+      "reviewResult": "CC align misses the before roach. Need integrate P03 indexed word from original source word timings, inspect selected-source speech before approving."
     },
     {
       "id": "SOURCE_INITIAL_KUROURUSHI_ID",
@@ -1084,5 +1091,64 @@
       "originalSourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc"
     }
   ],
-  "requiredNext": "Consume original native CC align results, recover source-actor word onset/end for each actually selected unindexed or expanded word only, compare real native source audio and source shot frames, then measure Kokoro narration/caption timing and build final CreativePlan. Do not submit empty sourceDialogueWords or mark P05 PASS from text-only rows."
+  "requiredNext": "Consume original native CC align results, recover source-actor word onset/end for each actually selected unindexed or expanded word only, compare real native source audio and source shot frames, then measure Kokoro narration/caption timing and build final CreativePlan. Do not submit empty sourceDialogueWords or mark P05 PASS from text-only rows.",
+  "realNativeAudioEvidence": {
+    "3408": {
+      "result": "HTTP200",
+      "status": "ALIGNED_MATCHING_24_WORDS_SOURCE_ACTOR_BUT_FINAL_SCENE_QA_PENDING",
+      "sourceSeconds": [
+        1142,
+        1159.5
+      ],
+      "lexicalAgreementWithVerifiedIndexedWordRows": 24,
+      "maxClockDeltaMilliseconds": 178,
+      "wordClockEvidence": "docs/short-production-runs/2026-10-12-source119-p05-native-collapse-narrator-alignment.json",
+      "noMissingWords": true,
+      "reviewRequired": true
+    },
+    "3409": {
+      "result": "HTTP200",
+      "status": "UNSAFE_FULL_DOMAIN_OVERLAP_CAPTION_REQUIRES_FURTHER_SCENE_DECISION_AND_NATIVE_QA",
+      "sourceSeconds": [
+        1100,
+        1119.5
+      ],
+      "safeCandidate": "Domain 1102.885–1103.470, Expansion! 1103.530–1104.377",
+      "problems": [
+        "CC-guided alignment misrecognizes user-confirmed Yuu-chan! as Yuta!",
+        "Missing word Give from Rika's four-word P03 sidecar",
+        "Overlapping original actors and later rejected unscored original words",
+        "Never add fabricated native timestamps to four-speaker utterance"
+      ],
+      "reviewRequired": true
+    },
+    "3410": {
+      "result": "HTTP200",
+      "status": "OPTIONAL_UNAPPROVED_EXPLANATION_ALIGNMENT",
+      "sourceSeconds": [
+        1132,
+        1143
+      ],
+      "text": "Kurourushi had completed parthenogenesis before going dormant. So Kurourushi was still alive and as a cursed spirit.",
+      "problems": [
+        "The verified English-dub original also contains 'well', rejected by scoped CC forced align",
+        "Use corrected P03 original indexed text and original raw source for gap, or keep as creator narration over muted original image; do not drop a spoken word"
+      ],
+      "reviewRequired": true
+    },
+    "3411": {
+      "result": "HTTP200",
+      "status": "OPTIONAL_RYU_REACTION_ALIGNMENT_WITH_ONE_REJECTED_WORD",
+      "sourceSeconds": [
+        1185,
+        1192
+      ],
+      "text": "Quiet. You and roach were never invited to my table.",
+      "problems": [
+        "CC guided forced align rejects 'the' before roach, but Spring indexed and source CC support it",
+        "Must recover/confirm its native word time from original indexed WhisperX source and native shot audio before using original audio"
+      ],
+      "reviewRequired": true
+    }
+  }
 }
