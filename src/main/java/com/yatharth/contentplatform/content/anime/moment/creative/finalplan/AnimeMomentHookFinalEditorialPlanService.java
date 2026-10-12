@@ -614,6 +614,12 @@ public class AnimeMomentHookFinalEditorialPlanService {
                     throw new IllegalArgumentException(
                             "FIT_BLUR must not specify focusX. order=" + scene.order());
                 }
+            } else if ("SQUARE_CINEMA".equals(framing)) {
+                if (edit.focusX() != null && (!Double.isFinite(edit.focusX())
+                        || edit.focusX() < 0 || edit.focusX() > 1)) {
+                    throw new IllegalArgumentException(
+                            "SQUARE_CINEMA focusX must be 0..1 when provided. order=" + scene.order());
+                }
             } else if (edit.focusX() == null || !Double.isFinite(edit.focusX())
                     || edit.focusX() < 0 || edit.focusX() > 1) {
                 throw new IllegalArgumentException(
