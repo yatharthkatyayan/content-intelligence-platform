@@ -411,6 +411,7 @@ public class AnimeMomentHookFinalEditorialPlanService {
             }
 
             validateFraming(scene.framing(), scene.order());
+            validatePictureGrade(scene.pictureGrade(), scene.order());
             validateCaptionStyle(scene.captionStyle(), scene.order());
             validateManualShotEdits(scene, storyStart, storyEnd);
 
@@ -1138,6 +1139,29 @@ public class AnimeMomentHookFinalEditorialPlanService {
         } catch (IllegalArgumentException exception) {
             throw new IllegalArgumentException(
                     "Unsupported final editorial framing=" + framing + ", order=" + order
+            );
+        }
+    }
+
+    private void validatePictureGrade(String grade, int order) {
+        if (grade == null) {
+            return; // Existing global/request grade is preserved.
+        }
+        if (!Set.of(
+                "NONE",
+                "PREMIUM_SDR_LIGHT",
+                "PREMIUM_SDR_CINEMATIC",
+                "PREMIUM_SDR_RICH",
+                "PREMIUM_SDR_BOLD",
+                "PREMIUM_SDR_DEEP",
+                "PREMIUM_SDR_VIVID",
+                "PREMIUM_SDR_COOL_DRAMA",
+                "PREMIUM_SDR_WARM_DRAMA",
+                "PREMIUM_SDR_MAX_RICH"
+        ).contains(grade)) {
+            throw new IllegalArgumentException(
+                    "Unsupported final editorial scene pictureGrade=" + grade
+                            + ", order=" + order
             );
         }
     }
