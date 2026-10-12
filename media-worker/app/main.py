@@ -3524,10 +3524,19 @@ def _vertical_video_filter_with_shot_edits(
     # A single source-absolute approved edit covers the actual scene run.
     square_edits = [edit for edit in edits if edit.framing == "SQUARE_CINEMA"]
     if square_edits:
+        # Narration source ranges receive at most a 0.20s leading safety
+        # handle from normalize_source_intervals. The author-approved edit
+        # still starts at the unpadded source clock. Permit ONLY that small,
+        # forward lead-in; an overlap-induced forward trim or a missing
+        # source tail remains invalid.
+        source_lead_in = (
+            edits[0].startTimeSeconds - scene_start_time_seconds
+        )
         if (
             len(edits) != 1
             or len(square_edits) != 1
-            or abs(edits[0].startTimeSeconds - scene_start_time_seconds) > 0.02
+            or source_lead_in < -0.02
+            or source_lead_in > SOURCE_BOUNDARY_PADDING_SECONDS + 0.02
             or edits[0].endTimeSeconds <
                 scene_start_time_seconds + duration_seconds - 0.02
         ):
