@@ -1,0 +1,352 @@
+{
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 14.39,
+      "sourceStartTimeSeconds": 1143.04,
+      "sourceEndTimeSeconds": 1157.43,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "durationSeconds": 9,
+      "voiceoverText": "Three Domains were already pushing against each other. Kurourushi didn't cast a fourth one. It just showed up at the absolute worst moment.",
+      "captionText": "Three Domains were already pushing against each other. Kurourushi didn't cast a fourth one. It just showed up at the absolute worst moment.",
+      "captionStyle": "EMPHASIS",
+      "sourceStartTimeSeconds": 1160.2,
+      "sourceEndTimeSeconds": 1169.7,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "durationSeconds": 3.6,
+      "sourceStartTimeSeconds": 1187.8,
+      "sourceEndTimeSeconds": 1191.4,
+      "visual": {
+        "type": "VIDEO",
+        "framing": "PORTRAIT_CENTER",
+        "motion": "STATIC",
+        "focusX": 0.5
+      }
+    }
+  ],
+  "outputName": "source119-p06-AB-square-window-native-narrator-creator-ryu-v2.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SCENE",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "sourceDialogueWords": [
+    {
+      "wordIndex": 1168,
+      "text": "The",
+      "startTimeSeconds": 1143.153,
+      "endTimeSeconds": 1143.273,
+      "confidence": 0.724,
+      "verified": true
+    },
+    {
+      "wordIndex": 1169,
+      "text": "complex",
+      "startTimeSeconds": 1143.333,
+      "endTimeSeconds": 1143.854,
+      "confidence": 0.917,
+      "verified": true
+    },
+    {
+      "wordIndex": 1170,
+      "text": "forces",
+      "startTimeSeconds": 1143.914,
+      "endTimeSeconds": 1144.294,
+      "confidence": 0.791,
+      "verified": true
+    },
+    {
+      "wordIndex": 1171,
+      "text": "of",
+      "startTimeSeconds": 1144.355,
+      "endTimeSeconds": 1144.415,
+      "confidence": 0.75,
+      "verified": true
+    },
+    {
+      "wordIndex": 1172,
+      "text": "their",
+      "startTimeSeconds": 1144.455,
+      "endTimeSeconds": 1144.595,
+      "confidence": 0.825,
+      "verified": true
+    },
+    {
+      "wordIndex": 1173,
+      "text": "domains",
+      "startTimeSeconds": 1144.635,
+      "endTimeSeconds": 1145.156,
+      "confidence": 0.732,
+      "verified": true
+    },
+    {
+      "wordIndex": 1174,
+      "text": "had",
+      "startTimeSeconds": 1145.196,
+      "endTimeSeconds": 1145.316,
+      "confidence": 0.821,
+      "verified": true
+    },
+    {
+      "wordIndex": 1175,
+      "text": "been",
+      "startTimeSeconds": 1145.336,
+      "endTimeSeconds": 1145.496,
+      "confidence": 0.812,
+      "verified": true
+    },
+    {
+      "wordIndex": 1176,
+      "text": "keeping",
+      "startTimeSeconds": 1145.536,
+      "endTimeSeconds": 1145.837,
+      "confidence": 0.885,
+      "verified": true
+    },
+    {
+      "wordIndex": 1177,
+      "text": "the",
+      "startTimeSeconds": 1145.877,
+      "endTimeSeconds": 1145.957,
+      "confidence": 0.831,
+      "verified": true
+    },
+    {
+      "wordIndex": 1178,
+      "text": "three",
+      "startTimeSeconds": 1146.037,
+      "endTimeSeconds": 1146.297,
+      "confidence": 0.871,
+      "verified": true
+    },
+    {
+      "wordIndex": 1179,
+      "text": "sorcerers",
+      "startTimeSeconds": 1146.398,
+      "endTimeSeconds": 1146.998,
+      "confidence": 0.766,
+      "verified": true
+    },
+    {
+      "wordIndex": 1180,
+      "text": "in",
+      "startTimeSeconds": 1147.079,
+      "endTimeSeconds": 1147.159,
+      "confidence": 0.984,
+      "verified": true
+    },
+    {
+      "wordIndex": 1181,
+      "text": "check.",
+      "startTimeSeconds": 1147.239,
+      "endTimeSeconds": 1147.559,
+      "confidence": 0.994,
+      "verified": true
+    },
+    {
+      "wordIndex": 1182,
+      "text": "But",
+      "startTimeSeconds": 1148.16,
+      "endTimeSeconds": 1148.3,
+      "confidence": 0.861,
+      "verified": true
+    },
+    {
+      "wordIndex": 1183,
+      "text": "this",
+      "startTimeSeconds": 1148.34,
+      "endTimeSeconds": 1148.521,
+      "confidence": 0.85,
+      "verified": true
+    },
+    {
+      "wordIndex": 1184,
+      "text": "intruder...",
+      "startTimeSeconds": 1148.621,
+      "endTimeSeconds": 1149.222,
+      "confidence": 0.97,
+      "verified": true
+    },
+    {
+      "wordIndex": 1185,
+      "text": "was",
+      "startTimeSeconds": 1149.831,
+      "endTimeSeconds": 1150.012,
+      "confidence": 0.854,
+      "verified": true
+    },
+    {
+      "wordIndex": 1186,
+      "text": "unexpected,",
+      "startTimeSeconds": 1150.092,
+      "endTimeSeconds": 1150.832,
+      "confidence": 0.878,
+      "verified": true
+    },
+    {
+      "wordIndex": 1187,
+      "text": "And",
+      "startTimeSeconds": 1152.033,
+      "endTimeSeconds": 1152.134,
+      "confidence": 0.779,
+      "verified": true
+    },
+    {
+      "wordIndex": 1188,
+      "text": "so",
+      "startTimeSeconds": 1152.214,
+      "endTimeSeconds": 1152.394,
+      "confidence": 0.898,
+      "verified": true
+    },
+    {
+      "wordIndex": 1189,
+      "text": "the",
+      "startTimeSeconds": 1152.414,
+      "endTimeSeconds": 1152.514,
+      "confidence": 0.683,
+      "verified": true
+    },
+    {
+      "wordIndex": 1190,
+      "text": "barriers",
+      "startTimeSeconds": 1152.594,
+      "endTimeSeconds": 1153.335,
+      "confidence": 0.883,
+      "verified": true
+    },
+    {
+      "wordIndex": 1191,
+      "text": "collapsed.",
+      "startTimeSeconds": 1156.517,
+      "endTimeSeconds": 1157.218,
+      "confidence": 0.867,
+      "verified": true
+    },
+    {
+      "wordIndex": 1216,
+      "text": "You",
+      "startTimeSeconds": 1187.95,
+      "endTimeSeconds": 1188.09,
+      "confidence": 0.926,
+      "verified": true
+    },
+    {
+      "wordIndex": 1217,
+      "text": "and",
+      "startTimeSeconds": 1188.17,
+      "endTimeSeconds": 1188.23,
+      "confidence": 0.688,
+      "verified": true
+    },
+    {
+      "wordIndex": 1218,
+      "text": "the",
+      "startTimeSeconds": 1188.25,
+      "endTimeSeconds": 1188.31,
+      "confidence": 0.054,
+      "verified": true
+    },
+    {
+      "wordIndex": 1219,
+      "text": "roach",
+      "startTimeSeconds": 1188.35,
+      "endTimeSeconds": 1188.65,
+      "confidence": 0.856,
+      "verified": true
+    },
+    {
+      "wordIndex": 1220,
+      "text": "were",
+      "startTimeSeconds": 1188.69,
+      "endTimeSeconds": 1188.871,
+      "confidence": 0.594,
+      "verified": true
+    },
+    {
+      "wordIndex": 1221,
+      "text": "never",
+      "startTimeSeconds": 1188.931,
+      "endTimeSeconds": 1189.191,
+      "confidence": 0.977,
+      "verified": true
+    },
+    {
+      "wordIndex": 1222,
+      "text": "invited",
+      "startTimeSeconds": 1189.211,
+      "endTimeSeconds": 1189.752,
+      "confidence": 0.507,
+      "verified": true
+    },
+    {
+      "wordIndex": 1223,
+      "text": "to",
+      "startTimeSeconds": 1189.772,
+      "endTimeSeconds": 1189.812,
+      "confidence": 0.812,
+      "verified": true
+    },
+    {
+      "wordIndex": 1224,
+      "text": "my",
+      "startTimeSeconds": 1189.892,
+      "endTimeSeconds": 1190.112,
+      "confidence": 0.966,
+      "verified": true
+    },
+    {
+      "wordIndex": 1225,
+      "text": "table.",
+      "startTimeSeconds": 1190.172,
+      "endTimeSeconds": 1190.452,
+      "confidence": 0.514,
+      "verified": true
+    }
+  ],
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1143.04,
+      "endTimeSeconds": 1157.43,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 1160.2,
+      "endTimeSeconds": 1169.2,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 1187.8,
+      "endTimeSeconds": 1191.4,
+      "framing": "PORTRAIT_CENTER",
+      "focusX": 0.5,
+      "motion": "STATIC"
+    }
+  ],
+  "pictureGrade": "NONE",
+  "renderProfile": "STANDARD_1080"
+}
