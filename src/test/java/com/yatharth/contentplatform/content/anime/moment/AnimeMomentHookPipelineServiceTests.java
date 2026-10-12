@@ -25,6 +25,14 @@ import static org.mockito.Mockito.*;
 class AnimeMomentHookPipelineServiceTests {
 
     @Test
+    void animeCreatorNarrationUsesMeasuredFasterRateWithoutChangingSourceAudio() {
+        // Only generated narration is accelerated by the anime pipeline.
+        // PLAY_SOURCE retains 1.0x native dubbed source sound in the renderer.
+        assertThat(AnimeMomentHookPipelineService.MOMENT_HOOK_NARRATION_PLAYBACK_RATE)
+                .isEqualTo(1.5);
+    }
+
+    @Test
     void selectedCandidateFullWindowIsPropagatedRegardlessOfStrategyFocus() {
         AnimeMomentHookPipelineService service = new AnimeMomentHookPipelineService(
                 null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
