@@ -1981,6 +1981,44 @@ class CreativeRendererTest(unittest.TestCase):
         with self.assertRaises(HTTPException):
             validate_creative_scene(scene)
 
+    def test_independent_scene_picture_grades_do_not_touch_voice_timings(self):
+        visual = CreativeVisual(
+            type="VIDEO", framing="SQUARE_CINEMA", motion="STATIC",
+            pictureGrade="PREMIUM_SDR_LIGHT",
+        )
+        scene = CreativeScene(
+            order=2, type="NARRATION_OVER_SOURCE",
+            sourceStartTimeSeconds=284.5,
+            sourceEndTimeSeconds=289.5,
+            durationSeconds=5,
+            voiceoverText="Kurourushi appeared again.",
+            captionText="Kurourushi appeared again.",
+            visual=visual,
+        )
+        validate_creative_scene(scene)
+        self.assertEqual(
+            "PREMIUM_SDR_LIGHT",
+            main.scene_picture_grade(scene, "PREMIUM_SDR_MAX_RICH"),
+        )
+        self.assertEqual(5, scene.durationSeconds)
+        self.assertEqual(284.5, scene.sourceStartTimeSeconds)
+
+        inherited = scene.model_copy(
+            update={"visual": CreativeVisual(type="VIDEO", framing="FIT_BLUR")}
+        )
+        self.assertEqual(
+            "PREMIUM_SDR_MAX_RICH",
+            main.scene_picture_grade(inherited, "PREMIUM_SDR_MAX_RICH"),
+        )
+        invalid = scene.model_copy(
+            update={"visual": CreativeVisual(
+                type="VIDEO", framing="FIT_BLUR",
+                pictureGrade="NONEXISTENT_PRESET",
+            )}
+        )
+        with self.assertRaises(HTTPException):
+            validate_creative_scene(invalid)
+
     def test_render_creative_releases_tts_resources_when_render_fails(self):
         import tempfile
 
