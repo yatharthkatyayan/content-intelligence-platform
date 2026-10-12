@@ -1,3 +1,5 @@
+> **CROSS-CHAT MUTUAL EXCLUSION / OWNER DECLARATION — 2026-10-12:** Before touching any active Short, read its open GitHub `[ACTIVE OWNER]` issue (for source119 [#3486](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3486)), identify the current chat owner explicitly and respect the single-writer rule. Non-owner chats may answer read-only status questions but must never edit repo docs/code, issue control calls, send Telegram, render, deploy or publish for that same Short. Silence, elapsed time, failed delivery or absence of activity alone do NOT imply abandonment. A user explicitly commanding handoff or the owner explicitly releasing it authorizes a successor, who must first update shared ownership record and then proceed from latest verified checkpoint. An in-flight old chat cannot be remotely messaged or killed; it must reread shared ownership before further work. Work on distinct Shorts may have independent owners. User-only manual YouTube publishing remains binding.
+
 # Global phase execution, correction and escalation contract
 
 ### MANDATORY: History-first autonomous problem solving before any user escalation (2026-10-11)
