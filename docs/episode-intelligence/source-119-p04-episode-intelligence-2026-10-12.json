@@ -1,0 +1,440 @@
+{
+  "episodeSummary": "Jujutsu Kaisen S03E12 English dub follows Yuta Okkotsu in Sendai Colony, where he seeks Culling Game points while protecting civilians. He defeats Dhruv (referenced in dialogue), protects people inside a stadium from Kurourushi the cockroach cursed spirit, and faces the reincarnated sorcerers Takako Uro (sky manipulation and historical grievances) and Ryu Ishigori (Granite Blast and an unfulfilled hunger for an exciting fight). Yuta calls on Rika's five-minute full manifestation while battling both. As Yuta, Uro and Ishigori attempt three simultaneous Domain Expansions, Kurourushi unexpectedly reappears after reproduction before dormancy and intrudes into an already unstable three-way clash; the narrator says the barriers collapse. Afterward, their Domain techniques suffer burnout and the fight continues. Yuta eventually counters Ishigori using techniques associated with Uro, and chooses to spare him and seek points. The crucial triple-Domain narrative is an interrupted clash, NOT Kurourushi casting a fourth Domain or personally defeating all three.",
+  "storyBeats": [
+    {
+      "startTimeSeconds": 0,
+      "endTimeSeconds": 66,
+      "type": "SETUP",
+      "summary": "Yuta plans to secure four hundred points and change Culling Game rules while avoiding indiscriminate killing; post-Shibuya stakes.",
+      "importanceScore": 0.66
+    },
+    {
+      "startTimeSeconds": 66,
+      "endTimeSeconds": 145,
+      "type": "SETUP",
+      "summary": "Yuta shelters civilians in stadium; cockroach threat approaches, Rika protects them, Kogane identifies Kurourushi as cursed-spirit player.",
+      "importanceScore": 0.81
+    },
+    {
+      "startTimeSeconds": 145,
+      "endTimeSeconds": 275,
+      "type": "ACTION",
+      "summary": "Yuta encounters/exorcises Kurourushi using reverse cursed technique without revealing all abilities to other high-point players; this apparent earlier defeat makes the later return a real reversal.",
+      "importanceScore": 0.91
+    },
+    {
+      "startTimeSeconds": 275,
+      "endTimeSeconds": 475,
+      "type": "CONFLICT",
+      "summary": "Uro confronts Yuta with sky-manipulating technique and resentment from earlier life; Yuta's motives and incarnated opponents' resentment are contrasted.",
+      "importanceScore": 0.81
+    },
+    {
+      "startTimeSeconds": 468,
+      "endTimeSeconds": 800,
+      "type": "ESCALATION",
+      "summary": "Ishigori's destructive Granite Blast and dessert/hunger metaphor turn Yuta's fight into a three-sided contest for power and satisfaction.",
+      "importanceScore": 0.83
+    },
+    {
+      "startTimeSeconds": 790,
+      "endTimeSeconds": 968,
+      "type": "TRANSFORMATION",
+      "summary": "Yuta fully manifests Rika for a five-minute window, gaining added cursed energy and access to his technique; visual timer and moving clashes heighten stakes.",
+      "importanceScore": 0.9
+    },
+    {
+      "startTimeSeconds": 968,
+      "endTimeSeconds": 1098,
+      "type": "ESCALATION",
+      "summary": "Yuta/Uro/Ryu trade high-stakes fighting and retorts; opposing motives escalate until three simultaneous Domain Expansion stances.",
+      "importanceScore": 0.93
+    },
+    {
+      "startTimeSeconds": 1097,
+      "endTimeSeconds": 1119,
+      "type": "REVEAL",
+      "summary": "Three visually separate sorcerers are shown readying Domains; dubbed Domain declarations overlap (Yuta, Uro and Ryu), with Rika also present and vocal. User specifically requires all four voice participants be considered for later P05 native timing.",
+      "importanceScore": 1
+    },
+    {
+      "startTimeSeconds": 1119,
+      "endTimeSeconds": 1159.9,
+      "type": "REVERSAL",
+      "summary": "Narrator explains unexpected return of Kurourushi, which had reproduced before going dormant. Its intrusion disrupts the already competing triple-domain forces; the barriers collapse. Not a fourth Domain.",
+      "importanceScore": 1
+    },
+    {
+      "startTimeSeconds": 1159.9,
+      "endTimeSeconds": 1216,
+      "type": "REACTION",
+      "summary": "Uro and others react to Kurourushi's survival, Domain burnout and injured arm; Ryu rejects both Uro and the cockroach as uninvited.",
+      "importanceScore": 0.87
+    },
+    {
+      "startTimeSeconds": 1216,
+      "endTimeSeconds": 1450,
+      "type": "ACTION",
+      "summary": "Yuta and Ishigori continue their climactic clash; Ryu's longing for a worthy dessert and Yuta's use of Uro-associated techniques build the payoff.",
+      "importanceScore": 0.89
+    },
+    {
+      "startTimeSeconds": 1450,
+      "endTimeSeconds": 1620,
+      "type": "PAYOFF",
+      "summary": "Ishigori recognizes a returned/copied technique and reaches satisfaction; Yuta spares opponents and bargains for points rather than executing them.",
+      "importanceScore": 0.82
+    }
+  ],
+  "candidateStories": [
+    {
+      "title": "Three Domain Expansions. One Cockroach. Everyone's Plan Collapsed.",
+      "startTimeSeconds": 78,
+      "endTimeSeconds": 1192,
+      "storySummary": "Selected original commentary short. Preview the spectacular three sorcerers performing Domain signs as immediate visual hook; compressed flashback to Yuta apparently exorcising Kurourushi and protecting civilians; establish Yuta/Uro/Ishigori as three rival sorcerers; return to their simultaneous Domain clash, the reappearing Kurourushi interrupting unstable barriers, the collapse, and their immediate reactions. Narrator explicitly explains interference with three competing barriers; do not imply a fourth Domain or independent victory over all three. Commentary invites debate over who might win without the interruption.",
+      "hookPotential": "Immediate split-frame three-way Domain pose, then jarring cockroach intrusion and legible anime factual reversal. Debate about the interrupted fight, not a misleading fourth Domain.",
+      "candidateScore": 0.97,
+      "sourceAnchors": [
+        {
+          "startTimeSeconds": 102,
+          "endTimeSeconds": 140,
+          "role": "SETUP",
+          "description": "Cockroaches and Kogane name Kurourushi; early threat recognized",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        },
+        {
+          "startTimeSeconds": 175,
+          "endTimeSeconds": 211,
+          "role": "SETUP",
+          "description": "Yuta's earlier confrontation and apparent exorcism of Kurourushi; actual spoken source range must be trimmed in P05",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        },
+        {
+          "startTimeSeconds": 797,
+          "endTimeSeconds": 841.5,
+          "role": "EXPLANATION",
+          "description": "Yuta fully calls Rika and narrator explains five-minute limit; may compress in script",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        },
+        {
+          "startTimeSeconds": 1092,
+          "endTimeSeconds": 1098.2,
+          "role": "ESCALATION",
+          "description": "Ryu's dramatic words-are-meaningless lead-in, native dialogue if retained",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        },
+        {
+          "startTimeSeconds": 1097.6,
+          "endTimeSeconds": 1110,
+          "role": "REVEAL",
+          "description": "Authentic split-panel Yuta/Uro/Ryu Domain gestures around 1100.2 and original overlapping Domain declarations around 1103; four participants including Rika, P05 native caption alignment required",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1119.2,
+          "endTimeSeconds": 1129.5,
+          "role": "REVERSAL",
+          "description": "Original narrator identifies the unexpected black devil entering three barriers, with Kurourushi interruption visuals",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1132,
+          "endTimeSeconds": 1159.8,
+          "role": "PAYOFF",
+          "description": "Original narrator explains parthenogenesis, competing barriers and collapse. Preserve crucial facts; select shorter complete utterances in P05, never chop an explanatory sentence.",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1162,
+          "endTimeSeconds": 1192,
+          "role": "REACTION",
+          "description": "Uro/Ryu aftermath, technique burnout, Ryu's uninvited-roach quote; use natural source dialogue cuts",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        }
+      ]
+    },
+    {
+      "title": "Yuta protected civilians from Kurourushi",
+      "startTimeSeconds": 66,
+      "endTimeSeconds": 276,
+      "storySummary": "Yuta shelters frightened people, hides his strongest resources, identifies the cockroach cursed spirit and defeats it with reverse cursed technique while Rika guards civilians. Retain the genuine danger and protection motive.",
+      "hookPotential": "Unexpected 'cockroach player' facing Yuta, protection-first character choice.",
+      "candidateScore": 0.84,
+      "sourceAnchors": [
+        {
+          "startTimeSeconds": 76,
+          "endTimeSeconds": 115,
+          "role": "SETUP",
+          "description": "Evacuation and stadium refuge under roach pressure",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 131,
+          "endTimeSeconds": 141,
+          "role": "REVEAL",
+          "description": "Kogane original-source identifies Kurourushi",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 176,
+          "endTimeSeconds": 211,
+          "role": "ACTION",
+          "description": "Yuta works out reverse-cursed technique and keeping Rika with civilians",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 249,
+          "endTimeSeconds": 275,
+          "role": "PAYOFF",
+          "description": "Kurourushi combat aftermath and Yuta victory; source exact clips P05",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        }
+      ]
+    },
+    {
+      "title": "Uro's Sky Technique and Old Grudge",
+      "startTimeSeconds": 275,
+      "endTimeSeconds": 472,
+      "storySummary": "A powerful reincarnated fighter warps the sky and argues with Yuta about Kenjaku and old grievances, while Yuta refuses collective blame for her ancient past. Sky-technique visual and argument are the anchors.",
+      "hookPotential": "The sky turns into a weapon and a centuries-old grievance escalates the fight.",
+      "candidateScore": 0.79,
+      "sourceAnchors": [
+        {
+          "startTimeSeconds": 296,
+          "endTimeSeconds": 352,
+          "role": "REVEAL",
+          "description": "Uro's sky surface manipulation and first reveal",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 370,
+          "endTimeSeconds": 436,
+          "role": "CONFLICT",
+          "description": "Argument over reincarnation and who is to blame for old suffering",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        },
+        {
+          "startTimeSeconds": 438,
+          "endTimeSeconds": 466,
+          "role": "REACTION",
+          "description": "Yuta's response, ancestor/Fujiwara accusation and Ryu threat emerging",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        }
+      ]
+    },
+    {
+      "title": "Ryu's Granite Blast and the missing dessert",
+      "startTimeSeconds": 465,
+      "endTimeSeconds": 797,
+      "storySummary": "Ryu unleashes destructive cursed-energy beams, explains his life felt flavorful yet lacked dessert, and challenges Yuta to a fulfilling final battle. Never make the dessert line a factual power-system definition.",
+      "hookPotential": "Ryu just wants dessert—by firing a skyscraper-level blast and fighting Yuta.",
+      "candidateScore": 0.9,
+      "sourceAnchors": [
+        {
+          "startTimeSeconds": 469,
+          "endTimeSeconds": 504,
+          "role": "ACTION",
+          "description": "Granite Blast and rooftop attack with civilian danger",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 526,
+          "endTimeSeconds": 587,
+          "role": "EXPLANATION",
+          "description": "Ryu explains unfulfilled hunger in original dub",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 641,
+          "endTimeSeconds": 711,
+          "role": "ESCALATION",
+          "description": "Ryu's delighted fight as both sorcerers go all out",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        },
+        {
+          "startTimeSeconds": 737,
+          "endTimeSeconds": 788,
+          "role": "PAYOFF",
+          "description": "Ryu, Uro and Yuta's clashes tee up Rika full manifestation",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        }
+      ]
+    },
+    {
+      "title": "Yuta and Rika's five-minute full manifestation",
+      "startTimeSeconds": 787,
+      "endTimeSeconds": 1009,
+      "storySummary": "Yuta summons Rika, gains access to vast cursed energy and a limited window of full manifestation, and clashes with Uro and Ishigori under rising pressure; creative is transformation and time constraint.",
+      "hookPotential": "Yuta's strongest window comes with a visible five-minute timer.",
+      "candidateScore": 0.91,
+      "sourceAnchors": [
+        {
+          "startTimeSeconds": 795,
+          "endTimeSeconds": 818,
+          "role": "TRANSFORMATION",
+          "description": "Yuta calls Rika and receives answer, preserved voice exchange",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 820,
+          "endTimeSeconds": 841.9,
+          "role": "EXPLANATION",
+          "description": "Narrator explains five-minute Rika link while visual timer ~840s",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 854,
+          "endTimeSeconds": 933,
+          "role": "ACTION",
+          "description": "Rika/Uro/Yuta combat and Cursed Speech restraints",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        },
+        {
+          "startTimeSeconds": 955,
+          "endTimeSeconds": 1009,
+          "role": "PAYOFF",
+          "description": "Full-power fight transitions toward Domain confrontation",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        }
+      ]
+    },
+    {
+      "title": "Yuta lets Ishigori have his dessert",
+      "startTimeSeconds": 1161,
+      "endTimeSeconds": 1575,
+      "storySummary": "After triple Domain collapse, Ryu challenges Yuta, they trade major blasts, Yuta reuses Uro's technique and Ryu gets the fulfilling fight he longed for. Yuta ultimately shows mercy and pursues points.",
+      "hookPotential": "The fighter who could never be satisfied finally gets his dessert.",
+      "candidateScore": 0.89,
+      "sourceAnchors": [
+        {
+          "startTimeSeconds": 1163,
+          "endTimeSeconds": 1192,
+          "role": "SETUP",
+          "description": "Aftermath and Ryu invites Yuta to his table",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1220,
+          "endTimeSeconds": 1298,
+          "role": "ACTION",
+          "description": "Ryu/Yuta high energy showdown and sweet payoff",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        },
+        {
+          "startTimeSeconds": 1331,
+          "endTimeSeconds": 1378,
+          "role": "REVERSAL",
+          "description": "Granite Blast and Uro-associated technique reversal",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1468,
+          "endTimeSeconds": 1494,
+          "role": "PAYOFF",
+          "description": "Ryu recognizes Yuta turned technique back, expresses fullness",
+          "preserveSourceAudio": true,
+          "mustExperience": true
+        },
+        {
+          "startTimeSeconds": 1510,
+          "endTimeSeconds": 1575,
+          "role": "REACTION",
+          "description": "Yuta's mercy, asks for points instead of killing them",
+          "preserveSourceAudio": false,
+          "mustExperience": false
+        }
+      ]
+    }
+  ],
+  "protectedMoments": [
+    {
+      "startTimeSeconds": 131,
+      "endTimeSeconds": 140.5,
+      "type": "DIALOGUE_REVEAL",
+      "description": "Kogane original English dub names Kurourushi as a player, key setup if early reveal retained",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 795,
+      "endTimeSeconds": 816.9,
+      "type": "TRANSFORMATION",
+      "description": "Yuta summons Rika full manifestation; preserve important source voices when selected",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 819,
+      "endTimeSeconds": 841.5,
+      "type": "DIALOGUE_REVEAL",
+      "description": "Narrator explanation of Rika's five-minute condition",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1097.6,
+      "endTimeSeconds": 1109.9,
+      "type": "DIALOGUE_REVEAL",
+      "description": "Three simultaneously prepared Domain expansions and overlapping original source dialogue, plus Rika speaker; P05 source-native alignment",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1119.2,
+      "endTimeSeconds": 1129.5,
+      "type": "REVERSAL",
+      "description": "Unexpected black devil Kurourushi barges into contested barrier scene",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1132,
+      "endTimeSeconds": 1159.9,
+      "type": "ACTION_PAYOFF",
+      "description": "Parthenogenesis explanation, triple-domain barrier conflict and collapse in original dubbed narrator speech",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1162,
+      "endTimeSeconds": 1191,
+      "type": "REACTION",
+      "description": "Immediate character speech after cancellation and technique burnout",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1331,
+      "endTimeSeconds": 1377.8,
+      "type": "NAMED_ATTACK",
+      "description": "Ryu attack and Yuta's Uro technique-based counter, original sound and reveals",
+      "preserveSourceAudio": true
+    },
+    {
+      "startTimeSeconds": 1468,
+      "endTimeSeconds": 1494,
+      "type": "EMOTIONAL_BEAT",
+      "description": "Ryu recognizes fulfillment after Yuta redirects attack",
+      "preserveSourceAudio": true
+    }
+  ]
+}
