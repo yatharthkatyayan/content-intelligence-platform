@@ -601,7 +601,7 @@ public class AnimeMomentHookFinalEditorialPlanService {
             }
             String framing = value(edit.framing()).toUpperCase(Locale.ROOT);
             if (!Set.of("FIT_BLUR", "PORTRAIT_LEFT", "PORTRAIT_CENTER",
-                    "PORTRAIT_RIGHT").contains(framing)) {
+                    "PORTRAIT_RIGHT", "SQUARE_CINEMA").contains(framing)) {
                 throw new IllegalArgumentException(
                         "Unsupported manual shot edit framing. order=" + scene.order());
             }
