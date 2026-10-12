@@ -364,6 +364,8 @@ class CreativeVisual(BaseModel):
     focusX: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     focusY: Optional[float] = Field(default=None, ge=0.0, le=1.0)
     zoomScale: Optional[float] = Field(default=None, ge=1.0, le=1.15)
+    # Optional scene/editorial choice; absent retains the request-wide grade.
+    pictureGrade: Optional[str] = None
 
 
 class NarrationBeat(BaseModel):
@@ -3426,6 +3428,17 @@ def _vertical_video_filter(
     )
 
 
+def scene_picture_grade(scene: CreativeScene, request_grade: Optional[str]) -> str:
+    """AI owns the scene's picture choice; the worker owns deterministic filters.
+
+    Absent scene overrides preserve the existing global grade for all legacy
+    Shorts. This changes picture processing only, never audio/caption clocks.
+    """
+    if scene.visual is not None and scene.visual.pictureGrade is not None:
+        return scene.visual.pictureGrade
+    return request_grade or "NONE"
+
+
 def resolve_video_framing(
     scene: CreativeScene,
     framing_policy: str
@@ -5905,6 +5918,13 @@ def validate_creative_scene(
 
     if scene.visual is not None:
 
+        if (scene.visual.pictureGrade is not None
+                and scene.visual.pictureGrade not in PICTURE_GRADE_FILTERS):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Scene {scene.order} unsupported pictureGrade: {scene.visual.pictureGrade}",
+            )
+
         if scene.visual.type not in {"VIDEO", "IMAGE", "NONE"}:
             raise HTTPException(
                 status_code=400,
@@ -8083,7 +8103,7 @@ def render_creative(
                     scene_source_dialogue_cues,
                     scene_aligned_source_dialogue_words,
                     request.videoShotEdits,
-                    request.pictureGrade,
+                    scene_picture_grade(scene, request.pictureGrade),
                     render_profile,
                     request.videoReactionInserts,
                 )
@@ -8180,7 +8200,7 @@ def render_creative(
                     ),
                     request.narrationVoice,
                     request.videoShotEdits,
-                    request.pictureGrade,
+                    scene_picture_grade(scene, request.pictureGrade),
                     render_profile,
                 )
 
