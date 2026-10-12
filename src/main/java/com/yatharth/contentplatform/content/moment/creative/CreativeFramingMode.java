@@ -5,5 +5,6 @@ public enum CreativeFramingMode {
     PORTRAIT_LEFT,
     PORTRAIT_CENTER,
     PORTRAIT_RIGHT,
-    FIT_BLUR
+    FIT_BLUR,
+    SQUARE_CINEMA
 }
