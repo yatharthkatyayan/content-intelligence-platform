@@ -37,8 +37,25 @@ public record AnimeMomentHookFinalEditorialPlanSubmission(
             Boolean intentionalPartialEnd,
             List<VerifiedSourceWord> sourceDialogueWords,
             SourceReactionInsert videoReactionInsert,
-            List<ManualShotEdit> videoShotEdits
+            List<ManualShotEdit> videoShotEdits,
+            String pictureGrade
     ) {
+        /** Previous canonical record constructor remains source-compatible. */
+        public Scene(
+                Integer order, String type, Double sourceStartTimeSeconds,
+                Double sourceEndTimeSeconds, Double sourceFrameTimeSeconds,
+                Integer durationSeconds, String narrationText, String captionStyle,
+                String framing, String storyPurpose, Boolean intentionalPartialStart,
+                Boolean intentionalPartialEnd, List<VerifiedSourceWord> sourceDialogueWords,
+                SourceReactionInsert videoReactionInsert, List<ManualShotEdit> videoShotEdits
+        ) {
+            this(order, type, sourceStartTimeSeconds, sourceEndTimeSeconds,
+                    sourceFrameTimeSeconds, durationSeconds, narrationText,
+                    captionStyle, framing, storyPurpose, intentionalPartialStart,
+                    intentionalPartialEnd, sourceDialogueWords,
+                    videoReactionInsert, videoShotEdits, null);
+        }
+
         /** The Step17D external reaction-scene wire format remains valid. */
         public Scene(
                 Integer order, String type, Double sourceStartTimeSeconds,
