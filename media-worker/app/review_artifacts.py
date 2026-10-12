@@ -175,6 +175,9 @@ class ReviewFramesRequest(ReviewArtifactRef):
     startTimeSeconds: float = Field(ge=0)
     endTimeSeconds: float = Field(gt=0)
     maxSamples: int = Field(default=8, ge=1, le=60)
+    # Optional smaller read-only thumbnails prevent GitHub control comment
+    # truncation on complex vertical frames; original media is untouched.
+    maxWidth: int | None = Field(default=None, ge=240, le=720)
 
 
 class ReviewFrameSample(BaseModel):
@@ -900,15 +903,15 @@ def _read_tail_mean_volume_db(
     response_model=ReviewAudioPacketTimingResponse,
 )
 def review_audio_packet_timing(request: ReviewArtifactRef):
-    """Inspect tiny approved generated clips without re-encoding or decoding to disk."""
+    """Inspect one approved Short (<=180s) without modifying its media."""
     if request.artifactType != "GENERATED_VIDEO":
         raise HTTPException(status_code=400, detail="Generated videos only")
     path = resolve_review_artifact(request.artifactType, request.artifactId)
     metadata = _metadata_for(request.artifactType, request.artifactId, path)
-    if not metadata.audioPresent or metadata.durationSeconds > 30:
+    if not metadata.audioPresent or metadata.durationSeconds > 180:
         raise HTTPException(
             status_code=422,
-            detail="A <=30-second generated video with audio is required",
+            detail="A <=180-second generated video with audio is required",
         )
     packet_result = run_command(
         [
@@ -1117,6 +1120,34 @@ def review_artifact_mastering_preview(
             shutil.rmtree(work_dir, ignore_errors=True)
 
 
+def _review_frame_thumbnail(encoded_jpeg: str, max_width: int | None) -> str:
+    """Downsize only the returned QA JPEG, never the saved video artifact."""
+    if max_width is None:
+        return encoded_jpeg
+    import cv2
+    import numpy as np
+
+    frame = cv2.imdecode(
+        np.frombuffer(base64.b64decode(encoded_jpeg), dtype=np.uint8),
+        cv2.IMREAD_COLOR,
+    )
+    if frame is None:
+        raise HTTPException(status_code=502, detail="Unable to decode review JPEG")
+    height, width = frame.shape[:2]
+    if width > max_width:
+        frame = cv2.resize(
+            frame,
+            (max_width, max(1, round(height * max_width / width))),
+            interpolation=cv2.INTER_AREA,
+        )
+    ok, thumbnail = cv2.imencode(
+        ".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 70],
+    )
+    if not ok:
+        raise HTTPException(status_code=502, detail="Unable to encode review JPEG")
+    return base64.b64encode(thumbnail.tobytes()).decode("ascii")
+
+
 @router.post(
     "/api/v1/media/review/frames",
     response_model=ReviewFramesResponse,
@@ -1132,6 +1163,7 @@ def review_artifact_frames(
         startTimeSeconds=request.startTimeSeconds,
         endTimeSeconds=request.endTimeSeconds,
         maxSamples=request.maxSamples,
+        maxWidth=request.maxWidth,
     )
 
     try:
@@ -1172,7 +1204,9 @@ def review_artifact_frames(
                     shotEndTimeSeconds=sample.shot_end_time_seconds,
                     sampleTimeSeconds=sample.sample_time_seconds,
                     mimeType=sample.mime_type,
-                    base64Data=sample.base64_data,
+                    base64Data=_review_frame_thumbnail(
+                        sample.base64_data, request.maxWidth
+                    ),
                 )
                 for sample in samples
             ],
