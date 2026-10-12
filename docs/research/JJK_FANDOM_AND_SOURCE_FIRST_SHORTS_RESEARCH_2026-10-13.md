@@ -1,5 +1,7 @@
 # JJK fandom intelligence and source-first anime Shorts research — 2026-10-13
 
+> **2026-10-13 USER FOLLOW-UP WHOLE EPISODE CINEMA:** Research is now only the *episode discovery* input. User directs an [entire moving episode proxy and original dub audit](../SINGLE_EPISODE_WHOLE_PROXY_CINEMATIC_DISCOVERY.md) **BEFORE expensive uncached full-episode WhisperX**; map **every** potentially compelling scene and Short, not just the loudest fight or one hyped concept. Emotional/aura/quiet Frieren-style cinematography, voice acting, suspense and atmosphere all count; candidates may reuse Yuta/Rika/Uro sections for distinct cinematic stories. Then after corrected audio, independently score/qualify all source-backed Shorts, not just a fixed three. No actual full-episode audit is claimed by this note.
+
 > **STATUS: RESEARCH / EDITORIAL DECISIONS RECORDED, NOT P04 IMPLEMENTATION.**
 > **MANDATORY BEFORE NEW JJK IDEA SELECTION:** Read this file alongside `docs/SHORT_IDEA_BACKLOG.md`, `docs/ANIME_FIRST_MOMENT_EDITORIAL_DIRECTION_2026-10-13.md`, source-specific episode run, and existing audience/tone strategy. **Do not treat popularity, Reddit votes, isolated visual stills, polls or manga hype as proof of usable moving anime footage.** 
 >
