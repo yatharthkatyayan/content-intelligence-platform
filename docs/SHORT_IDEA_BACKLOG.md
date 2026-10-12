@@ -1,5 +1,7 @@
 # Anime Short Idea Backlog
 
+> **2026-10-13 JJK FANDOM RESEARCH — REQUIRED BEFORE SHORT SELECTION:** Read [fandom intelligence and source-first verification](research/JJK_FANDOM_AND_SOURCE_FIRST_SHORTS_RESEARCH_2026-10-13.md). User wants fandom-driven interesting ideas, followed by proof of actual compelling animated footage and original dubbed audio BEFORE any title/script lock. Fans liking the triple-Domain premise never proved an extended three-way action scene existed. Do not rank action potential from hype, polls or frame thumbnails; first inventory real moving action, character emotion and payoff. Documentation only; no P04 rewrite or rendering authorized.
+
 ## 2026-10-10 future-chat creative reading gate and independent audio prerequisites
 
 This backlog is required reading for **every new idea-generation, breadth, selection, and YouTube-tone stage**, not just a place to append the eventual winning premise. New chats must also fully read `docs/ANIME_SHORT_CREATIVE_WORKFLOW.md`, `docs/YOUTUBE_AUDIENCE_TONE_STRATEGY.md`, `docs/NEXT_SHORT_CREATION_SOP.md`, and the current active run/state; consult fresh channel analytics and source evidence before changing rankings. Preserve all distinct same-episode, cross-episode, cross-anime and experimental attempts with selected/deferred/rejected reasons. Follow the complete stage-specific reading matrix in `docs/AGENT_BOOTSTRAP.md`; loading the two startup documents alone is insufficient.
