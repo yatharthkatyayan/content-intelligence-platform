@@ -1,0 +1,126 @@
+{
+  "schema": "source119-p05-nonblocking-duration-projection-v1",
+  "sourceContentId": 119,
+  "candidateKey": "source119-three-domains-kurourushi",
+  "realBackendFinalPlanIssue": 3428,
+  "realMaterializationIssue": 3429,
+  "lockedP04ScriptPath": "docs/short-production-runs/2026-10-12-source119-p04-locked-editorial-script.md",
+  "currentJavaPlaybackRateAfterRepoFix": 1.5,
+  "currentDeployedRateStillNeedsSuccessfulUpdater": 1,
+  "calculationMethod": "P05 bounded actual worker creator segment N5=output preview24.42 - natural original14.39 - natural Ryu3.6; project other creator word durations proportional to N5 23 words ONLY AS A FORECAST, not final TTS acoustic measurement",
+  "measuredPreviewSeconds": 24.42,
+  "measuredN5CreatorSeconds": 6.43,
+  "N5CreatorWordCount": 23,
+  "approxCreatorSpokenWordsPerMinute": 214.6,
+  "fullScriptCreatorWordCount": 119,
+  "fullScriptNativeOriginalActorWords": 34,
+  "fullOriginalNativeSourceSeconds": 17.99,
+  "sourceSceneDurationBudgetTotalSeconds": 74,
+  "materializedPlanEstimatedSeconds": 73,
+  "forecastApproxFinalSeconds": 51.3,
+  "editorialTargetShortSeconds": 90,
+  "warning": "Current source119 119 creator words at same measured Kokoro N5 1.5x cadence suggest ~51 seconds rather than 73s budget or 90s nominal target. This is NOT actual generated full-script duration. Do not pad; assess whether original source narrative story pacing/payoff feels complete, keep original voice lines uncut and stop before full render if P05 visual timing inadequate.",
+  "blockingDataIssues": [],
+  "sceneSummary": [
+    {
+      "order": 0,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStart": 1097,
+      "sourceEnd": 1103.5,
+      "durationSecondsBudget": 6,
+      "creatorWords": 13,
+      "nativeWords": 0,
+      "captionRowsInsideScene": true
+    },
+    {
+      "order": 1,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStart": 1087.6,
+      "sourceEnd": 1097.1,
+      "durationSecondsBudget": 9,
+      "creatorWords": 22,
+      "nativeWords": 0,
+      "captionRowsInsideScene": true
+    },
+    {
+      "order": 2,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStart": 283.2,
+      "sourceEnd": 289.7,
+      "durationSecondsBudget": 6,
+      "creatorWords": 12,
+      "nativeWords": 0,
+      "captionRowsInsideScene": true
+    },
+    {
+      "order": 3,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStart": 289.8,
+      "sourceEnd": 295.3,
+      "durationSecondsBudget": 5,
+      "creatorWords": 10,
+      "nativeWords": 0,
+      "captionRowsInsideScene": true
+    },
+    {
+      "order": 4,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStart": 1120.5,
+      "sourceEnd": 1128,
+      "durationSecondsBudget": 7,
+      "creatorWords": 15,
+      "nativeWords": 0,
+      "captionRowsInsideScene": true
+    },
+    {
+      "order": 5,
+      "type": "SOURCE_AUDIO",
+      "sourceStart": 1143.04,
+      "sourceEnd": 1157.43,
+      "durationSecondsBudget": 15,
+      "creatorWords": 0,
+      "nativeWords": 24,
+      "captionRowsInsideScene": true
+    },
+    {
+      "order": 6,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStart": 1160.2,
+      "sourceEnd": 1169.7,
+      "durationSecondsBudget": 9,
+      "creatorWords": 23,
+      "nativeWords": 0,
+      "captionRowsInsideScene": true
+    },
+    {
+      "order": 7,
+      "type": "SOURCE_AUDIO",
+      "sourceStart": 1187.8,
+      "sourceEnd": 1191.4,
+      "durationSecondsBudget": 4,
+      "creatorWords": 0,
+      "nativeWords": 10,
+      "captionRowsInsideScene": true
+    },
+    {
+      "order": 8,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStart": 1096.5,
+      "sourceEnd": 1105,
+      "durationSecondsBudget": 8,
+      "creatorWords": 14,
+      "nativeWords": 0,
+      "captionRowsInsideScene": true
+    },
+    {
+      "order": 9,
+      "type": "NARRATION_OVER_SOURCE",
+      "sourceStart": 1152.15,
+      "sourceEnd": 1157.65,
+      "durationSecondsBudget": 5,
+      "creatorWords": 10,
+      "nativeWords": 0,
+      "captionRowsInsideScene": true
+    }
+  ]
+}
