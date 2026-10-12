@@ -3363,6 +3363,43 @@ def _vertical_video_filter(
             "setsar=1,format=yuv420p[video]"
         )
 
+    if framing == "SQUARE_CINEMA":
+        # A real 1:1 active image region centered inside an unchanged 9:16
+        # canvas. On 16:9 anime it preserves 33% more source horizontal
+        # coverage than the legacy 3:4 portrait foreground, while a blurred
+        # copy of the same shot fills the remaining upper/lower safe area.
+        # Native audio, ASS timing and frame rate remain untouched.
+        if motion != "STATIC":
+            raise HTTPException(
+                status_code=400,
+                detail="SQUARE_CINEMA currently supports STATIC source shots only",
+            )
+        normalized_focus_x = (
+            0.5 if focus_x is None else max(0.0, min(1.0, float(focus_x)))
+        )
+        crop_side = "min(iw,ih)"
+        crop_x = (
+            f"max(0,min(iw-{crop_side},"
+            f"iw*{normalized_focus_x:.6f}-{crop_side}/2))"
+        )
+        crop_y = f"(ih-{crop_side})/2"
+        return (
+            grade_prefix
+            + source_label
+            + "split=2[bg][fg];"
+            "[bg]"
+            + f"scale={output_width}:{output_height}:"
+            "force_original_aspect_ratio=increase,"
+            + f"crop={output_width}:{output_height},"
+            + f"boxblur={blur_radius}:10[background];"
+            "[fg]"
+            + f"crop='{crop_side}':'{crop_side}':'{crop_x}':'{crop_y}',"
+            + f"scale={output_width}:{output_width},setsar=1[square];"
+            "[background][square]"
+            "overlay=(W-w)/2:(H-h)/2,"
+            "setsar=1,format=yuv420p[video]"
+        )
+
     if framing == "FIT_BLUR":
         return (
             grade_prefix
@@ -3482,6 +3519,28 @@ def _vertical_video_filter_with_shot_edits(
     picture_grade: str = "NONE",
     render_profile: str = "STANDARD_1080",
 ) -> str:
+    # The initial square experiment intentionally changes framing at a
+    # scene boundary, never midway through one audio/captioned source shot.
+    # A single source-absolute approved edit covers the actual scene run.
+    square_edits = [edit for edit in edits if edit.framing == "SQUARE_CINEMA"]
+    if square_edits:
+        if (
+            len(edits) != 1
+            or len(square_edits) != 1
+            or abs(edits[0].startTimeSeconds - scene_start_time_seconds) > 0.02
+            or edits[0].endTimeSeconds <
+                scene_start_time_seconds + duration_seconds - 0.02
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail="SQUARE_CINEMA requires one full-scene source shot edit",
+            )
+        return _vertical_video_filter(
+            "SQUARE_CINEMA",
+            picture_grade=picture_grade,
+            focus_x=edits[0].focusX,
+            render_profile=render_profile,
+        )
     profile = _creative_render_profile_settings(render_profile)
     output_width = int(profile["width"])
     output_height = int(profile["height"])
@@ -5899,7 +5958,8 @@ def validate_creative_scene(
                 "PORTRAIT_LEFT",
                 "PORTRAIT_CENTER",
                 "PORTRAIT_RIGHT",
-                "FIT_BLUR"
+                "FIT_BLUR",
+                "SQUARE_CINEMA"
             }:
                 raise HTTPException(
                     status_code=400,
@@ -7766,6 +7826,7 @@ def render_creative(
     if request.videoFramingPolicy not in {
         "FIT_BLUR",
         "COVER_CROP",
+        "SQUARE_CINEMA",
         "SCENE"
     }:
         raise HTTPException(
