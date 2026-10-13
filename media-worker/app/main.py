@@ -291,6 +291,27 @@ CREATIVE_RENDER_PROFILES = {
         "x264Threads": CREATIVE_PREMIUM_4K_X264_THREADS,
         "nvencCq": CREATIVE_PREMIUM_4K_NVENC_CQ,
     },
+    # Native 1:1 compositing: crop/refocus source at its real shot cuts,
+    # then add measured TTS and square-safe ASS without post-cropping captions.
+    # The final selector may use CAS018 after compositing but before subtitles.
+    "NATIVE_SQUARE_1080": {
+        "width": 1080,
+        "height": 1080,
+        "finishFilter": None,
+        "x264Preset": CREATIVE_VIDEO_PRESET,
+        "x264Crf": CREATIVE_VIDEO_CRF,
+        "x264Threads": None,
+        "nvencCq": CREATIVE_NVENC_CQ,
+    },
+    "NATIVE_SQUARE_1080_CAS018": {
+        "width": 1080,
+        "height": 1080,
+        "finishFilter": "cas=strength=0.18,format=yuv420p",
+        "x264Preset": CREATIVE_VIDEO_PRESET,
+        "x264Crf": CREATIVE_VIDEO_CRF,
+        "x264Threads": None,
+        "nvencCq": CREATIVE_NVENC_CQ,
+    },
 }
 
 
@@ -8060,6 +8081,28 @@ def render_creative(
                     "PLAY_SOURCE/NARRATION_OVER_SOURCE scenes; "
                     f"scene {unsupported_4k_scene.order} is "
                     f"{unsupported_4k_scene.type}"
+                ),
+            )
+
+    if render_profile in {"NATIVE_SQUARE_1080", "NATIVE_SQUARE_1080_CAS018"}:
+        # Legacy static FREEZE_FRAME / END paths still allocate portrait canvases.
+        # Fail before a costly render rather than mixing 1:1 and 9:16 encodes.
+        unsupported_square_scene = next(
+            (
+                scene
+                for scene in sorted_scenes
+                if scene.type not in {"PLAY_SOURCE", "NARRATION_OVER_SOURCE"}
+            ),
+            None,
+        )
+        if unsupported_square_scene is not None:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Native square production currently requires moving "
+                    "PLAY_SOURCE/NARRATION_OVER_SOURCE scenes; "
+                    f"scene {unsupported_square_scene.order} is "
+                    f"{unsupported_square_scene.type}"
                 ),
             )
 
