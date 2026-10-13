@@ -1,0 +1,163 @@
+{
+  "schema": "source119-ryu-original-English-dub-selected-scene-dessert-multi-provider-evidence-v1",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "wordingP03": "This is what it's like to eat dessert.",
+  "lexicalApproval": "APPROVED_ORIGINAL_ACTOR_ENGLISH_DUB_TEXT_FROM_P03_8_WORDS",
+  "nativeP05WordTimingApproval": "BLOCKED_TWO_WORDS_LIKE_TO_UNSCORED_AND_CONFIDENCE_NULL_GROQ",
+  "providers": [
+    {
+      "name": "WHISPER_X_SMALL_EN",
+      "githubControlIssue": 3277,
+      "windowSeconds": [
+        1411,
+        1423
+      ],
+      "result": "NO_WORDS",
+      "safeNativeTimestamps": []
+    },
+    {
+      "name": "WHISPER_X_MEDIUM_EN_ORIGINAL_CC_GUIDED",
+      "githubControlIssue": 3278,
+      "windowSeconds": [
+        1411,
+        1423
+      ],
+      "result": "SIX_OF_EIGHT_WORDS_ALIGNED_TWO_REJECTED",
+      "words": [
+        [
+          "This",
+          1416.599,
+          1416.944,
+          0.754
+        ],
+        [
+          "is",
+          1417.025,
+          1417.147,
+          0.747
+        ],
+        [
+          "what",
+          1417.187,
+          1417.37,
+          0.83
+        ],
+        [
+          "it's",
+          1417.41,
+          1417.572,
+          0.884
+        ],
+        [
+          "eat",
+          1418.735,
+          1419.057,
+          0.598
+        ],
+        [
+          "dessert",
+          1419.279,
+          1419.883,
+          0.607
+        ]
+      ],
+      "rejected": [
+        "like",
+        "to"
+      ]
+    },
+    {
+      "name": "GROQ_WHISPER_LARGE_V3_FREE_ORIGINAL_SOURCE",
+      "githubControlIssue": 3709,
+      "windowSeconds": [
+        1415,
+        1422
+      ],
+      "actualResult": "HTTP200",
+      "result": "EIGHT_OF_EIGHT_LEXICAL_WORDS_IN_ACTUAL_SOURCE_AUDIO",
+      "words": [
+        [
+          "This",
+          1415,
+          1416.76,
+          null
+        ],
+        [
+          "is",
+          1416.76,
+          1417.24,
+          null
+        ],
+        [
+          "what",
+          1417.24,
+          1417.38,
+          null
+        ],
+        [
+          "it's",
+          1417.38,
+          1417.62,
+          null
+        ],
+        [
+          "like",
+          1417.62,
+          1417.92,
+          null
+        ],
+        [
+          "to",
+          1417.92,
+          1418.7,
+          null
+        ],
+        [
+          "eat",
+          1418.7,
+          1419.12,
+          null
+        ],
+        [
+          "dessert",
+          1419.12,
+          1420.98,
+          null
+        ]
+      ],
+      "wordClockAssessment": "UNSAFE: first timestamp starts at segment boundary before authentic WHISPER_X ~1416.599; final dessert extends 1.1sec beyond authentic WHISPER_X ~1419.883; all Groq word confidences null. Useful as corroboration of original lexical 8-word phrase ONLY, not P05 certified native clocks."
+    }
+  ],
+  "mostConservativeUnknownClockWindowSeconds": [
+    1417.572,
+    1418.735
+  ],
+  "unapprovedTimeHypothesesForWords": [
+    {
+      "word": "like",
+      "groqCandidate": [
+        1417.62,
+        1417.92
+      ],
+      "status": "PROVISIONAL_NOT_P05_SOURCE_NATIVE_QA"
+    },
+    {
+      "word": "to",
+      "groqCandidate": [
+        1417.92,
+        1418.7
+      ],
+      "status": "PROVISIONAL_NOT_P05_SOURCE_NATIVE_QA"
+    }
+  ],
+  "doNotDo": [
+    "do not split medium.en time-gap evenly",
+    "do not substitute Groq null-confidence words as authoritative actor timestamps",
+    "do not rerun accepted whole-episode WhisperX or repeat same original small.en and CC-guided controls without an actually new test method",
+    "do not certify native ASS captions or final video until selected acoustic clocks pass"
+  ],
+  "action": "Continue selected scene native-word timing with materially different source-grounded method or revise editorial choice so no uncaptioned original human actor speech appears; preserve Ryu's actual payoff whenever possible.",
+  "scriptP04Locked": false,
+  "finalRenderQueued": false
+}
