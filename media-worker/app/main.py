@@ -204,6 +204,9 @@ VISUAL_FINISH_MASTER_PRESET = os.getenv(
 VISUAL_FINISH_MASTER_ALLOWED_PROFILES = {
     "lanczos",
     "cas018",
+    # Review-only format experiment: genuine 1:1 OUTPUT, not an active
+    # square window inside 9:16. Source MUST be a square-window review.
+    "native_square_review",
 }
 
 
@@ -1434,10 +1437,11 @@ def file_sha256(path: Path) -> str:
 def resolve_visual_finish_master_output(
     output_name: str,
     allow_existing: bool = False,
+    review_output: bool = False,
 ) -> Path:
     validate_output_name(output_name)
 
-    root = FINISH_MASTER_DIR.resolve()
+    root = (VIDEO_DIR if review_output else FINISH_MASTER_DIR).resolve()
     root.mkdir(parents=True, exist_ok=True)
     resolved = (root / output_name).resolve()
 
@@ -1446,7 +1450,7 @@ def resolve_visual_finish_master_output(
     except ValueError as exception:
         raise HTTPException(
             status_code=400,
-            detail="Visual finish master output escapes FINISH_MASTER_DIR",
+            detail="Visual finish output escapes its designated directory",
         ) from exception
 
     if resolved.exists() and not allow_existing:
@@ -1600,10 +1604,15 @@ def build_visual_finish_master_response(
 
     width = int(output_video.get("width") or 0)
     height = int(output_video.get("height") or 0)
-    if (
-        width != VISUAL_FINISH_BENCHMARK_WIDTH
-        or height != VISUAL_FINISH_BENCHMARK_HEIGHT
-    ):
+    expected_width = (
+        1080 if request.profile == "native_square_review"
+        else VISUAL_FINISH_BENCHMARK_WIDTH
+    )
+    expected_height = (
+        1080 if request.profile == "native_square_review"
+        else VISUAL_FINISH_BENCHMARK_HEIGHT
+    )
+    if width != expected_width or height != expected_height:
         raise HTTPException(
             status_code=500,
             detail=(
@@ -7705,9 +7714,29 @@ def visual_finish_master(
                 detail="Visual finish master input contains no audio stream",
             )
 
+        if request.profile == "native_square_review":
+            if (
+                int(source_video.get("width") or 0) != 1080
+                or int(source_video.get("height") or 0) != 1920
+                or "square-window" not in request.inputName
+            ):
+                raise HTTPException(
+                    status_code=422,
+                    detail=(
+                        "native_square_review requires a 1080x1920 "
+                        "square-window source video, not arbitrary footage"
+                    ),
+                )
+            if "native-square" not in request.outputName:
+                raise HTTPException(
+                    status_code=422,
+                    detail="native_square_review outputName must identify native-square",
+                )
+
         output_path = resolve_visual_finish_master_output(
             request.outputName,
             allow_existing=True,
+            review_output=(request.profile == "native_square_review"),
         )
 
         if output_path.exists():
@@ -7733,9 +7762,14 @@ def visual_finish_master(
             )
             return response
 
-        video_filter = VISUAL_FINISH_BENCHMARK_FILTERS[
-            request.profile
-        ]
+        # Exact center 1080x1080 active picture from the pre-reviewed
+        # 1080x1920 square-window control: discard 420px blurred top and
+        # bottom. Do not reframe source shots or retime 1x dubbed audio.
+        video_filter = (
+            "crop=1080:1080:0:420,setsar=1,format=yuv420p"
+            if request.profile == "native_square_review"
+            else VISUAL_FINISH_BENCHMARK_FILTERS[request.profile]
+        )
 
         run_command(
             [
