@@ -1,0 +1,100 @@
+{
+  "schema": "source119-ryu-dessert-original-actor-P05-source-clock-candidate-v2",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "p03OriginalEnglishActorLexical": "This is what it's like to eat dessert!",
+  "p03LexicalApproval": "APPROVED_FROM_PREEXISTING_FULL_EPISODE_P03",
+  "oldAlignment": "2026-10-13-source119-ryu-dessert-p05-multi-provider-lexical-and-clock-evidence-v1.json",
+  "newEvidenceIssue": 3827,
+  "newAlignmentOriginalAudioWindow": [
+    1416.4,
+    1420.25
+  ],
+  "newAlignmentEngine": "WHISPER_X_MEDIUM_EN_ORIGINAL_CC_GUIDED_TIGHT_WINDOW",
+  "newCueEndSlackSeconds": 0.25,
+  "modelTranscription": "This is what it's like to eat dessert!",
+  "newAlignmentWordCount": 8,
+  "previousWordCount": 6,
+  "rejectedWordCount": 0,
+  "originalSourceWordTimingStatus": "REVIEW_REQUIRED_LOW_CONFIDENCE_SHORT_FUNCTION_WORD_TO",
+  "newSourceNativeClockEvidence": true,
+  "independentGroqEightWordLexicalCorroboration": 3709,
+  "requiresManualAcousticSourceTimestampReview": true,
+  "apiReviewRequired": true,
+  "sourceDialogueWordIndicesNotAssigned": true,
+  "originalAudioAnchor": "1416.599-1419.866 exact aligned vocal candidate; leave subtitle display and P05 selected source anchor unapproved until low confidence to/source cut validated",
+  "words": [
+    {
+      "order": 0,
+      "text": "This",
+      "startTimeSeconds": 1416.599,
+      "endTimeSeconds": 1416.96,
+      "confidence": 0.628,
+      "clockEvidence": "ACTUAL_SOURCE_LOCAL_AUDIO_WHISPERX_CTC_TIGHT_WINDOW",
+      "timingReviewedAndApproved": false
+    },
+    {
+      "order": 1,
+      "text": "is",
+      "startTimeSeconds": 1417.021,
+      "endTimeSeconds": 1417.141,
+      "confidence": 0.752,
+      "clockEvidence": "ACTUAL_SOURCE_LOCAL_AUDIO_WHISPERX_CTC_TIGHT_WINDOW",
+      "timingReviewedAndApproved": false
+    },
+    {
+      "order": 2,
+      "text": "what",
+      "startTimeSeconds": 1417.182,
+      "endTimeSeconds": 1417.363,
+      "confidence": 0.783,
+      "clockEvidence": "ACTUAL_SOURCE_LOCAL_AUDIO_WHISPERX_CTC_TIGHT_WINDOW",
+      "timingReviewedAndApproved": false
+    },
+    {
+      "order": 3,
+      "text": "it's",
+      "startTimeSeconds": 1417.423,
+      "endTimeSeconds": 1417.564,
+      "confidence": 0.827,
+      "clockEvidence": "ACTUAL_SOURCE_LOCAL_AUDIO_WHISPERX_CTC_TIGHT_WINDOW",
+      "timingReviewedAndApproved": false
+    },
+    {
+      "order": 4,
+      "text": "like",
+      "startTimeSeconds": 1417.664,
+      "endTimeSeconds": 1417.966,
+      "confidence": 0.666,
+      "clockEvidence": "ACTUAL_SOURCE_LOCAL_AUDIO_WHISPERX_CTC_TIGHT_WINDOW",
+      "timingReviewedAndApproved": false
+    },
+    {
+      "order": 5,
+      "text": "to",
+      "startTimeSeconds": 1418.595,
+      "endTimeSeconds": 1418.676,
+      "confidence": 0.481,
+      "clockEvidence": "ACTUAL_SOURCE_LOCAL_AUDIO_WHISPERX_CTC_TIGHT_WINDOW",
+      "timingReviewedAndApproved": false
+    },
+    {
+      "order": 6,
+      "text": "eat",
+      "startTimeSeconds": 1418.756,
+      "endTimeSeconds": 1419.039,
+      "confidence": 0.8,
+      "clockEvidence": "ACTUAL_SOURCE_LOCAL_AUDIO_WHISPERX_CTC_TIGHT_WINDOW",
+      "timingReviewedAndApproved": false
+    },
+    {
+      "order": 7,
+      "text": "dessert!",
+      "startTimeSeconds": 1419.14,
+      "endTimeSeconds": 1419.866,
+      "confidence": 0.708,
+      "clockEvidence": "ACTUAL_SOURCE_LOCAL_AUDIO_WHISPERX_CTC_TIGHT_WINDOW",
+      "timingReviewedAndApproved": false
+    }
+  ]
+}
