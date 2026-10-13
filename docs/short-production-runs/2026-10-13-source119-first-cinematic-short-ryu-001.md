@@ -85,3 +85,8 @@ User instruction: **“go ahead and move to the next step”** following earlier
 4. **P06 new Ryu render NOT queued:** the only actual source119 worker media jobs #40/#41 are completed historical rejected-Domain prototypes, not this Ryu Short. When P02/P04/P05 conditions genuinely pass, execute ONE idempotent renderer run with wide-safe / character-oriented composition and per-section evidence-backed look; final QA, user-only manual YouTube publishing.
 
 **Current status:** New v3 P04 *editorial pacing rehearsal* and P05 *risk inventory* are completed as genuine intermediate evidence, but **hard editorial and captions exit requirements remain OPEN**. Do not invent a late-stage progress state.
+
+### Telegram milestone independently delivered — no duplicate sends
+- Real [notification.send control #3707](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3707) HTTP202 accepted INFO event **1189** for current v3 P04 pacing artifact and Spring/source-original P05 risk inventory. This is not presumed delivery.
+- Independent [notification.event control #3708](https://github.com/yatharthkatyayan/content-intelligence-platform/issues/3708) HTTP200 verified **deliveryStatus=DELIVERED**, one attempt, `deliveredAt=2026-10-13T09:34:16.622291Z`, no failure. Separate visually isolated **🟩 HELP / ASK / PERMISSION** section stated no new user permission is needed.
+- No new render, audio preprocessing, paid compute, Telegram retries or YouTube writes initiated. Prior events1187/1188 remain delivered and should not be repeated.
