@@ -1,6 +1,4 @@
 {
-  "renderIntent": "EXPERIMENT_ONLY_NOT_PUBLICATION; consistent 1:1 active square region centered inside 1080x1920 video, NOT native 1:1 square file",
-  "comparisonReference": "source119-ryu-dessert-native-anime-internal-vertical-preview-v1.mp4",
   "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
   "scenes": [
     {
