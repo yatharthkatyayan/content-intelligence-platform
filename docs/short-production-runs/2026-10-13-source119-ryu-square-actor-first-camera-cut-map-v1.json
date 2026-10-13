@@ -1,0 +1,278 @@
+{
+  "schema": "source119-ryu-square-source-shot-focus-map-v1",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "analysisProxy": "anime-analysis-068449ae7f6024cd-7c80c32d4d.mp4",
+  "outputGeometry": "1080x1080",
+  "allScenes9x16OrPortraitSwitching": false,
+  "renderDefault": "NATIVE_SQUARE_1080_CAS018",
+  "authoritativeGate": "P05_PENDING_ACTOR_WORD_TIMING_AND_DIALOGUE_CUT_BOUNDS",
+  "paddingRule": "Source original scene end+0.2s source boundary pad provisional; reconcile normalized worker scene end before approved full final.",
+  "note": "Autoface no-detection does not indicate no characters: conservative focus0.5 fallback. User-approved format not automatic crop QA. These scene orders refer to existing eight-source-only review; final commentary scenes change the scene order and need remapping before P05 LOCK.",
+  "scenes": [
+    {
+      "beat": 0,
+      "sourceStart": 1284.5,
+      "sourceEnd": 1299.5,
+      "evidence": "Native review first energetic source faces multicolor impact",
+      "qa": "PROVISIONAL_SHOT_COVERAGE",
+      "videoShotEdits": [
+        {
+          "sceneOrder": 0,
+          "startTimeSeconds": 1284.5,
+          "endTimeSeconds": 1299.7,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        }
+      ]
+    },
+    {
+      "beat": 1,
+      "sourceStart": 1257.7,
+      "sourceEnd": 1276.2,
+      "evidence": "Ryu source-facing hand, eye and Yuta near1273",
+      "qa": "PROVISIONAL_SHOT_COVERAGE",
+      "videoShotEdits": [
+        {
+          "sceneOrder": 1,
+          "startTimeSeconds": 1257.7,
+          "endTimeSeconds": 1276.4,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        }
+      ]
+    },
+    {
+      "beat": 2,
+      "sourceStart": 1331,
+      "sourceEnd": 1337.5,
+      "evidence": "ORIGINAL analysis proxy review.shots #3822: real shot boundary1334.124/1336.043; left actor focus0.3789 confidence0.9876 at 1334–1336",
+      "qa": "SOURCE_CAMERA_CUT_BOUNDARIES_VERIFIED_ACTOR_SAFE_REVIEW_PENDING",
+      "videoShotEdits": [
+        {
+          "sceneOrder": 2,
+          "startTimeSeconds": 1331,
+          "endTimeSeconds": 1334.124,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.54
+        },
+        {
+          "sceneOrder": 2,
+          "startTimeSeconds": 1334.124,
+          "endTimeSeconds": 1336.043,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.38
+        },
+        {
+          "sceneOrder": 2,
+          "startTimeSeconds": 1336.043,
+          "endTimeSeconds": 1337.7,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        }
+      ]
+    },
+    {
+      "beat": 3,
+      "sourceStart": 1340,
+      "sourceEnd": 1370.5,
+      "evidence": "ORIGINAL analysis proxy review.shots #3817/#3818: multiple precise independent cut intervals, actual face detections x~0.5178,0.4594,0.46 and no confident faces in others",
+      "qa": "SOURCE_CAMERA_CUT_BOUNDARIES_VERIFIED_ACTOR_SAFE_REVIEW_PENDING",
+      "videoShotEdits": [
+        {
+          "sceneOrder": 3,
+          "startTimeSeconds": 1340,
+          "endTimeSeconds": 1343.551,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 3,
+          "startTimeSeconds": 1343.551,
+          "endTimeSeconds": 1346.554,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.52
+        },
+        {
+          "sceneOrder": 3,
+          "startTimeSeconds": 1346.554,
+          "endTimeSeconds": 1351.058,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 3,
+          "startTimeSeconds": 1351.058,
+          "endTimeSeconds": 1358.44,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.46
+        },
+        {
+          "sceneOrder": 3,
+          "startTimeSeconds": 1358.44,
+          "endTimeSeconds": 1362.069,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 3,
+          "startTimeSeconds": 1362.069,
+          "endTimeSeconds": 1364.029,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 3,
+          "startTimeSeconds": 1364.029,
+          "endTimeSeconds": 1365.698,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 3,
+          "startTimeSeconds": 1365.698,
+          "endTimeSeconds": 1367.199,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 3,
+          "startTimeSeconds": 1367.199,
+          "endTimeSeconds": 1370.7,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        }
+      ]
+    },
+    {
+      "beat": 4,
+      "sourceStart": 1372.5,
+      "sourceEnd": 1380,
+      "evidence": "ORIGINAL analysis proxy #3823 cut1375.457; detected two faces toward right ~0.678; source16:9 comparison suggests conservative focus.60 retains right-side Yuta without harsh offscreen left crop",
+      "qa": "SOURCE_CAMERA_CUT_BOUNDARIES_VERIFIED_ACTOR_SAFE_REVIEW_PENDING",
+      "videoShotEdits": [
+        {
+          "sceneOrder": 4,
+          "startTimeSeconds": 1372.5,
+          "endTimeSeconds": 1375.457,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 4,
+          "startTimeSeconds": 1375.457,
+          "endTimeSeconds": 1380.2,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.6
+        }
+      ]
+    },
+    {
+      "beat": 5,
+      "sourceStart": 1404.5,
+      "sourceEnd": 1421.5,
+      "evidence": "Ryu reaction and literal dessert source visual; selective warm grade only food/face",
+      "qa": "PROVISIONAL_SHOT_COVERAGE",
+      "videoShotEdits": [
+        {
+          "sceneOrder": 5,
+          "startTimeSeconds": 1404.5,
+          "endTimeSeconds": 1421.7,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        }
+      ]
+    },
+    {
+      "beat": 6,
+      "sourceStart": 1452,
+      "sourceEnd": 1460,
+      "evidence": "Bright cyan full-blast/action; preserve whole square wave scale",
+      "qa": "PROVISIONAL_SHOT_COVERAGE",
+      "videoShotEdits": [
+        {
+          "sceneOrder": 6,
+          "startTimeSeconds": 1452,
+          "endTimeSeconds": 1460.2,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        }
+      ]
+    },
+    {
+      "beat": 7,
+      "sourceStart": 1478.1,
+      "sourceEnd": 1495.5,
+      "evidence": "ORIGINAL analysis proxy #3824: Ryu expressive near1488.737–1491.49 original faceX=.5055; reaction near1491.49 faceX=.5755; preserve unobstructed satisfied line and intentionally cut to next reaction",
+      "qa": "SOURCE_CAMERA_CUT_BOUNDARIES_VERIFIED_ACTOR_SAFE_REVIEW_PENDING",
+      "videoShotEdits": [
+        {
+          "sceneOrder": 7,
+          "startTimeSeconds": 1478.1,
+          "endTimeSeconds": 1479.269,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 7,
+          "startTimeSeconds": 1479.269,
+          "endTimeSeconds": 1482.982,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 7,
+          "startTimeSeconds": 1482.982,
+          "endTimeSeconds": 1488.737,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.5
+        },
+        {
+          "sceneOrder": 7,
+          "startTimeSeconds": 1488.737,
+          "endTimeSeconds": 1491.49,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.51
+        },
+        {
+          "sceneOrder": 7,
+          "startTimeSeconds": 1491.49,
+          "endTimeSeconds": 1492.241,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.575
+        },
+        {
+          "sceneOrder": 7,
+          "startTimeSeconds": 1492.241,
+          "endTimeSeconds": 1495.7,
+          "framing": "SQUARE_CINEMA",
+          "motion": "STATIC",
+          "focusX": 0.52
+        }
+      ]
+    }
+  ]
+}
