@@ -1,0 +1,184 @@
+{
+  "renderIntent": "EXPERIMENT_ONLY_NOT_PUBLICATION; consistent 1:1 active square region centered inside 1080x1920 video, NOT native 1:1 square file",
+  "comparisonReference": "source119-ryu-dessert-native-anime-internal-vertical-preview-v1.mp4",
+  "sourceUrl": "local-media:///%5BYameii%5D%20Jujutsu%20Kaisen%20-%20S03E12%20%5BEnglish%20Dub%5D%20%5BCR%20WEB-DL%201080p%20H264%20AAC%5D%20%5B339B079F%5D.mkv",
+  "scenes": [
+    {
+      "order": 0,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1284.5,
+      "sourceEndTimeSeconds": 1299.5,
+      "durationSeconds": 15,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 1,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1257.7,
+      "sourceEndTimeSeconds": 1276.2,
+      "durationSeconds": 18.5,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 2,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1331,
+      "sourceEndTimeSeconds": 1337.5,
+      "durationSeconds": 6.5,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 3,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1340,
+      "sourceEndTimeSeconds": 1370.5,
+      "durationSeconds": 30.5,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 4,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1372.5,
+      "sourceEndTimeSeconds": 1380,
+      "durationSeconds": 7.5,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 5,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1404.5,
+      "sourceEndTimeSeconds": 1421.5,
+      "durationSeconds": 17,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 6,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1452,
+      "sourceEndTimeSeconds": 1460,
+      "durationSeconds": 8,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    },
+    {
+      "order": 7,
+      "type": "PLAY_SOURCE",
+      "sourceStartTimeSeconds": 1478.1,
+      "sourceEndTimeSeconds": 1495.5,
+      "durationSeconds": 17.4,
+      "captionStyle": "NORMAL",
+      "visual": {
+        "type": "VIDEO",
+        "framing": "SQUARE_CINEMA",
+        "motion": "STATIC"
+      }
+    }
+  ],
+  "outputName": "source119-ryu-dessert-consistent-square-window-9x16-review-v2.mp4",
+  "imageFramingPolicy": "FIT_BLUR",
+  "videoFramingPolicy": "SQUARE_CINEMA",
+  "outputFrameRate": "24000/1001",
+  "narrationPlaybackRate": 1.5,
+  "videoShotEdits": [
+    {
+      "sceneOrder": 0,
+      "startTimeSeconds": 1284.5,
+      "endTimeSeconds": 1299.5,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 1,
+      "startTimeSeconds": 1257.7,
+      "endTimeSeconds": 1276.2,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 2,
+      "startTimeSeconds": 1331,
+      "endTimeSeconds": 1337.5,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 3,
+      "startTimeSeconds": 1340,
+      "endTimeSeconds": 1370.5,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 4,
+      "startTimeSeconds": 1372.5,
+      "endTimeSeconds": 1380,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 5,
+      "startTimeSeconds": 1404.5,
+      "endTimeSeconds": 1421.5,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 6,
+      "startTimeSeconds": 1452,
+      "endTimeSeconds": 1460,
+      "framing": "SQUARE_CINEMA",
+      "motion": "STATIC",
+      "focusX": 0.5
+    },
+    {
+      "sceneOrder": 7,
+      "startTimeSeconds": 1478.1,
+      "endTimeSeconds": 1495.5,
+      "framing": "SQUARE_CINEMA",
+      "focusX": 0.5,
+      "motion": "STATIC"
+    }
+  ],
+  "pictureGrade": "NONE",
+  "renderProfile": "STANDARD_1080"
+}
