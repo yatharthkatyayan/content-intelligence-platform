@@ -46,6 +46,53 @@ from app.main import (  # noqa: E402
 
 class CreativeRendererTest(unittest.TestCase):
 
+    def test_native_square_production_profiles_preserve_crop_and_subtitle_order(self):
+        for name, enhanced in [
+            ("NATIVE_SQUARE_1080", False),
+            ("NATIVE_SQUARE_1080_CAS018", True),
+        ]:
+            profile = main._creative_render_profile_settings(name)
+            self.assertEqual(1080, profile["width"])
+            self.assertEqual(1080, profile["height"])
+            self.assertEqual(
+                enhanced, "cas=strength=0.18" in (profile["finishFilter"] or "")
+            )
+            square = _vertical_video_filter(
+                "SQUARE_CINEMA",
+                picture_grade="PREMIUM_SDR_LIGHT",
+                focus_x=0.60,
+                render_profile=name,
+            )
+            self.assertIn("scale=1080:1080", square)
+            self.assertIn("iw*0.600000", square)
+            self.assertIn("curves=all", square)
+            filter_graph, output_label = main._apply_creative_finish_and_caption(
+                square, "[video]", Path("captions.ass"), name
+            )
+            self.assertEqual("[captioned]", output_label)
+            self.assertIn("ass=filename=", filter_graph)
+            if enhanced:
+                self.assertLess(filter_graph.index("cas=strength=0.18"),
+                                filter_graph.index("ass=filename="))
+
+    def test_square_production_rejects_legacy_static_scene_before_render(self):
+        request = CreativeRenderRequest(
+            scenes=[
+                CreativeScene(
+                    order=0,
+                    type="END",
+                    durationSeconds=2.0,
+                    voiceoverText="Not a valid native square static scene.",
+                    captionText="Not a valid native square static scene.",
+                )
+            ],
+            outputName="test-square-static-rejection.mp4",
+            renderProfile="NATIVE_SQUARE_1080",
+        )
+        with self.assertRaises(HTTPException) as error:
+            main.render_creative(request)
+        self.assertIn("requires moving", str(error.exception.detail))
+
     def test_visual_finish_benchmark_candidates_are_conservative_and_4k(self):
         self.assertIn(
             "scale=2160:3840:flags=lanczos",
