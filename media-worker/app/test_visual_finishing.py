@@ -285,6 +285,7 @@ class VisualFinishMasterTests(unittest.TestCase):
             )
             source.write_bytes(b"already-rendered-square-window-clip")
             source_hash = main.file_sha256(source)
+            review_fingerprint = main.source_fingerprint(source)
             source_probe = {
                 "format": {"duration": "123.811"},
                 "streams": [
@@ -325,7 +326,7 @@ class VisualFinishMasterTests(unittest.TestCase):
                         inputName=source.name,
                         outputName="source119-ryu-native-square-review.mp4",
                         profile="native_square_review",
-                        expectedInputSha256=source_hash,
+                        expectedInputSha256=review_fingerprint,
                     )
                 )
 
@@ -336,6 +337,7 @@ class VisualFinishMasterTests(unittest.TestCase):
         self.assertEqual("24000/1001", response.frameRate)
         self.assertEqual(123.811, response.durationSeconds)
         self.assertTrue(response.audioPresent)
+        self.assertEqual(source_hash, response.inputSha256)
         self.assertEqual(1, len(ffmpeg_commands))
         command = ffmpeg_commands[0]
         self.assertEqual(
