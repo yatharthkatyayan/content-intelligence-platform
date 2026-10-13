@@ -1,0 +1,248 @@
+{
+  "schema": "source119-ryu-original-source-dub-selected-actor-clock-candidates-v1",
+  "sourceContentId": 119,
+  "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+  "recordedAt": "2026-10-14",
+  "sourceLanguage": "ENGLISH_DUB",
+  "wholeEpisodeP03Status": "READY_ZERO_AMBIGUITY_ACCEPTED_NOT_RERUN",
+  "alignedFrom": "original local mkv English subtitle stream3 audio stream1 CC-guided WhisperX, preserved per-window confidence",
+  "allProviderReviewRequired": true,
+  "important": "These per-window local ordinal positions are NOT authentic original indexed P03 wordIndex and must NEVER be copied into production sourceDialogueWords.wordIndex. Correct P03 effective original/supplementary provenance and worker caption ingestion must be reconciled before LOCK.",
+  "selectedAnchorCount": 4,
+  "alignedWordCount": 18,
+  "approvedForP05": false,
+  "sourceActorAudioPlaybackRate": 1,
+  "sourceCaptionPositionSquare": {
+    "x": 540,
+    "y": 960,
+    "fontPixels": 42
+  },
+  "creatorCaptionPositionSquare": {
+    "x": 540,
+    "y": 826,
+    "fontPixels": "42–58"
+  },
+  "selections": [
+    {
+      "anchor": "YUTA_ACCEPTS",
+      "window": [
+        1272.85,
+        1274.68
+      ],
+      "providerIssue": 3831,
+      "sourceCutGate": "Speech begins 1273.118 ends1274.372; still check adjacent original dub speaker and full utterance boundaries",
+      "sourceActorExactWords": "All right, just this once.",
+      "alignedNativeWords": [
+        {
+          "sceneLocalOrdinal": 0,
+          "spokenText": "All",
+          "startTimeSeconds": 1273.118,
+          "endTimeSeconds": 1273.28,
+          "providerConfidence": 0.906,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 1,
+          "spokenText": "right,",
+          "startTimeSeconds": 1273.34,
+          "endTimeSeconds": 1273.543,
+          "providerConfidence": 0.817,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 2,
+          "spokenText": "just",
+          "startTimeSeconds": 1273.624,
+          "endTimeSeconds": 1273.826,
+          "providerConfidence": 0.909,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 3,
+          "spokenText": "this",
+          "startTimeSeconds": 1273.887,
+          "endTimeSeconds": 1274.069,
+          "providerConfidence": 0.887,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 4,
+          "spokenText": "once.",
+          "startTimeSeconds": 1274.21,
+          "endTimeSeconds": 1274.372,
+          "providerConfidence": 0.838,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        }
+      ],
+      "clockStatus": "CANDIDATE_NOT_P05_FINAL_SIGNOFF"
+    },
+    {
+      "anchor": "GRANITE_BLAST",
+      "window": [
+        1333.3,
+        1336.16
+      ],
+      "providerIssue": 3849,
+      "sourceCutGate": "Earlier original question ends~1332.793; candidate starts1333.3 to avoid cut. Both word scores moderate and provider reviewRequired. Original visual cut1334.124/1336.043.",
+      "sourceActorExactWords": "Granite Blast!",
+      "alignedNativeWords": [
+        {
+          "sceneLocalOrdinal": 0,
+          "spokenText": "Granite",
+          "startTimeSeconds": 1333.612,
+          "endTimeSeconds": 1334.314,
+          "providerConfidence": 0.555,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 1,
+          "spokenText": "Blast!",
+          "startTimeSeconds": 1334.455,
+          "endTimeSeconds": 1335.016,
+          "providerConfidence": 0.554,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        }
+      ],
+      "clockStatus": "CANDIDATE_NOT_P05_FINAL_SIGNOFF"
+    },
+    {
+      "anchor": "RYU_DESSERT_DISCOVERY",
+      "window": [
+        1416.3,
+        1421.5
+      ],
+      "providerIssue": 3827,
+      "sourceCutGate": "Complete original 8-word line recovered; low-confidence 'to' and gap between like/to require last source-original audit",
+      "sourceActorExactWords": "This is what it's like to eat dessert!",
+      "alignedNativeWords": [
+        {
+          "sceneLocalOrdinal": 0,
+          "spokenText": "This",
+          "startTimeSeconds": 1416.599,
+          "endTimeSeconds": 1416.96,
+          "providerConfidence": 0.628,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 1,
+          "spokenText": "is",
+          "startTimeSeconds": 1417.021,
+          "endTimeSeconds": 1417.141,
+          "providerConfidence": 0.752,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 2,
+          "spokenText": "what",
+          "startTimeSeconds": 1417.182,
+          "endTimeSeconds": 1417.363,
+          "providerConfidence": 0.783,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 3,
+          "spokenText": "it's",
+          "startTimeSeconds": 1417.423,
+          "endTimeSeconds": 1417.564,
+          "providerConfidence": 0.827,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 4,
+          "spokenText": "like",
+          "startTimeSeconds": 1417.664,
+          "endTimeSeconds": 1417.966,
+          "providerConfidence": 0.666,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 5,
+          "spokenText": "to",
+          "startTimeSeconds": 1418.595,
+          "endTimeSeconds": 1418.676,
+          "providerConfidence": 0.481,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 6,
+          "spokenText": "eat",
+          "startTimeSeconds": 1418.756,
+          "endTimeSeconds": 1419.039,
+          "providerConfidence": 0.8,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 7,
+          "spokenText": "dessert!",
+          "startTimeSeconds": 1419.14,
+          "endTimeSeconds": 1419.866,
+          "providerConfidence": 0.708,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        }
+      ],
+      "clockStatus": "CANDIDATE_NOT_P05_FINAL_SIGNOFF"
+    },
+    {
+      "anchor": "RYU_SATISFIED",
+      "window": [
+        1488.6,
+        1492.5
+      ],
+      "providerIssue": 3833,
+      "sourceCutGate": "Ryu face centered at original 1488.737–1491.49, then cut to Yuta reaction; check source actor after now",
+      "sourceActorExactWords": "I'm full now.",
+      "alignedNativeWords": [
+        {
+          "sceneLocalOrdinal": 0,
+          "spokenText": "I'm",
+          "startTimeSeconds": 1489.847,
+          "endTimeSeconds": 1490.028,
+          "providerConfidence": 0.931,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 1,
+          "spokenText": "full",
+          "startTimeSeconds": 1490.45,
+          "endTimeSeconds": 1490.771,
+          "providerConfidence": 0.82,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        },
+        {
+          "sceneLocalOrdinal": 2,
+          "spokenText": "now.",
+          "startTimeSeconds": 1490.932,
+          "endTimeSeconds": 1491.233,
+          "providerConfidence": 0.969,
+          "originalP03WordIndex": null,
+          "displayApproved": false
+        }
+      ],
+      "clockStatus": "CANDIDATE_NOT_P05_FINAL_SIGNOFF"
+    }
+  ],
+  "open": [
+    "Verify selected exact original-source speaker/utterance in/out boundaries and full 1x1 audio captions, including sources that P03 recorded as supplementary",
+    "Independent original acoustic/source/provider checks for low-confidence Granite0.55 and dessert function word to0.481",
+    "Match corrected P03 effective original indexed and supplementary words to a safe runtime transport without invented wordIndex",
+    "Lock P04 scene/commentary exact decisions and TTS lengths; word clocks for PLAY_SOURCE only",
+    "Render final after all actual P05 gates PASS"
+  ]
+}
