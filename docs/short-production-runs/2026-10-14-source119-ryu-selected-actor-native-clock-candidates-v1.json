@@ -39,7 +39,7 @@
           "startTimeSeconds": 1273.118,
           "endTimeSeconds": 1273.28,
           "providerConfidence": 0.906,
-          "originalP03WordIndex": null,
+          "originalP03WordIndex": 1329,
           "displayApproved": false
         },
         {
@@ -48,7 +48,7 @@
           "startTimeSeconds": 1273.34,
           "endTimeSeconds": 1273.543,
           "providerConfidence": 0.817,
-          "originalP03WordIndex": null,
+          "originalP03WordIndex": 1330,
           "displayApproved": false
         },
         {
@@ -57,7 +57,7 @@
           "startTimeSeconds": 1273.624,
           "endTimeSeconds": 1273.826,
           "providerConfidence": 0.909,
-          "originalP03WordIndex": null,
+          "originalP03WordIndex": 1331,
           "displayApproved": false
         },
         {
@@ -66,7 +66,7 @@
           "startTimeSeconds": 1273.887,
           "endTimeSeconds": 1274.069,
           "providerConfidence": 0.887,
-          "originalP03WordIndex": null,
+          "originalP03WordIndex": 1332,
           "displayApproved": false
         },
         {
@@ -75,7 +75,7 @@
           "startTimeSeconds": 1274.21,
           "endTimeSeconds": 1274.372,
           "providerConfidence": 0.838,
-          "originalP03WordIndex": null,
+          "originalP03WordIndex": 1333,
           "displayApproved": false
         }
       ],
@@ -110,7 +110,21 @@
           "displayApproved": false
         }
       ],
-      "clockStatus": "CANDIDATE_NOT_P05_FINAL_SIGNOFF"
+      "clockStatus": "CANDIDATE_NOT_P05_FINAL_SIGNOFF",
+      "rawP03CorrectionSpan": [
+        1387,
+        1389
+      ],
+      "rawP03WhisperTokens": [
+        "Granted",
+        "for",
+        "last!"
+      ],
+      "p03VerifiedCorrectedWords": [
+        "Granite",
+        "Blast!"
+      ],
+      "note": "Granite/Blast do not map one-to-one onto three raw words. Anchor to verified P03 correction span and actual native aligned clocks, not a fabricated per-word canonical index."
     },
     {
       "anchor": "RYU_DESSERT_DISCOVERY",
@@ -213,7 +227,7 @@
           "startTimeSeconds": 1489.847,
           "endTimeSeconds": 1490.028,
           "providerConfidence": 0.931,
-          "originalP03WordIndex": null,
+          "originalP03WordIndex": 1504,
           "displayApproved": false
         },
         {
@@ -222,7 +236,7 @@
           "startTimeSeconds": 1490.45,
           "endTimeSeconds": 1490.771,
           "providerConfidence": 0.82,
-          "originalP03WordIndex": null,
+          "originalP03WordIndex": 1505,
           "displayApproved": false
         },
         {
@@ -231,7 +245,7 @@
           "startTimeSeconds": 1490.932,
           "endTimeSeconds": 1491.233,
           "providerConfidence": 0.969,
-          "originalP03WordIndex": null,
+          "originalP03WordIndex": 1506,
           "displayApproved": false
         }
       ],
@@ -244,5 +258,53 @@
     "Match corrected P03 effective original indexed and supplementary words to a safe runtime transport without invented wordIndex",
     "Lock P04 scene/commentary exact decisions and TTS lengths; word clocks for PLAY_SOURCE only",
     "Render final after all actual P05 gates PASS"
+  ],
+  "p03VerificationReceipt": {
+    "controlIssue": 3853,
+    "p03VerificationStatus": "READY",
+    "readyForProduction": true,
+    "ambiguousSpanCount": 0,
+    "wordCount": 1733,
+    "verifiedTranscriptFingerprint": "b8d2666d497664189294d02d90c84678b089076c8eacc9492037641fb2928ace",
+    "sourceFingerprint": "068449ae7f6024cd5230b693a0b0462486989a0bbb0783cd26aff1521a5c53cc",
+    "sourceIndexYutaAllToOnce": [
+      1329,
+      1333
+    ],
+    "sourceIndexGraniteCorrectionSpan": [
+      1387,
+      1389
+    ],
+    "sourceIndexRyuImFullNow": [
+      1504,
+      1506
+    ],
+    "dessertUnindexedSupplementaryActorSidecar": true
+  },
+  "crossProviderChecks": [
+    {
+      "controlIssue": 3852,
+      "window": [
+        1333.25,
+        1336.4
+      ],
+      "model": "WHISPERX small.en",
+      "actualResult": "HTTP200_ZERO_WORDS",
+      "conclusion": "Does not refute P03 verified Granite Blast or medium.en timings; no independently corroborated new lexical/timing evidence."
+    },
+    {
+      "controlIssue": 3849,
+      "window": [
+        1333.3,
+        1336.3
+      ],
+      "model": "WHISPERX medium.en CC-guided original source",
+      "actualResult": "HTTP200_TWO_WORDS",
+      "confidence": [
+        0.555,
+        0.554
+      ],
+      "conclusion": "Correct original lexical 'Granite Blast!', native timing candidate not FINAL_P05_ACCEPTED"
+    }
   ]
 }
