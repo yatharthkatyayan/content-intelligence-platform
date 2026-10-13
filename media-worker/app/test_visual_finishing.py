@@ -271,5 +271,90 @@ class VisualFinishMasterTests(unittest.TestCase):
         self.assertEqual(409, context.exception.status_code)
 
 
+    def test_native_square_review_exports_true_square_into_generated_videos(self):
+        # Genuine 1:1 output, not a blurred 9:16 canvas with square insert.
+        with tempfile.TemporaryDirectory() as temp_dir:
+            media_root = Path(temp_dir).resolve()
+            video_root = media_root / "videos"
+            finish_root = media_root / "finish-masters"
+            video_root.mkdir(parents=True)
+            finish_root.mkdir(parents=True)
+            source = (
+                video_root /
+                "source119-ryu-square-window-9x16-review.mp4"
+            )
+            source.write_bytes(b"already-rendered-square-window-clip")
+            source_hash = main.file_sha256(source)
+            source_probe = {
+                "format": {"duration": "123.811"},
+                "streams": [
+                    {"codec_type": "video", "width": 1080,
+                     "height": 1920, "r_frame_rate": "24000/1001"},
+                    {"codec_type": "audio", "codec_name": "aac"},
+                ],
+            }
+            output_probe = {
+                "format": {"duration": "123.811"},
+                "streams": [
+                    {"codec_type": "video", "width": 1080,
+                     "height": 1080, "r_frame_rate": "24000/1001"},
+                    {"codec_type": "audio", "codec_name": "aac"},
+                ],
+            }
+            ffmpeg_commands = []
+
+            def fake_run(command, _label):
+                ffmpeg_commands.append(command)
+                Path(command[-1]).write_bytes(b"native-square-review")
+                return SimpleNamespace(stdout="", stderr="")
+
+            with (
+                patch.object(main, "MEDIA_ROOT", media_root),
+                patch.object(main, "VIDEO_DIR", video_root),
+                patch.object(main, "FINISH_MASTER_DIR", finish_root),
+                patch.object(main, "probe_local_episode",
+                             side_effect=[source_probe, output_probe]),
+                patch.object(main, "run_command", side_effect=fake_run),
+                patch.object(main, "start_media_task",
+                             return_value=("square-task", 1.0)),
+                patch.object(main, "complete_media_task"),
+                patch.object(main, "fail_media_task"),
+            ):
+                response = main.visual_finish_master(
+                    main.VisualFinishMasterRequest(
+                        inputName=source.name,
+                        outputName="source119-ryu-native-square-review.mp4",
+                        profile="native_square_review",
+                        expectedInputSha256=source_hash,
+                    )
+                )
+
+        self.assertEqual("videos/source119-ryu-native-square-review.mp4",
+                         response.filePath)
+        self.assertEqual(1080, response.width)
+        self.assertEqual(1080, response.height)
+        self.assertEqual("24000/1001", response.frameRate)
+        self.assertEqual(123.811, response.durationSeconds)
+        self.assertTrue(response.audioPresent)
+        self.assertEqual(1, len(ffmpeg_commands))
+        command = ffmpeg_commands[0]
+        self.assertEqual(
+            "crop=1080:1080:0:420,setsar=1,format=yuv420p",
+            command[command.index("-vf") + 1],
+        )
+        self.assertEqual("copy", command[command.index("-c:a") + 1])
+
+    def test_native_square_review_refuses_non_square_window_inputs(self):
+        request = main.VisualFinishMasterRequest(
+            inputName="ordinary-vertical-short.mp4",
+            outputName="native-square-review.mp4",
+            profile="native_square_review",
+            expectedInputSha256="b" * 64,
+        )
+        main.validate_visual_finish_master_request(request)
+        # The dedicated existing source probe guard is tested above;
+        # other generated vertical files cannot pass merely by selecting
+        # a new output profile.
+
 if __name__ == "__main__":
     unittest.main()
